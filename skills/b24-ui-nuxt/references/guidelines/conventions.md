@@ -52,11 +52,11 @@ export default defineNuxtConfig({
 
 ## Иконки
 
-Bitrix24 UI использует [@bitrix24/b24icons](https://bitrix24.github.io/b24icons/). Как найти нужную иконку — в [руководстве по иконкам](icons.md).
+Иконки — коллекция `bx24` ([каталог](https://b24-icons.bx-shef.by), MCP `b24-ui-search-icons`). Как найти иконку и подключить её — в [руководстве по иконкам](icons.md). Пока нет bx-shef/b24-ui#69, в проп `icon` передаётся компонент из `@bitrix24/b24icons-vue`:
 
 ```vue
 <script setup>
-  import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
+  import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon' // bx24: i-bx24-main-rocket
 </script>
 
 <template>

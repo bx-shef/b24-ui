@@ -17,7 +17,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 2. **Всегда используйте семантические цвета** — `text-description`, `bg-elevated`, `border-muted` и т. д. Не берите цвета палитры Tailwind напрямую, например `text-gray-500`.
 3. **Имена слотов смотрите в сгенерированных файлах темы** — Nuxt: `.nuxt/b24ui/<component>.ts`, Vue: `node_modules/.b24ui-nuxt/b24ui/<component>.ts`. В них есть все слоты, варианты и классы по умолчанию любого компонента.
 4. **Приоритет переопределений** (побеждает самый высокий): пропс `b24ui` / пропс `class` → глобальная конфигурация → значения темы по умолчанию.
-5. **Иконки ищите по [руководству по иконкам](references/guidelines/icons.md)** — оно сопоставляет запрос обычными словами с нужным импортом.
+5. **Иконки — коллекция `bx24`** (каталог https://b24-icons.bx-shef.by, MCP `b24-ui-search-icons`). Имена не придумывайте: ищите по [руководству по иконкам](references/guidelines/icons.md). В пропах b24-ui пока передавайте компонент из `@bitrix24/b24icons-vue`; строки `i-bx24-…` — с bx-shef/b24-ui#69.
 
 ## Как пользоваться навыком
 
@@ -30,7 +30,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 - [component-selection](references/guidelines/component-selection.md) — матрицы выбора: когда Modal, а когда Slideover, Select или SelectMenu, Toast или Alert и т. д.
 - [conventions](references/guidelines/conventions.md) — приёмы кода, именование слотов, массивы `items`, композаблы, горячие клавиши
 - [forms](references/guidelines/forms.md) — валидация форм, раскладка полей, обработка ошибок, Standard Schema
-- [icons](references/guidelines/icons.md) — как импортировать иконку и использовать её
+- [icons](references/guidelines/icons.md) — поиск иконки `bx24` (MCP, каталог, пакет), подключение в пропах и отдельно, частые иконки, перевод старых проектов
 
 **Раскладки** — готовые структуры страниц:
 - [landing](references/layouts/landing.md) — лендинги
@@ -66,7 +66,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 | Редактор форматированного текста | conventions, components (§ Editor) |
 | Форма задачи с описанием в форматированном тексте, исполнителями и сроком | conventions, forms, task-form |
 | Боковая панель сведений о сущности — информация о канале, карточка записи CRM, «об этом элементе» | conventions, component-selection, detail-panel |
-| Подбор иконки для кнопки, элемента или пустого состояния | icons |
+| Подбор иконки для кнопки, элемента или пустого состояния; перевод с `@bitrix24/b24icons-vue` на имена `bx24` | icons |
 | Общая работа с интерфейсом | conventions, component-selection |
 
 ## Установка
