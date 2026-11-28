@@ -125,6 +125,21 @@ describe('docs dev-request form: проводка', () => {
     expect(vue).not.toMatch(/v-html|innerHTML/)
   })
 
+  it('ждёт баннер согласия, если он загрузился позже компонента (прямой заход на страницу)', () => {
+    const vue = read('docs/app/components/DevRequestForm.vue')
+    expect(vue).toMatch(/if \(!window\.BxConsent && !framed\)/)
+    expect(vue).toMatch(/if \(window\.BxConsent\) \{\s*stopWaiting\(\)\s*applyConsent\(framed\)/)
+    expect(vue).toMatch(/BANNER_WAIT_MS/)
+    expect(vue).toMatch(/onBeforeUnmount\(\(\) => \{\s*stopWaiting\(\)/)
+  })
+
+  it('смена темы не пересобирает загруженную форму', () => {
+    const vue = read('docs/app/components/DevRequestForm.vue')
+    const srcdocBlock = vue.slice(vue.indexOf('const srcdoc = computed'), vue.indexOf('const failed'))
+    expect(srcdocBlock).not.toMatch(/colorMode/)
+    expect(vue).toMatch(/theme\.value = colorMode\.value === 'dark'/)
+  })
+
   it('цель Метрики — отдельная и без данных', () => {
     expect(read('docs/shared/devRequestForm.ts')).toMatch(/FORM_SUBMIT_GOAL = 'Dev Request Form Submitted'/)
   })

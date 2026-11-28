@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { buildFormSrcdoc, formGate, isFormSubmitMessage, FORM_SUBMIT_GOAL, type FormGate } from '~~/shared/devRequestForm'
+import { BANNER_WAIT_MS, buildFormSrcdoc, formGate, isFormSubmitMessage, FORM_SUBMIT_GOAL, type FormGate } from '~~/shared/devRequestForm'
 
 /**
  * Форма Битрикс24 «Запрос на разработку» в iframe `srcdoc`. Загрузчик формы пишет метки посетителя,
@@ -12,21 +12,24 @@ const { track } = useAnalytics()
 
 const gate = ref<FormGate>('unavailable')
 const ready = ref(false)
+// Тема фиксируется в момент загрузки: иначе смена темы пересобрала бы srcdoc и стёрла введённое в форму.
+const theme = ref<'light' | 'dark'>('light')
 const srcdoc = computed(() => {
   if (!ready.value) {
     return ''
   }
   const { b24FormScriptUrl, b24FormId, b24FormSecret } = config.public
 
-  return buildFormSrcdoc(
-    { scriptUrl: b24FormScriptUrl, id: b24FormId, secret: b24FormSecret },
-    colorMode.value === 'dark' ? 'dark' : 'light'
-  ) ?? ''
+  return buildFormSrcdoc({ scriptUrl: b24FormScriptUrl, id: b24FormId, secret: b24FormSecret }, theme.value) ?? ''
 })
 const failed = computed(() => ready.value && !srcdoc.value)
 const frame = useTemplateRef<HTMLIFrameElement>('frame')
 
 function load() {
+  if (ready.value) {
+    return
+  }
+  theme.value = colorMode.value === 'dark' ? 'dark' : 'light'
   gate.value = 'load'
   ready.value = true
 }
@@ -41,6 +44,24 @@ function openConsent() {
   window.BxConsent?.open()
 }
 
+let waitTimer: ReturnType<typeof setInterval> | undefined
+
+function stopWaiting() {
+  if (waitTimer) {
+    clearInterval(waitTimer)
+    waitTimer = undefined
+  }
+}
+
+function applyConsent(framed: boolean) {
+  gate.value = formGate(window.BxConsent, framed)
+  if (gate.value === 'load') {
+    load()
+  } else {
+    window.BxConsent?.onAnalytics(load)
+  }
+}
+
 onMounted(() => {
   window.addEventListener('message', onMessage)
   let framed = false
@@ -49,15 +70,26 @@ onMounted(() => {
   } catch {
     framed = true
   }
-  gate.value = formGate(window.BxConsent, framed)
-  if (gate.value === 'load') {
-    load()
-  } else {
-    window.BxConsent?.onAnalytics(load)
+  applyConsent(framed)
+  // Баннер (`cookie-consent.js`) плагин Метрики вставляет асинхронно: при прямом заходе на страницу
+  // компонент может смонтироваться раньше, чем появился `window.BxConsent`. Ждём его до BANNER_WAIT_MS.
+  if (!window.BxConsent && !framed) {
+    const started = Date.now()
+    waitTimer = setInterval(() => {
+      if (window.BxConsent) {
+        stopWaiting()
+        applyConsent(framed)
+      } else if (Date.now() - started > BANNER_WAIT_MS) {
+        stopWaiting()
+      }
+    }, 200)
   }
 })
 
-onBeforeUnmount(() => window.removeEventListener('message', onMessage))
+onBeforeUnmount(() => {
+  stopWaiting()
+  window.removeEventListener('message', onMessage)
+})
 </script>
 
 <template>

@@ -9,6 +9,9 @@ export const DEV_REQUEST_PATH = '/dev-request/'
 /** Сообщение из iframe с формой при отправке (iframe пересылает `b24:form:submit` через postMessage). */
 export const FORM_SUBMIT_MESSAGE = 'b24:form:submit'
 
+/** Сколько ждать баннер согласия (`window.BxConsent`), который плагин Метрики грузит асинхронно, мс. */
+export const BANNER_WAIT_MS = 10_000
+
 /** Цель Метрики при отправке формы. */
 export const FORM_SUBMIT_GOAL = 'Dev Request Form Submitted'
 
