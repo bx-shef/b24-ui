@@ -15,7 +15,7 @@ export default {
       'text-sm',
       'disabled:cursor-default',
       'disabled:hover:text-muted',
-      'hover:text-default',
+      'hover:text-label',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       'transition-colors'
     ].join(' '),
