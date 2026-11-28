@@ -3,111 +3,104 @@ import type { Linter } from 'eslint'
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
 import { getDefaultSelectors } from 'eslint-plugin-better-tailwindcss/defaults'
 import type { Bitrix24UIESLintOptions } from './utils/eslint'
+import { HUE_TOKENS, SHADE_TOKENS } from './utils/eslint-shades'
 
 export type { Bitrix24UIESLintOptions }
 
-// Tailwind's neutral palettes. Bitrix24 UI has no alias over `--color-neutral-*`, so `neutral` is one of them
+// Tailwind's neutral palettes, which Bitrix24 UI does not alias: `neutral` is one of them
 const GRAYS = ['slate', 'gray', 'zinc', 'stone', 'neutral', 'taupe', 'mauve', 'mist', 'olive']
+// Neutral palette of the air design system, `bg-base-50`. Only with a shade: `text-base` is a font size
+const SHADED_GRAYS = ['base']
 const HUES = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose']
 
 const COLOR_UTILITY = '(?:bg|text|border(?:-[xytrblse]|-bs|-be)?|ring(?:-offset)?|outline|divide|fill|stroke|from|via|to|shadow|inset-shadow|inset-ring|decoration|accent|caret|placeholder)'
+
+// The `dark:` variant, and `edge-dark:`, which is a dark context too (`custom-variant` in `runtime/index.css`)
+const DARK = '(?:dark|edge-dark)'
+// Variants of a class, `md:hover:`. Each segment is delimited by `:` and cannot contain one, so the group
+// has one way to match and a long class costs a linear scan, where `(?:\S*:)?` backtracked quadratically
+const VARIANTS = '(?:[^\\s:]*:)*'
+// The variants before a `dark:`, up to the first one: the split point is unique
+const VARIANTS_BEFORE_DARK = `(?:(?!${DARK}:)[^\\s:]*:)*`
+const MODIFIER = '(?:\\/\\S+)?!?'
+const GRAY_COLOR = `(?:${GRAYS.join('|')})(?:-\\d{2,3})?|(?:${SHADED_GRAYS.join('|')})-\\d{2,3}`
 // A class with its variants, `md:hover:bg-red-500/50`
-const CLASS = (utility: string, color: string) => `^(?:\\S*:)?!?-?(${utility})-(${color})(?:-\\d{2,3})?(?:\\/\\S+)?!?$`
+const CLASS = (utility: string, color: string) => `^${VARIANTS}!?-?(${utility})-(?:${color})${MODIFIER}$`
 
-type Shades = Record<number, string | string[]>
+// The utilities that read each family of tokens
+const UTILITIES: Record<string, string> = {
+  text: 'text',
+  bg: 'bg',
+  border: 'border(?:-[xytrblse]|-bs|-be)?',
+  divide: 'divide',
+  ring: 'ring'
+}
 
-// The semantic token each neutral shade stands for, by how light the token is in the light context
-// (`air-design-tokens/003_b24_context_light.css`) and under `dark:` (`004_b24_context_dark.css`).
-// The tokens themselves are declared in the `@theme` of `runtime/index.css`.
-// A shade between two tokens suggests both, a shade no token is close to falls back to the full list.
-const TEXT_SHADES: Record<'light' | 'dark', Shades> = {
-  light: { 50: 'dimmed', 100: 'dimmed', 200: 'dimmed', 300: 'dimmed', 400: 'muted', 500: 'description', 600: 'description', 700: 'label', 800: 'label', 900: 'label', 950: 'label' },
-  dark: { 50: 'label', 100: 'label', 200: 'label', 300: 'label', 400: 'description', 500: 'description', 600: 'muted', 700: 'dimmed', 800: 'dimmed', 900: 'dimmed', 950: 'dimmed' }
-}
-const BG_SHADES: Record<'light' | 'dark', Shades> = {
-  light: { 50: 'elevated', 100: 'muted', 200: 'muted' },
-  dark: { 700: 'muted', 800: 'default', 900: 'elevated', 950: 'elevated' }
-}
-// `border-accented` is the blue accent of the design system, so no gray maps to it
-const BORDER_SHADES: Record<'light' | 'dark', Shades> = {
-  light: { 50: 'default', 100: 'default', 200: ['default', 'muted'], 300: 'muted' },
-  dark: { 600: 'muted', 700: 'muted', 800: 'default', 900: 'default', 950: 'default' }
-}
-const RING_SHADES: Record<'light' | 'dark', Shades> = {
-  light: { 50: 'muted', 100: 'muted', 200: 'default', 300: 'accented', 400: 'accented' },
-  dark: { 600: 'accented', 700: 'default', 800: 'default', 900: 'default', 950: 'default' }
-}
-const SHADE_TOKENS: [string, Record<'light' | 'dark', Shades>][] = [
-  ['text', TEXT_SHADES],
-  ['bg', BG_SHADES],
-  ['border(?:-[xytrblse]|-bs|-be)?', BORDER_SHADES],
-  ['divide', RING_SHADES],
-  ['ring(?:-offset)?', RING_SHADES]
-]
-
+// Every token a family has, for a shade none of them is close to. `accented` of `bg` and `border` is the
+// blue accent of the design system, not a gray. `ring-offset-*` has no tokens at all
 const GRAY_TOKENS: Record<string, string> = {
   text: '`text-dimmed`, `text-muted`, `text-description`, `text-legend` or `text-label`',
-  bg: '`bg-default`, `bg-muted`, `bg-elevated` or `bg-accented`',
-  border: '`border-default`, `border-muted` or `border-accented`',
+  bg: '`bg-default`, `bg-muted` or `bg-elevated`',
+  border: '`border-default` or `border-muted`',
   divide: '`divide-default`, `divide-muted` or `divide-accented`',
   ring: '`ring-default`, `ring-muted` or `ring-accented`'
 }
 
-// The brand color of the design system each Tailwind hue stands closest to (`--color-*` in `air-design-tokens/tw-style/colors.css`).
-// A hue with no brand color is left out and falls back to the generic message.
-const HUE_TOKENS: Record<string, string> = {
-  red: 'alert',
-  rose: 'alert',
-  orange: 'warning',
-  amber: 'warning',
-  yellow: 'warning',
-  lime: 'success',
-  green: 'success',
-  emerald: 'success',
-  sky: 'primary',
-  blue: 'primary',
-  indigo: 'ai',
-  violet: 'ai',
-  purple: 'ai',
-  fuchsia: 'ai'
-}
-
 const GENERIC_HINT = 'a semantic token (`text-description`, `bg-elevated`, `border-default`, …), a brand color (`primary`, `success`, `warning`, `alert`, `ai`) or the `color` prop of the component'
+
+/**
+ * The patterns of one family and mode, the shades that share their tokens in one pattern:
+ * `(?:gray-(?:300|320)|slate-250)`.
+ */
+function shadePatterns(palettes: Record<string, Record<number, string[]>>) {
+  const groups = new Map<string, { tokens: string[], shades: Map<string, number[]> }>()
+  for (const [palette, shades] of Object.entries(palettes)) {
+    for (const [shade, tokens] of Object.entries(shades)) {
+      const group = groups.get(tokens.join()) ?? { tokens, shades: new Map() }
+      group.shades.set(palette, [...group.shades.get(palette) ?? [], Number(shade)])
+      groups.set(tokens.join(), group)
+    }
+  }
+  return [...groups.values()].map(({ tokens, shades }) => ({
+    tokens,
+    alternation: `(?:${[...shades].map(([palette, list]) => `${palette}-(?:${list.join('|')})`).join('|')})`
+  }))
+}
 
 function paletteRestrictions() {
   const restrict: { pattern: string, message: string }[] = []
 
-  const grays = GRAYS.join('|')
-  // The token keeps the class's other variants and modifiers, `md:hover:text-gray-500/50` is `md:hover:text-description/50`
-  for (const [utility, modes] of SHADE_TOKENS) {
-    for (const [shade, tokens] of Object.entries(modes.dark)) {
+  // The token keeps the class's other variants and modifiers, `md:hover:text-gray-900/50` is `md:hover:text-label/50`
+  for (const [family, utility] of Object.entries(UTILITIES)) {
+    const modes = SHADE_TOKENS[family]!
+    for (const { tokens, alternation } of shadePatterns(modes.dark)) {
       restrict.push({
-        pattern: `^((?:\\S*:)?)dark:((?:\\S*:)?)(!?)(${utility})-(?:${grays})-${shade}((?:\\/\\S+)?!?)$`,
-        message: `"$0" uses a raw palette color. In dark mode it's ${[tokens].flat().map(token => `\`$1$2$3$4-${token}$5\``).join(' or ')}. When its light mode class maps to the same token, use the token for both, it follows the color mode.`
+        pattern: `^(${VARIANTS_BEFORE_DARK})${DARK}:(${VARIANTS})(!?)(${utility})-${alternation}(${MODIFIER})$`,
+        message: `"$0" uses a raw palette color. In dark mode it's ${tokens.map(token => `\`$1$2$3$4-${token}$5\``).join(' or ')}. When its light mode class maps to the same token, use the token for both, it follows the color mode.`
       })
     }
-    for (const [shade, tokens] of Object.entries(modes.light)) {
+    for (const { tokens, alternation } of shadePatterns(modes.light)) {
       restrict.push({
-        pattern: `^(?!(?:\\S*:)?dark:)((?:\\S*:)?)(!?)(${utility})-(?:${grays})-${shade}((?:\\/\\S+)?!?)$`,
-        message: `"$0" uses a raw palette color. Use ${[tokens].flat().map(token => `\`$1$2$3-${token}$4\``).join(' or ')} instead.`
+        pattern: `^(?!${VARIANTS}${DARK}:)(${VARIANTS})(!?)(${utility})-${alternation}(${MODIFIER})$`,
+        message: `"$0" uses a raw palette color. Use ${tokens.map(token => `\`$1$2$3-${token}$4\``).join(' or ')} instead.`
       })
     }
   }
-  for (const [utility, tokens] of Object.entries(GRAY_TOKENS)) {
+  for (const [family, tokens] of Object.entries(GRAY_TOKENS)) {
     restrict.push({
-      pattern: CLASS(utility === 'border' ? 'border(?:-[xytrblse]|-bs|-be)?' : utility, grays),
+      pattern: CLASS(UTILITIES[family]!, GRAY_COLOR),
       message: `"$0" uses a raw palette color. Use a semantic token instead: ${tokens}.`
     })
   }
   restrict.push({
-    pattern: CLASS(COLOR_UTILITY, grays),
+    pattern: CLASS(COLOR_UTILITY, GRAY_COLOR),
     message: `"$0" uses a raw palette color. Use ${GENERIC_HINT} instead.`
   })
 
   for (const hue of HUES) {
     const token = HUE_TOKENS[hue]
     restrict.push({
-      pattern: `^((?:\\S*:)?!?-?)(${COLOR_UTILITY})-${hue}(?:-\\d{2,3})?((?:\\/\\S+)?!?)$`,
+      pattern: `^(${VARIANTS}!?-?)(${COLOR_UTILITY})-${hue}(?:-\\d{2,3})?(${MODIFIER})$`,
       message: token
         ? `"$0" uses a raw palette color. \`${token}\` is the closest brand color, use \`$1$2-${token}$3\` instead.`
         : `"$0" uses a raw palette color. Use ${GENERIC_HINT} instead.`
@@ -115,7 +108,7 @@ function paletteRestrictions() {
   }
 
   restrict.push({
-    pattern: `^(?:\\S*:)?!?-?(${COLOR_UTILITY})-\\[(?:color:)?(?:#|rgba?\\(|hsla?\\(|oklch\\(|oklab\\().*$`,
+    pattern: `^${VARIANTS}!?-?(${COLOR_UTILITY})-\\[(?:color:)?(?:#|rgba?\\(|hsla?\\(|oklch\\(|oklab\\().*$`,
     message: `"$0" hardcodes a color. Use ${GENERIC_HINT} instead.`
   })
   return restrict

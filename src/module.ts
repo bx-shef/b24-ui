@@ -6,6 +6,7 @@ import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
 import { defu } from 'defu'
 import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPlugin, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import type { Bitrix24UIESLintOptions } from './utils/eslint'
+import { registersESLintConfig } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
 // @memo skep:  resolveColors
@@ -127,15 +128,13 @@ export interface ModuleOptions {
 }
 
 /**
- * Whether the nearest `eslint.config` in these directories, the one ESLint uses, already registers `eslint-plugin-better-tailwindcss`.
+ * Whether the nearest `eslint.config` in these directories, the one ESLint uses, already registers `eslint-plugin-better-tailwindcss` or this package's config.
  */
 async function hasOwnESLintSetup(dirs: string[]) {
   for (const dir of new Set(dirs)) {
     const path = await findPath(join(dir, 'eslint.config'), { extensions: ['.js', '.mjs', '.cjs', '.ts', '.mts', '.cts'] })
     if (path) {
-      // An import of the plugin or one of its entries, left out when commented
-      const code = (await readFile(path, 'utf-8')).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
-      return /["']eslint-plugin-better-tailwindcss(?:\/[^"']*)?["']/.test(code)
+      return registersESLintConfig(await readFile(path, 'utf-8'), name)
     }
   }
   return false
@@ -308,7 +307,7 @@ export default defineNuxtModule<ModuleOptions>({
         logger.warn('Bitrix24 UI `eslint` needs the `@nuxt/eslint` module and `eslint-plugin-better-tailwindcss`.')
       } else if (await hasOwnESLintSetup([nuxt.options.rootDir, nuxt.options.workspaceDir])) {
         // A second instance of the plugin makes ESLint fail, so leave the app's config alone
-        logger.warn('Bitrix24 UI `eslint` is skipped: your `eslint.config` already registers `eslint-plugin-better-tailwindcss`, remove it to use this config.')
+        logger.warn('Bitrix24 UI `eslint` is skipped: your `eslint.config` already registers `eslint-plugin-better-tailwindcss` or the Bitrix24 UI config, remove it to use this config.')
       } else {
         // The stylesheet listed in `css` that imports Tailwind CSS, not the one it may delegate to
         let entryPoint = eslintOptions.entryPoint && await resolvePath(eslintOptions.entryPoint)

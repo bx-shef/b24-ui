@@ -3,8 +3,12 @@ import { join } from 'node:path'
 import { describe, it, expect, beforeAll } from 'vitest'
 import { ESLint } from 'eslint'
 import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
+import { computeShades, render } from '../../scripts/eslint-shades.mjs'
 import b24ui from '../../src/eslint'
+import { SHADE_TOKENS, HUE_TOKENS } from '../../src/utils/eslint-shades'
 import type { Bitrix24UIESLintOptions } from '../../src/eslint'
+import { registersESLintConfig } from '../../src/utils/eslint'
+import { name as packageName } from '../../package.json'
 
 /**
  * `@bxshefby/b24ui-nuxt/eslint` (nuxt/ui@200b0bf, #25).
@@ -50,54 +54,94 @@ const restricted = (messages: { ruleId: string | null, message: string }[]) => m
 
 describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
   describe('no-palette-colors', () => {
-    it('suggests the b24ui token for a neutral palette class', async () => {
-      const messages = restricted(await lint(vue('<div class="text-gray-500 bg-gray-100 border-gray-200 divide-slate-200 ring-zinc-200" />'), 'a.vue'))
+    it('suggests the token nearest to the shade, measured on the real palettes', async () => {
+      // b24ui's `gray` is the air palette, lighter than Tailwind's: `gray-700` is #838c95, which is `text-description`
+      // (#828b95), and `gray-50` is #eef2f4, which is `bg-muted`, not `bg-elevated`
+      const messages = restricted(await lint(vue('<div class="text-gray-900 text-gray-700 bg-gray-50 bg-gray-100 border-gray-200 ring-zinc-200" />'), 'a.vue'))
 
       expect(messages).toEqual([
+        expect.stringContaining('Use `text-label` instead'),
         expect.stringContaining('Use `text-description` instead'),
         expect.stringContaining('Use `bg-muted` instead'),
-        expect.stringContaining('Use `border-default` or `border-muted` instead'),
-        expect.stringContaining('Use `divide-default` instead'),
-        expect.stringContaining('Use `ring-default` instead')
+        expect.stringContaining('Use `bg-muted` instead'),
+        expect.stringContaining('Use `border-muted` instead'),
+        expect.stringContaining('Use `ring-accented` instead')
       ])
     })
 
     it('treats `neutral` as a Tailwind gray, there is no alias over it', async () => {
-      const messages = restricted(await lint(vue('<div class="text-neutral-900" />'), 'a.vue'))
+      const messages = restricted(await lint(vue('<div class="text-neutral-600" />'), 'a.vue'))
 
       expect(messages).toEqual([expect.stringContaining('Use `text-label` instead')])
     })
 
+    it('catches the air `base` palette like `gray`, but not the `text-base` font size', async () => {
+      const messages = restricted(await lint(vue('<div class="bg-base-50 text-base text-base-900 bg-base-700" />'), 'a.vue'))
+
+      expect(messages).toEqual([
+        expect.stringContaining('Use `bg-muted` instead'),
+        expect.stringContaining('Use `text-label` instead'),
+        expect.stringContaining('Use a semantic token instead: `bg-default`')
+      ])
+    })
+
     it('keeps the variants and the opacity modifier in the suggestion', async () => {
-      const messages = restricted(await lint(vue('<div class="md:hover:text-gray-500/50" />'), 'a.vue'))
+      const messages = restricted(await lint(vue('<div class="md:hover:text-gray-900/50" />'), 'a.vue'))
 
-      expect(messages).toEqual([expect.stringContaining('`md:hover:text-description/50`')])
+      expect(messages).toEqual([expect.stringContaining('`md:hover:text-label/50`')])
     })
 
-    it('points a `dark:` class at the token that follows the color mode', async () => {
-      const messages = restricted(await lint(vue('<div class="dark:text-gray-300" />'), 'a.vue'))
+    it('points a `dark:` or `edge-dark:` class at the token that follows the color mode', async () => {
+      const messages = restricted(await lint(vue('<div class="dark:text-gray-300 edge-dark:text-gray-300 md:edge-dark:hover:text-gray-300" />'), 'a.vue'))
 
-      expect(messages).toEqual([expect.stringContaining('In dark mode it\'s `text-label`')])
+      expect(messages).toEqual([
+        expect.stringContaining('In dark mode it\'s `text-label`'),
+        expect.stringContaining('In dark mode it\'s `text-label`'),
+        expect.stringContaining('In dark mode it\'s `md:hover:text-label`')
+      ])
     })
 
-    it('suggests the brand color closest to a hue and drops the shade', async () => {
-      const messages = restricted(await lint(vue('<div class="bg-red-500/20 text-green-600 border-orange-400 from-blue-500 text-violet-500" />'), 'a.vue'))
+    it('suggests no token for a shade that is far from all of them, and no `accented` for a gray `bg` or `border`', async () => {
+      const messages = restricted(await lint(vue('<div class="text-gray-500 bg-gray-700 dark:bg-gray-800 border-gray-900" />'), 'a.vue'))
+
+      expect(messages).toEqual([
+        expect.stringContaining('Use a semantic token instead: `text-dimmed`'),
+        expect.stringContaining('Use a semantic token instead: `bg-default`, `bg-muted` or `bg-elevated`.'),
+        expect.stringContaining('Use a semantic token instead: `bg-default`, `bg-muted` or `bg-elevated`.'),
+        expect.stringContaining('Use a semantic token instead: `border-default` or `border-muted`.')
+      ])
+      expect(messages.join()).not.toMatch(/(?:bg|border)-accented/)
+    })
+
+    it('does not make up a `ring-offset-*` token: there is none', async () => {
+      const messages = restricted(await lint(vue('<div class="ring-offset-gray-100 ring-offset-slate-300" />'), 'a.vue'))
+
+      expect(messages).toEqual([
+        expect.stringContaining('the `color` prop of the component'),
+        expect.stringContaining('the `color` prop of the component')
+      ])
+      expect(messages.join()).not.toContain('ring-offset-default')
+    })
+
+    it('suggests the brand color measured closest to a hue and drops the shade', async () => {
+      const messages = restricted(await lint(vue('<div class="bg-red-500/20 text-green-600 border-orange-400 from-blue-500 text-violet-500 bg-cyan-500" />'), 'a.vue'))
 
       expect(messages).toEqual([
         expect.stringContaining('use `bg-alert/20` instead'),
         expect.stringContaining('use `text-success` instead'),
         expect.stringContaining('use `border-warning` instead'),
         expect.stringContaining('use `from-primary` instead'),
-        expect.stringContaining('use `text-ai` instead')
+        expect.stringContaining('use `text-ai` instead'),
+        expect.stringContaining('use `bg-primary` instead')
       ])
     })
 
-    it('falls back to the full list for a hue without a brand color and for a shade without a token', async () => {
-      const messages = restricted(await lint(vue('<div class="text-pink-500 bg-gray-700" />'), 'a.vue'))
+    it('falls back to the full list for a hue without a brand color', async () => {
+      const messages = restricted(await lint(vue('<div class="text-fuchsia-500 text-emerald-500" />'), 'a.vue'))
 
       expect(messages).toEqual([
         expect.stringContaining('the `color` prop of the component'),
-        expect.stringContaining('Use a semantic token instead: `bg-default`, `bg-muted`, `bg-elevated` or `bg-accented`')
+        expect.stringContaining('the `color` prop of the component')
       ])
     })
 
@@ -167,7 +211,7 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
     const GRAYS = ['slate', 'gray', 'zinc', 'stone', 'neutral', 'taupe', 'mauve', 'mist', 'olive']
     const HUES = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose']
     const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
-    const UTILITIES = ['text', 'bg', 'border', 'border-t', 'divide', 'ring']
+    const UTILITIES = ['text', 'bg', 'border', 'border-t', 'divide', 'ring', 'ring-offset']
 
     let suggested: { utility: string, name: string, message: string }[]
     let generic: string[]
@@ -182,8 +226,8 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
       suggested = []
       generic = []
       for (const message of messages) {
-        for (const [, token] of message.matchAll(/`((?:[a-z]+:)*(?:text|bg|border(?:-[a-z]+)?|divide|ring|from)-[a-z-]+(?:\/\d+)?)`/g)) {
-          const [, utility, name] = token!.replace(/^(?:[a-z]+:)*/, '').replace(/\/\d+$/, '').match(/^(text|bg|border(?:-[a-z]+)?|divide|ring|from)-([a-z-]+)$/)!
+        for (const [, token] of message.matchAll(/`((?:[a-z]+:)*(?:text|bg|border(?:-[a-z]+)?|divide|ring-offset|ring|from)-[a-z-]+(?:\/\d+)?)`/g)) {
+          const [, utility, name] = token!.replace(/^(?:[a-z]+:)*/, '').replace(/\/\d+$/, '').match(/^(text|bg|border(?:-[a-z]+)?|divide|ring-offset|ring|from)-([a-z-]+)$/)!
           suggested.push({ utility: utility!, name: name!, message })
         }
         for (const [, list] of message.matchAll(/brand color \(([^)]*)\)/g)) {
@@ -211,6 +255,93 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
     it('every brand color is declared in `colors.css`', () => {
       for (const name of ['alert', 'warning', 'success', 'primary', 'ai', ...generic]) {
         expect(brandColors, `--color-${name}`).toContain(name)
+      }
+    })
+  })
+  describe('generated shade table', () => {
+    it('is what `scripts/eslint-shades.mjs` computes from the stylesheets', () => {
+      // The colors are read from `colors.css`, Tailwind's `theme.css` and the contexts of the air tokens:
+      // change one of them and this goes red until `node scripts/eslint-shades.mjs` is run again
+      const computed = computeShades()
+
+      expect(SHADE_TOKENS).toEqual(computed.shades)
+      expect(HUE_TOKENS).toEqual(computed.hues)
+      expect(readFileSync(join(root, 'src/utils/eslint-shades.ts'), 'utf-8')).toBe(render(computed))
+    })
+
+    it('measures the air palettes, not Tailwind\'s', () => {
+      // `gray-700` is #838c95 here and #374151 in Tailwind: a table built from Tailwind's hex advised `text-label`
+      expect(SHADE_TOKENS.text!.light.gray![700]).toEqual(['description'])
+      expect(SHADE_TOKENS.bg!.light.gray![50]).toEqual(['muted'])
+      // a mid gray is no token's neighbour in the dark context
+      expect(SHADE_TOKENS.bg!.dark.gray![800]).toBeUndefined()
+    })
+  })
+
+  describe('long classes', () => {
+    // `(?:\S*:)?` before and after `dark:` backtracked quadratically: 20 KB of `:` took seconds
+    const restrict = () => {
+      const config = b24ui({ entryPoint })[0]!
+      const [, options] = config.rules!['better-tailwindcss/no-restricted-classes'] as [string, { restrict: { pattern: string }[] }]
+      return options.restrict.map(r => new RegExp(r.pattern))
+    }
+    const SIZE = 20_000
+    const inputs = {
+      colons: ':'.repeat(SIZE),
+      variants: `${'a:'.repeat(SIZE / 2)}text-gray-900x`,
+      dark: `${'dark:'.repeat(SIZE / 5)}text-gray-9`,
+      edgeDark: `${'edge-dark:'.repeat(SIZE / 10)}bg-`,
+      plain: 'x'.repeat(SIZE)
+    }
+
+    for (const [label, input] of Object.entries(inputs)) {
+      it(`tests a ${SIZE / 1000} KB class (${label}) against every pattern in under 50 ms`, () => {
+        const patterns = restrict()
+        const start = performance.now()
+        for (const pattern of patterns) {
+          pattern.test(input)
+        }
+
+        expect(performance.now() - start).toBeLessThan(50)
+      })
+    }
+  })
+
+  describe('registersESLintConfig', () => {
+    it('sees the plugin and this package\'s own config', () => {
+      expect(registersESLintConfig('import tw from \'eslint-plugin-better-tailwindcss\'', packageName)).toBe(true)
+      expect(registersESLintConfig('import { x } from "eslint-plugin-better-tailwindcss/defaults"', packageName)).toBe(true)
+      expect(registersESLintConfig(`import b24ui from '${packageName}/eslint'`, packageName)).toBe(true)
+      expect(registersESLintConfig(`export default (await import('${packageName}/eslint')).default`, packageName)).toBe(true)
+    })
+
+    it('leaves alone a config that has neither, or only mentions them in a comment', () => {
+      expect(registersESLintConfig('export default []', packageName)).toBe(false)
+      expect(registersESLintConfig(`import ui from '${packageName}'`, packageName)).toBe(false)
+      expect(registersESLintConfig('// import tw from \'eslint-plugin-better-tailwindcss\'\n/* import b from \'' + packageName + '/eslint\' */', packageName)).toBe(false)
+    })
+
+    it('is not blinded by a glob whose `/*` looks like the start of a comment', () => {
+      const code = `export default [{ files: ['**/*.vue', 'eslint-plugin-better-tailwindcss', '**/*.ts'] }]`
+
+      expect(registersESLintConfig(code, packageName)).toBe(true)
+      // and a real comment after such a glob is still a comment
+      expect(registersESLintConfig(`export default [{ files: ['**/*.vue'] }] // 'eslint-plugin-better-tailwindcss'`, packageName)).toBe(false)
+    })
+  })
+
+  describe('package manifest', () => {
+    const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'))
+
+    it('exports `./eslint` with its types', () => {
+      expect(pkg.exports['./eslint']).toEqual({ types: './dist/eslint.d.mts', import: './dist/eslint.mjs' })
+      expect(pkg.typesVersions['*'].eslint).toEqual(['./dist/eslint.d.mts'])
+    })
+
+    it('declares the plugin and `eslint` as optional peers: the config imports one and its types the other', () => {
+      for (const peer of ['eslint', 'eslint-plugin-better-tailwindcss']) {
+        expect(pkg.peerDependencies[peer], peer).toBeTypeOf('string')
+        expect(pkg.peerDependenciesMeta[peer], peer).toEqual({ optional: true })
       }
     })
   })

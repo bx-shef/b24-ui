@@ -35,3 +35,15 @@ export interface Bitrix24UIESLintOptions {
     'enforce-logical-properties'?: Severity
   }
 }
+
+/**
+ * Whether the code of an `eslint.config` already registers `eslint-plugin-better-tailwindcss`, or this
+ * package's own config (`<packageName>/eslint`): a second instance of the plugin makes ESLint fail.
+ * Only an import counts, a mention in a comment does not.
+ */
+export function registersESLintConfig(code: string, packageName: string): boolean {
+  // Strings are matched first so the `/*` of a glob like `'**/*.vue'` doesn't open a comment
+  const withoutComments = code.replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1|\/\*[\s\S]*?\*\/|\/\/.*$/gm, match => match[0] === '/' ? '' : match)
+  const escaped = packageName.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
+  return new RegExp(`["'](?:eslint-plugin-better-tailwindcss(?:/[^"']*)?|${escaped}/eslint)["']`).test(withoutComments)
+}

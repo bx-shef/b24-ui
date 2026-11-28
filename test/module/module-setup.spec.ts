@@ -1,8 +1,10 @@
+import { mkdtemp, writeFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { loadNuxt, logger } from '@nuxt/kit'
-import { version as packageVersion } from '../../package.json'
+import { name as packageName, version as packageVersion } from '../../package.json'
 
 /**
  * The module's own `setup()`, run the way Nuxt runs it.
@@ -157,5 +159,19 @@ describe('module `eslint` option (#25)', () => {
 
     expect(collected).toEqual([])
     expect(warnings).toContainEqual(expect.stringContaining('already registers `eslint-plugin-better-tailwindcss`'))
+  })
+
+  it('leaves an `eslint.config` that already imports this config alone', { timeout: 60_000 }, async () => {
+    const workspace = await mkdtemp(join(tmpdir(), 'b24ui-eslint-'))
+    try {
+      // Globs with `/*` first: they must not hide the import behind a "comment"
+      await writeFile(join(workspace, 'eslint.config.mjs'), `import b24ui from '${packageName}/eslint'\n\nexport default [{ files: ['**/*.vue', '**/*.ts'] }, ...b24ui({ entryPoint: 'main.css' })]\n`)
+      const { collected, warnings } = await addons({ b24ui: { eslint: true }, workspaceDir: workspace })
+
+      expect(collected).toEqual([])
+      expect(warnings).toContainEqual(expect.stringContaining('or the Bitrix24 UI config'))
+    } finally {
+      await rm(workspace, { recursive: true, force: true })
+    }
   })
 })
