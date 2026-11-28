@@ -2,13 +2,16 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { devRequestInputSchema, devRequestResult, requestDevelopmentTool } from '../../docs/server/utils/chatDevRequest'
+import { DEV_REQUEST_PATH } from '../../docs/shared/devRequestForm'
 import { DEV_REQUEST_URL, DEV_REQUEST_SUMMARY_MAX, devRequestFromPart } from '../../docs/shared/devRequest'
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
 describe('docs chat: запрос на разработку', () => {
-  it('адрес формы — зафиксированная константа', () => {
-    expect(DEV_REQUEST_URL).toBe('https://cowork.bx-shef.by/?type=dev&product=b24-ui#start')
+  it('адрес формы — зафиксированный внутренний путь сайта', () => {
+    expect(DEV_REQUEST_URL).toBe('/dev-request/')
+    expect(DEV_REQUEST_URL).toBe(DEV_REQUEST_PATH)
+    expect(DEV_REQUEST_URL).not.toMatch(/^[a-z]+:|^\/\//i)
   })
 
   it('возвращает константный адрес независимо от ввода', async () => {
@@ -63,6 +66,8 @@ describe('docs chat: запрос на разработку', () => {
     expect(card).toMatch(/track\('Dev Request Form Opened', \{ kind: kind\.value \}\)/)
     expect(card).toMatch(/Скопировать текст/)
     expect(card).toMatch(/Открыть форму/)
+    expect(card).toMatch(/вставьте скопированный текст в поле описания/)
+    expect(card).not.toMatch(/https?:\/\//)
     expect(card).toMatch(/\{\{ summary \}\}/)
 
     // адрес из ответа сервера в карточку не передаётся
