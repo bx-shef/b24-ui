@@ -43,7 +43,7 @@ export default {
       'select-none outline-none',
       'before:absolute before:z-[-1] before:inset-0',
       'data-disabled:cursor-not-allowed data-disabled:opacity-75',
-      'text-default',
+      'text-label',
       'data-highlighted:not-data-disabled:text-label',
       'data-[state=checked]:text-label',
       'data-highlighted:not-data-disabled:before:bg-(--ui-color-base-black-fixed)/3 dark:data-highlighted:not-data-disabled:before:bg-(--ui-color-base-black-fixed)',
