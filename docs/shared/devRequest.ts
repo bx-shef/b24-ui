@@ -1,9 +1,9 @@
 /**
  * Запрос на разработку из чата «Спросить AI»: адрес формы и допустимые виды запроса.
- * Адрес — константа: ни модель, ни ответ сервера его не задают. Сервер (инструмент `request_development`)
- * и окно чата берут его отсюда.
+ * Адрес — константа: внутренняя страница сайта со встроенной формой Битрикс24; ни модель, ни ответ сервера
+ * его не задают. Сервер (инструмент `request_development`) и окно чата берут его отсюда.
  */
-export const DEV_REQUEST_URL = 'https://cowork.bx-shef.by/?type=dev&product=b24-ui#start'
+export const DEV_REQUEST_URL = '/dev-request/'
 
 export const DEV_REQUEST_KINDS = ['feature', 'bug', 'question'] as const
 export type DevRequestKind = typeof DEV_REQUEST_KINDS[number]

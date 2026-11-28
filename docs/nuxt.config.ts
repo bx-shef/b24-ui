@@ -248,6 +248,8 @@ const pagesService = [
   '/404.html',
   '/sitemap.xml',
   '/sitemap.md',
+  // Страница со встроенной формой «Запрос на разработку»: на неё ведёт карточка чата (ссылки в HTML нет).
+  '/dev-request/',
   // Advertised from `/` by the agent-discovery `Link` header below; prerendered
   // so they exist on static hosting like the other endpoints that header names.
   '/.well-known/api-catalog',
@@ -361,7 +363,13 @@ export default defineNuxtConfig({
       gitUrl,
       // Яндекс Метрика: только цифры (NUXT_PUBLIC_YANDEX_METRIKA_ID), пусто — без счётчика.
       // Страницы предрендерены: значение вшивается при сборке (deploy/docs/README.md, «Счётчик Яндекс Метрики»).
-      yandexMetrikaId: ''
+      yandexMetrikaId: '',
+      // Форма Битрикс24 «Запрос на разработку» (страница /dev-request/): публичные идентификаторы формы
+      // (видны в HTML любого сайта с этой формой), не секреты. Страницы предрендерены, значения вшиваются
+      // при сборке: смена формы — NUXT_PUBLIC_B24_FORM_* и пересборка (deploy/docs/README.md).
+      b24FormScriptUrl: process.env.NUXT_PUBLIC_B24_FORM_SCRIPT_URL || 'https://cdn-ru.bitrix24.by/b37817748/crm/form/loader_1.js',
+      b24FormId: process.env.NUXT_PUBLIC_B24_FORM_ID || '1',
+      b24FormSecret: process.env.NUXT_PUBLIC_B24_FORM_SECRET || '3c735r'
     }
   },
 
