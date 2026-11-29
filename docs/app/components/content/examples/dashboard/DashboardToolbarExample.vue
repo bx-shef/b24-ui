@@ -26,13 +26,13 @@ const items: NavigationMenuItem[][] = [
     {
       label: 'Документация',
       icon: OpenBookIcon,
-      to: 'https://bitrix24.github.io/b24ui/',
+      to: 'https://b24-ui.bx-shef.by/',
       target: '_blank'
     },
     {
       label: 'Помощь и обратная связь',
       icon: InfoCircleIcon,
-      to: 'https://github.com/bitrix24/b24ui',
+      to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank'
     }
   ]

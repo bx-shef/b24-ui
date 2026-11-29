@@ -39,10 +39,10 @@ const { data: meta } = await useFetchComponentMeta(name as any)
     <ProseThead>
       <ProseTr>
         <ProseTh>
-          Event
+          Событие
         </ProseTh>
         <ProseTh>
-          Type
+          Тип
         </ProseTh>
       </ProseTr>
     </ProseThead>

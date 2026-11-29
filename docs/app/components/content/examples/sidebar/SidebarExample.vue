@@ -192,7 +192,7 @@ const userItems = computed<DropdownMenuItem[][]>(() => (
       {
         label: 'GitHub',
         icon: GitHubIcon,
-        to: 'https://github.com/bitrix24/b24ui',
+        to: 'https://github.com/bx-shef/b24-ui',
         target: '_blank'
       },
       {

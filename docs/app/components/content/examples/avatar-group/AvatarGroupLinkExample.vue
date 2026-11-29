@@ -1,7 +1,7 @@
 <template>
   <B24AvatarGroup size="xl">
     <B24Link
-      to="https://github.com/bitrix24/b24ui"
+      to="https://github.com/bx-shef/b24-ui"
       target="_blank"
       class="hover:ring-3 hover:ring-blue-500 transition"
       raw
@@ -27,7 +27,7 @@
     </B24Link>
 
     <B24Link
-      to="https://github.com/bitrix24/b24ui"
+      to="https://github.com/bx-shef/b24-ui"
       target="_blank"
       class="hover:ring-3 hover:ring-collab-500 transition"
       raw

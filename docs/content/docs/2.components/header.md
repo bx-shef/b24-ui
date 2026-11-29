@@ -240,7 +240,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   },
   {
     label: 'Releases',
-    to: 'https://github.com/bitrix24/b24ui/releases',
+    to: 'https://github.com/bx-shef/b24-ui/releases',
     target: '_blank'
   }
 ])
@@ -259,7 +259,7 @@ const items = computed<NavigationMenuItem[]>(() => [
         <B24ColorModeButton />
 
         <B24Button
-          to="https://github.com/bitrix24/b24ui"
+          to="https://github.com/bx-shef/b24-ui"
           target="_blank"
           :icon="GitHubIcon"
           aria-label="GitHub"

@@ -814,7 +814,7 @@ describe('skill package', () => {
     // a row keep its filename while losing `raw/` — which serves rendered HTML
     // instead of the markdown an agent asked for — or point at another host
     // entirely.
-    const DOCS = 'https://bitrix24.github.io/b24ui/raw/docs/components'
+    const DOCS = 'https://b24-ui.bx-shef.by/raw/docs/components'
 
     const wrong = rows
       .filter(([, name, label, href]) => titles.get(label!) !== name || href !== `${DOCS}/${label}`)

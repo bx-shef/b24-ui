@@ -11,7 +11,7 @@ import DotsIcon from '@bitrix24/b24icons-vue/button/DotsIcon'
       }"
     >
       <span>Как правило, инструкции по добавлению SAML-приложения и указанию ACS URL и SP Entity ID есть в технической документации Microsoft Azure. </span>
-      <B24Link to="https://github.com/bitrix24/b24ui/" target="_blank" is-action>
+      <B24Link to="https://github.com/bx-shef/b24-ui/" target="_blank" is-action>
         Подробнее
       </B24Link>
     </B24Advice>

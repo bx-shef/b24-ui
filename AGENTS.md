@@ -150,7 +150,20 @@ Multiple commits are fine — PRs are squash merged, so no need to rebase or for
 
 When preparing a community release post for Telegram, follow the rules in [.github/contributing/telegram-release-post.md](.github/contributing/telegram-release-post.md). The message is delivered as ready-to-paste text — the agent never posts it, and the file specifies structure, tone, code-example requirements, and a pre-delivery checklist.
 
+## Coordination with sibling repositories
+
+The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk), [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) and the others under `bx-shef/` — coordinates **only through issues** (owner's rule, 2026-11-29; plan — #116).
+
+- **Reading** a sibling repository (code, issues, PRs, sites) is always fine.
+- **Asking** a sibling to do something: open an issue in *its* repository, in Russian. The title starts with `[запрос от b24-ui]`, the body names the source issue here and carries the marker on its own line:
+  `<!-- bx-shef-request from=bx-shef/b24-ui source=#<номер> -->`
+  The body says exactly what is needed and what «done» means. Never push, open PRs or comment on PRs in a sibling repository on its behalf.
+- **Reporting back:** the sibling answers in that same issue when the work is done (a comment starting with `Готово:` and links to the PR/commit), then closes it. Requests addressed *to us* (marker `to=bx-shef/b24-ui` or a `[запрос от …]` issue here) get the same treatment.
+- **Watching:** record every outgoing request as a link in the source issue here. The weekly scheduled check (`b24-ui: сверка с nuxt/ui v4`) also lists open requests with the marker in sibling repositories and their status; act on `Готово:` reports, nudge only with a comment in the same issue.
+- **Economy:** one issue per topic, no duplicate pings; batch questions instead of a comment per finding.
+
 ## Resources
 
-- [Contribution Guide](https://bitrix24.github.io/b24ui/raw/docs/getting-started/contribution.md)
-- [Bitrix24 UI GitHub](https://github.com/bitrix24/b24ui)
+- [Contribution Guide](https://b24-ui.bx-shef.by/raw/docs/getting-started/contribution.md)
+- [Bitrix24 UI GitHub](https://github.com/bx-shef/b24-ui)
+- Parent project: [bitrix24/b24ui](https://github.com/bitrix24/b24ui)

@@ -41,7 +41,7 @@ export default defineEventHandler(async (event) => {
       homepage: site,
       documentation: `${site}/docs/getting-started/`,
       license: 'MIT',
-      repository: 'https://github.com/bitrix24/b24ui'
+      repository: 'https://github.com/bx-shef/b24-ui'
     },
     endpoints: [
       {

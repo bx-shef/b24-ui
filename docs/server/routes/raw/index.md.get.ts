@@ -1,7 +1,5 @@
 import { queryCollection } from '@nuxt/content/server'
 
-// const DOMAIN = 'https://bitrix24.github.io/b24ui'
-
 export default defineCachedEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const baseUrl = `${config.public.canonicalUrl}${config.public.baseUrl}`
@@ -23,7 +21,6 @@ export default defineCachedEventHandler(async (event) => {
 
   // - MCP Server Card: <${DOMAIN}/.well-known/mcp/server-card.json>
   // - MCP endpoint: <${DOMAIN}/mcp>
-  // @todo fix tg en (https://t.me/b24_dev) | ru (https://t.me/bitrix24apps)
 
   const body = `# ${title}
 
@@ -59,8 +56,8 @@ Bitrix24 UI — бесплатная библиотека UI-компонент�
 ## Ссылки
 
 - Сайт: <${DOMAIN}>
-- GitHub: <https://github.com/bitrix24/b24ui>
-- Сообщество: <https://t.me/b24_dev>
+- GitHub: <https://github.com/bx-shef/b24-ui>
+- Сообщество: <https://t.me/bitrix24apps>
 `
 
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')

@@ -9,20 +9,17 @@ import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import BarcodeIcon from '@bitrix24/b24icons-vue/outline/BarcodeIcon'
 import EarthIcon from '@bitrix24/b24icons-vue/outline/EarthIcon'
 import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
+import TaskIcon from '@bitrix24/b24icons-vue/outline/CompleteTaskListIcon'
+
+/** Посадочная разработки на заказ (решение владельца 29.11: пункт «Ресурсы» ведёт сюда). */
+const OFFER_URL = 'https://offer.bx-shef.by/'
 
 const _useHeader = () => {
   const route = useRoute()
 
-  const isNeedChangeTarget = ref(false)
   const tgLink = computed(() => 'https://t.me/bitrix24apps')
-
-  const b24DocsLink = computed(() => {
-    return (
-      isNeedChangeTarget.value && (typeof window !== 'undefined' && window.navigator?.language.includes('ru'))
-    )
-      ? 'https://apidocs.bitrix24.ru/'
-      : 'https://apidocs.bitrix24.com/'
-  })
+  // Сайт русскоязычный: документация REST API — русская, одна и та же на сервере и в браузере.
+  const b24DocsLink = computed(() => 'https://apidocs.bitrix24.ru/')
 
   const desktopLinks = computed<NavigationMenuItem[]>(() => [
     {
@@ -56,6 +53,13 @@ const _useHeader = () => {
           description: 'Оформляйте приложения в стиле Bitrix24.',
           icon: BarcodeIcon,
           to: 'https://b24-icons.bx-shef.by/',
+          target: '_blank'
+        },
+        {
+          label: 'Запрос на разработку',
+          description: 'Разработка приложений и доработок для Битрикс24 на заказ',
+          icon: TaskIcon,
+          to: OFFER_URL,
           target: '_blank'
         },
         {
@@ -119,6 +123,12 @@ const _useHeader = () => {
       target: '_blank'
     },
     {
+      label: 'Запрос на разработку',
+      to: OFFER_URL,
+      icon: TaskIcon,
+      target: '_blank'
+    },
+    {
       label: 'GitHub',
       to: 'https://github.com/bx-shef/b24-ui',
       icon: GitHubIcon,
@@ -128,10 +138,6 @@ const _useHeader = () => {
       }
     }
   ])
-
-  onMounted(() => {
-    isNeedChangeTarget.value = true
-  })
 
   return {
     desktopLinks,
