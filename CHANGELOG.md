@@ -1,5 +1,66 @@
 # Changelog
 
+## [2.17.0](https://github.com/bx-shef/b24-ui/compare/v2.16.1...v2.17.0) (2026-11-29)
+
+
+### Features
+
+* **docs:** встроенная форма «Запрос на разработку» (форма Битрикс24 с offer.bx-shef.by) ([#112](https://github.com/bx-shef/b24-ui/issues/112)) ([7573e39](https://github.com/bx-shef/b24-ui/commit/7573e39d3efaff1b8870f87b049e6dad7f29a6e6))
+* **docs:** новая главная — первый экран, витрина, AI, быстрый старт ([#126](https://github.com/bx-shef/b24-ui/issues/126)) ([7042853](https://github.com/bx-shef/b24-ui/commit/70428538ccdfdf3bb837c38f2477502051406222))
+* **docs:** переключатель UI / JS SDK / Icons и сквозной пример ([#138](https://github.com/bx-shef/b24-ui/issues/138)) ([838320f](https://github.com/bx-shef/b24-ui/commit/838320fa499247657f57b2246e72df17d4b3ba8d)), closes [#116](https://github.com/bx-shef/b24-ui/issues/116)
+* **docs:** продукт и тип в форме заявки, версия коллекции в MCP иконок ([#134](https://github.com/bx-shef/b24-ui/issues/134)) ([c155589](https://github.com/bx-shef/b24-ui/commit/c15558996bc10e33acb3a9b0f073e05dcd5d843e))
+* **docs:** своя песочница /play/ на сайте ([#127](https://github.com/bx-shef/b24-ui/issues/127)) ([c1c9f37](https://github.com/bx-shef/b24-ui/commit/c1c9f37f5dd678392458ee41289c57f098454e1f))
+* **docs:** удобство сайта — поиск, страницы компонентов, телефон, отзыв, доступность ([#129](https://github.com/bx-shef/b24-ui/issues/129)) ([a25cf43](https://github.com/bx-shef/b24-ui/commit/a25cf436b145bcf31460097ec23a190f2506f506))
+* **docs:** чат и MCP — знания SDK и иконок по общему контракту ([#136](https://github.com/bx-shef/b24-ui/issues/136)) ([46e3428](https://github.com/bx-shef/b24-ui/commit/46e3428f7ac28c6de61bb487c715f7e406265c59))
+* **eslint:** конфигурация `@bxshefby/b24ui-nuxt/eslint` с токенами b24ui (nuxt/ui@200b0bf) ([#108](https://github.com/bx-shef/b24-ui/issues/108)) ([a572074](https://github.com/bx-shef/b24-ui/commit/a5720744198b3f5e5ed19364e44996d0a6b2e5e9))
+* **icons:** словарь иконок на строках i-bx24, иконки словаря в клиентском бандле ([#141](https://github.com/bx-shef/b24-ui/issues/141)) ([51965bf](https://github.com/bx-shef/b24-ui/commit/51965bf393935f9511d0b90ac9203e2b1aaaf8b4))
+* **Icon:** строковые иконки bx24 — компонент B24Icon, icon: string | компонент ([#124](https://github.com/bx-shef/b24-ui/issues/124)) ([0334f03](https://github.com/bx-shef/b24-ui/commit/0334f0339d16ec8d7c46f9d19ca993b312b92722)), closes [#69](https://github.com/bx-shef/b24-ui/issues/69)
+
+
+### Bug Fixes
+
+* **Button:** видимое кольцо фокуса у всех цветов, в том числе air-tertiary ([#137](https://github.com/bx-shef/b24-ui/issues/137)) ([53c1e1d](https://github.com/bx-shef/b24-ui/commit/53c1e1dccce423038bbb9b2639871e003782394c))
+* **docs:** гидрация примеров, подсказка песочницы поверх оглавления, форма в меню и подвале ([#121](https://github.com/bx-shef/b24-ui/issues/121)) ([a5ba34d](https://github.com/bx-shef/b24-ui/commit/a5ba34d969e2eeff51b12dbc709500d2df42fd62))
+* **Link:** расхождение гидратации в Nuxt без pages (дымовая проверка) ([#143](https://github.com/bx-shef/b24-ui/issues/143)) ([6c86144](https://github.com/bx-shef/b24-ui/commit/6c861448d6cabe558994bc5cecf7ea320c938102))
+* **ProsePre:** кнопка копирования сообщает «Скопировано» и доступна с клавиатуры ([#109](https://github.com/bx-shef/b24-ui/issues/109)) ([dfc7ce3](https://github.com/bx-shef/b24-ui/commit/dfc7ce3125ef4577836e5d2c955e183a622ab48e))
+* **theme:** text-label вместо несуществующего text-default в ChatTool, ChatReasoning, Listbox ([#113](https://github.com/bx-shef/b24-ui/issues/113)) ([0c00952](https://github.com/bx-shef/b24-ui/commit/0c009523aa7b113f2ae9d082e431b0703136c791))
+* **utils:** linear backtick and whitespace trimming in extractPromptText, CodeQL cleanups ([#117](https://github.com/bx-shef/b24-ui/issues/117)) ([2d9887d](https://github.com/bx-shef/b24-ui/commit/2d9887ddebaf7930da4191492481b64fc02897b2))
+
+
+### Docs
+
+* **ai:** заголовок таблицы на странице «MCP-сервер» ([#107](https://github.com/bx-shef/b24-ui/issues/107)) ([7f8b50b](https://github.com/bx-shef/b24-ui/commit/7f8b50b82dd231338debcfdc23d9ad4459732001))
+* **ai:** страница «MCP-сервер» — подключение, инструменты, иконки bx24 ([#103](https://github.com/bx-shef/b24-ui/issues/103)) ([38bbaf2](https://github.com/bx-shef/b24-ui/commit/38bbaf2bb5af69e083a6f976928a575e99ebc5c4)), closes [#93](https://github.com/bx-shef/b24-ui/issues/93)
+* **footer:** Telegram — t.me/bitrix24apps, как на сайте JS SDK ([#91](https://github.com/bx-shef/b24-ui/issues/91)) ([3ff95dc](https://github.com/bx-shef/b24-ui/commit/3ff95dc94b349014721012e45fcdd35b76e9b203))
+* **icons:** документация, примеры и навык на строках i-bx24 ([#140](https://github.com/bx-shef/b24-ui/issues/140)) ([0b16d83](https://github.com/bx-shef/b24-ui/commit/0b16d837d56120d3d11c4f2035b1d5164e78361d))
+* **play:** подписи песочницы по-русски ([#133](https://github.com/bx-shef/b24-ui/issues/133)) ([76d1fdd](https://github.com/bx-shef/b24-ui/commit/76d1fdda480e232b6f083612923d17f4d84484ba))
+* **release:** правило на теги v* — без запрета создания, право записи — только владелец ([#92](https://github.com/bx-shef/b24-ui/issues/92)) ([9bc9058](https://github.com/bx-shef/b24-ui/commit/9bc9058a3a9e78edcf961747097c08e6b5fc8c68))
+* SEO-заголовки без повторов, og:url; маркер связи — общий формат семейства ([#135](https://github.com/bx-shef/b24-ui/issues/135)) ([6b3dfbe](https://github.com/bx-shef/b24-ui/commit/6b3dfbee473099a3222e3c106f963c122fe2870c))
+* **site:** карта сайта на своём домене b24-ui.bx-shef.by ([#102](https://github.com/bx-shef/b24-ui/issues/102)) ([d5122a2](https://github.com/bx-shef/b24-ui/commit/d5122a2d807b3c8ccbde0ace7661425f825a2dbf))
+* **skills:** навык b24-ui-nuxt — иконки bx24, поиск через MCP и каталог ([#111](https://github.com/bx-shef/b24-ui/issues/111)) ([3e91e14](https://github.com/bx-shef/b24-ui/commit/3e91e1499ede047287b829f46790e29b037c0cf7)), closes [#94](https://github.com/bx-shef/b24-ui/issues/94)
+* навыки и ссылки — на наш сайт и репозиторий; правило координации с соседями ([#123](https://github.com/bx-shef/b24-ui/issues/123)) ([e1183ce](https://github.com/bx-shef/b24-ui/commit/e1183cecb988fdf3d56c2cef6ac5fec45e52c1ad))
+* русские ключевые слова страниц и остатки перевода ([#122](https://github.com/bx-shef/b24-ui/issues/122)) ([80699ca](https://github.com/bx-shef/b24-ui/commit/80699ca0c4924b86d6890827d1c8d6cd70176b9d))
+
+
+### Tests
+
+* сторож правообладателей в LICENSE, author и подвале сайта ([#104](https://github.com/bx-shef/b24-ui/issues/104)) ([f09505e](https://github.com/bx-shef/b24-ui/commit/f09505e69b6442587164aa1d8c91886d761624f5))
+
+
+### Chore
+
+* **deploy:** resolver прокси с valid=10s в скрипте установки ([#118](https://github.com/bx-shef/b24-ui/issues/118)) ([9d499f5](https://github.com/bx-shef/b24-ui/commit/9d499f5a58d36021cf2b0e3e8d20d954f31125b3))
+* **deps:** happy-dom 21.0.4 — закрыть три GHSA тестового окружения ([#105](https://github.com/bx-shef/b24-ui/issues/105)) ([400c321](https://github.com/bx-shef/b24-ui/commit/400c321eb486bc76ff566d1f15efbbc354065874))
+* **deps:** minimatch 11 и puppeteer 25 вместо исключений в auditConfig ([#106](https://github.com/bx-shef/b24-ui/issues/106)) ([386b10a](https://github.com/bx-shef/b24-ui/commit/386b10ab80be2188f2c5d658b9144399ac2e2474))
+* useForwardProps по AGENTS.md и покрытие B24Theme ([#132](https://github.com/bx-shef/b24-ui/issues/132)) ([cf5ba18](https://github.com/bx-shef/b24-ui/commit/cf5ba18db98f123be43a69632040fac9beaea65b))
+* убрать кнопку «Демо» и playgrounds/demo ([#120](https://github.com/bx-shef/b24-ui/issues/120)) ([0ad4f4a](https://github.com/bx-shef/b24-ui/commit/0ad4f4ad06f66161bb844f84fe1c9026eb0b44d8))
+
+
+### CI
+
+* **smoke:** раннер ubuntu-24.04 — Playwright 1.56 не ставит Chromium на 26.04 ([#142](https://github.com/bx-shef/b24-ui/issues/142)) ([05932fb](https://github.com/bx-shef/b24-ui/commit/05932fb2f4630a291ee0748e13921c65f816af0e))
+* тесты в трёх параллельных частях, покрытие сливается в одну проверку ([#90](https://github.com/bx-shef/b24-ui/issues/90)) ([2b7ee19](https://github.com/bx-shef/b24-ui/commit/2b7ee19d3bb6ddc50244c6062dbbb49caa5b4e55))
+
 ## [2.16.1](https://github.com/bx-shef/b24-ui/compare/v2.16.0...v2.16.1) (2026-11-28)
 
 
