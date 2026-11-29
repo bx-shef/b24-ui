@@ -61,7 +61,10 @@ describe('Calendar', () => {
     // Slots
     ['with heading slot', { slots: { heading: () => 'Heading' } }],
     ['with day slot', { slots: { day: ({ day }) => day.day } }],
-    ['with week-day slot', { slots: { 'week-day': ({ day }) => day } }]
+    ['with week-day slot', { slots: { 'week-day': ({ day }) => day } }],
+    ['with month-cell slot', { props: { type: 'month' }, slots: { 'month-cell': ({ month }) => month.month } }],
+    // Upstream renders `year.year`, which is exactly the default cell: a short year tells the slot apart
+    ['with year-cell slot', { props: { type: 'year' }, slots: { 'year-cell': ({ year }) => `'${String(year.year).slice(-2)}` } }]
   ])
 
   describe('emits', () => {

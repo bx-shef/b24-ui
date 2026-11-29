@@ -5,10 +5,12 @@ import type { DateValue } from '@internationalized/date'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
+const types = ['date', 'month', 'year']
 
 const multipleAttrs = reactive({
   color: [theme.defaultVariants.color],
-  size: [theme.defaultVariants.size]
+  size: [theme.defaultVariants.size],
+  type: ['date'] as ('date' | 'month' | 'year')[]
 })
 
 const singleAttrs = reactive({
@@ -28,6 +30,16 @@ const valueMultiple = shallowRef([
 const valueRange = shallowRef({
   start: new CalendarDate(2012, 4, 11),
   end: new CalendarDate(2012, 4, 21)
+})
+const monthValue = shallowRef(new CalendarDate(2012, 6, 1))
+const monthRangeValue = shallowRef({
+  start: new CalendarDate(2012, 2, 1),
+  end: new CalendarDate(2012, 6, 1)
+})
+const yearValue = shallowRef(new CalendarDate(2012, 1, 1))
+const yearRangeValue = shallowRef({
+  start: new CalendarDate(2010, 1, 1),
+  end: new CalendarDate(2013, 1, 1)
 })
 
 const airColors = computed(() => {
@@ -81,6 +93,14 @@ const isDateUnavailable = (date: DateValue) => {
         multiple
         size="xs"
       />
+      <B24Select
+        v-model="multipleAttrs.type"
+        class="w-32"
+        :items="types"
+        placeholder="Type"
+        multiple
+        size="xs"
+      />
       <B24InputNumber v-model="singleAttrs.numberOfMonths" class="min-w-24 w-24" placeholder="Number of months" size="xs" />
 
       <B24Switch v-model="multiple" label="Multiple" size="xs" />
@@ -89,7 +109,11 @@ const isDateUnavailable = (date: DateValue) => {
     </template>
 
     <Matrix v-slot="props" :attrs="multipleAttrs" :b24ui="{ root: 'grow-0' }">
-      <B24Calendar v-if="range" v-model="valueRange" range :is-date-disabled="isDateDisabled" v-bind="{ ...singleAttrs, ...props }" />
+      <B24Calendar v-if="props?.type === 'month' && range" v-model="monthRangeValue" range v-bind="{ ...singleAttrs, ...props }" />
+      <B24Calendar v-else-if="props?.type === 'month'" v-model="monthValue" v-bind="{ ...singleAttrs, ...props }" />
+      <B24Calendar v-else-if="props?.type === 'year' && range" v-model="yearRangeValue" range v-bind="{ ...singleAttrs, ...props }" />
+      <B24Calendar v-else-if="props?.type === 'year'" v-model="yearValue" v-bind="{ ...singleAttrs, ...props }" />
+      <B24Calendar v-else-if="range" v-model="valueRange" range :is-date-disabled="isDateDisabled" v-bind="{ ...singleAttrs, ...props }" />
       <B24Calendar v-else-if="multiple" v-model="valueMultiple" multiple :is-date-unavailable="isDateUnavailable" v-bind="{ ...singleAttrs, ...props }" />
       <B24Calendar v-else v-model="value" v-bind="{ ...singleAttrs, ...props }">
         <template #day="{ day }">
