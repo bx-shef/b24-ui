@@ -272,7 +272,8 @@ const extraAllowedHosts = (process?.env.NUXT_ALLOWED_HOSTS?.split(',').map((s: s
 const prodUrl = process?.env.NUXT_PUBLIC_SITE_URL ?? ''
 const baseUrl = process?.env.NUXT_PUBLIC_BASE_URL ?? ''
 const canonicalUrl = process?.env.NUXT_PUBLIC_CANONICAL_URL ?? ''
-const gitUrl = process?.env.NUXT_PUBLIC_GIT_URL ?? ''
+// Пусто — ссылки «Релизы», «Редактировать» и т. п. становятся адресами сайта (/releases), и prerender падает на 404 (#157)
+const gitUrl = process?.env.NUXT_PUBLIC_GIT_URL || 'https://github.com/bx-shef/b24-ui'
 // Превью ссылок: абсолютный адрес (мессенджеры не разворачивают относительный); исходник — docs/og/og.html
 const ogImageUrl = `${prodUrl}${baseUrl}/og-image.jpg`
 
@@ -448,7 +449,11 @@ export default defineNuxtConfig({
     nitroAutoImports: true,
     defaults: {
       nuxtLink: {
-        externalRelAttribute: 'noopener'
+        externalRelAttribute: 'noopener',
+        // Prefetch по видимости тянул payload каждой ссылки меню на экране
+        // (sidebar — 1 МБ, header — 0,6 МБ): на странице компонента — мегабайты
+        // до первого действия. Подгружаем, когда пользователь навёл или коснулся.
+        prefetchOn: { visibility: false, interaction: true }
       }
     }
   },
@@ -474,7 +479,11 @@ export default defineNuxtConfig({
     }],
     prerender: {
       autoSubfolderIndex: false
-    }
+    },
+    // Прокси на сервере не сжимает ответы: страница компонента уходила как
+    // 1 МБ HTML и 5–10 МБ всего. Nitro кладёт рядом .br/.gz и отдаёт их по
+    // Accept-Encoding — сжатие не зависит от настроек общего прокси.
+    compressPublicAssets: { gzip: true, brotli: true }
   },
 
   vite: {
