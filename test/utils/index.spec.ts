@@ -77,6 +77,35 @@ describe('extractPromptText', () => {
     host.hidden = true
     expect(extractPromptText(host)).toBe('One.\n\nTwo.')
   })
+
+  it('strips the backticks around the content of <pre>, and only at its ends', () => {
+    expect(extractPromptText(el('<pre>``code``</pre>'))).toBe('```\ncode\n```')
+    expect(extractPromptText(el('<pre>a`b`c</pre>'))).toBe('```\na`b`c\n```')
+    expect(extractPromptText(el('<pre>```</pre>'))).toBe('```\n\n```')
+  })
+
+  it('drops spaces and tabs before a line break, keeps them inside a line', () => {
+    expect(extractPromptText(el('<p>a \t  </p><p>b  c</p>'))).toBe('a\n\nb  c')
+    expect(extractPromptText(el('<p>Line 1  <br>Line 2</p>'))).toBe('Line 1\nLine 2')
+  })
+
+  // The regular expressions these replaced were quadratic on a run that is not at the end
+  // (CodeQL js/polynomial-redos); the text comes from a page, so it is not ours to bound.
+  // Linear code does 200 000 characters in a few milliseconds; the threshold is generous
+  // so a slow runner does not fail it, and the old code would need minutes.
+  it('stays linear on a long run of backticks inside <pre>', () => {
+    const html = `<pre>a${'`'.repeat(200_000)}b</pre>`
+    const started = performance.now()
+    extractPromptText(el(html))
+    expect(performance.now() - started).toBeLessThan(2000)
+  })
+
+  it('stays linear on a long run of spaces that no line break follows', () => {
+    const html = `<p>a${' '.repeat(200_000)}b</p>`
+    const started = performance.now()
+    expect(extractPromptText(el(html))).toBe(`a${' '.repeat(200_000)}b`)
+    expect(performance.now() - started).toBeLessThan(2000)
+  })
 })
 
 describe('resolveIcon', () => {

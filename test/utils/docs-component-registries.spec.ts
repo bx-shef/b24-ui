@@ -98,8 +98,11 @@ describe('docs component pages', () => {
 
   it('points its Demo link at a demo playground page that exists', () => {
     const broken = pageSlugs.flatMap((slug) => {
-      return [...frontMatters.get(slug)!.matchAll(new RegExp(`^\\s*to:\\s*${DEMO_BASE}(\\S*)$`, 'gm'))]
-        .map(match => match[1]!.replace(/\/$/, ''))
+      // The address is compared as a string, not built into a RegExp: unescaped, the dots of the
+      // host name would match any character (CodeQL js/incomplete-hostname-regexp).
+      return [...frontMatters.get(slug)!.matchAll(/^\s*to:\s*(\S+)$/gm)]
+        .filter(match => match[1]!.startsWith(DEMO_BASE))
+        .map(match => match[1]!.slice(DEMO_BASE.length).replace(/\/$/, ''))
         .filter(name => !existsSync(resolve(process.cwd(), DEMO_PAGES_DIR, `${name}.vue`)))
         .map(name => `${slug}.md → ${DEMO_BASE}${name}`)
     })
