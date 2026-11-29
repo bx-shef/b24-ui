@@ -181,7 +181,9 @@ cat > docker-compose.yml.new <<'EOF'
 name: b24-ui-docs
 
 services:
-  docs:
+  # Имя сервиса — уникальное: compose делает его DNS-именем в общей сети proxy-net, и «docs» у двух сайтов
+  # (b24-ui и b24-js-sdk) отдавал прокси то один, то другой контейнер (bx-shef/b24-ui#152).
+  b24-ui-docs:
     image: ghcr.io/bx-shef/b24-ui-docs:latest
     container_name: b24-ui-docs
     expose:

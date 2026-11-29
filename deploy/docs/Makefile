@@ -37,7 +37,7 @@ prod-redeploy: ## Обновить прямо сейчас, не дожидая�
 	docker image prune -f --filter "label=org.opencontainers.image.source=$(IMAGE_SOURCE)"
 
 logs: ## Живой лог (Ctrl+C — выйти)
-	$(COMPOSE) logs -f docs
+	$(COMPOSE) logs -f b24-ui-docs
 
 ps: ## Состояние контейнера
 	$(COMPOSE) ps
