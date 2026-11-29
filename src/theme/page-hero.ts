@@ -1,8 +1,55 @@
+/**
+ * PageHero
+ * A responsive hero for the first screen of a page.
+ * ---
+ * Ported from nuxt/ui v4 `src/theme/page-hero.ts`: same slots and variants,
+ * colors, weights and text sizes from the air tokens. The `--ui-font-size-*`
+ * scale stops at 28px, so the title takes the air Tailwind scale
+ * (`air-design-tokens/tw-style/font-size.css`): `text-7xl` is 48px and
+ * `text-9xl` 72px there — the 48/72px of upstream's `text-5xl sm:text-7xl`,
+ * which in the air scale would be 28/48px.
+ */
 export default {
   slots: {
-    root: 'flex flex-col items-center justify-center gap-6 px-4 py-24 sm:items-center sm:py-32 lg:px-8 lg:py-40',
-    title: 'mb-0 text-center text-[3rem] leading-none font-bold tracking-tight sm:text-[4.5rem]',
-    description: 'max-w-3xl text-center text-[1.125rem] leading-relaxed text-description sm:text-[1.25rem]',
-    links: 'mt-4 flex flex-wrap items-center justify-center gap-3'
+    root: 'relative isolate',
+    container: 'flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24',
+    wrapper: '',
+    header: '',
+    headline: 'mb-4',
+    title: 'text-7xl sm:text-9xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-label',
+    description: 'text-(length:--ui-font-size-2xl) sm:text-(length:--ui-font-size-3xl)/8 text-description',
+    body: 'mt-10',
+    footer: 'mt-10',
+    links: 'flex flex-wrap gap-x-6 gap-y-3'
+  },
+  variants: {
+    orientation: {
+      horizontal: {
+        container: 'lg:grid-cols-2 lg:items-center',
+        description: 'text-pretty'
+      },
+      vertical: {
+        container: '',
+        headline: 'justify-center',
+        wrapper: 'text-center',
+        description: 'text-balance',
+        links: 'justify-center'
+      }
+    },
+    reverse: {
+      true: {
+        wrapper: 'order-last'
+      }
+    },
+    headline: {
+      true: {
+        headline: 'font-(--ui-font-weight-semi-bold) text-(--ui-color-accent-main-primary) flex items-center gap-1.5'
+      }
+    },
+    title: {
+      true: {
+        description: 'mt-6'
+      }
+    }
   }
 }
