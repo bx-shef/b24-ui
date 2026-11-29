@@ -169,7 +169,7 @@ watch(open, (isOpen) => {
           ref="popoverContentRef"
           class="px-2.5 py-1.5 text-(length:--ui-font-size-xs) font-(--ui-font-weight-semi-bold) text-label border-b border-(--ui-color-divider-default)"
         >
-          Theme slots
+          Слоты темы
         </div>
         <div class="p-1">
           <div
@@ -190,7 +190,7 @@ watch(open, (isOpen) => {
                 ]"
               >{{ slotName }}</code>
               <span v-if="getSlotRenderLocation(slotName) === 'portal'" class="text-[10px] text-description">(in portal)</span>
-              <span v-else-if="getSlotRenderLocation(slotName) === 'none'" class="text-[10px] text-description">(not rendered)</span>
+              <span v-else-if="getSlotRenderLocation(slotName) === 'none'" class="text-[10px] text-description">(не отрисовывается)</span>
             </div>
             <div v-if="getSlotClasses(slotName)" class="mt-0.5 text-[10px] text-description line-clamp-2 font-[family-name:var(--ui-font-family-system-mono)]">
               {{ getSlotClasses(slotName) }}
