@@ -45,7 +45,7 @@ vi.stubGlobal('setResponseHeader', (event: any, name: string, value: unknown) =>
 })
 
 import { resolveChatConfig } from '../../docs/server/utils/chatConfig'
-import { CHAT_MAX_STEPS, CHAT_TOOL_STEPS, prepareChatStep } from '../../docs/server/utils/chatSteps'
+import { CHAT_MAX_STEPS, CHAT_TOOL_STEPS, FINAL_STEP_NOTE } from '../../docs/server/utils/chatSteps'
 import { ToolLoopAgent } from 'ai'
 
 // Маршруты грузятся по пути из переменной: иначе корневой vue-tsc втянул бы их в свою программу,
@@ -93,11 +93,17 @@ describe('docs chat route', () => {
     expect(await status(makeEvent(ok))).toBe(200)
     const options: any = vi.mocked(ToolLoopAgent).mock.calls[0]![0]
     expect(options.stopWhen).toEqual({ count: CHAT_MAX_STEPS })
-    expect(options.prepareStep).toBe(prepareChatStep)
+    expect(typeof options.prepareStep).toBe('function')
     expect(CHAT_MAX_STEPS).toBe(CHAT_TOOL_STEPS + 1)
     // шаги 0..N-1 — с инструментами, шаг N (последний из CHAT_MAX_STEPS) — toolChoice none
     for (let step = 0; step < CHAT_TOOL_STEPS; step++) expect(options.prepareStep({ stepNumber: step })).toBeUndefined()
-    expect(options.prepareStep({ stepNumber: CHAT_MAX_STEPS - 1 })).toEqual({ toolChoice: 'none' })
+    const last = options.prepareStep({ stepNumber: CHAT_MAX_STEPS - 1 })
+    expect(last.toolChoice).toBe('none')
+    expect(last.activeTools).toEqual([])
+    expect(last.instructions).toContain(options.instructions)
+    expect(last.instructions).toContain(FINAL_STEP_NOTE)
+    // в потоке — фильтр разметки вызовов перед сглаживанием
+    expect(state.responses.at(-1)).toMatchObject({ experimental_transform: [expect.any(Function), undefined] })
   })
 
   it.each(['', '   ', undefined])('is off without a key (%j): 404 and the provider is never built', async (key) => {
