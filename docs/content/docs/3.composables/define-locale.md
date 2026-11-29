@@ -123,5 +123,5 @@ const locale = defineLocale<Messages>({
 ```
 
 ::note
-Как устроен объект с переводами, видно на примере [встроенных локалей](https://github.com/bitrix24/b24ui/tree/main/src/runtime/locale).
+Как устроен объект с переводами, видно на примере [встроенных локалей](https://github.com/bx-shef/b24-ui/tree/main/src/runtime/locale).
 ::

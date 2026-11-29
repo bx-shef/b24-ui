@@ -9,20 +9,15 @@ import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import BarcodeIcon from '@bitrix24/b24icons-vue/outline/BarcodeIcon'
 import EarthIcon from '@bitrix24/b24icons-vue/outline/EarthIcon'
 import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
+import TaskIcon from '@bitrix24/b24icons-vue/outline/CompleteTaskListIcon'
+import { DEV_REQUEST_URL } from '~~/shared/devRequest'
 
 const _useHeader = () => {
   const route = useRoute()
 
-  const isNeedChangeTarget = ref(false)
   const tgLink = computed(() => 'https://t.me/bitrix24apps')
-
-  const b24DocsLink = computed(() => {
-    return (
-      isNeedChangeTarget.value && (typeof window !== 'undefined' && window.navigator?.language.includes('ru'))
-    )
-      ? 'https://apidocs.bitrix24.ru/'
-      : 'https://apidocs.bitrix24.com/'
-  })
+  // Сайт русскоязычный: документация REST API — русская, одна и та же на сервере и в браузере.
+  const b24DocsLink = computed(() => 'https://apidocs.bitrix24.ru/')
 
   const desktopLinks = computed<NavigationMenuItem[]>(() => [
     {
@@ -57,6 +52,12 @@ const _useHeader = () => {
           icon: BarcodeIcon,
           to: 'https://b24-icons.bx-shef.by/',
           target: '_blank'
+        },
+        {
+          label: 'Запрос на разработку',
+          description: 'Ошибка, нужный компонент или доработка — напишите владельцу библиотеки',
+          icon: TaskIcon,
+          to: DEV_REQUEST_URL
         },
         {
           label: 'Сообщество',
@@ -119,6 +120,11 @@ const _useHeader = () => {
       target: '_blank'
     },
     {
+      label: 'Запрос на разработку',
+      to: DEV_REQUEST_URL,
+      icon: TaskIcon
+    },
+    {
       label: 'GitHub',
       to: 'https://github.com/bx-shef/b24-ui',
       icon: GitHubIcon,
@@ -128,10 +134,6 @@ const _useHeader = () => {
       }
     }
   ])
-
-  onMounted(() => {
-    isNeedChangeTarget.value = true
-  })
 
   return {
     desktopLinks,

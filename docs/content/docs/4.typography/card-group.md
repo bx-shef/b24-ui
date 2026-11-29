@@ -53,7 +53,7 @@ title: Bitrix24 UI-Kit
 to: https://bitrix24.github.io/b24ui/
 target: _blank
 ---
-Документация `@bitrix24/b24ui`.
+Документация Bitrix24 UI.
 ::
 
 :::
@@ -96,7 +96,7 @@ title: Bitrix24 UI-Kit
 to: https://bitrix24.github.io/b24ui/
 target: _blank
 ---
-Документация `@bitrix24/b24ui`.
+Документация Bitrix24 UI.
 ::
 
 ::

@@ -71,6 +71,28 @@ describe('package name', () => {
     expect(offenders, `use @bxshefby/b24ui-nuxt instead of ${OLD_NAME}`).toEqual([])
   })
 
+  // The parent's short spelling (`@bitrix24/b24ui` without `-nuxt`) is how the
+  // upstream site titles itself; the plain-substring check above misses it, and
+  // the home page shipped it as its <h1> (bx-shef/b24-ui#79).
+  it('does not show the parent\'s short name either', () => {
+    const SHORT = /@bitrix24\/b24ui(?![-\w])/
+    const SHORT_ALLOWED = new Set([
+      ...ALLOWED,
+      // a diff that shows replacing the old module name with the published one
+      'docs/content/docs/4.typography/5.code.md'
+    ])
+    const offenders = files
+      .filter(f => !SHORT_ALLOWED.has(f))
+      .flatMap((f) => {
+        const text = readFileSync(resolve(root, f), 'utf8')
+        return text.split('\n')
+          .map((line, i) => SHORT.test(line) ? `${f}:${i + 1}` : null)
+          .filter((x): x is string => x !== null)
+      })
+
+    expect(offenders, 'use «Bitrix24 UI» or @bxshefby/b24ui-nuxt instead of @bitrix24/b24ui').toEqual([])
+  })
+
   it('names the published package in package.json', () => {
     const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
 

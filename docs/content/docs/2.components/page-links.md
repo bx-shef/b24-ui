@@ -45,9 +45,9 @@ props:
     - label: 'Редактировать страницу'
       to: https://github.com/bitrix24/b24ui/blob/main/docs/content/docs/2.components/page-links.md
     - label: 'Поставить звезду на GitHub'
-      to: https://github.com/bitrix24/b24ui
+      to: https://github.com/bx-shef/b24-ui
     - label: 'Релизы'
-      to: https://github.com/bitrix24/b24ui/releases
+      to: https://github.com/bx-shef/b24-ui/releases
 ---
 ::
 
@@ -70,9 +70,9 @@ props:
     - label: 'Редактировать страницу'
       to: https://github.com/bitrix24/b24ui/blob/main/docs/content/docs/2.components/page-links.md
     - label: 'Поставить звезду на GitHub'
-      to: https://github.com/bitrix24/b24ui
+      to: https://github.com/bx-shef/b24-ui
     - label: 'Релизы'
-      to: https://github.com/bitrix24/b24ui/releases
+      to: https://github.com/bx-shef/b24-ui/releases
 ---
 ::
 
@@ -115,12 +115,12 @@ const links = computed<PageLink[]>(() => [{
 }, {
   label: 'Star on GitHub',
   icon: AiStarsIcon,
-  to: 'https://github.com/bitrix24/b24ui',
+  to: 'https://github.com/bx-shef/b24-ui',
   target: '_blank'
 }, {
   label: 'Releases',
   icon: RocketIcon,
-  to: 'https://github.com/bitrix24/b24ui/releases'
+  to: 'https://github.com/bx-shef/b24-ui/releases'
 }])
 </script>
 
