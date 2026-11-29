@@ -6,11 +6,11 @@ import PageHero from '../../src/runtime/components/PageHero.vue'
 describe('PageHero', () => {
   it('renders an accessible heading, description and action', async () => {
     const wrapper = await mountSuspended(PageHero, {
-      props: { title: 'Guide', description: 'Getting started', links: [{ label: 'Read', to: '/docs' }] }
+      props: { title: 'Guide', description: 'Getting started', links: [{ label: 'Read', to: 'https://example.com/docs' }] }
     })
     expect(wrapper.get('h1').text()).toBe('Guide')
     expect(wrapper.get('p').text()).toBe('Getting started')
-    expect(wrapper.get('a').attributes('href')).toBe('/docs')
+    expect(wrapper.get('a').attributes('href')).toBe('https://example.com/docs')
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
