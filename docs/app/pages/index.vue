@@ -41,5 +41,7 @@ useSeoMeta({
     <HomeShowcase />
     <HomeReasons :items="page.reasons" />
     <HomeTemplates />
+    <HomeAi />
+    <HomeQuickstart :steps="page.steps" />
   </main>
 </template>
