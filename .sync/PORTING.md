@@ -132,23 +132,29 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   the same range — `package.json`, `docs/package.json`, **and each of**
   `playgrounds/{nuxt,vue,repl}/package.json`. After bumping, confirm parity
   with `node -e "..."` (check nuxt/vue/repl), then regenerate the lockfile once.
-- **Icons pass `isUnsafeIcon` (b24ui has no `Icon` component).** Upstream guards
-  icons in `Icon.vue`; here icons are rendered with `<Component :is>` / `h()` in dozens
-  of components, so the guard lives in two places. `useComponentProps` ignores the value of
-  any prop whose name ends in `icon`/`Icon` (`icon`, `trailingIcon`, `selectedIcon`, …) when
-  `isUnsafeIcon` rejects it, and the usual chain applies instead: `B24Theme :props`,
+- **Icons pass `isUnsafeIcon`; a string icon reaches `:is` only as `B24Icon`.** Upstream guards
+  icons in `Icon.vue` and renders them with `<UIcon :name>` everywhere; here icons are rendered with
+  `<Component :is>` / `h()` in dozens of components, so the guard lives in two places. `useComponentProps`
+  ignores the value of any prop whose name ends in `icon`/`Icon` (`icon`, `trailingIcon`, `selectedIcon`, …)
+  when `isUnsafeIcon` rejects it, and the usual chain applies instead: `B24Theme :props`,
   `app.config.b24ui.<name>.defaultVariants`, then the default (the theme and `app.config`
   values are checked too). Only keys ending in `icon` are guarded: a differently named prop
   holding an icon (`iconName` is a string name, not an icon) is not. `safeIcon()` from `utils`
   does the same for icons read from items (`item.icon`, `link.icon`, `item.trailingIcon`,
   `h(item.icon)`, `labelIcon(item)`) and in components without the proxy
-  (`prose/CodeIcon`, `ContextMenuContent`, `Editor*Menu`). An icon is a function or an object
-  with a real `render`/`ssrRender`/`setup`; **strings are dropped** (`resolveDynamicComponent`
-  turns `img src=x onerror=…` into a raw tag on SSR), as are `template`, `__v_raw`, forged
-  VNodes and `{ render: 'x' }`. A `v-if` / `v-else-if` that tests the icon must test
-  `safeIcon(…)` too, or the fallback (step number, avatar, chip) disappears with the icon.
-  A new `:is="…icon"` / `h(…icon)` over an `items[]` element needs `safeIcon`; guarded by
-  `test/components/prose/UnsafeIcon.spec.ts` and the scan in `test/utils/unsafe-icon-bindings.spec.ts`.
+  (`prose/CodeIcon`, `ContextMenuContent`, `Editor*Menu`). An icon is a component — a function or
+  an object with a real `render`/`ssrRender`/`setup` — or, since bx-shef/b24-ui#69, an **Iconify
+  name** that passes `isIconName` (`i-bx24-outline-check-l`, `bx24:outline-check-l`: lower-case
+  letters, digits, single dashes, at most 128 characters). A name is never handed out as a string:
+  `useComponentProps` and `safeIcon` turn it into `iconComponent(name)`, a cached component
+  rendering `B24Icon` (`@nuxt/icon` in Nuxt, `@iconify/vue` in Vue; stateful — a functional wrapper broke SSR hydration of the nodes after it in the smoke fixture), so `:is` keeps receiving
+  components only. **Any other string is dropped** (`resolveDynamicComponent` turns `img src=x
+  onerror=…` into a raw tag on SSR), as are `template`, `__v_raw`, forged VNodes and `{ render: 'x' }`.
+  A `v-if` / `v-else-if` that tests the icon must test `safeIcon(…)` too, or the fallback (step number,
+  avatar, chip) disappears with the icon. A new `:is="…icon"` / `h(…icon)` over an `items[]` element
+  needs `safeIcon`; guarded by `test/components/prose/UnsafeIcon.spec.ts`, `test/components/Icon.spec.ts`
+  and the scan in `test/utils/unsafe-icon-bindings.spec.ts`. A port of upstream's `<UIcon :name="icon">`
+  becomes `<Component :is="icon">` over the guarded value here, not a `B24Icon` with a raw prop.
 - **Icons reach components through `dictionary/icons.ts`.** A component that
   imports a glyph directly is outside `app.config.b24ui.icons.<role>`, so a
   consumer's override silently does not apply. #380 catalogued both shapes this
@@ -1095,5 +1101,6 @@ same bug facing the other way and needs reading rather than diffing.
 - 2026-09-24 — maintainer decision: the AI chat is removed from the docs site and both Nuxt playgrounds. Replaced the §2 **AI provider packages are fork-only and must move with `ai`** invariant (2026-08-18) with **This fork has no AI chat**: the providers it guarded — `@ai-sdk/deepseek`, `@ai-sdk/mcp` — are gone along with `@ai-sdk/vue`, and no manifest outside the root declares any AI SDK package, so there is no longer a provider-spec coupling to keep in step. `ai` stays as a root `devDependency` only because `src/` imports its types. Removing the old bullet also repaired a layout fault it had introduced: it had been inserted between the `reka-ui` / `vaul-vue` bullet and that bullet's own continuation paragraph ("Both sit at the same versions upstream does…"), so the continuation rendered under the AI bullet. Two further facts found while removing it: `NUXT_PUBLIC_USE_AI`, set in `ci.yml` and `deploy.yml`, had already had no effect — `runtimeConfig.public.useAI` was commented out, so the "Ask AI" search group and the Editor's AI menu items were never enabled; and upstream's docs-chat and AI-completion commits are now `n/a` here by absence, per the new bullet. Last reviewed: 2026-09-24.
 - 2026-11-24 — maintainer decision (bx-shef/b24-ui#7): the docs-site AI chat is back, on DeepSeek. Replaced the §2 **This fork has no AI chat** invariant (2026-09-24) with **The docs site has an AI chat on DeepSeek; the playgrounds do not**: provider, key and no-key behaviour, which upstream pieces are not ported (gateway, theme tools), the fork's own rate limit and history sanitising, and the `ai` / `@ai-sdk/deepseek` coupling. Upstream's docs-chat commits are no longer `n/a`; they port by idea. Last reviewed: 2026-11-24.
 - 2026-11-24 — fix of #35: added the §2 **Icons pass `isUnsafeIcon`** invariant (strings dropped, `v-if` by `safeIcon`; Toast `title`/`description` by `isUnsafeContent`). The `Icon` component where upstream (`aa54cd89`, `499b5b3`) puts the guard does not exist here, so a faithful port leaves `:icon='{"template":…}'` from untrusted markdown open; the guard is in `useComponentProps` (props ending in `icon`) and `safeIcon()` (icons read from items). Last reviewed: 2026-11-24.
+- 2026-11-29 — bx-shef/b24-ui#69 (step 1): string icons. Rewrote the §2 **Icons pass `isUnsafeIcon`** invariant: an Iconify name (`isIconName`) is now accepted and handed out as `iconComponent(name)` — a component rendering the new `B24Icon` — so the rule "a string never reaches `<Component :is>`" still holds. `B24Icon` is upstream's `UIcon` (`@nuxt/icon` in Nuxt, `@iconify/vue` in `vue/components/Icon.vue`). The module registers the `bx24` collection (`@bxshefby/icons-json`) with `@nuxt/icon` and keeps it out of the client bundle (`includeCustomCollections: false`, `scan: true`): the whole collection is ~1.2 MB, over `@nuxt/icon`'s 256 KB limit. Icon prop types are `IconProp = string | IconComponent`. The default icon dictionary is unchanged in this step. Last reviewed: 2026-11-29.
 - 2026-11-28 — bx-shef/b24-ui#84: added the §2 **Copyright notices: three holders, author and footer stay** invariant. PR #83 put the Nuxt line back into `LICENSE`, set `author` and the footer; `LICENSE` and `package.json` are touched by ports and `Footer.vue` by site ports, so without a rule and a test a faithful port could drop them silently. Guard: `test/utils/license-notices.spec.ts`.
 - 2026-11-29 — maintainer decision: the "Demo" button on component pages and the fork-only `playgrounds/demo` are removed. Dropped the fourth playground from the §2 **mirror across ALL b24ui playgrounds** invariant (now `playgrounds/{nuxt,vue,repl}`), §6 points 6–7 and the `links:` order (GitHub, Nuxt UI, primitive; no Demo). `docs/content` GitHub links now point at `bx-shef/b24-ui`. Last reviewed: 2026-11-29.

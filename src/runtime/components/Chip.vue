@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chip'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ComponentConfig } from '../types/tv'
 
 type Chip = ComponentConfig<typeof theme, AppConfig, 'chip'>
@@ -19,7 +19,7 @@ export interface ChipProps {
    * The icon displayed on the right side of the chip.
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * @defaultValue 'danger'
    */

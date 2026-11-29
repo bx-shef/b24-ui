@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { TocLink } from '@nuxt/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/content/content-toc'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { ComponentConfig } from '../../types/tv'
 
 type ContentToc = ComponentConfig<typeof theme, AppConfig, 'contentToc'>
@@ -29,7 +29,7 @@ export interface ContentTocProps<T extends ContentTocLink = ContentTocLink> exte
    * @defaultValue icons.chevronDown
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * The title of the table of contents.
    * @defaultValue t('contentToc.title')

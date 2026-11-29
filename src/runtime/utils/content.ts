@@ -1,5 +1,5 @@
 import type { ContentNavigationItem } from '@nuxt/content'
-import type { IconComponent } from '#b24ui/types'
+import type { IconProp } from '#b24ui/types'
 
 type MapContentNavigationItemOptions = { labelAttribute?: string, deep?: number }
 
@@ -24,7 +24,7 @@ export function mapContentNavigationItem(item: ContentNavigationItem, options?: 
     }
     return link
     // @memo add type && icon
-  }, {} as Omit<ContentNavigationItem, 'title' | 'path'> & { label?: string, to?: string, type?: string, icon?: IconComponent })
+  }, {} as Omit<ContentNavigationItem, 'title' | 'path'> & { label?: string, to?: string, type?: string, icon?: IconProp })
 
   const shouldRecurse = typeof options?.deep === 'undefined' || currentDepth < options.deep
   if (shouldRecurse && Array.isArray(item.children)) {

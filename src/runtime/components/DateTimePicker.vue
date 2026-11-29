@@ -5,7 +5,7 @@ import type { DateRange } from 'reka-ui'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/date-time-picker'
 import type { ComponentConfig } from '../types/tv'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { CalendarProps } from './Calendar.vue'
 import type { InputProps } from './Input.vue'
 import type { PopoverProps } from './Popover.vue'
@@ -87,19 +87,19 @@ export interface DateTimePickerProps {
    * @defaultValue Calendar1Icon
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * Icon beside the time hint under the calendar.
    * @defaultValue ClockIcon
    * @IconComponent
    */
-  timeIcon?: IconComponent
+  timeIcon?: IconProp
   /**
    * Icon on the control that returns from the time step to the calendar.
    * @defaultValue icons.chevronLeft
    * @IconComponent
    */
-  backIcon?: IconComponent
+  backIcon?: IconProp
   /** Forwarded to the `B24Popover` used on pointer-sized screens. */
   popover?: Omit<PopoverProps, 'open' | 'defaultOpen' | 'modelValue'>
   /** Forwarded to the `B24Drawer` used on small screens. */

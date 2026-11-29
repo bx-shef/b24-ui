@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/page-card-group'
-import type { IconComponent } from '../types/icons'
+import type { IconComponent, IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { PageCardProps } from './PageCard.vue'
@@ -21,7 +21,7 @@ export interface PageCardGroupItem {
    * when both are set, the plain icon wins and Avatar is not rendered.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * Avatar config for the leading position. Used only when `icon` is not set.
    * Merged on top of the group-level `avatar` prop.

@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/select'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { ChipProps } from './Chip.vue'
@@ -25,7 +25,7 @@ export type SelectItem = SelectValue | {
    * Display an icon on the left side.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   color?: Select['variants']['color']
   chip?: ChipProps
@@ -86,13 +86,13 @@ export interface SelectProps<T extends ArrayOrNested<SelectItem> = ArrayOrNested
    * @defaultValue icons.chevronDown
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * The icon displayed when an item is selected.
    * @defaultValue icons.check
    * @IconComponent
    */
-  selectedIcon?: IconComponent
+  selectedIcon?: IconProp
   /**
    * The content of the menu.
    * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8, position: 'popper' }
