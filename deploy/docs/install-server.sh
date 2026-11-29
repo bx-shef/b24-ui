@@ -293,6 +293,8 @@ resolver_bad() { resolver_lines | grep -vE "$RESOLVER_OK" || true; }
 ensure_resolver() {
   local all bad_all bad_conf orig new out
   all=$(docker exec proxy nginx -T 2>/dev/null | resolver_lines) || true
+  # nginx -T ничего не выдал (старый nginx, прокси без -T) — смотрим хотя бы файлы conf.d
+  [ -n "$all" ] || all=$(cat "$P"/conf.d/*.conf 2>/dev/null | resolver_lines) || true
   if printf '%s\n' "$all" | grep -E "$RESOLVER_RE" | grep -qv ';'; then
     echo "?? resolver записан на нескольких строках — поставьте valid=10s вручную"; return 0
   fi
@@ -317,7 +319,7 @@ ensure_resolver() {
     echo "?? не удалось записать $CONF — возвращён как был, продолжаю без resolver valid=10s"; return 0
   fi
   if out=$(docker exec proxy nginx -t 2>&1); then
-    docker exec proxy nginx -s reload >/dev/null 2>&1 || echo "?? nginx -s reload не прошёл — перезагрузите прокси вручную"
+    reload >/dev/null 2>&1 || echo "?? перезагрузка прокси не прошла — перезагрузите его вручную"
     if [ -n "$(resolver_bad < "$CONF")" ]; then
       echo "?? после правки в $CONF остался resolver без valid=10s — проверьте вручную"
     else
