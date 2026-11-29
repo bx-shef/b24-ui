@@ -1,0 +1,80 @@
+import pkg from '../../../package.json' with { type: 'json' }
+import { BX24_CATALOG_URL, BX24_COLLECTION_VERSION } from './bx24Icons'
+
+/**
+ * Общий контракт знаний семейства bx-shef (UI, JS SDK, Icons), версия 1:
+ * https://b24-js-sdk.bx-shef.by/ai/knowledge-contract.v1.json — bx-shef/b24-ui#116.
+ * Обязательны `product` и `version`; у элементов результатов поиска — `sourceUrl`; неприменимое поле отсутствует.
+ */
+export const UI_PRODUCT = 'b24-ui'
+export const UI_VERSION: string = pkg.version
+export const ICONS_VERSION: string = BX24_COLLECTION_VERSION
+export const ICONS_CATALOG_URL = BX24_CATALOG_URL
+
+/** Поля контракта для ответа инструмента про Bitrix24 UI. */
+export const uiMeta = () => ({ product: UI_PRODUCT, version: UI_VERSION })
+
+/**
+ * Markdown страницы с полями контракта в frontmatter (`product`, `version`, `source_url`).
+ * Нет frontmatter — он добавляется; уже есть — поля встают в его начало.
+ */
+export function withKnowledgeFrontmatter(markdown: string, sourceUrl: string): string {
+  const lines = [
+    `product: ${JSON.stringify(UI_PRODUCT)}`,
+    `version: ${JSON.stringify(UI_VERSION)}`,
+    `source_url: ${JSON.stringify(sourceUrl)}`
+  ]
+  const text = markdown.replace(/^\uFEFF/, '')
+  if (text.startsWith('---\n')) {
+    return `---\n${lines.join('\n')}\n${text.slice(4)}`
+  }
+  return `---\n${lines.join('\n')}\n---\n\n${text}`
+}
+
+const iconSourceUrl = (name: string) => `${ICONS_CATALOG_URL}/?icon=${name.replace(/^i-bx24-/, '')}`
+
+/** Результат `searchBx24Icons` с полями контракта: у каждой иконки `sourceUrl` — карточка в каталоге. */
+export function withIconsKnowledge<T extends { icons: { name: string }[] }>(result: T) {
+  return {
+    product: UI_PRODUCT,
+    version: UI_VERSION,
+    iconVersion: ICONS_VERSION,
+    ...result,
+    icons: result.icons.map(icon => ({ ...icon, sourceUrl: iconSourceUrl(icon.name), iconVersion: ICONS_VERSION }))
+  }
+}
+
+/** Результат `getBx24Icon` с полями контракта. */
+export function withIconKnowledge<T extends { name: string }>(icon: T) {
+  return {
+    product: UI_PRODUCT,
+    version: UI_VERSION,
+    iconVersion: ICONS_VERSION,
+    sourceUrl: iconSourceUrl(icon.name),
+    ...icon
+  }
+}
+
+export interface DocPageRow { title?: string | null, description?: string | null, path: string }
+
+/** Ответ `b24-ui-search-documentation`: поля контракта и `sourceUrl` у каждой страницы (`url` — прежнее поле). */
+export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string, canonicalUrl: string, search?: string, path?: (path: string) => string }) {
+  const slash = options.path ?? ((path: string) => (path.endsWith('/') ? path : `${path}/`))
+  let results = pages.map((page) => {
+    const url = `${options.canonicalUrl}${options.baseUrl}${slash(page.path)}`
+    return { title: page.title, description: page.description, path: `${options.baseUrl}${slash(page.path)}`, url, sourceUrl: url }
+  })
+
+  if (options.search) {
+    const needle = options.search.toLowerCase()
+    results = results.filter(page => page.title?.toLowerCase().includes(needle) || page.description?.toLowerCase().includes(needle))
+  }
+
+  return { ...uiMeta(), pages: results.sort((a, b) => a.path.localeCompare(b.path)), total: results.length }
+}
+
+/** Путь страницы документации из аргумента инструмента: `/docs/…` (с префиксом сайта или без), без `..` и `//`. */
+export function isDocPath(path: string, baseUrl = ''): boolean {
+  const rest = baseUrl && path.startsWith(`${baseUrl}/`) ? path.slice(baseUrl.length) : path
+  return /^\/docs\/[\w\-./]{1,200}$/.test(rest) && !rest.includes('..') && !rest.includes('//')
+}

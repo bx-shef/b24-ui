@@ -36,4 +36,7 @@ function mcpToolsToAiTools() {
   return aiTools
 }
 
-export const chatTools = { ...mcpToolsToAiTools(), request_development: requestDevelopmentTool }
+export const chatTools = {
+  ...mcpToolsToAiTools(),
+  request_development: requestDevelopmentTool
+}

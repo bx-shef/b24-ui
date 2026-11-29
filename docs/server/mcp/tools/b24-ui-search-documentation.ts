@@ -1,6 +1,7 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
+import { docSearchResult } from '../../utils/knowledge'
 import { queryCollection } from '@nuxt/content/server'
 import { withTrailingSlash } from 'ufo'
 
@@ -37,24 +38,6 @@ export default defineMcpTool({
 
     const pages = await query.all()
 
-    let results = pages.map(page => ({
-      title: page.title,
-      description: page.description,
-      path: `${config.public.baseUrl}${withTrailingSlash(page.path)}`,
-      url: `${config.public.canonicalUrl}${config.public.baseUrl}${withTrailingSlash(page.path)}`
-    }))
-
-    if (search) {
-      const searchLower = search.toLowerCase()
-      results = results.filter(page =>
-        page.title?.toLowerCase().includes(searchLower)
-        || page.description?.toLowerCase().includes(searchLower)
-      )
-    }
-
-    return {
-      pages: results.sort((a, b) => a.path.localeCompare(b.path)),
-      total: results.length
-    }
+    return docSearchResult(pages, { baseUrl: config.public.baseUrl, canonicalUrl: config.public.canonicalUrl, search, path: withTrailingSlash })
   }
 })
