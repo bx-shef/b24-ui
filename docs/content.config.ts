@@ -39,6 +39,13 @@ const PageHero = z.object({
   links: z.array(Button).optional()
 })
 
+const Step = z.object({
+  code: z.string(),
+  filename: z.string(),
+  lang: z.string(),
+  note: z.string().optional()
+})
+
 const PageSection = z.object({
   title: z.string(),
   description: z.string(),
@@ -86,20 +93,14 @@ export const collections = {
     source: 'index.yml',
     schema: Page.extend({
       hero: PageHero.extend({
-        features: z.array(PageFeature)
+        command: z.string()
       }),
-      features: z.array(PageFeature),
-      design_system: PageSection.extend({
-        code: z.string()
-      }),
-      css_variables: PageSection.extend({
-        code: z.string()
-      }),
-      components: PageSection.extend({
-        code: z.string()
-      }),
-      templates: PageSection,
-      community: PageSection
+      reasons: z.array(PageFeature),
+      steps: z.array(z.object({
+        title: z.string(),
+        nuxt: Step,
+        vue: Step
+      }))
     })
   }),
   // figma: defineCollection({
