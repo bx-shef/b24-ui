@@ -1,8 +1,8 @@
 export default {
   slots: {
-    root: 'flex flex-col items-start justify-center gap-5 px-[22px] py-24 sm:items-center sm:py-32 lg:px-8 lg:py-40',
-    title: 'mb-0 text-5xl font-bold sm:text-center sm:text-8xl',
-    description: 'sm:text-center sm:text-4xl',
-    links: 'mt-2 flex flex-wrap items-start gap-4 sm:items-center'
+    root: 'flex flex-col items-center justify-center gap-6 px-4 py-24 sm:items-center sm:py-32 lg:px-8 lg:py-40',
+    title: 'mb-0 text-center text-[3rem] leading-none font-bold tracking-tight sm:text-[4.5rem]',
+    description: 'max-w-3xl text-center text-[1.125rem] leading-relaxed text-description sm:text-[1.25rem]',
+    links: 'mt-4 flex flex-wrap items-center justify-center gap-3'
   }
 }

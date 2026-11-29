@@ -133,6 +133,7 @@ const pages = [
   '/docs/components/page-columns/',
   '/docs/components/page-grid/',
   '/docs/components/page-header/',
+  '/docs/components/page-hero/',
   '/docs/components/page-links/',
   '/docs/components/page-list/',
   '/docs/components/page-section/',
