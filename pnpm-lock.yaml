@@ -1118,6 +1118,12 @@ importers:
       '@bxshefby/b24ui-nuxt':
         specifier: workspace:*
         version: link:../..
+      '@bxshefby/icons-json':
+        specifier: 'catalog:'
+        version: 0.3.0
+      '@iconify/vue':
+        specifier: 'catalog:'
+        version: 5.0.5(vue@3.5.46(typescript@6.0.3))
       '@vue/repl':
         specifier: 'catalog:'
         version: 4.7.2
