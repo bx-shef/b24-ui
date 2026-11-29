@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import type { TableColumn, ChatMessageProps } from '@bxshefby/b24ui-nuxt'
-import RocketIcon from '@bitrix24/b24icons-vue/outline/RocketIcon'
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
-import SendIcon from '@bitrix24/b24icons-vue/outline/SendIcon'
 
 // Оверлеи (окно, списки выбора) — в контейнер с base-mode, как в превью примеров (bx-shef/b24-ui#57)
 providePreviewPortal()
@@ -102,7 +99,7 @@ function onSubmit() {
           <B24Button label="Успех" color="air-primary-success" />
           <B24Button label="Вторичная" color="air-secondary" />
           <B24Button label="Третичная" color="air-tertiary" />
-          <B24Button label="Запуск" :icon="RocketIcon" color="air-primary-copilot" :loading="loading" @click="fakeLoad" />
+          <B24Button label="Запуск" icon="i-bx24-outline-rocket" color="air-primary-copilot" :loading="loading" @click="fakeLoad" />
         </div>
         <B24Modal
           v-model:open="modalOpen"
@@ -125,7 +122,7 @@ function onSubmit() {
           Поля и выбор
         </h3>
         <div class="flex flex-col gap-3">
-          <B24Input v-model="name" placeholder="Название сделки" :icon="SearchIcon" class="w-full" />
+          <B24Input v-model="name" placeholder="Название сделки" icon="i-bx24-outline-search" class="w-full" />
           <B24Select v-model="stage" :items="stages" class="w-full" />
           <B24SelectMenu v-model="manager" :items="managers" placeholder="Ответственный" class="w-full" />
         </div>
@@ -181,7 +178,7 @@ function onSubmit() {
         <div class="flex flex-col gap-3">
           <B24ChatMessages :messages="messages" :status="chatStatus" :should-auto-scroll="false" compact class="max-h-56 overflow-y-auto" />
           <B24ChatPrompt v-model="input" placeholder="Спросите о сделках" :status="chatStatus" @submit="onSubmit">
-            <B24ChatPromptSubmit :status="chatStatus" :icon="SendIcon" />
+            <B24ChatPromptSubmit :status="chatStatus" icon="i-bx24-outline-send" />
           </B24ChatPrompt>
         </div>
       </section>

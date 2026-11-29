@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { Editor } from '@tiptap/vue-3'
 import type { EditorToolbarItem } from '@bxshefby/b24ui-nuxt'
-import DownloadIcon from '@bitrix24/b24icons-vue/outline/DownloadIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
 
 const value = ref(`Нажмите на изображение ниже, чтобы увидеть панель инструментов для изображений:
 
@@ -14,7 +12,7 @@ const items = (editor: Editor): EditorToolbarItem[][] => {
   return [
     [
       {
-        icon: DownloadIcon,
+        icon: 'i-bx24-outline-download',
         to: node?.attrs?.src,
         download: true,
         tooltip: { text: 'Скачать' }
@@ -22,7 +20,7 @@ const items = (editor: Editor): EditorToolbarItem[][] => {
     ],
     [
       {
-        icon: TrashcanIcon,
+        icon: 'i-bx24-outline-trashcan',
         tooltip: { text: 'Удалить' },
         onClick: () => {
           const { state } = editor

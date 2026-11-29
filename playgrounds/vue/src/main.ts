@@ -3,6 +3,8 @@ import './assets/css/main.css'
 import { createApp, ref } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import b24UiPlugin from '@bxshefby/b24ui-nuxt/vue-plugin'
+import { addCollection } from '@iconify/vue'
+import { icons as bx24 } from '@bxshefby/icons-json'
 
 import App from './app.vue'
 
@@ -25,6 +27,9 @@ const app = createApp(App)
 
 app.use(router)
 app.use(b24UiPlugin)
+
+// Иконки `i-bx24-…` рисует @iconify/vue: коллекцию регистрируем один раз при старте
+addCollection(bx24)
 
 // @ts-expect-error unknown global property
 globalThis.useFetch = async (url: string, options: RequestInit & { transform?: (data) => any } = {}) => {

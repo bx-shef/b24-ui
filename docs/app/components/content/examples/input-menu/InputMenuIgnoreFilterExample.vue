@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { AvatarProps } from '@bxshefby/b24ui-nuxt'
 import { refDebounced } from '@vueuse/core'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import Expand1Icon from '@bitrix24/b24icons-vue/actions/Expand1Icon'
 
 const searchTerm = ref('')
 const searchTermDebounced = refDebounced(searchTerm, 200)
@@ -33,8 +31,8 @@ function onOpen() {
     :items="users"
     :loading="status === 'pending'"
     ignore-filter
-    :icon="UserIcon"
-    :trailing-icon="Expand1Icon"
+    icon="i-bx24-common-b24-user"
+    trailing-icon="i-bx24-actions-expand-1"
     placeholder="Выберите пользователя"
     @update:open="onOpen"
   >

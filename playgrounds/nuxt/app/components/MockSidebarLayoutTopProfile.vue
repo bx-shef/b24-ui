@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import MockSidebarLayoutMenu from './MockSidebarLayoutMenu.vue'
-import BusinesProcessStagesIcon from '@bitrix24/b24icons-vue/outline/BusinesProcessStagesIcon'
-import CameraIcon from '@bitrix24/b24icons-vue/button/CameraIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 import { useMockMenu } from './../composables/useMockMenu'
 
 const { dropdownMenuItems } = useMockMenu()
@@ -24,7 +21,7 @@ onMounted(() => {
     <div class="w-full flex flex-row items-center justify-between gap-[20px]">
       <div class="flex-1 flex flex-row items-center justify-end gap-[12px]">
         <B24Avatar
-          :icon="BusinesProcessStagesIcon"
+          icon="i-bx24-outline-business-process-stages"
           alt="Workflows"
           size="xl"
           :b24ui="{
@@ -39,13 +36,13 @@ onMounted(() => {
         </div>
       </div>
       <div class="flex-1 hidden sm:flex flex-row items-center justify-end gap-[12px]">
-        <B24Button size="sm" :icon="CameraIcon" label="Chats and meetings" color="air-primary" />
+        <B24Button size="sm" icon="i-bx24-button-camera-black" label="Chats and meetings" color="air-primary" />
         <B24Button size="sm" label="SCRUM items" color="air-selection" />
         <B24DropdownMenu
           :items="dropdownMenuItems"
           :content="{ side: 'bottom', align: 'end' }"
         >
-          <B24Button size="sm" :icon="MoreMIcon" color="air-secondary-accent" />
+          <B24Button size="sm" icon="i-bx24-outline-more-m" color="air-secondary-accent" />
         </B24DropdownMenu>
       </div>
     </div>

@@ -44,12 +44,11 @@ class: 'p-8'
 
 ```vue
 <script setup lang="ts">
-import DragLIcon from '@bitrix24/b24icons-vue/outline/DragLIcon'
 </script>
 
 <template>
   <B24Editor v-slot="{ editor }">
-    <B24EditorDragHandle :editor="editor" :icon="DragLIcon" />
+    <B24EditorDragHandle :editor="editor" icon="i-bx24-outline-drag-l" />
   </B24Editor>
 </template>
 ```

@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import Refresh9Icon from '@bitrix24/b24icons-vue/crm/Refresh9Icon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
 
 const myCanvas = ref<HTMLCanvasElement | undefined>()
 const confetti = useConfetti()
@@ -36,9 +33,9 @@ const onClick = () => {
     title: 'Сделка на паузе: нужно внимание',
     description: 'Сообщим менеджеру, что сделка не двигается.',
     color: colorMain.value,
-    icon: RocketIcon,
+    icon: 'i-bx24-main-rocket',
     actions: [{
-      icon: Refresh9Icon,
+      icon: 'i-bx24-crm-refresh-9',
       label: 'Нажми меня',
       color: colorMain.value,
       onClick: (e) => {
@@ -75,7 +72,7 @@ defineShortcuts({
         Сообщим менеджеру, что сделка не двигается.
       </div>
       <B24Separator
-        :icon="Bitrix24Icon"
+        icon="i-bx24-common-service-bitrix24"
       />
       <B24Switch v-model="isShowAdvice" :color="colorMain" label="Переключи меня" />
     </B24Advice>
@@ -90,7 +87,7 @@ defineShortcuts({
         <B24Button
           :color="colorMain"
           label="Нажми меня"
-          :icon="RocketIcon"
+          icon="i-bx24-main-rocket"
           use-clock
           loading-auto
           @click="onClick"

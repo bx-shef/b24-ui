@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import ConnectionIcon from '@bitrix24/b24icons-vue/actions/ConnectionIcon'
-import Info1Icon from '@bitrix24/b24icons-vue/main/Info1Icon'
 
 const items = [
   {
     label: 'Воронка продаж',
-    icon: ConnectionIcon
+    icon: 'i-bx24-actions-connection'
   },
   {
     label: 'Аналитика продаж',
@@ -17,7 +15,7 @@ const items = [
   },
   {
     label: 'Поддержка',
-    icon: Info1Icon,
+    icon: 'i-bx24-main-info-1',
     slot: 'support' as const
   }
 ] satisfies NavigationMenuItem[]

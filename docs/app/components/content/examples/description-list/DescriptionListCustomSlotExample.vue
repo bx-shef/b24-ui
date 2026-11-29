@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import type { DescriptionListItem } from '@bxshefby/b24ui-nuxt'
-import DownloadDoubleIcon from '@bitrix24/b24icons-vue/actions/DownloadDoubleIcon'
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import Calendar1Icon from '@bitrix24/b24icons-vue/main/Calendar1Icon'
-import CreditDebitCardIcon from '@bitrix24/b24icons-vue/main/CreditDebitCardIcon'
 
 const items = ref([
   {
@@ -21,7 +17,7 @@ const items = ref([
     id: 'client',
     label: 'Клиент',
     avatar: {
-      icon: PersonIcon
+      icon: 'i-bx24-main-person'
     },
     description: 'Имя сотрудника',
     b24ui: {
@@ -31,13 +27,13 @@ const items = ref([
   {
     id: 'date',
     label: 'Срок',
-    icon: Calendar1Icon,
+    icon: 'i-bx24-main-calendar-1',
     value: new Date('2023-01-31T03:24:00')
   },
   {
     id: 'payment',
     label: 'Способ оплаты',
-    icon: CreditDebitCardIcon,
+    icon: 'i-bx24-main-credit-debit-card',
     description: 'Оплачено через MasterCard'
   }
 ] satisfies (DescriptionListItem & { id: string, value?: Date | string })[])
@@ -90,7 +86,7 @@ const items = ref([
         <B24Button
           color="air-primary"
           label="Скачать чек"
-          :icon="DownloadDoubleIcon"
+          icon="i-bx24-actions-download-double"
           rounded
         />
       </template>

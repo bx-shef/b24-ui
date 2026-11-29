@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
-
 const open = ref(false)
 
 const users = [
@@ -41,7 +39,7 @@ const users = [
   <B24Modal v-model:open="open" :b24ui="{ content: 'p-0 pt-0 pb-2.5' }">
     <B24Button
       label="Найдите пользователей..."
-      :icon="SearchIcon"
+      icon="i-bx24-outline-search"
     />
 
     <template #content>

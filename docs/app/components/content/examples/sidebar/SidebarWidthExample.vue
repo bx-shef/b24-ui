@@ -1,26 +1,22 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MailIcon from '@bitrix24/b24icons-vue/outline/MailIcon'
-import ContactIcon from '@bitrix24/b24icons-vue/outline/ContactIcon'
-import OpenChatIcon from '@bitrix24/b24icons-vue/outline/OpenChatIcon'
 
 const open = ref(true)
 
 const items: NavigationMenuItem[] = [
   {
     label: 'Главная',
-    icon: HomeIcon,
+    icon: 'i-bx24-outline-home',
     active: true
   },
   {
     label: 'Входящие',
-    icon: MailIcon,
+    icon: 'i-bx24-outline-mail',
     badge: '4'
   },
   {
     label: 'Контакты',
-    icon: ContactIcon
+    icon: 'i-bx24-outline-contact'
   }
 ]
 </script>
@@ -42,7 +38,7 @@ const items: NavigationMenuItem[] = [
     <div class="flex-1 flex flex-col">
       <div class="h-(--b24ui-header-height) shrink-0 flex items-center px-4 border-b border-default">
         <B24Button
-          :icon="OpenChatIcon"
+          icon="i-bx24-outline-open-chat"
           color="air-tertiary"
           aria-label="Переключить боковое меню"
           @click="open = !open"

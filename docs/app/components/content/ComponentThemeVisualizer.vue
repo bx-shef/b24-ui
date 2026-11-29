@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { camelCase } from 'scule'
 import * as theme from '#build/b24ui'
-import CrossMIcon from '@bitrix24/b24icons-vue/outline/CrossMIcon'
-import BoardIcon from '@bitrix24/b24icons-vue/outline/BoardIcon'
 
 const props = defineProps<{
   /**
@@ -157,7 +155,7 @@ watch(open, (isOpen) => {
       :dismissible="false"
     >
       <B24Button
-        :icon="open ? CrossMIcon : BoardIcon"
+        :icon="open ? 'i-bx24-outline-cross-m' : 'i-bx24-outline-board'"
         size="sm"
         class="absolute -top-[13px] -right-[13px] z-1 rounded-full lg:opacity-0 lg:group-hover/component:opacity-100 ring-(--ui-color-design-tinted-na-bg) transition-opacity duration-200"
         :class="[open && 'lg:opacity-100 bg-(--ui-color-bg-content-secondary)']"

@@ -1,11 +1,5 @@
 <script setup lang="ts">
 import type { EditorSuggestionMenuItem } from '@bxshefby/b24ui-nuxt'
-import TextIcon from '@bitrix24/b24icons-vue/outline/TextIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import NumberedListIcon from '@bitrix24/b24icons-vue/outline/NumberedListIcon'
-import QuoteIcon from '@bitrix24/b24icons-vue/outline/QuoteIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import HrIcon from '@bitrix24/b24icons-vue/editor/HrIcon'
 
 const value = ref(`Введите /, чтобы увидеть список команд.
 
@@ -20,7 +14,7 @@ const items: EditorSuggestionMenuItem[][] = [
     {
       kind: 'paragraph',
       label: 'Абзац',
-      icon: TextIcon
+      icon: 'i-bx24-outline-text'
     },
     {
       kind: 'heading',
@@ -46,12 +40,12 @@ const items: EditorSuggestionMenuItem[][] = [
     {
       kind: 'bulletList',
       label: 'Маркированный список',
-      icon: BulletedListIcon
+      icon: 'i-bx24-outline-bulleted-list'
     },
     {
       kind: 'orderedList',
       label: 'Нумерованный список',
-      icon: NumberedListIcon
+      icon: 'i-bx24-outline-numbered-list'
     }
   ],
   [
@@ -62,17 +56,17 @@ const items: EditorSuggestionMenuItem[][] = [
     {
       kind: 'blockquote',
       label: 'Цитата',
-      icon: QuoteIcon
+      icon: 'i-bx24-outline-quote'
     },
     {
       kind: 'codeBlock',
       label: 'Блок кода',
-      icon: CodeIcon
+      icon: 'i-bx24-common-service-code'
     },
     {
       kind: 'horizontalRule',
       label: 'Разделитель',
-      icon: HrIcon
+      icon: 'i-bx24-editor-hr'
     }
   ]
 ]

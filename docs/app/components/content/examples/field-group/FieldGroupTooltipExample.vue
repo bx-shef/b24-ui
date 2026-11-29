@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 </script>
 
 <template>
@@ -8,7 +7,7 @@ import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 
     <B24Tooltip text="Копировать в буфер обмена">
       <B24Button
-        :icon="MoreMIcon"
+        icon="i-bx24-outline-more-m"
       />
     </B24Tooltip>
   </B24FieldGroup>

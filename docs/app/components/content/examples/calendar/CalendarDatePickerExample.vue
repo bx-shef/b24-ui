@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 import { CalendarDate, DateFormatter, getLocalTimeZone } from '@internationalized/date'
-import Calendar1Icon from '@bitrix24/b24icons-vue/main/Calendar1Icon'
 
 const df = new DateFormatter('en-US', {
   dateStyle: 'medium'
@@ -12,7 +11,7 @@ const modelValue = shallowRef(new CalendarDate(2012, 4, 12))
 
 <template>
   <B24Popover>
-    <B24Button :icon="Calendar1Icon">
+    <B24Button icon="i-bx24-main-calendar-1">
       {{ modelValue ? df.format(modelValue.toDate(getLocalTimeZone())) : 'Выберите дату' }}
     </B24Button>
 

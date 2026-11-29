@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import Location1Icon from '@bitrix24/b24icons-vue/main/Location1Icon'
-import FireIcon from '@bitrix24/b24icons-vue/outline/FireIcon'
-
 const items = ref([
-  { label: 'Франция', icon: Location1Icon, value: 'FR' },
-  { label: 'Германия', icon: Location1Icon, value: 'DE' },
-  { label: 'Италия', icon: Location1Icon, value: 'IT' },
-  { label: 'Испания', icon: Location1Icon, value: 'ES' }
+  { label: 'Франция', icon: 'i-bx24-main-location-1', value: 'FR' },
+  { label: 'Германия', icon: 'i-bx24-main-location-1', value: 'DE' },
+  { label: 'Италия', icon: 'i-bx24-main-location-1', value: 'IT' },
+  { label: 'Испания', icon: 'i-bx24-main-location-1', value: 'ES' }
 ])
 const value = ref('FR')
 </script>
@@ -14,7 +11,7 @@ const value = ref('FR')
 <template>
   <B24Listbox
     v-model="value"
-    :selected-icon="FireIcon"
+    selected-icon="i-bx24-outline-fire"
     value-key="value"
     :items="items"
     class="w-full"

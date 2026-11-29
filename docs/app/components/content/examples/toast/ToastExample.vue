@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
-import CalendarWithSlotsIcon from '@bitrix24/b24icons-vue/outline/CalendarWithSlotsIcon'
-
 const toast = useToast()
 
 function addToCalendar() {
@@ -11,11 +8,11 @@ function addToCalendar() {
   toast.add({
     title: 'Событие добавлено в календарь',
     description: `Это событие запланировано на ${formattedDate}.`,
-    icon: CalendarWithSlotsIcon
+    icon: 'i-bx24-outline-calendar-with-slots'
   })
 }
 </script>
 
 <template>
-  <B24Button label="Добавить в календарь" :icon="PlusLIcon" @click="addToCalendar" />
+  <B24Button label="Добавить в календарь" icon="i-bx24-outline-plus-l" @click="addToCalendar" />
 </template>

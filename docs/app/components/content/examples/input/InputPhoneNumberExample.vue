@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { vMaska } from 'maska/vue'
-import CrmSearchIcon from '@bitrix24/b24icons-vue/crm/CrmSearchIcon'
-import Expand1Icon from '@bitrix24/b24icons-vue/actions/Expand1Icon'
 
 type PhoneCode = {
   name: string
@@ -42,7 +40,7 @@ watch(countryCode, () => {
       value-key="code"
       :search-input="{
         placeholder: 'Найдите страну...',
-        icon: CrmSearchIcon,
+        icon: 'i-bx24-crm-crm-search',
         loading: status === 'pending'
       }"
       :filter-fields="['name', 'code', 'dialCode']"
@@ -56,7 +54,7 @@ watch(countryCode, () => {
         placeholder: 'hidden',
         trailingIcon: 'size-4'
       }"
-      :trailing-icon="Expand1Icon"
+      trailing-icon="i-bx24-actions-expand-1"
       @update:open="onOpen"
     >
       <span class="size-5 flex items-center text-lg">

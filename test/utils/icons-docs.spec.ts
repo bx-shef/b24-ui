@@ -35,9 +35,9 @@ function exportedKeys(source: string, label: string): string[] {
   const end = source.indexOf('\n}\n', start)
   expect(end, `${label}: unterminated \`export default {\` block`).toBeGreaterThan(start)
 
-  // Matches both forms the dictionary uses: `key: Component,` and the
-  // shorthand `Component,` for the named icons.
-  return [...source.slice(start, end).matchAll(/^ {2}(\w+)(?::[ \t]*[\w.]+)?,?[ \t]*(?:\/\/.*)?$/gm)]
+  // Matches both forms the dictionary uses: `key: Component,` / `key: 'i-bx24-…',`
+  // and the shorthand `Component,` for the named icons.
+  return [...source.slice(start, end).matchAll(/^ {2}(\w+)(?::[ \t]*(?:[\w.]+|'[^']*'))?,?[ \t]*(?:\/\/.*)?$/gm)]
     .map(match => match[1]!)
     .sort()
 }

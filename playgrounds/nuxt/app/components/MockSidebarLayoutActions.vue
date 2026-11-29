@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import RobotIcon from '@bitrix24/b24icons-vue/outline/RobotIcon'
-import ChatsWithCheckIcon from '@bitrix24/b24icons-vue/outline/ChatsWithCheckIcon'
-import TrendUpIcon from '@bitrix24/b24icons-vue/outline/TrendUpIcon'
 </script>
 
 <template>
@@ -23,13 +20,13 @@ import TrendUpIcon from '@bitrix24/b24icons-vue/outline/TrendUpIcon'
       </B24Button>
       <B24Button label="Comments" color="air-secondary-accent" active active-color="air-selection">
         <template #leading>
-          <B24Chip standalone text="22" size="md" color="air-primary-success" :trailing-icon="TrendUpIcon" />
+          <B24Chip standalone text="22" size="md" color="air-primary-success" trailing-icon="i-bx24-outline-trend-up" />
         </template>
       </B24Button>
-      <B24Button :icon="ChatsWithCheckIcon" color="air-secondary-accent" active-color="air-selection" />
+      <B24Button icon="i-bx24-outline-chats-with-check" color="air-secondary-accent" active-color="air-selection" />
     </B24FieldGroup>
     <div class="flex-1 hidden sm:flex flex-row items-center justify-end gap-[12px]">
-      <B24Button size="sm" :icon="RobotIcon" label="Automation rules" color="air-secondary-accent" />
+      <B24Button size="sm" icon="i-bx24-outline-robot" label="Automation rules" color="air-secondary-accent" />
       <B24FieldGroup size="sm">
         <B24Button label="Extensions" color="air-secondary-accent" />
         <B24Button color="air-secondary-accent" use-dropdown />

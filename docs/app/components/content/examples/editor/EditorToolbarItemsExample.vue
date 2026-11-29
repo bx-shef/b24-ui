@@ -1,24 +1,6 @@
 <script setup lang="ts">
 import type { EditorToolbarItem } from '@bxshefby/b24ui-nuxt'
 import { TextAlign } from '@tiptap/extension-text-align'
-import UndoIcon from '@bitrix24/b24icons-vue/outline/UndoIcon'
-import RedoIcon from '@bitrix24/b24icons-vue/outline/RedoIcon'
-import HeaderIcon from '@bitrix24/b24icons-vue/editor/HeaderIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import NumberedListIcon from '@bitrix24/b24icons-vue/outline/NumberedListIcon'
-import QuoteIcon from '@bitrix24/b24icons-vue/outline/QuoteIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import HrIcon from '@bitrix24/b24icons-vue/editor/HrIcon'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
-import UnderlineIcon from '@bitrix24/b24icons-vue/outline/UnderlineIcon'
-import StrikethroughIcon from '@bitrix24/b24icons-vue/outline/StrikethroughIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import AlignLeftIcon from '@bitrix24/b24icons-vue/outline/AlignLeftIcon'
-import AlignCenterIcon from '@bitrix24/b24icons-vue/outline/AlignCenterIcon'
-import AlignRightIcon from '@bitrix24/b24icons-vue/outline/AlignRightIcon'
-import AlignJustifyIcon from '@bitrix24/b24icons-vue/outline/AlignJustifyIcon'
 
 const value = ref(`Эта панель инструментов показывает **все доступные параметры форматирования** со встроенными обработчиками. Попробуйте разные элементы управления в действии!
 
@@ -30,19 +12,19 @@ const items: EditorToolbarItem[][] = [
   [
     {
       kind: 'undo',
-      icon: UndoIcon,
+      icon: 'i-bx24-outline-undo',
       tooltip: { text: 'Отменить' }
     },
     {
       kind: 'redo',
-      icon: RedoIcon,
+      icon: 'i-bx24-outline-redo',
       tooltip: { text: 'Повторить' }
     }
   ],
   // Типы блоков
   [
     {
-      icon: HeaderIcon,
+      icon: 'i-bx24-editor-header',
       tooltip: { text: 'Заголовки' },
       content: { align: 'start' },
       items: [
@@ -69,7 +51,7 @@ const items: EditorToolbarItem[][] = [
       ]
     },
     {
-      icon: BulletedListIcon,
+      icon: 'i-bx24-outline-bulleted-list',
       tooltip: { text: 'Списки' },
       content: {
         align: 'start'
@@ -77,29 +59,29 @@ const items: EditorToolbarItem[][] = [
       items: [
         {
           kind: 'bulletList',
-          icon: BulletedListIcon,
+          icon: 'i-bx24-outline-bulleted-list',
           label: 'Маркированный список'
         },
         {
           kind: 'orderedList',
-          icon: NumberedListIcon,
+          icon: 'i-bx24-outline-numbered-list',
           label: 'Нумерованный список'
         }
       ]
     },
     {
       kind: 'blockquote',
-      icon: QuoteIcon,
+      icon: 'i-bx24-outline-quote',
       tooltip: { text: 'Цитата' }
     },
     {
       kind: 'codeBlock',
-      icon: CodeIcon,
+      icon: 'i-bx24-common-service-code',
       tooltip: { text: 'Блок кода' }
     },
     {
       kind: 'horizontalRule',
-      icon: HrIcon,
+      icon: 'i-bx24-editor-hr',
       tooltip: { text: 'Горизонтальная линия' }
     }
   ],
@@ -108,31 +90,31 @@ const items: EditorToolbarItem[][] = [
     {
       kind: 'mark',
       mark: 'bold',
-      icon: BoldIcon,
+      icon: 'i-bx24-outline-bold',
       tooltip: { text: 'Жирный' }
     },
     {
       kind: 'mark',
       mark: 'italic',
-      icon: ItalicIcon,
+      icon: 'i-bx24-outline-italic',
       tooltip: { text: 'Курсив' }
     },
     {
       kind: 'mark',
       mark: 'underline',
-      icon: UnderlineIcon,
+      icon: 'i-bx24-outline-underline',
       tooltip: { text: 'Подчёркнутый' }
     },
     {
       kind: 'mark',
       mark: 'strike',
-      icon: StrikethroughIcon,
+      icon: 'i-bx24-outline-strikethrough',
       tooltip: { text: 'Зачёркнутый' }
     },
     {
       kind: 'mark',
       mark: 'code',
-      icon: DeveloperResourcesIcon,
+      icon: 'i-bx24-outline-developer-resources',
       tooltip: { text: 'Код' }
     }
   ],
@@ -140,14 +122,14 @@ const items: EditorToolbarItem[][] = [
   [
     {
       kind: 'link',
-      icon: LinkIcon,
+      icon: 'i-bx24-outline-link',
       tooltip: { text: 'Ссылка' }
     }
   ],
   // Выравнивание текста
   [
     {
-      icon: AlignJustifyIcon,
+      icon: 'i-bx24-outline-align-justify',
       tooltip: { text: 'Выравнивание текста' },
       content: {
         align: 'end'
@@ -156,22 +138,22 @@ const items: EditorToolbarItem[][] = [
         {
           kind: 'textAlign',
           align: 'left',
-          icon: AlignLeftIcon,
+          icon: 'i-bx24-outline-align-left',
           label: 'По левому краю'
         }, {
           kind: 'textAlign',
           align: 'center',
-          icon: AlignCenterIcon,
+          icon: 'i-bx24-outline-align-center',
           label: 'По центру'
         }, {
           kind: 'textAlign',
           align: 'right',
-          icon: AlignRightIcon,
+          icon: 'i-bx24-outline-align-right',
           label: 'По правому краю'
         }, {
           kind: 'textAlign',
           align: 'justify',
-          icon: AlignJustifyIcon,
+          icon: 'i-bx24-outline-align-justify',
           label: 'По ширине'
         }
       ]

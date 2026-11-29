@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { refDebounced } from '@vueuse/core'
-import CrmSearchIcon from '@bitrix24/b24icons-vue/crm/CrmSearchIcon'
 
 const searchTerm = ref('')
 const searchTermDebounced = refDebounced(searchTerm, 200)
@@ -28,7 +27,7 @@ onMounted(() => {
     v-model:search-term="searchTerm"
     :items="users || []"
     :filter="{
-      icon: CrmSearchIcon,
+      icon: 'i-bx24-crm-crm-search',
       loading: status === 'pending'
     }"
     ignore-filter

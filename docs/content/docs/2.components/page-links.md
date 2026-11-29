@@ -86,9 +86,6 @@ props:
 ```vue [pages/\[...slug\\].vue]{50-54}
 <script setup lang="ts">
 import type { PageLink } from '@bxshefby/b24ui-nuxt'
-import DocumentSignIcon from '@bitrix24/b24icons-vue/main/DocumentSignIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import RocketIcon from '@bitrix24/b24icons-vue/outline/RocketIcon'
 
 const route = useRoute()
 
@@ -106,17 +103,17 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 
 const links = computed<PageLink[]>(() => [{
   label: 'Edit this page',
-  icon: DocumentSignIcon,
+  icon: 'i-bx24-main-document-sign',
   to: `https://github.com/bx-shef/b24-ui/blob/main/docs/content/docs/2.components/${page?.value?.stem}.md`,
   target: '_blank'
 }, {
   label: 'Star on GitHub',
-  icon: AiStarsIcon,
+  icon: 'i-bx24-outline-ai-stars',
   to: 'https://github.com/bx-shef/b24-ui',
   target: '_blank'
 }, {
   label: 'Releases',
-  icon: RocketIcon,
+  icon: 'i-bx24-outline-rocket',
   to: 'https://github.com/bx-shef/b24-ui/releases'
 }])
 </script>

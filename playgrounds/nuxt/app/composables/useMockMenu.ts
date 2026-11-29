@@ -1,23 +1,6 @@
 import type { NavigationMenuItem, DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
 import { computed, ref } from 'vue'
 import { createSharedComposable } from '@vueuse/core'
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import CreditDebitCardIcon from '@bitrix24/b24icons-vue/main/CreditDebitCardIcon'
-import Settings2Icon from '@bitrix24/b24icons-vue/actions/Settings2Icon'
-import Persons3Icon from '@bitrix24/b24icons-vue/main/Persons3Icon'
-import PersonPlus2Icon from '@bitrix24/b24icons-vue/crm/PersonPlus2Icon'
-import SendIcon from '@bitrix24/b24icons-vue/main/SendIcon'
-import Link3Icon from '@bitrix24/b24icons-vue/main/Link3Icon'
-import CirclePlusIcon from '@bitrix24/b24icons-vue/main/CirclePlusIcon'
-import SlackIcon from '@bitrix24/b24icons-vue/social/SlackIcon'
-import PlusInCircleIcon from '@bitrix24/b24icons-vue/actions/PlusInCircleIcon'
-import PulseCircleIcon from '@bitrix24/b24icons-vue/main/PulseCircleIcon'
-import KeyIcon from '@bitrix24/b24icons-vue/main/KeyIcon'
-import ItemIcon from '@bitrix24/b24icons-vue/crm/ItemIcon'
-import CrossCircle50Icon from '@bitrix24/b24icons-vue/actions/CrossCircle50Icon'
-import CircleCheckThinIcon from '@bitrix24/b24icons-vue/main/CircleCheckThinIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import LoaderWaitIcon from '@bitrix24/b24icons-vue/animated/LoaderWaitIcon'
 
 const _useMockMenu = () => {
   const toast = useToast()
@@ -29,7 +12,7 @@ const _useMockMenu = () => {
         label: 'Action 1',
         type: 'trigger' as NavigationMenuItem['type'],
         active: action.value === 'Action 1',
-        icon: ItemIcon,
+        icon: 'i-bx24-crm-item',
         onSelect() {
           action.value = 'Action 1'
           console.warn(action.value)
@@ -39,7 +22,7 @@ const _useMockMenu = () => {
         label: 'Action 2',
         type: 'trigger' as NavigationMenuItem['type'],
         active: action.value === 'Action 2',
-        icon: SendIcon,
+        icon: 'i-bx24-main-send',
         onSelect() {
           action.value = 'Action 2'
           console.warn(action.value)
@@ -49,7 +32,7 @@ const _useMockMenu = () => {
         label: 'Action 3',
         type: 'trigger' as NavigationMenuItem['type'],
         active: action.value === 'Action 3',
-        icon: Link3Icon,
+        icon: 'i-bx24-main-link-3',
         onSelect() {
           action.value = 'Action 3'
           console.warn(action.value)
@@ -71,35 +54,35 @@ const _useMockMenu = () => {
       {
         label: 'Profile',
         description: 'View your profile',
-        icon: PersonIcon,
+        icon: 'i-bx24-main-person',
         slot: 'custom' as DropdownMenuItem['type'],
         onSelect(e: Event) {
           e.preventDefault()
-          toast.add({ title: 'Action', description: 'Profile clicked', icon: PersonIcon })
+          toast.add({ title: 'Action', description: 'Profile clicked', icon: 'i-bx24-main-person' })
         }
       },
       {
         label: 'Billing',
         description: 'Manage billing',
-        icon: CreditDebitCardIcon,
+        icon: 'i-bx24-main-credit-debit-card',
         kbds: ['shift', 'b'],
         onSelect() {
-          toast.add({ title: 'Action', description: 'Billing clicked', icon: CreditDebitCardIcon })
+          toast.add({ title: 'Action', description: 'Billing clicked', icon: 'i-bx24-main-credit-debit-card' })
         }
       },
       {
         label: 'Settings',
-        icon: Settings2Icon,
+        icon: 'i-bx24-actions-settings-2',
         kbds: ['?'],
         onSelect() {
-          toast.add({ title: 'Action', description: 'Settings clicked', icon: Settings2Icon })
+          toast.add({ title: 'Action', description: 'Settings clicked', icon: 'i-bx24-actions-settings-2' })
         }
       }
     ],
     [
       {
         label: 'Team',
-        icon: Persons3Icon,
+        icon: 'i-bx24-main-persons-3',
         filter: {
           placeholder: 'Search members...'
         },
@@ -115,20 +98,20 @@ const _useMockMenu = () => {
       },
       {
         label: 'Invite users',
-        icon: PersonPlus2Icon,
+        icon: 'i-bx24-crm-person-plus-2',
         children: [
           [
             {
               label: 'Invite by email',
-              icon: SendIcon
+              icon: 'i-bx24-main-send'
             },
             {
               label: 'Invite by link',
-              icon: Link3Icon,
+              icon: 'i-bx24-main-link-3',
               kbds: ['shift', 'i'],
               onSelect(e: Event) {
                 e?.preventDefault()
-                toast.add({ title: 'Action', description: 'Invite by link clicked', icon: Link3Icon })
+                toast.add({ title: 'Action', description: 'Invite by link clicked', icon: 'i-bx24-main-link-3' })
               }
             }
           ],
@@ -136,26 +119,26 @@ const _useMockMenu = () => {
             {
               label: 'More',
               description: 'Import from more sources',
-              icon: PlusInCircleIcon,
+              icon: 'i-bx24-actions-plus-in-circle',
               children: [
                 {
                   label: 'Import from Bitrix24',
-                  icon: Bitrix24Icon,
+                  icon: 'i-bx24-common-service-bitrix24',
                   to: 'https://bitrix24.com',
                   target: '_blank',
                   onSelect(e: Event) {
                     e.preventDefault()
-                    toast.add({ title: 'Action', description: 'Import from Bitrix24 clicked', icon: Bitrix24Icon })
+                    toast.add({ title: 'Action', description: 'Import from Bitrix24 clicked', icon: 'i-bx24-common-service-bitrix24' })
                   }
                 },
                 {
                   label: 'Import from Slack',
-                  icon: SlackIcon,
+                  icon: 'i-bx24-social-slack',
                   to: 'https://slack.com',
                   target: '_blank',
                   onSelect(e: Event) {
                     e.preventDefault()
-                    toast.add({ title: 'Action', description: 'Import from Slack clicked', icon: SlackIcon })
+                    toast.add({ title: 'Action', description: 'Import from Slack clicked', icon: 'i-bx24-social-slack' })
                   }
                 }
               ]
@@ -165,7 +148,7 @@ const _useMockMenu = () => {
       },
       {
         label: 'New team',
-        icon: CirclePlusIcon,
+        icon: 'i-bx24-main-circle-plus',
         kbds: ['shift', 'a'],
         loading: loading.value,
         onSelect(e: Event) {
@@ -177,7 +160,7 @@ const _useMockMenu = () => {
 
           loading.value = true
           const toastItem = toast.add({
-            icon: LoaderWaitIcon,
+            icon: 'i-bx24-animated-loader-wait',
             title: 'Action loading',
             description: 'New team loading',
             color: 'air-primary-warning'
@@ -185,7 +168,7 @@ const _useMockMenu = () => {
           setTimeout(() => {
             loading.value = false
             toast.update(toastItem.id, {
-              icon: CircleCheckThinIcon,
+              icon: 'i-bx24-main-circle-check-thin',
               title: 'Action stop',
               description: 'New team loading stops',
               color: 'air-primary-success'
@@ -205,7 +188,7 @@ const _useMockMenu = () => {
       },
       {
         label: 'Support',
-        icon: PulseCircleIcon,
+        icon: 'i-bx24-main-pulse-circle',
         to: '/components/dropdown-menu'
       },
       {
@@ -213,11 +196,11 @@ const _useMockMenu = () => {
       },
       {
         label: 'Keyboard Shortcuts',
-        icon: KeyIcon
+        icon: 'i-bx24-main-key'
       },
       {
         label: 'API',
-        icon: ItemIcon,
+        icon: 'i-bx24-crm-item',
         disabled: true
       }
     ],
@@ -227,10 +210,10 @@ const _useMockMenu = () => {
       },
       {
         label: 'Logout',
-        icon: CrossCircle50Icon,
+        icon: 'i-bx24-actions-cross-circle-50',
         kbds: ['shift', 'q'],
         onSelect() {
-          toast.add({ title: 'Action', description: 'Logout clicked', icon: CrossCircle50Icon })
+          toast.add({ title: 'Action', description: 'Logout clicked', icon: 'i-bx24-actions-cross-circle-50' })
         }
       }
     ]

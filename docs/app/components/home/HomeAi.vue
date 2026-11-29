@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
-import RobotIcon from '@bitrix24/b24icons-vue/solid/RobotIcon'
 
 const { enabled: chatEnabled, open: chatOpen } = useChat()
 
@@ -26,7 +23,7 @@ const { copy, copied } = useClipboard({ source: config, copiedDuring: 2000 })
     <div class="grid gap-4 sm:gap-6 lg:grid-cols-3">
       <B24Card variant="outline-alt" class="h-full">
         <div class="flex h-full flex-col gap-3">
-          <RobotIcon class="size-8 text-(--tai-accent)" aria-hidden="true" />
+          <B24Icon name="i-bx24-solid-robot" class="size-8 text-(--tai-accent)" aria-hidden="true" />
           <h3 class="mb-0 text-xl font-semibold text-label">
             Спросить AI
           </h3>
@@ -34,7 +31,7 @@ const { copy, copied } = useClipboard({ source: config, copiedDuring: 2000 })
             Чат отвечает по документации Bitrix24 UI и подсказывает, какой компонент взять.
           </p>
           <div class="mt-auto">
-            <B24Button v-if="chatEnabled" label="Спросить AI" :icon="RobotIcon" color="air-primary-copilot" @click="chatOpen = true" />
+            <B24Button v-if="chatEnabled" label="Спросить AI" icon="i-bx24-solid-robot" color="air-primary-copilot" @click="chatOpen = true" />
             <B24Button v-else label="Подробнее об AI" to="/docs/getting-started/ai/mcp/" color="air-secondary" />
           </div>
         </div>
@@ -52,7 +49,7 @@ const { copy, copied } = useClipboard({ source: config, copiedDuring: 2000 })
           <div class="mt-auto flex flex-wrap gap-2">
             <B24Button
               :label="copied ? 'Конфиг скопирован' : 'Скопировать конфиг'"
-              :icon="copied ? CheckLIcon : CopyIcon"
+              :icon="copied ? 'i-bx24-outline-check-l' : 'i-bx24-outline-copy'"
               color="air-primary"
               aria-live="polite"
               @click="copy(config)"

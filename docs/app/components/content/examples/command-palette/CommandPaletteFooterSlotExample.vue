@@ -1,13 +1,4 @@
 <script setup lang="ts">
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import VueIcon from '@bitrix24/b24icons-vue/file-type/VueIcon'
-import MarkdownIcon from '@bitrix24/b24icons-vue/file-type/MarkdownIcon'
-import NodeIcon from '@bitrix24/b24icons-vue/file-type/NodeIcon'
-import FileUploadIcon from '@bitrix24/b24icons-vue/main/FileUploadIcon'
-import FolderPlusIcon from '@bitrix24/b24icons-vue/outline/FolderPlusIcon'
-import CrmSearchIcon from '@bitrix24/b24icons-vue/crm/CrmSearchIcon'
-import SettingsLIcon from '@bitrix24/b24icons-vue/outline/SettingsLIcon'
-
 const groups = [
   {
     id: 'actions',
@@ -15,25 +6,25 @@ const groups = [
       {
         label: 'Добавить новый файл',
         suffix: 'Создать новый файл в текущей папке',
-        icon: FileUploadIcon,
+        icon: 'i-bx24-main-file-upload',
         kbds: ['meta', 'I']
       },
       {
         label: 'Добавить новую папку',
         suffix: 'Создать новую папку в текущей папке',
-        icon: FolderPlusIcon,
+        icon: 'i-bx24-outline-folder-plus',
         kbds: ['meta', 'F']
       },
       {
         label: 'Найти файлы',
         suffix: 'Поиск по всем файлам проекта',
-        icon: CrmSearchIcon,
+        icon: 'i-bx24-crm-crm-search',
         kbds: ['meta', 'P']
       },
       {
         label: 'Настройки',
         suffix: 'Открыть настройки приложения',
-        icon: SettingsLIcon,
+        icon: 'i-bx24-outline-settings-l',
         kbds: ['meta', ',']
       }
     ]
@@ -45,17 +36,17 @@ const groups = [
       {
         label: 'project.vue',
         suffix: 'components/',
-        icon: VueIcon
+        icon: 'i-bx24-file-type-vue'
       },
       {
         label: 'readme.md',
         suffix: 'docs/',
-        icon: MarkdownIcon
+        icon: 'i-bx24-file-type-markdown'
       },
       {
         label: 'package.json',
         suffix: 'root/',
-        icon: NodeIcon
+        icon: 'i-bx24-file-type-node'
       }
     ]
   }
@@ -66,7 +57,7 @@ const groups = [
   <B24CommandPalette :groups="groups" class="flex-1 h-80">
     <template #footer>
       <div class="flex items-center justify-between gap-2">
-        <Bitrix24Icon class="size-5 text-label ms-1" />
+        <B24Icon name="i-bx24-common-service-bitrix24" class="size-5 text-label ms-1" />
         <div class="flex items-center gap-1">
           <B24Button label="Открыть команды" size="sm">
             <template #trailing>

@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from '#imports'
 import { normalizePath, upperName } from '../utils'
-import ChevronLeftLIcon from '@bitrix24/b24icons-vue/outline/ChevronLeftLIcon'
-import ChevronRightLIcon from '@bitrix24/b24icons-vue/outline/ChevronRightLIcon'
-import GoToLIcon from '@bitrix24/b24icons-vue/outline/GoToLIcon'
 
 const route = useRoute()
 const router = useRouter()
@@ -39,13 +36,13 @@ defineShortcuts({
   <div class="flex flex-row items-center justify-start pe-2">
     <B24FieldGroup size="sm">
       <B24Button
-        :icon="ChevronLeftLIcon"
+        icon="i-bx24-outline-chevron-left-l"
         color="air-secondary-accent"
         :disabled="index === 0"
         @click="navigate(index - 1)"
       />
       <B24Button
-        :icon="ChevronRightLIcon"
+        icon="i-bx24-outline-chevron-right-l"
         color="air-secondary-accent"
         :disabled="index === (components?.length ?? 0) - 1"
         @click="navigate(index + 1)"
@@ -57,7 +54,7 @@ defineShortcuts({
     </ProseH1>
 
     <B24Button
-      :icon="GoToLIcon"
+      icon="i-bx24-outline-go-to-l"
       :to="to || `https://bitrix24.github.io/b24ui/docs/components/${componentName}/`"
       target="_blank"
       color="air-tertiary"

@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import type { ProgressGroupItem } from '@bxshefby/b24ui-nuxt'
-import SettingsIcon from '@bitrix24/b24icons-vue/main/SettingsIcon'
-import AppsIcon from '@bitrix24/b24icons-vue/outline/AppsIcon'
-import FileIcon from '@bitrix24/b24icons-vue/main/FileIcon'
-import PlayCircleIcon from '@bitrix24/b24icons-vue/main/PlayCircleIcon'
 
 const max = 128
 
 const items: ProgressGroupItem[] = [
-  { label: 'Системная', value: 24, color: 'air-secondary', icon: SettingsIcon },
-  { label: 'Приложения', value: 8, color: 'air-primary-alert', icon: AppsIcon },
-  { label: 'Документы', value: 12, color: 'air-primary-warning', icon: FileIcon },
-  { label: 'Мультимедиа', value: 42, color: 'air-primary-success', icon: PlayCircleIcon }
+  { label: 'Системная', value: 24, color: 'air-secondary', icon: 'i-bx24-main-settings' },
+  { label: 'Приложения', value: 8, color: 'air-primary-alert', icon: 'i-bx24-outline-apps' },
+  { label: 'Документы', value: 12, color: 'air-primary-warning', icon: 'i-bx24-main-file' },
+  { label: 'Мультимедиа', value: 42, color: 'air-primary-success', icon: 'i-bx24-main-play-circle' }
 ]
 
 const used = items.reduce((total, item) => total + (item.value ?? 0), 0)

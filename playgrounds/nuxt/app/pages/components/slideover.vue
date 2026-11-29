@@ -10,10 +10,6 @@ import MockContentLongString from '../../components/MockContentLongString.vue'
 import MockContentLongText from '../../components/MockContentLongText.vue'
 import MockContentUploadFile from '../../components/MockContentUploadFile.vue'
 import B24Slideover from '@bxshefby/b24ui-nuxt/components/Slideover.vue'
-import BusinesProcessStagesIcon from '@bitrix24/b24icons-vue/outline/BusinesProcessStagesIcon'
-import TrendUpIcon from '@bitrix24/b24icons-vue/outline/TrendUpIcon'
-import TrendDownIcon from '@bitrix24/b24icons-vue/outline/TrendDownIcon'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
 
 const { action } = useMockMenu()
 
@@ -311,7 +307,7 @@ const openSliderTopAndBottomVer2 = async () => {
               class="border-e-1 backdrop-blur-none min-h-full"
             >
               <template #header="{ collapsed }">
-                <B24DashboardSidebarCollapse :icon="HamburgerMenuIcon" class="size-9 px-2" />
+                <B24DashboardSidebarCollapse icon="i-bx24-outline-hamburger-menu" class="size-9 px-2" />
                 <ProseH2 v-show="!collapsed" class="mb-0 text-[length:22px] font-semibold text-(--ui-color-base-1)">
                   Inner
                 </ProseH2>
@@ -457,7 +453,7 @@ const openSliderTopAndBottomVer2 = async () => {
                       Future Enterprises
                     </B24Link>
                   </td>
-                  <td><B24Chip standalone color="air-primary-warning" text="Contract Signed" size="lg" :trailing-icon="TrendUpIcon" /></td>
+                  <td><B24Chip standalone color="air-primary-warning" text="Contract Signed" size="lg" trailing-icon="i-bx24-outline-trend-up" /></td>
                   <td>200,000</td>
                 </tr>
                 <!-- row 4 -->
@@ -475,7 +471,7 @@ const openSliderTopAndBottomVer2 = async () => {
                       color="air-primary-alert"
                       size="lg"
                       inverted
-                      :trailing-icon="TrendDownIcon"
+                      trailing-icon="i-bx24-outline-trend-down"
                     />
                   </td>
                   <td>15,000</td>
@@ -545,7 +541,7 @@ const openSliderTopAndBottomVer2 = async () => {
           }"
         >
           <B24Avatar
-            :icon="BusinesProcessStagesIcon"
+            icon="i-bx24-outline-business-process-stages"
             alt="Workflows"
             size="2xl"
             :b24ui="{

@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import FileUploadIcon from '@bitrix24/b24icons-vue/main/FileUploadIcon'
-import FolderPlusIcon from '@bitrix24/b24icons-vue/outline/FolderPlusIcon'
-import TagIcon from '@bitrix24/b24icons-vue/outline/TagIcon'
-import StageIcon from '@bitrix24/b24icons-vue/outline/StageIcon'
-
 const toast = useToast()
 
 const groups = ref([
@@ -49,7 +44,7 @@ const groups = ref([
       {
         label: 'Добавить новый файл',
         suffix: 'Создать новый файл в текущей папке или рабочем пространстве.',
-        icon: FileUploadIcon,
+        icon: 'i-bx24-main-file-upload',
         kbds: [
           'meta',
           'I'
@@ -61,7 +56,7 @@ const groups = ref([
       {
         label: 'Добавить новую папку',
         suffix: 'Создать новую папку в текущей папке или рабочем пространстве.',
-        icon: FolderPlusIcon,
+        icon: 'i-bx24-outline-folder-plus',
         kbds: [
           'meta',
           'F'
@@ -73,7 +68,7 @@ const groups = ref([
       {
         label: 'Добавить хештег',
         suffix: 'Добавить хештег к текущему элементу.',
-        icon: TagIcon,
+        icon: 'i-bx24-outline-tag',
         kbds: [
           'meta',
           'H'
@@ -85,7 +80,7 @@ const groups = ref([
       {
         label: 'Добавить метку',
         suffix: 'Добавить метку к текущему элементу.',
-        icon: StageIcon,
+        icon: 'i-bx24-outline-stage',
         kbds: [
           'meta',
           'L'

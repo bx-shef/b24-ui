@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import CrmSearchIcon from '@bitrix24/b24icons-vue/crm/CrmSearchIcon'
-import EarthIcon from '@bitrix24/b24icons-vue/main/EarthIcon'
-
 const { data: countries, status, execute } = await useLazyFetch<{
   name: string
   code: string
@@ -23,7 +20,7 @@ function onOpen() {
     :items="countries"
     :loading="status === 'pending'"
     label-key="name"
-    :search-input="{ icon: CrmSearchIcon }"
+    :search-input="{ icon: 'i-bx24-crm-crm-search' }"
     placeholder="Выберите страну"
     @update:open="onOpen"
   >
@@ -31,7 +28,7 @@ function onOpen() {
       <span v-if="modelValue" class="size-6.5 text-center">
         {{ modelValue?.emoji }}
       </span>
-      <EarthIcon v-else :class="b24ui.leadingIcon()" />
+      <B24Icon v-else name="i-bx24-main-earth" :class="b24ui.leadingIcon()" />
     </template>
     <template #item-leading="{ item }">
       <span class="size-6.5 text-center">

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { NodeViewProps } from '@tiptap/vue-3'
 import { NodeViewWrapper } from '@tiptap/vue-3'
-import SpinnerIcon from '@bitrix24/b24icons-vue/specialized/SpinnerIcon'
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
 
 const props = defineProps<NodeViewProps>()
 
@@ -56,7 +54,7 @@ watch(file, async (newFile) => {
     >
       <template #leading>
         <B24Avatar
-          :icon="loading ? SpinnerIcon : ImageIcon"
+          :icon="loading ? 'i-bx24-specialized-spinner' : 'i-bx24-outline-image'"
           size="md"
           :b24ui="{ icon: [loading && 'animate-spin'] }"
         />

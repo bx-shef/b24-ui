@@ -1,18 +1,15 @@
 <script setup lang="ts">
 import type { ListboxItem } from '@bxshefby/b24ui-nuxt'
-import Location1Icon from '@bitrix24/b24icons-vue/main/Location1Icon'
-import ChevronLeftLIcon from '@bitrix24/b24icons-vue/outline/ChevronLeftLIcon'
-import ChevronRightLIcon from '@bitrix24/b24icons-vue/outline/ChevronRightLIcon'
 
 const items: ListboxItem[] = [
-  { label: 'Франция', icon: Location1Icon, value: 'FR' },
-  { label: 'Германия', icon: Location1Icon, value: 'DE' },
-  { label: 'Италия', icon: Location1Icon, value: 'IT' },
-  { label: 'Испания', icon: Location1Icon, value: 'ES' },
-  { label: 'Нидерланды', icon: Location1Icon, value: 'NL' },
-  { label: 'Польша', icon: Location1Icon, value: 'PL' },
-  { label: 'Бельгия', icon: Location1Icon, value: 'BE' },
-  { label: 'Португалия', icon: Location1Icon, value: 'PT' }
+  { label: 'Франция', icon: 'i-bx24-main-location-1', value: 'FR' },
+  { label: 'Германия', icon: 'i-bx24-main-location-1', value: 'DE' },
+  { label: 'Италия', icon: 'i-bx24-main-location-1', value: 'IT' },
+  { label: 'Испания', icon: 'i-bx24-main-location-1', value: 'ES' },
+  { label: 'Нидерланды', icon: 'i-bx24-main-location-1', value: 'NL' },
+  { label: 'Польша', icon: 'i-bx24-main-location-1', value: 'PL' },
+  { label: 'Бельгия', icon: 'i-bx24-main-location-1', value: 'BE' },
+  { label: 'Португалия', icon: 'i-bx24-main-location-1', value: 'PT' }
 ]
 
 const targetItems = ref<ListboxItem[]>([])
@@ -48,12 +45,12 @@ function removeSelected() {
 
     <div class="flex flex-col items-center justify-center gap-1">
       <B24Button
-        :icon="ChevronRightLIcon"
+        icon="i-bx24-outline-chevron-right-l"
         :disabled="!sourceSelection.length"
         @click="transferSelected"
       />
       <B24Button
-        :icon="ChevronLeftLIcon"
+        icon="i-bx24-outline-chevron-left-l"
         :disabled="!targetSelection.length"
         @click="removeSelected"
       />

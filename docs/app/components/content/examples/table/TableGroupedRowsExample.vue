@@ -3,8 +3,6 @@ import { resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 import { getGroupedRowModel } from '@tanstack/vue-table'
 import type { GroupingOptions } from '@tanstack/vue-table'
-import MinusLIcon from '@bitrix24/b24icons-vue/outline/MinusLIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
 
 const B24Badge = resolveComponent('B24Badge')
 
@@ -188,7 +186,7 @@ const grouping_options = ref<GroupingOptions>({
         <B24Button
           class="me-2"
           size="xs"
-          :icon="row.getIsExpanded() ? MinusLIcon : PlusLIcon"
+          :icon="row.getIsExpanded() ? 'i-bx24-outline-minus-l' : 'i-bx24-outline-plus-l'"
           @click="row.toggleExpanded()"
         />
         <strong v-if="row.groupingColumnId === 'account_id'">{{

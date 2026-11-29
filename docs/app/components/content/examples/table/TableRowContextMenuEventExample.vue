@@ -2,7 +2,6 @@
 import { h, resolveComponent } from 'vue'
 import type { ContextMenuItem, TableColumn, TableRow } from '@bxshefby/b24ui-nuxt'
 import { useClipboard } from '@vueuse/core'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
 
 const B24Badge = resolveComponent('B24Badge')
 const B24Checkbox = resolveComponent('B24Checkbox')
@@ -134,7 +133,7 @@ function getRowItems(row: TableRow<Payment>) {
       toast.add({
         title: 'ID платежа скопирован в буфер обмена!',
         color: 'air-primary-success',
-        icon: CircleCheckIcon
+        icon: 'i-bx24-outline-circle-check'
       })
     }
   }, {

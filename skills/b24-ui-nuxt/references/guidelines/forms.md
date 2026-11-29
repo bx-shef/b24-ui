@@ -106,7 +106,7 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
   help="Используем только для входа."
 >
   <template #error="{ error }">
-    <WarningIcon class="size-4" aria-hidden="true" /> {{ error }}
+    <B24Icon name="i-bx24-main-warning" class="size-4" aria-hidden="true" /> {{ error }}
   </template>
 
   <B24Input v-model="value" placeholder="Enter your email" />
@@ -297,7 +297,7 @@ const scheduledAtInput = useTemplateRef('scheduledAtInput') // привязка 
 <B24Form :schema="schema" :state="state" class="space-y-4 w-full max-w-lg" @submit="onSubmit">
   <div class="flex items-center justify-between gap-2 pb-2 border-b border-(--ui-color-divider-vibrant-default)">
     <h3 class="min-w-0 truncate text-(length:--ui-font-size-lg) font-(--ui-font-weight-semi-bold) uppercase tracking-wide">Order details</h3>
-    <B24Button color="air-tertiary-no-accent" size="sm" :icon="SettingsIcon" aria-label="Edit section" class="shrink-0" />
+    <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-outline-settings" aria-label="Edit section" class="shrink-0" />
   </div>
 
   <B24FormField label="Stage" name="stage">
@@ -317,12 +317,12 @@ const scheduledAtInput = useTemplateRef('scheduledAtInput') // привязка 
     <span :id="clientGroupId" class="block text-(length:--ui-font-size-sm) text-legend">Client</span>
     <div role="group" :aria-labelledby="clientGroupId" class="rounded-md border border-(--ui-color-design-outline-stroke) p-3 sm:p-4 space-y-4">
       <B24FormField label="Company" name="company">
-        <B24Input v-model="state.company" :icon="UserCompanyIcon" placeholder="Company name, phone or email" class="w-full" />
+        <B24Input v-model="state.company" icon="i-bx24-common-b24-user-company" placeholder="Company name, phone or email" class="w-full" />
       </B24FormField>
       <B24FormField label="Contact" name="contact">
-        <B24Input v-model="state.contact" :icon="PersonIcon" placeholder="Contact name, phone or email" class="w-full" />
+        <B24Input v-model="state.contact" icon="i-bx24-outline-person" placeholder="Contact name, phone or email" class="w-full" />
       </B24FormField>
-      <B24Button color="air-tertiary-no-accent" size="sm" :icon="CirclePlusIcon" label="Add participant" />
+      <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-outline-circle-plus" label="Add participant" />
     </div>
   </div>
 
@@ -344,7 +344,7 @@ const scheduledAtInput = useTemplateRef('scheduledAtInput') // привязка 
     <B24InputDate ref="scheduledAtInput" v-model="state.scheduledAt" class="w-full">
       <template #trailing>
         <B24Popover :reference="scheduledAtInput?.inputsRef[3]?.$el">
-          <B24Button color="air-tertiary-no-accent" size="sm" :icon="CalendarIcon" aria-label="Select a date" class="px-0" />
+          <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-outline-calendar" aria-label="Select a date" class="px-0" />
           <template #content>
             <B24Calendar v-model="state.scheduledAt" class="p-2" />
           </template>

@@ -70,13 +70,14 @@ describe('рецепт «Таблица сделок CRM» (UI + SDK + Icons)', 
     expect(md).toContain('https://b24-icons.bx-shef.by/')
   })
 
-  it('код: настоящие имена пакетов и методов SDK, таблица, иконки-компоненты', () => {
+  it('код: настоящие имена пакетов и методов SDK, таблица, иконки-строки', () => {
     const md = read(file)
     expect(md).toContain(`from '@bxshefby/b24jssdk'`)
     expect(md).toContain('initializeB24Frame()')
     expect(md).toContain('actions.v2.callList.make')
     expect(md).toContain('<B24Table')
-    expect(md).toContain('@bitrix24/b24icons-vue/')
+    expect(md).toContain('i-bx24-')
+    expect(md).not.toContain('@bitrix24/b24icons-vue')
     // удалённые в SDK 3.0.0 сокращения не используем
     expect(md).not.toMatch(/\.callListMethod\(|\.callMethod\(|\.fetchListMethod\(/)
   })

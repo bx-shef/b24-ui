@@ -3,8 +3,6 @@ import type { ToasterProps } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/toaster'
 import themeToast from '#build/b24ui/toast'
 import { useAppConfig } from '#imports'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import NotificationIcon from '@bitrix24/b24icons-vue/outline/NotificationIcon'
 
 const colors = Object.keys(themeToast.variants.color) as Array<keyof typeof themeToast.variants.color>
 const positions = Object.keys(theme.variants.position)
@@ -49,17 +47,17 @@ const templates = (id: number) => [
   {
     title: `Title for toast ${id}`,
     description: `${getRandomString(messageList)}Description for toast ${id}`,
-    icon: RocketIcon,
+    icon: 'i-bx24-main-rocket',
     color: getRandomString(airColors.value)
   },
   {
     title: `Title for toast ${id}`,
-    icon: RocketIcon,
+    icon: 'i-bx24-main-rocket',
     color: getRandomString(airColors.value)
   },
   {
     description: `${getRandomString(messageList)}Description for toast ${id}`,
-    icon: RocketIcon,
+    icon: 'i-bx24-main-rocket',
     color: getRandomString(airColors.value)
   },
   {
@@ -87,7 +85,7 @@ const templates = (id: number) => [
   },
   {
     title: `Title for toast ${id}`,
-    icon: RocketIcon,
+    icon: 'i-bx24-main-rocket',
     color: getRandomString(airColors.value),
     actions: [
       {
@@ -110,7 +108,7 @@ const templates = (id: number) => [
     description: `File successfully deleted`,
     color: getRandomString(airColors.value),
     close: false,
-    icon: RocketIcon,
+    icon: 'i-bx24-main-rocket',
     actions: [{
       label: 'Cancel',
       color: 'air-tertiary-accent' as const,
@@ -187,7 +185,7 @@ function removeToast() {
 
     <div class="max-w-[550px] mx-auto px-[60px] py-5xl rounded-[24px] flex flex-col items-center justify-center gap-lg">
       <B24Avatar
-        :icon="NotificationIcon"
+        icon="i-bx24-outline-notification"
         alt="Toast"
         size="3xl"
         :b24ui="{

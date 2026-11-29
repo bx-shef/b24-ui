@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Direction, ToasterProps } from '@bxshefby/b24ui-nuxt'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
 
 const route = useRoute()
 const router = useRouter()
@@ -50,7 +49,7 @@ defineShortcuts({
         class="light:bg-(--ui-color-base-0)/5"
       >
         <template #header="{ collapsed }">
-          <B24DashboardSidebarCollapse :icon="HamburgerMenuIcon" class="size-9 px-2" />
+          <B24DashboardSidebarCollapse icon="i-bx24-outline-hamburger-menu" class="size-9 px-2" />
           <NuxtLink to="/" class="text-(--b24ui-typography-label-color) inline-flex" aria-label="Home">
             <Logo v-if="!collapsed" class="h-5 w-auto shrink-0 text-(--b24ui-typography-label-color)" />
           </NuxtLink>

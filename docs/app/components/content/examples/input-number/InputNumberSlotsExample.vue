@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import ArrowToTheLeftIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheLeftIcon'
-import ArrowToTheRightIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheRightIcon'
 
 const value = ref(5)
 </script>
@@ -9,11 +7,11 @@ const value = ref(5)
 <template>
   <B24InputNumber v-model="value">
     <template #decrement>
-      <B24Button size="md" rounded :icon="ArrowToTheLeftIcon" />
+      <B24Button size="md" rounded icon="i-bx24-actions-arrow-to-the-left" />
     </template>
 
     <template #increment>
-      <B24Button size="md" rounded :icon="ArrowToTheRightIcon" />
+      <B24Button size="md" rounded icon="i-bx24-actions-arrow-to-the-right" />
     </template>
   </B24InputNumber>
 </template>

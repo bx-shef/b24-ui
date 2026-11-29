@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import type { DescriptionListItem, ButtonProps } from '@bxshefby/b24ui-nuxt'
-import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
-import DotsIcon from '@bitrix24/b24icons-vue/button/DotsIcon'
 
 const action = (color: string): ButtonProps[] => [
   {
-    icon: DotsIcon,
+    icon: 'i-bx24-button-dots-black',
     color: color as any,
     onClick() {
       console.log('Действие нажато')
@@ -38,7 +36,7 @@ const multipleActions = (color: string): ButtonProps[] => [
   {
     label: 'И ещё одно',
     color: color as any,
-    icon: SignIcon,
+    icon: 'i-bx24-main-sign',
     onClick() {
       console.log('И ещё одно нажато')
     }
@@ -46,7 +44,7 @@ const multipleActions = (color: string): ButtonProps[] => [
   {
     label: 'Последнее',
     color: color as any,
-    icon: DotsIcon,
+    icon: 'i-bx24-button-dots-black',
     onClick() {
       console.log('Последнее нажато')
     }

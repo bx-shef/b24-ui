@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { CommandPaletteItem } from '@bxshefby/b24ui-nuxt'
-import TagIcon from '@bitrix24/b24icons-vue/outline/TagIcon'
 
 const items = ref([
   {
@@ -32,7 +31,7 @@ const label = ref([])
 <template>
   <B24Popover :content="{ side: 'right', align: 'start' }">
     <B24Button
-      :icon="TagIcon"
+      icon="i-bx24-outline-tag"
       label="Выберите метки"
     />
 

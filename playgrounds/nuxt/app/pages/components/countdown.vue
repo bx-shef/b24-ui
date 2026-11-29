@@ -5,12 +5,6 @@ import B24Countdown from '@bxshefby/b24ui-nuxt/components/Countdown.vue'
 import ExampleGrid from '../../components/ExampleGrid.vue'
 import ExampleCard from '../../components/ExampleCard.vue'
 import ExampleCardSubTitle from '../../components/ExampleCardSubTitle.vue'
-import PlayIcon from '@bitrix24/b24icons-vue/button/PlayIcon'
-import StopIcon from '@bitrix24/b24icons-vue/button/StopIcon'
-import StopHandIcon from '@bitrix24/b24icons-vue/main/StopHandIcon'
-import Refresh5Icon from '@bitrix24/b24icons-vue/actions/Refresh5Icon'
-import Clock2Icon from '@bitrix24/b24icons-vue/main/Clock2Icon'
-import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 
 const sizes = Object.keys(theme.variants.size) as Array<keyof typeof theme.variants.size>
 
@@ -168,7 +162,7 @@ const onCountdownRoundStop = () => {
           <B24Countdown
             :size="size"
             seconds="60"
-            :icon="Clock2Icon"
+            icon="i-bx24-main-clock-2"
           />
           <B24Countdown
             :size="size"
@@ -216,7 +210,7 @@ const onCountdownRoundStop = () => {
           class="text-(--b24ui-typography-label-color)"
           :seconds="secondsShortV2"
           :need-start-immediately="false"
-          :icon="Clock2Icon"
+          icon="i-bx24-main-clock-2"
           @end="onCountdownV2End"
         />
         <B24Button
@@ -251,7 +245,7 @@ const onCountdownRoundStop = () => {
             <B24Button
               :disabled="countingControl"
               size="sm"
-              :icon="PlayIcon"
+              icon="i-bx24-button-play-black"
               color="air-primary-success"
               @click="onControlStart"
             />
@@ -261,7 +255,7 @@ const onCountdownRoundStop = () => {
             <B24Button
               :disabled="!countingControl"
               size="sm"
-              :icon="StopIcon"
+              icon="i-bx24-button-stop-black"
               color="air-primary"
               @click="onControlStop"
             />
@@ -270,7 +264,7 @@ const onCountdownRoundStop = () => {
             <B24Button
               :disabled="!countingControl"
               size="sm"
-              :icon="StopHandIcon"
+              icon="i-bx24-main-stop-hand"
               color="air-tertiary"
               @click="onControlAbort"
             />
@@ -279,7 +273,7 @@ const onCountdownRoundStop = () => {
             <B24Button
               :disabled="!countingControl"
               size="sm"
-              :icon="Refresh5Icon"
+              icon="i-bx24-actions-refresh-5"
               color="air-tertiary"
               @click="onControlRestart"
             />
@@ -311,7 +305,8 @@ const onCountdownRoundStop = () => {
               @end="onCountdownRoundEnd"
               @click="onCountdownRoundEnd"
             />
-            <Cross30Icon
+            <B24Icon
+              name="i-bx24-actions-cross-30"
               class="cursor-pointer size-full opacity-0 group-hover:opacity-100 text-(--b24ui-typography-legend-color) group-hover:text-(--b24ui-typography-legend-color) absolute inset-x-0 inset-y-0 z-20"
               @click="onCountdownRoundEnd"
             />

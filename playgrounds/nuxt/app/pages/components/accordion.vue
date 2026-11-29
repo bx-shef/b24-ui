@@ -1,40 +1,33 @@
 <script setup lang="ts">
 import type { AccordionItem } from '@bxshefby/b24ui-nuxt'
-import CollapseIcon from '@bitrix24/b24icons-vue/actions/CollapseIcon'
-import InfoIcon from '@bitrix24/b24icons-vue/button/InfoIcon'
-import Download3Icon from '@bitrix24/b24icons-vue/actions/Download3Icon'
-import ThemeIcon from '@bitrix24/b24icons-vue/outline/ThemeIcon'
-import FlipchartIcon from '@bitrix24/b24icons-vue/main/FlipchartIcon'
-import LayersIcon from '@bitrix24/b24icons-vue/outline/LayersIcon'
-import ServicesIcon from '@bitrix24/b24icons-vue/outline/ServicesIcon'
 
 const items = [{
   label: 'Getting Started',
-  icon: InfoIcon,
+  icon: 'i-bx24-button-info-black',
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.'
 }, {
   label: 'Installation',
-  icon: Download3Icon,
+  icon: 'i-bx24-actions-download-3',
   disabled: true,
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.'
 }, {
   label: 'Theming',
-  icon: ThemeIcon,
+  icon: 'i-bx24-outline-theme',
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.'
 }, {
   label: 'Layouts',
-  icon: FlipchartIcon,
+  icon: 'i-bx24-main-flipchart',
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.'
 }, {
   label: 'Components',
   slot: 'test' as const,
-  icon: LayersIcon,
-  trailingIcon: CollapseIcon,
+  icon: 'i-bx24-outline-layers',
+  trailingIcon: 'i-bx24-actions-collapse',
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.'
 }, {
   label: 'Utilities',
   slot: 'custom' as const,
-  icon: ServicesIcon,
+  icon: 'i-bx24-outline-services',
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.'
 }] satisfies AccordionItem[]
 

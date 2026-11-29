@@ -1,26 +1,22 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MailIcon from '@bitrix24/b24icons-vue/outline/MailIcon'
-import ContactIcon from '@bitrix24/b24icons-vue/outline/ContactIcon'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
 
 const open = ref(true)
 
 const items: NavigationMenuItem[] = [
   {
     label: 'Главная',
-    icon: HomeIcon,
+    icon: 'i-bx24-outline-home',
     active: true
   },
   {
     label: 'Входящие',
-    icon: MailIcon,
+    icon: 'i-bx24-outline-mail',
     badge: '4'
   },
   {
     label: 'Контакты',
-    icon: ContactIcon
+    icon: 'i-bx24-outline-contact'
   }
 ]
 </script>
@@ -30,7 +26,7 @@ const items: NavigationMenuItem[] = [
     <B24Header title="Заголовок" toggle-side="left" :b24ui="{ container: 'px-4!' }">
       <template #toggle>
         <B24Button
-          :icon="HamburgerMenuIcon"
+          icon="i-bx24-outline-hamburger-menu"
           color="air-tertiary"
           aria-label="Переключить боковое меню"
           @click="open = !open"

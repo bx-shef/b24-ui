@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/main/CircleCheckIcon'
 import MockContentLongString from '../../components/MockContentLongString.vue'
 import MockContentLongText from '../../components/MockContentLongText.vue'
 import MockContentUploadFile from '../../components/MockContentUploadFile.vue'
@@ -10,8 +8,8 @@ import MockContentUploadFile from '../../components/MockContentUploadFile.vue'
 const LazyModalExample = defineAsyncComponent(() => import('../../components/ModalExample.vue'))
 
 const proBenefits: NavigationMenuItem[] = [
-  { label: 'Unlimited monitored lines', icon: CircleCheckIcon },
-  { label: 'AI defect detection on camera streams', icon: CircleCheckIcon }
+  { label: 'Unlimited monitored lines', icon: 'i-bx24-main-circle-check' },
+  { label: 'AI defect detection on camera streams', icon: 'i-bx24-main-circle-check' }
 ]
 
 const attrs = reactive({
@@ -214,7 +212,7 @@ function openModal() {
                 label="Upgrade to Pro"
                 color="air-primary"
                 size="lg"
-                :trailing-icon="ArrowRightLIcon"
+                trailing-icon="i-bx24-outline-arrow-right-l"
               />
               <B24ModalDialogClose>
                 <B24Button label="Remind me later" color="air-tertiary-accent" />

@@ -1,15 +1,4 @@
 <script setup lang="ts">
-import BellIcon from '@bitrix24/b24icons-vue/main/BellIcon'
-import ClockIcon from '@bitrix24/b24icons-vue/outline/ClockIcon'
-import UserGroupIcon from '@bitrix24/b24icons-vue/common-b24/UserGroupIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
-import TaskListIcon from '@bitrix24/b24icons-vue/outline/TaskListIcon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
-import PersonPlus2Icon from '@bitrix24/b24icons-vue/crm/PersonPlus2Icon'
-
 const soundEnabled = ref(true)
 const autoDeleteEnabled = ref(false)
 </script>
@@ -46,7 +35,7 @@ const autoDeleteEnabled = ref(false)
           <B24Avatar alt="Олег Кузнецов" />
         </B24AvatarGroup>
         <B24Button
-          :icon="PersonPlus2Icon"
+          icon="i-bx24-crm-person-plus-2"
           label="Добавить"
           color="air-secondary-accent-2"
           size="xs"
@@ -57,7 +46,7 @@ const autoDeleteEnabled = ref(false)
     <!-- Строки с переключателями: иконка снаружи, пропс label у B24Switch связывает переключатель с текстом для доступности -->
     <div class="py-1">
       <div class="flex items-center gap-3 px-4 py-2.5">
-        <BellIcon class="size-5 shrink-0 text-description" aria-hidden="true" />
+        <B24Icon name="i-bx24-main-bell" class="size-5 shrink-0 text-description" aria-hidden="true" />
         <B24Switch
           v-model="soundEnabled"
           label="Звук"
@@ -69,7 +58,7 @@ const autoDeleteEnabled = ref(false)
       </div>
       <div class="px-4 py-2.5">
         <div class="flex items-center gap-3">
-          <ClockIcon class="size-5 shrink-0 text-description" aria-hidden="true" />
+          <B24Icon name="i-bx24-outline-clock" class="size-5 shrink-0 text-description" aria-hidden="true" />
           <B24Switch
             v-model="autoDeleteEnabled"
             label="Автоудаление сообщений"
@@ -92,16 +81,16 @@ const autoDeleteEnabled = ref(false)
     <!-- Информационные строки -->
     <div class="py-1">
       <div class="flex items-center gap-3 px-4 py-2.5">
-        <UserGroupIcon class="size-5 shrink-0 text-description" aria-hidden="true" />
+        <B24Icon name="i-bx24-common-b24-user-group" class="size-5 shrink-0 text-description" aria-hidden="true" />
         <span class="flex-1 text-sm text-label">Групповой чат</span>
       </div>
       <div class="flex items-center gap-3 px-4 py-2.5">
-        <AiStarsIcon class="size-5 shrink-0 text-description" aria-hidden="true" />
+        <B24Icon name="i-bx24-outline-ai-stars" class="size-5 shrink-0 text-description" aria-hidden="true" />
         <span class="flex-1 text-sm text-label">Избранное</span>
         <B24Badge :label="0" color="air-secondary-accent" size="xs" square />
       </div>
       <div class="flex items-center gap-3 px-4 py-2.5">
-        <LinkIcon class="size-5 shrink-0 text-description" aria-hidden="true" />
+        <B24Icon name="i-bx24-outline-link" class="size-5 shrink-0 text-description" aria-hidden="true" />
         <span class="flex-1 text-sm text-label">Ссылки из сообщений</span>
         <B24Badge :label="18" color="air-secondary-accent" size="xs" square />
       </div>
@@ -113,7 +102,7 @@ const autoDeleteEnabled = ref(false)
         Медиа и файлы
       </h3>
       <B24Empty
-        :icon="ImageIcon"
+        icon="i-bx24-outline-image"
         title="Нет медиа и файлов"
         size="xs"
         color="air-tertiary"
@@ -127,10 +116,10 @@ const autoDeleteEnabled = ref(false)
         <h3 class="text-xs text-description font-semibold">
           Задачи
         </h3>
-        <B24Button :icon="PlusLIcon" label="Добавить" color="air-secondary-accent-2" size="xs" />
+        <B24Button icon="i-bx24-outline-plus-l" label="Добавить" color="air-secondary-accent-2" size="xs" />
       </div>
       <B24Empty
-        :icon="TaskListIcon"
+        icon="i-bx24-outline-task-list"
         title="Нет задач"
         size="xs"
         color="air-tertiary"
@@ -144,10 +133,10 @@ const autoDeleteEnabled = ref(false)
         <h3 class="text-xs text-description font-semibold">
           Встречи
         </h3>
-        <B24Button :icon="PlusLIcon" label="Добавить" color="air-secondary-accent-2" size="xs" />
+        <B24Button icon="i-bx24-outline-plus-l" label="Добавить" color="air-secondary-accent-2" size="xs" />
       </div>
       <B24Empty
-        :icon="CalendarIcon"
+        icon="i-bx24-outline-calendar"
         title="Нет встреч"
         size="xs"
         color="air-tertiary"
