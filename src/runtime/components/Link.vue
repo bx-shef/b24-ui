@@ -121,7 +121,7 @@ interface NuxtLinkDefaultSlotProps {
 </script>
 
 <script setup lang="ts">
-import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount } from 'vue'
+import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount, Comment } from 'vue'
 import { isEqual } from 'ohash/utils'
 import { useForwardProps, Slot } from 'reka-ui'
 import { defu } from 'defu'
@@ -148,6 +148,17 @@ defineSlots<LinkSlots>()
 const route = useRoute()
 const appConfig = useAppConfig() as Link['AppConfig']
 const nuxtApp = useNuxtApp()
+
+// A Nuxt app without `pages/` has no vue-router: Nuxt registers its own
+// `RouterLink`, which returns the slot's vnode array as is — a Fragment in the
+// browser — while on the server `NuxtLink` unwraps a one-vnode slot into the
+// vnode itself. One link, `<a>` in the HTML and a Fragment on the client:
+// "Hydration completed but contains mismatches". Two vnodes are never
+// unwrapped on either side (vue-router's `RouterLink` does the same for one),
+// so the stub gets an empty comment after the link and both ends agree.
+// Decided the way `NuxtLink` itself does: vue-router's `RouterLink` carries `useLink`.
+const routerLink = nuxtApp.vueApp.component('RouterLink') as { useLink?: unknown } | undefined
+const hasRouterLink = typeof routerLink === 'object' && !!routerLink.useLink
 
 // Everything on this list is ours and means nothing to `NuxtLink`. Anything
 // missing from it is forwarded, and a prop `NuxtLink` does not declare becomes
@@ -379,7 +390,7 @@ onBeforeUnmount(() => {
 
 <template>
   <NuxtLink
-    v-if="isInternalLink"
+    v-if="isInternalLink && hasRouterLink"
     v-slot="{ href, navigate, route: linkRoute, isActive, isExactActive, ...rest }"
     v-bind="nuxtLinkProps"
     :to="to"
@@ -423,6 +434,54 @@ onBeforeUnmount(() => {
     >
       <slot :active="isLinkActive({ route: linkRoute, isActive, isExactActive })" />
     </B24LinkBase>
+  </NuxtLink>
+
+  <NuxtLink
+    v-else-if="isInternalLink"
+    v-slot="{ href, navigate, route: linkRoute, isActive, isExactActive, ...rest }"
+    v-bind="nuxtLinkProps"
+    :to="to"
+    custom
+  >
+    <Slot v-if="custom">
+      <slot
+        v-bind="{
+          ...$attrs,
+          ...(exact && isExactActive ? { 'aria-current': props.ariaCurrentValue } : {}),
+          as,
+          type,
+          disabled,
+          href,
+          navigate,
+          rel,
+          target: (rest as NuxtLinkDefaultSlotProps).target,
+          isExternal: (rest as NuxtLinkDefaultSlotProps).isExternal,
+          active: isLinkActive({ route: linkRoute, isActive, isExactActive }),
+          ...((rest as NuxtLinkDefaultSlotProps).prefetched && prefetchedClass ? { class: prefetchedClass } : {}),
+          ...getPrefetchListeners(rest as NuxtLinkDefaultSlotProps, $attrs, linkRoute)
+        }"
+      />
+    </Slot>
+    <B24LinkBase
+      v-else
+      v-bind="{
+        ...$attrs,
+        ...(exact && isExactActive ? { 'aria-current': props.ariaCurrentValue } : {}),
+        as,
+        type,
+        disabled,
+        href,
+        navigate,
+        rel,
+        target: (rest as NuxtLinkDefaultSlotProps).target,
+        isExternal: (rest as NuxtLinkDefaultSlotProps).isExternal,
+        ...getPrefetchListeners(rest as NuxtLinkDefaultSlotProps, $attrs, linkRoute)
+      }"
+      :class="resolveLinkClass({ route: linkRoute, isActive, isExactActive, prefetched: (rest as NuxtLinkDefaultSlotProps).prefetched })"
+    >
+      <slot :active="isLinkActive({ route: linkRoute, isActive, isExactActive })" />
+    </B24LinkBase>
+    <component :is="Comment" />
   </NuxtLink>
 
   <Slot v-else-if="custom">

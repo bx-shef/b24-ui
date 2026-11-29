@@ -132,6 +132,17 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   the same range — `package.json`, `docs/package.json`, **and each of**
   `playgrounds/{nuxt,vue,repl}/package.json`. After bumping, confirm parity
   with `node -e "..."` (check nuxt/vue/repl), then regenerate the lockfile once.
+- **`B24Link` stays two vnodes inside `NuxtLink custom` while `RouterLink` is Nuxt's own stub.** A Nuxt
+  app without `pages/` has no vue-router: `nuxt/dist/app/plugins/router.js` registers a `RouterLink` that
+  returns the slot's vnode array as is — a Fragment in the browser — while on the server `NuxtLink`
+  (`renderStaticCustomLink`) unwraps a slot of exactly one vnode into the vnode. HTML has `<a>`, the client
+  expects a Fragment: "Hydration completed but contains mismatches", reproduced by `pnpm test:smoke`
+  (the fixture has no `pages/`). vue-router's own `RouterLink` unwraps one vnode on both sides, so nothing
+  differs there. `Link.vue` therefore has two copies of the internal-link template: with vue-router
+  (`hasRouterLink`, `RouterLink.useLink` present, as `NuxtLink` checks it) the single vnode, otherwise the
+  link plus an empty comment; the comment keeps the array at two vnodes on both ends. Upstream nuxt/ui
+  `Link.vue` has no such branch — when porting a change to the internal-link template, change both copies;
+  `test/components/nuxt/LinkHydration.spec.ts` and the smoke run fail if one is dropped.
 - **Icons pass `isUnsafeIcon`; a string icon reaches `:is` only as `B24Icon`.** Upstream guards
   icons in `Icon.vue` and renders them with `<UIcon :name>` everywhere; here icons are rendered with
   `<Component :is>` / `h()` in dozens of components, so the guard lives in two places. `useComponentProps`

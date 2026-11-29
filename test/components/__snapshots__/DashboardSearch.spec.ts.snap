@@ -23,6 +23,7 @@ exports[`DashboardSearch > renders with b24ui correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -57,6 +58,7 @@ exports[`DashboardSearch > renders with class correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -91,6 +93,7 @@ exports[`DashboardSearch > renders with fullscreen correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -125,6 +128,7 @@ exports[`DashboardSearch > renders with groups correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -159,6 +163,7 @@ exports[`DashboardSearch > renders with icon correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -193,6 +198,7 @@ exports[`DashboardSearch > renders with loading correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -227,6 +233,7 @@ exports[`DashboardSearch > renders with placeholder correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -261,6 +268,7 @@ exports[`DashboardSearch > renders with size lg correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-2"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -295,6 +303,7 @@ exports[`DashboardSearch > renders with size md correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -329,6 +338,7 @@ exports[`DashboardSearch > renders with size sm correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-1.5"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -363,6 +373,7 @@ exports[`DashboardSearch > renders with size xl correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-2"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -397,6 +408,7 @@ exports[`DashboardSearch > renders with size xs correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-1"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -431,6 +443,7 @@ exports[`DashboardSearch > renders with size xss correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-1"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
@@ -465,6 +478,7 @@ exports[`DashboardSearch > renders without colorMode correctly 1`] = `
             <!--v-if--></span>
             <!--v-if--></span><span data-slot="itemTrailing" class="ms-auto inline-flex items-center gap-[6px]"><!--v-if--><!----></span>
           </a>
+          <!---->
         </div>
       </div>
     </div>
