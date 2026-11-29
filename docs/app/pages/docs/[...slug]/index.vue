@@ -214,6 +214,10 @@ function makeExplain() {
         <B24Separator v-if="surround?.filter(Boolean).length" class="my-4" />
 
         <B24ContentSurround :surround="(surround as any)" />
+
+        <B24Separator class="my-4" />
+
+        <PageFeedback />
       </B24Card>
     </B24PageBody>
 
