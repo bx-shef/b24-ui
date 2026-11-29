@@ -28,7 +28,7 @@ const { navigationMenuByCategory } = useNavigation(navigation!)
       <B24NavigationMenu
         :items="navigationMenuByCategory"
         orientation="vertical"
-        :b24ui="{ linkLeadingBadge: 'mt-auto -top-[4px] left-auto -right-[50px] bg-blue-500' }"
+        :b24ui="{ linkLeadingBadge: 'mt-auto -top-[4px] left-auto -right-[50px] bg-(--ui-color-accent-main-link)' }"
       />
     </div>
   </template>

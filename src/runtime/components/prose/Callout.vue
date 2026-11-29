@@ -27,7 +27,7 @@ export interface ProseCalloutSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
@@ -54,14 +54,16 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.cal
 // eslint-disable-next-line vue/no-dupe-keys
 const target = computed(() => props.target || (!!props.to && typeof props.to === 'string' && props.to.startsWith('http') ? '_blank' : undefined))
 
+const baseId = useId()
+
 const iconFromIconName = computed(() => resolveIcon(props.iconName))
 </script>
 
 <template>
-  <div v-bind="!props.to ? $attrs : {}" data-slot="base" :class="b24ui.base({ class: props.class })">
+  <div v-bind="!props.to ? $attrs : {}" :id="props.to ? baseId : undefined" data-slot="base" :class="b24ui.base({ class: props.class })">
     <B24Link
       v-if="props.to"
-      v-bind="{ to: props.to, target, ...$attrs }"
+      v-bind="{ 'to': props.to, target, 'aria-labelledby': $attrs['aria-label'] ? undefined : baseId, ...$attrs }"
       class="focus:outline-none"
       raw
     >

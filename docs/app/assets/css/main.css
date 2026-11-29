@@ -61,3 +61,13 @@ html[data-framework="vue"] .nuxt-only {
 .dark .custom-scrollbar-transparent {
   scrollbar-color: hsla(0, 0%, 100%, 0.24) transparent;
 }
+
+/*
+ * Доступность: серый текст (подписи, описания, строчный код) — #828b95 даёт 3,4:1 на белом и 3:1 на
+ * #edeef0 (нужно 4,5:1). Токен светлой темы затемнён только на сайте документации.
+ */
+:root:not(.dark, .edge-light, .edge-dark),
+:root:not(.dark, .edge-dark) .base-mode,
+.light {
+  --ui-color-base-3: #5f6975;
+}

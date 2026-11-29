@@ -123,8 +123,8 @@ function onSubmit() {
         </h3>
         <div class="flex flex-col gap-3">
           <B24Input v-model="name" placeholder="Название сделки" icon="i-bx24-outline-search" class="w-full" />
-          <B24Select v-model="stage" :items="stages" class="w-full" />
-          <B24SelectMenu v-model="manager" :items="managers" placeholder="Ответственный" class="w-full" />
+          <B24Select v-model="stage" :items="stages" aria-label="Стадия" class="w-full" />
+          <B24SelectMenu v-model="manager" :items="managers" placeholder="Ответственный" aria-label="Ответственный" class="w-full" />
         </div>
       </section>
 

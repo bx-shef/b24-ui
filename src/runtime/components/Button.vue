@@ -246,7 +246,7 @@ const b24ui = computed(() => tv({
       </div>
       <div
         data-slot="baseLine"
-        :class="[b24ui.baseLine({ class: [props.b24ui?.baseLine] }), isLoading ? 'invisible' : '']"
+        :class="[b24ui.baseLine({ class: [props.b24ui?.baseLine] }), isLoading ? 'opacity-0' : '']"
       >
         <slot name="leading" :b24ui="b24ui">
           <Component
