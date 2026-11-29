@@ -139,6 +139,10 @@ function parseRpc(body: string): any {
 
 export async function callSdkTool(name: string, args: Record<string, unknown>, options: SdkCallOptions = {}) {
   const unavailable = { error: SDK_UNAVAILABLE }
+  const fail = (reason: string) => {
+    console.error('[api/ai] sdk docs unavailable:', { tool: name, reason })
+    return unavailable
+  }
   if (!isAllowedTool(name)) return { error: `Инструмент ${String(name)} недоступен: разрешены только ${Object.values(SDK_TOOLS).join(' и ')}.` }
   const url = options.url ?? SDK_MCP_URL
   if (!isSdkUrl(url)) return unavailable
@@ -162,15 +166,15 @@ export async function callSdkTool(name: string, args: Record<string, unknown>, o
       method: 'POST',
       redirect: 'error',
       signal: controller.signal,
-      headers: { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' },
+      headers: { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream', 'user-agent': 'b24-ui-docs-chat' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: checked } })
     })
-    if (!res.ok) return unavailable
+    if (!res.ok) return fail(`http_${res.status}`)
     const body = await readLimited(res, options.maxBytes ?? SDK_MAX_BYTES)
     if (body === null) return { error: 'Ответ SDK слишком большой. Уточни запрос или путь страницы.' }
     const message = parseRpc(body)
     const content = message?.result?.content
-    if (message?.error || !Array.isArray(content)) return unavailable
+    if (message?.error || !Array.isArray(content)) return fail('bad_response')
     let text = content.filter((part: any) => part?.type === 'text' && typeof part.text === 'string').map((part: any) => part.text).join('\n')
     if (message.result.isError) return { error: text.slice(0, 300) || unavailable.error, note: DATA_NOTE }
     const max = options.maxText ?? SDK_MAX_TEXT
@@ -180,8 +184,10 @@ export async function callSdkTool(name: string, args: Record<string, unknown>, o
     const value = { source: 'b24-js-sdk', url: SDK_MCP_URL, data: text, note: DATA_NOTE }
     cacheSet(key, value, now)
     return value
-  } catch {
-    return unavailable
+  } catch (error) {
+    // причина — только в журнал сервера и только опознавательные поля: сеть контейнера (DNS, исходящие), таймаут, разбор
+    const cause = (error as { cause?: { code?: string } })?.cause
+    return fail(controller.signal.aborted ? 'aborted_or_timeout' : `${(error as Error)?.name ?? 'Error'}${cause?.code ? `:${cause.code}` : ''}`)
   } finally {
     clearTimeout(timer)
     options.signal?.removeEventListener('abort', onAbort)

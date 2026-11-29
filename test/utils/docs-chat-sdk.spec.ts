@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { beforeEach, describe, it, expect, vi } from 'vitest'
 import { SDK_BUDGET_EXHAUSTED, SDK_CACHE_MAX, SDK_CACHE_TTL_MS, SDK_MAX_CALLS, clearSdkCache, createSdkBudget, SDK_HOST, SDK_MCP_URL, SDK_TOOLS, SDK_UNAVAILABLE, callSdkTool, checkSdkArgs } from '../../docs/server/utils/sdkDocs'
 
@@ -10,7 +12,11 @@ const rpc = (text: string, isError = false) => JSON.stringify({ jsonrpc: '2.0', 
 const reply = (body: string, init: ResponseInit = {}) => new Response(body, { status: 200, ...init })
 
 describe('чат: прокси к MCP SDK', () => {
-  beforeEach(() => clearSdkCache())
+  beforeEach(() => {
+    clearSdkCache()
+    // отказы пишут причину в журнал сервера; консоль в тестах под запретом
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
 
   it('успех: JSON-RPC tools/call на хост SDK с константным именем инструмента', async () => {
     const fetch = vi.fn(async () => reply(rpc('{"product":"@bxshefby/b24jssdk","version":"3.1.0"}')))
@@ -162,5 +168,32 @@ describe('чат: прокси к MCP SDK', () => {
     const pending = callSdkTool(SDK_TOOLS.search, { query: 'batch' }, { fetch, signal: outer.signal, timeoutMs: 60000 })
     outer.abort()
     expect(((await pending) as any).error).toBe(SDK_UNAVAILABLE)
+  })
+
+  // Живые ответы SDK (снято с b24-js-sdk.bx-shef.by): обычный JSON без `jsonrpc`/`id` и без `isError`, `content-type: application/json`.
+  const live = (name: string) => readFileSync(resolve(process.cwd(), `test/utils/__fixtures__/sdk-live-${name}.json`), 'utf8')
+
+  it('настоящий формат ответа SDK: поиск и страница читаются', async () => {
+    const search: any = await callSdkTool(SDK_TOOLS.search, { query: 'batch', limit: 2 }, { fetch: async () => reply(live('search-documentation')) })
+    expect(search.error).toBeUndefined()
+    expect(JSON.parse(search.data).results[0].sourceUrl).toMatch(/^https:\/\/b24-js-sdk\.bx-shef\.by\/docs\//)
+
+    const page: any = await callSdkTool(SDK_TOOLS.get, { path: '/docs/actions/batch' }, { fetch: async () => reply(live('get-documentation-page')) })
+    expect(page.error).toBeUndefined()
+    expect(page.data).toContain('canonical_url')
+    expect(page.data).toContain('# Batch.make')
+  })
+
+  it('причина отказа пишется в журнал сервера без тела ответа', async () => {
+    const log = vi.mocked(console.error)
+    log.mockClear()
+    await callSdkTool(SDK_TOOLS.search, { query: 'batch' }, { fetch: async () => reply('секрет', { status: 503 }) })
+    await callSdkTool(SDK_TOOLS.search, { query: 'batch2' }, { fetch: async () => {
+      throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ENOTFOUND' } })
+    } })
+    const logged = JSON.stringify(log.mock.calls)
+    expect(logged).toContain('http_503')
+    expect(logged).toContain('TypeError:ENOTFOUND')
+    expect(logged).not.toContain('секрет')
   })
 })

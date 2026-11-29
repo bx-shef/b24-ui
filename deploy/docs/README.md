@@ -49,6 +49,11 @@
 - **Без ключа** (значение по умолчанию) чата на сайте нет: кнопок нет, `POST /api/ai` отвечает 404, к провайдеру
   запросы не уходят. Страницы предрендерены без ключа, поэтому браузер спрашивает у сервера `GET /api/ai/status` —
   пересборка образа для включения чата не нужна.
+- **Документация JS SDK в чате.** Сервер чата сам ходит по HTTPS на `b24-js-sdk.bx-shef.by:443` (`POST /mcp/`, ответ JSON или SSE).
+  Контейнеру нужны исходящий DNS и HTTPS на этот хост; редиректы запрещены. Не вышло — чат отвечает «документация SDK недоступна»,
+  а причина пишется в журнал контейнера (`docker logs`): строка `[api/ai] sdk docs unavailable: { tool, reason }`, где `reason` —
+  `http_<код>`, `aborted_or_timeout` (8 с), `bad_response` или код сети (`TypeError:ENOTFOUND`, `…:ECONNREFUSED`, `…:ETIMEDOUT`).
+  Проверка из контейнера: `docker exec <контейнер> node -e "fetch('https://b24-js-sdk.bx-shef.by/mcp/',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'b24-jssdk-search-documentation',arguments:{query:'batch'}}})}).then(r=>console.log(r.status),e=>console.log(e.cause))"`.
 - **Защита.** Маршрут публичный, поэтому сервер ограничивает частоту: 20 запросов за 10 минут с одного адреса,
   400 за 10 минут и 2000 за сутки на весь чат (ответ 429 с `Retry-After` и понятным текстом). Адрес IPv6 считается по сети /64.
   Размер: не больше 40 сообщений в беседе, 2000 знаков в вопросе, 2 МБ тела (предел действует на само чтение, chunked не

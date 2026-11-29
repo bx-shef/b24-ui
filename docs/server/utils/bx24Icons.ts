@@ -68,8 +68,8 @@ export function getBx24Icon(name: string) {
     svg,
     variants: group?.variants.map(v => `i-bx24-${v.name}`) ?? [],
     usage: {
-      // строковые иконки в пропах b24-ui — после bx-shef/b24-ui#69; до этого — <Icon> из @nuxt/icon
-      b24ui: `<B24Button icon="i-bx24-${short}" /> <!-- строковый icon: после bx-shef/b24-ui#69 -->`,
+      // строковые иконки в пропах b24-ui — с 2.17.0
+      b24ui: `<B24Button icon="i-bx24-${short}" /> <!-- строковый icon: с b24-ui 2.17.0 -->`,
       nuxtIcon: `<Icon name="i-bx24-${short}" />`,
       vue: `<Icon icon="bx24:${short}" /> <!-- @iconify/vue + addCollection(icons) из @bxshefby/icons-json -->`,
       react: `<Icon icon="bx24:${short}" /> {/* @iconify/react + addCollection(icons) */}`
