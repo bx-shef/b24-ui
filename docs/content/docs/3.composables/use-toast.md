@@ -4,10 +4,7 @@ description: 'Композабл для показа уведомлений (toa
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/composables/useToast.ts
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/toast
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/composables/useToast.ts
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/composables/use-toast
@@ -28,7 +25,7 @@ name: 'use-toast-example'
 - Уведомление удаляется из состояния с задержкой 200 мс, чтобы успела отработать анимация исчезновения.
 
 ::warning
-Оберните приложение в компонент [`App`](/docs/components/app/): он использует наш компонент [`Toaster`](https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/Toaster.vue), а тот — компонент [`ToastProvider`](https://reka-ui.com/docs/components/toast#provider) из Reka UI.
+Оберните приложение в компонент [`App`](/docs/components/app/): он использует наш компонент [`Toaster`](https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Toaster.vue), а тот — компонент [`ToastProvider`](https://reka-ui.com/docs/components/toast#provider) из Reka UI.
 ::
 
 ::tip{to="/docs/components/toast/"}

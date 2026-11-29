@@ -4,10 +4,10 @@ description: Определяет текущую платформу (мобил�
 links:
   - label: useDevice
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/composables/useDevice.ts
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/composables/useDevice.ts
   - label: plugin Platform
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/plugins/platform.ts
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/plugins/platform.ts
 ---
 
 ## Использование {#usage}
@@ -90,7 +90,7 @@ name: 'use-device-screen-flags-in-template-logic-example'
 
 ### Вместе с классами Tailwind CSS {#combine-with-tailwind-css-classes}
 
-[Плагин](https://github.com/bitrix24/b24ui/blob/main/src/runtime/plugins/platform.ts) уже добавляет тегу `<html>` атрибуты `data-platform` и `data-version`, поэтому в шаблонах можно сразу использовать [варианты Tailwind](https://github.com/bitrix24/b24ui/blob/09b6f208a51d85703770ac599b742c844259a0b3/src/runtime/index.css#L10) вроде `bitrix-mobile:`.
+[Плагин](https://github.com/bx-shef/b24-ui/blob/main/src/runtime/plugins/platform.ts) уже добавляет тегу `<html>` атрибуты `data-platform` и `data-version`, поэтому в шаблонах можно сразу использовать [варианты Tailwind](https://github.com/bitrix24/b24ui/blob/09b6f208a51d85703770ac599b742c844259a0b3/src/runtime/index.css#L10) вроде `bitrix-mobile:`.
 
 ::component-example
 ---

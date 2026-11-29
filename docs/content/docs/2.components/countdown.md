@@ -9,10 +9,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/Countdown.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/countdown
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Countdown.vue
 ---
 
 ## Использование {#usage}

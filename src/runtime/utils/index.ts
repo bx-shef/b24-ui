@@ -396,6 +396,38 @@ export function getSlotChildrenText(children: any) {
   }).join('')
 }
 
+/**
+ * Strips the backticks at both ends of a string.
+ *
+ * Done by index, not with `/^`+|`+$/g`: the `` `+$ `` half is quadratic on a long run of
+ * backticks that is not at the end (CodeQL js/polynomial-redos), and this text comes from a page.
+ */
+function trimEdgeBackticks(text: string): string {
+  let start = 0
+  let end = text.length
+  while (start < end && text.charCodeAt(start) === 96) start++
+  while (end > start && text.charCodeAt(end - 1) === 96) end--
+  return text.slice(start, end)
+}
+
+/**
+ * Removes spaces and tabs before every line break.
+ *
+ * Linear on purpose: `/[ \t]+\n/g` retries from each position of a long run of spaces that is
+ * never followed by a newline, which is quadratic. The last line is left alone, as the regex
+ * left it (only whitespace followed by `\n` went), and `extractPromptText` trims it afterwards.
+ */
+function trimLineEnds(text: string): string {
+  const lines = text.split('\n')
+  for (let i = 0; i < lines.length - 1; i++) {
+    const line = lines[i]!
+    let end = line.length
+    while (end > 0 && (line.charCodeAt(end - 1) === 32 || line.charCodeAt(end - 1) === 9)) end--
+    lines[i] = line.slice(0, end)
+  }
+  return lines.join('\n')
+}
+
 const PROMPT_BLOCK_TAGS = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote'])
 
 function walkPromptElement(node: Node): string {
@@ -417,7 +449,7 @@ function walkPromptElement(node: Node): string {
   })
 
   if (PROMPT_BLOCK_TAGS.has(tag)) return `${inner}\n\n`
-  if (tag === 'pre') return `\n\`\`\`\n${inner.replace(/^`+|`+$/g, '')}\n\`\`\`\n\n`
+  if (tag === 'pre') return `\n\`\`\`\n${trimEdgeBackticks(inner)}\n\`\`\`\n\n`
   if (tag === 'ul' || tag === 'ol') return `${inner}\n`
   if (tag === 'li') return `- ${inner}\n`
   if (tag === 'br') return '\n'
@@ -443,8 +475,7 @@ function walkPromptElement(node: Node): string {
  */
 export function extractPromptText(el: Element | null | undefined): string {
   if (!el) return ''
-  return walkPromptElement(el)
-    .replace(/[ \t]+\n/g, '\n')
+  return trimLineEnds(walkPromptElement(el))
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }

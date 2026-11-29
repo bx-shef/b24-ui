@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 
@@ -18,10 +18,8 @@ import { describe, it, expect } from 'vitest'
  *   link without an icon — no warning, no failure. `splitter.md` shipped with
  *   `RekaIcon`, which has never existed; the convention for that link is an
  *   avatar (`/b24ui/avatar/rekaui.svg`), not an icon.
- * - **The Demo link.** It is typed by hand and points into a separate app, so a
- *   missing or misnamed `playgrounds/demo` page is a 404 nobody sees from here.
  *
- * All three are "does this resolve" checks against the tree, in the same spirit
+ * The two checks are "does this resolve" checks against the tree, in the same spirit
  * as `skill-manifest.spec.ts`, rather than a second list that would drift the
  * same way.
  */
@@ -29,8 +27,6 @@ import { describe, it, expect } from 'vitest'
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
 const COMPONENTS_DIR = 'docs/content/docs/2.components'
-const DEMO_PAGES_DIR = 'playgrounds/demo/app/pages/components'
-const DEMO_BASE = 'https://bitrix24.github.io/b24ui/demo/components/'
 
 /** Every component page, by slug — `0.index.md` is the category listing, not a component. */
 const pageSlugs = readdirSync(resolve(process.cwd(), COMPONENTS_DIR))
@@ -96,29 +92,10 @@ describe('docs component pages', () => {
     expect(unresolvable).toEqual([])
   })
 
-  it('points its Demo link at a demo playground page that exists', () => {
-    const broken = pageSlugs.flatMap((slug) => {
-      return [...frontMatters.get(slug)!.matchAll(new RegExp(`^\\s*to:\\s*${DEMO_BASE}(\\S*)$`, 'gm'))]
-        .map(match => match[1]!.replace(/\/$/, ''))
-        .filter(name => !existsSync(resolve(process.cwd(), DEMO_PAGES_DIR, `${name}.vue`)))
-        .map(name => `${slug}.md → ${DEMO_BASE}${name}`)
-    })
+  it('has no Demo link (the demo playground is gone)', () => {
+    const stale = pageSlugs.filter(slug => /^\s*iconName:\s*DemonstrationOnIcon$/m.test(frontMatters.get(slug)!)
+      || /bitrix24\.github\.io\/b24ui\/demo\//.test(frontMatters.get(slug)!))
 
-    expect(broken).toEqual([])
-  })
-})
-
-describe('demo playground navigation', () => {
-  const navigation = read('playgrounds/demo/app/composables/useNavigation.ts')
-  const listed = [...navigation.slice(navigation.indexOf('const components = ['), navigation.indexOf('].map(component'))
-    .matchAll(/^ {2}'([a-z0-9/-]+)',$/gm)].map(match => match[1]!)
-
-  it('lists a non-trivial number of components', () => {
-    expect(listed.length).toBeGreaterThan(50)
-  })
-
-  it('lists only pages that exist', () => {
-    const missing = listed.filter(name => !existsSync(resolve(process.cwd(), DEMO_PAGES_DIR, `${name}.vue`)))
-    expect(missing).toEqual([])
+    expect(stale).toEqual([])
   })
 })

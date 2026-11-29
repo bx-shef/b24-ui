@@ -12,10 +12,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/Table.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/table
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Table.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/table
@@ -41,7 +38,7 @@ class: '!p-0'
 ---
 ::
 
-::callout{to="https://github.com/bitrix24/b24ui/blob/main/docs/app/components/content/examples/table/TableExample.vue" aria-label="Посмотреть исходный код"}
+::callout{to="https://github.com/bx-shef/b24-ui/blob/main/docs/app/components/content/examples/table/TableExample.vue" aria-label="Посмотреть исходный код"}
 В этом примере показан самый частый случай использования `Table`. Исходный код доступен на GitHub.
 ::
 

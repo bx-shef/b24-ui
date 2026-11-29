@@ -125,15 +125,13 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 ## 2. Invariants you MUST preserve
 
 - **Dependency / playground manifests — mirror across ALL b24ui playgrounds.**
-  Upstream ships `playgrounds/{nuxt,vue,repl}`; b24ui has a **fourth**,
-  `playgrounds/demo`, with no upstream counterpart. When a port bumps a shared
-  dependency (e.g. a `chore(deps)` batch) or edits a playground manifest, apply
-  the **same** change to every b24ui manifest that pins that dep at the same
-  range — `package.json`, `docs/package.json`, **and each of**
-  `playgrounds/{nuxt,demo,vue,repl}/package.json`. After bumping, confirm parity
-  with `node -e "..."` diffing nuxt vs demo (and check vue/repl), then
-  regenerate the lockfile once. A dep that exists only in `nuxt` but not `demo`
-  (or vice-versa) is fine; a dep present in **both** must not drift.
+  b24ui ships the same three playgrounds as upstream, `playgrounds/{nuxt,vue,repl}`
+  (the fork-only `playgrounds/demo` was removed, see the 2026-11-29 entry). When a
+  port bumps a shared dependency (e.g. a `chore(deps)` batch) or edits a playground
+  manifest, apply the **same** change to every b24ui manifest that pins that dep at
+  the same range — `package.json`, `docs/package.json`, **and each of**
+  `playgrounds/{nuxt,vue,repl}/package.json`. After bumping, confirm parity
+  with `node -e "..."` (check nuxt/vue/repl), then regenerate the lockfile once.
 - **Icons pass `isUnsafeIcon` (b24ui has no `Icon` component).** Upstream guards
   icons in `Icon.vue`; here icons are rendered with `<Component :is>` / `h()` in dozens
   of components, so the guard lives in two places. `useComponentProps` ignores the value of
@@ -961,15 +959,9 @@ top to bottom:
    for raw/***.md`), and the skills reference links to exactly those URLs. Both
    new components were missing from it, and so were `empty` and
    `page-card-group`, for longer. Guarded in both directions now.
-6. `playgrounds/nuxt/app/pages/components/<name>.vue` **and**
-   `playgrounds/demo/app/pages/components/<name>.vue`. The demo page is not
-   optional: its docs page links to `https://bitrix24.github.io/b24ui/demo/components/<name>`,
-   and it is a different exercise — the nuxt playground is a scratch page, the
-   demo one wraps `<PlaygroundPage>` with `#controls` and drives the theme's
-   variants through `<Matrix>`. The guard checks that a Demo link resolves to a
-   file; it cannot require the page to exist in the first place, since 33 docs
-   pages legitimately have no Demo link at all.
-7. The component name in `useNavigation.ts` for **both** playgrounds, in the
+6. `playgrounds/nuxt/app/pages/components/<name>.vue`. There is no Demo page and
+   no Demo link on the docs page (the demo playground was removed on 2026-11-29).
+7. The component name in `playgrounds/nuxt/app/composables/useNavigation.ts`, in the
    list's alphabetical position.
 8. A row in `skills/b24-ui-nuxt/references/components.md`.
 
@@ -981,8 +973,7 @@ Front matter for the docs page, which upstream's file does not give you:
 - `category:` — decides the sidebar group, and must agree with the region you
   picked in `docs/nuxt.config.ts`.
 - `keywords:` — the docs search reads them; upstream's list is a good start.
-- `links:` — GitHub, then Demo (`iconName: DemonstrationOnIcon`, the URL from
-  point 6), then Nuxt UI, then the primitive. **The Reka link is an avatar, not
+- `links:` — GitHub (`https://github.com/bx-shef/b24-ui/blob/main/...`), then Nuxt UI, then the primitive. **The Reka link is an avatar, not
   an icon**: `label: <Name>` with `avatar: {src: /b24ui/avatar/rekaui.svg}`, as
   34 other pages have it. `iconName: RekaIcon` looks right and renders nothing —
   `resolveIcon()` returns `undefined` for a name outside
@@ -1105,3 +1096,4 @@ same bug facing the other way and needs reading rather than diffing.
 - 2026-11-24 — maintainer decision (bx-shef/b24-ui#7): the docs-site AI chat is back, on DeepSeek. Replaced the §2 **This fork has no AI chat** invariant (2026-09-24) with **The docs site has an AI chat on DeepSeek; the playgrounds do not**: provider, key and no-key behaviour, which upstream pieces are not ported (gateway, theme tools), the fork's own rate limit and history sanitising, and the `ai` / `@ai-sdk/deepseek` coupling. Upstream's docs-chat commits are no longer `n/a`; they port by idea. Last reviewed: 2026-11-24.
 - 2026-11-24 — fix of #35: added the §2 **Icons pass `isUnsafeIcon`** invariant (strings dropped, `v-if` by `safeIcon`; Toast `title`/`description` by `isUnsafeContent`). The `Icon` component where upstream (`aa54cd89`, `499b5b3`) puts the guard does not exist here, so a faithful port leaves `:icon='{"template":…}'` from untrusted markdown open; the guard is in `useComponentProps` (props ending in `icon`) and `safeIcon()` (icons read from items). Last reviewed: 2026-11-24.
 - 2026-11-28 — bx-shef/b24-ui#84: added the §2 **Copyright notices: three holders, author and footer stay** invariant. PR #83 put the Nuxt line back into `LICENSE`, set `author` and the footer; `LICENSE` and `package.json` are touched by ports and `Footer.vue` by site ports, so without a rule and a test a faithful port could drop them silently. Guard: `test/utils/license-notices.spec.ts`.
+- 2026-11-29 — maintainer decision: the "Demo" button on component pages and the fork-only `playgrounds/demo` are removed. Dropped the fourth playground from the §2 **mirror across ALL b24ui playgrounds** invariant (now `playgrounds/{nuxt,vue,repl}`), §6 points 6–7 and the `links:` order (GitHub, Nuxt UI, primitive; no Demo). `docs/content` GitHub links now point at `bx-shef/b24-ui`. Last reviewed: 2026-11-29.

@@ -4,7 +4,7 @@ description: 'Композабл для назначения горячих кл
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/composables/defineShortcuts.ts
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/composables/defineShortcuts.ts
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/composables/define-shortcuts

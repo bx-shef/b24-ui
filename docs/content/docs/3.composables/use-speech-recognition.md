@@ -4,10 +4,7 @@ description: Композабл распознавания речи на осн�
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/composables/useSpeechRecognition.ts
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/textarea
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/composables/useSpeechRecognition.ts
 ---
 
 ## Использование {#usage}
