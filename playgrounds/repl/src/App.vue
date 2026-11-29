@@ -8,6 +8,7 @@ import GraduationCapIcon from '@bitrix24/b24icons-vue/outline/GraduationCapIcon'
 import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import ShareIcon from '@bitrix24/b24icons-vue/outline/ShareIcon'
 import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
+import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import { publicComposables } from '../../../src/imports'
 
 // const colorMode = useColorMode()
@@ -63,17 +64,17 @@ const years = Array.from({ length: 10 }, (_, i) => ({
 }))
 
 const schema = z.object({
-  name: z.string({ error: 'Name is required' }).nonempty('Name is required'),
+  name: z.string({ error: 'Укажите имя' }).nonempty('Укажите имя'),
   cardNumber: z
-    .string({ error: 'Card number is required' })
-    .nonempty('Card number is required')
-    .regex(/^[\\d\\s]{16,19}$/, 'Enter a valid 16-digit card number'),
+    .string({ error: 'Укажите номер карты' })
+    .nonempty('Укажите номер карты')
+    .regex(/^[\\d\\s]{16,19}$/, 'Введите корректный 16-значный номер карты'),
   cvv: z
-    .string({ error: 'CVV is required' })
-    .nonempty('CVV is required')
-    .regex(/^\\d{3,4}$/, 'Enter a valid CVV'),
-  month: z.string({ error: 'Month is required' }).nonempty('Select a month'),
-  year: z.string({ error: 'Year is required' }).nonempty('Select a year'),
+    .string({ error: 'Укажите CVV' })
+    .nonempty('Укажите CVV')
+    .regex(/^\\d{3,4}$/, 'Введите корректный CVV'),
+  month: z.string({ error: 'Укажите месяц' }).nonempty('Выберите месяц'),
+  year: z.string({ error: 'Укажите год' }).nonempty('Выберите год'),
   sameAsShipping: z.boolean().default(true),
   comments: z.string().optional()
 })
@@ -95,14 +96,14 @@ const state = reactive<Partial<Schema>>({
   <div class="min-h-screen p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
     <B24Card class="max-w-md mx-auto" variant="tinted-no-accent">
       <B24Form :schema="schema" :state="state" class="space-y-6">
-        <B24PageCard title="Payment method" description="All transactions are secure and encrypted" variant="tinted-warning" />
+        <B24PageCard title="Способ оплаты" description="Все платежи защищены и зашифрованы" variant="tinted-warning" />
 
-        <B24FormField name="name" label="Name" required>
-          <B24Input v-model="state.name" placeholder="John Doe" class="w-full" />
+        <B24FormField name="name" label="Имя" required>
+          <B24Input v-model="state.name" placeholder="Иван Иванов" class="w-full" />
         </B24FormField>
 
         <div class="grid grid-cols-3 gap-4">
-          <B24FormField name="cardNumber" label="Card number" help="Enter your 16-digit number." required class="col-span-2">
+          <B24FormField name="cardNumber" label="Номер карты" help="Введите 16 цифр номера." required class="col-span-2">
             <B24Input v-model="state.cardNumber" placeholder="1234 5678 9012 3456" class="w-full" />
           </B24FormField>
 
@@ -112,32 +113,32 @@ const state = reactive<Partial<Schema>>({
         </div>
 
         <div class="grid grid-cols-2 gap-4">
-          <B24FormField name="month" label="Month" required>
-            <B24Select v-model="state.month" :items="months" placeholder="MM" value-key="value" class="w-full" />
+          <B24FormField name="month" label="Месяц" required>
+            <B24Select v-model="state.month" :items="months" placeholder="ММ" value-key="value" class="w-full" />
           </B24FormField>
 
-          <B24FormField name="year" label="Year" required>
-            <B24Select v-model="state.year" :items="years" placeholder="YYYY" value-key="value" class="w-full" />
+          <B24FormField name="year" label="Год" required>
+            <B24Select v-model="state.year" :items="years" placeholder="ГГГГ" value-key="value" class="w-full" />
           </B24FormField>
         </div>
 
         <B24Separator />
 
-        <B24PageCard title="Billing address" description="The billing address associated with your payment method" variant="filled-copilot" />
+        <B24PageCard title="Адрес для счёта" description="Адрес, привязанный к способу оплаты" variant="filled-copilot" />
 
         <B24FormField name="sameAsShipping">
-          <B24Checkbox v-model="state.sameAsShipping" label="Same as shipping address" />
+          <B24Checkbox v-model="state.sameAsShipping" label="Совпадает с адресом доставки" />
         </B24FormField>
 
         <B24Separator />
 
-        <B24FormField name="comments" label="Comments">
-          <B24Textarea v-model="state.comments" placeholder="Add any additional comments" :rows="3" class="w-full" />
+        <B24FormField name="comments" label="Комментарий">
+          <B24Textarea v-model="state.comments" placeholder="Добавьте комментарий, если нужно" :rows="3" class="w-full" />
         </B24FormField>
 
         <div class="flex gap-3">
-          <B24Button type="submit" label="Submit" color="air-primary" />
-          <B24Button type="button" label="Cancel" color="air-secondary-no-accent" />
+          <B24Button type="submit" label="Отправить" color="air-primary" />
+          <B24Button type="button" label="Отмена" color="air-secondary-no-accent" />
         </div>
       </B24Form>
     </B24Card>
@@ -193,17 +194,17 @@ const previewOptions = {
 </script>
 
 <template>
-  <B24App>
+  <B24App :locale="ru">
     <div class="h-dvh flex flex-col">
-      <B24Header title="Bitrix24 UI Playground" :b24ui="{ container: 'max-w-full' }">
+      <B24Header title="Песочница Bitrix24 UI" :b24ui="{ container: 'max-w-full' }">
         <template #left>
           <Logo class="w-auto h-6 shrink-0" />
         </template>
 
         <template #right>
-          <B24Tooltip :text="copied ? 'Copied!' : 'Share'" :disabled="!hasChanged">
+          <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
             <B24Button
-              aria-label="Share"
+              aria-label="Поделиться ссылкой"
               color="air-tertiary-no-accent"
               :icon="copied ? CircleCheckIcon : ShareIcon"
               :disabled="!hasChanged"
@@ -213,7 +214,7 @@ const previewOptions = {
           </B24Tooltip>
 
           <B24Button
-            aria-label="Bitrix24 UI on GitHub"
+            aria-label="Документация Bitrix24 UI"
             color="air-tertiary-no-accent"
             to="../"
             target="_blank"
@@ -222,9 +223,9 @@ const previewOptions = {
           />
           <B24ColorModeButton />
 
-          <B24Tooltip text="Open on GitHub">
+          <B24Tooltip text="Открыть на GitHub">
             <B24Button
-              aria-label="Bitrix24 UI on GitHub"
+              aria-label="Bitrix24 UI на GitHub"
               color="air-tertiary-no-accent"
               to="https://github.com/bitrix24/b24ui"
               target="_blank"
@@ -239,6 +240,8 @@ const previewOptions = {
       <Repl
         :store="store"
         :editor="CodeMirror"
+        :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
+        :split-pane-options="{ codeTogglerText: '< Код', outputTogglerText: 'Результат >' }"
         :show-compile-output="false"
         :show-ts-config="false"
         :show-import-map="false"

@@ -98,3 +98,29 @@ describe('docs playground: сборка едет в образ сайта', () =
     expect(wf).toContain('/play/')
   })
 })
+
+describe('docs playground: интерфейс по-русски', () => {
+  const html = read('playgrounds/repl/index.html')
+  const app = read('playgrounds/repl/src/App.vue')
+
+  it('страница песочницы: lang=ru, русский заголовок и описание, закрыта от поиска', () => {
+    expect(html).toContain('<html lang="ru"')
+    expect(html).toContain('<title>Песочница — Bitrix24 UI</title>')
+    const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? ''
+    expect(description).toMatch(/\p{Script=Cyrillic}/u)
+    expect(html).toContain('<meta name="robots" content="noindex"')
+  })
+
+  it('подписи @vue/repl заданы по-русски, а не остаются «Show Error» / «Auto Save»', () => {
+    expect(app).toContain('showErrorText: \'Показать ошибку\'')
+    expect(app).toContain('autoSaveText: \'Автосохранение\'')
+    expect(app).toContain('codeTogglerText')
+    expect(app).toContain('outputTogglerText')
+  })
+
+  it('в App.vue нет английских подписей интерфейса', () => {
+    expect(app).not.toMatch(/\b(?:aria-label|title|label|placeholder)="[^"]*(?:Share|GitHub on|Open on|Playground|Submit|Cancel|Payment|Billing)/)
+    expect(app).not.toContain('Open on GitHub')
+    expect(app).toContain(':locale="ru"')
+  })
+})
