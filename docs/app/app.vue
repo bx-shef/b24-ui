@@ -72,6 +72,8 @@ provide('navigation', rootNavigation)
   <B24App :locale="ru" :toaster="appConfig.toaster as ToasterProps">
     <NuxtLoadingIndicator color="var(--ui-color-design-filled-warning-bg)" :height="3" />
 
+    <SkipLink />
+
     <div class="flex">
       <div
         class="flex-1 min-w-0"
@@ -87,9 +89,11 @@ provide('navigation', rootNavigation)
           <Header />
         </template>
 
-        <NuxtLayout>
-          <NuxtPage />
-        </NuxtLayout>
+        <div id="main-content" tabindex="-1" class="vsk-main-target">
+          <NuxtLayout>
+            <NuxtPage />
+          </NuxtLayout>
+        </div>
 
         <template v-if="!route.path.startsWith('/examples')">
           <Footer />
