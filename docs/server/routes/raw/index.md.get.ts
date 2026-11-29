@@ -59,7 +59,7 @@ Bitrix24 UI — бесплатная библиотека UI-компонент�
 ## Ссылки
 
 - Сайт: <${DOMAIN}>
-- GitHub: <https://github.com/bitrix24/b24ui>
+- GitHub: <https://github.com/bx-shef/b24-ui>
 - Сообщество: <https://t.me/b24_dev>
 `
 

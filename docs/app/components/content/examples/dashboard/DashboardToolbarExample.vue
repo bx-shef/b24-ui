@@ -32,7 +32,7 @@ const items: NavigationMenuItem[][] = [
     {
       label: 'Помощь и обратная связь',
       icon: InfoCircleIcon,
-      to: 'https://github.com/bitrix24/b24ui',
+      to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank'
     }
   ]
