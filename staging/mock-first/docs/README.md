@@ -1,31 +1,43 @@
-# Bitrix24 UI · docs
+# Смена · Справочник управляющего кофейней
 
-Самостоятельный шаблон на Node.js 24 и `@bxshefby/b24ui-nuxt@2.16.1`. Демонстрационный сценарий работает с локальными данными и без настроек портала.
+Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни.
+
+[Открыть демо](https://docs.templates.bx-shef.by/) · [Возможность Битрикс24: База знаний](https://www.bitrix24.ru/features/company/knowledge-base/)
+
+## Что попробовать
+
+Начните с регламента открытия смены. Поиск ищет по заголовку и описанию. Исходники доступны по /api/raw/start, /api/raw/content и /api/raw/handover. MCP на /mcp предоставляет list-pages и get-page.
+
+## Запуск
+
+Node.js 24, Nuxt с серверным рендерингом, компоненты Bitrix24 UI. Для демо не нужны токены, портал или персональные данные.
 
 ```sh
 npm ci
+npm run dev
+```
+
+Проверка перед публикацией:
+
+```sh
 npm run lint
-npm run build
 npm run typecheck
+npm run build
 npm run preview
 ```
 
-Для разработки используйте `npm run dev`. Production-сервер также запускается командой `node .output/server/index.mjs`.
-
-## Сценарий
-
-Откройте /guide/start. Поиск фильтрует статьи по заголовку и описанию. Исходный Markdown доступен через /api/raw/start, индекс для агентов — через /llms.txt. Read-only MCP на /mcp предоставляет list-pages и get-page.
-
-## Источники для сверки
-
-- [nuxt-ui-templates/docs @e77cb1f](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
+Production-сервер запускается командой `node .output/server/index.mjs`.
 
 ## Предпросмотр
 
-![Docs · Nuxt · Bitrix24 UI](screenshots/desktop.png)
+![Справочник управляющего кофейней](screenshots/desktop.png)
 
-[Мобильный экран](screenshots/mobile.png)
+[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://docs.templates.bx-shef.by/llms.txt)
 
-## Ресурсы BX-SHEF
+## Источники и другие примеры
 
-[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
+[Исходный шаблон](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
+
+[Классная комната](https://starter.templates.bx-shef.by/) · [Дело и слово](https://starter-vue.templates.bx-shef.by/) · [Лавка заказов](https://dashboard.templates.bx-shef.by/) · [Контур мебели](https://dashboard-vue.templates.bx-shef.by/) · [Форма дерева](https://landing.templates.bx-shef.by/) · [Маршрут](https://saas.templates.bx-shef.by/) · [Стол сервиса](https://chat.templates.bx-shef.by/) · [Методическая](https://chat-vue.templates.bx-shef.by/) · [Бригада](https://calendar.templates.bx-shef.by/) · [Практика](https://editor.templates.bx-shef.by/)
+
+[UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)

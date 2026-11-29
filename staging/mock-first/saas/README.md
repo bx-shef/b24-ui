@@ -1,31 +1,43 @@
-# Bitrix24 UI · saas
+# Маршрут · Диспетчерская выездного сервиса
 
-Самостоятельный шаблон на Node.js 24 и `@bxshefby/b24ui-nuxt@2.16.1`. Демонстрационный сценарий работает с локальными данными и без настроек портала.
+Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков.
+
+[Открыть демо](https://saas.templates.bx-shef.by/) · [Возможность Битрикс24: Потоки задач](https://www.bitrix24.ru/features/tasks/flow/)
+
+## Что попробовать
+
+Сравните варианты рабочего пространства и откройте регистрацию из выбранной карточки. Вводите только тестовые данные. Демо проверяет поля в браузере, аккаунт и подписка не создаются.
+
+## Запуск
+
+Node.js 24, Nuxt с серверным рендерингом, компоненты Bitrix24 UI. Для демо не нужны токены, портал или персональные данные.
 
 ```sh
 npm ci
+npm run dev
+```
+
+Проверка перед публикацией:
+
+```sh
 npm run lint
-npm run build
 npm run typecheck
+npm run build
 npm run preview
 ```
 
-Для разработки используйте `npm run dev`. Production-сервер также запускается командой `node .output/server/index.mjs`.
-
-## Сценарий
-
-Выберите тариф и проверьте регистрацию с тестовыми данными. В меню доступны документация, блог, история изменений и проверка входа.
-
-## Источники для сверки
-
-- [nuxt-ui-templates/saas @68a523f](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
+Production-сервер запускается командой `node .output/server/index.mjs`.
 
 ## Предпросмотр
 
-![SaaS · Nuxt · Bitrix24 UI](screenshots/desktop.png)
+![Диспетчерская выездного сервиса](screenshots/desktop.png)
 
-[Мобильный экран](screenshots/mobile.png)
+[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://saas.templates.bx-shef.by/llms.txt)
 
-## Ресурсы BX-SHEF
+## Источники и другие примеры
 
-[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
+[Исходный шаблон](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
+
+[Классная комната](https://starter.templates.bx-shef.by/) · [Дело и слово](https://starter-vue.templates.bx-shef.by/) · [Лавка заказов](https://dashboard.templates.bx-shef.by/) · [Контур мебели](https://dashboard-vue.templates.bx-shef.by/) · [Смена](https://docs.templates.bx-shef.by/) · [Форма дерева](https://landing.templates.bx-shef.by/) · [Стол сервиса](https://chat.templates.bx-shef.by/) · [Методическая](https://chat-vue.templates.bx-shef.by/) · [Бригада](https://calendar.templates.bx-shef.by/) · [Практика](https://editor.templates.bx-shef.by/)
+
+[UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)

@@ -1,32 +1,43 @@
-# Bitrix24 UI · starter-vue
+# Дело и слово · От запроса до первой консультации
 
-Самостоятельный шаблон на Node.js 24 и `@bxshefby/b24ui-nuxt@2.16.1`. Демонстрационный сценарий работает с локальными данными и без настроек портала.
+Приёмная юридического бюро: зарегистрируйте обращение, соберите документы и согласуйте время консультации.
+
+[Открыть демо](https://starter-vue.templates.bx-shef.by/) · [Возможность Битрикс24: CRM](https://www.bitrix24.ru/features/crm/)
+
+## Что попробовать
+
+Откройте памятку приёма и подтвердите готовность карточки. Подтверждение действует до перезагрузки страницы.
+
+## Запуск
+
+Node.js 24, Vue и Vite, компоненты Bitrix24 UI. Для демо не нужны токены, портал или персональные данные.
 
 ```sh
 npm ci
+npm run dev
+```
+
+Проверка перед публикацией:
+
+```sh
 npm run lint
-npm run build
 npm run typecheck
+npm run build
 npm run preview
 ```
 
-Для разработки используйте `npm run dev`. При развёртывании настройте возврат `index.html` для клиентских маршрутов.
-
-## Сценарий
-
-Откройте /mock-first напрямую и после перезагрузки. Нажмите «Проверить действие».
-
-## Источники для сверки
-
-- [nuxt-ui-templates/starter-vue @8f4678d](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643)
-- [bitrix24/starter-b24ui-vue @817746b](https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a)
+Для прямых ссылок на клиентские маршруты настройте возврат index.html.
 
 ## Предпросмотр
 
-![Starter · Vue/Vite · Bitrix24 UI](screenshots/desktop.png)
+![От запроса до первой консультации](screenshots/desktop.png)
 
-[Мобильный экран](screenshots/mobile.png)
+[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt)
 
-## Ресурсы BX-SHEF
+## Источники и другие примеры
 
-[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
+[Исходный шаблон](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) · [Исходный шаблон](https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a)
+
+[Классная комната](https://starter.templates.bx-shef.by/) · [Лавка заказов](https://dashboard.templates.bx-shef.by/) · [Контур мебели](https://dashboard-vue.templates.bx-shef.by/) · [Смена](https://docs.templates.bx-shef.by/) · [Форма дерева](https://landing.templates.bx-shef.by/) · [Маршрут](https://saas.templates.bx-shef.by/) · [Стол сервиса](https://chat.templates.bx-shef.by/) · [Методическая](https://chat-vue.templates.bx-shef.by/) · [Бригада](https://calendar.templates.bx-shef.by/) · [Практика](https://editor.templates.bx-shef.by/)
+
+[UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
