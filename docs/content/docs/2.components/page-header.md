@@ -9,10 +9,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/PageHeader.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/page-header
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/PageHeader.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/page-header
@@ -114,7 +111,7 @@ props:
   headline: 'Компоненты'
   links:
     - label: 'GitHub'
-      to: 'https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/PageHeader.vue'
+      to: 'https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/PageHeader.vue'
       target: '_blank'
   class: 'w-full'
 ---

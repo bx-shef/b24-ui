@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 # Only the deploy job needs to write Pages or mint an OIDC token. The build job
-# runs `pnpm install` and five site builds — the largest third-party execution
+# runs `pnpm install` and four site builds — the largest third-party execution
 # surface in the repository — so it stays read-only.
 permissions:
   contents: read
@@ -91,9 +91,6 @@ jobs:
       - name: Generate Docs
         run: pnpm run docs:full:generate
 
-      - name: Generate Demo
-        run: pnpm run demo:generate
-
       - name: Build Repl
         run: pnpm repl:build
 
@@ -107,8 +104,6 @@ jobs:
         run: |
           mkdir -p combined-artifact
           cp -r docs/.output/public/* combined-artifact/
-          mkdir -p combined-artifact/demo
-          cp -r playgrounds/demo/dist/* combined-artifact/demo/
           mkdir -p combined-artifact/play
           cp -r playgrounds/repl/dist/* combined-artifact/play/
           cp playgrounds/repl/public/bitrix24-b24ui.css combined-artifact/play/

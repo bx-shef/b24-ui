@@ -9,10 +9,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/Editor.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/editor
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Editor.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/editor
@@ -36,7 +33,7 @@ class: 'relative h-176 !p-0 rounded-b-md'
 ---
 ::
 
-::callout{icon-name="GitHubIcon" to="https://github.com/bitrix24/b24ui/blob/main/docs/app/components/content/examples/editor/EditorExample.vue" aria-label="Посмотреть исходный код"}
+::callout{icon-name="GitHubIcon" to="https://github.com/bx-shef/b24-ui/blob/main/docs/app/components/content/examples/editor/EditorExample.vue" aria-label="Посмотреть исходный код"}
 В этом примере показан Editor, готовый к использованию в продакшене. Исходный код — на GitHub.
 ::
 

@@ -9,10 +9,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/PageLinks.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/page-links
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/PageLinks.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/page-links
@@ -43,7 +40,7 @@ externalTypes:
 props:
   links:
     - label: 'Редактировать страницу'
-      to: https://github.com/bitrix24/b24ui/blob/main/docs/content/docs/2.components/page-links.md
+      to: https://github.com/bx-shef/b24-ui/blob/main/docs/content/docs/2.components/page-links.md
     - label: 'Поставить звезду на GitHub'
       to: https://github.com/bitrix24/b24ui
     - label: 'Релизы'
@@ -68,7 +65,7 @@ props:
   title: 'Сообщество'
   links:
     - label: 'Редактировать страницу'
-      to: https://github.com/bitrix24/b24ui/blob/main/docs/content/docs/2.components/page-links.md
+      to: https://github.com/bx-shef/b24-ui/blob/main/docs/content/docs/2.components/page-links.md
     - label: 'Поставить звезду на GitHub'
       to: https://github.com/bitrix24/b24ui
     - label: 'Релизы'
@@ -110,7 +107,7 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 const links = computed<PageLink[]>(() => [{
   label: 'Edit this page',
   icon: DocumentSignIcon,
-  to: `https://github.com/bitrix24/b24ui/blob/main/docs/content/docs/2.components/${page?.value?.stem}.md`,
+  to: `https://github.com/bx-shef/b24-ui/blob/main/docs/content/docs/2.components/${page?.value?.stem}.md`,
   target: '_blank'
 }, {
   label: 'Star on GitHub',
