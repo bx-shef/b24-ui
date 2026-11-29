@@ -62,7 +62,7 @@ import NodeIcon from '@bitrix24/b24icons-vue/file-type/NodeIcon'
 // Named `dictionary` rather than `icons`: the local `icons` below is the
 // filename-to-name map from `app.config`, and shadowing it here would be a
 // silent swap of two different things.
-import dictionary from '../../dictionary/icons'
+import dictionary from '../../dictionary/components'
 
 const props = defineProps<ProseCodeIconProps>()
 

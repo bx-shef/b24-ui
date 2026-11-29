@@ -98,25 +98,20 @@ const UNUSED_BY_SRC = new Set([
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
 /**
- * Assumes the dictionary's own style: one default import per line, single
- * quotes, no `import type`. Every icon import in that file matches today, and
- * a reformat that broke it would shrink these sets and turn the assertions
- * below red rather than passing them vacuously.
+ * The dictionary holds `i-bx24-…` names. `legacy` in `@bxshefby/icons-json` lists the
+ * `@bitrix24/b24icons-vue` components of the same drawing (every size), which is what the map values are.
  */
+const search = JSON.parse(read('node_modules/@bxshefby/icons-json/search.json')) as {
+  groups: { variants: { name: string }[], legacy: string[] }[]
+}
 const dictionarySource = read('src/runtime/dictionary/icons.ts')
-const dictionaryImports = new Map(
-  [...dictionarySource.matchAll(/^import\s+(\w+)\s+from\s+'(@bitrix24\/b24icons-vue\/[^']+)'/gm)]
-    .map(match => [match[1]!, match[2]!])
-)
-/** Semantic key -> the icon path the dictionary resolves it to. */
+/** Semantic key -> the legacy component paths of the icon the dictionary resolves it to. */
 const dictionaryRoles = new Map(
   [...dictionarySource.slice(dictionarySource.indexOf('export default {'))
-    .matchAll(/^ {2}(\w+): (\w+),?$/gm)]
-    .flatMap(([, key, local]) => {
-      const path = dictionaryImports.get(local!)
-      return path ? [[key!, path] as [string, string]] : []
-    })
+    .matchAll(/^ {2}(\w+): 'i-bx24-([^']+)'/gm)]
+    .map(([, key, name]) => [key!, (search.groups.find(g => g.variants.some(v => v.name === name))?.legacy ?? []).map(p => `@bitrix24/b24icons-vue/${p}`)] as [string, string[]])
 )
+const dictionaryImports = new Map([...dictionaryRoles].flatMap(([key, paths]) => paths.map(p => [`${key}:${p}`, p] as [string, string])))
 
 /**
  * Every icon path any file under `src/` references — the dictionary's, plus the
@@ -133,6 +128,7 @@ const usedInSrc = new Set(
   (await glob(['**/*.ts', '**/*.vue'], { cwd: resolve(process.cwd(), 'src'), absolute: true }))
     .flatMap(file => [...readFileSync(file, 'utf-8').matchAll(/'(@bitrix24\/b24icons-vue\/[^']+)'/g)]
       .map(match => match[1]!))
+    .concat([...dictionaryRoles.values()].flat())
 )
 
 describe('icon-map', () => {
@@ -174,8 +170,8 @@ describe('icon-map', () => {
     // The check with teeth. A value can be a real icon, and one the library
     // genuinely uses, and still be the wrong icon for this name.
     const wrong = Object.entries(DERIVED_FROM_KEY)
-      .filter(([lucide, key]) => iconMap[lucide as keyof typeof iconMap] !== dictionaryRoles.get(key))
-      .map(([lucide, key]) => `${lucide}: ${iconMap[lucide as keyof typeof iconMap] ?? '(absent)'} (key \`${key}\` resolves to ${dictionaryRoles.get(key) ?? '(absent)'})`)
+      .filter(([lucide, key]) => !dictionaryRoles.get(key)?.includes(iconMap[lucide as keyof typeof iconMap]))
+      .map(([lucide, key]) => `${lucide}: ${iconMap[lucide as keyof typeof iconMap] ?? '(absent)'} (key \`${key}\` resolves to ${dictionaryRoles.get(key)?.join(' | ') ?? '(absent)'})`)
 
     expect(wrong).toEqual([])
   })

@@ -56,7 +56,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
 

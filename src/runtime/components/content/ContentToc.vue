@@ -69,7 +69,7 @@ import { useScrollShadow } from '../../composables/useScrollShadow'
 import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 
 defineOptions({ inheritAttrs: false })
 

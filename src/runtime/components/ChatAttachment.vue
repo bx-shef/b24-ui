@@ -97,7 +97,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
 

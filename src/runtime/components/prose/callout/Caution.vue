@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import icons from '../../../dictionary/icons'
+import icons from '../../../dictionary/components'
 import Callout from '../Callout.vue'
 </script>
 
