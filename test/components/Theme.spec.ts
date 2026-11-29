@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import type { ThemeProps, ThemeSlots } from '../../src/runtime/components/Theme.vue'
 import Theme from '../../src/runtime/components/Theme.vue'
@@ -18,6 +18,17 @@ import FormField from '../../src/runtime/components/FormField.vue'
 import FieldGroup from '../../src/runtime/components/FieldGroup.vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
 import AvatarGroup from '../../src/runtime/components/AvatarGroup.vue'
+import Popover from '../../src/runtime/components/Popover.vue'
+import Modal from '../../src/runtime/components/Modal.vue'
+import Slideover from '../../src/runtime/components/Slideover.vue'
+import Drawer from '../../src/runtime/components/Drawer.vue'
+import InputMenu from '../../src/runtime/components/InputMenu.vue'
+import Collapsible from '../../src/runtime/components/Collapsible.vue'
+import Accordion from '../../src/runtime/components/Accordion.vue'
+import Pagination from '../../src/runtime/components/Pagination.vue'
+import Switch from '../../src/runtime/components/Switch.vue'
+import DashboardGroup from '../../src/runtime/components/DashboardGroup.vue'
+import DashboardSearch from '../../src/runtime/components/DashboardSearch.vue'
 import type { ButtonProps } from '../../src/runtime/types'
 
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
@@ -682,5 +693,163 @@ describe('Theme', () => {
     await nextTick()
 
     expect(wrapper.find('[data-slot="arrow"]').exists()).toBe(true)
+  })
+
+  // `<B24Theme :props>` must reach the Reka root of every component that forwards
+  // props through `useForwardProps(props, …)`. Passing the raw `_props` there
+  // instead of the `useComponentProps` proxy drops the theme value silently, so
+  // each case checks an effect that only the themed value can produce.
+  describe(':props reaches the reka root', () => {
+    test('popover (click): open', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Popover, Button },
+        template: `
+          <Theme :props="{ popover: { open: true, portal: false } }">
+            <Popover><Button label="Trigger" /><template #content>Themed popover</template></Popover>
+          </Theme>
+        `
+      })
+
+      expect(wrapper.text()).toContain('Themed popover')
+    })
+
+    test('popover (hover): open', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Popover, Button },
+        template: `
+          <Theme :props="{ popover: { mode: 'hover', open: true, portal: false } }">
+            <Popover><Button label="Trigger" /><template #content>Themed hover popover</template></Popover>
+          </Theme>
+        `
+      })
+
+      expect(wrapper.text()).toContain('Themed hover popover')
+    })
+
+    test('modal: open', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Modal },
+        template: `
+          <Theme :props="{ modal: { open: true, portal: false } }">
+            <Modal title="Themed modal" />
+          </Theme>
+        `
+      })
+
+      // `open` is a Boolean prop without a default: Vue casts it to `false` on the raw
+      // `_props`, and `useForwardProps` would forward that `false` over the theme value.
+      expect(wrapper.text()).toContain('Themed modal')
+      expect(wrapper.find('[role="dialog"]').attributes('data-state')).toBe('open')
+    })
+
+    test('slideover: open', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Slideover },
+        template: `
+          <Theme :props="{ slideover: { open: true, portal: false } }">
+            <Slideover title="Themed slideover" />
+          </Theme>
+        `
+      })
+
+      expect(wrapper.text()).toContain('Themed slideover')
+      expect(wrapper.find('[role="dialog"]').attributes('data-state')).toBe('open')
+    })
+
+    test('drawer: open', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Drawer },
+        template: `
+          <Theme :props="{ drawer: { open: true, portal: false } }">
+            <Drawer title="Themed drawer" />
+          </Theme>
+        `
+      })
+
+      expect(wrapper.text()).toContain('Themed drawer')
+    })
+
+    test('inputMenu: open', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, InputMenu },
+        template: `
+          <Theme :props="{ inputMenu: { open: true, portal: false } }">
+            <InputMenu :items="['Themed item']" />
+          </Theme>
+        `
+      })
+
+      expect(wrapper.text()).toContain('Themed item')
+    })
+
+    test('collapsible: defaultOpen', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Collapsible, Button },
+        template: `
+          <Theme :props="{ collapsible: { defaultOpen: true } }">
+            <Collapsible><Button label="Toggle" /><template #content>Themed content</template></Collapsible>
+          </Theme>
+        `
+      })
+
+      expect(wrapper.text()).toContain('Themed content')
+    })
+
+    test('accordion: defaultValue', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Accordion },
+        template: `
+          <Theme :props="{ accordion: { defaultValue: '1' } }">
+            <Accordion :items="[{ label: 'First', content: 'First body' }, { label: 'Second', content: 'Second body' }]" />
+          </Theme>
+        `
+      })
+
+      expect(wrapper.text()).toContain('Second body')
+      expect(wrapper.text()).not.toContain('First body')
+    })
+
+    test('pagination: defaultPage', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Pagination },
+        template: `
+          <Theme :props="{ pagination: { defaultPage: 3, total: 50, itemsPerPage: 10 } }">
+            <Pagination />
+          </Theme>
+        `
+      })
+
+      expect(wrapper.find('[data-selected="true"]').text()).toBe('3')
+    })
+
+    test('switch: defaultValue', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, Switch },
+        template: `
+          <Theme :props="{ switch: { defaultValue: true } }">
+            <Switch />
+          </Theme>
+        `
+      })
+
+      expect(wrapper.find('[role="switch"]').attributes('aria-checked')).toBe('true')
+    })
+
+    test('dashboardSearch: placeholder (command palette) and portal (modal)', async () => {
+      const wrapper = await mountSuspended({
+        components: { Theme, DashboardGroup, DashboardSearch },
+        template: `
+          <Theme :props="{ dashboardSearch: { placeholder: 'Themed placeholder', portal: false, overlay: true } }">
+            <DashboardGroup><DashboardSearch :open="true" :groups="[{ id: 'g', label: 'Go to', items: [{ label: 'Home', to: '/' }] }]" /></DashboardGroup>
+          </Theme>
+        `
+      })
+
+      await vi.waitFor(() => expect(wrapper.find('input[placeholder="Themed placeholder"]').exists()).toBe(true))
+      // `portal: false` from the theme keeps the modal inside the wrapper
+      expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+      // `overlay` is a Boolean prop: a raw `_props` would forward Vue's cast `false` over the theme value
+      expect(wrapper.find('[data-slot="overlay"]').exists()).toBe(true)
+    })
   })
 })
