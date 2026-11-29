@@ -1,15 +1,10 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import ConnectionIcon from '@bitrix24/b24icons-vue/actions/ConnectionIcon'
-import MicrophoneOnIcon from '@bitrix24/b24icons-vue/main/MicrophoneOnIcon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import CrmMapIcon from '@bitrix24/b24icons-vue/crm/CrmMapIcon'
-import Settings5Icon from '@bitrix24/b24icons-vue/editor/Settings5Icon'
 
 const items = [
   {
     label: 'Воронка продаж',
-    icon: ConnectionIcon,
+    icon: 'i-bx24-actions-connection',
     slot: 'pipeline' as const,
     children: [
       {
@@ -23,7 +18,7 @@ const items = [
       {
         label: 'Переговоры',
         description: 'Обсуждение условий сделки',
-        icon: MicrophoneOnIcon
+        icon: 'i-bx24-main-microphone-on'
       }
     ]
   },
@@ -33,13 +28,13 @@ const items = [
     children: [
       {
         label: 'Отчёты по продажам',
-        icon: CrmMapIcon,
+        icon: 'i-bx24-crm-crm-map',
         active: true,
         badge: 1
       },
       {
         label: 'Ключевые показатели',
-        icon: Settings5Icon,
+        icon: 'i-bx24-editor-settings-5',
         badge: {
           label: 2,
           color: 'air-primary-copilot' as const
@@ -52,7 +47,7 @@ const items = [
   },
   {
     label: 'GitHub',
-    icon: GitHubIcon,
+    icon: 'i-bx24-social-github',
     to: 'https://github.com/bx-shef/b24-ui',
     target: '_blank'
   }

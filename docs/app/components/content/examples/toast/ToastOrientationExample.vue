@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Refresh9Icon from '@bitrix24/b24icons-vue/crm/Refresh9Icon'
-
 const toast = useToast()
 
 const props = defineProps<{
@@ -12,7 +10,7 @@ function showToast() {
     title: 'Ой! Что-то пошло не так.',
     orientation: props.orientation,
     actions: [{
-      icon: Refresh9Icon,
+      icon: 'i-bx24-crm-refresh-9',
       label: 'Повторить',
       color: 'air-secondary-accent-2',
       onClick: (e) => {

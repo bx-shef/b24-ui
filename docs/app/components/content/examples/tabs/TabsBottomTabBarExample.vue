@@ -1,26 +1,22 @@
 <script setup lang="ts">
 import type { TabsItem } from '@bxshefby/b24ui-nuxt'
-import HomePageIcon from '@bitrix24/b24icons-vue/main/HomePageIcon'
-import ActivityIcon from '@bitrix24/b24icons-vue/main/ActivityIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/main/SettingsIcon'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
 
 const items: TabsItem[] = [
   {
     label: 'Главная',
-    icon: HomePageIcon
+    icon: 'i-bx24-main-home-page'
   },
   {
     label: 'Активность',
-    icon: ActivityIcon
+    icon: 'i-bx24-main-activity'
   },
   {
     label: 'Настройки',
-    icon: SettingsIcon
+    icon: 'i-bx24-main-settings'
   },
   {
     label: 'Профиль',
-    icon: UserIcon
+    icon: 'i-bx24-common-b24-user'
   }
 ]
 </script>

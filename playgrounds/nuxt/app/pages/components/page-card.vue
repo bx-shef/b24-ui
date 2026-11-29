@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/page-card'
-import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
 
 const colors = Object.keys(theme.variants.highlightColor)
 const variants = Object.keys(theme.variants.variant)
@@ -38,7 +37,7 @@ const singleAttrs = reactive({
 
     <Matrix v-slot="props" :attrs="attrs" :b24ui="{ root: 'grow-0' }">
       <B24PageCard
-        :icon="PaletteIcon"
+        icon="i-bx24-outline-palette"
         title="Design system"
         description="Build faster with Bitrix24 UI's CSS-first design system powered by Tailwind CSS and its semantic color system combined with a runtime configuration."
         to="https://bitrix24.github.io/b24ui/docs/getting-started/theme/design-system/"

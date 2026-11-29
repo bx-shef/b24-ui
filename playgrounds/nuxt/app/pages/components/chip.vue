@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/chip'
-import BellIcon from '@bitrix24/b24icons-vue/main/BellIcon'
-import MailIcon from '@bitrix24/b24icons-vue/main/MailIcon'
-import TrendUpIcon from '@bitrix24/b24icons-vue/outline/TrendUpIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -61,11 +58,11 @@ const airColors = computed(() => {
     </template>
 
     <Matrix v-slot="props" :attrs="multipleAttrs" :b24ui="{ root: 'max-w-90', body: 'flex-row flex-wrap gap-6' }">
-      <B24Chip :text="53" :trailing-icon="TrendUpIcon" v-bind="{ ...singleAttrs, ...props }">
-        <B24Button :icon="MailIcon" color="air-secondary-no-accent" />
+      <B24Chip :text="53" trailing-icon="i-bx24-outline-trend-up" v-bind="{ ...singleAttrs, ...props }">
+        <B24Button icon="i-bx24-main-mail" color="air-secondary-no-accent" />
       </B24Chip>
       <B24Chip :b24ui="{ base: 'style-filled-boost' }" v-bind="{ ...singleAttrs, ...props }">
-        <B24Button :icon="BellIcon" color="air-secondary-no-accent" />
+        <B24Button icon="i-bx24-main-bell" color="air-secondary-no-accent" />
       </B24Chip>
       <B24Chip :text="0" v-bind="{ ...singleAttrs, ...props }">
         <B24Avatar src="/avatar/employee.png" alt="Employee" />

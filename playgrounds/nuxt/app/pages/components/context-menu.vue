@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import SyncCircleIcon from '@bitrix24/b24icons-vue/main/SyncCircleIcon'
-import SunIcon from '@bitrix24/b24icons-vue/outline/SunIcon'
-import MoonIcon from '@bitrix24/b24icons-vue/outline/MoonIcon'
-
 const loading = ref(false)
 
 const items = computed(() => [
@@ -18,13 +14,13 @@ const items = computed(() => [
     description: 'Change the appearance of the app',
     children: [{
       label: 'System',
-      icon: SyncCircleIcon
+      icon: 'i-bx24-main-sync-circle'
     }, {
       label: 'Light',
-      icon: SunIcon
+      icon: 'i-bx24-outline-sun'
     }, {
       label: 'Dark',
-      icon: MoonIcon
+      icon: 'i-bx24-outline-moon'
     }]
   }],
   [{

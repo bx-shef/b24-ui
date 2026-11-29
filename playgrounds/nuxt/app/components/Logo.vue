@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import B24Icon from '@bitrix24/b24icons-vue/main/B24Icon'
-
 defineProps<{
   collapsed?: boolean
 }>()
@@ -53,5 +51,5 @@ defineProps<{
       </g>
     </g>
   </svg>
-  <B24Icon v-else class="w-auto h-8 text-[#2fc6f6]" />
+  <B24Icon v-else name="i-bx24-main-b-24" class="w-auto h-8 text-[#2fc6f6]" />
 </template>

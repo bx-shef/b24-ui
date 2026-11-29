@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import TrendUpIcon from '@bitrix24/b24icons-vue/outline/TrendUpIcon'
-import TrendDownIcon from '@bitrix24/b24icons-vue/outline/TrendDownIcon'
-import BusinesProcessStagesIcon from '@bitrix24/b24icons-vue/outline/BusinesProcessStagesIcon'
 
 const openListItem = ref(false)
 
@@ -83,7 +80,7 @@ const handleAction = async () => {
                     Future Enterprises
                   </B24Link>
                 </td>
-                <td><B24Chip standalone color="air-primary-warning" text="Договор подписан" size="lg" :trailing-icon="TrendUpIcon" /></td>
+                <td><B24Chip standalone color="air-primary-warning" text="Договор подписан" size="lg" trailing-icon="i-bx24-outline-trend-up" /></td>
                 <td>200,000</td>
               </tr>
               <!-- строка 4 -->
@@ -101,7 +98,7 @@ const handleAction = async () => {
                     color="air-primary-alert"
                     size="lg"
                     inverted
-                    :trailing-icon="TrendDownIcon"
+                    trailing-icon="i-bx24-outline-trend-down"
                   />
                 </td>
                 <td>15,000</td>
@@ -155,7 +152,7 @@ const handleAction = async () => {
                     NovaSphere LLC
                   </B24Link>
                 </td>
-                <td><B24Chip standalone color="air-primary-success" text="Закрыто успешно" size="lg" :trailing-icon="TrendUpIcon" /></td>
+                <td><B24Chip standalone color="air-primary-success" text="Закрыто успешно" size="lg" trailing-icon="i-bx24-outline-trend-up" /></td>
                 <td>450,000</td>
               </tr>
               <!-- строка 9 -->
@@ -173,7 +170,7 @@ const handleAction = async () => {
                     color="air-primary-warning"
                     size="lg"
                     inverted
-                    :trailing-icon="TrendUpIcon"
+                    trailing-icon="i-bx24-outline-trend-up"
                   />
                 </td>
                 <td>175,000</td>
@@ -227,7 +224,7 @@ const handleAction = async () => {
                     Aspire Group
                   </B24Link>
                 </td>
-                <td><B24Chip standalone color="air-primary-success" text="Закрыто успешно" size="lg" :trailing-icon="TrendUpIcon" /></td>
+                <td><B24Chip standalone color="air-primary-success" text="Закрыто успешно" size="lg" trailing-icon="i-bx24-outline-trend-up" /></td>
                 <td>525,000</td>
               </tr>
               <!-- строка 14 -->
@@ -245,7 +242,7 @@ const handleAction = async () => {
                     color="air-primary-alert"
                     size="lg"
                     inverted
-                    :trailing-icon="TrendDownIcon"
+                    trailing-icon="i-bx24-outline-trend-down"
                   />
                 </td>
                 <td>28,000</td>
@@ -305,7 +302,7 @@ const handleAction = async () => {
     <template #header>
       <B24Card class="base-mode" :b24ui="{ root: 'w-full', body: 'flex flex-row items-center justify-between gap-[20px]' }">
         <B24Avatar
-          :icon="BusinesProcessStagesIcon"
+          icon="i-bx24-outline-business-process-stages"
           alt="Рабочие процессы"
           size="2xl"
           :b24ui="{

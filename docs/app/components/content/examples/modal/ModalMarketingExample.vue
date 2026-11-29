@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/main/CircleCheckIcon'
 
 const open = ref(false)
 
 const benefits: NavigationMenuItem[] = [
-  { label: 'Неограниченное число отслеживаемых линий', icon: CircleCheckIcon },
-  { label: 'AI-поиск дефектов в потоках с камер', icon: CircleCheckIcon }
+  { label: 'Неограниченное число отслеживаемых линий', icon: 'i-bx24-main-circle-check' },
+  { label: 'AI-поиск дефектов в потоках с камер', icon: 'i-bx24-main-circle-check' }
 ]
 </script>
 
@@ -46,7 +44,7 @@ const benefits: NavigationMenuItem[] = [
               label="Перейти на Pro"
               color="air-primary"
               size="lg"
-              :trailing-icon="ArrowRightLIcon"
+              trailing-icon="i-bx24-outline-arrow-right-l"
             />
             <B24ModalDialogClose>
               <B24Button label="Напомнить позже" color="air-tertiary-accent" />

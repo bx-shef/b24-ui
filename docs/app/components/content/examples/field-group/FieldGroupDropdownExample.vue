@@ -1,10 +1,5 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import CreditDebitCardIcon from '@bitrix24/b24icons-vue/main/CreditDebitCardIcon'
-import Settings2Icon from '@bitrix24/b24icons-vue/actions/Settings2Icon'
-import CirclePlusIcon from '@bitrix24/b24icons-vue/main/CirclePlusIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 
 const items: DropdownMenuItem[] = [
   {
@@ -13,21 +8,21 @@ const items: DropdownMenuItem[] = [
   },
   {
     label: 'Профиль',
-    icon: PersonIcon,
+    icon: 'i-bx24-main-person',
     children: [
       {
         label: 'Оплата',
-        icon: CreditDebitCardIcon
+        icon: 'i-bx24-main-credit-debit-card'
       },
       {
         label: 'Настройки',
-        icon: Settings2Icon
+        icon: 'i-bx24-actions-settings-2'
       }
     ]
   },
   {
     label: 'Новая команда',
-    icon: CirclePlusIcon
+    icon: 'i-bx24-main-circle-plus'
   }
 ]
 </script>
@@ -38,7 +33,7 @@ const items: DropdownMenuItem[] = [
 
     <B24DropdownMenu :items="items" :content="{ align: 'end' }">
       <B24Button
-        :icon="MoreMIcon"
+        icon="i-bx24-outline-more-m"
       />
     </B24DropdownMenu>
   </B24FieldGroup>

@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-
 const route = useRoute()
 const { desktopLinks } = useHeader()
 const config = useRuntimeConfig()
@@ -63,7 +60,7 @@ defineShortcuts({
       <B24Tooltip v-if="chatEnabled" text="Спросить AI" :kbds="['meta', 'I']" ignore-non-keyboard-focus>
         <B24Button
           color="air-selection"
-          :icon="AiStarsIcon"
+          icon="i-bx24-outline-ai-stars"
           aria-label="Спросить AI"
           @click="toggleChat"
         />
@@ -74,7 +71,7 @@ defineShortcuts({
       <div class="hidden sm:flex flex-nowrap flex-row items-center justify-end gap-3">
         <B24Button
           aria-label="Bitrix24 UI на GitHub"
-          :icon="GitHubIcon"
+          icon="i-bx24-social-github"
           :to="config.public.gitUrl"
           target="_blank"
           size="sm"

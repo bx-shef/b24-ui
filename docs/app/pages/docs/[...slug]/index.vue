@@ -4,10 +4,6 @@ import { withTrailingSlash, joinURL } from 'ufo' // withoutTrailingSlash
 import { kebabCase } from 'scule'
 import { useColorMode } from '#b24ui/composables/color-mode/useColorMode'
 import { resolveIcon } from '@bxshefby/b24ui-nuxt/utils'
-import DesignIcon from '@bitrix24/b24icons-vue/outline/DesignIcon'
-import FavoriteIcon from '@bitrix24/b24icons-vue/outline/FavoriteIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
 
 // const isDev = import.meta.dev
 
@@ -100,13 +96,13 @@ useCanonical(computed(() => `/raw${path.value}.md`))
 
 const communityLinks = computed(() => [
   {
-    icon: DesignIcon,
+    icon: 'i-bx24-outline-design',
     label: 'Редактировать страницу',
     to: `${config.public.gitUrl}/edit/main/docs/content/${page?.value?.stem}.md`,
     target: '_blank'
   },
   {
-    icon: FavoriteIcon,
+    icon: 'i-bx24-outline-favorite',
     label: 'Поставить звезду на GitHub',
     to: config.public.gitUrl,
     target: '_blank'
@@ -167,7 +163,7 @@ function makeExplain() {
       <template #head-links>
         <B24Button
           v-if="chatEnabled"
-          :icon="AiStarsIcon"
+          icon="i-bx24-outline-ai-stars"
           label="Объяснить с AI"
           color="air-selection"
           size="sm"
@@ -181,7 +177,7 @@ function makeExplain() {
           :items="communityLinks"
           :content="{ side: 'bottom', align: 'end', sideOffset: 4 }"
         >
-          <B24Button size="sm" :icon="MoreMIcon" color="air-secondary-accent" />
+          <B24Button size="sm" icon="i-bx24-outline-more-m" color="air-secondary-accent" />
         </B24DropdownMenu>
       </template>
       <template #links>

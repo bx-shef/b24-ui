@@ -1,25 +1,22 @@
 <script setup lang="ts">
-import TelephonyHandset1Icon from '@bitrix24/b24icons-vue/main/TelephonyHandset1Icon'
-import MailIcon from '@bitrix24/b24icons-vue/main/MailIcon'
-import FeedbackIcon from '@bitrix24/b24icons-vue/main/FeedbackIcon'
 import type { PageCardGroupItem } from '@bxshefby/b24ui-nuxt'
 
 const items: PageCardGroupItem[] = [
   {
     value: 'callback',
-    avatar: { color: 'air-primary-success', icon: TelephonyHandset1Icon },
+    avatar: { color: 'air-primary-success', icon: 'i-bx24-main-telephony-handset-1' },
     label: 'Обратный звонок',
     description: 'Записать номер телефона и начать обратный звонок'
   },
   {
     value: 'contacts',
-    avatar: { color: 'air-primary-copilot', icon: MailIcon },
+    avatar: { color: 'air-primary-copilot', icon: 'i-bx24-main-mail' },
     label: 'Контактные данные',
     description: 'Собрать телефон, email и имя клиента'
   },
   {
     value: 'feedback',
-    avatar: { color: 'air-primary-warning', icon: FeedbackIcon },
+    avatar: { color: 'air-primary-warning', icon: 'i-bx24-main-feedback' },
     label: 'Обратная связь',
     description: 'Сбор отзывов клиентов'
   }

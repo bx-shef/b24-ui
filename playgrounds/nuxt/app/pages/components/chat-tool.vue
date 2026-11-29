@@ -1,10 +1,5 @@
 <script setup lang="ts">
 import type { ButtonProps } from '@bxshefby/b24ui-nuxt'
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
-import AiStarsQuestionIcon from '@bitrix24/b24icons-vue/outline/AiStarsQuestionIcon'
-import AiProcessIcon from '@bitrix24/b24icons-vue/outline/AiProcessIcon'
-import AiInternetSearchIcon from '@bitrix24/b24icons-vue/outline/AiInternetSearchIcon'
-import AiReflectionIcon from '@bitrix24/b24icons-vue/outline/AiReflectionIcon'
 
 const actions: ButtonProps[] = [
   { label: 'Approve', onClick: () => console.log('approve') },
@@ -17,26 +12,26 @@ const actions: ButtonProps[] = [
     <div class="w-60 flex flex-col gap-4 items-start">
       <B24ChatTool
         text="Searched components"
-        :icon="AiStarsQuestionIcon"
+        icon="i-bx24-outline-ai-stars-question"
       />
 
       <B24ChatTool
         text="Reading component"
         suffix="Button"
-        :icon="AiProcessIcon"
+        icon="i-bx24-outline-ai-process"
         streaming
       />
 
       <B24ChatTool
         text="Searching components..."
-        :icon="AiInternetSearchIcon"
+        icon="i-bx24-outline-ai-internet-search"
         streaming
         loading
       />
 
       <B24ChatTool
         text="Searching components..."
-        :icon="AiInternetSearchIcon"
+        icon="i-bx24-outline-ai-internet-search"
         streaming
         loading
         use-wait
@@ -44,7 +39,7 @@ const actions: ButtonProps[] = [
 
       <B24ChatTool
         text="Searching components..."
-        :icon="AiInternetSearchIcon"
+        icon="i-bx24-outline-ai-internet-search"
         streaming
         loading
         use-clock
@@ -52,7 +47,7 @@ const actions: ButtonProps[] = [
 
       <B24ChatTool
         text="Searching components"
-        :icon="AiReflectionIcon"
+        icon="i-bx24-outline-ai-reflection"
         chevron="leading"
       >
         <div class="text-sm text-muted">
@@ -62,7 +57,7 @@ const actions: ButtonProps[] = [
 
       <B24ChatTool
         text="Searched components"
-        :icon="SearchIcon"
+        icon="i-bx24-outline-search"
         variant="card"
         class="w-full"
       >
@@ -72,7 +67,7 @@ const actions: ButtonProps[] = [
       <B24ChatTool
         text="Run terminal command"
         suffix="pnpm run lint"
-        :icon="AiProcessIcon"
+        icon="i-bx24-outline-ai-process"
         variant="card"
         chevron="leading"
         class="w-full"

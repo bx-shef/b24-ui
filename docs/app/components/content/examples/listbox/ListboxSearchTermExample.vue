@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import Location1Icon from '@bitrix24/b24icons-vue/main/Location1Icon'
-
 const searchTerm = ref('F')
 const items = ref([
-  { label: 'Франция', icon: Location1Icon, value: 'FR' },
-  { label: 'Германия', icon: Location1Icon, value: 'DE' },
-  { label: 'Италия', icon: Location1Icon, value: 'IT' },
-  { label: 'Испания', icon: Location1Icon, value: 'ES' },
-  { label: 'Нидерланды', icon: Location1Icon, value: 'NL' },
-  { label: 'Польша', icon: Location1Icon, value: 'PL' }
+  { label: 'Франция', icon: 'i-bx24-main-location-1', value: 'FR' },
+  { label: 'Германия', icon: 'i-bx24-main-location-1', value: 'DE' },
+  { label: 'Италия', icon: 'i-bx24-main-location-1', value: 'IT' },
+  { label: 'Испания', icon: 'i-bx24-main-location-1', value: 'ES' },
+  { label: 'Нидерланды', icon: 'i-bx24-main-location-1', value: 'NL' },
+  { label: 'Польша', icon: 'i-bx24-main-location-1', value: 'PL' }
 ])
 const value = ref()
 </script>

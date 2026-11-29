@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import MicrophoneOnIcon from '@bitrix24/b24icons-vue/outline/MicrophoneOnIcon'
-import StopLIcon from '@bitrix24/b24icons-vue/outline/StopLIcon'
-
 const input = ref('')
 
 const appLocale = useLocale()
@@ -52,7 +49,7 @@ const stopDictation = async () => {
           <template v-if="isAvailable">
             <B24Button
               v-if="!isListening"
-              :icon="MicrophoneOnIcon"
+              icon="i-bx24-outline-microphone-on"
               color="air-tertiary-no-accent"
               size="sm"
               class="shrink-0"
@@ -60,7 +57,7 @@ const stopDictation = async () => {
             />
             <B24Button
               v-if="isListening"
-              :icon="StopLIcon"
+              icon="i-bx24-outline-stop-l"
               color="air-secondary"
               size="sm"
               class="shrink-0 rounded-lg"

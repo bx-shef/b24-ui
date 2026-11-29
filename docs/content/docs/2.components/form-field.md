@@ -320,7 +320,7 @@ v-else-if="props.help || !!slots.help"
      получает информацию, что поле корректно. -->
 <B24FormField label="Email" name="email" help="We'll only use it to sign you in.">
   <template #error>
-    <WarningIcon class="size-4" /> Please enter a valid email address.
+    <B24Icon name="i-bx24-main-warning" class="size-4" /> Please enter a valid email address.
   </template>
 
   <B24Input placeholder="Enter your email" />
@@ -331,7 +331,6 @@ v-else-if="props.help || !!slots.help"
 
 ```vue
 <script setup lang="ts">
-import WarningIcon from '@bitrix24/b24icons-vue/main/WarningIcon'
 
 const value = ref('')
 const message = computed<string | false>(() =>
@@ -347,7 +346,8 @@ const message = computed<string | false>(() =>
     help="We'll only use it to sign you in."
   >
     <template #error="{ error }">
-      <WarningIcon
+      <B24Icon
+        name="i-bx24-main-warning"
         class="size-4"
         aria-hidden="true"
       /> {{ error }}

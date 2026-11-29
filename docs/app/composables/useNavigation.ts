@@ -3,95 +3,81 @@ import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import { findPageChildren, findPageBreadcrumb } from '@nuxt/content/utils'
 import { mapContentNavigation } from '@bxshefby/b24ui-nuxt/utils/content'
 import { withTrailingSlash } from 'ufo' // withoutTrailingSlash
-import ALetterIcon from '@bitrix24/b24icons-vue/outline/ALetterIcon'
-import LayersIcon from '@bitrix24/b24icons-vue/outline/LayersIcon'
-import ItemIcon from '@bitrix24/b24icons-vue/crm/ItemIcon'
-import FormIcon from '@bitrix24/b24icons-vue/crm/FormIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import OpenChatIcon from '@bitrix24/b24icons-vue/outline/OpenChatIcon'
-import PageIcon from '@bitrix24/b24icons-vue/button/PageIcon'
-import TaskListIcon from '@bitrix24/b24icons-vue/outline/TaskListIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import BrushIcon from '@bitrix24/b24icons-vue/actions/BrushIcon'
-import EarthLanguageIcon from '@bitrix24/b24icons-vue/main/EarthLanguageIcon'
-import EditPencilIcon from '@bitrix24/b24icons-vue/main/EditPencilIcon'
 
 const categories = {
   'components': [
     {
       id: 'layout',
       title: 'Раскладка',
-      icon: LayersIcon
+      icon: 'i-bx24-outline-layers'
     },
     {
       id: 'element',
       title: 'Элементы',
-      icon: ItemIcon
+      icon: 'i-bx24-crm-item'
     },
     {
       id: 'form',
       title: 'Формы',
-      icon: FormIcon
+      icon: 'i-bx24-crm-form'
     },
     {
       id: 'data',
       title: 'Данные',
-      icon: BulletedListIcon
+      icon: 'i-bx24-outline-bulleted-list'
     },
     {
       id: 'navigation',
       title: 'Навигация',
-      icon: LinkIcon
+      icon: 'i-bx24-outline-link'
     },
     {
       id: 'overlay',
       title: 'Оверлеи',
-      icon: OpenChatIcon
+      icon: 'i-bx24-outline-open-chat'
     },
     {
       id: 'page',
       title: 'Страница',
-      icon: PageIcon
+      icon: 'i-bx24-button-page-black'
     },
     {
       id: 'dashboard',
       title: 'Дашборд',
-      icon: CodeIcon
+      icon: 'i-bx24-common-service-code'
     },
     {
       id: 'chat',
       title: 'AI-чат',
-      icon: AiStarsIcon
+      icon: 'i-bx24-outline-ai-stars'
     },
     {
       id: 'editor',
       title: 'Редактор',
-      icon: EditPencilIcon
+      icon: 'i-bx24-main-edit-pencil'
     },
     {
       id: 'content',
       title: 'Контент',
       framework: 'nuxt',
-      icon: TaskListIcon
+      icon: 'i-bx24-outline-task-list'
     },
     {
       id: 'color-mode',
       title: 'Цветовая схема',
-      icon: BrushIcon
+      icon: 'i-bx24-actions-brush'
     },
     {
       id: 'i18n',
       title: 'i18n',
-      icon: EarthLanguageIcon
+      icon: 'i-bx24-main-earth-language'
     }
   ],
   'typography': [
     {
       id: 'components',
       title: 'Компоненты',
-      icon: ALetterIcon
+      icon: 'i-bx24-outline-a-letter'
     }
   ],
   'getting-started': [

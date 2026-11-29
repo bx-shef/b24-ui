@@ -6,13 +6,6 @@ import type { Column, RowPinningState } from '@tanstack/vue-table'
 import { getPaginationRowModel } from '@tanstack/vue-table'
 import { useClipboard, refDebounced } from '@vueuse/core'
 import { useState } from '#imports'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import MenuIcon from '@bitrix24/b24icons-vue/main/MenuIcon'
-import SortIcon from '@bitrix24/b24icons-vue/actions/SortIcon'
-import ChevronTopLIcon from '@bitrix24/b24icons-vue/outline/ChevronTopLIcon'
-import ChevronDownLIcon from '@bitrix24/b24icons-vue/outline/ChevronDownLIcon'
-import PinIcon from '@bitrix24/b24icons-vue/outline/PinIcon'
-import UnpinIcon from '@bitrix24/b24icons-vue/outline/UnpinIcon'
 
 const B24Button = resolveComponent('B24Button')
 const B24Checkbox = resolveComponent('B24Checkbox')
@@ -73,7 +66,7 @@ function getRowItems(row: TableRow<Payment>) {
         toast.add({
           title: 'Payment ID copied to clipboard!',
           color: 'air-primary-success',
-          icon: CircleCheckIcon
+          icon: 'i-bx24-outline-circle-check'
         })
       }
     },
@@ -101,7 +94,7 @@ const columns: TableColumn<Payment>[] = [
   {
     id: 'pin',
     cell: ({ row }) => h(B24Button, {
-      'icon': row.getIsPinned() ? UnpinIcon : PinIcon,
+      'icon': row.getIsPinned() ? 'i-bx24-outline-unpin' : 'i-bx24-outline-pin',
       'color': row.getIsPinned() ? 'air-selection' : 'air-tertiary-no-accent',
       'aria-label': row.getIsPinned() ? 'Unpin row' : 'Pin row to top',
       'onClick': () => row.pin(row.getIsPinned() ? false : 'top')
@@ -158,7 +151,7 @@ const columns: TableColumn<Payment>[] = [
         'items': getRowItems(row),
         'aria-label': 'Actions dropdown'
       }, () => h(B24Button, {
-        'icon': MenuIcon,
+        'icon': 'i-bx24-main-menu',
         'color': 'air-tertiary-no-accent',
         'size': 'sm',
         'class': 'ms-auto',
@@ -233,7 +226,7 @@ const columns: TableColumn<Payment>[] = [
         class: '-mx-2.5 [--ui-btn-height:20px]',
         onClick: () => column.toggleSorting(column.getIsSorted() === 'asc')
       }, {
-        trailing: () => h(isSorted ? (isSorted === 'asc' ? ChevronTopLIcon : ChevronDownLIcon) : SortIcon, {
+        trailing: () => h(isSorted ? (isSorted === 'asc' ? 'i-bx24-outline-chevron-top-l' : 'i-bx24-outline-chevron-down-l') : 'i-bx24-actions-sort', {
           class: 'text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)'
         })
       })
@@ -275,7 +268,7 @@ function getPinnedHeader(column: Column<Payment>, label: string, position: 'left
     color: 'air-tertiary-no-accent',
     label,
     size: 'sm',
-    icon: isPinned ? UnpinIcon : PinIcon,
+    icon: isPinned ? 'i-bx24-outline-unpin' : 'i-bx24-outline-pin',
     class: '-mx-2.5 [--ui-btn-height:20px]',
     onClick() {
       column.pin(isPinned === position ? false : position)

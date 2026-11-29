@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 import { DateFormatter, getLocalTimeZone, today } from '@internationalized/date'
-import Calendar1Icon from '@bitrix24/b24icons-vue/main/Calendar1Icon'
 
 const { screen } = useDevice()
 const df = new DateFormatter('en-US', { dateStyle: 'medium' })
@@ -47,7 +46,7 @@ function selectRange(range: typeof ranges[number]) {
 
 <template>
   <B24Popover :content="{ align: 'center' }">
-    <B24Button :icon="Calendar1Icon">
+    <B24Button icon="i-bx24-main-calendar-1">
       {{ label }}
     </B24Button>
 

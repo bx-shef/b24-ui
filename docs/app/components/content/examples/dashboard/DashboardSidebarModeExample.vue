@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import B24Icon from '@bitrix24/b24icons-vue/main/B24Icon'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MailIcon from '@bitrix24/b24icons-vue/outline/MailIcon'
-import ContactIcon from '@bitrix24/b24icons-vue/outline/ContactIcon'
 
 defineProps<{
   mode: 'drawer' | 'slideover' | 'modal'
@@ -12,16 +8,16 @@ defineProps<{
 const items: NavigationMenuItem[] = [
   {
     label: 'Главная',
-    icon: HomeIcon,
+    icon: 'i-bx24-outline-home',
     active: true
   },
   {
     label: 'Входящие',
-    icon: MailIcon
+    icon: 'i-bx24-outline-mail'
   },
   {
     label: 'Контакты',
-    icon: ContactIcon
+    icon: 'i-bx24-outline-contact'
   }
 ]
 </script>
@@ -33,7 +29,7 @@ const items: NavigationMenuItem[] = [
     >
       <template #header="{ collapsed }">
         <Logo v-if="!collapsed" class="h-5 w-auto text-label" />
-        <B24Icon v-else class="size-10 text-[#2fc6f6] mx-auto" />
+        <B24Icon v-else name="i-bx24-main-b-24" class="size-10 text-[#2fc6f6] mx-auto" />
       </template>
 
       <B24NavigationMenu

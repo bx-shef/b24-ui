@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
 
 const items: NavigationMenuItem[] = [
   {
@@ -30,13 +28,13 @@ const items: NavigationMenuItem[] = [
     <template #right>
       <B24Button
         color="air-selection"
-        :icon="Bitrix24Icon"
+        icon="i-bx24-common-service-bitrix24"
         to="https://apidocs.bitrix24.com"
         target="_blank"
         aria-label="Bitrix24 REST API"
       />
       <B24Button
-        :icon="GitHubIcon"
+        icon="i-bx24-social-github"
         to="https://github.com/bx-shef/b24-ui"
         target="_blank"
         aria-label="GitHub"

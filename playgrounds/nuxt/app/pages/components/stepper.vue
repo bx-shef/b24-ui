@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import type { StepperItem } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/stepper'
-import ArrowLeftLIcon from '@bitrix24/b24icons-vue/outline/ArrowLeftLIcon'
-import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
-import LocationIcon from '@bitrix24/b24icons-vue/outline/LocationIcon'
-import DeliveryIcon from '@bitrix24/b24icons-vue/outline/DeliveryIcon'
-import PaymentTerminalIcon from '@bitrix24/b24icons-vue/outline/PaymentTerminalIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -20,19 +15,19 @@ const items = [
     slot: 'address' as const,
     title: 'Address',
     description: 'Add your address here',
-    icon: LocationIcon
+    icon: 'i-bx24-outline-location'
   },
   {
     slot: 'shipping' as const,
     title: 'Shipping',
     description: 'Set your preferred shipping method',
-    icon: DeliveryIcon
+    icon: 'i-bx24-outline-delivery'
   },
   {
     slot: 'payment' as const,
     title: 'Payment',
     description: 'Select your payment method',
-    icon: PaymentTerminalIcon
+    icon: 'i-bx24-outline-payment-terminal'
   },
   {
     slot: 'checkout' as const,
@@ -90,7 +85,7 @@ const stepper = useTemplateRef('stepper')
         @click="stepper?.prev()"
       >
         <template #leading>
-          <ArrowLeftLIcon class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
+          <B24Icon name="i-bx24-outline-arrow-left-l" class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
         </template>
       </B24Button>
 
@@ -100,7 +95,7 @@ const stepper = useTemplateRef('stepper')
         @click="stepper?.next()"
       >
         <template #trailing>
-          <ArrowRightLIcon class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
+          <B24Icon name="i-bx24-outline-arrow-right-l" class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
         </template>
       </B24Button>
     </div>

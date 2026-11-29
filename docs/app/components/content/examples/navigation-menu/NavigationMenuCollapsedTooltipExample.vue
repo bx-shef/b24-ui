@@ -1,16 +1,10 @@
 <script setup lang="ts">
 import type { NavigationMenuItem, NavigationMenuProps } from '@bxshefby/b24ui-nuxt'
-import ConnectionIcon from '@bitrix24/b24icons-vue/actions/ConnectionIcon'
-import Info1Icon from '@bitrix24/b24icons-vue/main/Info1Icon'
-import MicrophoneOnIcon from '@bitrix24/b24icons-vue/main/MicrophoneOnIcon'
-import CrmMapIcon from '@bitrix24/b24icons-vue/crm/CrmMapIcon'
-import Settings5Icon from '@bitrix24/b24icons-vue/editor/Settings5Icon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 
 const items: NavigationMenuItem[] = [
   {
     label: 'Воронка продаж',
-    icon: ConnectionIcon,
+    icon: 'i-bx24-actions-connection',
     children: [
       {
         label: 'Привлечение лидов',
@@ -23,24 +17,24 @@ const items: NavigationMenuItem[] = [
       {
         label: 'Переговоры',
         description: 'Обсуждение условий сделки',
-        icon: MicrophoneOnIcon
+        icon: 'i-bx24-main-microphone-on'
       }
     ]
   },
   {
     label: 'Аналитика продаж',
-    icon: CrmMapIcon,
+    icon: 'i-bx24-crm-crm-map',
     badge: '+3',
     children: [
       {
         label: 'Отчёты по продажам',
-        icon: CrmMapIcon,
+        icon: 'i-bx24-crm-crm-map',
         active: true,
         badge: 1
       },
       {
         label: 'Ключевые показатели',
-        icon: Settings5Icon,
+        icon: 'i-bx24-editor-settings-5',
         badge: {
           label: 2,
           color: 'air-primary-copilot' as const
@@ -53,11 +47,11 @@ const items: NavigationMenuItem[] = [
   },
   {
     label: 'Ресурсы',
-    icon: Info1Icon,
+    icon: 'i-bx24-main-info-1',
     children: [
       {
         label: 'Поддержка',
-        icon: Info1Icon,
+        icon: 'i-bx24-main-info-1',
         disabled: true,
         to: 'https://helpdesk.bitrix24.com/',
         target: '_blank'
@@ -69,7 +63,7 @@ const items: NavigationMenuItem[] = [
   },
   {
     label: 'Ресурсы',
-    icon: GitHubIcon,
+    icon: 'i-bx24-social-github',
     to: 'https://github.com/bx-shef/b24-ui',
     target: '_blank',
     tooltip: {

@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import type { ShortcutsConfig } from '@bxshefby/b24ui-nuxt/composables'
 import { ref, nextTick, useTemplateRef } from 'vue'
-import TrashBinIcon from '@bitrix24/b24icons-vue/main/TrashBinIcon'
-import CheckIcon from '@bitrix24/b24icons-vue/main/CheckIcon'
-import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
-import KeyboardIcon from '@bitrix24/b24icons-vue/actions/KeyboardIcon'
 
 const logs = ref<string[]>([])
 const inputValue = ref<string>('')
@@ -98,8 +94,8 @@ function scrollToBottom() {
                   <B24Kbd :value="shortcutsState.a.label" />
                 </B24Separator>
                 <div class="flex flex-col gap-4">
-                  <B24Switch v-model="shortcutsState.a.disabled" :label="`Disable`" :unchecked-icon="Cross30Icon" :checked-icon="CheckIcon" />
-                  <B24Switch v-model="shortcutsState.a.usingInput" :label="`Using in inputs`" :unchecked-icon="Cross30Icon" :checked-icon="CheckIcon" />
+                  <B24Switch v-model="shortcutsState.a.disabled" :label="`Disable`" unchecked-icon="i-bx24-actions-cross-30" checked-icon="i-bx24-main-check" />
+                  <B24Switch v-model="shortcutsState.a.usingInput" :label="`Using in inputs`" unchecked-icon="i-bx24-actions-cross-30" checked-icon="i-bx24-main-check" />
                 </div>
               </div>
               <div>
@@ -110,8 +106,8 @@ function scrollToBottom() {
                   <B24Kbd :value="shortcutsState.shift_i.label" />
                 </B24Separator>
                 <div class="flex flex-col gap-4">
-                  <B24Switch v-model="shortcutsState.shift_i.disabled" :label="`Disable`" :unchecked-icon="Cross30Icon" :checked-icon="CheckIcon" />
-                  <B24Switch v-model="shortcutsState.shift_i.usingInput" :label="`Using in inputs`" :unchecked-icon="Cross30Icon" :checked-icon="CheckIcon" />
+                  <B24Switch v-model="shortcutsState.shift_i.disabled" :label="`Disable`" unchecked-icon="i-bx24-actions-cross-30" checked-icon="i-bx24-main-check" />
+                  <B24Switch v-model="shortcutsState.shift_i.usingInput" :label="`Using in inputs`" unchecked-icon="i-bx24-actions-cross-30" checked-icon="i-bx24-main-check" />
                 </div>
               </div>
               <div>
@@ -122,8 +118,8 @@ function scrollToBottom() {
                   <B24Kbd :value="shortcutsState['g-i'].label" />
                 </B24Separator>
                 <div class="flex flex-col gap-4">
-                  <B24Switch v-model="shortcutsState['g-i'].disabled" :label="`Disable`" :unchecked-icon="Cross30Icon" :checked-icon="CheckIcon" />
-                  <B24Switch v-model="shortcutsState['g-i'].usingInput" :label="`Using in inputs`" :unchecked-icon="Cross30Icon" :checked-icon="CheckIcon" />
+                  <B24Switch v-model="shortcutsState['g-i'].disabled" :label="`Disable`" unchecked-icon="i-bx24-actions-cross-30" checked-icon="i-bx24-main-check" />
+                  <B24Switch v-model="shortcutsState['g-i'].usingInput" :label="`Using in inputs`" unchecked-icon="i-bx24-actions-cross-30" checked-icon="i-bx24-main-check" />
                 </div>
               </div>
             </div>
@@ -148,7 +144,7 @@ function scrollToBottom() {
             <B24DashboardNavbar title="Shortcuts" :b24ui="{ root: 'lg:pe-6.5', right: 'gap-1' }">
               <template #right>
                 <B24Button
-                  :icon="TrashBinIcon"
+                  icon="i-bx24-main-trash-bin"
                   color="air-secondary-no-accent"
                   @click="logs = []"
                 />
@@ -162,7 +158,7 @@ function scrollToBottom() {
               v-if="logs.length < 1"
               size="xl"
               color="air-primary-copilot"
-              :icon="KeyboardIcon"
+              icon="i-bx24-actions-keyboard"
               title="A composable to assign keyboard shortcuts in your app"
               class="size-full mt-1"
               :b24ui="{ indicator: 'p-3', title: 'text-[length:24px]/[29px]' }"

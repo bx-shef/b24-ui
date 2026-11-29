@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { ListboxItem } from '@bxshefby/b24ui-nuxt'
-import FileIcon from '@bitrix24/b24icons-vue/outline/FileIcon'
 
 const items: ListboxItem[] = Array.from({ length: 1000 }, (_, i) => ({
   label: `Элемент ${i + 1}`,
-  icon: FileIcon,
+  icon: 'i-bx24-outline-file',
   value: i + 1
 }))
 

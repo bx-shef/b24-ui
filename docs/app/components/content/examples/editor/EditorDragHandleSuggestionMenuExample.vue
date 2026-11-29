@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import type { EditorSuggestionMenuItem } from '@bxshefby/b24ui-nuxt'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import QuoteIcon from '@bitrix24/b24icons-vue/outline/QuoteIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
-import DragLIcon from '@bitrix24/b24icons-vue/outline/DragLIcon'
 
 const value = ref(`Нажмите кнопку «плюс», чтобы открыть меню подсказок и добавить новые блоки.
 
@@ -24,12 +20,12 @@ const suggestionItems: EditorSuggestionMenuItem[][] = [
     {
       kind: 'bulletList',
       label: 'Маркированный список',
-      icon: BulletedListIcon
+      icon: 'i-bx24-outline-bulleted-list'
     },
     {
       kind: 'blockquote',
       label: 'Цитата',
-      icon: QuoteIcon
+      icon: 'i-bx24-outline-quote'
     }
   ]
 ]
@@ -47,7 +43,7 @@ const suggestionItems: EditorSuggestionMenuItem[][] = [
 
     <B24EditorDragHandle v-slot="{ b24ui, onClick }" :editor="editor">
       <B24Button
-        :icon="PlusLIcon"
+        icon="i-bx24-outline-plus-l"
         color="air-tertiary"
         size="sm"
         :class="b24ui.handle()"
@@ -62,7 +58,7 @@ const suggestionItems: EditorSuggestionMenuItem[][] = [
       <B24Button
         color="air-tertiary"
         size="sm"
-        :icon="DragLIcon"
+        icon="i-bx24-outline-drag-l"
         :class="b24ui.handle()"
       />
     </B24EditorDragHandle>

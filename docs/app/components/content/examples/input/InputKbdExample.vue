@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import CrmSearchIcon from '@bitrix24/b24icons-vue/crm/CrmSearchIcon'
-
 const input = useTemplateRef('input')
 
 defineShortcuts({
@@ -13,7 +11,7 @@ defineShortcuts({
 <template>
   <B24Input
     ref="input"
-    :icon="CrmSearchIcon"
+    icon="i-bx24-crm-crm-search"
     placeholder="Поиск..."
   >
     <template #trailing>

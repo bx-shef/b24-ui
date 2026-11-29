@@ -1,21 +1,17 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import PaymentIcon from '@bitrix24/b24icons-vue/outline/PaymentIcon'
-import Settings3Icon from '@bitrix24/b24icons-vue/actions/Settings3Icon'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
 
 const items: DropdownMenuItem[][] = [
   [
     {
       label: 'Профиль',
-      icon: UserIcon
+      icon: 'i-bx24-common-b24-user'
     }, {
       label: 'Оплата',
-      icon: PaymentIcon
+      icon: 'i-bx24-outline-payment'
     }, {
       label: 'Настройки',
-      icon: Settings3Icon
+      icon: 'i-bx24-actions-settings-3'
     }
   ],
   [
@@ -61,6 +57,6 @@ const items: DropdownMenuItem[][] = [
 
 <template>
   <B24DropdownMenu :items="items" :content="{ align: 'start' }" :b24ui="{ content: 'w-48', viewport: 'w-48' }">
-    <B24Button label="Открыть" :icon="HamburgerMenuIcon" />
+    <B24Button label="Открыть" icon="i-bx24-outline-hamburger-menu" />
   </B24DropdownMenu>
 </template>

@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import type { TabsItem } from '@bxshefby/b24ui-nuxt'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import Shield2ContourIcon from '@bitrix24/b24icons-vue/main/Shield2ContourIcon'
 
 const items = [
   {
     label: 'Аккаунт',
     description: 'Здесь можно изменить данные аккаунта. Нажмите «Сохранить», когда закончите.',
-    icon: UserIcon,
+    icon: 'i-bx24-common-b24-user',
     slot: 'account' as const
   },
   {
     label: 'Пароль',
     description: 'Здесь можно сменить пароль. После сохранения вы выйдете из системы.',
-    icon: Shield2ContourIcon,
+    icon: 'i-bx24-main-shield-2-contour',
     slot: 'password' as const
   }
 ] satisfies TabsItem[]

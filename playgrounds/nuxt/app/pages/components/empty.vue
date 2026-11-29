@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/empty'
-import ProductIcon from '@bitrix24/b24icons-vue/outline/ProductIcon'
-import AddProductIcon from '@bitrix24/b24icons-vue/outline/AddProductIcon'
-import RefreshIcon from '@bitrix24/b24icons-vue/outline/RefreshIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -47,19 +44,19 @@ const loading = ref(false)
 
     <Matrix v-slot="props" :attrs="attrs" :b24ui="{ root: 'max-w-120' }">
       <B24Empty
-        :icon="ProductIcon"
+        icon="i-bx24-outline-product"
         :loading="loading"
         :title="loading ? 'Loading projects' : 'No projects found'"
         :description="loading ? 'Please wait while we fetch your projects.' : 'It looks like you haven\'t added any projects. Create one to get started.'"
         :actions="loading ? undefined : [
           {
             label: 'Create new',
-            icon: AddProductIcon,
+            icon: 'i-bx24-outline-add-product',
             color: 'air-primary'
           },
           {
             label: 'Refresh',
-            icon: RefreshIcon,
+            icon: 'i-bx24-outline-refresh',
             color: 'air-secondary-accent-2'
           }
         ]"

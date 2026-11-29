@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "@bxshefby/b24ui-nuxt": "catalog:",
-    "@bitrix24/b24icons-vue": "catalog:",
+    "@bxshefby/icons-json": "catalog:",
+    "@iconify/vue": "catalog:",
     "@tanstack/charts": "catalog:",
     "@tiptap/extension-emoji": "catalog:",
     "@tiptap/extension-text-align": "catalog:",

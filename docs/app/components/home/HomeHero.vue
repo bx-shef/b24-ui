@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
 import { resolveIcon } from '@bxshefby/b24ui-nuxt/utils'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
 
 type HeroLink = {
   label: string
@@ -44,7 +42,7 @@ const { copy, copied } = useClipboard({ source: props.command, copiedDuring: 200
         </code>
         <B24Button
           :label="copied ? 'Скопировано' : 'Скопировать'"
-          :icon="copied ? CheckLIcon : CopyIcon"
+          :icon="copied ? 'i-bx24-outline-check-l' : 'i-bx24-outline-copy'"
           color="air-secondary-no-accent"
           size="sm"
           aria-live="polite"

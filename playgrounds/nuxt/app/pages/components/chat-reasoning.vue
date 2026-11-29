@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-
 const streaming = ref(false)
 const text = ref('')
 
@@ -34,14 +32,14 @@ async function simulateStreaming() {
 
       <B24ChatReasoning
         text="Let me analyze the code structure..."
-        :icon="AiStarsIcon"
+        icon="i-bx24-outline-ai-stars"
         :duration="5"
       />
 
       <B24ChatReasoning
         :text="text"
         :streaming="streaming"
-        :icon="AiStarsIcon"
+        icon="i-bx24-outline-ai-stars"
         chevron="leading"
         :b24ui="{ body: 'scrollbar-thin scrollbar-transparent' }"
       />

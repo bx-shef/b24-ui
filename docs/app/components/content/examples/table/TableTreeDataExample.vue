@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import MinusLIcon from '@bitrix24/b24icons-vue/outline/MinusLIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
 
 const B24Checkbox = resolveComponent('B24Checkbox')
 const B24Button = resolveComponent('B24Button')
@@ -113,7 +111,7 @@ const columns: TableColumn<Payment>[] = [{
       [
         h(B24Button, {
           size: 'xs',
-          icon: row.getIsExpanded() ? MinusLIcon : PlusLIcon,
+          icon: row.getIsExpanded() ? 'i-bx24-outline-minus-l' : 'i-bx24-outline-plus-l',
           class: !row.getCanExpand() && 'invisible',
           b24ui: {
             base: 'p-0'

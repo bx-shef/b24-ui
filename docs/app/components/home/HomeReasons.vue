@@ -1,22 +1,15 @@
 <script setup lang="ts">
-import ComponentsIcon from '@bitrix24/b24icons-vue/outline/AppsIcon'
-import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
-import AccessibilityIcon from '@bitrix24/b24icons-vue/button/EyeOpenedIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/editor/EncloseTextInCodeTagIcon'
-import MoonIcon from '@bitrix24/b24icons-vue/solid/MoonIcon'
-import EarthIcon from '@bitrix24/b24icons-vue/solid/EarthIcon'
-
 defineProps<{
   items: { title: string, description?: string, iconName: string, to?: string, to_vue?: string }[]
 }>()
 
-const icons: Record<string, any> = {
-  components: ComponentsIcon,
-  design: PaletteIcon,
-  a11y: AccessibilityIcon,
-  frameworks: CodeIcon,
-  dark: MoonIcon,
-  i18n: EarthIcon
+const icons: Record<string, string> = {
+  components: 'i-bx24-outline-apps',
+  design: 'i-bx24-outline-palette',
+  a11y: 'i-bx24-button-eye-opened-black',
+  frameworks: 'i-bx24-editor-enclose-text-in-code-tag',
+  dark: 'i-bx24-solid-moon',
+  i18n: 'i-bx24-solid-earth'
 }
 </script>
 
@@ -33,7 +26,7 @@ const icons: Record<string, any> = {
         class="relative h-full focus-within:outline-3 focus-within:outline-(--ui-color-design-outline-focused-stroke) hover:brightness-95"
       >
         <div class="flex flex-col gap-3">
-          <component :is="icons[item.iconName]" class="size-8 text-(--tai-accent)" aria-hidden="true" />
+          <B24Icon :name="icons[item.iconName]!" class="size-8 text-(--tai-accent)" aria-hidden="true" />
           <h3 class="mb-0 text-xl font-semibold text-label">
             <template v-if="item.to">
               <NuxtLink :to="item.to" :class="['outline-none after:absolute after:inset-0', item.to_vue && 'nuxt-only']">

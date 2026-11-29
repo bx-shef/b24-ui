@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-
 const email = ref('')
 </script>
 
@@ -13,7 +11,7 @@ const email = ref('')
     <B24Input
       v-model="email"
       placeholder="Введите ваш email"
-      :icon="Bitrix24Icon"
+      icon="i-bx24-common-service-bitrix24"
     />
   </B24FormField>
 </template>

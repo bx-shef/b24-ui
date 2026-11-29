@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 
 const route = useRoute()
 
@@ -43,7 +42,7 @@ const items = computed<NavigationMenuItem[]>(() => [
         <B24Button
           to="https://github.com/bx-shef/b24-ui"
           target="_blank"
-          :icon="GitHubIcon"
+          icon="i-bx24-social-github"
           aria-label="GitHub"
         />
       </B24Tooltip>

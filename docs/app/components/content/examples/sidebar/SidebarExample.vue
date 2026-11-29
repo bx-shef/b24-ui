@@ -1,20 +1,5 @@
 <script setup lang="ts">
 import type { DropdownMenuItem, NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MailIcon from '@bitrix24/b24icons-vue/outline/MailIcon'
-import PaymentIcon from '@bitrix24/b24icons-vue/outline/PaymentIcon'
-import CirclePlusIcon from '@bitrix24/b24icons-vue/outline/CirclePlusIcon'
-import PulseCircleIcon from '@bitrix24/b24icons-vue/main/PulseCircleIcon'
-import CollabIcon from '@bitrix24/b24icons-vue/outline/CollabIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/main/SettingsIcon'
-import ThreePersonsIcon from '@bitrix24/b24icons-vue/outline/ThreePersonsIcon'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import ContrastIcon from '@bitrix24/b24icons-vue/outline/ContrastIcon'
-import SunIcon from '@bitrix24/b24icons-vue/outline/SunIcon'
-import MoonIcon from '@bitrix24/b24icons-vue/outline/MoonIcon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import LogOutIcon from '@bitrix24/b24icons-vue/outline/LogOutIcon'
-import CloseChatIcon from '@bitrix24/b24icons-vue/outline/CloseChatIcon'
 
 const open = ref(true)
 
@@ -83,7 +68,7 @@ const teamsItems = computed<DropdownMenuItem[][]>(() => {
       }
     })),
     [
-      { label: 'Создать команду', icon: CirclePlusIcon }
+      { label: 'Создать команду', icon: 'i-bx24-outline-circle-plus' }
     ]
   ]
 })
@@ -92,34 +77,34 @@ function getItems(state: 'collapsed' | 'expanded') {
   return [
     {
       label: 'Входящие',
-      icon: MailIcon,
+      icon: 'i-bx24-outline-mail',
       badge: '4'
     },
     {
       label: 'Задачи',
-      icon: CollabIcon
+      icon: 'i-bx24-outline-collab'
     },
     {
       label: 'Действия',
-      icon: PulseCircleIcon
+      icon: 'i-bx24-main-pulse-circle'
     },
     {
       label: 'Настройки',
-      icon: SettingsIcon,
+      icon: 'i-bx24-main-settings',
       defaultOpen: true,
       children: state === 'expanded'
         ? [
             {
               label: 'Общие',
-              icon: HomeIcon
+              icon: 'i-bx24-outline-home'
             },
             {
               label: 'Команда',
-              icon: ThreePersonsIcon
+              icon: 'i-bx24-outline-three-persons'
             },
             {
               label: 'Оплата',
-              icon: PaymentIcon
+              icon: 'i-bx24-outline-payment'
             }
           ]
         : []
@@ -140,26 +125,26 @@ const userItems = computed<DropdownMenuItem[][]>(() => (
     [
       {
         label: 'Профиль',
-        icon: UserIcon
+        icon: 'i-bx24-common-b24-user'
       },
       {
         label: 'Оплата',
-        icon: PaymentIcon
+        icon: 'i-bx24-outline-payment'
       },
       {
         label: 'Настройки',
-        icon: SettingsIcon,
+        icon: 'i-bx24-main-settings',
         to: '/templates/'
       }
     ],
     [
       {
         label: 'Внешний вид',
-        icon: ContrastIcon,
+        icon: 'i-bx24-outline-contrast',
         children: [
           {
             label: 'Светлая',
-            icon: SunIcon,
+            icon: 'i-bx24-outline-sun',
             type: 'checkbox',
             checked: currentTheme.value === 'light',
             onUpdateChecked(checked: boolean) {
@@ -173,7 +158,7 @@ const userItems = computed<DropdownMenuItem[][]>(() => (
           },
           {
             label: 'Тёмная',
-            icon: MoonIcon,
+            icon: 'i-bx24-outline-moon',
             type: 'checkbox',
             checked: currentTheme.value === 'dark',
             onUpdateChecked(checked: boolean) {
@@ -191,13 +176,13 @@ const userItems = computed<DropdownMenuItem[][]>(() => (
     [
       {
         label: 'GitHub',
-        icon: GitHubIcon,
+        icon: 'i-bx24-social-github',
         to: 'https://github.com/bx-shef/b24-ui',
         target: '_blank'
       },
       {
         label: 'Выйти',
-        icon: LogOutIcon
+        icon: 'i-bx24-outline-log-out'
       }
     ]
   ]
@@ -264,7 +249,7 @@ defineShortcuts(extractShortcuts(teamsItems.value))
     <div class="flex-1 flex flex-col">
       <div class="h-(--b24ui-header-height) shrink-0 flex items-center px-4 border-b border-default">
         <B24Button
-          :icon="CloseChatIcon"
+          icon="i-bx24-outline-close-chat"
           aria-label="Переключить боковое меню"
           size="md"
           color="air-tertiary"

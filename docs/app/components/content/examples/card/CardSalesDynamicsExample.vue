@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import RepeatIcon from '@bitrix24/b24icons-vue/outline/RepeatIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import FeedbackIcon from '@bitrix24/b24icons-vue/outline/FeedbackIcon'
-import Info1Icon from '@bitrix24/b24icons-vue/main/Info1Icon'
-
 const rows = [
   { label: 'Активные сделки', count: 10, amount: '46 500 $' },
   { label: 'Выигранные сделки', count: 1, amount: '10 000 $' }
@@ -43,7 +38,7 @@ const highlight = {
           rounded
           color="air-secondary-accent"
           label="Последние 30 дней"
-          :trailing-icon="RepeatIcon"
+          trailing-icon="i-bx24-outline-repeat"
         />
       </div>
     </template>
@@ -69,7 +64,7 @@ const highlight = {
         <span class="font-(--ui-font-weight-medium) inline-flex items-center gap-1">
           {{ highlight.label }}
           <B24Tooltip :text="highlight.info">
-            <Info1Icon class="size-4 opacity-80" />
+            <B24Icon name="i-bx24-main-info-1" class="size-4 opacity-80" />
           </B24Tooltip>
         </span>
         <span class="text-end min-w-20">{{ highlight.count }}</span>
@@ -79,8 +74,8 @@ const highlight = {
 
     <template #footer>
       <div class="flex items-center justify-between gap-4">
-        <B24Button color="air-secondary-accent" :icon="SettingsIcon" label="Настроить" />
-        <B24Button color="air-secondary-accent" :icon="FeedbackIcon" label="Обратная связь" />
+        <B24Button color="air-secondary-accent" icon="i-bx24-outline-settings" label="Настроить" />
+        <B24Button color="air-secondary-accent" icon="i-bx24-outline-feedback" label="Обратная связь" />
       </div>
     </template>
   </B24Card>

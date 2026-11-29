@@ -1,11 +1,5 @@
 <script setup lang="ts">
 import type { NavigationMenuItem, DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
-import FolderIcon from '@bitrix24/b24icons-vue/outline/FolderIcon'
-import BookOpenIcon from '@bitrix24/b24icons-vue/crm/BookOpenIcon'
-import Share1Icon from '@bitrix24/b24icons-vue/main/Share1Icon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 
 const items: NavigationMenuItem[][] = [
   [
@@ -16,12 +10,12 @@ const items: NavigationMenuItem[][] = [
     },
     {
       label: 'Дизайн-система',
-      icon: FolderIcon,
+      icon: 'i-bx24-outline-folder',
       active: true
     },
     {
       label: 'Путешествия',
-      icon: FolderIcon
+      icon: 'i-bx24-outline-folder'
     }
   ],
   [
@@ -32,22 +26,22 @@ const items: NavigationMenuItem[][] = [
     },
     {
       label: 'Разработка',
-      icon: FolderIcon
+      icon: 'i-bx24-outline-folder'
     },
     {
       label: 'Маркетинг',
-      icon: FolderIcon
+      icon: 'i-bx24-outline-folder'
     }
   ]
 ]
 
 const dropdownItems: DropdownMenuItem[][] = [
   [
-    { label: 'Просмотреть проект', icon: BookOpenIcon },
-    { label: 'Поделиться проектом', icon: Share1Icon }
+    { label: 'Просмотреть проект', icon: 'i-bx24-crm-book-open' },
+    { label: 'Поделиться проектом', icon: 'i-bx24-main-share-1' }
   ],
   [
-    { label: 'Удалить проект', icon: TrashcanIcon, color: 'air-primary-alert' }
+    { label: 'Удалить проект', icon: 'i-bx24-outline-trashcan', color: 'air-primary-alert' }
   ]
 ]
 </script>
@@ -60,11 +54,11 @@ const dropdownItems: DropdownMenuItem[][] = [
     class="w-48"
   >
     <template #personal-label-trailing>
-      <B24Button :icon="PlusLIcon" color="air-tertiary" size="xs" />
+      <B24Button icon="i-bx24-outline-plus-l" color="air-tertiary" size="xs" />
     </template>
 
     <template #teams-label-trailing>
-      <B24Button :icon="PlusLIcon" color="air-tertiary" size="xs" />
+      <B24Button icon="i-bx24-outline-plus-l" color="air-tertiary" size="xs" />
     </template>
 
     <template #item-trailing>
@@ -77,7 +71,7 @@ const dropdownItems: DropdownMenuItem[][] = [
         >
           <B24Button
             as="div"
-            :icon="MoreMIcon"
+            icon="i-bx24-outline-more-m"
             color="air-tertiary"
             size="xs"
             class="text-description hover:text-label hover:bg-(--ui-color-accent-soft-element-blue)/40 data-[state=open]:bg-(--ui-color-accent-soft-element-blue)/30 me-1.5"

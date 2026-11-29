@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import TrashcanIcon from '@bitrix24/b24icons-vue/solid/TrashcanIcon'
-
 const toast = useToast()
 
 function showToast() {
@@ -15,7 +13,7 @@ function showToast() {
       h('span', { class: 'font-bold' }, 'аккаунта'),
       '.'
     ]),
-    icon: TrashcanIcon
+    icon: 'i-bx24-solid-trashcan'
   })
 }
 </script>

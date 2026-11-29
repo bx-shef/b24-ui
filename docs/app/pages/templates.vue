@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-import UploadIcon from '@bitrix24/b24icons-vue/outline/UploadIcon'
-
 const { data: page } = await useAsyncData('templates', () => queryCollection('templates').first())
 if (!page.value) {
   throw createError({ status: 404, statusText: 'Страница не найдена', fatal: true })
@@ -56,7 +52,7 @@ useCanonical()
           v-for="link of template.links"
           :key="link.label"
           color="air-secondary-accent-2"
-          :icon="PlayLIcon"
+          icon="i-bx24-outline-play-l"
           v-bind="link"
         />
 
@@ -69,7 +65,7 @@ useCanonical()
           <B24Button
             use-dropdown
             label="Открыть в"
-            :icon="DeveloperResourcesIcon"
+            icon="i-bx24-outline-developer-resources"
             :b24ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
           />
         </B24DropdownMenu>
@@ -86,7 +82,7 @@ useCanonical()
           <B24Button
             use-dropdown
             label="Развернуть в"
-            :icon="UploadIcon"
+            icon="i-bx24-outline-upload"
             :b24ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
           />
         </B24DropdownMenu>

@@ -2,6 +2,8 @@ import './main.css'
 import type { App } from 'vue'
 import { defineComponent, h } from 'vue'
 import basePlugin from '@bxshefby/b24ui-nuxt/vue-plugin'
+import { addCollection } from '@iconify/vue'
+import { icons as bx24 } from '@bxshefby/icons-json'
 
 const NuxtLink = defineComponent({
   name: 'NuxtLink',
@@ -28,7 +30,14 @@ for (const [path, mod] of Object.entries(componentModules)) {
   components[name] = mod.default
 }
 
+// Иконки `i-bx24-…` рисует @iconify/vue: коллекция регистрируется один раз при установке плагина
+let iconsReady = false
+
 export function install(app: App) {
+  if (!iconsReady) {
+    addCollection(bx24)
+    iconsReady = true
+  }
   app.component('NuxtLink', NuxtLink)
   app.use(basePlugin)
   for (const [name, component] of Object.entries(components)) {

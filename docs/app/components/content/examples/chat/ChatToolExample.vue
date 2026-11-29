@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import TerminalIcon from '@bitrix24/b24icons-vue/file-type/TerminalIcon'
-
 const streaming = ref(true)
 const result = ref(`$ pnpm run lint
 
@@ -27,7 +25,7 @@ onUnmounted(() => {
     :text="streaming ? 'Идёт проверка линтером' : 'Проверка линтером завершена'"
     suffix="cd, pnpm run"
     :streaming="streaming"
-    :icon="TerminalIcon"
+    icon="i-bx24-file-type-terminal"
     variant="card"
     chevron="leading"
     class="w-80"

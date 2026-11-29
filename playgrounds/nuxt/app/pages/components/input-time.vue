@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { Time } from '@internationalized/date'
 import theme from '#build/b24ui/input-time'
-import ClockIcon from '@bitrix24/b24icons-vue/outline/ClockIcon'
-import ChevronDownLIcon from '@bitrix24/b24icons-vue/outline/ChevronDownLIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -73,9 +71,9 @@ const range = shallowRef({
       <B24InputTime no-border v-bind="{ ...singleAttrs, ...props }" />
       <B24InputTime underline v-bind="{ ...singleAttrs, ...props }" />
       <B24InputTime tag="note" tag-color="air-primary-copilot" v-bind="{ ...singleAttrs, ...props }" />
-      <B24InputTime :icon="ClockIcon" v-bind="{ ...singleAttrs, ...props }" />
+      <B24InputTime icon="i-bx24-outline-clock" v-bind="{ ...singleAttrs, ...props }" />
       <B24InputTime :avatar="{ src: 'https://github.com/bitrix24.png' }" trailing v-bind="{ ...singleAttrs, ...props }" />
-      <B24InputTime :icon="ClockIcon" :trailing-icon="ChevronDownLIcon" v-bind="{ ...singleAttrs, ...props }" />
+      <B24InputTime icon="i-bx24-outline-clock" trailing-icon="i-bx24-outline-chevron-down-l" v-bind="{ ...singleAttrs, ...props }" />
     </Matrix>
   </PlaygroundPage>
 </template>
