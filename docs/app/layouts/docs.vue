@@ -70,7 +70,7 @@ defineShortcuts({
               hydrate-on-visible
               :items="filteredNavigation"
               orientation="vertical"
-              :b24ui="{ linkLeadingBadge: 'mt-auto -top-[4px] left-auto -right-[50px] bg-blue-500' }"
+              :b24ui="{ linkLeadingBadge: 'mt-auto -top-[4px] left-auto -right-[50px] bg-(--ui-color-accent-main-link)' }"
             />
           </B24PageAside>
         </template>

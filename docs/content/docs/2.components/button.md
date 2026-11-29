@@ -119,6 +119,7 @@ cast:
   icon: 'RocketIcon'
 props:
   icon: 'RocketIcon'
+  aria-label: 'Запустить'
   size: md
   color: 'air-primary'
 ---
@@ -137,6 +138,7 @@ ignore:
 props:
   avatar:
     src: '/b24ui/avatar/employee.png'
+    alt: 'Сотрудник'
     loading: lazy
   size: md
   color: 'air-primary'
@@ -158,6 +160,7 @@ ignore:
 props:
   avatar:
     src: '/b24ui/avatar/employee.png'
+    alt: 'Сотрудник'
     loading: lazy
   size: md
   color: 'air-primary'

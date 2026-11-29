@@ -28,4 +28,25 @@ describe('Callout', () => {
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
   })
+
+  it('gives the overlay link an accessible name from the content when `to` is set', async () => {
+    const wrapper = await mountSuspended(Callout, {
+      props: { to: 'https://github.com/benjamincanac' },
+      slots: { default: () => 'Документация MDN' }
+    })
+    const link = wrapper.find('a')
+    const id = link.attributes('aria-labelledby')
+    expect(id).toBeTruthy()
+    expect(wrapper.element.id).toBe(id)
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('keeps aria-label from attrs instead of aria-labelledby', async () => {
+    const wrapper = await mountSuspended(Callout, {
+      props: { to: 'https://github.com/benjamincanac' },
+      attrs: { 'aria-label': 'test-label' },
+      slots: { default: () => 'Текст' }
+    })
+    expect(wrapper.find('a').attributes('aria-labelledby')).toBeUndefined()
+  })
 })
