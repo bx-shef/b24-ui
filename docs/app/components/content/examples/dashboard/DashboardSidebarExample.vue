@@ -45,13 +45,13 @@ const items: NavigationMenuItem[][] = [
     {
       label: 'Обратная связь',
       icon: FeedbackIcon,
-      to: 'https://github.com/bitrix24/b24ui/issues',
+      to: 'https://github.com/bx-shef/b24-ui/issues',
       target: '_blank'
     },
     {
       label: 'Помощь и поддержка',
       icon: InfoCircleIcon,
-      to: 'https://github.com/bitrix24/b24ui',
+      to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank'
     }
   ]

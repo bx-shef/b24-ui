@@ -28,7 +28,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   },
   {
     label: 'Релизы',
-    to: 'https://github.com/bitrix24/b24ui/releases',
+    to: 'https://github.com/bx-shef/b24-ui/releases',
     icon: GitHubIcon,
     target: '_blank'
   }
@@ -48,7 +48,7 @@ const items = computed<NavigationMenuItem[]>(() => [
 
       <B24Tooltip text="Открыть на GitHub" :kbds="['meta', 'G']">
         <B24Button
-          to="https://github.com/bitrix24/b24ui"
+          to="https://github.com/bx-shef/b24-ui"
           target="_blank"
           :icon="GitHubIcon"
           aria-label="GitHub"
