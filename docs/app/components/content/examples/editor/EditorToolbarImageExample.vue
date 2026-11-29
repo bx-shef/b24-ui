@@ -6,7 +6,7 @@ import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
 
 const value = ref(`Нажмите на изображение ниже, чтобы увидеть панель инструментов для изображений:
 
-![Placeholder](https://bitrix24.github.io/b24ui/assets/demo/b24rich_new.png)`)
+![Placeholder](https://b24-ui.bx-shef.by/assets/demo/b24rich_new.png)`)
 
 const items = (editor: Editor): EditorToolbarItem[][] => {
   const node = editor.state.doc.nodeAt(editor.state.selection.from)

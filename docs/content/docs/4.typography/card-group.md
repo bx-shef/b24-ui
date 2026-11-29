@@ -50,7 +50,7 @@ target: _blank
 ::card
 ---
 title: Bitrix24 UI-Kit
-to: https://bitrix24.github.io/b24ui/
+to: https://b24-ui.bx-shef.by/
 target: _blank
 ---
 Документация Bitrix24 UI.
@@ -93,7 +93,7 @@ target: _blank
 ::card
 ---
 title: Bitrix24 UI-Kit
-to: https://bitrix24.github.io/b24ui/
+to: https://b24-ui.bx-shef.by/
 target: _blank
 ---
 Документация Bitrix24 UI.

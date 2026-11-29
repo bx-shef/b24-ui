@@ -361,7 +361,7 @@ const scheduledAtInput = useTemplateRef('scheduledAtInput') // привязка 
 </template>
 ```
 
-Полный рабочий пример: [docs/components/form#record-edit-section](https://bitrix24.github.io/b24ui/docs/components/form#record-edit-section).
+Полный рабочий пример: [docs/components/form#record-edit-section](https://b24-ui.bx-shef.by/docs/components/form#record-edit-section).
 
 ## Форма в модальном окне
 
