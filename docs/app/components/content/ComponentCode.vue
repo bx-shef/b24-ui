@@ -582,46 +582,46 @@ const { data: ast } = useAsyncData(codeKey, async () => {
 
 <template>
   <div class="my-5" :style="{ '--b24ui-header-height': '3.625rem' }">
-    <div ref="wrapperContainer" class="relative group/component">
-      <div
-        v-if="options.length"
-        class="flex flex-wrap items-start gap-[10px] text-(--ui-color-design-tinted-na-content) bg-(--ui-color-design-tinted-na-bg) border-muted border border-b-0 relative rounded-t-(--ui-border-radius-md) p-[10px] overflow-x-auto"
-      >
-        <template v-for="option in options" :key="option.name">
-          <B24FormField
-            :label="option.label"
-          >
-            <B24Switch
-              v-if="option.type?.includes('boolean') && typeof getComponentProp(option.name) === 'boolean'"
-              :model-value="getComponentProp(option.name)"
-              @update:model-value="setComponentProp(option.name, $event)"
-            />
-            <B24Select
-              v-else-if="option.items?.length"
-              :model-value="getComponentProp(option.name)"
-              :items="option.name.toLowerCase().endsWith('color') ? option.items.filter((color: any): color is { value: string } => { return (color?.value || '').includes('air') }).filter(Boolean) : option.items"
-              value-key="value"
-              :content="{ align: 'start', side: 'bottom', sideOffset: 8 }"
-              :b24ui="{ base: 'min-w-[175px]' }"
-              @update:model-value="setComponentProp(option.name, $event)"
-            />
-            <B24InputNumber
-              v-else-if="option.label === 'content.sideOffset' || option.inputType === 'number'"
-              :model-value="getComponentProp(option.name)"
-              :b24ui="{ base: 'w-[105px]' }"
-              @update:model-value="setComponentProp(option.name, $event)"
-            />
-            <B24Input
-              v-else
-              type="text"
-              :model-value="getComponentProp(option.name)"
-              :b24ui="{ base: 'min-w-[20px]' }"
-              @update:model-value="setComponentProp(option.name, $event)"
-            />
-          </B24FormField>
-        </template>
-      </div>
+    <div
+      v-if="options.length"
+      class="lg:sticky lg:top-28 z-3 flex flex-wrap items-start gap-[10px] text-(--ui-color-design-tinted-na-content) bg-(--ui-color-design-tinted-na-bg) border-muted border border-b-0 rounded-t-(--ui-border-radius-md) p-[10px] overflow-x-auto"
+    >
+      <template v-for="option in options" :key="option.name">
+        <B24FormField
+          :label="option.label"
+        >
+          <B24Switch
+            v-if="option.type?.includes('boolean') && typeof getComponentProp(option.name) === 'boolean'"
+            :model-value="getComponentProp(option.name)"
+            @update:model-value="setComponentProp(option.name, $event)"
+          />
+          <B24Select
+            v-else-if="option.items?.length"
+            :model-value="getComponentProp(option.name)"
+            :items="option.name.toLowerCase().endsWith('color') ? option.items.filter((color: any): color is { value: string } => { return (color?.value || '').includes('air') }).filter(Boolean) : option.items"
+            value-key="value"
+            :content="{ align: 'start', side: 'bottom', sideOffset: 8 }"
+            :b24ui="{ base: 'min-w-[175px]' }"
+            @update:model-value="setComponentProp(option.name, $event)"
+          />
+          <B24InputNumber
+            v-else-if="option.label === 'content.sideOffset' || option.inputType === 'number'"
+            :model-value="getComponentProp(option.name)"
+            :b24ui="{ base: 'w-[105px]' }"
+            @update:model-value="setComponentProp(option.name, $event)"
+          />
+          <B24Input
+            v-else
+            type="text"
+            :model-value="getComponentProp(option.name)"
+            :b24ui="{ base: 'min-w-[20px]' }"
+            @update:model-value="setComponentProp(option.name, $event)"
+          />
+        </B24FormField>
+      </template>
+    </div>
 
+    <div ref="wrapperContainer" class="relative group/component">
       <div
         v-if="component"
         ref="componentContainer"
