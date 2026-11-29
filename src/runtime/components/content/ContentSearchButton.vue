@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/content/content-search-button'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { ButtonProps, ButtonSlots } from '../Button.vue'
 import type { KbdProps } from '../Kbd.vue'
 import type { LinkPropsKeys } from '../Link.vue'
@@ -16,7 +16,7 @@ export interface ContentSearchButtonProps extends Omit<ButtonProps, LinkPropsKey
    * @defaultValue icons.search
    * @IconComponent
    */
-  icon?: IconComponent | false
+  icon?: IconProp | false
   /**
    * The label displayed in the button.
    * @defaultValue t('contentSearchButton.label')

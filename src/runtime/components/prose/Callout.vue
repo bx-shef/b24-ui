@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { LinkProps } from '../Link.vue'
 import type { ComponentConfig } from '../../types/tv'
 import theme from '#build/b24ui/prose/callout'
@@ -11,7 +11,7 @@ type ProseCallout = ComponentConfig<typeof theme, AppConfig, 'callout', 'b24ui.p
 export interface ProseCalloutProps {
   to?: LinkProps['to']
   target?: LinkProps['target']
-  icon?: IconComponent
+  icon?: IconProp
   iconName?: string
   /**
    * @defaultValue 'air-primary'

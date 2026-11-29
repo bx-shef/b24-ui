@@ -7,7 +7,7 @@ import { getLocalTimeZone, today } from '@internationalized/date'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/calendar'
 import type { ButtonProps } from './Button.vue'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -54,7 +54,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
    * @defaultValue icons.chevronDoubleRight
    * @IconComponent
    */
-  nextYearIcon?: IconComponent
+  nextYearIcon?: IconProp
   /**
    * Configure the next year button.
    * `{ color: 'air-tertiary' }`{lang="ts-type"}
@@ -65,7 +65,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
    * @defaultValue icons.chevronRight
    * @IconComponent
    */
-  nextMonthIcon?: IconComponent
+  nextMonthIcon?: IconProp
   /**
    * Configure the next month button.
    * `{ color: 'air-tertiary' }`{lang="ts-type"}
@@ -76,7 +76,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
    * @defaultValue icons.chevronDoubleLeft
    * @IconComponent
    */
-  prevYearIcon?: IconComponent
+  prevYearIcon?: IconProp
   /**
    * Configure the prev year button.
    * `{ color: 'air-tertiary' }`{lang="ts-type"}
@@ -87,7 +87,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
    * @defaultValue icons.chevronLeft
    * @IconComponent
    */
-  prevMonthIcon?: IconComponent
+  prevMonthIcon?: IconProp
   /**
    * Configure the prev month button.
    * `{ color: 'air-tertiary' }`{lang="ts-type"}

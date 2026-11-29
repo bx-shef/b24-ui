@@ -10,7 +10,7 @@
  */
 
 import { h } from 'vue'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import ArrowToTheLeftIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheLeftIcon'
 import ArrowToTheRightIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheRightIcon'
 import CheckIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
@@ -64,7 +64,7 @@ import EncloseTextInCodeTagIcon from '@bitrix24/b24icons-vue/editor/EncloseTextI
 import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
 
 // Inline brand icons — kept here until they ship in @bitrix24/b24icons-vue.
-const CursorIcon: IconComponent = () => h('svg', {
+const CursorIcon: IconProp = () => h('svg', {
   'xmlns': 'http://www.w3.org/2000/svg',
   'viewBox': '0 0 24 24',
   'aria-hidden': 'true',
@@ -76,7 +76,7 @@ const CursorIcon: IconComponent = () => h('svg', {
   })
 ])
 
-const WindsurfIcon: IconComponent = () => h('svg', {
+const WindsurfIcon: IconProp = () => h('svg', {
   'xmlns': 'http://www.w3.org/2000/svg',
   'viewBox': '0 0 24 24',
   'aria-hidden': 'true',
@@ -88,7 +88,7 @@ const WindsurfIcon: IconComponent = () => h('svg', {
   })
 ])
 
-const ClaudeIcon: IconComponent = () => h('svg', {
+const ClaudeIcon: IconProp = () => h('svg', {
   'xmlns': 'http://www.w3.org/2000/svg',
   'viewBox': '0 0 24 24',
   'aria-hidden': 'true',

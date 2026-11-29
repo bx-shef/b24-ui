@@ -3,7 +3,7 @@ import type { CollapsibleRootProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chat-reasoning'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ChatShimmerProps } from './ChatShimmer.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -28,7 +28,7 @@ export interface ChatReasoningProps extends Pick<CollapsibleRootProps, 'defaultO
    * The icon displayed next to the trigger.
    * @IconifyIcon
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * The position of the chevron icon.
    * @defaultValue 'trailing'
@@ -39,7 +39,7 @@ export interface ChatReasoningProps extends Pick<CollapsibleRootProps, 'defaultO
    * @defaultValue icons.chevronDown
    * @IconifyIcon
    */
-  chevronIcon?: IconComponent
+  chevronIcon?: IconProp
   /**
    * Whether to automatically open when streaming starts.
    * @defaultValue true

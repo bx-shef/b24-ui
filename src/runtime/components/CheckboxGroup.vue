@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/checkbox-group'
 import type { CheckboxProps } from './Checkbox.vue'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AcceptableValue, GetItemKeys, GetModelValue, GetModelValueEmits } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
@@ -21,7 +21,7 @@ export type CheckboxGroupItem = CheckboxGroupValue | {
    * The icon displayed when checked, or above the label when `indicator` is `hidden`.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   class?: any
   b24ui?: Partial<Pick<CheckboxGroup['slots'], 'item'>> & Omit<Required<CheckboxProps>['b24ui'], 'root'>
   [key: string]: any

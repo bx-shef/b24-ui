@@ -4,8 +4,9 @@ import { describe, it, expect, beforeAll } from 'vitest'
 import { glob } from 'tinyglobby'
 
 /**
- * b24ui has no `Icon` component where an untrusted icon (`{ template }`, `__v_raw`, a forged VNode,
- * a string like `img src=x onerror=…`) could be stopped, so the guard lives in two places:
+ * Components render icons with `<Component :is>`, not through `B24Icon`, so an untrusted icon
+ * (`{ template }`, `__v_raw`, a forged VNode, a string like `img src=x onerror=…`) is stopped, and an
+ * Iconify name turned into a `B24Icon` component, in two places:
  * `useComponentProps` for props, and `safeIcon()` for icons read from items. The first is
  * covered by render tests; the second is a convention, and a convention is forgotten the day
  * someone ports a new `<Component :is="item.icon">`. No render test notices that either, because
