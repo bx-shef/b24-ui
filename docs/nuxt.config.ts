@@ -272,7 +272,8 @@ const extraAllowedHosts = (process?.env.NUXT_ALLOWED_HOSTS?.split(',').map((s: s
 const prodUrl = process?.env.NUXT_PUBLIC_SITE_URL ?? ''
 const baseUrl = process?.env.NUXT_PUBLIC_BASE_URL ?? ''
 const canonicalUrl = process?.env.NUXT_PUBLIC_CANONICAL_URL ?? ''
-const gitUrl = process?.env.NUXT_PUBLIC_GIT_URL ?? ''
+// Пусто — ссылки «Релизы», «Редактировать» и т. п. становятся адресами сайта (/releases), и prerender падает на 404 (#157)
+const gitUrl = process?.env.NUXT_PUBLIC_GIT_URL || 'https://github.com/bx-shef/b24-ui'
 // Превью ссылок: абсолютный адрес (мессенджеры не разворачивают относительный); исходник — docs/og/og.html
 const ogImageUrl = `${prodUrl}${baseUrl}/og-image.jpg`
 
