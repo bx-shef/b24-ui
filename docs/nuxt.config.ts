@@ -727,7 +727,8 @@ export default defineNuxtConfig({
   mcp: {
     enabled: import.meta.dev, // fix if you need
     name: 'Bitrix24 UI',
-    version: '1.0.0',
+    // Версия пакета, а не своя «1.0.0»: клиенты MCP и соседи (контракт знаний, #116) видят, о какой версии ответы.
+    version: pkg.version,
     route: `/mcp/`, // ${baseUrl}
     browserRedirect: '/docs/getting-started/' // '/docs/getting-started/ai/mcp'
   },
