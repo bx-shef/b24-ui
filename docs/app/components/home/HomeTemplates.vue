@@ -22,8 +22,7 @@ const templates = [
           v-for="template in templates"
           :key="`${framework}-${template.key}`"
           variant="outline-alt"
-          to="/templates/"
-          :class="`${framework}-only`"
+          :class="`${framework}-only relative focus-within:outline-3 focus-within:outline-(--ui-color-design-outline-focused-stroke) hover:brightness-95`"
           :b24ui="{ body: 'p-0 sm:p-0' }"
         >
           <B24ColorModeImage
@@ -37,7 +36,9 @@ const templates = [
             <div class="flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="font-semibold text-label">
-                  {{ template.title }}
+                  <NuxtLink to="/templates/" class="outline-none after:absolute after:inset-0">
+                    {{ template.title }}
+                  </NuxtLink>
                 </div>
                 <div class="text-sm text-description">
                   {{ template.description }}

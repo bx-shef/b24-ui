@@ -3,7 +3,7 @@ description: '130+ Vue-компонентов в дизайне Битрикс24
 hero:
   title: 'Bitrix24 UI'
   description: '130+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
-  command: 'pnpm add @bxshefby/b24ui-nuxt'
+  command: 'pnpm add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss'
   links:
     - label: Начать
       to: /docs/getting-started/installation/nuxt/
@@ -31,11 +31,12 @@ reasons:
   - title: Доступность
     description: Компоненты управляются с клавиатуры, размечены для скринридеров и удерживают фокус в окнах и меню.
     iconName: a11y
-    to: /docs/getting-started/
+    to: /docs/getting-started/#core-technologies
   - title: Nuxt и Vue
     description: Модуль для Nuxt и плагин Vite для Vue 3. Набор компонентов один, способы подключения разные.
     iconName: frameworks
     to: /docs/getting-started/installation/nuxt/
+    to_vue: /docs/getting-started/installation/vue/
   - title: Тёмная тема
     description: Светлая и тёмная темы переключаются без перезагрузки, цвета компонентов меняются вместе с темой.
     iconName: dark

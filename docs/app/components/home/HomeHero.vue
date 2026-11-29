@@ -37,11 +37,9 @@ const { copy, copied } = useClipboard({ source: props.command, copiedDuring: 200
       {{ description }}
     </p>
 
-    <div class="flex flex-col items-center gap-3 w-full max-w-xl mt-2">
-      <FrameworkTabs />
-
+    <div class="flex flex-col items-center gap-3 w-full max-w-3xl mt-2">
       <div class="flex w-full items-center justify-between gap-2 rounded-(--ui-border-radius-md) border border-(--ui-color-divider-accent) bg-(--ui-color-design-outline-bg-alt) py-1.5 pl-4 pr-1.5">
-        <code class="min-w-0 flex-1 truncate text-left font-mono text-sm sm:text-base text-label">
+        <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-left font-mono text-sm sm:text-base text-label">
           <span class="select-none text-description">$ </span>{{ command }}
         </code>
         <B24Button

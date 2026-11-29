@@ -7,11 +7,24 @@ import SendIcon from '@bitrix24/b24icons-vue/outline/SendIcon'
 // Оверлеи (окно, списки выбора) — в контейнер с base-mode, как в превью примеров (bx-shef/b24-ui#57)
 providePreviewPortal()
 
+const timers = new Set<ReturnType<typeof setTimeout>>()
+function later(fn: () => void, ms: number) {
+  const id = setTimeout(() => {
+    timers.delete(id)
+    fn()
+  }, ms)
+  timers.add(id)
+}
+onBeforeUnmount(() => {
+  timers.forEach(clearTimeout)
+  timers.clear()
+})
+
 const modalOpen = ref(false)
 const loading = ref(false)
 function fakeLoad() {
   loading.value = true
-  setTimeout(() => (loading.value = false), 1500)
+  later(() => (loading.value = false), 1500)
 }
 
 const name = ref('')
@@ -32,11 +45,13 @@ const deals: Deal[] = [
   { id: '1202', title: 'Внедрение CRM', client: 'АО «Север»', stage: 'won', sum: 920000 },
   { id: '1201', title: 'Консультация', client: 'ООО «Гранит»', stage: 'work', sum: 35000 }
 ]
+// На телефоне остаются №, «Сделка» и «Сумма»
+const hideOnPhone = { class: { th: 'hidden sm:table-cell', td: 'hidden sm:table-cell' } }
 const columns: TableColumn<Deal>[] = [
   { accessorKey: 'id', header: '№' },
   { accessorKey: 'title', header: 'Сделка' },
-  { accessorKey: 'client', header: 'Клиент' },
-  { accessorKey: 'stage', header: 'Стадия' },
+  { accessorKey: 'client', header: 'Клиент', meta: hideOnPhone },
+  { accessorKey: 'stage', header: 'Стадия', meta: hideOnPhone },
   { accessorKey: 'sum', header: 'Сумма' }
 ]
 const stageView = {
@@ -59,7 +74,7 @@ function onSubmit() {
   messages.value = [...messages.value, { id, role: 'user', parts: [{ type: 'text', text }] }]
   input.value = ''
   chatStatus.value = 'streaming'
-  setTimeout(() => {
+  later(() => {
     messages.value = [...messages.value, { id: `${id}-a`, role: 'assistant', parts: [{ type: 'text', text: 'Готово, это пример: ответ подставлен на странице.' }] }]
     chatStatus.value = 'ready'
   }, 900)

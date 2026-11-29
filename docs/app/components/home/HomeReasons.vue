@@ -7,7 +7,7 @@ import MoonIcon from '@bitrix24/b24icons-vue/solid/MoonIcon'
 import EarthIcon from '@bitrix24/b24icons-vue/solid/EarthIcon'
 
 defineProps<{
-  items: { title: string, description?: string, iconName: string, to?: string }[]
+  items: { title: string, description?: string, iconName: string, to?: string, to_vue?: string }[]
 }>()
 
 const icons: Record<string, any> = {
@@ -30,13 +30,22 @@ const icons: Record<string, any> = {
         v-for="item in items"
         :key="item.title"
         variant="outline-alt"
-        :to="item.to"
-        class="h-full"
+        class="relative h-full focus-within:outline-3 focus-within:outline-(--ui-color-design-outline-focused-stroke) hover:brightness-95"
       >
         <div class="flex flex-col gap-3">
           <component :is="icons[item.iconName]" class="size-8 text-(--tai-accent)" aria-hidden="true" />
           <h3 class="mb-0 text-xl font-semibold text-label">
-            {{ item.title }}
+            <template v-if="item.to">
+              <NuxtLink :to="item.to" :class="['outline-none after:absolute after:inset-0', item.to_vue && 'nuxt-only']">
+                {{ item.title }}
+              </NuxtLink>
+              <NuxtLink v-if="item.to_vue" :to="item.to_vue" class="vue-only outline-none after:absolute after:inset-0">
+                {{ item.title }}
+              </NuxtLink>
+            </template>
+            <template v-else>
+              {{ item.title }}
+            </template>
           </h3>
           <p class="mb-0 text-description">
             {{ item.description }}

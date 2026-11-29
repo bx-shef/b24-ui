@@ -87,7 +87,7 @@ export const collections = {
       hero: PageHero.extend({
         command: z.string()
       }),
-      reasons: z.array(PageFeature),
+      reasons: z.array(PageFeature.extend({ to_vue: z.string().optional() })),
       steps: z.array(z.object({
         title: z.string(),
         nuxt: Step,
