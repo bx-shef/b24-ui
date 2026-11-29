@@ -28,4 +28,9 @@ export function useCanonical(markdownAlternate?: MaybeRefOrGetter<string | undef
       return links
     })
   })
+
+  // og:url — тот же адрес, что canonical (#116, SEO)
+  useSeoMeta({
+    ogUrl: () => joinURL(withoutTrailingSlash(`${config.public.canonicalUrl}${config.public.baseUrl}`), withTrailingSlash(route.path))
+  })
 }
