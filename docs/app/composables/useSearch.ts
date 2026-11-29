@@ -74,7 +74,7 @@ export function useSearch() {
       label: 'GitHub',
       description: 'Репозиторий Bitrix24 UI: следите за разработкой на GitHub.',
       icon: GitHubIcon,
-      to: 'https://github.com/bitrix24/b24ui',
+      to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank'
     }
   ].filter(link => !!link) as ContentSearchLink[])

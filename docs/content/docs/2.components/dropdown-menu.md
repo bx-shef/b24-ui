@@ -76,7 +76,7 @@ props:
           - meta
           - n
     - - label: GitHub
-        to: 'https://github.com/bitrix24/b24ui'
+        to: 'https://github.com/bx-shef/b24-ui'
         target: _blank
       - label: Поддержка
         to: '/docs/components/dropdown-menu/'
@@ -160,7 +160,7 @@ props:
           - meta
           - n
     - - label: GitHub
-        to: 'https://github.com/bitrix24/b24ui'
+        to: 'https://github.com/bx-shef/b24-ui'
         target: _blank
       - label: Поддержка
         to: '/docs/components/dropdown-menu/'

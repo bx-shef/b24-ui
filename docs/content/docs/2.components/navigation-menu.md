@@ -68,7 +68,7 @@ props:
           to: https://www.bitrix24.com/tools/hr_automation/automation.php
           target: _blank
     - label: GitHub
-      to: https://github.com/bitrix24/b24ui
+      to: https://github.com/bx-shef/b24-ui
       target: _blank
     - label: Справка
       disabled: true
@@ -146,7 +146,7 @@ props:
           to: https://www.bitrix24.com/tools/hr_automation/automation.php
           target: _blank
     - label: GitHub
-      to: https://github.com/bitrix24/b24ui
+      to: https://github.com/bx-shef/b24-ui
       target: _blank
     - label: Справка
       disabled: true
@@ -212,7 +212,7 @@ props:
             hint: note
           - label: Права доступа
     - - label: GitHub
-        to: https://github.com/bitrix24/b24ui
+        to: https://github.com/bx-shef/b24-ui
         target: _blank
       - label: Справка
         disabled: true

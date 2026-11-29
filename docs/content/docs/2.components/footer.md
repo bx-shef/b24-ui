@@ -60,7 +60,7 @@ const items: NavigationMenuItem[] = [
   },
   {
     label: 'Releases',
-    to: 'https://github.com/bitrix24/b24ui/releases',
+    to: 'https://github.com/bx-shef/b24-ui/releases',
     target: '_blank'
   }
 ]
@@ -97,7 +97,7 @@ const items: NavigationMenuItem[] = [
         />
         <B24Button
           :icon="GitHubIcon"
-          to="https://github.com/bitrix24/b24ui"
+          to="https://github.com/bx-shef/b24-ui"
           target="_blank"
           aria-label="GitHub"
         />
