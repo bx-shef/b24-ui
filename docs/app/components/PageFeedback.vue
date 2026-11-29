@@ -33,14 +33,14 @@ function send(value: FeedbackValue) {
       <div class="flex items-center gap-2">
         <B24Button
           label="👍 Да"
-          aria-label="Страница полезна"
+          aria-label="👍 Да, страница полезна"
           size="sm"
           color="air-secondary-no-accent"
           @click="send('yes')"
         />
         <B24Button
           label="👎 Нет"
-          aria-label="Страница не помогла"
+          aria-label="👎 Нет, страница не помогла"
           size="sm"
           color="air-secondary-no-accent"
           @click="send('no')"

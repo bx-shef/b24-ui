@@ -1,0 +1,66 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, it, expect } from 'vitest'
+
+/**
+ * Доступность сайта документации (bx-shef/b24-ui#148, замеры Lighthouse): кнопки и ссылки сайта
+ * имеют доступное имя, подпись содержит видимый текст, ссылка в тексте не держится на одном цвете.
+ * Проверка по исходникам: страницы собираются Nuxt'ом, в vitest их не смонтировать.
+ */
+const read = (path: string) => readFileSync(resolve(__dirname, '../../docs', path), 'utf8')
+
+describe('docs: доступность (#148)', () => {
+  it('кнопка-меню «Скопировать страницу» без подписи имеет aria-label', () => {
+    expect(read('app/components/PageHeaderLinks.vue')).toMatch(/<B24Button[^>]*use-dropdown[^>]*aria-label="[^"]+"/)
+  })
+
+  it('кнопка «Слоты темы» (только иконка) имеет aria-label', () => {
+    expect(read('app/components/content/ComponentThemeVisualizer.vue')).toMatch(/aria-label="Слоты темы"/)
+  })
+
+  it('«Да» / «Нет» в обратной связи: aria-label содержит видимый текст кнопки', () => {
+    const src = read('app/components/PageFeedback.vue')
+    expect(src).toMatch(/label="👍 Да"\s+aria-label="👍 Да[^"]*"/)
+    expect(src).toMatch(/label="👎 Нет"\s+aria-label="👎 Нет[^"]*"/)
+  })
+
+  it('кнопка «⋯» в шапке страницы (только иконка) имеет aria-label', () => {
+    expect(read('app/pages/docs/[...slug]/index.vue')).toMatch(/icon="i-bx24-outline-more-m"[^>]*aria-label="[^"]+"/)
+  })
+
+  it('бейдж пункта меню: фон не светлее --ui-color-accent-main-link (белый текст ≥ 4,5:1)', () => {
+    for (const file of ['app/layouts/docs.vue', 'app/components/header/HeaderBody.vue']) {
+      const src = read(file)
+      expect(src).toContain('bg-(--ui-color-accent-main-link)')
+      expect(src).not.toContain('bg-blue-500')
+    }
+  })
+
+  it('выпадающие списки витрины без видимой подписи имеют aria-label', () => {
+    const src = read('app/components/home/HomeShowcase.vue')
+    expect(src).toMatch(/<B24Select [^>]*aria-label="[^"]+"/)
+    expect(src).toMatch(/<B24SelectMenu [^>]*aria-label="[^"]+"/)
+  })
+
+  it('ссылки в тексте подчёркнуты (app.config: prose.a)', () => {
+    expect(read('app/app.config.ts')).toMatch(/prose:[\s\S]*?a:\s*\{\s*slots:\s*\{\s*base:\s*'[^']*underline/)
+  })
+
+  it('баннер cookie: ссылки подчёркнуты', () => {
+    const src = read('public/cookie-consent.js')
+    expect(src).toMatch(/\.bxcc a\{[^}]*text-decoration:underline/)
+    expect(src).toMatch(/\.bxcs a\{[^}]*text-decoration:underline/)
+  })
+
+  it('подсветка кода: светлая тема с достаточным контрастом, не material-theme-lighter', () => {
+    const src = read('nuxt.config.ts')
+    expect(src).toContain('github-light-high-contrast')
+    expect(src).not.toContain('material-theme-lighter')
+  })
+
+  it('кнопки только с иконкой/аватаром в примерах Button имеют имя', () => {
+    const md = read('content/docs/2.components/button.md')
+    expect(md).toContain('aria-label: \'Запустить\'')
+    expect(md.match(/alt: 'Сотрудник'/g)).toHaveLength(2)
+  })
+})

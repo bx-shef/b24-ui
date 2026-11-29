@@ -6,6 +6,17 @@ import remarkHeadingId from './utils/remark-heading-id'
 const { resolve } = createResolver(import.meta.url)
 
 /**
+ * Подсветка кода: светлая тема — github-light-high-contrast (контраст ≥ 4,5:1 на фоне блока и
+ * строчного кода, axe `color-contrast`); прежняя material-светлая давала 2–4:1.
+ * «Обычная» (тёмные блоки на светлых страницах) — github-dark-high-contrast, тёмная — как в модуле.
+ */
+const highlightTheme = {
+  light: 'github-light-high-contrast',
+  default: 'github-dark-high-contrast',
+  dark: 'material-theme-palenight'
+}
+
+/**
  * @memo need add pages for raw/***.md
  */
 const pages = [
@@ -327,7 +338,8 @@ export default defineNuxtConfig({
           [resolve('./utils/remark-heading-id.ts')]: { instance: remarkHeadingId }
         },
         highlight: {
-          langs: ['bash', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'blade', 'edge']
+          langs: ['bash', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'blade', 'edge'],
+          theme: highlightTheme
         }
       }
     },
@@ -338,6 +350,7 @@ export default defineNuxtConfig({
 
   mdc: {
     highlight: {
+      theme: highlightTheme,
       noApiRoute: false
     }
   },
