@@ -105,3 +105,30 @@ items:
       - https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32
     description: Отправка сообщений и локальный ответ по фиксированному правилу.
     framework: nuxt
+  - title: Calendar
+    id: calendar
+    status: staging
+    repository: bx-shef/b24-ui-template-calendar
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3
+    description: Неделя, список и управление встречами по сделкам.
+    framework: nuxt
+  - title: Editor
+    id: editor
+    status: staging
+    repository: bx-shef/b24-ui-template-editor
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/editor/tree/9289d6d8888cc2734b95875f5609f35eb4a389f2
+    description: Форматирование заметки, ссылки и восстановление локального черновика.
+    framework: nuxt
+  - title: Chat
+    id: chat-vue
+    status: staging
+    repository: bx-shef/b24-ui-template-chat-vue
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/chat-vue/tree/ce4ef47b8dab1018ea6716750a3c6e53e3767967
+    description: Локальные диалоги с прямыми ссылками, отменой и повтором ответа.
+    framework: vue

@@ -1,5 +1,5 @@
 export const scenarios = [
-  'starter', 'starter-vue', 'dashboard', 'dashboard-vue', 'docs', 'landing', 'saas', 'chat'
+  'starter', 'starter-vue', 'dashboard', 'dashboard-vue', 'docs', 'landing', 'saas', 'chat', 'calendar', 'editor', 'chat-vue'
 ] as const
 
 export type Scenario = typeof scenarios[number]

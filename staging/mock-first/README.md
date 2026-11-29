@@ -12,6 +12,9 @@
 | [landing](landing/) | `bx-shef/b24-ui-template-landing` | Страница продукта, преимущества и демонстрационная заявка |
 | [saas](saas/) | `bx-shef/b24-ui-template-saas` | Тарифы, вход, регистрация, документация, блог и история изменений |
 | [chat](chat/) | `bx-shef/b24-ui-template-chat` | Локальные ответы, ошибка, повтор, отмена и очистка |
+| [calendar](calendar/) | `bx-shef/b24-ui-template-calendar` | Создание и перенос встреч |
+| [editor](editor/) | `bx-shef/b24-ui-template-editor` | Редактирование и сохранение заметки |
+| [chat-vue](chat-vue/) | `bx-shef/b24-ui-template-chat-vue` | Несколько локальных диалогов на Vue/Vite |
 
 Для проверки скопируйте каталог выбранного шаблона за пределы монорепозитория. Из корня копии на Node.js 24 выполните:
 

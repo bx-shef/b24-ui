@@ -7,6 +7,8 @@ const props = defineProps<{ scenario: Scenario }>()
 const query = ref('')
 const message = ref('')
 const messages = ref<string[]>([])
+const meetingDate = ref('2026-11-23')
+const note = ref('')
 const article = ref(0)
 const confirmation = ref('')
 const filtered = computed(() => deals.filter(deal => deal.title.toLowerCase().includes(query.value.trim().toLowerCase())))
@@ -27,7 +29,14 @@ function send() {
 
 <template>
   <div class="grid gap-4">
-    <template v-if="dashboard">
+    <B24Card v-if="scenario === 'calendar'">
+      <label>Дата встречи <input v-model="meetingDate" type="date"></label>
+      <p v-if="meetingDate" role="status">Продление договора · {{ meetingDate }} · 10:00</p>
+    </B24Card>
+    <B24Card v-else-if="scenario === 'editor'">
+      <B24Editor v-model="note" content-type="html" placeholder="Начните заметку" />
+    </B24Card>
+    <template v-else-if="dashboard">
       <div class="grid gap-4 sm:grid-cols-2">
         <B24Card>
           Сделок в выборке <strong>{{ filtered.length }}</strong>
@@ -63,7 +72,7 @@ function send() {
       </B24Card>
     </template>
 
-    <template v-else-if="scenario === 'chat'">
+    <template v-else-if="scenario === 'chat' || scenario === 'chat-vue'">
       <p>Ответы генерируются локально по фиксированному правилу.</p>
       <ol role="log" aria-label="Сообщения" class="grid gap-2">
         <li v-for="(text, index) in messages" :key="index">
