@@ -4,7 +4,7 @@ import type { StepperRootProps, StepperRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/stepper'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { DynamicSlots, GetItemKeys } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
@@ -18,7 +18,7 @@ export interface StepperItem {
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   content?: string
   disabled?: boolean
   class?: any

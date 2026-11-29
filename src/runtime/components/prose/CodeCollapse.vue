@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/prose/code-collapse'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { ComponentConfig } from '../../types/tv'
 
 type ProseCodeCollapse = ComponentConfig<typeof theme, AppConfig, 'codeCollapse', 'b24ui.prose'>
@@ -12,7 +12,7 @@ export interface ProseCodeCollapseProps {
    * The icon displayed to toggle the code.
    * @defaultValue ui.icons.chevronDown
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * The name displayed in the trigger label.
    * @defaultValue t('prose.codeCollapse.name')

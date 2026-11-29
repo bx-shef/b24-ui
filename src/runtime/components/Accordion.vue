@@ -4,7 +4,7 @@ import type { AccordionRootProps, AccordionRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/accordion'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { DynamicSlots, GetItemKeys } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
@@ -15,11 +15,11 @@ export interface AccordionItem {
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   slot?: string
   content?: string
   /**
@@ -47,7 +47,7 @@ export interface AccordionProps<T extends AccordionItem = AccordionItem> extends
    * @defaultValue icons.chevronDown
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * The key used to get the value from the item.
    * @defaultValue 'value'

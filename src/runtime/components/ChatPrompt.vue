@@ -3,7 +3,7 @@ import type { ComponentPublicInstance, VNode } from 'vue'
 import type { ChatStatus } from 'ai'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chat-prompt'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { TextareaProps, TextareaSlots } from './Textarea.vue'
 import type { ChatAttachmentProps } from './ChatAttachment.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -66,7 +66,7 @@ export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus
    * @defaultValue icons.chevronDown
    * @IconifyIcon
    */
-  queueIcon?: IconComponent
+  queueIcon?: IconProp
   class?: any
   b24ui?: ChatPrompt['slots'] & TextareaProps['b24ui']
 }

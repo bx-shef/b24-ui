@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/page-card'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { LinkProps } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -24,7 +24,7 @@ export interface PageCardProps {
    * are set, only the plain icon is rendered.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * Render a `B24Avatar` in the leading position. Ignored when `icon` is set.
    * Avatar size falls back to the theme's `leadingAvatarSize` slot.
