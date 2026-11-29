@@ -645,6 +645,10 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   focus from an accent again. Guarded by
   `test/utils/focus-accent-token.spec.ts`.
 
+  `B24Button` follows it too (#130): upstream's `focus:outline-none` and the
+  `--ui-btn-background` outline colour (transparent for `air-tertiary*`) are not
+  ported back; `test/utils/button-focus-ring.spec.ts` keeps both out.
+
   Out of scope, and deliberately: focus that reads `--b24ui-border-color` or
   `--b24ui-background`, whether as `ring-` (inputs) or `outline-`
   (breadcrumb, checkbox, switch, listbox, input-rating, radio-group). There the

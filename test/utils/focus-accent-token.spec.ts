@@ -96,7 +96,6 @@ function colouredFocusOutlines(source: string): string[] {
     && !utility.includes('(length:')
     // The control-palette carve-out: a stroke that is the control's own border.
     && !utility.includes('--b24ui-')
-    && !utility.includes('--ui-btn-')
   )
 }
 
