@@ -115,13 +115,13 @@ const metaProps: ComputedRef<ComponentMeta['props']> = computed(() => {
     <ProseThead>
       <ProseTr>
         <ProseTh>
-          Prop
+          Пропс
         </ProseTh>
         <ProseTh>
-          Default
+          По умолчанию
         </ProseTh>
         <ProseTh>
-          Type
+          Тип
         </ProseTh>
       </ProseTr>
     </ProseThead>
