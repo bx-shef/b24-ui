@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/checkbox'
 import type { ButtonHTMLAttributes } from '../types/html'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ComponentConfig } from '../types/tv'
 
 type Checkbox = ComponentConfig<typeof theme, AppConfig, 'checkbox'>
@@ -39,7 +39,7 @@ export interface CheckboxProps<T = boolean> extends Pick<CheckboxRootProps<T>, '
    * @defaultValue icons.check
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /** Highlight the ring color like a focus state. */
   highlight?: boolean
   class?: any

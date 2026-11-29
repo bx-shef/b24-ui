@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/prose/pre'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { ComponentConfig } from '../../types/tv'
 import type { ButtonProps } from '../Button.vue'
 import type { LinkPropsKeys } from '../Link.vue'
@@ -10,7 +10,7 @@ import type { LinkPropsKeys } from '../Link.vue'
 type ProsePre = ComponentConfig<typeof theme, AppConfig, 'pre', 'b24ui.prose'>
 
 export interface ProsePreProps {
-  icon?: IconComponent
+  icon?: IconProp
   code?: string
   language?: string
   filename?: string

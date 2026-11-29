@@ -2,7 +2,7 @@
 import type { ContextMenuContentProps as RekaContextMenuContentProps, ContextMenuContentEmits as RekaContextMenuContentEmits } from 'reka-ui'
 import type { AppConfig } from '@nuxt/schema'
 import type theme from '#build/b24ui/context-menu'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ContextMenuItem, ContextMenuSlots } from './ContextMenu.vue'
 import type { KbdProps } from './Kbd.vue'
@@ -20,15 +20,15 @@ interface ContextMenuContentProps<T extends ArrayOrNested<ContextMenuItem>> exte
   /**
    * @IconComponent
    */
-  checkedIcon?: IconComponent
+  checkedIcon?: IconProp
   /**
    * @IconComponent
    */
-  loadingIcon?: IconComponent
+  loadingIcon?: IconProp
   /**
    * @IconComponent
    */
-  externalIcon?: boolean | IconComponent
+  externalIcon?: boolean | IconProp
   class?: any
   b24ui: ContextMenu['b24ui']
   b24uiOverride?: ContextMenu['slots']

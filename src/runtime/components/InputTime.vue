@@ -4,7 +4,7 @@ import type { TimeFieldRootEmits, TimeFieldRootProps, TimeRangeFieldRootEmits, T
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/input-time'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -75,7 +75,7 @@ export interface InputTimeProps<R extends boolean = false> extends UseComponentI
    * @defaultValue icons.minus
    * @IconComponent
    */
-  separatorIcon?: IconComponent
+  separatorIcon?: IconProp
   /**
    * Enable time range selection.
    * @defaultValue false

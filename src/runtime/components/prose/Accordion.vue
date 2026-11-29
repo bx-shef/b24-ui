@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/prose/accordion'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { AccordionProps } from '../Accordion.vue'
 import type { ComponentConfig } from '../../types/tv'
 
@@ -44,7 +44,7 @@ const rerenderCount = ref(1)
 const items = computed<{
   index: number
   label: string
-  icon: IconComponent
+  icon: IconProp
   component: any
 }[]>(() => {
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions

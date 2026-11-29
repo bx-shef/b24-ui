@@ -7,7 +7,7 @@ import type { AppConfig } from '@nuxt/schema'
 import type { UseFuseOptions } from '@vueuse/integrations/useFuse'
 import theme from '#build/b24ui/command-palette'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
 import type { ChipProps } from './Chip.vue'
@@ -27,7 +27,7 @@ export interface CommandPaletteItem extends Omit<LinkProps, 'type' | 'raw' | 'cu
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   chip?: ChipProps
   kbds?: KbdProps['value'][] | KbdProps[]
@@ -86,7 +86,7 @@ export interface CommandPaletteGroup<T extends CommandPaletteItem = CommandPalet
    * The icon displayed when an item is highlighted.
    * @IconComponent
    */
-  highlightedIcon?: IconComponent
+  highlightedIcon?: IconProp
 }
 
 /**
@@ -107,25 +107,25 @@ export interface CommandPaletteProps<G extends CommandPaletteGroup<T> = CommandP
    * @defaultValue icons.search
    * @IconComponent
    */
-  icon?: IconComponent | false
+  icon?: IconProp | false
   /**
    * The icon displayed on the right side of the input.
    * @defaultValue icons.search
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * The icon displayed when an item is selected.
    * @defaultValue icons.check
    * @IconComponent
    */
-  selectedIcon?: IconComponent
+  selectedIcon?: IconProp
   /**
    * The icon displayed when an item has children.
    * @defaultValue icons.chevronRight
    * @IconComponent
    */
-  childrenIcon?: IconComponent
+  childrenIcon?: IconProp
   /**
    * The placeholder text for the input.
    * @defaultValue t('commandPalette.placeholder')
@@ -148,7 +148,7 @@ export interface CommandPaletteProps<G extends CommandPaletteGroup<T> = CommandP
    * @defaultValue icons.close
    * @IconComponent
    */
-  closeIcon?: IconComponent
+  closeIcon?: IconProp
   /**
    * Display a button to navigate back in history.
    * `{ color: 'air-tertiary-accent' }`{lang="ts-type"}
@@ -160,7 +160,7 @@ export interface CommandPaletteProps<G extends CommandPaletteGroup<T> = CommandP
    * @defaultValue icons.arrowLeft
    * @IconComponent
    */
-  backIcon?: IconComponent
+  backIcon?: IconProp
   /**
    * Configure the input or hide it with `false`.
    * @defaultValue true

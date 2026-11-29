@@ -3,7 +3,7 @@ import type { PropType, VNode } from 'vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/content/content-surround'
-import type { IconComponent } from '../../types/icons'
+import type { IconComponent, IconProp } from '../../types/icons'
 import type { ComponentConfig } from '../../types/tv'
 
 type ContentSurround = ComponentConfig<typeof theme, AppConfig, 'contentSurround'>
@@ -13,7 +13,7 @@ export interface ContentSurroundLink extends ContentNavigationItem {
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   class?: any
   b24ui?: Partial<Pick<ContentSurround['slots'], 'link' | 'linkLeading' | 'linkLeadingIcon' | 'linkTitle' | 'linkDescription'>>
 }
@@ -29,13 +29,13 @@ export interface ContentSurroundProps<T extends ContentSurroundLink = ContentSur
    * @defaultValue icons.arrowLeft
    * @IconComponent
    */
-  prevIcon?: IconComponent
+  prevIcon?: IconProp
   /**
    * The icon displayed in the next link.
    * @defaultValue icons.arrowRight
    * @IconComponent
    */
-  nextIcon?: IconComponent
+  nextIcon?: IconProp
   surround?: T[]
   class?: any
   b24ui?: ContentSurround['slots']
@@ -76,7 +76,7 @@ const { dir } = useLocale()
 const appConfig = useAppConfig() as ContentSurround['AppConfig']
 const prefix = usePrefix()
 
-const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link?: ContentSurroundLink, icon: IconComponent, direction: 'left' | 'right' }>({
+const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link?: ContentSurroundLink, icon: IconProp, direction: 'left' | 'right' }>({
   props: {
     link: Object,
     icon: [Object, Function] as PropType<IconComponent>,

@@ -14,6 +14,10 @@
   about hydration. A click that moves the badge from 0 to 1 does — it needs the
   handler to have been attached in the browser. Hydration that hangs quietly,
   without throwing, passes every other check here.
+
+  The `bx24` button carries a string icon (bx-shef/b24-ui#69): it has to reach
+  the page as a drawn icon through `@nuxt/icon` and the registered collection,
+  not as an empty slot — the run checks the icon has a size and a mask or an `<svg>`.
 -->
 <template>
   <B24Container>
@@ -29,6 +33,11 @@
     <B24Badge
       data-testid="counter"
       :label="String(count)"
+    />
+    <B24Button
+      data-testid="bx24"
+      icon="i-bx24-outline-check-l"
+      label="String icon"
     />
     <B24Link to="/">
       Home
