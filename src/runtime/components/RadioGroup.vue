@@ -3,7 +3,7 @@ import type { RadioGroupRootProps, RadioGroupRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/radio-group'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AcceptableValue, GetItemKeys, GetModelValue, GetModelValueEmits } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
@@ -20,7 +20,7 @@ export type RadioGroupItem = RadioGroupValue | {
    * The icon displayed above the label when `indicator` is `hidden`.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   class?: any
   b24ui?: Partial<Pick<RadioGroup['slots'], 'item' | 'container' | 'base' | 'indicator' | 'wrapper' | 'label' | 'icon' | 'description'>>
   [key: string]: any

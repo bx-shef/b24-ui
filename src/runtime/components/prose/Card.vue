@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { LinkProps } from '../Link.vue'
 import type { ComponentConfig } from '../../types/tv'
 import theme from '#build/b24ui/prose/card'
@@ -11,7 +11,7 @@ type ProseCard = ComponentConfig<typeof theme, AppConfig, 'card', 'b24ui.prose'>
 export interface ProseCardProps {
   to?: LinkProps['to']
   target?: LinkProps['target']
-  icon?: IconComponent
+  icon?: IconProp
   iconName?: string
   title?: string
   description?: string

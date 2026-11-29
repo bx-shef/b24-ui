@@ -3,7 +3,7 @@ import type { PaginationRootProps, PaginationRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/pagination'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -20,31 +20,31 @@ export interface PaginationProps extends Partial<Pick<PaginationRootProps, 'defa
    * @defaultValue icons.chevronDoubleLeft
    * @IconComponent
    */
-  firstIcon?: IconComponent
+  firstIcon?: IconProp
   /**
    * The icon to use for the previous page control.
    * @defaultValue icons.chevronLeft
    * @IconComponent
    */
-  prevIcon?: IconComponent
+  prevIcon?: IconProp
   /**
    * The icon to use for the next page control.
    * @defaultValue icons.chevronRight
    * @IconComponent
    */
-  nextIcon?: IconComponent
+  nextIcon?: IconProp
   /**
    * The icon to use for the last page control.
    * @defaultValue icons.chevronDoubleRight
    * @IconComponent
    */
-  lastIcon?: IconComponent
+  lastIcon?: IconProp
   /**
    * The icon to use for the ellipsis control.
    * @defaultValue icons.ellipsis
    * @IconComponent
    */
-  ellipsisIcon?: IconComponent
+  ellipsisIcon?: IconProp
   /**
    * The color of the pagination controls.
    * @defaultValue 'air-secondary-no-accent'

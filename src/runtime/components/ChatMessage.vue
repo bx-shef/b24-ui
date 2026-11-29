@@ -3,7 +3,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { UIDataTypes, UIMessage, UITools, FileUIPart, TextUIPart } from 'ai'
 import theme from '#build/b24ui/chat-message'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -22,7 +22,7 @@ export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIData
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps & { [key: string]: any }
   /**
    * @defaultValue 'message'

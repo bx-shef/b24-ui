@@ -3,7 +3,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/empty'
 import type { ComponentConfig } from '../types/tv'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 
 type Empty = ComponentConfig<typeof theme, AppConfig, 'empty'>
@@ -18,7 +18,7 @@ export interface EmptyProps {
    * The icon displayed above the title.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /** When `true`, the loading icon will be displayed. */
   loading?: boolean
   /**
@@ -26,7 +26,7 @@ export interface EmptyProps {
    * @defaultValue icons.loading
    * @IconComponent
    */
-  loadingIcon?: IconComponent
+  loadingIcon?: IconProp
   title?: string
   description?: string
   /**

@@ -3,7 +3,7 @@ import type { VNode, MaybeRef } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { UseFileDialogReturn } from '@vueuse/core'
 import theme from '#build/b24ui/file-upload'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { AvatarProps } from './Avatar.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -36,7 +36,7 @@ export interface FileUploadProps<M extends boolean = false, T extends FileUpload
    * @defaultValue icons.upload
    * @IconComponent
    */
-  icon?: IconComponent | false
+  icon?: IconProp | false
   label?: string
   description?: string
   /**
@@ -96,7 +96,7 @@ export interface FileUploadProps<M extends boolean = false, T extends FileUpload
    * @defaultValue icons.file
    * @IconComponent
    */
-  fileIcon?: IconComponent
+  fileIcon?: IconProp
   /**
    * Preview the file (currently only `<img>` is rendered)
    * When set false, only `fileIcon` is displayed
@@ -114,7 +114,7 @@ export interface FileUploadProps<M extends boolean = false, T extends FileUpload
    * @defaultValue icons.close
    * @IconComponent
    */
-  fileDeleteIcon?: IconComponent
+  fileDeleteIcon?: IconProp
   /**
    * Show the file preview/list after upload.
    * @defaultValue true

@@ -2,7 +2,7 @@
 import type { ChatStatus } from 'ai'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chat-prompt-submit'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps, ButtonSlots } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -16,7 +16,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.imSend
    * @IconComponent
    */
-  icon?: IconComponent | false
+  icon?: IconProp | false
   /**
    * The color of the button when the status is `ready`.
    * @defaultValue 'air-primary'
@@ -27,7 +27,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.stop
    * @IconComponent
    */
-  streamingIcon?: IconComponent
+  streamingIcon?: IconProp
   /**
    * The color of the button when the status is `streaming`.
    * @defaultValue 'air-secondary-accent-2'
@@ -38,7 +38,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.stop
    * @IconComponent
    */
-  submittedIcon?: IconComponent
+  submittedIcon?: IconProp
   /**
    * The color of the button when the status is `submitted`.
    * @defaultValue 'air-secondary-no-accent'
@@ -49,7 +49,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.reload
    * @IconComponent
    */
-  errorIcon?: IconComponent
+  errorIcon?: IconProp
   /**
    * The color of the button when the status is `error`.
    * @defaultValue 'air-primary-alert'
