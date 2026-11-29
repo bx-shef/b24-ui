@@ -43,6 +43,8 @@ watch(chatOpen, (value) => {
   if (value) chatSeen.value = true
 }, { immediate: true })
 
+useChatShortcut()
+
 const emptyAction = computed(() => searchEmptyAction(chatEnabled.value))
 
 function askAi() {

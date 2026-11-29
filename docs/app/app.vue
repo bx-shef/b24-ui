@@ -16,25 +16,7 @@ watch(chatOpen, (value) => {
   if (value) chatSeen.value = true
 }, { immediate: true })
 
-// ⌘I живёт здесь, а не в Chat.vue: панель появляется только после открытия, и привязка внутри неё не существовала бы
-// на свежей загрузке, где палитра поиска уже показывает это сочетание.
-const { open: searchOpen } = useContentSearch()
-
-defineShortcuts({
-  meta_i: {
-    handler: () => {
-      if (!chatEnabled.value) return
-
-      if (searchOpen.value) {
-        searchOpen.value = false
-        chatOpen.value = true
-      } else {
-        chatOpen.value = !chatOpen.value
-      }
-    },
-    usingInput: true
-  }
-})
+useChatShortcut()
 
 const { data: navigation } = await useFetch<ContentNavigationItem[]>('/api/navigation.json')
 
