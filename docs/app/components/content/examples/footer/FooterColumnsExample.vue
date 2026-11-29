@@ -29,7 +29,7 @@ const columns: FooterColumn[] = [
       },
       {
         label: 'Bitrix24 UI',
-        to: 'https://bitrix24.github.io/b24ui/',
+        to: 'https://b24-ui.bx-shef.by/',
         target: '_blank'
       }
     ]
