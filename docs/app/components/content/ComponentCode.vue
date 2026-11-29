@@ -246,7 +246,10 @@ const componentEvents = reactive({
   ...(componentProps.modelValue ? { [`onUpdate:modelValue`]: (e: any) => setComponentProp('modelValue', e) } : {})
 })
 
-const helperForChangeComponentProps = ref(hash({ name: name, ts: Date.now() }))
+// Счётчик правок пропсов: входит в ключ useAsyncData ниже. Начальное значение одинаково на сервере и в
+// браузере — иначе (раньше здесь был Date.now()) ключ расходился, браузер не находил данные из payload и
+// при гидрации не рисовал блок кода: «Hydration node mismatch» на каждом примере.
+const helperForChangeComponentProps = ref(0)
 
 function getComponentProp(name: string) {
   return get(componentProps, name) ?? undefined
@@ -254,8 +257,8 @@ function getComponentProp(name: string) {
 
 function setComponentProp(name: string, value: any) {
   set(componentProps, name, value)
-  // Forcefully update the hash
-  helperForChangeComponentProps.value = hash({ name: name, ts: Date.now() })
+  // Новый ключ — код примера пересобирается
+  helperForChangeComponentProps.value++
 }
 
 const componentTheme = ((props.prose ? theme.prose : theme) as any)[camelName]
