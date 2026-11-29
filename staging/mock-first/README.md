@@ -45,3 +45,25 @@ pnpm docs
 Откройте `/templates/` для каталога и `/mcp/` для MCP. Прототипы также доступны через `/mock-first` в playground Nuxt и Vue/Vite.
 
 После публикации добавьте подтверждённые ссылки на исходники и демо в записи каталога и проверьте sitemap и canonical на публичных адресах. Рецепт для агента хранится вместе со [Skill](../../skills/b24-ui-nuxt/references/recipes/mock-first-templates.md).
+
+## Ресурсы BX-SHEF
+
+[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
+
+## Скриншоты
+
+Снимки сделаны в Chromium. Светлая тема — 1280 × 840, тёмная — 390 × 844.
+
+| Шаблон | Desktop | Mobile |
+| --- | --- | --- |
+| [dashboard](dashboard/README.md) | [Светлая](dashboard/screenshots/desktop.png) | [Тёмная](dashboard/screenshots/mobile.png) |
+| [dashboard-vue](dashboard-vue/README.md) | [Светлая](dashboard-vue/screenshots/desktop.png) | [Тёмная](dashboard-vue/screenshots/mobile.png) |
+| [starter](starter/README.md) | [Светлая](starter/screenshots/desktop.png) | [Тёмная](starter/screenshots/mobile.png) |
+| [starter-vue](starter-vue/README.md) | [Светлая](starter-vue/screenshots/desktop.png) | [Тёмная](starter-vue/screenshots/mobile.png) |
+| [docs](docs/README.md) | [Светлая](docs/screenshots/desktop.png) | [Тёмная](docs/screenshots/mobile.png) |
+| [landing](landing/README.md) | [Светлая](landing/screenshots/desktop.png) | [Тёмная](landing/screenshots/mobile.png) |
+| [saas](saas/README.md) | [Светлая](saas/screenshots/desktop.png) | [Тёмная](saas/screenshots/mobile.png) |
+| [chat](chat/README.md) | [Светлая](chat/screenshots/desktop.png) | [Тёмная](chat/screenshots/mobile.png) |
+| [calendar](calendar/README.md) | [Светлая](calendar/screenshots/desktop.png) | [Тёмная](calendar/screenshots/mobile.png) |
+| [editor](editor/README.md) | [Светлая](editor/screenshots/desktop.png) | [Тёмная](editor/screenshots/mobile.png) |
+| [chat-vue](chat-vue/README.md) | [Светлая](chat-vue/screenshots/desktop.png) | [Тёмная](chat-vue/screenshots/mobile.png) |

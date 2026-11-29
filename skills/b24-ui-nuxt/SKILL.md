@@ -7,9 +7,19 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 
 Библиотека Vue-компонентов на основе [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/) и [Tailwind Variants](https://www.tailwind-variants.org/). Работает с Nuxt, Vue (Vite), Laravel (Vite + Inertia) и AdonisJS (Vite + Inertia).
 
-## LLMs.txt
+## MCP и документация
 
-Когда нужно узнать, **что принимает компонент** или **как устроен его API** — пропсы, слоты, события, полная документация, примеры, — используйте [документацию Bitrix24 UI](https://bitrix24.github.io/b24ui/llms.txt); если она ещё не подключена, подключите. Этот навык подсказывает, **когда какой компонент выбрать** и **как строить хорошо**.
+Подключите MCP Bitrix24 UI в Claude Code:
+
+```sh
+claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
+```
+
+Для Cursor и VS Code используйте [конфигурацию клиента](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
+
+- Найдите компонент через `b24-ui-search-components`, затем проверьте пропсы и слоты через `b24-ui-get-component-metadata`.
+- Выберите шаблон через `b24-ui-list-templates`. Передайте его ID в `b24-ui-get-template`, чтобы получить фреймворк, версию и источники.
+- Для чтения документации используйте [llms.txt](https://b24-ui.bx-shef.by/llms.txt) и тематические справочники ниже.
 
 ## Основные правила (действуют всегда)
 

@@ -20,3 +20,13 @@ npm run preview
 
 - [nuxt-ui-templates/starter @18e9454](https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d)
 - [bitrix24/starter-b24ui @47045f3](https://github.com/bitrix24/starter-b24ui/tree/47045f3bc945dfb635df88b12446c8769bd5d925)
+
+## Предпросмотр
+
+![Starter · Nuxt · Bitrix24 UI](screenshots/desktop.png)
+
+[Мобильный экран](screenshots/mobile.png)
+
+## Ресурсы BX-SHEF
+
+[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)

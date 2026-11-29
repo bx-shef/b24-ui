@@ -2,7 +2,14 @@ export default defineNuxtConfig({
   modules: ['@nuxt/content', '@bxshefby/b24ui-nuxt', '@nuxtjs/mcp-toolkit'],
   app: {
     head: {
-      title: 'Docs · Bitrix24 UI',
+      title: 'Docs · Nuxt · Bitrix24 UI',
+      meta: [
+        { name: 'description', content: 'Навигация и чтение документации на локальных материалах.' },
+        { property: 'og:title', content: 'Docs · Nuxt · Bitrix24 UI' },
+        { property: 'og:description', content: 'Навигация и чтение документации на локальных материалах.' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'ru_RU' }
+      ],
       htmlAttrs: { lang: 'ru' }
     }
   },

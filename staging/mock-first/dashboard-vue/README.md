@@ -20,3 +20,13 @@ npm run preview
 
 - [nuxt-ui-templates/dashboard-vue @abfe4e7](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac)
 - [bitrix24/templates-dashboard-vue @bf67397](https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b)
+
+## Предпросмотр
+
+![Dashboard · Vue/Vite · Bitrix24 UI](screenshots/desktop.png)
+
+[Мобильный экран](screenshots/mobile.png)
+
+## Ресурсы BX-SHEF
+
+[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)

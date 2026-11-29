@@ -19,3 +19,13 @@ npm run preview
 ## Источники для сверки
 
 - [nuxt-ui-templates/docs @e77cb1f](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc)
+
+## Предпросмотр
+
+![Docs · Nuxt · Bitrix24 UI](screenshots/desktop.png)
+
+[Мобильный экран](screenshots/mobile.png)
+
+## Ресурсы BX-SHEF
+
+[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
