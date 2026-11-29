@@ -171,7 +171,9 @@ export const collections = {
     schema: Page.extend({
       items: z.array(z.object({
         id: z.string(),
-        status: z.literal('staging'),
+        status: z.enum(['staging', 'published']),
+        repository: z.string(),
+        uiVersion: z.string(),
         sources: z.array(z.string().url()),
         title: z.string(),
         description: z.string(),

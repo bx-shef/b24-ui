@@ -23,11 +23,11 @@ useCanonical()
 <template>
   <main v-if="page">
     <B24Container class="px-[22px] lg:px-8 py-10 sm:py-16 lg:py-24 relative flex flex-col items-start sm:items-center justify-center gap-[20px]">
-      <h1 class="relative text-label sm:text-center text-5xl sm:text-8xl font-bold mb-0">
+      <h1 class="relative text-(--ui-color-base-0) sm:text-center text-5xl sm:text-8xl font-bold mb-0">
         <MDC :value="page.hero.title" unwrap="p" cache-key="pro-templates-hero-title" />
       </h1>
 
-      <div class="sm:text-center sm:text-4xl mb-2 last:mb-0 text-pretty text-(length:--ui-font-size-xl) leading-(--ui-font-line-height-lg) text-label">
+      <div class="sm:text-center sm:text-4xl mb-2 last:mb-0 text-pretty text-(length:--ui-font-size-xl) leading-(--ui-font-line-height-lg) text-(--ui-color-base-0)">
         <MDC :value="page.hero.description" unwrap="p" cache-key="pro-templates-hero-description" />
       </div>
 
@@ -52,7 +52,7 @@ useCanonical()
       }"
     >
       <template #links>
-        <B24Button :to="`/templates/${template.id}/`" :icon="PlayLIcon" label="Mock-first · staging" />
+        <B24Button :to="`/templates/${template.id}/`" :icon="PlayLIcon" :label="template.status === 'staging' ? 'Предпросмотр · staging' : 'Предпросмотр'" />
         <B24Button
           v-for="(source, index) in template.sources"
           :key="source"
@@ -91,7 +91,7 @@ useCanonical()
         >
           <B24Button
             use-dropdown
-            label="Развернуть upstream"
+            label="Развернуть"
             :icon="UploadIcon"
             :b24ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
           />
@@ -99,6 +99,7 @@ useCanonical()
       </template>
 
       <template #description>
+        <p>{{ template.repository }} · B24 UI {{ template.uiVersion }}</p>
         <MDC :value="template.description" unwrap="p" :cache-key="`pro-templates-${template.id}-description`" />
       </template>
 

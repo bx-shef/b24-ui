@@ -10,7 +10,8 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "typecheck": "nuxt typecheck",
-    "preview": "nuxt preview"
+    "preview": "nuxt preview",
+    "lint": "eslint ."
   },
   "dependencies": {
     "nuxt": "4.7.0",
@@ -20,6 +21,8 @@
   },
   "devDependencies": {
     "typescript": "6.0.3",
-    "vue-tsc": "3.3.11"
+    "vue-tsc": "3.3.11",
+    "@nuxt/eslint-config": "1.17.0",
+    "eslint": "10.15.0"
   }
 }
