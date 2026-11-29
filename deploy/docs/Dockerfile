@@ -26,6 +26,7 @@ COPY . .
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
+# Песочница (playgrounds/repl) собирается шагом docs:play ниже и едет статикой docs/public/play → /play/ сайта.
 # Адреса сайта попадают в статику при сборке (canonical, sitemap, llms.txt, raw/*.md,
 # ответы MCP). Домен не зашит в образ, а приходит аргументом — см. deploy/docs/README.md,
 # «Адреса сайта: сборка и рантайм». BASE_URL пуст — сайт в корне домена.
@@ -43,6 +44,7 @@ ENV NUXT_PUBLIC_SITE_URL=${SITE_URL} \
 RUN export NUXT_PUBLIC_CANONICAL_URL="${CANONICAL_URL:-$SITE_URL}" \
  && pnpm run dev:prepare \
  && pnpm run build \
+ && pnpm run docs:play \
  && pnpm run docs:build
 
 # ─── Рантайм ─────────────────────────────────────────────────────────

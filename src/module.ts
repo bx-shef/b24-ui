@@ -4,6 +4,7 @@ import { join } from 'pathe'
 import type { HookResult, ModuleDependencies } from '@nuxt/schema'
 import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
 import { defu } from 'defu'
+import { icons as bx24 } from '@bxshefby/icons-json'
 import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPlugin, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import type { Bitrix24UIESLintOptions } from './utils/eslint'
 import { registersESLintConfig } from './utils/eslint'
@@ -164,6 +165,22 @@ export default defineNuxtModule<ModuleOptions>({
     return {
       '@bitrix24/b24icons-nuxt': {
         defaults: {}
+      },
+      // String icons (`icon="i-bx24-outline-check-l"`, `<B24Icon name>`) render through `@nuxt/icon`;
+      // the Bitrix24 collection `bx24` comes registered (bx-shef/b24-ui#69). `defu` appends the
+      // application's own `icon.customCollections` to it.
+      // The whole collection is ~1.2 MB, over `@nuxt/icon`'s 256 KB client bundle limit, so it stays
+      // on the server side, and the client bundle gets only the `bx24` icons the application uses:
+      // `scan` finds them in its files, which keeps them working in a static build (`nuxt generate`)
+      // with no icon API to ask.
+      '@nuxt/icon': {
+        defaults: {
+          customCollections: [bx24],
+          clientBundle: {
+            includeCustomCollections: false,
+            scan: true
+          }
+        }
       },
       '@nuxtjs/mdc': {
         optional: !userUiOptions.mdc,

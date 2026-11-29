@@ -45,7 +45,7 @@ Rules for preparing the community release announcement in Telegram. The final me
 - **Architectural truth:** b24ui applications live **inside an iframe** on Bitrix24. Native CRM entity cards are opened by the parent SDK, **not** by `<B24Modal>`. `B24Modal` / `B24Slideover` are only for the app's own UI (settings, filters, wizards, previews, custom forms).
 - **Scenarios come from a real product app:** task statuses, priorities, ratings, dashboards, assistant chat, settings, filters. Never "opening a CRM deal card via a modal".
 - Placeholders for data are neutral — no real portals or tokens.
-- A snippet may carry a **playground link** — `Открыть в [песочнице](https://bitrix24.github.io/b24ui/play/#<hash>)` on the line after the code block. The hash is produced by the playground itself (**Share**), never hand-built. Confirm it holds the same snippet that is shown above it, or leave the link out. The hash is fflate zlib inside base64 (`docs/app/utils/playground.ts`), so `atob` alone prints binary — inflate it:
+- A snippet may carry a **playground link** — `Открыть в [песочнице](<адрес сайта документации>/play/#<hash>)` on the line after the code block. The hash is produced by the playground itself (**Share**), never hand-built. Confirm it holds the same snippet that is shown above it, or leave the link out. The hash is fflate zlib inside base64 (`docs/app/utils/playground.ts`), so `atob` alone prints binary — inflate it:
   ```bash
   python3 -c "import base64,zlib,sys;print(zlib.decompress(base64.b64decode(sys.argv[1])).decode())" '<hash>'
   ```

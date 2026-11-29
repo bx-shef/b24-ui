@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/page-links'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { LinkProps } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -13,7 +13,7 @@ export interface PageLink extends Omit<LinkProps, 'custom' | 'isAction'> {
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   class?: any
   b24ui?: Partial<Pick<PageLinks['slots'], 'item' | 'link' | 'linkWrapper' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkLeadingIcon'>>
 }

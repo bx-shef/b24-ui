@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/page-feature'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { LinkProps } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -18,7 +18,7 @@ export interface PageFeatureProps {
    * The icon displayed next to the title when `orientation` is `horizontal` and above the title when `orientation` is `vertical`.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   title?: string
   description?: string
   /**

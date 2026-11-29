@@ -2,7 +2,9 @@
 <html lang="en" dir="ltr" class="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico?v=2" />
+    <!-- Ресурсы относительные: без слэша на конце (/play) они не найдутся — переходим на /play/ до их загрузки -->
+    <script>if (!location.pathname.endsWith('/') && !/\.\w+$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash)</script>
+    <link rel="icon" href="./favicon.ico?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="b24ui" content="Repl Playground" />
     <title>Bitrix24 UI - Playground</title>

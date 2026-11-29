@@ -3,7 +3,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/breadcrumb'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { LinkProps } from './Link.vue'
 import type { DynamicSlots, GetItemKeys } from '../types/utils'
@@ -16,7 +16,7 @@ export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'isAc
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   slot?: string
   class?: any
@@ -36,7 +36,7 @@ export interface BreadcrumbProps<T extends BreadcrumbItem = BreadcrumbItem> {
    * @defaultValue icons.chevronRight
    * @IconComponent
    */
-  separatorIcon?: IconComponent
+  separatorIcon?: IconProp
   /**
    * @defaultValue 'air-selection'
    */

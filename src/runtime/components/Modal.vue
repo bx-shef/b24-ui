@@ -3,7 +3,7 @@ import type { DialogRootProps, DialogRootEmits, DialogContentProps, DialogConten
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/modal'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { EmitsToProps } from '../types/utils'
@@ -58,7 +58,7 @@ export interface ModalProps extends DialogRootProps {
    * @defaultValue icons.close
    * @IconComponent
    */
-  closeIcon?: IconComponent
+  closeIcon?: IconProp
   /**
    * When `false`, the modal will not close when clicking outside or pressing escape.
    * @defaultValue false

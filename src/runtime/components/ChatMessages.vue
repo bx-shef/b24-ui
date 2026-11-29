@@ -4,7 +4,7 @@ import type { ComponentPublicInstance, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { UIDataTypes, UIMessage, UITools, ChatStatus } from 'ai'
 import theme from '#build/b24ui/chat-messages'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { ChatMessageProps, ChatMessageSlots } from './ChatMessage.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -51,7 +51,7 @@ export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
    * @defaultValue icons.arrowDown
    * @IconComponent
    */
-  autoScrollIcon?: IconComponent
+  autoScrollIcon?: IconProp
   /**
    * The `user` messages props.
    * `{ side: 'right', variant: 'message' }`{lang="ts-type"}
