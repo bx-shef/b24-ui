@@ -38,5 +38,7 @@ useSeoMeta({
       :command="page.hero.command"
       :links="page.hero.links"
     />
+    <HomeShowcase />
+    <HomeReasons :items="page.reasons" />
   </main>
 </template>
