@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run as bitrix on the bx-shef proxy host. Rerun to resume an interrupted rollout.
 set -Eeuo pipefail
-sites=(starter starter-vue dashboard dashboard-vue docs landing saas chat calendar editor)
+sites=(starter starter-vue dashboard dashboard-vue docs landing saas chat calendar editor chat-vue)
 proxy=/home/bitrix/b24-proxy
 dir=/home/bitrix/b24-ui-templates
 renew=$proxy/renew-certs.sh
@@ -60,7 +60,7 @@ for site in "${sites[@]}"; do
   for _ in {1..30}; do docker exec proxy wget -qO /dev/null "$url" && break; sleep 2; done
   docker exec proxy wget -qO /dev/null "$url"
   domain=$site.templates.bx-shef.by
-  cat >> "$tmp/http" <<NGINX
+  cat > "$tmp/http-$site" <<NGINX
 server {
   listen 80;
   server_name $domain;
@@ -68,8 +68,17 @@ server {
   location / { return 301 https://\$host\$request_uri; }
 }
 NGINX
+  cat "$tmp/http-$site" >> "$tmp/http"
+  if [[ ! -f $conf ]] || ! grep -Fqx "  server_name $domain;" "$conf"; then
+    cat "$tmp/http-$site" >> "$tmp/missing-http"
+  fi
 done
-if [[ ! -e $conf ]]; then install_config "$tmp/http"; fi
+if [[ -s $tmp/missing-http ]]; then
+  touch "$tmp/bootstrap"
+  if [[ -f $conf ]]; then cp "$conf" "$tmp/bootstrap"; fi
+  cat "$tmp/missing-http" >> "$tmp/bootstrap"
+  install_config "$tmp/bootstrap"
+fi
 # Verify the proxy actually includes this file before requesting certificates.
 docker exec proxy nginx -T > "$tmp/nginx" 2>&1
 for site in "${sites[@]}"; do grep -Fq "server_name $site.templates.bx-shef.by;" "$tmp/nginx"; done
