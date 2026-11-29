@@ -11,7 +11,7 @@ import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
 import PersonPlus2Icon from '@bitrix24/b24icons-vue/crm/PersonPlus2Icon'
 
 interface Props {
-  // Avatar directory prefix — differs per playground (e.g. /avatar or /b24ui/demo/avatar)
+  // Avatar directory prefix — differs per playground (e.g. /avatar or /b24ui/avatar)
   avatarBase: string
 }
 

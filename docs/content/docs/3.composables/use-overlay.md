@@ -4,10 +4,7 @@ description: 'Композабл для программного управле�
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/composables/useOverlay.ts
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/modal
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/composables/useOverlay.ts
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/composables/use-overlay

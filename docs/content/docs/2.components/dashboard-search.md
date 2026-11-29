@@ -9,7 +9,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/DashboardSearch.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/DashboardSearch.vue
   - label: CommandPalette
     iconName: Bitrix24Icon
     to: /docs/components/command-palette/

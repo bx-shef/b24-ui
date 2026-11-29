@@ -9,10 +9,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/ChatShimmer.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/chat-shimmer
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/ChatShimmer.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/chat-shimmer
