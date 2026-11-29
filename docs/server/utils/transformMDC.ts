@@ -339,7 +339,7 @@ const generateThemeConfig = ({ prose, componentName }: ThemeConfig) => {
 }
 
 /**
- * @see docs/app/components/content/ComponentCode.vue
+ * @see docs/app/components/content/ComponentCodeBody.vue
  */
 interface CastImport {
   name: string
@@ -406,7 +406,7 @@ const castMap: Record<string, Cast> = {
     },
     imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
   },
-  // Kept in step with the same entry in `app/components/content/ComponentCode.vue`
+  // Kept in step with the same entry in `app/components/content/ComponentCodeBody.vue`
   // by hand: this map is a copy of that one, and a cast missing from either side
   // fails the page it is used on with a bare 500.
   'DateTimeValue': {
@@ -480,7 +480,7 @@ const castMap: Record<string, Cast> = {
 }
 
 /**
- * @see docs/app/components/content/ComponentCode.vue -> code
+ * @see docs/app/components/content/ComponentCodeBody.vue -> code
  */
 const generateComponentCode = ({
   props,

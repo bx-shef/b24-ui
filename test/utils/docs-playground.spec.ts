@@ -55,8 +55,8 @@ describe('docs playground: песочница родителя не вернул
   })
 
   it('кнопка примеров строит адрес от настроек сайта', () => {
-    expect(read('docs/app/components/content/ComponentExample.vue')).toContain('getPlaygroundUrl(addVueImports(rawCode), config.public)')
-    expect(read('docs/app/components/content/ComponentCode.vue')).toContain('runtimeConfig.public')
+    expect(read('docs/app/components/content/ComponentExampleBody.vue')).toContain('getPlaygroundUrl(addVueImports(rawCode), config.public)')
+    expect(read('docs/app/components/content/ComponentCodeBody.vue')).toContain('runtimeConfig.public')
   })
 })
 

@@ -88,6 +88,17 @@ describe('Button', () => {
     })
   })
 
+  // `visibility: hidden` (`invisible`) на подписи при загрузке убирал её из дерева доступности:
+  // у кнопки в состоянии загрузки не оставалось имени (axe `button-name`, bx-shef/b24-ui#148).
+  test('keeps the accessible name while loading', async () => {
+    const wrapper = await mountSuspended(Button, { props: { loading: true }, slots: { default: () => 'Сохранить' } })
+    const line = wrapper.find('[data-slot="baseLine"]')
+    expect(line.classes()).not.toContain('invisible')
+    expect(line.classes()).toContain('opacity-0')
+    expect(line.text()).toBe('Сохранить')
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
   test('with loading-auto works', async () => {
     let resolve: any | null = null
     const wrapper = await mountSuspended({

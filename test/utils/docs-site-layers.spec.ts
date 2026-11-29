@@ -7,7 +7,7 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8
 describe('docs site: гидрация и слои', () => {
   it('ключ useAsyncData примера одинаков на сервере и в браузере', () => {
     // Date.now() в ключе давал «Hydration node mismatch» на каждом примере ComponentCode.
-    const code = read('docs/app/components/content/ComponentCode.vue')
+    const code = read('docs/app/components/content/ComponentCodeBody.vue')
     const keyLine = code.split('\n').find(line => line.includes('const codeKey'))!
     expect(keyLine).toContain('helperForChangeComponentProps')
     expect(code).toMatch(/const helperForChangeComponentProps = ref\(0\)/)
