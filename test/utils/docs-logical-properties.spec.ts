@@ -178,7 +178,7 @@ describe('playgrounds position with logical properties', () => {
     // The glob is shaped to skip `node_modules` and `.nuxt`, so getting the
     // depth wrong shows up here as an empty scan rather than as silent success.
     expect(playgroundFiles.length).toBeGreaterThan(50)
-    expect(new Set(playgroundFiles.map(file => file.split('/')[0])).size).toBeGreaterThan(1)
+    expect(playgroundFiles.every(file => file.startsWith('nuxt/app/'))).toBe(true)
   })
 
   it.each(PHYSICAL)('uses $use rather than $label', ({ pattern, use }) => {

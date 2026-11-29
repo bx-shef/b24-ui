@@ -400,8 +400,6 @@ export default createConfigForNuxt({
 ).append(
   betterTailwindcssConfig(['playgrounds/vue/src/**/*.vue'], 'playgrounds/vue/src/assets/css/main.css', { ignore: AIR_HOOK_CLASSES })
 ).append(
-  betterTailwindcssConfig(['playgrounds/demo/app/**/*.vue'], 'playgrounds/demo/app/assets/css/main.css', { ignore: AIR_HOOK_CLASSES })
-).append(
   // Theme files are `export default {...}` or `export default (options) => ({...})`. Only the tv
   // class paths are checked, minus the `*Size` slots which hold a size prop for a nested component.
   betterTailwindcssConfig(['src/theme/**/*.ts'], 'playgrounds/nuxt/app/assets/css/main.css', {

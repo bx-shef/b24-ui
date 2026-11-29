@@ -12,10 +12,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/Kbd.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/kbd
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Kbd.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/kbd
@@ -43,7 +40,7 @@ props:
 ---
 ::
 
-В пропс `value` можно передавать специальные клавиши, которые обрабатываются композаблом [`useKbd`](https://github.com/bitrix24/b24ui/blob/main/src/runtime/composables/useKbd.ts). Например, клавиша `meta` отображается как `⌘` в macOS и как `Ctrl` на других платформах.
+В пропс `value` можно передавать специальные клавиши, которые обрабатываются композаблом [`useKbd`](https://github.com/bx-shef/b24-ui/blob/main/src/runtime/composables/useKbd.ts). Например, клавиша `meta` отображается как `⌘` в macOS и как `Ctrl` на других платформах.
 
 ::component-code
 ---

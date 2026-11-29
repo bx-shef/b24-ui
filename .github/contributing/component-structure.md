@@ -399,7 +399,7 @@ The 0×0 bug is invisible until you read the rendered DOM. Verify, don't eyeball
 - [ ] Inline-snapshot test for each `size` variant — assert the Avatar root has `class="… size-N …"` and the plain-icon SVG has `class="… size-N …"`
 - [ ] Snapshot test that toggling `item.icon` ↔ `item.avatar` actually switches the leading visual
 - [ ] `nuxt prepare` after editing `src/theme/*.ts` — otherwise `.nuxt/b24ui/*` is stale and runtime reads the old slot values
-- [ ] `nuxt typecheck` against every consumer that imports the theme (`docs/`, `playgrounds/demo`, `playgrounds/nuxt`) — root `vue-tsc` cannot resolve `#build` and silently passes
+- [ ] `nuxt typecheck` against every consumer that imports the theme (`docs/`, `playgrounds/nuxt`) — root `vue-tsc` cannot resolve `#build` and silently passes
 
 ## Exposing Refs
 
@@ -450,16 +450,15 @@ Add to `src/runtime/types/index.ts`:
 export * from '../components/ComponentName.vue'
 ```
 
-## Playground and Demo Registration
+## Playground Registration
 
-Every component must be reachable from both playground sidebars, otherwise reviewers cannot open it. After creating a demo page, register its slug in the matching `useNavigation.ts`.
+Every component must be reachable from the playground sidebar, otherwise reviewers cannot open it. After creating a playground page, register its slug in the matching `useNavigation.ts`.
 
 | Page file | Navigation file |
 |---|---|
 | `playgrounds/nuxt/app/pages/components/<name>.vue` | `playgrounds/nuxt/app/composables/useNavigation.ts` |
-| `playgrounds/demo/app/pages/components/<name>.vue` | `playgrounds/demo/app/composables/useNavigation.ts` |
 
-In each `useNavigation.ts`, add the kebab-case slug to the `components` array (alphabetical, matching the file name):
+In `useNavigation.ts`, add the kebab-case slug to the `components` array (alphabetical, matching the file name):
 
 ```ts
 const components = [

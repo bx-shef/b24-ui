@@ -6,7 +6,7 @@ navigation.title: Tabs
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/prose/Tabs.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/prose/Tabs.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/typography/tabs

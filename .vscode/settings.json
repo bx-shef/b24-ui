@@ -30,7 +30,6 @@
     "playgrounds/nuxt/app/assets/css/main.css": ["playgrounds/nuxt/**", "src/**"],
     "playgrounds/vue/src/assets/css/main.css": "playgrounds/vue/**",
     "playgrounds/repl/src/main.css": "playgrounds/repl/**",
-    "playgrounds/demo/app/assets/css/main.css": "playgrounds/demo/**",
     "docs/app/assets/css/main.css": "docs/**"
   }
 }

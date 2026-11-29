@@ -9,7 +9,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/SidebarLayout.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/SidebarLayout.vue
 ---
 
 ::warning

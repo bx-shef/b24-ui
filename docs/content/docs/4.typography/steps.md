@@ -6,7 +6,7 @@ navigation.title: Steps
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/prose/Steps.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/prose/Steps.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/typography/steps

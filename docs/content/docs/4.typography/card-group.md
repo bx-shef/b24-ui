@@ -6,7 +6,7 @@ navigation.title: CardGroup
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/prose/CardGroup.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/prose/CardGroup.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/typography/card-group

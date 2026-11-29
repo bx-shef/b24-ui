@@ -12,10 +12,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/Slideover.vue
-  - label: Демо
-    iconName: DemonstrationOnIcon
-    to: https://bitrix24.github.io/b24ui/demo/components/slideover
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Slideover.vue
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/slideover
@@ -473,7 +470,7 @@ collapse: true
 Открыть Slideover программно позволяет композабл [`useOverlay`](/docs/composables/use-overlay/).
 
 ::warning
-Оберните приложение в компонент [`App`](/docs/components/app/), который использует компонент [`OverlayProvider`](https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/OverlayProvider.vue).
+Оберните приложение в компонент [`App`](/docs/components/app/), который использует компонент [`OverlayProvider`](https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/OverlayProvider.vue).
 ::
 
 Сначала создайте компонент боковой панели, которая будет открываться программно:
@@ -532,10 +529,6 @@ collapse: true
 name: 'slideover-simple-list-elements-example'
 collapse: true
 ---
-::
-
-::tip
-Много примеров есть в [песочнице](https://bitrix24.github.io/b24ui/demo/components/slideover) и в [демо-версии](https://github.com/bitrix24/b24ui/blob/main/playgrounds/demo/app/pages/components/slideover.vue).
 ::
 
 ## API {#api}
