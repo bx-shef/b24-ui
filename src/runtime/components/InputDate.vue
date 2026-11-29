@@ -106,7 +106,7 @@ import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
 

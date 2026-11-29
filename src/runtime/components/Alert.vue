@@ -87,7 +87,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 

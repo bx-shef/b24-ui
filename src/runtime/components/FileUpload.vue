@@ -163,7 +163,7 @@ import { useFormField } from '../composables/useFormField'
 import { useFileUpload } from '../composables/useFileUpload'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 

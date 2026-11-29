@@ -3,10 +3,13 @@ import { genSafeVariableName } from 'knitwork'
 import { resolvePathSync } from 'mlly'
 import { join } from 'pathe'
 import { globSync } from 'tinyglobby'
+import { getIcons } from '@iconify/utils'
+import { icons as bx24 } from '@bxshefby/icons-json'
 import type { UnpluginOptions } from 'unplugin'
 import { runtimeDir, runtimeUrl } from '../unplugin'
 import type { Bitrix24UIOptions } from '../unplugin'
 import { PACKAGE_NAMES } from '../utils/package-names'
+import { getDictionaryIcons } from '../utils/dictionary-icons'
 
 /**
  * This plugin provides the necessary transforms to allow loading the
@@ -17,6 +20,8 @@ export default function PluginsPlugin(options: Bitrix24UIOptions) {
 
   plugins.unshift(resolvePathSync('./vue/plugins/router', { extensions: ['.ts', '.mjs', '.js'], url: runtimeUrl }))
   plugins.unshift(resolvePathSync('./vue/plugins/head', { extensions: ['.ts', '.mjs', '.js'], url: runtimeUrl }))
+
+  plugins.unshift(resolvePathSync('./vue/plugins/icons', { extensions: ['.ts', '.mjs', '.js'], url: runtimeUrl }))
 
   if (options.colorMode) {
     plugins.push(resolvePathSync('./vue/plugins/color-mode', { extensions: ['.ts', '.mjs', '.js'], url: runtimeUrl }))
@@ -33,6 +38,9 @@ export default function PluginsPlugin(options: Bitrix24UIOptions) {
       if (PACKAGE_NAMES.some(name => id === `${name}/vue-plugin`)) {
         return 'virtual:bitrix24-ui-plugins'
       }
+      if (id === 'virtual:bitrix24-ui-icons') {
+        return 'virtual:bitrix24-ui-icons'
+      }
     },
     transform(code, id) {
       if (plugins.some(p => id.startsWith(p)) && code.includes('import.meta.client')) {
@@ -47,8 +55,14 @@ export default function PluginsPlugin(options: Bitrix24UIOptions) {
         }
       }
     },
-    loadInclude: id => id === 'virtual:bitrix24-ui-plugins',
-    load() {
+    loadInclude: id => id === 'virtual:bitrix24-ui-plugins' || id === 'virtual:bitrix24-ui-icons',
+    load(id) {
+      if (id === 'virtual:bitrix24-ui-icons') {
+        // only the dictionary icons of `bx24`, as an Iconify collection
+        const names = getDictionaryIcons().map(name => name.slice('bx24-'.length))
+        return `export default ${JSON.stringify(getIcons(bx24, names))}`
+      }
+
       const proseImports = proseComponents.map((p) => {
         const name = `Prose${p.split('/').pop()?.replace(/\.vue$/, '')}`
         return { name, path: p }

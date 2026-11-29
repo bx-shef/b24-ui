@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { compare, extractPromptText, findItem, get, getDisplayValue, getSelectedItem, resolveIcon, set } from '../../src/runtime/utils'
-import icons from '../../src/runtime/dictionary/icons'
+import icons from '../../src/runtime/dictionary/components'
 
 function el(html: string): HTMLElement {
   const div = document.createElement('div')

@@ -66,7 +66,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 
 defineOptions({ inheritAttrs: false })
 

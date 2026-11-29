@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { glob } from 'tinyglobby'
 import iconMap from '../../.sync/icon-map.json'
+import { dictionaryLegacy } from './dictionary-legacy'
 
 /**
  * Guards `.sync/icon-map.json`, the table a porter reads when an upstream diff
@@ -97,26 +98,8 @@ const UNUSED_BY_SRC = new Set([
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
-/**
- * Assumes the dictionary's own style: one default import per line, single
- * quotes, no `import type`. Every icon import in that file matches today, and
- * a reformat that broke it would shrink these sets and turn the assertions
- * below red rather than passing them vacuously.
- */
-const dictionarySource = read('src/runtime/dictionary/icons.ts')
-const dictionaryImports = new Map(
-  [...dictionarySource.matchAll(/^import\s+(\w+)\s+from\s+'(@bitrix24\/b24icons-vue\/[^']+)'/gm)]
-    .map(match => [match[1]!, match[2]!])
-)
-/** Semantic key -> the icon path the dictionary resolves it to. */
-const dictionaryRoles = new Map(
-  [...dictionarySource.slice(dictionarySource.indexOf('export default {'))
-    .matchAll(/^ {2}(\w+): (\w+),?$/gm)]
-    .flatMap(([, key, local]) => {
-      const path = dictionaryImports.get(local!)
-      return path ? [[key!, path] as [string, string]] : []
-    })
-)
+/** Semantic key -> the `@bitrix24/b24icons-vue` component of the exact icon the dictionary resolves it to (`@bxshefby/icons-json` `legacy`). */
+const dictionaryRoles = dictionaryLegacy()
 
 /**
  * Every icon path any file under `src/` references — the dictionary's, plus the
@@ -133,6 +116,7 @@ const usedInSrc = new Set(
   (await glob(['**/*.ts', '**/*.vue'], { cwd: resolve(process.cwd(), 'src'), absolute: true }))
     .flatMap(file => [...readFileSync(file, 'utf-8').matchAll(/'(@bitrix24\/b24icons-vue\/[^']+)'/g)]
       .map(match => match[1]!))
+    .concat([...dictionaryRoles.values()])
 )
 
 describe('icon-map', () => {
@@ -143,8 +127,9 @@ describe('icon-map', () => {
 
   it('parses a non-trivial dictionary', () => {
     // Likewise: a regex that stopped matching would silently empty these.
-    expect(dictionaryImports.size).toBeGreaterThan(20)
-    expect(dictionaryRoles.size).toBeGreaterThan(20)
+    const named = [...read('src/runtime/dictionary/icons.ts').matchAll(/^ {2}\w+:\s*'i-bx24-/gm)].length
+    expect(dictionaryRoles.size).toBe(named)
+    expect(named).toBeGreaterThan(40)
   })
 
   it('maps only `i-lucide-*` names', () => {

@@ -21,7 +21,9 @@ import RadioGroup from '../../../src/runtime/components/RadioGroup.vue'
 import Select from '../../../src/runtime/components/Select.vue'
 import Tabs from '../../../src/runtime/components/Tabs.vue'
 import Theme from '../../../src/runtime/components/Theme.vue'
-import icons from '../../../src/runtime/dictionary/icons'
+import { addCollection } from '@iconify/vue'
+import { icons as bx24 } from '@bxshefby/icons-json'
+import icons from '../../../src/runtime/dictionary/components'
 import { isUnsafeComponent, isUnsafeContent, safeIcon } from '../../../src/runtime/utils'
 
 // What `:icon='{...}'` in untrusted markdown or JSON is parsed into
@@ -45,6 +47,9 @@ const expectClean = (html: string) => {
     expect([...element.attributes].map(attribute => attribute.name).filter(name => name === 'srcdoc' || name.startsWith('on'))).toEqual([])
   }
 }
+
+// Vue mode (`@iconify/vue`): the application registers the icons it uses
+addCollection({ ...bx24, icons: { 'outline-check-l': bx24.icons['outline-check-l']! } })
 
 describe('unsafe icons from markdown', () => {
   // A string or `{ render: 'x' }` in an icon prop makes Vue warn about the prop type; that is the very input under test
@@ -145,14 +150,21 @@ describe('unsafe icons from markdown', () => {
     expect(html).toContain('text')
   })
 
+  // The icon of the slot is `outline-check-l` itself: its Iconify class (Nuxt) or its drawing (Vue, `@iconify/vue`), not any `<svg>`
+  const drawing = /\sd="([^"]+)"/.exec(bx24.icons['outline-check-l']!.body)![1]!
+  const slotHas = (wrapper: { findAll: (selector: string) => { html: () => string }[] }) =>
+    wrapper.findAll('[data-slot="leadingIcon"], [data-slot="icon"]').some(el => el.html().includes('i-bx24:outline-check-l') || el.html().includes(drawing))
+
   it('keeps a legitimate `icon` prop', async () => {
-    expect((await mountSuspended(Button, { props: { label: 'x', icon: icons.check } })).html()).toContain('<svg')
-    expect((await mountSuspended(Callout, { props: { icon: icons.check }, slots: { default: () => 'text' } })).html()).toContain('<svg')
+    expect(slotHas(await mountSuspended(Button, { props: { label: 'x', icon: icons.check } }))).toBe(true)
+    expect(slotHas(await mountSuspended(Callout, { props: { icon: icons.check }, slots: { default: () => 'text' } }))).toBe(true)
+    // another icon in the slot is not it
+    expect(slotHas(await mountSuspended(Button, { props: { label: 'x', icon: icons.close } }))).toBe(false)
   })
 
   it('keeps a legitimate `items[].icon`', async () => {
     const wrapper = await mountSuspended(Accordion, { props: { items: [{ label: 'a', content: 'c', icon: icons.check }] } })
-    expect(wrapper.html()).toContain('<svg')
+    expect(slotHas(wrapper)).toBe(true)
   })
 
   it('keeps a functional component as an icon', async () => {

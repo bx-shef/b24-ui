@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { glob } from 'tinyglobby'
+import { dictionaryLegacy } from './dictionary-legacy'
 
 /**
  * `src/runtime/dictionary/icons.ts` is the authority for which b24 icon plays
@@ -53,21 +54,9 @@ const files = await glob('**/*.vue', { cwd: componentsDir })
 
 const sources = new Map(files.map(file => [file, read(file)]))
 
-/** Semantic role -> the icon path the dictionary resolves it to. */
-const roles = (() => {
-  const source = readFileSync(resolve(process.cwd(), 'src/runtime/dictionary/icons.ts'), 'utf-8')
-  const imports = new Map(
-    [...source.matchAll(/^import\s+(\w+)\s+from\s+'(@bitrix24\/b24icons-vue\/[^']+)'/gm)]
-      .map(match => [match[1]!, match[2]!])
-  )
-  const body = source.slice(source.indexOf('export default {'))
-  const entries = new Map<string, string>()
-  for (const [, key, local] of body.slice(0, body.indexOf('\n}')).matchAll(/^ {2}(\w+)(?::\s*([\w.]+))?,?\s*(?:\/\/.*)?$/gm)) {
-    const path = imports.get(local ?? key!)
-    if (path) entries.set(key!, path)
-  }
-  return entries
-})()
+/** Semantic role -> the legacy `@bitrix24/b24icons-vue` path of the exact icon the dictionary resolves it to. */
+const roles = dictionaryLegacy()
+const dictionaryKeysWithNames = [...readFileSync(resolve(process.cwd(), 'src/runtime/dictionary/icons.ts'), 'utf-8').matchAll(/^ {2}\w+:\s*'i-bx24-/gm)].length
 
 const rolePaths = new Set(roles.values())
 
@@ -95,7 +84,7 @@ const hardcoded = [...sources].flatMap(([file, source]) =>
 describe('icons reach components through the dictionary', () => {
   it('reads a non-trivial dictionary and component set', () => {
     // Every assertion below is vacuous against an empty parse.
-    expect(roles.size).toBeGreaterThan(40)
+    expect(roles.size).toBe(dictionaryKeysWithNames)
     expect(sources.size).toBeGreaterThan(50)
     expect(hardcoded.length).toBeGreaterThan(20)
   })

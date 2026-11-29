@@ -2,7 +2,7 @@ import { computed, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import type { AvatarProps } from '../components/Avatar.vue'
 import type { IconProp } from '../types/icons'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 
 export interface UseComponentIconsProps {
   /**
