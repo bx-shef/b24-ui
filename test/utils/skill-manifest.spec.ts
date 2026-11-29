@@ -505,8 +505,10 @@ describe('skill package', () => {
       const body = await readFile(join(skillDir, doc), 'utf8')
       // Quoted attribute values are skipped over rather than treated as tag
       // ends, so a `v-if="a > b"` no longer truncates the tag and hides every
-      // attribute after it.
-      for (const [, name, attrs] of body.matchAll(/<((?:B24|Prose)[A-Za-z0-9]+)\b((?:"[^"]*"|'[^']*'|[^>])*)>/g)) {
+      // attribute after it. The plain branch excludes quotes so that a quoted value can only be
+      // read one way; otherwise an unclosed quote makes the engine try every split
+      // (CodeQL js/redos).
+      for (const [, name, attrs] of body.matchAll(/<((?:B24|Prose)[A-Za-z0-9]+)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/g)) {
         const theme = themes.get(themeFileFor(name!))
         if (!theme) {
           continue
