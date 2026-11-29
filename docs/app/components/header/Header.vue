@@ -37,7 +37,7 @@ defineShortcuts({
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
   <B24Header
-    mode="modal"
+    mode="drawer"
     class="bg-(--ui-color-accent-soft-element-violet)/40 dark:bg-(--ui-color-copilot-bg-content-3)/40 backdrop-blur-md"
     :b24ui="{ container: 'lg:ps-10.5 h-auto', right: 'gap-1 sm:gap-3' }"
   >
@@ -51,8 +51,10 @@ defineShortcuts({
     />
 
     <template #right>
+      <!-- На широком экране — «Поиск» и сочетание клавиш (Ctrl K или ⌘K: B24Kbd показывает нужное по платформе без расхождения при гидрации), на узком — значок -->
+      <B24ContentSearchButton class="hidden lg:flex" :collapsed="false" size="sm" />
       <B24Tooltip text="Поиск" :kbds="['meta', 'K']" ignore-non-keyboard-focus>
-        <B24ContentSearchButton />
+        <B24ContentSearchButton class="lg:hidden" />
       </B24Tooltip>
 
       <B24Tooltip v-if="chatEnabled" text="Спросить AI" :kbds="['meta', 'I']" ignore-non-keyboard-focus>
