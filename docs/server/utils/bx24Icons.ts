@@ -10,8 +10,12 @@ import { createSearch } from '@bxshefby/icons-json/search'
 import type { Bx24SearchIndex, Bx24SearchResult } from '@bxshefby/icons-json/search'
 import index from '@bxshefby/icons-json/search.json'
 import { icons } from '@bxshefby/icons-json'
+import info from '@bxshefby/icons-json/info.json'
 
 export const BX24_CATALOG_URL = 'https://b24-icons.bx-shef.by'
+
+/** Версия установленного `@bxshefby/icons-json` (из его `info.json`, читается один раз при загрузке модуля). */
+export const BX24_COLLECTION_VERSION: string = (info as { version: string }).version
 
 const search = createSearch(index as Bx24SearchIndex)
 
@@ -37,7 +41,7 @@ const toHit = (r: Bx24SearchResult): Bx24IconHit => ({
 
 export function searchBx24Icons(query: string, options: { limit?: number, set?: string, theme?: string } = {}) {
   const { total, results } = search(query, { limit: options.limit ?? 32, set: options.set, theme: options.theme })
-  return { query, total, icons: results.map(toHit) }
+  return { query, collectionVersion: BX24_COLLECTION_VERSION, total, icons: results.map(toHit) }
 }
 
 /** `i-bx24-x`, `bx24:x` или `x` → имя в коллекции (`x`), или null. */
@@ -56,6 +60,7 @@ export function getBx24Icon(name: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${icon.left ?? 0} ${icon.top ?? 0} ${width} ${height}">${icon.body}</svg>`
   const group = search(short, { limit: 1 }).results[0]
   return {
+    collectionVersion: BX24_COLLECTION_VERSION,
     name: `i-bx24-${short}`,
     iconify: `bx24:${short}`,
     preview: `${BX24_CATALOG_URL}/svg/${short}.svg`,

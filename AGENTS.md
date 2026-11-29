@@ -152,14 +152,15 @@ When preparing a community release post for Telegram, follow the rules in [.gith
 
 ## Coordination with sibling repositories
 
-The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk), [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) and the others under `bx-shef/` — coordinates **only through issues** (owner's rule, 2026-11-29; plan — #116).
+The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk) and [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) — coordinates **only through issues** (owner's rule, 2026-11-29; plan — #116). The format is shared by the family (same rule in b24-icons and b24-js-sdk).
 
-- **Reading** a sibling repository (code, issues, PRs, sites) is always fine.
-- **Asking** a sibling to do something: open an issue in *its* repository, in Russian. The title starts with `[запрос от b24-ui]`, the body names the source issue here and carries the marker on its own line:
-  `<!-- bx-shef-request from=bx-shef/b24-ui source=#<номер> -->`
-  The body says exactly what is needed and what «done» means. Never push, open PRs or comment on PRs in a sibling repository on its behalf.
-- **Reporting back:** the sibling answers in that same issue when the work is done (a comment starting with `Готово:` and links to the PR/commit), then closes it. Requests addressed *to us* (marker `to=bx-shef/b24-ui` or a `[запрос от …]` issue here) get the same treatment.
-- **Watching:** record every outgoing request as a link in the source issue here. The weekly scheduled check (`b24-ui: сверка с nuxt/ui v4`) also lists open requests with the marker in sibling repositories and their status; act on `Готово:` reports, nudge only with a comment in the same issue.
+- **Reading** a sibling repository (code, issues, PRs, sites) is always fine; **writing** — only issues and issue comments.
+- **Asking** a sibling: an issue in its repository (or a comment in an existing issue on the topic), in Russian. The first line is the marker
+  `<!-- bx-shef:request from=bx-shef/b24-ui#<N> -->`
+  (`#<N>` — the source issue here), then a checklist and a «Отчитаться» section saying where to report. Never push, open PRs or comment on PRs in a sibling repository.
+- **Reporting back:** when done, the executor comments in the source issue named in the request with the marker
+  `<!-- bx-shef:done from=bx-shef/<repo>#<номер исполненного issue> -->` and links to the PR/commit, then closes its own issue. Requests addressed to us (`bx-shef:request from=…` in an issue here) get the same treatment.
+- **Watching:** check our requests at the start of work and before closing a plan item — no waiting loops. Search: `"bx-shef:request from=bx-shef/b24-ui" org:bx-shef`. The weekly scheduled check (`b24-ui: сверка с nuxt/ui v4 и запросы соседям`) summarises their status in the source issue.
 - **Economy:** one issue per topic, no duplicate pings; batch questions instead of a comment per finding.
 
 ## Resources
