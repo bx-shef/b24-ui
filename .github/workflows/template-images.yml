@@ -32,7 +32,7 @@ jobs:
           image="ghcr.io/bx-shef/b24-ui-template-$SITE"
           docker build --target "$target" -t "$image:$GITHUB_SHA" -f deploy/templates/Dockerfile "staging/mock-first/$SITE"
           docker run -d --name template-test -p 127.0.0.1:3100:3000 "$image:$GITHUB_SHA"
-          curl -fSsL --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:3100/ -o /tmp/page
+          curl -fSsL --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:3100/ -o /tmp/page
           grep -qi '<html' /tmp/page
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag "$image:$GITHUB_SHA" "$image:staging"
