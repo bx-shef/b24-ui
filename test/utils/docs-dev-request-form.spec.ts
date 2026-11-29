@@ -4,7 +4,9 @@ import { describe, it, expect } from 'vitest'
 import {
   B24_HOST_ALLOWLIST,
   FORM_BACKGROUND,
+  FORM_PRODUCT,
   FORM_SUBMIT_MESSAGE,
+  FORM_TYPE,
   buildFormSrcdoc,
   formGate,
   isAllowedB24Host,
@@ -82,6 +84,16 @@ describe('docs dev-request form: srcdoc', () => {
     expect(doc).toContain(`'${OK.scriptUrl}'`)
     expect(doc).toContain(`postMessage('${FORM_SUBMIT_MESSAGE}'`)
     expect(doc).toContain(`background-color:${FORM_BACKGROUND.dark}`)
+  })
+
+  it('передаёт в CRM продукт и тип через setProperty в b24:form:init', () => {
+    const doc = buildFormSrcdoc(OK, 'light')!
+    expect(FORM_PRODUCT).toBe('b24-ui')
+    expect(FORM_TYPE).toBe('dev')
+    expect(doc).toContain('b24:form:init')
+    for (const [name, value] of [['product', 'b24-ui'], ['type', 'dev'], ['param_product', 'b24-ui'], ['param_type', 'dev']]) {
+      expect(doc).toContain(`setProperty('${name}','${value}')`)
+    }
   })
 
   it('фон зависит от темы', () => {
