@@ -1,6 +1,7 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { z } from 'zod'
 import { searchBx24Icons } from '../../utils/bx24Icons'
+import { withIconsKnowledge } from '../../utils/knowledge'
 
 // Форк: коллекция bx24 (bx-shef/b24-icons), а не Iconify API, как у nuxt/ui — bx24 там нет. bx-shef/b24-ui#75.
 export default defineMcpTool({
@@ -25,6 +26,6 @@ export default defineMcpTool({
   ],
   cache: '1h',
   handler({ query, limit, set, theme }) {
-    return searchBx24Icons(query, { limit, set, theme })
+    return withIconsKnowledge(searchBx24Icons(query, { limit, set, theme }))
   }
 })

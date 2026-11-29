@@ -4,6 +4,8 @@ import { z } from 'zod'
 import { tools as mcpToolDefinitions } from '#nuxt-mcp-toolkit/tools.mjs'
 import { truncateToolResult } from './chatGuard'
 import { requestDevelopmentTool } from './chatDevRequest'
+import { SDK_TOOLS } from './sdkDocs'
+import { sdkSearchTool, sdkGetPageTool } from './chatSdkTools'
 
 /** Инструменты MCP-сервера сайта в виде инструментов AI SDK: чат читает ту же документацию, что и внешние агенты. */
 function mcpToolsToAiTools() {
@@ -36,4 +38,9 @@ function mcpToolsToAiTools() {
   return aiTools
 }
 
-export const chatTools = { ...mcpToolsToAiTools(), request_development: requestDevelopmentTool }
+export const chatTools = {
+  ...mcpToolsToAiTools(),
+  request_development: requestDevelopmentTool,
+  [SDK_TOOLS.search]: sdkSearchTool,
+  [SDK_TOOLS.get]: sdkGetPageTool
+}

@@ -2,6 +2,7 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { createError } from 'h3'
 import { z } from 'zod'
 import { getBx24Icon } from '../../utils/bx24Icons'
+import { withIconKnowledge } from '../../utils/knowledge'
 
 // Форк: инструмента нет у nuxt/ui. Иконка коллекции bx24 — SVG и примеры. bx-shef/b24-ui#75.
 export default defineMcpTool({
@@ -25,6 +26,6 @@ export default defineMcpTool({
     if (!icon) {
       throw createError({ status: 404, message: `Icon '${name}' not found in the bx24 collection. Use the b24-ui-search-icons tool to find the exact name.` })
     }
-    return icon
+    return withIconKnowledge(icon)
   }
 })
