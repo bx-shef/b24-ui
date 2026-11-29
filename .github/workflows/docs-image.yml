@@ -133,7 +133,7 @@ jobs:
           check 200 localhost:3000/play/bitrix24-b24ui.js
           check 200 localhost:3000/play/bitrix24-b24ui.css
           play=$(curl -fs localhost:3000/play/)
-          grep -qF 'Bitrix24 UI - Playground' <<<"$play" && grep -qF 'id="app"' <<<"$play" \
+          grep -qF 'Песочница — Bitrix24 UI' <<<"$play" && grep -qF 'id="app"' <<<"$play" \
             || { echo "/play/: нет приложения песочницы: ${play:0:300}"; exit 1; }
           for asset in $(grep -oE '(src|href)="\./assets/[^"]+"' <<<"$play" | sed -E 's/^(src|href)="\.\///; s/"$//'); do
             check 200 "localhost:3000/play/$asset"
