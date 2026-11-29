@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { CalendarDate } from '@internationalized/date'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
 
 const inputDate = useTemplateRef('inputDate')
 
@@ -17,7 +16,7 @@ const modelValue = shallowRef({
         <B24Button
           color="air-tertiary-no-accent"
           size="sm"
-          :icon="CalendarIcon"
+          icon="i-bx24-outline-calendar"
           aria-label="Выберите период"
           class="px-0"
         />

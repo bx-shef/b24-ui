@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import ObserverIcon from '@bitrix24/b24icons-vue/outline/ObserverIcon'
-import CrossedEyeIcon from '@bitrix24/b24icons-vue/outline/CrossedEyeIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import CircleCrossIcon from '@bitrix24/b24icons-vue/outline/CircleCrossIcon'
-
 const show = ref(false)
 const password = ref('')
 
@@ -54,7 +49,7 @@ const text = computed(() => {
           <B24Button
             size="sm"
             color="air-tertiary-no-accent"
-            :icon="show ? CrossedEyeIcon : ObserverIcon"
+            :icon="show ? 'i-bx24-outline-crossed-eye' : 'i-bx24-outline-observer'"
             :aria-label="show ? 'Скрыть пароль' : 'Показать пароль'"
             :aria-pressed="show"
             aria-controls="password"
@@ -83,8 +78,8 @@ const text = computed(() => {
         class="flex items-center gap-0.5"
         :class="req.met ? 'text-(--ui-color-accent-main-success)' : 'text-label'"
       >
-        <CircleCheckIcon v-if="req.met" class="size-4 shrink-0" />
-        <CircleCrossIcon v-else class="size-4 shrink-0" />
+        <B24Icon v-if="req.met" name="i-bx24-outline-circle-check" class="size-4 shrink-0" />
+        <B24Icon v-else name="i-bx24-outline-circle-cross" class="size-4 shrink-0" />
 
         <span class="text-(length:--ui-font-size-xs) font-(--ui-font-weight-light)">
           {{ req.text }}

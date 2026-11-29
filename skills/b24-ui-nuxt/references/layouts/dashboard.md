@@ -32,27 +32,22 @@ B24App
 ```vue [layouts/dashboard.vue]
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MessagesIcon from '@bitrix24/b24icons-vue/outline/MessagesIcon'
-import GroupIcon from '@bitrix24/b24icons-vue/outline/GroupIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import LogOutIcon from '@bitrix24/b24icons-vue/outline/LogOutIcon'
 
 const items = computed<NavigationMenuItem[]>(() => [{
   label: 'Home',
-  icon: HomeIcon,
+  icon: 'i-bx24-outline-home',
   to: '/dashboard'
 }, {
   label: 'Inbox',
-  icon: MessagesIcon,
+  icon: 'i-bx24-outline-messages',
   to: '/dashboard/inbox'
 }, {
   label: 'Users',
-  icon: GroupIcon,
+  icon: 'i-bx24-outline-group',
   to: '/dashboard/users'
 }, {
   label: 'Settings',
-  icon: SettingsIcon,
+  icon: 'i-bx24-outline-settings',
   to: '/dashboard/settings'
 }])
 </script>
@@ -74,7 +69,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
       <template #footer="{ collapsed }">
         <B24Button
-          :icon="collapsed ? LogOutIcon : undefined"
+          :icon="collapsed ? 'i-bx24-outline-log-out' : undefined"
           :label="collapsed ? undefined : 'Sign out'"
           :class="[!collapsed && 'py-2']"
           color="air-tertiary"
@@ -92,7 +87,6 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
 ```vue [pages/dashboard/index.vue]
 <script setup lang="ts">
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
 
 definePageMeta({ layout: 'dashboard' })
 </script>
@@ -105,7 +99,7 @@ definePageMeta({ layout: 'dashboard' })
           <B24DashboardSidebarCollapse />
         </template>
         <template #right>
-          <B24Button :icon="PlusLIcon" label="New" />
+          <B24Button icon="i-bx24-outline-plus-l" label="New" />
         </template>
       </B24DashboardNavbar>
     </template>
@@ -194,7 +188,6 @@ Toolbar: те же слоты, располагается под navbar для �
 
 ```vue
 <script setup lang="ts">
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
 </script>
 
 <template>
@@ -203,7 +196,7 @@ import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
       <B24DashboardNavbar title="Users" />
       <B24DashboardToolbar>
         <template #left>
-          <B24Input :icon="SearchIcon" placeholder="Search..." />
+          <B24Input icon="i-bx24-outline-search" placeholder="Search..." />
         </template>
         <template #right>
           <B24Select :items="['All', 'Active', 'Inactive']" />

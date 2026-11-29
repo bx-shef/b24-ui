@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { FooterColumn } from '@bxshefby/b24ui-nuxt'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 
 const columns: FooterColumn[] = [
   {
@@ -9,7 +8,7 @@ const columns: FooterColumn[] = [
       {
         label: 'Bitrix24 на GitHub',
         to: 'https://github.com/bitrix24',
-        icon: GitHubIcon,
+        icon: 'i-bx24-social-github',
         target: '_blank'
       }
     ]

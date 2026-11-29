@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import MockContentLongText from '../../components/MockContentLongText.vue'
 import MockContentUploadFile from '../../components/MockContentUploadFile.vue'
-import Cross50Icon from '@bitrix24/b24icons-vue/actions/Cross50Icon'
 
 const open = ref(false)
 const openCustomAnchor = ref(false)
@@ -67,7 +66,7 @@ const entityMode = ref<typeof entityModes[number]>('hover')
 
           <B24Button
             color="air-tertiary-no-accent"
-            :icon="Cross50Icon"
+            icon="i-bx24-actions-cross-50"
             @click="close"
           />
         </div>
@@ -144,7 +143,7 @@ const entityMode = ref<typeof entityModes[number]>('hover')
 
           <B24Button
             color="air-tertiary-no-accent"
-            :icon="Cross50Icon"
+            icon="i-bx24-actions-cross-50"
             @click="openCustomAnchor = false"
           />
         </div>

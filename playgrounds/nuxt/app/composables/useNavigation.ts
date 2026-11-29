@@ -1,11 +1,6 @@
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import type { Surround } from '../types'
 import { normalizePath, upperName } from '../utils'
-import ItemIcon from '@bitrix24/b24icons-vue/crm/ItemIcon'
-import TextIcon from '@bitrix24/b24icons-vue/outline/TextIcon'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-// import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
-// import ArrowLeftLIcon from '@bitrix24/b24icons-vue/outline/ArrowLeftLIcon'
 
 const components = [
   'accordion',
@@ -106,11 +101,11 @@ const components = [
   'tooltip',
   // 'tree',
   'user'
-].map(component => ({ label: upperName(component.split('/').pop() as string), icon: ItemIcon, to: `/components/${component}` }))
+].map(component => ({ label: upperName(component.split('/').pop() as string), icon: 'i-bx24-crm-item', to: `/components/${component}` }))
 
 const componentsProse = ['show'].map(component => ({
   label: upperName(component.split('/').pop() as string),
-  icon: TextIcon,
+  icon: 'i-bx24-outline-text',
   to: `/components/prose/${component}`
 }))
 
@@ -136,7 +131,7 @@ export const useNavigation = () => {
   // const appConfig = useAppConfig()
 
   const items = [
-    { label: 'Home', icon: HomeIcon, to: '/' }
+    { label: 'Home', icon: 'i-bx24-outline-home', to: '/' }
   ]
 
   const groups = computed(() => [

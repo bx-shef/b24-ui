@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 </script>
 
 <template>
@@ -9,7 +8,7 @@ import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
       description="A responsive page header with title, description and actions."
       headline="Components"
       :links="[
-        { label: 'GitHub', icon: GitHubIcon, to: 'https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/PageHeader.vue', target: '_blank' }
+        { label: 'GitHub', icon: 'i-bx24-social-github', to: 'https://github.com/bitrix24/b24ui/blob/main/src/runtime/components/PageHeader.vue', target: '_blank' }
       ]"
     />
   </PlaygroundPage>

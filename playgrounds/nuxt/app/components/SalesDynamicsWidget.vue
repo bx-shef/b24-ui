@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import RepeatIcon from '@bitrix24/b24icons-vue/outline/RepeatIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import FeedbackIcon from '@bitrix24/b24icons-vue/outline/FeedbackIcon'
-import Info1Icon from '@bitrix24/b24icons-vue/main/Info1Icon'
-
 interface MetricRow {
   label: string
   count: string | number
@@ -69,7 +64,7 @@ const emit = defineEmits<{
           rounded
           color="air-secondary-accent"
           :label="rangeLabel"
-          :trailing-icon="RepeatIcon"
+          trailing-icon="i-bx24-outline-repeat"
           @click="emit('range')"
         />
       </div>
@@ -99,7 +94,7 @@ const emit = defineEmits<{
         <span class="font-(--ui-font-weight-medium) inline-flex items-center gap-1">
           {{ highlight.label }}
           <B24Tooltip v-if="highlight.info" :text="highlight.info">
-            <Info1Icon class="size-4 opacity-80" />
+            <B24Icon name="i-bx24-main-info-1" class="size-4 opacity-80" />
           </B24Tooltip>
         </span>
         <span class="text-end min-w-20">{{ highlight.count }}</span>
@@ -111,13 +106,13 @@ const emit = defineEmits<{
       <div class="flex items-center justify-between gap-4">
         <B24Button
           color="air-secondary-accent"
-          :icon="SettingsIcon"
+          icon="i-bx24-outline-settings"
           :label="configureLabel"
           @click="emit('configure')"
         />
         <B24Button
           color="air-secondary-accent"
-          :icon="FeedbackIcon"
+          icon="i-bx24-outline-feedback"
           :label="feedbackLabel"
           @click="emit('feedback')"
         />

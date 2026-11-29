@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import MoreLIcon from '@bitrix24/b24icons-vue/outline/MoreLIcon'
-import MoreVerticalLIcon from '@bitrix24/b24icons-vue/outline/MoreVerticalLIcon'
-import ColumnsIcon from '@bitrix24/b24icons-vue/outline/ColumnsIcon'
-import AppsIcon from '@bitrix24/b24icons-vue/outline/AppsIcon'
-
 const virtualize = ref(true)
 const orientation = ref<'vertical' | 'horizontal'>('vertical')
 const estimateSize = ref(480)
@@ -51,14 +46,14 @@ const virtualizeOptions = computed(() => {
         <B24Button
           active-color="air-primary"
           :active="orientation === 'vertical'"
-          :icon="MoreVerticalLIcon"
+          icon="i-bx24-outline-more-vertical-l"
           size="xs"
           @click="orientation = 'vertical'"
         />
         <B24Button
           active-color="air-primary"
           :active="orientation === 'horizontal'"
-          :icon="MoreLIcon"
+          icon="i-bx24-outline-more-l"
           size="xs"
           @click="orientation = 'horizontal'"
         />
@@ -69,7 +64,7 @@ const virtualizeOptions = computed(() => {
             v-model="gap"
             class="w-16"
             :min="0"
-            :icon="ColumnsIcon"
+            icon="i-bx24-outline-columns"
             :max="48"
             orientation="vertical"
             size="xs"
@@ -81,7 +76,7 @@ const virtualizeOptions = computed(() => {
             v-model="lanes"
             class="w-16"
             :min="1"
-            :icon="AppsIcon"
+            icon="i-bx24-outline-apps"
             :max="10"
             orientation="vertical"
             size="xs"

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import ReplyIcon from '@bitrix24/b24icons-vue/actions/ReplyIcon'
-
 const toast = useToast()
 
 function showToast() {
@@ -8,7 +6,7 @@ function showToast() {
     title: 'Новое сообщение',
     description: 'У вас новое сообщение от Бенджамина.',
     actions: [{
-      icon: ReplyIcon,
+      icon: 'i-bx24-actions-reply',
       label: 'Ответить',
       color: 'air-secondary-accent-2',
       onClick: () => {

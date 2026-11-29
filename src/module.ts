@@ -176,6 +176,10 @@ export default defineNuxtModule<ModuleOptions>({
       // with no icon API to ask.
       '@nuxt/icon': {
         defaults: {
+          // `@nuxt/icon` writes `width: 1em; height: 1em` for every icon. Unlayered, it beats Tailwind's
+          // `size-*` utilities (they live in `@layer utilities`), so `<B24Icon class="size-15">` stayed 1em.
+          // Inside a layer below `utilities` the class wins again.
+          cssLayer: 'components',
           customCollections: [bx24],
           clientBundle: {
             includeCustomCollections: false,

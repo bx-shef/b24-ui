@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import CircleCrossIcon from '@bitrix24/b24icons-vue/outline/CircleCrossIcon'
-
 const value = ref('Нажмите, чтобы очистить')
 </script>
 
@@ -14,7 +12,7 @@ const value = ref('Нажмите, чтобы очистить')
       <B24Button
         size="sm"
         color="air-tertiary-no-accent"
-        :icon="CircleCrossIcon"
+        icon="i-bx24-outline-circle-cross"
         aria-label="Очистить поле"
         @click="value = ''"
       />

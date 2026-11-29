@@ -14,7 +14,6 @@
 ```vue [app.vue]
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 
 const items = computed<NavigationMenuItem[]>(() => [{
   label: 'Features',
@@ -57,7 +56,7 @@ const items = computed<NavigationMenuItem[]>(() => [{
         <p class="text-muted text-sm">Copyright © {{ new Date().getFullYear() }}</p>
       </template>
       <template #right>
-        <B24Button :icon="GitHubIcon" color="air-tertiary-no-accent" to="https://github.com" target="_blank" />
+        <B24Button icon="i-bx24-social-github" color="air-tertiary-no-accent" to="https://github.com" target="_blank" />
       </template>
     </B24Footer>
   </B24App>
@@ -72,14 +71,11 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
 ```vue [pages/index.vue]
 <script setup lang="ts">
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
-import MobileIcon from '@bitrix24/b24icons-vue/outline/MobileIcon'
 
 const features = [
-  { title: 'Accessible', description: 'Built on Reka UI with full ARIA support.', icon: PersonIcon },
-  { title: 'Customizable', description: 'Tailwind Variants theming with full control.', icon: PaletteIcon },
-  { title: 'Responsive', description: 'Mobile-first components.', icon: MobileIcon }
+  { title: 'Accessible', description: 'Built on Reka UI with full ARIA support.', icon: 'i-bx24-main-person' },
+  { title: 'Customizable', description: 'Tailwind Variants theming with full control.', icon: 'i-bx24-outline-palette' },
+  { title: 'Responsive', description: 'Mobile-first components.', icon: 'i-bx24-outline-mobile' }
 ]
 </script>
 

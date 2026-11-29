@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/button'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -63,12 +62,12 @@ const pressed = ref(true)
       <B24Toggle :default-value="true" label="Pressed" v-bind="{ ...singleAttrs, ...props }" />
       <B24Toggle
         v-model="pressed"
-        :icon="BoldIcon"
+        icon="i-bx24-outline-bold"
         aria-label="Toggle bold"
         v-bind="{ ...singleAttrs, ...props }"
       />
       <B24Toggle
-        :icon="BoldIcon"
+        icon="i-bx24-outline-bold"
         label="Icon"
         v-bind="{ ...singleAttrs, ...props }"
       />

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import MobileSelectedIcon from '@bitrix24/b24icons-vue/outline/MobileSelectedIcon'
 </script>
 
 <template>
@@ -7,7 +6,7 @@ import MobileSelectedIcon from '@bitrix24/b24icons-vue/outline/MobileSelectedIco
     id="chat-reasoning-banner"
     title="AI: новые компоненты для общения 🧐"
     to="/docs/components/chat-reasoning/"
-    :icon="MobileSelectedIcon"
+    icon="i-bx24-outline-mobile-selected"
     close
     color="air-primary-copilot"
   />

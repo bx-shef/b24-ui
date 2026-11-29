@@ -35,9 +35,6 @@ const columns: TableColumn<typeof data.value[number]>[] = [{
 ```vue
 <script setup lang="ts">
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import TrashBinIcon from '@bitrix24/b24icons-vue/main/TrashBinIcon'
-import PencilDrawIcon from '@bitrix24/b24icons-vue/actions/PencilDrawIcon'
-import MenuIcon from '@bitrix24/b24icons-vue/main/MenuIcon'
 
 const search = ref('')
 const roleFilter = ref('All')
@@ -88,11 +85,11 @@ const filteredRows = computed(() => {
         <template #actions-cell="{ row }">
           <B24DropdownMenu
             :items="[
-              [{ label: 'Edit', icon: PencilDrawIcon, onSelect: () => edit(row.original) }],
-              [{ label: 'Delete', icon: TrashBinIcon, color: 'air-primary-alert', onSelect: () => remove(row.original) }]
+              [{ label: 'Edit', icon: 'i-bx24-actions-pencil-draw', onSelect: () => edit(row.original) }],
+              [{ label: 'Delete', icon: 'i-bx24-main-trash-bin', color: 'air-primary-alert', onSelect: () => remove(row.original) }]
             ]"
           >
-            <B24Button :icon="MenuIcon" color="air-tertiary-no-accent" size="sm" />
+            <B24Button icon="i-bx24-main-menu" color="air-tertiary-no-accent" size="sm" />
           </B24DropdownMenu>
         </template>
       </B24Table>

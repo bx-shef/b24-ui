@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ContextMenuItem } from '@bxshefby/b24ui-nuxt'
-import SpinnerIcon from '@bitrix24/b24icons-vue/specialized/SpinnerIcon'
 
 const loading = ref(true)
 
@@ -29,7 +28,7 @@ const items = [
     </template>
 
     <template #refresh-trailing>
-      <SpinnerIcon v-if="loading" class="shrink-0 size-5 text-(--ui-color-accent-main-primary) animate-spin" />
+      <B24Icon v-if="loading" name="i-bx24-specialized-spinner" class="shrink-0 size-5 text-(--ui-color-accent-main-primary) animate-spin" />
     </template>
   </B24ContextMenu>
 </template>

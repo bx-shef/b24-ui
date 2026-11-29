@@ -1,19 +1,15 @@
 <script setup lang="ts">
 import type { BreadcrumbItem } from '@bxshefby/b24ui-nuxt'
-import MoreLIcon from '@bitrix24/b24icons-vue/outline/MoreLIcon'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import ProductIcon from '@bitrix24/b24icons-vue/outline/ProductIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
 
 const items = [
   {
     label: 'Главная',
     to: '/',
-    icon: HomeIcon
+    icon: 'i-bx24-outline-home'
   },
   {
     slot: 'dropdown' as const,
-    icon: MoreLIcon,
+    icon: 'i-bx24-outline-more-l',
     children: [
       {
         label: 'Документация',
@@ -30,12 +26,12 @@ const items = [
   {
     label: 'Компоненты',
     to: '/docs/components',
-    icon: ProductIcon
+    icon: 'i-bx24-outline-product'
   },
   {
     label: 'Breadcrumb',
     to: '/docs/components/breadcrumb',
-    icon: LinkIcon
+    icon: 'i-bx24-outline-link'
   }
 ] satisfies BreadcrumbItem[]
 </script>

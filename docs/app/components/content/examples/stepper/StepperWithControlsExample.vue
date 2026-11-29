@@ -1,19 +1,15 @@
 <script setup lang="ts">
 import type { StepperItem } from '@bxshefby/b24ui-nuxt'
-import ArrowLeftLIcon from '@bitrix24/b24icons-vue/outline/ArrowLeftLIcon'
-import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
-import LocationIcon from '@bitrix24/b24icons-vue/outline/LocationIcon'
-import DeliveryIcon from '@bitrix24/b24icons-vue/outline/DeliveryIcon'
 
 const items: StepperItem[] = [
   {
     title: 'Адрес',
     description: 'Укажите свой адрес',
-    icon: LocationIcon
+    icon: 'i-bx24-outline-location'
   }, {
     title: 'Доставка',
     description: 'Выберите предпочтительный способ доставки',
-    icon: DeliveryIcon
+    icon: 'i-bx24-outline-delivery'
   }, {
     title: 'Оформление заказа',
     description: 'Подтвердите заказ'
@@ -40,7 +36,7 @@ const stepper = useTemplateRef('stepper')
         @click="stepper?.prev()"
       >
         <template #leading>
-          <ArrowLeftLIcon class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
+          <B24Icon name="i-bx24-outline-arrow-left-l" class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
         </template>
       </B24Button>
 
@@ -50,7 +46,7 @@ const stepper = useTemplateRef('stepper')
         @click="stepper?.next()"
       >
         <template #trailing>
-          <ArrowRightLIcon class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
+          <B24Icon name="i-bx24-outline-arrow-right-l" class="text-(--ui-btn-color) size-(--ui-btn-icon-size)" />
         </template>
       </B24Button>
     </div>

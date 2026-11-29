@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/progress-group'
 import type { ProgressGroupItem } from '@bxshefby/b24ui-nuxt'
-import SettingsIcon from '@bitrix24/b24icons-vue/main/SettingsIcon'
-import AppsIcon from '@bitrix24/b24icons-vue/outline/AppsIcon'
-import FileIcon from '@bitrix24/b24icons-vue/main/FileIcon'
-import PlayCircleIcon from '@bitrix24/b24icons-vue/main/PlayCircleIcon'
 
 const sizes = Object.keys(theme.variants.size)
 const orientations = Object.keys(theme.variants.orientation)
@@ -13,10 +9,10 @@ const size = ref(theme.defaultVariants.size as keyof typeof theme.variants.size)
 const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
 
 const items = ref<ProgressGroupItem[]>([
-  { label: 'System', value: 24, color: 'air-secondary', icon: SettingsIcon },
-  { label: 'Apps', value: 8, color: 'air-primary-alert', icon: AppsIcon },
-  { label: 'Documents', value: 12, color: 'air-primary-warning', icon: FileIcon },
-  { label: 'Multimedia', value: 42, color: 'air-primary-success', icon: PlayCircleIcon }
+  { label: 'System', value: 24, color: 'air-secondary', icon: 'i-bx24-main-settings' },
+  { label: 'Apps', value: 8, color: 'air-primary-alert', icon: 'i-bx24-outline-apps' },
+  { label: 'Documents', value: 12, color: 'air-primary-warning', icon: 'i-bx24-main-file' },
+  { label: 'Multimedia', value: 42, color: 'air-primary-success', icon: 'i-bx24-main-play-circle' }
 ])
 
 const plain = ref<ProgressGroupItem[]>([

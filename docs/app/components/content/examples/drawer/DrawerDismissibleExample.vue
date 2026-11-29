@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Cross50Icon from '@bitrix24/b24icons-vue/actions/Cross50Icon'
-
 const open = ref(false)
 </script>
 
@@ -14,7 +12,7 @@ const open = ref(false)
           Drawer без закрытия по действию вне окна
         </ProseH2>
 
-        <B24Button color="air-tertiary" :icon="Cross50Icon" @click="open = false" />
+        <B24Button color="air-tertiary" icon="i-bx24-actions-cross-50" @click="open = false" />
       </div>
 
       <Placeholder class="size-full min-h-48" />

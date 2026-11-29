@@ -3,7 +3,6 @@ import type { ChatMessageProps } from '@bxshefby/b24ui-nuxt'
 import { isPartStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
-import OpenChatIcon from '@bitrix24/b24icons-vue/outline/OpenChatIcon'
 
 const open = ref(true)
 const input = ref('')
@@ -57,7 +56,7 @@ const b24ui = {
     <div class="flex-1 flex flex-col">
       <div class="h-(--b24ui-header-height) shrink-0 flex items-center justify-end px-4 border-b border-default">
         <B24Button
-          :icon="OpenChatIcon"
+          icon="i-bx24-outline-open-chat"
           color="air-tertiary"
           aria-label="Переключить боковое меню"
           @click="open = !open"

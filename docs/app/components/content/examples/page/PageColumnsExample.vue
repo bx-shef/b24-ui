@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-
 const testimonials = ref([
   {
     user: {
@@ -58,7 +56,7 @@ const testimonials = ref([
     <B24PageCard
       variant="filled"
       to="https://www.bitrix24.com/tools/"
-      :icon="Bitrix24Icon"
+      icon="i-bx24-common-service-bitrix24"
       title="Bitrix24 — бесплатное онлайн-пространство для вашего бизнеса: CRM, задачи, онлайн-встречи и многое другое."
       description="Бесплатная универсальная платформа для управления командой и продажами. Bitrix24 легко встраивается во все бизнес-процессы и помогает управлять ими максимально точно и эффективно."
       :b24ui="{ leadingIcon: 'size-10' }"

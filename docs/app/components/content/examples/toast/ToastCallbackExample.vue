@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import UploadIcon from '@bitrix24/b24icons-vue/outline/UploadIcon'
-import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
-
 const toast = useToast()
 
 function showToast() {
   const t = toast.add({
     'title': 'Uploading file...',
     'description': 'Your file is being uploaded.',
-    'icon': UploadIcon,
+    'icon': 'i-bx24-outline-upload',
     'duration': 3000,
     'onUpdate:open': (open: boolean) => {
       if (open) {
@@ -18,7 +15,7 @@ function showToast() {
       toast.update(t.id, {
         'title': 'File uploaded!',
         'description': 'Файл успешно загружен.',
-        'icon': CheckLIcon,
+        'icon': 'i-bx24-outline-check-l',
         'color': 'air-primary-success',
         'onUpdate:open': undefined
       })

@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import Expand1Icon from '@bitrix24/b24icons-vue/actions/Expand1Icon'
-
 const value = ref<string>()
 
 const { data: users, execute } = await useLazyFetch('https://jsonplaceholder.typicode.com/users', {
@@ -28,8 +25,8 @@ function onOpen() {
   <B24Select
     v-model="value"
     :items="users"
-    :icon="UserIcon"
-    :trailing-icon="Expand1Icon"
+    icon="i-bx24-common-b24-user"
+    trailing-icon="i-bx24-actions-expand-1"
     placeholder="Выберите пользователя"
     value-key="value"
     :b24ui="{ content: 'min-w-fit', viewport: 'min-w-fit', item: 'min-w-fit' }"

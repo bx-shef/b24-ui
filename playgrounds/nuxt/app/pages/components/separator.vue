@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/separator'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
 
 const sizes = Object.keys(theme.variants.size)
 const accents = Object.keys(theme.variants.accent)
@@ -80,7 +79,7 @@ const singleAttrs = reactive({
       </div>
       <B24Separator
         v-bind="props"
-        :icon="singleAttrs.useIcon ? Bitrix24Icon : undefined"
+        :icon="singleAttrs.useIcon ? 'i-bx24-common-service-bitrix24' : undefined"
         :label="singleAttrs.useLabel ? singleAttrs.label : undefined"
       />
 

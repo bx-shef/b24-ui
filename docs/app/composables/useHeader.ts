@@ -1,15 +1,5 @@
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import { createSharedComposable } from '@vueuse/core'
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-import ViewmodeCodeIcon from '@bitrix24/b24icons-vue/editor/ViewmodeCodeIcon'
-import FormattingIcon from '@bitrix24/b24icons-vue/editor/FormattingIcon'
-import FormIcon from '@bitrix24/b24icons-vue/outline/FormIcon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import BarcodeIcon from '@bitrix24/b24icons-vue/outline/BarcodeIcon'
-import EarthIcon from '@bitrix24/b24icons-vue/outline/EarthIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import TaskIcon from '@bitrix24/b24icons-vue/outline/CompleteTaskListIcon'
 
 /** Посадочная разработки на заказ (решение владельца 29.11: пункт «Ресурсы» ведёт сюда). */
 const OFFER_URL = 'https://offer.bx-shef.by/'
@@ -38,41 +28,41 @@ const _useHeader = () => {
         {
           label: 'Bitrix24 UI',
           description: 'Vue-компоненты для приложений Битрикс24',
-          icon: FormIcon,
+          icon: 'i-bx24-outline-form',
           to: '/'
         },
         {
           label: 'B24 JS SDK',
           description: 'для работы с REST API Bitrix24 в приложениях',
-          icon: DeveloperResourcesIcon,
+          icon: 'i-bx24-outline-developer-resources',
           to: 'https://b24-js-sdk.bx-shef.by/',
           target: '_blank'
         },
         {
           label: 'B24 Icons',
           description: 'Оформляйте приложения в стиле Bitrix24.',
-          icon: BarcodeIcon,
+          icon: 'i-bx24-outline-barcode',
           to: 'https://b24-icons.bx-shef.by/',
           target: '_blank'
         },
         {
           label: 'Запрос на разработку',
           description: 'Разработка приложений и доработок для Битрикс24 на заказ',
-          icon: TaskIcon,
+          icon: 'i-bx24-outline-complete-task-list',
           to: OFFER_URL,
           target: '_blank'
         },
         {
           label: 'Сообщество',
           description: 'Bitrix24 UI в Telegram',
-          icon: EarthIcon,
+          icon: 'i-bx24-outline-earth',
           to: tgLink.value,
           target: '_blank'
         },
         {
           label: 'REST API',
           description: 'REST API Bitrix24 и приложения Маркета',
-          icon: Bitrix24Icon,
+          icon: 'i-bx24-common-service-bitrix24',
           to: b24DocsLink.value,
           target: '_blank'
         }
@@ -84,54 +74,54 @@ const _useHeader = () => {
     {
       label: 'Начало работы',
       to: '/docs/getting-started/',
-      icon: PlayLIcon,
+      icon: 'i-bx24-outline-play-l',
       active: route.path.startsWith('/docs/getting-started')
     },
     {
       label: 'Компоненты',
       to: '/docs/components/',
-      icon: DeveloperResourcesIcon,
+      icon: 'i-bx24-outline-developer-resources',
       active: route.path.startsWith('/docs/components')
     },
     {
       label: 'Композаблы',
       to: '/docs/composables/',
-      icon: ViewmodeCodeIcon,
+      icon: 'i-bx24-editor-viewmode-code',
       active: route.path.startsWith('/docs/composables')
     },
     {
       label: 'Типографика',
       to: '/docs/typography/',
-      icon: FormattingIcon,
+      icon: 'i-bx24-editor-formatting',
       active: route.path.startsWith('/docs/typography')
     },
     {
       label: 'Шаблоны',
       to: '/templates/',
-      icon: FormIcon
+      icon: 'i-bx24-outline-form'
     },
     {
       label: 'B24 JS SDK',
       to: 'https://b24-js-sdk.bx-shef.by/',
-      icon: DeveloperResourcesIcon,
+      icon: 'i-bx24-outline-developer-resources',
       target: '_blank'
     },
     {
       label: 'B24 Icons',
       to: 'https://b24-icons.bx-shef.by/',
-      icon: BarcodeIcon,
+      icon: 'i-bx24-outline-barcode',
       target: '_blank'
     },
     {
       label: 'Запрос на разработку',
       to: OFFER_URL,
-      icon: TaskIcon,
+      icon: 'i-bx24-outline-complete-task-list',
       target: '_blank'
     },
     {
       label: 'GitHub',
       to: 'https://github.com/bx-shef/b24-ui',
-      icon: GitHubIcon,
+      icon: 'i-bx24-social-github',
       target: '_blank',
       b24ui: {
         linkLeadingIcon: 'size-[20px] ms-[4px] me-[4px]'

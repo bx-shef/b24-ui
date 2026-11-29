@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/switch'
-import CheckIcon from '@bitrix24/b24icons-vue/main/CheckIcon'
-import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 
 const sizes = Object.keys(theme.variants.size)
 const colors = Object.keys(theme.variants.color)
@@ -57,16 +55,16 @@ const airColors = computed(() => {
       <B24Switch
         v-model="checked"
         label="Preview"
-        :unchecked-icon="showIcons ? Cross30Icon : undefined"
-        :checked-icon="showIcons ? CheckIcon : undefined"
+        :unchecked-icon="showIcons ? 'i-bx24-actions-cross-30' : undefined"
+        :checked-icon="showIcons ? 'i-bx24-main-check' : undefined"
         v-bind="{ ...singleAttrs, ...props }"
       />
       <B24Switch
         v-model="checked"
         label="With description"
         description="This is a description"
-        :unchecked-icon="showIcons ? Cross30Icon : undefined"
-        :checked-icon="showIcons ? CheckIcon : undefined"
+        :unchecked-icon="showIcons ? 'i-bx24-actions-cross-30' : undefined"
+        :checked-icon="showIcons ? 'i-bx24-main-check' : undefined"
         v-bind="{ ...singleAttrs, ...props }"
       />
     </Matrix>

@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import SettingsLIcon from '@bitrix24/b24icons-vue/outline/SettingsLIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/button/TaskIcon'
-import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
-import CrossMIcon from '@bitrix24/b24icons-vue/outline/CrossMIcon'
-
 const items = ref(['Prospecting', 'Presenting'])
 </script>
 
@@ -30,12 +25,14 @@ const items = ref(['Prospecting', 'Presenting'])
         >
           <template #trailing>
             <div class="flex flex-row items-center justify-between gap-[2px] pe-[5px]">
-              <Search2Icon
+              <B24Icon
                 v-show="items.length < 1"
+                name="i-bx24-main-search-2"
                 class="size-[24px] text-(--b24ui-icon-color) hover:text-(--b24ui-icon-color-hover)"
               />
-              <CrossMIcon
+              <B24Icon
                 v-show="items.length > 0"
+                name="i-bx24-outline-cross-m"
                 class="size-[24px] text-(--b24ui-icon-color) hover:text-(--b24ui-icon-color-hover) cursor-pointer"
                 @click="items = []"
               />
@@ -45,8 +42,8 @@ const items = ref(['Prospecting', 'Presenting'])
       </div>
     </div>
     <div class="flex-1 hidden sm:flex flex-row items-center justify-end gap-[12px]">
-      <B24Button size="sm" :icon="SettingsLIcon" color="air-secondary-accent" />
-      <B24Button size="sm" :icon="TaskIcon" color="air-secondary-accent" />
+      <B24Button size="sm" icon="i-bx24-outline-settings-l" color="air-secondary-accent" />
+      <B24Button size="sm" icon="i-bx24-button-task-black" color="air-secondary-accent" />
     </div>
   </div>
 </template>

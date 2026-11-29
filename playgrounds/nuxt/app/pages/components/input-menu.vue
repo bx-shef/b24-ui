@@ -4,10 +4,6 @@
  */
 import type { InputMenuItem, InputMenuProps } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/input-menu'
-import Expand1Icon from '@bitrix24/b24icons-vue/actions/Expand1Icon'
-import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
-import Cross20Icon from '@bitrix24/b24icons-vue/actions/Cross20Icon'
-import TaskListIcon from '@bitrix24/b24icons-vue/outline/TaskListIcon'
 
 const colors = Object.keys(theme.variants.color) as Array<keyof typeof theme.variants.color>
 const sizes = Object.keys(theme.variants.size) as Array<keyof typeof theme.variants.size>
@@ -151,7 +147,7 @@ const itemsObj = ref([
       />
       <B24InputMenu
         :items="items"
-        :icon="Cross20Icon"
+        icon="i-bx24-actions-cross-20"
         trailing
         name="some_value"
         placeholder="Trailing"
@@ -161,8 +157,8 @@ const itemsObj = ref([
       />
       <B24InputMenu
         :items="items"
-        :icon="Search2Icon"
-        :trailing-icon="Expand1Icon"
+        icon="i-bx24-main-search-2"
+        trailing-icon="i-bx24-actions-expand-1"
         name="some_value"
         placeholder="Icons"
         aria-label="Icons"
@@ -192,7 +188,7 @@ const itemsObj = ref([
         v-model="valueForAdd"
         :create-item="{ position: 'bottom', when: 'always' }"
         :items="itemsSimple"
-        :icon="Search2Icon"
+        icon="i-bx24-main-search-2"
         name="some_value"
         placeholder="Create item"
         aria-label="Create item"
@@ -227,7 +223,7 @@ const itemsObj = ref([
         class="w-full"
       />
       <B24InputMenu
-        :icon="TaskListIcon"
+        icon="i-bx24-outline-task-list"
         placeholder="Search virtualized..."
         virtualize
         :items="[Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i }))]"

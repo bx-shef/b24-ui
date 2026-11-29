@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-
 import { useClipboard } from '@vueuse/core'
 
 const value = ref('npx nuxt module add @bxshefby/b24ui-nuxt')
@@ -22,7 +19,7 @@ const { copy, copied } = useClipboard()
           }"
           size="sm"
           color="air-tertiary-no-accent"
-          :icon="copied ? CircleCheckIcon : CopyIcon"
+          :icon="copied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy'"
           aria-label="Копировать в буфер обмена"
           @click="copy(value)"
         />

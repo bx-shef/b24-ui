@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import RocketIcon from '@bitrix24/b24icons-vue/outline/RocketIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import TelegramIcon from '@bitrix24/b24icons-vue/outline/TelegramIcon'
-
-import TaskIcon from '@bitrix24/b24icons-vue/outline/CompleteTaskListIcon'
 import { DEV_REQUEST_URL } from '~~/shared/devRequest'
 
 const config = useRuntimeConfig()
@@ -43,13 +38,13 @@ function openConsent() {
     <template #right>
       <B24Button
         label="Запрос на разработку"
-        :icon="TaskIcon"
+        icon="i-bx24-outline-complete-task-list"
         :to="DEV_REQUEST_URL"
         size="md"
       />
       <B24Button
         aria-label="Bitrix24 REST API"
-        :icon="Bitrix24Icon"
+        icon="i-bx24-common-service-bitrix24"
         :to="b24DocsLink"
         target="_blank"
         size="md"
@@ -57,14 +52,14 @@ function openConsent() {
 
       <B24Button
         aria-label="Bitrix24 UI в Telegram"
-        :icon="TelegramIcon"
+        icon="i-bx24-outline-telegram"
         :to="tgLink"
         target="_blank"
         size="md"
       />
       <B24Button
         label="Релизы"
-        :icon="RocketIcon"
+        icon="i-bx24-outline-rocket"
         :to="`${config.public.gitUrl}/releases`"
         target="_blank"
         size="md"

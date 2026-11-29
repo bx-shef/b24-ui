@@ -125,14 +125,13 @@ props:
 
 ```vue
 <script setup lang="ts">
-import CircleCrossIcon from '@bitrix24/b24icons-vue/outline/CircleCrossIcon'
 </script>
 
 <template>
   <B24Banner
     title="The subscription trial has ended. Subscribe to continue using all apps."
     close
-    :close-icon="CircleCrossIcon"
+    close-icon="i-bx24-outline-circle-cross"
   />
 </template>
 ```

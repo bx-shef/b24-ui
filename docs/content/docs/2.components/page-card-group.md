@@ -119,7 +119,7 @@ class: 'w-full my-0'
 
 Требования:
 - Используйте `B24PageCardGroup` с `multiple` и привяжите `v-model` к `ref<string[]>`
-- У каждого элемента есть `value`, `label`, `description` и `icon` (компонент иконки, импортированный из `@bitrix24/b24icons-vue`)
+- У каждого элемента есть `value`, `label`, `description` и `icon` (имя иконки `bx24`, например `i-bx24-outline-check-l`)
 - Держите общий акцент согласованным: задайте `color` на группе, а не `highlight-color` и `badge-color` по отдельности
 - Оберните группу в `B24FormField` с подписью, чтобы она встроилась в окружающую форму настроек
 - Подберите подходящие `size` (по умолчанию `md`) и `columns` (`2` или `3`) для раскладки

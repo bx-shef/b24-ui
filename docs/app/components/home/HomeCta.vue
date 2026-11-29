@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import TaskIcon from '@bitrix24/b24icons-vue/outline/CompleteTaskListIcon'
-import TelegramIcon from '@bitrix24/b24icons-vue/social/TelegramIcon'
 import { DEV_REQUEST_URL } from '~~/shared/devRequest'
 
 const { tgLink } = useHeader()
@@ -16,10 +14,10 @@ const { tgLink } = useHeader()
         Опишите задачу, и мы подскажем решение. Или спросите у разработчиков, которые уже работают с Bitrix24 UI.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <B24Button label="Запрос на разработку" :icon="TaskIcon" :to="DEV_REQUEST_URL" color="air-primary" size="md" />
+        <B24Button label="Запрос на разработку" icon="i-bx24-outline-complete-task-list" :to="DEV_REQUEST_URL" color="air-primary" size="md" />
         <B24Button
           label="Сообщество"
-          :icon="TelegramIcon"
+          icon="i-bx24-social-telegram"
           :to="tgLink"
           target="_blank"
           color="air-secondary"

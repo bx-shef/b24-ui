@@ -28,6 +28,13 @@ describe('Icon', () => {
     expect(rendered(html)).toBe(true)
   })
 
+  it('puts a size class on the root element of the icon', async () => {
+    const wrapper = await mountSuspended(Icon, { props: { name: 'i-bx24-outline-check-l' }, attrs: { class: 'size-15' } })
+    const root = wrapper.element as HTMLElement
+    expect(root.classList.contains('size-15')).toBe(true)
+    expect(root.tagName).toMatch(/^(SPAN|svg)$/i)
+  })
+
   it('renders a component', async () => {
     const html = (await mountSuspended(Icon, { props: { name: CheckLIcon } })).html()
     expect(html).toContain('<svg')

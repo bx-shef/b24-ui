@@ -12,7 +12,6 @@ import { compactProps, getDefaultVariants, hasLinkPassthrough, partitionLinkProp
 // @ts-expect-error - no types available
 import { getComponentExample } from '#component-example/nitro'
 import { CalendarDate, CalendarDateTime, Time } from '@internationalized/date'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
 
 /**
  * @see docs/server/utils/transformMDC.ts
@@ -365,35 +364,35 @@ const convertIcon = (key: string): null | string => {
   }
 
   if (key === 'icon') {
-    return `:icon="RocketIcon"`
+    return `icon="i-bx24-main-rocket"`
   } else if (key === 'loadingIcon') {
-    return `:loading-icon="RocketIcon"`
+    return `loading-icon="i-bx24-main-rocket"`
   } else if (key === 'trailingIcon') {
-    return `:trailing-icon="RocketIcon"`
+    return `trailing-icon="i-bx24-main-rocket"`
   } else if (key === 'deleteIcon') {
-    return `:delete-icon="RocketIcon"`
+    return `delete-icon="i-bx24-main-rocket"`
   } else if (key === 'selectedIcon') {
-    return `:selected-icon="RocketIcon"`
+    return `selected-icon="i-bx24-main-rocket"`
   } else if (key === 'incrementIcon') {
-    return `:increment-icon="RocketIcon"`
+    return `increment-icon="i-bx24-main-rocket"`
   } else if (key === 'decrementIcon') {
-    return `:decrement-icon="RocketIcon"`
+    return `decrement-icon="i-bx24-main-rocket"`
   } else if (key === 'checkedIcon') {
-    return `:checked-icon="RocketIcon"`
+    return `checked-icon="i-bx24-main-rocket"`
   } else if (key === 'uncheckedIcon') {
-    return `:unchecked-icon="RocketIcon"`
+    return `unchecked-icon="i-bx24-main-rocket"`
   } else if (key === 'separatorIcon') {
-    return `:separator-icon="RocketIcon"`
+    return `separator-icon="i-bx24-main-rocket"`
   } else if (key === 'closeIcon') {
-    return `:close-icon="RocketIcon"`
+    return `close-icon="i-bx24-main-rocket"`
   } else if (key === 'backIcon') {
-    return `:back-icon="RocketIcon"`
+    return `back-icon="i-bx24-main-rocket"`
   } else if (key === 'prevIcon') {
-    return `:prev-icon="RocketIcon"`
+    return `prev-icon="i-bx24-main-rocket"`
   } else if (key === 'nextIcon') {
-    return `:next-icon="RocketIcon"`
+    return `next-icon="i-bx24-main-rocket"`
   } else if (key === 'emptyIcon') {
-    return `:next-icon="RocketIcon"`
+    return `next-icon="i-bx24-main-rocket"`
   }
 
   return null
@@ -450,9 +449,9 @@ const castMap: Record<string, Cast> = {
     imports: [{ name: 'Time', from: '@internationalized/date' }]
   },
   'RocketIcon': {
-    get: () => RocketIcon,
+    get: () => 'i-bx24-main-rocket',
     template: () => '',
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
+    imports: []
   },
   'ComponentWithIcon': {
     get: (args: any) => {
@@ -461,7 +460,7 @@ const castMap: Record<string, Cast> = {
 
         for (const value of data) {
           if (value?.icon) {
-            value.icon = RocketIcon
+            value.icon = 'i-bx24-main-rocket'
           }
         }
 
@@ -469,14 +468,14 @@ const castMap: Record<string, Cast> = {
       } else {
         return {
           ...args,
-          icon: (args?.icon ? RocketIcon : undefined)
+          icon: (args?.icon ? 'i-bx24-main-rocket' : undefined)
         }
       }
     },
     template: (value: any) => {
-      return json5.stringify(value, null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1').replace('\'RocketIcon\'', 'RocketIcon')
+      return json5.stringify(value, null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1')
     },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
+    imports: []
   }
 }
 
@@ -504,30 +503,6 @@ const generateComponentCode = ({
 
   const componentTheme = ((prose ? theme.prose : theme) as any)[camelName]
   const { componentMeta } = getComponentMeta(name)
-
-  let isUseIcon = false
-  for (const [key, value] of Object.entries(componentProps)) {
-    if (iconsTypeList.includes(key)) {
-      isUseIcon = true
-      break
-    } else if (typeof value === 'object') {
-      const parsedValue: string | { icon?: string } | null = !external?.includes(key) ? value : key
-
-      if (parsedValue && typeof parsedValue !== 'string' && parsedValue?.icon) {
-        isUseIcon = true
-        break
-      }
-    }
-  }
-  if (!isUseIcon && external?.length) {
-    for (const [_i, key] of external.entries()) {
-      const parsedValue = json5.stringify(componentProps[key], null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1')
-      if (parsedValue?.includes('icon')) {
-        isUseIcon = true
-        break
-      }
-    }
-  }
 
   if (prose) {
     code += `\`\`\`mdc
@@ -568,7 +543,7 @@ ${slots.default}`
     return code
   }
 
-  if (external?.length || isUseIcon) {
+  if (external?.length) {
     code += `
 <script setup lang="ts">
 `
@@ -595,11 +570,6 @@ ${slots.default}`
 `
     }
 
-    if (isUseIcon) {
-      code += `import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-`
-    }
-
     if (externalTypes?.length) {
       const removeArrayBrackets = (type: string): string => type.endsWith('[]') ? removeArrayBrackets(type.slice(0, -2)) : type
 
@@ -609,7 +579,7 @@ ${slots.default}`
     }
 
     if (external?.length) {
-      if (importsBySource.size > 0 || externalTypes?.length || isUseIcon) {
+      if (importsBySource.size > 0 || externalTypes?.length) {
         code += `
 `
       }
@@ -668,12 +638,12 @@ ${slots.default}`
     } else if (typeof value === 'object') {
       const preValue: string | { icon?: string } = !external?.includes(key) ? { ...value } : key
       if (typeof preValue !== 'string' && preValue?.icon) {
-        preValue.icon = 'RocketIcon'
+        preValue.icon = 'i-bx24-main-rocket'
       }
 
       const parsedValue = (!external?.includes(key) ? json5.stringify(preValue, null, 0).replace(/,([ |\t\n]+[}|\])])/g, '$1') : preValue) as string
 
-      code += ` :${name}="${parsedValue.replace('\'RocketIcon\'', 'RocketIcon')}"`
+      code += ` :${name}="${parsedValue}"`
     } else {
       if (propDefault === value) {
         continue

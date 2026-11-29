@@ -34,13 +34,20 @@ const cwd = fileURLToPath(new URL('./fixture', import.meta.url))
 async function loadFixture(overrides: Record<string, unknown> = {}) {
   const nuxt = await loadNuxt({ cwd, dev: false, overrides })
   try {
-    return { version: nuxt.options.appConfig.version, b24ui: nuxt.options.appConfig.b24ui }
+    return { version: nuxt.options.appConfig.version, b24ui: nuxt.options.appConfig.b24ui, icon: (nuxt.options as any).icon }
   } finally {
     await nuxt.close()
   }
 }
 
 describe('module setup()', () => {
+  // `@nuxt/icon` writes `width: 1em; height: 1em` per icon. Unlayered it beats Tailwind's `size-*`
+  // (`@layer utilities`), so `<B24Icon class="size-15">` stayed 1em: the icon styles go into a lower layer.
+  it('puts @nuxt/icon styles in a layer below utilities', { timeout: 60_000 }, async () => {
+    const { icon } = await loadFixture()
+    expect(icon.cssLayer).toBe('components')
+  })
+
   // The first `loadNuxt` in the process pays for resolving the whole config;
   // later ones are an order of magnitude faster. Well under the ceiling, but
   // far over vitest's 5s default.

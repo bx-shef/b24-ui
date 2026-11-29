@@ -1,27 +1,23 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import PlayIcon from '@bitrix24/b24icons-vue/common-service/PlayIcon'
-import CompassIcon from '@bitrix24/b24icons-vue/main/CompassIcon'
-import BookmarkIcon from '@bitrix24/b24icons-vue/outline/BookmarkIcon'
 
 const items: NavigationMenuItem[] = [
   {
     label: 'Главная',
-    icon: HomeIcon,
+    icon: 'i-bx24-outline-home',
     active: true
   },
   {
     label: 'Примеры',
-    icon: PlayIcon
+    icon: 'i-bx24-common-service-play'
   },
   {
     label: 'Обзор',
-    icon: CompassIcon
+    icon: 'i-bx24-main-compass'
   },
   {
     label: 'Библиотека',
-    icon: BookmarkIcon
+    icon: 'i-bx24-outline-bookmark'
   }
 ]
 

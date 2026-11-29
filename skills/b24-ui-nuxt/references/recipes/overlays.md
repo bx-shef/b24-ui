@@ -76,14 +76,12 @@ async function deleteItem(item) {
 ```vue
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/main/CircleCheckIcon'
 
 const open = ref(false)
 
 const benefits: NavigationMenuItem[] = [
-  { label: 'Unlimited monitored lines', icon: CircleCheckIcon },
-  { label: 'AI defect detection on camera streams', icon: CircleCheckIcon }
+  { label: 'Unlimited monitored lines', icon: 'i-bx24-main-circle-check' },
+  { label: 'AI defect detection on camera streams', icon: 'i-bx24-main-circle-check' }
 ]
 </script>
 
@@ -120,7 +118,7 @@ const benefits: NavigationMenuItem[] = [
               label="Upgrade to Pro"
               color="air-primary"
               size="lg"
-              :trailing-icon="ArrowRightLIcon"
+              trailing-icon="i-bx24-outline-arrow-right-l"
             />
             <B24ModalDialogClose>
               <B24Button label="Remind me later" color="air-tertiary-accent" />
@@ -165,7 +163,7 @@ const benefits: NavigationMenuItem[] = [
 - **Призыв к действию — `air-primary`** (Bitrix24 отходит от зелёных кнопок).
 - **Градиент кладите в `b24ui.content`, а не в `b24ui.body`** — при `scrollable: true` у contentWrapper пропадает `overflow-hidden`, и фон на уровне body выходит за скруглённые углы. Скругление задаёт слот `content` (`rounded-[calc(var(--ui-border-radius-2xl)+2px)]`), поэтому его собственный background-image обрезается естественно, и углы остаются скруглёнными.
 - **Используйте фирменные токены градиента boost** для фона — `--ui-color-design-filled-boost-bg-gradient-{1,2,3}` (тот же радиальный градиент, которым закрашена кнопка `air-boost`). CSS-переменные одинаково определены в светлой и тёмной темах, поэтому одного `bg-[radial-gradient(...)]` хватает для обеих — вариант `dark:` не нужен. Не переходите на обычные цвета палитры Tailwind: промо-поверхности должны выглядеть осознанно фирменными.
-- **Отключите стандартную иконку закрытия** через `:close="false"` и поместите свою кнопку с `CrossMIcon` абсолютным позиционированием внутри тела. Размер, как у стандартной кнопки закрытия, даёт `size="md"` и `[--ui-btn-height:24px]` (та же CSS-переменная, которую тема Modal задаёт встроенной кнопке закрытия).
+- **Отключите стандартную иконку закрытия** через `:close="false"` и поместите свою кнопку с иконкой `i-bx24-outline-cross-m` абсолютным позиционированием внутри тела. Размер, как у стандартной кнопки закрытия, даёт `size="md"` и `[--ui-btn-height:24px]` (та же CSS-переменная, которую тема Modal задаёт встроенной кнопке закрытия).
 - **Ширина**: немного расширьте окно (`sm:max-w-[788px]`), чтобы две колонки не были тесными; правая карточка имеет `md:w-80`, чтобы строка заголовка не переносилась.
 - **Прижмите ряд действий к низу**: сделайте левую колонку `flex flex-col` и дайте ряду кнопок `mt-auto`. Вместе с `md:flex-row` у родителя (он растягивает обе колонки до одной высоты) кнопка оказывается на уровне нижнего края правой карточки.
 - **Кнопки действий — в `#body`, а не в `#footer`**: призыв к действию остаётся рядом с текстом предложения, сначала `Upgrade to Pro`, правее — закрывающая окно `Remind me later`.
@@ -223,11 +221,6 @@ function onSave() {
 
 ```vue
 <script setup lang="ts">
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import FolderPlusIcon from '@bitrix24/b24icons-vue/outline/FolderPlusIcon'
-import DocumentPlusIcon from '@bitrix24/b24icons-vue/main/DocumentPlusIcon'
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
 
 const isOpen = ref(false)
 
@@ -239,21 +232,21 @@ const groups = [{
   id: 'actions',
   label: 'Actions',
   items: [
-    { label: 'New file', icon: DocumentPlusIcon, kbds: ['meta', 'n'], onSelect: () => newFile() },
-    { label: 'New folder', icon: FolderPlusIcon, onSelect: () => newFolder() }
+    { label: 'New file', icon: 'i-bx24-main-document-plus', kbds: ['meta', 'n'], onSelect: () => newFile() },
+    { label: 'New folder', icon: 'i-bx24-outline-folder-plus', onSelect: () => newFolder() }
   ]
 }, {
   id: 'navigation',
   label: 'Navigation',
   items: [
-    { label: 'Dashboard', icon:HomeIcon, to: '/dashboard' },
-    { label: 'Settings', icon: SettingsIcon, to: '/settings' }
+    { label: 'Dashboard', icon:'i-bx24-outline-home', to: '/dashboard' },
+    { label: 'Settings', icon: 'i-bx24-outline-settings', to: '/settings' }
   ]
 }]
 </script>
 
 <template>
-  <B24Button label="Search..." :icon="SearchIcon" color="air-tertiary" @click="isOpen = true" />
+  <B24Button label="Search..." icon="i-bx24-outline-search" color="air-tertiary" @click="isOpen = true" />
 
   <B24Modal v-model:open="isOpen">
     <template #content>
@@ -267,9 +260,6 @@ const groups = [{
 
 ```vue
 <script setup lang="ts">
-import ShareIcon from '@bitrix24/b24icons-vue/outline/ShareIcon'
-import DownloadIcon from '@bitrix24/b24icons-vue/outline/DownloadIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
 
 const isOpen = ref(false)
 </script>
@@ -280,10 +270,10 @@ const isOpen = ref(false)
   <B24Drawer v-model:open="isOpen" title="Options">
     <template #body>
       <div class="space-y-2 p-4">
-        <B24Button label="Share" :icon="ShareIcon" block color="air-tertiary" />
-        <B24Button label="Export" :icon="DownloadIcon" block color="air-tertiary" />
+        <B24Button label="Share" icon="i-bx24-outline-share" block color="air-tertiary" />
+        <B24Button label="Export" icon="i-bx24-outline-download" block color="air-tertiary" />
         <B24Separator />
-        <B24Button label="Delete" :icon="TrashcanIcon" block color="air-primary-alert" />
+        <B24Button label="Delete" icon="i-bx24-outline-trashcan" block color="air-primary-alert" />
       </div>
     </template>
   </B24Drawer>
@@ -298,7 +288,6 @@ const isOpen = ref(false)
 
 ```vue
 <script setup lang="ts">
-import UserGroupIcon from '@bitrix24/b24icons-vue/common-b24/UserGroupIcon'
 import type { DescriptionListItem } from '@bxshefby/b24ui-nuxt'
 
 const items = [
@@ -317,7 +306,7 @@ const items = [
         <div class="flex items-center gap-3">
           <B24Avatar
             size="lg"
-            :icon="UserGroupIcon"
+            icon="i-bx24-common-b24-user-group"
             :b24ui="{
               root: 'bg-(--ui-color-design-filled-alert-bg)',
               icon: 'text-(--ui-color-design-filled-alert-content)'
@@ -369,10 +358,6 @@ const items = [
 
 ```vue
 <script setup lang="ts">
-import RepeatIcon from '@bitrix24/b24icons-vue/outline/RepeatIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import FeedbackIcon from '@bitrix24/b24icons-vue/outline/FeedbackIcon'
-import Info1Icon from '@bitrix24/b24icons-vue/main/Info1Icon'
 
 const rows = [
   { label: 'Active deals', count: 10, amount: '$46,500' },
@@ -403,7 +388,7 @@ const highlight = {
           <div class="text-(length:--ui-font-size-md) opacity-90">Today: 10 deals</div>
         </div>
 
-        <B24Button rounded color="air-secondary-accent" label="Last 30 days" :trailing-icon="RepeatIcon" />
+        <B24Button rounded color="air-secondary-accent" label="Last 30 days" trailing-icon="i-bx24-outline-repeat" />
       </div>
     </template>
 
@@ -428,7 +413,7 @@ const highlight = {
         <span class="font-(--ui-font-weight-medium) inline-flex items-center gap-1">
           {{ highlight.label }}
           <B24Tooltip :text="highlight.info">
-            <Info1Icon class="size-4 opacity-80" />
+            <B24Icon name="i-bx24-main-info-1" class="size-4 opacity-80" />
           </B24Tooltip>
         </span>
         <span class="text-end min-w-20">{{ highlight.count }}</span>
@@ -438,8 +423,8 @@ const highlight = {
 
     <template #footer>
       <div class="flex items-center justify-between gap-4">
-        <B24Button color="air-secondary-accent" :icon="SettingsIcon" label="Configure" />
-        <B24Button color="air-secondary-accent" :icon="FeedbackIcon" label="Feedback" />
+        <B24Button color="air-secondary-accent" icon="i-bx24-outline-settings" label="Configure" />
+        <B24Button color="air-secondary-accent" icon="i-bx24-outline-feedback" label="Feedback" />
       </div>
     </template>
   </B24Card>
@@ -453,4 +438,4 @@ const highlight = {
 - Выделенная строка KPI использует глобальную утилиту `.style-filled-boost` из `008_ui_global.css`. Класс подключает градиент фона boost (оранжевый, розовый, фиолетовый), обводку boost и CSS-переменные цвета содержимого boost (текст и иконки). Явно добавьте `text-(--ui-color-design-filled-boost-content)`, чтобы текст строки получил цвет содержимого boost: класс `.style-filled-boost` лишь объявляет переменную и `color` не применяет.
 - Невыделенные строки лежат на `bg-white/5` — полупрозрачной подложке поверх градиента. Строки остаются читаемыми, а новые токены вводить не нужно.
 - Шаблон сетки `1fr_auto_auto` оставляет подпись метрики гибкой, а две числовые колонки выровнены по концу и пропорциональны: `text-end`, а не `text-right`, поэтому цифры следуют направлению чтения и при RTL оказываются слева. Если строк больше четырёх, подумайте о `B24Table`: этот приём для компактных сводок, а не для списков данных.
-- Кнопка-«таблетка» в шапке и две кнопки в подвале используют `color="air-secondary-accent"` — единую полупрозрачную поверхность действий на фиолетовом фоне. Скруглённый силуэт кнопке даёт `rounded`; для `:trailing-icon` берите иконку, подходящую по смыслу (`RepeatIcon`, `Calendar1Icon`, `FlipchartIcon`).
+- Кнопка-«таблетка» в шапке и две кнопки в подвале используют `color="air-secondary-accent"` — единую полупрозрачную поверхность действий на фиолетовом фоне. Скруглённый силуэт кнопке даёт `rounded`; для `:trailing-icon` берите иконку, подходящую по смыслу (`i-bx24-outline-repeat`, `i-bx24-main-calendar-1`, `i-bx24-main-flipchart`).
