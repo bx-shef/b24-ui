@@ -1,7 +1,8 @@
 import type { UIMessage } from 'ai'
 import { ToolLoopAgent, createAgentUIStreamResponse, smoothStream, isStepCount, consumeStream, APICallError } from 'ai'
 import { createChatModel } from '../utils/chatModel'
-import { chatTools as tools } from '../utils/chatTools'
+import { chatTools } from '../utils/chatTools'
+import { createSdkTools } from '../utils/chatSdkTools'
 import { chatConfig } from '../utils/chatAvailability'
 import {
   CHAT_MAX_BODY_BYTES,
@@ -139,7 +140,8 @@ export default defineEventHandler(async (event) => {
     instructions: checked.framework === 'vue' ? instructions.vue : instructions.nuxt,
     maxOutputTokens: 4000,
     stopWhen: isStepCount(6),
-    tools,
+    // инструменты SDK — на запрос: у каждого вопроса свой предел обращений к соседу
+    tools: { ...chatTools, ...createSdkTools() },
     // AI SDK по умолчанию пишет ошибку провайдера в журнал целиком (адрес, тело ответа, а DeepSeek в тексте
     // 401 повторяет присланный ключ). Журнал ведёт onError ответа ниже, только по опознавательным полям.
     onError: () => {}

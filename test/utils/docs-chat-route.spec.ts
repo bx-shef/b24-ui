@@ -12,6 +12,7 @@ import { beforeEach, describe, it, expect, vi } from 'vitest'
 const state = vi.hoisted(() => ({ config: {} as Record<string, unknown>, provider: vi.fn(), responses: [] as unknown[] }))
 
 vi.mock('../../docs/server/utils/chatTools', () => ({ chatTools: {} }))
+vi.mock('../../docs/server/utils/chatSdkTools', () => ({ createSdkTools: () => ({}) }))
 vi.mock('../../docs/server/utils/chatModel', () => ({
   createChatModel: (options: unknown) => {
     state.provider(options)

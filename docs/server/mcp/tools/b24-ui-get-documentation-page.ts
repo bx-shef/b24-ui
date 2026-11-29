@@ -1,7 +1,7 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { createError } from 'h3'
 import { z } from 'zod'
-import { withKnowledgeFrontmatter } from '../../utils/knowledge'
+import { isDocPath, withKnowledgeFrontmatter } from '../../utils/knowledge'
 import { withTrailingSlash, withoutTrailingSlash } from 'ufo'
 
 export default defineMcpTool({
@@ -26,6 +26,9 @@ export default defineMcpTool({
   async handler({ path, headings }) {
     let content
     const config = useRuntimeConfig()
+    if (!isDocPath(path, config.public.baseUrl)) {
+      throw createError({ status: 400, message: `Invalid documentation path: ${path.slice(0, 100)}` })
+    }
     const fixPath = withoutTrailingSlash(path.replace(config.public.baseUrl, ''))
 
     try {

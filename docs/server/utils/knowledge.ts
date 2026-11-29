@@ -1,5 +1,5 @@
 import pkg from '../../../package.json' with { type: 'json' }
-import iconsInfo from '@bxshefby/icons-json/info.json'
+import { BX24_CATALOG_URL, BX24_COLLECTION_VERSION } from './bx24Icons'
 
 /**
  * Общий контракт знаний семейства bx-shef (UI, JS SDK, Icons), версия 1:
@@ -8,8 +8,8 @@ import iconsInfo from '@bxshefby/icons-json/info.json'
  */
 export const UI_PRODUCT = 'b24-ui'
 export const UI_VERSION: string = pkg.version
-export const ICONS_VERSION: string = (iconsInfo as { version: string }).version
-export const ICONS_CATALOG_URL = 'https://b24-icons.bx-shef.by'
+export const ICONS_VERSION: string = BX24_COLLECTION_VERSION
+export const ICONS_CATALOG_URL = BX24_CATALOG_URL
 
 /** Поля контракта для ответа инструмента про Bitrix24 UI. */
 export const uiMeta = () => ({ product: UI_PRODUCT, version: UI_VERSION })
@@ -71,4 +71,10 @@ export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string,
   }
 
   return { ...uiMeta(), pages: results.sort((a, b) => a.path.localeCompare(b.path)), total: results.length }
+}
+
+/** Путь страницы документации из аргумента инструмента: `/docs/…` (с префиксом сайта или без), без `..` и `//`. */
+export function isDocPath(path: string, baseUrl = ''): boolean {
+  const rest = baseUrl && path.startsWith(`${baseUrl}/`) ? path.slice(baseUrl.length) : path
+  return /^\/docs\/[\w\-./]{1,200}$/.test(rest) && !rest.includes('..') && !rest.includes('//')
 }

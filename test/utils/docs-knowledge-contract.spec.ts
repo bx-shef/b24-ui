@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
-import { docSearchResult, withIconKnowledge, withIconsKnowledge } from '../../docs/server/utils/knowledge'
+import { createSdkTools } from '../../docs/server/utils/chatSdkTools'
+import { docSearchResult, isDocPath, withIconKnowledge, withIconsKnowledge } from '../../docs/server/utils/knowledge'
 import { getBx24Icon, searchBx24Icons } from '../../docs/server/utils/bx24Icons'
 
 /**
@@ -57,6 +58,14 @@ describe('MCP: поля контракта знаний', () => {
   })
 })
 
+describe('MCP: путь страницы', () => {
+  it('isDocPath', () => {
+    expect(isDocPath('/docs/components/button/')).toBe(true)
+    expect(isDocPath('/b24ui/docs/components/button/', '/b24ui')).toBe(true)
+    for (const p of ['/etc/passwd', '/docs/../x', '/docs//x', 'https://evil.example/docs/x', '/docs/a b', '/docs/', '/b24ui/../docs/x']) expect(isDocPath(p, '/b24ui'), p).toBe(false)
+  })
+})
+
 describe('MCP: инструменты подключают поля контракта', () => {
   it('каждый инструмент отдаёт ответ через общий слой', () => {
     expect(tool('b24-ui-search-documentation')).toContain('docSearchResult(')
@@ -83,8 +92,8 @@ describe('чат: промпт и инструменты', () => {
   })
 
   it('чат получает ровно два инструмента SDK', () => {
-    const tools = readFileSync(resolve(process.cwd(), 'docs/server/utils/chatTools.ts'), 'utf-8')
-    expect(tools).toContain('[SDK_TOOLS.search]: sdkSearchTool')
-    expect(tools).toContain('[SDK_TOOLS.get]: sdkGetPageTool')
+    expect(Object.keys(createSdkTools()).sort()).toEqual(['b24-jssdk-get-documentation-page', 'b24-jssdk-search-documentation'])
+    expect(route).toContain('...createSdkTools()')
+    expect(tool('b24-ui-get-documentation-page')).toContain('isDocPath(path')
   })
 })
