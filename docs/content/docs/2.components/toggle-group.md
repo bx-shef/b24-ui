@@ -20,7 +20,7 @@ links:
     avatar:
       src: /b24ui/avatar/rekaui.svg
     to: https://reka-ui.com/docs/components/toggle-group
-navigation.badge: Soon
+navigation.badge: New
 ---
 
 ## Использование {#usage}

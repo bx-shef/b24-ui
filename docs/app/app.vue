@@ -16,25 +16,7 @@ watch(chatOpen, (value) => {
   if (value) chatSeen.value = true
 }, { immediate: true })
 
-// ⌘I живёт здесь, а не в Chat.vue: панель появляется только после открытия, и привязка внутри неё не существовала бы
-// на свежей загрузке, где палитра поиска уже показывает это сочетание.
-const { open: searchOpen } = useContentSearch()
-
-defineShortcuts({
-  meta_i: {
-    handler: () => {
-      if (!chatEnabled.value) return
-
-      if (searchOpen.value) {
-        searchOpen.value = false
-        chatOpen.value = true
-      } else {
-        chatOpen.value = !chatOpen.value
-      }
-    },
-    usingInput: true
-  }
-})
+useChatShortcut()
 
 const { data: navigation } = await useFetch<ContentNavigationItem[]>('/api/navigation.json')
 
@@ -72,6 +54,8 @@ provide('navigation', rootNavigation)
   <B24App :locale="ru" :toaster="appConfig.toaster as ToasterProps">
     <NuxtLoadingIndicator color="var(--ui-color-design-filled-warning-bg)" :height="3" />
 
+    <SkipLink />
+
     <div class="flex">
       <div
         class="flex-1 min-w-0"
@@ -87,9 +71,11 @@ provide('navigation', rootNavigation)
           <Header />
         </template>
 
-        <NuxtLayout>
-          <NuxtPage />
-        </NuxtLayout>
+        <div id="main-content" tabindex="-1" class="vsk-main-target">
+          <NuxtLayout>
+            <NuxtPage />
+          </NuxtLayout>
+        </div>
 
         <template v-if="!route.path.startsWith('/examples')">
           <Footer />

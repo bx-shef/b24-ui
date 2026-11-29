@@ -17,6 +17,7 @@ links:
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/chat-attachment
+navigation.badge: New
 ---
 
 ## Использование {#usage}

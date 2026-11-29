@@ -230,3 +230,33 @@
   position: relative;
   z-index: 60;
 }
+
+
+/* Доступность (#79): «Перейти к содержанию» видна только при фокусе, у цели нет рамки */
+@utility vsk-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--tai-focus);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+
+  &:where(.dark *) {
+    color: #121118;
+  }
+}
+
+@utility vsk-main-target {
+  &:focus {
+    outline: none;
+  }
+}
