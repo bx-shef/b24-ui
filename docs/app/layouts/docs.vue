@@ -64,8 +64,10 @@ defineShortcuts({
               </B24Input>
             </div>
 
-            <B24NavigationMenu
+            <!-- Меню — сотни элементов: гидратация, когда блок виден (на телефоне aside скрыт) -->
+            <LazyB24NavigationMenu
               :key="navigationKey"
+              hydrate-on-visible
               :items="filteredNavigation"
               orientation="vertical"
               :b24ui="{ linkLeadingBadge: 'mt-auto -top-[4px] left-auto -right-[50px] bg-blue-500' }"

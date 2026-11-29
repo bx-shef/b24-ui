@@ -211,11 +211,11 @@ function makeExplain() {
 
         <B24Separator v-if="surround?.filter(Boolean).length" class="my-4" />
 
-        <B24ContentSurround :surround="(surround as any)" />
+        <LazyB24ContentSurround :surround="(surround as any)" hydrate-on-visible />
 
         <B24Separator class="my-4" />
 
-        <PageFeedback />
+        <LazyPageFeedback hydrate-on-visible />
       </B24Card>
     </B24PageBody>
 
