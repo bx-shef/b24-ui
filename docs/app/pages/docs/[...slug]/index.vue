@@ -64,10 +64,12 @@ const prefix = page.value?.path.includes('components/') ? 'Компонент ' 
 const suffix = ''
 const description = page.value?.seo?.description ? page.value.seo.description : page.value?.description
 
+const titleSuffix = `${suffix}- Bitrix24 UI${page.value?.framework === 'vue' ? ' для Vue' : ''}`
+
 useSeoMeta({
-  titleTemplate: `${prefix}%s ${suffix}- Bitrix24 UI ${page.value?.framework === 'vue' ? ' для Vue' : ''}`,
+  titleTemplate: `${prefix}%s ${titleSuffix}`,
   title,
-  ogTitle: `${prefix}${title} ${suffix}- Bitrix24 UI ${page.value?.framework === 'vue' ? ' для Vue' : ''}`,
+  ogTitle: `${prefix}${title} ${titleSuffix}`,
   description,
   ogDescription: description
 })

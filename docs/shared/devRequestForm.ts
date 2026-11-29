@@ -15,6 +15,10 @@ export const BANNER_WAIT_MS = 10_000
 /** Цель Метрики при отправке формы. */
 export const FORM_SUBMIT_GOAL = 'Dev Request Form Submitted'
 
+/** Продукт и тип заявки для CRM (скрытые поля формы `%param_product%` / `%param_type%`), как у bx-shef/b24-js-sdk. */
+export const FORM_PRODUCT = 'b24-ui'
+export const FORM_TYPE = 'dev'
+
 const ID_RE = /^[\w-]+$/
 
 /** Домены порталов Битрикс24, с которых разрешено грузить скрипт формы. */
@@ -96,6 +100,8 @@ export function buildFormSrcdoc(config: B24FormConfig, theme: 'light' | 'dark'):
     + `<script data-b24-form="inline/${config.id}/${config.secret}" data-skip-moving="true">`
     + `(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'${config.scriptUrl}');`
     + close
+    + `<script>window.addEventListener('b24:form:init',function(e){var f=e&&e.detail&&e.detail.object;if(f&&typeof f.setProperty==='function'){`
+    + `f.setProperty('product','${FORM_PRODUCT}');f.setProperty('type','${FORM_TYPE}');f.setProperty('param_product','${FORM_PRODUCT}');f.setProperty('param_type','${FORM_TYPE}')}})${close}`
     + `<script>document.addEventListener('b24:form:submit',function(){window.parent.postMessage('${FORM_SUBMIT_MESSAGE}','*')})${close}`
     + '</body>'
 }
