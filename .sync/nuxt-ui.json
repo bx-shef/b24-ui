@@ -551,7 +551,7 @@
       "summary": "chore(deps): update reka-ui to v2.9.10 (#6584) — direct 1:1 exact-version bump in root package.json (2.9.9->2.9.10); lockfile regen under gate (resolves 2.9.10). A second reka-ui@2.9.9 stays for transitive @nuxt/ui@4.7.1 (its own pin) — expected in the fork"
     },
     "ca3c72eb6606da882a6aba5c9f35a3ff0dddf820": {
-      "pr": "pending",
+      "pr": 163,
       "b24ui_sha": "9511eb6b",
       "decision": "port",
       "summary": "feat(Calendar): add month and year selection (#6582) — PORT (было skip; решение владельца 29.11, bx-shef/b24-ui#160). Код перенесён раньше коммитом 9511eb6b (bitrix24/b24ui, Resolves #194), реестр оставался skip. Calendar.vue сверен с ca3c72eb6 построчно: type date|month|year, view и cycleView день → месяц → год, viewControl, Month/YearPicker и Range-варианты reka-ui, события update:placeholder/startValue/validModelValue, слоты month-cell/year-cell, слот темы headingLabel — 1:1, отличия только по PORTING.md (b24ui, иконки словаря, air-tertiary, без variant, btnSize). Тема на токенах air без theme.colors: одна cellTrigger на три вида, цвет — переменные --b24ui-* от варианта color, view задаёт только форму и сетку, daySizes/pickerSizes — мобильная шкала форка. Последующие правки апстрима (#6832, #7138, #7176, #7177, #7401, #7407) уже здесь. Дополнено: случаи with month-cell/year-cell slot (+2 снимка Nuxt и Vue), test/utils/calendar-picker-states.spec.ts (состояния ячеек месяца и года = дня, view без своего цвета, нет токенов nuxt/ui; мутация краснит), выбор типа в playground как у апстрима."
