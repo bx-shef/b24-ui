@@ -12,7 +12,14 @@ import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
 
 <template>
   <div>
-    <B24PageHero
+    <B24PageSection
+      :as="{ title: 'h1' }"
+      :b24ui="{
+        container: 'py-24 sm:py-32 lg:py-40',
+        title: 'mx-auto max-w-[20ch] text-balance text-[3rem] leading-none sm:text-[4.5rem] lg:text-[4.5rem]',
+        description: 'mx-auto max-w-3xl text-lg sm:text-xl',
+        links: 'gap-3'
+      }"
       title="Пробный урок без потерянных заявок"
       description="Как языковая школа ведёт ученика от первого звонка до пробного занятия и записи в группу."
       :links="[

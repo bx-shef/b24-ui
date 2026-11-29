@@ -16,4 +16,4 @@
 | [calendar](calendar/README.md) | Расписание замеров и монтажа | [Открыть](https://calendar.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-calendar/pull/1) |
 | [editor](editor/README.md) | Протокол встречи с доверителем | [Открыть](https://editor.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-editor/pull/1) |
 
-Для сборки используйте Node.js 24. Nuxt Starter зависит от выпуска B24PageHero из [PR #149](https://github.com/bx-shef/b24-ui/pull/149). До выпуска используйте архив из PR при локальной проверке.
+Для сборки используйте Node.js 24. Все шаблоны собираются с опубликованными зависимостями из их lockfile.
