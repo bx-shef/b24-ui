@@ -211,8 +211,8 @@ pnpm ставится через corepack, версия — из `packageManager
 
 ## Песочница `/play/`
 
-Кнопка «Открыть в песочнице» у примеров ведёт на песочницу самого сайта: `<адрес сайта><путь сайта>/play/#<код>`
-(`docs/app/utils/playground.ts`; адрес — `NUXT_PUBLIC_SITE_URL` и `NUXT_PUBLIC_BASE_URL` из сборки, не canonical).
+Кнопка «Открыть в песочнице» у примеров ведёт на песочницу самого сайта: `<путь сайта>/play/#<код>`
+(`docs/app/utils/playground.ts`; без домена, только `NUXT_PUBLIC_BASE_URL`, поэтому не зависит от `SITE_URL` сборки и верен на любом домене).
 Песочница — `playgrounds/repl` (Vue REPL на текущем коде библиотеки: компоненты берутся из `src/runtime`, пакет
 `@bxshefby/b24ui-nuxt` — из workspace, не с CDN).
 

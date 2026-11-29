@@ -15,31 +15,25 @@ function decode(url: string): string {
 }
 
 describe('docs playground: адрес — свой сайт', () => {
-  it('сайт в корне домена', () => {
-    expect(getPlaygroundBase({ siteUrl: 'https://b24-ui.bx-shef.by', baseUrl: '' })).toBe('https://b24-ui.bx-shef.by/play/')
+  it('сайт в корне домена — путь без домена', () => {
+    expect(getPlaygroundBase({ baseUrl: '' })).toBe('/play/')
+    expect(getPlaygroundBase()).toBe('/play/')
   })
 
   it('сайт с путём и лишними слэшами', () => {
-    expect(getPlaygroundBase({ siteUrl: 'https://example.com/', baseUrl: '/b24ui/' })).toBe('https://example.com/b24ui/play/')
+    expect(getPlaygroundBase({ baseUrl: '/b24ui/' })).toBe('/b24ui/play/')
   })
 
-  it('адрес сборки не задан — путь от корня, чужого домена нет', () => {
-    expect(getPlaygroundBase()).toBe('/play/')
-    expect(getPlaygroundUrl('<template />').startsWith('/play/#')).toBe(true)
-  })
-
-  it('getPlaygroundUrl: свой origin и baseURL, код в хэше', () => {
-    const url = getPlaygroundUrl('<template><B24Button label="Привет" /></template>', {
-      siteUrl: 'https://b24-ui.bx-shef.by',
-      baseUrl: '/ui'
-    })
-    expect(url.startsWith('https://b24-ui.bx-shef.by/ui/play/#')).toBe(true)
+  it('адрес не зависит от siteUrl сборки: домена в нём нет', () => {
+    const url = getPlaygroundUrl('<template />', { siteUrl: 'https://docs.example.com', baseUrl: '/ui' } as never)
+    expect(url.startsWith('/ui/play/#')).toBe(true)
+    expect(url).not.toContain('http')
     expect(url).not.toContain('github.io')
   })
 
   it('кодирование кода сохраняется: хэш раскодируется в тот же код, формат @vue/repl', () => {
     const code = '<script setup lang="ts">\nconst a = "ёж" + `x`\n</script>\n<template><B24Button label="Привет" /></template>'
-    const url = getPlaygroundUrl(code, { siteUrl: 'https://s.example' })
+    const url = getPlaygroundUrl(code)
     expect(decode(url)).toBe(code)
     // хэш — чистый base64 без символов, ломающих адрес
     expect(url.slice(url.indexOf('#') + 1)).toMatch(/^[A-Z0-9+/]+=*$/i)
@@ -81,6 +75,10 @@ describe('docs playground: сборка едет в образ сайта', () =
 
   it('песочница не берёт ресурсы с bitrix24.github.io', () => {
     expect(read('playgrounds/repl/src/App.vue')).not.toContain('bitrix24.github.io')
+  })
+
+  it('значок песочницы — относительный адрес', () => {
+    expect(read('playgrounds/repl/index.html')).toContain('href="./favicon.ico?v=2"')
   })
 
   it('каталог docs/public/play не хранится в git', () => {

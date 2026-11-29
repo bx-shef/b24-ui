@@ -2,23 +2,19 @@ import { zlibSync, strToU8, strFromU8 } from 'fflate'
 
 /** Часть публичных настроек сайта (`runtimeConfig.public`), нужная для адреса песочницы. */
 export interface PlaygroundSite {
-  /** Адрес сайта из сборки (`NUXT_PUBLIC_SITE_URL`), без слэша на конце. */
-  siteUrl?: string
   /** Путь сайта на домене (`NUXT_PUBLIC_BASE_URL`): пусто или `/путь`, без слэша на конце. */
   baseUrl?: string
 }
 
 /**
- * Адрес песочницы самого сайта: `<siteUrl><baseUrl>/play/`.
+ * Адрес песочницы относительно сайта: `<baseUrl>/play/`.
  *
- * Песочница (`playgrounds/repl`) лежит на `/play/` того же сайта (deploy/docs/Dockerfile), поэтому берём адрес сайта
- * (`siteUrl`), а не `canonicalUrl`: canonical нужен поисковикам и может указывать на другой домен, а песочница
- * живёт там, где открыта документация.
+ * Песочница лежит на `/play/` того же сервера (deploy/docs/Dockerfile), поэтому адрес без домена: он не зависит
+ * от `SITE_URL` сборки и верен на любом домене и на localhost (как адрес iframe примеров, `${baseUrl}/examples/…`).
  */
 export function getPlaygroundBase(site: PlaygroundSite = {}): string {
-  const origin = (site.siteUrl ?? '').replace(/\/+$/, '')
   const base = (site.baseUrl ?? '').replace(/\/+$/, '')
-  return `${origin}${base}/play/`
+  return `${base}/play/`
 }
 
 /**

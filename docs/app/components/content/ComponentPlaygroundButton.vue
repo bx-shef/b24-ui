@@ -14,6 +14,7 @@ const props = defineProps<{
   <B24Tooltip text="Открыть в песочнице" :content="{ side: 'right' }">
     <B24Button
       :to="props.to"
+      external
       target="_blank"
       :icon="PlayLIcon"
       size="sm"
