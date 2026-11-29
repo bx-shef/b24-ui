@@ -17,7 +17,14 @@ const { tgLink } = useHeader()
       </p>
       <div class="flex flex-wrap items-center justify-center gap-3">
         <B24Button label="Запрос на разработку" :icon="TaskIcon" :to="DEV_REQUEST_URL" color="air-primary" size="md" />
-        <B24Button label="Сообщество" :icon="TelegramIcon" :to="tgLink" target="_blank" color="air-secondary" size="md" />
+        <B24Button
+          label="Сообщество"
+          :icon="TelegramIcon"
+          :to="tgLink"
+          target="_blank"
+          color="air-secondary"
+          size="md"
+        />
       </div>
     </div>
   </B24Container>

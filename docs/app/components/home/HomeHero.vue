@@ -24,6 +24,7 @@ const { copy, copied } = useClipboard({ source: props.command, copiedDuring: 200
 
 <template>
   <B24Container class="px-[22px] lg:px-8 pt-10 sm:pt-16 lg:pt-20 pb-8 sm:pb-12 relative flex flex-col items-center justify-center gap-5 text-center">
+    <!-- eslint-disable-next-line better-tailwindcss/no-unknown-classes -->
     <div class="home-mark" aria-hidden="true">
       <Cornflower class="size-16 sm:size-20" />
     </div>

@@ -46,14 +46,6 @@ const Step = z.object({
   note: z.string().optional()
 })
 
-const PageSection = z.object({
-  title: z.string(),
-  description: z.string(),
-  iconName: z.string().optional(),
-  links: z.array(Button).optional(),
-  features: z.array(PageFeature).optional()
-})
-
 const Page = z.object({
   title: z.string(),
   description: z.string(),

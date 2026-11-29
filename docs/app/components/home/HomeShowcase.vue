@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import type { ChatMessageProps } from '@bxshefby/b24ui-nuxt'
+import type { TableColumn, ChatMessageProps } from '@bxshefby/b24ui-nuxt'
 import RocketIcon from '@bitrix24/b24icons-vue/outline/RocketIcon'
 import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
 import SendIcon from '@bitrix24/b24icons-vue/outline/SendIcon'
@@ -78,9 +77,9 @@ function onSubmit() {
       </p>
     </div>
 
-    <div class="vsk-preview base-mode home-showcase rounded-(--ui-border-radius-md) p-3 sm:p-5 grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-      <section class="home-tile" aria-label="Кнопки и модальное окно">
-        <h3 class="home-tile-title">
+    <div class="vsk-preview base-mode rounded-(--ui-border-radius-md) p-3 sm:p-5 grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Кнопки и модальное окно">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
           Кнопки и окно
         </h3>
         <div class="flex flex-wrap gap-2">
@@ -106,8 +105,8 @@ function onSubmit() {
         </B24Modal>
       </section>
 
-      <section class="home-tile" aria-label="Поля и выбор">
-        <h3 class="home-tile-title">
+      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Поля и выбор">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
           Поля и выбор
         </h3>
         <div class="flex flex-col gap-3">
@@ -117,8 +116,8 @@ function onSubmit() {
         </div>
       </section>
 
-      <section class="home-tile" aria-label="Карточка как в CRM">
-        <h3 class="home-tile-title">
+      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Карточка как в CRM">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
           Карточка как в CRM
         </h3>
         <B24Card variant="outline-alt">
@@ -146,8 +145,8 @@ function onSubmit() {
         </B24Card>
       </section>
 
-      <section class="home-tile md:col-span-2" aria-label="Таблица">
-        <h3 class="home-tile-title">
+      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent) md:col-span-2" aria-label="Таблица">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
           Таблица
         </h3>
         <B24Table :data="deals" :columns="columns" class="w-full">
@@ -160,12 +159,12 @@ function onSubmit() {
         </B24Table>
       </section>
 
-      <section class="home-tile" aria-label="Мини-чат">
-        <h3 class="home-tile-title">
+      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Мини-чат">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
           Чат
         </h3>
         <div class="flex flex-col gap-3">
-          <B24ChatMessages :messages="messages" :status="chatStatus" :should-auto-scroll="false" compact class="home-chat" />
+          <B24ChatMessages :messages="messages" :status="chatStatus" :should-auto-scroll="false" compact class="max-h-56 overflow-y-auto" />
           <B24ChatPrompt v-model="input" placeholder="Спросите о сделках" :status="chatStatus" @submit="onSubmit">
             <B24ChatPromptSubmit :status="chatStatus" :icon="SendIcon" />
           </B24ChatPrompt>
@@ -174,28 +173,3 @@ function onSubmit() {
     </div>
   </B24Container>
 </template>
-
-<style scoped>
-.home-tile {
-  min-width: 0;
-  padding: 1rem;
-  border-radius: var(--ui-border-radius-md);
-  background: var(--ui-color-design-outline-bg-alt, rgb(255 255 255 / 0.6));
-  border: 1px solid var(--ui-color-divider-accent, rgb(0 0 0 / 0.08));
-  color: var(--ui-color-base-1, inherit);
-}
-
-.home-tile-title {
-  margin: 0 0 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.65;
-}
-
-.home-chat {
-  max-height: 14rem;
-  overflow-y: auto;
-}
-</style>
