@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { glob } from 'tinyglobby'
+import { dictionaryLegacy } from './dictionary-legacy'
 
 /**
  * `src/runtime/dictionary/icons.ts` is the authority for which b24 icon plays
@@ -53,26 +54,11 @@ const files = await glob('**/*.vue', { cwd: componentsDir })
 
 const sources = new Map(files.map(file => [file, read(file)]))
 
-const iconsJson = JSON.parse(readFileSync(resolve(process.cwd(), 'node_modules/@bxshefby/icons-json/search.json'), 'utf-8')) as {
-  groups: { variants: { name: string }[], legacy: string[] }[]
-}
+/** Semantic role -> the legacy `@bitrix24/b24icons-vue` path of the exact icon the dictionary resolves it to. */
+const roles = dictionaryLegacy()
+const dictionaryKeysWithNames = [...readFileSync(resolve(process.cwd(), 'src/runtime/dictionary/icons.ts'), 'utf-8').matchAll(/^ {2}\w+:\s*'i-bx24-/gm)].length
 
-/**
- * Semantic role -> the legacy `@bitrix24/b24icons-vue` paths of the icon the dictionary resolves it to
- * (the `legacy` list of its group in `@bxshefby/icons-json`), which is what a component may still import.
- */
-const roles = (() => {
-  const source = readFileSync(resolve(process.cwd(), 'src/runtime/dictionary/icons.ts'), 'utf-8')
-  const body = source.slice(source.indexOf('export default {'))
-  const entries = new Map<string, string[]>()
-  for (const [, key, name] of body.slice(0, body.indexOf('\n}')).matchAll(/^ {2}(\w+):\s*'i-bx24-([^']+)'/gm)) {
-    const group = iconsJson.groups.find(g => g.variants.some(v => v.name === name))
-    entries.set(key!, group?.legacy ?? [])
-  }
-  return entries
-})()
-
-const rolePaths = new Set([...roles.values()].flat())
+const rolePaths = new Set(roles.values())
 
 /**
  * `actions/Cross20Icon` and `outline/CrossMIcon` are the same drawing at two
@@ -85,10 +71,8 @@ function glyph(path: string): string {
 }
 
 const rolesByGlyph = new Map<string, string[]>()
-for (const [role, paths] of roles) {
-  for (const path of paths) {
-    rolesByGlyph.set(glyph(path), [...new Set([...(rolesByGlyph.get(glyph(path)) ?? []), role])])
-  }
+for (const [role, path] of roles) {
+  rolesByGlyph.set(glyph(path), [...(rolesByGlyph.get(glyph(path)) ?? []), role])
 }
 
 /** Every `@bitrix24/b24icons-vue/…` a component imports directly. */
@@ -100,7 +84,7 @@ const hardcoded = [...sources].flatMap(([file, source]) =>
 describe('icons reach components through the dictionary', () => {
   it('reads a non-trivial dictionary and component set', () => {
     // Every assertion below is vacuous against an empty parse.
-    expect(roles.size).toBeGreaterThan(40)
+    expect(roles.size).toBe(dictionaryKeysWithNames)
     expect(sources.size).toBeGreaterThan(50)
     expect(hardcoded.length).toBeGreaterThan(20)
   })
@@ -124,7 +108,7 @@ describe('icons reach components through the dictionary', () => {
       .filter(({ path }) => rolePaths.has(path))
       .filter(({ key }) => !(key in ALLOWED))
       .map(({ file, path }) => {
-        const owning = [...roles].filter(([, p]) => p.includes(path)).map(([role]) => role)
+        const owning = [...roles].filter(([, p]) => p === path).map(([role]) => role)
         return `${file}: ${path} is role ${owning.join('/')} — read it from the dictionary`
       })
       .sort()

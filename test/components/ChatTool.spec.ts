@@ -98,7 +98,7 @@ describe('ChatTool', () => {
     ready.value = true
     await nextTick()
 
-    // The chevron is a b24-icons component, it carries its own `data-slot="icon"`
+    // The chevron is an Iconify name (`i-bx24-…`) rendered by `B24Icon`: an `svg` once the icon is registered (Vue), a `.iconify` span in Nuxt
     expect(wrapper.find('[data-slot="trigger"] svg, [data-slot="trigger"] .iconify').exists()).toBe(true)
     expect(wrapper.find('[data-slot="trigger"]').attributes('disabled')).toBeUndefined()
   })

@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { glob } from 'tinyglobby'
 import iconMap from '../../.sync/icon-map.json'
+import { dictionaryLegacy } from './dictionary-legacy'
 
 /**
  * Guards `.sync/icon-map.json`, the table a porter reads when an upstream diff
@@ -97,21 +98,8 @@ const UNUSED_BY_SRC = new Set([
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
-/**
- * The dictionary holds `i-bx24-…` names. `legacy` in `@bxshefby/icons-json` lists the
- * `@bitrix24/b24icons-vue` components of the same drawing (every size), which is what the map values are.
- */
-const search = JSON.parse(read('node_modules/@bxshefby/icons-json/search.json')) as {
-  groups: { variants: { name: string }[], legacy: string[] }[]
-}
-const dictionarySource = read('src/runtime/dictionary/icons.ts')
-/** Semantic key -> the legacy component paths of the icon the dictionary resolves it to. */
-const dictionaryRoles = new Map(
-  [...dictionarySource.slice(dictionarySource.indexOf('export default {'))
-    .matchAll(/^ {2}(\w+): 'i-bx24-([^']+)'/gm)]
-    .map(([, key, name]) => [key!, (search.groups.find(g => g.variants.some(v => v.name === name))?.legacy ?? []).map(p => `@bitrix24/b24icons-vue/${p}`)] as [string, string[]])
-)
-const dictionaryImports = new Map([...dictionaryRoles].flatMap(([key, paths]) => paths.map(p => [`${key}:${p}`, p] as [string, string])))
+/** Semantic key -> the `@bitrix24/b24icons-vue` component of the exact icon the dictionary resolves it to (`@bxshefby/icons-json` `legacy`). */
+const dictionaryRoles = dictionaryLegacy()
 
 /**
  * Every icon path any file under `src/` references — the dictionary's, plus the
@@ -128,7 +116,7 @@ const usedInSrc = new Set(
   (await glob(['**/*.ts', '**/*.vue'], { cwd: resolve(process.cwd(), 'src'), absolute: true }))
     .flatMap(file => [...readFileSync(file, 'utf-8').matchAll(/'(@bitrix24\/b24icons-vue\/[^']+)'/g)]
       .map(match => match[1]!))
-    .concat([...dictionaryRoles.values()].flat())
+    .concat([...dictionaryRoles.values()])
 )
 
 describe('icon-map', () => {
@@ -139,8 +127,9 @@ describe('icon-map', () => {
 
   it('parses a non-trivial dictionary', () => {
     // Likewise: a regex that stopped matching would silently empty these.
-    expect(dictionaryImports.size).toBeGreaterThan(20)
-    expect(dictionaryRoles.size).toBeGreaterThan(20)
+    const named = [...read('src/runtime/dictionary/icons.ts').matchAll(/^ {2}\w+:\s*'i-bx24-/gm)].length
+    expect(dictionaryRoles.size).toBe(named)
+    expect(named).toBeGreaterThan(40)
   })
 
   it('maps only `i-lucide-*` names', () => {
@@ -170,8 +159,8 @@ describe('icon-map', () => {
     // The check with teeth. A value can be a real icon, and one the library
     // genuinely uses, and still be the wrong icon for this name.
     const wrong = Object.entries(DERIVED_FROM_KEY)
-      .filter(([lucide, key]) => !dictionaryRoles.get(key)?.includes(iconMap[lucide as keyof typeof iconMap]))
-      .map(([lucide, key]) => `${lucide}: ${iconMap[lucide as keyof typeof iconMap] ?? '(absent)'} (key \`${key}\` resolves to ${dictionaryRoles.get(key)?.join(' | ') ?? '(absent)'})`)
+      .filter(([lucide, key]) => iconMap[lucide as keyof typeof iconMap] !== dictionaryRoles.get(key))
+      .map(([lucide, key]) => `${lucide}: ${iconMap[lucide as keyof typeof iconMap] ?? '(absent)'} (key \`${key}\` resolves to ${dictionaryRoles.get(key) ?? '(absent)'})`)
 
     expect(wrong).toEqual([])
   })

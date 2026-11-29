@@ -148,13 +148,12 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   letters, digits, single dashes, at most 128 characters). A name is never handed out as a string:
   `useComponentProps` and `safeIcon` turn it into `iconComponent(name)`, a cached component
   rendering `B24Icon` (`@nuxt/icon` in Nuxt, `@iconify/vue` in Vue; stateful — a functional wrapper broke SSR hydration of the nodes after it in the smoke fixture), so `:is` keeps receiving
-  components only. The default dictionary is strings too (step 2): components import `dictionary/components` (names already wrapped), never `dictionary/icons` directly.
   components only. **Any other string is dropped** (`resolveDynamicComponent` turns `img src=x
   onerror=…` into a raw tag on SSR), as are `template`, `__v_raw`, forged VNodes and `{ render: 'x' }`.
   A `v-if` / `v-else-if` that tests the icon must test `safeIcon(…)` too, or the fallback (step number,
   avatar, chip) disappears with the icon. A new `:is="…icon"` / `h(…icon)` over an `items[]` element
   needs `safeIcon`; guarded by `test/components/prose/UnsafeIcon.spec.ts`, `test/components/Icon.spec.ts`
-  and the scan in `test/utils/unsafe-icon-bindings.spec.ts`. A port of upstream's `<UIcon :name="icon">`
+  and the scan in `test/utils/unsafe-icon-bindings.spec.ts`. The default dictionary is strings too (step 2): components import `dictionary/components` (names already wrapped), never `dictionary/icons` directly. A port of upstream's `<UIcon :name="icon">`
   becomes `<Component :is="icon">` over the guarded value here, not a `B24Icon` with a raw prop.
 - **Icons reach components through `dictionary/icons.ts`.** A component that
   imports a glyph directly is outside `app.config.b24ui.icons.<role>`, so a

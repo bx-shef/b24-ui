@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest'
 import { icons as bx24 } from '@bxshefby/icons-json'
 import { getIcons } from '@iconify/utils'
 import dictionary from '../../src/runtime/dictionary/icons'
+import { dictionaryLegacy, legacyPath, searchGroups } from './dictionary-legacy'
 import { getDictionaryIcons } from '../../src/utils/dictionary-icons'
 import { isIconName } from '../../src/runtime/utils'
 
@@ -53,5 +54,24 @@ describe('Nuxt client bundle', () => {
     const source = readFileSync(resolve(process.cwd(), 'src/module.ts'), 'utf-8')
     expect(source).toMatch(/nuxt\.hook\('icon:clientBundleIcons'/)
     expect(source).toContain('getDictionaryIcons()')
+  })
+})
+
+describe('dictionary -> legacy component', () => {
+  it('resolves the exact variant of every role', () => {
+    expect(dictionaryLegacy().get('check')).toBe('@bitrix24/b24icons-vue/outline/CheckLIcon')
+    expect(dictionaryLegacy().get('close')).toBe('@bitrix24/b24icons-vue/outline/CrossMIcon')
+  })
+
+  it('a name without a group fails (mutation)', () => {
+    expect(() => legacyPath('outline-no-such-icon', searchGroups())).toThrow(/not in/)
+    expect(() => dictionaryLegacy(`export default {\n  check: 'i-bx24-outline-no-such-icon'\n}`)).toThrow()
+  })
+
+  it('another size of the same drawing is not the icon (mutation)', () => {
+    // `outline-check-m` is in the same group as `outline-check-l`, but its legacy component is `CheckMIcon`, not a size to confuse
+    expect(legacyPath('outline-check-m', searchGroups())).not.toBe(legacyPath('outline-check-l', searchGroups()))
+    const mutated = dictionaryLegacy(`export default {\n  check: 'i-bx24-outline-check-m'\n}`)
+    expect(mutated.get('check')).not.toBe(dictionaryLegacy().get('check'))
   })
 })
