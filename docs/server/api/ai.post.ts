@@ -4,7 +4,7 @@ import { createChatModel } from '../utils/chatModel'
 import { chatTools } from '../utils/chatTools'
 import { createSdkTools } from '../utils/chatSdkTools'
 import { chatConfig } from '../utils/chatAvailability'
-import { CHAT_MAX_STEPS, prepareChatStep } from '../utils/chatSteps'
+import { CHAT_MAX_STEPS, createPrepareChatStep, dsmlStripTransform } from '../utils/chatSteps'
 import {
   CHAT_MAX_BODY_BYTES,
   createRateLimiter,
@@ -38,7 +38,7 @@ function buildInstructions(framework: 'nuxt' | 'vue') {
 - Bitrix24 UI — инструменты \`b24-ui-*\` (документация, компоненты, примеры).
 - Иконки — \`b24-ui-search-icons\` и \`b24-ui-get-icon\`: имя иконки бери только из их ответа.
 - JS SDK — ТОЛЬКО инструменты \`b24-jssdk-search-documentation\` и \`b24-jssdk-get-documentation-page\`. API SDK по памяти не называй. Они читают документацию и не вызывают REST на портале. Если инструмент ответил, что документация SDK недоступна, честно скажи это пользователю, не выдумывай методы и дай ссылку на https://b24-js-sdk.bx-shef.by/.
-Вызывай инструменты экономно: не больше 4–5 обращений на вопрос, затем отвечай по найденному. Не пиши «сейчас проверю» вместо ответа: сначала вызов, потом готовый ответ с кодом.
+Вызывай инструменты экономно: не больше 4–5 обращений к одной библиотеке на вопрос, затем отвечай по найденному. Не пиши «сейчас проверю» вместо ответа: сначала вызов, потом готовый ответ с кодом.
 ПАКЕТЫ: библиотека — \`@bxshefby/b24ui-nuxt\` (и для Nuxt, и для Vue). Другие имена пакета, в том числе прежние из страницы миграции, не называй и не советуй. Строковые иконки в пропах (\`icon="i-bx24-…"\`) работают с версии 2.17.0.
 Если после поиска ничего подходящего нет, ответь: «К сожалению, я не нашёл этого в документации.» Ничего не выдумывай.
 
@@ -138,13 +138,14 @@ export default defineEventHandler(async (event) => {
   })
   event.node.req.socket?.on('close', () => abortController.abort())
 
+  const baseInstructions = checked.framework === 'vue' ? instructions.vue : instructions.nuxt
   const agent = new ToolLoopAgent({
     model: createChatModel(config),
-    instructions: checked.framework === 'vue' ? instructions.vue : instructions.nuxt,
+    instructions: baseInstructions,
     maxOutputTokens: 4000,
     stopWhen: isStepCount(CHAT_MAX_STEPS),
     // последний шаг без инструментов: ответ всегда с текстом
-    prepareStep: prepareChatStep,
+    prepareStep: createPrepareChatStep(baseInstructions),
     // инструменты SDK — на запрос: у каждого вопроса свой предел обращений к соседу
     tools: { ...chatTools, ...createSdkTools() },
     // AI SDK по умолчанию пишет ошибку провайдера в журнал целиком (адрес, тело ответа, а DeepSeek в тексте
@@ -156,7 +157,8 @@ export default defineEventHandler(async (event) => {
     agent,
     uiMessages,
     abortSignal: abortController.signal,
-    experimental_transform: smoothStream(),
+    // сначала вырезаем вызовы инструментов, записанные текстом (DeepSeek DSML), потом сглаживаем
+    experimental_transform: [dsmlStripTransform(), smoothStream()],
     consumeSseStream: consumeStream,
     onError: (error) => {
       // Ошибки провайдера несут в `requestBodyValues` исходящий запрос, а в `responseBody` — ответ,
