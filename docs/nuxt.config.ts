@@ -449,7 +449,11 @@ export default defineNuxtConfig({
     nitroAutoImports: true,
     defaults: {
       nuxtLink: {
-        externalRelAttribute: 'noopener'
+        externalRelAttribute: 'noopener',
+        // Prefetch по видимости тянул payload каждой ссылки меню на экране
+        // (sidebar — 1 МБ, header — 0,6 МБ): на странице компонента — мегабайты
+        // до первого действия. Подгружаем, когда пользователь навёл или коснулся.
+        prefetchOn: { visibility: false, interaction: true }
       }
     }
   },
@@ -475,7 +479,11 @@ export default defineNuxtConfig({
     }],
     prerender: {
       autoSubfolderIndex: false
-    }
+    },
+    // Прокси на сервере не сжимает ответы: страница компонента уходила как
+    // 1 МБ HTML и 5–10 МБ всего. Nitro кладёт рядом .br/.gz и отдаёт их по
+    // Accept-Encoding — сжатие не зависит от настроек общего прокси.
+    compressPublicAssets: { gzip: true, brotli: true }
   },
 
   vite: {
