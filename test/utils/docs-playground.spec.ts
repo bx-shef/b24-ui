@@ -77,6 +77,14 @@ describe('docs playground: сборка едет в образ сайта', () =
     expect(read('playgrounds/repl/src/App.vue')).not.toContain('bitrix24.github.io')
   })
 
+  it('Icon песочницы — Vue-вариант и при собранном dist/ (образ сайта, CI)', () => {
+    const plugin = read('playgrounds/repl/vue-overrides.ts')
+    expect(plugin).toContain('components/Icon.vue')
+    expect(plugin).toContain('vue/components/Icon.vue')
+    expect(read('playgrounds/repl/vite.config.ts')).toContain('vueOverrides()')
+    expect(read('playgrounds/repl/vite.config.bundle.ts')).toContain('vueOverrides()')
+  })
+
   it('значок песочницы — относительный адрес', () => {
     expect(read('playgrounds/repl/index.html')).toContain('href="./favicon.ico?v=2"')
   })
