@@ -40,5 +40,6 @@ useSeoMeta({
     />
     <HomeShowcase />
     <HomeReasons :items="page.reasons" />
+    <HomeTemplates />
   </main>
 </template>
