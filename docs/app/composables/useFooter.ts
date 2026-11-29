@@ -1,7 +1,7 @@
 export function useFooter() {
   const links = [
     {
-      label: 'Templates',
+      label: 'Шаблоны',
       to: '/templates/'
     }
   ]

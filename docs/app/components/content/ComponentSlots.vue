@@ -40,10 +40,10 @@ const { data: meta } = await useFetchComponentMeta(name as any)
     <ProseThead>
       <ProseTr>
         <ProseTh>
-          Slot
+          Слот
         </ProseTh>
         <ProseTh>
-          Type
+          Тип
         </ProseTh>
       </ProseTr>
     </ProseThead>
