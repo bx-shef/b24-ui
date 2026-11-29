@@ -118,6 +118,7 @@ export interface ThemeDefaults {
   pageFeature?: Partial<ComponentTypes.PageFeatureProps>
   pageGrid?: Partial<ComponentTypes.PageGridProps>
   pageHeader?: Partial<ComponentTypes.PageHeaderProps>
+  pageHero?: Partial<ComponentTypes.PageHeroProps>
   // pageHero?: Partial<ComponentTypes.PageHeroProps>
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
   pageList?: Partial<ComponentTypes.PageListProps>
