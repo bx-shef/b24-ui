@@ -33,8 +33,7 @@ export default {
       'active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active)',
       'disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color)',
       'aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color)',
-      'focus-visible:outline-(--ui-btn-background)',
-      'ring-(--ui-btn-background-hover) focus:outline-none focus-visible:ring-(--ui-btn-background-hover)',
+      'focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       'h-(--ui-btn-height)',
       'text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight)'
     ].join(' '),
