@@ -13,7 +13,15 @@ const input = ref('')
 const config = useRuntimeConfig()
 const toast = useToast()
 const { track } = useAnalytics()
-const { open, messages, pending, currentPage } = useChat()
+const { open, messages, pending, currentPage, draft } = useChat()
+
+// Вопрос из ссылки `?ask=` — в поле ввода, без отправки (#139)
+watch(draft, (value) => {
+  if (value) {
+    input.value = value
+    draft.value = ''
+  }
+}, { immediate: true })
 const { framework } = useFrameworks()
 
 // app.vue монтирует панель при первом открытии, поэтому `open` уже true и боковая панель рисуется раскрытой,
