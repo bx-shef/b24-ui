@@ -1,8 +1,9 @@
 title: 'Bitrix24 UI'
-description: для разработки веб-приложений на REST API
+description: '130+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
 hero:
   title: 'Bitrix24 UI'
-  description: для разработки веб-приложений на REST API
+  description: '130+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
+  command: 'pnpm add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss'
   links:
     - label: Начать
       to: /docs/getting-started/installation/nuxt/
@@ -18,4 +19,85 @@ hero:
       to: /docs/components/
       color: 'air-primary'
       iconName: 'EncloseTextInCodeTagIcon'
+reasons:
+  - title: 130+ компонентов
+    description: Кнопки, формы, таблицы, окна, меню, чат, календарь, дашборд и другие. У каждого компонента есть описание и живые примеры.
+    iconName: components
+    to: /docs/components/
+  - title: Дизайн Битрикс24
+    description: Цвета, шрифты, радиусы и состояния взяты из интерфейса Битрикс24, поэтому приложение выглядит как часть портала.
+    iconName: design
+    to: /docs/getting-started/theme/design-system/
+  - title: Доступность
+    description: Компоненты управляются с клавиатуры, размечены для скринридеров и удерживают фокус в окнах и меню.
+    iconName: a11y
+    to: /docs/getting-started/#core-technologies
+  - title: Nuxt и Vue
+    description: Модуль для Nuxt и плагин Vite для Vue 3. Набор компонентов один, способы подключения разные.
+    iconName: frameworks
+    to: /docs/getting-started/installation/nuxt/
+    to_vue: /docs/getting-started/installation/vue/
+  - title: Тёмная тема
+    description: Светлая и тёмная темы переключаются без перезагрузки, цвета компонентов меняются вместе с темой.
+    iconName: dark
+    to: /docs/getting-started/integrations/color-mode/
+  - title: 20 языков
+    description: Подписи компонентов переведены на 20 языков, язык задаётся одним свойством компонента App.
+    iconName: i18n
+    to: /docs/getting-started/integrations/i18n/
+steps:
+  - title: Установите пакет
+    nuxt:
+      filename: терминал
+      lang: bash
+      code: |
+        pnpm add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+    vue:
+      filename: терминал
+      lang: bash
+      code: |
+        pnpm add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+  - title: Подключите библиотеку
+    nuxt:
+      filename: nuxt.config.ts
+      lang: ts
+      code: |
+        export default defineNuxtConfig({
+          modules: ['@bxshefby/b24ui-nuxt'],
+          css: ['~/assets/css/main.css']
+        })
+      note: 'В app/assets/css/main.css подключите стили двумя строками: @import "tailwindcss"; и @import "@bxshefby/b24ui-nuxt";'
+    vue:
+      filename: vite.config.ts
+      lang: ts
+      code: |
+        import { defineConfig } from 'vite'
+        import vue from '@vitejs/plugin-vue'
+        import bitrix24UIPluginVite from '@bxshefby/b24ui-nuxt/vite'
 
+        export default defineConfig({
+          plugins: [
+            vue(),
+            bitrix24UIPluginVite()
+          ]
+        })
+      note: 'В src/main.ts добавьте app.use(b24UiPlugin) из @bxshefby/b24ui-nuxt/vue-plugin, а в src/assets/css/main.css подключите стили, как описано на странице установки.'
+  - title: Оберните приложение в App
+    nuxt:
+      filename: app/app.vue
+      lang: vue
+      code: |
+        <template>
+          <B24App>
+            <NuxtPage />
+          </B24App>
+        </template>
+    vue:
+      filename: src/App.vue
+      lang: vue
+      code: |
+        <template>
+          <B24App>
+            <RouterView />
+          </B24App>
+        </template>
