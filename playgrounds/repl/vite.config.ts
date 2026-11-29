@@ -4,7 +4,9 @@ import vue from '@vitejs/plugin-vue'
 import bitrix24UIPluginVite from '@bxshefby/b24ui-nuxt/vite'
 
 export default defineConfig({
-  base: process.env.NODE_ENV === 'production' ? '/b24ui/play/' : '/',
+  // Сборка лежит на /play/ сайта документации (deploy/docs/Dockerfile) под любым NUXT_PUBLIC_BASE_URL,
+  // поэтому пути ресурсов относительные: путь сайта в сборку не вшивается.
+  base: process.env.NODE_ENV === 'production' ? './' : '/',
   plugins: [
     vue(),
     bitrix24UIPluginVite({

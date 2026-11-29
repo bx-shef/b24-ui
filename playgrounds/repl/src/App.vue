@@ -215,7 +215,7 @@ const previewOptions = {
           <B24Button
             aria-label="Bitrix24 UI on GitHub"
             color="air-tertiary-no-accent"
-            to="/b24ui/"
+            to="../"
             target="_blank"
             :icon="GraduationCapIcon"
             size="sm"

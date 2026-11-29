@@ -543,12 +543,14 @@ const code = computed(() => {
   return nuxtCode
 })
 
+const runtimeConfig = useRuntimeConfig()
+
 const playgroundUrl = computed(() => {
   if (props.prose) return null
   const rawMarkdown = buildCode()
   const vueMarkdown = addVueImports(rawMarkdown)
   const match = vueMarkdown.match(/```vue[^\n]*\n([\s\S]*?)\n```/)
-  return match?.[1] ? getPlaygroundUrl(match[1].trim()) : null
+  return match?.[1] ? getPlaygroundUrl(match[1].trim(), runtimeConfig.public) : null
 })
 
 const codeKey = computed(() => `component-code-${name}-${hash(props)}-${helperForChangeComponentProps.value}`)

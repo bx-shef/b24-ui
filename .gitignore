@@ -41,6 +41,8 @@ playgrounds/repl/auto-imports.d.ts
 playgrounds/repl/components.d.ts
 playgrounds/repl/public/bitrix24-b24ui.*
 playgrounds/repl/dist/
+# Песочница на /play/ сайта документации (pnpm docs:play)
+docs/public/play/
 
 # AI
 CLAUDE.md

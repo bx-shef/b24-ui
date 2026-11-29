@@ -209,6 +209,24 @@ pnpm ставится через corepack, версия — из `packageManager
 `pnpm install --frozen-lockfile`. В образ попадает только `docs/.output` (Nitro уже включает нужные
 `node_modules` сервера), репозитория и pnpm там нет.
 
+## Песочница `/play/`
+
+Кнопка «Открыть в песочнице» у примеров ведёт на песочницу самого сайта: `<адрес сайта><путь сайта>/play/#<код>`
+(`docs/app/utils/playground.ts`; адрес — `NUXT_PUBLIC_SITE_URL` и `NUXT_PUBLIC_BASE_URL` из сборки, не canonical).
+Песочница — `playgrounds/repl` (Vue REPL на текущем коде библиотеки: компоненты берутся из `src/runtime`, пакет
+`@bxshefby/b24ui-nuxt` — из workspace, не с CDN).
+
+В образе её кладёт шаг `pnpm run docs:play` в `deploy/docs/Dockerfile`: `repl:build` (около 15 секунд) и копия
+`playgrounds/repl/dist` в `docs/public/play`, затем `docs:build` отдаёт каталог статикой Nitro. Ресурсы в сборке
+относительные (`base: './'`), поэтому любой `BASE_URL` работает без пересборки песочницы; `/play` без слэша
+отдаёт ту же страницу, её встроенный скрипт переходит на `/play/`. Правило `routeRules` с редиректом `/play` → `/play/` здесь не
+работает: оно перехватывает и `/play/` — получается бесконечный переход. Локально: `pnpm run docs:play`, затем сборка сайта.
+Каталог `docs/public/play` в git не хранится. Дымовая проверка `docs-image.yml` смотрит `/play/`, `/play` и ресурсы из `index.html` песочницы. Полная сборка образа (с песочницей)
+долго не растёт: `repl:build` — около 15 секунд к прежним минутам сборки сайта (замер: сайт `nuxt build` с prerender — около 6 минут, память — до 5 ГБ).
+
+Внешние зависимости самой песочницы — публичные CDN: Vue, иконки, zod и др. с `esm.sh`, Tailwind Browser с
+`cdn.jsdelivr.net` (`playgrounds/repl/src/App.vue`); песочнице нужен выход в интернет.
+
 ## GitHub Pages
 
 Старая публикация (`.github/workflows/deploy.yml`, GitHub Pages, базовый путь `/b24ui`) пока остаётся.
