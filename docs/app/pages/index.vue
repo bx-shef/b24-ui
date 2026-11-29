@@ -43,5 +43,6 @@ useSeoMeta({
     <HomeTemplates />
     <HomeAi />
     <HomeQuickstart :steps="page.steps" />
+    <HomeCta />
   </main>
 </template>
