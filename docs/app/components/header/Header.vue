@@ -43,6 +43,9 @@ defineShortcuts({
   >
     <template #left>
       <LogoWithVersion no-padding />
+      <div class="hidden lg:block ms-1">
+        <HeaderFamilySwitch />
+      </div>
     </template>
 
     <B24NavigationMenu
