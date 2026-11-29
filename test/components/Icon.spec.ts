@@ -4,6 +4,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
 import { addCollection } from '@iconify/vue'
 import { icons as bx24 } from '@bxshefby/icons-json'
+import { useAppConfig } from '#imports'
 import { B24Icon as Icon } from '#components'
 import Button from '../../src/runtime/components/Button.vue'
 import DropdownMenu from '../../src/runtime/components/DropdownMenu.vue'
@@ -26,6 +27,19 @@ describe('Icon', () => {
   ])('renders the name %s', async (name) => {
     const html = (await mountSuspended(Icon, { props: { name } })).html()
     expect(rendered(html)).toBe(true)
+  })
+
+  it('puts a size class on the root element of the icon', async () => {
+    const wrapper = await mountSuspended(Icon, { props: { name: 'i-bx24-outline-check-l' }, attrs: { class: 'size-15' } })
+    const root = wrapper.element as HTMLElement
+    expect(root.classList.contains('size-15')).toBe(true)
+    expect(root.tagName).toMatch(/^(SPAN|svg)$/i)
+  })
+
+  // `@nuxt/icon` writes `width: 1em; height: 1em` per icon. Unlayered it beats Tailwind's `size-*`
+  // (`@layer utilities`); the module puts it into a lower layer so the class wins.
+  it('keeps @nuxt/icon styles in a layer below utilities', () => {
+    expect(useAppConfig().icon.cssLayer).toBe('components')
   })
 
   it('renders a component', async () => {
