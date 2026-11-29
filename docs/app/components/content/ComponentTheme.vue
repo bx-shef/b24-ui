@@ -92,8 +92,8 @@ export default ${json5.stringify(component.value, null, 2).replace(/,([ |\t\n]+[
 
 ${strippedCompoundVariants.value
   ? `
-::callout{icon-name="GitHubIcon" to="${themeLink.value}" color="air-secondary-accent" title="Compound variants"}
-Some colors in \`compoundVariants\` are omitted for readability. Check out the source code on GitHub.
+::callout{icon-name="GitHubIcon" to="${themeLink.value}" color="air-secondary-accent" title="Составные варианты"}
+Часть цветов в \`compoundVariants\` опущена для читаемости. Полный список — в исходном коде на GitHub.
 ::`
   : ''}
 `
