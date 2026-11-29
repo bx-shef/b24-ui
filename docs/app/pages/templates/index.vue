@@ -37,8 +37,8 @@ useCanonical()
     </B24Container>
 
     <B24PageSection
-      v-for="(template, index) in page.items"
-      :key="index"
+      v-for="template in page.items"
+      :key="template.id"
       :title="template.title"
       :features="template.features"
       orientation="horizontal"
@@ -52,8 +52,15 @@ useCanonical()
       }"
     >
       <template #links>
+        <B24Button :to="`/templates/${template.id}/`" :icon="PlayLIcon" label="Mock-first · staging" />
         <B24Button
-          v-for="link of template.links"
+          v-for="(source, index) in template.sources"
+          :key="source"
+          :to="source"
+          :label="index === 0 ? 'Nuxt UI upstream' : 'Bitrix24 upstream'"
+        />
+        <B24Button
+          v-for="link of (template.links ?? [])"
           :key="link.label"
           color="air-secondary-accent-2"
           :icon="PlayLIcon"
@@ -61,7 +68,8 @@ useCanonical()
         />
 
         <B24DropdownMenu
-          :items="[...template.open_links]"
+          v-if="template.open_links?.length"
+          :items="template.open_links"
           :b24ui="{ content: 'w-[110px]', viewport: 'min-w-[110px] w-[110px]' }"
           :modal="false"
           class="group"
@@ -75,17 +83,15 @@ useCanonical()
         </B24DropdownMenu>
 
         <B24DropdownMenu
-          :items="[
-            ...template.deploy_links,
-            { label: 'Другое', to: 'https://nuxt.com/deploy', target: '_blank' }
-          ]"
+          v-if="template.deploy_links?.length"
+          :items="template.deploy_links"
           :b24ui="{ content: 'w-[110px]', viewport: 'min-w-[110px] w-[110px]' }"
           :modal="false"
           class="group"
         >
           <B24Button
             use-dropdown
-            label="Развернуть в"
+            label="Развернуть upstream"
             :icon="UploadIcon"
             :b24ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
           />
@@ -93,10 +99,10 @@ useCanonical()
       </template>
 
       <template #description>
-        <MDC :value="template.description" unwrap="p" :cache-key="`pro-templates-${index}-description`" />
+        <MDC :value="template.description" unwrap="p" :cache-key="`pro-templates-${template.id}-description`" />
       </template>
 
-      <div class="h-full flex items-center">
+      <div v-if="template.links?.length" class="h-full flex items-center">
         <B24ColorModeImage
           :light="`/assets/templates/${template.framework}/${template.title.toLowerCase()}-light.png`"
           :dark="`/assets/templates/${template.framework}/${template.title.toLowerCase()}-dark.png`"

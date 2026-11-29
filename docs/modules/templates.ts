@@ -47,7 +47,6 @@ export default defineNuxtModule((_, nuxt) => {
     for (const template of file.items) {
       const url = template.links?.[0]?.to
       if (!url) {
-        console.error(`❌  Template ${template.title} has no "to" to take a screenshot from`)
         continue
       }
 

@@ -170,14 +170,17 @@ export const collections = {
     source: 'templates.yml',
     schema: Page.extend({
       items: z.array(z.object({
+        id: z.string(),
+        status: z.literal('staging'),
+        sources: z.array(z.string().url()),
         title: z.string(),
         description: z.string(),
         iconName: z.string().optional(),
         framework: z.enum(['nuxt', 'vue']),
         features: z.array(PageFeature).optional(),
         links: z.array(Button).optional(),
-        open_links: z.array(Button).optional(),
-        deploy_links: z.array(Button).optional()
+        open_links: z.array(Button.pick({ label: true, to: true, target: true, iconName: true })).optional(),
+        deploy_links: z.array(Button.pick({ label: true, to: true, target: true, iconName: true })).optional()
       }))
     })
   })

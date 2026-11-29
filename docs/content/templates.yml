@@ -1,4 +1,4 @@
-title: Официальные шаблоны Bitrix24 UI
+title: Шаблоны Bitrix24 UI
 description: 'Готовые шаблоны на наших Vue-компонентах. Они адаптивны, доступны и легко настраиваются, поэтому проект можно запустить быстро и без усилий.'
 hero:
   title: Запускайте быстрее :br с шаблонами Bitrix24 UI
@@ -6,6 +6,11 @@ hero:
 navigation: false
 items:
   - title: 'Dashboard'
+    id: dashboard
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/dashboard
+      - https://github.com/bitrix24/templates-dashboard
     description: "Шаблон дашборда с многоколоночной раскладкой для сложных интерфейсов приложений."
     iconName: TodoIconsChartBig
     framework: nuxt
@@ -24,7 +29,7 @@ items:
         target: _blank
         iconName: TodoIconsNetlify
     links:
-      - label: Предпросмотр
+      - label: Демо Bitrix24 upstream
         to: https://bitrix24.github.io/templates-dashboard/
         target: _blank
         iconName: TodoIconsLink
@@ -38,6 +43,11 @@ items:
         target: _blank
         iconName: TodoIconsV0
   - title: 'Dashboard'
+    id: dashboard-vue
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/dashboard-vue
+      - https://github.com/bitrix24/templates-dashboard-vue
     description: "Шаблон дашборда с многоколоночной раскладкой для сложных интерфейсов приложений."
     iconName: TodoIconsChartBig
     framework: vue
@@ -56,7 +66,7 @@ items:
         target: _blank
         iconName: TodoIconsNetlify
     links:
-      - label: Предпросмотр
+      - label: Демо Bitrix24 upstream
         to: https://bitrix24.github.io/templates-dashboard-vue/
         target: _blank
         iconName: TodoIconsLink
@@ -70,6 +80,11 @@ items:
         target: _blank
         iconName: TodoIconsV0
   - title: 'Starter'
+    id: starter
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/starter
+      - https://github.com/bitrix24/starter-b24ui
     description: "Минимальный шаблон для начала работы с Bitrix24 UI."
     iconName: TodoIconsFlower
     framework: nuxt
@@ -88,7 +103,7 @@ items:
         target: _blank
         iconName: TodoIconsNetlify
     links:
-      - label: Предпросмотр
+      - label: Демо Bitrix24 upstream
         to: https://bitrix24.github.io/starter-b24ui/
         target: _blank
         iconName: TodoIconsLink
@@ -102,6 +117,11 @@ items:
         target: _blank
         iconName: TodoIconsV0
   - title: 'Starter'
+    id: starter-vue
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/starter-vue
+      - https://github.com/bitrix24/starter-b24ui-vue
     description: "Минимальный шаблон для начала работы с Bitrix24 UI."
     iconName: TodoIconsFlower
     framework: vue
@@ -120,7 +140,7 @@ items:
         target: _blank
         iconName: TodoIconsNetlify
     links:
-      - label: Предпросмотр
+      - label: Демо Bitrix24 upstream
         to: https://bitrix24.github.io/starter-b24ui-vue/
         target: _blank
         iconName: TodoIconsLink
@@ -130,6 +150,34 @@ items:
         target: _blank
         iconName: GitHubIcon
       - label: v0
-        to: https://v0.app/chat/api/open?url=https://github.com/nuxt-ui-templates/starter-vue
+        to: https://v0.app/chat/api/open?url=https://github.com/bitrix24/starter-b24ui-vue
         target: _blank
         iconName: TodoIconsV0
+  - title: Docs
+    id: docs
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/docs
+    description: Навигация и чтение документации на локальных материалах.
+    framework: nuxt
+  - title: Landing
+    id: landing
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/landing
+    description: Страница продукта с демонстрационным действием.
+    framework: nuxt
+  - title: SaaS
+    id: saas
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/saas
+    description: Выбор тарифа без оплаты и регистрации.
+    framework: nuxt
+  - title: Chat
+    id: chat
+    status: staging
+    sources:
+      - https://github.com/nuxt-ui-templates/chat
+    description: Отправка сообщений и локальный ответ по фиксированному правилу.
+    framework: nuxt

@@ -156,3 +156,16 @@ app.mount('#app')
 
 > Добавьте `class="isolate"` корневому `<div id="app">` в `index.html`.
 > Для Inertia укажите `b24ui({ router: 'inertia' })` в `vite.config.ts`.
+
+## Шаблоны приложений и Vibecoding
+
+Для нового интерфейса вызовите `b24-ui-list-templates` и передайте точный
+`id` в `b24-ui-get-template`. Для Vue/Vite берите `starter-vue` или
+`dashboard-vue`, для Nuxt — `starter`, `dashboard`, `docs`, `landing`,
+`saas` или `chat`. Запись со статусом `staging` описывает прототип.
+Ссылки `sources` ведут на upstream; проверяйте импорты и API по версии
+`@bxshefby/b24ui-nuxt`, которую использует проект.
+
+Начните с типизированных локальных данных. Для Vibecoding используйте
+[рецепт и готовый промпт](references/recipes/mock-first-templates.md) или MCP
+prompt `b24-ui-plan-mock-template`.
