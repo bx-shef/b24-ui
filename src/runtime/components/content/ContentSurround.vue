@@ -61,7 +61,7 @@ import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 import B24Link from '../Link.vue'
 
 defineOptions({ inheritAttrs: false })

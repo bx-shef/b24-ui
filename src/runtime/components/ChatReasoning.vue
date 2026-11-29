@@ -77,7 +77,7 @@ import { omitUnsafeAttrs } from '../utils'
 import { useLocale } from '../composables/useLocale'
 import { useScrollShadow } from '../composables/useScrollShadow'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24ChatShimmer from './ChatShimmer.vue'
 
 defineOptions({ inheritAttrs: false })

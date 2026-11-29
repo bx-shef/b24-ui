@@ -84,7 +84,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 
 const _props = withDefaults(defineProps<AccordionProps<T>>(), {
   type: 'single',

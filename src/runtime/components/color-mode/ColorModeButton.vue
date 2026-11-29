@@ -18,7 +18,7 @@ import { useComponentProps } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 import B24Button from '../Button.vue'
 
 defineOptions({ inheritAttrs: false })

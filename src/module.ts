@@ -14,6 +14,7 @@ import { publicComposables } from './imports'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { generateI18nPlugin, getLocaleTags } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
+import { getDictionaryIcons } from './utils/dictionary-icons'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -248,6 +249,15 @@ export default defineNuxtModule<ModuleOptions>({
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
     nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.theme?.prefix ? options.theme.prefix + ':' : ''}isolate`].filter(Boolean).join(' ')
+
+    // The `bx24` icons of the default dictionary go into `@nuxt/icon`'s client bundle: its `scan` skips
+    // `node_modules`, where our components live, and `includeCustomCollections: false` (see
+    // `moduleDependencies`) keeps the rest of the collection out of it.
+    nuxt.hook('icon:clientBundleIcons', (icons) => {
+      for (const name of getDictionaryIcons()) {
+        icons.add(name.replace('bx24-', 'bx24:'))
+      }
+    })
 
     nuxt.hook('vite:extend', async ({ config }) => {
       const plugin = await import('@tailwindcss/vite').then(r => r.default)

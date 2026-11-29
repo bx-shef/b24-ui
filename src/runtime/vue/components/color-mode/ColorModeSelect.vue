@@ -10,7 +10,7 @@ import { computed } from 'vue'
 import { useForwardProps } from 'reka-ui'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../../composables/useLocale'
-import icons from '../../../dictionary/icons'
+import icons from '../../../dictionary/components'
 import B24SelectMenu from '../../../components/SelectMenu.vue'
 
 defineOptions({ inheritAttrs: false })

@@ -171,6 +171,7 @@
     "@floating-ui/dom": "catalog:",
     "@internationalized/date": "catalog:",
     "@internationalized/number": "catalog:",
+    "@iconify/utils": "catalog:",
     "@iconify/vue": "catalog:",
     "@nuxt/icon": "catalog:",
     "@nuxt/kit": "catalog:",

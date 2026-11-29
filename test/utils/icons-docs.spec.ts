@@ -37,7 +37,7 @@ function exportedKeys(source: string, label: string): string[] {
 
   // Matches both forms the dictionary uses: `key: Component,` and the
   // shorthand `Component,` for the named icons.
-  return [...source.slice(start, end).matchAll(/^ {2}(\w+)(?::[ \t]*[\w.]+)?,?[ \t]*(?:\/\/.*)?$/gm)]
+  return [...source.slice(start, end).matchAll(/^ {2}(\w+)(?::[ \t]*(?:[\w.]+|'[^']*'))?,?[ \t]*(?:\/\/.*)?$/gm)]
     .map(match => match[1]!)
     .sort()
 }

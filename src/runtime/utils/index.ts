@@ -3,7 +3,7 @@ import { isEqual } from 'ohash/utils'
 import { withTrailingSlash, withLeadingSlash, joinURL } from 'ufo'
 import type { GetItemKeys } from '../types/utils'
 import type { IconComponent } from '../types/icons'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import { iconComponent } from './icon'
 import { assertNoPrototypeKeys, isIndexKey, isPrototypeKey, ownContainer } from './prototype-guard'
 

@@ -61,7 +61,7 @@ const iconDictionary = read('src/runtime/dictionary/icons.ts')
 
 /** The names `resolveIcon()` can resolve: the shorthand and `key: Value` entries of the dictionary's default export. */
 const dictionaryNames = new Set(
-  [...iconDictionary.slice(iconDictionary.indexOf('export default {')).matchAll(/^ {2}(\w+)(?::[ \t]*[\w.]+)?,?[ \t]*(?:\/\/.*)?$/gm)]
+  [...iconDictionary.slice(iconDictionary.indexOf('export default {')).matchAll(/^ {2}(\w+)(?::[ \t]*(?:[\w.]+|'[^']*'))?,?[ \t]*(?:\/\/.*)?$/gm)]
     .map(match => match[1]!)
 )
 

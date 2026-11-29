@@ -16,9 +16,9 @@ describe('ContentSearchButton', () => {
 
   it('hides the icon when icon is false', async () => {
     const withIcon = await mountSuspended(ContentSearchButton, { props: { collapsed: false } })
-    expect(withIcon.find('[data-slot="icon"]').exists()).toBe(true)
+    expect(withIcon.find('[data-slot="leadingIcon"]').exists()).toBe(true)
 
     const withoutIcon = await mountSuspended(ContentSearchButton, { props: { collapsed: false, icon: false } })
-    expect(withoutIcon.find('[data-slot="icon"]').exists()).toBe(false)
+    expect(withoutIcon.find('[data-slot="leadingIcon"]').exists()).toBe(false)
   })
 })

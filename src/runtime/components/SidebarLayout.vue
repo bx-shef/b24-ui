@@ -75,7 +75,7 @@ import B24Slideover from './Slideover.vue'
 import B24Sidebar from './Sidebar.vue'
 import B24ModalDialogClose from './ModalDialogClose.vue'
 import B24Navbar from './Navbar.vue'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 // `BtnSpinnerIcon` is the button-sized spinner and has no dictionary role —
 // `loading` is the standalone `animated/LoaderWaitIcon`. Recorded as a
 // deliberate exception in `.sync/PORTING.md` §2.
