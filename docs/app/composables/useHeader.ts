@@ -10,7 +10,9 @@ import BarcodeIcon from '@bitrix24/b24icons-vue/outline/BarcodeIcon'
 import EarthIcon from '@bitrix24/b24icons-vue/outline/EarthIcon'
 import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
 import TaskIcon from '@bitrix24/b24icons-vue/outline/CompleteTaskListIcon'
-import { DEV_REQUEST_URL } from '~~/shared/devRequest'
+
+/** Посадочная разработки на заказ (решение владельца 29.11: пункт «Ресурсы» ведёт сюда). */
+const OFFER_URL = 'https://offer.bx-shef.by/'
 
 const _useHeader = () => {
   const route = useRoute()
@@ -55,9 +57,10 @@ const _useHeader = () => {
         },
         {
           label: 'Запрос на разработку',
-          description: 'Ошибка, нужный компонент или доработка — напишите владельцу библиотеки',
+          description: 'Разработка приложений и доработок для Битрикс24 на заказ',
           icon: TaskIcon,
-          to: DEV_REQUEST_URL
+          to: OFFER_URL,
+          target: '_blank'
         },
         {
           label: 'Сообщество',
@@ -121,8 +124,9 @@ const _useHeader = () => {
     },
     {
       label: 'Запрос на разработку',
-      to: DEV_REQUEST_URL,
-      icon: TaskIcon
+      to: OFFER_URL,
+      icon: TaskIcon,
+      target: '_blank'
     },
     {
       label: 'GitHub',

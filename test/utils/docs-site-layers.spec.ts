@@ -25,8 +25,10 @@ describe('docs site: гидрация и слои', () => {
     expect(header).not.toMatch(/navigator/)
   })
 
-  it('форму «Запрос на разработку» видно в меню и в подвале', () => {
-    expect(read('docs/app/composables/useHeader.ts').match(/to: DEV_REQUEST_URL/g)).toHaveLength(2)
+  it('«Запрос на разработку»: в «Ресурсах» и мобильном меню — offer.bx-shef.by, в подвале — форма сайта', () => {
+    const header = read('docs/app/composables/useHeader.ts')
+    expect(header).toMatch(/const OFFER_URL = 'https:\/\/offer\.bx-shef\.by\/'/)
+    expect(header.match(/to: OFFER_URL/g)).toHaveLength(2)
     expect(read('docs/app/components/Footer.vue')).toMatch(/:to="DEV_REQUEST_URL"/)
   })
 })
