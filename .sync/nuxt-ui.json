@@ -743,7 +743,7 @@
       "summary": "docs(nuxt.config): scan .ts and .navigation.yml for client icon bundle — NO-OP: upstream widens @nuxt/icon clientBundle.scan glob in docs/nuxt.config.ts (scan:true -> globInclude incl. ts + dot .navigation.yml). b24ui docs has no @nuxt/icon clientBundle/scan config (renders via @bitrix24/b24icons-vue components, not iconify client-bundle scan), so nothing to widen. Bookkeeping only"
     },
     "cba2c2c40c23d7a3624f7948357a70c3d35846fe": {
-      "pr": 221,
+      "pr": 162,
       "b24ui_sha": "d08b583035f82f8049d0be7d8a5123a553a52fc1",
       "decision": "port",
       "summary": "feat(InputRating): new component (#5757) — PORT (решение владельца 29.11, issue bx-shef/b24-ui#161; прежний skip из-за тем theme.colors снят). Компонент перенесён коммитом d08b5830 (#283): InputRating.vue на reka-ui RatingRoot, тема src/theme/input-rating.ts на air — цвет заполненной звезды через style-filled* (--b24ui-background), пустая — text-legend, обводка фокуса — --b24ui-border-color, наведение — hover:scale-110; цвета air-primary/-success/-alert/-copilot/-warning, размеры xss…xl как у соседних input-*; иконка — компонент b24icons (icons.star), не iconify; регистрация theme/index, types/index, types/theme, словарь иконок; тесты апстрима с axe и снимки Nuxt и Vue; docs/content/docs/2.components/input-rating.md по-русски, пример в FormExampleElements, playground. Последующие коммиты апстрима по InputRating учтены отдельно: 7eab4bcb7, 3bf1a92a9, 702f481fb, 4fdccd333, 7c7426938, fc7137cd4, d2cb6ed68 — port; c9c523223 — skip (data-slot во всех компонентах), 6b4d2c723 — n/a. В этой записи исправлены ссылки страницы документации (reka-ui rating, Nuxt UI input-rating)."
