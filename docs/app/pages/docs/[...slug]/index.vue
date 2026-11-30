@@ -177,7 +177,7 @@ function makeExplain() {
           :items="communityLinks"
           :content="{ side: 'bottom', align: 'end', sideOffset: 4 }"
         >
-          <B24Button size="sm" icon="i-bx24-outline-more-m" color="air-secondary-accent" />
+          <B24Button size="sm" icon="i-bx24-outline-more-m" color="air-secondary-accent" aria-label="Дополнительные ссылки" />
         </B24DropdownMenu>
       </template>
       <template #links>
@@ -211,11 +211,11 @@ function makeExplain() {
 
         <B24Separator v-if="surround?.filter(Boolean).length" class="my-4" />
 
-        <B24ContentSurround :surround="(surround as any)" />
+        <LazyB24ContentSurround :surround="(surround as any)" :b24ui="{ linkDescription: 'text-(--ui-color-base-3)' }" hydrate-on-visible />
 
         <B24Separator class="my-4" />
 
-        <PageFeedback />
+        <LazyPageFeedback hydrate-on-visible />
       </B24Card>
     </B24PageBody>
 

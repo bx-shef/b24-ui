@@ -78,7 +78,7 @@ provide('navigation', rootNavigation)
         </div>
 
         <template v-if="!route.path.startsWith('/examples')">
-          <Footer />
+          <LazyFooter hydrate-on-visible />
         </template>
       </div>
 

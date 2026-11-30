@@ -15,10 +15,10 @@ links:
   - label: Rating
     avatar:
       src: /b24ui/avatar/rekaui.svg
-    to: https://reka-ui.com/docs/components/inpu-rating
+    to: https://reka-ui.com/docs/components/rating
   - label: Nuxt UI
     iconName: NuxtIcon
-    to: https://ui.nuxt.com/docs/components/listbox
+    to: https://ui.nuxt.com/docs/components/input-rating
 ---
 
 ## Использование {#usage}

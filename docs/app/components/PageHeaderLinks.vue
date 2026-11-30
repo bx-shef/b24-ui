@@ -77,7 +77,7 @@ async function copyPage() {
       :content="{ side: 'bottom', align: 'end', sideOffset: 4 }"
       :b24ui="{ content: 'w-54', viewport: 'w-54' }"
     >
-      <B24Button color="air-secondary-accent" use-dropdown />
+      <B24Button color="air-secondary-accent" use-dropdown aria-label="Другие действия со страницей" />
     </B24DropdownMenu>
   </B24FieldGroup>
 </template>

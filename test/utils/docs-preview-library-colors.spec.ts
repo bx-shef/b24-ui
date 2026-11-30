@@ -20,8 +20,8 @@ const root = join(import.meta.dirname, '../..')
 const read = (p: string) => readFileSync(join(root, p), 'utf8')
 
 const WRAPPERS = [
-  'docs/app/components/content/ComponentExample.vue',
-  'docs/app/components/content/ComponentCode.vue',
+  'docs/app/components/content/ComponentExampleBody.vue',
+  'docs/app/components/content/ComponentCodeBody.vue',
   'docs/app/pages/examples/[...slug]/index.vue'
 ]
 

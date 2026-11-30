@@ -6,6 +6,17 @@ import remarkHeadingId from './utils/remark-heading-id'
 const { resolve } = createResolver(import.meta.url)
 
 /**
+ * Подсветка кода: светлая тема — github-light-high-contrast (контраст ≥ 4,5:1 на фоне блока и
+ * строчного кода, axe `color-contrast`); прежняя material-светлая давала 2–4:1.
+ * «Обычная» (тёмные блоки на светлых страницах) — github-dark-high-contrast, тёмная — как в модуле.
+ */
+const highlightTheme = {
+  light: 'github-light-high-contrast',
+  default: 'github-dark-high-contrast',
+  dark: 'material-theme-palenight'
+}
+
+/**
  * @memo need add pages for raw/***.md
  */
 const pages = [
@@ -262,7 +273,8 @@ const extraAllowedHosts = (process?.env.NUXT_ALLOWED_HOSTS?.split(',').map((s: s
 const prodUrl = process?.env.NUXT_PUBLIC_SITE_URL ?? ''
 const baseUrl = process?.env.NUXT_PUBLIC_BASE_URL ?? ''
 const canonicalUrl = process?.env.NUXT_PUBLIC_CANONICAL_URL ?? ''
-const gitUrl = process?.env.NUXT_PUBLIC_GIT_URL ?? ''
+// Пусто — ссылки «Релизы», «Редактировать» и т. п. становятся адресами сайта (/releases), и prerender падает на 404 (#157)
+const gitUrl = process?.env.NUXT_PUBLIC_GIT_URL || 'https://github.com/bx-shef/b24-ui'
 // Превью ссылок: абсолютный адрес (мессенджеры не разворачивают относительный); исходник — docs/og/og.html
 const ogImageUrl = `${prodUrl}${baseUrl}/og-image.jpg`
 
@@ -328,7 +340,8 @@ export default defineNuxtConfig({
           [resolve('./utils/remark-heading-id.ts')]: { instance: remarkHeadingId }
         },
         highlight: {
-          langs: ['bash', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'blade', 'edge']
+          langs: ['bash', 'ts', 'typescript', 'diff', 'vue', 'json', 'yml', 'css', 'mdc', 'blade', 'edge'],
+          theme: highlightTheme
         }
       }
     },
@@ -339,6 +352,7 @@ export default defineNuxtConfig({
 
   mdc: {
     highlight: {
+      theme: highlightTheme,
       noApiRoute: false
     }
   },
@@ -436,7 +450,11 @@ export default defineNuxtConfig({
     nitroAutoImports: true,
     defaults: {
       nuxtLink: {
-        externalRelAttribute: 'noopener'
+        externalRelAttribute: 'noopener',
+        // Prefetch по видимости тянул payload каждой ссылки меню на экране
+        // (sidebar — 1 МБ, header — 0,6 МБ): на странице компонента — мегабайты
+        // до первого действия. Подгружаем, когда пользователь навёл или коснулся.
+        prefetchOn: { visibility: false, interaction: true }
       }
     }
   },
@@ -462,7 +480,11 @@ export default defineNuxtConfig({
     }],
     prerender: {
       autoSubfolderIndex: false
-    }
+    },
+    // Прокси на сервере не сжимает ответы: страница компонента уходила как
+    // 1 МБ HTML и 5–10 МБ всего. Nitro кладёт рядом .br/.gz и отдаёт их по
+    // Accept-Encoding — сжатие не зависит от настроек общего прокси.
+    compressPublicAssets: { gzip: true, brotli: true }
   },
 
   vite: {
@@ -715,7 +737,8 @@ export default defineNuxtConfig({
   mcp: {
     enabled: import.meta.dev, // fix if you need
     name: 'Bitrix24 UI',
-    version: '1.0.0',
+    // Версия пакета, а не своя «1.0.0»: клиенты MCP и соседи (контракт знаний, #116) видят, о какой версии ответы.
+    version: pkg.version,
     route: `/mcp/`, // ${baseUrl}
     browserRedirect: '/docs/getting-started/' // '/docs/getting-started/ai/mcp'
   },

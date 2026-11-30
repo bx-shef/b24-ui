@@ -551,10 +551,10 @@
       "summary": "chore(deps): update reka-ui to v2.9.10 (#6584) — direct 1:1 exact-version bump in root package.json (2.9.9->2.9.10); lockfile regen under gate (resolves 2.9.10). A second reka-ui@2.9.9 stays for transitive @nuxt/ui@4.7.1 (its own pin) — expected in the fork"
     },
     "ca3c72eb6606da882a6aba5c9f35a3ff0dddf820": {
-      "pr": 195,
-      "b24ui_sha": "06ea4ebd",
-      "decision": "skip",
-      "summary": "feat(Calendar): add month and year selection (#6582) — SKIPPED (maintainer call): largest single-component change (Calendar.vue +296, calendar.ts +102, docs +226, ~4800-line snapshot regen). Component logic ports mechanically but the theme does not: upstream calendar.ts is built on theme.colors loops + nuxt/ui semantic tokens, while b24ui's calendar.ts is air-design-token based with no theme.colors — the new `view` variant, daySizes/pickerSizes compounds, month/year cellTrigger styling and headingLabel slot need a deliberate air-design pass, not a 1:1 translation. No upstream-dep blocker (reka-ui 2.9.10 already exposes Month/YearPicker namespaced, #193). Tracked in issue #194"
+      "pr": 163,
+      "b24ui_sha": "9511eb6b",
+      "decision": "port",
+      "summary": "feat(Calendar): add month and year selection (#6582) — PORT (было skip; решение владельца 29.11, bx-shef/b24-ui#160). Код перенесён раньше коммитом 9511eb6b (bitrix24/b24ui, Resolves #194), реестр оставался skip. Calendar.vue сверен с ca3c72eb6 построчно: type date|month|year, view и cycleView день → месяц → год, viewControl, Month/YearPicker и Range-варианты reka-ui, события update:placeholder/startValue/validModelValue, слоты month-cell/year-cell, слот темы headingLabel — 1:1, отличия только по PORTING.md (b24ui, иконки словаря, air-tertiary, без variant, btnSize). Тема на токенах air без theme.colors: одна cellTrigger на три вида, цвет — переменные --b24ui-* от варианта color, view задаёт только форму и сетку, daySizes/pickerSizes — мобильная шкала форка. Последующие правки апстрима (#6832, #7138, #7176, #7177, #7401, #7407) уже здесь. Дополнено: случаи with month-cell/year-cell slot (+2 снимка Nuxt и Vue), test/utils/calendar-picker-states.spec.ts (состояния ячеек месяца и года = дня, view без своего цвета, нет токенов nuxt/ui; мутация краснит), выбор типа в playground как у апстрима."
     },
     "02259a6ae963408b2a971722b9b66d225a0505f3": {
       "pr": 196,
@@ -743,10 +743,10 @@
       "summary": "docs(nuxt.config): scan .ts and .navigation.yml for client icon bundle — NO-OP: upstream widens @nuxt/icon clientBundle.scan glob in docs/nuxt.config.ts (scan:true -> globInclude incl. ts + dot .navigation.yml). b24ui docs has no @nuxt/icon clientBundle/scan config (renders via @bitrix24/b24icons-vue components, not iconify client-bundle scan), so nothing to widen. Bookkeeping only"
     },
     "cba2c2c40c23d7a3624f7948357a70c3d35846fe": {
-      "pr": 221,
-      "b24ui_sha": "d2c92ecf",
-      "decision": "skip",
-      "summary": "feat(InputRating): new component (#5757) — SKIPPED (maintainer call): brand-new InputRating component, 17 files/+1979 lines (InputRating.vue, theme/input-rating.ts, registration in theme/index.ts + icons.ts + types/index.ts + useComponentProps.ts, tests+snapshot, docs/playground/screenshots). Not a 1:1 port: like Calendar (#194) the theme is built on nuxt/ui theme.colors loops + semantic tokens, while b24ui is air-design-token based with no theme.colors — needs a deliberate air-design pass + full component registration, not mechanical translation. Tracked in issue #220"
+      "pr": 162,
+      "b24ui_sha": "d08b583035f82f8049d0be7d8a5123a553a52fc1",
+      "decision": "port",
+      "summary": "feat(InputRating): new component (#5757) — PORT (решение владельца 29.11, issue bx-shef/b24-ui#161; прежний skip из-за тем theme.colors снят). Компонент перенесён коммитом d08b5830 (#283): InputRating.vue на reka-ui RatingRoot, тема src/theme/input-rating.ts на air — цвет заполненной звезды через style-filled* (--b24ui-background), пустая — text-legend, обводка фокуса — --b24ui-border-color, наведение — hover:scale-110; цвета air-primary/-success/-alert/-copilot/-warning, размеры xss…xl как у соседних input-*; иконка — компонент b24icons (icons.star), не iconify; регистрация theme/index, types/index, types/theme, словарь иконок; тесты апстрима с axe и снимки Nuxt и Vue; docs/content/docs/2.components/input-rating.md по-русски, пример в FormExampleElements, playground. Последующие коммиты апстрима по InputRating учтены отдельно: 7eab4bcb7, 3bf1a92a9, 702f481fb, 4fdccd333, 7c7426938, fc7137cd4, d2cb6ed68 — port; c9c523223 — skip (data-slot во всех компонентах), 6b4d2c723 — n/a. В этой записи исправлены ссылки страницы документации (reka-ui rating, Nuxt UI input-rating)."
     },
     "0faeb9265e720b43021b020c3bd9d7878b9464da": {
       "pr": 222,

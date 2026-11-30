@@ -6,33 +6,41 @@ export interface SimplePrettier {
   format: (source: string, options?: Options) => Promise<string>
 }
 
-function createPrettierWorkerApi(worker: Worker): SimplePrettier {
+function createPrettierWorkerApi(createWorker: () => Worker): SimplePrettier {
+  // Воркер (с вшитым Prettier) создаётся при первом format(), а не при старте страницы
+  let worker: Worker | null = null
   let counter = 0
   const handlers: any = {}
 
-  worker.addEventListener('message', (event) => {
-    const { uid, message, error } = event.data
+  function getWorker(): Worker {
+    if (!worker) {
+      worker = createWorker()
+      worker.addEventListener('message', (event) => {
+        const { uid, message, error } = event.data
 
-    if (!handlers[uid]) {
-      return
+        if (!handlers[uid]) {
+          return
+        }
+
+        const [resolve, reject] = handlers[uid]
+        // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+        delete handlers[uid]
+
+        if (error) {
+          reject(error)
+        } else {
+          resolve(message)
+        }
+      })
     }
-
-    const [resolve, reject] = handlers[uid]
-    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-    delete handlers[uid]
-
-    if (error) {
-      reject(error)
-    } else {
-      resolve(message)
-    }
-  })
+    return worker
+  }
 
   function postMessage<T>(message: any) {
     const uid = ++counter
     return new Promise<T>((resolve, reject) => {
       handlers[uid] = [resolve, reject]
-      worker.postMessage({ uid, message })
+      getWorker().postMessage({ uid, message })
     })
   }
 
@@ -55,8 +63,7 @@ export default defineNuxtPlugin(async () => {
       }
     }
   } else {
-    const worker = new PrettierWorker()
-    prettier = createPrettierWorkerApi(worker)
+    prettier = createPrettierWorkerApi(() => new PrettierWorker())
   }
 
   return {
