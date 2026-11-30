@@ -60,6 +60,8 @@ const DERIVED_FROM_KEY: Record<string, string> = {
   'i-lucide-eye': 'eye',
   'i-lucide-eye-off': 'eyeOff',
   'i-lucide-file': 'file',
+  'i-lucide-folder': 'folder',
+  'i-lucide-folder-open': 'folderOpen',
   'i-lucide-grip-vertical': 'drag',
   'i-lucide-hash': 'hash',
   'i-lucide-info': 'info',

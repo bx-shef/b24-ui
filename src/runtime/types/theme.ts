@@ -111,7 +111,7 @@ export interface ThemeDefaults {
   // pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
-  // pageCTA?: Partial<ComponentTypes.PageCTAProps>
+  pageCTA?: Partial<ComponentTypes.PageCTAProps>
   pageCard?: Partial<ComponentTypes.PageCardProps>
   pageCardGroup?: Partial<ComponentTypes.PageCardGroupProps>
   pageColumns?: Partial<ComponentTypes.PageColumnsProps>
@@ -183,7 +183,7 @@ export interface ThemeDefaults {
   toggle?: Partial<ComponentTypes.ToggleProps>
   toggleGroup?: Partial<ComponentTypes.ToggleGroupProps>
   tooltip?: Partial<ComponentTypes.TooltipProps>
-  // tree?: Partial<ComponentTypes.TreeProps>
+  tree?: Partial<ComponentTypes.TreeProps>
   user?: Partial<ComponentTypes.UserProps>
   // custom ////
   advice?: Partial<ComponentTypes.AdviceProps>

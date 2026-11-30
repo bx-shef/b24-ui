@@ -1,0 +1,417 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PageCTA > renders with as correctly 1`] = `
+"<section data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</section>"
+`;
+
+exports[`PageCTA > renders with as object correctly 1`] = `
+"<section data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <div data-slot="header" class="">
+        <h3 data-slot="title" class="text-5xl sm:text-6xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title</h3>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</section>"
+`;
+
+exports[`PageCTA > renders with b24ui correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 max-w-5xl" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with body slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <!--v-if-->
+      <div data-slot="body" class="mt-8">Body slot</div>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with bottom slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>Bottom slot
+</div>"
+`;
+
+exports[`PageCTA > renders with class correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) rounded-none">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with default slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <!--v-if-->Default slot
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with description correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <div data-slot="description" class="text-(length:--ui-font-size-xl) sm:text-(length:--ui-font-size-2xl) text-center text-balance text-(--ui-color-design-outline-content-secondary)">Description</div>
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with description slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <div data-slot="description" class="text-(length:--ui-font-size-xl) sm:text-(length:--ui-font-size-2xl) text-center text-balance text-(--ui-color-design-outline-content-secondary)">Description slot</div>
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with footer slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-8">Footer slot</div>
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with header slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <div data-slot="header" class="">Header slot</div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with links correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-8">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
+            <!--v-if-->
+            <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
+              <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Get started</span></span>
+              <!--v-if-->
+            </div>
+          </button></div>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with links slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-8">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center">Links slot</div>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with orientation horizontal correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
+    <!--v-if-->
+    <div class="hidden lg:block"></div>
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with orientation horizontal links correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-8">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
+            <!--v-if-->
+            <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
+              <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Get started</span></span>
+              <!--v-if-->
+            </div>
+          </button></div>
+      </div>
+    </div>
+    <div class="hidden lg:block"></div>
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with orientation horizontal reverse correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
+    <div data-slot="wrapper" class="order-last">
+      <div data-slot="header" class="">
+        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-(--ui-color-design-outline-content)">Title</h2>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <div class="hidden lg:block"></div>
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with reverse correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="order-last">
+      <div data-slot="header" class="">
+        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title</h2>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with title correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <div data-slot="header" class="">
+        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title</h2>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with title slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <div data-slot="header" class="">
+        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title slot</h2>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageCTA > renders with top slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">Top slot<div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant filled correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-filled-bg) border-(--ui-color-design-filled-stroke) border-(length:--ui-design-filled-stroke-weight) text-(--ui-color-design-filled-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant filled-alert correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-filled-alert-bg) border-(--ui-color-design-filled-alert-stroke) border-(length:--ui-design-filled-alert-stroke-weight) text-(--ui-color-design-filled-alert-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant filled-black correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-filled-black-bg) border-(--ui-color-design-filled-black-stroke) border-(length:--ui-design-filled-black-stroke-weight) text-(--ui-color-design-filled-black-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant filled-copilot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-filled-copilot-bg) border-(--ui-color-design-filled-copilot-stroke) border-(length:--ui-design-filled-copilot-stroke-weight) text-(--ui-color-design-filled-copilot-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant filled-no-accent correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-filled-na-bg) border-(--ui-color-design-filled-na-stroke) border-(length:--ui-design-filled-na-stroke-weight) text-(--ui-color-design-filled-na-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant filled-success correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-filled-success-bg) border-(--ui-color-design-filled-success-stroke) border-(length:--ui-design-filled-success-stroke-weight) text-(--ui-color-design-filled-success-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant filled-warning correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-filled-warning-bg) border-(--ui-color-design-filled-warning-stroke) border-(length:--ui-design-filled-warning-stroke-weight) text-(--ui-color-design-filled-warning-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-accent correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-a1-bg) border-(--ui-color-design-outline-a1-stroke) border-(length:--ui-design-outline-a1-stroke-weight) text-(--ui-color-design-outline-a1-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-accent-2 correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-a2-bg) border-(--ui-color-design-outline-a2-stroke) border-(length:--ui-design-outline-a2-stroke-weight) text-(--ui-color-design-outline-a2-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-alert correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-alert-bg) border-(--ui-color-design-outline-alert-stroke) border-(length:--ui-design-outline-alert-stroke-weight) text-(--ui-color-design-outline-alert-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-alt correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-bg-alt) border-(--ui-color-design-outline-content-divider) border-(length:--ui-design-outline-stroke-weight-alt) text-(--ui-color-design-outline-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-copilot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-copilot-bg) border-(--ui-color-design-outline-copilot-stroke) border-(length:--ui-design-outline-copilot-stroke-weight) text-(--ui-color-design-outline-copilot-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-no-accent correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-success correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-success-bg) border-(--ui-color-design-outline-success-stroke) border-(length:--ui-design-outline-success-stroke-weight) text-(--ui-color-design-outline-success-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant outline-warning correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-outline-warning-bg) border-(--ui-color-design-outline-warning-stroke) border-(length:--ui-design-outline-warning-stroke-weight) text-(--ui-color-design-outline-warning-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant plain correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-plain-bg) border-(--ui-color-design-plain-stroke) border-(length:--ui-design-plain-stroke-weight) text-(--ui-color-design-plain-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant plain-accent correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-plain-a-bg) border-(--ui-color-design-plain-a-stroke) border-(length:--ui-design-plain-a-stroke-weight) text-(--ui-color-design-plain-a-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant plain-no-accent correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-plain-na-bg) border-(--ui-color-design-plain-na-stroke) border-(length:--ui-design-plain-na-stroke-weight) text-(--ui-color-design-plain-na-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant selection correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-selection-bg) border-(--ui-color-design-selection-stroke) border-(length:--ui-design-selection-stroke-weight) text-(--ui-color-design-selection-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant tinted correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant tinted-accent-1 correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-a1-bg) border-(--ui-color-design-tinted-a1-stroke) border-(length:--ui-design-tinted-a1-stroke-weight) text-(--ui-color-design-tinted-a1-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant tinted-alert correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-alert-bg) border-(--ui-color-design-tinted-alert-stroke) border-(length:--ui-design-tinted-alert-stroke-weight) text-(--ui-color-design-tinted-alert-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant tinted-alt correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant tinted-no-accent correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-na-bg) border-(--ui-color-design-tinted-na-stroke) border-(length:--ui-design-tinted-na-stroke-weight) text-(--ui-color-design-tinted-na-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant tinted-success correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-success-bg) border-(--ui-color-design-tinted-success-stroke) border-(length:--ui-design-tinted-success-stroke-weight) text-(--ui-color-design-tinted-success-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageCTA > renders with variant tinted-warning correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-warning-bg) border-(--ui-color-design-tinted-warning-stroke) border-(length:--ui-design-tinted-warning-stroke-weight) text-(--ui-color-design-tinted-warning-content)">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+</div>"
+`;

@@ -63,7 +63,7 @@ const components = [
   // 'page-anchors',
   'page-card',
   'page-card-group',
-  // 'page-cta',
+  'page-cta',
   'page-feature',
   'page-header',
   'page-hero',
@@ -99,7 +99,7 @@ const components = [
   'toggle',
   'toggle-group',
   'tooltip',
-  // 'tree',
+  'tree',
   'user'
 ].map(component => ({ label: upperName(component.split('/').pop() as string), icon: 'i-bx24-crm-item', to: `/components/${component}` }))
 
