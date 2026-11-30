@@ -67,6 +67,7 @@ const pages = [
   '/docs/components/button/',
   '/docs/components/calendar/',
   '/docs/components/card/',
+  '/docs/components/carousel/',
   '/docs/components/chip/',
   '/docs/components/collapsible/',
   '/docs/components/countdown/',

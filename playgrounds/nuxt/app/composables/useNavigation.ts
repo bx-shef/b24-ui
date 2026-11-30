@@ -15,7 +15,7 @@ const components = [
   'button',
   'calendar',
   'card',
-  // 'carousel',
+  'carousel',
   'chart',
   'chat-attachment',
   'chat-message',
