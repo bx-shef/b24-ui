@@ -151,6 +151,8 @@ const pages = [
   '/docs/components/page-links/',
   '/docs/components/page-list/',
   '/docs/components/page-section/',
+  '/docs/components/pricing-plan/',
+  '/docs/components/pricing-plans/',
   // endregion ////
   // region Dashboard ////
   '/docs/components/dashboard-group/',

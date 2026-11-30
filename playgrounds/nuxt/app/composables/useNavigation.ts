@@ -73,7 +73,7 @@ const components = [
   'pagination',
   'pin-input',
   'popover',
-  // 'pricing-plan',
+  'pricing-plan',
   // 'pricing-table',
   'progress',
   'progress-group',
