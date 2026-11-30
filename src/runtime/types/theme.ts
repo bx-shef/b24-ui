@@ -126,8 +126,8 @@ export interface ThemeDefaults {
   pagination?: Partial<ComponentTypes.PaginationProps>
   pinInput?: Partial<ComponentTypes.PinInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>
-  // pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
-  // pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
+  pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
+  pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
   // pricingTable?: Partial<ComponentTypes.PricingTableProps>
   progress?: Partial<ComponentTypes.ProgressProps>
   progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
