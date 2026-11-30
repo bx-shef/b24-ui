@@ -66,20 +66,33 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > was nearly filed as a no-op on exactly that reasoning. **Search the wrapped
 > primitive or the props, not the wrapper's name.**
 >
-> Every other name matches. Both trees hold 180 components; 19 exist only
-> upstream and 19 only here, and none of those 38 is a rename — checked pairwise
-> rather than assumed:
+> Every other name matches. At cursor `657697d` (re-derived 2026-11-29, after
+> PageHero was ported — bx-shef/b24-ui#149) upstream holds 186 components and
+> this tree 189; besides the `Slider`/`Range` pair above, 17 exist only
+> upstream and 20 only here, and none of those 37 is a rename — checked
+> pairwise rather than assumed:
 >
 > - **upstream only** — `AuthForm`, `BlogPost`, `BlogPosts`, `Carousel`,
->   `ChangelogVersion`, `ChangelogVersions`, `Icon`, `Marquee`, `PageAnchors`,
->   `PageCTA`, `PageHero`, `PageLogos`, `PricingPlan`, `PricingPlans`,
->   `PricingTable`, `Tree`, `content/ContentNavigation`, `prose/CodeTree`,
->   `prose/Icon`
-> - **b24ui only** — `Advice`, `Countdown`, `DescriptionList`,
->   `ModalDialogClose`, `Navbar`, `NavbarDivider`, `NavbarSection`,
->   `NavbarSpacer`, `PageCardGroup`, `SidebarBody`, `SidebarFooter`,
->   `SidebarHeader`, `SidebarHeading`, `SidebarLayout`, `SidebarSection`,
->   `SidebarSpacer`, `TableWrapper`, `prose/H5`, `prose/H6`
+>   `ChangelogVersion`, `ChangelogVersions`, `Marquee`, `PageAnchors`,
+>   `PageCTA`, `PageLogos`, `PricingPlan`, `PricingPlans`, `PricingTable`,
+>   `Tree`, `content/ContentNavigation`, `prose/CodeTree`, `prose/Icon`
+> - **b24ui only** — `Advice`, `Countdown`, `DateTimePicker`,
+>   `DescriptionList`, `ModalDialogClose`, `Navbar`, `NavbarDivider`,
+>   `NavbarSection`, `NavbarSpacer`, `PageCardGroup`, `SidebarBody`,
+>   `SidebarFooter`, `SidebarHeader`, `SidebarHeading`, `SidebarLayout`,
+>   `SidebarSection`, `SidebarSpacer`, `TableWrapper`, `prose/H5`, `prose/H6`
+>
+> **A component that exists only upstream is a decision, not a skip.** Its
+> commits used to close as no-ops ("the fork has no PageHero"), and the fork
+> then grew its own `B24PageHero` with a different API under the same name —
+> which would have broken every later port of upstream's file. So: when a
+> commit touches, or upstream adds, a component from the "upstream only" list,
+> do not close it silently as a no-op. Add a row to bx-shef/b24-ui#159 (the
+> register of upstream-only components) with the decision — **port** (then
+> port the component 1:1: same props, slots and theme slots, air tokens
+> instead of `theme.colors`) or **not needed** with the reason — and link the
+> row from the `.sync/log/<sha>.md` journal. A component of the fork must never
+> reuse an upstream name with its own API.
 >
 > Re-derive both lists before trusting them — this table is a snapshot, and
 > nothing tests it, because a test here could only check our own side:
@@ -1120,3 +1133,4 @@ same bug facing the other way and needs reading rather than diffing.
 - 2026-11-28 — bx-shef/b24-ui#84: added the §2 **Copyright notices: three holders, author and footer stay** invariant. PR #83 put the Nuxt line back into `LICENSE`, set `author` and the footer; `LICENSE` and `package.json` are touched by ports and `Footer.vue` by site ports, so without a rule and a test a faithful port could drop them silently. Guard: `test/utils/license-notices.spec.ts`.
 - 2026-11-29 — bx-shef/b24-ui#69 (step 2): the default icon dictionary (`dictionary/icons.ts`) holds Iconify names `i-bx24-…` (the inline Cursor/Windsurf/Claude icons stay components). Components read it through `dictionary/components.ts`, whose lazy getters return `iconComponent(name)`, so the §2 **Icons pass `isUnsafeIcon`** invariant holds: no dictionary string reaches `<Component :is>`. A new `icons.ts` entry must be an existing `bx24` name (`test/utils/icon-dictionary-names.spec.ts`); the module adds them to `@nuxt/icon`'s client bundle (`icon:clientBundleIcons`, `getDictionaryIcons()`), the Vue plugin (`vue/plugins/icons.ts`) registers just them with `addCollection`. Last reviewed: 2026-11-29.
 - 2026-11-29 — maintainer decision: the "Demo" button on component pages and the fork-only `playgrounds/demo` are removed. Dropped the fourth playground from the §2 **mirror across ALL b24ui playgrounds** invariant (now `playgrounds/{nuxt,vue,repl}`), §6 points 6–7 and the `links:` order (GitHub, Nuxt UI, primitive; no Demo). `docs/content` GitHub links now point at `bx-shef/b24-ui`. Last reviewed: 2026-11-29.
+- 2026-11-29 — maintainer decision (bx-shef/b24-ui#159): `PageHero` is ported from upstream 1:1 instead of the fork's own `B24PageHero` (bx-shef/b24-ui#149), so its upstream commits port like any other component's. Removed it from the §1 "upstream only" list, re-derived both lists at cursor `657697d` (186 upstream / 189 here; `Icon` had since been added here, `DateTimePicker` is fork-only), and added the rule that an upstream-only component gets a row with a decision in #159 instead of a silent no-op. Last reviewed: 2026-11-29.

@@ -131,6 +131,7 @@
 | `B24Page` | Многоколоночная раскладка с левым и правым боковыми блоками | [page.md](https://b24-ui.bx-shef.by/raw/docs/components/page.md) |
 | `B24PageSection` | Раздел с сеткой преимуществ | [page-section.md](https://b24-ui.bx-shef.by/raw/docs/components/page-section.md) |
 | `B24PageHeader` | Заголовок и описание страницы | [page-header.md](https://b24-ui.bx-shef.by/raw/docs/components/page-header.md) |
+| `B24PageHero` | Первый экран: надзаголовок, крупный заголовок `h1`, описание и кнопки `xl`; по центру или рядом с иллюстрацией (`orientation`, `reverse`) | [page-hero.md](https://b24-ui.bx-shef.by/raw/docs/components/page-hero.md) |
 | `B24PageBody` | Основная область содержимого | [page-body.md](https://b24-ui.bx-shef.by/raw/docs/components/page-body.md) |
 | `B24PageGrid` | Раскладка карточек сеткой | [page-grid.md](https://b24-ui.bx-shef.by/raw/docs/components/page-grid.md) |
 | `B24PageColumns` | Многоколоночная раскладка | [page-columns.md](https://b24-ui.bx-shef.by/raw/docs/components/page-columns.md) |
