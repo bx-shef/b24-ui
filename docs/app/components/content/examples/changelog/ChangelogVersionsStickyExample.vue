@@ -56,7 +56,7 @@ const versions = [{
       <template #indicator>
         <B24Badge :label="version.badge" color="air-secondary" />
 
-        <span class="text-(length:--ui-font-size-md) text-(--ui-color-design-plain-na-content-secondary)">{{ new Date(version.date).toLocaleDateString('ru-RU', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) }}</span>
+        <span class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">{{ new Date(version.date).toLocaleDateString('ru-RU', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) }}</span>
       </template>
     </B24ChangelogVersion>
   </B24ChangelogVersions>

@@ -6,7 +6,7 @@
  * the same `body`, `badge`, `to` and `hidden` variants. Upstream's colors are
  * `theme.colors` utilities; here they are air design tokens:
  * - text — the `outline` design surface content (title, secondary for the
- *   description), the date the secondary plain content;
+ *   description), the date the outline secondary content, as the description;
  * - the footer rule and the timeline dot ring — `--ui-color-divider-default`;
  * - the dot centre — the `filled` (accent) design background, upstream's `primary`;
  * - the focus outline is the design focus token, not `primary`.
@@ -26,7 +26,7 @@ export default {
     container: 'flex flex-col mx-auto max-w-2xl',
     header: '',
     meta: 'flex items-center gap-3 mb-2',
-    date: 'text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate',
+    date: 'text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate',
     badge: '',
     title: 'relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)',
     description: 'text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary) mt-1',

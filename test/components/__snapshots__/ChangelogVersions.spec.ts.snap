@@ -9,7 +9,7 @@ exports[`ChangelogVersions > renders with as correctly 1`] = `
     <!---->
     <!---->
     <article data-slot="root" class="relative">
-      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate">Dec 13, 2024</time>
+      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate">Dec 13, 2024</time>
         <div data-slot="dot" class="size-4 rounded-full bg-(--ui-color-bg-content-primary) ring ring-(--ui-color-divider-default) flex items-center justify-center my-1">
           <div data-slot="dotInner" class="size-2 rounded-full bg-(--ui-color-design-filled-bg)"></div>
         </div>
@@ -17,7 +17,7 @@ exports[`ChangelogVersions > renders with as correctly 1`] = `
       <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
         <div data-slot="header" class="">
           <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
-            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
+            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
           </div>
           <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
             <!--v-if-->Title 1
@@ -53,7 +53,7 @@ exports[`ChangelogVersions > renders with b24ui correctly 1`] = `
     <!---->
     <!---->
     <article data-slot="root" class="relative">
-      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate">Dec 13, 2024</time>
+      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate">Dec 13, 2024</time>
         <div data-slot="dot" class="size-4 rounded-full bg-(--ui-color-bg-content-primary) ring ring-(--ui-color-divider-default) flex items-center justify-center my-1">
           <div data-slot="dotInner" class="size-2 rounded-full bg-(--ui-color-design-filled-bg)"></div>
         </div>
@@ -61,7 +61,7 @@ exports[`ChangelogVersions > renders with b24ui correctly 1`] = `
       <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
         <div data-slot="header" class="">
           <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
-            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
+            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
           </div>
           <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
             <!--v-if-->Title 1
@@ -97,7 +97,7 @@ exports[`ChangelogVersions > renders with class correctly 1`] = `
     <!---->
     <!---->
     <article data-slot="root" class="relative">
-      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate">Dec 13, 2024</time>
+      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate">Dec 13, 2024</time>
         <div data-slot="dot" class="size-4 rounded-full bg-(--ui-color-bg-content-primary) ring ring-(--ui-color-divider-default) flex items-center justify-center my-1">
           <div data-slot="dotInner" class="size-2 rounded-full bg-(--ui-color-design-filled-bg)"></div>
         </div>
@@ -105,7 +105,7 @@ exports[`ChangelogVersions > renders with class correctly 1`] = `
       <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
         <div data-slot="header" class="">
           <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
-            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
+            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
           </div>
           <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
             <!--v-if-->Title 1
@@ -148,7 +148,7 @@ exports[`ChangelogVersions > renders with indicator slot correctly 1`] = `
     <!---->
     <!---->
     <article data-slot="root" class="relative">
-      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate">Dec 13, 2024</time>
+      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate">Dec 13, 2024</time>
         <div data-slot="dot" class="size-4 rounded-full bg-(--ui-color-bg-content-primary) ring ring-(--ui-color-divider-default) flex items-center justify-center my-1">
           <div data-slot="dotInner" class="size-2 rounded-full bg-(--ui-color-design-filled-bg)"></div>
         </div>
@@ -156,7 +156,7 @@ exports[`ChangelogVersions > renders with indicator slot correctly 1`] = `
       <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
         <div data-slot="header" class="">
           <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
-            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
+            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
           </div>
           <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
             <!--v-if-->Title 1
@@ -192,7 +192,7 @@ exports[`ChangelogVersions > renders with versions correctly 1`] = `
     <!---->
     <!---->
     <article data-slot="root" class="relative">
-      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate">Dec 13, 2024</time>
+      <div data-slot="indicator" class="absolute start-0 top-0 w-36 hidden lg:flex items-center justify-end gap-3 min-w-0"><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate">Dec 13, 2024</time>
         <div data-slot="dot" class="size-4 rounded-full bg-(--ui-color-bg-content-primary) ring ring-(--ui-color-divider-default) flex items-center justify-center my-1">
           <div data-slot="dotInner" class="size-2 rounded-full bg-(--ui-color-design-filled-bg)"></div>
         </div>
@@ -200,7 +200,7 @@ exports[`ChangelogVersions > renders with versions correctly 1`] = `
       <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
         <div data-slot="header" class="">
           <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
-            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
+            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate lg:hidden">Dec 13, 2024</time>
           </div>
           <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
             <!--v-if-->Title 1
@@ -238,7 +238,7 @@ exports[`ChangelogVersions > renders without indicator correctly 1`] = `
       <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
         <div data-slot="header" class="">
           <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
-            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-plain-na-content-secondary) truncate">Dec 13, 2024</time>
+            <!--v-if--></span><time datetime="2024-12-13T09:32:32.598Z" data-slot="date" class="text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate">Dec 13, 2024</time>
           </div>
           <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
             <!--v-if-->Title 1
