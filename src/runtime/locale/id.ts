@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Sembunyikan kata sandi',
+      separator: 'atau',
       showPassword: 'Tampilkan kata sandi',
       submit: 'Lanjutkan'
     },

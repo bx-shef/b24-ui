@@ -4,6 +4,7 @@ export type Messages = {
   }
   authForm: {
     hidePassword: string
+    separator: string
     showPassword: string
     submit: string
   }

@@ -136,6 +136,7 @@ const pages = [
   '/docs/components/tooltip/',
   // endregion ////
   // region Page ////
+  '/docs/components/auth-form/',
   '/docs/components/page/',
   '/docs/components/page-aside/',
   '/docs/components/page-body/',

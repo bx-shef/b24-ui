@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'パスワードを非表示',
+      separator: 'または',
       showPassword: 'パスワードを表示',
       submit: '続行'
     },

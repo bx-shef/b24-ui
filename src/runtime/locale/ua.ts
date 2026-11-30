@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Приховати пароль',
+      separator: 'або',
       showPassword: 'Показати пароль',
       submit: 'Продовжити'
     },

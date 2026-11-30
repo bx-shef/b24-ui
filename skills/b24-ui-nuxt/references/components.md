@@ -134,6 +134,7 @@
 | `B24PageHeader` | Заголовок и описание страницы | [page-header.md](https://b24-ui.bx-shef.by/raw/docs/components/page-header.md) |
 | `B24PageHero` | Первый экран: надзаголовок, крупный заголовок `h1`, описание и кнопки `xl`; по центру или рядом с иллюстрацией (`orientation`, `reverse`) | [page-hero.md](https://b24-ui.bx-shef.by/raw/docs/components/page-hero.md) |
 | `B24PageCTA` | Блок призыва к действию: заголовок `h2`, пояснение и кнопки `lg`; поверхность air (`variant`, по умолчанию `outline`), рядом с иллюстрацией (`orientation`, `reverse`) | [page-cta.md](https://b24-ui.bx-shef.by/raw/docs/components/page-cta.md) |
+| `B24AuthForm` | Форма входа, регистрации или сброса пароля на `B24Form`: поля по `fields` (`email`, `password` с кнопкой показа, `checkbox`, `select`, `otp`), кнопки сервисов `providers`, разделитель, кнопка отправки `submit`; состояние внутри (`formRef`, `state`) | [auth-form.md](https://b24-ui.bx-shef.by/raw/docs/components/auth-form.md) |
 | `B24PageBody` | Основная область содержимого | [page-body.md](https://b24-ui.bx-shef.by/raw/docs/components/page-body.md) |
 | `B24PageGrid` | Раскладка карточек сеткой | [page-grid.md](https://b24-ui.bx-shef.by/raw/docs/components/page-grid.md) |
 | `B24PageColumns` | Многоколоночная раскладка | [page-columns.md](https://b24-ui.bx-shef.by/raw/docs/components/page-columns.md) |
