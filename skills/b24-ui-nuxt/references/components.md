@@ -1,6 +1,6 @@
 # Компоненты
 
-Краткий индекс 130+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
+Краткий индекс 140+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
 
 ## Раскладка
 
@@ -192,6 +192,7 @@ Bitrix24 UI также регистрирует краткие псевдони�
 
 | Компонент | Назначение | Документация |
 |---|---|---|
+| `B24ContentNavigation` | Навигация по страницам в виде аккордеона: разделы и вложенные ссылки из `queryCollectionNavigation`, подсветка активной ссылки (`highlight`), варианты `pill` и `link` | [content-navigation.md](https://b24-ui.bx-shef.by/raw/docs/components/content-navigation.md) |
 | `B24ContentToc` | Оглавление | [content-toc.md](https://b24-ui.bx-shef.by/raw/docs/components/content-toc.md) |
 | `B24ContentSurround` | Переходы к предыдущей и следующей странице | [content-surround.md](https://b24-ui.bx-shef.by/raw/docs/components/content-surround.md) |
 | `B24ContentSearch` | Командная палитра поиска | [content-search.md](https://b24-ui.bx-shef.by/raw/docs/components/content-search.md) |
