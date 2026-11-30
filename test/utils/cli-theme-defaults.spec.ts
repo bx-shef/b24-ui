@@ -83,14 +83,15 @@ describe('cli: ThemeDefaults registration', () => {
   })
 
   it('puts a new key ahead of the comments that belong to the next entry', async () => {
-    // `carousel` sorts between `card` and a run of commented-out entries; the
-    // comments must stay attached to what follows them.
+    // `contentNavigation` sorts between `container` and its own commented-out
+    // entry; the comment must stay attached to what follows it. (It was
+    // `changelogVersion` until that component was ported, bx-shef/b24-ui#159.)
     const file = scratchCopy()
     const before = readFileSync(file, 'utf-8')
-    expect(before).toContain('  // carousel?:')
-    await appendThemeDefault(file, 'carousel', 'CarouselProps')
+    expect(before).toContain('  // contentNavigation?:')
+    await appendThemeDefault(file, 'contentNavigation', 'ContentNavigationProps')
     const after = readFileSync(file, 'utf-8')
-    expect(after).toContain('  card?: Partial<ComponentTypes.CardProps>\n  carousel?: Partial<ComponentTypes.CarouselProps>\n  // carousel?:')
+    expect(after).toContain('  container?: Partial<ComponentTypes.ContainerProps>\n  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>\n  // contentNavigation?:')
   })
 
   it('is idempotent', async () => {

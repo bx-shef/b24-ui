@@ -37,7 +37,7 @@ const entries = Object.entries(iconMap).filter(([key]) => !key.startsWith('$'))
  * uses passes every other assertion in this file.
  *
  * Rows deliberately absent are the judgement calls, listed in the map's own
- * `$schema-note`: `circle-check`, `circle-x`, `refresh-cw`, `terminal`, and the
+ * `$schema-note`: `circle-x`, `refresh-cw`, `terminal`, and the
  * five that predate the derivation.
  */
 const DERIVED_FROM_KEY: Record<string, string> = {
@@ -53,6 +53,7 @@ const DERIVED_FROM_KEY: Record<string, string> = {
   'i-lucide-chevron-up': 'chevronUp',
   'i-lucide-chevrons-left': 'chevronDoubleLeft',
   'i-lucide-chevrons-right': 'chevronDoubleRight',
+  'i-lucide-circle-check': 'success',
   'i-lucide-circle-alert': 'caution',
   'i-lucide-copy': 'copy',
   'i-lucide-copy-check': 'copyCheck',
