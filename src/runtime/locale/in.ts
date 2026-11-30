@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'पासवर्ड छुपाएँ',
+      separator: 'या',
       showPassword: 'पासवर्ड दिखाएँ',
       submit: 'जारी रखें'
     },

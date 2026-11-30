@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: '隱藏密碼',
+      separator: '或',
       showPassword: '顯示密碼',
       submit: '繼續'
     },

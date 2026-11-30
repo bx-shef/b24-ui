@@ -66,13 +66,13 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > was nearly filed as a no-op on exactly that reasoning. **Search the wrapped
 > primitive or the props, not the wrapper's name.**
 >
-> Every other name matches. At cursor `657697d` (re-derived 2026-11-29, after
-> PageHero was ported — bx-shef/b24-ui#149) upstream holds 186 components and
-> this tree 189; besides the `Slider`/`Range` pair above, 17 exist only
-> upstream and 20 only here, and none of those 37 is a rename — checked
+> Every other name matches. At cursor `657697d` (re-derived 2026-11-30, after
+> AuthForm was ported — bx-shef/b24-ui#159) upstream holds 186 components and
+> this tree 190; besides the `Slider`/`Range` pair above, 16 exist only
+> upstream and 20 only here, and none of those 36 is a rename — checked
 > pairwise rather than assumed:
 >
-> - **upstream only** — `AuthForm`, `BlogPost`, `BlogPosts`, `Carousel`,
+> - **upstream only** — `BlogPost`, `BlogPosts`, `Carousel`,
 >   `ChangelogVersion`, `ChangelogVersions`, `Marquee`, `PageAnchors`,
 >   `PageCTA`, `PageLogos`, `PricingPlan`, `PricingPlans`, `PricingTable`,
 >   `Tree`, `content/ContentNavigation`, `prose/CodeTree`, `prose/Icon`
@@ -1134,3 +1134,4 @@ same bug facing the other way and needs reading rather than diffing.
 - 2026-11-29 — bx-shef/b24-ui#69 (step 2): the default icon dictionary (`dictionary/icons.ts`) holds Iconify names `i-bx24-…` (the inline Cursor/Windsurf/Claude icons stay components). Components read it through `dictionary/components.ts`, whose lazy getters return `iconComponent(name)`, so the §2 **Icons pass `isUnsafeIcon`** invariant holds: no dictionary string reaches `<Component :is>`. A new `icons.ts` entry must be an existing `bx24` name (`test/utils/icon-dictionary-names.spec.ts`); the module adds them to `@nuxt/icon`'s client bundle (`icon:clientBundleIcons`, `getDictionaryIcons()`), the Vue plugin (`vue/plugins/icons.ts`) registers just them with `addCollection`. Last reviewed: 2026-11-29.
 - 2026-11-29 — maintainer decision: the "Demo" button on component pages and the fork-only `playgrounds/demo` are removed. Dropped the fourth playground from the §2 **mirror across ALL b24ui playgrounds** invariant (now `playgrounds/{nuxt,vue,repl}`), §6 points 6–7 and the `links:` order (GitHub, Nuxt UI, primitive; no Demo). `docs/content` GitHub links now point at `bx-shef/b24-ui`. Last reviewed: 2026-11-29.
 - 2026-11-29 — maintainer decision (bx-shef/b24-ui#159): `PageHero` is ported from upstream 1:1 instead of the fork's own `B24PageHero` (bx-shef/b24-ui#149), so its upstream commits port like any other component's. Removed it from the §1 "upstream only" list, re-derived both lists at cursor `657697d` (186 upstream / 189 here; `Icon` had since been added here, `DateTimePicker` is fork-only), and added the rule that an upstream-only component gets a row with a decision in #159 instead of a silent no-op. Last reviewed: 2026-11-29.
+- 2026-11-30 — maintainer decision (bx-shef/b24-ui#159): `AuthForm` is ported from upstream's current v4 file whole — props, emits, slots (including the dynamic `<name>-field` and `<name>-label|description|hint|help|error`), the per-field password visibility and `aria-controls` of `0faeb926`, which the ledger recorded as a no-op because the component did not exist; from now on an `AuthForm` commit is a port. The root keeps upstream's `$attrs['data-slot']` forwarding (`c9c52322`, otherwise skipped here), and `data-slot="separator"` on the inner `B24Separator` is overwritten by its own literal root `data-slot` for the same reason. Fork adaptations: `ui` → `b24ui`, the header icon through `safeIcon()`, buttons on air colors (`neutral`/`subtle` providers → the default `air-secondary-no-accent`, the password toggle `air-tertiary-no-accent`, the submit `air-primary` for upstream's `primary`), the dictionary gains `eye` (`i-bx24-outline-observer`) and `eyeOff` (`i-bx24-outline-crossed-eye`) with their `icon-map.json` rows. **One deliberate divergence:** upstream's `separator` defaults to the literal `'or'` in every locale; here it has no literal default and falls back to the new `authForm.separator` message, added to all twenty locales — a port of an upstream commit that touches that default keeps the message. Removed it from the §1 "upstream only" list and re-derived both lists (186 upstream / 190 here). Last reviewed: 2026-11-30.

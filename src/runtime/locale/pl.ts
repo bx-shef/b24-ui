@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Ukryj hasło',
+      separator: 'lub',
       showPassword: 'Pokaż hasło',
       submit: 'Kontynuuj'
     },

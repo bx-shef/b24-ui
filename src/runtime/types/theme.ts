@@ -29,7 +29,7 @@ export type ThemeUI = {
 export interface ThemeDefaults {
   accordion?: Partial<ComponentTypes.AccordionProps>
   alert?: Partial<ComponentTypes.AlertProps>
-  // authForm?: Partial<ComponentTypes.AuthFormProps>
+  authForm?: Partial<ComponentTypes.AuthFormProps>
   avatar?: Partial<ComponentTypes.AvatarProps>
   avatarGroup?: Partial<ComponentTypes.AvatarGroupProps>
   badge?: Partial<ComponentTypes.BadgeProps>

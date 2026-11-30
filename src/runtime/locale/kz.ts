@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Құпиясөзді жасыру',
+      separator: 'немесе',
       showPassword: 'Құпиясөзді көрсету',
       submit: 'Жалғастыру'
     },

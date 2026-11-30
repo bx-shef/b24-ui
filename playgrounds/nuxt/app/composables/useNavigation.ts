@@ -6,7 +6,7 @@ const components = [
   'accordion',
   'advice',
   'alert',
-  // 'auth-form',
+  'auth-form',
   'avatar',
   'badge',
   // // 'banner',

@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Ẩn mật khẩu',
+      separator: 'hoặc',
       showPassword: 'Hiện mật khẩu',
       submit: 'Tiếp tục'
     },

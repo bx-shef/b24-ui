@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Şifreyi gizle',
+      separator: 'veya',
       showPassword: 'Şifreyi göster',
       submit: 'Devam et'
     },
