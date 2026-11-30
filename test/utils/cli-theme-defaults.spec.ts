@@ -83,14 +83,14 @@ describe('cli: ThemeDefaults registration', () => {
   })
 
   it('puts a new key ahead of the comments that belong to the next entry', async () => {
-    // `carousel` sorts between `card` and a run of commented-out entries; the
-    // comments must stay attached to what follows them.
+    // `changelogVersion` sorts between `carousel` and a run of commented-out
+    // entries; the comments must stay attached to what follows them.
     const file = scratchCopy()
     const before = readFileSync(file, 'utf-8')
-    expect(before).toContain('  // carousel?:')
-    await appendThemeDefault(file, 'carousel', 'CarouselProps')
+    expect(before).toContain('  // changelogVersion?:')
+    await appendThemeDefault(file, 'changelogVersion', 'ChangelogVersionProps')
     const after = readFileSync(file, 'utf-8')
-    expect(after).toContain('  card?: Partial<ComponentTypes.CardProps>\n  carousel?: Partial<ComponentTypes.CarouselProps>\n  // carousel?:')
+    expect(after).toContain('  carousel?: Partial<ComponentTypes.CarouselProps>\n  changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>\n  // changelogVersion?:')
   })
 
   it('is idempotent', async () => {
