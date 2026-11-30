@@ -1,18 +1,33 @@
+<script setup lang="ts">
+import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
+import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
+import TemplateMenu from './TemplateMenu.vue'
+</script>
 <template>
   <B24App>
-    <B24Header
-      ><template #left>
-        <a href="/" class="brandname">Дело и слово</a> </template
-      ><template #right>
-        <a href="https://www.bitrix24.ru/features/crm/">CRM в Битрикс24 ↗</a>
-      </template></B24Header
-    >
-    <RouterView />
-    <B24Footer
-      ><template #left> <span>Юридическое бюро · Демонстрационный пример</span></template
-      ><template #right
-        ><a href="https://dashboard.templates.bx-shef.by/">Другой пример: Лавка заказов →</a>
-      </template></B24Footer
-    >
+    <B24Header>
+      <template #left
+        ><RouterLink to="/" class="font-bold">Дело и слово</RouterLink><TemplateMenu
+      /></template>
+      <template #right
+        ><B24ColorModeButton /><B24Button
+          :icon="GitHubIcon"
+          color="air-tertiary-no-accent"
+          aria-label="GitHub"
+          to="https://github.com/bx-shef/b24-ui-template-starter-vue"
+      /></template>
+    </B24Header>
+    <B24Main><RouterView /></B24Main>
+    <B24Separator :icon="Bitrix24Icon" />
+    <B24Footer>
+      <template #left>Юридическое бюро · Демонстрационный пример</template>
+      <template #right
+        ><B24Button
+          :icon="GitHubIcon"
+          color="air-tertiary-no-accent"
+          aria-label="GitHub"
+          to="https://github.com/bx-shef/b24-ui-template-starter-vue"
+      /></template>
+    </B24Footer>
   </B24App>
 </template>

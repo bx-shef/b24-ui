@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
 import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
 import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
@@ -12,30 +11,22 @@ import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
 
 <template>
   <div>
-    <B24PageSection
-      :as="{ title: 'h1' }"
-      :b24ui="{
-        container: 'py-24 sm:py-32 lg:py-40',
-        title: 'mx-auto max-w-[20ch] text-balance text-[3rem] leading-none sm:text-[4.5rem] lg:text-[4.5rem]',
-        description: 'mx-auto max-w-3xl text-lg sm:text-xl',
-        links: 'gap-3'
-      }"
+    <B24PageHero
       title="Пробный урок без потерянных заявок"
       description="Как языковая школа ведёт ученика от первого звонка до пробного занятия и записи в группу."
       :links="[
         {
           label: 'Посмотреть маршрут',
           to: '#features',
-          color: 'air-secondary-accent-2',
-          icon: PlayLIcon
+          color: 'air-primary',
+          icon: ArrowRightLIcon
         },
         {
           label: 'Открыть код',
           to: 'https://github.com/bx-shef/b24-ui-template-starter',
           target: '_blank',
-          color: 'air-secondary-accent',
-          icon: GitHubIcon,
-          class: '[--ui-btn-icon-space:10px]'
+          color: 'air-secondary',
+          icon: GitHubIcon
         }
       ]"
     />
@@ -79,34 +70,25 @@ import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
     />
 
     <B24PageSection>
-      <B24PageCard
+      <B24PageCTA
         title="Как устроена онлайн-запись?"
-        description="Откройте описание онлайн-записи в Битрикс24: услуги, расписание и загрузка сотрудников."
+        description="Подготовьте услуги, расписание и загрузку сотрудников для записи на пробное занятие."
         variant="tinted-alt"
-        :b24ui="{
-          title: 'sm:text-5xl',
-          description: 'sm:text-2xl'
-        }"
-      >
-        <template #footer>
-          <div class="flex flex-wrap items-center gap-4 mt-2">
-            <B24Button
-              label="Онлайн-запись в Битрикс24"
-              to="https://www.bitrix24.ru/features/crm/booking/"
-              target="_blank"
-              color="air-boost"
-            >
-              <template #trailing>
-                <ArrowRightLIcon class="size-6" />
-              </template>
-            </B24Button>
-
-            <B24Link to="https://github.com/bx-shef/b24-ui-template-starter" target="_blank" is-action>
-              Исходный код
-            </B24Link>
-          </div>
-        </template>
-      </B24PageCard>
+        :links="[
+          {
+            label: 'Онлайн-запись в Битрикс24',
+            to: 'https://www.bitrix24.ru/features/crm/booking/',
+            color: 'air-primary',
+            icon: ArrowRightLIcon
+          },
+          {
+            label: 'Исходный код',
+            to: 'https://github.com/bx-shef/b24-ui-template-starter',
+            color: 'air-secondary',
+            icon: GitHubIcon
+          }
+        ]"
+      />
     </B24PageSection>
   </div>
 </template>

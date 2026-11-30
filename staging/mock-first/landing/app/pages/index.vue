@@ -9,62 +9,57 @@ const sent = ref(false)
 </script>
 
 <template>
-  <B24Container class="grid gap-10 py-8 text-(--ui-color-base-0)">
-    <section class="intro">
-      <h1>Кухня по вашим размерам</h1>
-      <p>Как проходит заказ кухни: от заявки на замер и согласования проекта до монтажа и приёмки.</p>
-      <div class="intro-actions">
-        <B24Button to="#request" label="Запросить замер" /><B24Button
-          to="#benefits"
-          label="Этапы заказа"
-        />
-      </div>
-    </section>
-    <section id="project" tabindex="-1" class="project">
-      <img
+  <main>
+    <B24PageHero
+      title="Кухня по вашим размерам"
+      description="Как проходит заказ кухни: от заявки на замер и согласования проекта до монтажа и приёмки."
+      :links="[
+        { to: '#request', label: 'Запросить замер', color: 'air-primary' },
+        { to: '#benefits', label: 'Этапы заказа', color: 'air-secondary' }
+      ]"
+    />
+    <B24PageSection id="project" tabindex="-1" title="Проект кухни · Линия" orientation="horizontal"
+      ><template #body>
+        <dl>
+          <div>
+            <dt>Планировка</dt>
+            <dd>Угловая</dd>
+          </div>
+          <div>
+            <dt>Фасады</dt>
+            <dd>Шпон дуба</dd>
+          </div>
+          <div>
+            <dt>Размер по стенам</dt>
+            <dd>3,2 × 2,1 м</dd>
+          </div>
+        </dl> </template
+      ><img
         class="project-photo"
         src="/kitchen.webp"
         width="1440"
         height="810"
         alt="Угловая кухня со шпонированными фасадами и каменной столешницей"
-      >
-      <h2>Проект кухни · Линия</h2>
-      <dl>
-        <div>
-          <dt>Планировка</dt>
-          <dd>Угловая</dd>
-        </div>
-        <div>
-          <dt>Фасады</dt>
-          <dd>Шпон дуба</dd>
-        </div>
-        <div>
-          <dt>Размер по стенам</dt>
-          <dd>3,2 × 2,1 м</dd>
-        </div>
-      </dl>
-    </section>
-    <section aria-labelledby="benefits" class="grid gap-4">
-      <h2 id="benefits" class="text-2xl font-bold">Этапы заказа</h2>
-      <B24PageGrid>
-        <B24PageCard v-for="benefit in benefits" :key="benefit.title" v-bind="benefit" />
-      </B24PageGrid>
-    </section>
-    <B24PageSection
+    ></B24PageSection>
+    <B24PageSection id="benefits" title="Этапы заказа"
+      ><B24PageGrid
+        ><B24PageCard v-for="benefit in benefits" :key="benefit.title" v-bind="benefit" /></B24PageGrid
+    ></B24PageSection>
+    <B24PageCTA
       id="request"
       tabindex="-1"
       title="Заявка на замер"
       description="Оставьте тестовый адрес, чтобы проверить оформление заявки."
-      ><B24PageCard>
+      ><template #body>
         <form class="grid justify-items-start gap-3" @submit.prevent="sent = true">
           <label class="grid gap-1">
             Email для подтверждения (демо)
             <B24Input v-model="email" type="email" required @update:model-value="sent = false" />
           </label>
-          <B24Button type="submit" label="Отправить заявку" />
+          <B24Button type="submit" color="air-primary" label="Отправить заявку" />
           <p v-if="sent" role="status">Демо-заявка на замер принята локально. Письмо не отправляется.</p>
         </form>
-      </B24PageCard></B24PageSection
+      </template></B24PageCTA
     >
-  </B24Container>
+  </main>
 </template>
