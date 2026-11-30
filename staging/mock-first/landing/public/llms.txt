@@ -4,6 +4,7 @@
 
 Отрасль: Столярная студия. Все записи демонстрационные. Подключение к порталу не требуется.
 
+- [Демонстрационная акция на монтаж кухни в Минске](https://landing.templates.bx-shef.by/offers)
 - [Интерактивный пример](https://landing.templates.bx-shef.by/)
 - [Сайты и магазины в Битрикс24](https://www.bitrix24.ru/features/crm/sites/)
 - [Код шаблона](https://github.com/bx-shef/b24-ui-template-landing)

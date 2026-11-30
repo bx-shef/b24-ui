@@ -11,11 +11,20 @@ watch(
     open.value = false
   }
 )
-const links = [
-  { label: 'Проект', to: '#project' },
-  { label: 'Этапы', to: '#benefits' },
-  { label: 'Запросить замер', to: '#request' }
-]
+const links = computed(() =>
+  route.path === '/offers'
+    ? [
+        { label: 'Цены', to: { path: route.path, query: route.query, hash: '#prices' } },
+        { label: 'Подбор', to: { path: route.path, query: route.query, hash: '#selection' } },
+        { label: 'Условия акции', to: { path: route.path, query: route.query, hash: '#conditions' } }
+      ]
+    : [
+        { label: 'Акция на монтаж', to: '/offers' },
+        { label: 'Проект', to: '#project' },
+        { label: 'Этапы', to: '#benefits' },
+        { label: 'Запросить замер', to: '#request' }
+      ]
+)
 </script>
 <template>
   <B24App>
