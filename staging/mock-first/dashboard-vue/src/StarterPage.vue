@@ -1,16 +1,28 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { loadDeals, profile } from './utils/deals'
+import { useRoute } from 'vue-router'
+import WorkspaceDetails from './WorkspaceDetails.vue'
+import { loadDeals } from './utils/deals'
 import type { Deal } from './utils/deals'
 
-const sections = ['Сделки', 'Входящие', 'Клиенты', 'Настройки'] as const
-const section = ref<(typeof sections)[number]>('Сделки')
+const sections = [
+  { label: 'Сделки', to: '/' },
+  { label: 'Входящие', to: '/inbox' },
+  { label: 'Клиенты', to: '/customers' },
+  { label: 'Настройки', to: '/settings' }
+]
+const route = useRoute()
+const section = computed(
+  () =>
+    sections.find(
+      (item) => item.to === route.path || (item.to !== '/' && route.path.startsWith(item.to + '/'))
+    )?.label ?? 'Сделки'
+)
 const query = ref('')
 const period = ref('all')
 const descending = ref(true)
 const loading = ref(false)
 const error = ref('')
-const notifications = ref(profile.notifications)
 const deals = ref<Deal[]>([])
 void refresh()
 const columns = [
@@ -41,22 +53,27 @@ async function refresh(fail = false) {
   }
 }
 const stages = ['Замер', 'Эскиз', 'Монтаж']
-const pipeline = computed(() =>
-  stages.map((label) => ({
-    label,
-    count: filtered.value.filter((deal) => deal.stage === label).length
-  }))
-)
+const totals = computed(() => filtered.value.reduce((sum, item) => sum + item.amount, 0))
+const daily = computed(() => {
+  const amounts = new Map<string, number>()
+  for (const item of filtered.value) amounts.set(item.date, (amounts.get(item.date) ?? 0) + item.amount)
+  return Array.from(amounts)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, amount]) => ({ date, amount }))
+})
+const currency = (value: number) =>
+  new Intl.NumberFormat('ru-RU', {
+    style: 'currency',
+    currency: 'BYN',
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0
+  }).format(value)
 const menuOpen = ref(false)
 const collapsed = ref(false)
 </script>
 
 <template>
-  <B24DashboardGroup
-    as="main"
-    :persistent="false"
-    class="relative inset-auto overflow-visible min-h-[72vh]"
-  >
+  <B24DashboardGroup as="main" :persistent="false">
     <B24DashboardSidebar
       v-model:open="menuOpen"
       v-model:collapsed="collapsed"
@@ -64,61 +81,57 @@ const collapsed = ref(false)
       :collapsed-size="64"
       :b24ui="{ root: 'min-h-0', body: 'min-w-0' }"
     >
-      <template #header
-        ><B24DashboardSidebarCollapse
+      <template #header="{ collapsed: compact }">
+        <B24Button v-if="!compact" to="/" label="Контур мебели" color="air-tertiary-no-accent" />
+        <B24DashboardSidebarCollapse
           class="hidden lg:inline-flex"
           aria-label="Свернуть или развернуть панель"
       /></template>
       <template #default="{ collapsed: compact }">
         <nav v-if="!compact" aria-label="Разделы" class="grid gap-2">
-          <strong>Рабочее место</strong>
           <B24Button
             v-for="item in sections"
-            :key="item"
-            :label="item"
-            :aria-pressed="section === item"
-            @click="
-              () => {
-                section = item
-                menuOpen = false
-              }
-            "
+            :key="item.to"
+            :label="item.label"
+            :to="item.to"
+            :aria-current="section === item.label ? 'page' : undefined"
+            :color="section === item.label ? 'air-selection' : 'air-tertiary-no-accent'"
+            @click="menuOpen = false"
+          /></nav
+      ></template>
+      <template #footer="{ collapsed: compact }"
+        ><nav v-if="!compact" aria-label="Ресурсы" class="grid gap-1">
+          <B24Button
+            color="air-tertiary-no-accent"
+            label="Возможности Битрикс24"
+            to="https://www.bitrix24.ru/features/tasks/"
+          />
+          <B24Button
+            color="air-tertiary-no-accent"
+            label="Следующий пример"
+            to="https://docs.templates.bx-shef.by/"
           /></nav
       ></template>
     </B24DashboardSidebar>
     <B24DashboardPanel :b24ui="{ root: 'min-h-0' }">
-      <div class="lg:hidden px-4 pt-3">
-        <B24Button label="Меню разделов" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen" />
-      </div>
-      <div class="workspace-main">
-        <h1>Заказы мебельной мастерской</h1>
+      <B24DashboardNavbar
+        :title="section === 'Сделки' ? 'Заказы мебельной мастерской' : section"
+        :toggle="false"
+      >
+        <template #toggle
+          ><B24Button
+            class="lg:hidden"
+            aria-label="Меню разделов"
+            label="Меню"
+            :aria-expanded="menuOpen"
+            @click="menuOpen = !menuOpen"
+        /></template>
+        <template v-if="section === 'Сделки'" #right
+          ><B24Button color="air-primary" label="Обновить" :disabled="loading" @click="refresh()"
+        /></template>
+      </B24DashboardNavbar>
+      <div class="workspace-main min-h-0 flex-1 overflow-auto">
         <section v-if="section === 'Сделки'" class="grid min-w-0 gap-4">
-          <h2 class="text-xl font-bold">Сделки</h2>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <B24Card
-              ><span class="metric-label">Заказов в выборке</span
-              ><strong class="metric-value">{{ filtered.length }}</strong></B24Card
-            >
-            <B24Card
-              ><span class="metric-label">Стоимость заказов, BYN</span
-              ><strong class="metric-value">{{
-                filtered.reduce((total, deal) => total + deal.amount, 0).toLocaleString('ru-RU')
-              }}</strong></B24Card
-            >
-          </div>
-          <section class="pipeline" aria-label="Распределение заказов по стадиям">
-            <h2>Заказы по стадиям</h2>
-            <div v-for="stage in pipeline" :key="stage.label" class="stage">
-              <span>{{ stage.label }}</span><meter
-                :aria-label="stage.label"
-                :min="0"
-                :max="filtered.length || 1"
-                :value="stage.count"
-              >
-                {{ stage.count }}</meter
-              ><strong>{{ stage.count }}</strong>
-            </div>
-          </section>
           <B24DashboardToolbar class="h-auto flex-wrap justify-start items-end gap-4 py-3">
             <B24FormField label="Фильтр по названию">
               <B24Input v-model="query" />
@@ -136,10 +149,49 @@ const collapsed = ref(false)
               @click="descending = !descending"
             />
           </B24DashboardToolbar>
-          <div class="flex flex-wrap gap-2">
-            <B24Button label="Обновить" :disabled="loading" @click="refresh()" />
-            <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
+          <h2 class="text-xl font-bold">Сделки</h2>
+          <div class="grid gap-4 grid-cols-2 xl:grid-cols-4">
+            <B24Card
+              ><span class="metric-label">Заказов в выборке</span
+              ><strong class="metric-value">{{ filtered.length }}</strong></B24Card
+            >
+            <B24Card
+              ><span class="metric-label">Стоимость заказов, BYN</span
+              ><strong class="metric-value">{{ totals.toLocaleString('ru-RU') }}</strong></B24Card
+            >
+            <B24Card
+              ><span class="metric-label">Средний заказ</span
+              ><strong class="metric-value">{{
+                currency(filtered.length ? totals / filtered.length : 0)
+              }}</strong></B24Card
+            >
+            <B24Card
+              ><span class="metric-label">На монтаже</span
+              ><strong class="metric-value">{{
+                filtered.filter((item) => item.stage === 'Монтаж').length
+              }}</strong></B24Card
+            >
           </div>
+          <B24Card v-if="daily.length" :b24ui="{ body: 'p-0 overflow-hidden' }">
+            <template #header
+              ><h2>Стоимость заказов по датам</h2>
+              <strong class="text-2xl">{{ currency(totals) }}</strong></template
+            >
+            <B24Chart
+              :type="daily.length === 1 ? 'bar' : 'area'"
+              curve="monotone"
+              :data="daily"
+              index="date"
+              :categories="[{ key: 'amount', label: 'Заказы', color: 'air-primary' }]"
+              :x-axis="false"
+              :y-axis="false"
+              :grid="true"
+              :format="currency"
+              :aspect-ratio="3"
+              :initial-width="1152"
+              aria-label="Стоимость заказов по датам"
+            />
+          </B24Card>
           <p v-if="loading" role="status">Загрузка сделок…</p>
           <div v-else-if="error" class="grid justify-items-start gap-2">
             <p role="alert">{{ error }}</p>
@@ -149,19 +201,19 @@ const collapsed = ref(false)
             <B24Table :data="filtered" :columns="columns" class="min-w-[32rem]" />
           </div>
           <p v-else role="status">Сделки по этому запросу отсутствуют.</p>
+          <details>
+            <summary>Заказы по стадиям</summary>
+            <ul class="grid gap-1 py-2">
+              <li v-for="label in stages" :key="label">
+                {{ label }} · {{ filtered.filter((item) => item.stage === label).length }}
+              </li>
+            </ul>
+          </details>
+          <div class="flex flex-wrap gap-2">
+            <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
+          </div>
         </section>
-        <B24Card v-else-if="section === 'Входящие'"> Нет новых входящих сообщений. </B24Card>
-        <B24Card v-else-if="section === 'Клиенты'">
-          <ul class="list-inside list-disc">
-            <li>Мастерская «Линия»</li>
-            <li>Студия «Дуб»</li>
-          </ul>
-        </B24Card>
-        <B24Card v-else>
-          <p>{{ profile.name }}</p>
-          <label><input v-model="notifications" type="checkbox" > Уведомления</label>
-        </B24Card>
-      </div>
-    </B24DashboardPanel></B24DashboardGroup
-  >
+        <WorkspaceDetails v-show="section !== 'Сделки'" :path="route.path" />
+      </div> </B24DashboardPanel
+  ></B24DashboardGroup>
 </template>

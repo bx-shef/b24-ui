@@ -32,6 +32,8 @@ npm run preview
 
 ## Предпросмотр
 
+[Вся страница на компьютере](screenshots/desktop-full.png) · [Вся страница на телефоне](screenshots/mobile-full.png)
+
 ![От запроса до первой консультации](screenshots/desktop.png)
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt)

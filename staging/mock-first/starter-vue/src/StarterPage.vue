@@ -1,39 +1,92 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
+import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
+import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
+import TaskIcon from '@bitrix24/b24icons-vue/button/TaskIcon'
+import AppsIcon from '@bitrix24/b24icons-vue/solid/AppsIcon'
+import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
+import ShieldCheckedIcon from '@bitrix24/b24icons-vue/outline/ShieldCheckedIcon'
+import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
 const ready = ref(false)
-const steps = [
-  {
-    title: 'Зарегистрировать запрос',
-    description: 'Укажите тему обращения, контакт и крайний срок ответа.'
-  },
-  { title: 'Собрать материалы', description: 'Запросите договор и переписку по делу.' },
-  { title: 'Назначить встречу', description: 'Согласуйте дату консультации и ответственного юриста.' }
-]
 </script>
-<template>
-  <main>
-    <B24PageSection
-      :as="{ title: 'h1' }"
-      title="От запроса до первой консультации"
-      description="Приёмная юридического бюро: зарегистрируйте обращение, соберите документы и согласуйте время консультации."
-      :b24ui="{ title: 'text-[3rem] sm:text-[4.5rem] lg:text-[4.5rem] leading-none', links: 'gap-3' }"
-    >
-      <template #links
-        ><B24Button href="#intake" label="Открыть памятку" /><B24Button
-          to="https://github.com/bx-shef/b24-ui-template-starter-vue"
-          label="Исходный код"
-      /></template>
-    </B24PageSection>
 
-    <B24Container id="intake">
-      <h2 class="section-head">Первичный приём</h2>
-      <B24PageGrid><B24PageCard v-for="step in steps" :key="step.title" v-bind="step" /></B24PageGrid>
-      <B24Card class="mt-8"
-        ><h2 class="text-xl font-bold">Перед консультацией</h2>
-        <p class="my-3">Проверьте комплект документов и подтвердите готовность карточки.</p>
-        <B24Button label="Подтвердить готовность" @click="ready = true" />
-        <p v-if="ready" role="status">Карточка готова к передаче юристу.</p>
-      </B24Card>
-    </B24Container>
-  </main>
+<template>
+  <div>
+    <B24PageHero
+      title="От запроса до первой консультации"
+      description="Приёмная юридического бюро регистрирует обращение, собирает документы и согласует встречу."
+      :links="[
+        {
+          label: 'Открыть памятку',
+          to: '#intake',
+          color: 'air-primary',
+          icon: ArrowRightLIcon
+        },
+        {
+          label: 'Открыть код',
+          to: 'https://github.com/bx-shef/b24-ui-template-starter-vue',
+          target: '_blank',
+          color: 'air-secondary',
+          icon: GitHubIcon
+        }
+      ]"
+    />
+
+    <B24PageSection
+      id="intake"
+      title="Первичный приём"
+      description="Шесть шагов приёмной от первого звонка до передачи дела юристу."
+      :features="[
+        {
+          icon: RocketIcon,
+          title: 'Принять обращение',
+          description: 'Запишите имя и контакт доверителя в карточку обращения.'
+        },
+        {
+          icon: PaletteIcon,
+          title: 'Описать вопрос',
+          description: 'Уточните предмет спора и желаемый результат консультации.'
+        },
+        {
+          icon: TaskIcon,
+          title: 'Проверить сроки',
+          description: 'Отметьте дату заседания или срок ответа на претензию.'
+        },
+        {
+          icon: AppsIcon,
+          title: 'Собрать документы',
+          description: 'Приложите договор, акты и переписку по делу.'
+        },
+        {
+          icon: CodeIcon,
+          title: 'Назначить юриста',
+          description: 'Выберите специалиста по профилю обращения.'
+        },
+        {
+          icon: ShieldCheckedIcon,
+          title: 'Согласовать встречу',
+          description: 'Подтвердите время и отправьте доверителю список документов.'
+        }
+      ]"
+    />
+
+    <B24PageSection>
+      <B24PageCTA
+        title="Карточка готова к консультации?"
+        description="Проверьте комплект документов и передайте обращение ответственному юристу."
+        variant="tinted-alt"
+      >
+        <template #links>
+          <B24Button color="air-primary" label="Подтвердить готовность" @click="ready = true" />
+          <B24Button
+            color="air-secondary"
+            label="CRM в Битрикс24"
+            to="https://www.bitrix24.ru/features/crm/"
+          />
+        </template>
+        <template v-if="ready" #body><p role="status">Карточка готова к передаче юристу.</p></template>
+      </B24PageCTA>
+    </B24PageSection>
+  </div>
 </template>

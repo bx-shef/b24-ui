@@ -64,6 +64,13 @@ const tgLink = computed(() => {
           Классная комната · Пример для школы • &copy; {{ new Date().getFullYear() }}
         </ProseP>
       </template>
+      <template #right
+        ><B24Button
+          :icon="GitHubIcon"
+          color="air-tertiary-no-accent"
+          aria-label="GitHub"
+          to="https://github.com/bx-shef/b24-ui-template-starter"
+      /></template>
     </B24Footer>
   </B24App>
 </template>
