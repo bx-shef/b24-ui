@@ -66,8 +66,12 @@ export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string,
   })
 
   if (options.search) {
-    const needle = options.search.toLowerCase()
-    results = results.filter(page => page.title?.toLowerCase().includes(needle) || page.description?.toLowerCase().includes(needle))
+    // Как у nuxt/ui: каждое слово запроса должно найтись в заголовке, пути или описании.
+    const terms = options.search.toLowerCase().split(/\s+/).filter(Boolean)
+    results = results.filter((page) => {
+      const haystack = `${page.title ?? ''} ${page.path} ${page.description ?? ''}`.toLowerCase()
+      return terms.every(term => haystack.includes(term))
+    })
   }
 
   return { ...uiMeta(), pages: results.sort((a, b) => a.path.localeCompare(b.path)), total: results.length }

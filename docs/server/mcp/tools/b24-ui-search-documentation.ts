@@ -15,7 +15,7 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: {
-    search: z.string().optional().describe('Search term to filter pages by title or description'),
+    search: z.string().optional().describe('Search terms to filter pages by title, path or description. Every term has to match.'),
     section: z.string().optional().describe('Filter by documentation section (e.g., "getting-started", "components", "composables")')
   },
   inputExamples: [
