@@ -650,40 +650,6 @@ exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
 </div>"
 `;
 
-exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <!--v-if-->
-  <div data-slot="body" class="flex flex-col min-w-0">
-    <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="truncate text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</div><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
-      <!--v-if--></span>
-    </div>
-    <div data-slot="description" class="text-(length:--ui-font-size-xl) text-pretty mt-2 text-(--ui-color-design-outline-content-secondary)">Description</div>
-    <div data-slot="priceWrapper" class="flex items-center gap-1 mt-6">
-      <div data-slot="discount" class="line-through text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) text-(--ui-color-design-outline-content-secondary)">249 BYN</div>
-      <div data-slot="price" class="text-5xl sm:text-6xl font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">199 BYN</div>
-      <div data-slot="billing" class="flex flex-col justify-between min-w-0"><span data-slot="billingPeriod" class="truncate text-(length:--ui-font-size-xs) font-(--ui-font-weight-medium) text-(--ui-color-design-outline-content)">billed annually</span><span data-slot="billingCycle" class="truncate text-(length:--ui-font-size-xs) font-(--ui-font-weight-medium) text-(--ui-color-design-outline-content-secondary)">/month</span></div>
-    </div>
-    <ul data-slot="features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
-      <li data-slot="feature" class="flex items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="featureIcon" class="size-5 shrink-0 text-(--ui-color-design-outline-content-icon)"></svg><span data-slot="featureTitle" class="text-(length:--ui-font-size-md) truncate text-(--ui-color-design-outline-content-secondary)">Feature 1</span></li>
-      <li data-slot="feature" class="flex items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="featureIcon" class="size-5 shrink-0 text-(--ui-color-design-outline-content-icon)"></svg><span data-slot="featureTitle" class="text-(length:--ui-font-size-md) truncate text-(--ui-color-design-outline-content-secondary)">Feature 2</span></li>
-      <li data-slot="feature" class="flex items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="featureIcon" class="size-5 shrink-0 text-(--ui-color-design-outline-content-icon)"></svg><span data-slot="featureTitle" class="text-(length:--ui-font-size-md) truncate text-(--ui-color-design-outline-content-secondary)">Feature 3</span></li>
-    </ul>
-  </div>
-  <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
-    <div data-slot="tagline" class="text-(length:--ui-font-size-xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-filled ui-btn-lg w-full rounded-(--ui-btn-radius) normal-case --air">
-      <!--v-if-->
-      <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
-        <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Buy now</span></span>
-        <!--v-if-->
-      </div>
-    </button>
-    <div data-slot="terms" class="text-(length:--ui-font-size-xs)/5 text-center text-balance text-(--ui-color-design-outline-content-secondary)">Terms</div>
-  </div>
-</div>"
-`;
-
 exports[`PricingPlan > renders with price correctly 1`] = `
 "<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
   <!--v-if-->

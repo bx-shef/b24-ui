@@ -29,7 +29,6 @@ describe('PricingPlans', () => {
     ['with orientation vertical', { props: { ...props, orientation: 'vertical' } }],
     ['with compact', { props: { ...props, compact: true } }],
     ['with scale', { props: { ...props, scale: true } }],
-    ['with compact and scale', { props: { ...props, compact: true, scale: true } }],
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'gap-y-12' } }],
     // Slots
@@ -41,5 +40,14 @@ describe('PricingPlans', () => {
       props
     })
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+  // `scale` widens the gap only without `compact` (the docs say so); as a
+  // snapshot this case would equal `with compact` (#454), so it is asserted here.
+  it('ignores scale when compact', async () => {
+    const compact = await mountSuspended(PricingPlans, { props: { ...props, compact: true } })
+    const both = await mountSuspended(PricingPlans, { props: { ...props, compact: true, scale: true } })
+
+    expect(both.classes()).toEqual(compact.classes())
+    expect(both.classes()).not.toContain('lg:gap-x-13')
   })
 })

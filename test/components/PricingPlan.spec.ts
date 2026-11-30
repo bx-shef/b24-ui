@@ -8,7 +8,8 @@ import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
 
 describe('PricingPlan', () => {
   const variants = Object.keys(theme.variants.variant) as any
-  const orientations = Object.keys(theme.variants.orientation) as any
+  // `vertical` is the default and renders what `with variant outline` renders (#454)
+  const orientations = Object.keys(theme.variants.orientation).filter(orientation => orientation !== 'vertical') as any
 
   const props = {
     title: 'Title',
