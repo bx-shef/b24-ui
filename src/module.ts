@@ -216,7 +216,7 @@ export default defineNuxtModule<ModuleOptions>({
                 'collapsible': 'ProseCollapsible',
                 'field': 'ProseField',
                 'field-group': 'ProseFieldGroup',
-                // 'icon': 'ProseIcon',
+                'icon': 'ProseIcon',
                 'kbd': 'ProseKbd',
                 'note': 'ProseNote',
                 'prompt': 'ProsePrompt',

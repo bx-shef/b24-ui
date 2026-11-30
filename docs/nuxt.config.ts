@@ -218,7 +218,7 @@ const pages = [
   '/docs/typography/collapsible/',
   '/docs/typography/field/',
   '/docs/typography/field-group/',
-  // '/docs/typography/icon/',
+  '/docs/typography/icon/',
   '/docs/typography/kbd/',
   '/docs/typography/steps/',
   '/docs/typography/tabs/',
