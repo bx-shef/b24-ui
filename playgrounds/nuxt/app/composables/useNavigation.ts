@@ -57,7 +57,7 @@ const components = [
   'link',
   'listbox',
   'locale',
-  // 'marquee',
+  'marquee',
   'modal',
   'navigation-menu',
   // 'page-anchors',

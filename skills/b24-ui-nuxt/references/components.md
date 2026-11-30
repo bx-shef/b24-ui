@@ -1,6 +1,6 @@
 # Компоненты
 
-Краткий индекс 130+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
+Краткий индекс 140+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
 
 ## Раскладка
 
@@ -28,6 +28,7 @@
 | `B24Banner` | Липкая полоса объявлений для всего приложения | [banner.md](https://b24-ui.bx-shef.by/raw/docs/components/banner.md) |
 | `B24Chip` | Точка-уведомление поверх дочернего элемента | [chip.md](https://b24-ui.bx-shef.by/raw/docs/components/chip.md) |
 | `B24Kbd` | Отображение клавиши | [kbd.md](https://b24-ui.bx-shef.by/raw/docs/components/kbd.md) |
+| `B24Marquee` | Бегущая строка из слота по умолчанию: `orientation`, `reverse`, `pause-on-hover`, `repeat` (по умолчанию 4), затенение краёв `overlay`; при `prefers-reduced-motion` стоит на месте | [marquee.md](https://b24-ui.bx-shef.by/raw/docs/components/marquee.md) |
 | `B24Separator` | Разделительная линия с необязательной подписью | [separator.md](https://b24-ui.bx-shef.by/raw/docs/components/separator.md) |
 | `B24Skeleton` | Заглушка на время загрузки | [skeleton.md](https://b24-ui.bx-shef.by/raw/docs/components/skeleton.md) |
 | `B24Progress` | Индикатор выполнения | [progress.md](https://b24-ui.bx-shef.by/raw/docs/components/progress.md) |
