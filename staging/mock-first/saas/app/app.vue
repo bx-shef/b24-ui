@@ -6,7 +6,7 @@ useSeoMeta({ ogUrl: () => canonical.value })
 useColorMode()
 
 const links = [
-  { to: '/', label: 'Тарифы' },
+  { to: '/pricing', label: 'Тарифы' },
   { to: '/docs', label: 'Документация' },
   { to: '/blog', label: 'Блог' },
   { to: '/changelog', label: 'История изменений' },

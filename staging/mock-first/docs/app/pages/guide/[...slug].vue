@@ -37,25 +37,34 @@ useSeoMeta({
 <template>
   <B24Container
     v-if="page"
-    class="grid gap-6 py-8 text-(--ui-color-base-0) md:grid-cols-[12rem_minmax(0,1fr)]"
+    class="grid gap-6 py-8 text-(--ui-color-base-0) lg:grid-cols-[12rem_minmax(0,1fr)_12rem] items-start"
   >
-    <aside class="grid content-start gap-4">
+    <div class="grid gap-4">
       <B24ContentSearchButton label="Поиск по статьям" :collapsed="false" :kbds="[]" />
       <B24ContentSearch :links="searchLinks" title="Поиск по статьям" placeholder="Название статьи" />
-      <B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи" />
-    </aside>
-    <article class="grid gap-4">
+      <B24PageAside
+        ><B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи"
+      /></B24PageAside>
+      <details class="lg:hidden">
+        <summary>Разделы справочника</summary>
+        <B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи" />
+      </details>
+    </div>
+    <B24PageBody as="article" class="min-w-0 grid gap-4 mt-0">
       <h1 class="text-3xl font-bold">
         {{ page.title }}
       </h1>
+
+      <ContentRenderer :value="page" class="grid gap-3" />
+      <B24ContentSurround v-if="surround" :surround="surround" />
+      <a :href="'/api/raw/' + route.params.slug?.[0]" class="underline">Исходный Markdown</a>
+    </B24PageBody>
+    <aside aria-label="Содержание статьи">
       <B24ContentToc
         v-if="page.body.toc?.links.length"
         :links="page.body.toc.links"
         title="Содержание"
       />
-      <ContentRenderer :value="page" class="grid gap-3" />
-      <B24ContentSurround v-if="surround" :surround="surround" />
-      <a :href="'/api/raw/' + route.params.slug?.[0]" class="underline">Исходный Markdown</a>
-    </article>
+    </aside>
   </B24Container>
 </template>

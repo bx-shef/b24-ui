@@ -20,7 +20,7 @@ const sent = ref(false)
         />
       </div>
     </section>
-    <section class="project">
+    <section id="project" tabindex="-1" class="project">
       <img
         class="project-photo"
         src="/kitchen.webp"
@@ -50,16 +50,21 @@ const sent = ref(false)
         <B24PageCard v-for="benefit in benefits" :key="benefit.title" v-bind="benefit" />
       </B24PageGrid>
     </section>
-    <B24Card id="request">
-      <h2 class="mb-3 text-xl font-bold">Заявка на замер</h2>
-      <form class="grid justify-items-start gap-3" @submit.prevent="sent = true">
-        <label class="grid gap-1">
-          Email для подтверждения (демо)
-          <B24Input v-model="email" type="email" required @update:model-value="sent = false" />
-        </label>
-        <B24Button type="submit" label="Отправить заявку" />
-        <p v-if="sent" role="status">Демо-заявка на замер принята локально. Письмо не отправляется.</p>
-      </form>
-    </B24Card>
+    <B24PageSection
+      id="request"
+      tabindex="-1"
+      title="Заявка на замер"
+      description="Оставьте тестовый адрес, чтобы проверить оформление заявки."
+      ><B24PageCard>
+        <form class="grid justify-items-start gap-3" @submit.prevent="sent = true">
+          <label class="grid gap-1">
+            Email для подтверждения (демо)
+            <B24Input v-model="email" type="email" required @update:model-value="sent = false" />
+          </label>
+          <B24Button type="submit" label="Отправить заявку" />
+          <p v-if="sent" role="status">Демо-заявка на замер принята локально. Письмо не отправляется.</p>
+        </form>
+      </B24PageCard></B24PageSection
+    >
   </B24Container>
 </template>

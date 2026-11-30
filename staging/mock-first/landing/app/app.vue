@@ -10,6 +10,9 @@ useColorMode()
   <B24App>
     <header class="brandbar">
       <a href="/" class="brandname">Форма дерева</a>
+      <nav class="flex flex-wrap gap-4" aria-label="На странице">
+        <a href="#project">Проект</a><a href="#benefits">Этапы</a><a href="#request">Запросить замер</a>
+      </nav>
       <a href="https://www.bitrix24.ru/features/crm/sites/">Сайты и магазины в Битрикс24 ↗</a>
     </header>
     <NuxtPage />
