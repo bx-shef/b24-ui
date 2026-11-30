@@ -1,11 +1,13 @@
 ---
 title: Marquee
-description: 'Бесконечная бегущая строка из любого содержимого.'
-category: element
+description: 'Бегущая строка: бесконечная прокрутка логотипов, отзывов или снимков экрана.'
+category: data
 keywords:
   - бегущая строка
   - прокрутка
-  - карусель логотипов
+  - лента логотипов
+  - ticker
+  - scroller
 links:
   - label: GitHub
     iconName: GitHubIcon
@@ -25,28 +27,32 @@ prettier: true
 slots:
   default: |
 
-    <B24Icon name="i-bx24-common-service-bitrix24" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-google" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-microsoft" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-apple" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-dropbox" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-yandex" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-crm" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-tasks" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-chats-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-calendar-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-disk" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-mail" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-robot" class="size-10 shrink-0" />
 ---
-:b24-icon{name="i-bx24-common-service-bitrix24" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-google" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-microsoft" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-apple" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-dropbox" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-yandex" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-crm" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-tasks" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-chats-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-calendar-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-disk" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-mail" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-robot" class="size-10 shrink-0"}
 ::
 
 ::tip
-Если в системе включено «Уменьшить движение», прокрутки нет — содержимое стоит на месте.
+Если пользователь просит меньше движения (`prefers-reduced-motion`), анимация выключается и содержимое стоит на месте.
 ::
 
 ### Пауза при наведении {#pause-on-hover}
 
-Пропс `pause-on-hover` останавливает прокрутку, пока на строку наведён указатель.
+Пропс `pause-on-hover` останавливает прокрутку, пока указатель над содержимым.
 
 ::component-code
 ---
@@ -56,24 +62,28 @@ props:
 slots:
   default: |
 
-    <B24Icon name="i-bx24-common-service-bitrix24" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-google" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-microsoft" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-apple" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-dropbox" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-yandex" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-crm" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-tasks" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-chats-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-calendar-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-disk" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-mail" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-robot" class="size-10 shrink-0" />
 ---
-:b24-icon{name="i-bx24-common-service-bitrix24" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-google" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-microsoft" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-apple" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-dropbox" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-yandex" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-crm" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-tasks" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-chats-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-calendar-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-disk" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-mail" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-robot" class="size-10 shrink-0"}
 ::
 
 ### Обратное направление {#reverse}
 
-Пропс `reverse` меняет направление прокрутки.
+Пропс `reverse` прокручивает содержимое в обратную сторону.
 
 ::component-code
 ---
@@ -83,24 +93,28 @@ props:
 slots:
   default: |
 
-    <B24Icon name="i-bx24-common-service-bitrix24" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-google" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-microsoft" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-apple" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-dropbox" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-yandex" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-crm" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-tasks" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-chats-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-calendar-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-disk" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-mail" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-robot" class="size-10 shrink-0" />
 ---
-:b24-icon{name="i-bx24-common-service-bitrix24" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-google" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-microsoft" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-apple" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-dropbox" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-yandex" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-crm" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-tasks" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-chats-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-calendar-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-disk" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-mail" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-robot" class="size-10 shrink-0"}
 ::
 
 ### Ориентация {#orientation}
 
-Пропс `orientation` прокручивает содержимое по вертикали.
+Пропс `orientation` задаёт направление прокрутки. По умолчанию `horizontal`.
 
 ::component-code
 ---
@@ -111,24 +125,28 @@ props:
 slots:
   default: |
 
-    <B24Icon name="i-bx24-common-service-bitrix24" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-google" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-microsoft" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-apple" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-dropbox" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-yandex" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-crm" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-tasks" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-chats-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-calendar-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-disk" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-mail" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-robot" class="size-10 shrink-0" />
 ---
-:b24-icon{name="i-bx24-common-service-bitrix24" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-google" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-microsoft" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-apple" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-dropbox" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-yandex" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-crm" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-tasks" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-chats-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-calendar-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-disk" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-mail" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-robot" class="size-10 shrink-0"}
 ::
 
 ### Повторы {#repeat}
 
-Пропс `repeat` задаёт, сколько раз содержимое повторяется в строке. По умолчанию — 4.
+Пропс `repeat` задаёт, сколько раз содержимое повторяется в ленте. По умолчанию `4`.
 
 ::component-code
 ---
@@ -138,24 +156,28 @@ props:
 slots:
   default: |
 
-    <B24Icon name="i-bx24-common-service-bitrix24" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-google" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-microsoft" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-apple" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-dropbox" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-yandex" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-crm" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-tasks" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-chats-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-calendar-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-disk" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-mail" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-robot" class="size-10 shrink-0" />
 ---
-:b24-icon{name="i-bx24-common-service-bitrix24" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-google" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-microsoft" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-apple" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-dropbox" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-yandex" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-crm" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-tasks" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-chats-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-calendar-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-disk" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-mail" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-robot" class="size-10 shrink-0"}
 ::
 
-### Затемнение краёв {#overlay}
+### Затенение краёв {#overlay}
 
-Пропс `overlay` убирает плавное затухание по краям строки.
+Пропс `overlay` в значении `false` убирает градиент по краям ленты. По умолчанию затенение есть.
 
 ::component-code
 ---
@@ -165,34 +187,52 @@ props:
 slots:
   default: |
 
-    <B24Icon name="i-bx24-common-service-bitrix24" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-google" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-microsoft" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-apple" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-dropbox" class="size-10 shrink-0" />
-    <B24Icon name="i-bx24-common-service-yandex" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-crm" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-tasks" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-chats-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-calendar-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-disk" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-mail" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0" />
+    <B24Icon name="i-bx24-main-robot" class="size-10 shrink-0" />
 ---
-:b24-icon{name="i-bx24-common-service-bitrix24" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-google" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-microsoft" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-apple" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-dropbox" class="size-10 shrink-0"}
-:b24-icon{name="i-bx24-common-service-yandex" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-crm" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-tasks" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-chats-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-calendar-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-disk" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-mail" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-telephony-handset-1" class="size-10 shrink-0"}
+:b24-icon{name="i-bx24-main-robot" class="size-10 shrink-0"}
 ::
 
 ## Примеры {#examples}
 
 ### Отзывы {#testimonials}
 
-Бегущая строка из карточек отзывов.
+Две встречные ленты карточек с отзывами.
 
-::component-example
+::component-example{label="С отзывами"}
 ---
 prettier: true
 name: 'marquee-testimonials'
 collapse: true
 overflowHidden: true
 class: 'px-0'
+---
+::
+
+### Снимки экрана {#screenshots}
+
+Наклонные вертикальные ленты снимков экрана.
+
+::component-example{label="Со снимками экрана"}
+---
+prettier: true
+name: 'marquee-screenshots'
+collapse: true
+overflowHidden: true
+class: '!p-0'
 ---
 ::
 

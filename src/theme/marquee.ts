@@ -1,11 +1,11 @@
 /**
  * Marquee
- * A component to create infinite scrolling content.
+ * An infinite scrolling strip of content (logos, reviews, screenshots).
  * ---
- * Ported from nuxt/ui v4 `src/theme/marquee.ts` as is, but for the overlay
- * fade: upstream fades into `bg-default` (`from-default`), here into the air
- * page background `--ui-color-bg-content-primary`. The keyframes `marquee`,
- * `marquee-rtl` and `marquee-vertical` are in `src/runtime/keyframes.css`.
+ * Ported from nuxt/ui v4 `src/theme/marquee.ts` as is, keyframes
+ * `marquee`, `marquee-rtl` and `marquee-vertical` included (`keyframes.css`).
+ * One token: the overlay fades from `bg-default` upstream, here from the
+ * page background `--ui-color-bg-content-primary`.
  */
 export default {
   slots: {

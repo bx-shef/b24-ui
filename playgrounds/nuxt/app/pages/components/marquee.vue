@@ -7,6 +7,8 @@ const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
 const pauseOnHover = ref(false)
 const reverse = ref(false)
 const overlay = ref(false)
+
+const icons = ['main-crm', 'main-tasks', 'main-chats-1', 'main-calendar-1', 'main-disk', 'main-mail']
 </script>
 
 <template>
@@ -25,12 +27,7 @@ const overlay = ref(false)
       :overlay="overlay"
       class="data-[orientation=horizontal]:w-lg data-[orientation=vertical]:h-96"
     >
-      <B24Icon name="i-bx24-common-service-bitrix24" class="size-10 shrink-0" />
-      <B24Icon name="i-bx24-common-service-google" class="size-10 shrink-0" />
-      <B24Icon name="i-bx24-common-service-microsoft" class="size-10 shrink-0" />
-      <B24Icon name="i-bx24-common-service-apple" class="size-10 shrink-0" />
-      <B24Icon name="i-bx24-common-service-dropbox" class="size-10 shrink-0" />
-      <B24Icon name="i-bx24-common-service-yandex" class="size-10 shrink-0" />
+      <B24Icon v-for="icon in icons" :key="icon" :name="`i-bx24-${icon}`" class="size-10 shrink-0" />
     </B24Marquee>
   </PlaygroundPage>
 </template>

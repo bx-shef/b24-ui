@@ -40,7 +40,7 @@ export interface ThemeDefaults {
   button?: Partial<ComponentTypes.ButtonProps>
   calendar?: Partial<ComponentTypes.CalendarProps>
   card?: Partial<ComponentTypes.CardProps>
-  // carousel?: Partial<ComponentTypes.CarouselProps>
+  carousel?: Partial<ComponentTypes.CarouselProps>
   // changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
   // changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>
@@ -126,9 +126,9 @@ export interface ThemeDefaults {
   pagination?: Partial<ComponentTypes.PaginationProps>
   pinInput?: Partial<ComponentTypes.PinInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>
-  // pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
-  // pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
-  // pricingTable?: Partial<ComponentTypes.PricingTableProps>
+  pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
+  pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
+  pricingTable?: Partial<ComponentTypes.PricingTableProps>
   progress?: Partial<ComponentTypes.ProgressProps>
   progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
   /**
