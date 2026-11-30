@@ -58,6 +58,8 @@ const DERIVED_FROM_KEY: Record<string, string> = {
   'i-lucide-copy-check': 'copyCheck',
   'i-lucide-ellipsis': 'ellipsis',
   'i-lucide-file': 'file',
+  'i-lucide-folder': 'folder',
+  'i-lucide-folder-open': 'folderOpen',
   'i-lucide-grip-vertical': 'drag',
   'i-lucide-hash': 'hash',
   'i-lucide-info': 'info',

@@ -112,6 +112,7 @@ const pages = [
   '/docs/components/table/',
   '/docs/components/table-wrapper/',
   '/docs/components/timeline/',
+  '/docs/components/tree/',
   '/docs/components/user/',
   // endregion ////
   // region Navigation ////
