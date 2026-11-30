@@ -11,7 +11,7 @@ if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Article no
 const { data: entries } = await useGuideIndex()
 const { data: surround } = await useAsyncData(
   () => 'surround-' + route.path,
-  () => queryCollectionItemSurroundings('guide', route.path)
+  () => queryCollectionItemSurroundings('guide', route.path, { fields: ['description'] })
 )
 const navigation = computed(() =>
   mapContentNavigation(entries.value ?? []).map(({ label, to }) => ({ label, to }))
@@ -25,34 +25,36 @@ useSeoMeta({
 </script>
 
 <template>
-  <B24Container
-    v-if="page"
-    class="grid gap-6 py-8 text-(--ui-color-base-0) lg:grid-cols-[12rem_minmax(0,1fr)_12rem] items-start"
-  >
-    <div class="grid gap-4">
-      <B24PageAside
-        ><B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи"
-      /></B24PageAside>
-      <details class="lg:hidden">
-        <summary>Разделы справочника</summary>
-        <B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи" />
-      </details>
-    </div>
-    <B24PageBody as="article" class="min-w-0 grid gap-4 mt-0">
-      <h1 class="text-3xl font-bold">
-        {{ page.title }}
-      </h1>
-
-      <ContentRenderer :value="page" class="grid gap-3" />
-      <B24ContentSurround v-if="surround" :surround="surround" />
-      <a :href="'/api/raw/' + route.params.slug?.[0]" class="underline">Исходный Markdown</a>
-    </B24PageBody>
-    <aside aria-label="Содержание статьи">
-      <B24ContentToc
-        v-if="page.body.toc?.links.length"
-        :links="page.body.toc.links"
-        title="Содержание"
-      />
-    </aside>
+  <B24Container v-if="page">
+    <B24Page>
+      <template #left>
+        <div>
+          <B24PageAside>
+            <B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи" />
+          </B24PageAside>
+          <details class="lg:hidden py-3">
+            <summary>Разделы справочника</summary>
+            <B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи" />
+          </details>
+        </div>
+      </template>
+      <article>
+        <B24PageHeader
+          :title="page.title"
+          :description="page.description"
+          :links="[
+            { label: 'Исходный Markdown', to: '/api/raw/' + route.params.slug?.[0], external: true }
+          ]"
+        />
+        <B24PageBody>
+          <ContentRenderer :value="page" class="grid gap-3" />
+          <B24Separator v-if="surround?.some(Boolean)" />
+          <B24ContentSurround v-if="surround" :surround="surround" />
+        </B24PageBody>
+      </article>
+      <template v-if="page.body.toc?.links.length" #right>
+        <B24ContentToc :links="page.body.toc.links" title="Содержание" />
+      </template>
+    </B24Page>
   </B24Container>
 </template>
