@@ -124,4 +124,69 @@ describe('ContentNavigation', () => {
     // Different DOM node => the item was remounted rather than patched in place.
     expect(after).not.toBe(before)
   })
+
+  // bx-shef/b24-ui#172: what the Docs template (nuxt-ui-templates/docs) relies on —
+  // `<UContentNavigation highlight :navigation>` in the aside and the header body.
+  describe('as the Docs template uses it', () => {
+    const tree = [{
+      title: 'Getting Started',
+      path: '/getting-started',
+      children: [{ title: 'Introduction', path: '/getting-started' }, { title: 'Installation', path: '/getting-started/installation' }]
+    }, {
+      title: 'Essentials',
+      path: '/essentials',
+      children: [{ title: 'Markdown', path: '/essentials/markdown' }, {
+        title: 'Components',
+        path: '/essentials/components',
+        children: [{ title: 'Prose', path: '/essentials/components/prose' }]
+      }]
+    }]
+
+    it('opens the branch of the current route, nested levels included, with `defaultOpen`', async () => {
+      const wrapper = await mountSuspended(ContentNavigation, {
+        props: { navigation: [...tree, { title: 'Current', path: '/c', children: [{ title: 'Deep', path: '/c', children: [{ title: 'Here', path: '/getting-started/installation' }] }] }], defaultOpen: true }
+      })
+
+      const branches = wrapper.findAll('[data-slot="itemWithChildren"]')
+      const state = (title: string) => branches.find(b => b.find('button').text().startsWith(title))!.attributes('data-state')
+
+      // The mocked route is `/getting-started/installation`.
+      expect(state('Getting Started')).toBe('open')
+      expect(state('Essentials')).toBe('closed')
+      expect(state('Current')).toBe('open')
+      expect(state('Deep')).toBe('open')
+    })
+
+    it('opens the first level by default and marks the active link with the highlight bar', async () => {
+      // `B24Link` takes `active` from the router (here at `/`) or from the link itself.
+      const navigation = tree.map(b => ({ ...b, children: b.children.map(c => c.path === '/getting-started/installation' ? { ...c, active: true } : c) }))
+      const wrapper = await mountSuspended(ContentNavigation, { props: { navigation, highlight: true } })
+
+      const top = wrapper.findAll('[data-slot="itemWithChildren"]').filter(b => ['Getting Started', 'Essentials'].some(t => b.find('button').text().startsWith(t)))
+      expect(top.map(b => b.attributes('data-state'))).toEqual(['open', 'open'])
+
+      const active = wrapper.findAll('a[data-slot="link"]').filter(a => a.classes().includes('after:bg-(--ui-color-design-filled-bg)'))
+      // Exactly one active link carries the bar.
+      expect(active.map(a => a.text())).toEqual(['Installation'])
+    })
+
+    it('toggles a branch from the keyboard and moves focus between triggers with the arrows', async () => {
+      const wrapper = await mountSuspended(ContentNavigation, { props: { navigation: tree }, attachTo: document.body })
+
+      const triggers = () => wrapper.findAll('button[data-reka-collection-item]').filter(b => ['Getting Started', 'Essentials'].some(t => b.text().startsWith(t)))
+      const [first, second] = triggers()
+
+      ;(first!.element as HTMLElement).focus()
+      await first!.trigger('keydown', { key: 'ArrowDown' })
+      expect(document.activeElement).toBe(second!.element)
+
+      // A trigger is a `<button>`: the browser turns Enter and Space into a click.
+      await second!.trigger('click')
+      expect(second!.attributes('aria-expanded')).toBe('false')
+      await second!.trigger('click')
+      expect(second!.attributes('aria-expanded')).toBe('true')
+
+      wrapper.unmount()
+    })
+  })
 })
