@@ -1,16 +1,40 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { loadDeals, profile } from '../utils/deals'
+import WorkspaceDetails from '../components/WorkspaceDetails.vue'
+import { loadDeals } from '../utils/deals'
 import type { Deal } from '../utils/deals'
 
-const sections = ['Сделки', 'Входящие', 'Клиенты', 'Настройки'] as const
-const section = ref<(typeof sections)[number]>('Сделки')
+definePageMeta({
+  validate: (route) =>
+    [
+      '/',
+      '/inbox',
+      '/customers',
+      '/settings',
+      '/settings/notifications',
+      '/settings/members',
+      '/settings/security'
+    ].includes(route.path),
+  key: 'workspace'
+})
+const sections = [
+  { label: 'Сделки', to: '/' },
+  { label: 'Входящие', to: '/inbox' },
+  { label: 'Клиенты', to: '/customers' },
+  { label: 'Настройки', to: '/settings' }
+]
+const route = useRoute()
+const section = computed(
+  () =>
+    sections.find(
+      (item) => item.to === route.path || (item.to !== '/' && route.path.startsWith(item.to + '/'))
+    )?.label ?? 'Сделки'
+)
 const query = ref('')
 const period = ref('all')
 const descending = ref(true)
 const loading = ref(false)
 const error = ref('')
-const notifications = ref(profile.notifications)
 const deals = ref<Deal[]>(await loadDeals())
 const columns = [
   { accessorKey: 'title', header: 'Сделка' },
@@ -51,11 +75,7 @@ const collapsed = ref(false)
 </script>
 
 <template>
-  <B24DashboardGroup
-    as="main"
-    :persistent="false"
-    class="relative inset-auto overflow-visible min-h-[72vh]"
-  >
+  <B24DashboardGroup as="main" :persistent="false">
     <B24DashboardSidebar
       v-model:open="menuOpen"
       v-model:collapsed="collapsed"
@@ -63,30 +83,43 @@ const collapsed = ref(false)
       :collapsed-size="64"
       :b24ui="{ root: 'min-h-0', body: 'min-w-0' }"
     >
-      <template #header
-        ><B24DashboardSidebarCollapse
+      <template #header="{ collapsed: compact }">
+        <B24Button v-if="!compact" to="/" label="Лавка заказов" color="air-tertiary-no-accent" />
+        <B24DashboardSidebarCollapse
           class="hidden lg:inline-flex"
           aria-label="Свернуть или развернуть панель"
       /></template>
       <template #default="{ collapsed: compact }">
         <nav v-if="!compact" aria-label="Разделы" class="grid gap-2">
-          <strong>Рабочее место</strong>
           <B24Button
             v-for="item in sections"
-            :key="item"
-            :label="item"
-            :aria-pressed="section === item"
-            @click="
-              () => {
-                section = item
-                menuOpen = false
-              }
-            "
+            :key="item.to"
+            :label="item.label"
+            :to="item.to"
+            :aria-current="section === item.label ? 'page' : undefined"
+            :color="section === item.label ? 'air-selection' : 'air-tertiary-no-accent'"
+            @click="menuOpen = false"
+          /></nav
+      ></template>
+      <template #footer="{ collapsed: compact }"
+        ><nav v-if="!compact" aria-label="Ресурсы" class="grid gap-1">
+          <B24Button
+            color="air-tertiary-no-accent"
+            label="Возможности Битрикс24"
+            to="https://www.bitrix24.ru/features/crm/shop/"
+          />
+          <B24Button
+            color="air-tertiary-no-accent"
+            label="Следующий пример"
+            to="https://dashboard-vue.templates.bx-shef.by/"
           /></nav
       ></template>
     </B24DashboardSidebar>
     <B24DashboardPanel :b24ui="{ root: 'min-h-0' }">
-      <B24DashboardNavbar title="Заказы интернет-магазина" :toggle="false">
+      <B24DashboardNavbar
+        :title="section === 'Сделки' ? 'Заказы интернет-магазина' : section"
+        :toggle="false"
+      >
         <template #toggle
           ><B24Button
             class="lg:hidden"
@@ -95,11 +128,11 @@ const collapsed = ref(false)
             :aria-expanded="menuOpen"
             @click="menuOpen = !menuOpen"
         /></template>
-        <template #right
+        <template v-if="section === 'Сделки'" #right
           ><B24Button color="air-primary" label="Обновить" :disabled="loading" @click="refresh()"
         /></template>
       </B24DashboardNavbar>
-      <div class="workspace-main">
+      <div class="workspace-main min-h-0 flex-1 overflow-auto">
         <section v-if="section === 'Сделки'" class="grid min-w-0 gap-4">
           <h2 class="text-xl font-bold">Сделки</h2>
           <div class="grid gap-4 sm:grid-cols-2">
@@ -157,18 +190,7 @@ const collapsed = ref(false)
           </div>
           <p v-else role="status">Сделки по этому запросу отсутствуют.</p>
         </section>
-        <B24Card v-else-if="section === 'Входящие'"> Нет новых входящих сообщений. </B24Card>
-        <B24Card v-else-if="section === 'Клиенты'">
-          <ul class="list-inside list-disc">
-            <li>Магазин «Точка»</li>
-            <li>Магазин «Полка»</li>
-          </ul>
-        </B24Card>
-        <B24Card v-else>
-          <p>{{ profile.name }}</p>
-          <label><input v-model="notifications" type="checkbox" > Уведомления</label>
-        </B24Card>
-      </div>
-    </B24DashboardPanel></B24DashboardGroup
-  >
+        <WorkspaceDetails v-show="section !== 'Сделки'" :path="route.path" />
+      </div> </B24DashboardPanel
+  ></B24DashboardGroup>
 </template>
