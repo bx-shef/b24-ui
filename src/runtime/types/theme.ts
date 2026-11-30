@@ -104,7 +104,7 @@ export interface ThemeDefaults {
   kbd?: Partial<ComponentTypes.KbdProps>
   listbox?: Partial<ComponentTypes.ListboxProps>
   main?: Partial<ComponentTypes.MainProps>
-  // marquee?: Partial<ComponentTypes.MarqueeProps>
+  marquee?: Partial<ComponentTypes.MarqueeProps>
   modal?: Partial<ComponentTypes.ModalProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
@@ -121,7 +121,7 @@ export interface ThemeDefaults {
   pageHero?: Partial<ComponentTypes.PageHeroProps>
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
   pageList?: Partial<ComponentTypes.PageListProps>
-  // pageLogos?: Partial<ComponentTypes.PageLogosProps>
+  pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
   pinInput?: Partial<ComponentTypes.PinInputProps>
