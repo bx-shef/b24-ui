@@ -128,7 +128,7 @@ export interface ThemeDefaults {
   popover?: Partial<ComponentTypes.PopoverProps>
   pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
   pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
-  // pricingTable?: Partial<ComponentTypes.PricingTableProps>
+  pricingTable?: Partial<ComponentTypes.PricingTableProps>
   progress?: Partial<ComponentTypes.ProgressProps>
   progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
   /**

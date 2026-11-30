@@ -153,6 +153,7 @@ const pages = [
   '/docs/components/page-section/',
   '/docs/components/pricing-plan/',
   '/docs/components/pricing-plans/',
+  '/docs/components/pricing-table/',
   // endregion ////
   // region Dashboard ////
   '/docs/components/dashboard-group/',
