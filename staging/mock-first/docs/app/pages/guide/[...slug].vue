@@ -8,9 +8,7 @@ const { data: page } = await useAsyncData(
 )
 if (!page.value) throw createError({ statusCode: 404, statusMessage: 'Article not found' })
 
-const { data: entries } = await useAsyncData('guide-index', () =>
-  queryCollection('guide').select('path', 'title', 'description').all()
-)
+const { data: entries } = await useGuideIndex()
 const { data: surround } = await useAsyncData(
   () => 'surround-' + route.path,
   () => queryCollectionItemSurroundings('guide', route.path)
@@ -18,14 +16,6 @@ const { data: surround } = await useAsyncData(
 const navigation = computed(() =>
   mapContentNavigation(entries.value ?? []).map(({ label, to }) => ({ label, to }))
 )
-const searchLinks = computed(() =>
-  (entries.value ?? []).map((item) => ({
-    label: item.title,
-    to: item.path,
-    description: item.description
-  }))
-)
-
 useSeoMeta({
   title: () => page.value?.title,
   ogTitle: () => page.value?.title,
@@ -40,8 +30,6 @@ useSeoMeta({
     class="grid gap-6 py-8 text-(--ui-color-base-0) lg:grid-cols-[12rem_minmax(0,1fr)_12rem] items-start"
   >
     <div class="grid gap-4">
-      <B24ContentSearchButton label="Поиск по статьям" :collapsed="false" :kbds="[]" />
-      <B24ContentSearch :links="searchLinks" title="Поиск по статьям" placeholder="Название статьи" />
       <B24PageAside
         ><B24NavigationMenu :items="navigation" orientation="vertical" aria-label="Статьи"
       /></B24PageAside>

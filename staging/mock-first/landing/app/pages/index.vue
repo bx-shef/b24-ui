@@ -17,30 +17,36 @@ const sent = ref(false)
         { to: '#request', label: 'Запросить замер', color: 'air-primary' },
         { to: '#benefits', label: 'Этапы заказа', color: 'air-secondary' }
       ]"
-    />
-    <B24PageSection id="project" tabindex="-1" title="Проект кухни · Линия" orientation="horizontal"
-      ><template #body>
-        <dl>
-          <div>
-            <dt>Планировка</dt>
-            <dd>Угловая</dd>
-          </div>
-          <div>
-            <dt>Фасады</dt>
-            <dd>Шпон дуба</dd>
-          </div>
-          <div>
-            <dt>Размер по стенам</dt>
-            <dd>3,2 × 2,1 м</dd>
-          </div>
-        </dl> </template
-      ><img
-        class="project-photo"
+    >
+      <img
+        class="w-full max-w-4xl mx-auto rounded-xl"
         src="/kitchen.webp"
         width="1440"
         height="810"
         alt="Угловая кухня со шпонированными фасадами и каменной столешницей"
-    ></B24PageSection>
+      >
+    </B24PageHero>
+    <B24PageSection
+      id="project"
+      tabindex="-1"
+      title="Проект кухни · Линия"
+      description="Три решения, которые мастер и заказчик зафиксировали до запуска в производство."
+    >
+      <B24PageGrid>
+        <B24PageCard
+          title="Угловая планировка"
+          description="Мойка и варочная панель размещены на соседних стенах. Угол оставляет свободное место для подготовки продуктов."
+        />
+        <B24PageCard
+          title="Шпон дуба"
+          description="Фасады согласованы по образцу при освещении кухни. Рабочая поверхность — каменная столешница."
+        />
+        <B24PageCard
+          title="3,2 × 2,1 м"
+          description="После чистовой отделки мастер сверяет длину стен, положение розеток и выводов воды."
+        />
+      </B24PageGrid>
+    </B24PageSection>
     <B24PageSection id="benefits" title="Этапы заказа"
       ><B24PageGrid
         ><B24PageCard v-for="benefit in benefits" :key="benefit.title" v-bind="benefit" /></B24PageGrid
