@@ -111,7 +111,7 @@ export interface ThemeDefaults {
   // pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
-  // pageCTA?: Partial<ComponentTypes.PageCTAProps>
+  pageCTA?: Partial<ComponentTypes.PageCTAProps>
   pageCard?: Partial<ComponentTypes.PageCardProps>
   pageCardGroup?: Partial<ComponentTypes.PageCardGroupProps>
   pageColumns?: Partial<ComponentTypes.PageColumnsProps>

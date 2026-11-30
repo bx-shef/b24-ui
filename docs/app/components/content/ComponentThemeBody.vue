@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import json5 from 'json5'
-import { camelCase } from 'scule'
+import { camelCase, kebabCase } from 'scule'
 import { hash } from 'ohash'
 import * as theme from '#build/b24ui'
 
@@ -75,7 +75,9 @@ const component = computed(() => {
 })
 
 const themeLink = computed(() => {
-  const slug = name.startsWith('content') ? `content/${name}` : name
+  // `page-CTA` is the slug of `PageCTA`; its theme file is `page-cta.ts`
+  const file = kebabCase(name)
+  const slug = file.startsWith('content') ? `content/${file}` : file
 
   return `${config.public.gitUrl}/tree/main/src/theme/${slug}.ts`
 })
