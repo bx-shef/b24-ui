@@ -1052,7 +1052,8 @@
       "pr": 276,
       "b24ui_sha": "202b114defac5ab1a2f73978fe1be30eaf670e59",
       "decision": "no-op",
-      "summary": "fix(Carousel): prevent reset when plugin props use inline objects — watcher no longer calls emblaApi.reInit, relies on useEmblaCarousel arePluginsEqual guard so inline-object plugin props don't reset carousel. NOT APPLICABLE: b24ui has no Carousel component (no src or docs carousel files). No-op."
+      "summary": "fix(Carousel): prevent reset when plugin props use inline objects — watcher no longer calls emblaApi.reInit, relies on useEmblaCarousel arePluginsEqual guard so inline-object plugin props don't reset carousel. NOT APPLICABLE: b24ui has no Carousel component (no src or docs carousel files). No-op.",
+      "resolved_by": "b24ui#180 — Carousel ported whole from upstream v4; this change arrives with the file"
     },
     "fe5bb2388b32fd13a4fe677b1d82328312ca501b": {
       "pr": 277,
@@ -3161,7 +3162,8 @@
       "pr": 3,
       "b24ui_sha": "07781adc73034345eebb4e02ab18077ea5ec5a40",
       "decision": "port",
-      "summary": "fix(components): add missing as title support — Card, PageCard, PageFeature; AuthForm and PricingPlan are upstream-only"
+      "summary": "fix(components): add missing as title support — Card, PageCard, PageFeature; AuthForm and PricingPlan are upstream-only",
+      "resolved_by": "b24ui#175 — PricingPlan ported whole from upstream v4; this change arrives with the file"
     },
     "4deee2ebdf88e008bc07e1de74d0a4eb57acf6f6": {
       "pr": 3,
@@ -3857,7 +3859,8 @@
       "pr": 39,
       "b24ui_sha": "168cc29436b628dfce25884a96378a4e2e61a883",
       "decision": "n/a",
-      "summary": "fix(Carousel): область нажатия точек 24px — n/a: компонента Carousel у форка нет"
+      "summary": "fix(Carousel): область нажатия точек 24px — n/a: компонента Carousel у форка нет",
+      "resolved_by": "b24ui#180 — Carousel ported whole from upstream v4; this change arrives with the file"
     },
     "300496e4faae21c085d5fe4c6ed0699ac398fd80": {
       "pr": 39,
@@ -3941,7 +3944,8 @@
       "pr": 40,
       "b24ui_sha": "e4189882151a936d80afa1d5faf80746e72a5f24",
       "decision": "n/a",
-      "summary": "fix(Carousel): точки на сервере — n/a: компонента Carousel у форка нет (в списке «только у апстрима» PORTING.md §1)"
+      "summary": "fix(Carousel): точки на сервере — n/a: компонента Carousel у форка нет (в списке «только у апстрима» PORTING.md §1)",
+      "resolved_by": "b24ui#180 — Carousel ported whole from upstream v4; this change arrives with the file"
     },
     "64207da7971c6c998408c9562f12dcd73c383086": {
       "pr": 40,

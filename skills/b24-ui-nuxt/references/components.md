@@ -38,6 +38,7 @@
 | `B24ToggleGroup` | Набор кнопок с одним или несколькими нажатыми | [toggle-group.md](https://b24-ui.bx-shef.by/raw/docs/components/toggle-group.md) |
 | `B24Calendar` | Календарь дат (одна дата, диапазон, несколько) | [calendar.md](https://b24-ui.bx-shef.by/raw/docs/components/calendar.md) |
 | `B24Collapsible` | Анимированное разворачивание и сворачивание | [collapsible.md](https://b24-ui.bx-shef.by/raw/docs/components/collapsible.md) |
+| `B24Carousel` | Карусель на Embla: `items` и слот по умолчанию, стрелки `arrows`, точки `dots`, `orientation`, плагины `autoplay`, `auto-scroll`, `auto-height`, `class-names`, `fade`, `wheel-gestures`; событие `select`, `emblaApi` через ref | [carousel.md](https://b24-ui.bx-shef.by/raw/docs/components/carousel.md) |
 | `B24FieldGroup` | Горизонтальная группа полей формы | [field-group.md](https://b24-ui.bx-shef.by/raw/docs/components/field-group.md) |
 | `B24Empty` | Заглушка пустого состояния с иконкой, заголовком и действиями | [empty.md](https://b24-ui.bx-shef.by/raw/docs/components/empty.md) |
 | `B24Error` | Вывод ошибки с действием «повторить» | [error.md](https://b24-ui.bx-shef.by/raw/docs/components/error.md) |
@@ -135,6 +136,9 @@
 | `B24PageHeader` | Заголовок и описание страницы | [page-header.md](https://b24-ui.bx-shef.by/raw/docs/components/page-header.md) |
 | `B24PageHero` | Первый экран: надзаголовок, крупный заголовок `h1`, описание и кнопки `xl`; по центру или рядом с иллюстрацией (`orientation`, `reverse`) | [page-hero.md](https://b24-ui.bx-shef.by/raw/docs/components/page-hero.md) |
 | `B24PageCTA` | Блок призыва к действию: заголовок `h2`, пояснение и кнопки `lg`; поверхность air (`variant`, по умолчанию `outline`), рядом с иллюстрацией (`orientation`, `reverse`) | [page-cta.md](https://b24-ui.bx-shef.by/raw/docs/components/page-cta.md) |
+| `B24PricingPlan` | Тариф: название, бейдж, цена со скидкой и периодом оплаты, состав (значок `success`), кнопка покупки `air-primary` `lg`, слоган и условия; поверхность air (`variant`, по умолчанию `outline`), `orientation`, `highlight`, `scale` | [pricing-plan.md](https://b24-ui.bx-shef.by/raw/docs/components/pricing-plan.md) |
+| `B24PricingPlans` | Сетка тарифов из `plans` или слота; число колонок — по числу тарифов, `orientation`, `compact`, `scale` | [pricing-plans.md](https://b24-ui.bx-shef.by/raw/docs/components/pricing-plans.md) |
+| `B24PricingTable` | Таблица сравнения тарифов: тарифы `tiers` в шапке, возможности `sections` по разделам (`true`/`false` — значки, строка и число — текстом), на узком экране — карточки; `highlight` у тарифа, именные слоты по `id` | [pricing-table.md](https://b24-ui.bx-shef.by/raw/docs/components/pricing-table.md) |
 | `B24AuthForm` | Форма входа, регистрации или сброса пароля на `B24Form`: поля по `fields` (`email`, `password` с кнопкой показа, `checkbox`, `select`, `otp`), кнопки сервисов `providers`, разделитель, кнопка отправки `submit`; состояние внутри (`formRef`, `state`) | [auth-form.md](https://b24-ui.bx-shef.by/raw/docs/components/auth-form.md) |
 | `B24PageBody` | Основная область содержимого | [page-body.md](https://b24-ui.bx-shef.by/raw/docs/components/page-body.md) |
 | `B24PageGrid` | Раскладка карточек сеткой | [page-grid.md](https://b24-ui.bx-shef.by/raw/docs/components/page-grid.md) |
