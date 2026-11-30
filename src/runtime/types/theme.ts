@@ -146,6 +146,7 @@ export interface ThemeDefaults {
     code?: Partial<ComponentTypes.ProseCodeProps>
     codeCollapse?: Partial<ComponentTypes.ProseCodeCollapseProps>
     codeGroup?: Partial<ComponentTypes.ProseCodeGroupProps>
+    codeTree?: Partial<ComponentTypes.ProseCodeTreeProps>
     collapsible?: Partial<ComponentTypes.ProseCollapsibleProps>
     field?: Partial<ComponentTypes.ProseFieldProps>
     fieldGroup?: Partial<ComponentTypes.ProseFieldGroupProps>
