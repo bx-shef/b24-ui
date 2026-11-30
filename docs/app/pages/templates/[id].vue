@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import MockTemplate from '../../../../staging/mock-first/MockTemplate.vue'
 import { scenarios } from '../../../../staging/mock-first/scenarios'
 import type { Scenario } from '../../../../staging/mock-first/scenarios'
 
@@ -41,8 +40,11 @@ useSeoMeta({
       {{ template?.title }} · {{ template?.framework }}
     </h1>
     <p>{{ template?.description }}</p>
-    <p>Локальный пример · B24 UI {{ template?.uiVersion }}</p>
-    <MockTemplate :scenario="scenario" />
+    <p>Демонстрационный шаблон · B24 UI {{ template?.uiVersion }}</p>
+    <img :src="`/assets/templates/business/${scenario}.webp`" :alt="template?.description" width="1000" height="625" class="w-full h-auto rounded-sm" />
+    <nav aria-label="Демо и исходный код" class="flex flex-wrap gap-2">
+      <B24Button v-for="link in template?.links" :key="link.to" v-bind="link" />
+    </nav>
     <nav aria-label="Соседние примеры" class="flex flex-wrap gap-2">
       <B24Button v-if="previous" :to="`/templates/${previous.id}/`" :label="`← ${previous.title} · ${previous.framework}`" />
       <B24Button v-if="next" :to="`/templates/${next.id}/`" :label="`${next.title} · ${next.framework} →`" />

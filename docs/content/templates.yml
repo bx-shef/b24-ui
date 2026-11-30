@@ -13,7 +13,7 @@ items:
     sources:
       - https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f
       - https://github.com/bitrix24/templates-dashboard/tree/d28230dd16bfcefaa3796aa4baf56d606db7d896
-    description: "Шаблон дашборда с многоколоночной раскладкой для сложных интерфейсов приложений."
+    description: "Рабочее место менеджера: отберите заказы по периоду, сравните суммы и найдите заказы на этапе сборки."
     iconName: TodoIconsChartBig
     framework: nuxt
     features:
@@ -21,6 +21,11 @@ items:
         iconName: TodoIconsChartBig
       - title: Рабочие разделы
         iconName: TodoIconsColumns3
+    links:
+      - label: Открыть демо
+        to: https://dashboard.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-dashboard
   - title: 'Dashboard'
     id: dashboard-vue
     status: staging
@@ -29,7 +34,7 @@ items:
     sources:
       - https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac
       - https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b
-    description: "Шаблон дашборда с многоколоночной раскладкой для сложных интерфейсов приложений."
+    description: "Следите за замерами, утверждением эскиза и монтажом мебели. Фильтруйте заказы по названию и периоду."
     iconName: TodoIconsChartBig
     framework: vue
     features:
@@ -37,6 +42,11 @@ items:
         iconName: TodoIconsChartBig
       - title: Рабочие разделы
         iconName: TodoIconsColumns3
+    links:
+      - label: Открыть демо
+        to: https://dashboard-vue.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue
   - title: 'Starter'
     id: starter
     status: staging
@@ -45,7 +55,7 @@ items:
     sources:
       - https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d
       - https://github.com/bitrix24/starter-b24ui/tree/47045f3bc945dfb635df88b12446c8769bd5d925
-    description: "Минимальный шаблон для начала работы с Bitrix24 UI."
+    description: "Как языковая школа ведёт ученика от первого звонка до пробного занятия и записи в группу."
     iconName: TodoIconsFlower
     framework: nuxt
     features:
@@ -53,6 +63,11 @@ items:
         iconName: NuxtIcon
       - title: Локальный сценарий
         iconName: TodoIconsFlower
+    links:
+      - label: Открыть демо
+        to: https://starter.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-starter
   - title: 'Starter'
     id: starter-vue
     status: staging
@@ -61,7 +76,7 @@ items:
     sources:
       - https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643
       - https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a
-    description: "Минимальный шаблон для начала работы с Bitrix24 UI."
+    description: "Приёмная юридического бюро: зарегистрируйте обращение, соберите документы и согласуйте время консультации."
     iconName: TodoIconsFlower
     framework: vue
     features:
@@ -69,6 +84,11 @@ items:
         iconName: TodoIconsVite
       - title: Локальный сценарий
         iconName: TodoIconsFlower
+    links:
+      - label: Открыть демо
+        to: https://starter-vue.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue
   - title: Docs
     id: docs
     status: staging
@@ -76,8 +96,13 @@ items:
     uiVersion: 2.16.1
     sources:
       - https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc
-    description: Навигация и чтение документации на локальных материалах.
+    description: "Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни."
     framework: nuxt
+    links:
+      - label: Открыть демо
+        to: https://docs.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-docs
   - title: Landing
     id: landing
     status: staging
@@ -85,8 +110,13 @@ items:
     uiVersion: 2.16.1
     sources:
       - https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0
-    description: Страница продукта с демонстрационным действием.
+    description: "Как проходит заказ кухни: от заявки на замер и согласования проекта до монтажа и приёмки."
     framework: nuxt
+    links:
+      - label: Открыть демо
+        to: https://landing.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-landing
   - title: SaaS
     id: saas
     status: staging
@@ -94,8 +124,13 @@ items:
     uiVersion: 2.16.1
     sources:
       - https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1
-    description: Тарифы, документация и проверка формы регистрации на локальных данных.
+    description: "Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков."
     framework: nuxt
+    links:
+      - label: Открыть демо
+        to: https://saas.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-saas
   - title: Chat
     id: chat
     status: staging
@@ -103,8 +138,13 @@ items:
     uiVersion: 2.16.1
     sources:
       - https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32
-    description: Отправка сообщений и локальный ответ по фиксированному правилу.
+    description: "Разберите задержку посылки, перенос доставки или повреждение заказа по готовым сценариям контакт-центра."
     framework: nuxt
+    links:
+      - label: Открыть демо
+        to: https://chat.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-chat
   - title: Calendar
     id: calendar
     status: staging
@@ -112,8 +152,13 @@ items:
     uiVersion: 2.16.1
     sources:
       - https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3
-    description: Неделя, список и управление встречами по сделкам.
+    description: "Планировщик мебельной мастерской: проверьте неделю, назначьте замер, перенесите или отмените выезд."
     framework: nuxt
+    links:
+      - label: Открыть демо
+        to: https://calendar.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-calendar
   - title: Editor
     id: editor
     status: staging
@@ -121,8 +166,13 @@ items:
     uiVersion: 2.16.1
     sources:
       - https://github.com/nuxt-ui-templates/editor/tree/9289d6d8888cc2734b95875f5609f35eb4a389f2
-    description: Форматирование заметки, ссылки и восстановление локального черновика.
+    description: "Рабочая заметка юридического бюро: зафиксируйте обстоятельства дела, документы и следующий шаг."
     framework: nuxt
+    links:
+      - label: Открыть демо
+        to: https://editor.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-editor
   - title: Chat
     id: chat-vue
     status: staging
@@ -130,5 +180,10 @@ items:
     uiVersion: 2.16.1
     sources:
       - https://github.com/nuxt-ui-templates/chat-vue/tree/ce4ef47b8dab1018ea6716750a3c6e53e3767967
-    description: Локальные диалоги с прямыми ссылками, отменой и повтором ответа.
+    description: "Координатор учебного центра ведёт отдельные диалоги о пробном уроке, переносе занятия и подборе группы."
     framework: vue
+    links:
+      - label: Открыть демо
+        to: https://chat-vue.templates.bx-shef.by/
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue

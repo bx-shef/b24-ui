@@ -104,13 +104,12 @@ useCanonical()
       </template>
 
       <div v-if="template.links?.length" class="h-full flex items-center">
-        <B24ColorModeImage
-          :light="`/assets/templates/${template.framework}/${template.title.toLowerCase()}-light.png`"
-          :dark="`/assets/templates/${template.framework}/${template.title.toLowerCase()}-dark.png`"
-          class="w-full h-auto border border-(--ui-color-divider-accent) rounded-sm"
-          :alt="`Скриншот шаблона ${template.title}`"
-          width="654"
-          height="368"
+        <img
+          :src="`/assets/templates/business/${template.id}.webp`"
+          :alt="`Демо: ${template.description}`"
+          class="w-full h-auto rounded-sm"
+          width="1000"
+          height="625"
           loading="lazy"
         />
       </div>
