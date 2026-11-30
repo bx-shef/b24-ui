@@ -1,5 +1,40 @@
 # Changelog
 
+## [2.18.0](https://github.com/bx-shef/b24-ui/compare/v2.17.0...v2.18.0) (2026-11-30)
+
+
+### Features
+
+* **AuthForm:** перенос AuthForm из nuxt/ui v4 ([#170](https://github.com/bx-shef/b24-ui/issues/170)) ([436750b](https://github.com/bx-shef/b24-ui/commit/436750b22af54b670de3c10a9bc21b448dc61b22)), closes [#159](https://github.com/bx-shef/b24-ui/issues/159)
+* **Calendar:** выбор месяца и года (порт nuxt/ui [#6582](https://github.com/bx-shef/b24-ui/issues/6582)) ([#163](https://github.com/bx-shef/b24-ui/issues/163)) ([63c5f49](https://github.com/bx-shef/b24-ui/commit/63c5f49c5b94fc714ddbb349b0f4b28ae68b34ff))
+* **docs:** ссылка ?ask= открывает чат с вопросом в поле ввода ([#151](https://github.com/bx-shef/b24-ui/issues/151)) ([f40fe0f](https://github.com/bx-shef/b24-ui/commit/f40fe0f6cf43b29b794f0ff17980cd3ccdf20eba))
+* **InputRating:** новый компонент (порт nuxt/ui [#5757](https://github.com/bx-shef/b24-ui/issues/5757)) ([#162](https://github.com/bx-shef/b24-ui/issues/162)) ([853310d](https://github.com/bx-shef/b24-ui/commit/853310d583ed49e3c0d0837a8d18aa7deddfdcb1))
+* **PageCTA:** перенос PageCTA из nuxt/ui v4 ([#168](https://github.com/bx-shef/b24-ui/issues/168)) ([28c291d](https://github.com/bx-shef/b24-ui/commit/28c291decb11ac0b9101ea83045fe639be07bb7e)), closes [#159](https://github.com/bx-shef/b24-ui/issues/159)
+* **PageHero:** перенос PageHero из nuxt/ui v4 ([#149](https://github.com/bx-shef/b24-ui/issues/149)) ([e4ebf55](https://github.com/bx-shef/b24-ui/commit/e4ebf55a04854d86b4585478521adc5c78213987))
+* **Tree:** перенос Tree из nuxt/ui v4 ([#169](https://github.com/bx-shef/b24-ui/issues/169)) ([4b8f78b](https://github.com/bx-shef/b24-ui/commit/4b8f78bd06786d3ec2664b9a1d23ef72bdca0ac9)), closes [#159](https://github.com/bx-shef/b24-ui/issues/159)
+
+
+### Bug Fixes
+
+* **deploy:** домен b24-js-sdk внутри контейнера сайта — на хост (hairpin NAT) ([#146](https://github.com/bx-shef/b24-ui/issues/146)) ([bccfd23](https://github.com/bx-shef/b24-ui/commit/bccfd23154f17598ddc6df1a0a2a3bf1ce995663))
+* **deploy:** сервис compose b24-ui-docs вместо docs — общее DNS-имя в proxy-net ([#153](https://github.com/bx-shef/b24-ui/issues/153)) ([50b74b4](https://github.com/bx-shef/b24-ui/commit/50b74b458567908e0e32d3df044b78f07df0b30a))
+* **docs:** gitUrl по умолчанию — адрес репозитория, а не пустая строка ([#158](https://github.com/bx-shef/b24-ui/issues/158)) ([f4a6cdb](https://github.com/bx-shef/b24-ui/commit/f4a6cdbec005389c75d581fb1cbd58cd2f5c169c)), closes [#157](https://github.com/bx-shef/b24-ui/issues/157)
+* **docs:** serverInfo.version MCP — версия пакета, а не 1.0.0 ([#150](https://github.com/bx-shef/b24-ui/issues/150)) ([34640cd](https://github.com/bx-shef/b24-ui/commit/34640cde2341f978d3181e9db86af60149c6b75c))
+* **docs:** доступность сайта — имена кнопок и ссылок, alt, контраст ([#155](https://github.com/bx-shef/b24-ui/issues/155)) ([6b5a731](https://github.com/bx-shef/b24-ui/commit/6b5a731c16509a31a2a3a4a6c801766a8695246a))
+* **docs:** чат — последний шаг без вызовов инструментов текстом (DeepSeek DSML) ([#147](https://github.com/bx-shef/b24-ui/issues/147)) ([5599842](https://github.com/bx-shef/b24-ui/commit/5599842d3bc8c1688f4df6925d973e4f785ef21d)), closes [#116](https://github.com/bx-shef/b24-ui/issues/116)
+* **docs:** чат — прокси SDK, ответ при исчерпании шагов, актуальные факты ([#144](https://github.com/bx-shef/b24-ui/issues/144)) ([5d26b09](https://github.com/bx-shef/b24-ui/commit/5d26b09366392d3788cbd5f587b823b23e63b8ec)), closes [#116](https://github.com/bx-shef/b24-ui/issues/116)
+
+
+### Performance
+
+* **docs:** ленивые примеры на страницах компонентов ([#156](https://github.com/bx-shef/b24-ui/issues/156)) ([1ccfcd6](https://github.com/bx-shef/b24-ui/commit/1ccfcd69f78ab7da8af988d1d2ff10ae4a371731))
+* **docs:** сжатие статики Nitro и prefetch ссылок по взаимодействию ([#164](https://github.com/bx-shef/b24-ui/issues/164)) ([77e2002](https://github.com/bx-shef/b24-ui/commit/77e20025023a5c836321c4a7ef6e247a96c67036)), closes [#148](https://github.com/bx-shef/b24-ui/issues/148)
+
+
+### Chore
+
+* **sync:** журнал — AI SDK v7 перенесён, data-slot корня — нет ([#167](https://github.com/bx-shef/b24-ui/issues/167)) ([d7d9e72](https://github.com/bx-shef/b24-ui/commit/d7d9e72e2f81db5ddea27e9b98474b05148b0e7c)), closes [#159](https://github.com/bx-shef/b24-ui/issues/159)
+
 ## [2.17.0](https://github.com/bx-shef/b24-ui/compare/v2.16.1...v2.17.0) (2026-11-29)
 
 
