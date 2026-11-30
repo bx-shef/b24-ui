@@ -60,7 +60,7 @@ const components = [
   // 'marquee',
   'modal',
   'navigation-menu',
-  // 'page-anchors',
+  'page-anchors',
   'page-card',
   'page-card-group',
   'page-cta',
