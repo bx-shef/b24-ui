@@ -1,6 +1,6 @@
 # Компоненты
 
-Краткий индекс 130+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
+Краткий индекс 140+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
 
 ## Раскладка
 
@@ -144,6 +144,8 @@
 | `B24PageLinks` | Ссылки на связанные ресурсы | [page-links.md](https://b24-ui.bx-shef.by/raw/docs/components/page-links.md) |
 | `B24PageList` | Раскладка списком для элементов страницы | [page-list.md](https://b24-ui.bx-shef.by/raw/docs/components/page-list.md) |
 | `B24PageFeature` | Одно преимущество — иконка, заголовок и описание | [page-feature.md](https://b24-ui.bx-shef.by/raw/docs/components/page-feature.md) |
+| `B24BlogPost` | Статья блога `<article>`: картинка, дата и метка, заголовок `h2`, анонс, авторы (`User` или `AvatarGroup`); вся карточка — ссылка при `to`; `variant` `outline`/`soft`/`subtle`/`ghost`/`naked`, `orientation` | [blog-post.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-post.md) |
+| `B24BlogPosts` | Статьи блога сеткой (`horizontal`) или списком (`vertical`) — из `posts` или слота | [blog-posts.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-posts.md) |
 
 ## Prose — базовая типографика
 

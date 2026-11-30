@@ -1,0 +1,573 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`BlogPost > renders with as correctly 1`] = `
+"<section data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</section>"
+`;
+
+exports[`BlogPost > renders with as object correctly 1`] = `
+"<section data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h3 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h3>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</section>"
+`;
+
+exports[`BlogPost > renders with author correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with authors correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-slot="root" class="inline-flex justify-end"><button type="button" data-slot="base" class="relative rounded-full last:me-0 -me-1.5"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset)"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span></button><button type="button" data-slot="base" class="relative rounded-full last:me-0 -me-1.5"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset)"><img src="https://github.com/atinux.png" alt="atinux" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span></button>
+        <!--v-if-->
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with authors slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">Authors slot</div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with b24ui correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6 items-center">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with badge correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with badge object correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-filled ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with badge slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2">Badge slot<time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time></div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with body slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">Body slot</div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with class correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke) absolute"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with date correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2">
+      <!--v-if--><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with date slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Date slot</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with description correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <!--v-if-->
+    <!--v-if-->
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with description slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description slot</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with footer slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-slot="footer" class="">Footer slot</div>
+</article>"
+`;
+
+exports[`BlogPost > renders with header slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none">Header slot</div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with image correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" data-slot="image" class="object-cover object-top w-full h-full"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with orientation horizontal correctly 1`] = `
+"<article data-orientation="horizontal" data-slot="root" class="relative group/blog-post flex flex-col rounded-lg overflow-hidden lg:grid lg:grid-cols-2 lg:items-center gap-x-8 bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col justify-center p-4 sm:p-6 lg:px-0">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with orientation vertical correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with title correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke)">
+  <!--v-if-->
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <!--v-if-->
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with title slot correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title slot" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title slot</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with to & image correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Post link" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with to correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Post link" class="focus:outline-none absolute inset-0"></a>
+  <!--v-if-->
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+    <!--v-if-->
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with variant ghost correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-(--ui-color-bg-state-hover-default)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none shadow-lg rounded-lg group-hover/blog-post:shadow-none transition-[box-shadow,border-radius] ease-out group-hover/blog-post:rounded-b-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-plain-na-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-plain-na-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with variant naked correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col p-0 sm:p-0 outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none shadow-lg rounded-lg"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-plain-na-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-plain-na-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with variant outline correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-outline-bg) ring ring-(--ui-color-design-outline-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-outline-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with variant soft correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-tinted-na-bg) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-na-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-plain-na-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-tinted-na-content)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with variant subtle correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-(--ui-color-design-tinted-na-bg) ring ring-(--ui-color-design-tinted-na-stroke) outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-na-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))] hover:ring-(--ui-color-design-outline-na-stroke) has-[>a:focus-visible]:ring-(--ui-color-design-filled-stroke)"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-outline-no-accent ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)]"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Badge</span></span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-(length:--ui-font-size-md) text-(--ui-color-design-plain-na-content-secondary)">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+    <div data-slot="description" class="mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-tinted-na-content)">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-(--ui-font-weight-medium) text-label text-(length:--ui-font-size-sm)">Benjamin Canac</p>
+          <p data-slot="description" class="text-description text-(length:--ui-font-size-xs)">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
