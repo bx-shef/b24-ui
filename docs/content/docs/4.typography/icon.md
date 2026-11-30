@@ -18,7 +18,7 @@ links:
 
 ## Использование {#usage}
 
-Компонент `icon` вставляет в текст [Icon](/docs/components/icon/). Пропс `name` — имя иконки набора Битрикс24 (`i-bx24-…`), все имена — в [каталоге иконок](https://bitrix24.github.io/b24icons/icons/).
+Компонент `icon` вставляет в текст иконку [набора Битрикс24](/docs/getting-started/integrations/icons/nuxt/). Пропс `name` — имя иконки (`i-bx24-…`), все имена — в [каталоге иконок](https://bitrix24.github.io/b24icons/icons/).
 
 ::code-preview
 Задача выполнена :icon{name="i-bx24-outline-check-l"}, сделка в работе :icon{name="i-bx24-crm-item"}.
