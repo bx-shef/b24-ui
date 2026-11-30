@@ -41,8 +41,8 @@ export interface ThemeDefaults {
   calendar?: Partial<ComponentTypes.CalendarProps>
   card?: Partial<ComponentTypes.CardProps>
   // carousel?: Partial<ComponentTypes.CarouselProps>
-  // changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
-  // changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
+  changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
+  changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
