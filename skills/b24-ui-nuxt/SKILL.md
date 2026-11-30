@@ -11,6 +11,23 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 
 Когда нужно узнать, **что принимает компонент** или **как устроен его API** — пропсы, слоты, события, полная документация, примеры, — используйте [документацию Bitrix24 UI](https://b24-ui.bx-shef.by/llms.txt); если она ещё не подключена, подключите. Этот навык подсказывает, **когда какой компонент выбрать** и **как строить хорошо**.
 
+## MCP-сервер
+
+Точные данные по запросу — пропсы, слоты, примеры, иконки, шаблоны — даёт [MCP-сервер Bitrix24 UI](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/). Если он не подключён, подключите:
+
+```bash
+claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
+```
+
+Основные инструменты:
+- `b24-ui-search-components` — поиск компонентов по имени, категории или задаче (без параметров — все)
+- `b24-ui-search-composables` — поиск композаблов
+- `b24-ui-search-icons` / `b24-ui-get-icon` — иконки `bx24`
+- `b24-ui-get-component` — документация компонента с примерами
+- `b24-ui-get-component-metadata` — пропсы, слоты, события (без текста документации)
+- `b24-ui-get-example` — исходный код примера
+- `b24-ui-list-templates` / `b24-ui-get-template` — готовые шаблоны проектов
+
 ## Основные правила (действуют всегда)
 
 1. **Всегда оборачивайте приложение в `B24App`** — он нужен для уведомлений, подсказок и программных оверлеев. Принимает пропс `locale` для локализации.
@@ -35,9 +52,13 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 **Раскладки** — готовые структуры страниц:
 - [landing](references/layouts/landing.md) — лендинги
 - [dashboard](references/layouts/dashboard.md) — интерфейс администратора с боковым меню и панелями
+- [docs](references/layouts/docs.md) — сайты документации и базы знаний с навигацией и оглавлением
+- [chat](references/layouts/chat.md) — чат с AI на Vercel AI SDK
+- [editor](references/layouts/editor.md) — редактор форматированного текста с панелями инструментов
 
 **Рецепты** — готовые решения типовых задач:
 - [data-tables](references/recipes/data-tables.md) — таблицы с фильтрами, пагинацией, сортировкой, выбором строк
+- [auth](references/recipes/auth.md) — вход, регистрация, восстановление пароля
 - [overlays](references/recipes/overlays.md) — модальные окна, боковые панели, Drawer, командная палитра, информационные поповеры
 - [navigation](references/recipes/navigation.md) — шапки, боковые меню, хлебные крошки, вкладки
 - [card-pickers](references/recipes/card-pickers.md) — сетки карточек с иконкой и описанием для выбора варианта настройки или включения возможностей (`B24PageCardGroup`)
@@ -56,18 +77,23 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 | Лендинг | design-system, conventions, landing |
 | Страница настроек | conventions, forms, settings |
 | Выбор одного варианта или включение нескольких, когда каждому нужны картинка предпросмотра, многострочное описание и ссылка «Подробнее» — выбор раскладки, выбор тарифа со скриншотами | conventions, settings |
-| Форма входа / регистрации | conventions, forms, component-selection |
+| Форма входа / регистрации | conventions, forms, auth |
 | Вывод данных в таблице | conventions, component-selection, data-tables |
-| Интерфейс чата | conventions, components (§ Chat) |
+| Интерфейс чата | conventions, chat |
 | Модальное окно, боковая панель или Drawer | conventions, component-selection, overlays |
 | Навигация по сайту | conventions, component-selection, navigation |
-| Отображение markdown | component-selection, components (§ Prose and § Content) |
+| Сайт документации / база знаний | conventions, docs |
+| Отображение markdown | component-selection, components (§ Prose and § Content), docs |
 | Выбор одного варианта (или включение нескольких) из небольшого набора, где каждому нужны иконка и одно предложение — варианты настроек, флаги возможностей, шаг мастера «что вы хотите создать?» | conventions, component-selection, card-pickers |
-| Редактор форматированного текста | conventions, components (§ Editor) |
+| Редактор форматированного текста | conventions, editor |
 | Форма задачи с описанием в форматированном тексте, исполнителями и сроком | conventions, forms, task-form |
 | Боковая панель сведений о сущности — информация о канале, карточка записи CRM, «об этом элементе» | conventions, component-selection, detail-panel |
 | Подбор иконки для кнопки, элемента или пустого состояния; перевод с `@bitrix24/b24icons-vue` на имена `bx24` | icons |
 | Общая работа с интерфейсом | conventions, component-selection |
+
+## Шаблоны проектов
+
+Новый проект проще начать с готового шаблона Nuxt или Vue, чем с пустого. Список шаблонов меняется, поэтому названия, описания и ссылки не берите по памяти — читайте каталог: MCP `b24-ui-list-templates` (параметр `framework`: `nuxt` или `vue`), подробности одного — `b24-ui-get-template` (заголовок или `id`; у Nuxt и Vue заголовок бывает одинаковым — уточните `framework`), весь список — ресурс `resource://bitrix24-ui/templates`, подбор под задачу — промпт `b24-ui-setup-project-with-template`. Для людей — страница [шаблонов](https://b24-ui.bx-shef.by/templates/). Шаблон клонируют из его репозитория и запускают по README.
 
 ## Установка
 
