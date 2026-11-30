@@ -40,7 +40,7 @@ export interface ThemeDefaults {
   button?: Partial<ComponentTypes.ButtonProps>
   calendar?: Partial<ComponentTypes.CalendarProps>
   card?: Partial<ComponentTypes.CardProps>
-  // carousel?: Partial<ComponentTypes.CarouselProps>
+  carousel?: Partial<ComponentTypes.CarouselProps>
   // changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
   // changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>

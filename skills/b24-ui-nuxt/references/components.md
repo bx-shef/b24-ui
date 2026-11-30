@@ -1,6 +1,6 @@
 # Компоненты
 
-Краткий индекс 130+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
+Краткий индекс 140+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
 
 ## Раскладка
 
@@ -37,6 +37,7 @@
 | `B24ToggleGroup` | Набор кнопок с одним или несколькими нажатыми | [toggle-group.md](https://b24-ui.bx-shef.by/raw/docs/components/toggle-group.md) |
 | `B24Calendar` | Календарь дат (одна дата, диапазон, несколько) | [calendar.md](https://b24-ui.bx-shef.by/raw/docs/components/calendar.md) |
 | `B24Collapsible` | Анимированное разворачивание и сворачивание | [collapsible.md](https://b24-ui.bx-shef.by/raw/docs/components/collapsible.md) |
+| `B24Carousel` | Карусель на Embla: `items` и слот по умолчанию, стрелки `arrows`, точки `dots`, `orientation`, плагины `autoplay`, `auto-scroll`, `auto-height`, `class-names`, `fade`, `wheel-gestures`; событие `select`, `emblaApi` через ref | [carousel.md](https://b24-ui.bx-shef.by/raw/docs/components/carousel.md) |
 | `B24FieldGroup` | Горизонтальная группа полей формы | [field-group.md](https://b24-ui.bx-shef.by/raw/docs/components/field-group.md) |
 | `B24Empty` | Заглушка пустого состояния с иконкой, заголовком и действиями | [empty.md](https://b24-ui.bx-shef.by/raw/docs/components/empty.md) |
 | `B24Error` | Вывод ошибки с действием «повторить» | [error.md](https://b24-ui.bx-shef.by/raw/docs/components/error.md) |
