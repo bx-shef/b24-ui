@@ -252,7 +252,7 @@ const defaultValue = computed(() => {
         </AccordionItem>
 
         <li v-else data-slot="item" :class="b24ui.item({ class: [props.b24ui?.item, link.b24ui?.item], level: props.level! > 0 })">
-          <B24Link v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(mapContentNavigationItem(link))" custom>
+          <B24Link v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(mapContentNavigationItem(link) as LinkProps)" custom>
             <B24LinkBase v-bind="slotProps" data-slot="link" :class="b24ui.link({ class: [props.b24ui?.link, link.b24ui?.link, link.class], active, disabled: !!link.disabled, level: props.level! > 0 })">
               <ReuseLinkTemplate :link="link" :active="active" />
             </B24LinkBase>
