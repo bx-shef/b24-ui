@@ -7,9 +7,9 @@ const shots = [
 ]
 
 const columns = [
-  { reverse: true, shots, root: '[--duration:40s] absolute w-[460px] -left-[100px] -top-[300px] h-[940px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30' },
-  { reverse: false, shots: [...shots].reverse(), root: '[--duration:40s] absolute w-[460px] -top-[400px] left-[480px] h-[1160px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30' },
-  { reverse: true, shots, root: 'hidden md:flex [--duration:40s] absolute w-[460px] -top-[300px] left-[1020px] h-[1060px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30' }
+  { reverse: true, shots, root: '[--duration:40s] absolute w-[460px] -start-[100px] -top-[300px] h-[940px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30' },
+  { reverse: false, shots: [...shots].reverse(), root: '[--duration:40s] absolute w-[460px] -top-[400px] start-[480px] h-[1160px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30' },
+  { reverse: true, shots, root: 'hidden md:flex [--duration:40s] absolute w-[460px] -top-[300px] start-[1020px] h-[1060px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30' }
 ]
 </script>
 
