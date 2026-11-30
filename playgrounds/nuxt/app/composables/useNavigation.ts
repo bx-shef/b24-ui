@@ -74,7 +74,7 @@ const components = [
   'pin-input',
   'popover',
   'pricing-plan',
-  // 'pricing-table',
+  'pricing-table',
   'progress',
   'progress-group',
   'radio-group',
