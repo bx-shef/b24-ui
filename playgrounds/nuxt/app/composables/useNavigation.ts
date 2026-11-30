@@ -63,7 +63,7 @@ const components = [
   // 'page-anchors',
   'page-card',
   'page-card-group',
-  // 'page-cta',
+  'page-cta',
   'page-feature',
   'page-header',
   'page-hero',
