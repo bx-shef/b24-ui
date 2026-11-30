@@ -183,7 +183,7 @@ export interface ThemeDefaults {
   toggle?: Partial<ComponentTypes.ToggleProps>
   toggleGroup?: Partial<ComponentTypes.ToggleGroupProps>
   tooltip?: Partial<ComponentTypes.TooltipProps>
-  // tree?: Partial<ComponentTypes.TreeProps>
+  tree?: Partial<ComponentTypes.TreeProps>
   user?: Partial<ComponentTypes.UserProps>
   // custom ////
   advice?: Partial<ComponentTypes.AdviceProps>

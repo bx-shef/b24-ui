@@ -108,6 +108,7 @@
 | `B24Chart` | Линейные, площадные, столбчатые и кольцевые графики (TanStack Charts, необязательный peer `@tanstack/charts`) | [chart.md](https://b24-ui.bx-shef.by/raw/docs/components/chart.md) |
 | `B24TableWrapper` | Обёртка, оформляющая обычный HTML `<table>` | [table-wrapper.md](https://b24-ui.bx-shef.by/raw/docs/components/table-wrapper.md) |
 | `B24DescriptionList` | Список «ключ — значение»: строка таблицы, превращённая в отдельный блок | [description-list.md](https://b24-ui.bx-shef.by/raw/docs/components/description-list.md) |
+| `B24Tree` | Дерево вложенных элементов (Reka UI Tree): отделы, папки, разделы каталога; выбор (`v-model`, `multiple`), раскрытие (`v-model:expanded`), плоский список и виртуализация (`nested`, `virtualize`) | [tree.md](https://b24-ui.bx-shef.by/raw/docs/components/tree.md) |
 
 ## Дашборд
 
