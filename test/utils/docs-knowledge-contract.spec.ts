@@ -30,6 +30,10 @@ describe('MCP: поля контракта знаний', () => {
     expect(result.pages[0]!.sourceUrl).toBe('https://b24-ui.bx-shef.by/b24ui/docs/components/button/')
     expect(result.pages.every(page => page.sourceUrl === page.url)).toBe(true)
     expect(docSearchResult(pages, { ...base, search: 'кноп' }).total).toBe(1)
+    // Каждое слово запроса — в заголовке, пути или описании (как у nuxt/ui).
+    expect(docSearchResult(pages, { ...base, search: 'components modal' }).pages.map(page => page.title)).toEqual(['Modal'])
+    expect(docSearchResult(pages, { ...base, search: 'button кноп' }).total).toBe(1)
+    expect(docSearchResult(pages, { ...base, search: 'button modal' }).total).toBe(0)
   })
 
   it('страница без frontmatter получает его', async () => {
