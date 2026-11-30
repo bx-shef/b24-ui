@@ -1,0 +1,64 @@
+import { describe, it, expect } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { renderEach } from '../component-render'
+import PageCTA from '../../src/runtime/components/PageCTA.vue'
+import theme from '#build/b24ui/page-cta'
+
+describe('PageCTA', () => {
+  const variants = Object.keys(theme.variants.variant) as any
+
+  renderEach(PageCTA, [
+    // Props
+    ['with as', { props: { as: 'section' } }],
+    ['with as object', { props: { title: 'Title', as: { root: 'section', title: 'h3' } } }],
+    ['with title', { props: { title: 'Title' } }],
+    ['with description', { props: { description: 'Description' } }],
+    ['with links', { props: { links: [{ label: 'Get started' }] } }],
+    // `reverse` orders the wrapper, so without one it renders the default (#454)
+    ['with reverse', { props: { reverse: true, title: 'Title' } }],
+    ['with orientation horizontal', { props: { orientation: 'horizontal' } }],
+    ['with orientation horizontal links', { props: { orientation: 'horizontal', links: [{ label: 'Get started' }] } }],
+    ['with orientation horizontal reverse', { props: { orientation: 'horizontal', reverse: true, title: 'Title' } }],
+    ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant } }]),
+    ['with class', { props: { class: 'rounded-none' } }],
+    ['with b24ui', { props: { b24ui: { container: 'max-w-5xl' } } }],
+    // Slots
+    ['with top slot', { slots: { top: () => 'Top slot' } }],
+    ['with header slot', { slots: { header: () => 'Header slot' } }],
+    ['with title slot', { slots: { title: () => 'Title slot' } }],
+    ['with description slot', { slots: { description: () => 'Description slot' } }],
+    ['with body slot', { slots: { body: () => 'Body slot' } }],
+    ['with footer slot', { slots: { footer: () => 'Footer slot' } }],
+    ['with links slot', { slots: { links: () => 'Links slot' } }],
+    ['with default slot', { slots: { default: () => 'Default slot' } }],
+    ['with bottom slot', { slots: { bottom: () => 'Bottom slot' } }]
+  ])
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(PageCTA, {
+      props: {
+        title: 'Title',
+        description: 'Description',
+        links: [{ label: 'Get Started', to: 'https://example.com/start' }, { label: 'Learn More', to: 'https://example.com/learn' }]
+      }
+    })
+
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  // The surfaces are PageCard's (air design tokens), not upstream's
+  // `theme.colors` ones: the same names on both, one palette to keep.
+  it('takes its surfaces from PageCard', async () => {
+    const { default: pageCard } = await import('../../src/theme/page-card')
+
+    expect(Object.keys(theme.variants.variant)).toEqual(Object.keys(pageCard.variants.variant))
+    expect(theme.defaultVariants.variant).toBe('outline')
+
+    const wrapper = await mountSuspended(PageCTA, { props: { title: 'Title', description: 'Description' } })
+
+    expect(wrapper.classes()).toContain('bg-(--ui-color-design-outline-bg)')
+    expect(wrapper.get('h2').text()).toBe('Title')
+    expect(wrapper.get('[data-slot="description"]').classes()).toContain('text-(--ui-color-design-outline-content-secondary)')
+  })
+})
