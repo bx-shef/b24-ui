@@ -73,6 +73,7 @@ const pages = [
   '/docs/components/countdown/',
   '/docs/components/field-group/',
   '/docs/components/kbd/',
+  '/docs/components/marquee/',
   '/docs/components/progress/',
   '/docs/components/progress-group/',
   '/docs/components/separator/',
