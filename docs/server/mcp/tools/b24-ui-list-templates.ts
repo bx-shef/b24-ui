@@ -2,10 +2,11 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
+import { filterTemplates } from '../../utils/templates'
 
 export default defineMcpTool({
   title: 'List Templates',
-  description: 'Lists the Bitrix24 UI templates with their full records and a `total` count. Pass `framework` to keep only templates whose framework matches exactly, ignoring case. An unknown value returns an empty list. Use this to find a template and its exact title. `b24-ui-get-template` returns a single template by title.',
+  description: 'Lists the Bitrix24 UI templates with their full records and a `total` count. Pass `framework` to keep only templates whose framework matches exactly, ignoring case. An unknown value returns an empty list. Use this to find a template and its exact title or id. `b24-ui-get-template` returns a single template by title or id.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -27,13 +28,7 @@ export default defineMcpTool({
 
     const templateListing = templatesCollectionItems?.items || []
 
-    const normalizedFramework = framework?.toLowerCase()
-    const filteredTemplates = normalizedFramework
-      ? templateListing.filter(
-          (template: { framework?: string }) =>
-            template.framework?.toLowerCase() === normalizedFramework
-        )
-      : templateListing
+    const filteredTemplates = filterTemplates(templateListing, framework)
 
     return {
       templates: filteredTemplates,

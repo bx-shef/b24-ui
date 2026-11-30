@@ -64,9 +64,11 @@ const documentationPaths = new Set(
     .map(file => file.replace(/\.md$/, '').split('/').map(segment => segment.replace(/^\d+\./, '')).join('/'))
 )
 
-const templateTitles = new Set(
-  [...read('docs/content/templates.yml').matchAll(/^\s+- title: '([^']+)'$/gm)].map(match => match[1]!)
-)
+// `get-template` принимает заголовок или `id` (каталог бизнес-шаблонов #116), заголовок — в кавычках или без.
+const templateTitles = new Set([
+  ...[...read('docs/content/templates.yml').matchAll(/^ {2}- title: '?([^'\n]+?)'?$/gm)].map(match => match[1]!),
+  ...[...read('docs/content/templates.yml').matchAll(/^ {4}id: '?([\w-]+)'?$/gm)].map(match => match[1]!)
+])
 
 const declaredCategories = new Set(
   [...(read('docs/content.config.ts').match(/category:\s*z\.enum\(\[([^\]]+)\]\)/)?.[1] ?? '')
