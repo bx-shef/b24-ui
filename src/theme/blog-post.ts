@@ -10,6 +10,9 @@
  *   border, as upstream, so the card does not grow by the stroke;
  * - `soft` / `subtle` — the `tinted-no-accent` surface, `subtle` with its stroke;
  * - `ghost` / `naked` — no surface, the image keeps its shadow;
+ * - date and description — the outline secondary content on every surface
+ *   (`PageCard`'s description colour); `soft` / `subtle` describe in the
+ *   `tinted-no-accent` content, a step darker, as upstream's `text-toned`;
  * - the focus ring is the design focus token
  *   (`--ui-color-design-outline-focused-stroke`), not `primary`;
  * - hover mixes the surface with `--ui-color-bg-state-hover-default`, as
@@ -54,23 +57,23 @@ export default {
       },
       soft: {
         root: 'bg-(--ui-color-design-tinted-na-bg)',
-        date: 'text-(--ui-color-design-plain-na-content-secondary)',
+        date: 'text-(--ui-color-design-outline-content-secondary)',
         description: 'text-(--ui-color-design-tinted-na-content)'
       },
       subtle: {
         root: 'bg-(--ui-color-design-tinted-na-bg) ring ring-(--ui-color-design-tinted-na-stroke)',
-        date: 'text-(--ui-color-design-plain-na-content-secondary)',
+        date: 'text-(--ui-color-design-outline-content-secondary)',
         description: 'text-(--ui-color-design-tinted-na-content)'
       },
       ghost: {
-        date: 'text-(--ui-color-design-plain-na-content-secondary)',
-        description: 'text-(--ui-color-design-plain-na-content-secondary)',
+        date: 'text-(--ui-color-design-outline-content-secondary)',
+        description: 'text-(--ui-color-design-outline-content-secondary)',
         header: 'shadow-lg rounded-lg'
       },
       naked: {
         root: 'p-0 sm:p-0',
-        date: 'text-(--ui-color-design-plain-na-content-secondary)',
-        description: 'text-(--ui-color-design-plain-na-content-secondary)',
+        date: 'text-(--ui-color-design-outline-content-secondary)',
+        description: 'text-(--ui-color-design-outline-content-secondary)',
         header: 'shadow-lg rounded-lg'
       }
     },
