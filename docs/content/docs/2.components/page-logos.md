@@ -73,7 +73,7 @@ props:
 Логотипы задают двумя способами:
 
 1. Пропсом `items` — каждый элемент либо:
-  - имя иконки Iconify (например, `i-bx24-common-service-bitrix24`), её выводит [Icon](/docs/components/icon/);
+  - имя иконки Iconify (например, `i-bx24-common-service-bitrix24`), её выводит `B24Icon` ([иконки](/docs/getting-started/integrations/icons/nuxt/));
   - объект с `src` и `alt` — картинка, её выводит [Avatar](/docs/components/avatar/).
 2. Слотом по умолчанию — содержимое целиком ваше.
 
