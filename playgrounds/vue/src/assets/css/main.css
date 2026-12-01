@@ -7,7 +7,6 @@
  * plugin resolves components and theme from.
  */
 @source "../../..";
-@source "../../../../../staging/mock-first";
 @source "../../../../nuxt/app";
 @source "../../../../../src";
 
