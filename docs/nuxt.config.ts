@@ -225,7 +225,7 @@ const pages = [
   '/docs/typography/code-collapse/',
   '/docs/typography/code-group/',
   '/docs/typography/code-preview/',
-  // '/docs/typography/code-tree/',
+  '/docs/typography/code-tree/',
   '/docs/typography/collapsible/',
   '/docs/typography/field/',
   '/docs/typography/field-group/',
