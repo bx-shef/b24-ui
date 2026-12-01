@@ -34,15 +34,15 @@ export interface ThemeDefaults {
   avatarGroup?: Partial<ComponentTypes.AvatarGroupProps>
   badge?: Partial<ComponentTypes.BadgeProps>
   banner?: Partial<ComponentTypes.BannerProps>
-  // blogPost?: Partial<ComponentTypes.BlogPostProps>
-  // blogPosts?: Partial<ComponentTypes.BlogPostsProps>
+  blogPost?: Partial<ComponentTypes.BlogPostProps>
+  blogPosts?: Partial<ComponentTypes.BlogPostsProps>
   breadcrumb?: Partial<ComponentTypes.BreadcrumbProps>
   button?: Partial<ComponentTypes.ButtonProps>
   calendar?: Partial<ComponentTypes.CalendarProps>
   card?: Partial<ComponentTypes.CardProps>
   carousel?: Partial<ComponentTypes.CarouselProps>
-  // changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
-  // changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
+  changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
+  changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
@@ -60,7 +60,7 @@ export interface ThemeDefaults {
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  // contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
+  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
   contentSearch?: Partial<ComponentTypes.ContentSearchProps>
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
@@ -108,7 +108,7 @@ export interface ThemeDefaults {
   modal?: Partial<ComponentTypes.ModalProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
-  // pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
+  pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
