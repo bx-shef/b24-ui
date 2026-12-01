@@ -190,7 +190,7 @@ const pages = [
   '/docs/components/editor-toolbar/',
   // endregion ////
   // region Content ////
-  // '/docs/components/content-navigation/',
+  '/docs/components/content-navigation/',
   '/docs/components/content-search/',
   '/docs/components/content-search-button/',
   '/docs/components/content-surround/',
