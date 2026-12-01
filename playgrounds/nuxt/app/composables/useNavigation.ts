@@ -77,6 +77,8 @@ const components = [
   'pricing-table',
   'progress',
   'progress-group',
+  'stat',
+  'bar-list',
   'radio-group',
   'scroll-area',
   'select-menu',

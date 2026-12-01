@@ -37,7 +37,7 @@ const panelOpen = computed({
 
 let _skipSync = false
 
-const { messages: chatMessages, status, error, sendMessage, regenerate, stop, clearError } = useAIChat<DocsChatMessage>({
+const { messages: chatMessages, status, sendMessage, regenerate, stop, clearError } = useAIChat<DocsChatMessage>({
   messages: messages.value,
   transport: new DefaultChatTransport<DocsChatMessage>({
     api: `${config.public.baseUrl}/api/ai`,
@@ -380,7 +380,6 @@ function clearMessages() {
             v-model="input"
             v-model:queue="queue"
             :status="status"
-            :error="error"
             :placeholder="status === 'submitted' || status === 'streaming' ? 'Добавьте вопрос в очередь…' : 'Спросите о Bitrix24 UI…'"
             variant="outline"
             size="sm"

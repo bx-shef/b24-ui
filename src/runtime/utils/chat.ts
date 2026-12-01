@@ -1,7 +1,8 @@
 import type { ComputedRef, InjectionKey } from 'vue'
 
 /**
- * Whether a submit from `ChatPrompt` would be queued right now, so `ChatPromptSubmit` sends instead of stopping.
+ * What a submit from `ChatPrompt` would do right now, so `ChatPromptSubmit` submits instead of stopping or retrying:
+ * `queue` during a response with a queue, `send` after an error when the prompt holds a message and has no `error`.
  * `ChatPrompt` provides it, `ChatPromptSubmit` injects it.
  */
-export const chatPromptQueueingInjectionKey: InjectionKey<ComputedRef<boolean>> = Symbol('bitrix24-ui.chat-prompt-queueing')
+export const chatPromptSubmitInjectionKey: InjectionKey<ComputedRef<{ queue: boolean, send: boolean }>> = Symbol('bitrix24-ui.chat-prompt-submit')
