@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-// @ts-expect-error — чистый .mjs без типов (test/smoke запускается node, не сборкой)
 import { BUDGETS, CATEGORIES, FLOOR, LIGHTHOUSE_VERSION, PAGES, medianOf, summarize, table, violations } from '../smoke/lighthouse-lib.mjs'
 
 // Ночной замер Lighthouse (#193): логика медианы и бюджетов без браузера — test/smoke/lighthouse-lib.mjs.
