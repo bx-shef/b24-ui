@@ -41,10 +41,13 @@ props:
   modelValue: 'day'
   items:
     - label: 'День'
+      icon: 'i-bx24-outline-align-left'
       value: 'day'
     - label: 'Неделя'
+      icon: 'i-bx24-outline-align-center'
       value: 'week'
     - label: 'Месяц'
+      icon: 'i-bx24-outline-align-right'
       value: 'month'
 ---
 ::
@@ -64,10 +67,13 @@ props:
   defaultValue: 'week'
   items:
     - label: 'День'
+      icon: 'i-bx24-outline-align-left'
       value: 'day'
     - label: 'Неделя'
+      icon: 'i-bx24-outline-align-center'
       value: 'week'
     - label: 'Месяц'
+      icon: 'i-bx24-outline-align-right'
       value: 'month'
 ---
 ::
@@ -161,10 +167,13 @@ props:
     - 'italic'
   items:
     - label: 'Жирный'
+      icon: 'i-bx24-outline-bold'
       value: 'bold'
     - label: 'Курсив'
+      icon: 'i-bx24-outline-italic'
       value: 'italic'
     - label: 'Подчёркнутый'
+      icon: 'i-bx24-outline-underline'
       value: 'underline'
 ---
 ::

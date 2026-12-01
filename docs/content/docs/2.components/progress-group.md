@@ -38,15 +38,19 @@ props:
   max: 128
   items:
     - label: 'Система'
+      icon: 'i-bx24-main-settings'
       value: 24
       color: 'air-secondary'
     - label: 'Приложения'
+      icon: 'i-bx24-main-window'
       value: 8
       color: 'air-primary-alert'
     - label: 'Документы'
+      icon: 'i-bx24-outline-file'
       value: 12
       color: 'air-primary-warning'
     - label: 'Мультимедиа'
+      icon: 'i-bx24-main-video-1'
       value: 42
       color: 'air-primary-success'
   class: 'w-96'

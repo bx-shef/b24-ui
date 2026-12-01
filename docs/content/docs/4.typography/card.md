@@ -26,6 +26,7 @@ ignore:
   - target
 props:
   class: 'my-0 w-96'
+  icon: 'i-bx24-outline-three-persons'
   title: Startup
   color: air-primary
   to: 'https://www.bitrix24.com/prices/'

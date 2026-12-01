@@ -234,6 +234,7 @@ ignore:
 props:
   actions:
     - label: 'Копировать в буфер обмена'
+      icon: 'i-bx24-outline-copy'
   parts:
     - type: 'text'
       id: '1'

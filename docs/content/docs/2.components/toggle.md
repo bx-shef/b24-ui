@@ -35,6 +35,7 @@ external:
   - modelValue
 props:
   modelValue: true
+  icon: 'i-bx24-outline-bold'
   label: Жирный
 ---
 ::
@@ -48,6 +49,7 @@ ignore:
   - label
 props:
   defaultValue: true
+  icon: 'i-bx24-outline-bold'
   label: Жирный
 ---
 ::

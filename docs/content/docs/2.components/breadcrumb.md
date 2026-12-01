@@ -32,10 +32,13 @@ externalTypes:
 props:
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::
@@ -64,10 +67,13 @@ externalTypes:
 props:
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::
@@ -93,10 +99,13 @@ props:
   separatorIcon: i-bx24-main-rocket
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::
@@ -117,10 +126,13 @@ props:
   color: 'air-primary-alert'
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::
