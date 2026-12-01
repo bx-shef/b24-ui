@@ -33,6 +33,8 @@
 | `B24Skeleton` | Заглушка на время загрузки | [skeleton.md](https://b24-ui.bx-shef.by/raw/docs/components/skeleton.md) |
 | `B24Progress` | Индикатор выполнения | [progress.md](https://b24-ui.bx-shef.by/raw/docs/components/progress.md) |
 | `B24ProgressGroup` | Индикатор выполнения из цветных сегментов с легендой | [progress-group.md](https://b24-ui.bx-shef.by/raw/docs/components/progress-group.md) |
+| `B24Stat` | Плитка с одним показателем: подпись, значение, пояснение и стрелка динамики | [stat.md](https://b24-ui.bx-shef.by/raw/docs/components/stat.md) |
+| `B24BarList` | Горизонтальные полосы для сравнения значений | [bar-list.md](https://b24-ui.bx-shef.by/raw/docs/components/bar-list.md) |
 | `B24Toast` | Уведомление (показывается через `useToast`) | [toast.md](https://b24-ui.bx-shef.by/raw/docs/components/toast.md) |
 | `B24Toggle` | Кнопка с двумя состояниями — нажата и отжата | [toggle.md](https://b24-ui.bx-shef.by/raw/docs/components/toggle.md) |
 | `B24ToggleGroup` | Набор кнопок с одним или несколькими нажатыми | [toggle-group.md](https://b24-ui.bx-shef.by/raw/docs/components/toggle-group.md) |

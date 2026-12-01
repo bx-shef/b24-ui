@@ -163,7 +163,7 @@ props:
 - `errorIcon="RefreshIcon"`{lang="ts-type"}
 
 ::note
-По нажатию на кнопку возникает событие `reload`.
+По нажатию на кнопку возникает событие `reload`. Внутри [ChatPrompt](/docs/components/chat-prompt) без пропа `error` кнопка вместо этого отправляет сообщение, если в поле есть текст.
 ::
 
 ::component-code

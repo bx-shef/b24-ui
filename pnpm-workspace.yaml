@@ -26,7 +26,7 @@ catalogMode: strict
 # ^4.3.3) — both converged upward here.
 catalog:
   '@ai-sdk/deepseek': ^3.0.88
-  '@ai-sdk/vue': ^4.0.179
+  '@ai-sdk/vue': ^4.0.184
   '@bitrix24/b24icons-nuxt': ^2.0.7
   '@bitrix24/b24icons-vue': ^2.0.7
   '@bxshefby/b24ui-nuxt': 'workspace:*'
@@ -37,21 +37,21 @@ catalog:
   '@internationalized/date': ^3.12.4
   '@internationalized/number': ^3.6.9
   '@iconify/utils': ^3.1.7
-  '@iconify/vue': ^5.0.4
+  '@iconify/vue': ^5.0.5
   '@nuxt/content': ^3.17.0
   '@nuxt/eslint-config': ^1.17.0
-  '@nuxt/cli': ^4.0.3
+  '@nuxt/cli': ^4.1.0
   '@nuxt/image': ^2.2.1
-  '@nuxt/icon': ^2.6.2
+  '@nuxt/icon': ^2.6.3
   '@nuxt/kit': ^4.7.0
   '@nuxt/module-builder': ^1.0.4
   '@nuxt/schema': ^4.7.0
   '@nuxt/test-utils': ^4.4.0
-  '@nuxtjs/mcp-toolkit': ^0.24.3
+  '@nuxtjs/mcp-toolkit': ^0.24.4
   '@nuxtjs/mdc': ^0.23.4
   '@octokit/rest': ^22.0.1
-  '@regle/core': ^1.30.0
-  '@regle/rules': ^1.30.0
+  '@regle/core': ^1.30.1
+  '@regle/rules': ^1.30.1
   '@shikijs/types': ^4.6.0
   '@standard-schema/spec': ^1.1.0
   '@tailwindcss/postcss': ^4.3.5
@@ -59,7 +59,7 @@ catalog:
   '@tanstack/charts': ^1.5.0
   '@tanstack/table-core': ^8.21.3
   '@tanstack/vue-table': ^8.21.3
-  '@tanstack/vue-virtual': ^3.13.52
+  '@tanstack/vue-virtual': ^3.13.54
   '@tiptap/core': ^3.33.0
   '@tiptap/extension-bubble-menu': ^3.33.0
   '@tiptap/extension-code': ^3.33.0
@@ -82,15 +82,15 @@ catalog:
   '@types/canvas-confetti': ^1.9.0
   '@types/node': ^25.3.0
   '@types/sortablejs': ^1.15.9
-  '@unhead/vue': ^3.4.3
+  '@unhead/vue': ^3.5.4
   '@vitejs/plugin-vue': ^6.0.11
-  '@vitest/coverage-v8': 5.1.1
+  '@vitest/coverage-v8': 5.1.2
   '@vue/repl': ^4.7.2
   '@vue/test-utils': ^2.6.0
   '@vueuse/core': ^14.4.0
   '@vueuse/integrations': ^14.4.0
   '@vueuse/shared': ^14.4.0
-  ai: ^7.0.179
+  ai: ^7.0.184
   canvas-confetti: ^1.9.4
   capture-website: ^5.1.0
   citty: ^0.2.2
@@ -105,7 +105,7 @@ catalog:
   embla-carousel-fade: ^8.6.0
   embla-carousel-vue: ^8.6.0
   embla-carousel-wheel-gestures: ^8.1.0
-  eslint: ^10.15.0
+  eslint: ^10.16.0
   eslint-plugin-better-tailwindcss: ^4.11.0
   fflate: ^0.8.3
   fuse.js: ^7.5.0
@@ -153,14 +153,14 @@ catalog:
   unplugin-vue-components: ^32.1.0
   valibot: ^1.5.0
   vaul-vue: 0.4.1
-  vite: ^8.3.8
-  vitest: ^5.1.1
+  vite: ^8.4.0
+  vitest: ^5.1.2
   vitest-axe: ^0.1.0
   vitest-environment-nuxt: ^2.0.0
   vue: ^3.5.46
   vue-component-meta: ^3.3.14
   vue-component-type-helpers: ^3.3.14
-  vue-router: ^5.5.1
+  vue-router: ^5.5.3
   vue-tsc: ^3.3.11
   yaml: ^2.9.0
   yup: ^1.7.1
@@ -177,18 +177,19 @@ catalogs:
 overrides:
   # GHSA-ghv9-86vm-4v8m: cross-spawn <7.1.0 (critical, pnpm audit в CI)
   cross-spawn: ^7.1.0
-  '@nuxt/cli': ^4.0.3
+  '@nuxt/cli': ^4.1.0
   '@nuxt/kit': ^4.7.0
   '@bxshefby/b24ui-nuxt': workspace:*
   # nuxt 4.5.x requires vite ^8, but several peers (unplugin, unhead, vite-plugin-*)
   # still resolve vite 7 — two vite copies mean two rolldown native ABIs in one
   # process, which breaks vitest's pool ("Missing field `moduleType`").
-  vite: ^8.3.2
+  vite: ^8.4.0
   # vite pins one rolldown line; unplugin accepts any, so pnpm otherwise also
   # installs a second one and the two native ABIs collide in the same worker
   # process. Keep this in step with whatever `vite` above resolves to —
-  # vite 8.1.x wants ~1.1.5, vite 8.2.x wants ~1.2.1, vite 8.3.x wants ~1.2.11.
-  rolldown: ~1.2.11
+  # vite 8.1.x wants ~1.1.5, vite 8.2.x wants ~1.2.1, vite 8.3.x wants ~1.2.11,
+  # vite 8.4.x wants ~1.3.2.
+  rolldown: ~1.3.2
   # Keeps a single prosemirror line: every @tiptap/* package peer-accepts a range
   # of pm versions, so without this pnpm can resolve a second copy and ProseMirror
   # state instances stop being `instanceof` across the boundary. Keep in step with
