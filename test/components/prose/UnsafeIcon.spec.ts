@@ -23,6 +23,7 @@ import Tabs from '../../../src/runtime/components/Tabs.vue'
 import Theme from '../../../src/runtime/components/Theme.vue'
 import { addCollection } from '@iconify/vue'
 import { icons as bx24 } from '@bxshefby/icons-json'
+import { getIcons } from '@iconify/utils'
 import icons from '../../../src/runtime/dictionary/components'
 import { isUnsafeComponent, isUnsafeContent, safeIcon } from '../../../src/runtime/utils'
 
@@ -49,7 +50,8 @@ const expectClean = (html: string) => {
 }
 
 // Vue mode (`@iconify/vue`): the application registers the icons it uses
-addCollection({ ...bx24, icons: { 'outline-check-l': bx24.icons['outline-check-l']! } })
+// `getIcons`, not `{ ...bx24, icons }`: aliases of icons left out make `addCollection` reject the whole set (#171)
+addCollection(getIcons(bx24, ['outline-check-l'])!)
 
 describe('unsafe icons from markdown', () => {
   // A string or `{ render: 'x' }` in an icon prop makes Vue warn about the prop type; that is the very input under test

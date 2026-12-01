@@ -4,6 +4,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
 import { addCollection } from '@iconify/vue'
 import { icons as bx24 } from '@bxshefby/icons-json'
+import { getIcons } from '@iconify/utils'
 import { B24Icon as Icon } from '#components'
 import Button from '../../src/runtime/components/Button.vue'
 import DropdownMenu from '../../src/runtime/components/DropdownMenu.vue'
@@ -15,7 +16,8 @@ const rendered = (html: string) => /iconify|<svg/.test(html)
 
 // Vue mode (`@iconify/vue`): the application registers the collection; Nuxt mode gets it from the module
 const used = ['outline-check-l', 'outline-edit-l']
-addCollection({ ...bx24, icons: Object.fromEntries(used.map(name => [name, bx24.icons[name]!])) })
+// `getIcons`, not `{ ...bx24, icons }`: aliases of icons left out make `addCollection` reject the whole set (#171)
+addCollection(getIcons(bx24, used)!)
 
 describe('Icon', () => {
   afterEach(() => vi.restoreAllMocks())
