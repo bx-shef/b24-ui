@@ -18,6 +18,14 @@ const props = defineProps<{
 }>()
 
 const { copy, copied } = useClipboard({ source: props.command, copiedDuring: 2000 })
+
+// «Спросить AI» — вопрос по документации в чате сайта; «Создать приложение с AI» — ссылка из index.yml
+// на /vibecoding/. Это разные действия (bx-shef/b24-ui#193), не объединять.
+const { enabled: chatEnabled, open: chatOpen } = useChat()
+
+function iconOf(name?: string) {
+  return name?.startsWith('i-') ? name : resolveIcon(name)
+}
 </script>
 
 <template>
@@ -57,7 +65,16 @@ const { copy, copied } = useClipboard({ source: props.command, copiedDuring: 200
         :key="link.label + link.to"
         v-bind="link"
         size="md"
-        :icon="resolveIcon(link?.iconName)"
+        :icon="iconOf(link?.iconName)"
+      />
+      <B24Button
+        v-if="chatEnabled"
+        label="Спросить AI"
+        icon="i-bx24-solid-robot"
+        color="air-primary-copilot"
+        size="md"
+        data-action="ask-ai"
+        @click="chatOpen = true"
       />
     </div>
   </B24Container>
