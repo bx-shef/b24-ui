@@ -92,6 +92,7 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 | Форма задачи с описанием в форматированном тексте, исполнителями и сроком | conventions, forms, task-form |
 | Боковая панель сведений о сущности — информация о канале, карточка записи CRM, «об этом элементе» | conventions, component-selection, detail-panel |
 | Подбор иконки для кнопки, элемента или пустого состояния; перевод с `@bitrix24/b24icons-vue` на имена `bx24` | icons |
+| Прототип нового приложения по шаблону каталога на локальных данных, с будущей интеграцией Bitrix24 Vibecoding | conventions, mock-first-templates |
 | Общая работа с интерфейсом | conventions, component-selection |
 
 ## Шаблоны проектов
