@@ -34,8 +34,8 @@ export interface ThemeDefaults {
   avatarGroup?: Partial<ComponentTypes.AvatarGroupProps>
   badge?: Partial<ComponentTypes.BadgeProps>
   banner?: Partial<ComponentTypes.BannerProps>
-  // blogPost?: Partial<ComponentTypes.BlogPostProps>
-  // blogPosts?: Partial<ComponentTypes.BlogPostsProps>
+  blogPost?: Partial<ComponentTypes.BlogPostProps>
+  blogPosts?: Partial<ComponentTypes.BlogPostsProps>
   breadcrumb?: Partial<ComponentTypes.BreadcrumbProps>
   button?: Partial<ComponentTypes.ButtonProps>
   calendar?: Partial<ComponentTypes.CalendarProps>

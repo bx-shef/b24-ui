@@ -143,6 +143,8 @@ const pages = [
   '/docs/components/page-anchors/',
   '/docs/components/page-aside/',
   '/docs/components/page-body/',
+  '/docs/components/blog-post/',
+  '/docs/components/blog-posts/',
   '/docs/components/page-card/',
   '/docs/components/page-card-group/',
   '/docs/components/page-feature/',

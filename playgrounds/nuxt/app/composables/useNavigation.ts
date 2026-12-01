@@ -10,7 +10,7 @@ const components = [
   'avatar',
   'badge',
   // // 'banner',
-  // 'blog-post',
+  'blog-post',
   'breadcrumb',
   'button',
   'calendar',
