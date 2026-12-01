@@ -8,12 +8,13 @@ const { resolve } = createResolver(import.meta.url)
 /**
  * Подсветка кода: светлая тема — github-light-high-contrast (контраст ≥ 4,5:1 на фоне блока и
  * строчного кода, axe `color-contrast`); прежняя material-светлая давала 2–4:1.
- * «Обычная» (тёмные блоки на светлых страницах) — github-dark-high-contrast, тёмная — как в модуле.
+ * «Обычная» (тёмные блоки на светлых страницах) и тёмная — github-dark-high-contrast: material-theme-palenight
+ * (тёмная в модуле) на фоне блока кода тёмной темы (#363636) даёт 4,2:1 (теги, ключи — #f07178).
  */
 const highlightTheme = {
   light: 'github-light-high-contrast',
   default: 'github-dark-high-contrast',
-  dark: 'material-theme-palenight'
+  dark: 'github-dark-high-contrast'
 }
 
 /**
