@@ -245,7 +245,7 @@ const onCountdownRoundStop = () => {
             <B24Button
               :disabled="countingControl"
               size="sm"
-              icon="i-bx24-button-play-black"
+              icon="i-bx24-button-play"
               color="air-primary-success"
               @click="onControlStart"
             />
@@ -255,7 +255,7 @@ const onCountdownRoundStop = () => {
             <B24Button
               :disabled="!countingControl"
               size="sm"
-              icon="i-bx24-button-stop-black"
+              icon="i-bx24-button-stop"
               color="air-primary"
               @click="onControlStop"
             />

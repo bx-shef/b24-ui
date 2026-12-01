@@ -19,8 +19,8 @@ const description = ref('Let\'s signal the manager that the deal is not moving, 
 
         <ExampleCardSubTitle title="icon" />
         <div class="mb-4 flex flex-wrap items-center justify-start gap-4">
-          <B24Advice :description="description" icon="i-bx24-button-info-black" />
-          <B24Advice angle="top" :description="description" icon="i-bx24-button-info-black" />
+          <B24Advice :description="description" icon="i-bx24-button-info" />
+          <B24Advice angle="top" :description="description" icon="i-bx24-button-info" />
         </div>
 
         <ExampleCardSubTitle title="avatar" />

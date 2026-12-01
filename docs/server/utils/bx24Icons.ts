@@ -44,10 +44,15 @@ export function searchBx24Icons(query: string, options: { limit?: number, set?: 
   return { query, collectionVersion: BX24_COLLECTION_VERSION, total, icons: results.map(toHit) }
 }
 
-/** `i-bx24-x`, `bx24:x` или `x` → имя в коллекции (`x`), или null. */
+/**
+ * `i-bx24-x`, `bx24:x` или `x` → имя в коллекции (`x`), или null. Старое имя (алиас Iconify, #171:
+ * `button-dots-black` → `button-dots`) ведёт к новому: в каталоге и поиске его нет, рисует оно то же.
+ */
 export function bx24IconName(name: string): string | null {
   const short = name.trim().replace(/^i-bx24-|^bx24:/, '')
-  return icons.icons[short] ? short : null
+  if (icons.icons[short]) return short
+  const parent = (icons.aliases?.[short] as { parent?: string } | undefined)?.parent
+  return parent && icons.icons[parent] ? parent : null
 }
 
 /** SVG иконки (размер — из коллекции, цвет — currentColor) и примеры использования. */
@@ -59,9 +64,11 @@ export function getBx24Icon(name: string) {
   const height = icon.height ?? icons.height ?? 16
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${icon.left ?? 0} ${icon.top ?? 0} ${width} ${height}">${icon.body}</svg>`
   const group = search(short, { limit: 1 }).results[0]
+  const asked = name.trim().replace(/^i-bx24-|^bx24:/, '')
   return {
     collectionVersion: BX24_COLLECTION_VERSION,
     name: `i-bx24-${short}`,
+    ...(asked !== short ? { renamedFrom: `i-bx24-${asked}` } : {}),
     iconify: `bx24:${short}`,
     preview: `${BX24_CATALOG_URL}/svg/${short}.svg`,
     catalog: `${BX24_CATALOG_URL}/?icon=${short}`,
