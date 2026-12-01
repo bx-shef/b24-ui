@@ -197,7 +197,7 @@ export function versionChecks({ info, search, npm, mcp, badge, llms }) {
 /** Факты статического HTML (что видят поисковик и агент без JS): canonical, h1, ссылки на страницы иконок. */
 export function htmlFacts(html, origin, prefixPath = '/icons/') {
   const canonical = [...html.matchAll(/<link\s[^>]*rel=["']canonical["'][^>]*>/gi)].map(m => m[0].match(/\bhref=["']([^"']+)["']/i)?.[1]).filter(Boolean)
-  const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
+  const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => m[1].replace(/<[^>]*>/g, ' ').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim())
   const esc = prefixPath.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
   const re = new RegExp(`href=["'](?:${origin.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')})?${esc}([a-z0-9]+(?:-[a-z0-9]+)*)["'#?]`, 'g')
   const links = new Set([...html.matchAll(re)].map(m => m[1]))

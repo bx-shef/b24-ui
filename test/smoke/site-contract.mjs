@@ -163,7 +163,7 @@ if (cat) {
   versions.info = info.data?.version ?? null
   versions.search = search.data?.version ?? null
 
-  const npm = await json(`https://registry.npmjs.org/${cat.npm.replace('/', '%2F')}/latest`)
+  const npm = await json(`https://registry.npmjs.org/${encodeURIComponent(cat.npm)}/latest`)
   versions.npm = npm.data?.version ?? null
   const mcp = await get(cat.mcp.url, {
     method: 'POST',
