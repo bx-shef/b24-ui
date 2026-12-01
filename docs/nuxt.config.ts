@@ -140,6 +140,7 @@ const pages = [
   // region Page ////
   '/docs/components/auth-form/',
   '/docs/components/page/',
+  '/docs/components/page-anchors/',
   '/docs/components/page-aside/',
   '/docs/components/page-body/',
   '/docs/components/page-card/',

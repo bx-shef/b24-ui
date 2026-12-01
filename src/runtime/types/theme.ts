@@ -108,7 +108,7 @@ export interface ThemeDefaults {
   modal?: Partial<ComponentTypes.ModalProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
-  // pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
+  pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
