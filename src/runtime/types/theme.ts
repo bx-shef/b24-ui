@@ -34,8 +34,8 @@ export interface ThemeDefaults {
   avatarGroup?: Partial<ComponentTypes.AvatarGroupProps>
   badge?: Partial<ComponentTypes.BadgeProps>
   banner?: Partial<ComponentTypes.BannerProps>
-  // blogPost?: Partial<ComponentTypes.BlogPostProps>
-  // blogPosts?: Partial<ComponentTypes.BlogPostsProps>
+  blogPost?: Partial<ComponentTypes.BlogPostProps>
+  blogPosts?: Partial<ComponentTypes.BlogPostsProps>
   breadcrumb?: Partial<ComponentTypes.BreadcrumbProps>
   button?: Partial<ComponentTypes.ButtonProps>
   calendar?: Partial<ComponentTypes.CalendarProps>
@@ -108,7 +108,7 @@ export interface ThemeDefaults {
   modal?: Partial<ComponentTypes.ModalProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
-  // pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
+  pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
   pageCTA?: Partial<ComponentTypes.PageCTAProps>
