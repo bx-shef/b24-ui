@@ -1,0 +1,122 @@
+{
+  "templatesCatalog": "docs/content/templates.yml",
+  "templateProfile": {
+    "profile": "template",
+    "licenseLabel": "MIT",
+    "banner": "screenshots/readme-cover.webp",
+    "releaseSource": null,
+    "peers": ["b24-ui", "b24-js-sdk", "b24-icons"]
+  },
+  "publicPages": {
+    "templates": {
+      "displayName": "Шаблоны Bitrix24 UI",
+      "summary": "Демонстрационные проекты на Nuxt и Vue.",
+      "website": "https://b24-ui.bx-shef.by/templates/"
+    },
+    "toolsai": {
+      "displayName": "shef.toolsai",
+      "summary": "AI в звонках, сделках, чатах и письмах.",
+      "website": "https://cowork.bx-shef.by/toolsai"
+    }
+  },
+  "repositories": {
+    "b24-ui": {
+      "profile": "library",
+      "displayName": "Bitrix24 UI",
+      "heading": "Bitrix24 UI — `@bxshefby/b24ui-nuxt`",
+      "summary": "Компоненты Nuxt и Vue для приложений Битрикс24.",
+      "website": "https://b24-ui.bx-shef.by/",
+      "linkLabel": "Сайт и документация",
+      "topics": ["bitrix24", "bitrix24-ui", "component-library", "nuxt", "tailwindcss", "vue"],
+      "licenseLabel": "MIT",
+      "banner": "docs/public/og-image.jpg",
+      "releaseSource": "github",
+      "npm": "@bxshefby/b24ui-nuxt",
+      "platform": ["Bitrix24", "UI Kit"],
+      "peers": ["b24-js-sdk", "b24-icons", "templates"]
+    },
+    "b24-js-sdk": {
+      "profile": "library",
+      "displayName": "Bitrix24 JS SDK",
+      "heading": "Bitrix24 JS SDK — `@bxshefby/b24jssdk`",
+      "summary": "Клиенты JavaScript и TypeScript для REST API Битрикс24.",
+      "website": "https://b24-js-sdk.bx-shef.by/",
+      "linkLabel": "Документация SDK",
+      "topics": ["bitrix24", "bitrix24-rest-api", "javascript", "mcp", "nuxt", "sdk", "typescript"],
+      "licenseLabel": "MIT",
+      "banner": "docs/public/og-image.png",
+      "releaseSource": "github",
+      "npm": "@bxshefby/b24jssdk",
+      "platform": ["Bitrix24", "REST API"],
+      "peers": ["b24-ui", "b24-icons", "templates"]
+    },
+    "b24-icons": {
+      "profile": "library",
+      "displayName": "Иконки bx24",
+      "heading": "Иконки bx24 — `@bxshefby/icons-json`",
+      "summary": "Коллекция иконок Битрикс24 для Iconify.",
+      "website": "https://b24-icons.bx-shef.by/",
+      "linkLabel": "Каталог иконок",
+      "topics": ["b24-ui", "bitrix24", "icon-set", "iconify", "icons", "nuxt", "svg", "vue"],
+      "licenseLabel": "MIT",
+      "banner": "docs/og-image.png",
+      "releaseSource": "github",
+      "npm": "@bxshefby/icons-json",
+      "platform": ["Bitrix24", "Iconify"],
+      "peers": ["b24-ui", "b24-js-sdk", "templates"]
+    },
+    "toolsai-crm": {
+      "profile": "toolsai",
+      "displayName": "Tools AI: автооценка CRM",
+      "heading": "shef.toolsaicrm — Tools AI: автооценка CRM",
+      "summary": "Модуль коробочного Битрикс24 для оценки риска по сделкам, лидам и смарт-процессам.",
+      "website": "https://cowork.bx-shef.by/toolsai",
+      "linkLabel": "Руководство по автооценке CRM",
+      "readmeLink": "docs/guide/README.md",
+      "topics": ["bitrix24", "bitrix24-on-premise", "crm", "crm-analytics", "tools-ai"],
+      "licenseLabel": "Собственная лицензия",
+      "banner": "docs/banner.svg",
+      "releaseSource": "github",
+      "module": "РТЕА.10012",
+      "peers": ["toolsai", "shef-cowork-tools", "shef-ai-providers", "toolsai-server-check"]
+    },
+    "toolsai-server-check": {
+      "profile": "toolsai",
+      "displayName": "toolsai-server-check",
+      "summary": "Проверка готовности портала и сервера к работе модулей Tools AI.",
+      "website": "https://github.com/bx-shef/toolsai-server-check/releases/latest",
+      "linkLabel": "Последний выпуск",
+      "topics": ["bitrix24", "bitrix24-on-premise", "diagnostics", "server-check", "tools-ai"],
+      "licenseLabel": "Собственная лицензия",
+      "banner": "docs/banner.svg",
+      "releaseSource": "github",
+      "module": "РТЕА.30008",
+      "peers": ["toolsai", "toolsai-crm", "shef-cowork-tools", "shef-ai-providers"]
+    },
+    "shef-cowork-tools": {
+      "profile": "toolsai",
+      "displayName": "shef-cowork-tools",
+      "summary": "Документация и примеры подключения REST-методов своего модуля к агенту shef.cowork.",
+      "website": "https://cowork.bx-shef.by/",
+      "linkLabel": "Сайт shef.cowork",
+      "topics": ["ai-tools", "bitrix24", "bitrix24-rest-api", "developer-examples", "tools-ai"],
+      "licenseLabel": "Собственная лицензия",
+      "banner": "docs/banner.svg",
+      "releaseSource": "github",
+      "peers": ["toolsai", "toolsai-crm", "shef-ai-providers", "toolsai-server-check"]
+    },
+    "shef-ai-providers": {
+      "profile": "toolsai",
+      "displayName": "shef-ai-providers",
+      "heading": "shef-ai-providers — подключение моделей к shef.toolsai",
+      "summary": "Инструкции по выбору и подключению AI-моделей к модулю shef.toolsai.",
+      "website": "https://cowork.bx-shef.by/toolsai",
+      "linkLabel": "Модуль shef.toolsai",
+      "topics": ["ai-providers", "bitrix24", "bitrix24-on-premise", "documentation", "tools-ai"],
+      "licenseLabel": "Собственная лицензия",
+      "banner": "docs/banner.svg",
+      "releaseSource": "github",
+      "peers": ["toolsai", "toolsai-crm", "shef-cowork-tools", "toolsai-server-check"]
+    }
+  }
+}
