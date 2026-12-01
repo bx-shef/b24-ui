@@ -271,13 +271,19 @@ externalTypes:
 props:
   modelValue:
     label: 'Backlog'
+    icon: 'i-bx24-outline-question'
   searchInput:
     placeholder: 'Фильтр...'
+    icon: 'i-bx24-main-search-2'
   items:
     - label: Backlog
+      icon: 'i-bx24-outline-question'
     - label: Todo
+      icon: 'i-bx24-outline-circle-plus'
     - label: In Progress
+      icon: 'i-bx24-outline-upload'
     - label: Done
+      icon: 'i-bx24-outline-circle-check'
   class: 'w-48'
 ---
 ::

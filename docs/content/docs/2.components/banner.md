@@ -157,6 +157,7 @@ props:
       color: 'air-primary'
       icon: i-bx24-main-rocket
     - label: Открыть сканер
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       color: 'air-secondary-accent-2'
 ---
 ::

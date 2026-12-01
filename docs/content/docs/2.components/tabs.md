@@ -64,8 +64,10 @@ externalTypes:
 props:
   items:
     - label: Аккаунт
+      icon: 'i-bx24-common-b24-user'
       content: 'Это содержимое аккаунта.'
     - label: Пароль
+      icon: 'i-bx24-outline-lock-l'
       content: 'Это содержимое пароля.'
   class: 'w-full'
 ---
@@ -90,8 +92,10 @@ props:
   content: false
   items:
     - label: Аккаунт
+      icon: 'i-bx24-common-b24-user'
       content: 'Это содержимое аккаунта.'
     - label: Пароль
+      icon: 'i-bx24-outline-lock-l'
       content: 'Это содержимое пароля.'
   class: 'w-full'
 ---
@@ -116,8 +120,10 @@ props:
   unmountOnHide: false
   items:
     - label: Аккаунт
+      icon: 'i-bx24-common-b24-user'
       content: 'Это содержимое аккаунта.'
     - label: Пароль
+      icon: 'i-bx24-outline-lock-l'
       content: 'Это содержимое пароля.'
   class: 'w-full'
 ---

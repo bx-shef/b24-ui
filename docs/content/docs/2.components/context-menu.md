@@ -39,8 +39,11 @@ props:
     - - label: Оформление
         children:
           - label: Системная
+            icon: 'i-bx24-outline-screen'
           - label: Светлая
+            icon: 'i-bx24-outline-sun'
           - label: Тёмная
+            icon: 'i-bx24-outline-moon'
     - - label: Показать боковую панель
         kbds:
           - meta
@@ -126,8 +129,11 @@ props:
     - - label: Оформление
         children:
           - label: Системная
+            icon: 'i-bx24-outline-screen'
           - label: Светлая
+            icon: 'i-bx24-outline-sun'
           - label: Тёмная
+            icon: 'i-bx24-outline-moon'
     - - label: Показать боковую панель
         kbds:
           - meta
@@ -202,8 +208,11 @@ props:
   modal: false
   items:
     - label: Системная
+      icon: 'i-bx24-outline-screen'
     - label: Светлая
+      icon: 'i-bx24-outline-sun'
     - label: Тёмная
+      icon: 'i-bx24-outline-moon'
   b24ui:
     content: 'w-48'
 slots:
@@ -236,8 +245,11 @@ props:
   disabled: true
   items:
     - label: Системная
+      icon: 'i-bx24-outline-screen'
     - label: Светлая
+      icon: 'i-bx24-outline-sun'
     - label: Тёмная
+      icon: 'i-bx24-outline-moon'
 slots:
   default: |
 

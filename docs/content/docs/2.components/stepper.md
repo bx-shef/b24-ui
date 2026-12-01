@@ -35,8 +35,10 @@ externalTypes:
 props:
   items:
     - title: 'Адрес'
+      icon: 'i-bx24-main-home-page'
       description: 'Укажите здесь свой адрес'
     - title: 'Доставка'
+      icon: 'i-bx24-outline-delivery'
       description: 'Выберите способ доставки'
     - title: 'Оформление'
       description: 'Подтвердите заказ'
@@ -70,8 +72,10 @@ externalTypes:
 props:
   items:
     - title: 'Адрес'
+      icon: 'i-bx24-main-home-page'
       description: 'Укажите здесь свой адрес'
     - title: 'Доставка'
+      icon: 'i-bx24-outline-delivery'
       description: 'Выберите способ доставки'
     - title: 'Оформление'
       description: 'Подтвердите заказ'
@@ -101,8 +105,10 @@ props:
   color: air-primary-alert
   items:
     - title: 'Адрес'
+      icon: 'i-bx24-main-home-page'
       description: 'Укажите здесь свой адрес'
     - title: 'Доставка'
+      icon: 'i-bx24-outline-delivery'
       description: 'Выберите способ доставки'
     - title: 'Оформление'
       description: 'Подтвердите заказ'
@@ -128,8 +134,10 @@ props:
   size: xl
   items:
     - title: 'Адрес'
+      icon: 'i-bx24-main-home-page'
       description: 'Укажите здесь свой адрес'
     - title: 'Доставка'
+      icon: 'i-bx24-outline-delivery'
       description: 'Выберите способ доставки'
     - title: 'Оформление'
       description: 'Подтвердите заказ'
@@ -155,8 +163,10 @@ props:
   orientation: vertical
   items:
     - title: 'Адрес'
+      icon: 'i-bx24-main-home-page'
       description: 'Укажите здесь свой адрес'
     - title: 'Доставка'
+      icon: 'i-bx24-outline-delivery'
       description: 'Выберите способ доставки'
     - title: 'Оформление'
       description: 'Подтвердите заказ'
@@ -182,8 +192,10 @@ props:
   disabled: true
   items:
     - title: 'Адрес'
+      icon: 'i-bx24-main-home-page'
       description: 'Укажите здесь свой адрес'
     - title: 'Доставка'
+      icon: 'i-bx24-outline-delivery'
       description: 'Выберите способ доставки'
     - title: 'Оформление'
       description: 'Подтвердите заказ'

@@ -113,9 +113,11 @@ props:
   description: 'Единая платформа для команды и продаж: задачи, CRM и общение в одном окне.'
   links:
     - label: 'Начать'
+      icon: 'i-bx24-main-play-circle'
       to: '/docs/getting-started/'
       color: 'air-primary'
     - label: 'Компоненты'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       to: '/docs/components/'
       color: 'air-secondary-accent-2'
 ---
@@ -144,9 +146,11 @@ props:
   orientation: horizontal
   links:
     - label: 'Начать'
+      icon: 'i-bx24-main-play-circle'
       to: '/docs/getting-started/'
       color: 'air-primary'
     - label: 'Компоненты'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       to: '/docs/components/'
       color: 'air-secondary-accent-2'
 slots:
@@ -182,9 +186,11 @@ props:
   reverse: true
   links:
     - label: 'Начать'
+      icon: 'i-bx24-main-play-circle'
       to: '/docs/getting-started/'
       color: 'air-primary'
     - label: 'Компоненты'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       to: '/docs/components/'
       color: 'air-secondary-accent-2'
 slots:
