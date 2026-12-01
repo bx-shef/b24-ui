@@ -1,10 +1,10 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Stat > renders with as correctly 1`] = `
-"<section data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
+"<section data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div>
     <!--v-if-->
   </div>
   <!--v-if-->
@@ -12,7 +12,7 @@ exports[`Stat > renders with as correctly 1`] = `
 `;
 
 exports[`Stat > renders with b24ui correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
     <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs) text-red-500">1</div>
@@ -23,10 +23,10 @@ exports[`Stat > renders with b24ui correctly 1`] = `
 `;
 
 exports[`Stat > renders with class correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4 w-48">
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4 w-48">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div>
     <!--v-if-->
   </div>
   <!--v-if-->
@@ -34,10 +34,10 @@ exports[`Stat > renders with class correctly 1`] = `
 `;
 
 exports[`Stat > renders with default slot correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
     <!--v-if-->
   </div>
   <!--v-if-->Default slot
@@ -45,32 +45,32 @@ exports[`Stat > renders with default slot correctly 1`] = `
 `;
 
 exports[`Stat > renders with hint correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
-  <div data-slot="label" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)">Выручка</div>
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
+  <div data-slot="label" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-sm)">Выручка</div>
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">278 149 BYN</div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">278 149 BYN</div>
     <!--v-if-->
   </div>
-  <div data-slot="hint" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)">26 сделок</div>
+  <div data-slot="hint" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-sm)">26 сделок</div>
 </div>"
 `;
 
 exports[`Stat > renders with hint slot correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
     <!--v-if-->
   </div>
-  <div data-slot="hint" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)">Hint slot</div>
+  <div data-slot="hint" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-sm)">Hint slot</div>
 </div>"
 `;
 
 exports[`Stat > renders with label correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
-  <div data-slot="label" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)">Сделок в работе</div>
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
+  <div data-slot="label" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-sm)">Сделок в работе</div>
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
     <!--v-if-->
   </div>
   <!--v-if-->
@@ -78,10 +78,10 @@ exports[`Stat > renders with label correctly 1`] = `
 `;
 
 exports[`Stat > renders with label slot correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
-  <div data-slot="label" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)">Label slot</div>
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
+  <div data-slot="label" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-sm)">Label slot</div>
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div>
     <!--v-if-->
   </div>
   <!--v-if-->
@@ -89,10 +89,10 @@ exports[`Stat > renders with label slot correctly 1`] = `
 `;
 
 exports[`Stat > renders with size lg correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-5">
-  <div data-slot="label" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-md)">Метка</div>
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-5">
+  <div data-slot="label" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-md)">Метка</div>
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-4xl)/(--ui-font-line-height-3xs)">1</div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-4xl)/(--ui-font-line-height-3xs)">1</div>
     <!--v-if-->
   </div>
   <!--v-if-->
@@ -100,10 +100,10 @@ exports[`Stat > renders with size lg correctly 1`] = `
 `;
 
 exports[`Stat > renders with size sm correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-3">
-  <div data-slot="label" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">Метка</div>
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-3">
+  <div data-slot="label" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-xs)">Метка</div>
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-xl)/(--ui-font-line-height-3xs)">1</div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-xl)/(--ui-font-line-height-3xs)">1</div>
     <!--v-if-->
   </div>
   <!--v-if-->
@@ -111,40 +111,40 @@ exports[`Stat > renders with size sm correctly 1`] = `
 `;
 
 exports[`Stat > renders with trend down correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
-  <div data-slot="label" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)">Метка</div>
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
+  <div data-slot="label" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-sm)">Метка</div>
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div><span data-slot="trend" class="inline-flex shrink-0 items-center text-(--ui-color-accent-main-alert)"><svg data-slot="trendIcon" class="size-[16px] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"></path></svg></span>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div><span data-slot="trend" class="inline-flex shrink-0 items-center text-(--ui-color-accent-main-alert)"><svg data-slot="trendIcon" class="size-[16px] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"></path></svg></span>
   </div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Stat > renders with trend slot correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div><span data-slot="trend" class="inline-flex shrink-0 items-center">Trend slot</span>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)"></div><span data-slot="trend" class="inline-flex shrink-0 items-center">Trend slot</span>
   </div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Stat > renders with trend up correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
-  <div data-slot="label" class="truncate text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)">Метка</div>
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
+  <div data-slot="label" class="truncate text-(--ui-color-design-outline-na-content-secondary) text-(length:--ui-font-size-sm)">Метка</div>
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div><span data-slot="trend" class="inline-flex shrink-0 items-center text-(--ui-color-design-tinted-success-content)"><svg data-slot="trendIcon" class="size-[16px] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l5-5 5 5"></path></svg></span>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">1</div><span data-slot="trend" class="inline-flex shrink-0 items-center text-(--ui-color-design-tinted-success-content)"><svg data-slot="trendIcon" class="size-[16px] shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l5-5 5 5"></path></svg></span>
   </div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Stat > renders with value correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">12</div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">12</div>
     <!--v-if-->
   </div>
   <!--v-if-->
@@ -152,10 +152,10 @@ exports[`Stat > renders with value correctly 1`] = `
 `;
 
 exports[`Stat > renders with value slot correctly 1`] = `
-"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-plain-bg) border border-(--ui-color-design-plain-stroke) p-4">
+"<div data-slot="root" class="relative flex min-w-0 flex-col gap-1 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) p-4">
   <!--v-if-->
   <div data-slot="body" class="flex min-w-0 items-baseline gap-2">
-    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-plain-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">Value slot</div>
+    <div data-slot="value" class="min-w-0 truncate font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-na-content) text-(length:--ui-font-size-3xl)/(--ui-font-line-height-3xs)">Value slot</div>
     <!--v-if-->
   </div>
   <!--v-if-->
