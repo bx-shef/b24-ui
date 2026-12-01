@@ -21,8 +21,6 @@ const filteredNavigation = computed(() => {
     }))
     .filter(group => group.children?.length)
 })
-// бейдж — заливкой ссылки (белый текст ≥ 4,5:1), как в прежнем меню
-const navigationB24ui = { linkTrailingBadge: 'font-(--ui-font-weight-semi-bold) uppercase bg-(--ui-color-accent-main-link)' }
 // endregion ////
 
 // region Search ////
@@ -78,8 +76,7 @@ defineShortcuts({
               hydrate-on-visible
               :navigation="filteredNavigation"
               :collapsible="false"
-              highlight
-              :b24ui="navigationB24ui"
+              :b24ui="contentNavigationB24ui"
               class="pb-4"
             />
           </B24PageAside>

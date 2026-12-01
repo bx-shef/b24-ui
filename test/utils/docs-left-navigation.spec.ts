@@ -13,12 +13,14 @@ const MENUS = ['layouts/docs.vue', 'components/header/HeaderBody.vue']
 
 describe('docs: левое меню на ContentNavigation', () => {
   for (const file of MENUS) {
-    it(`${file}: меню разделов — ContentNavigation с подсветкой, без раскрытия-скрытия групп`, () => {
+    it(`${file}: меню разделов — ContentNavigation в виде прежнего меню, без раскрытия-скрытия групп`, () => {
       const src = read(file)
       const tag = src.match(/<(?:Lazy)?B24ContentNavigation\b[^>]*>/)?.[0]
       expect(tag, 'ContentNavigation в меню').toBeTruthy()
       expect(tag).toContain(':navigation="')
-      expect(tag).toMatch(/\shighlight\b/)
+      // вид прежнего меню на NavigationMenu: без полосы подсветки, свои классы
+      expect(tag).not.toMatch(/\shighlight\b/)
+      expect(tag).toContain(':b24ui="contentNavigationB24ui"')
       expect(tag).toContain(':collapsible="false"')
       // дерево разделов больше не собирается на NavigationMenu
       expect(src).not.toContain('navigationMenuByCategory')
@@ -32,5 +34,18 @@ describe('docs: левое меню на ContentNavigation', () => {
     expect(src).toMatch(/contentNavigationByCategory = computed<ContentNavigationLink\[\]>/)
     // пререндер со слешем в конце: без него href расходится при гидратации
     expect(src).toMatch(/function toContentNavigationLink[\s\S]*?path: withTrailingSlash\(item\.path\)/)
+  })
+
+  it('вид пункта — вертикальный пункт прежнего меню (токены --menu-item-*), без линии-«дерева»', () => {
+    const src = read('composables/useNavigation.ts')
+    const block = src.slice(src.indexOf('export const contentNavigationB24ui'), src.indexOf('const GROUP_LINK'))
+    expect(block).toContain('menu-item-vertical')
+    expect(block).toContain('bg-(--menu-item-background)')
+    expect(block).toContain('aria-[current=page]:[--menu-item-background:var(--menu-item-background-active)]')
+    expect(block).toMatch(/listWithChildren: '[^']*border-0/)
+    // наведение в тёмной теме видно: штатный --menu-item-background-hover там 3% чёрного
+    expect(block).toContain('dark:hover:bg-(--ui-color-design-plain-na-focused-bg)')
+    // значок группы — у каждой страницы, как раньше
+    expect(src).toMatch(/icon: groupIcon \?\? icon/)
   })
 })

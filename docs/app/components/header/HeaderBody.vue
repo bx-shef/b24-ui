@@ -28,8 +28,7 @@ const { contentNavigationByCategory } = useNavigation(navigation!)
       <B24ContentNavigation
         :navigation="contentNavigationByCategory"
         :collapsible="false"
-        highlight
-        :b24ui="{ linkTrailingBadge: 'font-(--ui-font-weight-semi-bold) uppercase bg-(--ui-color-accent-main-link)' }"
+        :b24ui="contentNavigationB24ui"
       />
     </div>
   </template>
