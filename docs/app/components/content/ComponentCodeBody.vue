@@ -450,7 +450,8 @@ ${props.slots.default}`
 
       code += value ? ` ${name}` : ` :${name}="false"`
     } else if (typeof value === 'object') {
-      const preValue = !props.external?.includes(key) ? { ...value } : key
+      // an array stays an array: spreading it into an object printed `{ '0': … }`
+      const preValue = !props.external?.includes(key) ? (Array.isArray(value) ? [...value] : { ...value }) : key
       if (preValue?.icon) {
         preValue.icon = 'i-bx24-main-rocket'
       }

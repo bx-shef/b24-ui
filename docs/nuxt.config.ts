@@ -157,6 +157,7 @@ const pages = [
   '/docs/components/page-hero/',
   '/docs/components/page-links/',
   '/docs/components/page-list/',
+  '/docs/components/page-logos/',
   '/docs/components/page-section/',
   '/docs/components/pricing-plan/',
   '/docs/components/pricing-plans/',

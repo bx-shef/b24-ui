@@ -1072,7 +1072,8 @@
       "pr": 279,
       "b24ui_sha": "ab25ae695eee376606874f6ea35878b0bca0628c",
       "decision": "port",
-      "summary": "fix(components): respect prefers-reduced-motion in animations — wrap animate-* utilities in motion-safe: and add motion-reduce: fallbacks across ChatShimmer/ChatMessages/Progress/Table themes. b24ui: chat-messages.ts (3 bounce indicators → motion-safe:), chat-shimmer.ts (shimmer + rtl-shimmer → motion-safe:, base gets motion-reduce:bg-none motion-reduce:text-muted), progress.ts (10 indicator animations incl. fork-extra progressbar-loading/-vertical → motion-safe:, base indicator gets motion-reduce:data-[state=indeterminate]:animate-pulse), table.ts (5 loading thead animations incl. fork-extra progressbar-loading → motion-safe:, base loading thead gets motion-reduce:after:inset-x-0 motion-reduce:after:animate-pulse). Marquee N/A (b24ui has no Marquee). Docs +tip in chat-shimmer/progress/table. 118 snapshots regenerated across 14 spec files (also ChatTool/ChatReasoning embed ChatShimmer, Toast embeds Progress). Tests 5485."
+      "summary": "fix(components): respect prefers-reduced-motion in animations — wrap animate-* utilities in motion-safe: and add motion-reduce: fallbacks across ChatShimmer/ChatMessages/Progress/Table themes. b24ui: chat-messages.ts (3 bounce indicators → motion-safe:), chat-shimmer.ts (shimmer + rtl-shimmer → motion-safe:, base gets motion-reduce:bg-none motion-reduce:text-muted), progress.ts (10 indicator animations incl. fork-extra progressbar-loading/-vertical → motion-safe:, base indicator gets motion-reduce:data-[state=indeterminate]:animate-pulse), table.ts (5 loading thead animations incl. fork-extra progressbar-loading → motion-safe:, base loading thead gets motion-reduce:after:inset-x-0 motion-reduce:after:animate-pulse). Marquee N/A (b24ui has no Marquee). Docs +tip in chat-shimmer/progress/table. 118 snapshots regenerated across 14 spec files (also ChatTool/ChatReasoning embed ChatShimmer, Toast embeds Progress). Tests 5485.",
+      "resolved_by": "b24ui#188 — Marquee (b24ui#181) carries motion-safe: animations; the Marquee hunks arrive with the file"
     },
     "2cc2849f9fadfcc2a70933b4a278c8b058e91cd3": {
       "pr": 280,
@@ -2259,7 +2260,8 @@
       "pr": 645,
       "b24ui_sha": "32ad4893",
       "decision": "port",
-      "summary": "fix(theme): drop double quotes from class strings (#7039) — theme templates are `JSON.stringify`-ed into `.nuxt/b24ui/*.ts`, so a `\"` in a class becomes `\\\"`, Tailwind extracts the candidate with the backslashes and the emitted rule matches nothing; the docs site masked it by also scanning `src/`, consumers got only the broken rule. Upstream's hunks are n/a (`input-tags` has no such class; the fork has no Marquee). The fork's four instances — `bitrix-mobile:` `[data-slot=\"itemLabel\"]` / `[data-slot=\"item\"]` in `context-menu` and `dropdown-menu` — are unquoted; compiled with `tailwindcss@4.3.3` they now emit matching rules. New `theme-no-escaped-quotes.spec.ts` renders every theme template and fails on `\\\"`: red on exactly those four lines before, green after."
+      "summary": "fix(theme): drop double quotes from class strings (#7039) — theme templates are `JSON.stringify`-ed into `.nuxt/b24ui/*.ts`, so a `\"` in a class becomes `\\\"`, Tailwind extracts the candidate with the backslashes and the emitted rule matches nothing; the docs site masked it by also scanning `src/`, consumers got only the broken rule. Upstream's hunks are n/a (`input-tags` has no such class; the fork has no Marquee). The fork's four instances — `bitrix-mobile:` `[data-slot=\"itemLabel\"]` / `[data-slot=\"item\"]` in `context-menu` and `dropdown-menu` — are unquoted; compiled with `tailwindcss@4.3.3` they now emit matching rules. New `theme-no-escaped-quotes.spec.ts` renders every theme template and fails on `\\\"`: red on exactly those four lines before, green after.",
+      "resolved_by": "b24ui#188 — Marquee (b24ui#181) theme has the single-quoted content-['']; the marquee.ts hunk arrives with the file"
     },
     "e8756fd3a8aaab3cb434f1dfe8d32559330f38a9": {
       "pr": 648,
@@ -2865,7 +2867,8 @@
       "pr": 766,
       "b24ui_sha": "10abbc3c",
       "decision": "port",
-      "summary": "feat(components): allow controlling heading element via `as` prop"
+      "summary": "feat(components): allow controlling heading element via `as` prop",
+      "resolved_by": "b24ui#188 — PageLogos ported whole from upstream v4 with as { root, title }; its half arrives with the file"
     },
     "6bbb358e1749a54d5d06df7397b7e78394756626": {
       "pr": 767,

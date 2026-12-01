@@ -68,7 +68,7 @@ const components = [
   'page-header',
   'page-hero',
   'page-links',
-  // 'page-logos',
+  'page-logos',
   'page-section',
   'pagination',
   'pin-input',
