@@ -140,6 +140,7 @@ const pages = [
   // region Page ////
   '/docs/components/auth-form/',
   '/docs/components/page/',
+  '/docs/components/page-anchors/',
   '/docs/components/page-aside/',
   '/docs/components/page-body/',
   '/docs/components/blog-post/',
@@ -192,7 +193,7 @@ const pages = [
   '/docs/components/editor-toolbar/',
   // endregion ////
   // region Content ////
-  // '/docs/components/content-navigation/',
+  '/docs/components/content-navigation/',
   '/docs/components/content-search/',
   '/docs/components/content-search-button/',
   '/docs/components/content-surround/',

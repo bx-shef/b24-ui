@@ -764,7 +764,7 @@
       "pr": 224,
       "b24ui_sha": "24d80226",
       "decision": "no-op",
-      "summary": "fix(ContentNavigation): key items by identity to prevent leading icon flash (#6640) — NO-OP: upstream keys the navigation v-for by `${index}-${link.path}` in src/runtime/components/content/ContentNavigation.vue (+spec). b24ui has no ContentNavigation component (git ls-files grep contentnavigation => none). Nothing to port. Bookkeeping only"
+      "summary": "fix(ContentNavigation): key items by identity to prevent leading icon flash (#6640) — NO-OP: upstream keys the navigation v-for by `${index}-${link.path}` in src/runtime/components/content/ContentNavigation.vue (+spec). b24ui has no ContentNavigation component (git ls-files grep contentnavigation => none). Nothing to port. Bookkeeping only Пересмотрено 2026-11-30 (bx-shef/b24-ui#159): ContentNavigation перенесён из апстрима целиком; ключ `${index}-${link.path}` пришёл вместе с файлом, тест апстрима о смене узла значка перенесён."
     },
     "88baabcf42b115b7da1a65e5f71092a37b5c9bf3": {
       "pr": 225,
@@ -2072,7 +2072,8 @@
       "pr": 623,
       "b24ui_sha": "676170c0",
       "decision": "port",
-      "summary": "fix(components): allow partial `ui` overrides on items (#6979) — wraps each per-item override in `Partial<`. Taken for parity, not effect: the change is semantically inert on both sides, because `ComponentSlots` is `{ [K in keyof T[’slots’]]?: SlotClass }` — every slot key is already optional and `Pick<>` preserves optionality, and that line is byte-identical in both repositories. Measured, not assumed: both directions of assignment between the two forms compile, while a control with a genuinely required map fails the same assignment. Two tests were written and removed for asserting an already-true proposition — `expectTypeOf(...).toExtend(...)`, which raises nothing under plain `vue-tsc` and is a runtime no-op outside vitest typecheck mode, and an annotated `const`, which `vue-tsc` does check but which passes either way. What is kept is a parity rule that says in its own docblock that no behaviour depends on it. Scope is 22 files, not 25: minus `Carousel`, `Tree`, `PageAnchors` and `ContentNavigation`, which this fork lacks, plus fork-only `DescriptionList`."
+      "summary": "fix(components): allow partial `ui` overrides on items (#6979) — wraps each per-item override in `Partial<`. Taken for parity, not effect: the change is semantically inert on both sides, because `ComponentSlots` is `{ [K in keyof T[’slots’]]?: SlotClass }` — every slot key is already optional and `Pick<>` preserves optionality, and that line is byte-identical in both repositories. Measured, not assumed: both directions of assignment between the two forms compile, while a control with a genuinely required map fails the same assignment. Two tests were written and removed for asserting an already-true proposition — `expectTypeOf(...).toExtend(...)`, which raises nothing under plain `vue-tsc` and is a runtime no-op outside vitest typecheck mode, and an annotated `const`, which `vue-tsc` does check but which passes either way. What is kept is a parity rule that says in its own docblock that no behaviour depends on it. Scope is 22 files, not 25: minus `Carousel`, `Tree`, `PageAnchors` and `ContentNavigation`, which this fork lacks, plus fork-only `DescriptionList`. Пересмотрено 2026-11-30 (bx-shef/b24-ui#159): ContentNavigation перенесён из апстрима целиком, `Partial<Pick<…>>` у `b24ui` ссылки пришёл вместе с файлом.",
+      "resolved_by": "b24ui#185 — PageAnchors ported whole from upstream v4 with per-item b24ui as Partial<Pick<…>>; the PageAnchors file arrives with the change"
     },
     "da3fd118f64cda442e0d0935e72ef253230cba5c": {
       "pr": 624,
