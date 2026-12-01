@@ -29,6 +29,11 @@ function sourceLabel(url: string) {
   return url.replace(/^https:\/\/github\.com\//, '').replace(/\/tree\/.*$/, '')
 }
 
+/** Пункт меню «Открыть в» / «Развернуть в» из ссылки каталога: у кнопки свои поля (`color`, `size`), у пункта — нет. */
+function menuItem(link: { label: string, to?: string, target?: '_blank' | '_self' }) {
+  return { label: link.label, to: link.to, target: link.target }
+}
+
 const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('https://github.com/')
 </script>
 
@@ -75,7 +80,7 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
 
         <B24DropdownMenu
           v-if="template.open_links?.length"
-          :items="[...template.open_links]"
+          :items="template.open_links.map(menuItem)"
           :b24ui="{ content: 'w-[110px]', viewport: 'min-w-[110px] w-[110px]' }"
           :modal="false"
           class="group"
@@ -91,7 +96,7 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
         <B24DropdownMenu
           v-if="template.deploy_links?.length"
           :items="[
-            ...template.deploy_links,
+            ...template.deploy_links.map(menuItem),
             { label: 'Другое', to: 'https://nuxt.com/deploy', target: '_blank' }
           ]"
           :b24ui="{ content: 'w-[110px]', viewport: 'min-w-[110px] w-[110px]' }"
