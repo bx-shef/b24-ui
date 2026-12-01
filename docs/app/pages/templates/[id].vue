@@ -35,7 +35,7 @@ useSeoMeta({
     </h1>
     <p>{{ template?.description }}</p>
     <p>Демонстрационный шаблон · B24 UI {{ template?.uiVersion }}</p>
-    <img :src="`/assets/templates/business/${template?.id}.webp`" :alt="template?.description" width="1000" height="625" class="w-full h-auto rounded-sm" />
+    <img :src="`/assets/templates/business/${template?.id}.webp`" :alt="template?.description" width="1000" height="625" class="w-full h-auto rounded-sm">
     <nav aria-label="Демо и исходный код" class="flex flex-wrap gap-2">
       <B24Button v-for="link in template?.links" :key="link.to" v-bind="link" />
     </nav>
