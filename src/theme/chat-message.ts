@@ -38,7 +38,7 @@ export default {
           '[--b24ui-default-color:var(--ui-color-palette-black-base)]',
           'dark:[--b24ui-default-background:var(--ui-color-design-tinted-success-bg)]',
           'dark:[--b24ui-default-border-color:var(--ui-color-design-tinted-success-stroke)]',
-          'dark:[--b24ui-default-color:var(--ui-color-design-tinted-success-content)]'
+          'dark:[--b24ui-default-color:var(--ui-color-design-plain-content)]'
         ].join(' ')
       },
       event: {
