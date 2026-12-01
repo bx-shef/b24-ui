@@ -77,6 +77,8 @@ const pages = [
   '/docs/components/marquee/',
   '/docs/components/progress/',
   '/docs/components/progress-group/',
+  '/docs/components/stat/',
+  '/docs/components/bar-list/',
   '/docs/components/separator/',
   '/docs/components/sidebar/',
   '/docs/components/skeleton/',
