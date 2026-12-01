@@ -53,7 +53,11 @@ const metaProps: ComputedRef<ComponentMeta['props']> = computed(() => {
 
   return meta.value.meta.props.filter((prop) => {
     return !props.ignore?.includes(prop.name)
-  }).map((prop) => {
+  }).map((source) => {
+    // Копия, а не правка на месте: meta — общий объект useAsyncData (payload) у Props, Code, Slots и Emits.
+    // Правка `type` на месте превращала `(C & boolean) | …` в `C & false | C & true | …` для всех, кто
+    // прочитал позже: ComponentCode на сервере рисовал Switch, в браузере — Select (несовпадение гидрации, #218)
+    const prop = { ...source }
     if (prop.default) {
       prop.default = prop.default.replace(' as never', '').replace(/^"(.*)"$/, '\'$1\'')
     } else {
