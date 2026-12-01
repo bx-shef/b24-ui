@@ -83,15 +83,17 @@ describe('cli: ThemeDefaults registration', () => {
   })
 
   it('puts a new key ahead of the comments that belong to the next entry', async () => {
-    // `contentNavigation` sorts between `container` and its own commented-out
-    // entry; the comment must stay attached to what follows it. (It was
-    // `changelogVersion` until that component was ported, bx-shef/b24-ui#159.)
+    // `slider` sorts between `slideover` and its own commented-out entry; the
+    // comment must stay attached to what follows it. `slider` stays commented
+    // for good — the fork ships it as `Range` — so this sample does not go
+    // stale with every port the way `changelogVersion` and `contentNavigation`
+    // did (bx-shef/b24-ui#159).
     const file = scratchCopy()
     const before = readFileSync(file, 'utf-8')
-    expect(before).toContain('  // contentNavigation?:')
-    await appendThemeDefault(file, 'contentNavigation', 'ContentNavigationProps')
+    expect(before).toContain('  // slider?:')
+    await appendThemeDefault(file, 'slider', 'SliderProps')
     const after = readFileSync(file, 'utf-8')
-    expect(after).toContain('  container?: Partial<ComponentTypes.ContainerProps>\n  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>\n  // contentNavigation?:')
+    expect(after).toContain('  slideover?: Partial<ComponentTypes.SlideoverProps>\n  slider?: Partial<ComponentTypes.SliderProps>\n  // slider?:')
   })
 
   it('is idempotent', async () => {
