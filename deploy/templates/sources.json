@@ -1,13 +1,13 @@
 {
-  "starter": "44d168d2935bf93cccd1e45baceccf3828f48d7e",
-  "starter-vue": "f5ee01dc1687e80929d2cff4e93b5c0f38e843b3",
-  "dashboard": "bdd103667cd58406fcd55d3bf0eb8d682ce03a83",
-  "dashboard-vue": "15e5050f76f8ffbb2f82735d9f6c4d76478c6184",
+  "starter": "b9f5860ef0d5af55b78d315db452436809cb0bde",
+  "starter-vue": "aaa73de6fed0b5a82718ca10cf598ee626e79edd",
+  "dashboard": "0f57834f7ec5dfa09d1177306856889a8847ce4a",
+  "dashboard-vue": "7aedb35b18f0afcb8ed60a7454bf4bdd0ac78cc8",
   "docs": "7b664c3aee5f1f3e5d1fb19d428af67e6b549c81",
   "landing": "e42b1077e628ad73298b5ff17a38050f4198971d",
   "saas": "5755dd1b7d88e811ee6c72c451b3681ed1841bd4",
-  "chat-vue": "9c903c2493be934fa5e7fee2c6d745174f2417e2",
-  "chat": "c6fc38047f08f56f8a39a3bd8dae720d2b011ba0",
-  "calendar": "4664d56dc53e7e302da9f4c865aa2f6c626511ad",
+  "chat-vue": "1cf3b73cfef7c6d15d848e6f5b03d9e4b741a3d6",
+  "chat": "3d705f5c6d12ce1a724792d40fc080b004ba472f",
+  "calendar": "0c3c1a3c74587623a71e9bd6fa59499fec5877ea",
   "editor": "8a6525e76112ba6bc66bdbf445b42aef3a89b4ea"
 }
