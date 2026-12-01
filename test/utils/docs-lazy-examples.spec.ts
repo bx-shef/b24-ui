@@ -48,4 +48,12 @@ describe('docs: ленивые примеры на страницах компо
     expect(page).toMatch(/<LazyB24ContentSurround[^>]*hydrate-on-visible/)
     expect(page).toContain('<LazyPageFeedback hydrate-on-visible />')
   })
+
+  it('Свёрнутые блоки кода вне экрана не раскладываются: content-visibility у CodeCollapse (#193)', () => {
+    // на странице Table 29 свёрнутых примеров (~30 тыс. узлов подсветки) — секунды Style & Layout на мобильном
+    const config = read('app.config.ts')
+    expect(config).toMatch(/codeCollapse: \{ slots: \{ root: '\[&_pre\]:\[content-visibility:auto\] \[&_pre\]:\[contain-intrinsic-block-size:auto_80vh\]' \} \}/)
+    // не у любого pre: оценка высоты блока в первом экране сдвигала страницу (CLS 0,07–0,12 на Button)
+    expect(config).not.toMatch(/pre: \{ slots: \{ base: '[^']*content-visibility/)
+  })
 })

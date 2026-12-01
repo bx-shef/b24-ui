@@ -110,4 +110,23 @@ describe('docs metrika: wiring', () => {
     expect(plugin).toContain('cookie-consent.js')
     expect(read('docs/public/cookie-consent.js')).toContain('BxConsent')
   })
+
+  it('banner goes into the page head with defer, before hydration (#193)', async () => {
+    const { consentScript } = await import('../../docs/app/utils/yandex-metrika')
+    expect(consentScript('', '/')).toBeNull()
+    expect(consentScript('12ab', '')).toBeNull()
+    expect(consentScript('123', '/base/')).toEqual({
+      'src': '/base/cookie-consent.js',
+      'defer': true,
+      'data-policy': 'https://offer.bx-shef.by/privacy',
+      'data-services': 'Яндекс Метрику (статистика посещений)'
+    })
+    const app = read('docs/app/app.vue')
+    expect(app).toMatch(/consentScript\(runtimeConfig\.public\.yandexMetrikaId/)
+    expect(app).toMatch(/script: consent \? \[consent\] : \[\]/)
+    // плагин подхватывает уже загруженный баннер, а не вставляет второй
+    const plugin = read('docs/app/plugins/yandex-metrika.client.ts')
+    expect(plugin).toMatch(/if \(window\.BxConsent\) \{\s*window\.BxConsent\.onAnalytics\(start\)/)
+    expect(plugin).toMatch(/querySelector<HTMLScriptElement>\(`script\[src="\$\{src\}"\]`\)/)
+  })
 })

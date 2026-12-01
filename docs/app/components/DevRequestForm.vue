@@ -71,7 +71,7 @@ onMounted(() => {
     framed = true
   }
   applyConsent(framed)
-  // Баннер (`cookie-consent.js`) плагин Метрики вставляет асинхронно: при прямом заходе на страницу
+  // Баннер (`cookie-consent.js`) грузится с defer (app.vue) или из плагина Метрики: при прямом заходе на страницу
   // компонент может смонтироваться раньше, чем появился `window.BxConsent`. Ждём его до BANNER_WAIT_MS.
   if (!window.BxConsent && !framed) {
     const started = Date.now()

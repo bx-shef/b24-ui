@@ -59,6 +59,16 @@ describe('lighthouse: бюджеты', () => {
     }
   })
 
+  it('accessibility, best-practices, seo не ослаблены ни на одной странице (Table 85 убран, #193)', () => {
+    for (const [path, modes] of Object.entries(BUDGETS.ui)) {
+      for (const [mode, want] of Object.entries(modes as Record<string, Record<string, number>>)) {
+        expect(Object.keys(want), `${path} ${mode}`).toEqual(['performance'])
+      }
+    }
+    const m = medianOf([summarize(lhr(1, 0.89))])
+    expect(violations('ui', '/docs/components/table/', 'mobile', m)).toEqual(['/docs/components/table/ mobile: accessibility 89 < 90'])
+  })
+
   it('performance ниже бюджета — нарушение', () => {
     const min = BUDGETS.ui['/'].mobile.performance
     const m = medianOf([summarize(lhr((min - 1) / 100))])

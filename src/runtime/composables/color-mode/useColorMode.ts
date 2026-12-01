@@ -1,5 +1,6 @@
 import { useColorMode as useColorModeVueUse } from '@vueuse/core'
 import appConfig from '#build/app.config'
+import { isColorModeApplied } from '../../utils/color-mode'
 
 /**
  * `@vueuse/core` color-mode integration
@@ -36,7 +37,16 @@ export const useColorMode = () => {
     attribute: 'class',
     initialValue: colorModeInitialValue,
     modes,
-    storageKey
+    storageKey,
+    // The class is already set by SSR/the inline script: skip the no-op rewrite, it forces a
+    // style recalculation of the whole page per instance (bx-shef/b24-ui#193)
+    onChanged: (mode, defaultHandler) => {
+      const value = (modes as Record<string, string>)[mode] ?? mode
+      if (typeof document !== 'undefined' && isColorModeApplied(document.documentElement, value, Object.values(modes))) {
+        return
+      }
+      defaultHandler(mode)
+    }
   })
 
   return {

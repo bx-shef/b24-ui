@@ -110,13 +110,15 @@ const columns: TableColumn<Payment>[] = [{
       },
       [
         h(B24Button, {
-          size: 'xs',
-          icon: row.getIsExpanded() ? 'i-bx24-outline-minus-l' : 'i-bx24-outline-plus-l',
-          class: !row.getCanExpand() && 'invisible',
-          b24ui: {
+          'size': 'xs',
+          'icon': row.getIsExpanded() ? 'i-bx24-outline-minus-l' : 'i-bx24-outline-plus-l',
+          'aria-label': row.getIsExpanded() ? 'Свернуть' : 'Развернуть',
+          'aria-expanded': row.getIsExpanded(),
+          'class': !row.getCanExpand() && 'invisible',
+          'b24ui': {
             base: 'p-0'
           },
-          onClick: row.getToggleExpandedHandler()
+          'onClick': row.getToggleExpandedHandler()
         }),
         row.getValue('id') as string
       ]
