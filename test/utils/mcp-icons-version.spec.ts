@@ -19,4 +19,24 @@ describe('MCP иконок: collectionVersion', () => {
     const name = searchBx24Icons('trash').icons[0]!.name
     expect(getBx24Icon(name)!.collectionVersion).toBe(installed)
   })
+
+  it('версия — 0.4.2 или новее (#171: новые имена button-dots и др.)', () => {
+    const [major, minor, patch] = installed.split('.').map(Number) as [number, number, number]
+    expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(4002)
+  })
+
+  it('поиск по «dots» отдаёт новое имя i-bx24-button-dots, не алиас', () => {
+    const names = searchBx24Icons('dots', { limit: 50 }).icons.flatMap(i => [i.name, ...i.variants.map(v => v.name)])
+    expect(names).toContain('i-bx24-button-dots')
+    expect(names).not.toContain('i-bx24-button-dots-black')
+  })
+
+  it('старое имя ведёт к новой иконке с пометкой renamedFrom', () => {
+    const icon = getBx24Icon('i-bx24-button-dots-black')!
+    expect(icon.name).toBe('i-bx24-button-dots')
+    expect(icon.renamedFrom).toBe('i-bx24-button-dots-black')
+    expect(icon.svg).toBe(getBx24Icon('button-dots')!.svg)
+    expect(getBx24Icon('button-dots')).not.toHaveProperty('renamedFrom')
+    expect(getBx24Icon('i-bx24-outline-no-such-icon')).toBeNull()
+  })
 })

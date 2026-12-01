@@ -3,7 +3,7 @@ import type { DescriptionListItem, ButtonProps } from '@bxshefby/b24ui-nuxt'
 
 const action = (color: string): ButtonProps[] => [
   {
-    icon: 'i-bx24-button-dots-black',
+    icon: 'i-bx24-button-dots',
     color: color as any,
     onClick() {
       console.log('Действие нажато')
@@ -44,7 +44,7 @@ const multipleActions = (color: string): ButtonProps[] => [
   {
     label: 'Последнее',
     color: color as any,
-    icon: 'i-bx24-button-dots-black',
+    icon: 'i-bx24-button-dots',
     onClick() {
       console.log('Последнее нажато')
     }

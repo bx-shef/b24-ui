@@ -27,7 +27,7 @@ const items = [{
   date: 'Mar 29, 2025',
   title: 'Development Sprint',
   description: 'Frontend and backend development. Implemented core features and integrated with APIs.',
-  icon: 'i-bx24-button-info-black',
+  icon: 'i-bx24-button-info',
   value: 'development'
 }, {
   date: 'Apr 5, 2025',

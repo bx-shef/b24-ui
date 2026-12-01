@@ -48,7 +48,7 @@ const statuses = [
     label: 'Backlog',
     value: 'backlog',
     description: 'Issues that have been identified but not yet prioritized',
-    icon: 'i-bx24-button-help-black'
+    icon: 'i-bx24-button-help'
   },
   {
     label: 'Todo',
@@ -75,7 +75,7 @@ const statuses = [
   {
     label: 'Canceled',
     value: 'canceled',
-    icon: 'i-bx24-button-cancel-dark',
+    icon: 'i-bx24-button-cancel',
     color: 'air-primary-alert' as SelectProps['color']
   }
 ] satisfies SelectItem[]

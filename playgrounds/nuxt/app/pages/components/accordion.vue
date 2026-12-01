@@ -3,7 +3,7 @@ import type { AccordionItem } from '@bxshefby/b24ui-nuxt'
 
 const items = [{
   label: 'Getting Started',
-  icon: 'i-bx24-button-info-black',
+  icon: 'i-bx24-button-info',
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed neque elit, tristique placerat feugiat ac, facilisis vitae arcu. Proin eget egestas augue. Praesent ut sem nec arcu pellentesque aliquet. Duis dapibus diam vel metus tempus vulputate.'
 }, {
   label: 'Installation',

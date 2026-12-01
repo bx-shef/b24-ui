@@ -36,7 +36,7 @@ onMounted(() => {
         </div>
       </div>
       <div class="flex-1 hidden sm:flex flex-row items-center justify-end gap-[12px]">
-        <B24Button size="sm" icon="i-bx24-button-camera-black" label="Chats and meetings" color="air-primary" />
+        <B24Button size="sm" icon="i-bx24-button-camera" label="Chats and meetings" color="air-primary" />
         <B24Button size="sm" label="SCRUM items" color="air-selection" />
         <B24DropdownMenu
           :items="dropdownMenuItems"

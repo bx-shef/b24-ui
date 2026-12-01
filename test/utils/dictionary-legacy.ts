@@ -13,8 +13,7 @@ interface Group { variants: { name: string }[], legacy: string[] }
 /** Variants whose legacy component is named differently; each with the reason. */
 export const LEGACY_EXCEPTIONS: Record<string, string> = {
   'actions-double-chevrons-left': 'actions/DoubleShevronsLeftIcon', // the legacy component name has a typo (Shevrons)
-  'actions-double-chevrons-right': 'actions/DoubleShevronsRightIcon', // same typo
-  'button-dots-black': 'button/DotsIcon' // the legacy component has no colour suffix
+  'actions-double-chevrons-right': 'actions/DoubleShevronsRightIcon' // same typo
 }
 
 const norm = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')

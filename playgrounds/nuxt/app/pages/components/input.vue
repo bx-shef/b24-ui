@@ -132,7 +132,7 @@ defineShortcuts({
       <B24Input
         placeholder="Loading..."
         icon="i-bx24-main-rocket"
-        trailing-icon="i-bx24-button-task-black"
+        trailing-icon="i-bx24-button-task"
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"
       />

@@ -43,7 +43,7 @@ const groups = [{
     },
     {
       label: 'Поделиться',
-      icon: 'i-bx24-button-share-black',
+      icon: 'i-bx24-button-share',
       children: [
         {
           label: 'Копировать ссылку',
