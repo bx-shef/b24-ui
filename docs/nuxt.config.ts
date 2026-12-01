@@ -140,8 +140,11 @@ const pages = [
   // region Page ////
   '/docs/components/auth-form/',
   '/docs/components/page/',
+  '/docs/components/page-anchors/',
   '/docs/components/page-aside/',
   '/docs/components/page-body/',
+  '/docs/components/blog-post/',
+  '/docs/components/blog-posts/',
   '/docs/components/changelog-version/',
   '/docs/components/changelog-versions/',
   '/docs/components/page-card/',
@@ -192,7 +195,7 @@ const pages = [
   '/docs/components/editor-toolbar/',
   // endregion ////
   // region Content ////
-  // '/docs/components/content-navigation/',
+  '/docs/components/content-navigation/',
   '/docs/components/content-search/',
   '/docs/components/content-search-button/',
   '/docs/components/content-surround/',

@@ -145,10 +145,13 @@
 | `B24PageColumns` | Многоколоночная раскладка | [page-columns.md](https://b24-ui.bx-shef.by/raw/docs/components/page-columns.md) |
 | `B24PageCard` | Карточка содержимого для сеток | [page-card.md](https://b24-ui.bx-shef.by/raw/docs/components/page-card.md) |
 | `B24PageCardGroup` | Выбор из сетки карточек — одиночный или множественный выбор вариантов с иконкой, заголовком и описанием, с необязательными разделами по категориям, тенью при наведении, размерами sm/md/lg | [page-card-group.md](https://b24-ui.bx-shef.by/raw/docs/components/page-card-group.md) |
+| `B24PageAnchors` | Якорные ссылки страницы: иконка в рамке и подпись, текущая выделена, у ссылки в новой вкладке — значок; обычно в `B24PageAside` над навигацией | [page-anchors.md](https://b24-ui.bx-shef.by/raw/docs/components/page-anchors.md) |
 | `B24PageAside` | Обёртка липкой боковой колонки | [page-aside.md](https://b24-ui.bx-shef.by/raw/docs/components/page-aside.md) |
 | `B24PageLinks` | Ссылки на связанные ресурсы | [page-links.md](https://b24-ui.bx-shef.by/raw/docs/components/page-links.md) |
 | `B24PageList` | Раскладка списком для элементов страницы | [page-list.md](https://b24-ui.bx-shef.by/raw/docs/components/page-list.md) |
 | `B24PageFeature` | Одно преимущество — иконка, заголовок и описание | [page-feature.md](https://b24-ui.bx-shef.by/raw/docs/components/page-feature.md) |
+| `B24BlogPost` | Статья блога `<article>`: картинка, дата и метка, заголовок `h2`, анонс, авторы (`User` или `AvatarGroup`); вся карточка — ссылка при `to`; `variant` `outline`/`soft`/`subtle`/`ghost`/`naked`, `orientation` | [blog-post.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-post.md) |
+| `B24BlogPosts` | Статьи блога сеткой (`horizontal`) или списком (`vertical`) — из `posts` или слота | [blog-posts.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-posts.md) |
 | `B24ChangelogVersion` | Запись журнала изменений `<article>`: метка версии, дата, заголовок `h2`, описание, картинка, авторы, слоты `body`/`actions`; точка и дата слева (`indicator`), ссылка на заголовке и картинке при `to` | [changelog-version.md](https://b24-ui.bx-shef.by/raw/docs/components/changelog-version.md) |
 | `B24ChangelogVersions` | Журнал изменений шкалой времени из `versions` или слота; полоса слева следит за прокруткой (`indicator`, `indicatorMotion` на motion-v) | [changelog-versions.md](https://b24-ui.bx-shef.by/raw/docs/components/changelog-versions.md) |
 
@@ -199,6 +202,7 @@ Bitrix24 UI также регистрирует краткие псевдони�
 
 | Компонент | Назначение | Документация |
 |---|---|---|
+| `B24ContentNavigation` | Навигация по страницам в виде аккордеона: разделы и вложенные ссылки из `queryCollectionNavigation`, подсветка активной ссылки (`highlight`), варианты `pill` и `link` | [content-navigation.md](https://b24-ui.bx-shef.by/raw/docs/components/content-navigation.md) |
 | `B24ContentToc` | Оглавление | [content-toc.md](https://b24-ui.bx-shef.by/raw/docs/components/content-toc.md) |
 | `B24ContentSurround` | Переходы к предыдущей и следующей странице | [content-surround.md](https://b24-ui.bx-shef.by/raw/docs/components/content-surround.md) |
 | `B24ContentSearch` | Командная палитра поиска | [content-search.md](https://b24-ui.bx-shef.by/raw/docs/components/content-search.md) |
