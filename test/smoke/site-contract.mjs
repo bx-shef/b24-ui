@@ -409,7 +409,7 @@ try {
       await page.waitForTimeout(300)
       const got = await names()
       const wrong = got.filter(n => !expected.has(n))
-      check(`поиск «${cat.query}» находит иконки и только подходящие`, got.length > 0 && got.length < before && wrong.length === 0,
+      check(`поиск «${cat.query}» находит иконки и только подходящие (${got.length} из ${before} карточек)`, got.length > 0 && got.length < before && wrong.length === 0,
         `карточек до ${before}, после ${got.length}; не по слову: ${wrong.slice(0, 3).join(', ')}`)
       await input.fill(cat.nonsense)
       await page.waitForTimeout(500)
