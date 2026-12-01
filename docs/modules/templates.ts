@@ -11,6 +11,7 @@ interface ContentFile {
 interface TemplateItem {
   title: string
   framework: 'nuxt' | 'vue'
+  image?: string
   links: { to: string }[]
 }
 
@@ -45,6 +46,10 @@ export default defineNuxtModule((_, nuxt) => {
       return
     }
     for (const template of file.items) {
+      // Превью бизнес-шаблонов лежат в репозитории (`image`): снимать демо при сборке не нужно
+      if (template.image) {
+        continue
+      }
       const url = template.links?.[0]?.to
       if (!url) {
         console.error(`❌  Template ${template.title} has no "to" to take a screenshot from`)

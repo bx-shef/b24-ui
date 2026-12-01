@@ -24,9 +24,12 @@ interface TemplateLink {
 
 /** Запись коллекции `templates` (docs/content/templates.yml) — только то, что нужно странице. */
 export interface TemplateItem {
+  id?: string
   title: string
   description: string
   framework: VibeFramework
+  /** owner/repo на GitHub (bx-shef/b24-ui-template-{id}) */
+  repository?: string
   links?: TemplateLink[]
   open_links?: TemplateLink[]
 }
@@ -45,15 +48,20 @@ const FRAMEWORK_NAME: Record<VibeFramework, string> = {
   vue: 'Vue 3 (Vite)'
 }
 
-/** Шаблоны каталога в виде для выбора: репозиторий — ссылка «GitHub», демо — первая ссылка шаблона. */
+/**
+ * Шаблоны каталога в виде для выбора: код — `id` записи (у прежних — фреймворк и заголовок),
+ * репозиторий — `repository` (или ссылка «GitHub»), демо — первая ссылка шаблона не на GitHub.
+ */
 export function vibeTemplates(items: readonly TemplateItem[] | undefined): VibeTemplate[] {
   return (items ?? []).map(item => ({
-    id: `${item.framework}-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    id: item.id ?? `${item.framework}-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
     title: item.title,
     description: item.description,
     framework: item.framework,
-    repo: item.open_links?.find(link => link.label === 'GitHub')?.to,
-    preview: item.links?.[0]?.to
+    repo: item.repository
+      ? `https://github.com/${item.repository}`
+      : item.open_links?.find(link => link.label === 'GitHub')?.to,
+    preview: item.links?.find(link => link.to && !link.to.startsWith('https://github.com/'))?.to
   }))
 }
 

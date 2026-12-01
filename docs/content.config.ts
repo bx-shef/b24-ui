@@ -181,8 +181,17 @@ export const collections = {
     source: 'templates.yml',
     schema: Page.extend({
       items: z.array(z.object({
+        // Стабильный код шаблона: по нему MCP ищет запись, а сайт — превью (bx-shef/b24-ui#202)
+        id: z.string().regex(/^[a-z0-9-]+$/),
         title: z.string(),
         description: z.string(),
+        // owner/repo на GitHub, без адреса: ссылку и README строят из него
+        repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
+        // Превью из docs/public, путь от корня сайта (baseURL добавляет страница)
+        image: z.string().startsWith('/assets/templates/').optional(),
+        uiVersion: z.string().optional(),
+        // Атрибуция исходных шаблонов на проверенной ревизии
+        sources: z.array(z.string().url()).optional(),
         iconName: z.string().optional(),
         framework: z.enum(['nuxt', 'vue']),
         features: z.array(PageFeature).optional(),
