@@ -37,7 +37,8 @@ const slots = defineSlots<PageHeaderSlots>()
               </slot>
             </ProseH1>
           </div>
-          <div class="flex flex-row flex-wrap gap-2 shrink-0">
+          <!-- На узком экране кнопки переносятся: с shrink-0 ряд шёл по ширине содержимого и на 360 px выходил за край (#193) -->
+          <div class="flex flex-row flex-wrap gap-2 min-w-0 max-w-full md:shrink-0">
             <slot name="head-links" />
           </div>
         </div>
