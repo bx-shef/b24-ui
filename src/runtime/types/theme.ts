@@ -41,8 +41,8 @@ export interface ThemeDefaults {
   calendar?: Partial<ComponentTypes.CalendarProps>
   card?: Partial<ComponentTypes.CardProps>
   carousel?: Partial<ComponentTypes.CarouselProps>
-  // changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
-  // changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
+  changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
+  changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
@@ -121,7 +121,7 @@ export interface ThemeDefaults {
   pageHero?: Partial<ComponentTypes.PageHeroProps>
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
   pageList?: Partial<ComponentTypes.PageListProps>
-  // pageLogos?: Partial<ComponentTypes.PageLogosProps>
+  pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
   pinInput?: Partial<ComponentTypes.PinInputProps>
@@ -146,6 +146,7 @@ export interface ThemeDefaults {
     code?: Partial<ComponentTypes.ProseCodeProps>
     codeCollapse?: Partial<ComponentTypes.ProseCodeCollapseProps>
     codeGroup?: Partial<ComponentTypes.ProseCodeGroupProps>
+    codeTree?: Partial<ComponentTypes.ProseCodeTreeProps>
     collapsible?: Partial<ComponentTypes.ProseCollapsibleProps>
     field?: Partial<ComponentTypes.ProseFieldProps>
     fieldGroup?: Partial<ComponentTypes.ProseFieldGroupProps>
@@ -153,6 +154,7 @@ export interface ThemeDefaults {
     h2?: Partial<ComponentTypes.ProseH2Props>
     h3?: Partial<ComponentTypes.ProseH3Props>
     h4?: Partial<ComponentTypes.ProseH4Props>
+    icon?: Partial<ComponentTypes.ProseIconProps>
     img?: Partial<ComponentTypes.ProseImgProps>
     pre?: Partial<ComponentTypes.ProsePreProps>
     prompt?: Partial<ComponentTypes.ProsePromptProps>

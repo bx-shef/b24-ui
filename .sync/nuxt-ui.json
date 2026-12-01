@@ -1060,7 +1060,7 @@
       "b24ui_sha": "50a8be9ce18938689227c08688bc6ae5eb8abb7f",
       "decision": "no-op",
       "summary": "fix(BlogPost/ChangelogVersion): format date in UTC to prevent hydration mismatch — adds timeZone: 'UTC' to date formatter in BlogPost.vue + ChangelogVersion.vue. NOT APPLICABLE: b24ui has neither component (no blog/changelog files in src or docs). No-op.",
-      "resolved_by": "b24ui#176 — BlogPost ported whole from upstream v4 with timeZone: 'UTC'; the BlogPost half arrives with the file"
+      "resolved_by": "b24ui#176 — BlogPost ported whole from upstream v4 with timeZone: 'UTC'; the BlogPost half arrives with the file; b24ui#182 — ChangelogVersion ported whole from upstream v4 with timeZone: 'UTC'; the ChangelogVersion half arrives with the file"
     },
     "17196ecc3057a18d540f8b9a77f857fbbe8969c0": {
       "pr": 278,
@@ -1072,7 +1072,8 @@
       "pr": 279,
       "b24ui_sha": "ab25ae695eee376606874f6ea35878b0bca0628c",
       "decision": "port",
-      "summary": "fix(components): respect prefers-reduced-motion in animations — wrap animate-* utilities in motion-safe: and add motion-reduce: fallbacks across ChatShimmer/ChatMessages/Progress/Table themes. b24ui: chat-messages.ts (3 bounce indicators → motion-safe:), chat-shimmer.ts (shimmer + rtl-shimmer → motion-safe:, base gets motion-reduce:bg-none motion-reduce:text-muted), progress.ts (10 indicator animations incl. fork-extra progressbar-loading/-vertical → motion-safe:, base indicator gets motion-reduce:data-[state=indeterminate]:animate-pulse), table.ts (5 loading thead animations incl. fork-extra progressbar-loading → motion-safe:, base loading thead gets motion-reduce:after:inset-x-0 motion-reduce:after:animate-pulse). Marquee N/A (b24ui has no Marquee). Docs +tip in chat-shimmer/progress/table. 118 snapshots regenerated across 14 spec files (also ChatTool/ChatReasoning embed ChatShimmer, Toast embeds Progress). Tests 5485."
+      "summary": "fix(components): respect prefers-reduced-motion in animations — wrap animate-* utilities in motion-safe: and add motion-reduce: fallbacks across ChatShimmer/ChatMessages/Progress/Table themes. b24ui: chat-messages.ts (3 bounce indicators → motion-safe:), chat-shimmer.ts (shimmer + rtl-shimmer → motion-safe:, base gets motion-reduce:bg-none motion-reduce:text-muted), progress.ts (10 indicator animations incl. fork-extra progressbar-loading/-vertical → motion-safe:, base indicator gets motion-reduce:data-[state=indeterminate]:animate-pulse), table.ts (5 loading thead animations incl. fork-extra progressbar-loading → motion-safe:, base loading thead gets motion-reduce:after:inset-x-0 motion-reduce:after:animate-pulse). Marquee N/A (b24ui has no Marquee). Docs +tip in chat-shimmer/progress/table. 118 snapshots regenerated across 14 spec files (also ChatTool/ChatReasoning embed ChatShimmer, Toast embeds Progress). Tests 5485.",
+      "resolved_by": "b24ui#188 — Marquee (b24ui#181) carries motion-safe: animations; the Marquee hunks arrive with the file"
     },
     "2cc2849f9fadfcc2a70933b4a278c8b058e91cd3": {
       "pr": 280,
@@ -1748,7 +1749,7 @@
       "pr": 538,
       "b24ui_sha": "941e9f2cd9be0b4a657d0d06d6b8f60232ab7382",
       "decision": "n/a",
-      "summary": "fix(ProseCodeTree): invoke default slot from render (nuxt/ui #6906) — N/A: the component does not exist in this fork. Second of the two contiguous commits. Four files, all CodeTree: the fix itself, 169 new lines of test, a new 391-line playgrounds/nuxt typography page added as the surface on which to exercise it by hand, and one line of useNavigation registering that page. src/runtime/components/prose/ here holds 43 components and CodeTree is not among them — checked by listing the directory rather than grepping for the name, so a rename would have shown up too — and nothing in src/theme/ references it. The fix has no target, its test has nothing to mount, and the playground page is built around upstream's prose set including the component we lack. Recorded but not acted on, because the observation survives the decision: this fork has 43 prose components and NO playground page for any of them, while upstream now has one. That is a gap of ours rather than a port — building it would mean writing our own page for our own components, not carrying upstream's across — so it is written down and left. Same shape as the InputMenu playground row found while backfilling 2799fa6f: recorded in the log first, fixed later on a maintainer's word (#520)."
+      "summary": "fix(ProseCodeTree): invoke default slot from render (nuxt/ui #6906) — N/A: the component does not exist in this fork. Second of the two contiguous commits. Four files, all CodeTree: the fix itself, 169 new lines of test, a new 391-line playgrounds/nuxt typography page added as the surface on which to exercise it by hand, and one line of useNavigation registering that page. src/runtime/components/prose/ here holds 43 components and CodeTree is not among them — checked by listing the directory rather than grepping for the name, so a rename would have shown up too — and nothing in src/theme/ references it. The fix has no target, its test has nothing to mount, and the playground page is built around upstream's prose set including the component we lack. Recorded but not acted on, because the observation survives the decision: this fork has 43 prose components and NO playground page for any of them, while upstream now has one. That is a gap of ours rather than a port — building it would mean writing our own page for our own components, not carrying upstream's across — so it is written down and left. Same shape as the InputMenu playground row found while backfilling 2799fa6f: recorded in the log first, fixed later on a maintainer's word (#520). Пересмотрено 2026-11-30 (bx-shef/b24-ui#159): ProseCodeTree перенесён из апстрима целиком; вызов слота из рендера (`onMounted` + `watch(flatItems)`) пришёл вместе с файлом, тесты апстрима перенесены."
     },
     "612ab1cb03f2aba546d57a2e1813d73cf205ac43": {
       "pr": 541,
@@ -2259,7 +2260,8 @@
       "pr": 645,
       "b24ui_sha": "32ad4893",
       "decision": "port",
-      "summary": "fix(theme): drop double quotes from class strings (#7039) — theme templates are `JSON.stringify`-ed into `.nuxt/b24ui/*.ts`, so a `\"` in a class becomes `\\\"`, Tailwind extracts the candidate with the backslashes and the emitted rule matches nothing; the docs site masked it by also scanning `src/`, consumers got only the broken rule. Upstream's hunks are n/a (`input-tags` has no such class; the fork has no Marquee). The fork's four instances — `bitrix-mobile:` `[data-slot=\"itemLabel\"]` / `[data-slot=\"item\"]` in `context-menu` and `dropdown-menu` — are unquoted; compiled with `tailwindcss@4.3.3` they now emit matching rules. New `theme-no-escaped-quotes.spec.ts` renders every theme template and fails on `\\\"`: red on exactly those four lines before, green after."
+      "summary": "fix(theme): drop double quotes from class strings (#7039) — theme templates are `JSON.stringify`-ed into `.nuxt/b24ui/*.ts`, so a `\"` in a class becomes `\\\"`, Tailwind extracts the candidate with the backslashes and the emitted rule matches nothing; the docs site masked it by also scanning `src/`, consumers got only the broken rule. Upstream's hunks are n/a (`input-tags` has no such class; the fork has no Marquee). The fork's four instances — `bitrix-mobile:` `[data-slot=\"itemLabel\"]` / `[data-slot=\"item\"]` in `context-menu` and `dropdown-menu` — are unquoted; compiled with `tailwindcss@4.3.3` they now emit matching rules. New `theme-no-escaped-quotes.spec.ts` renders every theme template and fails on `\\\"`: red on exactly those four lines before, green after.",
+      "resolved_by": "b24ui#188 — Marquee (b24ui#181) theme has the single-quoted content-['']; the marquee.ts hunk arrives with the file"
     },
     "e8756fd3a8aaab3cb434f1dfe8d32559330f38a9": {
       "pr": 648,
@@ -2865,7 +2867,8 @@
       "pr": 766,
       "b24ui_sha": "10abbc3c",
       "decision": "port",
-      "summary": "feat(components): allow controlling heading element via `as` prop"
+      "summary": "feat(components): allow controlling heading element via `as` prop",
+      "resolved_by": "b24ui#188 — PageLogos ported whole from upstream v4 with as { root, title }; its half arrives with the file"
     },
     "6bbb358e1749a54d5d06df7397b7e78394756626": {
       "pr": 767,

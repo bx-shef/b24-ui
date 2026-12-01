@@ -1,6 +1,6 @@
 # Компоненты
 
-Краткий индекс 140+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
+Краткий индекс 150+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
 
 ## Раскладка
 
@@ -149,9 +149,12 @@
 | `B24PageAside` | Обёртка липкой боковой колонки | [page-aside.md](https://b24-ui.bx-shef.by/raw/docs/components/page-aside.md) |
 | `B24PageLinks` | Ссылки на связанные ресурсы | [page-links.md](https://b24-ui.bx-shef.by/raw/docs/components/page-links.md) |
 | `B24PageList` | Раскладка списком для элементов страницы | [page-list.md](https://b24-ui.bx-shef.by/raw/docs/components/page-list.md) |
+| `B24PageLogos` | Ряд логотипов: `items` (имя иконки или `{ src, alt }` для картинки) или слот, заголовок `h2`, бегущая строка `marquee` (`true` или пропсы `Marquee`) | [page-logos.md](https://b24-ui.bx-shef.by/raw/docs/components/page-logos.md) |
 | `B24PageFeature` | Одно преимущество — иконка, заголовок и описание | [page-feature.md](https://b24-ui.bx-shef.by/raw/docs/components/page-feature.md) |
 | `B24BlogPost` | Статья блога `<article>`: картинка, дата и метка, заголовок `h2`, анонс, авторы (`User` или `AvatarGroup`); вся карточка — ссылка при `to`; `variant` `outline`/`soft`/`subtle`/`ghost`/`naked`, `orientation` | [blog-post.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-post.md) |
 | `B24BlogPosts` | Статьи блога сеткой (`horizontal`) или списком (`vertical`) — из `posts` или слота | [blog-posts.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-posts.md) |
+| `B24ChangelogVersion` | Запись журнала изменений `<article>`: метка версии, дата, заголовок `h2`, описание, картинка, авторы, слоты `body`/`actions`; точка и дата слева (`indicator`), ссылка на заголовке и картинке при `to` | [changelog-version.md](https://b24-ui.bx-shef.by/raw/docs/components/changelog-version.md) |
+| `B24ChangelogVersions` | Журнал изменений шкалой времени из `versions` или слота; полоса слева следит за прокруткой (`indicator`, `indicatorMotion` на motion-v) | [changelog-versions.md](https://b24-ui.bx-shef.by/raw/docs/components/changelog-versions.md) |
 
 ## Prose — базовая типографика
 
@@ -183,6 +186,7 @@ Bitrix24 UI также регистрирует краткие псевдони�
 | `Callout` | Выделенная заметка, предупреждение или совет (`color`, `iconName`, `to`) |
 | `Badge` | Бейдж или тег в строке |
 | `Kbd` | Клавиша |
+| `Icon` | Иконка набора `bx24` в тексте (`:icon{name="i-bx24-…"}`) |
 | `Prompt` | Блок приглашения терминала |
 | `Card` `CardGroup` | Карточка содержимого и сетка карточек |
 | `Steps` | Нумерованный список шагов (пропс `level` задаёт уровень заголовков) |
@@ -194,6 +198,7 @@ Bitrix24 UI также регистрирует краткие псевдони�
 | `CodeCollapse` | Сворачиваемый блок кода |
 | `CodeIcon` | Иконка типа файла в заголовках кода |
 | `CodePreview` | Код и живой предпросмотр рядом |
+| `CodeTree` | Дерево файлов проекта рядом с кодом выбранного файла (`default-value`, `expand-all`) |
 | `Script` | Вставка скрипта |
 
 ## Контент (Nuxt Content)
