@@ -171,13 +171,11 @@ prettier: true
 ignore:
   - modelValue
   - icon
-cast:
-  icon: 'RocketIcon'
 external:
   - modelValue
 props:
   modelValue: ['Bitrix24']
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
 ---
 ::
@@ -192,13 +190,11 @@ prettier: true
 ignore:
   - modelValue
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 external:
   - modelValue
 props:
   modelValue: ['Bitrix24']
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   size: md
 ---
 ::
@@ -237,11 +233,9 @@ ignore:
   - deleteIcon
 external:
   - modelValue
-cast:
-  deleteIcon: 'RocketIcon'
 props:
   modelValue: ['Bitrix24']
-  deleteIcon: 'RocketIcon'
+  deleteIcon: i-bx24-main-rocket
 ---
 ::
 

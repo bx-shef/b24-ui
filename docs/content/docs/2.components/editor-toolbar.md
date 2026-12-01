@@ -44,7 +44,7 @@ class: 'p-8'
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `color?: ButtonProps['color']`{lang="ts-type"}
 - `activeColor?: ButtonProps['color']`{lang="ts-type"}
 - `size?: ButtonProps['size']`{lang="ts-type"}

@@ -57,8 +57,8 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
-- `trailingIcon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
+- `trailingIcon?: IconProp`{lang="ts-type"}
 - `content?: string`{lang="ts-type"}
 - `value?: string`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
@@ -223,11 +223,9 @@ externalTypes:
   - AccordionItem[]
 hide:
   - class
-cast:
-  trailingIcon: 'RocketIcon'
 props:
   class: 'px-4'
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   items:
     - label: 'Иконки'
       content: 'Ничего делать не нужно: @nuxt/icon подключит иконки автоматически.'

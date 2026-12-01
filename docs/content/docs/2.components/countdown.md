@@ -73,10 +73,8 @@ props:
 prettier: true
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   seconds: 120
   size: xl
 ---
@@ -92,8 +90,6 @@ prettier: true
 ignore:
   - avatar.src
   - avatar.loading
-cast:
-  icon: 'RocketIcon'
 props:
   avatar:
     src: '/b24ui/avatar/employee.png'

@@ -53,7 +53,7 @@ props:
 Пропс `links` — массив объектов со свойствами:
 
 - `label: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `b24ui?: { item?: ClassNameValue, link?: ClassNameValue, linkLabel?: ClassNameValue, linkLabelExternalIcon?: ClassNameValue, linkLeading?: ClassNameValue, linkLeadingIcon?: ClassNameValue }`{lang="ts-type"}
 

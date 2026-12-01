@@ -81,14 +81,14 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `badge?: string | number | BadgeProps`{lang="ts-type"}
 - [`chip?: boolean | ChipProps`{lang="ts-type"}](#with-chip-in-items)
 - `hint?: string`{lang="ts-type"}
 - [`tooltip?: TooltipProps`{lang="ts-type"}](#with-tooltip-in-items)
 - [`popover?: PopoverProps`{lang="ts-type"}](#with-popover-in-items)
-- `trailingIcon?: IconComponent`{lang="ts-type"}
+- `trailingIcon?: IconProp`{lang="ts-type"}
 - `type?: 'label' | 'trigger' | 'link'`{lang="ts-type"}
 - `defaultOpen?: boolean`{lang="ts-type"}
 - `open?: boolean`{lang="ts-type"}
@@ -162,7 +162,7 @@ props:
 Подменю задаются плоским массивом объектов `children`:
 
 - `label: string`
-- `icon?: IconComponent`
+- `icon?: IconProp`
 - `onSelect?(e: Event): void`
 - `class?: any`
 
@@ -267,14 +267,12 @@ ignore:
   - items
   - class
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 external:
   - items
 externalTypes:
   - NavigationMenuItem[]
 props:
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   items:
     - label: Управление продажами
       type: trigger

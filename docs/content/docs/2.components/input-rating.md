@@ -111,10 +111,8 @@ props:
 ignore:
   - defaultValue
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   defaultValue: 4
 ---
 ::
@@ -128,10 +126,8 @@ props:
 ignore:
   - defaultValue
   - emptyIcon
-cast:
-  emptyIcon: 'RocketIcon'
 props:
-  emptyIcon: 'RocketIcon'
+  emptyIcon: i-bx24-main-rocket
   defaultValue: 3
 ---
 ::

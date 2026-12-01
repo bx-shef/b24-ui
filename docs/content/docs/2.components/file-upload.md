@@ -152,10 +152,8 @@ ignore:
   - description
   - class
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   label: 'Перетащите изображение сюда'
   description: 'SVG, PNG, JPG или GIF (не больше 2 МБ)'
   class: 'w-96 min-h-48'

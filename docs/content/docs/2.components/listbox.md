@@ -75,7 +75,7 @@ props:
 - `label?: string`{lang="ts-type"}
 - [`description?: string`{lang="ts-type"}](#with-description-in-items)
 - [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: IconComponent`{lang="ts-type"}](#with-icon-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icon-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
 - `disabled?: boolean`{lang="ts-type"}
@@ -253,8 +253,6 @@ ignore:
   - valueKey
   - class
   - selectedIcon
-cast:
-  selectedIcon: 'RocketIcon'
 external:
   - items
   - modelValue
@@ -262,7 +260,7 @@ externalTypes:
   - ListboxItem[]
 props:
   modelValue: 'FR'
-  selectedIcon: 'RocketIcon'
+  selectedIcon: i-bx24-main-rocket
   valueKey: 'value'
   items:
     - label: 'France'

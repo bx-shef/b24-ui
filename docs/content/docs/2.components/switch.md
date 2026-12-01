@@ -95,10 +95,8 @@ ignore:
   - label
   - defaultValue
   - checkedIcon
-cast:
-  checkedIcon: 'RocketIcon'
 props:
-  checkedIcon: 'RocketIcon'
+  checkedIcon: i-bx24-main-rocket
   defaultValue: true
   label: Включить уведомления
 ---

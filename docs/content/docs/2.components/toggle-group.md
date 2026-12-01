@@ -78,7 +78,7 @@ props:
 
 - `value?: AcceptableValue`{lang="ts-type"}
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `b24ui?: ButtonProps['b24ui']`{lang="ts-type"}
@@ -121,19 +121,17 @@ external:
   - items
 externalTypes:
   - ToggleGroupItem[]
-cast:
-  items: 'ComponentWithIcon'
 props:
   defaultValue: 'day'
   items:
     - value: 'day'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
       aria-label: 'День'
     - value: 'week'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
       aria-label: 'Неделя'
     - value: 'month'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
       aria-label: 'Месяц'
 ---
 ::

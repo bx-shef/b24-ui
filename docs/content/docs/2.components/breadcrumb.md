@@ -45,7 +45,7 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- [`icon?: IconComponent`{lang="ts-type"}](#with-custom-slot)
+- [`icon?: IconProp`{lang="ts-type"}](#with-custom-slot)
 - `avatar?: AvatarProps`{lang="ts-type"}
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
 - `class?: any`{lang="ts-type"}
@@ -89,10 +89,8 @@ external:
   - items
 externalTypes:
   - BreadcrumbItem[]
-cast:
-  separatorIcon: 'RocketIcon'
 props:
-  separatorIcon: 'RocketIcon'
+  separatorIcon: i-bx24-main-rocket
   items:
     - label: 'Документация'
       to: '/docs'

@@ -129,10 +129,8 @@ hide:
 ignore:
   - text
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   text: 'Поиск компонентов выполнен'
   class: 'w-60'
 ---
@@ -169,11 +167,9 @@ hide:
 ignore:
   - text
   - loadingIcon
-cast:
-  loadingIcon: 'RocketIcon'
 props:
   loading: true
-  loadingIcon: 'RocketIcon'
+  loadingIcon: i-bx24-main-rocket
   text: 'Ищем компоненты...'
   class: 'w-60'
 ---
@@ -223,11 +219,9 @@ hide:
 ignore:
   - text
   - errorIcon
-cast:
-  errorIcon: 'RocketIcon'
 props:
   error: true
-  errorIcon: 'RocketIcon'
+  errorIcon: i-bx24-main-rocket
   text: 'Не удалось найти компоненты'
   class: 'w-60'
 ---
@@ -249,11 +243,9 @@ hide:
 ignore:
   - text
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   chevron: leading
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   text: 'Поиск компонентов выполнен'
   class: 'w-60'
 slots:
@@ -275,10 +267,8 @@ hide:
 ignore:
   - text
   - chevronIcon
-cast:
-  chevronIcon: 'RocketIcon'
 props:
-  chevronIcon: 'RocketIcon'
+  chevronIcon: i-bx24-main-rocket
   text: 'Поиск компонентов выполнен'
   class: 'w-60'
 slots:
@@ -300,12 +290,10 @@ hide:
 ignore:
   - text
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   variant: card
   text: 'Поиск компонентов выполнен'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   chevron: trailing
   class: 'w-60'
 slots:
@@ -329,8 +317,6 @@ ignore:
   - icon
   - variant
   - actions
-cast:
-  icon: 'RocketIcon'
 props:
   actions:
     - label: 'Разрешить'
@@ -338,7 +324,7 @@ props:
       color: air-secondary
   text: 'Выполнить команду в терминале'
   variant: card
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   class: 'w-60'
 slots:
   default: |

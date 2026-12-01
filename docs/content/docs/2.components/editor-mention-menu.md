@@ -46,7 +46,7 @@ class: 'p-8'
 
 - `label: string`{lang="ts-type"}
 - `avatar?: AvatarProps`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
 

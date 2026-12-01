@@ -174,8 +174,6 @@ ignore:
   - label
   - icon
   - defaultValue
-cast:
-  icon: 'RocketIcon'
 items:
   indicator:
     - start
@@ -184,7 +182,7 @@ items:
 props:
   indicator: 'hidden'
   variant: 'card'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   defaultValue: true
   label: Все сотрудники могут писать в Ленту
 ---

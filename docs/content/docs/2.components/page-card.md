@@ -76,15 +76,13 @@ prettier: true
 hide:
   - class
   - icon
-cast:
-  icon: 'RocketIcon'
 ignore:
   - title
   - description
 props:
   title: 'Онлайн-офис для всей команды'
   description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   class: 'w-96'
 ---
 ::
@@ -99,8 +97,6 @@ prettier: true
 hide:
   - class
   - icon
-cast:
-  icon: 'RocketIcon'
 ignore:
   - title
   - description
@@ -109,7 +105,7 @@ ignore:
 props:
   title: 'Онлайн-офис для всей команды'
   description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   to: 'https://www.bitrix24.com/tools/communications/'
   target: _blank
   class: 'w-96'
@@ -132,12 +128,10 @@ ignore:
   - to
   - target
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Онлайн-офис для всей команды'
   description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   to: 'https://www.bitrix24.com/tools/communications/'
   target: _blank
   variant: outline-no-accent
@@ -156,12 +150,10 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Онлайн-офис для всей команды'
   description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   orientation: horizontal
 slots:
   default: |
@@ -183,12 +175,10 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Онлайн-офис для всей команды'
   description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   orientation: horizontal
   reverse: true
 slots:
@@ -214,12 +204,10 @@ ignore:
   - description
   - orientation
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Онлайн-офис для всей команды'
   description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   orientation: horizontal
   highlight: true
   highlightColor: 'air-primary'

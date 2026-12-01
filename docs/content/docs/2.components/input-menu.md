@@ -85,7 +85,7 @@ props:
 - `label?: string`{lang="ts-type"}
 - [`value?: string`{lang="ts-type"}](#value-key)
 - [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: IconComponent`{lang="ts-type"}](#with-icons-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icons-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`color?: InputMenu['color']`{lang="ts-type"}](#with-colors-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
@@ -229,14 +229,12 @@ ignore:
 external:
   - items
   - modelValue
-cast:
-  deleteIcon: 'RocketIcon'
 props:
   modelValue:
     - Backlog
     - Todo
   multiple: true
-  deleteIcon: 'RocketIcon'
+  deleteIcon: i-bx24-main-rocket
   items:
     - Backlog
     - Todo
@@ -487,14 +485,12 @@ ignore:
   - items
   - modelValue
   - icon
-cast:
-  icon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -515,14 +511,12 @@ ignore:
   - items
   - modelValue
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -543,14 +537,12 @@ ignore:
   - items
   - modelValue
   - selectedIcon
-cast:
-  selectedIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  selectedIcon: 'RocketIcon'
+  selectedIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -599,8 +591,6 @@ ignore:
   - items
   - modelValue
   - clearIcon
-cast:
-    clearIcon: 'RocketIcon'
 external:
   - items
   - modelValue
@@ -611,7 +601,7 @@ items:
 props:
   modelValue: 'Backlog'
   clear: true
-  clearIcon: 'RocketIcon'
+  clearIcon: i-bx24-main-rocket
   items:
     - Backlog
     - Todo

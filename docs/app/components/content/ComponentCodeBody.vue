@@ -2,7 +2,6 @@
 <script setup lang="ts">
 // Оверлеи из превью — в контейнер с base-mode (bx-shef/b24-ui#57)
 providePreviewPortal()
-// import type { ChipProps } from '@bxshefby/b24ui-nuxt'
 import json5 from 'json5'
 import { upperFirst, camelCase, kebabCase } from 'scule'
 import { hash } from 'ohash'
@@ -25,58 +24,6 @@ type CastDateValue = [number, number, number]
 type CastDateTimeValue = [number, number, number, number, number]
 type CastTimeValue = [number, number, number]
 type CastTimeRangeValue = { start: CastTimeValue, end: CastTimeValue }
-
-const iconsTypeList = ['icon', 'loadingIcon', 'trailingIcon', 'deleteIcon', 'selectedIcon', 'incrementIcon', 'decrementIcon', 'checkedIcon', 'uncheckedIcon', 'separatorIcon', 'closeIcon', 'backIcon', 'prevIcon', 'nextIcon', 'emptyIcon']
-const convertIcon = (key: string): null | string => {
-  if (!iconsTypeList.includes(key)) {
-    return null
-  }
-
-  if (key === 'icon') {
-    return `icon="i-bx24-main-rocket"`
-  } else if (key === 'loadingIcon') {
-    return `loading-icon="i-bx24-main-rocket"`
-  } else if (key === 'trailingIcon') {
-    return `trailing-icon="i-bx24-main-rocket"`
-  } else if (key === 'deleteIcon') {
-    return `delete-icon="i-bx24-main-rocket"`
-  } else if (key === 'selectedIcon') {
-    return `selected-icon="i-bx24-main-rocket"`
-  } else if (key === 'incrementIcon') {
-    return `increment-icon="i-bx24-main-rocket"`
-  } else if (key === 'decrementIcon') {
-    return `decrement-icon="i-bx24-main-rocket"`
-  } else if (key === 'checkedIcon') {
-    return `checked-icon="i-bx24-main-rocket"`
-  } else if (key === 'uncheckedIcon') {
-    return `unchecked-icon="i-bx24-main-rocket"`
-  } else if (key === 'separatorIcon') {
-    return `separator-icon="i-bx24-main-rocket"`
-  } else if (key === 'closeIcon') {
-    return `close-icon="i-bx24-main-rocket"`
-  } else if (key === 'backIcon') {
-    return `back-icon="i-bx24-main-rocket"`
-  } else if (key === 'prevIcon') {
-    return `prev-icon="i-bx24-main-rocket"`
-  } else if (key === 'nextIcon') {
-    return `next-icon="i-bx24-main-rocket"`
-  } else if (key === 'emptyIcon') {
-    return `next-icon="i-bx24-main-rocket"`
-  }
-
-  return null
-}
-
-// function prepareIconTitle(iconTitle?: string) {
-//   switch (iconTitle) {
-//     case 'RocketIcon': return RocketIcon
-//     case 'SignIcon': return SignIcon
-//     case 'InfoIcon': return InfoIcon
-//     case 'MoreMIcon': return MoreMIcon
-//   }
-//
-//   return undefined
-// }
 
 const castMap: Record<string, Cast> = {
   'DateValue': {
@@ -126,35 +73,6 @@ const castMap: Record<string, Cast> = {
       return value ? `{ start: new Time(${value.start.hour}, ${value.start.minute}, ${value.start.second}), end: new Time(${value.end.hour}, ${value.end.minute}, ${value.end.second}) }` : 'null'
     },
     imports: [{ name: 'Time', from: '@internationalized/date' }]
-  },
-  'RocketIcon': {
-    get: () => 'i-bx24-main-rocket',
-    template: () => '',
-    imports: []
-  },
-  'ComponentWithIcon': {
-    get: (args: any) => {
-      if (Array.isArray(args)) {
-        const data = [...args]
-
-        for (const value of data) {
-          if (value?.icon) {
-            value.icon = 'i-bx24-main-rocket'
-          }
-        }
-
-        return data
-      } else {
-        return {
-          ...args,
-          icon: (args?.icon ? 'i-bx24-main-rocket' : undefined)
-        }
-      }
-    },
-    template: (value: any) => {
-      return json5.stringify(value, null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1')
-    },
-    imports: []
   }
 }
 
@@ -364,16 +282,14 @@ ${props.slots.default}`
     const importsBySource = new Map<string, Set<string>>()
 
     // Collect imports from cast types
-    if (props.external?.length) {
-      for (const key of props.external) {
-        const cast = props.cast?.[key]
-        if (cast && castMap[cast]) {
-          for (const imp of castMap[cast].imports) {
-            if (!importsBySource.has(imp.from)) {
-              importsBySource.set(imp.from, new Set())
-            }
-            importsBySource.get(imp.from)!.add(imp.name)
+    for (const key of props.external) {
+      const cast = props.cast?.[key]
+      if (cast && castMap[cast]) {
+        for (const imp of castMap[cast].imports) {
+          if (!importsBySource.has(imp.from)) {
+            importsBySource.set(imp.from, new Set())
           }
+          importsBySource.get(imp.from)!.add(imp.name)
         }
       }
     }
@@ -392,21 +308,19 @@ ${props.slots.default}`
 `
     }
 
-    if (props.external?.length) {
-      if (importsBySource.size > 0 || props.externalTypes?.length) {
-        code += `
+    if (importsBySource.size > 0 || props.externalTypes?.length) {
+      code += `
 `
-      }
+    }
 
-      for (const [i, key] of props.external.entries()) {
-        const cast = props.cast?.[key]
-        const value = cast ? castMap[cast]!.template(componentProps[key]) : json5.stringify(componentProps[key], null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1')
-        const type = props.externalTypes?.[i] ? `<${props.externalTypes[i]}>` : ''
-        const refType = cast && ['DateValue', 'DateTimeValue', 'DateValue[]', 'DateRange', 'TimeValue'].includes(cast || '') ? 'shallowRef' : 'ref'
+    for (const [i, key] of props.external.entries()) {
+      const cast = props.cast?.[key]
+      const value = cast ? castMap[cast]!.template(componentProps[key]) : json5.stringify(componentProps[key], null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1')
+      const type = props.externalTypes?.[i] ? `<${props.externalTypes[i]}>` : ''
+      const refType = cast ? 'shallowRef' : 'ref'
 
-        code += `const ${key === 'modelValue' ? 'value' : key} = ${refType}${type}(${value})
+      code += `const ${key === 'modelValue' ? 'value' : key} = ${refType}${type}(${value})
 `
-      }
     }
     code += `<\/script>
 `
@@ -418,12 +332,6 @@ ${props.slots.default}`
   for (const [key, value] of Object.entries(componentProps)) {
     if (key === 'modelValue') {
       code += ` v-model="value"`
-      continue
-    }
-
-    const convertedIconValue = convertIcon(key)
-    if (typeof convertedIconValue === 'string') {
-      code += ` ${convertedIconValue}`
       continue
     }
 
@@ -450,13 +358,7 @@ ${props.slots.default}`
 
       code += value ? ` ${name}` : ` :${name}="false"`
     } else if (typeof value === 'object') {
-      // an array stays an array: spreading it into an object printed `{ '0': … }`
-      const preValue = !props.external?.includes(key) ? (Array.isArray(value) ? [...value] : { ...value }) : key
-      if (preValue?.icon) {
-        preValue.icon = 'i-bx24-main-rocket'
-      }
-
-      const parsedValue = !props.external?.includes(key) ? json5.stringify(preValue, null, 2).replace(/,([ |\t\n]+[}|\])])/g, '$1') : preValue
+      const parsedValue = !props.external?.includes(key) ? json5.stringify(value, null, 2).replace(/,([ |\t\n]+[}|\])])/g, '$1') : key
 
       code += ` :${name}="${parsedValue}"`
     } else {

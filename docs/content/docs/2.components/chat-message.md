@@ -162,10 +162,8 @@ ignore:
   - role
   - id
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   variant: 'message'
   side: 'right'
   parts:
