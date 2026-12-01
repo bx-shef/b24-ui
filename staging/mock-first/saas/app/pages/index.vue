@@ -26,16 +26,34 @@ const selected = computed(() => stages.find((item) => item.value === stage.value
 <template>
   <main>
     <B24PageHero
+      class="dispatch-hero"
+      headline="Маршрут · Выездной сервис"
+      orientation="horizontal"
+      :b24ui="{
+        container: 'py-10 sm:py-16 lg:py-20 gap-8',
+        title: 'text-5xl sm:text-7xl tracking-tight'
+      }"
       title="Диспетчерская выездного сервиса"
-      description="Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков."
+      description="От звонка до подписанного акта. Диспетчер видит адрес и окно выезда, мастер получает задачу, руководитель проверяет результат."
       :links="[
         { to: '/pricing', label: 'Сравнить варианты', color: 'air-primary' },
         { to: '/docs', label: 'Как начать работу', color: 'air-secondary' }
       ]"
     >
-      <B24PageCard title="Карточка выезда" class="w-full max-w-3xl mx-auto">
-        <B24Tabs v-model="stage" :items="stages" :content="false" aria-label="Этап выезда" />
-        <p class="mt-4 text-xl font-bold">{{ selected.title }}</p>
+      <B24PageCard
+        title="Диагностика котла"
+        description="Заявка № 412 · Участок Север"
+        class="dispatch-ticket"
+      >
+        <div class="dispatch-meta"><span>Выезд 09:00–11:00</span><span>Бригада 2</span></div>
+        <B24Tabs
+          v-model="stage"
+          :items="stages"
+          :content="false"
+          aria-label="Этап выезда"
+          @update:model-value="trackAction('dispatch_stage_select')"
+        />
+        <p class="mt-4 text-xl font-bold" aria-live="polite">{{ selected.title }}</p>
         <p>{{ selected.detail }}</p>
       </B24PageCard>
     </B24PageHero>

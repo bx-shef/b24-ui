@@ -31,6 +31,7 @@ const plans = [
   }
 ]
 useSeoMeta({
+  ogImageAlt: 'Тарифы для выездного сервиса',
   title: 'Тарифы · Маршрут',
   ogTitle: 'Тарифы · Маршрут',
   description: 'Сравните варианты для одной бригады и сети сервисных участков.',
@@ -41,10 +42,19 @@ useSeoMeta({
 <template>
   <main>
     <B24PageHero
+      headline="Тарифы · Демо"
+      :b24ui="{ container: 'py-10 sm:py-14 lg:py-16', title: 'text-4xl sm:text-6xl' }"
       title="Тарифы для выездного сервиса"
       description="Демонстрационный расчёт в белорусских рублях для одной бригады и сети участков."
     >
-      <template #links><B24Tabs v-model="cycle" :items="cycles" :content="false" size="sm" /></template>
+      <template #links
+        ><B24Tabs
+          v-model="cycle"
+          :items="cycles"
+          :content="false"
+          size="sm"
+          @update:model-value="trackAction('pricing_cycle_change')"
+      /></template>
     </B24PageHero>
     <B24Container>
       <B24PageGrid
@@ -54,7 +64,7 @@ useSeoMeta({
           :title="plan.title"
           :description="plan.description"
         >
-          <p class="text-xl font-bold">
+          <p class="text-3xl font-bold">
             {{ cycle === 'year' ? plan.year : plan.month }} BYN
             {{ cycle === 'year' ? 'за год' : 'за месяц' }}
           </p>
@@ -63,6 +73,7 @@ useSeoMeta({
               color="air-primary"
               :to="{ path: '/signup', query: { plan: plan.title, cycle } }"
               :label="'Выбрать тариф «' + plan.title + '»'"
+              @click="trackAction('plan_select')"
           /></template> </B24PageCard
       ></B24PageGrid>
     </B24Container>

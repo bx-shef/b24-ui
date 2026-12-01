@@ -1,3 +1,4 @@
+import { installTemplateRuntime } from './utils/templateRuntime'
 import './main.css'
 
 import { createApp } from 'vue'
@@ -12,3 +13,5 @@ const router = createRouter({
 })
 
 createApp(App).use(router).use(b24ui).mount('#app')
+
+void router.isReady().then(() => installTemplateRuntime(router))

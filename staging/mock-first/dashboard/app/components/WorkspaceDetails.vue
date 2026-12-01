@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 
 defineProps<{ path: string }>()
+const emit = defineEmits<{ openOrder: [title: string] }>()
 const customers = ref([
   { name: 'Магазин «Точка»', owner: 'Анна Смирнова', status: 'Активный' },
   { name: 'Магазин «Полка»', owner: 'Виктор Орлов', status: 'Новый' }
@@ -32,6 +33,8 @@ const messages = ref([
     id: 1,
     from: 'Магазин «Точка»',
     subject: 'Комплектация заказа',
+    order: 'Набор посуды',
+    time: '09:40',
     text: 'Подскажите, входит ли крышка в комплект посуды?',
     read: false
   },
@@ -39,6 +42,8 @@ const messages = ref([
     id: 2,
     from: 'Магазин «Полка»',
     subject: 'Дата доставки',
+    order: 'Кресло для кабинета',
+    time: '10:15',
     text: 'Курьер может привезти заказ после 15 часов?',
     read: false
   }
@@ -48,9 +53,14 @@ const unread = ref(false)
 const visible = computed(() => messages.value.filter((item) => !unread.value || !item.read))
 const message = computed(() => messages.value.find((item) => item.id === selected.value))
 function openMessage(item: (typeof messages.value)[number]) {
+  document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'inbox_thread_open' } }))
   item.read = true
   selected.value = item.id
   mobileMail.value = window.matchMedia('(max-width: 1023px)').matches
+}
+function openOrder(title: string) {
+  mobileMail.value = false
+  emit('openOrder', title)
 }
 const name = ref('Анна Смирнова')
 const saved = ref(false)
@@ -58,16 +68,26 @@ const position = ref('Менеджер по работе с клиентами')
 const signature = ref('Анна, отдел заказов')
 const memberQuery = ref('')
 const members = [
-  { name: 'Анна Смирнова', role: 'Менеджер' }, { name: 'Виктор Орлов', role: 'Менеджер' },
+  { name: 'Анна Смирнова', role: 'Менеджер' },
+  { name: 'Виктор Орлов', role: 'Менеджер' },
   { name: 'Ирина Соколова', role: 'Руководитель' }
 ]
-const filteredMembers = computed(() => members.filter(member => member.name.toLowerCase().includes(memberQuery.value.trim().toLowerCase())))
+const filteredMembers = computed(() =>
+  members.filter((member) => member.name.toLowerCase().includes(memberQuery.value.trim().toLowerCase()))
+)
 const channels = ref([
   { label: 'Новые обращения', description: 'Письма от клиентов и ответы на запросы.', enabled: true },
-  { label: 'Смена стадии сделки', description: 'Заказ принят в работу или передан на следующий этап.', enabled: true },
+  {
+    label: 'Смена стадии сделки',
+    description: 'Заказ принят в работу или передан на следующий этап.',
+    enabled: true
+  },
   { label: 'Отчёт по заказам', description: 'Сводка по завершённым заказам за неделю.', enabled: false }
 ])
-const sessions = ref([{name: 'Рабочее место', current: true}, {name: 'Демонстрационный планшет', current: false}])
+const sessions = ref([
+  { name: 'Рабочее место', current: true },
+  { name: 'Демонстрационный планшет', current: false }
+])
 const mobileMail = ref(false)
 const tabs = [
   { label: 'Профиль', to: '/settings' },
@@ -84,7 +104,14 @@ const tabs = [
         <B24DashboardToolbar
           ><B24Switch v-model="unread" label="Только непрочитанные"
         /></B24DashboardToolbar>
-        <B24PageCard v-for="item in visible" :key="item.id" :description="item.from">
+        <B24PageCard v-for="item in visible" :key="item.id" :description="item.text">
+          <template #footer
+            ><div class="flex items-center gap-2">
+              <B24Badge :label="item.read ? 'Прочитано' : 'Новое'" /><span
+                >{{ item.time }} · {{ item.from }}</span
+              >
+            </div></template
+          >
           <template #title
             ><B24Button
               :label="item.subject"
@@ -94,12 +121,35 @@ const tabs = [
         </B24PageCard>
         <p v-if="!visible.length" role="status">Все обращения прочитаны.</p>
       </div>
-      <B24PageCard v-if="message" class="hidden lg:block" :title="message.subject" :description="message.from"
+      <B24PageCard
+        v-if="message"
+        class="hidden lg:block"
+        :title="message.subject"
+        :description="message.from"
         ><p>{{ message.text }}</p>
-        <template #footer><B24Button label="Закрыть письмо" @click="selected = undefined" /></template
+        <template #footer
+          ><B24Button
+            color="air-primary"
+            label="Открыть заказ"
+            @click="openOrder(message.order)" /><B24Button
+            label="Закрыть письмо"
+            @click="selected = undefined" /></template
       ></B24PageCard>
-      <p v-else class="hidden lg:block self-center text-center">Выберите обращение, чтобы прочитать письмо.</p>
-      <B24Slideover v-model:open="mobileMail" :title="message?.subject" :description="message?.from"><template #body><p>{{ message?.text }}</p></template><template #footer><B24Button label="Закрыть письмо" @click="mobileMail = false" /></template></B24Slideover>
+      <p v-else class="hidden lg:block self-center text-center">
+        Выберите обращение, чтобы прочитать письмо.
+      </p>
+      <B24Slideover v-model:open="mobileMail" :title="message?.subject" :description="message?.from"
+        ><template #body
+          ><p>{{ message?.text }}</p></template
+        ><template #footer
+          ><B24Button
+            v-if="message"
+            color="air-primary"
+            label="Открыть заказ"
+            @click="openOrder(message.order)" /><B24Button
+            label="Закрыть письмо"
+            @click="mobileMail = false" /></template
+      ></B24Slideover>
     </section>
     <section v-else-if="path === '/customers'" aria-label="Каталог клиентов" class="grid gap-4">
       <B24DashboardToolbar class="flex-wrap h-auto gap-3 py-2">
@@ -128,29 +178,66 @@ const tabs = [
         />
       </nav>
       <div class="mx-auto grid w-full max-w-3xl gap-4">
-        <B24PageCard v-if="path === '/settings/notifications'" title="Уведомления" description="Выберите события, за которыми следите в течение смены.">
+        <B24PageCard
+          v-if="path === '/settings/notifications'"
+          title="Уведомления"
+          description="Выберите события, за которыми следите в течение смены."
+        >
           <div v-for="channel in channels" :key="channel.label" class="border-t py-3">
-            <B24Switch v-model="channel.enabled" :label="channel.label" :description="channel.description" />
+            <B24Switch
+              v-model="channel.enabled"
+              :label="channel.label"
+              :description="channel.description"
+            />
           </div>
         </B24PageCard>
-        <B24PageCard v-else-if="path === '/settings/members'" title="Сотрудники" description="Команда, которая принимает обращения и ведёт сделки.">
+        <B24PageCard
+          v-else-if="path === '/settings/members'"
+          title="Сотрудники"
+          description="Команда, которая принимает обращения и ведёт сделки."
+        >
           <B24Input v-model="memberQuery" aria-label="Найти сотрудника" placeholder="Найти сотрудника" />
-          <ul><li v-for="member in filteredMembers" :key="member.name" class="border-t py-3">
-            <B24User :name="member.name" :description="member.role" />
-          </li></ul><p v-if="!filteredMembers.length">Сотрудник не найден.</p>
+          <ul>
+            <li v-for="member in filteredMembers" :key="member.name" class="border-t py-3">
+              <B24User :name="member.name" :description="member.role" />
+            </li>
+          </ul>
+          <p v-if="!filteredMembers.length">Сотрудник не найден.</p>
         </B24PageCard>
-        <B24PageCard v-else-if="path === '/settings/security'" title="Активные сеансы" description="Демонстрационные устройства, с которых открыт кабинет.">
-          <div v-for="session in sessions" :key="session.name" class="flex items-center justify-between border-t py-3">
+        <B24PageCard
+          v-else-if="path === '/settings/security'"
+          title="Активные сеансы"
+          description="Демонстрационные устройства, с которых открыт кабинет."
+        >
+          <div
+            v-for="session in sessions"
+            :key="session.name"
+            class="flex items-center justify-between border-t py-3"
+          >
             <strong>{{ session.name }}</strong><B24Badge v-if="session.current" label="Текущий сеанс" />
-            <B24Button v-else label="Завершить сеанс" color="air-secondary-alert" @click="sessions = sessions.filter(item => item !== session)" />
+            <B24Button
+              v-else
+              label="Завершить сеанс"
+              color="air-secondary-alert"
+              @click="sessions = sessions.filter((item) => item !== session)"
+            />
           </div>
         </B24PageCard>
-        <B24PageCard v-else title="Профиль менеджера" description="Эти сведения используются при работе с клиентами в демо.">
+        <B24PageCard
+          v-else
+          title="Профиль менеджера"
+          description="Эти сведения используются при работе с клиентами в демо."
+        >
           <form class="grid gap-4" @input="saved = false" @submit.prevent="saved = true">
             <B24FormField label="Имя"><B24Input v-model="name" required /></B24FormField>
             <B24FormField label="Должность"><B24Input v-model="position" /></B24FormField>
             <B24FormField label="Подпись в письмах"><B24Textarea v-model="signature" /></B24FormField>
-            <B24Button class="justify-self-start" label="Сохранить профиль" type="submit" color="air-primary" />
+            <B24Button
+              class="justify-self-start"
+              label="Сохранить профиль"
+              type="submit"
+              color="air-primary"
+            />
             <p v-if="saved" role="status">Профиль обновлён в демо.</p>
           </form>
         </B24PageCard>

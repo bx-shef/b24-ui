@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
+import TemplateTools from './components/TemplateTools.vue'
 import TemplateMenu from './TemplateMenu.vue'
 </script>
 <template>
-  <B24App>
+  <B24App :locale="ru">
     <B24Header>
       <template #left
         ><RouterLink to="/" class="font-bold">Дело и слово</RouterLink><TemplateMenu
@@ -22,7 +24,7 @@ import TemplateMenu from './TemplateMenu.vue'
     <B24Footer>
       <template #left>Юридическое бюро · Демонстрационный пример</template>
       <template #right
-        ><B24Button
+        ><TemplateTools /><B24Button
           :icon="GitHubIcon"
           color="air-tertiary-no-accent"
           aria-label="GitHub"

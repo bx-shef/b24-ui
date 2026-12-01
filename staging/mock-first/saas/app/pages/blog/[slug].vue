@@ -6,7 +6,24 @@ const entry = computed(() => {
   if (!item) throw createError({ statusCode: 404, statusMessage: 'Article not found' })
   return item
 })
+useHead(() => ({
+  script: [
+    {
+      type: 'application/ld+json',
+      textContent: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: entry.value.title,
+        description: entry.value.description,
+        inLanguage: 'ru',
+        url: 'https://saas.templates.bx-shef.by' + route.path
+      })
+    }
+  ]
+}))
 useSeoMeta({
+  ogImageAlt: () => entry.value.title,
+  ogType: 'article',
   title: () => entry.value.title + ' · Маршрут',
   ogTitle: () => entry.value.title,
   description: () => entry.value.description,

@@ -7,5 +7,8 @@
     <div class="flex-1 flex items-center justify-center px-4 pb-20">
       <B24PageCard class="max-w-sm w-full"><slot /></B24PageCard>
     </div>
+    <B24Footer
+      ><template #right><TemplateTools /></template
+    ></B24Footer>
   </main>
 </template>

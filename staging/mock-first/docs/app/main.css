@@ -7,3 +7,33 @@
     color: var(--ui-color-base-1);
   }
 }
+
+.guide-hero {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, #ddbd88 20%, var(--ui-color-bg-content-primary)),
+    var(--ui-color-bg-content-primary)
+  );
+}
+.shift-checklist {
+  max-width: 30rem;
+  width: 100%;
+  margin-inline: auto;
+  border-top: 0.3rem solid #af7344;
+}
+.shift-checklist header {
+  padding-bottom: 1rem;
+}
+.shift-checklist h2 {
+  font-size: 1.7rem;
+  font-weight: 680;
+  margin-top: 0.2rem;
+}
+.shift-check {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ui-color-divider-default);
+}
+.shift-count {
+  font-weight: 650;
+  margin-top: 0.8rem;
+}

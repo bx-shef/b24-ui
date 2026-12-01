@@ -29,6 +29,9 @@
         to: 'https://landing.templates.bx-shef.by/'
       },
       {
+        label: 'Акция на монтаж', to: 'https://landing.templates.bx-shef.by/offers'
+      },
+      {
         label: 'SaaS',
         to: 'https://saas.templates.bx-shef.by/'
       },

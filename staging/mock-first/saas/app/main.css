@@ -25,3 +25,26 @@
   margin-top: 0.4rem;
   font-weight: 650;
 }
+
+.dispatch-hero {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, #069eaa 13%, var(--ui-color-bg-content-primary)),
+    var(--ui-color-bg-content-primary)
+  );
+}
+.dispatch-ticket {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  border-top: 0.3rem solid #178f8c;
+}
+.dispatch-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-block-end: 1px solid var(--ui-color-divider-default);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.75rem;
+}

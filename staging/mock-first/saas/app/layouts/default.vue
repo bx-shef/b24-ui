@@ -46,8 +46,9 @@ const links = [
           <B24Link to="https://www.bitrix24.ru/features/tasks/flow/">Потоки задач Битрикс24</B24Link>
           <B24Link to="https://chat.templates.bx-shef.by/">Другой пример: Стол сервиса</B24Link>
           <B24Link to="https://github.com/bx-shef/b24-ui-template-saas">GitHub</B24Link>
-        </nav></template
-      >
+        </nav>
+        <TemplateTools
+      /></template>
     </B24Footer>
   </div>
 </template>

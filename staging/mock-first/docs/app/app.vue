@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ru } from '@bxshefby/b24ui-nuxt/locale'
 const route = useRoute()
 const canonical = computed(() => new URL(route.path, 'https://docs.templates.bx-shef.by').href)
 useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
@@ -12,6 +13,10 @@ watch(
   }
 )
 const { data: entries } = await useGuideIndex()
+const { open: searchOpen } = useContentSearch()
+watch(searchOpen, (value) => {
+  if (value) trackAction('docs_search')
+})
 const searchLinks = computed(() =>
   (entries.value ?? []).map((item) => ({
     label: item.title,
@@ -27,7 +32,7 @@ const links = [
 ]
 </script>
 <template>
-  <B24App>
+  <B24App :locale="ru">
     <B24Header v-model:open="open">
       <template #left><NuxtLink to="/" class="font-bold text-lg">Смена</NuxtLink></template>
       <B24ContentSearchButton
@@ -61,8 +66,9 @@ const links = [
           >
           <B24Link to="https://landing.templates.bx-shef.by/">Другой пример: Форма дерева</B24Link>
           <B24Link to="https://github.com/bx-shef/b24-ui-template-docs">GitHub</B24Link>
-        </nav></template
-      >
+        </nav>
+        <TemplateTools
+      /></template>
     </B24Footer>
   </B24App>
 </template>

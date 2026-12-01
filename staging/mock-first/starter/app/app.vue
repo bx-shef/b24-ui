@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
 import TelegramIcon from '@bitrix24/b24icons-vue/outline/TelegramIcon'
@@ -15,12 +16,12 @@ const tgLink = computed(() => {
 </script>
 
 <template>
-  <B24App>
+  <B24App :locale="ru">
     <B24Header>
       <template #left>
         <NuxtLink to="/" class="flex items-center gap-2">
           <span class="font-bold">Классная комната</span>
-          <AppLogo class="w-auto h-[40px] shrink-0" />
+          <AppLogo class="hidden h-10 w-auto shrink-0 sm:block" />
         </NuxtLink>
 
         <TemplateMenu />
@@ -44,6 +45,7 @@ const tgLink = computed(() => {
         <B24Button
           to="https://github.com/bx-shef/b24-ui-template-starter"
           target="_blank"
+          class="hidden sm:inline-flex"
           aria-label="GitHub"
           color="air-tertiary-no-accent"
           :icon="GitHubIcon"
@@ -65,7 +67,7 @@ const tgLink = computed(() => {
         </ProseP>
       </template>
       <template #right
-        ><B24Button
+        ><TemplateTools /><B24Button
           :icon="GitHubIcon"
           color="air-tertiary-no-accent"
           aria-label="GitHub"
