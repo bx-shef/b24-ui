@@ -154,6 +154,7 @@ export interface ThemeDefaults {
     h2?: Partial<ComponentTypes.ProseH2Props>
     h3?: Partial<ComponentTypes.ProseH3Props>
     h4?: Partial<ComponentTypes.ProseH4Props>
+    icon?: Partial<ComponentTypes.ProseIconProps>
     img?: Partial<ComponentTypes.ProseImgProps>
     pre?: Partial<ComponentTypes.ProsePreProps>
     prompt?: Partial<ComponentTypes.ProsePromptProps>
