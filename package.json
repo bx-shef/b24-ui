@@ -2,7 +2,7 @@
   "name": "@bxshefby/b24ui-nuxt",
   "description": "Bitrix24 UI Kit for building REST-API web applications with Nuxt & Vue",
   "version": "2.18.0",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.23.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/bx-shef/b24-ui.git"

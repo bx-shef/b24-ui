@@ -73,7 +73,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { transformUI } from '../utils'
-import { chatPromptQueueingInjectionKey } from '../utils/chat'
+import { chatPromptSubmitInjectionKey } from '../utils/chat'
 import { tv } from '../utils/tv'
 import icons from '../dictionary/components'
 import B24Button from './Button.vue'
@@ -98,9 +98,9 @@ const appConfig = useAppConfig() as ChatPromptSubmit['AppConfig']
 // @memo we not use `variant`, `streamingVariant`, `submittedVariant`, `errorVariant`
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'color', 'status', 'disabled', 'streamingIcon', 'streamingColor', 'submittedIcon', 'submittedColor', 'errorIcon', 'errorColor', 'class', 'b24ui'))
 
-// Inside a `UChatPrompt` that would queue what is typed, the button submits it instead of stopping the response
-const queueing = inject(chatPromptQueueingInjectionKey, undefined)
-const currentStatus = computed(() => queueing?.value ? 'ready' : props.status)
+// Inside a `UChatPrompt` that would queue or send what is typed, the button submits it instead of stopping or retrying
+const prompt = inject(chatPromptSubmitInjectionKey, undefined)
+const currentStatus = computed(() => prompt?.value.queue || (props.status === 'error' && prompt?.value.send) ? 'ready' : props.status)
 
 const disabled = computed(() => currentStatus.value === 'ready' ? props.disabled : false)
 
