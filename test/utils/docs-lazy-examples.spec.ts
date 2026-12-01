@@ -42,7 +42,7 @@ describe('docs: ленивые примеры на страницах компо
   })
 
   it('Меню, подвал, переходы и «Помогла ли страница» гидратируются по видимости', () => {
-    expect(read('layouts/docs.vue')).toMatch(/<LazyB24NavigationMenu[^>]*\shydrate-on-visible/)
+    expect(read('layouts/docs.vue')).toMatch(/<LazyB24ContentNavigation[^>]*\shydrate-on-visible/)
     expect(read('app.vue')).toContain('<LazyFooter hydrate-on-visible />')
     const page = read('pages/docs/[...slug]/index.vue')
     expect(page).toMatch(/<LazyB24ContentSurround[^>]*hydrate-on-visible/)

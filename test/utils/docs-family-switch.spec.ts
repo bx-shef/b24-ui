@@ -41,6 +41,7 @@ describe('переключатель UI / JS SDK / Icons (bx-shef/b24-ui#116)', 
     const switcher = body.indexOf('<HeaderFamilySwitch block')
     expect(switcher).toBeGreaterThan(-1)
     expect(switcher).toBeLessThan(body.indexOf('<B24NavigationMenu'))
+    expect(switcher).toBeLessThan(body.indexOf('<B24ContentNavigation'))
   })
 
   it('пункты SDK и Icons в «Ресурсах» остались', () => {
