@@ -29,11 +29,13 @@ describe('docs: доступность (#148)', () => {
   })
 
   it('бейдж пункта меню: фон не светлее --ui-color-accent-main-link (белый текст ≥ 4,5:1)', () => {
+    // оба меню (колонка и шторка) берут вид из useNavigation: contentNavigationB24ui
     for (const file of ['app/layouts/docs.vue', 'app/components/header/HeaderBody.vue']) {
-      const src = read(file)
-      expect(src).toContain('bg-(--ui-color-accent-main-link)')
-      expect(src).not.toContain('bg-blue-500')
+      expect(read(file)).toContain(':b24ui="contentNavigationB24ui"')
     }
+    const src = read('app/composables/useNavigation.ts')
+    expect(src).toMatch(/linkTrailingBadge: '[^']*bg-\(--ui-color-accent-main-link\)/)
+    expect(src).not.toContain('bg-blue-500')
   })
 
   it('выпадающие списки витрины без видимой подписи имеют aria-label', () => {

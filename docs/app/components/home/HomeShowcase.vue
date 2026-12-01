@@ -177,7 +177,13 @@ function onSubmit() {
         </h3>
         <div class="flex flex-col gap-3">
           <B24ChatMessages :messages="messages" :status="chatStatus" :should-auto-scroll="false" compact class="max-h-56 overflow-y-auto" />
-          <B24ChatPrompt v-model="input" placeholder="Спросите о сделках" :status="chatStatus" @submit="onSubmit">
+          <B24ChatPrompt
+            v-model="input"
+            placeholder="Спросите о сделках"
+            :status="chatStatus"
+            :autofocus="false"
+            @submit="onSubmit"
+          >
             <B24ChatPromptSubmit :status="chatStatus" icon="i-bx24-outline-send" />
           </B24ChatPrompt>
         </div>
