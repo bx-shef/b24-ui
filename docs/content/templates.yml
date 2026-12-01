@@ -1,135 +1,218 @@
-title: Официальные шаблоны Bitrix24 UI
-description: 'Готовые шаблоны на наших Vue-компонентах. Они адаптивны, доступны и легко настраиваются, поэтому проект можно запустить быстро и без усилий.'
+title: Шаблоны Bitrix24 UI
+description: 'Одиннадцать готовых бизнес-шаблонов на Nuxt и Vue: у каждого живое демо, свой репозиторий и README.'
 hero:
   title: Запускайте быстрее :br с шаблонами Bitrix24 UI
-  description: 'Готовые шаблоны на наших Vue-компонентах. Они адаптивны, доступны и легко настраиваются, поэтому проект можно запустить быстро и без усилий.'
+  description: 'Одиннадцать готовых бизнес-шаблонов на Nuxt и Vue: откройте демо, возьмите репозиторий и запустите проект по README.'
 navigation: false
+# Каталог бизнес-шаблонов (bx-shef/b24-ui#116, #202) — один источник для страницы /templates/,
+# /vibecoding/ и MCP (b24-ui-list-templates, b24-ui-get-template, resource://bitrix24-ui/templates,
+# промпт b24-ui-setup-project-with-template). Код шаблонов живёт в bx-shef/b24-ui-template-{id}.
+# sources — атрибуция исходных шаблонов (nuxt-ui-templates, bitrix24) на проверенной ревизии.
 items:
-  - title: 'Dashboard'
-    description: "Шаблон дашборда с многоколоночной раскладкой для сложных интерфейсов приложений."
-    iconName: TodoIconsChartBig
-    framework: nuxt
-    features:
-      - title: Графики и выбор дат
-        iconName: TodoIconsChartBig
-      - title: Многоколоночная раскладка
-        iconName: TodoIconsColumns3
-    deploy_links:
-      - label: Vercel
-        to: https://vercel.com/new/clone?repository-name=templates-dashboard&repository-url=https%3A%2F%2Fgithub.com%2Fbitrix24%2Ftemplates-dashboard&demo-image=https%3A%2F%2Fbitrix24.github.io%2Fb24ui%2Fassets%2Ftemplates%2Fnuxt%2Fdashboard-dark.png&demo-url=https%3A%2F%2Fbitrix24.github.io%2Ftemplates-dashboard%2F&demo-title=Nuxt%20Dashboard%20Template&demo-description=A%20dashboard%20template%20with%20multi-column%20layout%20for%20building%20sophisticated%20app%20interfaces.
-        target: _blank
-        iconName: TodoIconsVercel
-      - label: Netlify
-        to: https://app.netlify.com/start/deploy?repository=https://github.com/bitrix24/templates-dashboard
-        target: _blank
-        iconName: TodoIconsNetlify
-    links:
-      - label: Предпросмотр
-        to: https://bitrix24.github.io/templates-dashboard/
-        target: _blank
-        iconName: TodoIconsLink
-    open_links:
-      - label: GitHub
-        to: https://github.com/bitrix24/templates-dashboard
-        target: _blank
-        iconName: GitHubIcon
-      - label: v0
-        to: https://v0.app/chat/api/open?url=https://github.com/bitrix24/templates-dashboard
-        target: _blank
-        iconName: TodoIconsV0
-  - title: 'Dashboard'
-    description: "Шаблон дашборда с многоколоночной раскладкой для сложных интерфейсов приложений."
-    iconName: TodoIconsChartBig
-    framework: vue
-    features:
-      - title: Графики и выбор дат
-        iconName: TodoIconsChartBig
-      - title: Многоколоночная раскладка
-        iconName: TodoIconsColumns3
-    deploy_links:
-      - label: Vercel
-        to: https://vercel.com/new/clone?repository-name=dashboard-vue&repository-url=https%3A%2F%2Fgithub.com%2Fbitrix24%2Ftemplates-dashboard-vue&demo-image=https%3A%2F%2Fbitrix24.github.io%2Fb24ui%2Fassets%2Ftemplates%2Fvue%2Fdashboard-dark.png&demo-url=https%3A%2F%2Fbitrix24.github.io%2Ftemplates-dashboard-vue&demo-title=Vue%20Dashboard%20Template&demo-description=A%20dashboard%20template%20with%20multi-column%20layout%20for%20building%20sophisticated%20app%20interfaces.
-        target: _blank
-        iconName: TodoIconsVercel
-      - label: Netlify
-        to: https://app.netlify.com/start/deploy?repository=https://github.com/bitrix24/templates-dashboard-vue
-        target: _blank
-        iconName: TodoIconsNetlify
-    links:
-      - label: Предпросмотр
-        to: https://bitrix24.github.io/templates-dashboard-vue/
-        target: _blank
-        iconName: TodoIconsLink
-    open_links:
-      - label: GitHub
-        to: https://github.com/bitrix24/templates-dashboard-vue
-        target: _blank
-        iconName: GitHubIcon
-      - label: v0
-        to: https://v0.app/chat/api/open?url=https://github.com/bitrix24/templates-dashboard-vue
-        target: _blank
-        iconName: TodoIconsV0
   - title: 'Starter'
-    description: "Минимальный шаблон для начала работы с Bitrix24 UI."
-    iconName: TodoIconsFlower
+    id: starter
     framework: nuxt
+    description: 'Как языковая школа ведёт ученика от первого звонка до пробного занятия и записи в группу.'
+    repository: bx-shef/b24-ui-template-starter
+    image: /assets/templates/business/starter.webp
+    uiVersion: 2.18.0
+    sources:
+      - https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d
+      - https://github.com/bitrix24/starter-b24ui/tree/47045f3bc945dfb635df88b12446c8769bd5d925
+    iconName: TodoIconsFlower
     features:
       - title: Настроенный Nuxt
         iconName: NuxtIcon
-      - title: Настроенный ESLint
-        iconName: TodoIconsEslint
-    deploy_links:
-      - label: Vercel
-        to: https://vercel.com/new/clone?repository-name=starter-b24ui&repository-url=https%3A%2F%2Fgithub.com%2Fbitrix24%2Fstarter-b24ui&demo-image=https%3A%2F%2Fbitrix24.github.io%2Fb24ui%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fbitrix24.github.io%2Fstarter-b24ui%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Bitrix24%20UI.
-        target: _blank
-        iconName: TodoIconsVercel
-      - label: Netlify
-        to: https://app.netlify.com/start/deploy?repository=https://github.com/bitrix24/starter-b24ui
-        target: _blank
-        iconName: TodoIconsNetlify
+      - title: Локальный сценарий
+        iconName: TodoIconsFlower
     links:
-      - label: Предпросмотр
-        to: https://bitrix24.github.io/starter-b24ui/
+      - label: Открыть демо
+        to: https://starter.templates.bx-shef.by/
         target: _blank
-        iconName: TodoIconsLink
-    open_links:
-      - label: GitHub
-        to: https://github.com/bitrix24/starter-b24ui
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-starter
         target: _blank
-        iconName: GitHubIcon
-      - label: v0
-        to: https://v0.app/chat/api/open?url=https://github.com/bitrix24/starter-b24ui
-        target: _blank
-        iconName: TodoIconsV0
   - title: 'Starter'
-    description: "Минимальный шаблон для начала работы с Bitrix24 UI."
-    iconName: TodoIconsFlower
+    id: starter-vue
     framework: vue
+    description: 'Приёмная юридического бюро: зарегистрируйте обращение, соберите документы и согласуйте время консультации.'
+    repository: bx-shef/b24-ui-template-starter-vue
+    image: /assets/templates/business/starter-vue.webp
+    uiVersion: 2.18.0
+    sources:
+      - https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643
+      - https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a
+    iconName: TodoIconsFlower
     features:
       - title: Настроенный Vite
         iconName: TodoIconsVite
-      - title: Настроенный ESLint
-        iconName: TodoIconsEslint
-    deploy_links:
-      - label: Vercel
-        to: https://vercel.com/new/clone?repository-name=starter-b24ui-vue&repository-url=https%3A%2F%2Fgithub.com%2Fbitrix24%2Fstarter-b24ui-vue&demo-image=https%3A%2F%2Fbitrix24.github.io%2Fb24ui%2Fassets%2Ftemplates%2Fvue%2Fstarter-dark.png&demo-url=https%3A%2F%2Fbitrix24.github.io%2Fstarter-b24ui-vue%2F&demo-title=Vue%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Bitrix24%20UI.
-        target: _blank
-        iconName: TodoIconsVercel
-      - label: Netlify
-        to: https://app.netlify.com/start/deploy?repository=https://github.com/bitrix24/starter-b24ui-vue
-        target: _blank
-        iconName: TodoIconsNetlify
+      - title: Локальный сценарий
+        iconName: TodoIconsFlower
     links:
-      - label: Предпросмотр
-        to: https://bitrix24.github.io/starter-b24ui-vue/
+      - label: Открыть демо
+        to: https://starter-vue.templates.bx-shef.by/
         target: _blank
-        iconName: TodoIconsLink
-    open_links:
-      - label: GitHub
-        to: https://github.com/bitrix24/starter-b24ui-vue
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue
         target: _blank
-        iconName: GitHubIcon
-      - label: v0
-        to: https://v0.app/chat/api/open?url=https://github.com/nuxt-ui-templates/starter-vue
+  - title: 'Dashboard'
+    id: dashboard
+    framework: nuxt
+    description: 'Рабочее место менеджера: отберите заказы по периоду, сравните суммы и найдите заказы на этапе сборки.'
+    repository: bx-shef/b24-ui-template-dashboard
+    image: /assets/templates/business/dashboard.webp
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f
+      - https://github.com/bitrix24/templates-dashboard/tree/d28230dd16bfcefaa3796aa4baf56d606db7d896
+    iconName: TodoIconsChartBig
+    features:
+      - title: Сделки и фильтр по периоду
+        iconName: TodoIconsChartBig
+      - title: Рабочие разделы
+        iconName: TodoIconsColumns3
+    links:
+      - label: Открыть демо
+        to: https://dashboard.templates.bx-shef.by/
         target: _blank
-        iconName: TodoIconsV0
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-dashboard
+        target: _blank
+  - title: 'Dashboard'
+    id: dashboard-vue
+    framework: vue
+    description: 'Следите за замерами, утверждением эскиза и монтажом мебели. Фильтруйте заказы по названию и периоду.'
+    repository: bx-shef/b24-ui-template-dashboard-vue
+    image: /assets/templates/business/dashboard-vue.webp
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac
+      - https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b
+    iconName: TodoIconsChartBig
+    features:
+      - title: Сделки и фильтр по периоду
+        iconName: TodoIconsChartBig
+      - title: Рабочие разделы
+        iconName: TodoIconsColumns3
+    links:
+      - label: Открыть демо
+        to: https://dashboard-vue.templates.bx-shef.by/
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue
+        target: _blank
+  - title: 'Docs'
+    id: docs
+    framework: nuxt
+    description: 'Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни.'
+    repository: bx-shef/b24-ui-template-docs
+    image: /assets/templates/business/docs.webp
+    uiVersion: 2.18.0
+    sources:
+      - https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc
+    links:
+      - label: Открыть демо
+        to: https://docs.templates.bx-shef.by/
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-docs
+        target: _blank
+  - title: 'Landing'
+    id: landing
+    framework: nuxt
+    description: 'Как проходит заказ кухни: от заявки на замер и согласования проекта до монтажа и приёмки.'
+    repository: bx-shef/b24-ui-template-landing
+    image: /assets/templates/business/landing.webp
+    uiVersion: 2.18.0
+    sources:
+      - https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0
+    links:
+      - label: 'Демо: проект кухни'
+        to: https://landing.templates.bx-shef.by/
+        target: _blank
+      - label: 'Демо: акция на монтаж'
+        to: https://landing.templates.bx-shef.by/offers
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-landing
+        target: _blank
+  - title: 'SaaS'
+    id: saas
+    framework: nuxt
+    description: 'Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков.'
+    repository: bx-shef/b24-ui-template-saas
+    image: /assets/templates/business/saas.webp
+    uiVersion: 2.18.0
+    sources:
+      - https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1
+    links:
+      - label: Открыть демо
+        to: https://saas.templates.bx-shef.by/
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-saas
+        target: _blank
+  - title: 'Chat'
+    id: chat
+    framework: nuxt
+    description: 'Разберите задержку посылки, перенос доставки или повреждение заказа по готовым сценариям контакт-центра.'
+    repository: bx-shef/b24-ui-template-chat
+    image: /assets/templates/business/chat.webp
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32
+    links:
+      - label: Открыть демо
+        to: https://chat.templates.bx-shef.by/
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-chat
+        target: _blank
+  - title: 'Chat'
+    id: chat-vue
+    framework: vue
+    description: 'Координатор учебного центра ведёт отдельные диалоги о пробном уроке, переносе занятия и подборе группы.'
+    repository: bx-shef/b24-ui-template-chat-vue
+    image: /assets/templates/business/chat-vue.webp
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/chat-vue/tree/ce4ef47b8dab1018ea6716750a3c6e53e3767967
+    links:
+      - label: Открыть демо
+        to: https://chat-vue.templates.bx-shef.by/
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue
+        target: _blank
+  - title: 'Calendar'
+    id: calendar
+    framework: nuxt
+    description: 'Планировщик мебельной мастерской: проверьте неделю, назначьте замер, перенесите или отмените выезд.'
+    repository: bx-shef/b24-ui-template-calendar
+    image: /assets/templates/business/calendar.webp
+    uiVersion: 2.18.0
+    sources:
+      - https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3
+    links:
+      - label: Открыть демо
+        to: https://calendar.templates.bx-shef.by/
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-calendar
+        target: _blank
+  - title: 'Editor'
+    id: editor
+    framework: nuxt
+    description: 'Рабочая заметка юридического бюро: зафиксируйте обстоятельства дела, документы и следующий шаг.'
+    repository: bx-shef/b24-ui-template-editor
+    image: /assets/templates/business/editor.webp
+    uiVersion: 2.16.1
+    sources:
+      - https://github.com/nuxt-ui-templates/editor/tree/9289d6d8888cc2734b95875f5609f35eb4a389f2
+    links:
+      - label: Открыть демо
+        to: https://editor.templates.bx-shef.by/
+        target: _blank
+      - label: Исходный код
+        to: https://github.com/bx-shef/b24-ui-template-editor
+        target: _blank
