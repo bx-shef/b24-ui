@@ -16,13 +16,13 @@
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 
 const items = computed<NavigationMenuItem[]>(() => [{
-  label: 'Features',
+  label: 'Возможности',
   to: '#features'
 }, {
-  label: 'Pricing',
+  label: 'Тарифы',
   to: '/pricing'
 }, {
-  label: 'Blog',
+  label: 'Блог',
   to: '/blog'
 }])
 </script>
@@ -38,8 +38,8 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
       <template #right>
         <B24ColorModeButton />
-        <B24Button label="Sign in" color="air-tertiary-no-accent" />
-        <B24Button label="Get started" />
+        <B24Button label="Войти" color="air-tertiary-no-accent" />
+        <B24Button label="Оставить заявку" color="air-primary" />
       </template>
 
       <template #body>
@@ -53,10 +53,10 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
     <B24Footer>
       <template #left>
-        <p class="text-muted text-sm">Copyright © {{ new Date().getFullYear() }}</p>
+        <p class="text-description text-sm">© {{ new Date().getFullYear() }} Мебельная мастерская</p>
       </template>
       <template #right>
-        <B24Button icon="i-bx24-social-github" color="air-tertiary-no-accent" to="https://github.com" target="_blank" />
+        <B24Button icon="i-bx24-social-github" color="air-tertiary-no-accent" to="https://github.com" target="_blank" aria-label="GitHub" />
       </template>
     </B24Footer>
   </B24App>
@@ -71,29 +71,45 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
 ```vue [pages/index.vue]
 <script setup lang="ts">
+import type { ButtonProps, PageFeatureProps } from '@bxshefby/b24ui-nuxt'
 
-const features = [
-  { title: 'Accessible', description: 'Built on Reka UI with full ARIA support.', icon: 'i-bx24-main-person' },
-  { title: 'Customizable', description: 'Tailwind Variants theming with full control.', icon: 'i-bx24-outline-palette' },
-  { title: 'Responsive', description: 'Mobile-first components.', icon: 'i-bx24-outline-mobile' }
+const links: ButtonProps[] = [
+  { label: 'Записаться на замер', to: '#request', color: 'air-primary', size: 'lg' },
+  { label: 'Акция на монтаж', to: '/offers', color: 'air-secondary-accent-2', size: 'lg' }
+]
+
+const features: PageFeatureProps[] = [
+  { title: 'Замер бесплатно', description: 'Мастер приедет в удобный день и снимет размеры.', icon: 'i-bx24-outline-calendar' },
+  { title: 'Проект за 3 дня', description: 'Покажем эскиз и смету до начала работ.', icon: 'i-bx24-outline-palette' },
+  { title: 'Монтаж под ключ', description: 'Соберём и установим кухню, вывезем упаковку.', icon: 'i-bx24-outline-check-l' }
 ]
 </script>
 
 <template>
+  <B24PageHero
+    headline="Кухни на заказ"
+    title="Кухня по вашим размерам за 30 дней"
+    description="От замера и проекта до монтажа и приёмки — с одним менеджером."
+    :links="links"
+  />
+
   <B24PageSection
     id="features"
-    headline="Features"
-    title="Everything you need"
-    description="A comprehensive suite of components and utilities."
+    headline="Возможности"
+    title="Всё для спокойного заказа"
+    description="Каждый этап — с понятным сроком и ответственным."
     :features="features"
   />
 </template>
 ```
 
-`icon` — это **ссылка на компонент**, а не строка: имена в стиле Iconify вроде `i-lucide-palette` — идиома оригинальной библиотеки и здесь ни во что не разрешаются. См. [иконки](../guidelines/icons.md).
+`icon` — строковое имя из коллекции `bx24` (`i-bx24-…`): имена Iconify оригинальной библиотеки вроде `i-lucide-palette` здесь ни во что не разрешаются. См. [иконки](../guidelines/icons.md).
+
+Основная кнопка — `B24Button` с `color="air-primary"` (синяя); без `color` кнопка получает `air-secondary-no-accent`. Остальные цвета — только из набора `air-*` темы (`src/theme/button.ts`), имена вариантов Nuxt UI (`primary`, `neutral`, `solid`) здесь не работают.
 
 ## Ключевые компоненты
 
+- `B24PageHero` — первый экран: `headline`, `title`, `description`, `links` (кнопки), `orientation`, `reverse`.
 - `B24PageSection` — раздел с надзаголовком, заголовком, описанием и сеткой `features`. Для якорных ссылок задайте `id`.
 - `B24PageGrid` / `B24PageCard` — сетка карточек для преимуществ, отзывов и т. п.
 - `B24PageFeature` — отдельное преимущество.
@@ -104,11 +120,11 @@ const features = [
 ### Чередующиеся разделы с преимуществами
 
 ```vue
-<B24PageSection title="Feature A" orientation="horizontal">
-  <img src="/feature-a.png" />
+<B24PageSection title="Замер и проект" orientation="horizontal">
+  <img src="/measure.png" alt="Замерщик с планом кухни" />
 </B24PageSection>
 
-<B24PageSection title="Feature B" orientation="horizontal" reverse>
-  <img src="/feature-b.png" />
+<B24PageSection title="Монтаж и приёмка" orientation="horizontal" reverse>
+  <img src="/install.png" alt="Собранная кухня после монтажа" />
 </B24PageSection>
 ```

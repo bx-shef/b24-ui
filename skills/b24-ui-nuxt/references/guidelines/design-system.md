@@ -110,7 +110,7 @@ bitrix24UIPluginVite({
 Классы из пропсов `b24ui` и `class`, из `B24Theme` и глобальной конфигурации **объединяются** с классами компонента по умолчанию. Чтобы заменить их, задайте слоту функцию: она получает классы по умолчанию, и часть из них можно сохранить.
 
 ```vue
-<B24Button :b24ui="{ label: () => 'text-base font-bold' }" label="Button" />
+<B24Button :b24ui="{ label: () => 'text-base font-bold' }" label="Кнопка" />
 ```
 
 ```ts
@@ -154,8 +154,8 @@ export default defineAppConfig({
 
 ```vue
 <B24Theme :b24ui="{ button: { base: 'rounded-full' } }">
-  <B24Button label="Rounded" />
-  <B24Button label="Also rounded" />
+  <B24Button label="Скруглённая" />
+  <B24Button label="Тоже скруглённая" />
 </B24Theme>
 ```
 

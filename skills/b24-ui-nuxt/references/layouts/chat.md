@@ -34,7 +34,7 @@ export default defineEventHandler(async (event) => {
 
   const result = streamText({
     model: 'anthropic/claude-sonnet-5.5',
-    instructions: 'You are a helpful assistant.',
+    instructions: 'Ты — вежливый помощник менеджера мебельной мастерской.',
     messages: await convertToModelMessages(messages)
   })
 

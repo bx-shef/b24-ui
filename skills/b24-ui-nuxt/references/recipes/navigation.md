@@ -16,7 +16,7 @@
 
   <template #right>
     <B24ColorModeButton />
-    <B24Button label="Sign in" />
+    <B24Button label="Войти" />
   </template>
 
   <template #body>
@@ -37,13 +37,13 @@
 ```vue
 <script setup lang="ts">
 const items = [{
-  label: 'Overview',
+  label: 'Обзор',
   slot: 'overview' as const
 }, {
-  label: 'Activity',
+  label: 'Активность',
   slot: 'activity' as const
 }, {
-  label: 'Members',
+  label: 'Участники',
   slot: 'members' as const
 }]
 </script>

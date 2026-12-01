@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
-import { filterTemplates, findTemplate, templateSummary } from '../../docs/server/utils/templates'
+import { filterTemplates, findTemplate, templatePrompt, templateSummary } from '../../docs/server/utils/templates'
 
 /**
  * Шаблоны в MCP (`b24-ui-list-templates`, `b24-ui-get-template`, ресурс `resource://bitrix24-ui/templates`,
@@ -42,7 +42,46 @@ describe('MCP: шаблоны', () => {
 
   it('строка промпта — только id, заголовок, фреймворк, описание, репозиторий и ссылки', () => {
     expect(templateSummary(items[0]!)).toEqual({ title: 'Dashboard', framework: 'nuxt', description: 'n', links: [{ label: 'Демо', to: 'https://d/' }] })
-    expect(templateSummary(items[1]!)).toEqual({ id: 'dashboard-vue', title: 'Dashboard', framework: 'vue', description: 'v', repository: 'bx-shef/b24-ui-template-dashboard-vue', links: [{ label: 'GitHub', to: 'https://g/' }] })
+    expect(templateSummary(items[1]!)).toEqual({ id: 'dashboard-vue', title: 'Dashboard', framework: 'vue', description: 'v', repository: 'bx-shef/b24-ui-template-dashboard-vue', readme: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue#readme', links: [{ label: 'GitHub', to: 'https://g/' }] })
+  })
+
+  it('промпт подбора — по-русски: задача, фреймворк, демо, репозиторий, README, адаптация', () => {
+    const text = templatePrompt('акционная посадочная мебельной мастерской', items)
+    expect(text.startsWith('Подбери шаблон для задачи «акционная посадочная мебельной мастерской» по опубликованному каталогу')).toBe(true)
+    expect(text).toContain('Укажи фреймворк, ссылку на демо, репозиторий и README.')
+    expect(text).toContain('Если точного совпадения нет')
+    expect(text).toContain('объясни, что потребуется адаптировать')
+    expect(text).not.toMatch(/Guide me|Pick the closest/)
+    expect(text).toContain('#readme')
+    expect(text).not.toContain('другом фреймворке —')
+  })
+
+  it('промпт с framework: свои шаблоны первыми, чужие — отдельно для пояснения', () => {
+    const text = templatePrompt('календарь', items, 'vue')
+    const [own, other] = text.split('Шаблоны на другом фреймворке')
+    expect(text).toContain('«календарь» на Vue')
+    expect(own).toContain('"dashboard-vue"')
+    expect(own).not.toContain('"chat"')
+    expect(other).toContain('"chat"')
+    expect(templatePrompt('x', items, 'nuxt')).toContain('на Nuxt')
+  })
+
+  it('MCP каталога говорит по-русски: заголовки, описания, параметры, ошибка', () => {
+    for (const file of [
+      'docs/server/mcp/tools/b24-ui-list-templates.ts',
+      'docs/server/mcp/tools/b24-ui-get-template.ts',
+      'docs/server/mcp/resources/b24-ui-templates.ts',
+      'docs/server/mcp/prompts/b24-ui-setup-project-with-template.ts'
+    ]) {
+      const source = read(file)
+      for (const [, text] of source.matchAll(/(?:title|description|message): [`']([^`']+)[`']/g)) {
+        expect(text, `${file}: ${text}`).toMatch(/\p{Script=Cyrillic}/u)
+      }
+      for (const [, text] of source.matchAll(/\.describe\('([^']+)'\)/g)) {
+        expect(text, `${file}: ${text}`).toMatch(/\p{Script=Cyrillic}/u)
+      }
+    }
+    expect(read('docs/server/mcp/tools/b24-ui-get-template.ts')).toContain('не найден в опубликованном каталоге')
   })
 
   it('инструменты, ресурс и промпт берут шаблоны из коллекции templates, а не из своего списка', () => {

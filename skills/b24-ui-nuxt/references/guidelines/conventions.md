@@ -56,7 +56,7 @@ export default defineNuxtConfig({
 
 ```vue
 <template>
-  <B24Button icon="i-bx24-main-rocket">Button</B24Button>
+  <B24Button icon="i-bx24-main-rocket">Кнопка</B24Button>
 </template>
 ```
 
@@ -84,8 +84,8 @@ export default defineNuxtConfig({
 
 ```ts
 const items = [
-  { label: 'Edit', icon: 'i-bx24-main-person' },
-  { label: 'Delete', icon: 'i-bx24-outline-trashcan', color: 'air-primary-alert' }
+  { label: 'Изменить', icon: 'i-bx24-main-person' },
+  { label: 'Удалить', icon: 'i-bx24-outline-trashcan', color: 'air-primary-alert' }
 ]
 ```
 
@@ -94,11 +94,11 @@ const items = [
 ```ts
 const items = [
   [
-    { label: 'Edit', icon: 'i-bx24-main-person' },
-    { label: 'Duplicate', icon: 'i-bx24-main-person' }
+    { label: 'Изменить', icon: 'i-bx24-main-person' },
+    { label: 'Дублировать', icon: 'i-bx24-main-person' }
   ],
   [
-    { label: 'Delete', icon: 'i-bx24-outline-trashcan', color: 'air-primary-alert' }
+    { label: 'Удалить', icon: 'i-bx24-outline-trashcan', color: 'air-primary-alert' }
   ]
 ]
 ```
@@ -115,12 +115,12 @@ const items = [
 const toast = useToast()
 
 toast.add({
-  title: 'Success',
-  description: 'Item saved',
+  title: 'Готово',
+  description: 'Сохранено',
   color: 'air-primary-success',
   icon: 'i-bx24-outline-circle-check',
   duration: 5000,
-  actions: [{ label: 'Undo', onClick: () => {} }]
+  actions: [{ label: 'Отменить', onClick: () => {} }]
 })
 
 toast.remove('toast-id')
@@ -159,7 +159,7 @@ confetti.fire()
 ```ts
 const overlay = useOverlay()
 const modal = overlay.create(MyComponent)
-const instance = modal.open({ title: 'Confirm?' })
+const instance = modal.open({ title: 'Подтвердить?' })
 if (await instance.result) { /* подтверждено */ }
 ```
 
@@ -195,8 +195,8 @@ defineShortcuts(computed(() => ({
 
 ```ts
 const items = [
-  { label: 'New file', kbds: ['meta', 'n'], onSelect: () => newFile() },
-  { label: 'Save', kbds: ['meta', 's'], onSelect: () => save() }
+  { label: 'Новый файл', kbds: ['meta', 'n'], onSelect: () => newFile() },
+  { label: 'Сохранить', kbds: ['meta', 's'], onSelect: () => save() }
 ]
 
 defineShortcuts(extractShortcuts(items))
@@ -230,7 +230,7 @@ import { en } from '@bxshefby/b24ui-nuxt/locale'
 const locale = extendLocale(en, {
   code: 'en-AU',
   messages: {
-    commandPalette: { placeholder: 'Search a component...' }
+    commandPalette: { placeholder: 'Найти компонент…' }
   }
 })
 ```
