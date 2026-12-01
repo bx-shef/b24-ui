@@ -97,6 +97,62 @@ node test/smoke/site-contract.mjs --url http://127.0.0.1:3000 --site ui --origin
 - **Ночью и вручную** — `.github/workflows/site-contract.yml`: три прода, все семь ширин, снимки артефактом. Падение
   сайта SDK или Icons — красный ночной отчёт, PR b24-ui он не трогает.
 
+## Lighthouse
+
+Отдельный замер, не в `site-contract.mjs`: баллы и метрики зависят от сети и раннера, их нельзя держать так же
+строго, как разметку. Скрипт — `test/smoke/lighthouse.mjs`, страницы, бюджеты и сводная таблица —
+`test/smoke/lighthouse-lib.mjs` (логику держит `test/utils/lighthouse-budgets.spec.ts`).
+
+- **Что.** Категории performance, accessibility, best-practices, seo; метрики LCP, TBT, CLS, вес страницы.
+  Режимы mobile (по умолчанию Lighthouse: эмуляция телефона и замедленной сети) и desktop (`--preset=desktop`),
+  по 3 прогона, медиана каждого числа. HTML-отчёт — прогона, ближайшего к медиане performance.
+- **Страницы.** Главная и две самые тяжёлые: UI — `/docs/components/button/`, `/docs/components/table/` (как в #148);
+  SDK — `/docs/actions/batch`, `/docs/tools/limiters` (самый большой HTML, ~1 МБ и ~0,8 МБ); Icons — `/icons/`
+  (каталог) и `/icons/common-service-viber` (страница иконки).
+- **Где.** Ночью и вручную — задача `lighthouse` в `.github/workflows/site-contract.yml`, по раннеру на сайт (прогоны
+  по одному: два Chrome рядом портят оценку). Таблица — в сводке прогона, `<сайт>.json` и HTML-отчёты — артефакт
+  `lighthouse-<сайт>` (14 дней). В PR не идёт.
+- **Бюджеты — только b24-ui** (`BUDGETS`): performance — медиана базовой линии 2026-12-01 минус 10 пунктов;
+  accessibility, best-practices, seo — не ниже 90 (`FLOOR`); у `/docs/components/table/` accessibility пока 85
+  (в базовой линии 89 — безымянные кнопки, контраст, размер целей; починили — переопределение убрать). Нарушение —
+  красная задача. SDK и Icons — таблица без падения: их сайты чинят в своих репозиториях.
+- **Версия.** `LIGHTHOUSE_VERSION` в `lighthouse-lib.mjs`; ночной прогон ставит ровно её в каталог раннера
+  (`npm install --prefix`), в зависимости репозитория Lighthouse не входит.
+
+Локально (Chrome — `CHROME_PATH`, иначе Lighthouse ищет сам; Lighthouse — `npx` закреплённой версии или `LIGHTHOUSE`
+— путь к `cli/index.js`):
+
+```bash
+CHROME_PATH=/path/to/chrome node test/smoke/lighthouse.mjs --site ui [--runs 3] [--modes mobile,desktop] \
+  [--paths /,/docs/components/button/] [--url http://127.0.0.1:3000] [--out ./lighthouse]
+```
+
+Код выхода 1 — нарушен бюджет (только `ui`). Меняете бюджет или страницы — правьте `lighthouse-lib.mjs` и этот
+раздел в одном PR, в описании — новая таблица замера.
+
+Базовая линия 2026-12-01 (Lighthouse 12.8.2, Chromium, медиана 3 прогонов):
+
+| сайт | страница | режим | perf | a11y | bp | seo | LCP | TBT | CLS | вес |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ui | `/` | mobile | 73 | 97 | 100 | 100 | 1.9 с | 1.0 с | 0.023 | 864 КБ |
+| ui | `/` | desktop | 96 | 97 | 100 | 100 | 670 мс | 106 мс | 0.001 | 1.1 МБ |
+| ui | `/docs/components/button/` | mobile | 44 | 97 | 100 | 100 | 6.8 с | 2.1 с | 0.007 | 1.4 МБ |
+| ui | `/docs/components/button/` | desktop | 67 | 97 | 100 | 100 | 2.2 с | 403 мс | 0.001 | 1.4 МБ |
+| ui | `/docs/components/table/` | mobile | 39 | 89 | 100 | 100 | 4.4 с | 10.0 с | 0.000 | 1.3 МБ |
+| ui | `/docs/components/table/` | desktop | 54 | 89 | 100 | 100 | 1.5 с | 2.2 с | 0.001 | 1.6 МБ |
+| sdk | `/` | mobile | 30 | 93 | 96 | 100 | 10.7 с | 1.6 с | 0.000 | 5.7 МБ |
+| sdk | `/` | desktop | 72 | 93 | 96 | 100 | 2.0 с | 242 мс | 0.022 | 5.7 МБ |
+| sdk | `/docs/actions/batch` | mobile | 27 | 87 | 96 | 100 | 9.6 с | 2.4 с | 0.000 | 7.0 МБ |
+| sdk | `/docs/actions/batch` | desktop | 56 | 88 | 96 | 100 | 1.9 с | 474 мс | 0.002 | 7.0 МБ |
+| sdk | `/docs/tools/limiters` | mobile | 29 | 87 | 96 | 100 | 8.6 с | 2.1 с | 0.000 | 6.7 МБ |
+| sdk | `/docs/tools/limiters` | desktop | 62 | 83 | 96 | 100 | 1.7 с | 403 мс | 0.001 | 6.7 МБ |
+| icons | `/` | mobile | 76 | 96 | 100 | 100 | 1.6 с | 1.1 с | 0.000 | 1.1 МБ |
+| icons | `/` | desktop | 96 | 97 | 100 | 100 | 500 мс | 140 мс | 0.001 | 1.1 МБ |
+| icons | `/icons/` | mobile | 73 | 92 | 100 | 100 | 4.1 с | 498 мс | 0.000 | 539 КБ |
+| icons | `/icons/` | desktop | 94 | 92 | 100 | 100 | 943 мс | 61 мс | 0.123 | 539 КБ |
+| icons | `/icons/common-service-viber` | mobile | 88 | 96 | 100 | 100 | 3.6 с | 56 мс | 0.000 | 490 КБ |
+| icons | `/icons/common-service-viber` | desktop | 100 | 96 | 100 | 100 | 460 мс | 0 мс | 0.000 | 490 КБ |
+
 ## Чего здесь нет — и где оно
 
 Контракт не повторяет уже сделанные проверки:
@@ -110,5 +166,5 @@ node test/smoke/site-contract.mjs --url http://127.0.0.1:3000 --site ui --origin
 - адреса образа, MCP, `/play/` — дымовая проверка в `docs-image.yml`;
 - ручная проверка агентом с браузером (поиск, ответы чата, подвал) — [site-check.md](site-check.md).
 
-Не покрыто и идёт отдельными шагами issue #193: **Lighthouse** (производительность, доступность по баллам) — отдельный
-замер, не в этом скрипте; сравнение снимков с эталоном (визуальная регрессия) — снимки пока смотрит человек.
+Lighthouse (производительность, доступность по баллам) — отдельный замер, раздел [«Lighthouse»](#lighthouse).
+Не покрыто и идёт отдельным шагом issue #193: сравнение снимков с эталоном (визуальная регрессия) — снимки пока смотрит человек.
