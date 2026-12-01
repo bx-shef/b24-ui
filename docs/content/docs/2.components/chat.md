@@ -411,7 +411,7 @@ import { isPartStreaming, isToolStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
 
 const input = ref('')
 
-const { messages, status, error, sendMessage, regenerate, stop } = useChat({
+const { messages, status, sendMessage, regenerate, stop } = useChat({
   onError(error) {
     console.error(error)
   }
@@ -461,7 +461,6 @@ function onSubmit() {
   <B24ChatPrompt
     v-model="input"
     :status="status"
-    :error="error"
     @submit="onSubmit"
   >
     <B24ChatPromptSubmit
