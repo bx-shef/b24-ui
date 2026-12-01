@@ -21,6 +21,10 @@
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
+import {
+  PROFILES, UI_VIBECODING, addressVerdict, canonicalFor as canonicalOf, expectedFor, htmlFacts, iconifyErrors, infoErrors,
+  isMarkdown, llmsChecks, mcpPayload, ownLinks, searchErrors, sitemapIconPages, versionChecks, visibleIcons
+} from './site-contract-lib.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_CORE ? resolve(process.env.PLAYWRIGHT_CORE) : 'playwright-core')
@@ -32,23 +36,13 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, all) =>
   return acc
 }, []))
 
-const UI_VIBECODING = 'https://b24-ui.bx-shef.by/vibecoding/'
 const FAMILY = [
   { label: 'UI', host: 'b24-ui.bx-shef.by' },
   { label: 'JS SDK', host: 'b24-js-sdk.bx-shef.by' },
   { label: 'Icons', host: 'b24-icons.bx-shef.by' }
 ]
 
-/**
- * Профили сайтов. canonical: slash — путь со слешем на конце (UI), noslash — без слеша, главная без «/» (SDK),
- * asis — как в адресе страницы (Icons: «/», «/icons/», «/ai»).
- */
-const PROFILES = {
-  ui: { canonical: 'slash', chat: 'required', pages: ['/', '/docs/getting-started/'], raw: '/raw/docs/getting-started.md' },
-  sdk: { canonical: 'noslash', chat: 'auto', pages: ['/', '/docs/actions/batch'], raw: '/raw/index.md' },
-  icons: { canonical: 'asis', chat: 'auto', pages: ['/', '/ai'], raw: null }
-}
-
+// Профили (что у сайтов законно разное) и чистая логика проверок — site-contract-lib.mjs, их держат тесты.
 const site = args.site ?? 'ui'
 const profile = PROFILES[site]
 if (!profile || !args.url) {
@@ -76,23 +70,30 @@ function step(name) {
   console.log(`\n${name}`)
 }
 
-function canonicalFor(path) {
-  if (profile.canonical === 'slash') return origin + (path.endsWith('/') ? path : `${path}/`)
-  if (profile.canonical === 'noslash') return origin + (path === '/' ? '' : path.replace(/\/+$/, ''))
-  return origin + path
+const canonicalFor = path => canonicalOf(profile, origin, path)
+function report(checks) {
+  for (const c of checks) check(c.name, c.ok, c.detail)
+}
+/** Необязательный адрес, которого нет, — строка «--», не ok и не FAIL: видно, что проверка была. */
+function verdict(name, required, res, valid) {
+  const v = addressVerdict(required, res, valid)
+  if (v.skipped) console.log(`  --   ${name}: ${v.detail}`)
+  else check(name, v.ok, v.detail)
 }
 
 // ── Служебные адреса: robots, sitemap, llms, raw ────────────────────────────
 
-async function get(path) {
+async function get(path, init) {
   try {
-    const res = await fetch(base + path, { redirect: 'manual' })
+    const res = await fetch(/^https?:/.test(path) ? path : base + path, { redirect: 'manual', ...init })
     return { status: res.status, type: res.headers.get('content-type') ?? '', text: await res.text() }
   } catch (error) {
     return { status: 0, type: '', text: String(error) }
   }
 }
 
+let llmsText
+let sitemapLocs
 step(`${site}: служебные адреса (${base})`)
 {
   const robots = await get('/robots.txt')
@@ -106,15 +107,110 @@ step(`${site}: служебные адреса (${base})`)
   check(`sitemap.xml — только адреса ${origin}`, foreign.length === 0, foreign.slice(0, 3).join(' '))
 
   const llms = await get('/llms.txt')
-  check('llms.txt — 200, Markdown-индекс', llms.status === 200 && /^#\s/m.test(llms.text), `${llms.status}`)
+  llmsText = llms.status === 200 ? llms.text : ''
+  report(llmsChecks(profile, llms, origin))
   const full = await get('/llms-full.txt')
-  check('llms-full.txt — 200 и полнее индекса', full.status === 200 && full.text.length > llms.text.length, `${full.status}, ${full.text.length} знаков против ${llms.text.length}`)
+  const fullRequired = profile.llms.full === 'required'
+  verdict(`llms-full.txt — 200 и полнее индекса${fullRequired ? '' : ' (необязателен)'}`, fullRequired, full,
+    !/text\/html/.test(full.type) && full.text.length > llmsText.length)
 
-  if (profile.raw) {
-    const raw = await get(profile.raw)
-    check(`${profile.raw} — 200, Markdown`, raw.status === 200 && !/text\/html/.test(raw.type) && raw.text.trim().length > 0, `${raw.status} ${raw.type}`)
-  } else {
-    check('raw-Markdown страницы — у профиля не задан', false, 'нет /raw/…md или аналога (rel="alternate" type="text/markdown")')
+  const raw = await get(profile.raw.path)
+  verdict(`${profile.raw.path} — 200, Markdown${profile.raw.required ? '' : ' (необязателен)'}`, profile.raw.required, raw, isMarkdown(raw))
+
+  if (profile.llms.ownLinks) {
+    const links = ownLinks(llmsText, origin)
+    const broken = []
+    for (const link of links) {
+      let res = await get(link, { method: 'HEAD' })
+      if (res.status === 405) res = await get(link)
+      if (res.status !== 200) broken.push(`${link} → ${res.status}`)
+    }
+    check(`адреса своего сайта из llms.txt открываются (${links.length})`, links.length > 0 && broken.length === 0, broken.slice(0, 4).join(', ') || 'ссылок нет')
+  }
+  sitemapLocs = locs
+}
+
+// ── Каталог: данные, индекс, страницы иконок, версия ───────────────────────
+// Только у профиля с catalog (Icons): агент берёт данные, а не полный текст, — значит, проверяем сами данные.
+
+const cat = profile.catalog
+const versions = {}
+let searchIndex = null
+async function json(path) {
+  const res = await get(path)
+  try {
+    return { res, data: res.status === 200 ? JSON.parse(res.text) : null, error: res.status === 200 ? '' : `${res.status}` }
+  } catch (error) {
+    return { res, data: null, error: `не JSON: ${String(error).slice(0, 80)}` }
+  }
+}
+
+if (cat) {
+  step(`${site}: данные каталога`)
+  const icons = await json(cat.icons)
+  const iconErrors = icons.data ? iconifyErrors(icons.data, cat.prefix) : [icons.error]
+  check(`${cat.icons} — Iconify JSON по схеме (prefix ${cat.prefix})`, iconErrors.length === 0 && /json/.test(icons.res.type), [`${icons.res.status} ${icons.res.type}`, ...iconErrors].join('; '))
+  const visible = icons.data ? visibleIcons(icons.data) : []
+
+  const search = await json(cat.search)
+  searchIndex = search.data
+  const sErrors = search.data ? searchErrors(search.data, icons.data) : [search.error]
+  check(`${cat.search} — поисковый индекс по схеме`, sErrors.length === 0, sErrors.join('; '))
+
+  const info = await json(cat.info)
+  const iErrors = info.data ? infoErrors(info.data, icons.data, cat.prefix) : [info.error]
+  check(`${cat.info} — сведения о коллекции (total = видимых иконок)`, iErrors.length === 0, iErrors.join('; '))
+  versions.info = info.data?.version ?? null
+  versions.search = search.data?.version ?? null
+
+  const npm = await json(`https://registry.npmjs.org/${cat.npm.replace('/', '%2F')}/latest`)
+  versions.npm = npm.data?.version ?? null
+  const mcp = await get(cat.mcp.url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: cat.mcp.tool, arguments: { query: cat.query } } })
+  })
+  // Не JSON-RPC — версию MCP не узнали: ниже это FAIL, а не «совпала».
+  const found = (() => {
+    try {
+      return mcpPayload(mcp.text)
+    } catch {
+      return null
+    }
+  })()
+  versions.mcp = found?.collectionVersion ?? null
+  const expected = expectedFor(search.data, cat.query)
+  const hit = (found?.icons ?? []).map(i => String(i.name).replace(/^i-bx24-/, ''))
+  check(`MCP ${cat.mcp.tool} находит «${cat.query}» из этого каталога`, mcp.status === 200 && hit.some(n => expected.has(n)),
+    `${mcp.status}, найдено: ${hit.slice(0, 3).join(', ') || 'ничего'}`)
+
+  // Индекс /icons/ — статический HTML со ссылкой на каждую видимую иконку (поисковик и агент без JS).
+  const index = await get(cat.index)
+  const facts = htmlFacts(index.text, origin, cat.index)
+  check(`${cat.index} — 200, HTML`, index.status === 200 && /text\/html/.test(index.type), `${index.status} ${index.type}`)
+  const missing = visible.filter(n => !facts.links.has(n))
+  check(`${cat.index} ссылается на каждую видимую иконку (${visible.length})`, visible.length > 0 && missing.length === 0,
+    `ссылок ${facts.links.size}, нет: ${missing.slice(0, 3).join(', ')} (${missing.length})`)
+  check(`${cat.index}: canonical ${canonicalFor(cat.index)} и один h1 в HTML`, facts.canonical.length === 1 && facts.canonical[0] === canonicalFor(cat.index) && facts.h1.length === 1,
+    `canonical: ${facts.canonical.join(' ') || 'нет'}, h1: ${facts.h1.length}`)
+
+  const pages = sitemapIconPages(sitemapLocs, origin, cat.index)
+  const inMap = new Set(pages.map(l => l.slice((origin + cat.index).length)))
+  const notInMap = visible.filter(n => !inMap.has(n))
+  check('sitemap.xml: страница каждой видимой иконки', visible.length > 0 && notInMap.length === 0, `в sitemap ${inMap.size}, нет: ${notInMap.slice(0, 3).join(', ')} (${notInMap.length})`)
+  check(`sitemap.xml: индекс ${canonicalFor(cat.index)}`, sitemapLocs.includes(canonicalFor(cat.index)))
+
+  // Страницы иконок: образцы коллекции (info.samples) и первая найденная по слову — HTML, canonical, h1, SVG и файл.
+  const samples = [...new Set([...(info.data?.samples ?? []), [...expected][0]].filter(n => n && visible.includes(n)))].slice(0, 4)
+  check('есть образцы иконок для проверки страниц', samples.length > 0)
+  for (const name of samples) {
+    const page = await get(cat.page(name))
+    const f = htmlFacts(page.text, origin, cat.index)
+    const svg = await get(cat.svg(name))
+    check(`${cat.page(name)} — 200, canonical, h1 с именем, SVG; ${cat.svg(name)} — image/svg+xml`,
+      page.status === 200 && f.canonical.length === 1 && f.canonical[0] === canonicalFor(cat.page(name)) && f.h1.length === 1 && f.h1[0].includes(name) && f.svg
+      && svg.status === 200 && /image\/svg\+xml/.test(svg.type) && /^\s*<svg\b/.test(svg.text),
+      `страница ${page.status}, canonical ${f.canonical.join(' ') || 'нет'}, h1 «${f.h1.join(' / ')}», svg на странице ${f.svg}; файл ${svg.status} ${svg.type}`)
   }
 }
 
@@ -160,7 +256,16 @@ async function open(width, theme, path = '/') {
   return { context, page, status: res?.status() ?? 0, errors }
 }
 
-function header(items, desktop, label) {
+/** Видимое поле поиска на самой странице (вне шапки) — у профиля search: page оно заменяет поиск в шапке. */
+const PAGE_SEARCH = () => [...document.querySelectorAll('input,[role="searchbox"],[role="combobox"]')].some((el) => {
+  if (el.closest('header') || el.closest('[hidden],[aria-hidden="true"],[inert]')) return false
+  const r = el.getBoundingClientRect()
+  const name = `${el.getAttribute('aria-label') ?? ''} ${el.getAttribute('placeholder') ?? ''} ${el.type === 'search' ? 'search' : ''}`
+  return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && /поиск|search/i.test(name)
+})
+
+let headerBadge = null
+function header(items, desktop, label, pageSearch = false) {
   const p = `${label}:`
   const family = items.filter(i => i.tag === 'a' && FAMILY.some(f => f.label === i.name))
   const order = family.map(i => i.name)
@@ -175,8 +280,12 @@ function header(items, desktop, label) {
   })
   check(`${p} переключатель ведёт на сайты семейства`, family.length > 0 && wrongHost.length === 0, wrongHost.map(i => `${i.name} → ${i.href}`).join(', '))
   check(`${p} текущий продукт отмечен aria-current`, family.some(i => i.current === 'page' || i.current === 'true'))
-  check(`${p} бейдж версии vX.Y.Z`, items.some(i => /^v\d+\.\d+\.\d+/.test(i.name)))
-  check(`${p} поиск`, items.some(i => /поиск|search/i.test(i.name) && i.tag !== 'a'))
+  const badge = items.find(i => /^v\d+\.\d+\.\d+/.test(i.name))
+  if (desktop && badge) headerBadge = badge.name.match(/^v\d+\.\d+\.\d[\w.-]*/)[0]
+  check(`${p} бейдж версии vX.Y.Z`, !!badge)
+  const inHeader = items.some(i => /поиск|search/i.test(i.name) && i.tag !== 'a')
+  if (profile.search === 'page') check(`${p} поиск — в шапке или основное поле на странице`, inHeader || pageSearch)
+  else check(`${p} поиск`, inHeader)
   const create = items.filter(i => i.tag === 'a' && /создать.*\bAI\b/i.test(i.name))
   const createOk = create.some(i => i.href === UI_VIBECODING || (site === 'ui' && new URL(i.href).pathname === '/vibecoding/'))
   check(`${p} «Создать с AI» → ${UI_VIBECODING}`, createOk, create.map(i => i.href).join(', ') || 'ссылки нет')
@@ -221,7 +330,7 @@ try {
     check('без ошибок скрипта на странице', errors.length === 0, errors.slice(0, 2).join(' | '))
 
     if (path === '/') {
-      header(await page.evaluate(COLLECT), true, `шапка ${DESKTOP}`)
+      header(await page.evaluate(COLLECT), true, `шапка ${DESKTOP}`, await page.evaluate(PAGE_SEARCH))
       const hero = await page.evaluate(() => {
         const h1 = document.querySelector('h1')?.getBoundingClientRect()
         const vibe = [...document.querySelectorAll('main a')].find(a => /\/vibecoding\/?$/.test(new URL(a.href).pathname) && a.getClientRects().length)
@@ -284,6 +393,35 @@ try {
     await context.close()
   }
 
+  // ── Каталог: поиск на странице находит иконку, версия одна везде ──────
+  if (cat) {
+    step(`${site}: поиск в каталоге (${DESKTOP})`)
+    const expected = expectedFor(searchIndex, cat.query)
+    check(`в индексе есть иконки по слову «${cat.query}»`, expected.size > 0)
+    const { context, page } = await open(DESKTOP, 'light')
+    const input = page.locator('main input[aria-label*="оиск" i], main input[type="search"], main input[aria-label*="search" i]').first()
+    if (check('поле поиска на странице', await input.count() > 0 && await input.isVisible())) {
+      const names = () => page.evaluate(([sel, attr]) => [...document.querySelectorAll(sel)].filter(el => el.getClientRects().length).map(el => el.getAttribute(attr)), [cat.result, cat.resultName])
+      await page.waitForFunction(sel => document.querySelectorAll(sel).length > 0, cat.result, { timeout: 15_000 }).catch(() => {})
+      const before = (await names()).length
+      await input.fill(cat.query)
+      await page.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length !== n, [cat.result, before], { timeout: 5_000 }).catch(() => {})
+      await page.waitForTimeout(300)
+      const got = await names()
+      const wrong = got.filter(n => !expected.has(n))
+      check(`поиск «${cat.query}» находит иконки и только подходящие`, got.length > 0 && got.length < before && wrong.length === 0,
+        `карточек до ${before}, после ${got.length}; не по слову: ${wrong.slice(0, 3).join(', ')}`)
+      await input.fill(cat.nonsense)
+      await page.waitForTimeout(500)
+      const none = await names()
+      check(`поиск «${cat.nonsense}» ничего не находит`, none.length === 0, `карточек ${none.length}`)
+    }
+    await context.close()
+
+    step(`${site}: версия коллекции`)
+    report(versionChecks({ ...versions, badge: headerBadge, llms: llmsText }))
+  }
+
   // ── Ширины × темы: overflow, тема, снимки ──────────────────────────────
   if (screens) mkdirSync(screens, { recursive: true })
   for (const theme of ['light', 'dark']) {
@@ -317,7 +455,13 @@ try {
   {
     const { context, page } = await open(MOBILE, 'light')
     const toggle = page.locator('header button[aria-label*="меню" i], header button[aria-label*="menu" i]').first()
-    if (check('кнопка меню', await toggle.count() > 0 && await toggle.isVisible())) {
+    const hasToggle = await toggle.count() > 0 && await toggle.isVisible()
+    const pageSearch = await page.evaluate(PAGE_SEARCH)
+    if (!hasToggle && profile.mobileMenu === 'compact') {
+      // Компактный эквивалент: шторки нет, но всё, что требуется от меню, видно в шапке узкого экрана.
+      console.log('  --   кнопки меню нет — компактная шапка (mobileMenu: compact), проверяем её')
+      header(await page.evaluate(COLLECT), false, `компактная шапка ${MOBILE}`, pageSearch)
+    } else if (check('кнопка меню', hasToggle)) {
       const bar = await page.evaluate(COLLECT)
       await toggle.click()
       // Не баннер cookie (он тоже role="dialog"): шторка меню — открытый слой с data-state.
@@ -325,7 +469,9 @@ try {
       if (check('меню открывается', await dialog.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true, () => false))) {
         await page.waitForTimeout(400)
         // Открытая шторка прячет остальную страницу (aria-hidden), поэтому шапку собираем до открытия.
-        header([...bar, ...await page.evaluate(COLLECT)], false, `мобильная шапка и меню ${MOBILE}`)
+        const links = await dialog.evaluate(d => [...d.querySelectorAll('a[href]')].filter(a => a.getClientRects().length).length)
+        check('в открытом меню есть ссылки', links > 0, `видимых ссылок: ${links}`)
+        header([...bar, ...await page.evaluate(COLLECT)], false, `мобильная шапка и меню ${MOBILE}`, pageSearch)
         await page.keyboard.press('Escape')
         check('Esc закрывает меню', await dialog.waitFor({ state: 'hidden', timeout: 3_000 }).then(() => true, () => false))
       }
