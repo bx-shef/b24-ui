@@ -2,11 +2,15 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { ToasterProps } from '@bxshefby/b24ui-nuxt'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
+import { consentScript } from './utils/yandex-metrika'
 
 const route = useRoute()
 const appConfig = useAppConfig()
 const { style, link } = useTheme()
-const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
+const runtimeConfig = useRuntimeConfig()
+const base = runtimeConfig.app.baseURL.replace(/\/$/, '')
+// Баннер cookie — в HTML, а не из плагина после гидратации (#193); счётчик запускает плагин yandex-metrika
+const consent = consentScript(runtimeConfig.public.yandexMetrikaId, base)
 
 const { enabled: chatEnabled, open: chatOpen } = useChat()
 // Панель чата (AI SDK и её интерфейс) монтируется при первом открытии: обычный просмотр документации
@@ -30,6 +34,7 @@ useHead({
     { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${base}/favicon-32.png` },
     { rel: 'apple-touch-icon', href: `${base}/apple-touch-icon.png` }
   ],
+  script: consent ? [consent] : [],
   style
 })
 

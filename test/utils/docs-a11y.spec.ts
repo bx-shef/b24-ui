@@ -65,4 +65,20 @@ describe('docs: доступность (#148)', () => {
     expect(md).toContain('aria-label: \'Запустить\'')
     expect(md.match(/alt: 'Сотрудник'/g)).toHaveLength(2)
   })
+
+  it('кнопки «+/−» строк в примерах Table (дерево, группы) имеют aria-label (#193, button-name)', () => {
+    const tree = read('app/components/content/examples/table/TableTreeDataExample.vue')
+    expect(tree).toMatch(/'icon': row\.getIsExpanded\(\)[^\n]*\n\s*'aria-label': row\.getIsExpanded\(\) \? 'Свернуть' : 'Развернуть'/)
+    const grouped = read('app/components/content/examples/table/TableGroupedRowsExample.vue')
+    expect(grouped).toMatch(/:icon="row\.getIsExpanded\(\)[^\n]*\n\s*:aria-label="row\.getIsExpanded\(\) \? 'Свернуть группу' : 'Развернуть группу'"/)
+  })
+
+  it('пример Table: флажок строки и кнопка меню не ближе 24px (#193, target-size)', () => {
+    // флажок 14px у правого края своей ячейки (pe-0), кнопка — в соседней: отступ слева 12px
+    expect(read('app/components/content/examples/table/TableExample.vue')).toContain(`padding: '16px 4px 16px 12px'`)
+  })
+
+  it('вложенные свойства в таблице Props: кнопка раскрытия отодвинута от ссылки описания (#193, target-size)', () => {
+    expect(read('app/components/content/ComponentPropsSchema.vue')).toMatch(/<ProseCollapsible [^>]*class="mt-3 mb-0"/)
+  })
 })

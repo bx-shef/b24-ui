@@ -20,15 +20,14 @@ export const PAGES = {
 /**
  * Бюджеты — только b24-ui (SDK и Icons — отчёт без падения: их чинят в своих репозиториях).
  * performance — медиана базовой линии 2026-12-01 минус 10 пунктов (мобильная оценка шумит на ±5);
- * accessibility, best-practices, seo — не ниже FLOOR (90). Ключ — путь, внутри — mobile/desktop.
- * Table: accessibility 89 в базовой линии (button-name ×4, color-contrast, target-size) — порог 85, пока не
- * починили; починили — убрать переопределение, чтобы снова действовал общий порог 90.
+ * accessibility, best-practices, seo — не ниже FLOOR (90), переопределений ниже FLOOR нет (Table 89 → 97
+ * после #193: имена кнопок и размер целей в примерах). Ключ — путь, внутри — mobile/desktop.
  */
 export const BUDGETS = {
   ui: {
     '/': { mobile: { performance: 63 }, desktop: { performance: 86 } },
     '/docs/components/button/': { mobile: { performance: 34 }, desktop: { performance: 57 } },
-    '/docs/components/table/': { mobile: { performance: 29, accessibility: 85 }, desktop: { performance: 44, accessibility: 85 } }
+    '/docs/components/table/': { mobile: { performance: 29 }, desktop: { performance: 44 } }
   }
 }
 export const FLOOR = { 'accessibility': 90, 'best-practices': 90, 'seo': 90 }
