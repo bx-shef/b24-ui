@@ -105,7 +105,7 @@ export default {
     class: {
       link: [
         'hover:text-legend data-[state=open]:text-legend',
-        'hover:before:bg-(--ui-color-base-black-fixed)/3 dark:hover:before:bg-(--ui-color-design-plain-na-focused-bg)',
+        'hover:before:bg-(--ui-color-base-black-fixed)/3 dark:hover:before:bg-(--ui-color-base-black-fixed)',
         'transition-colors before:transition-colors'
       ].join(' '),
       linkLeadingIcon: 'group-hover:text-label group-data-[state=open]:text-label transition-colors'
@@ -137,7 +137,7 @@ export default {
     highlight: true,
     disabled: false,
     class: {
-      link: 'hover:before:bg-(--ui-color-base-black-fixed)/3 dark:hover:before:bg-(--ui-color-design-plain-na-focused-bg) before:transition-colors'
+      link: 'hover:before:bg-(--ui-color-base-black-fixed)/3 dark:hover:before:bg-(--ui-color-base-black-fixed) before:transition-colors'
     }
   }, {
     disabled: false,
