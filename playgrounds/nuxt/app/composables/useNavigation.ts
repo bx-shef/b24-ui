@@ -22,7 +22,7 @@ const components = [
   'chat-reasoning',
   'chat-shimmer',
   'chat-tool',
-  // @memo not use this 'changelog-version',
+  'changelog-version',
   'checkbox-group',
   'checkbox',
   'chip',

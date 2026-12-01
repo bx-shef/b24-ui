@@ -1060,7 +1060,7 @@
       "b24ui_sha": "50a8be9ce18938689227c08688bc6ae5eb8abb7f",
       "decision": "no-op",
       "summary": "fix(BlogPost/ChangelogVersion): format date in UTC to prevent hydration mismatch — adds timeZone: 'UTC' to date formatter in BlogPost.vue + ChangelogVersion.vue. NOT APPLICABLE: b24ui has neither component (no blog/changelog files in src or docs). No-op.",
-      "resolved_by": "b24ui#176 — BlogPost ported whole from upstream v4 with timeZone: 'UTC'; the BlogPost half arrives with the file"
+      "resolved_by": "b24ui#176 — BlogPost ported whole from upstream v4 with timeZone: 'UTC'; the BlogPost half arrives with the file; b24ui#182 — ChangelogVersion ported whole from upstream v4 with timeZone: 'UTC'; the ChangelogVersion half arrives with the file"
     },
     "17196ecc3057a18d540f8b9a77f857fbbe8969c0": {
       "pr": 278,
