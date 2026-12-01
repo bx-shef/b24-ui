@@ -8,13 +8,21 @@ const route = useRoute()
 const { scoreItem } = useFilter()
 
 // region Navigation ////
-const { navigationMenuByCategory } = useNavigation(navigation!)
+const { contentNavigationByCategory } = useNavigation(navigation!)
+// Фильтр — по страницам внутри групп; пустые группы прячем (как у nuxt/ui)
 const filteredNavigation = computed(() => {
   if (!cleanedSearchTerm.value) {
-    return navigationMenuByCategory.value
+    return contentNavigationByCategory.value
   }
-  return navigationMenuByCategory.value?.filter(item => scoreItem(item, cleanedSearchTerm.value, ['title', 'description']) !== null)
+  return contentNavigationByCategory.value
+    .map(group => ({
+      ...group,
+      children: group.children?.filter(child => scoreItem(child, cleanedSearchTerm.value, ['title', 'description']) !== null)
+    }))
+    .filter(group => group.children?.length)
 })
+// бейдж — заливкой ссылки (белый текст ≥ 4,5:1), как в прежнем меню
+const navigationB24ui = { linkTrailingBadge: 'font-(--ui-font-weight-semi-bold) uppercase bg-(--ui-color-accent-main-link)' }
 // endregion ////
 
 // region Search ////
@@ -65,12 +73,14 @@ defineShortcuts({
             </div>
 
             <!-- Меню — сотни элементов: гидратация, когда блок виден (на телефоне aside скрыт) -->
-            <LazyB24NavigationMenu
+            <LazyB24ContentNavigation
               :key="navigationKey"
               hydrate-on-visible
-              :items="filteredNavigation"
-              orientation="vertical"
-              :b24ui="{ linkLeadingBadge: 'mt-auto -top-[4px] left-auto -right-[50px] bg-(--ui-color-accent-main-link)' }"
+              :navigation="filteredNavigation"
+              :collapsible="false"
+              highlight
+              :b24ui="navigationB24ui"
+              class="pb-4"
             />
           </B24PageAside>
         </template>

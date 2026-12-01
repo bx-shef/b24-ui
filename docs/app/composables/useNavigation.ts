@@ -1,5 +1,5 @@
 import type { ContentNavigationItem } from '@nuxt/content'
-import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
+import type { ContentNavigationLink } from '@bxshefby/b24ui-nuxt'
 import { findPageChildren, findPageBreadcrumb } from '@nuxt/content/utils'
 import { mapContentNavigation } from '@bxshefby/b24ui-nuxt/utils/content'
 import { withTrailingSlash } from 'ufo' // withoutTrailingSlash
@@ -212,6 +212,25 @@ function processNavigationItem(item: ContentNavigationItem, parent?: ContentNavi
   }
 }
 
+/**
+ * Пункт `@nuxt/content` -> пункт `B24ContentNavigation`.
+ * - бейдж из frontmatter (строка) — заливкой, как был в прежнем меню;
+ * - группа «только для Nuxt/Vue» прячется целиком (`li`), а не только заголовок;
+ * - у страницы `exact`: активная ссылка получает `aria-current="page"`, как в прежнем меню.
+ */
+function toContentNavigationLink(item: ContentNavigationItem): ContentNavigationLink {
+  const { class: cls, badge, children, ...rest } = item as ContentNavigationItem & { class?: string[] }
+  const frameworkClass = cls?.length ? cls.join(' ') : undefined
+
+  return {
+    ...rest,
+    path: withTrailingSlash(item.path),
+    badge: typeof badge === 'string' && badge ? { label: badge, color: 'air-primary-alert' } : undefined,
+    b24ui: frameworkClass ? { itemWithChildren: frameworkClass, item: frameworkClass } : undefined,
+    ...(children?.length ? { children: children.map(child => toContentNavigationLink(child)) } : { exact: true })
+  } as ContentNavigationLink
+}
+
 export const useNavigation = (navigation: Ref<ContentNavigationItem[] | undefined>) => {
   const { framework } = useFrameworks()
 
@@ -275,46 +294,19 @@ export const useNavigation = (navigation: Ref<ContentNavigationItem[] | undefine
     return mapContentNavigation(breadcrumb).map(({ icon, ...link }) => link)
   }
 
-  const navigationMenuByCategory = computed(() => {
-    const route = useRoute()
-
-    const data = mapContentNavigation(
-      navigationByCategory?.value ?? []
-    )?.map((item) => {
-      return {
-        ...item,
-        open: true,
-        children: [
-          ...(((item?.children || []) as (NavigationMenuItem & { description?: string })[]).map(link => ({ ...link, to: withTrailingSlash(link.to as string), active: withTrailingSlash(link.to as string) === route.path })))
-        ]
-      }
-    })
-
-    const result = []
-    for (const row of data) {
-      result.push({
-        ...row,
-        type: 'label' as const,
-        open: undefined,
-        description: undefined,
-        children: undefined
-      })
-
-      for (const child of row.children) {
-        result.push({
-          ...child,
-          icon: row?.icon
-        })
-      }
-    }
-
-    return result
-  })
+  /**
+   * Дерево левого меню для `B24ContentNavigation`: группы раздела (триггеры) и
+   * страницы внутри. Пути уже со слешем в конце (`groupChildrenByCategory`),
+   * как у пререндеренного сайта, — иначе `href` расходится при гидратации.
+   */
+  const contentNavigationByCategory = computed<ContentNavigationLink[]>(() =>
+    (navigationByCategory.value ?? []).map(group => toContentNavigationLink(group))
+  )
 
   return {
     rootNavigation,
     navigationByCategory,
-    navigationMenuByCategory,
+    contentNavigationByCategory,
     navigationByFramework,
     findSurround,
     findBreadcrumb
