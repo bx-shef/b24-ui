@@ -41,10 +41,11 @@ useSeoMeta({
       :command="page.hero.command"
       :links="page.hero.links"
     />
+    <!-- «Для AI» — сразу после первого экрана: с главной до сценария 1–2 действия (bx-shef/b24-ui#193) -->
+    <HomeAi />
     <HomeShowcase />
     <HomeReasons :items="page.reasons" />
     <HomeTemplates />
-    <HomeAi />
     <HomeQuickstart :steps="page.steps" />
     <HomeCta />
   </main>
