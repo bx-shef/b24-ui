@@ -6,8 +6,8 @@ import { queryCollection } from '@nuxt/content/server'
 import { findTemplate } from '../../utils/templates'
 
 export default defineMcpTool({
-  title: 'Get Template',
-  description: 'Retrieves a template by its title or id (case-insensitive): description, framework, features, and links to its live preview, GitHub repository and one-click deploys when the catalog has them. Nuxt and Vue variants can share a title, so pass `framework` to pick one; without it the first catalog entry wins. Does not include setup instructions or source code. Use `b24-ui-list-templates` to find the exact title or id.',
+  title: 'Шаблон',
+  description: 'Шаблон по `id` или заголовку (без учёта регистра): бизнес-сценарий, фреймворк, репозиторий на GitHub, ссылки на демо, превью и исходные шаблоны. У вариантов Nuxt и Vue заголовок бывает одинаковым — уточните `framework` или передайте `id` (например, «dashboard-vue»); без уточнения берётся первая запись каталога. Инструкции по установке — в README репозитория, кода шаблона здесь нет. Точный `id` — из `b24-ui-list-templates`.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -15,12 +15,12 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: {
-    templateName: z.string().describe('The title or id of the template (e.g. "Dashboard", "dashboard-vue")'),
-    framework: z.string().optional().describe('Pick the variant for this framework ("nuxt" or "vue") when titles repeat')
+    templateName: z.string().describe('id или заголовок шаблона (например, "landing", "dashboard-vue")'),
+    framework: z.string().optional().describe('Фреймворк варианта ("nuxt" или "vue"), если заголовки совпадают')
   },
   inputExamples: [
-    { templateName: 'Dashboard' },
-    { templateName: 'Starter', framework: 'vue' }
+    { templateName: 'landing' },
+    { templateName: 'Dashboard', framework: 'vue' }
   ],
   cache: '30m',
   async handler({ templateName, framework }) {
@@ -32,7 +32,7 @@ export default defineMcpTool({
     const template = findTemplate(templateListing, templateName, framework)
 
     if (!template) {
-      throw createError({ status: 404, message: `Template "${templateName}"${framework ? ` (${framework})` : ''} not found. Use the b24-ui-list-templates tool to see all available templates.` })
+      throw createError({ status: 404, message: `Шаблон «${templateName}»${framework ? ` (${framework})` : ''} не найден в опубликованном каталоге. Список шаблонов — инструмент b24-ui-list-templates${framework ? `, шаблоны этого фреймворка — с framework=${framework}` : ''}.` })
     }
 
     return template

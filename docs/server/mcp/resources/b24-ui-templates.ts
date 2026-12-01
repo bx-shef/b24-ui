@@ -3,9 +3,9 @@ import { useEvent } from 'nitropack/runtime'
 import { queryCollection } from '@nuxt/content/server'
 
 export default defineMcpResource({
-  title: 'Bitrix24 UI Templates',
+  title: 'Шаблоны Bitrix24 UI',
   uri: 'resource://bitrix24-ui/templates',
-  description: 'Complete list of available Bitrix24 UI templates (Nuxt and Vue) with their features and links',
+  description: 'Опубликованный каталог шаблонов Bitrix24 UI (Nuxt и Vue): бизнес-сценарий, репозиторий, демо и превью каждого',
   cache: '1h',
   async handler(uri: URL) {
     const event = useEvent()
