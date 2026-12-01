@@ -158,6 +158,24 @@ export const collections = {
       }))
     })
   }),
+  vibecoding: defineCollection({
+    type: 'page',
+    source: 'vibecoding.yml',
+    schema: Page.extend({
+      sections: z.array(z.object({
+        id: z.string(),
+        title: z.string(),
+        description: z.string(),
+        items: z.array(z.object({
+          title: z.string(),
+          description: z.string(),
+          code: z.string().optional(),
+          lang: z.string().optional(),
+          links: z.array(Button).optional()
+        })).optional()
+      }))
+    })
+  }),
   templates: defineCollection({
     type: 'page',
     source: 'templates.yml',

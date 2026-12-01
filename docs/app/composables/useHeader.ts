@@ -1,5 +1,6 @@
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import { createSharedComposable } from '@vueuse/core'
+import { VIBECODING_PATH } from '../../shared/vibecoding'
 
 /** Посадочная разработки на заказ (решение владельца 29.11: пункт «Ресурсы» ведёт сюда). */
 const OFFER_URL = 'https://offer.bx-shef.by/'
@@ -20,6 +21,10 @@ const _useHeader = () => {
     {
       label: 'Шаблоны',
       to: '/templates/'
+    },
+    {
+      label: 'Создать с AI',
+      to: VIBECODING_PATH
     },
     {
       label: 'Ресурсы',
@@ -99,6 +104,11 @@ const _useHeader = () => {
       label: 'Шаблоны',
       to: '/templates/',
       icon: 'i-bx24-outline-form'
+    },
+    {
+      label: 'Создать с AI',
+      to: VIBECODING_PATH,
+      icon: 'i-bx24-outline-ai-stars'
     },
     {
       label: 'B24 JS SDK',
