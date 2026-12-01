@@ -40,9 +40,9 @@ describe('docs site: гидрация и слои', () => {
     for (const file of files) {
       const src = read(`${dir}/${file}`)
       if (!/\buse(?:Lazy)?(?:Fetch|AsyncData)\(/.test(src) || !src.includes('server: false')) continue
-      for (const m of src.matchAll(/\bkey:\s*'([^']+)'/g)) {
-        if (seen.has(m[1])) dupes.push(`${m[1]}: ${seen.get(m[1])} и ${file}`)
-        else seen.set(m[1], file)
+      for (const [, key = ''] of src.matchAll(/\bkey:\s*'([^']+)'/g)) {
+        if (seen.has(key)) dupes.push(`${key}: ${seen.get(key)} и ${file}`)
+        else seen.set(key, file)
       }
     }
     expect(seen.size).toBeGreaterThan(1)
