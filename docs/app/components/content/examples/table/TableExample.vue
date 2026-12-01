@@ -191,7 +191,8 @@ const columns: TableColumn<Payment>[] = [
       style: {
         td: {
           width: '20px',
-          padding: '16px 4px'
+          // слева 12px: флажок строки (14px) и кнопка меню не ближе 24px друг к другу (target-size, #193)
+          padding: '16px 4px 16px 12px'
         }
       }
     },

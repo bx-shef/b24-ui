@@ -187,6 +187,8 @@ const grouping_options = ref<GroupingOptions>({
           class="me-2"
           size="xs"
           :icon="row.getIsExpanded() ? 'i-bx24-outline-minus-l' : 'i-bx24-outline-plus-l'"
+          :aria-label="row.getIsExpanded() ? 'Свернуть группу' : 'Развернуть группу'"
+          :aria-expanded="row.getIsExpanded()"
           @click="row.toggleExpanded()"
         />
         <strong v-if="row.groupingColumnId === 'account_id'">{{

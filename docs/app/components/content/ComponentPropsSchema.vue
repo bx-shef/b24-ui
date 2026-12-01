@@ -41,10 +41,11 @@ const schemaProps = computed(() => {
 
   return Object.values(propsObject) as PropertyMeta[]
 })
+// mt-3 у ProseCollapsible: кнопка раскрытия (14px) не ближе 24px к ссылке в описании выше (target-size, #193)
 </script>
 
 <template>
-  <ProseCollapsible v-if="schemaProps?.length" :unmount-on-hide="true" class="mt-1 mb-0">
+  <ProseCollapsible v-if="schemaProps?.length" :unmount-on-hide="true" class="mt-3 mb-0">
     <ProseUl>
       <ProseLi v-for="schemaProp in schemaProps" :key="schemaProp.name">
         <HighlightInlineType :type="`${schemaProp.name}${schemaProp.required === false ? '?' : ''}: ${schemaProp.type}`" />
