@@ -60,7 +60,7 @@ export interface ThemeDefaults {
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  // contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
+  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
   contentSearch?: Partial<ComponentTypes.ContentSearchProps>
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   contentSurround?: Partial<ComponentTypes.ContentSurroundProps>

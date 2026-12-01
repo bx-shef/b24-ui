@@ -94,6 +94,12 @@ const items = computed(() => toItems(navigation?.value))
 </template>
 ```
 
+Дерево можно отдать и без перевода — `B24ContentNavigation` принимает `ContentNavigationItem[]` как есть, раскрывает разделы аккордеоном и подсвечивает активную ссылку:
+
+```vue
+<B24ContentNavigation :navigation="navigation" highlight />
+```
+
 ## Страница
 
 ```vue [pages/[...slug].vue]
