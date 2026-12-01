@@ -91,7 +91,7 @@ function onSubmit() {
 
     <div class="vsk-preview base-mode rounded-(--ui-border-radius-md) p-3 sm:p-5 grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
       <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Кнопки и модальное окно">
-        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Кнопки и окно
         </h3>
         <div class="flex flex-wrap gap-2">
@@ -118,7 +118,7 @@ function onSubmit() {
       </section>
 
       <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Поля и выбор">
-        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Поля и выбор
         </h3>
         <div class="flex flex-col gap-3">
@@ -129,7 +129,7 @@ function onSubmit() {
       </section>
 
       <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Карточка как в CRM">
-        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Карточка как в CRM
         </h3>
         <B24Card variant="outline-alt">
@@ -158,7 +158,7 @@ function onSubmit() {
       </section>
 
       <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent) md:col-span-2" aria-label="Таблица">
-        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Таблица
         </h3>
         <B24Table :data="deals" :columns="columns" class="w-full">
@@ -172,7 +172,7 @@ function onSubmit() {
       </section>
 
       <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Мини-чат">
-        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase opacity-65">
+        <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Чат
         </h3>
         <div class="flex flex-col gap-3">
