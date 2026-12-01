@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 const route = useRoute()
-const canonical = computed(() => new URL(route.path, 'https://landing.templates.bx-shef.by').href)
+const pagePath = computed(() => route.name === 'offers' ? '/offers' : route.path.replace(/\/$/, '') || '/')
+const canonical = computed(() => new URL(pagePath.value, 'https://landing.templates.bx-shef.by').href)
 useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
 useSeoMeta({ ogUrl: () => canonical.value })
 useColorMode()
@@ -32,7 +33,7 @@ function sectionLink(label: string, hash: string) {
   }
 }
 const links = computed(() =>
-  route.path === '/offers'
+  pagePath.value === '/offers'
     ? [
         { label: 'Проекты кухонь', to: '/' },
         sectionLink('Цены', '#prices'),
