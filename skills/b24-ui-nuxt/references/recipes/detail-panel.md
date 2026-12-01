@@ -39,7 +39,7 @@ const autoDeleteEnabled = ref(false)
     <div class="flex flex-col items-center gap-3 px-4 py-6 text-center">
       <B24Avatar
         src="/avatar/employee.png"
-        alt="Sales Department"
+        alt="Отдел продаж"
         size="3xl"
         :b24ui="{ root: 'rounded-xl' }"
       />
@@ -55,13 +55,13 @@ const autoDeleteEnabled = ref(false)
       <!-- :max="4" при 5 дочерних элементах намеренно показывает счётчик переполнения +1 -->
       <div class="flex items-center gap-2">
         <B24AvatarGroup :max="4" size="xs">
-          <B24Avatar src="/avatar/employee.png" alt="John Doe" />
-          <B24Avatar src="/avatar/assistant.png" alt="Jane Smith" />
-          <B24Avatar src="/avatar/employee.png" alt="Bob Johnson" />
-          <B24Avatar src="/avatar/assistant.png" alt="Alice Brown" />
-          <B24Avatar alt="Charlie Davis" />
+          <B24Avatar src="/avatar/employee.png" alt="Иван Петров" />
+          <B24Avatar src="/avatar/assistant.png" alt="Ирина Смирнова" />
+          <B24Avatar src="/avatar/employee.png" alt="Борис Иванов" />
+          <B24Avatar src="/avatar/assistant.png" alt="Анна Белова" />
+          <B24Avatar alt="Сергей Дмитриев" />
         </B24AvatarGroup>
-        <B24Button icon="i-bx24-crm-person-plus-2" label="Add" color="air-secondary-accent-2" size="xs" />
+        <B24Button icon="i-bx24-crm-person-plus-2" label="Добавить" color="air-secondary-accent-2" size="xs" />
       </div>
     </div>
 
@@ -71,7 +71,7 @@ const autoDeleteEnabled = ref(false)
         <B24Icon name="i-bx24-main-bell" class="size-5 shrink-0 text-description" aria-hidden="true" />
         <B24Switch
           v-model="soundEnabled"
-          label="Sound"
+          label="Звук"
           :b24ui="{
             root: 'flex-1 flex-row-reverse justify-between items-center',
             wrapper: 'ms-0'
@@ -83,7 +83,7 @@ const autoDeleteEnabled = ref(false)
           <B24Icon name="i-bx24-outline-clock" class="size-5 shrink-0 text-description" aria-hidden="true" />
           <B24Switch
             v-model="autoDeleteEnabled"
-            label="Auto-delete messages"
+            label="Автоудаление сообщений"
             :b24ui="{
               root: 'flex-1 flex-row-reverse justify-between items-center',
               wrapper: 'ms-0'
@@ -94,7 +94,7 @@ const autoDeleteEnabled = ref(false)
         <div class="flex gap-3">
           <span class="size-5 shrink-0" />
           <p class="text-xs text-dimmed mt-1">
-            {{ autoDeleteEnabled ? 'Messages deleted after 7 days' : 'Disabled' }}
+            {{ autoDeleteEnabled ? 'Сообщения удаляются через 7 дней' : 'Выключено' }}
           </p>
         </div>
       </div>
@@ -104,26 +104,26 @@ const autoDeleteEnabled = ref(false)
     <div class="py-1">
       <div class="flex items-center gap-3 px-4 py-2.5">
         <B24Icon name="i-bx24-common-b24-user-group" class="size-5 shrink-0 text-description" aria-hidden="true" />
-        <span class="flex-1 text-sm text-label">Group chat</span>
+        <span class="flex-1 text-sm text-label">Групповой чат</span>
       </div>
       <div class="flex items-center gap-3 px-4 py-2.5">
         <B24Icon name="i-bx24-outline-ai-stars" class="size-5 shrink-0 text-description" aria-hidden="true" />
-        <span class="flex-1 text-sm text-label">Favorites</span>
+        <span class="flex-1 text-sm text-label">Избранное</span>
         <B24Badge :label="0" color="air-secondary-accent" size="xs" square />
       </div>
       <div class="flex items-center gap-3 px-4 py-2.5">
         <B24Icon name="i-bx24-outline-link" class="size-5 shrink-0 text-description" aria-hidden="true" />
-        <span class="flex-1 text-sm text-label">Links from messages</span>
+        <span class="flex-1 text-sm text-label">Ссылки из сообщений</span>
         <B24Badge :label="18" color="air-secondary-accent" size="xs" square />
       </div>
     </div>
 
     <!-- Разделы содержимого: заголовок, необязательное действие и B24Empty для пустого состояния -->
     <div class="py-2">
-      <h3 class="px-4 py-1 text-xs text-description font-semibold">Media & Files</h3>
+      <h3 class="px-4 py-1 text-xs text-description font-semibold">Медиа и файлы</h3>
       <B24Empty
         icon="i-bx24-outline-image"
-        title="No media or files"
+        title="Нет медиа и файлов"
         size="xs"
         color="air-tertiary"
         :b24ui="{ root: 'ring-0 rounded-none py-3' }"
@@ -132,12 +132,12 @@ const autoDeleteEnabled = ref(false)
 
     <div class="py-2">
       <div class="flex items-center justify-between px-4 py-1">
-        <h3 class="text-xs text-description font-semibold">Tasks</h3>
-        <B24Button icon="i-bx24-outline-plus-l" label="Add" color="air-secondary-accent-2" size="xs" />
+        <h3 class="text-xs text-description font-semibold">Задачи</h3>
+        <B24Button icon="i-bx24-outline-plus-l" label="Добавить" color="air-secondary-accent-2" size="xs" />
       </div>
       <B24Empty
         icon="i-bx24-outline-task-list"
-        title="No tasks"
+        title="Задач нет"
         size="xs"
         color="air-tertiary"
         :b24ui="{ root: 'ring-0 rounded-none py-3' }"
@@ -146,12 +146,12 @@ const autoDeleteEnabled = ref(false)
 
     <div class="py-2">
       <div class="flex items-center justify-between px-4 py-1">
-        <h3 class="text-xs text-description font-semibold">Meetings</h3>
-        <B24Button icon="i-bx24-outline-plus-l" label="Add" color="air-secondary-accent-2" size="xs" />
+        <h3 class="text-xs text-description font-semibold">Встречи</h3>
+        <B24Button icon="i-bx24-outline-plus-l" label="Добавить" color="air-secondary-accent-2" size="xs" />
       </div>
       <B24Empty
         icon="i-bx24-outline-calendar"
-        title="No meetings"
+        title="Встреч нет"
         size="xs"
         color="air-tertiary"
         :b24ui="{ root: 'ring-0 rounded-none py-3' }"
@@ -169,7 +169,7 @@ const autoDeleteEnabled = ref(false)
 ```vue
 <B24Switch
   v-model="value"
-  label="Sound"
+  label="Звук"
   :b24ui="{
     root: 'flex-1 flex-row-reverse justify-between items-center',
     wrapper: 'ms-0'
@@ -188,6 +188,6 @@ const autoDeleteEnabled = ref(false)
 ```vue
 <div class="flex gap-3">
   <span class="size-5 shrink-0" /> <!-- по размеру иконки -->
-  <p class="text-xs text-dimmed mt-1">Description text</p>
+  <p class="text-xs text-dimmed mt-1">Текст описания</p>
 </div>
 ```

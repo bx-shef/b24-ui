@@ -15,12 +15,12 @@ function confirmDelete() {
 </script>
 
 <template>
-  <B24Button label="Delete" color="air-primary-alert" @click="isOpen = true" />
+  <B24Button label="Удалить" color="air-primary-alert" @click="isOpen = true" />
 
-  <B24Modal v-model:open="isOpen" title="Delete item" description="This action cannot be undone. Are you sure?" :b24ui="{ footer: 'justify-end' }">
+  <B24Modal v-model:open="isOpen" title="Удалить элемент" description="Действие нельзя отменить. Продолжить?" :b24ui="{ footer: 'justify-end' }">
     <template #footer="{ close }">
-      <B24Button label="Delete" color="air-primary" @click="confirmDelete" />
-      <B24Button label="Cancel" color="air-tertiary" @click="close" />
+      <B24Button label="Удалить" color="air-primary" @click="confirmDelete" />
+      <B24Button label="Отмена" color="air-tertiary" @click="close" />
     </template>
   </B24Modal>
 </template>
@@ -45,8 +45,8 @@ const emit = defineEmits<{
 <template>
   <B24Modal :close="{ onClick: () => emit('close', false) }" :title="title" :description="description">
     <template #footer>
-      <B24Button label="Confirm" color="air-primary" @click="emit('close', true)" />
-      <B24Button label="Cancel" color="air-tertiary" @click="emit('close', false)" />
+      <B24Button label="Подтвердить" color="air-primary" @click="emit('close', true)" />
+      <B24Button label="Отмена" color="air-tertiary" @click="emit('close', false)" />
     </template>
   </B24Modal>
 </template>
@@ -59,7 +59,7 @@ const confirm = overlay.create(ConfirmModal)
 
 async function deleteItem(item) {
   const instance = confirm.open({
-    title: 'Delete item',
+    title: 'Удалить элемент',
     description: `Are you sure you want to delete "${item.name}"?`
   })
 
@@ -80,7 +80,7 @@ import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 const open = ref(false)
 
 const benefits: NavigationMenuItem[] = [
-  { label: 'Unlimited monitored lines', icon: 'i-bx24-main-circle-check' },
+  { label: 'Неограниченно линий', icon: 'i-bx24-main-circle-check' },
   { label: 'AI defect detection on camera streams', icon: 'i-bx24-main-circle-check' }
 ]
 </script>
@@ -97,7 +97,7 @@ const benefits: NavigationMenuItem[] = [
       body: 'relative p-6 md:p-8'
     }"
   >
-    <B24Button label="Open marketing modal" color="air-secondary-accent" />
+    <B24Button label="Открыть окно акции" color="air-secondary-accent" />
 
     <template #body>
       <div class="flex flex-col md:flex-row gap-6 min-h-full">
@@ -111,17 +111,17 @@ const benefits: NavigationMenuItem[] = [
             maintenance alerts. Teams on Pro ship 12% more units per shift on
             average.
           </p>
-          <B24Link to="#" class="inline-flex text-white underline">Compare plans</B24Link>
+          <B24Link to="#" class="inline-flex text-white underline">Сравнить тарифы</B24Link>
 
           <div class="flex flex-wrap items-center gap-2 mt-auto pt-4">
             <B24Button
-              label="Upgrade to Pro"
+              label="Перейти на «Профи»"
               color="air-primary"
               size="lg"
               trailing-icon="i-bx24-outline-arrow-right-l"
             />
             <B24ModalDialogClose>
-              <B24Button label="Remind me later" color="air-tertiary-accent" />
+              <B24Button label="Напомнить позже" color="air-tertiary-accent" />
             </B24ModalDialogClose>
           </div>
         </div>
@@ -132,18 +132,18 @@ const benefits: NavigationMenuItem[] = [
             :b24ui="{ header: 'flex items-center justify-between gap-2', body: 'space-y-4' }"
           >
             <template #header>
-              <span class="font-semibold whitespace-nowrap">Production Insights · Pro</span>
-              <B24Badge label="Recommended" color="air-primary" size="xs" class="shrink-0" />
+              <span class="font-semibold whitespace-nowrap">Аналитика производства · Профи</span>
+              <B24Badge label="Рекомендуем" color="air-primary" size="xs" class="shrink-0" />
             </template>
 
             <div>
               <div class="text-3xl font-semibold leading-none">+12%</div>
-              <div class="text-sm text-description mt-1">average throughput uplift after upgrade</div>
+              <div class="text-sm text-description mt-1">в среднем прирост выработки после перехода</div>
             </div>
 
             <div class="space-y-1">
               <B24Progress :model-value="24" :max="30" color="air-primary" size="sm" />
-              <div class="text-xs text-description">Trial used — 24 of 30 days</div>
+              <div class="text-xs text-description">Пробный период: прошло 24 из 30 дней</div>
             </div>
 
             <B24NavigationMenu
@@ -195,23 +195,23 @@ function onSave() {
 </script>
 
 <template>
-  <B24Button label="Add user" @click="isOpen = true" />
+  <B24Button label="Добавить пользователя" @click="isOpen = true" />
 
-  <B24Slideover v-model:open="isOpen" title="Add user" description="Fill in the details below.">
+  <B24Slideover v-model:open="isOpen" title="Добавить пользователя" description="Заполните данные ниже.">
     <template #body>
       <B24Form id="user-form" :schema="schema" :state="state" class="space-y-4" @submit="onSave">
-        <B24FormField name="name" label="Name">
+        <B24FormField name="name" label="Имя">
           <B24Input v-model="state.name" />
         </B24FormField>
-        <B24FormField name="email" label="Email">
+        <B24FormField name="email" label="E-mail">
           <B24Input v-model="state.email" type="email" />
         </B24FormField>
       </B24Form>
     </template>
 
     <template #footer="{ close }">
-      <B24Button type="submit" form="user-form" label="Save" size="lg" color="air-primary" />
-      <B24Button label="Cancel" color="air-tertiary" size="sm" :normal-case="false" @click="close" />
+      <B24Button type="submit" form="user-form" label="Сохранить" size="lg" color="air-primary" />
+      <B24Button label="Отмена" color="air-tertiary" size="sm" :normal-case="false" @click="close" />
     </template>
   </B24Slideover>
 </template>
@@ -230,27 +230,27 @@ defineShortcuts({
 
 const groups = [{
   id: 'actions',
-  label: 'Actions',
+  label: 'Действия',
   items: [
-    { label: 'New file', icon: 'i-bx24-main-document-plus', kbds: ['meta', 'n'], onSelect: () => newFile() },
-    { label: 'New folder', icon: 'i-bx24-outline-folder-plus', onSelect: () => newFolder() }
+    { label: 'Новый файл', icon: 'i-bx24-main-document-plus', kbds: ['meta', 'n'], onSelect: () => newFile() },
+    { label: 'Новая папка', icon: 'i-bx24-outline-folder-plus', onSelect: () => newFolder() }
   ]
 }, {
   id: 'navigation',
-  label: 'Navigation',
+  label: 'Навигация',
   items: [
-    { label: 'Dashboard', icon:'i-bx24-outline-home', to: '/dashboard' },
-    { label: 'Settings', icon: 'i-bx24-outline-settings', to: '/settings' }
+    { label: 'Рабочий стол', icon:'i-bx24-outline-home', to: '/dashboard' },
+    { label: 'Настройки', icon: 'i-bx24-outline-settings', to: '/settings' }
   ]
 }]
 </script>
 
 <template>
-  <B24Button label="Search..." icon="i-bx24-outline-search" color="air-tertiary" @click="isOpen = true" />
+  <B24Button label="Поиск…" icon="i-bx24-outline-search" color="air-tertiary" @click="isOpen = true" />
 
   <B24Modal v-model:open="isOpen">
     <template #content>
-      <B24CommandPalette :groups="groups" placeholder="Type a command or search..." close @update:open="isOpen = $event" />
+      <B24CommandPalette :groups="groups" placeholder="Введите команду или запрос…" close @update:open="isOpen = $event" />
     </template>
   </B24Modal>
 </template>
@@ -265,15 +265,15 @@ const isOpen = ref(false)
 </script>
 
 <template>
-  <B24Button label="Options" @click="isOpen = true" />
+  <B24Button label="Параметры" @click="isOpen = true" />
 
-  <B24Drawer v-model:open="isOpen" title="Options">
+  <B24Drawer v-model:open="isOpen" title="Параметры">
     <template #body>
       <div class="space-y-2 p-4">
-        <B24Button label="Share" icon="i-bx24-outline-share" block color="air-tertiary" />
-        <B24Button label="Export" icon="i-bx24-outline-download" block color="air-tertiary" />
+        <B24Button label="Поделиться" icon="i-bx24-outline-share" block color="air-tertiary" />
+        <B24Button label="Экспорт" icon="i-bx24-outline-download" block color="air-tertiary" />
         <B24Separator />
-        <B24Button label="Delete" icon="i-bx24-outline-trashcan" block color="air-primary-alert" />
+        <B24Button label="Удалить" icon="i-bx24-outline-trashcan" block color="air-primary-alert" />
       </div>
     </template>
   </B24Drawer>
@@ -291,15 +291,15 @@ const isOpen = ref(false)
 import type { DescriptionListItem } from '@bxshefby/b24ui-nuxt'
 
 const items = [
-  { label: 'Account manager', description: 'Sample owner', slot: 'owner' as const },
-  { label: 'Created', description: 'Oct 6, 2024 08:37' },
-  { label: 'Segment', description: 'Enterprise' }
+  { label: 'Менеджер аккаунта', description: 'Ответственный (пример)', slot: 'owner' as const },
+  { label: 'Создано', description: '6 окт. 2024, 08:37' },
+  { label: 'Сегмент', description: 'Корпоративный' }
 ] satisfies DescriptionListItem[]
 </script>
 
 <template>
   <B24Popover mode="hover" :content="{ side: 'bottom', sideOffset: 8 }" :b24ui="{ content: 'p-0' }">
-    <B24Link is-action>ACME Corp.</B24Link>
+    <B24Link is-action>ООО «Мебельный двор»</B24Link>
 
     <template #content>
       <div class="w-65 p-6 flex flex-col gap-4.5">
@@ -313,12 +313,12 @@ const items = [
             }"
           />
           <div class="min-w-0">
-            <div class="text-label font-(--ui-font-weight-semi-bold) truncate">ACME Corp.</div>
-            <div class="text-sm text-description truncate">12 contacts</div>
+            <div class="text-label font-(--ui-font-weight-semi-bold) truncate">ООО «Мебельный двор»</div>
+            <div class="text-sm text-description truncate">12 контактов</div>
           </div>
         </div>
 
-        <B24Button block size="sm" color="air-secondary-accent-2" label="Open account" />
+        <B24Button block size="sm" color="air-secondary-accent-2" label="Открыть аккаунт" />
 
         <B24Separator />
 
@@ -360,12 +360,12 @@ const items = [
 <script setup lang="ts">
 
 const rows = [
-  { label: 'Active deals', count: 10, amount: '$46,500' },
-  { label: 'Won deals', count: 1, amount: '$10,000' }
+  { label: 'Сделки в работе', count: 10, amount: '$46,500' },
+  { label: 'Выигранные сделки', count: 1, amount: '$10,000' }
 ]
 
 const highlight = {
-  label: 'Conversion',
+  label: 'Конверсия',
   count: '10%',
   amount: '17.7%',
   info: 'Today vs. last 30 days'
@@ -383,20 +383,20 @@ const highlight = {
     <template #header>
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <div class="text-(length:--ui-font-size-2xl)/[normal] font-(--ui-font-weight-semi-bold)">Repeat sales dynamics</div>
-          <div class="text-(length:--ui-font-size-md) opacity-90">Total deals created: 10</div>
-          <div class="text-(length:--ui-font-size-md) opacity-90">Today: 10 deals</div>
+          <div class="text-(length:--ui-font-size-2xl)/[normal] font-(--ui-font-weight-semi-bold)">Динамика повторных продаж</div>
+          <div class="text-(length:--ui-font-size-md) opacity-90">Создано сделок: 10</div>
+          <div class="text-(length:--ui-font-size-md) opacity-90">Сегодня: 10 сделок</div>
         </div>
 
-        <B24Button rounded color="air-secondary-accent" label="Last 30 days" trailing-icon="i-bx24-outline-repeat" />
+        <B24Button rounded color="air-secondary-accent" label="Последние 30 дней" trailing-icon="i-bx24-outline-repeat" />
       </div>
     </template>
 
     <div class="flex flex-col gap-2">
       <div class="grid grid-cols-[1fr_auto_auto] gap-x-6 px-3 py-1 text-(length:--ui-font-size-sm) opacity-80">
         <span />
-        <span class="text-end min-w-20">Count</span>
-        <span class="text-end min-w-24">Amount</span>
+        <span class="text-end min-w-20">Количество</span>
+        <span class="text-end min-w-24">Сумма</span>
       </div>
 
       <div
@@ -423,8 +423,8 @@ const highlight = {
 
     <template #footer>
       <div class="flex items-center justify-between gap-4">
-        <B24Button color="air-secondary-accent" icon="i-bx24-outline-settings" label="Configure" />
-        <B24Button color="air-secondary-accent" icon="i-bx24-outline-feedback" label="Feedback" />
+        <B24Button color="air-secondary-accent" icon="i-bx24-outline-settings" label="Настроить" />
+        <B24Button color="air-secondary-accent" icon="i-bx24-outline-feedback" label="Обратная связь" />
       </div>
     </template>
   </B24Card>

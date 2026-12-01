@@ -30,17 +30,43 @@ export function findTemplate<T extends TemplateRecord>(items: T[], name: string,
     ?? pool.find(item => norm(item.title) === wanted)
 }
 
-/** Короткая строка каталога для промпта: id, заголовок, фреймворк, описание, ссылки. */
+/** Короткая строка каталога для промпта: id, заголовок, фреймворк, описание, репозиторий, README, ссылки. */
 export function templateSummary(item: TemplateRecord) {
   const links = [...(item.links as { label?: string, to?: string }[] ?? []), ...(item.open_links as { label?: string, to?: string }[] ?? [])]
     .filter(link => typeof link?.to === 'string')
     .map(link => ({ label: link.label, to: link.to }))
+  const repository = typeof item.repository === 'string' ? item.repository : undefined
   return {
     ...(item.id ? { id: item.id } : {}),
     title: item.title,
     framework: item.framework,
     description: item.description,
-    ...(item.repository ? { repository: item.repository } : {}),
+    ...(repository ? { repository, readme: `https://github.com/${repository}#readme` } : {}),
     links
   }
+}
+
+const FRAMEWORK_NAME: Record<string, string> = { nuxt: 'Nuxt', vue: 'Vue' }
+
+/**
+ * Текст промпта подбора шаблона (`b24-ui-setup-project-with-template`): задача, правила ответа
+ * и опубликованный каталог. С `framework` шаблоны этого фреймворка идут первыми, остальные —
+ * отдельным списком: так модель видит, что нужный шаблон есть только на другом фреймворке,
+ * и говорит об этом, а не подбирает случайный.
+ */
+export function templatePrompt<T extends TemplateRecord>(projectType: string, items: T[], framework?: string) {
+  const wanted = norm(framework)
+  const fw = wanted ? (FRAMEWORK_NAME[wanted] ?? framework) : undefined
+  const own = filterTemplates(items, framework).map(templateSummary)
+  const other = wanted ? items.filter(item => norm(item.framework) !== wanted).map(templateSummary) : []
+  const json = (value: unknown) => JSON.stringify(value, null, 2)
+  return [
+    `Подбери шаблон для задачи «${projectType}»${fw ? ` на ${fw}` : ''} по опубликованному каталогу Bitrix24 UI.`,
+    'Укажи фреймворк, ссылку на демо, репозиторий и README. Если у шаблона несколько демо, назови то, что ближе к задаче.',
+    'Если точного совпадения нет (другой сценарий или шаблон есть только на другом фреймворке), объясни, что потребуется адаптировать.',
+    'Не придумывай шаблоны и ссылки: бери только из каталога ниже.',
+    '',
+    `Каталог шаблонов${fw ? ` на ${fw}` : ''}: ${json(own)}`,
+    ...(other.length ? ['', `Шаблоны на другом фреймворке — только для пояснения, если на ${fw} подходящего нет: ${json(other)}`] : [])
+  ].join('\n')
 }
