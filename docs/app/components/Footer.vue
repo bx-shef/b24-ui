@@ -25,7 +25,8 @@ function openConsent() {
 <template>
   <hr class="vsk-iris-line">
 
-  <B24Footer>
+  <!-- Кнопки справа переносятся: на 360 px «Релизы» выходили за край (контракт сайтов, bx-shef/b24-ui#193) -->
+  <B24Footer :b24ui="{ right: 'flex-wrap gap-y-1.5' }">
     <template #left>
       <div class="flex items-center gap-2">
         <Cornflower class="size-5" />

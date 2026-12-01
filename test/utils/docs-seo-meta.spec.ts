@@ -1,3 +1,4 @@
+import { joinURL } from 'ufo'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
@@ -20,6 +21,15 @@ describe('docs SEO meta', () => {
   })
 
   it('og:url совпадает с canonical', () => {
-    expect(read('docs/app/composables/useCanonical.ts')).toMatch(/ogUrl: \(\) => joinURL\(/)
+    const src = read('docs/app/composables/useCanonical.ts')
+    expect(src).toMatch(/rel: 'canonical', href: `\$\{siteUrl\}\$\{pathNormal\}`/)
+    expect(src).toMatch(/ogUrl: \(\) => `\$\{withoutTrailingSlash\(`\$\{config\.public\.canonicalUrl\}\$\{config\.public\.baseUrl\}`\)\}\$\{withTrailingSlash\(route\.path\)\}`/)
+  })
+
+  // Главная — со слешем, как в sitemap.xml (контракт сайтов, #193): joinURL слеш главной отбрасывает,
+  // поэтому canonical и og:url склеиваются строкой.
+  it('joinURL отбрасывает слеш главной — canonical склеивается строкой', () => {
+    expect(joinURL('https://b24-ui.bx-shef.by', '/')).toBe('https://b24-ui.bx-shef.by')
+    expect(read('docs/app/composables/useCanonical.ts')).not.toMatch(/joinURL\(siteUrl, pathNormal\)/)
   })
 })
