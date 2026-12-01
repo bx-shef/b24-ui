@@ -3,45 +3,112 @@ on:
   push:
     branches: [staging/mock-first-templates-116]
     paths:
-      - 'staging/mock-first/**'
+      - 'deploy/templates/**'
+      - '.github/workflows/template-images.yml'
+  pull_request:
+    branches: [staging/mock-first-templates-116]
+    paths:
       - 'deploy/templates/**'
       - '.github/workflows/template-images.yml'
 permissions:
   contents: read
-  packages: write
+
+concurrency:
+  group: template-images-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  sources:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      max-parallel: 3
-      matrix:
-        site: [starter, starter-vue, dashboard, dashboard-vue, docs, landing, saas, chat-vue, chat, calendar, editor]
+    outputs:
+      matrix: ${{ steps.sources.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Build, smoke-test and publish
+      - name: Validate pinned sources
+        id: sources
+        run: |
+          set -euo pipefail
+          manifest=deploy/templates/sources.json
+          jq -e '
+            keys == ["calendar","chat","chat-vue","dashboard","dashboard-vue","docs","editor","landing","saas","starter","starter-vue"]
+            and all(.[]; type == "string" and test("^[0-9a-f]{40}$"))
+          ' "$manifest" >/dev/null
+          matrix=$(jq -c 'to_entries | map({site: .key, sha: .value})' "$manifest")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: sources
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: ${{ fromJSON(needs.sources.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out canonical template
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: bx-shef/b24-ui-template-${{ matrix.site }}
+          ref: ${{ matrix.sha }}
+          path: template-source
+          persist-credentials: false
+      - name: Build and smoke-test
         env:
           SITE: ${{ matrix.site }}
+          SOURCE_SHA: ${{ matrix.sha }}
           TEMPLATES_GA4_ID: ${{ vars.TEMPLATES_GA4_ID }}
           TEMPLATES_METRIKA_ID: ${{ vars.TEMPLATES_METRIKA_ID }}
+        run: deploy/templates/build-image.sh template-source
+      - name: Publish tested image by build commit
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/staging/mock-first-templates-116'
+        env:
+          SITE: ${{ matrix.site }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          target=nuxt
-          if [[ $SITE == *-vue ]]; then target=vue; fi
-          image="ghcr.io/bx-shef/b24-ui-template-$SITE"
-          jq -n '{template: env.SITE, repository: env.GITHUB_REPOSITORY, sha: env.GITHUB_SHA,
-            runId: env.GITHUB_RUN_ID, number: env.GITHUB_RUN_NUMBER, attempt: env.GITHUB_RUN_ATTEMPT,
-            ga4: env.TEMPLATES_GA4_ID, metrika: env.TEMPLATES_METRIKA_ID}' > "staging/mock-first/$SITE/template-build.json"
-          cp "staging/mock-first/$SITE/template-build.json" "staging/mock-first/$SITE/public/template-build.json"
-          docker build --target "$target" -t "$image:$GITHUB_SHA" -f deploy/templates/Dockerfile "staging/mock-first/$SITE"
-          docker run -d --name template-test -p 127.0.0.1:3100:3000 "$image:$GITHUB_SHA"
-          curl -fSsL --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:3100/ -o /tmp/page
-          grep -qi '<html' /tmp/page
-          curl -fsS http://127.0.0.1:3100/template-build.json | jq -e '.sha == env.GITHUB_SHA and .template == env.SITE' >/dev/null
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker tag "$image:$GITHUB_SHA" "$image:staging"
-          docker push "$image:$GITHUB_SHA"
-          docker push "$image:staging"
+          docker push "ghcr.io/bx-shef/b24-ui-template-$SITE:$GITHUB_SHA"
+
+  promote:
+    needs: [sources, build]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/staging/mock-first-templates-116'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Promote the tested image set to staging
+        env:
+          SOURCES: ${{ needs.sources.outputs.matrix }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t sites < <(jq -r '.[].site' <<< "$SOURCES")
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for site in "${sites[@]}"; do
+            image="ghcr.io/bx-shef/b24-ui-template-$site"
+            docker pull "$image:$GITHUB_SHA"
+            source_sha=$(jq -r --arg site "$site" '.[] | select(.site == $site) | .sha' <<< "$SOURCES")
+            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.source"}}' "$image:$GITHUB_SHA") == "https://github.com/bx-shef/b24-ui-template-$site" ]]
+            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image:$GITHUB_SHA") == "$source_sha" ]]
+            docker tag "$image:$GITHUB_SHA" "$image:staging"
+          done
+          git fetch --depth=1 origin "$GITHUB_REF"
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- deploy/templates .github/workflows/template-images.yml; then
+            echo 'Skipping promotion because the staging build inputs changed'
+            exit 0
+          fi
+          for site in "${sites[@]}"; do
+            docker push "ghcr.io/bx-shef/b24-ui-template-$site:staging"
+          done
