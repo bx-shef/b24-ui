@@ -241,8 +241,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -271,8 +274,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -302,8 +308,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -388,10 +397,14 @@ props:
     - id: 'actions'
       items:
         - label: 'Поделиться'
+          icon: 'i-bx24-outline-share'
           children:
             - label: 'Почта'
+              icon: 'i-bx24-outline-mail'
             - label: 'Копировать'
+              icon: 'i-bx24-outline-copy'
             - label: 'Ссылка'
+              icon: 'i-bx24-outline-link'
   class: 'flex-1'
 ---
 ::
@@ -420,8 +433,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -455,8 +471,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -490,8 +509,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -523,8 +545,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -558,10 +583,14 @@ props:
     - id: 'actions'
       items:
         - label: 'Поделиться'
+          icon: 'i-bx24-outline-share'
           children:
             - label: 'Почта'
+              icon: 'i-bx24-outline-mail'
             - label: 'Копировать'
+              icon: 'i-bx24-outline-copy'
             - label: 'Ссылка'
+              icon: 'i-bx24-outline-link'
   class: 'flex-1'
 ---
 ::
@@ -593,10 +622,14 @@ props:
     - id: 'actions'
       items:
         - label: 'Поделиться'
+          icon: 'i-bx24-outline-share'
           children:
             - label: 'Почта'
+              icon: 'i-bx24-outline-mail'
             - label: 'Копировать'
+              icon: 'i-bx24-outline-copy'
             - label: 'Ссылка'
+              icon: 'i-bx24-outline-link'
   class: 'flex-1'
 ---
 ::
@@ -625,8 +658,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::

@@ -87,6 +87,7 @@ ignore:
   - description
 props:
   loading: true
+  icon: 'i-bx24-outline-file'
   title: Загрузка проектов
   description: Подождите, мы загружаем ваши проекты.
 ---
@@ -106,6 +107,7 @@ ignore:
   - loadingIcon
 props:
   loading: true
+  icon: 'i-bx24-outline-file'
   loadingIcon: i-bx24-main-rocket
   title: Загрузка проектов
   description: Подождите, мы загружаем ваши проекты.
@@ -131,8 +133,10 @@ props:
   description: 'Похоже, вы ещё не добавили ни одного проекта. Создайте проект, чтобы начать.'
   actions:
     - label: Создать
+      icon: 'i-bx24-actions-plus-30'
       color: air-primary
     - label: Обновить
+      icon: 'i-bx24-actions-refresh-6'
 ---
 ::
 
@@ -207,6 +211,7 @@ props:
   description: 'Вы всё прочитали. Новые уведомления появятся здесь.'
   actions:
     - label: Обновить
+      icon: 'i-bx24-actions-refresh-6'
 ---
 ::
 

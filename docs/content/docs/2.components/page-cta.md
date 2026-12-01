@@ -123,6 +123,7 @@ props:
     - label: 'Попробовать бесплатно'
       color: 'air-primary'
     - label: 'Узнать больше'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       color: 'air-tertiary'
 ---
 ::
@@ -150,6 +151,7 @@ props:
     - label: 'Попробовать бесплатно'
       color: 'air-primary'
     - label: 'Узнать больше'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       color: 'air-tertiary'
 ---
 ::
@@ -181,6 +183,7 @@ props:
     - label: 'Попробовать бесплатно'
       color: 'air-primary'
     - label: 'Узнать больше'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       color: 'air-tertiary'
 slots:
   default: |
@@ -215,6 +218,7 @@ props:
     - label: 'Попробовать бесплатно'
       color: 'air-primary'
     - label: 'Узнать больше'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       color: 'air-tertiary'
 slots:
   default: |

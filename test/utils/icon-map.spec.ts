@@ -101,6 +101,57 @@ const UNUSED_BY_SRC = new Set([
   '@bitrix24/b24icons-vue/common-b24/UserIcon'
 ])
 
+/**
+ * Map values chosen for the docs, not for `src/`: literals nuxt/ui writes into the
+ * `items` of its `::component-code` blocks (`i-lucide-calendar`, `i-lucide-map-pin`…),
+ * ported in «иконки в блоках кода как у nuxt/ui». Picked by meaning from
+ * `@bxshefby/icons-json`; `test/utils/docs-code-icons.spec.ts` checks the docs side.
+ * A closed set too — a new docs literal adds its row here in the same commit.
+ */
+const DOCS_EXAMPLES = new Set([
+  '@bitrix24/b24icons-vue/editor/FontSizeIcon',
+  '@bitrix24/b24icons-vue/main/DocumentIcon',
+  '@bitrix24/b24icons-vue/main/OpenBookIcon',
+  '@bitrix24/b24icons-vue/main/PlayCircleIcon',
+  '@bitrix24/b24icons-vue/main/RocketIcon',
+  '@bitrix24/b24icons-vue/main/SettingsIcon',
+  '@bitrix24/b24icons-vue/main/Video1Icon',
+  '@bitrix24/b24icons-vue/main/WindowIcon',
+  '@bitrix24/b24icons-vue/outline/AddPersonIcon',
+  '@bitrix24/b24icons-vue/outline/AlignCenterIcon',
+  '@bitrix24/b24icons-vue/outline/AlignLeftIcon',
+  '@bitrix24/b24icons-vue/outline/AlignRightIcon',
+  '@bitrix24/b24icons-vue/outline/BoldIcon',
+  '@bitrix24/b24icons-vue/outline/BoxIcon',
+  '@bitrix24/b24icons-vue/outline/CalendarIcon',
+  '@bitrix24/b24icons-vue/outline/CardIcon',
+  '@bitrix24/b24icons-vue/outline/CirclePlusIcon',
+  '@bitrix24/b24icons-vue/outline/ClockIcon',
+  '@bitrix24/b24icons-vue/outline/CloudDownloadIcon',
+  '@bitrix24/b24icons-vue/outline/CloudIcon',
+  '@bitrix24/b24icons-vue/outline/ContrastIcon',
+  '@bitrix24/b24icons-vue/outline/DatabaseIcon',
+  '@bitrix24/b24icons-vue/outline/DeliveryIcon',
+  '@bitrix24/b24icons-vue/outline/EditLIcon',
+  '@bitrix24/b24icons-vue/outline/HeadsetIcon',
+  '@bitrix24/b24icons-vue/outline/ItalicIcon',
+  '@bitrix24/b24icons-vue/outline/LinkIcon',
+  '@bitrix24/b24icons-vue/outline/LocationIcon',
+  '@bitrix24/b24icons-vue/outline/LockLIcon',
+  '@bitrix24/b24icons-vue/outline/LogOutIcon',
+  '@bitrix24/b24icons-vue/outline/MailIcon',
+  '@bitrix24/b24icons-vue/outline/MapIcon',
+  '@bitrix24/b24icons-vue/outline/MessageIcon',
+  '@bitrix24/b24icons-vue/outline/MusicIcon',
+  '@bitrix24/b24icons-vue/outline/PaletteIcon',
+  '@bitrix24/b24icons-vue/outline/QuestionIcon',
+  '@bitrix24/b24icons-vue/outline/ShareIcon',
+  '@bitrix24/b24icons-vue/outline/SmileIcon',
+  '@bitrix24/b24icons-vue/outline/ThreePersonsIcon',
+  '@bitrix24/b24icons-vue/outline/UnderlineIcon',
+  '@bitrix24/b24icons-vue/outline/UploadIcon'
+])
+
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
 /** Semantic key -> the `@bitrix24/b24icons-vue` component of the exact icon the dictionary resolves it to (`@bxshefby/icons-json` `legacy`). */
@@ -179,7 +230,7 @@ describe('icon-map', () => {
 
   it('references only icons the library itself uses', () => {
     const strays = entries
-      .filter(([, path]) => !usedInSrc.has(path) && !UNUSED_BY_SRC.has(path))
+      .filter(([, path]) => !usedInSrc.has(path) && !UNUSED_BY_SRC.has(path) && !DOCS_EXAMPLES.has(path))
       .map(([key, path]) => `${key}: ${path}`)
       .sort()
 
