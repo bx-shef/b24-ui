@@ -175,6 +175,8 @@ catalogs:
     '@internationalized/date': ^3.9.0
 
 overrides:
+  # GHSA-ghv9-86vm-4v8m: cross-spawn <7.1.0 (critical, pnpm audit в CI)
+  cross-spawn: ^7.1.0
   '@nuxt/cli': ^4.0.3
   '@nuxt/kit': ^4.7.0
   '@bxshefby/b24ui-nuxt': workspace:*
