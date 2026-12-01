@@ -211,8 +211,7 @@ export default defineNuxtModule<ModuleOptions>({
                 'code-group': 'ProseCodeGroup',
                 'code-icon': 'ProseCodeIcon',
                 'code-preview': 'ProseCodePreview',
-                // @todo add
-                // 'code-tree': 'ProseCodeTree',
+                'code-tree': 'ProseCodeTree',
                 'collapsible': 'ProseCollapsible',
                 'field': 'ProseField',
                 'field-group': 'ProseFieldGroup',
