@@ -9,7 +9,7 @@
 | [dashboard](dashboard/README.md) | Заказы интернет-магазина | [Открыть](https://dashboard.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-dashboard/pull/1) |
 | [dashboard-vue](dashboard-vue/README.md) | Заказы мебельной мастерской | [Открыть](https://dashboard-vue.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-dashboard-vue/pull/1) |
 | [docs](docs/README.md) | Справочник управляющего кофейней | [Открыть](https://docs.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-docs/pull/1) |
-| [landing](landing/README.md) | Кухня по вашим размерам | [Открыть](https://landing.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-landing/pull/1) |
+| [landing](landing/README.md) | Кухня по вашим размерам | [Проект](https://landing.templates.bx-shef.by/) · [Акция](https://landing.templates.bx-shef.by/offers) | [Изменения](https://github.com/bx-shef/b24-ui-template-landing/pull/1) |
 | [saas](saas/README.md) | Диспетчерская выездного сервиса | [Открыть](https://saas.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-saas/pull/1) |
 | [chat](chat/README.md) | Помощник оператора доставки | [Открыть](https://chat.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-chat/pull/1) |
 | [chat-vue](chat-vue/README.md) | Диалоги учебного центра | [Открыть](https://chat-vue.templates.bx-shef.by/) | [Изменения](https://github.com/bx-shef/b24-ui-template-chat-vue/pull/1) |

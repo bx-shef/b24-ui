@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const emit = defineEmits<{ complete: [] }>()
 defineProps<{ label: string; plan?: string }>()
 
 const fields = [
@@ -7,6 +8,11 @@ const fields = [
 ] as const
 const sent = ref(false)
 
+function complete() {
+  if (sent.value) return
+  sent.value = true
+  emit('complete')
+}
 function validate(values: Record<string, unknown>) {
   const errors = []
   if (!/^[^\s@]+@[^\s@][^\s.@]*\.[^\s@]+$/.test(String(values.email ?? '').trim())) {
@@ -21,6 +27,14 @@ function validate(values: Record<string, unknown>) {
 
 <template>
   <p v-if="plan">Тариф «{{ plan }}»</p>
-  <B24AuthForm class="max-w-md" :fields="[...fields]" :validate="validate" :validate-on="[]" :submit="{ label, color: 'air-primary' }" @input="sent = false" @submit="sent = true" />
-    <p v-if="sent" role="status">Форма заполнена. Данные остались в браузере.</p>
+  <B24AuthForm
+    class="max-w-md"
+    :fields="[...fields]"
+    :validate="validate"
+    :validate-on="[]"
+    :submit="{ label, color: 'air-primary' }"
+    @input="sent = false"
+    @submit="complete"
+  />
+  <p v-if="sent" role="status">Форма заполнена. Данные остались в браузере.</p>
 </template>

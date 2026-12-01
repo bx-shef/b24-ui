@@ -51,7 +51,7 @@ items:
     id: starter
     status: staging
     repository: bx-shef/b24-ui-template-starter
-    uiVersion: 2.16.1
+    uiVersion: 2.18.0
     sources:
       - https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d
       - https://github.com/bitrix24/starter-b24ui/tree/47045f3bc945dfb635df88b12446c8769bd5d925
@@ -72,7 +72,7 @@ items:
     id: starter-vue
     status: staging
     repository: bx-shef/b24-ui-template-starter-vue
-    uiVersion: 2.16.1
+    uiVersion: 2.18.0
     sources:
       - https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643
       - https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a
@@ -93,7 +93,7 @@ items:
     id: docs
     status: staging
     repository: bx-shef/b24-ui-template-docs
-    uiVersion: 2.16.1
+    uiVersion: 2.18.0
     sources:
       - https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc
     description: "Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни."
@@ -107,7 +107,7 @@ items:
     id: landing
     status: staging
     repository: bx-shef/b24-ui-template-landing
-    uiVersion: 2.16.1
+    uiVersion: 2.18.0
     sources:
       - https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0
     description: "Как проходит заказ кухни: от заявки на замер и согласования проекта до монтажа и приёмки."
@@ -115,13 +115,15 @@ items:
     links:
       - label: Открыть демо
         to: https://landing.templates.bx-shef.by/
+      - label: Акция на монтаж
+        to: https://landing.templates.bx-shef.by/offers
       - label: Исходный код
         to: https://github.com/bx-shef/b24-ui-template-landing
   - title: SaaS
     id: saas
     status: staging
     repository: bx-shef/b24-ui-template-saas
-    uiVersion: 2.16.1
+    uiVersion: 2.18.0
     sources:
       - https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1
     description: "Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков."
@@ -149,7 +151,7 @@ items:
     id: calendar
     status: staging
     repository: bx-shef/b24-ui-template-calendar
-    uiVersion: 2.16.1
+    uiVersion: 2.18.0
     sources:
       - https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3
     description: "Планировщик мебельной мастерской: проверьте неделю, назначьте замер, перенесите или отмените выезд."

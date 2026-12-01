@@ -79,6 +79,16 @@ const currency = (value: number) =>
     maximumFractionDigits: 0,
     minimumFractionDigits: 0
   }).format(value)
+const pageTitle = computed(
+  () => (section.value === 'Сделки' ? 'Заказы интернет-магазина' : section.value) + ' · Лавка заказов'
+)
+useSeoMeta({ title: () => pageTitle.value, ogTitle: () => pageTitle.value })
+async function openOrder(title: string) {
+  query.value = title
+  period.value = 'all'
+  document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'order_open' } }))
+  await navigateTo('/')
+}
 const menuOpen = ref(false)
 const collapsed = ref(false)
 </script>
@@ -119,9 +129,9 @@ const collapsed = ref(false)
           />
           <B24Button
             color="air-tertiary-no-accent"
-            label="Следующий пример"
+            label="Мебельная мастерская · Dashboard Vue"
             to="https://dashboard-vue.templates.bx-shef.by/"
-          /></nav
+          /><TemplateTools /></nav
       ></template>
     </B24DashboardSidebar>
     <B24DashboardPanel :b24ui="{ root: 'min-h-0' }">
@@ -224,7 +234,7 @@ const collapsed = ref(false)
             <B24Button label="Смоделировать ошибку" :disabled="loading" @click="refresh(true)" />
           </div>
         </section>
-        <WorkspaceDetails v-show="section !== 'Сделки'" :path="route.path" />
+        <WorkspaceDetails v-show="section !== 'Сделки'" :path="route.path" @open-order="openOrder" />
       </div> </B24DashboardPanel
   ></B24DashboardGroup>
 </template>

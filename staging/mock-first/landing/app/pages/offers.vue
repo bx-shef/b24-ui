@@ -10,9 +10,30 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
-  ogImageAlt: 'Кухня студии «Форма дерева»'
+  ogImage: 'https://landing.templates.bx-shef.by/og-offers.png',
+  ogImageAlt: 'Декабрьский монтаж кухни в Минске — скидка до 20%',
+  twitterImage: 'https://landing.templates.bx-shef.by/og-offers.png'
 })
 
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      textContent: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: 'https://landing.templates.bx-shef.by/offers',
+        about: {
+          '@type': 'Service',
+          name: 'Демонстрационное предложение на монтаж кухни',
+          areaServed: 'Минск'
+        }
+      })
+    }
+  ]
+})
 const segments = [
   { label: 'Первый заказ', value: 'new' },
   { label: 'Уже заказывали', value: 'existing' }
@@ -20,6 +41,7 @@ const segments = [
 const segment = computed({
   get: () => (route.query.segment === 'existing' ? 'existing' : 'new'),
   set: (value: string) => {
+    if (value === segment.value) return
     void router.replace({
       path: route.path,
       query: { ...route.query, segment: value },
@@ -27,6 +49,7 @@ const segment = computed({
     })
   }
 })
+watch(segment, () => trackAction('offer_segment_change'))
 const packages = [
   { title: 'Сборка', price: 400, description: 'Соберём шкафы, навесим фасады и отрегулируем петли.' },
   {
@@ -68,32 +91,55 @@ const rules = [
       'Мебель, техника, материалы и перенос коммуникаций в расчёт не входят. Пример рассчитан на монтаж в Минске.'
   }
 ]
+function selectPackage(pack: (typeof packages)[number]) {
+  chosen.value = pack
+  trackAction('select_package')
+}
+function submitRequest() {
+  if (sent.value) return
+  sent.value = true
+  trackAction('demo_lead_submit')
+}
 </script>
 
 <template>
   <main>
     <B24PageHero
       orientation="horizontal"
+      class="offer-hero"
+      :b24ui="{
+        container: 'py-8 sm:py-14 lg:py-20 gap-6 lg:gap-12',
+        title: 'text-4xl sm:text-6xl lg:text-7xl tracking-tight',
+        body: 'mt-5',
+        footer: 'mt-5'
+      }"
       title="Монтаж кухни со скидкой до 20%"
-      description="Подберите работы для вашей кухни. Скидка зависит от того, обращались ли вы в студию раньше."
+      description="Первый заказ — скидка 10% на работы. Уже заказывали кухню в студии? Скидка на монтаж составит 20%."
       :links="[
         { label: 'Посмотреть цены', to: section('#prices'), color: 'air-primary' },
         { label: 'Условия акции', to: section('#conditions'), color: 'air-secondary' }
       ]"
     >
       <template #headline>1–31 декабря 2026 · Минск · Демоакция</template>
+      <template #body
+        ><p class="offer-price" aria-live="polite">
+          <span>Сборка шкафов</span><strong>{{ amount(packages[0]!.price) }} BYN</strong><s>400 BYN</s>
+        </p></template
+      >
       <img
-        src="/kitchen.webp"
+        src="/installation.webp"
         width="1440"
-        height="810"
-        alt="Кухня с дубовыми фасадами и встроенной техникой"
-        class="w-full rounded-xl"
+        height="960"
+        alt="Мастер регулирует скрытую петлю кухонного шкафа"
+        class="work-photo"
+        fetchpriority="high"
       >
     </B24PageHero>
 
     <B24PageSection
       id="prices"
-      class="mx-2 scroll-mt-16 rounded-2xl bg-(--ui-color-bg-content-secondary) sm:mx-6"
+      class="studio-band scroll-mt-16"
+      :b24ui="{ container: 'py-10 sm:py-16 lg:py-20' }"
       title="Сколько стоит монтаж?"
       description="Выберите свой вариант, чтобы увидеть цену пакета работ со скидкой. Все суммы в белорусских рублях."
     >
@@ -115,7 +161,7 @@ const rules = [
             ><B24Button
               :to="section('#request')"
               :label="'Выбрать «' + pack.title + '»'"
-              @click="chosen = pack"
+              @click="selectPackage(pack)"
           /></template>
         </B24PageCard>
       </B24PageGrid>
@@ -137,7 +183,7 @@ const rules = [
           <B24Button
             :to="section('#request')"
             label="Запросить этот пакет"
-            @click="chosen = recommended!"
+            @click="selectPackage(recommended!)"
           />
         </B24PageCard>
       </div>
@@ -153,10 +199,11 @@ const rules = [
       description="Форма работает в деморежиме. Введите тестовый адрес."
     >
       <template #body
-        ><form class="grid gap-4 justify-items-start" @submit.prevent="sent = true">
+        ><form class="grid gap-4 justify-items-start" @submit.prevent="submitRequest">
           <p>{{ chosen.title }} · {{ amount(chosen.price) }} BYN</p>
           <label class="grid gap-1"
-            >Email для подтверждения <B24Input v-model="email" type="email" required
+            >Email для подтверждения
+            <B24Input v-model="email" type="email" required @focus.once="trackAction('form_start')"
           /></label>
           <B24Button label="Отправить заявку" type="submit" color="air-primary" />
           <p v-if="sent" role="status">Демо-заявка на пакет «{{ chosen.title }}» принята в браузере.</p>

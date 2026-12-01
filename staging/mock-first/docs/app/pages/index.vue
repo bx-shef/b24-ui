@@ -1,21 +1,43 @@
+<script setup lang="ts">
+const checks = reactive([
+  { label: 'Сверить кассу', done: false },
+  { label: 'Проверить кофемашину', done: false },
+  { label: 'Назначить ответственных', done: false }
+])
+const completed = computed(() => checks.filter((item) => item.done).length)
+</script>
 <template>
   <main>
     <B24PageHero
+      class="guide-hero"
+      headline="База знаний команды"
+      :b24ui="{
+        container: 'py-10 sm:py-14 lg:py-20 gap-8',
+        title: 'text-5xl sm:text-6xl lg:text-7xl tracking-tight'
+      }"
       title="Справочник управляющего кофейней"
-      description="Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни."
+      description="Старший бариста сверяет кассу и оборудование перед открытием, принимает поставку и передаёт незакрытые задачи следующей смене."
       orientation="horizontal"
       :links="[
         { to: '/guide/start', label: 'Открыть регламент смены', color: 'air-primary' },
         { to: '/guide/content', label: 'Приёмка поставки', color: 'air-secondary' }
       ]"
-      ><B24PageCard title="Перед открытием" description="Регламент старшего смены"
-        ><ol class="list-decimal ps-5">
-          <li>Подготовьте кассу и кофемашину.</li>
-          <li>Примите молоко и расходные материалы.</li>
-          <li>Назначьте ответственных за бар и зал.</li>
-        </ol></B24PageCard
-      ></B24PageHero
     >
+      <B24Card class="shift-checklist">
+        <header>
+          <p>Открытие кофейни</p>
+          <h2>Перед первой чашкой</h2>
+        </header>
+        <div v-for="item in checks" :key="item.label" class="shift-check">
+          <B24Checkbox
+            v-model="item.done"
+            :label="item.label"
+            @change="trackAction('checklist_change')"
+          />
+        </div>
+        <p aria-live="polite" class="shift-count">Готово {{ completed }} из {{ checks.length }}</p>
+      </B24Card>
+    </B24PageHero>
     <B24PageSection
       title="Регламенты кофейни"
       description="Выберите задачу, которую выполняет команда сейчас."

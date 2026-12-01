@@ -29,6 +29,10 @@
         to: 'https://landing.templates.bx-shef.by/'
       },
       {
+        label: 'Акция на монтаж',
+        to: 'https://landing.templates.bx-shef.by/offers'
+      },
+      {
         label: 'SaaS',
         to: 'https://saas.templates.bx-shef.by/'
       },
@@ -70,10 +74,6 @@
     :content="{ align: 'start', side: 'bottom', sideOffset: 4 }"
     :b24ui="{ content: 'w-[200px]', viewport: 'w-[200px]' }"
   >
-    <B24Button
-      label="Starter"
-      use-dropdown
-      class="truncate"
-    />
+    <B24Button label="Шаблоны" use-dropdown class="truncate" />
   </B24DropdownMenu>
 </template>

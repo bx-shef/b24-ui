@@ -1,6 +1,12 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth' })
-useSeoMeta({ title: 'Вход · Маршрут', robots: 'noindex, follow' })
+useSeoMeta({
+  title: 'Вход · Маршрут',
+  ogTitle: 'Вход в демо · Маршрут',
+  ogDescription: 'Демонстрационная форма выездного сервиса',
+  ogImageAlt: 'Вход в демо',
+  robots: 'noindex, follow'
+})
 </script>
 
 <template>

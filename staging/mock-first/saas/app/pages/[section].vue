@@ -10,6 +10,7 @@ const entry = computed(() => {
   return sections[section as keyof typeof sections]
 })
 useSeoMeta({
+  ogImageAlt: () => entry.value.title,
   title: () => entry.value.title + ' · Маршрут',
   ogTitle: () => entry.value.title + ' · Маршрут',
   description: () => entry.value.items[0]?.description,
