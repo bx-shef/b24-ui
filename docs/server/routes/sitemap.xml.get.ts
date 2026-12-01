@@ -6,6 +6,12 @@ function xmlEscape(str: string): string {
 
 // const DOMAIN = 'https://bitrix24.github.io/b24ui'
 
+/**
+ * Pages outside the `docs` collection that search engines should know about.
+ * `/dev-request/` is left out on purpose: it is `noindex`.
+ */
+const SITE_PAGES = ['/', '/templates/', '/vibecoding/', '/showcase/']
+
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const baseUrl = `${config.public.canonicalUrl}${config.public.baseUrl}`
@@ -20,8 +26,8 @@ export default defineEventHandler(async (event) => {
   // No `<lastmod>`: this route runs as a serverless function (no git, no source files) so a
   // truthful per-page date is unavailable, and a uniform build date is a signal search engines
   // learn to ignore. Omitting it lets them rely on their own crawl history instead.
-  const urls = pages.map(page =>
-    `  <url>\n    <loc>${xmlEscape(`${baseUrl}${page.path}/`)}</loc>\n  </url>`
+  const urls = [...SITE_PAGES, ...pages.map(page => `${page.path}/`)].map(path =>
+    `  <url>\n    <loc>${xmlEscape(`${baseUrl}${path}`)}</loc>\n  </url>`
   ).join('\n')
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
