@@ -8,19 +8,20 @@ export default {
     root: [
       'relative flex min-w-0 flex-col gap-1',
       'rounded-(--ui-border-radius-md)',
-      'bg-(--ui-color-design-plain-bg)',
-      'border border-(--ui-color-design-plain-stroke)'
+      'bg-(--ui-color-design-outline-na-bg)',
+      'border border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight)',
+      'text-(--ui-color-design-outline-na-content)'
     ].join(' '),
-    label: 'truncate text-(--ui-color-design-plain-na-content-secondary)',
+    label: 'truncate text-(--ui-color-design-outline-na-content-secondary)',
     body: 'flex min-w-0 items-baseline gap-2',
     value: [
       'min-w-0 truncate',
       'font-(--ui-font-weight-semi-bold)',
-      'text-(--ui-color-design-plain-content)'
+      'text-(--ui-color-design-outline-na-content)'
     ].join(' '),
     trend: 'inline-flex shrink-0 items-center',
     trendIcon: 'size-[16px] shrink-0',
-    hint: 'truncate text-(--ui-color-design-plain-na-content-secondary)'
+    hint: 'truncate text-(--ui-color-design-outline-na-content-secondary)'
   },
   variants: {
     size: {
