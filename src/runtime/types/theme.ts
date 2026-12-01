@@ -129,6 +129,7 @@ export interface ThemeDefaults {
   pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
   pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
   pricingTable?: Partial<ComponentTypes.PricingTableProps>
+  barList?: Partial<ComponentTypes.BarListProps>
   progress?: Partial<ComponentTypes.ProgressProps>
   progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
   /**
@@ -174,6 +175,7 @@ export interface ThemeDefaults {
   slideover?: Partial<ComponentTypes.SlideoverProps>
   // slider?: Partial<ComponentTypes.SliderProps> - move to range
   splitter?: Partial<ComponentTypes.SplitterProps>
+  stat?: Partial<ComponentTypes.StatProps>
   stepper?: Partial<ComponentTypes.StepperProps>
   switch?: Partial<ComponentTypes.SwitchProps>
   table?: Partial<ComponentTypes.TableProps>
