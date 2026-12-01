@@ -26,7 +26,9 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 - `b24-ui-get-component` — документация компонента с примерами
 - `b24-ui-get-component-metadata` — пропсы, слоты, события (без текста документации)
 - `b24-ui-get-example` — исходный код примера
-- `b24-ui-list-templates` / `b24-ui-get-template` — готовые шаблоны проектов
+- `b24-ui-list-templates` / `b24-ui-get-template` — готовые шаблоны проектов (точный `id` из списка — в `b24-ui-get-template`)
+
+Для Cursor, VS Code и других клиентов — [конфигурация подключения](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
 
 ## Основные правила (действуют всегда)
 
@@ -64,6 +66,7 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 - [card-pickers](references/recipes/card-pickers.md) — сетки карточек с иконкой и описанием для выбора варианта настройки или включения возможностей (`B24PageCardGroup`)
 - [settings](references/recipes/settings.md) — раскладки настроек: когда Switch, Radio, Checkbox или PageCardGroup, а также рецепт расширенного варианта `card` с картинкой предпросмотра, описанием и ссылкой «Подробнее»
 - [detail-panel](references/recipes/detail-panel.md) — боковые панели сведений о сущности: метаданные, переключаемые настройки и сгруппированные разделы рядом с основным видом
+- [mock-first-templates](references/recipes/mock-first-templates.md) — прототип по шаблону каталога на локальных данных с точкой подключения Bitrix24 Vibecoding
 - [task-form](references/recipes/task-form.md) — одноколоночная форма задачи с `B24Editor`, полями исполнителей, выбором даты и переносимым рядом второстепенных действий
 
 **Краткий справочник:**
@@ -182,3 +185,16 @@ app.mount('#app')
 
 > Добавьте `class="isolate"` корневому `<div id="app">` в `index.html`.
 > Для Inertia укажите `b24ui({ router: 'inertia' })` в `vite.config.ts`.
+
+## Шаблоны приложений и Vibecoding
+
+Для нового интерфейса вызовите `b24-ui-list-templates` и передайте точный
+`id` в `b24-ui-get-template`. Для Vue/Vite — `starter-vue`, `dashboard-vue`
+или `chat-vue`, для Nuxt — `starter`, `dashboard`, `docs`, `landing`, `saas`,
+`chat`, `calendar` или `editor`. Ссылки `sources` ведут на исходные шаблоны;
+импорты и API проверяйте по версии `@bxshefby/b24ui-nuxt`, которую использует
+проект.
+
+Начните с типизированных локальных данных. Для Vibecoding — [рецепт и готовый
+промпт](references/recipes/mock-first-templates.md) или MCP-промпт
+`b24-ui-plan-mock-template`.
