@@ -37,10 +37,8 @@ slots:
 ---
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   class: 'w-full my-0'
 hide:
   - class
@@ -60,10 +58,8 @@ slots:
 ignore:
   - icon
   - color
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   color: air-primary
   class: 'w-full my-0'
 hide:
@@ -87,10 +83,8 @@ ignore:
   - icon
   - color
   - target
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   to: '/docs/getting-started/installation/nuxt/'
   color: air-primary
   class: 'w-full my-0'

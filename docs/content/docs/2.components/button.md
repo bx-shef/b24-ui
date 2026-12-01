@@ -78,10 +78,8 @@ slots:
 prettier: true
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
   color: 'air-primary'
 slots:
@@ -96,11 +94,9 @@ slots:
 prettier: true
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   useDropdown: true
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
   color: 'air-primary'
 slots:
@@ -115,10 +111,8 @@ slots:
 prettier: true
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   aria-label: 'Запустить'
   size: md
   color: 'air-primary'

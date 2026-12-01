@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { collapseIconType } from '~~/shared/iconProp'
 import { upperFirst, camelCase, kebabCase } from 'scule'
 import type { ComponentMeta } from 'vue-component-meta'
 import * as theme from '#build/b24ui'
@@ -66,6 +67,7 @@ const metaProps: ComputedRef<ComponentMeta['props']> = computed(() => {
 
     // @ts-expect-error - Type is not correct
     prop.type = !prop.type.startsWith('boolean') && prop.schema?.kind === 'enum' && Object.keys(prop.schema.schema)?.length ? Object.values(prop.schema.schema).map(schema => schema?.type ? schema.type : schema).join(' | ') : prop.type
+    prop.type = collapseIconType(prop.type)
     return prop
   }).sort((a, b) => {
     if (a.name === 'as') {
@@ -136,8 +138,7 @@ const metaProps: ComputedRef<ComponentMeta['props']> = computed(() => {
           <HighlightInlineType v-if="prop.default" :type="prop.default" />
         </ProseTd>
         <ProseTd>
-          <HighlightInlineType v-if="prop.name.toLowerCase().includes('icon')" :type="'IconProp'" />
-          <HighlightInlineType v-else-if="prop.type" :type="prop.type" />
+          <HighlightInlineType v-if="prop.type" :type="prop.type" />
 
           <MDC v-if="prop.description" :value="prop.description" class="text-muted mt-1" :cache-key="`${kebabCase(route.path)}-${prop.name}-description`" />
 

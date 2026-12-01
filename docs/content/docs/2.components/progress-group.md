@@ -58,7 +58,7 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `value?: number`{lang="ts-type"}
 - `color?: "air-primary" | "air-primary-success" | "air-primary-alert" | "air-primary-copilot" | "air-primary-warning" | "air-secondary"`{lang="ts-type"}
 - `slot?: string`{lang="ts-type"}

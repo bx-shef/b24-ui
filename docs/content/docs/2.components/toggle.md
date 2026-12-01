@@ -66,7 +66,7 @@ ignore:
   - icon
   - aria-label
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   aria-label: Запуск
 ---
 ::

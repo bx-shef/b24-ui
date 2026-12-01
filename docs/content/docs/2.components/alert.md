@@ -55,10 +55,8 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: Внимание!
   description: Мы сразу сообщим менеджеру, что сделка не продвигается.
 ---
@@ -98,13 +96,11 @@ ignore:
   - description
   - icon
   - close
-cast:
-  icon: 'RocketIcon'
 props:
   color: 'air-primary'
   title: Внимание!
   description: Мы сразу сообщим менеджеру, что сделка не продвигается.
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   close: true
 ---
 ::
@@ -125,14 +121,12 @@ ignore:
   - description
   - icon
   - close
-cast:
-  icon: 'RocketIcon'
 props:
   inverted: true
   color: 'air-primary'
   title: Внимание!
   description: Мы сразу сообщим менеджеру, что сделка не продвигается.
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   close: true
 ---
 ::
@@ -144,17 +138,14 @@ props:
 ::component-code
 ---
 prettier: true
-ignore:
  - title
  - description
  - icon
-cast:
-  icon: 'RocketIcon'
 props:
   size: 'md'
   title: Внимание!
   description: Мы сразу сообщим менеджеру, что сделка не продвигается.
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
 ---
 ::
 

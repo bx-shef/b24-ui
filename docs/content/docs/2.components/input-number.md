@@ -291,15 +291,12 @@ ignore:
   - modelValue
   - incrementIcon
   - decrementIcon
-cast:
-  incrementIcon: 'RocketIcon'
-  decrementIcon: 'RocketIcon'
 external:
   - modelValue
 props:
   modelValue: 5
-  incrementIcon: 'RocketIcon'
-  decrementIcon: 'RocketIcon'
+  incrementIcon: i-bx24-main-rocket
+  decrementIcon: i-bx24-main-rocket
 ---
 ::
 

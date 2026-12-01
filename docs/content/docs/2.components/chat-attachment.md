@@ -217,10 +217,8 @@ ignore:
   - name
   - type
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   name: 'quarterly-report.pdf'
   type: 'application/pdf'
 ---

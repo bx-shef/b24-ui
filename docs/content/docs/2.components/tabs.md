@@ -41,7 +41,7 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- [`icon?: IconComponent`{lang="ts-type"}](#usage)
+- [`icon?: IconProp`{lang="ts-type"}](#usage)
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `badge?: string | number | BadgeProps`{lang="ts-type"}
 - `content?: string`{lang="ts-type"}

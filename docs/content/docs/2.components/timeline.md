@@ -61,7 +61,7 @@ props:
 - `date?: string`{lang="ts-type"}
 - `title?: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
-- [`icon?: IconComponent`{lang="ts-type"}](#with-alternating-layout)
+- [`icon?: IconProp`{lang="ts-type"}](#with-alternating-layout)
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `value?: string | number`{lang="ts-type"}
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)

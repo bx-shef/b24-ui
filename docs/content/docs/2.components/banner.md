@@ -43,10 +43,8 @@ class: '!p-0'
 ignore:
   - title
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
 ---
 ::
@@ -62,11 +60,9 @@ class: '!p-0'
 ignore:
   - icon
   - title
-cast:
-  icon: 'RocketIcon'
 props:
   color: 'air-secondary-alert'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
 ---
 ::
@@ -119,7 +115,7 @@ ignore:
   - closeIcon
 props:
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
-  closeIcon: 'CircleCrossIcon'
+  closeIcon: 'i-bx24-outline-circle-cross'
 ---
 #code
 
@@ -154,14 +150,12 @@ external:
   - actions
 externalTypes:
   - ButtonProps[]
-cast:
-  actions: 'ComponentWithIcon'
 props:
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
   actions:
     - label: Оформить подписку
       color: 'air-primary'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
     - label: Открыть сканер
       color: 'air-secondary-accent-2'
 ---

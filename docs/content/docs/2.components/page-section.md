@@ -86,12 +86,10 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Bitrix24. Ваше рабочее пространство.'
   description: 'Единая бесплатная платформа для управления командой и продажами: Bitrix24 бесшовно встраивается во все ваши бизнес-процессы и помогает управлять ими с максимальной точностью и эффективностью.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
 ---
 ::
 
@@ -101,7 +99,7 @@ props:
 
 - `title?: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `orientation?: 'horizontal' | 'vertical'`{lang="ts-type"}
 
 Можно передать любое свойство компонента [Link](/docs/components/link/#props), например `to`, `target` и другие.
@@ -161,12 +159,10 @@ ignore:
   - features
   - links
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Bitrix24. Ваше рабочее пространство.'
   description: 'Единая бесплатная платформа для управления командой и продажами: Bitrix24 бесшовно встраивается во все ваши бизнес-процессы и помогает управлять ими с максимальной точностью и эффективностью.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   orientation: horizontal
   features:
     - title: 'Онлайн-офис для всей команды'
@@ -211,13 +207,11 @@ ignore:
   - features
   - links
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   reverse: true
   title: 'Bitrix24. Ваше рабочее пространство.'
   description: 'Единая бесплатная платформа для управления командой и продажами: Bitrix24 бесшовно встраивается во все ваши бизнес-процессы и помогает управлять ими с максимальной точностью и эффективностью.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   orientation: horizontal
   features:
     - title: 'Онлайн-офис для всей команды'

@@ -165,10 +165,8 @@ props:
 ---
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
 ---
 ::
 
@@ -181,11 +179,9 @@ props:
 ignore:
   - range
   - separatorIcon
-cast:
-  separatorIcon: 'RocketIcon'
 props:
   range: true
-  separatorIcon: 'RocketIcon'
+  separatorIcon: i-bx24-main-rocket
 ---
 ::
 
