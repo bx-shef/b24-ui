@@ -59,6 +59,11 @@ describe('docs: ленивые примеры на страницах компо
     expect(src).toMatch(/<div v-else[^>]*h-\[260px\]/)
   })
 
+  it('Theme: пока MDCRenderer грузит чанки, место 260px держит fallback Suspense (иначе CLS у конца страницы, #218)', () => {
+    const src = read('components/content/ComponentThemeBody.vue')
+    expect(src).toMatch(/<Suspense v-if="ast">\s*<MDCRenderer[^>]*\/>\s*<template #fallback>\s*<div class="h-\[260px\]"/)
+  })
+
   it('Prettier: воркер создаётся при первом format(), а не при старте страницы', () => {
     const src = read('plugins/prettier.ts')
     expect(src).toContain('createPrettierWorkerApi(() => new PrettierWorker())')
