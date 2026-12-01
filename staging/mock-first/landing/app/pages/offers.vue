@@ -4,7 +4,7 @@ const router = useRouter()
 const section = (hash: string) => ({ path: route.path, query: route.query, hash })
 const title = 'Декабрьский монтаж кухни · Форма дерева'
 const description =
-  'Сравните стоимость сборки, подключения техники и установки кухни в Минске. Условия демонстрационного предложения для новых и постоянных клиентов.'
+  'Сравните стоимость сборки кухни, установки встроенной техники и подключения мойки в Минске. Условия демонстрационного предложения для новых и постоянных клиентов.'
 useSeoMeta({
   title,
   description,
@@ -45,7 +45,7 @@ const segment = computed({
     void router.replace({
       path: route.path,
       query: { ...route.query, segment: value },
-      hash: route.hash
+      hash: '#prices'
     })
   }
 })
@@ -78,7 +78,7 @@ const rules = [
   {
     label: 'Когда действует предложение?',
     content:
-      'Пример рассчитан на заявки с 1 по 31 декабря 2026 года включительно. Дату выезда согласуют после замера.'
+      'Пример рассчитан на заявки с 1 по 31 декабря 2026 года включительно. Дату монтажа согласуют после замера.'
   },
   {
     label: 'Кому положена скидка?',
@@ -92,6 +92,7 @@ const rules = [
   }
 ]
 function selectPackage(pack: (typeof packages)[number]) {
+  document.getElementById('request')?.focus({ preventScroll: true })
   chosen.value = pack
   trackAction('select_package')
 }
@@ -114,7 +115,7 @@ function submitRequest() {
         footer: 'mt-5'
       }"
       title="Монтаж кухни со скидкой до 20%"
-      description="Первый заказ — скидка 10% на работы. Уже заказывали кухню в студии? Скидка на монтаж составит 20%."
+      description="Первый заказ — скидка 10% на работы. Уже заказывали в студии? Скидка на монтаж составит 20%."
       :links="[
         { label: 'Посмотреть цены', to: section('#prices'), color: 'air-primary' },
         { label: 'Условия акции', to: section('#conditions'), color: 'air-secondary' }
@@ -194,6 +195,7 @@ function submitRequest() {
     </B24PageSection>
     <B24PageCTA
       id="request"
+      tabindex="-1"
       class="scroll-mt-16"
       title="Заявка на монтаж"
       description="Форма работает в деморежиме. Введите тестовый адрес."
