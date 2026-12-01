@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "657697d97a83b8ebb06f05bfa9dc18b276da5d4f",
+  "cursor": "6c162f755240e775e99ccdffe99d4c850cebd2eb",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -3982,6 +3982,36 @@
       "b24ui_sha": "352f0400c401f6f02591272ef06813174e875fa6",
       "decision": "port",
       "summary": "docs: чат «Спросить AI» — индикатор ожидания ChatIndicator (матрица точек) + B24ChatShimmer вместо B24ChatTool"
+    },
+    "f4379838f96abe1b8a29f2d542e88c67eb9fbc3d": {
+      "pr": 205,
+      "b24ui_sha": "f9f588d3",
+      "decision": "port",
+      "summary": "chore(deps): update all non-major dependencies (#7517) — перенесено подмножество, где b24ui стоял на прежней версии апстрима: @ai-sdk/vue ^4.0.184, ai ^7.0.184, @nuxt/cli ^4.1.0 (каталог и overrides), @nuxtjs/mcp-toolkit ^0.24.4, @regle/core и @regle/rules ^1.30.1, @tanstack/vue-virtual ^3.13.54, @unhead/vue ^3.5.4, eslint ^10.16.0, vite ^8.4.0, vitest ^5.1.2, vue-router ^5.5.3, packageManager pnpm@12.23.0. Сверх апстрима: override vite ^8.3.2 -> ^8.4.0 и rolldown ~1.2.11 -> ~1.3.2 (vite 8.4 требует rolldown ~1.3.2, иначе две копии rolldown), @vitest/coverage-v8 5.1.1 -> 5.1.2 (peer vitest точно 5.1.x). Сверка dep-parity на новом курсоре нашла расхождение, которого прошлый снимок не видел: @iconify/vue ^5.0.4 -> ^5.0.5, @nuxt/icon ^2.6.2 -> ^2.6.3 (у апстрима так и до этого коммита). CONTRIBUTING.md — pnpm 12.23.0. Не перенесено: пакетов нет у нас (@ai-sdk/anthropic, @ai-sdk/gateway, @iconify-json/*, @nuxt/fonts, @nuxtjs/robots, @nuxtjs/sitemap, nuxt-agent-discovery, nuxt-og-image, @vercel/speed-insights), nuxt-schema-org (исключение dep-parity, держим ^6.2.1), test/bundle/build.mjs (каталога test/bundle нет). cross-spawn override цел, pnpm audit --audit-level high чист."
+    },
+    "4334149f049baa5a0fdfe3588199b84ad5c2ff44": {
+      "pr": 205,
+      "b24ui_sha": "f9f588d3",
+      "decision": "n/a",
+      "summary": "docs(templates): add shop template (#7487) — n/a: шаблон Shopify-витрины nuxt-ui-templates, картинки docs/public/assets/templates/* (пересжатие и shop-*) и строка ui/shop в skills/nuxt-ui/references/guidelines/conventions.md. У b24ui свой каталог шаблонов (docs/content/templates.yml, репозитории bitrix24/templates-*), картинок апстрима нет, в нашем conventions.md списка create nuxt -t нет. Shopify-витрина для Битрикс24 не нужна; отметка — в bx-shef/b24-ui#172 (бизнес-шаблоны)."
+    },
+    "9f63da7f4f3c58717f9f7f85cbf0d93cdc9593df": {
+      "pr": 205,
+      "b24ui_sha": "f9f588d3",
+      "decision": "port",
+      "summary": "fix(ChatPromptSubmit): send instead of retry when the prompt holds a message after an error (#7490) — перенесено 1:1: utils/chat.ts ключ chatPromptQueueingInjectionKey -> chatPromptSubmitInjectionKey ({ queue, send }), ChatPrompt.vue hasDraft и provide, ChatPromptSubmit.vue: при status error и send — состояние ready (отправка вместо reload). Тесты апстрима в test/components/ChatPrompt.spec.ts (подпись кнопки у нас Send, не Send prompt). Документация chat-prompt.md и chat-prompt-submit.md — по-русски. Ключ внутренний (не экспортируется), API не меняется."
+    },
+    "edc0e7a81233f63db1d6a0db0865433c96bdb401": {
+      "pr": 205,
+      "b24ui_sha": "f9f588d3",
+      "decision": "port",
+      "summary": "docs(chat): keep the prompt enabled after an error (#7524) — перенесено, где у нас та же ошибка: docs/app/components/chat/Chat.vue (чат сайта: убран :error=\"error\" у B24ChatPrompt и error из useAIChat), примеры в chat-prompt.md и chat.md, абзац про очередь после error. У нас нет ChatPaletteContentSearchExample, ChatPaletteModalExample, SidebarChatExample, ThemeStudioViewChat, docs/content/templates/chat.md; плейграунды chat.vue и components/sidebar.vue не передают :error в ChatPrompt."
+    },
+    "6c162f755240e775e99ccdffe99d4c850cebd2eb": {
+      "pr": 205,
+      "b24ui_sha": "f9f588d3",
+      "decision": "n/a",
+      "summary": "docs: protect the AI routes with BotID (#7525) — n/a: BotID — сервис Vercel (пакет botid, плагин botid.client.ts, checkBotId() в /api/ai, /api/chat, /api/completion). Сайт b24ui развёрнут на своём сервере в docker, не на Vercel, зависимость не добавляем. Наш единственный AI-маршрут docs/server/api/ai.post.ts уже защищён: выключатель чата (404), ограничение частоты по адресу клиента, общее и суточное (createRateLimiter, 429 с retry-after); /api/chat и /api/completion у нас нет."
     }
   }
 }

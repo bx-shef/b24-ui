@@ -14,7 +14,7 @@ const root = process.cwd()
 const read = (path: string) => readFileSync(resolve(root, path), 'utf-8')
 
 interface Link { label: string, to: string, target?: string }
-interface Item {
+type Item = {
   id: string
   title: string
   framework: 'nuxt' | 'vue'
