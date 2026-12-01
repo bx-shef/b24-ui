@@ -34,8 +34,6 @@ jobs:
           - site: icons
             url: https://b24-icons.bx-shef.by
             chat: auto
-    env:
-      PW_DIR: ${{ runner.temp }}/pw
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,9 +50,10 @@ jobs:
         run: |
           v=$(sed -nE 's/^[[:space:]]+playwright-core:[[:space:]]*([0-9.]+).*/\1/p' pnpm-workspace.yaml)
           [ -n "$v" ] || { echo "нет версии playwright-core в pnpm-workspace.yaml"; exit 1; }
-          npm install --prefix "$PW_DIR" --no-save --no-audit --no-fund --ignore-scripts "playwright-core@$v"
+          echo "PW_DIR=$RUNNER_TEMP/pw" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund --ignore-scripts "playwright-core@$v"
           chrome=$(command -v google-chrome || true)
-          [ -n "$chrome" ] || node "$PW_DIR/node_modules/playwright-core/cli.js" install --with-deps chromium
+          [ -n "$chrome" ] || node "$RUNNER_TEMP/pw/node_modules/playwright-core/cli.js" install --with-deps chromium
           echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
 
       - name: Контракт ${{ matrix.site }}
@@ -67,7 +66,8 @@ jobs:
           PLAYWRIGHT_CORE="$PW_DIR/node_modules/playwright-core" \
             node test/smoke/site-contract.mjs --url "$URL" --site "$SITE" --chat "$CHAT" --screens screens \
             | tee contract.log
-        # Отчёт — в сводку прогона, чтобы утром читать без скачивания логов.
+
+      # Отчёт — в сводку прогона, чтобы утром читать без скачивания логов.
       - name: Сводка
         if: always()
         run: |
