@@ -29,7 +29,7 @@
         <div class="mt-2 flex flex-row flex-wrap items-start justify-between gap-2">
           <B24Button size="xs" color="air-primary" label="Действие 1" />
           <B24Button size="xs" color="air-secondary-accent-2" label="Действие 2" />
-          <B24Button size="xs" color="air-tertiary" icon="i-bx24-button-dots-black" />
+          <B24Button size="xs" color="air-tertiary" icon="i-bx24-button-dots" />
         </div>
       </div>
     </B24Advice>

@@ -133,14 +133,14 @@ defineShortcuts({
       />
       <B24Textarea
         :avatar="{ src: '/avatar/employee.png' }"
-        trailing-icon="i-bx24-button-task-black"
+        trailing-icon="i-bx24-button-task"
         placeholder="Avatar with trailing icon"
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"
       />
       <B24Textarea
         trailing
-        icon="i-bx24-button-task-black"
+        icon="i-bx24-button-task"
         placeholder="Loading trailing..."
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"

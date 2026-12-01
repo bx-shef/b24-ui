@@ -117,7 +117,7 @@ const groups = computed(() => [
               {
                 label: 'Share with everyone',
                 suffix: 'Share with everyone in the current directory or workspace.',
-                icon: 'i-bx24-button-share-black',
+                icon: 'i-bx24-button-share',
                 onSelect(e: Event) {
                   e.preventDefault()
 

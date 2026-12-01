@@ -43,7 +43,7 @@ const items = ref(['Prospecting', 'Presenting'])
     </div>
     <div class="flex-1 hidden sm:flex flex-row items-center justify-end gap-[12px]">
       <B24Button size="sm" icon="i-bx24-outline-settings-l" color="air-secondary-accent" />
-      <B24Button size="sm" icon="i-bx24-button-task-black" color="air-secondary-accent" />
+      <B24Button size="sm" icon="i-bx24-button-task" color="air-secondary-accent" />
     </div>
   </div>
 </template>

@@ -39,7 +39,7 @@ const categories = {
     {
       id: 'page',
       title: 'Страница',
-      icon: 'i-bx24-button-page-black'
+      icon: 'i-bx24-button-page'
     },
     {
       id: 'dashboard',

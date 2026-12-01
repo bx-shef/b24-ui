@@ -78,7 +78,7 @@ pnpm add @bxshefby/icons-json
 | Редактировать | `i-bx24-outline-edit-l` | `outline/EditLIcon` |
 | Добавить | `i-bx24-outline-plus-l` | `outline/PlusLIcon` |
 | Готово, выбрано | `i-bx24-outline-check-l` | `outline/CheckLIcon` |
-| Ещё действия (⋯) | `i-bx24-button-dots-black` | `button/DotsIcon` |
+| Ещё действия (⋯) | `i-bx24-button-dots` | `button/DotsIcon` |
 | Меню | `i-bx24-outline-hamburger-menu` | `outline/HamburgerMenuIcon` |
 | Раскрыть | `i-bx24-outline-chevron-down-l` | `outline/ChevronDownLIcon` |
 | Вперёд / назад | `i-bx24-outline-chevron-right-l`, `i-bx24-outline-chevron-left-l` | `outline/ChevronRightLIcon`, `outline/ChevronLeftLIcon` |

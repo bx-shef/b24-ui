@@ -67,7 +67,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
         >
           <div class="flex items-center gap-2">
             <B24Button label="Styled + themed" />
-            <B24Button label="With icon" icon="i-bx24-button-task-black" />
+            <B24Button label="With icon" icon="i-bx24-button-task" />
           </div>
         </B24Theme>
       </div>

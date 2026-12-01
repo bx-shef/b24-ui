@@ -6,7 +6,7 @@ defineProps<{
 const icons: Record<string, string> = {
   components: 'i-bx24-outline-apps',
   design: 'i-bx24-outline-palette',
-  a11y: 'i-bx24-button-eye-opened-black',
+  a11y: 'i-bx24-button-eye-opened',
   frameworks: 'i-bx24-editor-enclose-text-in-code-tag',
   dark: 'i-bx24-solid-moon',
   i18n: 'i-bx24-solid-earth'

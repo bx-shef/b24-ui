@@ -34,7 +34,7 @@ const items = [{
   date: '5 апреля 2025',
   title: 'Тестирование и развёртывание',
   description: 'Тестирование и оптимизация производительности. Приложение выложено в продакшн.',
-  icon: 'i-bx24-button-info-black',
+  icon: 'i-bx24-button-info',
   value: 'deployment'
 }] satisfies TimelineItem[]
 </script>

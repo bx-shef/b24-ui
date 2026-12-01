@@ -19,7 +19,7 @@ const items: TimelineItem[] = [{
 }, {
   date: '5 апреля 2025',
   title: 'Тестирование и развёртывание',
-  icon: 'i-bx24-button-info-black',
+  icon: 'i-bx24-button-info',
   value: 'deployment'
 }]
 </script>

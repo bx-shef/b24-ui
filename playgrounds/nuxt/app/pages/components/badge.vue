@@ -82,7 +82,7 @@ function onCloseClick(event: MouseEvent) {
       />
       <B24Badge
         :label="singleAttrs.square ? '' : 'Icon'"
-        icon="i-bx24-button-info-black"
+        icon="i-bx24-button-info"
         v-bind="{ ...singleAttrs, ...props }"
         :on-close-click="onCloseClick"
       />
