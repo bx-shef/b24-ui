@@ -51,10 +51,11 @@ defineShortcuts({
     />
 
     <template #right>
-      <!-- На широком экране — «Поиск» и сочетание клавиш (Ctrl K или ⌘K: B24Kbd показывает нужное по платформе без расхождения при гидрации), на узком — значок -->
-      <B24ContentSearchButton class="hidden lg:flex" :collapsed="false" size="sm" />
+      <!-- На широком экране — «Поиск» и сочетание клавиш (Ctrl K или ⌘K: B24Kbd показывает нужное по платформе без расхождения при гидрации), на узком — значок.
+           С xl, а не с lg: на 1024 px полная кнопка вместе с меню и переключателем выталкивала GitHub за край (контракт сайтов, #193) -->
+      <B24ContentSearchButton class="hidden xl:flex" :collapsed="false" size="sm" />
       <B24Tooltip text="Поиск" :kbds="['meta', 'K']" ignore-non-keyboard-focus>
-        <B24ContentSearchButton class="lg:hidden" />
+        <B24ContentSearchButton class="xl:hidden" />
       </B24Tooltip>
 
       <B24Tooltip v-if="chatEnabled" text="Спросить AI" :kbds="['meta', 'I']" ignore-non-keyboard-focus>

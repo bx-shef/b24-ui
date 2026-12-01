@@ -1,0 +1,85 @@
+name: Site contract 🧭
+
+# Общий контракт трёх сайтов семейства (bx-shef/b24-ui#193, .github/contributing/site-contract.md) — против продов,
+# все семь ширин, обе темы, снимки главной артефактом. Ночью и вручную; в PR не идёт: сайт SDK и Icons живут в своих
+# репозиториях, и их FAIL — повод для задачи там, а не красный PR здесь. Свой сайт в PR проверяет docs-image.yml
+# (локальная сборка). Отдельно от smoke.yml, чтобы известные расхождения соседей не прятали сбой запуска пакета.
+on:
+  schedule:
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-contract-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    # Как в smoke.yml: ubuntu-latest стал 26.04, Playwright 1.56 его не поддерживает (#125/#142).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: ui
+            url: https://b24-ui.bx-shef.by
+            chat: required
+          - site: sdk
+            url: https://b24-js-sdk.bx-shef.by
+            chat: auto
+          - site: icons
+            url: https://b24-icons.bx-shef.by
+            chat: auto
+    env:
+      PW_DIR: ${{ runner.temp }}/pw
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # Только playwright-core версии из каталога: зависимости репозитория скрипту не нужны.
+      - name: Playwright и браузер
+        run: |
+          v=$(sed -nE 's/^[[:space:]]+playwright-core:[[:space:]]*([0-9.]+).*/\1/p' pnpm-workspace.yaml)
+          [ -n "$v" ] || { echo "нет версии playwright-core в pnpm-workspace.yaml"; exit 1; }
+          npm install --prefix "$PW_DIR" --no-save --no-audit --no-fund --ignore-scripts "playwright-core@$v"
+          chrome=$(command -v google-chrome || true)
+          [ -n "$chrome" ] || node "$PW_DIR/node_modules/playwright-core/cli.js" install --with-deps chromium
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+
+      - name: Контракт ${{ matrix.site }}
+        env:
+          SITE: ${{ matrix.site }}
+          URL: ${{ matrix.url }}
+          CHAT: ${{ matrix.chat }}
+        run: |
+          set -o pipefail
+          PLAYWRIGHT_CORE="$PW_DIR/node_modules/playwright-core" \
+            node test/smoke/site-contract.mjs --url "$URL" --site "$SITE" --chat "$CHAT" --screens screens \
+            | tee contract.log
+        # Отчёт — в сводку прогона, чтобы утром читать без скачивания логов.
+      - name: Сводка
+        if: always()
+        run: |
+          { echo "### ${{ matrix.site }}"; echo '```'; grep -E '^ FAIL|^ {8}|: (FAIL|контракт)' contract.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Снимки
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-contract-${{ matrix.site }}
+          path: |
+            screens/
+            contract.log
+          retention-days: 14
+          if-no-files-found: ignore
