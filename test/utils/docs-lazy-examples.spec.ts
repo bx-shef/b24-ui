@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 
@@ -7,6 +7,9 @@ import { describe, it, expect } from 'vitest'
  * на сервере, а гидратируются по видимости. Проверка по исходникам — страницы собирает Nuxt.
  */
 const read = (path: string) => readFileSync(resolve(__dirname, '../../docs/app', path), 'utf8')
+
+// исходник без комментариев: проверки смотрят на код, а не на пояснения
+const code = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
 
 const SECTIONS = ['Code', 'Example', 'Props', 'Slots', 'Emits', 'Theme']
 
@@ -23,10 +26,31 @@ describe('docs: ленивые примеры на страницах компо
     })
   }
 
-  it('Code/Example: разобранный пример берётся из payload (иначе mismatch и повторный разбор в браузере)', () => {
+  it('Code/Example: дерево разбора кода не уходит в payload (#193), код рисует CodeMarkdown', () => {
+    // AST примера в useAsyncData — 150–390 КБ на пример, 4,4 МБ __NUXT_DATA__ на странице Table
     for (const name of ['Code', 'Example']) {
-      expect(read(`components/content/Component${name}Body.vue`)).toContain('getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key]')
+      const src = code(read(`components/content/Component${name}Body.vue`))
+      expect(src).toContain('<CodeMarkdown')
+      expect(src).not.toContain('MDCRenderer')
+      expect(src).not.toContain('cachedParseMarkdown')
     }
+    const block = code(read('components/CodeMarkdown.vue'))
+    // сервер разбирает обычным await, без хранилищ payload
+    expect(block).toMatch(/if \(import\.meta\.server\) \{\s*ast\.value = await parse\(/)
+    expect(block).not.toMatch(/\b(?:useAsyncData|useLazyAsyncData|useFetch|useState)\b/)
+    // при гидрации разметка сервера берётся как есть: пустой Static-узел на число её узлов
+    expect(block).toContain('createStaticVNode(\'\', adoptCount)')
+    expect(block).toContain('getCurrentInstance()?.vnode.el')
+  })
+
+  it('Разбор markdown в useAsyncData — только с server: false (иначе AST в payload)', () => {
+    const files = readdirSync(resolve(__dirname, '../../docs/app'), { recursive: true, encoding: 'utf8' })
+      .filter(file => /\.(?:vue|ts)$/.test(file) && !file.startsWith('composables/cachedParseMarkdown'))
+    const offenders = files.filter((file) => {
+      const src = code(read(file))
+      return /\b(?:useAsyncData|useLazyAsyncData)\b/.test(src) && /\b(?:cachedParseMarkdown|parseMarkdown)\(/.test(src) && !src.includes('server: false')
+    })
+    expect(offenders).toEqual([])
   })
 
   it('Theme: код темы не рендерится на сервере, но оставляет элемент для наблюдателя видимости', () => {

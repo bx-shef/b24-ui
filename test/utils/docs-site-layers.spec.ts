@@ -5,12 +5,12 @@ import { describe, it, expect } from 'vitest'
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
 describe('docs site: гидрация и слои', () => {
-  it('ключ useAsyncData примера одинаков на сервере и в браузере', () => {
-    // Date.now() в ключе давал «Hydration node mismatch» на каждом примере ComponentCode.
+  it('у кода примера нет ключа useAsyncData, который мог бы разойтись на сервере и в браузере', () => {
+    // Date.now() в ключе давал «Hydration node mismatch» на каждом примере ComponentCode; код рисует
+    // CodeMarkdown без useAsyncData (#193) — ключа и его расхождения нет
     const code = read('docs/app/components/content/ComponentCodeBody.vue')
-    const keyLine = code.split('\n').find(line => line.includes('const codeKey'))!
-    expect(keyLine).toContain('helperForChangeComponentProps')
-    expect(code).toMatch(/const helperForChangeComponentProps = ref\(0\)/)
+    expect(code).not.toContain('const codeKey')
+    expect(code).toContain('<CodeMarkdown')
     expect(code).not.toMatch(/Date\.now\(\)/)
   })
 
