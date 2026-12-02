@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://dashboard.templates.bx-shef.by/sitemap.xml

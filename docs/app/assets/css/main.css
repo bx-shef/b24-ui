@@ -15,7 +15,6 @@
  * needed scanning either.
  */
 @source "../../..";
-@source "../../../../staging/mock-first";
 @source "../../../../src";
 @source "../../../content/**/*";
 

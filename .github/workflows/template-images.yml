@@ -38,35 +38,49 @@ jobs:
           matrix=$(jq -c 'to_entries | map({site: .key, sha: .value})' "$manifest")
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
-  build:
+  check:
+    if: github.event_name == 'pull_request'
     needs: sources
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      packages: write
-    strategy:
+    strategy: &image-matrix
       fail-fast: false
       max-parallel: 3
       matrix:
         include: ${{ fromJSON(needs.sources.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - &checkout-deployment
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Check out canonical template
+      - &checkout-template
+        name: Check out canonical template
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: bx-shef/b24-ui-template-${{ matrix.site }}
           ref: ${{ matrix.sha }}
           path: template-source
           persist-credentials: false
-      - name: Build and smoke-test
+      - &check-image
+        name: Build and smoke-test
         env:
           SITE: ${{ matrix.site }}
           SOURCE_SHA: ${{ matrix.sha }}
           TEMPLATES_GA4_ID: ${{ vars.TEMPLATES_GA4_ID }}
           TEMPLATES_METRIKA_ID: ${{ vars.TEMPLATES_METRIKA_ID }}
         run: deploy/templates/build-image.sh template-source
+
+  build:
+    if: github.event_name == 'push'
+    needs: sources
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    strategy: *image-matrix
+    steps:
+      - *checkout-deployment
+      - *checkout-template
+      - *check-image
       - name: Publish tested image by build commit
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/staging/mock-first-templates-116'
         env:

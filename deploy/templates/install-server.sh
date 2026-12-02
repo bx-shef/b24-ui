@@ -108,9 +108,15 @@ for site in "${sites[@]}"; do
     if [ ! -s "/certs/$d.dhparam.pem" ]; then
       cp /certs/b24-js-sdk.bx-shef.by.dhparam.pem "/certs/$d.dhparam.pem"
     fi' sh "$domain"
+  body_limit=1m
+  case "$site" in
+    chat|chat-vue) body_limit=12m ;;
+    editor) body_limit=3m ;;
+  esac
   cat >> "$tmp/https" <<NGINX
 server {
   listen 443 ssl;
+  client_max_body_size $body_limit;
   server_name $domain;
   ssl_certificate /etc/nginx/certs/$domain.crt;
   ssl_certificate_key /etc/nginx/certs/$domain.key;
@@ -118,6 +124,8 @@ server {
   location / {
     set \$backend b24-ui-template-$site:3000;
     proxy_pass http://\$backend;
+    proxy_set_header Host \$host;
+    proxy_set_header X-Forwarded-Proto \$scheme;
     proxy_buffering off;
   }
 }
