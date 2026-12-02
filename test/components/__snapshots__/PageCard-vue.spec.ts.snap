@@ -2,6 +2,7 @@
 
 exports[`PageCard > renders with as correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <!--v-if-->
   </div>
@@ -11,6 +12,7 @@ exports[`PageCard > renders with as correctly 1`] = `
 
 exports[`PageCard > renders with as object correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -28,6 +30,7 @@ exports[`PageCard > renders with as object correctly 1`] = `
 
 exports[`PageCard > renders with b24ui correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -47,6 +50,7 @@ exports[`PageCard > renders with b24ui correctly 1`] = `
 
 exports[`PageCard > renders with body slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -63,6 +67,7 @@ exports[`PageCard > renders with body slot correctly 1`] = `
 
 exports[`PageCard > renders with class correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) rounded-xl">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -82,6 +87,7 @@ exports[`PageCard > renders with class correctly 1`] = `
 
 exports[`PageCard > renders with default slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -101,6 +107,7 @@ exports[`PageCard > renders with default slot correctly 1`] = `
 
 exports[`PageCard > renders with description correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -118,6 +125,7 @@ exports[`PageCard > renders with description correctly 1`] = `
 
 exports[`PageCard > renders with description slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -137,6 +145,7 @@ exports[`PageCard > renders with description slot correctly 1`] = `
 
 exports[`PageCard > renders with footer slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -156,6 +165,7 @@ exports[`PageCard > renders with footer slot correctly 1`] = `
 
 exports[`PageCard > renders with header slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <div data-slot="header" class="mb-4">Header slot</div>
@@ -175,6 +185,7 @@ exports[`PageCard > renders with header slot correctly 1`] = `
 
 exports[`PageCard > renders with highlight color air-primary correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -194,6 +205,7 @@ exports[`PageCard > renders with highlight color air-primary correctly 1`] = `
 
 exports[`PageCard > renders with highlight color air-primary correctly 2`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -213,6 +225,7 @@ exports[`PageCard > renders with highlight color air-primary correctly 2`] = `
 
 exports[`PageCard > renders with highlight color air-primary-alert correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-alert-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -232,6 +245,7 @@ exports[`PageCard > renders with highlight color air-primary-alert correctly 1`]
 
 exports[`PageCard > renders with highlight color air-primary-copilot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-copilot-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -251,6 +265,7 @@ exports[`PageCard > renders with highlight color air-primary-copilot correctly 1
 
 exports[`PageCard > renders with highlight color air-primary-success correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-success-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -270,6 +285,7 @@ exports[`PageCard > renders with highlight color air-primary-success correctly 1
 
 exports[`PageCard > renders with highlight color air-primary-warning correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-warning-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -289,6 +305,7 @@ exports[`PageCard > renders with highlight color air-primary-warning correctly 1
 
 exports[`PageCard > renders with highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -308,6 +325,7 @@ exports[`PageCard > renders with highlight correctly 1`] = `
 
 exports[`PageCard > renders with icon correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -324,6 +342,7 @@ exports[`PageCard > renders with icon correctly 1`] = `
 
 exports[`PageCard > renders with leading slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -341,6 +360,7 @@ exports[`PageCard > renders with leading slot correctly 1`] = `
 
 exports[`PageCard > renders with orientation horizontal correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6 lg:grid-cols-2 lg:items-center">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -360,6 +380,7 @@ exports[`PageCard > renders with orientation horizontal correctly 1`] = `
 
 exports[`PageCard > renders with orientation horizontal reverse correctly 1`] = `
 "<div data-orientation="horizontal" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6 lg:grid-cols-2 lg:items-center">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start order-last">
       <!--v-if-->
@@ -379,6 +400,7 @@ exports[`PageCard > renders with orientation horizontal reverse correctly 1`] = 
 
 exports[`PageCard > renders with orientation vertical correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -398,6 +420,7 @@ exports[`PageCard > renders with orientation vertical correctly 1`] = `
 
 exports[`PageCard > renders with orientation vertical reverse correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start order-last">
       <!--v-if-->
@@ -417,7 +440,7 @@ exports[`PageCard > renders with orientation vertical reverse correctly 1`] = `
 
 exports[`PageCard > renders with spotlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-color-bg-content-primary)/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-color-bg-content-primary)/90 edge-dark:hidden edge-light:hidden"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -437,6 +460,7 @@ exports[`PageCard > renders with spotlight correctly 1`] = `
 
 exports[`PageCard > renders with title correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -454,6 +478,7 @@ exports[`PageCard > renders with title correctly 1`] = `
 
 exports[`PageCard > renders with title slot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -473,6 +498,7 @@ exports[`PageCard > renders with title slot correctly 1`] = `
 
 exports[`PageCard > renders with to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <!--v-if-->
   </div><a href="https://github.com/bitrix24" rel="noopener noreferrer" aria-label="Card link" class="focus:outline-none peer"><span class="absolute inset-0" aria-hidden="true"></span></a>
@@ -481,6 +507,7 @@ exports[`PageCard > renders with to correctly 1`] = `
 
 exports[`PageCard > renders with variant filled correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-bg) border-(--ui-color-design-filled-stroke) border-(length:--ui-design-filled-stroke-weight) text-(--ui-color-design-filled-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -500,6 +527,7 @@ exports[`PageCard > renders with variant filled correctly 1`] = `
 
 exports[`PageCard > renders with variant filled highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-bg) border-(--ui-color-design-filled-stroke) border-(length:--ui-design-filled-stroke-weight) text-(--ui-color-design-filled-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -519,6 +547,7 @@ exports[`PageCard > renders with variant filled highlight correctly 1`] = `
 
 exports[`PageCard > renders with variant filled to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-bg) border-(--ui-color-design-filled-stroke) border-(length:--ui-design-filled-stroke-weight) text-(--ui-color-design-filled-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-filled-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -537,6 +566,7 @@ exports[`PageCard > renders with variant filled to correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-alert correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-alert-bg) border-(--ui-color-design-filled-alert-stroke) border-(length:--ui-design-filled-alert-stroke-weight) text-(--ui-color-design-filled-alert-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -556,6 +586,7 @@ exports[`PageCard > renders with variant filled-alert correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-alert highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-alert-bg) border-(--ui-color-design-filled-alert-stroke) border-(length:--ui-design-filled-alert-stroke-weight) text-(--ui-color-design-filled-alert-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -575,6 +606,7 @@ exports[`PageCard > renders with variant filled-alert highlight correctly 1`] = 
 
 exports[`PageCard > renders with variant filled-alert to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-alert-bg) border-(--ui-color-design-filled-alert-stroke) border-(length:--ui-design-filled-alert-stroke-weight) text-(--ui-color-design-filled-alert-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-filled-alert-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -593,6 +625,7 @@ exports[`PageCard > renders with variant filled-alert to correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-black correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-black-bg) border-(--ui-color-design-filled-black-stroke) border-(length:--ui-design-filled-black-stroke-weight) text-(--ui-color-design-filled-black-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -612,6 +645,7 @@ exports[`PageCard > renders with variant filled-black correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-black highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-black-bg) border-(--ui-color-design-filled-black-stroke) border-(length:--ui-design-filled-black-stroke-weight) text-(--ui-color-design-filled-black-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -631,6 +665,7 @@ exports[`PageCard > renders with variant filled-black highlight correctly 1`] = 
 
 exports[`PageCard > renders with variant filled-black to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-black-bg) border-(--ui-color-design-filled-black-stroke) border-(length:--ui-design-filled-black-stroke-weight) text-(--ui-color-design-filled-black-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-filled-black-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -649,6 +684,7 @@ exports[`PageCard > renders with variant filled-black to correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-copilot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-copilot-bg) border-(--ui-color-design-filled-copilot-stroke) border-(length:--ui-design-filled-copilot-stroke-weight) text-(--ui-color-design-filled-copilot-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -668,6 +704,7 @@ exports[`PageCard > renders with variant filled-copilot correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-copilot highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-copilot-bg) border-(--ui-color-design-filled-copilot-stroke) border-(length:--ui-design-filled-copilot-stroke-weight) text-(--ui-color-design-filled-copilot-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -687,6 +724,7 @@ exports[`PageCard > renders with variant filled-copilot highlight correctly 1`] 
 
 exports[`PageCard > renders with variant filled-copilot to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-copilot-bg) border-(--ui-color-design-filled-copilot-stroke) border-(length:--ui-design-filled-copilot-stroke-weight) text-(--ui-color-design-filled-copilot-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-filled-copilot-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -705,6 +743,7 @@ exports[`PageCard > renders with variant filled-copilot to correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-no-accent correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-na-bg) border-(--ui-color-design-filled-na-stroke) border-(length:--ui-design-filled-na-stroke-weight) text-(--ui-color-design-filled-na-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -724,6 +763,7 @@ exports[`PageCard > renders with variant filled-no-accent correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-no-accent highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-na-bg) border-(--ui-color-design-filled-na-stroke) border-(length:--ui-design-filled-na-stroke-weight) text-(--ui-color-design-filled-na-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -743,6 +783,7 @@ exports[`PageCard > renders with variant filled-no-accent highlight correctly 1`
 
 exports[`PageCard > renders with variant filled-no-accent to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-na-bg) border-(--ui-color-design-filled-na-stroke) border-(length:--ui-design-filled-na-stroke-weight) text-(--ui-color-design-filled-na-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-filled-na-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -761,6 +802,7 @@ exports[`PageCard > renders with variant filled-no-accent to correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-success correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-success-bg) border-(--ui-color-design-filled-success-stroke) border-(length:--ui-design-filled-success-stroke-weight) text-(--ui-color-design-filled-success-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -780,6 +822,7 @@ exports[`PageCard > renders with variant filled-success correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-success highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-success-bg) border-(--ui-color-design-filled-success-stroke) border-(length:--ui-design-filled-success-stroke-weight) text-(--ui-color-design-filled-success-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -799,6 +842,7 @@ exports[`PageCard > renders with variant filled-success highlight correctly 1`] 
 
 exports[`PageCard > renders with variant filled-success to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-success-bg) border-(--ui-color-design-filled-success-stroke) border-(length:--ui-design-filled-success-stroke-weight) text-(--ui-color-design-filled-success-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-filled-success-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -817,6 +861,7 @@ exports[`PageCard > renders with variant filled-success to correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-warning correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-warning-bg) border-(--ui-color-design-filled-warning-stroke) border-(length:--ui-design-filled-warning-stroke-weight) text-(--ui-color-design-filled-warning-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -836,6 +881,7 @@ exports[`PageCard > renders with variant filled-warning correctly 1`] = `
 
 exports[`PageCard > renders with variant filled-warning highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-warning-bg) border-(--ui-color-design-filled-warning-stroke) border-(length:--ui-design-filled-warning-stroke-weight) text-(--ui-color-design-filled-warning-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -855,6 +901,7 @@ exports[`PageCard > renders with variant filled-warning highlight correctly 1`] 
 
 exports[`PageCard > renders with variant filled-warning to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-filled-warning-bg) border-(--ui-color-design-filled-warning-stroke) border-(length:--ui-design-filled-warning-stroke-weight) text-(--ui-color-design-filled-warning-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-filled-warning-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -873,6 +920,7 @@ exports[`PageCard > renders with variant filled-warning to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -892,6 +940,7 @@ exports[`PageCard > renders with variant outline correctly 1`] = `
 
 exports[`PageCard > renders with variant outline highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -911,6 +960,7 @@ exports[`PageCard > renders with variant outline highlight correctly 1`] = `
 
 exports[`PageCard > renders with variant outline to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -929,6 +979,7 @@ exports[`PageCard > renders with variant outline to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-accent correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-a1-bg) border-(--ui-color-design-outline-a1-stroke) border-(length:--ui-design-outline-a1-stroke-weight) text-(--ui-color-design-outline-a1-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -948,6 +999,7 @@ exports[`PageCard > renders with variant outline-accent correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-accent highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-a1-bg) border-(--ui-color-design-outline-a1-stroke) border-(length:--ui-design-outline-a1-stroke-weight) text-(--ui-color-design-outline-a1-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -967,6 +1019,7 @@ exports[`PageCard > renders with variant outline-accent highlight correctly 1`] 
 
 exports[`PageCard > renders with variant outline-accent to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-a1-bg) border-(--ui-color-design-outline-a1-stroke) border-(length:--ui-design-outline-a1-stroke-weight) text-(--ui-color-design-outline-a1-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-a1-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -985,6 +1038,7 @@ exports[`PageCard > renders with variant outline-accent to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-accent-2 correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-a2-bg) border-(--ui-color-design-outline-a2-stroke) border-(length:--ui-design-outline-a2-stroke-weight) text-(--ui-color-design-outline-a2-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1004,6 +1058,7 @@ exports[`PageCard > renders with variant outline-accent-2 correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-accent-2 highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-a2-bg) border-(--ui-color-design-outline-a2-stroke) border-(length:--ui-design-outline-a2-stroke-weight) text-(--ui-color-design-outline-a2-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1023,6 +1078,7 @@ exports[`PageCard > renders with variant outline-accent-2 highlight correctly 1`
 
 exports[`PageCard > renders with variant outline-accent-2 to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-a2-bg) border-(--ui-color-design-outline-a2-stroke) border-(length:--ui-design-outline-a2-stroke-weight) text-(--ui-color-design-outline-a2-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-a2-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1041,6 +1097,7 @@ exports[`PageCard > renders with variant outline-accent-2 to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-alert correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-alert-bg) border-(--ui-color-design-outline-alert-stroke) border-(length:--ui-design-outline-alert-stroke-weight) text-(--ui-color-design-outline-alert-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1060,6 +1117,7 @@ exports[`PageCard > renders with variant outline-alert correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-alert highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-alert-bg) border-(--ui-color-design-outline-alert-stroke) border-(length:--ui-design-outline-alert-stroke-weight) text-(--ui-color-design-outline-alert-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1079,6 +1137,7 @@ exports[`PageCard > renders with variant outline-alert highlight correctly 1`] =
 
 exports[`PageCard > renders with variant outline-alert to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-alert-bg) border-(--ui-color-design-outline-alert-stroke) border-(length:--ui-design-outline-alert-stroke-weight) text-(--ui-color-design-outline-alert-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-alert-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1097,6 +1156,7 @@ exports[`PageCard > renders with variant outline-alert to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-alt correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg-alt) border-(--ui-color-design-outline-content-divider) border-(length:--ui-design-outline-stroke-weight-alt) text-(--ui-color-design-outline-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1116,6 +1176,7 @@ exports[`PageCard > renders with variant outline-alt correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-alt highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg-alt) border-(--ui-color-design-outline-content-divider) border-(length:--ui-design-outline-stroke-weight-alt) text-(--ui-color-design-outline-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1135,6 +1196,7 @@ exports[`PageCard > renders with variant outline-alt highlight correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-alt to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg-alt) border-(--ui-color-design-outline-content-divider) border-(length:--ui-design-outline-stroke-weight-alt) text-(--ui-color-design-outline-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-bg-alt)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1153,6 +1215,7 @@ exports[`PageCard > renders with variant outline-alt to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-copilot correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-copilot-bg) border-(--ui-color-design-outline-copilot-stroke) border-(length:--ui-design-outline-copilot-stroke-weight) text-(--ui-color-design-outline-copilot-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1172,6 +1235,7 @@ exports[`PageCard > renders with variant outline-copilot correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-copilot highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-copilot-bg) border-(--ui-color-design-outline-copilot-stroke) border-(length:--ui-design-outline-copilot-stroke-weight) text-(--ui-color-design-outline-copilot-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1191,6 +1255,7 @@ exports[`PageCard > renders with variant outline-copilot highlight correctly 1`]
 
 exports[`PageCard > renders with variant outline-copilot to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-copilot-bg) border-(--ui-color-design-outline-copilot-stroke) border-(length:--ui-design-outline-copilot-stroke-weight) text-(--ui-color-design-outline-copilot-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-copilot-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1209,6 +1274,7 @@ exports[`PageCard > renders with variant outline-copilot to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-no-accent correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1228,6 +1294,7 @@ exports[`PageCard > renders with variant outline-no-accent correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-no-accent highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1247,6 +1314,7 @@ exports[`PageCard > renders with variant outline-no-accent highlight correctly 1
 
 exports[`PageCard > renders with variant outline-no-accent to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-na-bg) border-(--ui-color-design-outline-na-stroke) border-(length:--ui-design-outline-na-stroke-weight) text-(--ui-color-design-outline-na-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-na-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1265,6 +1333,7 @@ exports[`PageCard > renders with variant outline-no-accent to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-success correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-success-bg) border-(--ui-color-design-outline-success-stroke) border-(length:--ui-design-outline-success-stroke-weight) text-(--ui-color-design-outline-success-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1284,6 +1353,7 @@ exports[`PageCard > renders with variant outline-success correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-success highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-success-bg) border-(--ui-color-design-outline-success-stroke) border-(length:--ui-design-outline-success-stroke-weight) text-(--ui-color-design-outline-success-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1303,6 +1373,7 @@ exports[`PageCard > renders with variant outline-success highlight correctly 1`]
 
 exports[`PageCard > renders with variant outline-success to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-success-bg) border-(--ui-color-design-outline-success-stroke) border-(length:--ui-design-outline-success-stroke-weight) text-(--ui-color-design-outline-success-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-success-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1321,6 +1392,7 @@ exports[`PageCard > renders with variant outline-success to correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-warning correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-warning-bg) border-(--ui-color-design-outline-warning-stroke) border-(length:--ui-design-outline-warning-stroke-weight) text-(--ui-color-design-outline-warning-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1340,6 +1412,7 @@ exports[`PageCard > renders with variant outline-warning correctly 1`] = `
 
 exports[`PageCard > renders with variant outline-warning highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-warning-bg) border-(--ui-color-design-outline-warning-stroke) border-(length:--ui-design-outline-warning-stroke-weight) text-(--ui-color-design-outline-warning-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1359,6 +1432,7 @@ exports[`PageCard > renders with variant outline-warning highlight correctly 1`]
 
 exports[`PageCard > renders with variant outline-warning to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-warning-bg) border-(--ui-color-design-outline-warning-stroke) border-(length:--ui-design-outline-warning-stroke-weight) text-(--ui-color-design-outline-warning-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-outline-warning-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1377,6 +1451,7 @@ exports[`PageCard > renders with variant outline-warning to correctly 1`] = `
 
 exports[`PageCard > renders with variant plain correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-bg) border-(--ui-color-design-plain-stroke) border-(length:--ui-design-plain-stroke-weight) text-(--ui-color-design-plain-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1396,6 +1471,7 @@ exports[`PageCard > renders with variant plain correctly 1`] = `
 
 exports[`PageCard > renders with variant plain highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-bg) border-(--ui-color-design-plain-stroke) border-(length:--ui-design-plain-stroke-weight) text-(--ui-color-design-plain-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1415,6 +1491,7 @@ exports[`PageCard > renders with variant plain highlight correctly 1`] = `
 
 exports[`PageCard > renders with variant plain to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-bg) border-(--ui-color-design-plain-stroke) border-(length:--ui-design-plain-stroke-weight) text-(--ui-color-design-plain-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-plain-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1433,6 +1510,7 @@ exports[`PageCard > renders with variant plain to correctly 1`] = `
 
 exports[`PageCard > renders with variant plain-accent correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-a-bg) border-(--ui-color-design-plain-a-stroke) border-(length:--ui-design-plain-a-stroke-weight) text-(--ui-color-design-plain-a-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1452,6 +1530,7 @@ exports[`PageCard > renders with variant plain-accent correctly 1`] = `
 
 exports[`PageCard > renders with variant plain-accent highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-a-bg) border-(--ui-color-design-plain-a-stroke) border-(length:--ui-design-plain-a-stroke-weight) text-(--ui-color-design-plain-a-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1471,6 +1550,7 @@ exports[`PageCard > renders with variant plain-accent highlight correctly 1`] = 
 
 exports[`PageCard > renders with variant plain-accent to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-a-bg) border-(--ui-color-design-plain-a-stroke) border-(length:--ui-design-plain-a-stroke-weight) text-(--ui-color-design-plain-a-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-plain-a-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1489,6 +1569,7 @@ exports[`PageCard > renders with variant plain-accent to correctly 1`] = `
 
 exports[`PageCard > renders with variant plain-no-accent correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-na-bg) border-(--ui-color-design-plain-na-stroke) border-(length:--ui-design-plain-na-stroke-weight) text-(--ui-color-design-plain-na-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1508,6 +1589,7 @@ exports[`PageCard > renders with variant plain-no-accent correctly 1`] = `
 
 exports[`PageCard > renders with variant plain-no-accent highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-na-bg) border-(--ui-color-design-plain-na-stroke) border-(length:--ui-design-plain-na-stroke-weight) text-(--ui-color-design-plain-na-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1527,6 +1609,7 @@ exports[`PageCard > renders with variant plain-no-accent highlight correctly 1`]
 
 exports[`PageCard > renders with variant plain-no-accent to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-plain-na-bg) border-(--ui-color-design-plain-na-stroke) border-(length:--ui-design-plain-na-stroke-weight) text-(--ui-color-design-plain-na-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-plain-na-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1545,6 +1628,7 @@ exports[`PageCard > renders with variant plain-no-accent to correctly 1`] = `
 
 exports[`PageCard > renders with variant selection correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-selection-bg) border-(--ui-color-design-selection-stroke) border-(length:--ui-design-selection-stroke-weight) text-(--ui-color-design-selection-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1564,6 +1648,7 @@ exports[`PageCard > renders with variant selection correctly 1`] = `
 
 exports[`PageCard > renders with variant selection highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-selection-bg) border-(--ui-color-design-selection-stroke) border-(length:--ui-design-selection-stroke-weight) text-(--ui-color-design-selection-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1583,6 +1668,7 @@ exports[`PageCard > renders with variant selection highlight correctly 1`] = `
 
 exports[`PageCard > renders with variant selection to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-selection-bg) border-(--ui-color-design-selection-stroke) border-(length:--ui-design-selection-stroke-weight) text-(--ui-color-design-selection-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-selection-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1601,6 +1687,7 @@ exports[`PageCard > renders with variant selection to correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-bg) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1620,6 +1707,7 @@ exports[`PageCard > renders with variant tinted correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-bg) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1639,6 +1727,7 @@ exports[`PageCard > renders with variant tinted highlight correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-bg) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1657,6 +1746,7 @@ exports[`PageCard > renders with variant tinted to correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-accent-1 correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-a1-bg) border-(--ui-color-design-tinted-a1-stroke) border-(length:--ui-design-tinted-a1-stroke-weight) text-(--ui-color-design-tinted-a1-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1676,6 +1766,7 @@ exports[`PageCard > renders with variant tinted-accent-1 correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-accent-1 highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-a1-bg) border-(--ui-color-design-tinted-a1-stroke) border-(length:--ui-design-tinted-a1-stroke-weight) text-(--ui-color-design-tinted-a1-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1695,6 +1786,7 @@ exports[`PageCard > renders with variant tinted-accent-1 highlight correctly 1`]
 
 exports[`PageCard > renders with variant tinted-accent-1 to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-a1-bg) border-(--ui-color-design-tinted-a1-stroke) border-(length:--ui-design-tinted-a1-stroke-weight) text-(--ui-color-design-tinted-a1-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-a1-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1713,6 +1805,7 @@ exports[`PageCard > renders with variant tinted-accent-1 to correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-alert correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-alert-bg) border-(--ui-color-design-tinted-alert-stroke) border-(length:--ui-design-tinted-alert-stroke-weight) text-(--ui-color-design-tinted-alert-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1732,6 +1825,7 @@ exports[`PageCard > renders with variant tinted-alert correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-alert highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-alert-bg) border-(--ui-color-design-tinted-alert-stroke) border-(length:--ui-design-tinted-alert-stroke-weight) text-(--ui-color-design-tinted-alert-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1751,6 +1845,7 @@ exports[`PageCard > renders with variant tinted-alert highlight correctly 1`] = 
 
 exports[`PageCard > renders with variant tinted-alert to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-alert-bg) border-(--ui-color-design-tinted-alert-stroke) border-(length:--ui-design-tinted-alert-stroke-weight) text-(--ui-color-design-tinted-alert-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-alert-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1769,6 +1864,7 @@ exports[`PageCard > renders with variant tinted-alert to correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-alt correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1788,6 +1884,7 @@ exports[`PageCard > renders with variant tinted-alt correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-alt highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1807,6 +1904,7 @@ exports[`PageCard > renders with variant tinted-alt highlight correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-alt to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--ui-color-design-tinted-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-bg-alt)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1825,6 +1923,7 @@ exports[`PageCard > renders with variant tinted-alt to correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-no-accent correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-na-bg) border-(--ui-color-design-tinted-na-stroke) border-(length:--ui-design-tinted-na-stroke-weight) text-(--ui-color-design-tinted-na-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1844,6 +1943,7 @@ exports[`PageCard > renders with variant tinted-no-accent correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-no-accent highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-na-bg) border-(--ui-color-design-tinted-na-stroke) border-(length:--ui-design-tinted-na-stroke-weight) text-(--ui-color-design-tinted-na-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1863,6 +1963,7 @@ exports[`PageCard > renders with variant tinted-no-accent highlight correctly 1`
 
 exports[`PageCard > renders with variant tinted-no-accent to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-na-bg) border-(--ui-color-design-tinted-na-stroke) border-(length:--ui-design-tinted-na-stroke-weight) text-(--ui-color-design-tinted-na-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-na-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1881,6 +1982,7 @@ exports[`PageCard > renders with variant tinted-no-accent to correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-success correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-success-bg) border-(--ui-color-design-tinted-success-stroke) border-(length:--ui-design-tinted-success-stroke-weight) text-(--ui-color-design-tinted-success-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1900,6 +2002,7 @@ exports[`PageCard > renders with variant tinted-success correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-success highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-success-bg) border-(--ui-color-design-tinted-success-stroke) border-(length:--ui-design-tinted-success-stroke-weight) text-(--ui-color-design-tinted-success-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1919,6 +2022,7 @@ exports[`PageCard > renders with variant tinted-success highlight correctly 1`] 
 
 exports[`PageCard > renders with variant tinted-success to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-success-bg) border-(--ui-color-design-tinted-success-stroke) border-(length:--ui-design-tinted-success-stroke-weight) text-(--ui-color-design-tinted-success-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-success-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1937,6 +2041,7 @@ exports[`PageCard > renders with variant tinted-success to correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-warning correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-warning-bg) border-(--ui-color-design-tinted-warning-stroke) border-(length:--ui-design-tinted-warning-stroke-weight) text-(--ui-color-design-tinted-warning-content)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1956,6 +2061,7 @@ exports[`PageCard > renders with variant tinted-warning correctly 1`] = `
 
 exports[`PageCard > renders with variant tinted-warning highlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-warning-bg) border-(--ui-color-design-tinted-warning-stroke) border-(length:--ui-design-tinted-warning-stroke-weight) text-(--ui-color-design-tinted-warning-content) ring-2 ring-(--ui-color-design-filled-stroke)">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -1975,6 +2081,7 @@ exports[`PageCard > renders with variant tinted-warning highlight correctly 1`] 
 
 exports[`PageCard > renders with variant tinted-warning to correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-tinted-warning-bg) border-(--ui-color-design-tinted-warning-stroke) border-(length:--ui-design-tinted-warning-stroke-weight) text-(--ui-color-design-tinted-warning-content) has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition hover:bg-[color-mix(in_srgb,_var(--ui-color-design-tinted-warning-bg)_100%,_var(--ui-color-bg-state-hover-default-hex)_var(--ui-color-bg-state-hover-default-opacity))]">
+  <!--v-if-->
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->

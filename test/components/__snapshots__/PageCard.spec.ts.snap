@@ -440,7 +440,7 @@ exports[`PageCard > renders with orientation vertical reverse correctly 1`] = `
 
 exports[`PageCard > renders with spotlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-color-bg-content-primary)/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-color-bg-content-primary)/90 edge-dark:hidden edge-light:hidden"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
