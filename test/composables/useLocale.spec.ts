@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { defineComponent, h, provide, shallowRef } from 'vue'
 import type { Component, VNode } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { CalendarDate, Time } from '@internationalized/date'
 import { localeContextInjectionKey, useLocale } from '../../src/runtime/composables/useLocale'
 import B24App from '../../src/runtime/components/App.vue'
 import B24Breadcrumb from '../../src/runtime/components/Breadcrumb.vue'
@@ -24,6 +25,7 @@ import ar from '../../src/runtime/locale/ar'
 import de from '../../src/runtime/locale/de'
 import en from '../../src/runtime/locale/en'
 import fr from '../../src/runtime/locale/fr'
+import ru from '../../src/runtime/locale/ru'
 
 const teardowns: Array<() => void> = []
 
@@ -147,6 +149,13 @@ describe('useLocale', () => {
       'Nächste Seite',
       'Letzte Seite'
     ])
+    expect(wrapper.get('nav').attributes('aria-label')).toBe('Seitennavigation')
+  })
+
+  it('lets an aria-label attribute override the Pagination label', async () => {
+    const wrapper = await mountInApp({ locale: de }, () => h(B24Pagination, { 'total': 30, 'aria-label': 'Ergebnisse' }))
+
+    expect(wrapper.get('nav').attributes('aria-label')).toBe('Ergebnisse')
   })
 
   it('labels Breadcrumb in the App locale', async () => {
@@ -177,6 +186,14 @@ describe('useLocale', () => {
     expect(['day', 'month', 'year'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['jour', 'mois', 'année'])
   })
 
+  it('describes empty InputDate segments in the App locale', async () => {
+    const empty = await mountInApp({ locale: fr }, () => h(B24InputDate))
+    const filled = await mountInApp({ locale: fr }, () => h(B24InputDate, { modelValue: new CalendarDate(2025, 1, 15) }))
+
+    expect(['day', 'month', 'year'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
+    expect(filled.get('[data-segment="year"]').attributes('aria-valuetext')).toBe('2025')
+  })
+
   it('labels the InputMenu trigger in the App locale', async () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(B24InputMenu))
 
@@ -199,6 +216,14 @@ describe('useLocale', () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(B24InputTime, { granularity: 'second' }))
 
     expect(['hour', 'minute', 'second'].map(part => wrapper.get(`[data-segment="${part}"]`).attributes('aria-label'))).toEqual(['heure', 'minute', 'seconde'])
+  })
+
+  it('describes empty InputTime segments in the App locale', async () => {
+    const empty = await mountInApp({ locale: fr }, () => h(B24InputTime, { granularity: 'second' }))
+    const filled = await mountInApp({ locale: fr }, () => h(B24InputTime, { granularity: 'second', modelValue: new Time(9, 30, 15) }))
+
+    expect(['hour', 'minute', 'second'].map(part => empty.get(`[data-segment="${part}"]`).attributes('aria-valuetext'))).toEqual(['Vide', 'Vide', 'Vide'])
+    expect(filled.get('[data-segment="minute"]').attributes('aria-valuetext')).toBe('30')
   })
 
   it('labels PinInput inputs in the App locale', async () => {
@@ -230,6 +255,22 @@ describe('useLocale', () => {
     const wrapper = await mountInApp({ locale: fr }, () => h(B24Stepper, { items: [{ title: 'A' }] }))
 
     expect(wrapper.get('[data-slot="root"]').attributes('aria-label')).toBe('progression')
+  })
+
+  it('announces the Stepper step in the App locale', async () => {
+    const wrapper = await mountInApp({ locale: fr }, () => h(B24Stepper, { items: [{ title: 'A' }, { title: 'B' }] }))
+
+    expect(wrapper.get('[role="status"]').text()).toBe('Étape 1 sur 2')
+  })
+
+  it('announces the Stepper step and describes empty segments in Russian', async () => {
+    const stepper = await mountInApp({ locale: ru }, () => h(B24Stepper, { items: [{ title: 'A' }, { title: 'B' }] }))
+    const date = await mountInApp({ locale: ru }, () => h(B24InputDate))
+    const pagination = await mountInApp({ locale: ru }, () => h(B24Pagination, { total: 30 }))
+
+    expect(stepper.get('[role="status"]').text()).toBe('Шаг 1 из 2')
+    expect(date.get('[data-segment="day"]').attributes('aria-valuetext')).toBe('Пусто')
+    expect(pagination.get('nav').attributes('aria-label')).toBe('постраничная навигация')
   })
 
   it('labels Toaster in the App locale', async () => {

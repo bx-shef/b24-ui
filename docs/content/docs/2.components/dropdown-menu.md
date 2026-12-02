@@ -431,6 +431,41 @@ slots:
 :b24-button{label="Открыть"}
 ::
 
+### Размонтирование :badge{label="Soon" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли содержимое DropdownMenu и его вложенных меню после закрытия. По умолчанию `true`. Со значением `false` содержимое остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+collapse: true
+ignore:
+  - items
+  - b24ui.content
+external:
+  - items
+externalTypes:
+  - DropdownMenuItem[]
+props:
+  unmountOnHide: false
+  items:
+    - label: Профиль
+      icon: 'i-bx24-common-b24-user'
+    - label: Оплата
+      icon: 'i-bx24-outline-card'
+    - label: Настройки
+      icon: 'i-bx24-main-settings'
+  b24ui:
+    content: 'w-48'
+slots:
+  default: |
+
+    <B24Button label="Открыть" />
+---
+
+:b24-button{label="Открыть"}
+::
+
 ## Примеры {#examples}
 
 ### С чекбоксами {#with-checkbox-items}

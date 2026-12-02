@@ -152,6 +152,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Primera página',
+      label: 'paginación',
       last: 'Última página',
       next: 'Página siguiente',
       page: 'Página {page}',
@@ -219,6 +220,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'día',
       dayPeriod: 'AM/PM',
+      empty: 'Vacío',
       era: 'era',
       hour: 'hora',
       minute: 'minuto',
@@ -250,6 +252,7 @@ export default defineLocale<Messages>({
       value: 'Valor {index} de {total}'
     },
     stepper: {
+      announcement: 'Paso {step} de {total}',
       label: 'progreso'
     },
     toaster: {

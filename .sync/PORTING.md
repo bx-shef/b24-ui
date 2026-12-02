@@ -480,14 +480,14 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   adding, removing or renaming anything under `skills/`, run
   `pnpm run skill:sync` rather than editing it, or the file an installer reads
   goes stale and CI says so.
-- **`vue` is a peer dependency here and is not one upstream.** Upstream keeps
-  `vue` in `devDependencies` only, so nothing in the dependency graph states
-  which Vue the package needs — and `reka-ui`, which we depend on, declares
-  `vue: >= 3.4.0`, so a consumer on 3.4 satisfies every declared constraint,
-  installs cleanly, and then hits `useTemplateRef is not a function` on the
-  first mount. `src/` imports `useTemplateRef` in 19 files and `useId` in 12,
-  both Vue 3.5 APIs, so the real floor is `^3.5.0` (#99). Porting an upstream
-  manifest change would delete the entry and look correct doing so. Guarded by
+- **`vue` is a peer dependency here — and, since `nuxt/ui@027a0ee`, upstream too.**
+  Upstream kept `vue` in `devDependencies` only until then, so nothing in the
+  dependency graph stated which Vue the package needs — and `reka-ui` declared
+  `vue: >= 3.4.0` before 2.12, so a consumer on 3.4 satisfied every declared
+  constraint, installed cleanly, and then hit `useTemplateRef is not a function`
+  on the first mount. `src/` imports `useTemplateRef` in 19 files and `useId` in 12,
+  both Vue 3.5 APIs, so the real floor is `^3.5.0` (#99); upstream now declares
+  the same range. If upstream ever lowers or drops it, do not follow. Guarded by
   `test/utils/peer-dependencies.spec.ts`, which derives the floor from the Vue
   APIs `src/` actually imports rather than trusting the number.
 - **`reka-ui` and `vaul-vue` are exact-pinned because upstream pins them.**

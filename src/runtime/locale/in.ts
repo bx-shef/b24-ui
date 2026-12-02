@@ -152,6 +152,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'पहला पृष्ठ',
+      label: 'पृष्ठांकन',
       last: 'अंतिम पृष्ठ',
       next: 'अगला पृष्ठ',
       page: 'पृष्ठ {page}',
@@ -219,6 +220,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'दिन',
       dayPeriod: 'AM/PM',
+      empty: 'खाली',
       era: 'युग',
       hour: 'घंटा',
       minute: 'मिनट',
@@ -250,6 +252,7 @@ export default defineLocale<Messages>({
       value: '{total} में से मान {index}'
     },
     stepper: {
+      announcement: '{total} में से चरण {step}',
       label: 'प्रगति'
     },
     toaster: {
