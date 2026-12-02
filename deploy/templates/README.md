@@ -27,3 +27,5 @@ GitHub Actions берёт приложение из закреплённого �
 ```sh
 docker compose -p b24-ui-templates -f compose.yml up -d --force-recreate chat chat-vue
 ```
+
+Editor использует тот же серверный образ с собственным томом и файлом окружения `editor.env`. Параметры провайдера используются для команд редактирования с ИИ. Адрес сервера совместного редактирования задаётся в `NUXT_PUBLIC_PARTYKIT_HOST`.

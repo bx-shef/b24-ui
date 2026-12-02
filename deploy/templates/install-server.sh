@@ -49,7 +49,7 @@ for site in "${sites[@]}"; do
     logging:
       options: {max-size: "10m", max-file: "3"}
 YAML
-  if [[ $site == chat || $site == chat-vue ]]; then
+  if [[ $site == chat || $site == chat-vue || $site == editor ]]; then
     (umask 077; touch "$dir/$site.env")
     cat >> "$tmp/compose.yml" <<YAML
     env_file: ["$dir/$site.env"]
@@ -57,7 +57,7 @@ YAML
 YAML
   fi
 done
-printf 'volumes:\n  chat-data:\n  chat-vue-data:\n' >> "$tmp/compose.yml"
+printf 'volumes:\n  chat-data:\n  chat-vue-data:\n  editor-data:\n' >> "$tmp/compose.yml"
 printf 'networks:\n  proxy-net:\n    external: true\n' >> "$tmp/compose.yml"
 compose=(docker compose -p b24-ui-templates -f "$tmp/compose.yml")
 "${compose[@]}" pull

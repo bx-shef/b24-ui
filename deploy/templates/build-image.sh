@@ -8,7 +8,7 @@ source_repository="bx-shef/b24-ui-template-$site"
 image="ghcr.io/$source_repository:$GITHUB_SHA"
 target=nuxt
 case "$site" in
-  chat|chat-vue) target=chat ;;
+  chat|chat-vue|editor) target=chat ;;
   *-vue) target=vue ;;
 esac
 
