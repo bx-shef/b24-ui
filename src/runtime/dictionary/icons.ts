@@ -91,7 +91,7 @@ export default {
   arrowDown: 'i-bx24-outline-arrow-down-l',
   arrowUp: 'i-bx24-outline-arrow-top-l',
   stop: 'i-bx24-outline-stop-l',
-  star: 'i-bx24-outline-favorite',
+  star: 'i-bx24-solid-favorite',
   reload: 'i-bx24-outline-refresh',
   drag: 'i-bx24-outline-drag-l',
   menu: 'i-bx24-outline-hamburger-menu',
