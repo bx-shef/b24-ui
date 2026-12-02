@@ -80,7 +80,7 @@ describe('air-tokens: наши файлы сходятся с порталом',
     broken['009_b24_tools.css'] = broken['009_b24_tools.css']!.replace(/--ui-topbar-bg-blur:[^;]*;/, '')
     const result = diffTokens(portal, broken, { only })
     expect(result['edge-dark'].added.map(e => e.name)).toEqual(['--ui-color-blue-57'])
-    expect(result.tools.added.map(e => e.name)).toEqual(['--ui-topbar-bg-blur'])
+    expect((result.tools.added as { name: string }[]).map(e => e.name)).toEqual(['--ui-topbar-bg-blur'])
   })
 
   it('старые имена совместимости остаются (у портала их нет)', () => {
