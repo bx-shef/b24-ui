@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { Locale, Messages } from '../types/locale'
 import type { ToasterProps } from './Toaster.vue'
 
-export interface AppProps<T extends Messages = Messages> extends Omit<ConfigProviderProps, 'useId' | 'locale' | 'teleportTo'> {
+export interface AppProps<T extends Messages = Messages> extends Omit<ConfigProviderProps, 'useId' | 'locale' | 'teleportTo' | 'translations'> {
   tooltip?: TooltipProviderProps
   toaster?: ToasterProps | null
   locale?: Locale<T>
