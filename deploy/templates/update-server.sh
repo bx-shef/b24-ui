@@ -29,6 +29,10 @@ for site in "${sites[@]}"; do
   [[ $(docker inspect --format '{{.State.Running}} {{.Image}}' "$container") == "true ${expected[$site]}" ]]
   curl -fsSL --max-time 10 --retry 10 --retry-all-errors --retry-delay 2 \
     --resolve "$domain:443:127.0.0.1" "https://$domain/" -o /dev/null
+  if [[ $site == chat || $site == chat-vue ]]; then
+    curl -fsSL --max-time 10 --resolve "$domain:443:127.0.0.1" \
+      "https://$domain/api/chats" | jq -e 'type == "array"' >/dev/null
+  fi
   echo "OK $site $revision"
 done
 domain=landing.templates.bx-shef.by

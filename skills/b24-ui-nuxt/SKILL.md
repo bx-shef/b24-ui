@@ -66,7 +66,7 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 - [card-pickers](references/recipes/card-pickers.md) — сетки карточек с иконкой и описанием для выбора варианта настройки или включения возможностей (`B24PageCardGroup`)
 - [settings](references/recipes/settings.md) — раскладки настроек: когда Switch, Radio, Checkbox или PageCardGroup, а также рецепт расширенного варианта `card` с картинкой предпросмотра, описанием и ссылкой «Подробнее»
 - [detail-panel](references/recipes/detail-panel.md) — боковые панели сведений о сущности: метаданные, переключаемые настройки и сгруппированные разделы рядом с основным видом
-- [mock-first-templates](references/recipes/mock-first-templates.md) — прототип по шаблону каталога на локальных данных с точкой подключения Bitrix24 Vibecoding
+- [application-templates](references/recipes/application-templates.md) — адаптация готового приложения из каталога
 - [task-form](references/recipes/task-form.md) — одноколоночная форма задачи с `B24Editor`, полями исполнителей, выбором даты и переносимым рядом второстепенных действий
 
 **Краткий справочник:**
@@ -92,7 +92,7 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 | Форма задачи с описанием в форматированном тексте, исполнителями и сроком | conventions, forms, task-form |
 | Боковая панель сведений о сущности — информация о канале, карточка записи CRM, «об этом элементе» | conventions, component-selection, detail-panel |
 | Подбор иконки для кнопки, элемента или пустого состояния; перевод с `@bitrix24/b24icons-vue` на имена `bx24` | icons |
-| Прототип нового приложения по шаблону каталога на локальных данных, с будущей интеграцией Bitrix24 Vibecoding | conventions, mock-first-templates |
+| Работа с готовым приложением из каталога | conventions, application-templates |
 | Общая работа с интерфейсом | conventions, component-selection |
 
 ## Шаблоны проектов
@@ -196,6 +196,6 @@ app.mount('#app')
 импорты и API проверяйте по версии `@bxshefby/b24ui-nuxt`, которую использует
 проект.
 
-Начните с типизированных локальных данных. Для Vibecoding — [рецепт и готовый
-промпт](references/recipes/mock-first-templates.md) или MCP-промпт
+Начните с клонирования репозитория и запуска приложения по README и AGENTS.md. Для Vibecoding — [рецепт и готовый
+промпт](references/recipes/application-templates.md) или MCP-промпт
 `b24-ui-plan-mock-template`.

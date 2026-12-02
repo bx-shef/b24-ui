@@ -1,0 +1,13 @@
+{
+  "starter": "6561a5e2e5517079837ca2056509d7b5f6dd8e73",
+  "starter-vue": "54d46615b9c4a8ce553ed230417f6261cddd304b",
+  "dashboard": "47f6d9b992b43bcc343e8860dea17d152f02003c",
+  "dashboard-vue": "4eb7af43dd0d53b52396f83c4788d301ee2590bd",
+  "docs": "a08d404590fb8673051b9fb8200ca467251b517a",
+  "landing": "c940f291185384d2927f1ed347df3c0379974578",
+  "saas": "ef481723ab87e713fc1bc1bd3c0fc40c7dfd34fd",
+  "chat-vue": "17b86daf8bb60782cba27b254ff47013b4a96d47",
+  "chat": "eafb038621ae34fe5dacde2387372a224c0c3a49",
+  "calendar": "a105d21cee189ce79324a8a75a533cb0f7fd9650",
+  "editor": "29bcc1fdffc89b3c6d421dcfdfcf6e2d1c4852af"
+}

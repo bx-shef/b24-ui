@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://starter-vue.templates.bx-shef.by/sitemap.xml
