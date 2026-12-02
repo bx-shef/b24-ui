@@ -1,0 +1,47 @@
+name: Template staging images
+on:
+  push:
+    branches: [staging/mock-first-templates-116]
+    paths:
+      - 'staging/mock-first/**'
+      - 'deploy/templates/**'
+      - '.github/workflows/template-images.yml'
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        site: [starter, starter-vue, dashboard, dashboard-vue, docs, landing, saas, chat-vue, chat, calendar, editor]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build, smoke-test and publish
+        env:
+          SITE: ${{ matrix.site }}
+          TEMPLATES_GA4_ID: ${{ vars.TEMPLATES_GA4_ID }}
+          TEMPLATES_METRIKA_ID: ${{ vars.TEMPLATES_METRIKA_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target=nuxt
+          if [[ $SITE == *-vue ]]; then target=vue; fi
+          image="ghcr.io/bx-shef/b24-ui-template-$SITE"
+          jq -n '{template: env.SITE, repository: env.GITHUB_REPOSITORY, sha: env.GITHUB_SHA,
+            runId: env.GITHUB_RUN_ID, number: env.GITHUB_RUN_NUMBER, attempt: env.GITHUB_RUN_ATTEMPT,
+            ga4: env.TEMPLATES_GA4_ID, metrika: env.TEMPLATES_METRIKA_ID}' > "staging/mock-first/$SITE/template-build.json"
+          cp "staging/mock-first/$SITE/template-build.json" "staging/mock-first/$SITE/public/template-build.json"
+          docker build --target "$target" -t "$image:$GITHUB_SHA" -f deploy/templates/Dockerfile "staging/mock-first/$SITE"
+          docker run -d --name template-test -p 127.0.0.1:3100:3000 "$image:$GITHUB_SHA"
+          curl -fSsL --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:3100/ -o /tmp/page
+          grep -qi '<html' /tmp/page
+          curl -fsS http://127.0.0.1:3100/template-build.json | jq -e '.sha == env.GITHUB_SHA and .template == env.SITE' >/dev/null
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "$image:$GITHUB_SHA" "$image:staging"
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:staging"
