@@ -7,7 +7,13 @@
     --ui-bg-blur-default: none;
     --ui-bg-blur-less: none;
     --ui-bg-blur-less-more: none;
-    --ui-bg-blur-none: none
+    --ui-bg-blur-none: none;
+
+    /* air-design-tokens портала Битрикс24 (#228) */
+    --ui-color-bg-blur-vibrant: none;
+    --ui-leftmenu-bg-blur: none;
+    --ui-leftmenu-bg-blur-expanded: none;
+    --ui-topbar-bg-blur: none
   }
 
   .--ui-hoverable, .--ui-hoverable-alt, .--ui-hoverable-overlay, .--ui-hoverable-overlay-alt {
