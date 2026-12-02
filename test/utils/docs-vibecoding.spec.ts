@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import { AI_SOURCES, VIBECODING_PATH, buildStartPrompt, vibeTemplates } from '../../docs/shared/vibecoding'
+import { ADAPTATION_RULES } from '../../docs/shared/templates'
 
 // Единая точка входа «AI» на главной и страница /vibecoding/ (bx-shef/b24-ui#193).
 const read = (file: string) => readFileSync(resolve(__dirname, '../..', file), 'utf8')
@@ -27,6 +28,15 @@ const SECRET_LIKE = [
 
 function secretsIn(text: string): string[] {
   return SECRET_LIKE.flatMap(re => text.match(re) ?? [])
+}
+
+/**
+ * Ревизии демо из каталога — публичные SHA коммитов, не секреты. Вырезаются только ровно они
+ * и только в адресе исходников GitHub, чтобы проверка секретов не ослабла для остального текста.
+ */
+const REVISIONS = (templates.items as { revision?: string }[]).map(item => item.revision).filter(Boolean) as string[]
+function withoutRevisions(text: string): string {
+  return REVISIONS.reduce((acc, sha) => acc.replace(new RegExp(`(https://github\\.com/[\\w.-]+/[\\w.-]+/(?:tree|blob)/)${sha}`, 'g'), '$1<revision>'), text)
 }
 
 describe('главная: вход для AI', () => {
@@ -74,8 +84,21 @@ describe('главная: вход для AI', () => {
 })
 
 describe('/vibecoding/', () => {
-  it('блоки по #193: шаблон, агент, тестовые данные, промпт, портал', () => {
-    expect(vibecoding.sections.map((section: { id: string }) => section.id)).toEqual(['template', 'agent', 'mock', 'prompt', 'portal'])
+  it('блоки: шаблон, агент, адаптация шаблона, промпт, портал (решение владельца 02.12.2026)', () => {
+    expect(vibecoding.sections.map((section: { id: string }) => section.id)).toEqual(['template', 'agent', 'adapt', 'prompt', 'portal'])
+  })
+
+  it('Mock First не обязателен: тестовые данные — приём, рецепт SDK — вариант', () => {
+    const text = read('docs/content/vibecoding.yml')
+    expect(text).not.toMatch(/Сначала\s*—\s*интерфейс на тестовых данных/i)
+    expect(text).not.toMatch(/собирает интерфейс на тестовых данных/i)
+    expect(text).toContain('Тестовые данные — допустимый приём')
+    const adapt = vibecoding.sections.find((section: { id: string }) => section.id === 'adapt')
+    expect(adapt.description).toMatch(/серверные функции, авторизацию, базу данных и AI-провайдера/)
+    const recipe = vibecoding.sections.flatMap((section: { items?: { links?: { to: string }[] }[] }) => section.items ?? [])
+      .flatMap((item: { links?: { to: string }[] }) => item.links ?? [])
+      .find((link: { to: string }) => link.to === 'https://b24-js-sdk.bx-shef.by/docs/examples/mock-then-portal')
+    expect(recipe).toBeDefined()
   })
 
   it('шаблоны — из коллекции templates, не из страницы', () => {
@@ -106,10 +129,23 @@ describe('/vibecoding/', () => {
     expect(text).toContain('Vue 3')
     expect(text).toContain(`«${template!.title}»`)
     expect(text).toContain(template!.repo!)
+    // Исходники — на ревизии демо, не голый main
+    expect(template!.repo).toMatch(/\/tree\/[0-9a-f]{40}$/)
+    expect(text).toContain(template!.readme!)
     expect(text).toContain(AI_SOURCES.uiMcp)
     expect(text).toContain(AI_SOURCES.sdkMcp)
     expect(buildStartPrompt('nuxt')).not.toContain('шаблон «')
+    expect(buildStartPrompt('nuxt')).toContain('b24-ui-list-templates')
     expect(page).toContain('@click="copy(prompt)"')
+  })
+
+  it('промпт: шаблон целиком, версия и компоненты проверяются, серверная часть сохраняется, тестовые данные не обязательны', () => {
+    for (const item of [null, ...vibeTemplates(templates.items)]) {
+      const text = buildStartPrompt(item?.framework ?? 'nuxt', item)
+      for (const rule of ADAPTATION_RULES) expect(text).toContain(rule)
+      expect(text).not.toMatch(/Сначала интерфейс на тестовых данных/)
+      expect(text).not.toMatch(/Когда интерфейс готов, подключи портал/)
+    }
   })
 
   it('на странице нет ничего похожего на токены', () => {
@@ -120,7 +156,7 @@ describe('/vibecoding/', () => {
       ...vibeTemplates(templates.items).map(item => buildStartPrompt(item.framework, item))
     ]
     for (const text of texts) {
-      expect(secretsIn(text)).toEqual([])
+      expect(secretsIn(withoutRevisions(text))).toEqual([])
     }
   })
 
@@ -131,5 +167,10 @@ describe('/vibecoding/', () => {
     expect(secretsIn('https://x.bitrix24.by/rest/1/k32t88gf3azpmwv3')).toHaveLength(1)
     expect(secretsIn('0123456789abcdef0123456789abcdef')).toHaveLength(1)
     expect(secretsIn('eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYjI0')).toHaveLength(1)
+    // Ревизия вырезается только в адресе исходников и только своя
+    const sha = REVISIONS[0]!
+    expect(secretsIn(withoutRevisions(`https://github.com/bx-shef/x/tree/${sha}`))).toEqual([])
+    expect(secretsIn(withoutRevisions(`token ${sha}`))).not.toEqual([])
+    expect(secretsIn(withoutRevisions(`https://github.com/bx-shef/x/tree/${'f'.repeat(40)}`))).not.toEqual([])
   })
 })

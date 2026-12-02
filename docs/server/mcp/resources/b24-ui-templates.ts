@@ -5,7 +5,7 @@ import { queryCollection } from '@nuxt/content/server'
 export default defineMcpResource({
   title: 'Шаблоны Bitrix24 UI',
   uri: 'resource://bitrix24-ui/templates',
-  description: 'Опубликованный каталог шаблонов Bitrix24 UI (Nuxt и Vue): бизнес-сценарий, репозиторий, демо и превью каждого',
+  description: 'Опубликованный каталог шаблонов Bitrix24 UI (Nuxt и Vue): описание, репозиторий с ревизией демо, демо, превью и оригинальные шаблоны каждого',
   cache: '1h',
   async handler(uri: URL) {
     const event = useEvent()

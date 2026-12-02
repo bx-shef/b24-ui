@@ -9,7 +9,8 @@ if (!page.value) {
   throw createError({ status: 404, statusText: 'Страница не найдена', fatal: true })
 }
 
-// Шаблоны — из коллекции `templates` (тот же каталог, что /templates/ и MCP), не из этой страницы.
+// Шаблоны — из коллекции `templates` (тот же каталог, что /templates/, MCP и навык), не из этой страницы.
+// Ссылки на исходники и README — на ревизии, из которой собрано демо (docs/shared/templates.ts).
 const { data: catalog } = await useAsyncData('vibecoding-templates', () => queryCollection('templates').first())
 const templates = computed(() => vibeTemplates(catalog.value?.items))
 
@@ -43,7 +44,7 @@ function onFramework(value: string | number) {
 }
 
 const templateItems = computed(() => [
-  { value: 'none', label: 'Без шаблона', description: 'Новый проект по инструкции установки.' },
+  { value: 'none', label: 'Подобрать с агентом', description: 'Агент подберёт шаблон из каталога под задачу; если ни один не подходит, начнёт по инструкции установки.' },
   ...templates.value
     .filter(item => item.framework === framework.value)
     .map(item => ({ value: item.id, label: item.title, description: item.description }))
@@ -135,12 +136,13 @@ function iconOf(name?: string) {
             <div v-if="selected" class="flex flex-wrap gap-2">
               <B24Button
                 v-if="selected.repo"
-                label="Репозиторий шаблона"
+                :label="selected.revision ? 'Исходники (ревизия демо)' : 'Репозиторий шаблона'"
                 :to="selected.repo"
                 target="_blank"
                 color="air-tertiary"
                 icon="i-bx24-social-github"
               />
+              <B24Button v-if="selected.readme" label="README" :to="selected.readme" target="_blank" color="air-tertiary" />
               <B24Button v-if="selected.preview" label="Демо" :to="selected.preview" target="_blank" color="air-tertiary" />
             </div>
           </div>
