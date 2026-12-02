@@ -4,7 +4,6 @@
 providePreviewPortal()
 import json5 from 'json5'
 import { upperFirst, camelCase, kebabCase } from 'scule'
-import { hash } from 'ohash'
 import { CalendarDate, CalendarDateTime, Time } from '@internationalized/date'
 import * as theme from '#build/b24ui'
 import { get, set } from '#b24ui/utils'
@@ -128,7 +127,6 @@ const props = defineProps<{
 }>()
 
 const route = useRoute()
-const { $prettier } = useNuxtApp()
 
 const camelName = camelCase(props.slug ?? route.path.split('/').filter(Boolean).pop() ?? '')
 const name = `${props.prose ? 'Prose' : 'B24'}${upperFirst(camelName)}`
@@ -160,19 +158,12 @@ const componentEvents = reactive({
   ...(componentProps.modelValue ? { [`onUpdate:modelValue`]: (e: any) => setComponentProp('modelValue', e) } : {})
 })
 
-// Счётчик правок пропсов: входит в ключ useAsyncData ниже. Начальное значение одинаково на сервере и в
-// браузере — иначе (раньше здесь было текущее время) ключ расходился, браузер не находил данные из payload и
-// при гидрации не рисовал блок кода: «Hydration node mismatch» на каждом примере.
-const helperForChangeComponentProps = ref(0)
-
 function getComponentProp(name: string) {
   return get(componentProps, name) ?? undefined
 }
 
 function setComponentProp(name: string, value: any) {
   set(componentProps, name, value)
-  // Новый ключ — код примера пересобирается
-  helperForChangeComponentProps.value++
 }
 
 const componentTheme = ((props.prose ? theme.prose : theme) as any)[camelName]
@@ -426,33 +417,10 @@ const playgroundUrl = computed(() => {
   return match?.[1] ? getPlaygroundUrl(match[1].trim(), runtimeConfig.public) : null
 })
 
-const codeKey = computed(() => `component-code-${name}-${hash(props)}-${helperForChangeComponentProps.value}`)
-
 const wrapperContainer = ref<HTMLElement | null>(null)
 const componentContainer = ref<HTMLElement | null>(null)
 
-// getCachedData: тело гидратируется по видимости, когда `isHydrating` уже false — без него
-// штатный useAsyncData не берёт данные из payload, разбор и prettier идут заново в браузере
-// и первая отрисовка расходится с серверной (hydration mismatch)
-const { data: ast } = useAsyncData(codeKey, async () => {
-  if (!props.prettier) {
-    return cachedParseMarkdown(code.value)
-  }
-
-  let formatted = ''
-  try {
-    formatted = await $prettier.format(code.value, {
-      trailingComma: 'none',
-      semi: false,
-      singleQuote: true,
-      printWidth: 100
-    })
-  } catch {
-    formatted = code.value
-  }
-
-  return cachedParseMarkdown(formatted)
-}, { lazy: import.meta.client, watch: [code], getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] })
+// Код примера: разбор и подсветка — на сервере, без дерева разбора в payload (CodeMarkdown)
 </script>
 
 <template>
@@ -530,10 +498,9 @@ const { data: ast } = useAsyncData(codeKey, async () => {
       </ClientOnly>
     </div>
 
-    <MDCRenderer
-      v-if="ast"
-      :body="ast.body"
-      :data="ast.data"
+    <CodeMarkdown
+      :markdown="code"
+      :prettier="props.prettier"
       class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0!"
     />
   </div>

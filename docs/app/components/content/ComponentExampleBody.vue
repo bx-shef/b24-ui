@@ -2,7 +2,6 @@
 // Оверлеи из превью — в контейнер с base-mode (bx-shef/b24-ui#57)
 providePreviewPortal()
 import { camelCase, upperFirst } from 'scule'
-import { hash } from 'ohash'
 import { useElementSize } from '@vueuse/core'
 import { get, set } from '#b24ui/utils'
 
@@ -91,7 +90,6 @@ const el = ref<HTMLElement | null>(null)
 const wrapperContainer = ref<HTMLElement | null>(null)
 const componentContainer = ref<HTMLElement | null>(null)
 
-const { $prettier } = useNuxtApp()
 const { width } = useElementSize(el)
 const config = useRuntimeConfig()
 
@@ -136,28 +134,7 @@ const code = computed(() => {
   return buildCodeBlock(rawCode)
 })
 
-// getCachedData: тело гидратируется по видимости, когда `isHydrating` уже false — без него
-// штатный useAsyncData не берёт данные из payload, разбор и prettier идут заново в браузере
-// и первая отрисовка расходится с серверной (hydration mismatch)
-const { data: ast } = useAsyncData(`component-example-${camelName}${hash({ props: componentProps, collapse: props.collapse })}`, async () => {
-  if (!props.prettier) {
-    return cachedParseMarkdown(code.value)
-  }
-
-  let formatted = ''
-  try {
-    formatted = await $prettier.format(code.value, {
-      trailingComma: 'none',
-      semi: false,
-      singleQuote: true,
-      printWidth: 100
-    })
-  } catch {
-    formatted = code.value
-  }
-
-  return cachedParseMarkdown(formatted)
-}, { lazy: import.meta.client, watch: [code], getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] })
+// Код примера: разбор и подсветка — на сервере, без дерева разбора в payload (CodeMarkdown)
 
 const optionsValues = ref(props.options?.reduce((acc, option) => {
   if (option.name) {
@@ -275,10 +252,10 @@ const urlSearchParams = computed(() => {
       <div v-if="!!slots.code" class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent">
         <slot name="code" />
       </div>
-      <MDCRenderer
-        v-else-if="ast"
-        :body="ast.body"
-        :data="ast.data"
+      <CodeMarkdown
+        v-else
+        :markdown="code"
+        :prettier="props.prettier"
         class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent"
       />
     </template>
