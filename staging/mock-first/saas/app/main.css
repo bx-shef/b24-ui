@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@bxshefby/b24ui-nuxt';
+
+@layer base {
+  body {
+    background-color: var(--ui-color-bg-content-primary);
+    color: var(--ui-color-base-1);
+  }
+}
+
+.dispatch dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+}
+.dispatch dl div {
+  border-inline-start: 3px solid var(--ui-color-design-filled-bg);
+  padding-inline-start: 1rem;
+}
+.dispatch dt {
+  font-size: 0.9rem;
+  color: var(--ui-color-base-60);
+}
+.dispatch dd {
+  margin-top: 0.4rem;
+  font-weight: 650;
+}
+
+.dispatch-hero {
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, #069eaa 13%, var(--ui-color-bg-content-primary)),
+    var(--ui-color-bg-content-primary)
+  );
+}
+.dispatch-ticket {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  border-top: 0.3rem solid #178f8c;
+}
+.dispatch-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-block-end: 1px solid var(--ui-color-divider-default);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.75rem;
+}

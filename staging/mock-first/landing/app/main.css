@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import '@bxshefby/b24ui-nuxt';
+
+@layer base {
+  body {
+    background-color: var(--ui-color-bg-content-primary);
+    color: var(--ui-color-base-1);
+  }
+}
+
+.studio-hero,
+.offer-hero {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, #c8a67d 18%, var(--ui-color-bg-content-primary)),
+    var(--ui-color-bg-content-primary)
+  );
+}
+.studio-band {
+  background: var(--ui-color-bg-content-secondary);
+}
+.project-figure {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--ui-color-bg-content-primary);
+  box-shadow: 0 0.75rem 2.5rem #392b1821;
+}
+.project-figure img {
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.project-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+.process-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+.process-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.process-list li > span {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.process-list h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin-bottom: 0.3rem;
+}
+.offer-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.offer-price strong {
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+.work-photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 1.25rem;
+}
+@media (max-width: 48rem) {
+  .work-photo,
+  .project-figure img {
+    aspect-ratio: 2/1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-figure,
+  .work-photo {
+    animation: studio-enter 0.36s ease-out both;
+  }
+  @keyframes studio-enter {
+    from {
+      transform: translateY(0.5rem);
+      opacity: 0.75;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
