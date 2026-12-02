@@ -1,6 +1,6 @@
 {
   "$note": "Upstream's pinned versions for every dependency both trees declare in the SAME section, snapshotted at `cursor`. The sync ports deltas, which is correct per commit and lets a one-time divergence become permanent: once a version is off upstream's line, every later `chore(deps)` batch skips it, because those ports bump only where this fork already matched upstream's pre-image. `prettier` sat at ^3.8.4 against upstream's ^3.9.6 for that reason, through four ported batches, until this file was written. Section-aware on purpose: 18 packages are declared on both sides but in different sections — the whole `@tiptap/*` family is a peer `^3` upstream and a dependency `^3.29.2` here, and `ai` is a peer there and a devDependency here. Those are structural divergences, not drift, and comparing a peer range against a dependency range says nothing. They are absent from this file by construction rather than by omission. Guarded by `test/utils/dep-parity.spec.ts`. Refresh with `node .sync/dep-parity.mjs <path-to-nuxt-ui-mirror> [cursor]`, which preserves `exceptions`.",
-  "cursor": "027a0ee9ca9c22375d45785b07f3aaace8519be9",
+  "cursor": "c09903460a510fbc5488fb8c1ce7ba55f2886c24",
   "manifests": {
     "package.json": {
       "dependencies": {
@@ -14,6 +14,7 @@
         "@standard-schema/spec": "^1.1.0",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/vite": "^4.3.5",
+        "@tanstack/table-core": "^8.21.3",
         "@tanstack/vue-table": "^8.21.3",
         "@tanstack/vue-virtual": "^3.13.54",
         "@tiptap/core": "^3.33.0",
@@ -40,6 +41,7 @@
         "colortranslator": "^5.0.0",
         "consola": "^3.4.2",
         "defu": "^6.1.7",
+        "embla-carousel": "^8.6.0",
         "embla-carousel-auto-height": "^8.6.0",
         "embla-carousel-auto-scroll": "^8.6.0",
         "embla-carousel-autoplay": "^8.6.0",
