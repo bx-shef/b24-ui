@@ -480,7 +480,7 @@ function onSubmit() {
 Слот `#part` вызывается для каждой части сообщения с `part`, её `index` и `message`. Часть, которую слот не отрисовал (как текст пользователя выше), выводится по умолчанию. Чтобы отрисовать сообщение целиком самостоятельно, используйте слот `#content`.
 ::
 
-### Сообщения в очереди {#queued-messages} :badge{label="Soon" class="align-text-top"}
+### Сообщения в очереди {#queued-messages} :badge{label="2.18+" class="align-text-top"}
 
 ::tip{to="/docs/components/chat-prompt/#with-queued-messages"}
 Привяжите `v-model:queue` к ChatPrompt, чтобы сохранять сообщения, отправленные во время ответа; рецепт с AI SDK — в примере **С очередью сообщений**.

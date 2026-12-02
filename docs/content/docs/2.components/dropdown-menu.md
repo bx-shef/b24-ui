@@ -431,7 +431,7 @@ slots:
 :b24-button{label="Открыть"}
 ::
 
-### Размонтирование :badge{label="Soon" class="align-text-top"} {#unmount}
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
 
 Пропс `unmount-on-hide` определяет, размонтируется ли содержимое DropdownMenu и его вложенных меню после закрытия. По умолчанию `true`. Со значением `false` содержимое остаётся в DOM и только скрывается.
 
