@@ -136,7 +136,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pagination
 </script>
 
 <template>
-  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" :aria-label="(props.as ?? 'nav') === 'nav' && !$attrs['aria-labelledby'] ? t('pagination.label') : undefined" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <PaginationList v-slot="{ items }" data-slot="list" :class="b24ui.list({ class: props.b24ui?.list })">
       <PaginationFirst v-if="props.showControls || !!slots.first" as-child :aria-label="t('pagination.first')" data-slot="first" :class="b24ui.first({ class: props.b24ui?.first })">
         <slot name="first">

@@ -152,6 +152,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Перша сторінка',
+      label: 'пагінація',
       last: 'Остання сторінка',
       next: 'Наступна сторінка',
       page: 'Сторінка {page}',
@@ -219,6 +220,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'день',
       dayPeriod: 'AM/PM',
+      empty: 'Порожньо',
       era: 'ера',
       hour: 'година',
       minute: 'хвилина',
@@ -250,6 +252,7 @@ export default defineLocale<Messages>({
       value: 'Значення {index} з {total}'
     },
     stepper: {
+      announcement: 'Крок {step} з {total}',
       label: 'прогрес'
     },
     toaster: {
