@@ -14,9 +14,16 @@
  *   заменяется такой же: новое дерево собирается в Suspense вне страницы и встаёт на место
  *   готовой разметки целиком (без пустого кадра и сдвига); нажатие кнопки, случившееся до
  *   замены, повторяется на новой кнопке;
- * - смена кода (правка пропсов в ComponentCode) и показ без SSR — разбор в браузере, как раньше.
+ * - смена кода (правка пропсов в ComponentCode) и показ без SSR — разбор в браузере, как раньше;
+ * - свёрнутый код («Показать код») сервер подсвечивает только в видимых строках, остальное — текстом
+ *   (`trimCollapsedCode`); нажатие «Показать код» оживляет блок с полной подсветкой;
+ * - `defer-highlight` (скрытый вариант кода: Vue, пока выбран Nuxt): сервер и браузер рисуют код
+ *   без подсветки — одним текстовым узлом в тех же обёртках (`<pre>`, «Показать код», копирование),
+ *   а подсвечивают, когда блок становится виден (`active`). На странице Table подсветка обоих
+ *   вариантов давала 60 `<pre>` и ~33 тыс. из 38 тыс. узлов DOM (bx-shef/b24-ui#218): виден один.
+ *   Код без подсветки той же высоты, поэтому подсветка при выборе Vue приходит без сдвига.
  */
-import { Suspense, createStaticVNode, defineComponent, getCurrentInstance, h, nextTick, resolveComponent, shallowRef, watch } from 'vue'
+import { Suspense, createStaticVNode, defineComponent, getCurrentInstance, h, nextTick, onMounted, resolveComponent, shallowRef, watch } from 'vue'
 
 export default defineComponent({
   props: {
@@ -24,7 +31,11 @@ export default defineComponent({
     markdown: { type: String, required: true },
     /** Отформатировать Prettier перед разбором */
     prettier: { type: Boolean, default: false },
-    class: { type: null, default: undefined }
+    class: { type: null, default: undefined },
+    /** Не подсвечивать, пока блок не виден (`active`): на сервере — никогда */
+    deferHighlight: { type: Boolean, default: false },
+    /** Блок виден (выбран его фреймворк) — для `defer-highlight` */
+    active: { type: Boolean, default: true }
   },
   async setup(props) {
     // Гидрация: Vue выставляет vnode.el до setup — компонент берёт готовый DOM сервера
@@ -32,9 +43,21 @@ export default defineComponent({
     const MDCRenderer = resolveComponent('MDCRenderer')
     const { $prettier } = useNuxtApp()
 
-    async function parse(markdown: string) {
+    // Подсветка: всегда, кроме скрытого варианта; он подсвечивается в браузере, когда виден, и дальше
+    // остаётся подсвеченным (обратный переключатель ничего не перерисовывает)
+    let everActive = false
+    function wantHighlight() {
+      if (!props.deferHighlight) return true
+      if (import.meta.server) return false
+      everActive ||= props.active
+      return everActive
+    }
+    // Что сейчас нарисовано: разметка сервера скрытого варианта — без подсветки
+    let highlighted = !props.deferHighlight
+
+    async function parse(markdown: string, highlight: boolean) {
       if (!props.prettier) {
-        return cachedParseMarkdown(markdown)
+        return cachedParseMarkdown(markdown, { highlight })
       }
       let formatted = markdown
       try {
@@ -47,7 +70,7 @@ export default defineComponent({
       } catch {
         // не отформатировался — разбираем как есть
       }
-      return cachedParseMarkdown(formatted)
+      return cachedParseMarkdown(formatted, { highlight })
     }
 
     const ast = shallowRef<Awaited<ReturnType<typeof parse>> | null>(null)
@@ -56,23 +79,46 @@ export default defineComponent({
     const root = shallowRef<HTMLElement | null>(null)
     // Пустой Static-узел на число узлов сервера: Vue при гидрации берёт их как есть. Один и тот же
     // объект на все отрисовки: в сборке Vue не переносит el/anchor на новый Static-узел, и снятие
-    // нового падало бы на пустом el
+    // нового падало бы на пустом el.
+    // Без key: копия узла при повторной отрисовке (cloneVNode) берёт key только из props, и узел с
+    // `key = 'ssr'` не совпадал со своей копией (key null) — Vue снимал разметку сервера и вставлял её
+    // заново из строки. Вторая такая отрисовка (смена пропса `active`, потом готовое дерево) оставляла
+    // новую копию без учёта: после замены на странице было два блока кода. Без key копии совпадают,
+    // el и anchor у них — от разметки сервера
     const ssrNodes = adopted.value ? createStaticVNode('', adoptCount) : null
-    if (ssrNodes) ssrNodes.key = 'ssr'
 
     let version = 0
+    // Подсветка уже запрошена (разбор в пути) — второй разбор не нужен
+    let requested = false
     async function update(markdown: string) {
       const current = ++version
-      const next = await parse(markdown)
+      const highlight = wantHighlight()
+      requested = highlight
+      const next = await parse(markdown, highlight)
       if (current === version) {
+        highlighted = highlight
         ast.value = next
       }
     }
 
     watch(() => props.markdown, update)
 
+    // Скрытый вариант стал виден (переключатель или выбор, запомненный в cookie) — подсвечиваем.
+    // После гидрации, а не в setup: до неё браузер обязан нарисовать то же, что сервер
+    function highlightIfShown() {
+      if (props.active && !highlighted && !requested && wantHighlight()) {
+        update(props.markdown)
+      }
+    }
+    if (props.deferHighlight) {
+      onMounted(highlightIfShown)
+      watch(() => props.active, highlightIfShown)
+    }
+
     if (import.meta.server) {
-      ast.value = await parse(props.markdown)
+      // Свёрнутый код («Показать код»): подсветка только видимых строк, остальное — текстом
+      // (trimCollapsedCode). Развернуть — первое нажатие оживляет блок с полной подсветкой
+      ast.value = trimCollapsedCode(await parse(props.markdown, wantHighlight()))
     } else if (!adopted.value) {
       update(props.markdown)
     }
@@ -81,7 +127,7 @@ export default defineComponent({
     let pendingButton = -1
 
     function upgrade() {
-      if (adopted.value && !ast.value) {
+      if (adopted.value && (!ast.value || (!highlighted && wantHighlight()))) {
         update(props.markdown)
       }
     }

@@ -401,11 +401,15 @@ const code = computed(() => {
   const vueCode = addVueImports(nuxtCode)
 
   if (vueCode !== nuxtCode) {
-    return wrapCode(nuxtCode, 'nuxt-only') + '\n\n' + wrapCode(vueCode, 'vue-only')
+    return { nuxt: wrapCode(nuxtCode, 'nuxt-only'), vue: wrapCode(vueCode, 'vue-only') }
   }
 
-  return nuxtCode
+  return { nuxt: nuxtCode, vue: null }
 })
+
+// Варианты Nuxt и Vue — отдельными блоками: скрытый (Vue, пока выбран Nuxt) сервер не подсвечивает
+// (CodeMarkdown `defer-highlight`), браузер подсвечивает при показе. /raw и MCP берут код не отсюда
+const { framework } = useFrameworks()
 
 const runtimeConfig = useRuntimeConfig()
 
@@ -499,8 +503,16 @@ const componentContainer = ref<HTMLElement | null>(null)
     </div>
 
     <CodeMarkdown
-      :markdown="code"
+      :markdown="code.nuxt"
       :prettier="props.prettier"
+      class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0!"
+    />
+    <CodeMarkdown
+      v-if="code.vue"
+      :markdown="code.vue"
+      :prettier="props.prettier"
+      defer-highlight
+      :active="framework === 'vue'"
       class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0!"
     />
   </div>

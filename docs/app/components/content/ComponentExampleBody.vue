@@ -123,15 +123,19 @@ ${codeFence}
   return codeFence
 }
 
+// Варианты Nuxt и Vue — отдельными блоками: скрытый (Vue, пока выбран Nuxt) сервер не подсвечивает
+// (CodeMarkdown `defer-highlight`), браузер подсвечивает при показе. /raw и MCP берут код не отсюда
+const { framework } = useFrameworks()
+
 const code = computed(() => {
   const rawCode = data.value?.code ?? ''
   const vueCode = addVueImports(rawCode)
 
   if (vueCode !== rawCode) {
-    return buildCodeBlock(rawCode, 'nuxt-only') + '\n\n' + buildCodeBlock(vueCode, 'vue-only')
+    return { nuxt: buildCodeBlock(rawCode, 'nuxt-only'), vue: buildCodeBlock(vueCode, 'vue-only') }
   }
 
-  return buildCodeBlock(rawCode)
+  return { nuxt: buildCodeBlock(rawCode), vue: null }
 })
 
 // Код примера: разбор и подсветка — на сервере, без дерева разбора в payload (CodeMarkdown)
@@ -252,12 +256,21 @@ const urlSearchParams = computed(() => {
       <div v-if="!!slots.code" class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent">
         <slot name="code" />
       </div>
-      <CodeMarkdown
-        v-else
-        :markdown="code"
-        :prettier="props.prettier"
-        class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent"
-      />
+      <template v-else>
+        <CodeMarkdown
+          :markdown="code.nuxt"
+          :prettier="props.prettier"
+          class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent"
+        />
+        <CodeMarkdown
+          v-if="code.vue"
+          :markdown="code.vue"
+          :prettier="props.prettier"
+          defer-highlight
+          :active="framework === 'vue'"
+          class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent"
+        />
+      </template>
     </template>
   </div>
 </template>
