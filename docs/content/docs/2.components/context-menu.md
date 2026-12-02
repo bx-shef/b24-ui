@@ -261,7 +261,7 @@ slots:
 :div{class="flex items-center justify-center rounded-md border border-dashed border-(--ui-color-design-outline-na-stroke) text-(length:--ui-font-size-sm) bg-default aspect-video w-72"}[Щёлкните правой кнопкой здесь]
 ::
 
-### Размонтирование :badge{label="Soon" class="align-text-top"} {#unmount}
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
 
 Пропс `unmount-on-hide` определяет, размонтируется ли содержимое ContextMenu и его вложенных меню после закрытия. По умолчанию `true`. Со значением `false` содержимое остаётся в DOM и только скрывается.
 
