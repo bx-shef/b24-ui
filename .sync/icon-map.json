@@ -79,7 +79,7 @@
   "i-lucide-smile": "@bitrix24/b24icons-vue/outline/SmileIcon",
   "i-lucide-square": "@bitrix24/b24icons-vue/outline/StopLIcon",
   "i-lucide-square-play": "@bitrix24/b24icons-vue/main/PlayCircleIcon",
-  "i-lucide-star": "@bitrix24/b24icons-vue/outline/FavoriteIcon",
+  "i-lucide-star": "@bitrix24/b24icons-vue/solid/FavoriteIcon",
   "i-lucide-sun": "@bitrix24/b24icons-vue/outline/SunIcon",
   "i-lucide-sun-moon": "@bitrix24/b24icons-vue/outline/ContrastIcon",
   "i-lucide-swatch-book": "@bitrix24/b24icons-vue/outline/PaletteIcon",
