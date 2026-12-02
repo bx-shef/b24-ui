@@ -29,6 +29,7 @@
     "vue-tsc": "3.3.11"
   },
   "overrides": {
-    "zod": "$zod"
+    "zod": "$zod",
+    "tar": "^8.0.5"
   }
 }
