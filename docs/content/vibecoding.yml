@@ -110,6 +110,10 @@ sections:
             to: https://b24-js-sdk.bx-shef.by/docs/examples/frame-app-skeleton
             target: _blank
             color: air-tertiary
+          - label: Тестовые данные, потом портал
+            to: https://b24-js-sdk.bx-shef.by/docs/examples/mock-then-portal
+            target: _blank
+            color: air-tertiary
       - title: Сервер — B24Hook
         description: 'B24Hook работает только на сервере: адрес вебхука содержит секретный ключ. Адрес — в переменной окружения, файл .env — в .gitignore.'
         lang: ts
