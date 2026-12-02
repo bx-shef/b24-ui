@@ -47,7 +47,10 @@ fi
 docker build --target "$target" --tag "$image" --file deploy/templates/Dockerfile \
   --label "org.opencontainers.image.source=https://github.com/$source_repository" \
   --label "org.opencontainers.image.revision=$source_sha" "$context"
-container=$(docker run -d -p 127.0.0.1::3000 "$image")
+# Older Compose installations keep the original command during image updates.
+command=()
+if [[ $site == chat ]]; then command=(node server/index.mjs); fi
+container=$(docker run -d -p 127.0.0.1::3000 "$image" "${command[@]}")
 address=$(docker port "$container" 3000/tcp)
 url="http://$address"
 curl -fsSL --retry 20 --retry-all-errors --retry-delay 1 "$url/" -o "$context/page.html"
@@ -60,4 +63,9 @@ if [[ $site == landing ]]; then
   curl -fsSL "$url/offers?segment=existing" -o "$context/offers.html"
   grep -Fq 'Монтаж кухни со скидкой до 20%' "$context/offers.html"
   grep -Fq '320 BYN' "$context/offers.html"
+fi
+
+if [[ $site == chat || $site == chat-vue ]]; then
+  # Exercise the guest session and database inside the image.
+  curl -fsS "$url/api/chats" | jq -e 'type == "array" and length == 0' >/dev/null
 fi

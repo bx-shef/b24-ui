@@ -53,6 +53,8 @@ YAML
     (umask 077; touch "$dir/$site.env")
     cat >> "$tmp/compose.yml" <<YAML
     env_file: ["$dir/$site.env"]
+    environment:
+      CHAT_DATA_DIR: /app/data
     volumes: ["$site-data:/app/data"]
 YAML
   fi
