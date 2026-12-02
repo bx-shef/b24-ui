@@ -47,7 +47,10 @@ fi
 docker build --target "$target" --tag "$image" --file deploy/templates/Dockerfile \
   --label "org.opencontainers.image.source=https://github.com/$source_repository" \
   --label "org.opencontainers.image.revision=$source_sha" "$context"
-container=$(docker run -d -p 127.0.0.1::3000 "$image")
+# Older Compose installations keep the original command during image updates.
+command=()
+if [[ $site == chat ]]; then command=(node server/index.mjs); fi
+container=$(docker run -d -p 127.0.0.1::3000 "$image" "${command[@]}")
 address=$(docker port "$container" 3000/tcp)
 url="http://$address"
 curl -fsSL --retry 20 --retry-all-errors --retry-delay 1 "$url/" -o "$context/page.html"
