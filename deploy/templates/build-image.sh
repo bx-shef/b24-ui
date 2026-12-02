@@ -7,7 +7,10 @@ source_sha=${SOURCE_SHA:?Expected a template commit}
 source_repository="bx-shef/b24-ui-template-$site"
 image="ghcr.io/$source_repository:$GITHUB_SHA"
 target=nuxt
-if [[ $site == *-vue ]]; then target=vue; fi
+case "$site" in
+  chat|chat-vue) target=chat ;;
+  *-vue) target=vue ;;
+esac
 
 if [[ $(git -C "$source_dir" rev-parse HEAD) != "$source_sha" ]]; then
   echo "Canonical checkout does not match $source_repository@$source_sha" >&2
@@ -17,7 +20,7 @@ fi
 context=$(mktemp -d)
 container=
 cleanup() {
-  if [[ -n $container ]]; then docker rm -f "$container" >/dev/null || true; fi
+  if [[ -n $container ]]; then docker rm -fv "$container" >/dev/null || true; fi
   rm -rf "$context"
 }
 trap cleanup EXIT
@@ -36,6 +39,10 @@ jq -n --arg sourceRepository "$source_repository" '{
   metrika: (env.TEMPLATES_METRIKA_ID // "")
 }' > "$context/template-build.json"
 cp "$context/template-build.json" "$context/public/template-build.json"
+
+if [[ $target == chat ]]; then
+  cp deploy/templates/chat-entry.mjs "$context/.docker-chat-entry.mjs"
+fi
 
 docker build --target "$target" --tag "$image" --file deploy/templates/Dockerfile \
   --label "org.opencontainers.image.source=https://github.com/$source_repository" \
