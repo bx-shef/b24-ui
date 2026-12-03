@@ -46,6 +46,14 @@ describe('главная: вход для AI', () => {
     expect(VIBECODING_PATH).toBe('/vibecoding/')
   })
 
+  it('«Создать приложение с AI» — главная кнопка первого экрана, как на b24-js-sdk и b24-icons (#193)', () => {
+    // На соседних сайтах семейства кнопка залита основным цветом (air-primary), остальные — вторичные.
+    // Серая air-secondary делала сценарий AI на сайте UI менее заметным, чем у соседей.
+    const links = index.hero.links as { label: string, color?: string }[]
+    expect(links.find(item => item.label === 'Создать приложение с AI')?.color).toBe('air-primary')
+    expect(links.filter(item => item.color === 'air-primary').map(item => item.label)).toEqual(['Создать приложение с AI'])
+  })
+
   it('«Спросить AI» открывает чат и не ведёт на /vibecoding/', () => {
     const ask = hero.match(/<B24Button[^>]*label="Спросить AI"[^>]*>/)?.[0]
     expect(ask).toContain('@click="chatOpen = true"')

@@ -272,11 +272,57 @@ GitHub `owner/repo` (`git ls-remote ssh://git@github.com/dist-tarball/…`).
 | --- | --- |
 | any `BREAKING CHANGE` / `!` | major |
 | at least one `feat:` (or its alias `feature:`) | minor |
-| otherwise (`fix:`, `revert:`, `docs:`, `ci:`, …) | patch |
+| otherwise (`fix:`, `revert:`, `docs:`, `refactor:`, …) | patch |
 
 The highest wins, and it applies once — fifteen `fix:` commits produce one patch
 release, not fifteen. To force a specific version, put `Release-As: 2.12.0` in a
 commit footer.
+
+Only commits release-please *counts* take part, and two things keep a commit out
+— see the next section: the paths it touches (`exclude-paths`) and a hidden type
+(`test:`, `ci:`, `chore:`, `style:` alone produce an empty changelog, and an
+empty changelog opens no release PR).
+
+## Что выпускает версию
+
+Порядок выпуска общий для семейства — UI, JS SDK и Icons выпускают версии
+одинаково (решение владельца 02.12, #237; у соседей — bx-shef/b24-js-sdk#206,
+`RELEASING.md` там, и `release-please-config.json` bx-shef/b24-icons).
+
+**Только изменения пакета.** В `release-please-config.json` — `exclude-paths`:
+коммит, который трогает только `docs` (сайт), `deploy`, `.github`, `.vscode`,
+`playgrounds`, `test`, `scripts`, `skills`, `staging`, `cli` (инструмент
+разработчика, в npm не едет), `.sync` и служебные файлы в корне (`AGENTS.md`,
+`CONTRIBUTING.md`, `SECURITY.md`, настройки vitest и eslint), в журнал и номер
+версии не попадает. Правка сайта — не повод выпускать пакет: у SDK `fix(docs)`
+дал лишний выпуск 3.3.1. Сравнение — по пути целиком или по каталогу
+(`docs/…`), не по подстроке.
+
+Что едет в npm, исключать нельзя: `src/`, `package.json`, `pnpm-lock.yaml`,
+`build.config.ts` и всё из поля `files` в `package.json` — в том числе
+`README.md`: это документация пакета на npmjs.com, и её правка (`docs:`)
+выпускает версию с разделом «Документация». Коммит, который трогает и пакет, и
+сайт, учитывается целиком. Сгенерированный файл в `src/` (например, из
+`scripts/eslint-shades.mjs`) выпуск поднимает, хотя сам скрипт исключён.
+
+**Журнал по-русски**, разделы как у Icons: «Новое» (`feat`, `feature`),
+«Исправления» (`fix`), «Производительность» (`perf`), «Откаты» (`revert`),
+«Безопасность» (`security`), «Зависимости» (`deps`), «Изменения» (`refactor`,
+`build`), «Документация» (`docs`). `test`, `ci`, `chore`, `style` — скрытые
+разделы: тип известен (`assert-commit-parses.mjs` и проверка заголовка PR его
+пропускают), но в журнал не идёт; ломающий коммит такого типа всё равно
+показывается. Тип без раздела проверка отвергает, как и раньше: список типов
+она читает из того же файла. Записи до 2.19.0 в `CHANGELOG.md` остаются с
+английскими заголовками — release-please их не переписывает.
+
+Держит `test/utils/release-config.spec.ts`: исключённые пути на месте и
+существуют, ничто из `files` не исключено, разделы и скрытые типы — как выше.
+
+**Окружение npm.** У нас `npm-publish`, у SDK и Icons — `npm-release`. Это
+настройка репозитория, связанная с Trusted Publisher на npmjs.com (имя файла
+workflow и имя окружения): переименование — только владельцем, одновременно в
+Settings → Environments, в `npm-publish.yml` и в настройке пакета на npm, иначе
+публикация молча перестаёт проходить. Порядок выпуска от имени не зависит.
 
 ## Hotfix policy
 

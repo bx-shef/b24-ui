@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.20.0](https://github.com/bx-shef/b24-ui/compare/v2.19.0...v2.20.0) (2026-12-03)
+
+
+### Features
+
+* **PageCard:** пропсы spotlight и spotlightColor, как в Nuxt UI ([#226](https://github.com/bx-shef/b24-ui/issues/226)) ([#248](https://github.com/bx-shef/b24-ui/issues/248)) ([fbf552d](https://github.com/bx-shef/b24-ui/commit/fbf552dce0078ca9887bf52e886cac558ccbc160))
+* **theme:** air-токены сверены с живым Битрикс24 ([#228](https://github.com/bx-shef/b24-ui/issues/228)) ([#249](https://github.com/bx-shef/b24-ui/issues/249)) ([a78a261](https://github.com/bx-shef/b24-ui/commit/a78a261cf99f7fdec7e8ae4fd2b2309b6015ab3b))
+
+
+### Bug Fixes
+
+* **docs:** компактный баннер cookie на телефоне и главная кнопка «Создать приложение с AI» ([#193](https://github.com/bx-shef/b24-ui/issues/193)) ([#250](https://github.com/bx-shef/b24-ui/issues/250)) ([21a7b6d](https://github.com/bx-shef/b24-ui/commit/21a7b6d54dda5ee922b10f64fb59b94c84b40b1d))
+
+
+### Performance
+
+* **docs:** сервер подсвечивает только видимый вариант кода примеров ([#253](https://github.com/bx-shef/b24-ui/issues/253)) ([df48510](https://github.com/bx-shef/b24-ui/commit/df48510b86c2c93b5c09a62c2557943098dadc08))
+* **Select:** закрытый селект создаёт пункты при первом фокусе или открытии ([#252](https://github.com/bx-shef/b24-ui/issues/252)) ([#255](https://github.com/bx-shef/b24-ui/issues/255)) ([7b65aaf](https://github.com/bx-shef/b24-ui/commit/7b65aaf81b25a47e3335148a8670517958a39ca7))
+
 ## [2.19.0](https://github.com/bx-shef/b24-ui/compare/v2.18.0...v2.19.0) (2026-12-02)
 
 
