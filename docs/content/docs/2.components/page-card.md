@@ -220,6 +220,50 @@ slots:
 :img{src="/b24ui/assets/demo/communications-main.png.webp" alt="Online workspace for the whole team" class="aspect-3/2 object-cover"}
 ::
 
+### Подсветка под курсором {#spotlight}
+
+Пропсы `spotlight` и `spotlight-color` включают подсветку, которая следует за курсором мыши и подсвечивает рамку карточки при наведении.
+
+::note
+С пропсом `to` подсветка заменяет эффект наведения. Лучше всего она смотрится с вариантом `outline`.
+::
+
+::component-code
+---
+prettier: true
+hide:
+  - class
+ignore:
+  - title
+  - description
+  - orientation
+  - icon
+props:
+  title: 'Онлайн-офис для всей команды'
+  description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
+  icon: i-bx24-main-rocket
+  orientation: horizontal
+  spotlight: true
+  spotlightColor: 'air-primary'
+slots:
+  default: |
+
+    <img src="/b24ui/assets/demo/communications-main.png.webp" alt="Online workspace for the whole team" class="aspect-3/2 object-cover" />
+---
+
+:img{src="/b24ui/assets/demo/communications-main.png.webp" alt="Online workspace for the whole team" class="aspect-3/2 object-cover"}
+::
+
+::tip
+Цвет и размер подсветки задаются CSS-переменными `--spotlight-color` и `--spotlight-size`:
+
+```vue
+<template>
+  <B24PageCard spotlight class="[--spotlight-color:var(--ui-color-accent-main-alert)] [--spotlight-size:200px]" />
+</template>
+```
+::
+
 ## Примеры {#examples}
 
 ### Как отзыв {#as-a-testimonial}
