@@ -1,4 +1,5 @@
 import { describe, it, expect, test } from 'vitest'
+import { defineComponent } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -461,6 +462,87 @@ describe('Select', () => {
         items: [['foo', { value: 1 }], [{ value: 'bar' }, 2]],
         valueKey: 'value' // TODO: value is already the default valueKey
       })).toEqualTypeOf<[string | number]>()
+    })
+  })
+
+  // #252: a closed select used to render every item into reka's detached
+  // `DocumentFragment` right after mount and again on every `items` change —
+  // most of the hydration cost of a page with a few selects. The items now
+  // mount on the first focus or open; these tests hold both halves: nothing
+  // is mounted while untouched, and everything that reads the items still works.
+  describe('closed select mounts its items on first focus or open (#252)', () => {
+    const itemCount = (wrapper: ReturnType<typeof mount>) => wrapper.findAllComponents({ name: 'SelectItem' }).length
+
+    test('mounts no items while closed and untouched, also when items change', async () => {
+      const wrapper = mount(Select, { attachTo: document.body, props: { items, modelValue: 'todo' } })
+      await flushPromises()
+
+      expect(itemCount(wrapper)).toBe(0)
+      expect(wrapper.find('[data-slot="value"]').text()).toBe('Todo')
+
+      await wrapper.setProps({ items: [...items, { label: 'Later', value: 'later' }], modelValue: 'later' })
+      await flushPromises()
+
+      expect(itemCount(wrapper)).toBe(0)
+      expect(wrapper.find('[data-slot="value"]').text()).toBe('Later')
+      wrapper.unmount()
+    })
+
+    test('typeahead on the closed trigger after focus', async () => {
+      const wrapper = mount(Select, { attachTo: document.body, props: { items, modelValue: 'todo' } })
+      await flushPromises()
+      const trigger = wrapper.find('[data-slot="base"]')
+
+      ;(trigger.element as HTMLElement).focus()
+      await flushPromises()
+      expect(itemCount(wrapper)).toBe(items.length)
+
+      await trigger.trigger('keydown', { key: 'd' })
+      await flushPromises()
+
+      expect(wrapper.emitted('update:modelValue')).toEqual([['done']])
+      expect(trigger.attributes('aria-expanded')).toBe('false')
+      wrapper.unmount()
+    })
+
+    test('opens with all items on the first pointerdown', async () => {
+      const wrapper = mount(Select, { attachTo: document.body, props: { items, portal: false } })
+      await flushPromises()
+      const trigger = wrapper.find('[data-slot="base"]')
+
+      await trigger.trigger('pointerdown', { button: 0, ctrlKey: false, pointerType: 'mouse' })
+      await flushPromises()
+
+      expect(trigger.attributes('aria-expanded')).toBe('true')
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(items.length)
+      wrapper.unmount()
+    })
+
+    test('opens with all items when `open` turns on', async () => {
+      const wrapper = mount(Select, { attachTo: document.body, props: { items, portal: false, open: false } })
+      await flushPromises()
+      expect(itemCount(wrapper)).toBe(0)
+
+      await wrapper.setProps({ open: true })
+      await flushPromises()
+
+      expect(wrapper.findAll('[role="option"]')).toHaveLength(items.length)
+      wrapper.unmount()
+    })
+
+    test('with `name`, the native select in a form has its options from the start', async () => {
+      const Form = defineComponent({
+        components: { Select },
+        setup: () => ({ items }),
+        template: '<form><Select name="status" model-value="todo" :items="items" /></form>'
+      })
+      const wrapper = mount(Form, { attachTo: document.body })
+      await flushPromises()
+
+      const native = wrapper.find('select').element as HTMLSelectElement
+      expect(native.options).toHaveLength(items.length)
+      expect([...new FormData(wrapper.find('form').element as HTMLFormElement).entries()]).toEqual([['status', 'todo']])
+      wrapper.unmount()
     })
   })
 })

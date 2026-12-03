@@ -221,6 +221,17 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   write and `next()` stops advancing. Call the divergence out in the PR
   "deviations" section, and never regenerate `test/components/{Timeline,Stepper}`
   snapshots to make a port compile — those specs guard this on purpose.
+- **Select — a closed select mounts its items on first focus or open (#252).**
+  reka's `SelectContent` renders every item into a detached `DocumentFragment`
+  while closed (typeahead on the trigger, the native `<select>` of forms), and
+  again on every `items` change; on a page of a few selects that was most of
+  the hydration time. b24ui gates the content under `SelectPortal` with
+  `v-if="itemsMounted || !!name"`: `itemsMounted` turns on at the trigger's
+  `focus`, at `update:open` and when `open`/`defaultOpen` is set; a `name` (prop or `B24FormField`) mounts the items at once so the
+  native `<select>` has its options. Upstream has no such gate. When a port
+  touches the portal/content block or `onUpdateOpen`, keep the gate and the
+  `@focus` on `SelectTrigger`; the `closed select mounts its items …` tests in
+  `test/components/Select.spec.ts` guard it.
 - **A component that embeds `B24Avatar` forwards its own `color` as the avatar's
   default.** Upstream's `Avatar` has a `color` prop, but no upstream component
   passes one down to an embedded `UAvatar` — `ChatMessage` binds only `size`,
