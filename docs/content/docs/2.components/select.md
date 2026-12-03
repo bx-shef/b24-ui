@@ -965,6 +965,10 @@ collapse: true
 | `triggerRef`{lang="ts-type"} | `Ref<HTMLButtonElement \| null>`{lang="ts-type"} |
 | `viewportRef`{lang="ts-type"} | `Ref<HTMLDivElement \| null>`{lang="ts-type"} |
 
+::note
+Пункты закрытого селекта создаются при первом фокусе или открытии (с `name` — сразу, для формы), поэтому до этого `viewportRef` равен `null`.
+::
+
 ## Тема {#theme}
 
 :component-theme

@@ -188,7 +188,7 @@ export interface SelectSlots<
 </script>
 
 <script setup lang="ts" generic="T extends ArrayOrNested<SelectItem>, VK extends GetItemKeys<T> = 'value', M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
-import { useTemplateRef, computed, onMounted, toRef } from 'vue'
+import { useTemplateRef, computed, onMounted, ref, toRef, watch } from 'vue'
 // @memo we use Primitive
 import { Primitive, SelectRoot, SelectArrow, SelectTrigger, SelectPortal, SelectContent, SelectViewport, SelectValue as RSelectValue, SelectLabel, SelectGroup, SelectItem as RSelectItem, SelectItemIndicator, SelectItemText, SelectSeparator } from 'reka-ui'
 import { defu } from 'defu'
@@ -315,6 +315,38 @@ function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: un
   }) as GetSelectedItem<T, M, ExcludeItem>
 }
 
+/**
+ * Items are not mounted until the select is first focused or opened (#252).
+ *
+ * While closed, reka's `SelectContent` still renders every item — teleported
+ * into a detached `DocumentFragment` — right after mount, and again whenever
+ * `items` change. It does that for two things only: typeahead on the closed
+ * trigger, which reads the item collection, and the hidden native `<select>`
+ * that carries the value into a `<form>`. Each item is several component
+ * instances (`SelectItem` with its collection item, `SelectItemText`, the
+ * indicator) plus our item markup — measured at about 1 ms per item in
+ * happy-dom, against about 3 ms for the whole closed select without them. A select
+ * with a few dozen items cost ten times its trigger; on a page of three
+ * selects that was most of the hydration time. `tv()` is not the cost: slot
+ * calls are cached and take microseconds.
+ *
+ * Typeahead needs focus first (the keydown lands on the focused trigger), and
+ * a pointer or label opens the select, so the items are mounted on the first
+ * `focus` or `update:open` — before anything can read them. A select with a
+ * `name` takes part in a form and mounts its items at once, so the native
+ * `<select>` has its options from the start; so does one rendered open
+ * (`open`, `defaultOpen`).
+ */
+const itemsMounted = ref(Boolean(props.open || props.defaultOpen))
+watch(() => props.open, (value) => {
+  if (value) {
+    itemsMounted.value = true
+  }
+})
+function mountItems() {
+  itemsMounted.value = true
+}
+
 const triggerRef = useTemplateRef('triggerRef')
 
 function autoFocus() {
@@ -356,6 +388,10 @@ function onUpdate(value: any) {
   emitFormInput()
 }
 function onUpdateOpen(value: boolean) {
+  if (value) {
+    mountItems()
+  }
+
   if (!value) {
     const event = new FocusEvent('blur')
     emits('blur', event)
@@ -412,6 +448,7 @@ defineExpose({
         data-slot="base"
         :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"
         v-bind="{ ...omitUnsafeAttrs($attrs), ...ariaAttrs }"
+        @focus="mountItems"
         @click="onTriggerClick(open)"
       >
         <B24Badge
@@ -464,7 +501,7 @@ defineExpose({
       </SelectTrigger>
 
       <SelectPortal v-bind="portalProps">
-        <FieldGroupReset>
+        <FieldGroupReset v-if="itemsMounted || !!name">
           <SelectContent data-slot="content" :class="b24ui.content({ class: props.b24ui?.content })" v-bind="contentProps">
             <slot name="content-top" />
 

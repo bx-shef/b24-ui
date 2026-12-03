@@ -13,7 +13,9 @@ const singleAttrs = reactive({
   orientation: orientations[1],
   reverse: false,
   highlight: false,
-  highlightColor: theme.defaultVariants.highlightColor
+  highlightColor: theme.defaultVariants.highlightColor,
+  spotlight: false,
+  spotlightColor: theme.defaultVariants.spotlightColor
 })
 </script>
 
@@ -29,9 +31,11 @@ const singleAttrs = reactive({
         size="xs"
       />
       <B24Select v-model="singleAttrs.highlightColor" class="w-44" :items="colors" placeholder="Highlight color" size="xs" />
+      <B24Select v-model="singleAttrs.spotlightColor" class="w-44" :items="colors" placeholder="Spotlight color" size="xs" />
       <B24Select v-model="singleAttrs.orientation" class="w-44" :items="orientations" placeholder="Orientation" size="xs" />
 
       <B24Switch v-model="singleAttrs.highlight" label="Highlight" size="xs" />
+      <B24Switch v-model="singleAttrs.spotlight" label="Spotlight" size="xs" />
       <B24Switch v-model="singleAttrs.reverse" label="Reverse" size="xs" />
     </template>
 

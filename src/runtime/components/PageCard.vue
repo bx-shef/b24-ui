@@ -9,10 +9,6 @@ import type { ComponentConfig } from '../types/tv'
 
 type PageCard = ComponentConfig<typeof theme, AppConfig, 'pageCard'>
 
-/**
- * @memo not use spotlight
- * @memo not use spotlightColor
- */
 export interface PageCardProps {
   /**
    * The element or component this component should render as.
@@ -51,6 +47,14 @@ export interface PageCardProps {
    */
   highlightColor?: PageCard['variants']['highlightColor']
   /**
+   * Display a spotlight effect that follows your mouse cursor and highlights borders on hover.
+   */
+  spotlight?: boolean
+  /**
+   * @defaultValue 'air-primary'
+   */
+  spotlightColor?: PageCard['variants']['spotlightColor']
+  /**
    * @defaultValue 'outline'
    */
   variant?: PageCard['variants']['variant']
@@ -73,13 +77,15 @@ export interface PageCardSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, effectScope, ref, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
+import { useSpotlight } from '../composables/useSpotlight'
 import { getSlotChildrenText, resolveAs } from '../utils'
 import { tv } from '../utils/tv'
+import { requestIdleCallback, cancelIdleCallback } from '../utils/prefetch'
 import B24Avatar from './Avatar.vue'
 import B24Link from './Link.vue'
 
@@ -95,7 +101,44 @@ const props = useComponentProps('pageCard', _props)
 const cardRef = ref<HTMLElement>()
 
 const appConfig = useAppConfig() as PageCard['AppConfig']
+
+const idle = ref(false)
+let idleId: ReturnType<typeof requestIdleCallback>
+
+onMounted(() => {
+  idleId = requestIdleCallback(() => {
+    idle.value = true
+  })
+})
+
+onBeforeUnmount(() => {
+  cancelIdleCallback(idleId)
+})
+
+const mouse = shallowRef<ReturnType<typeof useSpotlight>>()
+
+watch(() => props.spotlight && idle.value, (enabled, _, onCleanup) => {
+  if (!enabled) {
+    return
+  }
+  const scope = effectScope(true)
+  mouse.value = scope.run(() => useSpotlight(() => {
+    // Read `as` to establish reactive dependency: the root element changes with it
+    void as.value.root
+    return cardRef.value
+  }))
+  onCleanup(() => {
+    scope.stop()
+    mouse.value = undefined
+  })
+})
+
+const elementX = computed(() => mouse.value?.elementX.value ?? 0)
+const elementY = computed(() => mouse.value?.elementY.value ?? 0)
 const prefix = usePrefix()
+
+// eslint-disable-next-line vue/no-dupe-keys
+const spotlight = computed(() => props.spotlight && (elementX.value !== 0 || elementY.value !== 0))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
@@ -108,7 +151,9 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageCard |
   to: !!props.to || !!props.onClick,
   title: !!props.title || !!slots.title,
   highlight: props.highlight,
-  highlightColor: props.highlightColor
+  highlightColor: props.highlightColor,
+  spotlight: spotlight.value,
+  spotlightColor: props.spotlightColor
 }))
 
 const ariaLabel = computed(() => {
@@ -125,8 +170,11 @@ const ariaLabel = computed(() => {
     data-slot="root"
     :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
     v-bind="!props.to ? $attrs : {}"
+    :style="spotlight && { '--spotlight-x': `${elementX}px`, '--spotlight-y': `${elementY}px` }"
     @click="props.onClick"
   >
+    <div v-if="props.spotlight" data-slot="spotlight" :class="b24ui.spotlight({ class: props.b24ui?.spotlight })" />
+
     <div data-slot="container" :class="b24ui.container({ class: props.b24ui?.container })">
       <div v-if="!!slots.header || (props.icon || props.avatar || !!slots.leading) || !!slots.body || (props.title || !!slots.title) || (props.description || !!slots.description) || !!slots.footer" data-slot="wrapper" :class="b24ui.wrapper({ class: props.b24ui?.wrapper })">
         <div v-if="!!slots.header" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">

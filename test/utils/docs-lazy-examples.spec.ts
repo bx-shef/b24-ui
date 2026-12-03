@@ -36,7 +36,7 @@ describe('docs: ленивые примеры на страницах компо
     }
     const block = code(read('components/CodeMarkdown.vue'))
     // сервер разбирает обычным await, без хранилищ payload
-    expect(block).toMatch(/if \(import\.meta\.server\) \{\s*ast\.value = await parse\(/)
+    expect(block).toMatch(/if \(import\.meta\.server\) \{\s*ast\.value = (?:trimCollapsedCode\()?await parse\(/)
     expect(block).not.toMatch(/\b(?:useAsyncData|useLazyAsyncData|useFetch|useState)\b/)
     // при гидрации разметка сервера берётся как есть: пустой Static-узел на число её узлов
     expect(block).toContain('createStaticVNode(\'\', adoptCount)')

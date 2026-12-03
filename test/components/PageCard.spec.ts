@@ -1,10 +1,11 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import PageCard from '../../src/runtime/components/PageCard.vue'
 import theme from '#build/b24ui/page-card'
 import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
+import { requestIdleCallback } from '../../src/runtime/utils/prefetch'
 
 describe('PageCard', () => {
   const variants = Object.keys(theme.variants.variant) as any
@@ -33,6 +34,9 @@ describe('PageCard', () => {
     ['with highlight', { props: { ...props, highlight: true } }],
     ...highlightColors.map((highlightColor: string) => [`with highlight color ${highlightColor}`, { props: { ...props, highlight: true, highlightColor } }]),
     ['with highlight color air-primary', { props: { ...props, highlight: true, highlightColor: 'air-primary' } }],
+    ['with spotlight', { props: { ...props, spotlight: true } }],
+    // `spotlightColor` only tints the gradient, which appears once the pointer moves over the
+    // card: every color renders `with spotlight` byte for byte (the `spotlight` block covers them).
     ['with class', { props: { ...props, class: 'rounded-xl' } }],
     ['with b24ui', { props: { ...props, b24ui: { title: 'font-bold' } } }],
     // Slots
@@ -65,6 +69,64 @@ describe('PageCard', () => {
     })
     expect(wrapper.attributes('aria-label')).toBe('test-label')
     expect(wrapper.attributes('data-testid')).toBe('test-id')
+  })
+
+  describe('spotlight', () => {
+    const idle = () => new Promise<void>(resolve => requestIdleCallback(resolve))
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('does not track the card without `spotlight`', async () => {
+      const observe = vi.spyOn(IntersectionObserver.prototype, 'observe')
+      const wrapper = await mountSuspended(PageCard, { props, attachTo: document.body })
+      await idle()
+
+      expect(observe).not.toHaveBeenCalledWith(wrapper.element)
+      expect(wrapper.find('[data-slot="spotlight"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it('stops tracking the card once `spotlight` is disabled or the card unmounts', async () => {
+      const unobserve = vi.spyOn(IntersectionObserver.prototype, 'unobserve')
+      const wrapper = await mountSuspended(PageCard, { props: { ...props, spotlight: true }, attachTo: document.body })
+      await idle()
+
+      await wrapper.setProps({ spotlight: false })
+      expect(unobserve).toHaveBeenCalledWith(wrapper.element)
+
+      await wrapper.setProps({ spotlight: true })
+      unobserve.mockClear()
+      wrapper.unmount()
+      expect(unobserve).toHaveBeenCalledWith(wrapper.element)
+    })
+
+    it('tracks the card with `spotlight` once idle', async () => {
+      const observe = vi.spyOn(IntersectionObserver.prototype, 'observe')
+      const wrapper = await mountSuspended(PageCard, { props: { ...props, spotlight: true }, attachTo: document.body })
+      expect(observe).not.toHaveBeenCalledWith(wrapper.element)
+
+      await idle()
+
+      expect(observe).toHaveBeenCalledWith(wrapper.element)
+      wrapper.unmount()
+    })
+
+    it('tracks the new root element when `as` changes', async () => {
+      const observe = vi.spyOn(IntersectionObserver.prototype, 'observe')
+      const unobserve = vi.spyOn(IntersectionObserver.prototype, 'unobserve')
+      const wrapper = await mountSuspended(PageCard, { props: { ...props, spotlight: true }, attachTo: document.body })
+      await idle()
+      const root = wrapper.element
+
+      await wrapper.setProps({ as: 'section' })
+
+      expect(wrapper.element).not.toBe(root)
+      expect(unobserve).toHaveBeenCalledWith(root)
+      expect(observe).toHaveBeenCalledWith(wrapper.element)
+      wrapper.unmount()
+    })
   })
 
   it('forwards attrs to link when `to` prop is set', async () => {

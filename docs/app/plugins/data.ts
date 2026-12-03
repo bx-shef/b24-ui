@@ -23,8 +23,8 @@ export default defineNuxtPlugin({
             }
           }
 
-          var f = getCookie('nuxt-ui-framework');
-          document.documentElement.setAttribute('data-framework', f || 'nuxt');
+          var f = getCookie('bitrix24-ui-framework');
+          document.documentElement.setAttribute('data-framework', f === 'vue' ? 'vue' : 'nuxt');
           `.replace(/\s+/g, ' '),
           type: 'text/javascript',
           tagPriority: 'critical'

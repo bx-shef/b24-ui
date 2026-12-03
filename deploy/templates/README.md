@@ -1,14 +1,22 @@
 # Сборка демо шаблонов
 
-Исходники одиннадцати демо находятся в репозиториях `bx-shef/b24-ui-template-<id>`. В [sources.json](sources.json) зафиксированы полные SHA коммитов этих репозиториев. Для обновления демо измените соответствующий SHA в PR к ветке `staging/mock-first-templates-116`.
+Цепочка: самостоятельный репозиторий шаблона → закреплённый SHA → образ → демо с `/template-build.json` → каталог `/templates/`, MCP и `/vibecoding/`.
 
-Используйте SHA принятого коммита из main соответствующего шаблона. Перед публикацией проверьте совпадение дерева этого коммита с прошедшей CI ревизией PR.
+**Один манифест исходников — `revision` в [docs/content/templates.yml](../../docs/content/templates.yml).** Исходники одиннадцати демо находятся в репозиториях `bx-shef/b24-ui-template-<id>`; у каждой записи каталога есть `repository` и `revision` — полный SHA коммита main шаблона. Из этого же поля строятся ссылка «Исходный код» на странице `/templates/`, промпт `/vibecoding/` и ответы MCP (`b24-ui-list-templates`, `b24-ui-get-template`, `resource://bitrix24-ui/templates`). Отдельного списка SHA (бывший `deploy/templates/sources.json`) и копий приложений в `staging/mock-first/<id>/` в репозитории нет — это держит `test/utils/docs-templates-single-source.spec.ts`.
 
-GitHub Actions берёт приложение из закреплённого коммита, запускает контейнер и проверяет главную страницу и метаданные сборки. Для Landing также проверяется `/offers?segment=existing`. В PR выполняются проверки без публикации. Все одиннадцать образов должны пройти проверку, прежде чем получат тег `:staging`. Если за время сборки изменился манифест или пайплайн, тег обновит запуск с актуальными входными файлами.
+Как обновить демо: возьмите SHA коммита в main шаблона с зелёным CI («Проверка шаблона»), замените `revision` и ссылку `…/tree/<revision>` в `templates.yml`, сверьте `uiVersion` с `package-lock.json` шаблона и откройте PR в main.
 
-Образы по-прежнему публикуются в `ghcr.io/bx-shef/b24-ui-template-<id>` с тегами `:<commit-b24-ui>` и `:staging`. В `/template-build.json` поля `repository` и `sha` указывают на сборку b24-ui, а `sourceRepository` и `sourceSha` на исходники приложения. Эти исходники также указаны в OCI-метках образа.
+[sources.mjs](sources.mjs) разбирает каталог в матрицу `{site, repository, sha}` и отказывает, если SHA неполный, репозиторий не `bx-shef/b24-ui-template-<id>` или ссылка на GitHub ведёт не на ту же ревизию. Workflow [template-images.yml](../../.github/workflows/template-images.yml) для каждой строки матрицы:
 
-После публикации `deploy/templates/update-server.sh <commit-b24-ui>` проверяет соответствие тегов и работающих контейнеров, доступность одиннадцати демо по HTTPS и страницу Landing `/offers`. Сверить исходную ревизию каждого запущенного демо можно по `/template-build.json` на его домене.
+1. [check-source-ci.sh](check-source-ci.sh) — проверки закреплённого коммита в репозитории шаблона завершены и зелёные;
+2. клонирует шаблон на закреплённом SHA ([build-image.sh](build-image.sh) сверяет `HEAD` с ним);
+3. пишет `template-build.json` (в корень проекта для импорта при сборке и в `public/`), собирает образ по [Dockerfile](Dockerfile), запускает контейнер и проверяет главную страницу и `/template-build.json`. Для Landing также проверяется `/offers?segment=existing`, для чатов — `/api/chats`.
+
+Поля `/template-build.json`: `template` — id шаблона, `sourceRepository` и `sourceSha` — репозиторий шаблона и закреплённый SHA (они же в OCI-метках `org.opencontainers.image.source`/`revision`), `repository` и `sha` — сборка b24-ui, `runId`, `number`, `attempt` — запуск GitHub Actions, `ga4` и `metrika` — счётчики. Шаблоны читают `repository`, `sha` и `runId` (ссылка «О шаблоне» на запуск сборки) и `sourceSha` (ссылка на исходники) — имена полей не менять. В логе шага и в сводке запуска — строка `IMAGE <id> <ID образа> <template-build.json>`.
+
+**PR (в main или в ветку `staging/mock-first-templates-116`)** — собираются и проверяются все одиннадцать образов; входа в ghcr и push нет. **Публикация** — только push в ветку `staging/mock-first-templates-116`: образы с тегом `:<commit-b24-ui>`, после проверки всех одиннадцати — тег `:staging`. Тег `:staging` тянут сервер демо (`install-server.sh` пишет его в compose) и Watchtower, поэтому push в эту ветку — выкладка в прод и делается только по слову владельца. Если за время сборки изменился каталог, манифест или пайплайн, тег обновит запуск с актуальными входными файлами.
+
+После публикации `deploy/templates/update-server.sh <commit-b24-ui>` проверяет соответствие тегов и работающих контейнеров, доступность одиннадцати демо по HTTPS и страницу Landing `/offers`. Сверить исходную ревизию каждого запущенного демо можно по `/template-build.json` на его домене: `sourceSha` равен `revision` в каталоге.
 
 Каталог документации получает список и порядок шаблонов из `docs/content/templates.yml`, превью — из `docs/public/assets/templates/business/`. [Описание бизнес-сценариев и первоисточники](business-content.md) хранится рядом с манифестом. Интерактивная страница `/mock-first` в Nuxt playground использует локальные демонстрационные данные в `playgrounds/nuxt/app/fixtures/mock-first/`.
 
