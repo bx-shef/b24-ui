@@ -54,6 +54,25 @@ describe('docs: доступность (#148)', () => {
     expect(src).toMatch(/\.bxcs a\{[^}]*text-decoration:underline/)
   })
 
+  it('баннер cookie на телефоне компактный: короткий текст, кнопки в ряд, выбор полный (#193)', () => {
+    const src = read('public/cookie-consent.js')
+    const mobile = src.slice(src.indexOf('\'@media (max-width:600px){.bxcc{'), src.indexOf('\'.bxcs{'))
+    expect(mobile).toContain('.bxcc__row{flex-wrap:nowrap')
+    expect(mobile).not.toContain('column')
+    expect(mobile).not.toMatch(/\.bxcc button\{[^}]*width:100%/)
+    expect(mobile).toContain('.bxcc__long,.bxcc__more{display:none}.bxcc__short{display:inline}')
+    expect(mobile).toMatch(/max-height:40vh/)
+    // три действия на месте, и на телефоне видимая подпись входит в имя кнопки
+    expect(src).toMatch(/class="bxcc__no">Отказаться<span class="bxcc__more"> от всех<\/span>/)
+    expect(src).toContain('class="bxcc__cfg">Настроить</button>')
+    expect(src).toMatch(/class="bxcc__yes">Принять<span class="bxcc__more"> все<\/span>/)
+    // окно «Настроить» с категориями не тронуто
+    for (const label of ['Обязательные', 'Аналитические', 'Функциональные', 'Рекламные', 'Сохранить']) {
+      expect(src).toContain(label)
+    }
+    expect(src).toContain('var VERSION = \'1.4.0\'')
+  })
+
   it('подсветка кода: светлая тема с достаточным контрастом, не material-theme-lighter', () => {
     const src = read('nuxt.config.ts')
     expect(src).toContain('github-light-high-contrast')
