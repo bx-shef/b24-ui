@@ -7,6 +7,10 @@
 export default {
   slots: {
     root: 'relative flex rounded-lg',
+    // A copy of the card surface over the spotlight: the gradient shows only on the border.
+    // The `edge-*` surfaces are translucent and cannot cover it: there the gradient is masked
+    // to the border instead (see `spotlight`), and the copy would only lighten the card.
+    spotlight: 'absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-color-bg-content-primary)/90 edge-dark:hidden edge-light:hidden',
     // `lg:grid-cols-1` is `minmax(0,1fr)`: an implicit `auto` track would grow to the
     // content's min-content (e.g. the longest InputMenu tag) and overflow the card (#783).
     container: 'relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6',
@@ -320,6 +324,22 @@ export default {
       'air-primary-alert': '',
       'air-primary-copilot': '',
       'air-primary-warning': ''
+    },
+    spotlight: {
+      true: {
+        root: [
+          '[--spotlight-size:400px] before:absolute before:-inset-px before:pointer-events-none before:rounded-[inherit] before:bg-[radial-gradient(var(--spotlight-size)_var(--spotlight-size)_at_calc(var(--spotlight-x,0px))_calc(var(--spotlight-y,0px)),var(--spotlight-color),transparent_70%)]',
+          'edge-dark:before:p-px edge-dark:before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]',
+          'edge-light:before:p-px edge-light:before:[mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]'
+        ].join(' ')
+      }
+    },
+    spotlightColor: {
+      'air-primary': '',
+      'air-primary-success': '',
+      'air-primary-alert': '',
+      'air-primary-copilot': '',
+      'air-primary-warning': ''
     }
   },
   compoundVariants: [
@@ -539,6 +559,33 @@ export default {
       highlightColor: 'air-primary-warning',
       highlight: true,
       class: { root: 'ring-(--ui-color-design-filled-warning-stroke)' }
+    },
+    // endregion ////
+    // region spotlight ////
+    {
+      spotlightColor: 'air-primary',
+      spotlight: true,
+      class: { root: '[--spotlight-color:var(--ui-color-design-filled-bg)]' }
+    },
+    {
+      spotlightColor: 'air-primary-success',
+      spotlight: true,
+      class: { root: '[--spotlight-color:var(--ui-color-design-filled-success-bg)]' }
+    },
+    {
+      spotlightColor: 'air-primary-alert',
+      spotlight: true,
+      class: { root: '[--spotlight-color:var(--ui-color-design-filled-alert-bg)]' }
+    },
+    {
+      spotlightColor: 'air-primary-copilot',
+      spotlight: true,
+      class: { root: '[--spotlight-color:var(--ui-color-design-filled-copilot-bg)]' }
+    },
+    {
+      spotlightColor: 'air-primary-warning',
+      spotlight: true,
+      class: { root: '[--spotlight-color:var(--ui-color-design-filled-warning-bg)]' }
     }
     // endregion ////
     // region to ////
@@ -546,6 +593,7 @@ export default {
   ],
   defaultVariants: {
     variant: 'outline',
-    highlightColor: 'air-primary'
+    highlightColor: 'air-primary',
+    spotlightColor: 'air-primary'
   }
 }
