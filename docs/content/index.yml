@@ -17,11 +17,11 @@ hero:
       iconName: 'PlayLIcon'
     - label: Смотреть компоненты
       to: /docs/components/
-      color: 'air-primary'
+      color: 'air-secondary-accent-2'
       iconName: 'EncloseTextInCodeTagIcon'
     - label: Создать приложение с AI
       to: /vibecoding/
-      color: 'air-secondary'
+      color: 'air-primary'
       iconName: 'i-bx24-outline-ai-stars'
 reasons:
   - title: 140+ компонентов
