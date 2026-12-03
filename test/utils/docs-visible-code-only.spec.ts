@@ -12,7 +12,15 @@ import { describe, it, expect } from 'vitest'
 const read = (path: string) => readFileSync(resolve(__dirname, '../../docs/app', path), 'utf8')
 
 // исходник без комментариев: проверки смотрят на код, а не на пояснения
-const code = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '')
+const code = (src: string) => {
+  let out = src
+  // повторяем до неподвижной точки: одиночный проход оставил бы склеенные из кусков комментарии
+  for (let prev = ''; prev !== out;) {
+    prev = out
+    out = out.replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '')
+  }
+  return out
+}
 
 /** Все `<CodeMarkdown …>` шаблона с атрибутами */
 const blocks = (src: string) => [...src.matchAll(/<CodeMarkdown\b([^>]*)>/g)].map(m => m[1]!)
