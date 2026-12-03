@@ -5,18 +5,40 @@
   "packages": {
     ".": {
       "release-type": "node",
+      "exclude-paths": [
+        "docs",
+        "deploy",
+        ".github",
+        ".vscode",
+        "playgrounds",
+        "test",
+        "scripts",
+        "skills",
+        "staging",
+        "cli",
+        ".sync",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "vitest.config.ts",
+        "vitest.module.config.ts",
+        "eslint.config.mjs"
+      ],
       "changelog-sections": [
-        { "type": "feat", "section": "Features" },
-        { "type": "feature", "section": "Features" },
-        { "type": "fix", "section": "Bug Fixes" },
-        { "type": "perf", "section": "Performance" },
-        { "type": "revert", "section": "Reverts" },
-        { "type": "docs", "section": "Docs" },
-        { "type": "test", "section": "Tests" },
-        { "type": "chore", "section": "Chore" },
-        { "type": "ci", "section": "CI" },
-        { "type": "refactor", "section": "Chore" },
-        { "type": "build", "section": "Chore" }
+        { "type": "feat", "section": "Новое" },
+        { "type": "feature", "section": "Новое" },
+        { "type": "fix", "section": "Исправления" },
+        { "type": "perf", "section": "Производительность" },
+        { "type": "revert", "section": "Откаты" },
+        { "type": "security", "section": "Безопасность" },
+        { "type": "deps", "section": "Зависимости" },
+        { "type": "refactor", "section": "Изменения" },
+        { "type": "build", "section": "Изменения" },
+        { "type": "docs", "section": "Документация" },
+        { "type": "test", "section": "Тесты", "hidden": true },
+        { "type": "ci", "section": "CI", "hidden": true },
+        { "type": "chore", "section": "Прочее", "hidden": true },
+        { "type": "style", "section": "Прочее", "hidden": true }
       ]
     }
   }
