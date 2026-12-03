@@ -12,15 +12,18 @@ import { describe, it, expect } from 'vitest'
 const read = (path: string) => readFileSync(resolve(__dirname, '../../docs/app', path), 'utf8')
 
 // исходник без комментариев: проверки смотрят на код, а не на пояснения
-const code = (src: string) => {
-  let out = src
-  // повторяем до неподвижной точки: одиночный проход оставил бы склеенные из кусков комментарии
-  for (let prev = ''; prev !== out;) {
-    prev = out
-    out = out.replace(/\/\*[\s\S]*?\*\//g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '')
+/** Вырезает всё между `open` и `close` (включая их) проходом по индексам — без регулярок по HTML */
+const cut = (src: string, open: string, close: string) => {
+  let out = ''
+  let pos = 0
+  for (let at = src.indexOf(open); at !== -1; at = src.indexOf(open, pos)) {
+    out += src.slice(pos, at)
+    const end = src.indexOf(close, at + open.length)
+    pos = end === -1 ? src.length : end + close.length
   }
-  return out
+  return out + src.slice(pos)
 }
+const code = (src: string) => cut(cut(src, '/*', '*/'), '<!--', '-->').replace(/^\s*\/\/.*$/gm, '')
 
 /** Все `<CodeMarkdown …>` шаблона с атрибутами */
 const blocks = (src: string) => [...src.matchAll(/<CodeMarkdown\b([^>]*)>/g)].map(m => m[1]!)
