@@ -48,7 +48,7 @@ describe('MCP: поля контракта знаний', () => {
     expect(result).toMatchObject({ product: 'b24-ui', version: pkg.version, iconVersion: icons.version })
     expect(result.icons.length).toBeGreaterThan(0)
     for (const icon of result.icons) {
-      expect(icon.sourceUrl).toBe(`https://b24-icons.bx-shef.by/?icon=${icon.name.replace('i-bx24-', '')}`)
+      expect(icon.sourceUrl).toBe(`https://b24-icons.bx-shef.by/icons/${icon.name.replace('i-bx24-', '')}`)
       expect(icon.iconVersion).toBe(icons.version)
     }
   })
@@ -57,8 +57,14 @@ describe('MCP: поля контракта знаний', () => {
     const name = searchBx24Icons('trash', { limit: 1 }).icons[0]!.name
     const icon = withIconKnowledge(getBx24Icon(name)!)
     expect(icon).toMatchObject({ product: 'b24-ui', version: pkg.version, iconVersion: icons.version, name })
-    expect(icon.sourceUrl).toContain('https://b24-icons.bx-shef.by/?icon=')
+    expect(icon.sourceUrl).toBe(`https://b24-icons.bx-shef.by/icons/${name.replace('i-bx24-', '')}`)
     expect(icon.svg).toContain('<svg')
+  })
+
+  it('b24-ui-get-icon: у скрытой иконки нет sourceUrl (страницы в каталоге нет)', async () => {
+    const icon = withIconKnowledge(getBx24Icon('specialized-none')!)
+    expect(icon.hidden).toBe(true)
+    expect(icon).not.toHaveProperty('sourceUrl')
   })
 })
 

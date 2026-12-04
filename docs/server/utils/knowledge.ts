@@ -31,7 +31,8 @@ export function withKnowledgeFrontmatter(markdown: string, sourceUrl: string): s
   return `---\n${lines.join('\n')}\n---\n\n${text}`
 }
 
-const iconSourceUrl = (name: string) => `${ICONS_CATALOG_URL}/?icon=${name.replace(/^i-bx24-/, '')}`
+/** Страница иконки в каталоге: есть в sitemap и читается без JS (b24-ui#259). */
+const iconSourceUrl = (name: string) => `${ICONS_CATALOG_URL}/icons/${name.replace(/^i-bx24-/, '')}`
 
 /** Результат `searchBx24Icons` с полями контракта: у каждой иконки `sourceUrl` — карточка в каталоге. */
 export function withIconsKnowledge<T extends { icons: { name: string }[] }>(result: T) {
@@ -44,13 +45,13 @@ export function withIconsKnowledge<T extends { icons: { name: string }[] }>(resu
   }
 }
 
-/** Результат `getBx24Icon` с полями контракта. */
-export function withIconKnowledge<T extends { name: string }>(icon: T) {
+/** Результат `getBx24Icon` с полями контракта. У скрытой иконки страницы в каталоге нет — `sourceUrl` не отдаём. */
+export function withIconKnowledge<T extends { name: string, hidden?: boolean }>(icon: T) {
   return {
     product: UI_PRODUCT,
     version: UI_VERSION,
     iconVersion: ICONS_VERSION,
-    sourceUrl: iconSourceUrl(icon.name),
+    ...(icon.hidden ? {} : { sourceUrl: iconSourceUrl(icon.name) }),
     ...icon
   }
 }
