@@ -21,7 +21,9 @@ const promptField = ref<HTMLTextAreaElement>()
 const heading = ref<HTMLHeadingElement>()
 
 useSeoMeta({ title: 'Предпросмотр шаблона', robots: 'noindex, nofollow' })
-onMounted(() => { ready.value = true })
+onMounted(() => {
+  ready.value = true
+})
 
 async function unlock() {
   if (pending.value) return
