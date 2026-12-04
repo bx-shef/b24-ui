@@ -50,6 +50,7 @@ props:
 - `label: string`{lang="ts-type"}
 - `value: number`{lang="ts-type"}
 - `valueLabel?: string`{lang="ts-type"} — текст вместо числа
+- `color?: string`{lang="ts-type"} — цвет этой полосы: `air-*`, любой CSS-цвет или градиент :badge{label="Soon" class="align-text-top"}
 - `class?: any`{lang="ts-type"}
 
 ### Максимум {#max}
@@ -59,6 +60,49 @@ props:
 ### Цвет {#color}
 
 Пропс `color` меняет цвет полос.
+
+### Свой цвет полосы :badge{label="Soon" class="align-text-top"} {#bar-color}
+
+Полоса берёт цвет из двух CSS-переменных, а если они не заданы — из пропса `color`:
+
+- `--b24ui-bar-list-color` — цвет;
+- `--b24ui-bar-list-image` — градиент, ложится поверх цвета.
+
+Переменные задают на самом списке, на его родителе или в `main.css`, со своей веткой для тёмной темы. `!important` не нужен:
+
+```vue
+<template>
+  <B24BarList :items="items" class="[--b24ui-bar-list-image:linear-gradient(90deg,#4f7be8,#1e9e9a)]" />
+</template>
+```
+
+```css [app/assets/css/main.css]
+.chat-bars {
+  --b24ui-bar-list-image: linear-gradient(90deg, #4f7be8, #1e9e9a);
+}
+
+.dark .chat-bars {
+  --b24ui-bar-list-image: linear-gradient(90deg, #8fb0ff, #5fd6d1);
+}
+```
+
+Цвет одной полосы задаёт `color` у элемента `items`: имя `air-*` (`air-primary`, `air-primary-success`, `air-primary-alert`, `air-primary-copilot`, `air-primary-warning`), CSS-цвет или градиент. Он главнее переменных списка и пропса `color`.
+
+```ts
+const items = [
+  { label: 'Выиграно', value: 12, color: 'air-primary-success' },
+  { label: 'В работе', value: 8, color: '#e88a00' },
+  { label: 'Новые', value: 3, color: 'linear-gradient(90deg, #4f7be8, #1e9e9a)' }
+]
+```
+
+::note
+Значение с `url()`, `image()` или `image-set()` полоса не берёт: данные элементов могут прийти извне, а такое значение загружает файл с чужого адреса.
+::
+
+::tip
+Класс `bg-*` в `b24ui.bar` по-прежнему заменяет переменные: `:b24ui="{ bar: 'bg-[linear-gradient(90deg,#4f7be8,#1e9e9a)]' }"` работает без `!`.
+::
 
 ### Размер {#size}
 
