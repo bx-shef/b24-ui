@@ -74,7 +74,7 @@ export function getBx24Icon(name: string) {
     // Страница иконки есть в sitemap и читается без JS (b24-icons#99). У скрытой иконки страницы нет — без ссылки, с пометкой.
     ...(icon.hidden
       ? { hidden: true, note: 'Hidden in the catalog (kept for old names and legacy components): no catalog page; prefer a visible icon from b24-ui-search-icons.' }
-      : { catalog: `${BX24_CATALOG_URL}/icons/${short}` }),
+      : { catalog: `${BX24_CATALOG_URL}/icons/${short}` }) as { hidden?: true, note?: string, catalog?: string },
     svg,
     variants: group?.variants.map(v => `i-bx24-${v.name}`) ?? [],
     usage: {
