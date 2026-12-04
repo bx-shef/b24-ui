@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
@@ -41,6 +41,43 @@ describe('Editor', () => {
     editor.setEditable(false)
 
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+    wrapper.unmount()
+  })
+  // b24-ui#244: встроенный onCreate не заменяет переданный
+  it('calls the passed onCreate once with the editor and keeps the placeholder', async () => {
+    const created: unknown[] = []
+    const wrapper = await mountSuspended(Editor, {
+      props: {
+        modelValue: '',
+        placeholder: 'Write something...',
+        onCreate: ({ editor }: { editor: unknown }) => created.push(editor)
+      }
+    })
+    await vi.waitFor(() => expect(created).toHaveLength(1))
+
+    expect(created).toHaveLength(1)
+    expect(created[0]).toBe(wrapper.vm.editor)
+    expect(wrapper.html()).toContain('Write something...')
+
+    wrapper.unmount()
+  })
+
+  it('calls the passed onUpdate and still updates the model', async () => {
+    const updates: unknown[] = []
+    const wrapper = await mountSuspended(Editor, {
+      props: {
+        contentType: 'html',
+        modelValue: '<p>a</p>',
+        onUpdate: ({ editor }: { editor: unknown }) => updates.push(editor)
+      }
+    })
+    const editor = wrapper.vm.editor!
+    editor.commands.insertContent('b')
+
+    expect(updates).toHaveLength(1)
+    expect(updates[0]).toBe(editor)
+    expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
 
     wrapper.unmount()
   })
