@@ -7,7 +7,8 @@ export const templatePreviewCookie = 'b24-template-preview'
 const password = randomBytes(32).toString('hex')
 
 export function templatePreviewPin(event: H3Event) {
-  const { templatePreviewPin: pin } = useRuntimeConfig(event)
+  // Nitro decodes numeric environment values before applying runtime config.
+  const pin = String(useRuntimeConfig(event).templatePreviewPin ?? '')
   if (!/^\d{4}$/.test(pin)) {
     throw createError({ statusCode: 404 })
   }
