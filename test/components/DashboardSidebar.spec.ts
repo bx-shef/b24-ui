@@ -88,6 +88,44 @@ describe('DashboardSidebar', () => {
     expect(wrapper.find('[role="dialog"]').text()).toContain('Default slot')
   })
 
+  describe('sizes follow the unit of DashboardGroup (#256)', () => {
+    const UnitWrapper = defineComponent({
+      components: {
+        B24DashboardGroup: DashboardGroup as any,
+        B24DashboardSidebar: DashboardSidebar as any
+      },
+      props: { unit: { type: String, default: 'px' }, collapsed: Boolean },
+      template: `<B24DashboardGroup :unit="unit" :persistent="false">
+  <B24DashboardSidebar id="units" collapsible :collapsed="collapsed" />
+</B24DashboardGroup>`
+    })
+
+    const width = (wrapper: any) => (wrapper.find('#dashboard-sidebar-units').attributes('style') || '').match(/--width:\s*([^;]+)/)?.[1]?.trim()
+
+    it.each([
+      ['px', false, '240px'],
+      ['px', true, '66px'],
+      ['rem', false, '15rem'],
+      ['rem', true, '4.125rem'],
+      ['%', false, '15%'],
+      ['%', true, '0%']
+    ])('unit %s, collapsed %s — width %s', async (unit, collapsed, expected) => {
+      const wrapper = await mountSuspended(UnitWrapper, { props: { unit, collapsed } })
+
+      expect(width(wrapper)).toBe(expected)
+    })
+
+    it('keeps an explicit size in any unit', async () => {
+      const Explicit = defineComponent({
+        components: { B24DashboardGroup: DashboardGroup as any, B24DashboardSidebar: DashboardSidebar as any },
+        template: `<B24DashboardGroup unit="rem" :persistent="false"><B24DashboardSidebar id="units" :default-size="18" /></B24DashboardGroup>`
+      })
+      const wrapper = await mountSuspended(Explicit)
+
+      expect(width(wrapper)).toBe('18rem')
+    })
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(DashboardWrapper, {
       props: {

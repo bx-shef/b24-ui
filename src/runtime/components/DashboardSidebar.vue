@@ -15,7 +15,27 @@ type DashboardSidebar = ComponentConfig<typeof theme, AppConfig, 'dashboardSideb
 type DashboardSidebarMode = 'modal' | 'slideover' | 'drawer'
 type DashboardSidebarMenu<T> = T extends 'modal' ? ModalProps : T extends 'slideover' ? SlideoverProps : T extends 'drawer' ? DrawerProps : never
 
-export interface DashboardSidebarProps<T extends DashboardSidebarMode = DashboardSidebarMode> extends Pick<UseResizableProps, 'id' | 'side' | 'minSize' | 'maxSize' | 'defaultSize' | 'resizable' | 'collapsible' | 'collapsedSize'> {
+export interface DashboardSidebarProps<T extends DashboardSidebarMode = DashboardSidebarMode> extends Pick<UseResizableProps, 'id' | 'side' | 'resizable' | 'collapsible'> {
+  /**
+   * The minimum size of the panel, in the `unit` of `DashboardGroup`.
+   * @defaultValue 200 (px), 12.5 (rem), 10 (%)
+   */
+  minSize?: number
+  /**
+   * The maximum size of the panel, in the `unit` of `DashboardGroup`.
+   * @defaultValue 250 (px), 15.625 (rem), 20 (%)
+   */
+  maxSize?: number
+  /**
+   * The default size of the panel, in the `unit` of `DashboardGroup`.
+   * @defaultValue 240 (px), 15 (rem), 15 (%)
+   */
+  defaultSize?: number
+  /**
+   * The size of the panel when collapsed, in the `unit` of `DashboardGroup`.
+   * @defaultValue 66 (px), 4.125 (rem), 0 (%)
+   */
+  collapsedSize?: number
   /**
    * The mode of the sidebar menu.
    * @defaultValue 'slideover'
@@ -61,11 +81,11 @@ import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig, useRuntimeHook, useRoute } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { useResizable } from '../composables/useResizable'
+import { useResizable, resolveResizableSizes } from '../composables/useResizable'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
-import { useDashboard } from '../utils/dashboard'
+import { useDashboard, dashboardSidebarSizes } from '../utils/dashboard'
 import { tv } from '../utils/tv'
 import B24DashboardResizeHandle from './DashboardResizeHandle.vue'
 import B24DashboardSidebarToggle from './DashboardSidebarToggle.vue'
@@ -78,12 +98,9 @@ const _props = withDefaults(defineProps<DashboardSidebarProps<T>>(), {
   autoClose: true,
   toggle: true,
   toggleSide: 'left',
-  minSize: 200,
-  defaultSize: 240, // 15rem
-  maxSize: 250,
+  // `minSize`, `maxSize`, `defaultSize` and `collapsedSize` depend on the group's unit: `dashboardSidebarSizes`.
   resizable: false,
-  collapsible: false,
-  collapsedSize: 66
+  collapsible: false
 })
 const slots = defineSlots<DashboardSidebarSlots>()
 
@@ -105,7 +122,16 @@ const dashboardContext = useDashboard({
 
 const id = `${dashboardContext.storageKey}-sidebar-${props.id || useId()}`
 
-const { el, size, collapse, isCollapsed, isDragging, onMouseDown, onTouchStart, onDoubleClick } = useResizable(id, toRef(() => ({ ...dashboardContext, ...props })), { collapsed })
+const { el, size, collapse, isCollapsed, isDragging, onMouseDown, onTouchStart, onDoubleClick } = useResizable(id, toRef(() => ({
+  ...dashboardContext,
+  ...props,
+  ...resolveResizableSizes(dashboardSidebarSizes, dashboardContext.unit, {
+    minSize: props.minSize,
+    maxSize: props.maxSize,
+    defaultSize: props.defaultSize,
+    collapsedSize: props.collapsedSize
+  })
+})), { collapsed })
 
 const [DefineToggleTemplate, ReuseToggleTemplate] = createReusableTemplate()
 const [DefineResizeHandleTemplate, ReuseResizeHandleTemplate] = createReusableTemplate()

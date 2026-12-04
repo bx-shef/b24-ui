@@ -85,7 +85,7 @@ const { el, size, isDragging, isCollapsed, onMouseDown, onTouchStart, onDoubleCl
 ::
 
 ::warning
-Четыре значения по умолчанию стоит задать явно, потому что они не такие, как подсказывают названия пропсов. `unit` равен `'px'`{lang="ts-type"}, поэтому `minSize` и `maxSize` без единиц — это пиксели, а не проценты. `defaultSize` равен `0`{lang="ts-type"}. `collapsible` в композабле равен `false`{lang="ts-type"}, поэтому `collapse()`{lang="ts"} и `isCollapsed` ничего не делают, пока вы его не включите. А `storage` равен `'cookie'`{lang="ts-type"} и опирается на `useCookie`: вне Nuxt это заглушка, и ничего не сохраняется, поэтому в обычном Vue-приложении используйте `'local'`{lang="ts-type"}.
+Четыре значения по умолчанию стоит задать явно, потому что они не такие, как подсказывают названия пропсов. `unit` равен `'px'`{lang="ts-type"}, поэтому `minSize` и `maxSize` без единиц — это пиксели, а не проценты; `maxSize` по умолчанию — без ограничения, а при `unit: '%'` — `100`. Размер сохраняется вместе с единицей: сохранённый под другой единицей не читается, а сохранённый без единицы считается пикселями. `defaultSize` равен `0`{lang="ts-type"}. `collapsible` в композабле равен `false`{lang="ts-type"}, поэтому `collapse()`{lang="ts"} и `isCollapsed` ничего не делают, пока вы его не включите. А `storage` равен `'cookie'`{lang="ts-type"} и опирается на `useCookie`: вне Nuxt это заглушка, и ничего не сохраняется, поэтому в обычном Vue-приложении используйте `'local'`{lang="ts-type"}.
 ::
 
 ::component-code
@@ -139,7 +139,7 @@ class: '!p-0 !justify-start'
 ::
 
 ::tip{to="/docs/components/dashboard-group/#props"}
-По умолчанию размеры считаются в процентах. Единицу меняет пропс `unit` компонента `DashboardGroup`.
+Размеры считаются в единице пропса `unit` компонента `DashboardGroup`: `px` (по умолчанию), `rem` или `%`. `min-size` по умолчанию — `200` (px), `12.5` (rem), `15` (%) :badge{label="Soon" class="align-text-top"}; `max-size` без ограничения, кроме `%` — там `100`.
 ::
 
 ## API
