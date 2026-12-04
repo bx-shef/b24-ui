@@ -116,7 +116,7 @@ export const Bitrix24UIPlugin = createUnplugin<Bitrix24UIOptions | undefined>((_
     AutoImportPlugin(options, meta),
     tailwind(),
     PluginsPlugin(options),
-    TemplatePlugin(options, join(runtimeDir, 'components')),
+    TemplatePlugin(options, join(runtimeDir, 'components'), runtimeDir),
     AppConfigPlugin(options, appConfig),
     <UnpluginOptions>{
       name: 'bitrix24:b24ui:plugins-duplication-detection',

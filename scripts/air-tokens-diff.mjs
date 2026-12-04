@@ -14,6 +14,9 @@
  * портала, изменённые по значению (после подстановки `var()`), пропавшие у
  * портала. Пропавшие — старые палитры, их не удаляем: на них опирается
  * совместимость. Логика — `scripts/lib/air-tokens.mjs`.
+ *
+ * После `--write` пересоберите набор для `tokens: 'components'` (#261):
+ * `node scripts/air-tokens-components.mjs`.
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'

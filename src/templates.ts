@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { join } from 'pathe'
 import { camelCase, kebabCase } from 'scule'
 import { genExport } from 'knitwork'
 // import colors from 'tailwindcss/colors'
@@ -23,6 +24,24 @@ export const prefixedClasses = ['absolute', 'dark:block', 'dark:hidden', 'dark:i
  */
 export const CSS_TEMPLATE_FILENAME = 'b24ui.css'
 
+/**
+ * Name of the generated template the library stylesheet imports the air design
+ * tokens through (`@import '#build/b24ui-tokens.css'` in `runtime/index.css`).
+ * It points at the full set or, with `tokens: 'components'`, at the reduced one
+ * (`air-design-tokens/reduced/`, built by `scripts/air-tokens-components.mjs`).
+ */
+export const TOKENS_TEMPLATE_FILENAME = 'b24ui-tokens.css'
+
+/**
+ * The stylesheet `#build/b24ui-tokens.css` imports for a `tokens` option value,
+ * relative to the runtime directory.
+ */
+export function tokensEntry(tokens: ModuleOptions['tokens']): string {
+  return tokens === 'components'
+    ? 'air-design-tokens/reduced/index.css'
+    : 'air-design-tokens/index.css'
+}
+
 /** Source files whose contents can change which components are detected as used. */
 export const COMPONENT_DETECTION_WATCH_RE = new RegExp(`\\.(?:${COMPONENT_DETECTION_EXTENSIONS.join('|')})$`)
 
@@ -36,7 +55,7 @@ export const COMPONENT_DETECTION_WATCH_RE = new RegExp(`\\.(?:${COMPONENT_DETECT
  * by the `tv` wrapper, not by template generation. Dropped rather than wired up,
  * so the signature stops implying an override path that isn't there.
  */
-export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Resolver['resolve'], vue?: { detectedComponents?: Set<string> }) {
+export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Resolver['resolve'], vue?: { detectedComponents?: Set<string>, runtimeDir?: string }) {
   const templates: NuxtTemplate[] = []
 
   let hasProse = false
@@ -284,6 +303,25 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
 }
 
 ${themeBlocks}`
+    }
+  })
+
+  /**
+   * The air design tokens, imported by `runtime/index.css` where it used to
+   * import `./air-design-tokens/index.css` directly. An absolute path: the
+   * template is written to `.nuxt/` (Nuxt) or `node_modules/.b24ui-nuxt/`
+   * (Vue), away from the runtime directory.
+   */
+  templates.push({
+    filename: TOKENS_TEMPLATE_FILENAME,
+    write: true,
+    dependsOn: [],
+    getContents: () => {
+      const runtimeDir = resolve
+        ? resolve('./runtime')
+        : vue?.runtimeDir ?? fileURLToPath(new URL('./runtime', import.meta.url))
+
+      return `@import ${JSON.stringify(join(runtimeDir, tokensEntry(options.tokens)))};\n`
     }
   })
 

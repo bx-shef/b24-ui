@@ -1,0 +1,15 @@
+/* Сгенерировано scripts/air-tokens-components.mjs (#261), не править руками. Токены для `tokens: 'components'`. */
+@layer theme {
+  :root, :host {
+    --ui-bg-blur-less: blur(6px);
+    --ui-letter-spacing-xl: 0.6499999761581421px;
+    --ui-border-width-thin: 1px;
+    --ui-border-width-medium: 1.5px;
+    --ui-border-width-thick: 2px;
+  }
+  :root, :host, body {
+    --ui-btn-radius: var(--ui-border-radius-2xs);
+    --ui-font-family-primary: var(--ui-font-family-system);
+    --ui-font-family-secondary: var(--ui-font-family-system);
+  }
+}
