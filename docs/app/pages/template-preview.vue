@@ -14,12 +14,14 @@ const preview = computed(() => data.value?.preview)
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
 const pin = ref('')
 const pending = ref(false)
+const ready = ref(false)
 const loginMessage = ref('')
 const copyMessage = ref('')
 const promptField = ref<HTMLTextAreaElement>()
 const heading = ref<HTMLHeadingElement>()
 
 useSeoMeta({ title: 'Предпросмотр шаблона', robots: 'noindex, nofollow' })
+onMounted(() => { ready.value = true })
 
 async function unlock() {
   if (pending.value) return
@@ -68,7 +70,7 @@ async function copyPrompt() {
         <h1 class="text-2xl font-bold text-label">
           Предпросмотр шаблона
         </h1>
-        <form class="mt-5 space-y-4" @submit.prevent="unlock">
+        <form method="post" class="mt-5 space-y-4" @submit.prevent="unlock">
           <B24FormField label="PIN-код" name="pin" :error="loginMessage || undefined">
             <B24Input
               v-model="pin"
@@ -78,10 +80,18 @@ async function copyPrompt() {
               maxlength="4"
               pattern="[0-9]{4}"
               required
+              :disabled="!ready"
               class="w-full"
             />
           </B24FormField>
-          <B24Button type="submit" color="air-primary" label="Войти" :loading="pending" class="min-h-11 w-full justify-center" />
+          <B24Button
+            type="submit"
+            color="air-primary"
+            label="Войти"
+            :disabled="!ready"
+            :loading="pending"
+            class="min-h-11 w-full justify-center"
+          />
           <span class="sr-only" role="status">{{ loginMessage }}</span>
         </form>
       </B24Card>
