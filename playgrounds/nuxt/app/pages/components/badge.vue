@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/badge'
-import InfoIcon from '@bitrix24/b24icons-vue/button/InfoIcon'
 import type { ToastProps } from '@bxshefby/b24ui-nuxt'
 
 const toast = useToast()
@@ -83,7 +82,7 @@ function onCloseClick(event: MouseEvent) {
       />
       <B24Badge
         :label="singleAttrs.square ? '' : 'Icon'"
-        :icon="InfoIcon"
+        icon="i-bx24-button-info"
         v-bind="{ ...singleAttrs, ...props }"
         :on-close-click="onCloseClick"
       />

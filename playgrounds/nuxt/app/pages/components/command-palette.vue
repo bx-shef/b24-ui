@@ -2,14 +2,6 @@
 // import { createReusableTemplate, refDebounced } from '@vueuse/core'
 import { createReusableTemplate } from '@vueuse/core'
 import type { IUser } from '~/types'
-import FileUploadIcon from '@bitrix24/b24icons-vue/main/FileUploadIcon'
-import FolderPlusIcon from '@bitrix24/b24icons-vue/outline/FolderPlusIcon'
-import TagIcon from '@bitrix24/b24icons-vue/main/TagIcon'
-import Share2Icon from '@bitrix24/b24icons-vue/main/Share2Icon'
-import ShareIcon from '@bitrix24/b24icons-vue/button/ShareIcon'
-import UserCompanyIcon from '@bitrix24/b24icons-vue/common-b24/UserCompanyIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import MoreLIcon from '@bitrix24/b24icons-vue/outline/MoreLIcon'
 
 const [DefineTemplate, ReuseTemplate] = createReusableTemplate()
 const toast = useToast()
@@ -43,7 +35,7 @@ const groups = computed(() => [
       {
         label: 'Add new file',
         suffix: 'Create a new file in the current directory or workspace.',
-        icon: FileUploadIcon,
+        icon: 'i-bx24-main-file-upload',
         loading: loading.value,
         onSelect(e: Event) {
           e.preventDefault()
@@ -61,7 +53,7 @@ const groups = computed(() => [
       {
         label: 'Add new folder',
         suffix: 'Create a new folder in the current directory or workspace.',
-        icon: FolderPlusIcon,
+        icon: 'i-bx24-outline-folder-plus',
         onSelect(e: Event) {
           e.preventDefault()
 
@@ -72,7 +64,7 @@ const groups = computed(() => [
       {
         label: 'Add hashtag',
         suffix: 'Add a hashtag to the current item.',
-        icon: TagIcon,
+        icon: 'i-bx24-main-tag',
         onSelect(e: Event) {
           e.preventDefault()
 
@@ -83,7 +75,7 @@ const groups = computed(() => [
       {
         label: 'Add label',
         suffix: 'Add a label to the current item.',
-        icon: TagIcon,
+        icon: 'i-bx24-main-tag',
         onSelect(e: Event) {
           e.preventDefault()
 
@@ -94,13 +86,13 @@ const groups = computed(() => [
       {
         label: 'More actions',
         description: 'More actions to perform on the current item.',
-        icon: MoreLIcon,
+        icon: 'i-bx24-outline-more-l',
         placeholder: 'Search actions...',
         children: [
           {
             label: 'Create new file',
             suffix: 'Create a new file in the current directory or workspace.',
-            icon: FileUploadIcon,
+            icon: 'i-bx24-main-file-upload',
             onSelect(e: Event) {
               e.preventDefault()
 
@@ -110,7 +102,7 @@ const groups = computed(() => [
           {
             label: 'Create new folder',
             suffix: 'Create a new folder in the current directory or workspace.',
-            icon: FolderPlusIcon,
+            icon: 'i-bx24-outline-folder-plus',
             onSelect(e: Event) {
               e.preventDefault()
 
@@ -120,12 +112,12 @@ const groups = computed(() => [
           {
             label: 'Share',
             placeholder: 'Search share options...',
-            icon: Share2Icon,
+            icon: 'i-bx24-main-share-2',
             children: [
               {
                 label: 'Share with everyone',
                 suffix: 'Share with everyone in the current directory or workspace.',
-                icon: ShareIcon,
+                icon: 'i-bx24-button-share',
                 onSelect(e: Event) {
                   e.preventDefault()
 
@@ -135,7 +127,7 @@ const groups = computed(() => [
               {
                 label: 'Share with team',
                 suffix: 'Share with the team in the current directory or workspace.',
-                icon: UserCompanyIcon,
+                icon: 'i-bx24-common-b24-user-company',
                 onSelect(e: Event) {
                   e.preventDefault()
 
@@ -202,7 +194,7 @@ defineShortcuts({
     >
       <template #footer>
         <div class="flex items-center justify-between gap-2">
-          <Bitrix24Icon class="size-5 text-(--b24ui-typography-label-color) ms-1" />
+          <B24Icon name="i-bx24-common-service-bitrix24" class="size-5 text-(--b24ui-typography-label-color) ms-1" />
           <div class="flex items-center gap-1">
             <B24Button label="Open" size="sm">
               <template #trailing>
@@ -251,7 +243,7 @@ defineShortcuts({
         virtualize
         :fuse="{ resultLimit: 1000 }"
         placeholder="Search virtualized items..."
-        :groups="[{ id: 'items', items: Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i, icon: FileUploadIcon })) }]"
+        :groups="[{ id: 'items', items: Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i, icon: 'i-bx24-main-file-upload' })) }]"
         class="sm:max-h-96"
       />
 

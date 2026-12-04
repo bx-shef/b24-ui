@@ -5,7 +5,7 @@ import type { Placement, Strategy } from '@floating-ui/dom'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
 import type { DragHandleProps } from '@tiptap/extension-drag-handle-vue-3'
 import theme from '#build/b24ui/editor-drag-handle'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { FloatingUIOptions } from '../types/editor'
@@ -18,7 +18,7 @@ export interface EditorDragHandleProps extends Omit<DragHandleProps, 'editor' | 
    * @defaultValue icons.drag
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * @defaultValue 'air-tertiary-no-accent'
    */
@@ -54,7 +54,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { buildFloatingUIMiddleware } from '../utils/editor'
 import { transformUI } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 
 defineOptions({ inheritAttrs: false })

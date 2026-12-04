@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/button'
-import RocketIcon from '@bitrix24/b24icons-vue/outline/RocketIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/button/TaskIcon'
 
 const colors = Object.keys(theme.variants.color)
   .filter(color => color.includes('air'))
@@ -37,8 +34,8 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
         <B24Theme :props="{ button: { color, size } }">
           <div class="flex items-center gap-2">
             <B24Button label="Themed" />
-            <B24Button label="Themed with icon" :icon="RocketIcon" />
-            <B24Button :icon="AiStarsIcon" square />
+            <B24Button label="Themed with icon" icon="i-bx24-outline-rocket" />
+            <B24Button icon="i-bx24-outline-ai-stars" square />
           </div>
         </B24Theme>
       </div>
@@ -70,7 +67,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
         >
           <div class="flex items-center gap-2">
             <B24Button label="Styled + themed" />
-            <B24Button label="With icon" :icon="TaskIcon" />
+            <B24Button label="With icon" icon="i-bx24-button-task" />
           </div>
         </B24Theme>
       </div>
@@ -149,7 +146,7 @@ const selectItems = ['Apple', 'Banana', 'Cherry']
 
         <div class="flex items-center gap-4">
           <B24Button label="Default" />
-          <B24Button label="Default with icon" :icon="RocketIcon" />
+          <B24Button label="Default with icon" icon="i-bx24-outline-rocket" />
           <B24Tooltip text="Default delay, no arrow">
             <B24Button label="Hover (baseline)" />
           </B24Tooltip>

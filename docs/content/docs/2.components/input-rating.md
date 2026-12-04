@@ -15,10 +15,10 @@ links:
   - label: Rating
     avatar:
       src: /b24ui/avatar/rekaui.svg
-    to: https://reka-ui.com/docs/components/inpu-rating
+    to: https://reka-ui.com/docs/components/rating
   - label: Nuxt UI
     iconName: NuxtIcon
-    to: https://ui.nuxt.com/docs/components/listbox
+    to: https://ui.nuxt.com/docs/components/input-rating
 ---
 
 ## Использование {#usage}
@@ -104,17 +104,41 @@ props:
 
 ### Иконка {#icon}
 
-Пропс `icon` меняет иконку звёзд.
+По умолчанию звёзды — залитая иконка `i-bx24-solid-favorite`. Заполненные звёзды окрашены цветом `color`, пустые — той же формы, приглушённым цветом. Половина звезды при `step` `0.5` — та же иконка, обрезанная по ширине.
+
+Пропс `icon` меняет иконку звёзд одного рейтинга, `empty-icon` — только пустых. Контурная звезда — `icon="i-bx24-outline-favorite"`:
+
+```vue
+<template>
+  <B24InputRating icon="i-bx24-outline-favorite" :default-value="3" />
+</template>
+```
+
+Для всех рейтингов приложения иконку задаёт `app.config.ts`:
+
+```ts [app.config.ts]
+export default defineAppConfig({
+  b24ui: {
+    inputRating: {
+      defaultVariants: {
+        icon: 'i-bx24-main-rocket'
+      }
+    }
+  }
+})
+```
+
+Иконку можно взять любую из [каталога](https://b24-icons.bx-shef.by): имя пишется `i-bx24-<набор>-<имя>`.
+
+Пример ниже — `icon` с другой иконкой:
 
 ::component-code
 ---
 ignore:
   - defaultValue
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   defaultValue: 4
 ---
 ::
@@ -128,10 +152,8 @@ props:
 ignore:
   - defaultValue
   - emptyIcon
-cast:
-  emptyIcon: 'RocketIcon'
 props:
-  emptyIcon: 'RocketIcon'
+  emptyIcon: i-bx24-main-rocket
   defaultValue: 3
 ---
 ::

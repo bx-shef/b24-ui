@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import type { Editor } from '@tiptap/vue-3'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import LowerRightArrowIcon from '@bitrix24/b24icons-vue/outline/LowerRightArrowIcon'
-import GoToLIcon from '@bitrix24/b24icons-vue/outline/GoToLIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
 
 const props = defineProps<{
   editor: Editor
@@ -96,7 +92,7 @@ function handleKeyDown(event: KeyboardEvent) {
   <B24Popover v-model:open="open" :b24ui="{ content: 'p-0.5' }">
     <B24Tooltip text="Ссылка">
       <B24Button
-        :icon="LinkIcon"
+        icon="i-bx24-outline-link"
         color="air-tertiary-no-accent"
         active-color="air-primary"
         size="sm"
@@ -118,7 +114,7 @@ function handleKeyDown(event: KeyboardEvent) {
       >
         <div class="flex items-center me-0.5">
           <B24Button
-            :icon="LowerRightArrowIcon"
+            icon="i-bx24-outline-lower-right-arrow"
             color="air-tertiary-accent"
             size="sm"
             :disabled="!url && !active"
@@ -129,7 +125,7 @@ function handleKeyDown(event: KeyboardEvent) {
           <B24Separator orientation="vertical" class="h-6 mx-1" />
 
           <B24Button
-            :icon="GoToLIcon"
+            icon="i-bx24-outline-go-to-l"
             color="air-tertiary-no-accent"
             size="sm"
             :disabled="!url && !active"
@@ -138,7 +134,7 @@ function handleKeyDown(event: KeyboardEvent) {
           />
 
           <B24Button
-            :icon="TrashcanIcon"
+            icon="i-bx24-outline-trashcan"
             color="air-tertiary-no-accent"
             size="sm"
             :disabled="!url && !active"

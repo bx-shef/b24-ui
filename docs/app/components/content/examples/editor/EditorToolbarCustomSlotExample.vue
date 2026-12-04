@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import type { EditorToolbarItem } from '@bxshefby/b24ui-nuxt'
 import EditorLinkPopover from './EditorLinkPopover.vue'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
 
 const value = ref(`Выделите текст и нажмите кнопку ссылки, чтобы добавить ссылку через собственный поповер.
 
-Можно также изменять существующие ссылки, например [эту](https://bitrix24.github.io/b24ui/).`)
+Можно также изменять существующие ссылки, например [эту](https://b24-ui.bx-shef.by/).`)
 
 const toolbarItems = [
   [
     {
       kind: 'mark',
       mark: 'bold',
-      icon: BoldIcon
+      icon: 'i-bx24-outline-bold'
     },
     {
       kind: 'mark',
       mark: 'italic',
-      icon: ItalicIcon
+      icon: 'i-bx24-outline-italic'
     },
     {
       slot: 'link' as const

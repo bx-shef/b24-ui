@@ -1,32 +1,25 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import B24Icon from '@bitrix24/b24icons-vue/main/B24Icon'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MailIcon from '@bitrix24/b24icons-vue/outline/MailIcon'
-import ContactIcon from '@bitrix24/b24icons-vue/outline/ContactIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import FeedbackIcon from '@bitrix24/b24icons-vue/outline/FeedbackIcon'
-import InfoCircleIcon from '@bitrix24/b24icons-vue/outline/InfoCircleIcon'
 
 const items: NavigationMenuItem[][] = [
   [
     {
       label: 'Главная',
-      icon: HomeIcon,
+      icon: 'i-bx24-outline-home',
       active: true
     },
     {
       label: 'Входящие',
-      icon: MailIcon,
+      icon: 'i-bx24-outline-mail',
       badge: '4'
     },
     {
       label: 'Контакты',
-      icon: ContactIcon
+      icon: 'i-bx24-outline-contact'
     },
     {
       label: 'Настройки',
-      icon: SettingsIcon,
+      icon: 'i-bx24-outline-settings',
       defaultOpen: true,
       children: [
         {
@@ -44,13 +37,13 @@ const items: NavigationMenuItem[][] = [
   [
     {
       label: 'Обратная связь',
-      icon: FeedbackIcon,
+      icon: 'i-bx24-outline-feedback',
       to: 'https://github.com/bx-shef/b24-ui/issues',
       target: '_blank'
     },
     {
       label: 'Помощь и поддержка',
-      icon: InfoCircleIcon,
+      icon: 'i-bx24-outline-info-circle',
       to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank'
     }
@@ -66,7 +59,7 @@ const items: NavigationMenuItem[][] = [
   >
     <template #header="{ collapsed }">
       <Logo v-if="!collapsed" class="h-5 w-auto shrink-0 text-label" />
-      <B24Icon v-else class="size-10 text-[#2fc6f6] mx-auto" />
+      <B24Icon v-else name="i-bx24-main-b-24" class="size-10 text-[#2fc6f6] mx-auto" />
     </template>
 
     <template #default="{ collapsed }">

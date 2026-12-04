@@ -8,6 +8,24 @@ export const METRIKA_TAG_URL = 'https://mc.yandex.ru/metrika/tag.js'
 export const CONSENT_POLICY_URL = 'https://offer.bx-shef.by/privacy'
 export const CONSENT_SERVICES = 'Яндекс Метрику (статистика посещений)'
 
+/**
+ * Тег баннера согласия для `<head>` страницы (bx-shef/b24-ui#193): с номером счётчика баннер едет в HTML
+ * с `defer` и показывается на DOMContentLoaded — до скачивания и гидратации приложения. Вставка из
+ * клиентского плагина показывала его после гидратации, и на мобильном Lighthouse баннер становился LCP
+ * через 7 с. Без номера — `null` (ни баннера, ни скрипта).
+ */
+export function consentScript(rawId: unknown, baseUrl: string) {
+  if (parseMetrikaId(rawId) === null) {
+    return null
+  }
+  return {
+    'src': `${baseUrl.replace(/\/$/, '')}/cookie-consent.js`,
+    'defer': true,
+    'data-policy': CONSENT_POLICY_URL,
+    'data-services': CONSENT_SERVICES
+  }
+}
+
 /** Вебвизор выключен: он записывает ввод в поля (поиск, чат). */
 export const METRIKA_INIT_OPTIONS = {
   ssr: true,

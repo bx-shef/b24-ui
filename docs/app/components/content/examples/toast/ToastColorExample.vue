@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ToastProps } from '@bxshefby/b24ui-nuxt'
-import CopilotAiIcon from '@bitrix24/b24icons-vue/main/CopilotAiIcon'
 
 const props = defineProps<{
   color: ToastProps['color']
@@ -12,7 +11,7 @@ function showToast() {
   toast.add({
     title: 'Ой! Что-то пошло не так.',
     description: 'Возникла проблема с вашим запросом.',
-    icon: CopilotAiIcon,
+    icon: 'i-bx24-main-copilot-ai',
     color: props.color
   })
 }

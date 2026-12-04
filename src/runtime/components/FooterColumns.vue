@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/footer-columns'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { LinkProps } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -13,7 +13,7 @@ export interface FooterColumnLink extends Omit<LinkProps, 'custom' | 'isAction'>
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   class?: any
   b24ui?: Partial<Pick<FooterColumns['slots'], 'item' | 'link' | 'linkLabel' | 'linkLabelExternalIcon' | 'linkLeadingIcon'>>
 }
@@ -56,7 +56,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
 

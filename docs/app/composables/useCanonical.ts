@@ -16,8 +16,10 @@ export function useCanonical(markdownAlternate?: MaybeRefOrGetter<string | undef
       // const url = withoutTrailingSlash(`${config.public.canonicalUrl}${config.public.baseUrl}`)
       // const path = route.path === '/' ? '' : route.path.replace(/\/$/, '')
 
+      // Склейка строкой, не joinURL: joinURL отбрасывает «/» главной, и canonical главной выходил без слеша,
+      // а в sitemap.xml — со слешем (контракт сайтов, bx-shef/b24-ui#193).
       const links: Link[] = [
-        { rel: 'canonical', href: joinURL(siteUrl, pathNormal) }
+        { rel: 'canonical', href: `${siteUrl}${pathNormal}` }
       ]
 
       const md = toValue(markdownAlternate)
@@ -27,5 +29,10 @@ export function useCanonical(markdownAlternate?: MaybeRefOrGetter<string | undef
 
       return links
     })
+  })
+
+  // og:url — тот же адрес, что canonical (#116, SEO)
+  useSeoMeta({
+    ogUrl: () => `${withoutTrailingSlash(`${config.public.canonicalUrl}${config.public.baseUrl}`)}${withTrailingSlash(route.path)}`
   })
 }

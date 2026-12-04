@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import UserGroupIcon from '@bitrix24/b24icons-vue/common-b24/UserGroupIcon'
 import type { DescriptionListItem } from '@bxshefby/b24ui-nuxt'
 
 const items = [
@@ -21,7 +20,7 @@ const items = [
           <B24Avatar
             size="lg"
             color="air-secondary-alert"
-            :icon="UserGroupIcon"
+            icon="i-bx24-common-b24-user-group"
           />
           <div class="min-w-0">
             <div class="text-label font-(--ui-font-weight-semi-bold) truncate">

@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
-import UploadIcon from '@bitrix24/b24icons-vue/outline/UploadIcon'
-
 const value = ref<File[]>([])
 </script>
 
 <template>
   <B24FileUpload
     v-model="value"
-    :icon="ImageIcon"
+    icon="i-bx24-outline-image"
     label="Перетащите изображения сюда"
     description="SVG, PNG, JPG или GIF (не более 2 МБ)"
     layout="grid"
@@ -19,7 +16,7 @@ const value = ref<File[]>([])
     <template #actions="{ open }">
       <B24Button
         label="Выберите изображения"
-        :icon="UploadIcon"
+        icon="i-bx24-outline-upload"
         color="air-selection"
         @click="open()"
       />

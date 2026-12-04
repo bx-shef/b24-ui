@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/chat-message'
-import RobotIcon from '@bitrix24/b24icons-vue/outline/RobotIcon'
-import CopyFileIcon from '@bitrix24/b24icons-vue/crm/CopyFileIcon'
-import Refresh5Icon from '@bitrix24/b24icons-vue/actions/Refresh5Icon'
 
 const colors = Object.keys(theme.variants.color)
 const variants = Object.keys(theme.variants.variant)
@@ -15,8 +12,8 @@ const attrs = reactive({
 })
 
 const actions = [
-  { label: 'Copy to clipboard', icon: CopyFileIcon },
-  { label: 'Regenerate', icon: Refresh5Icon }
+  { label: 'Copy to clipboard', icon: 'i-bx24-crm-copy-file' },
+  { label: 'Regenerate', icon: 'i-bx24-actions-refresh-5' }
 ]
 </script>
 
@@ -66,7 +63,7 @@ const actions = [
         id="2"
         role="assistant"
         :parts="[{ type: 'text', text: 'Sure! Install the package and make sure Tailwind CSS v4 is set up in your project.' }]"
-        :icon="RobotIcon"
+        icon="i-bx24-outline-robot"
         :actions="actions"
         :compact="compact"
         v-bind="props"
@@ -84,7 +81,7 @@ const actions = [
         id="4"
         role="assistant"
         :parts="[{ type: 'text', text: 'You can customize the theme options in your app.config.ts file. All components use semantic colors so they adapt automatically.' }]"
-        :icon="RobotIcon"
+        icon="i-bx24-outline-robot"
         :actions="actions"
         :compact="compact"
         v-bind="props"

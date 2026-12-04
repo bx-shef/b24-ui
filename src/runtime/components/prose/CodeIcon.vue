@@ -1,13 +1,13 @@
 <script lang="ts">
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/prose/code-icon'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { ComponentConfig } from '../../types/tv'
 
 type ProseCodeIcon = ComponentConfig<typeof theme, AppConfig, 'codeIcon', 'b24ui.prose'>
 
 export interface ProseCodeIconProps {
-  icon?: IconComponent
+  icon?: IconProp
   iconName?: string
   filename?: string
 }
@@ -62,7 +62,7 @@ import NodeIcon from '@bitrix24/b24icons-vue/file-type/NodeIcon'
 // Named `dictionary` rather than `icons`: the local `icons` below is the
 // filename-to-name map from `app.config`, and shadowing it here would be a
 // silent swap of two different things.
-import dictionary from '../../dictionary/icons'
+import dictionary from '../../dictionary/components'
 
 const props = defineProps<ProseCodeIconProps>()
 

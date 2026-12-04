@@ -5,7 +5,7 @@ import type { ContentNavigationItem } from '@nuxt/content'
 import type { AppConfig } from '@nuxt/schema'
 import type { UseFuseOptions } from '@vueuse/integrations/useFuse'
 import theme from '#build/b24ui/content/content-search'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { ButtonProps } from '../Button.vue'
 import type { CommandPaletteGroup, CommandPaletteItem, CommandPaletteProps, CommandPaletteSlots } from '../CommandPalette.vue'
 import type { InputProps } from '../Input.vue'
@@ -21,7 +21,7 @@ export interface ContentSearchLink extends Omit<LinkProps, 'custom' | 'isAction'
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   children?: ContentSearchLink[]
 }
 
@@ -57,7 +57,7 @@ export interface ContentSearchItem extends Omit<LinkProps, 'custom' | 'isAction'
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
 }
 
 /**
@@ -151,7 +151,7 @@ import { useLazyOverlay } from '../../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../../utils/lazy-overlay'
 import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 
 const _props = withDefaults(defineProps<ContentSearchProps<T>>(), {
   shortcut: 'meta_k',

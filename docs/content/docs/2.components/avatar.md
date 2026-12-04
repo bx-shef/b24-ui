@@ -95,10 +95,8 @@ props:
 prettier: true
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
 ---
 ::

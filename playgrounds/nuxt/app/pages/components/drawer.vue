@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Cross50Icon from '@bitrix24/b24icons-vue/actions/Cross50Icon'
-
 const open = ref(false)
 const openDismissible = ref(false)
 const inset = ref(false)
@@ -63,7 +61,7 @@ const inset = ref(false)
               Drawer non-dismissible
             </ProseH2>
 
-            <B24Button color="air-tertiary" :icon="Cross50Icon" @click="openDismissible = false" />
+            <B24Button color="air-tertiary" icon="i-bx24-actions-cross-50" @click="openDismissible = false" />
           </div>
 
           <Placeholder class="size-full min-h-48" />

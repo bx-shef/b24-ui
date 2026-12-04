@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/avatar'
-import IncertImageIcon from '@bitrix24/b24icons-vue/editor/IncertImageIcon'
 
 const sizes = Object.keys(theme.variants.size)
 const colors = Object.keys(theme.variants.color)
@@ -62,7 +61,7 @@ const showGroup = ref(false)
       </template>
       <template v-else>
         <B24Avatar src="/avatar/employee.png" alt="Employee Name" v-bind="props" />
-        <B24Avatar :icon="IncertImageIcon" v-bind="props" />
+        <B24Avatar icon="i-bx24-editor-insert-image" v-bind="props" />
         <B24Avatar alt="Assistant Name" v-bind="props" />
         <B24Avatar :text="props?.size" v-bind="props" />
       </template>

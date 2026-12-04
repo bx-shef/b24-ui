@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import ObserverIcon from '@bitrix24/b24icons-vue/outline/ObserverIcon'
-import CrossedEyeIcon from '@bitrix24/b24icons-vue/outline/CrossedEyeIcon'
-
 const show = ref(false)
 const password = ref('')
 </script>
@@ -17,7 +14,7 @@ const password = ref('')
       <B24Button
         size="sm"
         color="air-tertiary-no-accent"
-        :icon="show ? CrossedEyeIcon : ObserverIcon"
+        :icon="show ? 'i-bx24-outline-crossed-eye' : 'i-bx24-outline-observer'"
         :aria-label="show ? 'Скрыть пароль' : 'Показать пароль'"
         :aria-pressed="show"
         aria-controls="password"

@@ -2,8 +2,6 @@
 import type { UIDataTypes, UIMessage } from 'ai'
 import { isReasoningUIPart, isTextUIPart } from 'ai'
 import { Markdown } from '@comark/vue'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import EarthIcon from '@bitrix24/b24icons-vue/outline/EarthIcon'
 
 type ChatMessage = UIMessage<unknown, UIDataTypes, {
   runCommand: {
@@ -70,14 +68,14 @@ function getSources(message: ChatMessage) {
         v-if="isReasoningUIPart(part)"
         :text="part.text"
         :duration="5"
-        :icon="CircleCheckIcon"
+        icon="i-bx24-outline-circle-check"
       />
 
       <B24ChatTool
         v-else-if="part.type === 'tool-runCommand'"
         :text="`${part.state === 'output-error' ? 'Не удалось выполнить' : 'Выполнено'} ${part.input?.command}`"
         :error="part.state === 'output-error'"
-        :icon="CircleCheckIcon"
+        icon="i-bx24-outline-circle-check"
       >
         <ProsePre
           :copy="false"
@@ -90,7 +88,7 @@ function getSources(message: ChatMessage) {
       <B24ChatTool
         v-else-if="part.type === 'source-url' && getSources(message)[0] === part"
         :text="`Использовано источников: ${getSources(message).length}`"
-        :icon="EarthIcon"
+        icon="i-bx24-outline-earth"
       >
         <ul class="flex flex-col gap-1">
           <li v-for="source in getSources(message)" :key="source.sourceId">

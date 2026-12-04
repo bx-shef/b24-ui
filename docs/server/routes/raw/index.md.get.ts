@@ -1,7 +1,5 @@
 import { queryCollection } from '@nuxt/content/server'
 
-// const DOMAIN = 'https://bitrix24.github.io/b24ui'
-
 export default defineCachedEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const baseUrl = `${config.public.canonicalUrl}${config.public.baseUrl}`
@@ -10,7 +8,7 @@ export default defineCachedEventHandler(async (event) => {
   const page = await queryCollection(event, 'index').first() as any
 
   const title = page?.title || 'Bitrix24 UI'
-  const description = page?.description || 'Полная библиотека UI-компонентов для Vue (Nuxt по желанию): 130+ доступных компонентов на Tailwind CSS для создания современных веб-приложений.'
+  const description = page?.description || 'Полная библиотека UI-компонентов для Vue (Nuxt по желанию): 150+ доступных компонентов на Tailwind CSS для создания современных веб-приложений.'
 
   const frontmatter = [
     '---',
@@ -23,7 +21,6 @@ export default defineCachedEventHandler(async (event) => {
 
   // - MCP Server Card: <${DOMAIN}/.well-known/mcp/server-card.json>
   // - MCP endpoint: <${DOMAIN}/mcp>
-  // @todo fix tg en (https://t.me/b24_dev) | ru (https://t.me/bitrix24apps)
 
   const body = `# ${title}
 
@@ -33,7 +30,7 @@ ${description}
 
 Bitrix24 UI — бесплатная библиотека UI-компонентов для Vue с открытым исходным кодом на основе [Reka UI](https://reka-ui.com/) и [Tailwind CSS](https://tailwindcss.com/). Работает и с Nuxt, и с обычными Vue-приложениями.
 
-- 130+ доступных компонентов, готовых к использованию в продакшене
+- 150+ доступных компонентов, готовых к использованию в продакшене
 - Основа — Reka UI (примитивы, соответствующие WAI-ARIA)
 - Темы на Tailwind CSS: CSS-переменные и Tailwind Variants
 - Поддержка TypeScript с полным автодополнением
@@ -60,7 +57,7 @@ Bitrix24 UI — бесплатная библиотека UI-компонент�
 
 - Сайт: <${DOMAIN}>
 - GitHub: <https://github.com/bx-shef/b24-ui>
-- Сообщество: <https://t.me/b24_dev>
+- Сообщество: <https://t.me/bitrix24apps>
 `
 
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')

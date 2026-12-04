@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/button'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -75,7 +74,7 @@ function onClick() {
       />
       <B24Button
         label="Disabled Icon"
-        :icon="RocketIcon"
+        icon="i-bx24-main-rocket"
         loading-auto
         disabled
         v-bind="{ ...singleAttrs, ...props }"
@@ -92,7 +91,7 @@ function onClick() {
       />
       <B24Button
         label="Icon"
-        :icon="RocketIcon"
+        icon="i-bx24-main-rocket"
         loading-auto
         v-bind="{ ...singleAttrs, ...props }"
         @click="onClick"

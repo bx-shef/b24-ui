@@ -1,25 +1,34 @@
 ---
 name: b24-ui-nuxt
-description: Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 130+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.
+description: Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.
 ---
 
 # Bitrix24 UI
 
 Библиотека Vue-компонентов на основе [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/) и [Tailwind Variants](https://www.tailwind-variants.org/). Работает с Nuxt, Vue (Vite), Laravel (Vite + Inertia) и AdonisJS (Vite + Inertia).
 
-## MCP и документация
+## LLMs.txt
 
-Подключите MCP Bitrix24 UI в Claude Code:
+Когда нужно узнать, **что принимает компонент** или **как устроен его API** — пропсы, слоты, события, полная документация, примеры, — используйте [документацию Bitrix24 UI](https://b24-ui.bx-shef.by/llms.txt); если она ещё не подключена, подключите. Этот навык подсказывает, **когда какой компонент выбрать** и **как строить хорошо**.
 
-```sh
+## MCP-сервер
+
+Точные данные по запросу — пропсы, слоты, примеры, иконки, шаблоны — даёт [MCP-сервер Bitrix24 UI](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/). Если он не подключён, подключите:
+
+```bash
 claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 ```
 
-Для Cursor и VS Code используйте [конфигурацию клиента](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
+Основные инструменты:
+- `b24-ui-search-components` — поиск компонентов по имени, категории или задаче (без параметров — все)
+- `b24-ui-search-composables` — поиск композаблов
+- `b24-ui-search-icons` / `b24-ui-get-icon` — иконки `bx24`
+- `b24-ui-get-component` — документация компонента с примерами
+- `b24-ui-get-component-metadata` — пропсы, слоты, события (без текста документации)
+- `b24-ui-get-example` — исходный код примера
+- `b24-ui-list-templates` / `b24-ui-get-template` — готовые шаблоны проектов (точный `id` из списка — в `b24-ui-get-template`)
 
-- Найдите компонент через `b24-ui-search-components`, затем проверьте пропсы и слоты через `b24-ui-get-component-metadata`.
-- Выберите шаблон через `b24-ui-list-templates`. Передайте его ID в `b24-ui-get-template`, чтобы получить фреймворк, версию и источники.
-- Для чтения документации используйте [llms.txt](https://b24-ui.bx-shef.by/llms.txt) и тематические справочники ниже.
+Для Cursor, VS Code и других клиентов — [конфигурация подключения](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
 
 ## Основные правила (действуют всегда)
 
@@ -27,7 +36,7 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 2. **Всегда используйте семантические цвета** — `text-description`, `bg-elevated`, `border-muted` и т. д. Не берите цвета палитры Tailwind напрямую, например `text-gray-500`.
 3. **Имена слотов смотрите в сгенерированных файлах темы** — Nuxt: `.nuxt/b24ui/<component>.ts`, Vue: `node_modules/.b24ui-nuxt/b24ui/<component>.ts`. В них есть все слоты, варианты и классы по умолчанию любого компонента.
 4. **Приоритет переопределений** (побеждает самый высокий): пропс `b24ui` / пропс `class` → глобальная конфигурация → значения темы по умолчанию.
-5. **Иконки — коллекция `bx24`** (каталог https://b24-icons.bx-shef.by, MCP `b24-ui-search-icons`). Имена не придумывайте: ищите по [руководству по иконкам](references/guidelines/icons.md). В пропах b24-ui пока передавайте компонент из `@bitrix24/b24icons-vue`; строки `i-bx24-…` — с bx-shef/b24-ui#69.
+5. **Иконки — коллекция `bx24`** (каталог https://b24-icons.bx-shef.by, MCP `b24-ui-search-icons`). Имена не придумывайте: ищите по [руководству по иконкам](references/guidelines/icons.md). В пропсах b24-ui и в `B24Icon` пишите строку `i-bx24-…`; иконки не импортируются. Коллекцию ставит сам b24-ui, вне него — `pnpm add @bxshefby/icons-json`.
 
 ## Как пользоваться навыком
 
@@ -45,14 +54,19 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 **Раскладки** — готовые структуры страниц:
 - [landing](references/layouts/landing.md) — лендинги
 - [dashboard](references/layouts/dashboard.md) — интерфейс администратора с боковым меню и панелями
+- [docs](references/layouts/docs.md) — сайты документации и базы знаний с навигацией и оглавлением
+- [chat](references/layouts/chat.md) — чат с AI на Vercel AI SDK
+- [editor](references/layouts/editor.md) — редактор форматированного текста с панелями инструментов
 
 **Рецепты** — готовые решения типовых задач:
 - [data-tables](references/recipes/data-tables.md) — таблицы с фильтрами, пагинацией, сортировкой, выбором строк
+- [auth](references/recipes/auth.md) — вход, регистрация, восстановление пароля
 - [overlays](references/recipes/overlays.md) — модальные окна, боковые панели, Drawer, командная палитра, информационные поповеры
 - [navigation](references/recipes/navigation.md) — шапки, боковые меню, хлебные крошки, вкладки
 - [card-pickers](references/recipes/card-pickers.md) — сетки карточек с иконкой и описанием для выбора варианта настройки или включения возможностей (`B24PageCardGroup`)
 - [settings](references/recipes/settings.md) — раскладки настроек: когда Switch, Radio, Checkbox или PageCardGroup, а также рецепт расширенного варианта `card` с картинкой предпросмотра, описанием и ссылкой «Подробнее»
 - [detail-panel](references/recipes/detail-panel.md) — боковые панели сведений о сущности: метаданные, переключаемые настройки и сгруппированные разделы рядом с основным видом
+- [template-adaptation](references/recipes/template-adaptation.md) — новое приложение из готового шаблона каталога: исходники на ревизии демо, проверка версии и компонентов, серверная часть шаблона сохраняется
 - [task-form](references/recipes/task-form.md) — одноколоночная форма задачи с `B24Editor`, полями исполнителей, выбором даты и переносимым рядом второстепенных действий
 
 **Краткий справочник:**
@@ -66,25 +80,31 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 | Лендинг | design-system, conventions, landing |
 | Страница настроек | conventions, forms, settings |
 | Выбор одного варианта или включение нескольких, когда каждому нужны картинка предпросмотра, многострочное описание и ссылка «Подробнее» — выбор раскладки, выбор тарифа со скриншотами | conventions, settings |
-| Форма входа / регистрации | conventions, forms, component-selection |
+| Форма входа / регистрации | conventions, forms, auth |
 | Вывод данных в таблице | conventions, component-selection, data-tables |
-| Интерфейс чата | conventions, components (§ Chat) |
+| Интерфейс чата | conventions, chat |
 | Модальное окно, боковая панель или Drawer | conventions, component-selection, overlays |
 | Навигация по сайту | conventions, component-selection, navigation |
-| Отображение markdown | component-selection, components (§ Prose and § Content) |
+| Сайт документации / база знаний | conventions, docs |
+| Отображение markdown | component-selection, components (§ Prose and § Content), docs |
 | Выбор одного варианта (или включение нескольких) из небольшого набора, где каждому нужны иконка и одно предложение — варианты настроек, флаги возможностей, шаг мастера «что вы хотите создать?» | conventions, component-selection, card-pickers |
-| Редактор форматированного текста | conventions, components (§ Editor) |
+| Редактор форматированного текста | conventions, editor |
 | Форма задачи с описанием в форматированном тексте, исполнителями и сроком | conventions, forms, task-form |
 | Боковая панель сведений о сущности — информация о канале, карточка записи CRM, «об этом элементе» | conventions, component-selection, detail-panel |
 | Подбор иконки для кнопки, элемента или пустого состояния; перевод с `@bitrix24/b24icons-vue` на имена `bx24` | icons |
+| Новое приложение из готового шаблона каталога под свою задачу, в том числе для Bitrix24 Vibecoding | conventions, template-adaptation |
 | Общая работа с интерфейсом | conventions, component-selection |
+
+## Шаблоны проектов
+
+Новый проект проще начать с готового шаблона Nuxt или Vue, чем с пустого. Список шаблонов меняется, поэтому названия, описания и ссылки не берите по памяти — читайте каталог: MCP `b24-ui-list-templates` (параметр `framework`: `nuxt` или `vue`), подробности одного — `b24-ui-get-template` (заголовок или `id`; у Nuxt и Vue заголовок бывает одинаковым — уточните `framework`), весь список — ресурс `resource://bitrix24-ui/templates`, подбор под задачу — промпт `b24-ui-setup-project-with-template`. Для людей — страница [шаблонов](https://b24-ui.bx-shef.by/templates/). Шаблон клонируют из его репозитория (`repository`) на ревизии `revision` — из неё собрано демо (исходники — `https://github.com/<repository>/tree/<revision>`, README — `https://github.com/<repository>/blob/<revision>/README.md`), запускают по README и адаптируют под задачу целиком, сохраняя серверную часть шаблона. В ответе о шаблоне называйте фреймворк, демо (у некоторых шаблонов их несколько — с подписью, выберите ближайшее к задаче), исходники на ревизии демо и README. Если на нужном фреймворке подходящего шаблона нет, так и скажите: назовите шаблон на другом фреймворке и что придётся адаптировать — не выдавайте его за нужный.
 
 ## Установка
 
 ### Nuxt
 
 ```bash
-pnpm add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+pnpm add @bxshefby/b24ui-nuxt tailwindcss
 ```
 
 ```ts
@@ -113,7 +133,7 @@ export default defineNuxtConfig({
 ### Vue (Vite)
 
 ```bash
-pnpm add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+pnpm add @bxshefby/b24ui-nuxt tailwindcss
 ```
 
 ```ts
@@ -169,13 +189,18 @@ app.mount('#app')
 
 ## Шаблоны приложений и Vibecoding
 
-Для нового интерфейса вызовите `b24-ui-list-templates` и передайте точный
-`id` в `b24-ui-get-template`. Для Vue/Vite берите `starter-vue` или
-`dashboard-vue`, для Nuxt — `starter`, `dashboard`, `docs`, `landing`,
-`saas` или `chat`. Запись со статусом `staging` описывает прототип.
-Ссылки `sources` ведут на upstream; проверяйте импорты и API по версии
-`@bxshefby/b24ui-nuxt`, которую использует проект.
+Шаблоны каталога — максимально точные (1:1) переносы оригинальных
+nuxt-ui-templates на Bitrix24 UI. Для нового приложения вызовите
+`b24-ui-list-templates` (параметр `framework` — `nuxt` или `vue`) и передайте
+точный `id` в `b24-ui-get-template`; список `id` не держите в памяти — он
+меняется вместе с каталогом. Возьмите шаблон целиком и адаптируйте под
+задачу. Исходники и README читайте на ревизии `revision` (из неё собрано
+демо), ссылки `sources` ведут на оригинальные шаблоны. Перед правкой
+проверьте актуальную версию `@bxshefby/b24ui-nuxt` и наличие нужных
+компонентов. Серверные функции, авторизацию, базу данных и AI-провайдера
+сохраняйте там, где они есть в шаблоне.
 
-Начните с типизированных локальных данных. Для Vibecoding используйте
-[рецепт и готовый промпт](references/recipes/mock-first-templates.md) или MCP
-prompt `b24-ui-plan-mock-template`.
+Тестовые данные — допустимый приём, а не обязательный этап. План и готовый
+промпт — [рецепт](references/recipes/template-adaptation.md) или MCP-промпт
+`b24-ui-plan-template-adaptation` (прежнее имя `b24-ui-plan-mock-template`
+устарело).

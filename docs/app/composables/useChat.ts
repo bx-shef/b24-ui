@@ -1,5 +1,6 @@
 import { createSharedComposable, useLocalStorage } from '@vueuse/core'
 import type { DocsChatMessage } from '~~/server/api/ai.post'
+import { ASK_PARAM, normalizeAsk } from '~~/shared/chatAsk'
 
 /**
  * Состояние чата «Спросить AI»: панель, беседа и очередь вопросов из поиска и кнопки «Объяснить с AI».
@@ -17,8 +18,12 @@ export const useChat = createSharedComposable(() => {
 
   const open = ref(false)
 
+  // Текст для поля ввода из ссылки `?ask=` (#139): подставляется, но не отправляется
+  const draft = useState('chat-draft', () => '')
+
   // Страница, с которой задан вопрос: сервер превращает её в маркер контекста
   const route = useRoute()
+  const router = useRouter()
   const currentPage = computed(() => route.path)
 
   onNuxtReady(async () => {
@@ -30,7 +35,19 @@ export const useChat = createSharedComposable(() => {
       enabled.value = false
     }
 
+    const asked = normalizeAsk(route.query[ASK_PARAM])
+    if (ASK_PARAM in route.query) {
+      // параметр убираем из адреса, чтобы обновление страницы не подставляло вопрос снова
+      const { [ASK_PARAM]: _ask, ...query } = route.query
+      router.replace({ query, hash: route.hash })
+    }
+
     nextTick(() => {
+      if (asked && enabled.value) {
+        draft.value = asked
+        open.value = true
+        return
+      }
       open.value = enabled.value && storageOpen.value
     })
   })
@@ -64,6 +81,7 @@ export const useChat = createSharedComposable(() => {
     messages,
     pending,
     currentPage,
+    draft,
     ask
   }
 })

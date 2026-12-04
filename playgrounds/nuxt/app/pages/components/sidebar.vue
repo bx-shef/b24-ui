@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import type { ChatMessageProps, NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/sidebar'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MessagesIcon from '@bitrix24/b24icons-vue/outline/MessagesIcon'
-import ColumnsSidebarPendingIcon from '@bitrix24/b24icons-vue/outline/ColumnsSidebarPendingIcon'
 
 const variants = Object.keys(theme.variants.variant)
 
@@ -57,7 +54,7 @@ function onSubmit() {
       </template>
 
       <B24NavigationMenu
-        :items="[{ label: 'Home', icon: HomeIcon, to: '/', badge: 4 }, { label: 'Chat', icon: MessagesIcon }] as NavigationMenuItem[]"
+        :items="[{ label: 'Home', icon: 'i-bx24-outline-home', to: '/', badge: 4 }, { label: 'Chat', icon: 'i-bx24-outline-messages' }] as NavigationMenuItem[]"
         orientation="vertical"
         :b24ui="{ link: 'p-1.5 overflow-hidden' }"
       />
@@ -68,7 +65,7 @@ function onSubmit() {
         <B24Select v-model="variant" size="sm" :items="variants" />
 
         <B24Button
-          :icon="ColumnsSidebarPendingIcon"
+          icon="i-bx24-outline-columns-sidebar-pending"
           color="air-secondary-no-accent"
           size="sm"
           aria-label="Toggle left sidebar"
@@ -76,7 +73,7 @@ function onSubmit() {
           @click="openLeft = !openLeft"
         />
         <B24Button
-          :icon="ColumnsSidebarPendingIcon"
+          icon="i-bx24-outline-columns-sidebar-pending"
           color="air-secondary-no-accent"
           size="sm"
           aria-label="Toggle right sidebar"

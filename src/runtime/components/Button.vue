@@ -104,7 +104,7 @@ import { formLoadingInjectionKey } from '../composables/useFormField'
 import { mergeClasses } from '../utils'
 import { tv } from '../utils/tv'
 import { linkKeys, LinkSlot } from '../utils/link'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Avatar from './Avatar.vue'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
@@ -246,7 +246,7 @@ const b24ui = computed(() => tv({
       </div>
       <div
         data-slot="baseLine"
-        :class="[b24ui.baseLine({ class: [props.b24ui?.baseLine] }), isLoading ? 'invisible' : '']"
+        :class="[b24ui.baseLine({ class: [props.b24ui?.baseLine] }), isLoading ? 'opacity-0' : '']"
       >
         <slot name="leading" :b24ui="b24ui">
           <Component

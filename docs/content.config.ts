@@ -39,12 +39,11 @@ const PageHero = z.object({
   links: z.array(Button).optional()
 })
 
-const PageSection = z.object({
-  title: z.string(),
-  description: z.string(),
-  iconName: z.string().optional(),
-  links: z.array(Button).optional(),
-  features: z.array(PageFeature).optional()
+const Step = z.object({
+  code: z.string(),
+  filename: z.string(),
+  lang: z.string(),
+  note: z.string().optional()
 })
 
 const Page = z.object({
@@ -86,20 +85,14 @@ export const collections = {
     source: 'index.yml',
     schema: Page.extend({
       hero: PageHero.extend({
-        features: z.array(PageFeature)
+        command: z.string()
       }),
-      features: z.array(PageFeature),
-      design_system: PageSection.extend({
-        code: z.string()
-      }),
-      css_variables: PageSection.extend({
-        code: z.string()
-      }),
-      components: PageSection.extend({
-        code: z.string()
-      }),
-      templates: PageSection,
-      community: PageSection
+      reasons: z.array(PageFeature.extend({ to_vue: z.string().optional() })),
+      steps: z.array(z.object({
+        title: z.string(),
+        nuxt: Step,
+        vue: Step
+      }))
     })
   }),
   // figma: defineCollection({
@@ -165,24 +158,49 @@ export const collections = {
       }))
     })
   }),
+  vibecoding: defineCollection({
+    type: 'page',
+    source: 'vibecoding.yml',
+    schema: Page.extend({
+      sections: z.array(z.object({
+        id: z.string(),
+        title: z.string(),
+        description: z.string(),
+        items: z.array(z.object({
+          title: z.string(),
+          description: z.string(),
+          code: z.string().optional(),
+          lang: z.string().optional(),
+          links: z.array(Button).optional()
+        })).optional()
+      }))
+    })
+  }),
   templates: defineCollection({
     type: 'page',
     source: 'templates.yml',
     schema: Page.extend({
       items: z.array(z.object({
-        id: z.string(),
-        status: z.enum(['staging', 'published']),
-        repository: z.string(),
-        uiVersion: z.string(),
-        sources: z.array(z.string().url()),
+        // Стабильный код шаблона: по нему MCP ищет запись, а сайт — превью (bx-shef/b24-ui#202)
+        id: z.string().regex(/^[a-z0-9-]+$/),
         title: z.string(),
         description: z.string(),
+        // owner/repo на GitHub, без адреса: ссылку и README строят из него
+        repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
+        // Полный SHA коммита `repository`, из которого собрано опубликованное демо: ссылки на исходники
+        // и README ведут на эту ревизию, а не на main (решение владельца 02.12.2026, шаблоны 1:1)
+        revision: z.string().regex(/^[0-9a-f]{40}$/).optional(),
+        // Превью из docs/public, путь от корня сайта (baseURL добавляет страница)
+        image: z.string().startsWith('/assets/templates/').optional(),
+        uiVersion: z.string().optional(),
+        // Атрибуция исходных шаблонов на проверенной ревизии
+        sources: z.array(z.string().url()).optional(),
         iconName: z.string().optional(),
         framework: z.enum(['nuxt', 'vue']),
         features: z.array(PageFeature).optional(),
         links: z.array(Button).optional(),
-        open_links: z.array(Button.pick({ label: true, to: true, target: true, iconName: true })).optional(),
-        deploy_links: z.array(Button.pick({ label: true, to: true, target: true, iconName: true })).optional()
+        open_links: z.array(Button).optional(),
+        deploy_links: z.array(Button).optional()
       }))
     })
   })

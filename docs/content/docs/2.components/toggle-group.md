@@ -20,7 +20,7 @@ links:
     avatar:
       src: /b24ui/avatar/rekaui.svg
     to: https://reka-ui.com/docs/components/toggle-group
-navigation.badge: Soon
+navigation.badge: New
 ---
 
 ## Использование {#usage}
@@ -41,10 +41,13 @@ props:
   modelValue: 'day'
   items:
     - label: 'День'
+      icon: 'i-bx24-outline-align-left'
       value: 'day'
     - label: 'Неделя'
+      icon: 'i-bx24-outline-align-center'
       value: 'week'
     - label: 'Месяц'
+      icon: 'i-bx24-outline-align-right'
       value: 'month'
 ---
 ::
@@ -64,10 +67,13 @@ props:
   defaultValue: 'week'
   items:
     - label: 'День'
+      icon: 'i-bx24-outline-align-left'
       value: 'day'
     - label: 'Неделя'
+      icon: 'i-bx24-outline-align-center'
       value: 'week'
     - label: 'Месяц'
+      icon: 'i-bx24-outline-align-right'
       value: 'month'
 ---
 ::
@@ -78,7 +84,7 @@ props:
 
 - `value?: AcceptableValue`{lang="ts-type"}
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
 - `class?: any`{lang="ts-type"}
 - `b24ui?: ButtonProps['b24ui']`{lang="ts-type"}
@@ -121,19 +127,17 @@ external:
   - items
 externalTypes:
   - ToggleGroupItem[]
-cast:
-  items: 'ComponentWithIcon'
 props:
   defaultValue: 'day'
   items:
     - value: 'day'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
       aria-label: 'День'
     - value: 'week'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
       aria-label: 'Неделя'
     - value: 'month'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
       aria-label: 'Месяц'
 ---
 ::
@@ -163,10 +167,13 @@ props:
     - 'italic'
   items:
     - label: 'Жирный'
+      icon: 'i-bx24-outline-bold'
       value: 'bold'
     - label: 'Курсив'
+      icon: 'i-bx24-outline-italic'
       value: 'italic'
     - label: 'Подчёркнутый'
+      icon: 'i-bx24-outline-underline'
       value: 'underline'
 ---
 ::

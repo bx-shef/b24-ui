@@ -169,10 +169,8 @@ prettier: true
 ignore:
   - placeholder
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
   placeholder: 'Поиск...'
 ---
@@ -188,10 +186,8 @@ prettier: true
 ignore:
   - placeholder
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 props:
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   placeholder: 'Введите email'
   size: md
 ---

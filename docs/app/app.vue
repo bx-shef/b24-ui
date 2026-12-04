@@ -2,11 +2,15 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { ToasterProps } from '@bxshefby/b24ui-nuxt'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
+import { consentScript } from './utils/yandex-metrika'
 
 const route = useRoute()
 const appConfig = useAppConfig()
 const { style, link } = useTheme()
-const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
+const runtimeConfig = useRuntimeConfig()
+const base = runtimeConfig.app.baseURL.replace(/\/$/, '')
+// Баннер cookie — в HTML, а не из плагина после гидратации (#193); счётчик запускает плагин yandex-metrika
+const consent = consentScript(runtimeConfig.public.yandexMetrikaId, base)
 
 const { enabled: chatEnabled, open: chatOpen } = useChat()
 // Панель чата (AI SDK и её интерфейс) монтируется при первом открытии: обычный просмотр документации
@@ -16,25 +20,7 @@ watch(chatOpen, (value) => {
   if (value) chatSeen.value = true
 }, { immediate: true })
 
-// ⌘I живёт здесь, а не в Chat.vue: панель появляется только после открытия, и привязка внутри неё не существовала бы
-// на свежей загрузке, где палитра поиска уже показывает это сочетание.
-const { open: searchOpen } = useContentSearch()
-
-defineShortcuts({
-  meta_i: {
-    handler: () => {
-      if (!chatEnabled.value) return
-
-      if (searchOpen.value) {
-        searchOpen.value = false
-        chatOpen.value = true
-      } else {
-        chatOpen.value = !chatOpen.value
-      }
-    },
-    usingInput: true
-  }
-})
+useChatShortcut()
 
 const { data: navigation } = await useFetch<ContentNavigationItem[]>('/api/navigation.json')
 
@@ -48,6 +34,7 @@ useHead({
     { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${base}/favicon-32.png` },
     { rel: 'apple-touch-icon', href: `${base}/apple-touch-icon.png` }
   ],
+  script: consent ? [consent] : [],
   style
 })
 
@@ -72,6 +59,8 @@ provide('navigation', rootNavigation)
   <B24App :locale="ru" :toaster="appConfig.toaster as ToasterProps">
     <NuxtLoadingIndicator color="var(--ui-color-design-filled-warning-bg)" :height="3" />
 
+    <SkipLink />
+
     <div class="flex">
       <div
         class="flex-1 min-w-0"
@@ -87,12 +76,14 @@ provide('navigation', rootNavigation)
           <Header />
         </template>
 
-        <NuxtLayout>
-          <NuxtPage />
-        </NuxtLayout>
+        <div id="main-content" tabindex="-1" class="vsk-main-target">
+          <NuxtLayout>
+            <NuxtPage />
+          </NuxtLayout>
+        </div>
 
         <template v-if="!route.path.startsWith('/examples')">
-          <Footer />
+          <LazyFooter hydrate-on-visible />
         </template>
       </div>
 

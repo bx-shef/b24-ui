@@ -3,7 +3,7 @@ import type { ToastRootProps, ToastRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/toast'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -24,7 +24,7 @@ export interface ToastProps extends Pick<ToastRootProps, 'defaultOpen' | 'open' 
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   /**
    * @defaultValue 'air-secondary-no-accent'
@@ -46,7 +46,7 @@ export interface ToastProps extends Pick<ToastRootProps, 'defaultOpen' | 'open' 
    * @defaultValue icons.close
    * @IconComponent
    */
-  closeIcon?: IconComponent
+  closeIcon?: IconProp
   /**
    * Display a list of actions:
    * - under the title and description when orientation is `vertical`
@@ -97,7 +97,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { isUnsafeContent } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 import B24Progress from './Progress.vue'

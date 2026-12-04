@@ -1,30 +1,26 @@
 <script setup lang="ts">
 import type { ContextMenuItem } from '@bxshefby/b24ui-nuxt'
-import OpenedEyeIcon from '@bitrix24/b24icons-vue/main/OpenedEyeIcon'
-import TrashBinIcon from '@bitrix24/b24icons-vue/main/TrashBinIcon'
-import CopyPlatesIcon from '@bitrix24/b24icons-vue/actions/CopyPlatesIcon'
-import PencilDrawIcon from '@bitrix24/b24icons-vue/actions/PencilDrawIcon'
 
 const items: ContextMenuItem[][] = [
   [
     {
       label: 'Просмотр',
-      icon: OpenedEyeIcon
+      icon: 'i-bx24-main-opened-eye'
     },
     {
       label: 'Копировать',
-      icon: CopyPlatesIcon
+      icon: 'i-bx24-actions-copy-plates'
     },
     {
       label: 'Изменить',
-      icon: PencilDrawIcon
+      icon: 'i-bx24-actions-pencil-draw'
     }
   ],
   [
     {
       label: 'Удалить',
       color: 'air-primary-alert' as const,
-      icon: TrashBinIcon
+      icon: 'i-bx24-main-trash-bin'
     }
   ]
 ]

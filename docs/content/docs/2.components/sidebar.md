@@ -248,14 +248,12 @@ ignore:
   - close
   - b24ui.container
   - closeIcon
-cast:
-  closeIcon: 'RocketIcon'
 hide:
   - b24ui
   - class
 props:
   close: true
-  closeIcon: 'RocketIcon'
+  closeIcon: i-bx24-main-rocket
   rail: true
   collapsible: icon
   side: right

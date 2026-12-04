@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "b24-ui-nuxt",
-      "description": "Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 130+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.",
+      "description": "Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.",
       "files": [
         "SKILL.md",
         "references/components.md",
@@ -11,16 +11,20 @@
         "references/guidelines/design-system.md",
         "references/guidelines/forms.md",
         "references/guidelines/icons.md",
+        "references/layouts/chat.md",
         "references/layouts/dashboard.md",
+        "references/layouts/docs.md",
+        "references/layouts/editor.md",
         "references/layouts/landing.md",
+        "references/recipes/auth.md",
         "references/recipes/card-pickers.md",
         "references/recipes/data-tables.md",
         "references/recipes/detail-panel.md",
-        "references/recipes/mock-first-templates.md",
         "references/recipes/navigation.md",
         "references/recipes/overlays.md",
         "references/recipes/settings.md",
-        "references/recipes/task-form.md"
+        "references/recipes/task-form.md",
+        "references/recipes/template-adaptation.md"
       ]
     }
   ]

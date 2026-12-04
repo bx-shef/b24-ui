@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import RocketIcon from '@bitrix24/b24icons-vue/outline/RocketIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
 </script>
 
 <template>
@@ -14,8 +12,8 @@ import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
       <B24Tooltip text="Наследует delayDuration из темы">
         <B24Button label="Наведите на меня" />
       </B24Tooltip>
-      <B24Button label="С иконкой" :icon="RocketIcon" />
-      <B24Button :icon="AiStarsIcon" square />
+      <B24Button label="С иконкой" icon="i-bx24-outline-rocket" />
+      <B24Button icon="i-bx24-outline-ai-stars" square />
     </div>
   </B24Theme>
 </template>

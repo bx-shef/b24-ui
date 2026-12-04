@@ -5,16 +5,6 @@
 import type { SelectMenuItem, SelectMenuProps, AvatarProps, ChipProps } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/select-menu'
 import type { IUser } from '~/types'
-import Expand1Icon from '@bitrix24/b24icons-vue/actions/Expand1Icon'
-import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import HelpIcon from '@bitrix24/b24icons-vue/button/HelpIcon'
-import PlusInCircleIcon from '@bitrix24/b24icons-vue/actions/PlusInCircleIcon'
-import ArrowTopIcon from '@bitrix24/b24icons-vue/actions/ArrowTopIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/main/CircleCheckIcon'
-import CancelIcon from '@bitrix24/b24icons-vue/button/CancelIcon'
-import TaskListIcon from '@bitrix24/b24icons-vue/outline/TaskListIcon'
 
 const colors = Object.keys(theme.variants.color) as Array<keyof typeof theme.variants.color>
 const sizes = Object.keys(theme.variants.size) as Array<keyof typeof theme.variants.size>
@@ -100,13 +90,13 @@ const statuses = [
     label: 'Backlog',
     value: 'backlog',
     description: 'Issues that have been identified but not yet prioritized',
-    icon: HelpIcon
+    icon: 'i-bx24-button-help'
   },
   {
     label: 'Todo',
     value: 'todo',
     description: 'Issues that are ready to be worked on',
-    icon: PlusInCircleIcon,
+    icon: 'i-bx24-actions-plus-in-circle',
     color: 'air-primary-copilot' as SelectMenuProps['color'],
     disabled: true
   },
@@ -114,20 +104,20 @@ const statuses = [
     label: 'In Progress',
     value: 'in_progress',
     description: 'Issues that are currently being worked on',
-    icon: ArrowTopIcon,
+    icon: 'i-bx24-actions-arrow-top',
     color: 'air-primary' as SelectMenuProps['color']
   },
   {
     label: 'Done',
     value: 'done',
-    icon: CircleCheckIcon,
+    icon: 'i-bx24-main-circle-check',
     color: 'air-primary-success' as SelectMenuProps['color']
   },
   { type: 'separator' as const },
   {
     label: 'Canceled',
     value: 'canceled',
-    icon: CancelIcon,
+    icon: 'i-bx24-button-cancel',
     color: 'air-primary-alert' as SelectMenuProps['color']
   }
 ] satisfies SelectMenuItem[]
@@ -144,7 +134,7 @@ const { data: users, status } = await useFetch('https://jsonplaceholder.typicode
 })
 
 function getStatusIcon(value: string) {
-  return statuses.find(status => status.value === value)?.icon || UserIcon
+  return statuses.find(status => status.value === value)?.icon || 'i-bx24-common-b24-user'
 }
 
 function getSizeValue(size?: string | string[]) {
@@ -240,7 +230,7 @@ function getFirstValue(value?: string | (string | undefined)[]) {
       <B24SelectMenu
         :items="items"
         :b24ui="{ root: 'w-full' }"
-        :icon="RocketIcon"
+        icon="i-bx24-main-rocket"
         name="some_value"
         placeholder="Icon"
         aria-label="Icon"
@@ -270,7 +260,7 @@ function getFirstValue(value?: string | (string | undefined)[]) {
         :b24ui="{ root: 'w-full' }"
         :create-item="{ position: 'bottom', when: 'always' }"
         :items="itemsSimple"
-        :icon="Search2Icon"
+        icon="i-bx24-main-search-2"
         name="some_value"
         placeholder="Create item"
         aria-label="Create item"
@@ -286,7 +276,7 @@ function getFirstValue(value?: string | (string | undefined)[]) {
       <B24SelectMenu
         :items="statuses"
         :b24ui="{ root: 'w-full' }"
-        :icon="Search2Icon"
+        icon="i-bx24-main-search-2"
         name="some_value"
         placeholder="Search status&hellip;"
         aria-label="Search status"
@@ -306,8 +296,8 @@ function getFirstValue(value?: string | (string | undefined)[]) {
         :items="users"
         :b24ui="{ root: 'w-full' }"
         :loading="singleAttrs.loading || status === 'pending'"
-        :icon="UserIcon"
-        :trailing-icon="Expand1Icon"
+        icon="i-bx24-common-b24-user"
+        trailing-icon="i-bx24-actions-expand-1"
         name="some_users"
         placeholder="Search users&hellip;"
         aria-label="Search users"
@@ -344,7 +334,7 @@ function getFirstValue(value?: string | (string | undefined)[]) {
       </B24SelectMenu>
       <B24SelectMenu
         :b24ui="{ root: 'w-full' }"
-        :icon="TaskListIcon"
+        icon="i-bx24-outline-task-list"
         placeholder="Search virtualized..."
         virtualize
         :items="[Array(1000).fill(0).map((_, i) => ({ label: `item-${i}`, value: i }))]"

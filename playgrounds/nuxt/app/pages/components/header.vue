@@ -1,29 +1,24 @@
 <script setup lang="ts">
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-b24/Bitrix24Icon'
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-
 const items = [
   {
     label: 'Docs',
-    icon: PlayLIcon
+    icon: 'i-bx24-outline-play-l'
   },
   {
     label: 'Components',
-    icon: DeveloperResourcesIcon,
+    icon: 'i-bx24-outline-developer-resources',
     active: true
   },
   {
     label: 'REST API',
     to: 'https://apidocs.bitrix24.com',
-    icon: Bitrix24Icon,
+    icon: 'i-bx24-common-b24-bitrix-24',
     target: '_blank'
   },
   {
     label: 'Releases',
     to: 'https://github.com/bitrix24/b24ui/releases',
-    icon: GitHubIcon,
+    icon: 'i-bx24-social-github',
     target: '_blank'
   }
 ]
@@ -43,7 +38,7 @@ const items = [
           <B24Button
             to="https://github.com/bitrix24/b24ui"
             target="_blank"
-            :icon="GitHubIcon"
+            icon="i-bx24-social-github"
             aria-label="GitHub"
           />
         </B24Tooltip>

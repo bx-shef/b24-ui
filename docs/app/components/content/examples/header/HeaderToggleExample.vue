@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
 
 const route = useRoute()
 
@@ -11,25 +7,25 @@ const items = computed<NavigationMenuItem[]>(() => [
   {
     label: 'Документация',
     to: '/docs/getting-started',
-    icon: PlayLIcon,
+    icon: 'i-bx24-outline-play-l',
     active: route.path.startsWith('/docs/getting-started')
   },
   {
     label: 'Компоненты',
     to: '/docs/components',
-    icon: DeveloperResourcesIcon,
+    icon: 'i-bx24-outline-developer-resources',
     active: route.path.startsWith('/docs/components')
   },
   {
     label: 'REST API',
     to: 'https://apidocs.bitrix24.com',
-    icon: Bitrix24Icon,
+    icon: 'i-bx24-common-service-bitrix24',
     target: '_blank'
   },
   {
     label: 'Релизы',
     to: 'https://github.com/bx-shef/b24-ui/releases',
-    icon: GitHubIcon,
+    icon: 'i-bx24-social-github',
     target: '_blank'
   }
 ])
@@ -55,7 +51,7 @@ const items = computed<NavigationMenuItem[]>(() => [
         <B24Button
           to="https://github.com/bx-shef/b24-ui"
           target="_blank"
-          :icon="GitHubIcon"
+          icon="i-bx24-social-github"
           aria-label="GitHub"
         />
       </B24Tooltip>

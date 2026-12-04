@@ -3,6 +3,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { mount, flushPromises } from '@vue/test-utils'
 import InputRating from '../../src/runtime/components/InputRating.vue'
+import { B24Icon as Icon } from '#components'
 import type { InputRatingProps, InputRatingSlots } from '../../src/runtime/components/InputRating.vue'
 import type { FormInputEvents } from '../../src/module'
 import ComponentRender from '../component-render'
@@ -50,6 +51,23 @@ describe('InputRating', () => {
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  // bx-shef/b24-ui#166: the default star is the solid one for both filled and empty stars;
+  // with `step: 0.5` the half-star indicator is the same solid icon clipped by width.
+  it('uses the solid star by default, half stars included', async () => {
+    const wrapper = await mountSuspended(InputRating, { props: { step: 0.5, modelValue: 2.5 } })
+    const icons = wrapper.findAllComponents(Icon).map(icon => [icon.element.getAttribute('data-slot'), icon.props('name')])
+
+    // 5 empty stars and 10 half-step indicators, all the same solid star.
+    expect(icons).toHaveLength(15)
+    expect(new Set(icons.map(([, name]) => name))).toEqual(new Set(['i-bx24-solid-favorite']))
+    expect(icons.filter(([slot]) => slot === 'emptyIcon')).toHaveLength(5)
+
+    // The half star (2.5) is the visible indicator clipped to 50% and draws that solid icon.
+    const half = wrapper.find('button[value="2.5"]')
+    expect(half.attributes('style')).toContain('--reka-rating-item-step-width: 50%; --reka-rating-item-step-opacity: 1;')
+    expect(half.findComponent(Icon).props('name')).toBe('i-bx24-solid-favorite')
   })
 
   describe('emits', () => {

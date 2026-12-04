@@ -4,7 +4,7 @@ import type { ContextMenuRootProps, ContextMenuRootEmits, ContextMenuContentProp
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/context-menu'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { KbdProps } from './Kbd.vue'
 import type { LinkProps } from './Link.vue'
@@ -19,7 +19,7 @@ export interface ContextMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'custo
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   color?: ContextMenu['variants']['color']
   avatar?: AvatarProps
   content?: Omit<ContextMenuContentProps, 'as' | 'asChild' | 'forceMount'> & { class?: any } & Partial<EmitsToProps<ContextMenuContentEmits>>
@@ -50,20 +50,20 @@ export interface ContextMenuProps<T extends ArrayOrNested<ContextMenuItem> = Arr
    * @defaultValue icons.check
    * @IconComponent
    */
-  checkedIcon?: IconComponent
+  checkedIcon?: IconProp
   /**
    * The icon displayed when an item is loading.
    * @defaultValue icons.loading
    * @IconComponent
    */
-  loadingIcon?: IconComponent
+  loadingIcon?: IconProp
   /**
    * The icon displayed when the item is an external link.
    * Set to `false` to hide the external icon.
    * @defaultValue icons.external
    * @IconComponent
    */
-  externalIcon?: boolean | IconComponent
+  externalIcon?: boolean | IconProp
   /** The content of the menu. */
   content?: Omit<ContextMenuContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<ContextMenuContentEmits>>
   /**
@@ -123,7 +123,8 @@ const _props = withDefaults(defineProps<ContextMenuProps<T>>(), {
   modal: true,
   externalIcon: true,
   labelKey: 'label',
-  descriptionKey: 'description'
+  descriptionKey: 'description',
+  unmountOnHide: true
 })
 const emits = defineEmits<ContextMenuEmits>()
 const slots = defineSlots<ContextMenuSlots<T>>()
@@ -132,7 +133,7 @@ const props = useComponentProps<ContextMenuProps<T>>('contextMenu', _props)
 
 const appConfig = useAppConfig() as ContextMenu['AppConfig']
 
-const rootProps = useForwardProps(props, ['open', 'pressOpenDelay', 'modal'], emits)
+const rootProps = useForwardProps(props, ['open', 'pressOpenDelay', 'modal', 'unmountOnHide'], emits)
 const contentProps = toRef(() => props.content)
 const getProxySlots = () => omit(slots, ['default'])
 

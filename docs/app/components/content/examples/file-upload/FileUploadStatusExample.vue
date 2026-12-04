@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import type { FileUploadItem } from '@bxshefby/b24ui-nuxt'
-import LoaderWaitIcon from '@bitrix24/b24icons-vue/animated/LoaderWaitIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import CrossMIcon from '@bitrix24/b24icons-vue/outline/CrossMIcon'
 import { useIntervalFn } from '@vueuse/core'
 
 interface UploadFileItem extends FileUploadItem {
@@ -11,7 +8,7 @@ interface UploadFileItem extends FileUploadItem {
 }
 
 const uploadingAvatar = {
-  icon: LoaderWaitIcon
+  icon: 'i-bx24-animated-loader-wait'
 }
 const files = ref<UploadFileItem[]>([{
   name: 'bitrix24.png',
@@ -82,14 +79,15 @@ onScopeDispose(() => {
           size="xs"
           class="w-20"
         />
-        <CircleCheckIcon
+        <B24Icon
           v-else-if="'progress' in file && file.progress === 100"
+          name="i-bx24-outline-circle-check"
           class="size-5 text-(--ui-color-accent-main-success)"
         />
         <B24Button
           color="air-tertiary-no-accent"
           size="xs"
-          :icon="CrossMIcon"
+          icon="i-bx24-outline-cross-m"
           :aria-label="`Удалить ${file.name}`"
           @click.stop.prevent="removeFile(index)"
         />

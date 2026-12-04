@@ -32,7 +32,7 @@ import { computed } from 'vue'
 import { useAppConfig, useRuntimeConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 
 const _props = withDefaults(defineProps<ProseH3Props>(), {
   accent: 'default'

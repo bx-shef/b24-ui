@@ -1,21 +1,28 @@
-name: Template staging images
+name: Template images
+# Демо шаблонов: 11 образов из самостоятельных репозиториев bx-shef/b24-ui-template-<id>
+# на ревизиях из ЕДИНСТВЕННОГО манифеста docs/content/templates.yml (поле revision).
+# PR (в main и в ветку staging) — сборка и смоук-тест всех образов, без входа в ghcr и без push.
+# Публикация (`:<sha b24-ui>` и `:staging`, который тянет Watchtower на сервере демо) — только
+# push в ветку staging/mock-first-templates-116, по решению владельца (deploy/templates/README.md).
 on:
   push:
     branches: [staging/mock-first-templates-116]
     paths:
       - 'deploy/templates/**'
+      - 'docs/content/templates.yml'
       - '.github/workflows/template-images.yml'
   pull_request:
-    branches: [staging/mock-first-templates-116]
+    branches: [main, staging/mock-first-templates-116]
     paths:
       - 'deploy/templates/**'
+      - 'docs/content/templates.yml'
       - '.github/workflows/template-images.yml'
 permissions:
   contents: read
 
 concurrency:
   group: template-images-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   sources:
@@ -26,17 +33,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Validate pinned sources
+      - name: Matrix from docs/content/templates.yml
         id: sources
         run: |
           set -euo pipefail
-          manifest=deploy/templates/sources.json
-          jq -e '
-            keys == ["calendar","chat","chat-vue","dashboard","dashboard-vue","docs","editor","landing","saas","starter","starter-vue"]
-            and all(.[]; type == "string" and test("^[0-9a-f]{40}$"))
-          ' "$manifest" >/dev/null
-          matrix=$(jq -c 'to_entries | map({site: .key, sha: .value})' "$manifest")
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          npm install --no-save --no-package-lock --ignore-scripts --prefix deploy/templates yaml@2.9.0 >/dev/null
+          node deploy/templates/sources.mjs docs/content/templates.yml
 
   check:
     if: github.event_name == 'pull_request'
@@ -44,7 +46,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy: &image-matrix
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
         include: ${{ fromJSON(needs.sources.outputs.matrix) }}
     steps:
@@ -52,11 +54,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - &template-ci
+        name: CI of the pinned template commit is green
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+          SOURCE_SHA: ${{ matrix.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: deploy/templates/check-source-ci.sh
       - &checkout-template
         name: Check out canonical template
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: bx-shef/b24-ui-template-${{ matrix.site }}
+          repository: ${{ matrix.repository }}
           ref: ${{ matrix.sha }}
           path: template-source
           persist-credentials: false
@@ -64,13 +73,14 @@ jobs:
         name: Build and smoke-test
         env:
           SITE: ${{ matrix.site }}
+          SOURCE_REPOSITORY: ${{ matrix.repository }}
           SOURCE_SHA: ${{ matrix.sha }}
           TEMPLATES_GA4_ID: ${{ vars.TEMPLATES_GA4_ID }}
           TEMPLATES_METRIKA_ID: ${{ vars.TEMPLATES_METRIKA_ID }}
         run: deploy/templates/build-image.sh template-source
 
   build:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging/mock-first-templates-116'
     needs: sources
     runs-on: ubuntu-24.04
     permissions:
@@ -79,10 +89,10 @@ jobs:
     strategy: *image-matrix
     steps:
       - *checkout-deployment
+      - *template-ci
       - *checkout-template
       - *check-image
       - name: Publish tested image by build commit
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/staging/mock-first-templates-116'
         env:
           SITE: ${{ matrix.site }}
           GH_TOKEN: ${{ github.token }}
@@ -93,7 +103,7 @@ jobs:
 
   promote:
     needs: [sources, build]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/staging/mock-first-templates-116'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging/mock-first-templates-116'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -119,7 +129,7 @@ jobs:
             docker tag "$image:$GITHUB_SHA" "$image:staging"
           done
           git fetch --depth=1 origin "$GITHUB_REF"
-          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- deploy/templates .github/workflows/template-images.yml; then
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- deploy/templates docs/content/templates.yml .github/workflows/template-images.yml; then
             echo 'Skipping promotion because the staging build inputs changed'
             exit 0
           fi

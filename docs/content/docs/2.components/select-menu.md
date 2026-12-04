@@ -86,7 +86,7 @@ props:
 
 - `label?: string`{lang="ts-type"}
 - [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: IconComponent`{lang="ts-type"}](#with-icons-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icons-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`color?: SelectMenu['color']`{lang="ts-type"}](#with-colors-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
@@ -271,13 +271,19 @@ externalTypes:
 props:
   modelValue:
     label: 'Backlog'
+    icon: 'i-bx24-outline-question'
   searchInput:
     placeholder: 'Фильтр...'
+    icon: 'i-bx24-main-search-2'
   items:
     - label: Backlog
+      icon: 'i-bx24-outline-question'
     - label: Todo
+      icon: 'i-bx24-outline-circle-plus'
     - label: In Progress
+      icon: 'i-bx24-outline-upload'
     - label: Done
+      icon: 'i-bx24-outline-circle-check'
   class: 'w-48'
 ---
 ::
@@ -347,6 +353,33 @@ external:
 props:
   modelValue: 'Backlog'
   arrow: true
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+  class: 'w-48'
+---
+::
+
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли список SelectMenu после закрытия. По умолчанию `true`. Со значением `false` список остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+  - class
+  - unmountOnHide
+external:
+  - items
+  - modelValue
+props:
+  modelValue: 'Backlog'
+  unmountOnHide: false
   items:
     - Backlog
     - Todo
@@ -506,14 +539,12 @@ ignore:
   - modelValue
   - class
   - icon
-cast:
-  icon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -536,14 +567,12 @@ ignore:
   - modelValue
   - class
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -566,14 +595,12 @@ ignore:
   - modelValue
   - class
   - selectedIcon
-cast:
-  selectedIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  selectedIcon: 'RocketIcon'
+  selectedIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -626,8 +653,6 @@ ignore:
   - modelValue
   - clearIcon
   - class
-cast:
-    clearIcon: 'RocketIcon'
 external:
   - items
   - modelValue
@@ -638,7 +663,7 @@ items:
 props:
   modelValue: 'Backlog'
   clear: true
-  clearIcon: 'RocketIcon'
+  clearIcon: i-bx24-main-rocket
   items:
     - Backlog
     - Todo

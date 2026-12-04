@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
-import Bookmark2Icon from '@bitrix24/b24icons-vue/outline/Bookmark2Icon'
-import ClockWithArrowIcon from '@bitrix24/b24icons-vue/main/ClockWithArrowIcon'
-import CloudDownloadIcon from '@bitrix24/b24icons-vue/outline/CloudDownloadIcon'
 
 const showBookmarks = ref(true)
 const showHistory = ref(false)
@@ -12,7 +8,7 @@ const showDownloads = ref(false)
 const items = computed(() => [
   {
     label: 'Показывать закладки',
-    icon: Bookmark2Icon,
+    icon: 'i-bx24-outline-bookmark-2',
     slot: 'switch' as const,
     checked: showBookmarks.value,
     onSelect(e: Event) {
@@ -22,7 +18,7 @@ const items = computed(() => [
   },
   {
     label: 'Показывать историю',
-    icon: ClockWithArrowIcon,
+    icon: 'i-bx24-main-clock-with-arrow',
     slot: 'switch' as const,
     checked: showHistory.value,
     onSelect(e: Event) {
@@ -32,7 +28,7 @@ const items = computed(() => [
   },
   {
     label: 'Показывать загрузки',
-    icon: CloudDownloadIcon,
+    icon: 'i-bx24-outline-cloud-download',
     slot: 'switch' as const,
     checked: showDownloads.value,
     onSelect(e: Event) {
@@ -45,7 +41,7 @@ const items = computed(() => [
 
 <template>
   <B24DropdownMenu :items="items" :content="{ align: 'start' }" :b24ui="{ content: 'w-48', viewport: 'w-48' }">
-    <B24Button label="Открыть" :icon="HamburgerMenuIcon" />
+    <B24Button label="Открыть" icon="i-bx24-outline-hamburger-menu" />
 
     <template #switch-trailing="{ item }">
       <B24Switch :model-value="item.checked" tabindex="-1" />

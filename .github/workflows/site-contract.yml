@@ -1,0 +1,142 @@
+name: Site contract 🧭
+
+# Общий контракт трёх сайтов семейства (bx-shef/b24-ui#193, .github/contributing/site-contract.md) — против продов,
+# все семь ширин, обе темы, снимки главной артефактом. Ночью и вручную; в PR не идёт: сайт SDK и Icons живут в своих
+# репозиториях, и их FAIL — повод для задачи там, а не красный PR здесь. Свой сайт в PR проверяет docs-image.yml
+# (локальная сборка). Отдельно от smoke.yml, чтобы известные расхождения соседей не прятали сбой запуска пакета.
+on:
+  schedule:
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-contract-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    # Как в smoke.yml: ubuntu-latest стал 26.04, Playwright 1.56 его не поддерживает (#125/#142).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: ui
+            url: https://b24-ui.bx-shef.by
+            chat: required
+          - site: sdk
+            url: https://b24-js-sdk.bx-shef.by
+            chat: auto
+          - site: icons
+            url: https://b24-icons.bx-shef.by
+            chat: auto
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # Только playwright-core версии из каталога: зависимости репозитория скрипту не нужны.
+      - name: Playwright и браузер
+        run: |
+          v=$(sed -nE 's/^[[:space:]]+playwright-core:[[:space:]]*([0-9.]+).*/\1/p' pnpm-workspace.yaml)
+          [ -n "$v" ] || { echo "нет версии playwright-core в pnpm-workspace.yaml"; exit 1; }
+          echo "PW_DIR=$RUNNER_TEMP/pw" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund --ignore-scripts "playwright-core@$v"
+          chrome=$(command -v google-chrome || true)
+          [ -n "$chrome" ] || node "$RUNNER_TEMP/pw/node_modules/playwright-core/cli.js" install --with-deps chromium
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+
+      - name: Контракт ${{ matrix.site }}
+        env:
+          SITE: ${{ matrix.site }}
+          URL: ${{ matrix.url }}
+          CHAT: ${{ matrix.chat }}
+        run: |
+          set -o pipefail
+          PLAYWRIGHT_CORE="$PW_DIR/node_modules/playwright-core" \
+            node test/smoke/site-contract.mjs --url "$URL" --site "$SITE" --chat "$CHAT" --screens screens \
+            | tee contract.log
+
+      # Отчёт — в сводку прогона, чтобы утром читать без скачивания логов.
+      - name: Сводка
+        if: always()
+        run: |
+          { echo "### ${{ matrix.site }}"; echo '```'; grep -E '^ FAIL|^ {8}|: (FAIL|контракт)' contract.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Снимки
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-contract-${{ matrix.site }}
+          path: |
+            screens/
+            contract.log
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # Lighthouse (#193, site-contract.md, «Lighthouse»): главная и две тяжёлые страницы, mobile и desktop, по 3 прогона,
+  # медиана. Падает только b24-ui и только ниже бюджета (test/smoke/lighthouse-lib.mjs); SDK и Icons — отчёт.
+  # Отдельной задачей: замер не ждёт контракт и не делит с ним раннер (два Chrome рядом портят оценку).
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [ui, sdk, icons]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # Только lighthouse закреплённой версии (LIGHTHOUSE_VERSION скрипта), в зависимости репозитория не входит.
+      - name: Lighthouse
+        run: |
+          v=$(sed -nE "s/^export const LIGHTHOUSE_VERSION = '([0-9.]+)'.*/\1/p" test/smoke/lighthouse-lib.mjs)
+          [ -n "$v" ] || { echo "нет LIGHTHOUSE_VERSION в test/smoke/lighthouse-lib.mjs"; exit 1; }
+          npm install --prefix "$RUNNER_TEMP/lh" --no-save --no-audit --no-fund --ignore-scripts "lighthouse@$v"
+          echo "LIGHTHOUSE=$RUNNER_TEMP/lh/node_modules/lighthouse/cli/index.js" >> "$GITHUB_ENV"
+          chrome=$(command -v google-chrome || true)
+          [ -n "$chrome" ] || { echo "на раннере нет google-chrome"; exit 1; }
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+
+      - name: Замер ${{ matrix.site }}
+        env:
+          SITE: ${{ matrix.site }}
+        run: node test/smoke/lighthouse.mjs --site "$SITE" --runs 3 --out lighthouse
+
+      - name: Сводка
+        if: always()
+        env:
+          SITE: ${{ matrix.site }}
+        run: |
+          {
+            echo "### Lighthouse: $SITE (медиана 3 прогонов)"
+            cat "lighthouse/$SITE.md" 2>/dev/null || echo 'замер не дошёл до таблицы — см. лог шага'
+            node -e 'const r=require(process.argv[1]);if(r.failures.length)console.log("\n**Бюджет нарушен:**\n"+r.failures.map(f=>"- "+f).join("\n"))' "$PWD/lighthouse/$SITE.json" 2>/dev/null || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Отчёты
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-${{ matrix.site }}
+          path: lighthouse/
+          retention-days: 14
+          if-no-files-found: ignore

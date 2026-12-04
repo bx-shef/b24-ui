@@ -1,11 +1,12 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { createError } from 'h3'
 import { z } from 'zod'
-import { withoutTrailingSlash } from 'ufo'
+import { isDocPath, withKnowledgeFrontmatter } from '../../utils/knowledge'
+import { withTrailingSlash, withoutTrailingSlash } from 'ufo'
 
 export default defineMcpTool({
   title: 'Get Documentation Page',
-  description: 'Returns the Markdown content of one documentation page by its URL path, as found in the `path` field of `b24-ui-search-documentation`. Pass `headings` to return only the named h2 sections and reduce response size. The result is the Markdown string only, headed by a short frontmatter (title, description, canonical URL). For a component, `b24-ui-get-component` returns the same content with metadata. A path with no page returns a "Page Not Found" Markdown stub rather than an error.',
+  description: 'Returns the Markdown content of one documentation page by its URL path, as found in the `path` field of `b24-ui-search-documentation`. Pass `headings` to return only the named h2 sections and reduce response size. The result is the Markdown string only, headed by a short frontmatter (title, description, canonical URL and the knowledge-contract fields `product`, `version`, `source_url`). For a component, `b24-ui-get-component` returns the same content with metadata. A path with no page returns a "Page Not Found" Markdown stub rather than an error.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -25,6 +26,9 @@ export default defineMcpTool({
   async handler({ path, headings }) {
     let content
     const config = useRuntimeConfig()
+    if (!isDocPath(path, config.public.baseUrl)) {
+      throw createError({ status: 400, message: `Invalid documentation path: ${path.slice(0, 100)}` })
+    }
     const fixPath = withoutTrailingSlash(path.replace(config.public.baseUrl, ''))
 
     try {
@@ -37,6 +41,6 @@ export default defineMcpTool({
       content = extractSections(content, headings)
     }
 
-    return content
+    return withKnowledgeFrontmatter(content, `${config.public.canonicalUrl}${config.public.baseUrl}${withTrailingSlash(fixPath)}`)
   }
 })

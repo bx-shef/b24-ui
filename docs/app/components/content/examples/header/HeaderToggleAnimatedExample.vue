@@ -2,7 +2,6 @@
 import type { VariantType } from 'motion-v'
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import { motion } from 'motion-v'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 
 const route = useRoute()
 
@@ -66,7 +65,7 @@ const variants: { [k: string]: VariantType | ((custom: unknown) => VariantType) 
         <B24Button
           to="https://github.com/bx-shef/b24-ui"
           target="_blank"
-          :icon="GitHubIcon"
+          icon="i-bx24-social-github"
           aria-label="GitHub"
         />
       </B24Tooltip>

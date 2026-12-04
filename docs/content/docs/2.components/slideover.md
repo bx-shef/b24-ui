@@ -157,11 +157,9 @@ collapse: true
 ignore:
   - title
   - closeIcon
-cast:
-  closeIcon: 'RocketIcon'
 props:
   title: 'Боковая панель с кнопкой закрытия'
-  closeIcon: 'RocketIcon'
+  closeIcon: i-bx24-main-rocket
 slots:
   default: |
 

@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import type { AvatarProps } from '@bxshefby/b24ui-nuxt'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import Expand1Icon from '@bitrix24/b24icons-vue/actions/Expand1Icon'
 
 const { data: users, status, execute } = await useLazyFetch('https://jsonplaceholder.typicode.com/users', {
   key: 'typicode-users',
@@ -26,8 +24,8 @@ function onOpen() {
   <B24SelectMenu
     :items="users"
     :loading="status === 'pending'"
-    :icon="UserIcon"
-    :trailing-icon="Expand1Icon"
+    icon="i-bx24-common-b24-user"
+    trailing-icon="i-bx24-actions-expand-1"
     placeholder="Выберите пользователя"
     class="w-48"
     @update:open="onOpen"

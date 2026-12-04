@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/tabs'
-import Shining2Icon from '@bitrix24/b24icons-vue/main/Shining2Icon'
-import ChevronDownIcon from '@bitrix24/b24icons-vue/actions/ChevronDownIcon'
-import Refresh5Icon from '@bitrix24/b24icons-vue/actions/Refresh5Icon'
 
 const sizes = Object.keys(theme.variants.size)
 const orientations = Object.keys(theme.variants.orientation) as Array<keyof typeof theme.variants.orientation>
@@ -25,7 +22,7 @@ const items = [
   },
   {
     label: 'Products',
-    icon: Shining2Icon,
+    icon: 'i-bx24-main-shining-2',
     content: 'This is the content for Products'
   },
   {
@@ -69,7 +66,7 @@ const items = [
       >
         <template #trailing="{ item }">
           <template v-if="item.label === 'More'">
-            <ChevronDownIcon class="shrink-0 size-4" />
+            <B24Icon name="i-bx24-actions-chevron-down" class="shrink-0 size-4" />
           </template>
         </template>
         <template #custom="{ item }">
@@ -79,7 +76,7 @@ const items = [
         <template #list-trailing>
           <B24Button
             :size="props?.size"
-            :icon="Refresh5Icon"
+            icon="i-bx24-actions-refresh-5"
             color="air-secondary-accent-2"
             label="Some text"
             class="ms-2"

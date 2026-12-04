@@ -1,6 +1,8 @@
 /**
  * Default icons
  * ---
+ * Icons are Iconify names of the `bx24` collection (`@bxshefby/icons-json`), `i-bx24-<set>-<name>`.
+ * Look a name up with `npx @bxshefby/icons-migrate lookup <set>/<Component>`.
  * @link https://bitrix24.github.io/b24icons/
  * Both pages below inline this file's `export default` so readers can see every
  * overridable role. Keeping them in step is enforced, not remembered — add a
@@ -10,61 +12,10 @@
  */
 
 import { h } from 'vue'
-import type { IconComponent } from '../types/icons'
-import ArrowToTheLeftIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheLeftIcon'
-import ArrowToTheRightIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheRightIcon'
-import CheckIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
-import ChevronTopLIcon from '@bitrix24/b24icons-vue/outline/ChevronTopLIcon'
-import ChevronToTheLeftIcon from '@bitrix24/b24icons-vue/outline/ChevronLeftLIcon'
-import ChevronToTheRightIcon from '@bitrix24/b24icons-vue/outline/ChevronRightLIcon'
-import DoubleShevronsRightIcon from '@bitrix24/b24icons-vue/actions/DoubleShevronsRightIcon'
-import DoubleShevronsLeftIcon from '@bitrix24/b24icons-vue/actions/DoubleShevronsLeftIcon'
-import CrossMIcon from '@bitrix24/b24icons-vue/outline/CrossMIcon'
-import DotsIcon from '@bitrix24/b24icons-vue/button/DotsIcon'
-import Refresh6Icon from '@bitrix24/b24icons-vue/actions/Refresh6Icon'
-import Minus30Icon from '@bitrix24/b24icons-vue/actions/Minus30Icon'
-import Plus30Icon from '@bitrix24/b24icons-vue/actions/Plus30Icon'
-import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
-import LoaderWaitIcon from '@bitrix24/b24icons-vue/animated/LoaderWaitIcon'
-import ChevronDownLIcon from '@bitrix24/b24icons-vue/outline/ChevronDownLIcon'
-import ScreenIcon from '@bitrix24/b24icons-vue/outline/ScreenIcon'
-import SunIconAir from '@bitrix24/b24icons-vue/outline/SunIcon'
-import MoonIconAir from '@bitrix24/b24icons-vue/outline/MoonIcon'
-import TagIcon from '@bitrix24/b24icons-vue/outline/TagIcon'
-import InfoCircleIcon from '@bitrix24/b24icons-vue/outline/InfoCircleIcon'
-import IdeaLampIcon from '@bitrix24/b24icons-vue/outline/IdeaLampIcon'
-import WarningIcon from '@bitrix24/b24icons-vue/main/WarningIcon'
-import AlertIcon from '@bitrix24/b24icons-vue/outline/AlertIcon'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import FileIcon from '@bitrix24/b24icons-vue/outline/FileIcon'
-import UploadFileIcon from '@bitrix24/b24icons-vue/outline/UploadFileIcon'
-import ArrowDownLIcon from '@bitrix24/b24icons-vue/outline/ArrowDownLIcon'
-import ArrowTopLIcon from '@bitrix24/b24icons-vue/outline/ArrowTopLIcon'
-import StopLIcon from '@bitrix24/b24icons-vue/outline/StopLIcon'
-import RefreshIcon from '@bitrix24/b24icons-vue/outline/RefreshIcon'
-import SendIcon from '@bitrix24/b24icons-vue/main/SendIcon'
-import DragLIcon from '@bitrix24/b24icons-vue/outline/DragLIcon'
-import GoToLIcon from '@bitrix24/b24icons-vue/outline/GoToLIcon'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
-import CloseChatIcon from '@bitrix24/b24icons-vue/outline/CloseChatIcon'
-import OpenChatIcon from '@bitrix24/b24icons-vue/outline/OpenChatIcon'
-import EditLIcon from '@bitrix24/b24icons-vue/outline/EditLIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import MdnwebdocsIcon from '@bitrix24/b24icons-vue/social/MdnwebdocsIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import DemonstrationOnIcon from '@bitrix24/b24icons-vue/outline/DemonstrationOnIcon'
-import DesignIcon from '@bitrix24/b24icons-vue/outline/DesignIcon'
-import FavoriteIcon from '@bitrix24/b24icons-vue/outline/FavoriteIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
-import NuxtIcon from '@bitrix24/b24icons-vue/file-type/NuxtIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import EncloseTextInCodeTagIcon from '@bitrix24/b24icons-vue/editor/EncloseTextInCodeTagIcon'
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
+import type { IconProp } from '../types/icons'
 
 // Inline brand icons — kept here until they ship in @bitrix24/b24icons-vue.
-const CursorIcon: IconComponent = () => h('svg', {
+const CursorIcon: IconProp = () => h('svg', {
   'xmlns': 'http://www.w3.org/2000/svg',
   'viewBox': '0 0 24 24',
   'aria-hidden': 'true',
@@ -76,7 +27,7 @@ const CursorIcon: IconComponent = () => h('svg', {
   })
 ])
 
-const WindsurfIcon: IconComponent = () => h('svg', {
+const WindsurfIcon: IconProp = () => h('svg', {
   'xmlns': 'http://www.w3.org/2000/svg',
   'viewBox': '0 0 24 24',
   'aria-hidden': 'true',
@@ -88,7 +39,7 @@ const WindsurfIcon: IconComponent = () => h('svg', {
   })
 ])
 
-const ClaudeIcon: IconComponent = () => h('svg', {
+const ClaudeIcon: IconProp = () => h('svg', {
   'xmlns': 'http://www.w3.org/2000/svg',
   'viewBox': '0 0 24 24',
   'aria-hidden': 'true',
@@ -101,63 +52,68 @@ const ClaudeIcon: IconComponent = () => h('svg', {
 ])
 
 export default {
-  arrowLeft: ArrowToTheLeftIcon,
-  arrowRight: ArrowToTheRightIcon,
-  check: CheckIcon,
-  chevronDoubleLeft: DoubleShevronsLeftIcon,
-  chevronDoubleRight: DoubleShevronsRightIcon,
-  chevronDown: ChevronDownLIcon,
-  chevronLeft: ChevronToTheLeftIcon,
-  chevronRight: ChevronToTheRightIcon,
-  chevronUp: ChevronTopLIcon,
-  close: CrossMIcon,
-  ellipsis: DotsIcon,
-  external: GoToLIcon,
-  file: FileIcon,
-  loading: LoaderWaitIcon,
-  refresh: Refresh6Icon,
-  minus: Minus30Icon,
-  plus: Plus30Icon,
-  search: Search2Icon,
-  upload: UploadFileIcon,
-  system: ScreenIcon,
-  light: SunIconAir,
-  dark: MoonIconAir,
-  hash: TagIcon,
-  warning: WarningIcon,
-  tip: IdeaLampIcon,
-  info: InfoCircleIcon,
+  arrowLeft: 'i-bx24-actions-arrow-to-the-left',
+  arrowRight: 'i-bx24-actions-arrow-to-the-right',
+  check: 'i-bx24-outline-check-l',
+  chevronDoubleLeft: 'i-bx24-actions-double-chevrons-left',
+  chevronDoubleRight: 'i-bx24-actions-double-chevrons-right',
+  chevronDown: 'i-bx24-outline-chevron-down-l',
+  chevronLeft: 'i-bx24-outline-chevron-left-l',
+  chevronRight: 'i-bx24-outline-chevron-right-l',
+  chevronUp: 'i-bx24-outline-chevron-top-l',
+  close: 'i-bx24-outline-cross-m',
+  ellipsis: 'i-bx24-button-dots',
+  external: 'i-bx24-outline-go-to-l',
+  eye: 'i-bx24-outline-observer',
+  eyeOff: 'i-bx24-outline-crossed-eye',
+  file: 'i-bx24-outline-file',
+  folder: 'i-bx24-outline-folder',
+  folderOpen: 'i-bx24-solid-folder',
+  loading: 'i-bx24-animated-loader-wait',
+  refresh: 'i-bx24-actions-refresh-6',
+  minus: 'i-bx24-actions-minus-30',
+  plus: 'i-bx24-actions-plus-30',
+  search: 'i-bx24-main-search-2',
+  upload: 'i-bx24-outline-upload-file',
+  system: 'i-bx24-outline-screen',
+  light: 'i-bx24-outline-sun',
+  dark: 'i-bx24-outline-moon',
+  hash: 'i-bx24-outline-tag',
+  warning: 'i-bx24-main-warning',
+  tip: 'i-bx24-outline-idea-lamp',
+  info: 'i-bx24-outline-info-circle',
   // this for error
-  caution: AlertIcon,
-  copyCheck: CircleCheckIcon,
-  copy: CopyIcon,
-  imSend: SendIcon,
-  arrowDown: ArrowDownLIcon,
-  arrowUp: ArrowTopLIcon,
-  stop: StopLIcon,
-  star: FavoriteIcon,
-  reload: RefreshIcon,
-  drag: DragLIcon,
-  menu: HamburgerMenuIcon,
-  panelClose: CloseChatIcon,
-  panelOpen: OpenChatIcon,
-  edit: EditLIcon,
-  trash: TrashcanIcon,
+  caution: 'i-bx24-outline-alert',
+  copyCheck: 'i-bx24-outline-circle-check',
+  success: 'i-bx24-outline-circle-check',
+  copy: 'i-bx24-outline-copy',
+  imSend: 'i-bx24-main-send',
+  arrowDown: 'i-bx24-outline-arrow-down-l',
+  arrowUp: 'i-bx24-outline-arrow-top-l',
+  stop: 'i-bx24-outline-stop-l',
+  star: 'i-bx24-solid-favorite',
+  reload: 'i-bx24-outline-refresh',
+  drag: 'i-bx24-outline-drag-l',
+  menu: 'i-bx24-outline-hamburger-menu',
+  panelClose: 'i-bx24-outline-close-chat',
+  panelOpen: 'i-bx24-outline-open-chat',
+  edit: 'i-bx24-outline-edit-l',
+  trash: 'i-bx24-outline-trashcan',
   // Named icons exposed to markdown authors via `iconName`
   // (ProseCallout, ProsePrompt, page header / hero CTAs, dropdown actions, ...)
-  GitHubIcon, // GitHub repository / source link
-  NuxtIcon, // Nuxt-specific docs / framework references
-  Bitrix24Icon, // Bitrix24 brand link
-  MdnwebdocsIcon, // MDN documentation references
-  MdnWebDocIcon: MdnwebdocsIcon, // legacy alias used in many ::callout blocks
-  InfoCircleIcon, // generic info / about link
-  DemonstrationOnIcon, // demo / playground / showcase
-  DesignIcon, // "Edit this page" entry point
-  FavoriteIcon, // "Star on GitHub" / favorite CTA
-  MoreMIcon, // dropdown menu trigger
-  AiStarsIcon, // AI / chat entry points (e.g. the Chat components category)
-  EncloseTextInCodeTagIcon, // source / "View code" CTA
-  PlayLIcon, // "Try it" / playground / REPL CTA
+  GitHubIcon: 'i-bx24-social-github', // GitHub repository / source link
+  NuxtIcon: 'i-bx24-file-type-nuxt', // Nuxt-specific docs / framework references
+  Bitrix24Icon: 'i-bx24-common-service-bitrix24', // Bitrix24 brand link
+  MdnwebdocsIcon: 'i-bx24-social-mdnwebdocs', // MDN documentation references
+  MdnWebDocIcon: 'i-bx24-social-mdnwebdocs', // legacy alias used in many ::callout blocks
+  InfoCircleIcon: 'i-bx24-outline-info-circle', // generic info / about link
+  DemonstrationOnIcon: 'i-bx24-outline-demonstration-on', // demo / playground / showcase
+  DesignIcon: 'i-bx24-outline-design', // "Edit this page" entry point
+  FavoriteIcon: 'i-bx24-outline-favorite', // "Star on GitHub" / favorite CTA
+  MoreMIcon: 'i-bx24-outline-more-m', // dropdown menu trigger
+  AiStarsIcon: 'i-bx24-outline-ai-stars', // AI / chat entry points (e.g. the Chat components category)
+  EncloseTextInCodeTagIcon: 'i-bx24-editor-enclose-text-in-code-tag', // source / "View code" CTA
+  PlayLIcon: 'i-bx24-outline-play-l', // "Try it" / playground / REPL CTA
   CursorIcon, // Cursor IDE — open prompt in app
   WindsurfIcon, // Windsurf IDE — open prompt in app
   ClaudeIcon // Claude Code — open prompt in app

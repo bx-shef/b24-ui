@@ -3,7 +3,7 @@ import type { SwitchRootProps, SwitchRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/switch'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonHTMLAttributes } from '../types/html'
 import type { ComponentConfig } from '../types/tv'
 
@@ -35,17 +35,17 @@ export interface SwitchProps<T = boolean> extends Pick<SwitchRootProps<T>, 'disa
    * @defaultValue icons.refresh
    * @IconComponent
    */
-  loadingIcon?: IconComponent
+  loadingIcon?: IconProp
   /**
    * Display an icon when the switch is checked.
    * @IconComponent
    */
-  checkedIcon?: IconComponent
+  checkedIcon?: IconProp
   /**
    * Display an icon when the switch is unchecked.
    * @IconComponent
    */
-  uncheckedIcon?: IconComponent
+  uncheckedIcon?: IconProp
   label?: string
   description?: string
   class?: any
@@ -71,7 +71,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 
 defineOptions({ inheritAttrs: false })
 

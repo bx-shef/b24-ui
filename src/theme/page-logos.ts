@@ -1,0 +1,23 @@
+/**
+ * PageLogos
+ * A list of logos or images to display on your pages.
+ * ---
+ * Ported from nuxt/ui v4 `src/theme/page-logos.ts`: the same slots and the
+ * `marquee` variant. The title is 18px (`--ui-font-size-2xl`, upstream
+ * `text-lg`) in the `outline` design content (upstream `text-highlighted`).
+ */
+export default {
+  slots: {
+    root: 'relative overflow-hidden',
+    title: 'text-(length:--ui-font-size-2xl)/[normal] text-center font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)',
+    logos: 'mt-10',
+    logo: 'size-10 shrink-0'
+  },
+  variants: {
+    marquee: {
+      false: {
+        logos: 'flex items-center shrink-0 justify-around gap-(--gap) [--gap:--spacing(16)]'
+      }
+    }
+  }
+}

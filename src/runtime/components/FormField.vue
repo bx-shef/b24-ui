@@ -63,7 +63,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 
 const _props = withDefaults(defineProps<FormFieldProps>(), {
   error: undefined,

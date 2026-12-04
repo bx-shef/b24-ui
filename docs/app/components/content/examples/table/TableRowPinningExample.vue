@@ -2,8 +2,6 @@
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 import type { RowPinningState } from '@tanstack/table-core'
-import FavoriteIcon from '@bitrix24/b24icons-vue/outline/FavoriteIcon'
-import FavoriteSolidIcon from '@bitrix24/b24icons-vue/solid/FavoriteIcon'
 
 const B24Button = resolveComponent('B24Button')
 const B24Badge = resolveComponent('B24Badge')
@@ -92,7 +90,7 @@ const data = ref<Payment[]>([
 const columns: TableColumn<Payment>[] = [{
   id: 'pin',
   cell: ({ row }) => h(B24Button, {
-    'icon': row.getIsPinned() ? FavoriteSolidIcon : FavoriteIcon,
+    'icon': row.getIsPinned() ? 'i-bx24-solid-favorite' : 'i-bx24-outline-favorite',
     'color': row.getIsPinned() ? 'air-tertiary-accent' : 'air-tertiary-no-accent',
     'variant': 'ghost',
     'aria-label': row.getIsPinned() ? 'Открепить строку' : 'Закрепить строку сверху',

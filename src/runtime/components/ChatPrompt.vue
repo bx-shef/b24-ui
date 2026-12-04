@@ -3,7 +3,7 @@ import type { ComponentPublicInstance, VNode } from 'vue'
 import type { ChatStatus } from 'ai'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chat-prompt'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { TextareaProps, TextareaSlots } from './Textarea.vue'
 import type { ChatAttachmentProps } from './ChatAttachment.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -66,7 +66,7 @@ export interface ChatPromptProps extends Pick<TextareaProps, 'rows' | 'autofocus
    * @defaultValue icons.chevronDown
    * @IconifyIcon
    */
-  queueIcon?: IconComponent
+  queueIcon?: IconProp
   class?: any
   b24ui?: ChatPrompt['slots'] & TextareaProps['b24ui']
 }
@@ -111,9 +111,9 @@ import { useFileUpload, isFileAccepted } from '../composables/useFileUpload'
 import { useIMEGuard } from '../composables/useIMEGuard'
 import { useLocale } from '../composables/useLocale'
 import { omit, transformUI } from '../utils'
-import { chatPromptQueueingInjectionKey } from '../utils/chat'
+import { chatPromptSubmitInjectionKey } from '../utils/chat'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Textarea from './Textarea.vue'
 import B24ChatAttachment from './ChatAttachment.vue'
 import B24Button from './Button.vue'
@@ -208,10 +208,16 @@ function onPaste(event: ClipboardEvent) {
 
 const isBusy = computed(() => props.status === 'submitted' || props.status === 'streaming')
 
-provide(chatPromptQueueingInjectionKey, computed(() => isBusy.value && queue.value !== undefined && (model.value.trim() !== '' || !!files.value?.length)))
+const hasDraft = computed(() => model.value.trim() !== '' || !!files.value?.length)
+
+// After an error, a prompt left enabled without `error` sends a new message, the AI SDK clears the error on the next one
+provide(chatPromptSubmitInjectionKey, computed(() => ({
+  queue: hasDraft.value && isBusy.value && queue.value !== undefined,
+  send: hasDraft.value && !isBusy.value && !props.error && !props.disabled
+})))
 
 function submit(e?: Event) {
-  if (model.value.trim() === '' && !files.value?.length) {
+  if (!hasDraft.value) {
     return
   }
 

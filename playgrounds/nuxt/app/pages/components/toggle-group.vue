@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/toggle-group'
 import buttonTheme from '#build/b24ui/button'
-import AlignLeftIcon from '@bitrix24/b24icons-vue/outline/AlignLeftIcon'
-import AlignCenterIcon from '@bitrix24/b24icons-vue/outline/AlignCenterIcon'
-import AlignRightIcon from '@bitrix24/b24icons-vue/outline/AlignRightIcon'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
-import UnderlineIcon from '@bitrix24/b24icons-vue/outline/UnderlineIcon'
 
 const colors = Object.keys(buttonTheme.variants.color)
 const sizes = Object.keys(buttonTheme.variants.size)
@@ -36,29 +30,29 @@ const marks = ref(['bold'])
 
 const alignItems = [{
   'value': 'left',
-  'icon': AlignLeftIcon,
+  'icon': 'i-bx24-outline-align-left',
   'aria-label': 'Align left'
 }, {
   'value': 'center',
-  'icon': AlignCenterIcon,
+  'icon': 'i-bx24-outline-align-center',
   'aria-label': 'Align center'
 }, {
   'value': 'right',
-  'icon': AlignRightIcon,
+  'icon': 'i-bx24-outline-align-right',
   'aria-label': 'Align right'
 }]
 
 const markItems = [{
   'value': 'bold',
-  'icon': BoldIcon,
+  'icon': 'i-bx24-outline-bold',
   'aria-label': 'Toggle bold'
 }, {
   'value': 'italic',
-  'icon': ItalicIcon,
+  'icon': 'i-bx24-outline-italic',
   'aria-label': 'Toggle italic'
 }, {
   'value': 'underline',
-  'icon': UnderlineIcon,
+  'icon': 'i-bx24-outline-underline',
   'aria-label': 'Toggle underline',
   'disabled': true
 }]

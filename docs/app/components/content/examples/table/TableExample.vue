@@ -3,11 +3,6 @@ import { h, resolveComponent } from 'vue'
 import { upperFirst } from 'scule'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 import { useClipboard } from '@vueuse/core'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import MenuIcon from '@bitrix24/b24icons-vue/main/MenuIcon'
-import SortIcon from '@bitrix24/b24icons-vue/actions/SortIcon'
-import ChevronTopLIcon from '@bitrix24/b24icons-vue/outline/ChevronTopLIcon'
-import ChevronDownLIcon from '@bitrix24/b24icons-vue/outline/ChevronDownLIcon'
 
 const B24Button = resolveComponent('B24Button')
 const B24Checkbox = resolveComponent('B24Checkbox')
@@ -196,7 +191,8 @@ const columns: TableColumn<Payment>[] = [
       style: {
         td: {
           width: '20px',
-          padding: '16px 4px'
+          // слева 12px: флажок строки (14px) и кнопка меню не ближе 24px друг к другу (target-size, #193)
+          padding: '16px 4px 16px 12px'
         }
       }
     },
@@ -213,7 +209,7 @@ const columns: TableColumn<Payment>[] = [
           toast.add({
             title: 'ID платежа скопирован в буфер обмена!',
             color: 'air-primary-success',
-            icon: CircleCheckIcon
+            icon: 'i-bx24-outline-circle-check'
           })
         }
       }, {
@@ -239,7 +235,7 @@ const columns: TableColumn<Payment>[] = [
         items,
         'aria-label': 'Меню действий'
       }, () => h(B24Button, {
-        'icon': MenuIcon,
+        'icon': 'i-bx24-main-menu',
         'color': 'air-tertiary-no-accent',
         'size': 'sm',
         'aria-label': 'Меню действий'
@@ -291,7 +287,7 @@ const columns: TableColumn<Payment>[] = [
         class: '-mx-2.5 [--ui-btn-height:20px]',
         onClick: () => column.toggleSorting(column.getIsSorted() === 'asc')
       }, {
-        trailing: () => h(isSorted ? (isSorted === 'asc' ? ChevronTopLIcon : ChevronDownLIcon) : SortIcon, {
+        trailing: () => h(isSorted ? (isSorted === 'asc' ? 'i-bx24-outline-chevron-top-l' : 'i-bx24-outline-chevron-down-l') : 'i-bx24-actions-sort', {
           class: 'text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)'
         })
       })

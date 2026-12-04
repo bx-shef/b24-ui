@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chat-attachment'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ComponentConfig } from '../types/tv'
 
 type ChatAttachment = ComponentConfig<typeof theme, AppConfig, 'chatAttachment'>
@@ -61,25 +61,25 @@ export interface ChatAttachmentProps {
    * @defaultValue icons.file
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * The icon displayed while the file uploads, over the image if any.
    * @defaultValue icons.loading
    * @IconComponent
    */
-  loadingIcon?: IconComponent
+  loadingIcon?: IconProp
   /**
    * The icon displayed when the upload fails, over the image if any.
    * @defaultValue icons.caution
    * @IconComponent
    */
-  errorIcon?: IconComponent
+  errorIcon?: IconProp
   /**
    * The icon of the remove button.
    * @defaultValue icons.close
    * @IconComponent
    */
-  removeIcon?: IconComponent
+  removeIcon?: IconProp
   class?: any
   b24ui?: ChatAttachment['slots']
 }
@@ -97,7 +97,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
 

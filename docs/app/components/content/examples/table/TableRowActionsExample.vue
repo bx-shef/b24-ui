@@ -3,8 +3,6 @@ import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 import type { Row } from '@tanstack/vue-table'
 import { useClipboard } from '@vueuse/core'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import MenuIcon from '@bitrix24/b24icons-vue/main/MenuIcon'
 
 const B24Button = resolveComponent('B24Button')
 const B24Badge = resolveComponent('B24Badge')
@@ -84,7 +82,7 @@ const columns: TableColumn<Payment>[] = [
         'items': getRowItems(row),
         'aria-label': 'Меню действий'
       }, () => h(B24Button, {
-        'icon': MenuIcon,
+        'icon': 'i-bx24-main-menu',
         'color': 'air-tertiary-no-accent',
         'size': 'sm',
         'aria-label': 'Меню действий'
@@ -160,7 +158,7 @@ function getRowItems(row: Row<Payment>) {
         toast.add({
           title: 'ID платежа скопирован в буфер обмена!',
           color: 'air-primary-success',
-          icon: CircleCheckIcon
+          icon: 'i-bx24-outline-circle-check'
         })
       }
     },

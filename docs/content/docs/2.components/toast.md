@@ -338,7 +338,7 @@ name: 'toast-callback-example'
 ---
 ::
 
-### С промисом :badge{label="Soon" class="align-text-top"} {#with-promise}
+### С промисом :badge{label="2.18+" class="align-text-top"} {#with-promise}
 
 Метод `toast.promise` показывает уведомление загрузки, которое обновляется, когда промис выполнен или отклонён.
 

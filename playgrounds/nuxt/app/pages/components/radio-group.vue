@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/radio-group'
 import type { RadioGroupItem } from '@bxshefby/b24ui-nuxt'
-import ThemeIcon from '@bitrix24/b24icons-vue/outline/ThemeIcon'
-import SunIcon from '@bitrix24/b24icons-vue/outline/SunIcon'
-import MoonIcon from '@bitrix24/b24icons-vue/outline/MoonIcon'
 
 const sizes = Object.keys(theme.variants.size)
 const colors = Object.keys(theme.variants.color)
@@ -39,9 +36,9 @@ const itemsWithDescription: RadioGroupItem[] = [
 ]
 
 const itemsWithIcon: RadioGroupItem[] = [
-  { value: 'system', label: 'System', icon: ThemeIcon },
-  { value: 'light', label: 'Light', icon: SunIcon },
-  { value: 'dark', label: 'Dark', icon: MoonIcon }
+  { value: 'system', label: 'System', icon: 'i-bx24-outline-theme' },
+  { value: 'light', label: 'Light', icon: 'i-bx24-outline-sun' },
+  { value: 'dark', label: 'Dark', icon: 'i-bx24-outline-moon' }
 ]
 
 const value = ref<string | undefined>(undefined)

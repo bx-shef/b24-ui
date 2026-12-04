@@ -37,15 +37,15 @@ const layout = ref<string>('columns')
 const items: LayoutItem[] = [
   {
     value: 'columns',
-    title: 'In columns',
-    text: 'Pick this for resources that must always be visible to the manager. These are the primary resources the schedule is built around.',
+    title: 'Колонками',
+    text: 'Для ресурсов, которые менеджер должен видеть всегда. Это основные ресурсы, вокруг которых строится расписание.',
     preview: '/radio-card-columns.png',
     href: 'https://helpdesk.bitrix24.com/'
   },
   {
     value: 'list',
-    title: 'In a secondary list',
-    text: 'Pick this for resources that are booked only in addition to a primary one. For instance, when specialists are the primary resource, equipment goes into the secondary list.',
+    title: 'Во втором списке',
+    text: 'Для ресурсов, которые бронируют только вместе с основным. Например, если основной ресурс — специалисты, оборудование попадает во второй список.',
     preview: '/radio-card-list.png',
     href: 'https://helpdesk.bitrix24.com/'
   }
@@ -106,8 +106,8 @@ type CapabilityItem = {
 const enabled = ref<string[]>(['columns'])
 
 const items: CapabilityItem[] = [
-  { value: 'columns', title: 'In columns',           text: '…', preview: '/preview-a.png', href: '/help/a' },
-  { value: 'list',    title: 'In a secondary list',  text: '…', preview: '/preview-b.png', href: '/help/b' }
+  { value: 'columns', title: 'Колонками',           text: '…', preview: '/preview-a.png', href: '/help/a' },
+  { value: 'list',    title: 'Во втором списке',  text: '…', preview: '/preview-b.png', href: '/help/b' }
 ]
 </script>
 

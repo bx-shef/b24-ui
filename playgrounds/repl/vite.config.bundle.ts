@@ -2,9 +2,11 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import bitrix24UIPluginVite from '@bxshefby/b24ui-nuxt/vite'
+import { vueOverrides } from './vue-overrides'
 
 export default defineConfig({
   plugins: [
+    vueOverrides(),
     vue(),
     bitrix24UIPluginVite({
       router: false,

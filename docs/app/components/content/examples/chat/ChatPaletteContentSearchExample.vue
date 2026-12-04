@@ -3,8 +3,6 @@ import type { ChatMessageProps } from '@bxshefby/b24ui-nuxt'
 import { isPartStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
 import { Markdown } from '@comark/vue'
 import shiki from '@comark/vue/plugins/shiki'
-import RobotIcon from '@bitrix24/b24icons-vue/outline/RobotIcon'
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
 
 const messages = ref<ChatMessageProps[]>([])
 const input = ref('')
@@ -14,7 +12,7 @@ const groups = computed(() => [{
   ignoreFilter: true,
   items: [{
     label: searchTerm.value ? `Спросить AI: «${searchTerm.value}»` : 'Спросить AI',
-    icon: RobotIcon,
+    icon: 'i-bx24-outline-robot',
     onSelect: (e: any) => {
       e.preventDefault()
 
@@ -78,7 +76,7 @@ const b24ui = {
             :messages="messages"
             status="ready"
             :user="{ side: 'left', variant: 'message', avatar: { src: '/b24ui/avatar/employee.png', loading: 'lazy' as const }, b24ui: { text: 'leading-6' } }"
-            :assistant="{ icon: RobotIcon }"
+            :assistant="{ icon: 'i-bx24-outline-robot' }"
           >
             <template #part="{ part, message, streaming }">
               <Markdown
@@ -94,7 +92,7 @@ const b24ui = {
           <template #prompt>
             <B24ChatPrompt
               v-model="input"
-              :icon="SearchIcon"
+              icon="i-bx24-outline-search"
               variant="plain"
               @submit="onSubmit"
               @close="onClose"

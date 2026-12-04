@@ -1,65 +1,15 @@
 <script setup lang="ts">
-import { upperFirst, camelCase, kebabCase } from 'scule'
-
-const props = defineProps<{
-  prose?: boolean
-  slug?: string
-}>()
-
-const route = useRoute()
-
-const camelName = camelCase(props.slug ?? route.path.split('/').filter(Boolean).pop() ?? '')
-const name = `${props.prose ? 'Prose' : 'B24'}${upperFirst(camelName)}`
-
-const { data: meta } = await useFetchComponentMeta(name as any)
+/**
+ * Раздел страницы компонента: HTML рисуется на сервере (поиск по странице, якоря, SEO),
+ * гидратация и JS-чанк тела (ComponentSlotsBody) — когда раздел подъезжает к экрану.
+ * Свойства — как у ComponentSlotsBody.
+ */
+defineOptions({ inheritAttrs: false })
 </script>
 
 <template>
-  <ProseTable
-    :zebra="false"
-    :row-hover="false"
-    :class="[
-      'overflow-x-auto w-full',
-      'border border-muted',
-      '[&>table>tbody>tr>th]:align-top',
-      '[&>table>tbody>tr>td]:align-top',
-
-      '[&>table>thead>tr>th]:border-e',
-      '[&>table>thead>tr>th]:last:border-e-0',
-      '[&>table>thead>tr>th]:border-muted',
-
-      '[&>table>tbody>tr>td]:border-e',
-      '[&>table>tbody>tr>td]:last:border-e-0',
-      '[&>table>tbody>tr>td]:border-muted',
-
-      '[&>table>tbody>tr>th]:border-e',
-      '[&>table>tbody>tr>th]:last:border-e-0',
-      '[&>table>tbody>tr>th]:border-muted'
-    ]"
-  >
-    <ProseThead>
-      <ProseTr>
-        <ProseTh>
-          Slot
-        </ProseTh>
-        <ProseTh>
-          Type
-        </ProseTh>
-      </ProseTr>
-    </ProseThead>
-    <ProseTbody>
-      <ProseTr v-for="slot in (meta?.meta?.slots || [])" :key="slot.name">
-        <ProseTd>
-          <ProseCode>
-            {{ slot.name }}
-          </ProseCode>
-        </ProseTd>
-        <ProseTd>
-          <HighlightInlineType v-if="slot.type" :type="slot.type" />
-
-          <MDC v-if="slot.description" :value="slot.description" class="text-muted mt-1" :cache-key="`${kebabCase(route.path)}-${slot.name}-description`" />
-        </ProseTd>
-      </ProseTr>
-    </ProseTbody>
-  </ProseTable>
+  <LazyComponentSlotsBody
+    v-bind="($attrs as any)"
+    :hydrate-on-visible="{ rootMargin: '300px' }"
+  />
 </template>

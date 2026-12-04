@@ -2,6 +2,7 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { useEvent } from 'nitropack/runtime'
 import { createError } from 'h3'
 import { z } from 'zod'
+import { uiMeta } from '~~/server/utils/knowledge'
 import { kebabCase } from 'scule'
 import { queryCollection } from '@nuxt/content/server'
 import { normalizeComponentName } from '~~/server/utils/normalizeComponentName'
@@ -60,12 +61,14 @@ export default defineMcpTool({
     }
 
     return {
+      ...uiMeta(),
       name: normalizedName,
       title: page.title,
       description: page.description,
       category: page.category,
       documentation,
       documentation_url: `${config.public.canonicalUrl}${config.public.baseUrl}${withTrailingSlash(page.path)}`,
+      sourceUrl: `${config.public.canonicalUrl}${config.public.baseUrl}${withTrailingSlash(page.path)}`,
       sections_returned: sections || ['full']
     }
   }

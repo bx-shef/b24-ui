@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/page-card'
-import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
 
 const colors = Object.keys(theme.variants.highlightColor)
 const variants = Object.keys(theme.variants.variant)
@@ -14,7 +13,9 @@ const singleAttrs = reactive({
   orientation: orientations[1],
   reverse: false,
   highlight: false,
-  highlightColor: theme.defaultVariants.highlightColor
+  highlightColor: theme.defaultVariants.highlightColor,
+  spotlight: false,
+  spotlightColor: theme.defaultVariants.spotlightColor
 })
 </script>
 
@@ -30,15 +31,17 @@ const singleAttrs = reactive({
         size="xs"
       />
       <B24Select v-model="singleAttrs.highlightColor" class="w-44" :items="colors" placeholder="Highlight color" size="xs" />
+      <B24Select v-model="singleAttrs.spotlightColor" class="w-44" :items="colors" placeholder="Spotlight color" size="xs" />
       <B24Select v-model="singleAttrs.orientation" class="w-44" :items="orientations" placeholder="Orientation" size="xs" />
 
       <B24Switch v-model="singleAttrs.highlight" label="Highlight" size="xs" />
+      <B24Switch v-model="singleAttrs.spotlight" label="Spotlight" size="xs" />
       <B24Switch v-model="singleAttrs.reverse" label="Reverse" size="xs" />
     </template>
 
     <Matrix v-slot="props" :attrs="attrs" :b24ui="{ root: 'grow-0' }">
       <B24PageCard
-        :icon="PaletteIcon"
+        icon="i-bx24-outline-palette"
         title="Design system"
         description="Build faster with Bitrix24 UI's CSS-first design system powered by Tailwind CSS and its semantic color system combined with a runtime configuration."
         to="https://bitrix24.github.io/b24ui/docs/getting-started/theme/design-system/"

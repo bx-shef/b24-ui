@@ -1,13 +1,13 @@
 # Иконки
 
 Иконки Bitrix24 — коллекция Iconify **`bx24`** (пакет `@bxshefby/icons-json`, каталог https://b24-icons.bx-shef.by).
-У каждой иконки есть строковое имя `i-bx24-<набор>-<имя>` (в Iconify — `bx24:<набор>-<имя>`) и, для старых проектов,
-Vue-компонент из `@bitrix24/b24icons-vue` с тем же рисунком.
+У каждой иконки есть строковое имя `i-bx24-<набор>-<имя>` (в Iconify — `bx24:<набор>-<имя>`). Его принимают все пропсы
+`icon` b24-ui и компонент `B24Icon`.
 
 ## Как найти иконку
 
 1. **MCP-сервер b24-ui** (если подключён, https://b24-ui.bx-shef.by/mcp/):
-   - `b24-ui-search-icons` — запрос по-русски («корзина», «галочка»), по-английски («trash», «check») или старым именем компонента («CheckLIcon»). Возвращает `name` (`i-bx24-…`), все варианты (наборы и размеры), темы и `legacy` — путь компонента `@bitrix24/b24icons-vue/<набор>/<Компонент>`.
+   - `b24-ui-search-icons` — запрос по-русски («корзина», «галочка»), по-английски («trash», «check») или старым именем компонента («CheckLIcon»). Возвращает `name` (`i-bx24-…`), все варианты (наборы и размеры), темы и `legacy` — путь старого компонента `@bitrix24/b24icons-vue/<набор>/<Компонент>`.
    - `b24-ui-get-icon` — SVG одной иконки и примеры кода.
 2. **Каталог** https://b24-icons.bx-shef.by — тот же поиск для человека; ссылка на иконку: `https://b24-icons.bx-shef.by/icons/<набор>-<имя>`.
 3. **Без сети** — поиск из пакета коллекции:
@@ -17,7 +17,7 @@ Vue-компонент из `@bitrix24/b24icons-vue` с тем же рисунк
    const search = createSearch(index)
    search('корзина', { limit: 5 }).results
    // [{ name: 'common-service-cart', variants, themes, keywords, legacy: ['common-service/CartIcon', …] }]
-   // name — без префикса: в Nuxt пишите i-bx24-<name>; legacy — путь после @bitrix24/b24icons-vue/
+   // name — без префикса: в Nuxt пишите i-bx24-<name>
    ```
 
 Не придумывайте имена: берите их из поиска или из таблицы ниже. Несуществующее имя даёт пустое место, а не ошибку.
@@ -26,32 +26,34 @@ Vue-компонент из `@bitrix24/b24icons-vue` с тем же рисунк
 
 ## Как подключить
 
-### В пропах компонентов b24-ui (`icon`, `leading-icon`, `trailing-icon`, иконки в `items`)
+### В пропсах компонентов b24-ui (`icon`, `leading-icon`, `trailing-icon`, иконки в `items`)
 
-Сейчас пропы b24-ui принимают **компонент**: строку b24-ui отбрасывает (защита `isUnsafeIcon`).
-Строковые иконки (`icon="i-bx24-outline-check-l"`) и отдельный компонент иконки появятся с bx-shef/b24-ui#69 — до тех пор
-передавайте компонент из `legacy` результата поиска:
+Передавайте имя строкой, привязка `:icon` не нужна:
 
 ```vue
-<script setup lang="ts">
-import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon' // bx24: i-bx24-outline-check-l
-</script>
-
 <template>
-  <B24Button :icon="CheckLIcon" label="Готово" />
-  <CheckLIcon class="size-5" />
+  <B24Button icon="i-bx24-outline-check-l" label="Готово" />
+  <B24Icon name="i-bx24-outline-check-l" class="size-5" />
 </template>
 ```
 
-- Каждый компонент — экспорт **по умолчанию**: `import CheckLIcon from …`, не `import { CheckLIcon } from …`.
-- В `:icon` передавайте сам компонент, не строку и не объект вроде `:icon="{ CheckLIcon }"`.
-- В комментарии рядом с импортом пишите имя `bx24`: переход на строки после #69 сделает codemod, а читателю сразу видно, какая это иконка в каталоге.
+```ts
+const items = [{ label: 'Изменить', icon: 'i-bx24-outline-edit-l' }]
+```
 
-### Отдельно от компонентов b24-ui
+- Иконка в шаблоне — `<B24Icon name="…" />` (в пропсе `name` та же строка).
+- Строка проходит, только если это имя Iconify: строчные буквы, цифры, дефисы. Остальное b24-ui не рисует.
+- Имя, собранное во время работы (`` `i-bx24-${name}` ``), в Nuxt перечислите в `icon.clientBundle.icons`: иначе иконки нет в клиентском бандле.
 
-Строковое имя работает уже сейчас там, где иконку рисует Iconify:
+### Установка
 
-- **Nuxt с `@nuxt/icon`**: зарегистрируйте коллекцию и пишите `<Icon name="i-bx24-outline-check-l" />`.
+Коллекция приходит вместе с b24-ui (`@bxshefby/icons-json` — его зависимость), отдельно ставить ничего не нужно. Нужна отдельно — вне b24-ui:
+
+```bash
+pnpm add @bxshefby/icons-json
+```
+
+- **Nuxt с `@nuxt/icon`** (если b24-ui не подключён): зарегистрируйте коллекцию и пишите `<Icon name="i-bx24-outline-check-l" />`.
   ```ts
   // nuxt.config.ts
   import { icons as bx24 } from '@bxshefby/icons-json'
@@ -67,7 +69,7 @@ import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon' // bx24: i-bx
 
 ## Частые иконки
 
-| Задача | Имя `bx24` | Компонент (до #69) |
+| Задача | Имя `bx24` | Старый компонент |
 |---|---|---|
 | Закрыть, отменить | `i-bx24-outline-cross-l` | `outline/CrossLIcon` |
 | Поиск | `i-bx24-main-search-2` | `main/Search2Icon` |
@@ -76,7 +78,7 @@ import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon' // bx24: i-bx
 | Редактировать | `i-bx24-outline-edit-l` | `outline/EditLIcon` |
 | Добавить | `i-bx24-outline-plus-l` | `outline/PlusLIcon` |
 | Готово, выбрано | `i-bx24-outline-check-l` | `outline/CheckLIcon` |
-| Ещё действия (⋯) | `i-bx24-button-dots-black` | `button/DotsIcon` |
+| Ещё действия (⋯) | `i-bx24-button-dots` | `button/DotsIcon` |
 | Меню | `i-bx24-outline-hamburger-menu` | `outline/HamburgerMenuIcon` |
 | Раскрыть | `i-bx24-outline-chevron-down-l` | `outline/ChevronDownLIcon` |
 | Вперёд / назад | `i-bx24-outline-chevron-right-l`, `i-bx24-outline-chevron-left-l` | `outline/ChevronRightLIcon`, `outline/ChevronLeftLIcon` |
@@ -102,18 +104,18 @@ import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon' // bx24: i-bx
 | Тег | `i-bx24-outline-tag` | `outline/TagIcon` |
 | Светлая / тёмная тема | `i-bx24-outline-sun`, `i-bx24-outline-moon` | `outline/SunIcon`, `outline/MoonIcon` |
 
-Компонент в таблице — путь после `@bitrix24/b24icons-vue/`: `import CrossLIcon from '@bitrix24/b24icons-vue/outline/CrossLIcon'`.
+Старый компонент в таблице — путь после `@bitrix24/b24icons-vue/`: так выглядел импорт `import CrossLIcon from '@bitrix24/b24icons-vue/outline/CrossLIcon'`. В новом коде импортов иконок нет.
 
-## Перевод проекта на строковые имена
+## Переход со старых компонентов
 
-Когда в проекте есть b24-ui с bx-shef/b24-ui#69 (или иконки рисует Nuxt UI / `@nuxt/icon`), компоненты переводятся на имена
-`bx24` автоматически: `npx @bxshefby/icons-migrate src` (отчёт), затем `--write`. Пошаговый порядок и разбор
-`manual:`-замечаний — навык `bx24-icons-migration` из пакета `@bxshefby/icons-migrate`
-(`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md`). Одну иконку можно посмотреть так:
-`npx @bxshefby/icons-migrate lookup outline/CheckLIcon`.
+Проект, где иконки импортируются из `@bitrix24/b24icons-vue`, переводится на имена автоматически: `npx @bxshefby/icons-migrate src`
+(отчёт), затем `--write`. Пошаговый порядок и разбор `manual:`-замечаний — навык `bx24-icons-migration` из пакета
+`@bxshefby/icons-migrate` (`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md`). Старое имя в новое
+переводит `npx @bxshefby/icons-migrate lookup outline/CheckLIcon`. Пропсы b24-ui принимают и компонент старой библиотеки, поэтому проект
+можно переводить по частям.
 
 ## Формат ответа на «подбери иконку»
 
 - имя `bx24` и ссылка на каталог;
-- строка импорта компонента и минимальный пример `<B24Button :icon>` (пока нет #69);
-- если иконка нужна вне пропов b24-ui и в проекте есть `@nuxt/icon` или `@iconify/vue` — пример со строкой.
+- минимальный пример `<B24Button icon="i-bx24-…" />`;
+- если иконка нужна вне пропсов b24-ui и в проекте есть `@nuxt/icon` или `@iconify/vue` — пример со строкой.

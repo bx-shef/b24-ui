@@ -10,7 +10,7 @@ import * as z from 'zod'
 import type { FormSubmitEvent } from '@bxshefby/b24ui-nuxt'
 
 const schema = z.object({
-  email: z.email('Invalid email'),
+  email: z.email('Некорректный e-mail'),
   password: z.string().min(8, 'Min 8 characters')
 })
 
@@ -24,15 +24,15 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 <template>
   <B24Form :schema="schema" :state="state" class="space-y-4" @submit="onSubmit">
-    <B24FormField name="email" label="Email" required>
+    <B24FormField name="email" label="E-mail" required>
       <B24Input v-model="state.email" type="email" placeholder="you@example.com" />
     </B24FormField>
 
-    <B24FormField name="password" label="Password" required>
-      <B24Input v-model="state.password" type="password" placeholder="Min 8 characters" />
+    <B24FormField name="password" label="Пароль" required>
+      <B24Input v-model="state.password" type="password" placeholder="Не меньше 8 символов" />
     </B24FormField>
 
-    <B24Button type="submit" label="Sign in" />
+    <B24Button type="submit" label="Войти" />
   </B24Form>
 </template>
 ```
@@ -65,13 +65,13 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 Всё, что лежит в `#label`, входит в доступное имя поля: декоративное содержимое помечайте `aria-hidden="true"`, а ссылки и кнопки туда не кладите — `<label>` при нажатии переключает своё поле. Ссылка внутри `#description` допустима: этот блок находится вне `<label>`.
 
 ```vue
-<B24FormField label="Email" name="email">
+<B24FormField label="E-mail" name="email">
   <template #label="{ label }">
     {{ label }}
-    <B24Badge label="Work" size="xs" aria-hidden="true" />
+    <B24Badge label="Работа" size="xs" aria-hidden="true" />
   </template>
 
-  <B24Input placeholder="Enter your email" />
+  <B24Input placeholder="Введите e-mail" />
 </B24FormField>
 ```
 
@@ -100,16 +100,16 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 ```vue
 <B24FormField
-  label="Email"
+  label="E-mail"
   name="email"
   :error="message"
   help="Используем только для входа."
 >
   <template #error="{ error }">
-    <WarningIcon class="size-4" aria-hidden="true" /> {{ error }}
+    <B24Icon name="i-bx24-main-warning" class="size-4" aria-hidden="true" /> {{ error }}
   </template>
 
-  <B24Input v-model="value" placeholder="Enter your email" />
+  <B24Input v-model="value" placeholder="Введите e-mail" />
 </B24FormField>
 ```
 
@@ -121,10 +121,10 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 ```vue
 <B24Form :schema="schema" :state="state" class="space-y-4">
-  <B24FormField name="name" label="Name">
+  <B24FormField name="name" label="Имя">
     <B24Input v-model="state.name" />
   </B24FormField>
-  <B24FormField name="email" label="Email">
+  <B24FormField name="email" label="E-mail">
     <B24Input v-model="state.email" />
   </B24FormField>
 </B24Form>
@@ -134,10 +134,10 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 ```vue
 <B24FieldGroup>
-  <B24FormField name="firstName" label="First name">
+  <B24FormField name="firstName" label="Имя">
     <B24Input v-model="state.firstName" />
   </B24FormField>
-  <B24FormField name="lastName" label="Last name">
+  <B24FormField name="lastName" label="Фамилия">
     <B24Input v-model="state.lastName" />
   </B24FormField>
 </B24FieldGroup>
@@ -147,13 +147,13 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 
 ```vue
 <B24Form :schema="schema" :state="state" class="grid grid-cols-2 gap-4">
-  <B24FormField name="firstName" label="First name">
+  <B24FormField name="firstName" label="Имя">
     <B24Input v-model="state.firstName" />
   </B24FormField>
-  <B24FormField name="lastName" label="Last name">
+  <B24FormField name="lastName" label="Фамилия">
     <B24Input v-model="state.lastName" />
   </B24FormField>
-  <B24FormField name="email" label="Email" class="col-span-2">
+  <B24FormField name="email" label="E-mail" class="col-span-2">
     <B24Input v-model="state.email" type="email" />
   </B24FormField>
 </B24Form>
@@ -164,8 +164,8 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Select
 
 ```vue
-<B24FormField name="role" label="Role">
-  <B24Select v-model="state.role" :items="['Admin', 'Editor', 'Viewer']" placeholder="Choose role" />
+<B24FormField name="role" label="Роль">
+  <B24Select v-model="state.role" :items="['Администратор', 'Редактор', 'Наблюдатель']" placeholder="Выберите роль" />
 </B24FormField>
 ```
 
@@ -180,12 +180,12 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Группа переключателей
 
 ```vue
-<B24FormField name="plan" label="Plan">
+<B24FormField name="plan" label="Тариф">
   <B24RadioGroup
     v-model="state.plan"
     :items="[
-      { label: 'Free', value: 'free', description: 'For personal projects' },
-      { label: 'Pro', value: 'pro', description: 'For teams' }
+      { label: 'Бесплатный', value: 'free', description: 'Для личных проектов' },
+      { label: 'Профи', value: 'pro', description: 'Для команд' }
     ]"
   />
 </B24FormField>
@@ -194,7 +194,7 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Switch
 
 ```vue
-<B24FormField name="notifications" label="Email notifications">
+<B24FormField name="notifications" label="Уведомления на e-mail">
   <B24Switch v-model="state.notifications" />
 </B24FormField>
 ```
@@ -202,7 +202,7 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Textarea
 
 ```vue
-<B24FormField name="bio" label="Bio" description="Brief description for your profile.">
+<B24FormField name="bio" label="О себе" description="Коротко о себе для профиля.">
   <B24Textarea v-model="state.bio" :rows="3" autoresize :maxrows="6" />
 </B24FormField>
 ```
@@ -210,12 +210,12 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Загрузка файла
 
 ```vue
-<B24FormField name="avatar" label="Avatar">
+<B24FormField name="avatar" label="Аватар">
   <B24FileUpload v-model="state.avatar" accept="image/*" />
 </B24FormField>
 
 <!-- Или как область для перетаскивания -->
-<B24FormField name="documents" label="Documents">
+<B24FormField name="documents" label="Документы">
   <B24FileUpload v-model="state.documents" multiple variant="area" />
 </B24FormField>
 ```
@@ -223,12 +223,12 @@ function onSubmit(event: FormSubmitEvent<Schema>) {
 ### Дата
 
 ```vue
-<B24FormField name="date" label="Date">
+<B24FormField name="date" label="Дата">
   <B24InputDate v-model="state.date" />
 </B24FormField>
 
 <!-- Диапазон дат -->
-<B24FormField name="dateRange" label="Date range">
+<B24FormField name="dateRange" label="Период">
   <B24InputDate v-model="state.dateRange" range />
 </B24FormField>
 ```
@@ -252,7 +252,7 @@ async function validateEmail() {
 
 function setServerError() {
   form.value?.setErrors([
-    { name: 'email', message: 'Email already taken' }
+    { name: 'email', message: 'Этот e-mail уже занят' }
   ])
 }
 
@@ -296,15 +296,15 @@ const scheduledAtInput = useTemplateRef('scheduledAtInput') // привязка 
 <template>
 <B24Form :schema="schema" :state="state" class="space-y-4 w-full max-w-lg" @submit="onSubmit">
   <div class="flex items-center justify-between gap-2 pb-2 border-b border-(--ui-color-divider-vibrant-default)">
-    <h3 class="min-w-0 truncate text-(length:--ui-font-size-lg) font-(--ui-font-weight-semi-bold) uppercase tracking-wide">Order details</h3>
-    <B24Button color="air-tertiary-no-accent" size="sm" :icon="SettingsIcon" aria-label="Edit section" class="shrink-0" />
+    <h3 class="min-w-0 truncate text-(length:--ui-font-size-lg) font-(--ui-font-weight-semi-bold) uppercase tracking-wide">Детали заказа</h3>
+    <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-outline-settings" aria-label="Изменить раздел" class="shrink-0" />
   </div>
 
-  <B24FormField label="Stage" name="stage">
+  <B24FormField label="Стадия" name="stage">
     <B24Select v-model="state.stage" :items="stages" class="w-full" :b24ui="{ root: 'w-full' }" />
   </B24FormField>
 
-  <B24FormField label="Amount and currency" name="amount">
+  <B24FormField label="Сумма и валюта" name="amount">
     <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
       <B24InputNumber v-model="state.amount" :min="0" class="w-full" />
       <!-- currencies объявлен `as const` для z.enum, поэтому для пропса items раскрываем его в изменяемый массив -->
@@ -314,37 +314,37 @@ const scheduledAtInput = useTemplateRef('scheduledAtInput') // привязка 
 
   <!-- Вложенный подраздел: подпись снаружи и контейнер с рамкой. clientGroupId = useId(), чтобы связь подписи и группы оставалась уникальной, если форма отрисована несколько раз. -->
   <div class="space-y-1.5">
-    <span :id="clientGroupId" class="block text-(length:--ui-font-size-sm) text-legend">Client</span>
+    <span :id="clientGroupId" class="block text-(length:--ui-font-size-sm) text-legend">Клиент</span>
     <div role="group" :aria-labelledby="clientGroupId" class="rounded-md border border-(--ui-color-design-outline-stroke) p-3 sm:p-4 space-y-4">
-      <B24FormField label="Company" name="company">
-        <B24Input v-model="state.company" :icon="UserCompanyIcon" placeholder="Company name, phone or email" class="w-full" />
+      <B24FormField label="Компания" name="company">
+        <B24Input v-model="state.company" icon="i-bx24-common-b24-user-company" placeholder="Название компании, телефон или e-mail" class="w-full" />
       </B24FormField>
-      <B24FormField label="Contact" name="contact">
-        <B24Input v-model="state.contact" :icon="PersonIcon" placeholder="Contact name, phone or email" class="w-full" />
+      <B24FormField label="Контакт" name="contact">
+        <B24Input v-model="state.contact" icon="i-bx24-outline-person" placeholder="Имя контакта, телефон или e-mail" class="w-full" />
       </B24FormField>
-      <B24Button color="air-tertiary-no-accent" size="sm" :icon="CirclePlusIcon" label="Add participant" />
+      <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-outline-circle-plus" label="Добавить участника" />
     </div>
   </div>
 
   <!-- Остальные поля под группой Client -->
-  <B24FormField label="Salutation" name="salutation">
+  <B24FormField label="Обращение" name="salutation">
     <B24Select v-model="state.salutation" :items="salutations" class="w-full" :b24ui="{ root: 'w-full' }" />
   </B24FormField>
-  <B24FormField label="Last name" name="lastName">
+  <B24FormField label="Фамилия" name="lastName">
     <B24Input v-model="state.lastName" class="w-full" />
   </B24FormField>
-  <B24FormField label="First name" name="firstName">
+  <B24FormField label="Имя" name="firstName">
     <B24Input v-model="state.firstName" class="w-full" />
   </B24FormField>
-  <B24FormField label="Service type" name="serviceType">
-    <B24Select v-model="state.serviceType" :items="serviceTypes" placeholder="Choose a service" class="w-full" :b24ui="{ root: 'w-full' }" />
+  <B24FormField label="Тип услуги" name="serviceType">
+    <B24Select v-model="state.serviceType" :items="serviceTypes" placeholder="Выберите услугу" class="w-full" :b24ui="{ root: 'w-full' }" />
   </B24FormField>
-  <B24FormField label="Scheduled date" name="scheduledAt">
+  <B24FormField label="Дата визита" name="scheduledAt">
     <!-- v-model — значение @internationalized/date, а не нативный Date -->
     <B24InputDate ref="scheduledAtInput" v-model="state.scheduledAt" class="w-full">
       <template #trailing>
         <B24Popover :reference="scheduledAtInput?.inputsRef[3]?.$el">
-          <B24Button color="air-tertiary-no-accent" size="sm" :icon="CalendarIcon" aria-label="Select a date" class="px-0" />
+          <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-outline-calendar" aria-label="Выбрать дату" class="px-0" />
           <template #content>
             <B24Calendar v-model="state.scheduledAt" class="p-2" />
           </template>
@@ -354,34 +354,34 @@ const scheduledAtInput = useTemplateRef('scheduledAtInput') // привязка 
   </B24FormField>
 
   <div class="flex flex-wrap justify-end gap-2 pt-2">
-    <B24Button color="air-tertiary" label="Cancel" @click="onCancel" />
-    <B24Button color="air-primary" type="submit" label="Save" />
+    <B24Button color="air-tertiary" label="Отмена" @click="onCancel" />
+    <B24Button color="air-primary" type="submit" label="Сохранить" />
   </div>
 </B24Form>
 </template>
 ```
 
-Полный рабочий пример: [docs/components/form#record-edit-section](https://bitrix24.github.io/b24ui/docs/components/form#record-edit-section).
+Полный рабочий пример: [docs/components/form#record-edit-section](https://b24-ui.bx-shef.by/docs/components/form#record-edit-section).
 
 ## Форма в модальном окне
 
 Для кнопок отмены и отправки используйте слот `#footer="{ close }"`. Оберните тело модального окна в `B24Form`, а в подвале разместите кнопку `type="submit"`, чтобы валидация запускалась при отправке.
 
 ```vue
-<B24Modal v-model:open="isOpen" title="Edit profile" description="Update your information." :b24ui="{ footer: 'justify-end' }">
+<B24Modal v-model:open="isOpen" title="Редактировать профиль" description="Обновите свои данные." :b24ui="{ footer: 'justify-end' }">
   <template #body>
     <B24Form id="profile-form" :schema="schema" :state="state" class="space-y-4" @submit="onSave">
-      <B24FormField name="name" label="Name">
+      <B24FormField name="name" label="Имя">
         <B24Input v-model="state.name" />
       </B24FormField>
-      <B24FormField name="email" label="Email">
+      <B24FormField name="email" label="E-mail">
         <B24Input v-model="state.email" type="email" />
       </B24FormField>
     </B24Form>
   </template>
   <template #footer="{ close }">
-    <B24Button type="submit" form="profile-form" label="Save" />
-    <B24Button label="Cancel" color="air-tertiary" @click="close" />
+    <B24Button type="submit" form="profile-form" label="Сохранить" />
+    <B24Button label="Отмена" color="air-tertiary" @click="close" />
   </template>
 </B24Modal>
 ```

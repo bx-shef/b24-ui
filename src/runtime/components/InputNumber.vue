@@ -3,7 +3,7 @@ import type { NumberFieldRootProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/input-number'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { BadgeProps } from './Badge.vue'
 import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -68,7 +68,7 @@ export interface InputNumberProps<T extends InputNumberValue = InputNumberValue,
    * @defaultValue icons.plus
    * @IconComponent
    */
-  incrementIcon?: IconComponent
+  incrementIcon?: IconProp
   /** Disable the increment button. */
   incrementDisabled?: boolean
   /**
@@ -81,7 +81,7 @@ export interface InputNumberProps<T extends InputNumberValue = InputNumberValue,
    * @defaultValue icons.minus
    * @IconComponent
    */
-  decrementIcon?: IconComponent
+  decrementIcon?: IconProp
   /** Disable the decrement button. */
   decrementDisabled?: boolean
   autofocus?: boolean
@@ -115,7 +115,7 @@ import { useFieldGroup } from '../composables/useFieldGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Badge from './Badge.vue'
 import B24Button from './Button.vue'
 

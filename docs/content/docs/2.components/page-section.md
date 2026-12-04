@@ -86,12 +86,10 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Bitrix24. Ваше рабочее пространство.'
   description: 'Единая бесплатная платформа для управления командой и продажами: Bitrix24 бесшовно встраивается во все ваши бизнес-процессы и помогает управлять ими с максимальной точностью и эффективностью.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
 ---
 ::
 
@@ -101,7 +99,7 @@ props:
 
 - `title?: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `orientation?: 'horizontal' | 'vertical'`{lang="ts-type"}
 
 Можно передать любое свойство компонента [Link](/docs/components/link/#props), например `to`, `target` и другие.
@@ -133,9 +131,11 @@ props:
   description: 'Единая бесплатная платформа для управления командой и продажами: Bitrix24 бесшовно встраивается во все ваши бизнес-процессы и помогает управлять ими с максимальной точностью и эффективностью.'
   links:
     - label: 'Начать'
+      icon: 'i-bx24-main-play-circle'
       to: '/docs/getting-started/'
       color: 'air-secondary-accent-2'
     - label: 'Изучить'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       to: '/docs/components/'
       color: 'air-primary'
 ---
@@ -161,25 +161,27 @@ ignore:
   - features
   - links
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Bitrix24. Ваше рабочее пространство.'
   description: 'Единая бесплатная платформа для управления командой и продажами: Bitrix24 бесшовно встраивается во все ваши бизнес-процессы и помогает управлять ими с максимальной точностью и эффективностью.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   orientation: horizontal
   features:
     - title: 'Онлайн-офис для всей команды'
+      icon: 'i-bx24-outline-smile'
       description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
       to: 'https://www.bitrix24.com/tools/communications/'
     - title: 'Бесплатная CRM для вашего бизнеса'
+      icon: 'i-bx24-editor-font-size'
       description: 'Продавайте больше, лучше и быстрее: Bitrix24 — единая платформа, которая закрывает все ваши потребности.'
       to: 'https://www.bitrix24.com/tools/crm/'
     - title: 'Бесплатное управление задачами для вашего бизнеса'
+      icon: 'i-bx24-outline-contrast'
       description: 'Ставьте задачи, следите за сроками, собирайте отчёты, отслеживайте KPI и ведите проекты откуда угодно.'
       to: 'https://www.bitrix24.com/tools/tasks_and_projects/'
   links:
     - label: 'Изучить'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       to: '/docs/components/'
       color: 'air-primary'
 slots:
@@ -211,26 +213,28 @@ ignore:
   - features
   - links
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   reverse: true
   title: 'Bitrix24. Ваше рабочее пространство.'
   description: 'Единая бесплатная платформа для управления командой и продажами: Bitrix24 бесшовно встраивается во все ваши бизнес-процессы и помогает управлять ими с максимальной точностью и эффективностью.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   orientation: horizontal
   features:
     - title: 'Онлайн-офис для всей команды'
+      icon: 'i-bx24-outline-smile'
       description: 'Благодаря широкому набору инструментов для общения и совместной работы Bitrix24 позволяет командам работать эффективно и слаженно, где бы они ни были: дома, в офисе или в дороге.'
       to: 'https://www.bitrix24.com/tools/communications/'
     - title: 'Бесплатная CRM для вашего бизнеса'
+      icon: 'i-bx24-editor-font-size'
       description: 'Продавайте больше, лучше и быстрее: Bitrix24 — единая платформа, которая закрывает все ваши потребности.'
       to: 'https://www.bitrix24.com/tools/crm/'
     - title: 'Бесплатное управление задачами для вашего бизнеса'
+      icon: 'i-bx24-outline-contrast'
       description: 'Ставьте задачи, следите за сроками, собирайте отчёты, отслеживайте KPI и ведите проекты откуда угодно.'
       to: 'https://www.bitrix24.com/tools/tasks_and_projects/'
   links:
     - label: 'Изучить'
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       to: '/docs/components/'
       color: 'air-primary'
 slots:

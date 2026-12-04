@@ -3,19 +3,6 @@ import { upperFirst } from 'scule'
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
 import { mapEditorItems } from '@bxshefby/b24ui-nuxt/utils/editor'
 import type { Editor, JSONContent } from '@tiptap/vue-3'
-import DragLIcon from '@bitrix24/b24icons-vue/outline/DragLIcon'
-import RepeatIcon from '@bitrix24/b24icons-vue/outline/RepeatIcon'
-import ResumeIcon from '@bitrix24/b24icons-vue/outline/ResumeIcon'
-import TextIcon from '@bitrix24/b24icons-vue/outline/TextIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import NumberedListIcon from '@bitrix24/b24icons-vue/outline/NumberedListIcon'
-import QuoteIcon from '@bitrix24/b24icons-vue/outline/QuoteIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import CopyFileIcon from '@bitrix24/b24icons-vue/crm/CopyFileIcon'
-import ArrowTopLIcon from '@bitrix24/b24icons-vue/outline/ArrowTopLIcon'
-import ArrowDownLIcon from '@bitrix24/b24icons-vue/outline/ArrowDownLIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
 
 const value = ref(`Наведите курсор на левую сторону, чтобы увидеть ручку перетаскивания и кнопку меню.
 
@@ -36,24 +23,24 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
       },
       {
         label: 'Преобразовать в',
-        icon: RepeatIcon,
+        icon: 'i-bx24-outline-repeat',
         children: [
-          { kind: 'paragraph', label: 'Абзац', icon: TextIcon },
+          { kind: 'paragraph', label: 'Абзац', icon: 'i-bx24-outline-text' },
           { kind: 'heading', level: 1, label: 'Заголовок 1' },
           { kind: 'heading', level: 2, label: 'Заголовок 2' },
           { kind: 'heading', level: 3, label: 'Заголовок 3' },
           { kind: 'heading', level: 4, label: 'Заголовок 4' },
-          { kind: 'bulletList', label: 'Маркированный список', icon: BulletedListIcon },
-          { kind: 'orderedList', label: 'Нумерованный список', icon: NumberedListIcon },
-          { kind: 'blockquote', label: 'Цитата', icon: QuoteIcon },
-          { kind: 'codeBlock', label: 'Блок кода', icon: CodeIcon }
+          { kind: 'bulletList', label: 'Маркированный список', icon: 'i-bx24-outline-bulleted-list' },
+          { kind: 'orderedList', label: 'Нумерованный список', icon: 'i-bx24-outline-numbered-list' },
+          { kind: 'blockquote', label: 'Цитата', icon: 'i-bx24-outline-quote' },
+          { kind: 'codeBlock', label: 'Блок кода', icon: 'i-bx24-common-service-code' }
         ]
       },
       {
         kind: 'clearFormatting',
         pos: selectedNode.value?.pos,
         label: 'Сбросить форматирование',
-        icon: ResumeIcon
+        icon: 'i-bx24-outline-resume'
       }
     ],
     [
@@ -61,11 +48,11 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
         kind: 'duplicate',
         pos: selectedNode.value?.pos,
         label: 'Дублировать',
-        icon: CopyIcon
+        icon: 'i-bx24-outline-copy'
       },
       {
         label: 'Копировать в буфер обмена',
-        icon: CopyFileIcon,
+        icon: 'i-bx24-crm-copy-file',
         onSelect: async () => {
           if (!selectedNode.value) return
 
@@ -82,13 +69,13 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
         kind: 'moveUp',
         pos: selectedNode.value?.pos,
         label: 'Переместить вверх',
-        icon: ArrowTopLIcon
+        icon: 'i-bx24-outline-arrow-top-l'
       },
       {
         kind: 'moveDown',
         pos: selectedNode.value?.pos,
         label: 'Переместить вниз',
-        icon: ArrowDownLIcon
+        icon: 'i-bx24-outline-arrow-down-l'
       }
     ],
     [
@@ -96,7 +83,7 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
         kind: 'delete',
         pos: selectedNode.value?.pos,
         label: 'Удалить',
-        icon: TrashcanIcon
+        icon: 'i-bx24-outline-trashcan'
       }
     ]
   ]) as DropdownMenuItem[][]
@@ -120,7 +107,7 @@ const items = (editor: Editor): DropdownMenuItem[][] => {
         @update:open="editor.chain().setMeta('lockDragHandle', $event).run()"
       >
         <B24Button
-          :icon="DragLIcon"
+          icon="i-bx24-outline-drag-l"
           color="air-tertiary"
           active-color="air-secondary"
           size="sm"

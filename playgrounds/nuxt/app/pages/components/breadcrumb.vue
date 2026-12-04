@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { BreadcrumbItem } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/breadcrumb'
-import MoreLIcon from '@bitrix24/b24icons-vue/outline/MoreLIcon'
 
 const colors = Object.keys(theme.variants.color)
 
@@ -16,7 +15,7 @@ const items = [
   },
   {
     slot: 'dropdown' as const,
-    icon: MoreLIcon,
+    icon: 'i-bx24-outline-more-l',
     children: [
       {
         label: 'Documentation'

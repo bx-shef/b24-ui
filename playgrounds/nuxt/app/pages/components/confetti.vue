@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import MagicWandIcon from '@bitrix24/b24icons-vue/outline/MagicWandIcon'
 
 const myCanvas = ref<HTMLCanvasElement | undefined>()
 const confetti = useConfetti()
@@ -33,7 +32,7 @@ function fireAtPlace(): void {
       class="text-center backdrop-blur-sm bg-(--ui-color-design-outline-na-bg) border-1 border-(--ui-color-design-outline-na-stroke) text-(--ui-color-design-outline-na-content) max-w-[550px] my-[20px] mx-(--content-area-shift) px-[60px] py-[40px] rounded-[24px] flex flex-col items-center justify-center gap-[10px]"
     >
       <B24Avatar
-        :icon="MagicWandIcon"
+        icon="i-bx24-outline-magic-wand"
         alt="useConfetti"
         size="3xl"
         :b24ui="{

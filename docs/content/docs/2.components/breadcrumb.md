@@ -32,10 +32,13 @@ externalTypes:
 props:
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::
@@ -45,7 +48,7 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- [`icon?: IconComponent`{lang="ts-type"}](#with-custom-slot)
+- [`icon?: IconProp`{lang="ts-type"}](#with-custom-slot)
 - `avatar?: AvatarProps`{lang="ts-type"}
 - [`slot?: string`{lang="ts-type"}](#with-custom-slot)
 - `class?: any`{lang="ts-type"}
@@ -64,10 +67,13 @@ externalTypes:
 props:
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::
@@ -89,16 +95,17 @@ external:
   - items
 externalTypes:
   - BreadcrumbItem[]
-cast:
-  separatorIcon: 'RocketIcon'
 props:
-  separatorIcon: 'RocketIcon'
+  separatorIcon: i-bx24-main-rocket
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::
@@ -119,10 +126,13 @@ props:
   color: 'air-primary-alert'
   items:
     - label: 'Документация'
+      icon: 'i-bx24-main-open-book'
       to: '/docs'
     - label: 'Компоненты'
+      icon: 'i-bx24-outline-box'
       to: '/docs/components'
     - label: 'Хлебные крошки'
+      icon: 'i-bx24-outline-link'
       to: '/docs/components/breadcrumb'
 ---
 ::

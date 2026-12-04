@@ -41,7 +41,7 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- [`icon?: IconComponent`{lang="ts-type"}](#usage)
+- [`icon?: IconProp`{lang="ts-type"}](#usage)
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `badge?: string | number | BadgeProps`{lang="ts-type"}
 - `content?: string`{lang="ts-type"}
@@ -64,8 +64,10 @@ externalTypes:
 props:
   items:
     - label: Аккаунт
+      icon: 'i-bx24-common-b24-user'
       content: 'Это содержимое аккаунта.'
     - label: Пароль
+      icon: 'i-bx24-outline-lock-l'
       content: 'Это содержимое пароля.'
   class: 'w-full'
 ---
@@ -90,8 +92,10 @@ props:
   content: false
   items:
     - label: Аккаунт
+      icon: 'i-bx24-common-b24-user'
       content: 'Это содержимое аккаунта.'
     - label: Пароль
+      icon: 'i-bx24-outline-lock-l'
       content: 'Это содержимое пароля.'
   class: 'w-full'
 ---
@@ -116,8 +120,10 @@ props:
   unmountOnHide: false
   items:
     - label: Аккаунт
+      icon: 'i-bx24-common-b24-user'
       content: 'Это содержимое аккаунта.'
     - label: Пароль
+      icon: 'i-bx24-outline-lock-l'
       content: 'Это содержимое пароля.'
   class: 'w-full'
 ---

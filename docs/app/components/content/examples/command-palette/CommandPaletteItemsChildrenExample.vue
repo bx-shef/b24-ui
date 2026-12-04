@@ -1,19 +1,4 @@
 <script setup lang="ts">
-import CirclePlusIcon from '@bitrix24/b24icons-vue/outline/CirclePlusIcon'
-import FileUploadIcon from '@bitrix24/b24icons-vue/main/FileUploadIcon'
-import FolderPlusIcon from '@bitrix24/b24icons-vue/outline/FolderPlusIcon'
-import AddProductIcon from '@bitrix24/b24icons-vue/outline/AddProductIcon'
-import ShareIcon from '@bitrix24/b24icons-vue/button/ShareIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import MailSendIcon from '@bitrix24/b24icons-vue/outline/MailSendIcon'
-import Share2Icon from '@bitrix24/b24icons-vue/main/Share2Icon'
-import TwitterIcon from '@bitrix24/b24icons-vue/common-service/TwitterIcon'
-import TelegramIcon from '@bitrix24/b24icons-vue/social/TelegramIcon'
-import SettingsLIcon from '@bitrix24/b24icons-vue/outline/SettingsLIcon'
-import Filter1Icon from '@bitrix24/b24icons-vue/main/Filter1Icon'
-import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
-import ShieldIcon from '@bitrix24/b24icons-vue/outline/ShieldIcon'
-
 const toast = useToast()
 
 const groups = [{
@@ -22,11 +7,11 @@ const groups = [{
   items: [
     {
       label: 'Создать',
-      icon: CirclePlusIcon,
+      icon: 'i-bx24-outline-circle-plus',
       children: [
         {
           label: 'Новый файл',
-          icon: FileUploadIcon,
+          icon: 'i-bx24-main-file-upload',
           suffix: 'Создать новый файл в текущей папке',
           onSelect(e: Event) {
             e.preventDefault()
@@ -36,7 +21,7 @@ const groups = [{
         },
         {
           label: 'Новая папка',
-          icon: FolderPlusIcon,
+          icon: 'i-bx24-outline-folder-plus',
           suffix: 'Создать новую папку в текущей папке',
           onSelect(e: Event) {
             e.preventDefault()
@@ -46,7 +31,7 @@ const groups = [{
         },
         {
           label: 'Новый проект',
-          icon: AddProductIcon,
+          icon: 'i-bx24-outline-add-product',
           suffix: 'Создать новый проект из шаблона',
           onSelect(e: Event) {
             e.preventDefault()
@@ -58,11 +43,11 @@ const groups = [{
     },
     {
       label: 'Поделиться',
-      icon: ShareIcon,
+      icon: 'i-bx24-button-share',
       children: [
         {
           label: 'Копировать ссылку',
-          icon: LinkIcon,
+          icon: 'i-bx24-outline-link',
           suffix: 'Скопировать ссылку на текущий элемент',
           onSelect(e: Event) {
             e.preventDefault()
@@ -72,7 +57,7 @@ const groups = [{
         },
         {
           label: 'Поделиться по email',
-          icon: MailSendIcon,
+          icon: 'i-bx24-outline-mail-send',
           suffix: 'Поделиться текущим элементом по email',
           onSelect(e: Event) {
             e.preventDefault()
@@ -81,12 +66,12 @@ const groups = [{
         },
         {
           label: 'Поделиться в соцсетях',
-          icon: Share2Icon,
+          icon: 'i-bx24-main-share-2',
           suffix: 'Поделиться текущим элементом в соцсетях',
           children: [
             {
               label: 'Twitter',
-              icon: TwitterIcon,
+              icon: 'i-bx24-common-service-twitter',
               onSelect(e: Event) {
                 e.preventDefault()
                 toast.add({ title: 'Отправлено в Twitter!' })
@@ -94,7 +79,7 @@ const groups = [{
             },
             {
               label: 'Telegram',
-              icon: TelegramIcon,
+              icon: 'i-bx24-social-telegram',
               onSelect(e: Event) {
                 e.preventDefault()
                 toast.add({ title: 'Отправлено в Telegram!' })
@@ -106,11 +91,11 @@ const groups = [{
     },
     {
       label: 'Настройки',
-      icon: SettingsLIcon,
+      icon: 'i-bx24-outline-settings-l',
       children: [
         {
           label: 'Общие',
-          icon: Filter1Icon,
+          icon: 'i-bx24-main-filter-1',
           suffix: 'Настроить общие параметры',
           onSelect(e: Event) {
             e.preventDefault()
@@ -119,7 +104,7 @@ const groups = [{
         },
         {
           label: 'Внешний вид',
-          icon: PaletteIcon,
+          icon: 'i-bx24-outline-palette',
           suffix: 'Настроить внешний вид',
           onSelect(e: Event) {
             e.preventDefault()
@@ -128,7 +113,7 @@ const groups = [{
         },
         {
           label: 'Безопасность',
-          icon: ShieldIcon,
+          icon: 'i-bx24-outline-shield',
           suffix: 'Управление настройками безопасности',
           onSelect(e: Event) {
             e.preventDefault()

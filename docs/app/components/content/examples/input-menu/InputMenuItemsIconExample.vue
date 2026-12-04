@@ -1,19 +1,16 @@
 <script setup lang="ts">
 import type { InputMenuItem } from '@bxshefby/b24ui-nuxt'
-import SettingsIcon from '@bitrix24/b24icons-vue/main/SettingsIcon'
-import MyPlanIcon from '@bitrix24/b24icons-vue/main/MyPlanIcon'
-import Shield2DefendedIcon from '@bitrix24/b24icons-vue/main/Shield2DefendedIcon'
 
 const items = ref([
   {
     label: 'Настройки CRM',
     value: 'settings',
-    icon: SettingsIcon
+    icon: 'i-bx24-main-settings'
   },
   {
     label: 'Реквизиты моей компании',
     value: 'my_company_details',
-    icon: MyPlanIcon
+    icon: 'i-bx24-main-my-plan'
   },
   {
     label: 'В работе',
@@ -22,7 +19,7 @@ const items = ref([
   {
     label: 'Права доступа',
     value: 'access_permissions',
-    icon: Shield2DefendedIcon
+    icon: 'i-bx24-main-shield-2-defended'
   }
 ] satisfies InputMenuItem[])
 

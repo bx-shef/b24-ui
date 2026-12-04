@@ -10,20 +10,23 @@ function fixBr(content: string): string {
     .replaceAll('%br>%', '\n> ')
 }
 
-function cleanSpacesPreserveCode(text: string): string {
+// Applies `fn` to the text outside fenced code blocks: a code sample keeps
+// its own `::` lines (an MDC block closes with one) and its spacing.
+function outsideCode(text: string, fn: (text: string) => string): string {
   const codeBlocks: string[] = []
-  let blockIndex = 0
 
   const textWithoutCode = text.replace(/```[\s\S]*?```/g, (match) => {
     codeBlocks.push(match)
-    return `__CODE_BLOCK_${blockIndex++}__`
+    return `__CODE_BLOCK_${codeBlocks.length - 1}__`
   })
 
-  const cleanedText = textWithoutCode.replace(/ {2,}/g, ' ')
-
-  return cleanedText.replace(/__CODE_BLOCK_(\d+)__/g, (_, index) => {
+  return fn(textWithoutCode).replace(/__CODE_BLOCK_(\d+)__/g, (_, index) => {
     return codeBlocks[Number.parseInt(index)] || ''
   })
+}
+
+function cleanSpaces(text: string): string {
+  return text.replace(/ {2,}/g, ' ')
 }
 
 function clearTags(content: string): string {
@@ -139,9 +142,7 @@ export function clearMD(content: string): string {
   result = fixBr(result)
   result = clearLangTsType(result)
   result = convertHtmlTablesToMarkdown(result)
-  result = clearTags(result)
-  result = clearNewLine(result)
-  result = cleanSpacesPreserveCode(result)
+  result = outsideCode(result, text => cleanSpaces(clearNewLine(clearTags(text))))
 
   return result
 }

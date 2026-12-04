@@ -3,7 +3,8 @@ import { isEqual } from 'ohash/utils'
 import { withTrailingSlash, withLeadingSlash, joinURL } from 'ufo'
 import type { GetItemKeys } from '../types/utils'
 import type { IconComponent } from '../types/icons'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
+import { iconComponent } from './icon'
 import { assertNoPrototypeKeys, isIndexKey, isPrototypeKey, ownContainer } from './prototype-guard'
 
 /**
@@ -561,16 +562,29 @@ export function isUnsafeAs(value: unknown): boolean {
   return isUnsafeComponent(value)
 }
 
+const ICON_NAME_RE = /^(?:i-[a-z0-9]+(?:-[a-z0-9]+)+|[a-z0-9]+(?:-[a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*)$/
+
 /**
- * Whether a value is unsafe to render as an icon. b24ui icons are components: a function, or an
- * object with a real `render`, `ssrRender` or `setup` function. A string is dropped too, since
- * `<Component :is="'img src=x onerror=…'">` resolves to a raw tag on SSR, and so is an object
+ * Whether a value is an Iconify icon name: `i-bx24-outline-check-l` (the `@nuxt/icon` form) or
+ * `bx24:outline-check-l`. Nothing else passes — no spaces, quotes, `<`, `=`, upper case — so a
+ * name can't carry markup (bx-shef/b24-ui#69).
+ */
+export function isIconName(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= 128 && ICON_NAME_RE.test(value)
+}
+
+/**
+ * Whether a value is unsafe to render as an icon. An icon is an Iconify name (`isIconName`), which
+ * `safeIcon` / `useComponentProps` turn into a `B24Icon` before it reaches `<Component :is>`, or a
+ * component: a function, or an object with a real `render`, `ssrRender` or `setup` function.
+ * Any other string is dropped, since `<Component :is="'img src=x onerror=…'">` resolves to a raw
+ * tag on SSR, and so is an object
  * `isUnsafeComponent` rejects (`template`, `__v_raw`, a forged VNode, …) or one without a
  * function to render with (`{ render: 'x' }` throws and takes the subtree down on SSR).
  * Booleans (`externalIcon: false`), functions and nullish values pass.
  */
 export function isUnsafeIcon(value: unknown): boolean {
-  if (typeof value === 'string') return true
+  if (typeof value === 'string') return !isIconName(value)
   if (!value || typeof value !== 'object') return false
 
   const component = value as Record<string, any>
@@ -594,13 +608,14 @@ export function isUnsafeContent(value: unknown): boolean {
 }
 
 /**
- * Returns an icon value as is, or `undefined` when `isUnsafeIcon` rejects it, e.g. an
- * `item.icon` coming from untrusted markdown or JSON. b24ui has no `Icon` component to guard,
- * so icon data read from items goes through here before it is rendered with
- * `<Component :is>` or `h()`. Compute it once and use the result in `v-if` and `:is` alike.
+ * Returns an icon ready for `<Component :is>` / `h()`: a component as is, an Iconify name
+ * (`i-bx24-outline-check-l`) as a component rendering `B24Icon` with it, or `undefined` when
+ * `isUnsafeIcon` rejects the value, e.g. an `item.icon` coming from untrusted markdown or JSON.
+ * A string never reaches `:is` itself. Compute it once and use the result in `v-if` and `:is` alike.
  */
-export function safeIcon<T>(value: T): T | undefined {
-  return isUnsafeIcon(value) ? undefined : value
+export function safeIcon<T>(value: T): Exclude<T, string> | IconComponent | undefined {
+  if (isUnsafeIcon(value)) return undefined
+  return typeof value === 'string' ? iconComponent(value) : value as Exclude<T, string>
 }
 
 /**

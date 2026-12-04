@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import HelpIcon from '@bitrix24/b24icons-vue/main/HelpIcon'
-
 const text = ref({
   long: 'When the performer completes the task, it will come to you for review. You can accept the work (and then the task will be closed) or return the task for revision.'
 })
@@ -34,7 +32,7 @@ defineShortcuts({
         >
           <div class="cursor-help text-muted">
             <B24Avatar
-              :icon="HelpIcon"
+              icon="i-bx24-main-help"
               alt="Tooltip"
               size="3xl"
               :b24ui="{

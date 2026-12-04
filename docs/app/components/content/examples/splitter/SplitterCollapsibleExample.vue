@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import type { SplitterItem } from '@bxshefby/b24ui-nuxt'
-import CloseChatIcon from '@bitrix24/b24icons-vue/outline/CloseChatIcon'
-import OpenChatIcon from '@bitrix24/b24icons-vue/outline/OpenChatIcon'
 
 const items: SplitterItem[] = [
   { slot: 'sidebar', sizeUnit: 'px', minSize: 150, defaultSize: 250, collapsible: true, collapsedSize: 48, class: 'bg-(--ui-color-bg-content-secondary) border border-(--ui-color-divider-default) rounded-(--ui-border-radius-md)' },
@@ -15,7 +13,7 @@ const items: SplitterItem[] = [
       <template #sidebar="{ collapsed, collapse, expand }">
         <div class="flex-1 flex items-center justify-center p-2">
           <B24Button
-            :icon="collapsed ? OpenChatIcon : CloseChatIcon"
+            :icon="collapsed ? 'i-bx24-outline-open-chat' : 'i-bx24-outline-close-chat'"
             :label="collapsed ? undefined : 'Свернуть'"
             :aria-label="collapsed ? 'Развернуть' : undefined"
             color="air-secondary"

@@ -40,37 +40,52 @@ externalTypes:
 props:
   items:
     - label: Управление продажами
+      icon: 'i-bx24-main-open-book'
       type: trigger
       children:
         - label: Управление лидами
+          icon: 'i-bx24-main-home-page'
         - label: Управление сделками
+          icon: 'i-bx24-outline-cloud-download'
         - label: 'Воронки'
+          icon: 'i-bx24-outline-smile'
         - label: 'Права доступа'
+          icon: 'i-bx24-outline-palette'
     - label: Совместная работа
+      icon: 'i-bx24-outline-database'
       type: trigger
       children:
         - label: Онлайн-офис
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/communications/online-workspace.php
         - label: CoPilot в чате
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/copilot-ai-powered-tools-for-business.php#copilot-in-chat
         - label: useToast
+          icon: 'i-bx24-main-document'
           to: /docs/composables/use-toast
     - label: HR и автоматизация
+      icon: 'i-bx24-outline-box'
       type: trigger
       badge: +5
       active: true
       children:
         - label: Управление сотрудниками
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/employee-management.php
         - label: Культура и вовлечённость
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/culture-and-engagement.php
         - label: Автоматизация
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/automation.php
           target: _blank
     - label: GitHub
+      icon: 'i-bx24-social-github'
       to: https://github.com/bx-shef/b24-ui
       target: _blank
     - label: Справка
+      icon: 'i-bx24-outline-question'
       disabled: true
   class: 'w-full justify-center'
 ---
@@ -81,14 +96,14 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `badge?: string | number | BadgeProps`{lang="ts-type"}
 - [`chip?: boolean | ChipProps`{lang="ts-type"}](#with-chip-in-items)
 - `hint?: string`{lang="ts-type"}
 - [`tooltip?: TooltipProps`{lang="ts-type"}](#with-tooltip-in-items)
 - [`popover?: PopoverProps`{lang="ts-type"}](#with-popover-in-items)
-- `trailingIcon?: IconComponent`{lang="ts-type"}
+- `trailingIcon?: IconProp`{lang="ts-type"}
 - `type?: 'label' | 'trigger' | 'link'`{lang="ts-type"}
 - `defaultOpen?: boolean`{lang="ts-type"}
 - `open?: boolean`{lang="ts-type"}
@@ -116,39 +131,54 @@ externalTypes:
 props:
   items:
     - label: Управление продажами
+      icon: 'i-bx24-main-open-book'
       type: trigger
       hint: note
       children:
         - label: Управление лидами
+          icon: 'i-bx24-main-home-page'
         - label: Управление сделками
+          icon: 'i-bx24-outline-cloud-download'
         - label: Воронки
+          icon: 'i-bx24-outline-smile'
           hint: note
         - label: Права доступа
+          icon: 'i-bx24-outline-palette'
     - label: Совместная работа
+      icon: 'i-bx24-outline-database'
       type: trigger
       children:
         - label: Онлайн-офис
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/communications/online-workspace.php
         - label: CoPilot в чате
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/copilot-ai-powered-tools-for-business.php#copilot-in-chat
         - label: useToast
+          icon: 'i-bx24-main-document'
           to: /docs/composables/use-toast
     - label: HR и автоматизация
+      icon: 'i-bx24-outline-box'
       type: trigger
       badge: +5
       active: true
       children:
         - label: Управление сотрудниками
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/employee-management.php
         - label: Культура и вовлечённость
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/culture-and-engagement.php
         - label: Автоматизация
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/automation.php
           target: _blank
     - label: GitHub
+      icon: 'i-bx24-social-github'
       to: https://github.com/bx-shef/b24-ui
       target: _blank
     - label: Справка
+      icon: 'i-bx24-outline-question'
       disabled: true
   class: 'w-full justify-center'
 ---
@@ -162,7 +192,7 @@ props:
 Подменю задаются плоским массивом объектов `children`:
 
 - `label: string`
-- `icon?: IconComponent`
+- `icon?: IconProp`
 - `onSelect?(e: Event): void`
 - `class?: any`
 
@@ -202,19 +232,26 @@ props:
     - - label: Ссылки
         type: 'label'
       - label: Управление продажами
+        icon: 'i-bx24-main-open-book'
         type: trigger
         hint: note
         defaultOpen: true 
         children:
           - label: Управление лидами
+            icon: 'i-bx24-main-home-page'
           - label: Управление сделками
+            icon: 'i-bx24-outline-cloud-download'
           - label: Воронки
+            icon: 'i-bx24-outline-smile'
             hint: note
           - label: Права доступа
+            icon: 'i-bx24-outline-palette'
     - - label: GitHub
+        icon: 'i-bx24-social-github'
         to: https://github.com/bx-shef/b24-ui
         target: _blank
       - label: Справка
+        icon: 'i-bx24-outline-question'
         disabled: true
       - label: HR и автоматизация
         type: trigger
@@ -267,41 +304,52 @@ ignore:
   - items
   - class
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 external:
   - items
 externalTypes:
   - NavigationMenuItem[]
 props:
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   items:
     - label: Управление продажами
+      icon: 'i-bx24-main-open-book'
       type: trigger
       children:
         - label: Управление лидами
+          icon: 'i-bx24-main-home-page'
         - label: Управление сделками
+          icon: 'i-bx24-outline-cloud-download'
         - label: 'Воронки'
+          icon: 'i-bx24-outline-smile'
         - label: 'Права доступа'
+          icon: 'i-bx24-outline-palette'
     - label: Совместная работа
+      icon: 'i-bx24-outline-database'
       type: trigger
       children:
         - label: Онлайн-офис
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/communications/online-workspace.php
         - label: CoPilot в чате
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/copilot-ai-powered-tools-for-business.php#copilot-in-chat
         - label: useToast
+          icon: 'i-bx24-main-document'
           to: /docs/composables/use-toast
     - label: HR и автоматизация
+      icon: 'i-bx24-outline-box'
       type: trigger
       badge: +5
       active: true
       children:
         - label: Управление сотрудниками
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/employee-management.php
         - label: Культура и вовлечённость
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/culture-and-engagement.php
         - label: Автоматизация
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/automation.php
           target: _blank
   class: 'w-full justify-center'
@@ -337,31 +385,43 @@ props:
     align: start
   items:
     - label: Управление продажами
+      icon: 'i-bx24-main-open-book'
       type: trigger
       children:
         - label: Управление лидами
+          icon: 'i-bx24-main-home-page'
         - label: Управление сделками
+          icon: 'i-bx24-outline-cloud-download'
         - label: 'Воронки'
+          icon: 'i-bx24-outline-smile'
         - label: 'Права доступа'
     - label: Совместная работа
+      icon: 'i-bx24-outline-database'
       type: trigger
       children:
         - label: Онлайн-офис
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/communications/online-workspace.php
         - label: CoPilot в чате
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/copilot-ai-powered-tools-for-business.php#copilot-in-chat
         - label: useToast
+          icon: 'i-bx24-main-document'
           to: /docs/composables/use-toast
     - label: HR и автоматизация
+      icon: 'i-bx24-outline-box'
       type: trigger
       badge: +5
       active: true
       children:
         - label: Управление сотрудниками
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/employee-management.php
         - label: Культура и вовлечённость
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/culture-and-engagement.php
         - label: Автоматизация
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/automation.php
           target: _blank
   class: 'w-full justify-center'
@@ -387,31 +447,44 @@ props:
   unmountOnHide: false
   items:
     - label: Управление продажами
+      icon: 'i-bx24-main-open-book'
       type: trigger
       children:
         - label: Управление лидами
+          icon: 'i-bx24-main-home-page'
         - label: Управление сделками
+          icon: 'i-bx24-outline-cloud-download'
         - label: 'Воронки'
+          icon: 'i-bx24-outline-smile'
         - label: 'Права доступа'
+          icon: 'i-bx24-outline-palette'
     - label: Совместная работа
+      icon: 'i-bx24-outline-database'
       type: trigger
       children:
         - label: Онлайн-офис
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/communications/online-workspace.php
         - label: CoPilot в чате
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/copilot-ai-powered-tools-for-business.php#copilot-in-chat
         - label: useToast
+          icon: 'i-bx24-main-document'
           to: /docs/composables/use-toast
     - label: HR и автоматизация
+      icon: 'i-bx24-outline-box'
       type: trigger
       badge: +5
       active: true
       children:
         - label: Управление сотрудниками
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/employee-management.php
         - label: Культура и вовлечённость
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/culture-and-engagement.php
         - label: Автоматизация
+          icon: 'i-bx24-main-document'
           to: https://www.bitrix24.com/tools/hr_automation/automation.php
           target: _blank
   class: 'w-full justify-center'

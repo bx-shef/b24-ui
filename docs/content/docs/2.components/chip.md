@@ -134,10 +134,8 @@ slots:
 prettier: true
 ignore:
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 props:
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   text: '+1'
   size: lg
   hideZero: true

@@ -1,22 +1,19 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MailIcon from '@bitrix24/b24icons-vue/outline/MailIcon'
-import ContactIcon from '@bitrix24/b24icons-vue/outline/ContactIcon'
 
 const items: NavigationMenuItem[] = [
   {
     label: 'Главная',
-    icon: HomeIcon,
+    icon: 'i-bx24-outline-home',
     active: true
   },
   {
     label: 'Входящие',
-    icon: MailIcon
+    icon: 'i-bx24-outline-mail'
   },
   {
     label: 'Контакты',
-    icon: ContactIcon
+    icon: 'i-bx24-outline-contact'
   }
 ]
 </script>

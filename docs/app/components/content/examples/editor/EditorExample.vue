@@ -8,45 +8,12 @@ import { TextAlign } from '@tiptap/extension-text-align'
 import { CodeBlockShiki } from 'tiptap-extension-code-block-shiki'
 import { ImageUpload } from './EditorImageUploadExtension'
 import EditorLinkPopover from './EditorLinkPopover.vue'
-import UndoIcon from '@bitrix24/b24icons-vue/outline/UndoIcon'
-import RedoIcon from '@bitrix24/b24icons-vue/outline/RedoIcon'
-import HeaderIcon from '@bitrix24/b24icons-vue/editor/HeaderIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import NumberedListIcon from '@bitrix24/b24icons-vue/outline/NumberedListIcon'
-import QuoteIcon from '@bitrix24/b24icons-vue/outline/QuoteIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
-import UnderlineIcon from '@bitrix24/b24icons-vue/outline/UnderlineIcon'
-import StrikethroughIcon from '@bitrix24/b24icons-vue/outline/StrikethroughIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
-import AlignLeftIcon from '@bitrix24/b24icons-vue/outline/AlignLeftIcon'
-import AlignCenterIcon from '@bitrix24/b24icons-vue/outline/AlignCenterIcon'
-import AlignRightIcon from '@bitrix24/b24icons-vue/outline/AlignRightIcon'
-import AlignJustifyIcon from '@bitrix24/b24icons-vue/outline/AlignJustifyIcon'
-import TextIcon from '@bitrix24/b24icons-vue/outline/TextIcon'
-import DownloadIcon from '@bitrix24/b24icons-vue/outline/DownloadIcon'
-import RefreshIcon from '@bitrix24/b24icons-vue/outline/RefreshIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
-import RepeatIcon from '@bitrix24/b24icons-vue/outline/RepeatIcon'
-import ResumeIcon from '@bitrix24/b24icons-vue/outline/ResumeIcon'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import CopyFileIcon from '@bitrix24/b24icons-vue/crm/CopyFileIcon'
-import ArrowTopLIcon from '@bitrix24/b24icons-vue/outline/ArrowTopLIcon'
-import ArrowDownLIcon from '@bitrix24/b24icons-vue/outline/ArrowDownLIcon'
-import MentionIcon from '@bitrix24/b24icons-vue/outline/MentionIcon'
-import SmileIcon from '@bitrix24/b24icons-vue/outline/SmileIcon'
-import HrIcon from '@bitrix24/b24icons-vue/editor/HrIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
-import DragLIcon from '@bitrix24/b24icons-vue/outline/DragLIcon'
 
 const value = ref(`# Создание современных интерфейсов с Bitrix24 UI
 
 Добро пожаловать в **Bitrix24 UI Editor** — мощный редактор форматированного текста на основе [TipTap](https://tiptap.dev). Он сочетает *гибкость* и простоту использования, поэтому создавать контент легко.
 
-![Placeholder](https://bitrix24.github.io/b24ui/assets/demo/b24rich_new.png)
+![Placeholder](https://b24-ui.bx-shef.by/assets/demo/b24rich_new.png)
 
 ## Богатые возможности форматирования
 
@@ -83,7 +50,7 @@ const value = ref(`# Создание современных интерфейс�
 
 ---
 
-Строите ли вы блог, сайт документации или систему управления контентом, Bitrix24 UI Editor даёт всё необходимое для профессиональной работы с текстом. Загляните на [bitrix24.github.io/b24ui](https://bitrix24.github.io/b24ui/), чтобы познакомиться с другими компонентами.`)
+Строите ли вы блог, сайт документации или систему управления контентом, Bitrix24 UI Editor даёт всё необходимое для профессиональной работы с текстом. Загляните на [b24-ui.bx-shef.by](https://b24-ui.bx-shef.by/), чтобы познакомиться с другими компонентами.`)
 
 const customHandlers = {
   imageUpload: {
@@ -98,18 +65,18 @@ const fixedToolbarItems = [
   [
     {
       kind: 'undo',
-      icon: UndoIcon,
+      icon: 'i-bx24-outline-undo',
       tooltip: { text: 'Отменить' }
     },
     {
       kind: 'redo',
-      icon: RedoIcon,
+      icon: 'i-bx24-outline-redo',
       tooltip: { text: 'Повторить' }
     }
   ],
   [
     {
-      icon: HeaderIcon,
+      icon: 'i-bx24-editor-header',
       tooltip: { text: 'Заголовки' },
       content: { align: 'start' },
       items: [
@@ -134,30 +101,30 @@ const fixedToolbarItems = [
       ]
     },
     {
-      icon: BulletedListIcon,
+      icon: 'i-bx24-outline-bulleted-list',
       tooltip: { text: 'Списки' },
       content: { align: 'start' },
       items: [
         {
           kind: 'bulletList',
-          icon: BulletedListIcon,
+          icon: 'i-bx24-outline-bulleted-list',
           label: 'Маркированный список'
         },
         {
           kind: 'orderedList',
-          icon: NumberedListIcon,
+          icon: 'i-bx24-outline-numbered-list',
           label: 'Нумерованный список'
         }
       ]
     },
     {
       kind: 'blockquote',
-      icon: QuoteIcon,
+      icon: 'i-bx24-outline-quote',
       tooltip: { text: 'Цитата' }
     },
     {
       kind: 'codeBlock',
-      icon: CodeIcon,
+      icon: 'i-bx24-common-service-code',
       tooltip: { text: 'Блок кода' }
     }
   ],
@@ -165,73 +132,73 @@ const fixedToolbarItems = [
     {
       kind: 'mark',
       mark: 'bold',
-      icon: BoldIcon,
+      icon: 'i-bx24-outline-bold',
       tooltip: { text: 'Жирный' }
     },
     {
       kind: 'mark',
       mark: 'italic',
-      icon: ItalicIcon,
+      icon: 'i-bx24-outline-italic',
       tooltip: { text: 'Курсив' }
     },
     {
       kind: 'mark',
       mark: 'underline',
-      icon: UnderlineIcon,
+      icon: 'i-bx24-outline-underline',
       tooltip: { text: 'Подчёркнутый' }
     },
     {
       kind: 'mark',
       mark: 'strike',
-      icon: StrikethroughIcon,
+      icon: 'i-bx24-outline-strikethrough',
       tooltip: { text: 'Зачёркнутый' }
     },
     {
       kind: 'mark',
       mark: 'code',
-      icon: DeveloperResourcesIcon,
+      icon: 'i-bx24-outline-developer-resources',
       tooltip: { text: 'Код' }
     }
   ],
   [
     {
       slot: 'link' as const,
-      icon: LinkIcon
+      icon: 'i-bx24-outline-link'
     },
     {
       kind: 'imageUpload',
-      icon: ImageIcon,
+      icon: 'i-bx24-outline-image',
       tooltip: { text: 'Изображение' }
     }
   ],
   [
     {
-      icon: AlignJustifyIcon,
+      icon: 'i-bx24-outline-align-justify',
       tooltip: { text: 'Выравнивание текста' },
       content: { align: 'end' },
       items: [
         {
           kind: 'textAlign',
           align: 'left',
-          icon: AlignLeftIcon,
+          icon: 'i-bx24-outline-align-left',
           label: 'По левому краю'
         },
         {
           kind: 'textAlign',
           align: 'center',
-          icon: AlignCenterIcon,
+          icon: 'i-bx24-outline-align-center',
           label: 'По центру'
         },
         {
           kind: 'textAlign',
           align: 'right',
-          icon: AlignRightIcon,
+          icon: 'i-bx24-outline-align-right',
           label: 'По правому краю'
         },
         {
           kind: 'textAlign',
           align: 'justify',
-          icon: AlignJustifyIcon,
+          icon: 'i-bx24-outline-align-justify',
           label: 'По ширине'
         }
       ]
@@ -256,7 +223,7 @@ const bubbleToolbarItems = computed(() => [
         {
           kind: 'paragraph',
           label: 'Абзац',
-          icon: TextIcon
+          icon: 'i-bx24-outline-text'
         },
         {
           kind: 'heading',
@@ -280,22 +247,22 @@ const bubbleToolbarItems = computed(() => [
         },
         {
           kind: 'bulletList',
-          icon: BulletedListIcon,
+          icon: 'i-bx24-outline-bulleted-list',
           label: 'Маркированный список'
         },
         {
           kind: 'orderedList',
-          icon: NumberedListIcon,
+          icon: 'i-bx24-outline-numbered-list',
           label: 'Нумерованный список'
         },
         {
           kind: 'blockquote',
-          icon: QuoteIcon,
+          icon: 'i-bx24-outline-quote',
           label: 'Цитата'
         },
         {
           kind: 'codeBlock',
-          icon: CodeIcon,
+          icon: 'i-bx24-common-service-code',
           label: 'Блок кода'
         }
       ]
@@ -305,45 +272,45 @@ const bubbleToolbarItems = computed(() => [
     {
       kind: 'mark',
       mark: 'bold',
-      icon: BoldIcon,
+      icon: 'i-bx24-outline-bold',
       tooltip: { text: 'Жирный' }
     }, {
       kind: 'mark',
       mark: 'italic',
-      icon: ItalicIcon,
+      icon: 'i-bx24-outline-italic',
       tooltip: { text: 'Курсив' }
     }, {
       kind: 'mark',
       mark: 'underline',
-      icon: UnderlineIcon,
+      icon: 'i-bx24-outline-underline',
       tooltip: { text: 'Подчёркнутый' }
     }, {
       kind: 'mark',
       mark: 'strike',
-      icon: StrikethroughIcon,
+      icon: 'i-bx24-outline-strikethrough',
       tooltip: { text: 'Зачёркнутый' }
     },
     {
       kind: 'mark',
       mark: 'code',
-      icon: DeveloperResourcesIcon,
+      icon: 'i-bx24-outline-developer-resources',
       tooltip: { text: 'Код' }
     }
   ],
   [
     {
       slot: 'link' as const,
-      icon: LinkIcon
+      icon: 'i-bx24-outline-link'
     },
     {
       kind: 'imageUpload',
-      icon: ImageIcon,
+      icon: 'i-bx24-outline-image',
       tooltip: { text: 'Изображение' }
     }
   ],
   [
     {
-      icon: AlignJustifyIcon,
+      icon: 'i-bx24-outline-align-justify',
       tooltip: { text: 'Выравнивание текста' },
       content: {
         align: 'end'
@@ -352,25 +319,25 @@ const bubbleToolbarItems = computed(() => [
         {
           kind: 'textAlign',
           align: 'left',
-          icon: AlignLeftIcon,
+          icon: 'i-bx24-outline-align-left',
           label: 'По левому краю'
         },
         {
           kind: 'textAlign',
           align: 'center',
-          icon: AlignCenterIcon,
+          icon: 'i-bx24-outline-align-center',
           label: 'По центру'
         },
         {
           kind: 'textAlign',
           align: 'right',
-          icon: AlignRightIcon,
+          icon: 'i-bx24-outline-align-right',
           label: 'По правому краю'
         },
         {
           kind: 'textAlign',
           align: 'justify',
-          icon: AlignJustifyIcon,
+          icon: 'i-bx24-outline-align-justify',
           label: 'По ширине'
         }
       ]
@@ -384,13 +351,13 @@ const imageToolbarItems = (editor: Editor): EditorToolbarItem[][] => {
   return [
     [
       {
-        icon: DownloadIcon,
+        icon: 'i-bx24-outline-download',
         to: node?.attrs?.src,
         download: true,
         tooltip: { text: 'Скачать' }
       },
       {
-        icon: RefreshIcon,
+        icon: 'i-bx24-outline-refresh',
         tooltip: { text: 'Заменить' },
         onClick: () => {
           const { state } = editor
@@ -407,7 +374,7 @@ const imageToolbarItems = (editor: Editor): EditorToolbarItem[][] => {
     ],
     [
       {
-        icon: TrashcanIcon,
+        icon: 'i-bx24-outline-trashcan',
         tooltip: { text: 'Удалить' },
         onClick: () => {
           const { state } = editor
@@ -440,24 +407,24 @@ const handleItems = (editor: Editor): DropdownMenuItem[][] => {
       },
       {
         label: 'Преобразовать в',
-        icon: RepeatIcon,
+        icon: 'i-bx24-outline-repeat',
         children: [
-          { kind: 'paragraph', label: 'Абзац', icon: TextIcon },
+          { kind: 'paragraph', label: 'Абзац', icon: 'i-bx24-outline-text' },
           { kind: 'heading', level: 1, label: 'Заголовок 1' },
           { kind: 'heading', level: 2, label: 'Заголовок 2' },
           { kind: 'heading', level: 3, label: 'Заголовок 3' },
           { kind: 'heading', level: 4, label: 'Заголовок 4' },
-          { kind: 'bulletList', label: 'Маркированный список', icon: BulletedListIcon },
-          { kind: 'orderedList', label: 'Нумерованный список', icon: NumberedListIcon },
-          { kind: 'blockquote', label: 'Цитата', icon: QuoteIcon },
-          { kind: 'codeBlock', label: 'Блок кода', icon: CodeIcon }
+          { kind: 'bulletList', label: 'Маркированный список', icon: 'i-bx24-outline-bulleted-list' },
+          { kind: 'orderedList', label: 'Нумерованный список', icon: 'i-bx24-outline-numbered-list' },
+          { kind: 'blockquote', label: 'Цитата', icon: 'i-bx24-outline-quote' },
+          { kind: 'codeBlock', label: 'Блок кода', icon: 'i-bx24-common-service-code' }
         ]
       },
       {
         kind: 'clearFormatting',
         pos: selectedNode.value?.pos,
         label: 'Сбросить форматирование',
-        icon: ResumeIcon
+        icon: 'i-bx24-outline-resume'
       }
     ],
     [
@@ -465,11 +432,11 @@ const handleItems = (editor: Editor): DropdownMenuItem[][] => {
         kind: 'duplicate',
         pos: selectedNode.value?.pos,
         label: 'Дублировать',
-        icon: CopyIcon
+        icon: 'i-bx24-outline-copy'
       },
       {
         label: 'Копировать в буфер обмена',
-        icon: CopyFileIcon,
+        icon: 'i-bx24-crm-copy-file',
         onSelect: async () => {
           if (!selectedNode.value) return
 
@@ -486,13 +453,13 @@ const handleItems = (editor: Editor): DropdownMenuItem[][] => {
         kind: 'moveUp',
         pos: selectedNode.value?.pos,
         label: 'Переместить вверх',
-        icon: ArrowTopLIcon
+        icon: 'i-bx24-outline-arrow-top-l'
       },
       {
         kind: 'moveDown',
         pos: selectedNode.value?.pos,
         label: 'Переместить вниз',
-        icon: ArrowDownLIcon
+        icon: 'i-bx24-outline-arrow-down-l'
       }
     ],
     [
@@ -500,7 +467,7 @@ const handleItems = (editor: Editor): DropdownMenuItem[][] => {
         kind: 'delete',
         pos: selectedNode.value?.pos,
         label: 'Удалить',
-        icon: TrashcanIcon
+        icon: 'i-bx24-outline-trashcan'
       }
     ]
   ], customHandlers) as DropdownMenuItem[][]
@@ -515,7 +482,7 @@ const suggestionItems = [
     {
       kind: 'paragraph',
       label: 'Абзац',
-      icon: TextIcon
+      icon: 'i-bx24-outline-text'
     },
     {
       kind: 'heading',
@@ -535,22 +502,22 @@ const suggestionItems = [
     {
       kind: 'bulletList',
       label: 'Маркированный список',
-      icon: BulletedListIcon
+      icon: 'i-bx24-outline-bulleted-list'
     },
     {
       kind: 'orderedList',
       label: 'Нумерованный список',
-      icon: NumberedListIcon
+      icon: 'i-bx24-outline-numbered-list'
     },
     {
       kind: 'blockquote',
       label: 'Цитата',
-      icon: QuoteIcon
+      icon: 'i-bx24-outline-quote'
     },
     {
       kind: 'codeBlock',
       label: 'Блок кода',
-      icon: CodeIcon
+      icon: 'i-bx24-common-service-code'
     }
   ],
   [
@@ -561,22 +528,22 @@ const suggestionItems = [
     {
       kind: 'mention',
       label: 'Упоминание',
-      icon: MentionIcon
+      icon: 'i-bx24-outline-mention'
     },
     {
       kind: 'emoji',
       label: 'Эмодзи',
-      icon: SmileIcon
+      icon: 'i-bx24-outline-smile'
     },
     {
       kind: 'imageUpload',
       label: 'Изображение',
-      icon: ImageIcon
+      icon: 'i-bx24-outline-image'
     },
     {
       kind: 'horizontalRule',
       label: 'Горизонтальная линия',
-      icon: HrIcon
+      icon: 'i-bx24-editor-hr'
     }
   ]
 ] satisfies EditorSuggestionMenuItem<typeof customHandlers>[][]
@@ -665,7 +632,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
 
     <B24EditorDragHandle v-slot="{ b24ui, onClick }" :editor="editor" @node-change="selectedNode = $event">
       <B24Button
-        :icon="PlusLIcon"
+        icon="i-bx24-outline-plus-l"
         color="air-tertiary"
         size="sm"
         :class="b24ui.handle()"
@@ -688,7 +655,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
         <B24Button
           color="air-tertiary"
           size="sm"
-          :icon="DragLIcon"
+          icon="i-bx24-outline-drag-l"
           :active="open"
           :class="b24ui.handle()"
         />

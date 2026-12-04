@@ -1,97 +1,83 @@
 import type { ContentNavigationItem } from '@nuxt/content'
-import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
+import type { ContentNavigationLink } from '@bxshefby/b24ui-nuxt'
 import { findPageChildren, findPageBreadcrumb } from '@nuxt/content/utils'
 import { mapContentNavigation } from '@bxshefby/b24ui-nuxt/utils/content'
 import { withTrailingSlash } from 'ufo' // withoutTrailingSlash
-import ALetterIcon from '@bitrix24/b24icons-vue/outline/ALetterIcon'
-import LayersIcon from '@bitrix24/b24icons-vue/outline/LayersIcon'
-import ItemIcon from '@bitrix24/b24icons-vue/crm/ItemIcon'
-import FormIcon from '@bitrix24/b24icons-vue/crm/FormIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import OpenChatIcon from '@bitrix24/b24icons-vue/outline/OpenChatIcon'
-import PageIcon from '@bitrix24/b24icons-vue/button/PageIcon'
-import TaskListIcon from '@bitrix24/b24icons-vue/outline/TaskListIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import BrushIcon from '@bitrix24/b24icons-vue/actions/BrushIcon'
-import EarthLanguageIcon from '@bitrix24/b24icons-vue/main/EarthLanguageIcon'
-import EditPencilIcon from '@bitrix24/b24icons-vue/main/EditPencilIcon'
 
 const categories = {
   'components': [
     {
       id: 'layout',
       title: 'Раскладка',
-      icon: LayersIcon
+      icon: 'i-bx24-outline-layers'
     },
     {
       id: 'element',
       title: 'Элементы',
-      icon: ItemIcon
+      icon: 'i-bx24-crm-item'
     },
     {
       id: 'form',
       title: 'Формы',
-      icon: FormIcon
+      icon: 'i-bx24-crm-form'
     },
     {
       id: 'data',
       title: 'Данные',
-      icon: BulletedListIcon
+      icon: 'i-bx24-outline-bulleted-list'
     },
     {
       id: 'navigation',
       title: 'Навигация',
-      icon: LinkIcon
+      icon: 'i-bx24-outline-link'
     },
     {
       id: 'overlay',
       title: 'Оверлеи',
-      icon: OpenChatIcon
+      icon: 'i-bx24-outline-open-chat'
     },
     {
       id: 'page',
       title: 'Страница',
-      icon: PageIcon
+      icon: 'i-bx24-button-page'
     },
     {
       id: 'dashboard',
       title: 'Дашборд',
-      icon: CodeIcon
+      icon: 'i-bx24-common-service-code'
     },
     {
       id: 'chat',
       title: 'AI-чат',
-      icon: AiStarsIcon
+      icon: 'i-bx24-outline-ai-stars'
     },
     {
       id: 'editor',
       title: 'Редактор',
-      icon: EditPencilIcon
+      icon: 'i-bx24-main-edit-pencil'
     },
     {
       id: 'content',
       title: 'Контент',
       framework: 'nuxt',
-      icon: TaskListIcon
+      icon: 'i-bx24-outline-task-list'
     },
     {
       id: 'color-mode',
       title: 'Цветовая схема',
-      icon: BrushIcon
+      icon: 'i-bx24-actions-brush'
     },
     {
       id: 'i18n',
       title: 'i18n',
-      icon: EarthLanguageIcon
+      icon: 'i-bx24-main-earth-language'
     }
   ],
   'typography': [
     {
       id: 'components',
       title: 'Компоненты',
-      icon: ALetterIcon
+      icon: 'i-bx24-outline-a-letter'
     }
   ],
   'getting-started': [
@@ -226,6 +212,84 @@ function processNavigationItem(item: ContentNavigationItem, parent?: ContentNavi
   }
 }
 
+/**
+ * Вид левого меню — как у прежнего меню сайта на `B24NavigationMenu`
+ * (вертикальный пункт `.menu-item-vertical` тех же токенов air: высота 38px,
+ * 15px, скругление `--menu-item-border-radius`, активный — фон и цвет
+ * `--menu-item-*-active`), без линии-«дерева» и полосы подсветки
+ * `B24ContentNavigation`. Активный пункт узнаём по `aria-current="page"`
+ * (у страниц `exact`), поэтому переменные активного — через `aria-[current=page]:`.
+ * Hover в тёмной теме — `--ui-color-design-plain-na-focused-bg`: штатный
+ * `--menu-item-background-hover` там 3% чёрного, его почти не видно.
+ */
+export const contentNavigationB24ui = {
+  root: 'font-[family-name:var(--ui-font-family-secondary)]',
+  list: 'mx-0 mt-0',
+  listWithChildren: 'ms-0 border-0',
+  item: 'ps-0 ms-0 mt-(--menu-item-block-stack-space)',
+  itemWithChildren: 'ps-0 ms-0 mt-(--menu-item-block-stack-space) data-[state=open]:mb-0',
+  link: [
+    'menu-item-vertical min-w-9.5 h-9.5 min-h-9.5 p-1.5 gap-0',
+    'rounded-(--menu-item-border-radius) font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg)',
+    'text-(--menu-item-color) hover:text-(--menu-item-color) bg-(--menu-item-background)',
+    'hover:bg-(--menu-item-background-hover) dark:hover:bg-(--ui-color-design-plain-na-focused-bg)',
+    'aria-[current=page]:[--menu-item-color:var(--menu-item-color-active)]',
+    'aria-[current=page]:[--menu-item-background:var(--menu-item-background-active)]',
+    'aria-[current=page]:leading-9 dark:aria-[current=page]:hover:bg-(--menu-item-background-active)',
+    'before:hidden after:hidden',
+    'focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4)'
+  ].join(' '),
+  linkLeadingIcon: [
+    'size-6.5 text-(--ui-color-base-5) group-hover:text-(--ui-color-design-selection-content-icon)',
+    'group-aria-[current=page]:text-current group-aria-[current=page]:group-hover:text-current'
+  ].join(' '),
+  trigger: 'font-(--ui-font-weight-normal)',
+  linkTitle: 'truncate ms-[9px]',
+  linkTrailing: 'static ms-auto',
+  // бейдж — в правом верхнем углу пункта, заливкой ссылки (белый текст ≥ 4,5:1)
+  linkTrailingBadge: 'absolute top-1 end-1.5 bg-(--ui-color-accent-main-link)',
+  linkTrailingBadgeSize: 'xs'
+}
+
+/** Заголовок группы — подпись прежнего меню: 13px, 70%, без фона и наведения. */
+const GROUP_LINK = [
+  'h-5.5 min-h-5.5 mt-2.5 p-0 ps-0 pe-0 rounded-none cursor-default',
+  'text-(length:--ui-font-size-sm) text-legend hover:text-legend opacity-70',
+  'bg-transparent hover:bg-transparent dark:hover:bg-transparent'
+].join(' ')
+
+/**
+ * Пункт `@nuxt/content` -> пункт `B24ContentNavigation`.
+ * - значок группы — у каждой страницы группы, как в прежнем меню; у заголовка группы значка нет;
+ * - бейдж из frontmatter (строка) — заливкой;
+ * - группа «только для Nuxt/Vue» прячется целиком (`li`), а не только заголовок;
+ * - у страницы `exact`: активная ссылка получает `aria-current="page"`.
+ */
+function toContentNavigationLink(item: ContentNavigationItem, groupIcon?: string): ContentNavigationLink {
+  const { class: cls, badge, children, icon, ...rest } = item as ContentNavigationItem & { class?: string[] }
+  const frameworkClass = cls?.length ? cls.join(' ') : undefined
+  const base = {
+    ...rest,
+    path: withTrailingSlash(item.path),
+    badge: typeof badge === 'string' && badge ? { label: badge, color: 'air-primary-alert' } : undefined
+  }
+
+  if (children?.length) {
+    return {
+      ...base,
+      b24ui: { link: GROUP_LINK, linkTitle: 'ms-[9px]', ...(frameworkClass ? { itemWithChildren: frameworkClass } : {}) },
+      children: children.map(child => toContentNavigationLink(child, (icon as string | undefined) ?? groupIcon))
+    } as ContentNavigationLink
+  }
+
+  return {
+    ...base,
+    icon: groupIcon ?? icon,
+    exact: true,
+    ...(frameworkClass ? { b24ui: { item: frameworkClass } } : {})
+  } as ContentNavigationLink
+}
+
 export const useNavigation = (navigation: Ref<ContentNavigationItem[] | undefined>) => {
   const { framework } = useFrameworks()
 
@@ -289,46 +353,19 @@ export const useNavigation = (navigation: Ref<ContentNavigationItem[] | undefine
     return mapContentNavigation(breadcrumb).map(({ icon, ...link }) => link)
   }
 
-  const navigationMenuByCategory = computed(() => {
-    const route = useRoute()
-
-    const data = mapContentNavigation(
-      navigationByCategory?.value ?? []
-    )?.map((item) => {
-      return {
-        ...item,
-        open: true,
-        children: [
-          ...(((item?.children || []) as (NavigationMenuItem & { description?: string })[]).map(link => ({ ...link, to: withTrailingSlash(link.to as string), active: withTrailingSlash(link.to as string) === route.path })))
-        ]
-      }
-    })
-
-    const result = []
-    for (const row of data) {
-      result.push({
-        ...row,
-        type: 'label' as const,
-        open: undefined,
-        description: undefined,
-        children: undefined
-      })
-
-      for (const child of row.children) {
-        result.push({
-          ...child,
-          icon: row?.icon
-        })
-      }
-    }
-
-    return result
-  })
+  /**
+   * Дерево левого меню для `B24ContentNavigation`: группы раздела (триггеры) и
+   * страницы внутри. Пути уже со слешем в конце (`groupChildrenByCategory`),
+   * как у пререндеренного сайта, — иначе `href` расходится при гидратации.
+   */
+  const contentNavigationByCategory = computed<ContentNavigationLink[]>(() =>
+    (navigationByCategory.value ?? []).map(group => toContentNavigationLink(group))
+  )
 
   return {
     rootNavigation,
     navigationByCategory,
-    navigationMenuByCategory,
+    contentNavigationByCategory,
     navigationByFramework,
     findSurround,
     findBreadcrumb

@@ -337,10 +337,10 @@ describe('CommandPalette', () => {
     // otherwise also match).
     const iconProps = { groups: [{ id: 'users', items: [{ label: 'bitrix24' }] }] } as any
     const withIcon = await mountSuspended(CommandPalette, { props: iconProps })
-    expect(withIcon.find('[data-slot="icon"]').exists()).toBe(true)
+    expect(withIcon.find('[data-slot="leadingIcon"]').exists()).toBe(true)
 
     const withoutIcon = await mountSuspended(CommandPalette, { props: { ...iconProps, icon: false } })
-    expect(withoutIcon.find('[data-slot="icon"]').exists()).toBe(false)
+    expect(withoutIcon.find('[data-slot="leadingIcon"]').exists()).toBe(false)
   })
 
   it('passes accessibility tests', async () => {

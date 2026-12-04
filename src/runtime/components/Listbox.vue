@@ -6,7 +6,7 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/listbox'
 import type { AvatarProps } from './Avatar.vue'
 import type { ChipProps } from './Chip.vue'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { InputProps } from './Input.vue'
 import type { ModelModifiers, ApplyModifiers } from '../types/input'
 import type { ArrayOrNested, GetItemKeys, GetModelValue, NestedItem } from '../types/utils'
@@ -20,7 +20,7 @@ export interface ListboxItem {
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   chip?: ChipProps
   /**
@@ -92,7 +92,7 @@ export interface ListboxProps<T extends ArrayOrNested<ListboxItem> = ArrayOrNest
    * @defaultValue icons.loading
    * @IconComponent
    */
-  loadingIcon?: IconComponent
+  loadingIcon?: IconProp
   /**
    * Whether to display a filter input or not.
    * Can be an object to pass additional props to the input.
@@ -115,7 +115,7 @@ export interface ListboxProps<T extends ArrayOrNested<ListboxItem> = ArrayOrNest
    * @defaultValue icons.check
    * @IconComponent
    */
-  selectedIcon?: IconComponent
+  selectedIcon?: IconProp
   /**
    * Enable virtualization for large lists.
    * @defaultValue false
@@ -173,7 +173,7 @@ import { useLocale } from '../composables/useLocale'
 import { get, isArrayOfArray, looseToNumber, omit, pick, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Avatar from './Avatar.vue'
 import B24Chip from './Chip.vue'
 import B24Input from './Input.vue'

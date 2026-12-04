@@ -45,12 +45,17 @@ props:
           loading: lazy
         type: label
     - - label: Профиль
+        icon: 'i-bx24-common-b24-user'
       - label: Оплата
+        icon: 'i-bx24-outline-card'
       - label: Настройки
+        icon: 'i-bx24-main-settings'
         kbds:
           - ','
       - label: Горячие клавиши
+        icon: 'i-bx24-outline-screen'
     - - label: Команда
+        icon: 'i-bx24-outline-three-persons'
         filter:
           placeholder: 'Найти участника...'
         children:
@@ -63,26 +68,38 @@ props:
                 src: 'https://github.com/bitrix-tools.png'
                 loading: lazy
       - label: Пригласить пользователей
+        icon: 'i-bx24-outline-add-person'
         children:
           - - label: Почта
+              icon: 'i-bx24-outline-mail'
             - label: Сообщение
+              icon: 'i-bx24-outline-message'
           - - label: Ещё
+              icon: 'i-bx24-outline-circle-plus'
               children:
                 - label: Импорт из Slack
+                  icon: 'i-bx24-social-slack'
                 - label: Импорт из Trello
+                  icon: 'i-bx24-outline-kanban'
                 - label: Импорт из Asana
+                  icon: 'i-bx24-main-tasks'
       - label: Новая команда
+        icon: 'i-bx24-actions-plus-30'
         kbds:
           - meta
           - n
     - - label: GitHub
+        icon: 'i-bx24-social-github'
         to: 'https://github.com/bx-shef/b24-ui'
         target: _blank
       - label: Поддержка
+        icon: 'i-bx24-outline-headset'
         to: '/docs/components/dropdown-menu/'
       - label: API
+        icon: 'i-bx24-outline-cloud'
         disabled: true
     - - label: Выйти
+        icon: 'i-bx24-outline-log-out'
         color: air-primary-alert
         kbds:
           - shift
@@ -102,7 +119,7 @@ slots:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `kbds?: string[] | KbdProps[]`{lang="ts-type"}
 - [`type?: "link" | "label" | "separator" | "checkbox"`{lang="ts-type"}](#with-checkbox-items)
@@ -140,33 +157,50 @@ props:
           loading: lazy
         type: label
     - - label: Профиль
+        icon: 'i-bx24-common-b24-user'
       - label: Оплата
+        icon: 'i-bx24-outline-card'
       - label: Настройки
+        icon: 'i-bx24-main-settings'
         kbds:
           - ','
       - label: Горячие клавиши
+        icon: 'i-bx24-outline-screen'
     - - label: Команда
+        icon: 'i-bx24-outline-three-persons'
       - label: Пригласить пользователей
+        icon: 'i-bx24-outline-add-person'
         children:
           - - label: Почта
+              icon: 'i-bx24-outline-mail'
             - label: Сообщение
+              icon: 'i-bx24-outline-message'
           - - label: Ещё
+              icon: 'i-bx24-outline-circle-plus'
               children:
                 - label: Импорт из Slack
+                  icon: 'i-bx24-social-slack'
                 - label: Импорт из Trello
+                  icon: 'i-bx24-outline-kanban'
                 - label: Импорт из Asana
+                  icon: 'i-bx24-main-tasks'
       - label: Новая команда
+        icon: 'i-bx24-actions-plus-30'
         kbds:
           - meta
           - n
     - - label: GitHub
+        icon: 'i-bx24-social-github'
         to: 'https://github.com/bx-shef/b24-ui'
         target: _blank
       - label: Поддержка
+        icon: 'i-bx24-outline-headset'
         to: '/docs/components/dropdown-menu/'
       - label: API
+        icon: 'i-bx24-outline-cloud'
         disabled: true
     - - label: Выйти
+        icon: 'i-bx24-outline-log-out'
         kbds:
           - shift
           - meta
@@ -216,8 +250,11 @@ items:
 props:
   items:
     - label: Профиль
+      icon: 'i-bx24-common-b24-user'
     - label: Оплата
+      icon: 'i-bx24-outline-card'
     - label: Настройки
+      icon: 'i-bx24-main-settings'
   content:
     align: start
     side: bottom
@@ -261,11 +298,17 @@ externalTypes:
 props:
   items:
     - label: Профиль
+      icon: 'i-bx24-common-b24-user'
     - label: Оплата
+      icon: 'i-bx24-outline-card'
     - label: Настройки
+      icon: 'i-bx24-main-settings'
     - label: Команда
+      icon: 'i-bx24-outline-three-persons'
     - label: Пригласить пользователей
+      icon: 'i-bx24-outline-add-person'
     - label: Новая команда
+      icon: 'i-bx24-actions-plus-30'
   filter: true
   content:
     align: start
@@ -304,8 +347,11 @@ props:
   arrow: true
   items:
     - label: Профиль
+      icon: 'i-bx24-common-b24-user'
     - label: Оплата
+      icon: 'i-bx24-outline-card'
     - label: Настройки
+      icon: 'i-bx24-main-settings'
 slots:
   default: |
 
@@ -334,8 +380,11 @@ props:
   modal: false
   items:
     - label: Профиль
+      icon: 'i-bx24-common-b24-user'
     - label: Оплата
+      icon: 'i-bx24-outline-card'
     - label: Настройки
+      icon: 'i-bx24-main-settings'
   b24ui:
     content: 'w-48'
 slots:
@@ -366,8 +415,46 @@ props:
   disabled: true
   items:
     - label: Профиль
+      icon: 'i-bx24-common-b24-user'
     - label: Оплата
+      icon: 'i-bx24-outline-card'
     - label: Настройки
+      icon: 'i-bx24-main-settings'
+  b24ui:
+    content: 'w-48'
+slots:
+  default: |
+
+    <B24Button label="Открыть" />
+---
+
+:b24-button{label="Открыть"}
+::
+
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли содержимое DropdownMenu и его вложенных меню после закрытия. По умолчанию `true`. Со значением `false` содержимое остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+collapse: true
+ignore:
+  - items
+  - b24ui.content
+external:
+  - items
+externalTypes:
+  - DropdownMenuItem[]
+props:
+  unmountOnHide: false
+  items:
+    - label: Профиль
+      icon: 'i-bx24-common-b24-user'
+    - label: Оплата
+      icon: 'i-bx24-outline-card'
+    - label: Настройки
+      icon: 'i-bx24-main-settings'
   b24ui:
     content: 'w-48'
 slots:

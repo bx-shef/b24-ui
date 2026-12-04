@@ -1,37 +1,32 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import InfoCircleIcon from '@bitrix24/b24icons-vue/outline/InfoCircleIcon'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import UserGroupIcon from '@bitrix24/b24icons-vue/common-b24/UserGroupIcon'
-import Bell1Icon from '@bitrix24/b24icons-vue/main/Bell1Icon'
-import OpenBookIcon from '@bitrix24/b24icons-vue/main/OpenBookIcon'
 
 const items: NavigationMenuItem[][] = [
   [
     {
       label: 'Общие',
-      icon: UserIcon,
+      icon: 'i-bx24-common-b24-user',
       active: true
     },
     {
       label: 'Участники',
-      icon: UserGroupIcon
+      icon: 'i-bx24-common-b24-user-group'
     },
     {
       label: 'Уведомления',
-      icon: Bell1Icon
+      icon: 'i-bx24-main-bell-1'
     }
   ],
   [
     {
       label: 'Документация',
-      icon: OpenBookIcon,
-      to: 'https://bitrix24.github.io/b24ui/',
+      icon: 'i-bx24-main-open-book',
+      to: 'https://b24-ui.bx-shef.by/',
       target: '_blank'
     },
     {
       label: 'Помощь и обратная связь',
-      icon: InfoCircleIcon,
+      icon: 'i-bx24-outline-info-circle',
       to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank'
     }

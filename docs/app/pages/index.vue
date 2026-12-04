@@ -1,8 +1,4 @@
 <script setup lang="ts">
-// import { joinURL } from 'ufo'
-import { navigateTo } from '#imports'
-import { resolveIcon } from '@bxshefby/b24ui-nuxt/utils'
-
 const { data: page } = await useAsyncData('index', () => queryCollection('index').first())
 if (!page.value) {
   throw createError({ status: 404, statusText: 'Страница не найдена', fatal: true })
@@ -25,58 +21,32 @@ if (import.meta.server) {
 
 useCanonical(`/raw/index.md`)
 
+// Заголовок главной — само название, без «- Bitrix24 UI» (иначе «Bitrix24 UI - Bitrix24 UI»).
+const homeTitle = 'Bitrix24 UI — Vue-компоненты для приложений Битрикс24'
+
 useSeoMeta({
-  titleTemplate: '%s - Bitrix24 UI',
-  title: page.value.title,
+  titleTemplate: '%s',
+  title: homeTitle,
   description: page.value.description,
-  ogTitle: `${page.value.title} - Bitrix24 UI`,
+  ogTitle: homeTitle,
   ogDescription: page.value.description
 })
 </script>
 
 <template>
   <main v-if="page">
-    <B24Container class="px-[22px] lg:px-8 py-10 sm:py-16 lg:py-24 relative flex flex-col items-start sm:items-center justify-center gap-[20px]">
-      <h1 class="vsk-gradient-text relative sm:text-center text-5xl sm:text-8xl font-bold mb-0">
-        Bitrix24 UI
-      </h1>
-
-      <div class="sm:text-center sm:text-4xl mb-2 last:mb-0 text-pretty text-(length:--ui-font-size-xl) leading-(--ui-font-line-height-lg) text-label">
-        {{ page.hero.description }}
-      </div>
-
-      <B24Separator class="my-4" type="dashed" accent="accent" />
-      <div class="vsk-hero-actions mt-2 flex flex-wrap items-start sm:items-center gap-4">
-        <B24Button
-          v-for="link of page.hero.links"
-          :key="link.label"
-          v-bind="link"
-          size="md"
-          :icon="resolveIcon(link?.iconName)"
-        />
-      </div>
-    </B24Container>
-
-    <B24PageSection :b24ui="{ container: 'py-10 sm:py-10 lg:py-10 gap-0 sm:gap-0' }">
-      <ComponentExample
-        name="IndexPromoV1"
-        :source="false"
-        class="rounded-t w-full bg-(--ui-color-design-outline-bg-alt) backdrop-blur-md"
-      />
-      <div>
-        <B24Badge
-          label="исходник"
-          use-link
-          color="air-tertiary"
-          @click.prevent="navigateTo({
-            path: 'https://github.com/bitrix24/b24ui/blob/main/docs/app/components/content/examples/index/IndexPromoV1.vue',
-            query: {}
-          }, {
-            external: true,
-            open: { target: '_blank' }
-          })"
-        />
-      </div>
-    </B24PageSection>
+    <HomeHero
+      :title="page.hero.title"
+      :description="page.hero.description"
+      :command="page.hero.command"
+      :links="page.hero.links"
+    />
+    <!-- «Для AI» — сразу после первого экрана: с главной до сценария 1–2 действия (bx-shef/b24-ui#193) -->
+    <HomeAi />
+    <HomeShowcase />
+    <HomeReasons :items="page.reasons" />
+    <HomeTemplates />
+    <HomeQuickstart :steps="page.steps" />
+    <HomeCta />
   </main>
 </template>

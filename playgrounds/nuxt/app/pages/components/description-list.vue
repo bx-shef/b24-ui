@@ -5,12 +5,6 @@ import ExampleCard from '../../components/ExampleCard.vue'
 import ExampleCardSubTitle from '../../components/ExampleCardSubTitle.vue'
 import type { ButtonProps } from '@bxshefby/b24ui-nuxt/components/Button.vue'
 import type { DescriptionListItem } from '@bxshefby/b24ui-nuxt/components/DescriptionList.vue'
-import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
-import DownloadDoubleIcon from '@bitrix24/b24icons-vue/actions/DownloadDoubleIcon'
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import Calendar1Icon from '@bitrix24/b24icons-vue/main/Calendar1Icon'
-import CreditDebitCardIcon from '@bitrix24/b24icons-vue/main/CreditDebitCardIcon'
 
 const sizes = Object.keys(theme.variants.size) as Array<keyof typeof theme.variants.size>
 
@@ -18,7 +12,7 @@ const isUseBg = ref(true)
 
 const action = (color: string): ButtonProps[] => [
   {
-    icon: MoreMIcon,
+    icon: 'i-bx24-outline-more-m',
     color: color as ButtonProps['color'],
     onClick() {
       console.log('Action clicked')
@@ -51,7 +45,7 @@ const multipleActions = (color: string): ButtonProps[] => [
   {
     label: 'And one more',
     color: color as ButtonProps['color'],
-    icon: SignIcon,
+    icon: 'i-bx24-main-sign',
     onClick() {
       console.log('And one more clicked')
     }
@@ -59,7 +53,7 @@ const multipleActions = (color: string): ButtonProps[] => [
   {
     label: 'Last one',
     color: color as ButtonProps['color'],
-    icon: MoreMIcon,
+    icon: 'i-bx24-outline-more-m',
     onClick() {
       console.log('Last one clicked')
     }
@@ -126,18 +120,18 @@ const itemsIcons: DescriptionListItem[] = [
   {
     label: 'Line 1.2',
     description: 'Description 1.2',
-    icon: SignIcon
+    icon: 'i-bx24-main-sign'
   },
   {
     label: 'Line 1.3',
     description: 'Description 1.3',
     avatar: {
-      icon: PersonIcon
+      icon: 'i-bx24-main-person'
     }
   },
   {
     description: 'Description 1.4',
-    icon: SignIcon
+    icon: 'i-bx24-main-sign'
   }
 ]
 
@@ -154,7 +148,7 @@ const itemsCustom: (DescriptionListItem & { value?: Date | string })[] = [
   {
     label: 'Client',
     avatar: {
-      icon: PersonIcon
+      icon: 'i-bx24-main-person'
     },
     description: 'Employee Name',
     b24ui: {
@@ -163,12 +157,12 @@ const itemsCustom: (DescriptionListItem & { value?: Date | string })[] = [
   },
   {
     label: 'Due date',
-    icon: Calendar1Icon,
+    icon: 'i-bx24-main-calendar-1',
     value: new Date('2023-01-31T03:24:00')
   },
   {
     label: 'Payment method',
-    icon: CreditDebitCardIcon,
+    icon: 'i-bx24-main-credit-debit-card',
     description: 'Paid with MasterCard'
   }
 ]
@@ -251,7 +245,7 @@ const itemsCustom: (DescriptionListItem & { value?: Date | string })[] = [
             <B24Button
               color="air-primary"
               label="Download receipt"
-              :icon="DownloadDoubleIcon"
+              icon="i-bx24-actions-download-double"
             />
           </template>
         </B24DescriptionList>

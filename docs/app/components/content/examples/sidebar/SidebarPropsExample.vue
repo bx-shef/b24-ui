@@ -1,12 +1,5 @@
 <script setup lang="ts">
 import type { NavigationMenuItem, SidebarProps } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MailIcon from '@bitrix24/b24icons-vue/outline/MailIcon'
-import ContactIcon from '@bitrix24/b24icons-vue/outline/ContactIcon'
-import CloseChatIcon from '@bitrix24/b24icons-vue/outline/CloseChatIcon'
-import OpenChatIcon from '@bitrix24/b24icons-vue/outline/OpenChatIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-b24/Bitrix24Icon'
-import B24Icon from '@bitrix24/b24icons-vue/main/B24Icon'
 
 // В примере пропсы игнорируем
 defineProps<Pick<SidebarProps, 'variant' | 'collapsible' | 'side'>>()
@@ -16,17 +9,17 @@ const open = ref(true)
 const items: NavigationMenuItem[] = [
   {
     label: 'Главная',
-    icon: HomeIcon,
+    icon: 'i-bx24-outline-home',
     active: true
   },
   {
     label: 'Входящие',
-    icon: MailIcon,
+    icon: 'i-bx24-outline-mail',
     badge: '4'
   },
   {
     label: 'Контакты',
-    icon: ContactIcon
+    icon: 'i-bx24-outline-contact'
   }
 ]
 </script>
@@ -49,8 +42,8 @@ const items: NavigationMenuItem[] = [
       }"
     >
       <template #header>
-        <Bitrix24Icon v-if="open" class="w-auto h-5 " />
-        <B24Icon v-else class="w-auto h-8 text-[#2fc6f6]" />
+        <B24Icon v-if="open" name="i-bx24-common-b24-bitrix-24" class="w-auto h-5 " />
+        <B24Icon v-else name="i-bx24-main-b-24" class="w-auto h-8 text-[#2fc6f6]" />
       </template>
 
       <B24NavigationMenu
@@ -69,7 +62,7 @@ const items: NavigationMenuItem[] = [
         ]"
       >
         <B24Button
-          :icon="side === 'right' ? OpenChatIcon : CloseChatIcon"
+          :icon="side === 'right' ? 'i-bx24-outline-open-chat' : 'i-bx24-outline-close-chat'"
           color="air-tertiary"
           aria-label="Переключить боковое меню"
           @click="open = !open"

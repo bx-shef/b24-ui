@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/page-section'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { PageFeatureProps } from './PageFeature.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -23,7 +23,7 @@ export interface PageSectionProps {
    * The icon displayed above the title.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   title?: string
   description?: string
   /**

@@ -1,4 +1,4 @@
-import b24 from '../../../src/runtime/dictionary/icons'
+import b24 from '../../../src/runtime/dictionary/components'
 
 export const themeIcons = { b24 }
 

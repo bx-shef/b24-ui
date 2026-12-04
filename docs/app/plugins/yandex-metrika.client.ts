@@ -86,8 +86,20 @@ export default defineNuxtPlugin({
       })
     }
 
+    // Баннер уже в HTML страницы (app.vue, `consentScript`, defer — показ до гидратации, #193): он отработал
+    // раньше плагина или ещё в пути. Тега нет (не та страница, сборка без SSR) — вставляем, как раньше.
+    if (window.BxConsent) {
+      window.BxConsent.onAnalytics(start)
+      return
+    }
+    const src = `${baseUrl}/cookie-consent.js`
+    const present = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`)
+    if (present) {
+      present.addEventListener('load', () => window.BxConsent?.onAnalytics(start))
+      return
+    }
     const banner = document.createElement('script')
-    banner.src = `${baseUrl}/cookie-consent.js`
+    banner.src = src
     banner.setAttribute('data-policy', CONSENT_POLICY_URL)
     banner.setAttribute('data-services', CONSENT_SERVICES)
     banner.onload = () => window.BxConsent?.onAnalytics(start)

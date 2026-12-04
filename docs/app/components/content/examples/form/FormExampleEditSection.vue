@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import * as z from 'zod'
 import type { FormSubmitEvent } from '@bxshefby/b24ui-nuxt'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import CirclePlusIcon from '@bitrix24/b24icons-vue/main/CirclePlusIcon'
-import UserCompanyIcon from '@bitrix24/b24icons-vue/common-b24/UserCompanyIcon'
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
 
 const stages = [
   'Проверка контактных данных',
@@ -80,7 +75,7 @@ function onCancel() {
       <h3 class="min-w-0 truncate text-(length:--ui-font-size-lg) font-(--ui-font-weight-semi-bold) uppercase tracking-wide">
         Детали заказа
       </h3>
-      <B24Button color="air-tertiary-no-accent" size="sm" :icon="SettingsIcon" aria-label="Изменить раздел" class="shrink-0" />
+      <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-outline-settings" aria-label="Изменить раздел" class="shrink-0" />
     </div>
 
     <B24FormField label="Стадия" name="stage">
@@ -111,7 +106,7 @@ function onCancel() {
         <B24FormField label="Компания" name="company">
           <B24Input
             v-model="state.company"
-            :icon="UserCompanyIcon"
+            icon="i-bx24-common-b24-user-company"
             placeholder="Название компании, телефон или email"
             class="w-full"
           />
@@ -120,13 +115,13 @@ function onCancel() {
         <B24FormField label="Контакт" name="contact">
           <B24Input
             v-model="state.contact"
-            :icon="PersonIcon"
+            icon="i-bx24-main-person"
             placeholder="Имя контакта, телефон или email"
             class="w-full"
           />
         </B24FormField>
 
-        <B24Button color="air-tertiary-no-accent" size="sm" :icon="CirclePlusIcon" label="Добавить участника" />
+        <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-main-circle-plus" label="Добавить участника" />
       </div>
     </div>
 
@@ -154,7 +149,7 @@ function onCancel() {
             <B24Button
               color="air-tertiary-no-accent"
               size="sm"
-              :icon="CalendarIcon"
+              icon="i-bx24-outline-calendar"
               aria-label="Выберите дату"
               class="px-0"
             />

@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
-import CrossMIcon from '@bitrix24/b24icons-vue/outline/CrossMIcon'
-
 const toast = useToast()
 
 function upload() {
@@ -14,13 +11,13 @@ function showToast() {
     success: name => ({
       title: 'Файл загружен!',
       description: `Файл ${name} успешно загружен.`,
-      icon: CheckLIcon,
+      icon: 'i-bx24-outline-check-l',
       color: 'air-primary-success'
     }),
     error: {
       title: 'Не удалось загрузить',
       description: 'Что-то пошло не так, попробуйте ещё раз.',
-      icon: CrossMIcon,
+      icon: 'i-bx24-outline-cross-m',
       color: 'air-primary-alert'
     }
   })

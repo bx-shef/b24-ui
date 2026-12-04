@@ -68,10 +68,8 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: Проекты не найдены
   description: 'Похоже, вы ещё не добавили ни одного проекта. Создайте проект, чтобы начать.'
 ---
@@ -89,6 +87,7 @@ ignore:
   - description
 props:
   loading: true
+  icon: 'i-bx24-outline-file'
   title: Загрузка проектов
   description: Подождите, мы загружаем ваши проекты.
 ---
@@ -106,11 +105,10 @@ ignore:
   - description
   - loading
   - loadingIcon
-cast:
-  loadingIcon: 'RocketIcon'
 props:
   loading: true
-  loadingIcon: 'RocketIcon'
+  icon: 'i-bx24-outline-file'
+  loadingIcon: i-bx24-main-rocket
   title: Загрузка проектов
   description: Подождите, мы загружаем ваши проекты.
 ---
@@ -129,16 +127,16 @@ ignore:
   - description
   - actions
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: RocketIcon
+  icon: i-bx24-main-rocket
   title: Проекты не найдены
   description: 'Похоже, вы ещё не добавили ни одного проекта. Создайте проект, чтобы начать.'
   actions:
     - label: Создать
+      icon: 'i-bx24-actions-plus-30'
       color: air-primary
     - label: Обновить
+      icon: 'i-bx24-actions-refresh-6'
 ---
 ::
 
@@ -155,11 +153,9 @@ ignore:
   - description
   - actions
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   color: 'air-secondary-accent-2'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: Уведомлений нет
   description: 'Вы всё прочитали. Новые уведомления появятся здесь.'
   actions:
@@ -184,12 +180,10 @@ ignore:
   - description
   - actions
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   inverted: true
   color: 'air-primary'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: Уведомлений нет
   description: 'Вы всё прочитали. Новые уведомления появятся здесь.'
   actions:
@@ -210,15 +204,14 @@ ignore:
   - description
   - actions
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   size: xl
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: Уведомлений нет
   description: 'Вы всё прочитали. Новые уведомления появятся здесь.'
   actions:
     - label: Обновить
+      icon: 'i-bx24-actions-refresh-6'
 ---
 ::
 

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import RocketIcon from '@bitrix24/b24icons-vue/outline/RocketIcon'
-
 const props = withDefaults(defineProps<{
   collapsed?: boolean
   framework?: 'nuxt' | 'vue'
@@ -17,7 +15,7 @@ const props = withDefaults(defineProps<{
     :label="collapsed ? undefined : 'Use our Nuxt dashboard'"
     color="air-boost"
     size="sm"
-    :icon="RocketIcon"
+    icon="i-bx24-outline-rocket"
     to="https://github.com/bitrix24/templates-dashboard"
     target="_blank"
   />
@@ -27,7 +25,7 @@ const props = withDefaults(defineProps<{
     :label="collapsed ? undefined : 'Use our Vue dashboard'"
     color="air-boost"
     size="sm"
-    :icon="RocketIcon"
+    icon="i-bx24-outline-rocket"
     to="https://github.com/bitrix24/templates-dashboard-vue"
     target="_blank"
   />

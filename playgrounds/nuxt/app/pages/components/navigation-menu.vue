@@ -3,13 +3,6 @@ import { ref } from 'vue'
 import theme from '#build/b24ui/navigation-menu'
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import Placeholder from '../../components/Placeholder.vue'
-import ConnectionIcon from '@bitrix24/b24icons-vue/actions/ConnectionIcon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import PulseCircleIcon from '@bitrix24/b24icons-vue/main/PulseCircleIcon'
-import MicrophoneOnIcon from '@bitrix24/b24icons-vue/main/MicrophoneOnIcon'
-import CrmMapIcon from '@bitrix24/b24icons-vue/crm/CrmMapIcon'
-import Settings5Icon from '@bitrix24/b24icons-vue/editor/Settings5Icon'
-import Filter1Icon from '@bitrix24/b24icons-vue/main/Filter1Icon'
 
 const orientations = Object.keys(theme.variants.orientation) as Array<keyof typeof theme.variants.orientation>
 const collapsed = ref(false)
@@ -26,7 +19,7 @@ const items = [
       type: 'label' as NavigationMenuItem['type'],
       active: true,
       badge: 42,
-      icon: ConnectionIcon
+      icon: 'i-bx24-actions-connection'
     },
     {
       label: 'Sales Pipeline',
@@ -48,7 +41,7 @@ const items = [
           label: 'Negotiations',
           description: 'Deal terms discussion',
           chip: true,
-          icon: MicrophoneOnIcon
+          icon: 'i-bx24-main-microphone-on'
         }
       ]
     }
@@ -57,7 +50,7 @@ const items = [
     {
       label: 'Team Support',
       hint: '500%',
-      icon: PulseCircleIcon,
+      icon: 'i-bx24-main-pulse-circle',
       disabled: true,
       chip: true,
       to: 'https://helpdesk.bitrix24.com/',
@@ -65,7 +58,7 @@ const items = [
     },
     {
       label: 'Resources',
-      icon: GitHubIcon,
+      icon: 'i-bx24-social-github',
       to: 'https://github.com/bitrix24/b24ui',
       target: '_blank',
       b24ui: {
@@ -89,21 +82,21 @@ const items = [
         color: 'air-primary' as const,
         inverted: false
       },
-      icon: Filter1Icon,
+      icon: 'i-bx24-main-filter-1',
       to: '/components/navigation-menu#1',
       children: [
         {
           label: 'Sales Reports',
           hint: '250%',
           badge: 1,
-          icon: CrmMapIcon,
+          icon: 'i-bx24-crm-crm-map',
           to: '/components/navigation-menu#1'
         },
         {
           label: 'Key Metrics',
           hint: '250%',
           badge: 2,
-          icon: Settings5Icon,
+          icon: 'i-bx24-editor-settings-5',
           to: '/components/checkbox'
         },
         {

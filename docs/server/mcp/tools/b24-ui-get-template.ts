@@ -3,10 +3,11 @@ import { useEvent } from 'nitropack/runtime'
 import { createError } from 'h3'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
+import { findTemplate } from '../../utils/templates'
 
 export default defineMcpTool({
-  title: 'Get Template',
-  description: 'Returns one catalog record. Pass the stable ID from b24-ui-list-templates as templateName. A title such as Dashboard requires framework if several records share it. Staging records describe prototypes and list upstream sources.',
+  title: 'Шаблон',
+  description: 'Шаблон по `id` или заголовку (без учёта регистра): описание, фреймворк, репозиторий на GitHub, `revision` — коммит, из которого собрано демо (исходники и README читайте на этой ревизии, не на main), ссылки на демо, превью и оригинальные шаблоны nuxt-ui-templates (`sources`). У вариантов Nuxt и Vue заголовок бывает одинаковым — уточните `framework` или передайте `id` (например, «dashboard-vue»); без уточнения берётся первая запись каталога. Инструкции по запуску — в README репозитория, кода шаблона здесь нет. Шаблон берут целиком и адаптируют под задачу (промпт b24-ui-plan-template-adaptation). Точный `id` — из `b24-ui-list-templates`.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -14,32 +15,26 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: {
-    templateName: z.string().describe('Stable template ID or catalog title'),
-    framework: z.enum(['nuxt', 'vue']).optional().describe('Framework for disambiguating a title')
+    templateName: z.string().describe('id или заголовок шаблона (например, "landing", "dashboard-vue")'),
+    framework: z.string().optional().describe('Фреймворк варианта ("nuxt" или "vue"), если заголовки совпадают')
   },
   inputExamples: [
-    { templateName: 'dashboard-vue' },
-    { templateName: 'Starter', framework: 'nuxt' }
+    { templateName: 'landing' },
+    { templateName: 'Dashboard', framework: 'vue' }
   ],
   cache: '30m',
   async handler({ templateName, framework }) {
-    const catalog = await queryCollection(useEvent(), 'templates').first()
-    const normalizedName = templateName.trim().toLowerCase()
-    const candidates = (catalog?.items ?? []).filter(template => !framework || template.framework === framework)
-    const matches = candidates.filter(template => template.title.toLowerCase() === normalizedName)
-    const byId = candidates.find(template => template.id === normalizedName)
+    const event = useEvent()
 
-    // Preserve case-insensitive titles, but ask for a framework when the plain
-    // title is also the Nuxt ID. Framework-qualified and hyphenated IDs work directly.
-    if (matches.length > 1 && templateName.trim() !== byId?.id) {
-      throw createError({ status: 400, message: `Choose one of: ${matches.map(template => template.id).join(', ')} or pass framework.` })
-    }
+    const templatesCollectionItems = await queryCollection(event, 'templates').first()
+    const templateListing = templatesCollectionItems?.items || []
 
-    const template = byId ?? matches[0]
+    const template = findTemplate(templateListing, templateName, framework)
+
     if (!template) {
-      throw createError({ status: 404, message: `Template "${templateName}" not found. Use b24-ui-list-templates.` })
+      throw createError({ status: 404, message: `Шаблон «${templateName}»${framework ? ` (${framework})` : ''} не найден в опубликованном каталоге. Список шаблонов — инструмент b24-ui-list-templates${framework ? `, шаблоны этого фреймворка — с framework=${framework}` : ''}.` })
     }
 
-    return { ...template, previewPath: `/templates/${template.id}/` }
+    return template
   }
 })
