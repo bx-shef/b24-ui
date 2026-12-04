@@ -34,7 +34,7 @@
 | `B24Progress` | Индикатор выполнения | [progress.md](https://b24-ui.bx-shef.by/raw/docs/components/progress.md) |
 | `B24ProgressGroup` | Индикатор выполнения из цветных сегментов с легендой | [progress-group.md](https://b24-ui.bx-shef.by/raw/docs/components/progress-group.md) |
 | `B24Stat` | Плитка с одним показателем: подпись, значение, пояснение и стрелка динамики | [stat.md](https://b24-ui.bx-shef.by/raw/docs/components/stat.md) |
-| `B24BarList` | Горизонтальные полосы для сравнения значений | [bar-list.md](https://b24-ui.bx-shef.by/raw/docs/components/bar-list.md) |
+| `B24BarList` | Горизонтальные полосы для сравнения значений; свой цвет — `item.color` или переменные `--b24ui-bar-list-color` / `--b24ui-bar-list-image`, без `!` | [bar-list.md](https://b24-ui.bx-shef.by/raw/docs/components/bar-list.md) |
 | `B24Toast` | Уведомление (показывается через `useToast`) | [toast.md](https://b24-ui.bx-shef.by/raw/docs/components/toast.md) |
 | `B24Toggle` | Кнопка с двумя состояниями — нажата и отжата | [toggle.md](https://b24-ui.bx-shef.by/raw/docs/components/toggle.md) |
 | `B24ToggleGroup` | Набор кнопок с одним или несколькими нажатыми | [toggle-group.md](https://b24-ui.bx-shef.by/raw/docs/components/toggle-group.md) |
@@ -109,7 +109,7 @@
 | Компонент | Назначение | Документация |
 |---|---|---|
 | `B24Table` | Таблица данных (TanStack Table) с сортировкой, выбором, закреплением | [table.md](https://b24-ui.bx-shef.by/raw/docs/components/table.md) |
-| `B24Chart` | Линейные, площадные, столбчатые и кольцевые графики (TanStack Charts, необязательный peer `@tanstack/charts`) | [chart.md](https://b24-ui.bx-shef.by/raw/docs/components/chart.md) |
+| `B24Chart` | Линейные, площадные, столбчатые и кольцевые графики (TanStack Charts, необязательный peer `@tanstack/charts`); `colors` необязателен — палитра темы `--b24ui-chart-1…6`, своя — этими переменными с веткой `.dark` | [chart.md](https://b24-ui.bx-shef.by/raw/docs/components/chart.md) |
 | `B24TableWrapper` | Обёртка, оформляющая обычный HTML `<table>` | [table-wrapper.md](https://b24-ui.bx-shef.by/raw/docs/components/table-wrapper.md) |
 | `B24DescriptionList` | Список «ключ — значение»: строка таблицы, превращённая в отдельный блок | [description-list.md](https://b24-ui.bx-shef.by/raw/docs/components/description-list.md) |
 | `B24Tree` | Дерево вложенных элементов (Reka UI Tree): отделы, папки, разделы каталога; выбор (`v-model`, `multiple`), раскрытие (`v-model:expanded`), плоский список и виртуализация (`nested`, `virtualize`) | [tree.md](https://b24-ui.bx-shef.by/raw/docs/components/tree.md) |

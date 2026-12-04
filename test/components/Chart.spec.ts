@@ -122,6 +122,15 @@ describe('Chart', () => {
     expect(wrapper.find('[data-slot="root"]').attributes('style')).toContain('--ts-chart-1: var(--b24ui-chart-1)')
   })
 
+  it('without `colors` takes all six steps of the theme palette (#256)', async () => {
+    const wrapper = await mountSuspended(Chart, { props })
+    const style = wrapper.find('[data-slot="root"]').attributes('style')
+
+    for (let step = 1; step <= 6; step++) {
+      expect(style).toContain(`--ts-chart-${step}: var(--b24ui-chart-${step})`)
+    }
+  })
+
   it('keeps series apart when they share a label', async () => {
     const wrapper = await mountSuspended(Chart, { props: { ...props, categories: [{ key: 'desktop', label: 'Users' }, { key: 'mobile', label: 'Users' }] } })
     const strokes = wrapper.findAll('.ts-chart__line path').map(path => path.attributes('stroke'))
