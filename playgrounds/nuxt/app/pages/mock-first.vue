@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import MockTemplate from '../../../../staging/mock-first/MockTemplate.vue'
-import { scenarios } from '../../../../staging/mock-first/scenarios'
-import type { Scenario } from '../../../../staging/mock-first/scenarios'
+import MockTemplate from '../fixtures/mock-first/MockTemplate.vue'
+import { scenarios } from '../fixtures/mock-first/scenarios'
+import type { Scenario } from '../fixtures/mock-first/scenarios'
 
 const scenario = ref<Scenario>('starter')
 </script>

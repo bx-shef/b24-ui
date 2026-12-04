@@ -29,7 +29,7 @@ const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 
 describe('release-please: what cuts a version', () => {
   it.each([
-    'docs', 'deploy', '.github', 'playgrounds', 'test', 'scripts', 'skills', 'staging', '.sync', 'AGENTS.md'
+    'docs', 'deploy', '.github', 'playgrounds', 'test', 'scripts', 'skills', '.sync', 'AGENTS.md'
   ])('excludes `%s`', (path) => {
     expect(excluded).toContain(path)
   })
