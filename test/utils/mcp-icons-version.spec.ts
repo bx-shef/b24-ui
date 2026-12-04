@@ -39,4 +39,15 @@ describe('MCP иконок: collectionVersion', () => {
     expect(getBx24Icon('button-dots')).not.toHaveProperty('renamedFrom')
     expect(getBx24Icon('i-bx24-outline-no-such-icon')).toBeNull()
   })
+  it('catalog — страница иконки /icons/<имя> (b24-ui#259)', () => {
+    expect(getBx24Icon('outline-check-l')!.catalog).toBe('https://b24-icons.bx-shef.by/icons/outline-check-l')
+  })
+
+  it('скрытая иконка — hidden без ссылки на каталог (b24-ui#259)', () => {
+    const icon = getBx24Icon('specialized-none')!
+    expect(icon.hidden).toBe(true)
+    expect(icon).not.toHaveProperty('catalog')
+    expect(icon.svg).toContain('<svg')
+    expect(getBx24Icon('outline-check-l')).not.toHaveProperty('hidden')
+  })
 })

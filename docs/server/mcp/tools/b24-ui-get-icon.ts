@@ -7,7 +7,7 @@ import { withIconKnowledge } from '../../utils/knowledge'
 // Форк: инструмента нет у nuxt/ui. Иконка коллекции bx24 — SVG и примеры. bx-shef/b24-ui#75.
 export default defineMcpTool({
   title: 'Get Icon',
-  description: 'Returns one Bitrix24 icon from the `bx24` collection: the SVG (currentColor), its variants (sets and sizes), the catalog link and usage snippets for @nuxt/icon (`<Icon name="i-bx24-…">`), Vue, React and b24-ui (`<B24Button icon="i-bx24-…">`, string icon props work since @bxshefby/b24ui-nuxt 2.17.0). Accepts `i-bx24-outline-check-l`, `bx24:outline-check-l` or `outline-check-l`; find names with `b24-ui-search-icons`. An old (renamed) name returns the icon under its current `name` with `renamedFrom` — use the current name.',
+  description: 'Returns one Bitrix24 icon from the `bx24` collection: the SVG (currentColor), its variants (sets and sizes), the catalog page link (`hidden: true` and no link for icons hidden in the catalog) and usage snippets for @nuxt/icon (`<Icon name="i-bx24-…">`), Vue, React and b24-ui (`<B24Button icon="i-bx24-…">`, string icon props work since @bxshefby/b24ui-nuxt 2.17.0). Accepts `i-bx24-outline-check-l`, `bx24:outline-check-l` or `outline-check-l`; find names with `b24-ui-search-icons`. An old (renamed) name returns the icon under its current `name` with `renamedFrom` — use the current name.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,

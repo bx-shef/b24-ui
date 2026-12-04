@@ -59,7 +59,7 @@ export function bx24IconName(name: string): string | null {
 export function getBx24Icon(name: string) {
   const short = bx24IconName(name)
   if (!short) return null
-  const icon = icons.icons[short]!
+  const icon = icons.icons[short]! as typeof icons.icons[string] & { hidden?: boolean }
   const width = icon.width ?? icons.width ?? 16
   const height = icon.height ?? icons.height ?? 16
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${icon.left ?? 0} ${icon.top ?? 0} ${width} ${height}">${icon.body}</svg>`
@@ -71,7 +71,10 @@ export function getBx24Icon(name: string) {
     ...(asked !== short ? { renamedFrom: `i-bx24-${asked}` } : {}),
     iconify: `bx24:${short}`,
     preview: `${BX24_CATALOG_URL}/svg/${short}.svg`,
-    catalog: `${BX24_CATALOG_URL}/?icon=${short}`,
+    // Страница иконки есть в sitemap и читается без JS (b24-icons#99). У скрытой иконки страницы нет — без ссылки, с пометкой.
+    ...(icon.hidden
+      ? { hidden: true, note: 'Hidden in the catalog (kept for old names and legacy components): no catalog page; prefer a visible icon from b24-ui-search-icons.' }
+      : { catalog: `${BX24_CATALOG_URL}/icons/${short}` }),
     svg,
     variants: group?.variants.map(v => `i-bx24-${v.name}`) ?? [],
     usage: {
