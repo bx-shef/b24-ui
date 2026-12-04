@@ -1,6 +1,7 @@
 import { queryCollection } from '@nuxt/content/server'
 import { buildPreviewPrompt } from '#shared/templatePreview'
 import { templateDemoUrl, templateSourceUrl } from '#shared/templates'
+import { templatePreviewContent } from '../../data/templatePreview'
 
 export default defineEventHandler(async (event) => {
   templatePreviewPin(event)
