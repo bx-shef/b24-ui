@@ -112,7 +112,8 @@
     }
   },
   "imports": {
-    "#build/b24ui.css": "./.nuxt/b24ui.static.css"
+    "#build/b24ui.css": "./.nuxt/b24ui.static.css",
+    "#build/b24ui-tokens.css": "./dist/runtime/air-design-tokens/index.css"
   },
   "style": "./dist/runtime/index.css",
   "main": "./dist/module.mjs",
@@ -150,6 +151,7 @@
     "docs:full:generate": "pnpm build && pnpm docs:generate",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "tokens:components": "node scripts/air-tokens-components.mjs",
     "skill:sync": "node scripts/sync-skill-manifest.mjs",
     "skill:check": "node scripts/sync-skill-manifest.mjs --check",
     "snapshots:baseline": "node scripts/regen-indistinguishable-baseline.mjs",

@@ -1,0 +1,67 @@
+/* Сгенерировано scripts/air-tokens-components.mjs (#261), не править руками. Токены для `tokens: 'components'`. */
+@layer theme {
+  :root, :host {
+    --ui-size-xl: 24px;
+    --ui-size-lg: 20px;
+    --ui-size-sm: 12px;
+    --ui-shadow-bottom-l: 0px 4px 5px 0px rgba(0, 0, 0, 0.08);
+    --ui-opacity-80: 0.8;
+    --ui-opacity-30: 0.3;
+    --ui-opacity-20: 0.2;
+    --ui-font-line-height-lg: 1.5;
+    --ui-font-line-height-md: 1.4;
+    --ui-font-line-height-sm: 1.35;
+    --ui-font-line-height-2xs: 1.3;
+    --ui-font-line-height-3xs: 1.2;
+    --ui-font-line-height-reset: 1;
+    --ui-font-size-5xl: 28px;
+    --ui-font-size-4xl: 24px;
+    --ui-font-size-3xl: 22px;
+    --ui-font-size-2xl: 18px;
+    --ui-font-size-xl: 16px;
+    --ui-font-size-lg: 15px;
+    --ui-font-size-md: 14px;
+    --ui-font-size-sm: 13px;
+    --ui-font-size-xs: 12px;
+    --ui-font-size-3xs: 11px;
+    --ui-font-size-4xs: 10px;
+    --ui-font-size-5xs: 9px;
+    --ui-font-size-6xs: 8px;
+    --ui-font-size-7xs: 7px;
+    --ui-font-weight-bold: 700;
+    --ui-font-weight-semi-bold: 600;
+    --ui-font-weight-medium: 500;
+    --ui-font-weight-normal: 400;
+    --ui-font-weight-regular: 400;
+    --ui-font-family-system-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    --ui-font-family-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    --ui-color-palette-gray-90: #525c69;
+    --ui-color-palette-gray-80: #6a737f;
+    --ui-color-palette-gray-30: #d5d7db;
+    --ui-color-palette-gray-20: #dfe0e3;
+    --ui-color-palette-white-base: #ffffff;
+    --ui-color-palette-white-base-rgb: 255, 255, 255;
+    --ui-color-palette-black-base: #333333;
+    --ui-color-palette-black-solid: #000000;
+    --ui-color-background-transparent: transparent;
+    --ui-border-width-thick: 2px;
+    --ui-border-width-thin: 1px;
+    --ui-border-radius-pill: 99rem;
+    --ui-border-radius-circle: 50%;
+    --ui-border-radius-3xl: 20px;
+    --ui-border-radius-2xl: 16px;
+    --ui-border-radius-xl: 14px;
+    --ui-border-radius-lg: 12px;
+    --ui-border-radius-md: 10px;
+    --ui-border-radius-sm: 8px;
+    --ui-border-radius-xs: 6px;
+    --ui-border-radius-2xs: 4px;
+    --ui-color-base-solid: var(--ui-color-palette-black-solid);
+    --ui-color-base-90: var(--ui-color-palette-gray-90);
+    --ui-color-base-80: var(--ui-color-palette-gray-80);
+    --ui-color-base-30: var(--ui-color-palette-gray-30);
+    --ui-color-base-20: var(--ui-color-palette-gray-20);
+    --ui-color-text-primary: var(--ui-color-palette-black-base);
+    --ui-color-on-primary: var(--ui-color-palette-white-base);
+  }
+}
