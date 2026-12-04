@@ -72,6 +72,8 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
       }"
     >
       <template #links>
+        <TemplateStart :template="template" />
+
         <B24Button
           v-for="link of template.links"
           :key="link.label"
