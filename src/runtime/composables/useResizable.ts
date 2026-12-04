@@ -22,7 +22,7 @@ export type UseResizableProps = {
   minSize?: number
   /**
    * The maximum size of the panel.
-   * @defaultValue 100
+   * @defaultValue 100 with `unit: '%'`, no limit with `'px'` and `'rem'`
    */
   maxSize?: number
   /**
@@ -72,6 +72,35 @@ export type UseResizableProps = {
   unit?: '%' | 'rem' | 'px'
 }
 
+/** The unit a panel size is measured in. */
+export type ResizableUnit = NonNullable<UseResizableProps['unit']>
+
+/**
+ * Default sizes of a dashboard panel, one set per unit.
+ */
+export type ResizableSizeDefaults = Record<ResizableUnit, Pick<UseResizableProps, 'minSize' | 'maxSize' | 'defaultSize' | 'collapsedSize'>>
+
+/**
+ * Picks the default sizes for `unit` and lays the explicitly set values over them.
+ *
+ * A number means a different width in `px`, `rem` and `%` — `66` is an icon rail in
+ * pixels and four screens in rem — so a component cannot have one default for all
+ * three: `DashboardSidebar` and `DashboardPanel` keep a set per unit (bx-shef/b24-ui#256).
+ * `undefined` in `sizes` is "not set", not a value: it never hides a default.
+ *
+ * @param defaults Default sizes per unit.
+ * @param unit The unit of the dashboard group; `'px'` when not given.
+ * @param sizes Sizes set by the caller (props), `undefined` for unset ones.
+ * @returns The sizes in `unit`.
+ */
+export function resolveResizableSizes(defaults: ResizableSizeDefaults, unit: ResizableUnit | undefined, sizes: Pick<UseResizableProps, 'minSize' | 'maxSize' | 'defaultSize' | 'collapsedSize'>): Pick<UseResizableProps, 'minSize' | 'maxSize' | 'defaultSize' | 'collapsedSize'> {
+  return { ...defaults[unit ?? 'px'], ...definedOnly(sizes) }
+}
+
+function definedOnly<T extends object>(value: T): Partial<T> {
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as Partial<T>
+}
+
 export type UseResizableReturn = {
   el: Ref<HTMLElement | null>
   size: Ref<number>
@@ -90,7 +119,9 @@ export type UseResizableReturn = {
  * `DashboardGroup` alike — a panel keeps its width when the window changes,
  * not its proportion. Pass `'%'` for proportional panels, or `'rem'` to have
  * the panel follow the root font size. The stored value survives a reload — which is why `key` has to be stable and distinct:
- * two panels sharing one key share one width.
+ * two panels sharing one key share one width. The unit is stored next to the size: a
+ * size saved under another unit is not read (the panel starts from `defaultSize`), and
+ * a value saved without a unit — before bx-shef/b24-ui#256 — counts as `'px'`.
  *
  * @param key Storage key for the remembered size. Stable and unique per panel.
  * @param options Panel geometry — `side`, `minSize`, `maxSize`, `defaultSize`,
@@ -104,30 +135,39 @@ export type UseResizableReturn = {
  */
 export function useResizable(key: string, options: Ref<UseResizableProps> | UseResizableProps = {}, { collapsed = ref(false) }: { collapsed?: Ref<boolean> } = {}): UseResizableReturn {
   const el = ref<HTMLElement | null>(null)
-  const opts = computed(() => ({
-    side: 'left',
-    minSize: 0,
-    maxSize: 100,
-    defaultSize: 0,
-    storage: 'cookie',
-    persistent: true,
-    collapsible: false,
-    collapsedSize: 0,
-    resizable: true,
-    unit: 'px',
-    ...unref(options)
-  }))
+  const opts = computed(() => {
+    // `undefined` is "not set": an unset prop spread over the defaults must not erase them.
+    const given = definedOnly(unref(options))
+    const unit = given.unit ?? 'px'
+    return {
+      side: 'left',
+      minSize: 0,
+      // 100 is "the whole parent" only in percent; in px and rem it would be a 100px / 100rem cap.
+      maxSize: unit === '%' ? 100 : Number.POSITIVE_INFINITY,
+      defaultSize: 0,
+      storage: 'cookie',
+      persistent: true,
+      collapsible: false,
+      collapsedSize: 0,
+      resizable: true,
+      ...given,
+      unit
+    }
+  })
 
   const { dir } = useLocale()
 
   type StorageType = {
     size: number
     collapsed: boolean
+    /** The unit `size` was saved in; absent in values saved before bx-shef/b24-ui#256 — those are px. */
+    unit?: ResizableUnit
   }
 
-  const defaultStorageValue = {
+  const defaultStorageValue: StorageType = {
     size: opts.value.defaultSize,
-    collapsed: unref(collapsed) ?? false
+    collapsed: unref(collapsed) ?? false,
+    unit: opts.value.unit
   }
 
   const storageData = (opts.value.persistent && (opts.value.resizable || opts.value.collapsible))
@@ -142,8 +182,18 @@ export function useResizable(key: string, options: Ref<UseResizableProps> | UseR
     if (storageData.value) {
       Object.assign(storageData.value, patch)
     } else {
-      storageData.value = { ...defaultStorageValue, ...patch }
+      storageData.value = { ...defaultStorageValue, size: opts.value.defaultSize, unit: opts.value.unit, ...patch }
     }
+  }
+
+  // A size saved under another unit means another width (`240` px is fifteen rem screens),
+  // so it is not read: the panel starts from `defaultSize` and the next resize saves it anew.
+  const storedSize = (): number | undefined => {
+    const data = storageData.value
+    if (!data || typeof data.size !== 'number' || !Number.isFinite(data.size)) {
+      return undefined
+    }
+    return (data.unit ?? 'px') === opts.value.unit ? data.size : undefined
   }
 
   const isCollapsed = computed({
@@ -163,9 +213,9 @@ export function useResizable(key: string, options: Ref<UseResizableProps> | UseR
   const previousSize = ref(opts.value.defaultSize)
 
   const size = computed({
-    get: () => storageData.value?.size ?? opts.value.defaultSize,
+    get: () => storedSize() ?? opts.value.defaultSize,
     set: (value) => {
-      writeStorage({ size: value })
+      writeStorage({ size: value, unit: opts.value.unit })
     }
   })
 

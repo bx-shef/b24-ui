@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { ref, nextTick } from 'vue'
-import { useResizable } from '../../src/runtime/composables/useResizable'
+import { useResizable, resolveResizableSizes } from '../../src/runtime/composables/useResizable'
+import { dashboardSidebarSizes, dashboardPanelSizes } from '../../src/runtime/utils/dashboard'
 
 // A fake pointer event carrying just what the handlers read.
 function mouseEvent(clientX = 0): MouseEvent {
@@ -190,6 +191,118 @@ describe('useResizable', () => {
 
       document.dispatchEvent(new Event('touchend'))
       expect(r.isDragging.value).toBe(false)
+    })
+  })
+
+  describe('sizes per unit (#256)', () => {
+    it('picks the default set of the unit', () => {
+      expect(resolveResizableSizes(dashboardSidebarSizes, 'px', {})).toEqual({ minSize: 200, maxSize: 250, defaultSize: 240, collapsedSize: 66 })
+      expect(resolveResizableSizes(dashboardSidebarSizes, 'rem', {})).toEqual({ minSize: 12.5, maxSize: 15.625, defaultSize: 15, collapsedSize: 4.125 })
+      expect(resolveResizableSizes(dashboardSidebarSizes, '%', {})).toEqual({ minSize: 10, maxSize: 20, defaultSize: 15, collapsedSize: 0 })
+      expect(resolveResizableSizes(dashboardSidebarSizes, undefined, {})).toEqual(dashboardSidebarSizes.px)
+    })
+
+    it('the rem set is the px set over 16', () => {
+      for (const key of ['minSize', 'maxSize', 'defaultSize', 'collapsedSize'] as const) {
+        expect(dashboardSidebarSizes.rem[key]).toBe(dashboardSidebarSizes.px[key]! / 16)
+      }
+      expect(dashboardPanelSizes.rem.minSize).toBe(dashboardPanelSizes.px.minSize! / 16)
+    })
+
+    it('an explicit size wins, an undefined one does not erase the default', () => {
+      expect(resolveResizableSizes(dashboardSidebarSizes, 'rem', { defaultSize: 18, collapsedSize: undefined }))
+        .toEqual({ minSize: 12.5, maxSize: 15.625, defaultSize: 18, collapsedSize: 4.125 })
+    })
+
+    it('undefined options do not erase the composable defaults', () => {
+      const r = useResizable('undef', { persistent: false, defaultSize: undefined, collapsedSize: undefined, unit: undefined })
+
+      expect(r.size.value).toBe(0)
+    })
+
+    it('px and rem have no 100 cap on maxSize, percent keeps 100', () => {
+      const px = useResizable('cap-px', { persistent: false, unit: 'px', minSize: 0 })
+      px.el.value = mockEl(100, 200)
+      px.onMouseDown(mouseEvent(0))
+      document.dispatchEvent(new MouseEvent('mousemove', { clientX: 400 }))
+      document.dispatchEvent(new MouseEvent('mouseup'))
+      expect(px.size.value).toBe(500)
+
+      const pct = useResizable('cap-pct', { persistent: false, unit: '%', minSize: 0 })
+      pct.el.value = mockEl(100, 200)
+      pct.onMouseDown(mouseEvent(0))
+      document.dispatchEvent(new MouseEvent('mousemove', { clientX: 400 }))
+      document.dispatchEvent(new MouseEvent('mouseup'))
+      expect(pct.size.value).toBe(100)
+    })
+  })
+
+  describe('unit in the persisted value (#256)', () => {
+    // The unit check sits on top of both storages; localStorage is real in both test projects,
+    // the Vue build's `useCookie` stub keeps nothing, so the cookie case runs where cookies are real.
+    const save = (key: string, value: object) => localStorage.setItem(key, JSON.stringify(value))
+
+    it('reads a value saved without a unit as px', () => {
+      save('old-px', { size: 300, collapsed: false })
+
+      expect(useResizable('old-px', { storage: 'local', unit: 'px', defaultSize: 240 }).size.value).toBe(300)
+    })
+
+    it('does not read a px value under rem', () => {
+      save('old-rem', { size: 300, collapsed: false })
+
+      expect(useResizable('old-rem', { storage: 'local', unit: 'rem', defaultSize: 15 }).size.value).toBe(15)
+    })
+
+    it('keeps the collapsed flag of a value saved under another unit', () => {
+      save('old-collapsed', { size: 300, collapsed: true })
+
+      const r = useResizable('old-collapsed', { storage: 'local', unit: 'rem', defaultSize: 15, collapsible: true, collapsedSize: 4 })
+
+      // The flag has no unit; the size is the collapsed one, not the saved 300.
+      expect(r.isCollapsed.value).toBe(true)
+      expect(r.size.value).toBe(4)
+    })
+
+    it('does not read a rem value under px or %', () => {
+      save('saved-rem', { size: 20, collapsed: false, unit: 'rem' })
+
+      expect(useResizable('saved-rem', { storage: 'local', unit: 'rem', defaultSize: 15 }).size.value).toBe(20)
+      expect(useResizable('saved-rem', { storage: 'local', unit: 'px', defaultSize: 240 }).size.value).toBe(240)
+      expect(useResizable('saved-rem', { storage: 'local', unit: '%', defaultSize: 15 }).size.value).toBe(15)
+    })
+
+    it('saves the unit with the size', async () => {
+      const r = useResizable('save-unit', { storage: 'local', unit: 'rem', minSize: 0, maxSize: 100 })
+      r.el.value = mockEl(160, 1000)
+      const root = document.documentElement.style.fontSize
+      document.documentElement.style.fontSize = '16px'
+      r.onMouseDown(mouseEvent(0))
+      document.dispatchEvent(new MouseEvent('mousemove', { clientX: 160 }))
+      document.dispatchEvent(new MouseEvent('mouseup'))
+      document.documentElement.style.fontSize = root
+      await nextTick()
+
+      expect(r.size.value).toBe(20)
+      expect(JSON.parse(localStorage.getItem('save-unit')!)).toMatchObject({ size: 20, unit: 'rem' })
+    })
+
+    it('reads a cookie saved without a unit as px and ignores it under rem', async () => {
+      // Nuxt caches the parsed `document.cookie` until the next microtask.
+      await nextTick()
+      document.cookie = `cookie-probe=${encodeURIComponent(JSON.stringify({ size: 1, collapsed: false }))}; path=/`
+      // The Vue build's `useCookie` is a stub that never reads `document.cookie`.
+      const realCookies = useResizable('cookie-probe', { unit: 'px', defaultSize: 0 }).size.value === 1
+      if (!realCookies) {
+        return
+      }
+
+      await nextTick()
+      document.cookie = `old-cookie=${encodeURIComponent(JSON.stringify({ size: 300, collapsed: false }))}; path=/`
+      await nextTick()
+
+      expect(useResizable('old-cookie', { unit: 'px', defaultSize: 240 }).size.value).toBe(300)
+      expect(useResizable('old-cookie', { unit: 'rem', defaultSize: 15 }).size.value).toBe(15)
     })
   })
 })
