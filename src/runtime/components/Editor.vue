@@ -241,13 +241,19 @@ const editor = useEditor({
   contentType: contentType.value,
   extensions: extensions.value,
   editorProps: editorProps.value,
-  onCreate: ({ editor }) => {
+  onCreate: (args) => {
     // Force placeholder decorations to render immediately without needing focus
     if (props.placeholder) {
-      editor.view.dispatch(editor.state.tr)
+      args.editor.view.dispatch(args.editor.state.tr)
     }
+    // Форк (b24-ui#244): свой обработчик не заменяет переданный `onCreate` — зовём его после встроенного
+    props.onCreate?.(args)
   },
-  onUpdate: ({ editor, transaction, appendedTransactions }) => {
+  onUpdate: (args) => {
+    // Форк (b24-ui#244): переданный `onUpdate` получает каждое обновление, как у TipTap
+    props.onUpdate?.(args)
+
+    const { editor, transaction, appendedTransactions } = args
     if (!transaction.docChanged && !appendedTransactions.some(tr => tr.docChanged)) {
       return
     }
