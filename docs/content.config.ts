@@ -195,6 +195,8 @@ export const collections = {
         uiVersion: z.string().optional(),
         // Атрибуция исходных шаблонов на проверенной ревизии
         sources: z.array(z.string().url()).optional(),
+        // Особые правила шаблона для задачи агенту: что сохранить, какое основное действие проверить (#254)
+        agent_notes: z.array(z.string()).optional(),
         iconName: z.string().optional(),
         framework: z.enum(['nuxt', 'vue']),
         features: z.array(PageFeature).optional(),

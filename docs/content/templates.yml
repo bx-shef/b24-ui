@@ -15,6 +15,8 @@ navigation: false
 # `sourceSha` /template-build.json (deploy/templates/README.md). Ссылка «Исходный код» (to: …/tree/<revision>)
 # повторяет ревизию — совпадение держит test/utils/docs-templates-single-source.spec.ts.
 # sources — атрибуция исходных шаблонов (nuxt-ui-templates, bitrix24) на проверенной ревизии.
+# agent_notes — особые правила шаблона для задачи агенту (кнопка «Начать с шаблона», /vibecoding/ и MCP,
+# docs/shared/templateStart.ts): что сохранить и какое основное действие проверить.
 items:
   - title: 'Starter'
     id: starter
@@ -135,6 +137,9 @@ items:
     description: 'Посадочная страница с анимированным первым экраном, карточками, показателями и самостоятельной страницей акции /offers.'
     repository: bx-shef/b24-ui-template-landing
     revision: 40647ca8d48b9ff6d743dc8dc0117247ca78ff38
+    agent_notes:
+      - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
+      - 'Основное действие для проверки: перейти на /offers и отправить форму.'
     image: /assets/templates/business/landing.webp
     uiVersion: 2.19.0
     sources:
@@ -172,6 +177,9 @@ items:
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, провайдер — OpenAI, DeepSeek или совместимый.'
     repository: bx-shef/b24-ui-template-chat
     revision: a32442835695c593a87a1cb23125d58ff5a1e014
+    agent_notes:
+      - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
+      - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat.webp
     uiVersion: 2.19.0
     sources:
@@ -189,6 +197,9 @@ items:
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
     revision: 288dc609edd6e996a82f17874bdd2b187892a213
+    agent_notes:
+      - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
+      - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat-vue.webp
     uiVersion: 2.19.0
     sources:

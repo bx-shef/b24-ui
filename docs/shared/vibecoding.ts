@@ -6,6 +6,7 @@
 
 import { ADAPTATION_RULES, TEMPLATE_LINKS, UI_PACKAGE, templateDemoUrl, templateReadmeUrl, templateRevision, templateSourceUrl } from './templates'
 import type { TemplateRecord } from './templates'
+import { CLARIFYING_QUESTIONS, sourceLines, templateTask, vibecodeLines } from './templateStart'
 
 export type VibeFramework = 'nuxt' | 'vue'
 
@@ -37,6 +38,8 @@ export interface VibeTemplate {
   readme?: string
   revision?: string
   preview?: string
+  /** Запись каталога: из неё задачу строит общий генератор «Начать с шаблона» (#254) */
+  record?: TemplateRecord
 }
 
 const FRAMEWORK_NAME: Record<VibeFramework, string> = {
@@ -57,7 +60,8 @@ export function vibeTemplates(items: readonly TemplateItem[] | undefined): VibeT
     repo: templateSourceUrl(item),
     readme: templateReadmeUrl(item),
     revision: templateRevision(item),
-    preview: templateDemoUrl(item)
+    preview: templateDemoUrl(item),
+    record: item
   }))
 }
 
@@ -68,6 +72,9 @@ export function vibeTemplates(items: readonly TemplateItem[] | undefined): VibeT
  * тестовые данные — приём, а не обязательный этап (решение владельца 02.12.2026).
  */
 export function buildStartPrompt(framework: VibeFramework, template?: VibeTemplate | null): string {
+  // С шаблоном — та же задача, что у кнопки «Начать с шаблона» и MCP-промпта (#254)
+  if (template?.record) return templateTask(template.record)
+
   const lines = [
     `Создай приложение для Битрикс24 на ${FRAMEWORK_NAME[framework]} и Bitrix24 UI (пакет ${UI_PACKAGE}).`
   ]
@@ -91,10 +98,21 @@ export function buildStartPrompt(framework: VibeFramework, template?: VibeTempla
   const next = ADAPTATION_RULES.length + 1
   lines.push(
     `${next}. Компоненты, примеры и шаблоны бери из MCP-сервера Bitrix24 UI ${AI_SOURCES.uiMcp} и навыка b24-ui-nuxt. Иконки — коллекция bx24 (i-bx24-…), каталог ${AI_SOURCES.icons}.`,
-    `${next + 1}. Данные портала — через @bxshefby/b24jssdk. Методы REST проверяй в документации SDK (MCP-сервер ${AI_SOURCES.sdkMcp}), не называй по памяти.`,
+    `${next + 1}. Данные портала: методы REST проверяй в документации SDK (MCP-сервер ${AI_SOURCES.sdkMcp}), не называй по памяти. Пакет @bxshefby/b24jssdk добавляй, только если он нужен для конкретной операции сценария.`,
     `${next + 2}. Во встройке портала — B24Frame. B24Hook — только на сервере: адрес вебхука содержит секрет.`,
     `${next + 3}. Вебхук и ключи — только в переменных окружения (.env), не в коде и не в репозитории; .env — в .gitignore.`,
     `${next + 4}. Если инструмент не нашёл компонент, пропс или метод — скажи об этом, не придумывай.`
+  )
+  lines.push(
+    '',
+    'Сначала задай мне вопросы и дождись ответов:',
+    ...CLARIFYING_QUESTIONS.map((question, index) => `${index + 1}. ${question}`),
+    '',
+    'Источники BX-SHEF и Битрикс24:',
+    ...sourceLines(),
+    '',
+    'Если приложение запускается в Битрикс24 Вайбкод:',
+    ...vibecodeLines()
   )
 
   return lines.join('\n')
