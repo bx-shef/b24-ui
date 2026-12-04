@@ -291,7 +291,7 @@ empty changelog opens no release PR).
 
 **Только изменения пакета.** В `release-please-config.json` — `exclude-paths`:
 коммит, который трогает только `docs` (сайт), `deploy`, `.github`, `.vscode`,
-`playgrounds`, `test`, `scripts`, `skills`, `staging`, `cli` (инструмент
+`playgrounds`, `test`, `scripts`, `skills`, `cli` (инструмент
 разработчика, в npm не едет), `.sync` и служебные файлы в корне (`AGENTS.md`,
 `CONTRIBUTING.md`, `SECURITY.md`, настройки vitest и eslint), в журнал и номер
 версии не попадает. Правка сайта — не повод выпускать пакет: у SDK `fix(docs)`
