@@ -44,25 +44,35 @@ externalTypes:
 props:
   modelValue:
     label: 'France'
+    icon: 'i-bx24-outline-location'
     value: 'FR'
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       value: 'ES'
     - label: 'Netherlands'
+      icon: 'i-bx24-outline-location'
       value: 'NL'
     - label: 'Poland'
+      icon: 'i-bx24-outline-location'
       value: 'PL'
     - label: 'Belgium'
+      icon: 'i-bx24-outline-location'
       value: 'BE'
     - label: 'Portugal'
+      icon: 'i-bx24-outline-location'
       value: 'PT'
     - label: 'Austria'
+      icon: 'i-bx24-outline-location'
       value: 'AT'
   class: 'w-full'
 ---
@@ -75,7 +85,7 @@ props:
 - `label?: string`{lang="ts-type"}
 - [`description?: string`{lang="ts-type"}](#with-description-in-items)
 - [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: IconComponent`{lang="ts-type"}](#with-icon-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icon-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
 - `disabled?: boolean`{lang="ts-type"}
@@ -97,15 +107,19 @@ externalTypes:
 props:
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       description: 'The Hexagon'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       description: 'The Federal Republic'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       description: 'The Boot'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       description: 'The Bull Skin'
       value: 'ES'
   class: 'w-full'
@@ -128,14 +142,19 @@ externalTypes:
 props:
   items:
     - - label: 'France'
+        icon: 'i-bx24-outline-location'
         value: 'FR'
       - label: 'Germany'
+        icon: 'i-bx24-outline-location'
         value: 'DE'
       - label: 'Italy'
+        icon: 'i-bx24-outline-location'
         value: 'IT'
     - - label: 'Brazil'
+        icon: 'i-bx24-outline-location'
         value: 'BR'
       - label: 'Argentina'
+        icon: 'i-bx24-outline-location'
         value: 'AR'
   class: 'w-full'
 ---
@@ -161,12 +180,16 @@ props:
   multiple: true
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       value: 'ES'
   class: 'w-full'
 ---
@@ -194,12 +217,16 @@ props:
   valueKey: 'value'
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       value: 'ES'
   class: 'w-full'
 ---
@@ -223,18 +250,25 @@ externalTypes:
 props:
   filter:
     placeholder: 'Фильтр...'
+    icon: 'i-bx24-main-search-2'
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       value: 'ES'
     - label: 'Netherlands'
+      icon: 'i-bx24-outline-location'
       value: 'NL'
     - label: 'Poland'
+      icon: 'i-bx24-outline-location'
       value: 'PL'
   class: 'w-full'
 ---
@@ -253,8 +287,6 @@ ignore:
   - valueKey
   - class
   - selectedIcon
-cast:
-  selectedIcon: 'RocketIcon'
 external:
   - items
   - modelValue
@@ -262,16 +294,20 @@ externalTypes:
   - ListboxItem[]
 props:
   modelValue: 'FR'
-  selectedIcon: 'RocketIcon'
+  selectedIcon: i-bx24-main-rocket
   valueKey: 'value'
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       value: 'ES'
   class: 'w-full'
 ---
@@ -296,12 +332,16 @@ props:
   size: xl
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       value: 'ES'
   class: 'w-full'
 ---
@@ -326,8 +366,10 @@ props:
   loading: true
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
   class: 'w-full'
 ---
@@ -352,12 +394,16 @@ props:
   disabled: true
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       value: 'ES'
   class: 'w-full'
 ---
@@ -455,15 +501,19 @@ externalTypes:
 props:
   items:
     - label: 'France'
+      icon: 'i-bx24-outline-location'
       description: 'The Hexagon'
       value: 'FR'
     - label: 'Germany'
+      icon: 'i-bx24-outline-location'
       description: 'The Federal Republic'
       value: 'DE'
     - label: 'Italy'
+      icon: 'i-bx24-outline-location'
       description: 'The Boot'
       value: 'IT'
     - label: 'Spain'
+      icon: 'i-bx24-outline-location'
       description: 'The Bull Skin'
       value: 'ES'
   class: 'w-full'

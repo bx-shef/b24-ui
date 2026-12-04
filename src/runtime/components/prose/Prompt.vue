@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/prose/prompt'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { ComponentConfig } from '../../types/tv'
 
 type ProsePrompt = ComponentConfig<typeof theme, AppConfig, 'prompt', 'b24ui.prose'>
@@ -19,7 +19,7 @@ export interface ProsePromptProps {
    * for string names use `iconName` instead.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * Resolved through the icon registry (`dictionary/iconRegistry.ts`)
    * with a fallback to short aliases (`dictionary/icons.ts`).
@@ -49,7 +49,7 @@ import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { extractPromptText, resolveIcon } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 import B24Button from '../Button.vue'
 
 defineOptions({ inheritAttrs: false })

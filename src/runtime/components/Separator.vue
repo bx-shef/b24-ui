@@ -3,7 +3,7 @@ import type { SeparatorProps as _SeparatorProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/separator'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -21,7 +21,7 @@ export interface SeparatorProps extends Pick<_SeparatorProps, 'decorative'> {
    * Display an icon on the separator.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * Display an avatar on the separator
    */

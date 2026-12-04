@@ -34,7 +34,11 @@ concurrency:
 
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    # Закреплено: ubuntu-latest стал 26.04, а Playwright 1.56 (playwright-core из
+    # каталога) не ставит на него Chromium — «Playwright does not support chromium
+    # on ubuntu26.04-x64», ночной прогон падал с 26.11. Снять закрепление вместе с
+    # подъёмом Playwright до версии с поддержкой 26.04 (как в docs-image.yml).
+    runs-on: ubuntu-24.04
     # Nobody is watching a nightly run. Two application builds and two page
     # loads take about five minutes; anything past twenty is hung, and the
     # GitHub default would let it sit for six hours before saying so.

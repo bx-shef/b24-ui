@@ -4,6 +4,7 @@ import { join } from 'pathe'
 import type { HookResult, ModuleDependencies } from '@nuxt/schema'
 import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
 import { defu } from 'defu'
+import { icons as bx24 } from '@bxshefby/icons-json'
 import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPlugin, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL } from '@nuxt/kit'
 import type { Bitrix24UIESLintOptions } from './utils/eslint'
 import { registersESLintConfig } from './utils/eslint'
@@ -13,6 +14,7 @@ import { publicComposables } from './imports'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { generateI18nPlugin, getLocaleTags } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
+import { getDictionaryIcons } from './utils/dictionary-icons'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -165,6 +167,26 @@ export default defineNuxtModule<ModuleOptions>({
       '@bitrix24/b24icons-nuxt': {
         defaults: {}
       },
+      // String icons (`icon="i-bx24-outline-check-l"`, `<B24Icon name>`) render through `@nuxt/icon`;
+      // the Bitrix24 collection `bx24` comes registered (bx-shef/b24-ui#69). `defu` appends the
+      // application's own `icon.customCollections` to it.
+      // The whole collection is ~1.2 MB, over `@nuxt/icon`'s 256 KB client bundle limit, so it stays
+      // on the server side, and the client bundle gets only the `bx24` icons the application uses:
+      // `scan` finds them in its files, which keeps them working in a static build (`nuxt generate`)
+      // with no icon API to ask.
+      '@nuxt/icon': {
+        defaults: {
+          // `@nuxt/icon` writes `width: 1em; height: 1em` for every icon. Unlayered, it beats Tailwind's
+          // `size-*` utilities (they live in `@layer utilities`), so `<B24Icon class="size-15">` stayed 1em.
+          // Inside a layer below `utilities` the class wins again.
+          cssLayer: 'components',
+          customCollections: [bx24],
+          clientBundle: {
+            includeCustomCollections: false,
+            scan: true
+          }
+        }
+      },
       '@nuxtjs/mdc': {
         optional: !userUiOptions.mdc,
         defaults: {
@@ -189,12 +211,11 @@ export default defineNuxtModule<ModuleOptions>({
                 'code-group': 'ProseCodeGroup',
                 'code-icon': 'ProseCodeIcon',
                 'code-preview': 'ProseCodePreview',
-                // @todo add
-                // 'code-tree': 'ProseCodeTree',
+                'code-tree': 'ProseCodeTree',
                 'collapsible': 'ProseCollapsible',
                 'field': 'ProseField',
                 'field-group': 'ProseFieldGroup',
-                // 'icon': 'ProseIcon',
+                'icon': 'ProseIcon',
                 'kbd': 'ProseKbd',
                 'note': 'ProseNote',
                 'prompt': 'ProsePrompt',
@@ -231,6 +252,15 @@ export default defineNuxtModule<ModuleOptions>({
     // Isolate root node from portaled components
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
     nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.theme?.prefix ? options.theme.prefix + ':' : ''}isolate`].filter(Boolean).join(' ')
+
+    // The `bx24` icons of the default dictionary go into `@nuxt/icon`'s client bundle: its `scan` skips
+    // `node_modules`, where our components live, and `includeCustomCollections: false` (see
+    // `moduleDependencies`) keeps the rest of the collection out of it.
+    nuxt.hook('icon:clientBundleIcons', (icons) => {
+      for (const name of getDictionaryIcons()) {
+        icons.add(name.replace('bx24-', 'bx24:'))
+      }
+    })
 
     nuxt.hook('vite:extend', async ({ config }) => {
       const plugin = await import('@tailwindcss/vite').then(r => r.default)

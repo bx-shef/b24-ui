@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Cross50Icon from '@bitrix24/b24icons-vue/actions/Cross50Icon'
 </script>
 
 <template>
@@ -12,7 +11,7 @@ import Cross50Icon from '@bitrix24/b24icons-vue/actions/Cross50Icon'
           Popover без закрытия по действию вне окна
         </h2>
 
-        <B24Button color="air-tertiary" :icon="Cross50Icon" @click="close" />
+        <B24Button color="air-tertiary" icon="i-bx24-actions-cross-50" @click="close" />
       </div>
 
       <Placeholder class="size-full min-h-48" />

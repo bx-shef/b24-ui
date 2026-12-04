@@ -4,7 +4,7 @@ import type { DropdownMenuContentProps as RekaDropdownMenuContentProps, Dropdown
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type theme from '#build/b24ui/dropdown-menu'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { DropdownMenuItem, DropdownMenuSlots } from './DropdownMenu.vue'
 import type { InputProps } from './Input.vue'
@@ -29,11 +29,11 @@ interface DropdownMenuContentProps<T extends ArrayOrNested<DropdownMenuItem>> ex
   /**
    * @IconComponent
    */
-  checkedIcon?: IconComponent
+  checkedIcon?: IconProp
   /**
    * @IconComponent
    */
-  externalIcon?: boolean | IconComponent
+  externalIcon?: boolean | IconProp
   filter?: boolean | Omit<InputProps, 'modelValue' | 'defaultValue'>
   filterFields?: string[]
   ignoreFilter?: boolean
@@ -58,9 +58,9 @@ type DropdownMenuContentSlots<
 </script>
 
 <script setup lang="ts" generic="T extends ArrayOrNested<DropdownMenuItem>">
-import { computed, ref, toRef } from 'vue'
+import { computed, ref, toRef, useTemplateRef, watch } from 'vue'
 import { defu } from 'defu'
-import { DropdownMenuPortal, DropdownMenuContent, DropdownMenuItem as RekaDropdownMenuItem, DropdownMenuGroup, DropdownMenuSeparator, DropdownMenuCheckboxItem, DropdownMenuItemIndicator, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuFilter, DropdownMenuArrow } from 'reka-ui'
+import { DropdownMenuPortal, DropdownMenuContent, DropdownMenuItem as RekaDropdownMenuItem, DropdownMenuGroup, DropdownMenuSeparator, DropdownMenuCheckboxItem, DropdownMenuItemIndicator, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuFilter, DropdownMenuArrow, injectDropdownMenuRootContext } from 'reka-ui'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
 // import { useAppConfig } from '#imports'
 import { FieldGroupReset } from '../composables/useFieldGroup'
@@ -71,7 +71,7 @@ import { omit, get, isArrayOfArray, safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Avatar from './Avatar.vue'
@@ -104,6 +104,27 @@ const searchTerm = computed({
 })
 
 const inputProps = toRef(() => defu(props.filter, { placeholder: t('dropdownMenu.search'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
+const inputRef = useTemplateRef('inputRef')
+
+// With `unmountOnHide: false` the content stays mounted while closed, so the input's
+// `autofocus` only runs on the first open. Focus it again on each open, after Reka's own focus.
+function onOpenAutoFocus(event: Event) {
+  if (!props.filter || inputProps.value.autofocus === false || event.defaultPrevented) {
+    return
+  }
+
+  setTimeout(() => inputRef.value?.inputRef?.focus(), inputProps.value.autofocusDelay ?? 0)
+}
+
+// A sub menu's search lives in this component, which stays mounted with the root content
+// when `unmountOnHide` is `false`. Reset it when the menu opens again, as a remount would.
+if (props.sub) {
+  watch(injectDropdownMenuRootContext().open, (open) => {
+    if (open) {
+      _searchTerm.value = ''
+    }
+  })
+}
 
 const portalProps = usePortal(toRef(() => props.portal))
 // @memo we not use^ loadingIcon, size
@@ -247,9 +268,11 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
         data-slot="content"
         :class="props.b24ui.content({ class: [props.b24uiOverride?.content, props.class] })"
         v-bind="contentProps"
+        @open-auto-focus="onOpenAutoFocus"
       >
         <DropdownMenu.Filter v-if="!!props.filter" v-model="searchTerm" as-child>
           <B24Input
+            ref="inputRef"
             no-border
             autofocus
             autocomplete="off"

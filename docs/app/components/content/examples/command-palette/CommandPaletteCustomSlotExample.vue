@@ -1,31 +1,26 @@
 <script setup lang="ts">
-import UserMaskIcon from '@bitrix24/b24icons-vue/outline/UserMaskIcon'
-import CreditDebitCardIcon from '@bitrix24/b24icons-vue/main/CreditDebitCardIcon'
-import NotificationIcon from '@bitrix24/b24icons-vue/outline/NotificationIcon'
-import LockLIcon from '@bitrix24/b24icons-vue/outline/LockLIcon'
-
 const groups = [
   {
     id: 'settings',
     items: [
       {
         label: 'Профиль',
-        icon: UserMaskIcon,
+        icon: 'i-bx24-outline-user-mask',
         kbds: ['meta', 'P']
       },
       {
         label: 'Оплата',
-        icon: CreditDebitCardIcon,
+        icon: 'i-bx24-main-credit-debit-card',
         kbds: ['meta', 'B'],
         slot: 'billing' as const
       },
       {
         label: 'Уведомления',
-        icon: NotificationIcon
+        icon: 'i-bx24-outline-notification'
       },
       {
         label: 'Безопасность',
-        icon: LockLIcon
+        icon: 'i-bx24-outline-lock-l'
       }
     ]
   },

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
-
 const value = ref<File[]>([])
 
 const toast = useToast()
@@ -18,7 +16,7 @@ function onReject(files: File[]) {
   <B24FileUpload
     v-model="value"
     accept="image/*"
-    :icon="ImageIcon"
+    icon="i-bx24-outline-image"
     label="Перетащите изображения сюда"
     description="SVG, PNG, JPG или GIF"
     multiple

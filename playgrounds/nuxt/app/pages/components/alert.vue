@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { ButtonProps } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/alert'
-import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -23,13 +21,13 @@ const airColors = computed(() => {
 const data = {
   title: 'Heads up!',
   description: 'Let\'s signal the manager that the deal is not moving, the manager does not call the client back and does not respond to his messages. Let\'s assign a task to the manager on behalf of the manager.',
-  icon: SignIcon,
+  icon: 'i-bx24-main-sign',
   close: true
 }
 
 const action = () => [
   {
-    icon: MoreMIcon,
+    icon: 'i-bx24-outline-more-m',
     color: 'air-secondary-no-accent' as ButtonProps['color'],
     onClick() {
       console.log('Action 3 clicked')
@@ -62,7 +60,7 @@ const multipleActions = () => [
   {
     label: 'And one more',
     color: 'air-secondary' as ButtonProps['color'],
-    icon: SignIcon,
+    icon: 'i-bx24-main-sign',
     onClick() {
       console.log('And one more clicked')
     }
@@ -70,7 +68,7 @@ const multipleActions = () => [
   {
     label: 'Last one',
     color: 'air-secondary-no-accent' as ButtonProps['color'],
-    icon: MoreMIcon,
+    icon: 'i-bx24-outline-more-m',
     onClick() {
       console.log('Last one clicked')
     }

@@ -87,7 +87,7 @@ CommandPalette фильтрует группы и ранжирует подхо�
 - `items?: CommandPaletteItem[]`{lang="ts-type"}
 - [`ignoreFilter?: boolean`{lang="ts-type"}](#with-ignore-filter)
 - [`postFilter?: (searchTerm: string, items: T[]) => T[]`{lang="ts-type"}](#with-post-filtered-items)
-- `highlightedIcon?: IconComponent`{lang="ts-type"}
+- `highlightedIcon?: IconProp`{lang="ts-type"}
 
 ::caution
 У каждой группы должен быть `id`, иначе группа игнорируется.
@@ -98,7 +98,7 @@ CommandPalette фильтрует группы и ранжирует подхо�
 - `prefix?: string`{lang="ts-type"}
 - `label?: string`{lang="ts-type"}
 - `suffix?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `chip?: ChipProps`{lang="ts-type"}
 - `kbds?: string[] | KbdProps[]`{lang="ts-type"}
@@ -241,8 +241,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -271,8 +274,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -294,18 +300,19 @@ external:
   - groups
 externalTypes:
   - CommandPaletteGroup[]
-cast:
-  icon: 'RocketIcon'
 class: '!p-0'
 props:
   autofocus: false
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   groups:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -330,8 +337,6 @@ external:
   - modelValue
 externalTypes:
   - CommandPaletteGroup[]
-cast:
-  selectedIcon: 'RocketIcon'
 class: '!p-0'
 props:
   multiple: true
@@ -342,7 +347,7 @@ props:
       avatar:
         src: 'https://github.com/bitrix24.png'
         loading: lazy
-  selectedIcon: 'RocketIcon'
+  selectedIcon: i-bx24-main-rocket
   groups:
     - id: 'users'
       label: 'Пользователи'
@@ -384,20 +389,22 @@ external:
   - groups
 externalTypes:
   - CommandPaletteGroup[]
-cast:
-  trailingIcon: 'RocketIcon'
 class: '!p-0'
 props:
   autofocus: false
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   groups:
     - id: 'actions'
       items:
         - label: 'Поделиться'
+          icon: 'i-bx24-outline-share'
           children:
             - label: 'Почта'
+              icon: 'i-bx24-outline-mail'
             - label: 'Копировать'
+              icon: 'i-bx24-outline-copy'
             - label: 'Ссылка'
+              icon: 'i-bx24-outline-link'
   class: 'flex-1'
 ---
 ::
@@ -426,8 +433,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -461,8 +471,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -496,8 +509,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -516,8 +532,6 @@ ignore:
   - groups
   - closeIcon
   - icon
-cast:
-  closeIcon: 'RocketIcon'
 external:
   - groups
 externalTypes:
@@ -526,13 +540,16 @@ class: '!p-0'
 props:
   autofocus: false
   close: true
-  closeIcon: 'RocketIcon'
+  closeIcon: i-bx24-main-rocket
   groups:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::
@@ -566,10 +583,14 @@ props:
     - id: 'actions'
       items:
         - label: 'Поделиться'
+          icon: 'i-bx24-outline-share'
           children:
             - label: 'Почта'
+              icon: 'i-bx24-outline-mail'
             - label: 'Копировать'
+              icon: 'i-bx24-outline-copy'
             - label: 'Ссылка'
+              icon: 'i-bx24-outline-link'
   class: 'flex-1'
 ---
 ::
@@ -588,8 +609,6 @@ ignore:
   - groups
   - back
   - backIcon
-cast:
-  backIcon: 'RocketIcon'
 external:
   - groups
 externalTypes:
@@ -598,15 +617,19 @@ class: '!p-0'
 props:
   autofocus: false
   back: true
-  backIcon: 'RocketIcon'
+  backIcon: i-bx24-main-rocket
   groups:
     - id: 'actions'
       items:
         - label: 'Поделиться'
+          icon: 'i-bx24-outline-share'
           children:
             - label: 'Почта'
+              icon: 'i-bx24-outline-mail'
             - label: 'Копировать'
+              icon: 'i-bx24-outline-copy'
             - label: 'Ссылка'
+              icon: 'i-bx24-outline-link'
   class: 'flex-1'
 ---
 ::
@@ -635,8 +658,11 @@ props:
     - id: 'apps'
       items:
         - label: 'Календарь'
+          icon: 'i-bx24-outline-calendar'
         - label: 'Музыка'
+          icon: 'i-bx24-outline-music'
         - label: 'Карты'
+          icon: 'i-bx24-outline-map'
   class: 'flex-1'
 ---
 ::

@@ -12,6 +12,7 @@ import { beforeEach, describe, it, expect, vi } from 'vitest'
 const state = vi.hoisted(() => ({ config: {} as Record<string, unknown>, provider: vi.fn(), responses: [] as unknown[] }))
 
 vi.mock('../../docs/server/utils/chatTools', () => ({ chatTools: {} }))
+vi.mock('../../docs/server/utils/chatSdkTools', () => ({ createSdkTools: () => ({}) }))
 vi.mock('../../docs/server/utils/chatModel', () => ({
   createChatModel: (options: unknown) => {
     state.provider(options)
@@ -31,7 +32,7 @@ vi.mock('ai', () => ({
   dynamicTool: (tool: unknown) => tool,
   jsonSchema: (schema: unknown) => schema,
   smoothStream: () => undefined,
-  isStepCount: () => undefined,
+  isStepCount: (count: number) => ({ count }),
   consumeStream: () => undefined,
   APICallError: { isInstance: () => false }
 }))
@@ -44,6 +45,8 @@ vi.stubGlobal('setResponseHeader', (event: any, name: string, value: unknown) =>
 })
 
 import { resolveChatConfig } from '../../docs/server/utils/chatConfig'
+import { CHAT_MAX_STEPS, CHAT_TOOL_STEPS, FINAL_STEP_NOTE } from '../../docs/server/utils/chatSteps'
+import { ToolLoopAgent } from 'ai'
 
 // Маршруты грузятся по пути из переменной: иначе корневой vue-tsc втянул бы их в свою программу,
 // а автоимпортов Nitro (defineEventHandler, createError, …) там нет — их проверяет `nuxt typecheck docs`.
@@ -77,6 +80,32 @@ beforeEach(() => {
 })
 
 describe('docs chat route', () => {
+  it('texts for the model do not carry stale facts (bx-shef/b24-ui#116)', () => {
+    for (const file of ['docs/server/api/ai.post.ts', 'docs/server/utils/bx24Icons.ts', 'docs/server/mcp/tools/b24-ui-get-icon.ts']) {
+      const source = readFileSync(resolve(process.cwd(), file), 'utf-8')
+      expect(source, file).not.toMatch(/b24-ui#69/)
+    }
+    expect(readFileSync(resolve(process.cwd(), 'docs/server/api/ai.post.ts'), 'utf-8')).toContain('@bxshefby/b24ui-nuxt')
+  })
+
+  it('the last step has no tools, so a long tool run still ends with text (bx-shef/b24-ui#116)', async () => {
+    vi.mocked(ToolLoopAgent).mockClear()
+    expect(await status(makeEvent(ok))).toBe(200)
+    const options: any = vi.mocked(ToolLoopAgent).mock.calls[0]![0]
+    expect(options.stopWhen).toEqual({ count: CHAT_MAX_STEPS })
+    expect(typeof options.prepareStep).toBe('function')
+    expect(CHAT_MAX_STEPS).toBe(CHAT_TOOL_STEPS + 1)
+    // шаги 0..N-1 — с инструментами, шаг N (последний из CHAT_MAX_STEPS) — toolChoice none
+    for (let step = 0; step < CHAT_TOOL_STEPS; step++) expect(options.prepareStep({ stepNumber: step })).toBeUndefined()
+    const last = options.prepareStep({ stepNumber: CHAT_MAX_STEPS - 1 })
+    expect(last.toolChoice).toBe('none')
+    expect(last.activeTools).toEqual([])
+    expect(last.instructions).toContain(options.instructions)
+    expect(last.instructions).toContain(FINAL_STEP_NOTE)
+    // в потоке — фильтр разметки вызовов перед сглаживанием
+    expect(state.responses.at(-1)).toMatchObject({ experimental_transform: [expect.any(Function), undefined] })
+  })
+
   it.each(['', '   ', undefined])('is off without a key (%j): 404 and the provider is never built', async (key) => {
     state.config.deepseekApiKey = key
 

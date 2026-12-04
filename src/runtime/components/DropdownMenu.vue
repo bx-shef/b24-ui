@@ -4,7 +4,7 @@ import type { DropdownMenuRootProps, DropdownMenuRootEmits, DropdownMenuContentP
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/dropdown-menu'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { InputProps } from './Input.vue'
 import type { KbdProps } from './Kbd.vue'
@@ -20,7 +20,7 @@ export interface DropdownMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'cust
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   color?: DropdownMenu['variants']['color']
   avatar?: AvatarProps
   content?: Omit<DropdownMenuContentProps, 'as' | 'asChild' | 'forceMount'> & { class?: any } & Partial<EmitsToProps<DropdownMenuContentEmits>>
@@ -55,14 +55,14 @@ export interface DropdownMenuProps<T extends ArrayOrNested<DropdownMenuItem> = A
    * @defaultValue icons.check
    * @IconComponent
    */
-  checkedIcon?: IconComponent
+  checkedIcon?: IconProp
   /**
    * The icon displayed when the item is an external link.
    * Set to `false` to hide the external icon.
    * @defaultValue icons.external
    * @IconComponent
    */
-  externalIcon?: boolean | IconComponent
+  externalIcon?: boolean | IconProp
   /**
    * The content of the menu.
    * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8 }
@@ -154,7 +154,8 @@ const _props = withDefaults(defineProps<DropdownMenuProps<T>>(), {
   labelKey: 'label',
   descriptionKey: 'description',
   filter: false,
-  ignoreFilter: false
+  ignoreFilter: false,
+  unmountOnHide: true
 })
 const emits = defineEmits<DropdownMenuEmits>()
 const slots = defineSlots<DropdownMenuSlots<T>>()
@@ -165,7 +166,7 @@ const props = useComponentProps<DropdownMenuProps<T>>('dropdownMenu', _props)
 
 const appConfig = useAppConfig() as DropdownMenu['AppConfig']
 
-const rootProps = useForwardProps(props, ['defaultOpen', 'open', 'modal'], emits)
+const rootProps = useForwardProps(props, ['defaultOpen', 'open', 'modal', 'unmountOnHide'], emits)
 const contentProps = toRef(() => defu(props.content, { side: 'bottom', align: 'center', sideOffset: 8, collisionPadding: 8 }) as DropdownMenuContentProps)
 const arrowProps = toRef(() => defu(typeof props.arrow === 'boolean' ? {} : props.arrow, { width: 20, height: 10 }) as DropdownMenuArrowProps)
 const getProxySlots = () => omit(slots, ['default'])

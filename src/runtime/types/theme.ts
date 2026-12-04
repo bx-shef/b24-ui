@@ -29,20 +29,20 @@ export type ThemeUI = {
 export interface ThemeDefaults {
   accordion?: Partial<ComponentTypes.AccordionProps>
   alert?: Partial<ComponentTypes.AlertProps>
-  // authForm?: Partial<ComponentTypes.AuthFormProps>
+  authForm?: Partial<ComponentTypes.AuthFormProps>
   avatar?: Partial<ComponentTypes.AvatarProps>
   avatarGroup?: Partial<ComponentTypes.AvatarGroupProps>
   badge?: Partial<ComponentTypes.BadgeProps>
   banner?: Partial<ComponentTypes.BannerProps>
-  // blogPost?: Partial<ComponentTypes.BlogPostProps>
-  // blogPosts?: Partial<ComponentTypes.BlogPostsProps>
+  blogPost?: Partial<ComponentTypes.BlogPostProps>
+  blogPosts?: Partial<ComponentTypes.BlogPostsProps>
   breadcrumb?: Partial<ComponentTypes.BreadcrumbProps>
   button?: Partial<ComponentTypes.ButtonProps>
   calendar?: Partial<ComponentTypes.CalendarProps>
   card?: Partial<ComponentTypes.CardProps>
-  // carousel?: Partial<ComponentTypes.CarouselProps>
-  // changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
-  // changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
+  carousel?: Partial<ComponentTypes.CarouselProps>
+  changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
+  changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
@@ -60,7 +60,7 @@ export interface ThemeDefaults {
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
   container?: Partial<ComponentTypes.ContainerProps>
-  // contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
+  contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
   contentSearch?: Partial<ComponentTypes.ContentSearchProps>
   contentSearchButton?: Partial<ComponentTypes.ContentSearchButtonProps>
   contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
@@ -104,31 +104,32 @@ export interface ThemeDefaults {
   kbd?: Partial<ComponentTypes.KbdProps>
   listbox?: Partial<ComponentTypes.ListboxProps>
   main?: Partial<ComponentTypes.MainProps>
-  // marquee?: Partial<ComponentTypes.MarqueeProps>
+  marquee?: Partial<ComponentTypes.MarqueeProps>
   modal?: Partial<ComponentTypes.ModalProps>
   navigationMenu?: Partial<ComponentTypes.NavigationMenuProps>
   page?: Partial<ComponentTypes.PageProps>
-  // pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
+  pageAnchors?: Partial<ComponentTypes.PageAnchorsProps>
   pageAside?: Partial<ComponentTypes.PageAsideProps>
   pageBody?: Partial<ComponentTypes.PageBodyProps>
-  // pageCTA?: Partial<ComponentTypes.PageCTAProps>
+  pageCTA?: Partial<ComponentTypes.PageCTAProps>
   pageCard?: Partial<ComponentTypes.PageCardProps>
   pageCardGroup?: Partial<ComponentTypes.PageCardGroupProps>
   pageColumns?: Partial<ComponentTypes.PageColumnsProps>
   pageFeature?: Partial<ComponentTypes.PageFeatureProps>
   pageGrid?: Partial<ComponentTypes.PageGridProps>
   pageHeader?: Partial<ComponentTypes.PageHeaderProps>
-  // pageHero?: Partial<ComponentTypes.PageHeroProps>
+  pageHero?: Partial<ComponentTypes.PageHeroProps>
   pageLinks?: Partial<ComponentTypes.PageLinksProps>
   pageList?: Partial<ComponentTypes.PageListProps>
-  // pageLogos?: Partial<ComponentTypes.PageLogosProps>
+  pageLogos?: Partial<ComponentTypes.PageLogosProps>
   pageSection?: Partial<ComponentTypes.PageSectionProps>
   pagination?: Partial<ComponentTypes.PaginationProps>
   pinInput?: Partial<ComponentTypes.PinInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>
-  // pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
-  // pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
-  // pricingTable?: Partial<ComponentTypes.PricingTableProps>
+  pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
+  pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
+  pricingTable?: Partial<ComponentTypes.PricingTableProps>
+  barList?: Partial<ComponentTypes.BarListProps>
   progress?: Partial<ComponentTypes.ProgressProps>
   progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
   /**
@@ -146,6 +147,7 @@ export interface ThemeDefaults {
     code?: Partial<ComponentTypes.ProseCodeProps>
     codeCollapse?: Partial<ComponentTypes.ProseCodeCollapseProps>
     codeGroup?: Partial<ComponentTypes.ProseCodeGroupProps>
+    codeTree?: Partial<ComponentTypes.ProseCodeTreeProps>
     collapsible?: Partial<ComponentTypes.ProseCollapsibleProps>
     field?: Partial<ComponentTypes.ProseFieldProps>
     fieldGroup?: Partial<ComponentTypes.ProseFieldGroupProps>
@@ -153,6 +155,7 @@ export interface ThemeDefaults {
     h2?: Partial<ComponentTypes.ProseH2Props>
     h3?: Partial<ComponentTypes.ProseH3Props>
     h4?: Partial<ComponentTypes.ProseH4Props>
+    icon?: Partial<ComponentTypes.ProseIconProps>
     img?: Partial<ComponentTypes.ProseImgProps>
     pre?: Partial<ComponentTypes.ProsePreProps>
     prompt?: Partial<ComponentTypes.ProsePromptProps>
@@ -172,6 +175,7 @@ export interface ThemeDefaults {
   slideover?: Partial<ComponentTypes.SlideoverProps>
   // slider?: Partial<ComponentTypes.SliderProps> - move to range
   splitter?: Partial<ComponentTypes.SplitterProps>
+  stat?: Partial<ComponentTypes.StatProps>
   stepper?: Partial<ComponentTypes.StepperProps>
   switch?: Partial<ComponentTypes.SwitchProps>
   table?: Partial<ComponentTypes.TableProps>
@@ -183,7 +187,7 @@ export interface ThemeDefaults {
   toggle?: Partial<ComponentTypes.ToggleProps>
   toggleGroup?: Partial<ComponentTypes.ToggleGroupProps>
   tooltip?: Partial<ComponentTypes.TooltipProps>
-  // tree?: Partial<ComponentTypes.TreeProps>
+  tree?: Partial<ComponentTypes.TreeProps>
   user?: Partial<ComponentTypes.UserProps>
   // custom ////
   advice?: Partial<ComponentTypes.AdviceProps>

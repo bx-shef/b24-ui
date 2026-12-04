@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
 import { refDebounced } from '@vueuse/core'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
 
 const searchTerm = ref('')
 const searchTermDebounced = refDebounced(searchTerm, 200)
@@ -31,7 +29,7 @@ function onOpen() {
     v-model:search-term="searchTerm"
     :items="users || []"
     :filter="{
-      icon: SearchIcon,
+      icon: 'i-bx24-outline-search',
       loading: status === 'pending'
     }"
     ignore-filter
@@ -39,6 +37,6 @@ function onOpen() {
     :b24ui="{ content: 'w-48', viewport: 'w-48' }"
     @update:open="onOpen"
   >
-    <B24Button label="Открыть" :icon="HamburgerMenuIcon" />
+    <B24Button label="Открыть" icon="i-bx24-outline-hamburger-menu" />
   </B24DropdownMenu>
 </template>

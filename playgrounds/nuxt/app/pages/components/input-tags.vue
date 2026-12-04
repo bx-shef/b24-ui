@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/input-tags'
-import ALetterIcon from '@bitrix24/b24icons-vue/main/ALetterIcon'
-import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -67,8 +65,8 @@ const tags = ref(['Bitrix24', 'Crm'])
         class="w-full"
       />
       <B24InputTags v-model="tags" placeholder="Trailing loading..." v-bind="{ ...singleAttrs, ...props }" class="w-full" />
-      <B24InputTags v-model="tags" :icon="ALetterIcon" placeholder="Icon" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
-      <B24InputTags v-model="tags" :trailing-icon="Search2Icon" placeholder="Trailing icon" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
+      <B24InputTags v-model="tags" icon="i-bx24-main-a-letter" placeholder="Icon" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
+      <B24InputTags v-model="tags" trailing-icon="i-bx24-main-search-2" placeholder="Trailing icon" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24InputTags v-model="tags" :avatar="{ src: '/avatar/employee.png' }" placeholder="Avatar" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
     </Matrix>
   </PlaygroundPage>

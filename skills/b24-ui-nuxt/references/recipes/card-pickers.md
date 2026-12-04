@@ -19,16 +19,13 @@
 
 ```vue
 <script setup lang="ts">
-import TableIcon from '@bitrix24/b24icons-vue/main/TableIcon'
-import ListIcon from '@bitrix24/b24icons-vue/main/ListIcon'
-import KanbanIcon from '@bitrix24/b24icons-vue/outline/KanbanIcon'
 
 const layout = ref('table')
 
 const items = [
-  { value: 'table',   icon: TableIcon,   label: 'Table',   description: 'Compact rows with the key metrics in columns' },
-  { value: 'list',    icon: ListIcon,    label: 'List',    description: 'Dense rows, best for scanning many records' },
-  { value: 'kanban',  icon: KanbanIcon,  label: 'Kanban',  description: 'Columns by stage, drag-and-drop between them' }
+  { value: 'table',   icon: 'i-bx24-main-table',   label: 'Таблица',   description: 'Компактные строки с ключевыми показателями в колонках' },
+  { value: 'list',    icon: 'i-bx24-main-list',    label: 'Список',    description: 'Плотные строки — удобно просматривать много записей' },
+  { value: 'kanban',  icon: 'i-bx24-outline-kanban',  label: 'Канбан',  description: 'Колонки по стадиям, перетаскивание между ними' }
 ]
 </script>
 
@@ -36,7 +33,7 @@ const items = [
   <B24PageCardGroup
     v-model="layout"
     :items="items"
-    legend="Default view"
+    legend="Вид по умолчанию"
     color="air-primary"
     :columns="3"
   />
@@ -47,18 +44,14 @@ const items = [
 
 ```vue
 <script setup lang="ts">
-import PhoneUpIcon from '@bitrix24/b24icons-vue/outline/PhoneUpIcon'
-import MailIcon from '@bitrix24/b24icons-vue/main/MailIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import CardIcon from '@bitrix24/b24icons-vue/outline/CardIcon'
 
 const enabled = ref<string[]>(['callback', 'feedback'])
 
 const items = [
-  { value: 'callback', category: 'Customer communications', icon: PhoneUpIcon, label: 'Callback',        description: 'Capture the phone number and start a callback' },
-  { value: 'contacts', category: 'Customer communications', icon: MailIcon,    label: 'Contact details', description: 'Collect phone, email and client name' },
-  { value: 'feedback', category: 'Customer communications', icon: AiStarsIcon, label: 'Feedback',        description: 'Gather customer reviews' },
-  { value: 'pay',      category: 'Sales',                   icon: CardIcon,    label: 'Payment',         description: 'Take payment right from the form' }
+  { value: 'callback', category: 'Общение с клиентами', icon: 'i-bx24-outline-phone-up', label: 'Обратный звонок',        description: 'Получить номер и заказать обратный звонок' },
+  { value: 'contacts', category: 'Общение с клиентами', icon: 'i-bx24-main-mail',    label: 'Контактные данные', description: 'Собрать телефон, e-mail и имя клиента' },
+  { value: 'feedback', category: 'Общение с клиентами', icon: 'i-bx24-outline-ai-stars', label: 'Обратная связь',        description: 'Собрать отзывы клиентов' },
+  { value: 'pay',      category: 'Продажи',                 icon: 'i-bx24-outline-card',    label: 'Оплата',         description: 'Принять оплату прямо из формы' }
 ]
 </script>
 
@@ -83,7 +76,7 @@ const items = [
 `B24PageCardGroup` учитывает `useFormField`, поэтому встраивается в `B24Form` / `B24FormField` как любое другое поле. Оберните его, чтобы показать подпись и ошибку:
 
 ```vue
-<B24FormField label="Default view" name="layout" required>
+<B24FormField label="Вид по умолчанию" name="layout" required>
   <B24PageCardGroup v-model="state.layout" :items="items" />
 </B24FormField>
 ```
@@ -109,19 +102,17 @@ const items = [
 ```
 
 ```ts
-import TableIcon from '@bitrix24/b24icons-vue/main/TableIcon'
-import ListIcon from '@bitrix24/b24icons-vue/main/ListIcon'
 
 // Режим аватара (цветной круг вокруг иконки) — иконка внутри `avatar.icon`
 const items = [
-  { value: 'table', avatar: { color: 'air-primary-success', icon: TableIcon }, label: 'Table', description: '...' },
-  { value: 'list',  avatar: { color: 'air-primary-warning', icon: ListIcon },  label: 'List',  description: '...' }
+  { value: 'table', avatar: { color: 'air-primary-success', icon: 'i-bx24-main-table' }, label: 'Таблица', description: '...' },
+  { value: 'list',  avatar: { color: 'air-primary-warning', icon: 'i-bx24-main-list' },  label: 'Список',  description: '...' }
 ]
 
 // Режим простой иконки (без круга) — побеждает `icon` верхнего уровня, `avatar` (если есть) игнорируется
 const compact = [
-  { value: 'table', icon: TableIcon, label: 'Table', description: '...' },
-  { value: 'list',  icon: ListIcon,  label: 'List',  description: '...' }
+  { value: 'table', icon: 'i-bx24-main-table', label: 'Таблица', description: '...' },
+  { value: 'list',  icon: 'i-bx24-main-list',  label: 'Список',  description: '...' }
 ]
 ```
 

@@ -7,40 +7,6 @@ import { Emoji, gitHubEmojis } from '@tiptap/extension-emoji'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { ImageUpload } from '../../components/editor/EditorImageUploadExtension'
 import EditorLinkPopover from '../../components/editor/EditorLinkPopover.vue'
-import UndoIcon from '@bitrix24/b24icons-vue/outline/UndoIcon'
-import RedoIcon from '@bitrix24/b24icons-vue/outline/RedoIcon'
-import MentionIcon from '@bitrix24/b24icons-vue/outline/MentionIcon'
-import SmileIcon from '@bitrix24/b24icons-vue/outline/SmileIcon'
-import HeaderIcon from '@bitrix24/b24icons-vue/editor/HeaderIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import NumberedListIcon from '@bitrix24/b24icons-vue/outline/NumberedListIcon'
-import QuoteIcon from '@bitrix24/b24icons-vue/outline/QuoteIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-import HrIcon from '@bitrix24/b24icons-vue/editor/HrIcon'
-import TextIcon from '@bitrix24/b24icons-vue/outline/TextIcon'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
-import UnderlineIcon from '@bitrix24/b24icons-vue/outline/UnderlineIcon'
-import StrikethroughIcon from '@bitrix24/b24icons-vue/outline/StrikethroughIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
-import AlignLeftIcon from '@bitrix24/b24icons-vue/outline/AlignLeftIcon'
-import AlignCenterIcon from '@bitrix24/b24icons-vue/outline/AlignCenterIcon'
-import AlignRightIcon from '@bitrix24/b24icons-vue/outline/AlignRightIcon'
-import AlignJustifyIcon from '@bitrix24/b24icons-vue/outline/AlignJustifyIcon'
-import DownloadIcon from '@bitrix24/b24icons-vue/outline/DownloadIcon'
-import RefreshIcon from '@bitrix24/b24icons-vue/outline/RefreshIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
-import RepeatIcon from '@bitrix24/b24icons-vue/outline/RepeatIcon'
-import ResumeIcon from '@bitrix24/b24icons-vue/outline/ResumeIcon'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
-import CopyFileIcon from '@bitrix24/b24icons-vue/crm/CopyFileIcon'
-import ArrowTopLIcon from '@bitrix24/b24icons-vue/outline/ArrowTopLIcon'
-import ArrowDownLIcon from '@bitrix24/b24icons-vue/outline/ArrowDownLIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
-import DragLIcon from '@bitrix24/b24icons-vue/outline/DragLIcon'
-import TaskListIcon from '@bitrix24/b24icons-vue/outline/TaskListIcon'
 
 const content = ref(`# Bitrix24 UI: A Modern UI Library
 
@@ -118,32 +84,32 @@ const toolbarItems = computed(() => [
   [
     {
       kind: 'undo',
-      icon: UndoIcon,
+      icon: 'i-bx24-outline-undo',
       tooltip: { text: 'Undo' }
     },
     {
       kind: 'redo',
-      icon: RedoIcon,
+      icon: 'i-bx24-outline-redo',
       tooltip: { text: 'Redo' }
     }
   ],
   [
     {
       kind: 'suggestion',
-      icon: TaskListIcon
+      icon: 'i-bx24-outline-task-list'
     },
     {
       kind: 'mention',
-      icon: MentionIcon
+      icon: 'i-bx24-outline-mention'
     },
     {
       kind: 'emoji',
-      icon: SmileIcon
+      icon: 'i-bx24-outline-smile'
     }
   ],
   [
     {
-      icon: HeaderIcon,
+      icon: 'i-bx24-editor-header',
       tooltip: { text: 'Headings' },
       items: [
         {
@@ -174,38 +140,38 @@ const toolbarItems = computed(() => [
       ]
     },
     {
-      icon: BulletedListIcon,
+      icon: 'i-bx24-outline-bulleted-list',
       tooltip: { text: 'Lists' },
       items: [
         {
           kind: 'bulletList',
-          icon: BulletedListIcon,
+          icon: 'i-bx24-outline-bulleted-list',
           label: 'Bullet List'
         }, {
           kind: 'orderedList',
-          icon: NumberedListIcon,
+          icon: 'i-bx24-outline-numbered-list',
           label: 'Ordered List'
         }
       ]
     },
     {
       kind: 'blockquote',
-      icon: QuoteIcon,
+      icon: 'i-bx24-outline-quote',
       tooltip: { text: 'Blockquote' }
     },
     {
       kind: 'codeBlock',
-      icon: CodeIcon,
+      icon: 'i-bx24-common-service-code',
       tooltip: { text: 'Code Block' }
     },
     {
       kind: 'horizontalRule',
-      icon: HrIcon,
+      icon: 'i-bx24-editor-hr',
       tooltip: { text: 'Horizontal Rule' }
     },
     {
       kind: 'paragraph',
-      icon: TextIcon,
+      icon: 'i-bx24-outline-text',
       tooltip: { text: 'Paragraph' }
     }
   ],
@@ -213,73 +179,73 @@ const toolbarItems = computed(() => [
     {
       kind: 'mark',
       mark: 'bold',
-      icon: BoldIcon,
+      icon: 'i-bx24-outline-bold',
       tooltip: { text: 'Bold' }
     },
     {
       kind: 'mark',
       mark: 'italic',
-      icon: ItalicIcon,
+      icon: 'i-bx24-outline-italic',
       tooltip: { text: 'Italic' }
     },
     {
       kind: 'mark',
       mark: 'underline',
-      icon: UnderlineIcon,
+      icon: 'i-bx24-outline-underline',
       tooltip: { text: 'Underline' }
     },
     {
       kind: 'mark',
       mark: 'strike',
-      icon: StrikethroughIcon,
+      icon: 'i-bx24-outline-strikethrough',
       tooltip: { text: 'Strikethrough' }
     },
     {
       kind: 'mark',
       mark: 'code',
-      icon: DeveloperResourcesIcon,
+      icon: 'i-bx24-outline-developer-resources',
       tooltip: { text: 'Code' }
     }
   ],
   [
     {
       slot: 'link' as const,
-      icon: LinkIcon
+      icon: 'i-bx24-outline-link'
     },
     {
       kind: 'imageUpload',
-      icon: ImageIcon,
+      icon: 'i-bx24-outline-image',
       tooltip: { text: 'Image' }
     }
   ],
   [
     {
-      icon: AlignJustifyIcon,
+      icon: 'i-bx24-outline-align-justify',
       tooltip: { text: 'Text Align' },
       content: { align: 'end' },
       items: [
         {
           kind: 'textAlign',
           align: 'left',
-          icon: AlignLeftIcon,
+          icon: 'i-bx24-outline-align-left',
           label: 'Align Left'
         },
         {
           kind: 'textAlign',
           align: 'center',
-          icon: AlignCenterIcon,
+          icon: 'i-bx24-outline-align-center',
           label: 'Align Center'
         },
         {
           kind: 'textAlign',
           align: 'right',
-          icon: AlignRightIcon,
+          icon: 'i-bx24-outline-align-right',
           label: 'Align Right'
         },
         {
           kind: 'textAlign',
           align: 'justify',
-          icon: AlignJustifyIcon,
+          icon: 'i-bx24-outline-align-justify',
           label: 'Align Justify'
         }
       ]
@@ -291,12 +257,12 @@ const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers
   const node = editor.state.doc.nodeAt(editor.state.selection.from)
 
   return [[{
-    icon: DownloadIcon,
+    icon: 'i-bx24-outline-download',
     to: node?.attrs?.src,
     download: true,
     tooltip: { text: 'Download' }
   }, {
-    icon: RefreshIcon,
+    icon: 'i-bx24-outline-refresh',
     tooltip: { text: 'Replace' },
     onClick: () => {
       const { state } = editor
@@ -310,7 +276,7 @@ const imageToolbarItems = (editor: any): EditorToolbarItem<typeof customHandlers
       }
     }
   }], [{
-    icon: TrashcanIcon,
+    icon: 'i-bx24-outline-trashcan',
     tooltip: { text: 'Delete' },
     onClick: () => {
       const { state } = editor
@@ -340,35 +306,35 @@ const handleItems = (editor: any): DropdownMenuItem[][] => {
     },
     {
       label: 'Turn into',
-      icon: RepeatIcon,
+      icon: 'i-bx24-outline-repeat',
       children: [
-        { kind: 'paragraph', label: 'Paragraph', icon: TextIcon },
+        { kind: 'paragraph', label: 'Paragraph', icon: 'i-bx24-outline-text' },
         { kind: 'heading', level: 1, label: 'Heading 1' },
         { kind: 'heading', level: 2, label: 'Heading 2' },
         { kind: 'heading', level: 3, label: 'Heading 3' },
         { kind: 'heading', level: 4, label: 'Heading 4' },
-        { kind: 'bulletList', label: 'Bullet List', icon: BulletedListIcon },
-        { kind: 'orderedList', label: 'Ordered List', icon: NumberedListIcon },
-        { kind: 'blockquote', label: 'Blockquote', icon: QuoteIcon },
-        { kind: 'codeBlock', label: 'Code Block', icon: CodeIcon }
+        { kind: 'bulletList', label: 'Bullet List', icon: 'i-bx24-outline-bulleted-list' },
+        { kind: 'orderedList', label: 'Ordered List', icon: 'i-bx24-outline-numbered-list' },
+        { kind: 'blockquote', label: 'Blockquote', icon: 'i-bx24-outline-quote' },
+        { kind: 'codeBlock', label: 'Code Block', icon: 'i-bx24-common-service-code' }
       ]
     },
     {
       kind: 'clearFormatting',
       pos: selectedNode.value?.pos,
       label: 'Reset formatting',
-      icon: ResumeIcon
+      icon: 'i-bx24-outline-resume'
     }
   ], [
     {
       kind: 'duplicate',
       pos: selectedNode.value?.pos,
       label: 'Duplicate',
-      icon: CopyIcon
+      icon: 'i-bx24-outline-copy'
     },
     {
       label: 'Copy to clipboard',
-      icon: CopyFileIcon,
+      icon: 'i-bx24-crm-copy-file',
       onSelect: async () => {
         if (!selectedNode.value) return
 
@@ -384,20 +350,20 @@ const handleItems = (editor: any): DropdownMenuItem[][] => {
       kind: 'moveUp',
       pos: selectedNode.value?.pos,
       label: 'Move up',
-      icon: ArrowTopLIcon
+      icon: 'i-bx24-outline-arrow-top-l'
     },
     {
       kind: 'moveDown',
       pos: selectedNode.value?.pos,
       label: 'Move down',
-      icon: ArrowDownLIcon
+      icon: 'i-bx24-outline-arrow-down-l'
     }
   ], [
     {
       kind: 'delete',
       pos: selectedNode.value?.pos,
       label: 'Delete',
-      icon: TrashcanIcon
+      icon: 'i-bx24-outline-trashcan'
     }
   ]], customHandlers) as DropdownMenuItem[][]
 }
@@ -411,7 +377,7 @@ const suggestionItems = [
     {
       kind: 'paragraph',
       label: 'Paragraph',
-      icon: TextIcon
+      icon: 'i-bx24-outline-text'
     },
     {
       kind: 'heading',
@@ -431,22 +397,22 @@ const suggestionItems = [
     {
       kind: 'bulletList',
       label: 'Bullet List',
-      icon: BulletedListIcon
+      icon: 'i-bx24-outline-bulleted-list'
     },
     {
       kind: 'orderedList',
       label: 'Numbered List',
-      icon: NumberedListIcon
+      icon: 'i-bx24-outline-numbered-list'
     },
     {
       kind: 'blockquote',
       label: 'Blockquote',
-      icon: QuoteIcon
+      icon: 'i-bx24-outline-quote'
     },
     {
       kind: 'codeBlock',
       label: 'Code Block',
-      icon: CodeIcon
+      icon: 'i-bx24-common-service-code'
     }
   ],
   [
@@ -457,19 +423,19 @@ const suggestionItems = [
     {
       kind: 'mention',
       label: 'Mention',
-      icon: MentionIcon
+      icon: 'i-bx24-outline-mention'
     }, {
       kind: 'emoji',
       label: 'Emoji',
-      icon: SmileIcon
+      icon: 'i-bx24-outline-smile'
     }, {
       kind: 'imageUpload',
       label: 'Image',
-      icon: ImageIcon
+      icon: 'i-bx24-outline-image'
     }, {
       kind: 'horizontalRule',
       label: 'Horizontal Rule',
-      icon: HrIcon
+      icon: 'i-bx24-editor-hr'
     }
   ]
 ] satisfies EditorSuggestionMenuItem<typeof customHandlers>[][]
@@ -556,7 +522,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
 
       <B24EditorDragHandle v-slot="{ b24ui, onClick }" :editor="editor" @node-change="selectedNode = $event">
         <B24Button
-          :icon="PlusLIcon"
+          icon="i-bx24-outline-plus-l"
           color="air-tertiary"
           variant="ghost"
           size="sm"
@@ -580,7 +546,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
           <B24Button
             color="air-tertiary"
             size="sm"
-            :icon="DragLIcon"
+            icon="i-bx24-outline-drag-l"
             :active="open"
             :class="b24ui.handle()"
           />

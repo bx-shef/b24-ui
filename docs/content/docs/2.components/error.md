@@ -59,14 +59,12 @@ hide:
 - class
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 ignore:
   - error.status
   - error.statusText
   - error.message
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   error:
     status: 404
     statusText: 'Страница не найдена'
@@ -190,13 +188,11 @@ ignore:
   - clear.size
   - clear.icon
   - clear.class
-cast:
-  clear: 'ComponentWithIcon'
 props:
   clear:
     color: 'air-primary-alert'
     size: xl
-    icon: 'RocketIcon'
+    icon: i-bx24-main-rocket
     class: 'rounded-full'
   error:
     status: 404

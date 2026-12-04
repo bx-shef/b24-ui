@@ -1,15 +1,15 @@
 import { computed, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import type { AvatarProps } from '../components/Avatar.vue'
-import type { IconComponent } from '../types/icons'
-import icons from '../dictionary/icons'
+import type { IconProp } from '../types/icons'
+import icons from '../dictionary/components'
 
 export interface UseComponentIconsProps {
   /**
    * Display an icon on the left side.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /** Display an avatar on the left side. */
   avatar?: AvatarProps
   /** When `true`, the loading icon will be displayed. */
@@ -20,7 +20,7 @@ export interface UseComponentIconsProps {
    * Display an icon on the right side.
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
 }
 
 /**

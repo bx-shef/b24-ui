@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { glob } from 'tinyglobby'
 import iconMap from '../../.sync/icon-map.json'
+import { dictionaryLegacy } from './dictionary-legacy'
 
 /**
  * Guards `.sync/icon-map.json`, the table a porter reads when an upstream diff
@@ -36,7 +37,7 @@ const entries = Object.entries(iconMap).filter(([key]) => !key.startsWith('$'))
  * uses passes every other assertion in this file.
  *
  * Rows deliberately absent are the judgement calls, listed in the map's own
- * `$schema-note`: `circle-check`, `circle-x`, `refresh-cw`, `terminal`, and the
+ * `$schema-note`: `circle-x`, `refresh-cw`, `terminal`, and the
  * five that predate the derivation.
  */
 const DERIVED_FROM_KEY: Record<string, string> = {
@@ -52,11 +53,16 @@ const DERIVED_FROM_KEY: Record<string, string> = {
   'i-lucide-chevron-up': 'chevronUp',
   'i-lucide-chevrons-left': 'chevronDoubleLeft',
   'i-lucide-chevrons-right': 'chevronDoubleRight',
+  'i-lucide-circle-check': 'success',
   'i-lucide-circle-alert': 'caution',
   'i-lucide-copy': 'copy',
   'i-lucide-copy-check': 'copyCheck',
   'i-lucide-ellipsis': 'ellipsis',
+  'i-lucide-eye': 'eye',
+  'i-lucide-eye-off': 'eyeOff',
   'i-lucide-file': 'file',
+  'i-lucide-folder': 'folder',
+  'i-lucide-folder-open': 'folderOpen',
   'i-lucide-grip-vertical': 'drag',
   'i-lucide-hash': 'hash',
   'i-lucide-info': 'info',
@@ -95,28 +101,61 @@ const UNUSED_BY_SRC = new Set([
   '@bitrix24/b24icons-vue/common-b24/UserIcon'
 ])
 
+/**
+ * Map values chosen for the docs, not for `src/`: literals nuxt/ui writes into the
+ * `items` of its `::component-code` blocks (`i-lucide-calendar`, `i-lucide-map-pin`…),
+ * ported in «иконки в блоках кода как у nuxt/ui». Picked by meaning from
+ * `@bxshefby/icons-json`; `test/utils/docs-code-icons.spec.ts` checks the docs side.
+ * A closed set too — a new docs literal adds its row here in the same commit.
+ */
+const DOCS_EXAMPLES = new Set([
+  '@bitrix24/b24icons-vue/editor/FontSizeIcon',
+  '@bitrix24/b24icons-vue/main/DocumentIcon',
+  '@bitrix24/b24icons-vue/main/OpenBookIcon',
+  '@bitrix24/b24icons-vue/main/PlayCircleIcon',
+  '@bitrix24/b24icons-vue/main/RocketIcon',
+  '@bitrix24/b24icons-vue/main/SettingsIcon',
+  '@bitrix24/b24icons-vue/main/Video1Icon',
+  '@bitrix24/b24icons-vue/main/WindowIcon',
+  '@bitrix24/b24icons-vue/outline/AddPersonIcon',
+  '@bitrix24/b24icons-vue/outline/AlignCenterIcon',
+  '@bitrix24/b24icons-vue/outline/AlignLeftIcon',
+  '@bitrix24/b24icons-vue/outline/AlignRightIcon',
+  '@bitrix24/b24icons-vue/outline/BoldIcon',
+  '@bitrix24/b24icons-vue/outline/BoxIcon',
+  '@bitrix24/b24icons-vue/outline/CalendarIcon',
+  '@bitrix24/b24icons-vue/outline/CardIcon',
+  '@bitrix24/b24icons-vue/outline/CirclePlusIcon',
+  '@bitrix24/b24icons-vue/outline/ClockIcon',
+  '@bitrix24/b24icons-vue/outline/CloudDownloadIcon',
+  '@bitrix24/b24icons-vue/outline/CloudIcon',
+  '@bitrix24/b24icons-vue/outline/ContrastIcon',
+  '@bitrix24/b24icons-vue/outline/DatabaseIcon',
+  '@bitrix24/b24icons-vue/outline/DeliveryIcon',
+  '@bitrix24/b24icons-vue/outline/EditLIcon',
+  '@bitrix24/b24icons-vue/outline/HeadsetIcon',
+  '@bitrix24/b24icons-vue/outline/ItalicIcon',
+  '@bitrix24/b24icons-vue/outline/LinkIcon',
+  '@bitrix24/b24icons-vue/outline/LocationIcon',
+  '@bitrix24/b24icons-vue/outline/LockLIcon',
+  '@bitrix24/b24icons-vue/outline/LogOutIcon',
+  '@bitrix24/b24icons-vue/outline/MailIcon',
+  '@bitrix24/b24icons-vue/outline/MapIcon',
+  '@bitrix24/b24icons-vue/outline/MessageIcon',
+  '@bitrix24/b24icons-vue/outline/MusicIcon',
+  '@bitrix24/b24icons-vue/outline/PaletteIcon',
+  '@bitrix24/b24icons-vue/outline/QuestionIcon',
+  '@bitrix24/b24icons-vue/outline/ShareIcon',
+  '@bitrix24/b24icons-vue/outline/SmileIcon',
+  '@bitrix24/b24icons-vue/outline/ThreePersonsIcon',
+  '@bitrix24/b24icons-vue/outline/UnderlineIcon',
+  '@bitrix24/b24icons-vue/outline/UploadIcon'
+])
+
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
-/**
- * Assumes the dictionary's own style: one default import per line, single
- * quotes, no `import type`. Every icon import in that file matches today, and
- * a reformat that broke it would shrink these sets and turn the assertions
- * below red rather than passing them vacuously.
- */
-const dictionarySource = read('src/runtime/dictionary/icons.ts')
-const dictionaryImports = new Map(
-  [...dictionarySource.matchAll(/^import\s+(\w+)\s+from\s+'(@bitrix24\/b24icons-vue\/[^']+)'/gm)]
-    .map(match => [match[1]!, match[2]!])
-)
-/** Semantic key -> the icon path the dictionary resolves it to. */
-const dictionaryRoles = new Map(
-  [...dictionarySource.slice(dictionarySource.indexOf('export default {'))
-    .matchAll(/^ {2}(\w+): (\w+),?$/gm)]
-    .flatMap(([, key, local]) => {
-      const path = dictionaryImports.get(local!)
-      return path ? [[key!, path] as [string, string]] : []
-    })
-)
+/** Semantic key -> the `@bitrix24/b24icons-vue` component of the exact icon the dictionary resolves it to (`@bxshefby/icons-json` `legacy`). */
+const dictionaryRoles = dictionaryLegacy()
 
 /**
  * Every icon path any file under `src/` references — the dictionary's, plus the
@@ -133,6 +172,7 @@ const usedInSrc = new Set(
   (await glob(['**/*.ts', '**/*.vue'], { cwd: resolve(process.cwd(), 'src'), absolute: true }))
     .flatMap(file => [...readFileSync(file, 'utf-8').matchAll(/'(@bitrix24\/b24icons-vue\/[^']+)'/g)]
       .map(match => match[1]!))
+    .concat([...dictionaryRoles.values()])
 )
 
 describe('icon-map', () => {
@@ -143,8 +183,9 @@ describe('icon-map', () => {
 
   it('parses a non-trivial dictionary', () => {
     // Likewise: a regex that stopped matching would silently empty these.
-    expect(dictionaryImports.size).toBeGreaterThan(20)
-    expect(dictionaryRoles.size).toBeGreaterThan(20)
+    const named = [...read('src/runtime/dictionary/icons.ts').matchAll(/^ {2}\w+:\s*'i-bx24-/gm)].length
+    expect(dictionaryRoles.size).toBe(named)
+    expect(named).toBeGreaterThan(40)
   })
 
   it('maps only `i-lucide-*` names', () => {
@@ -189,7 +230,7 @@ describe('icon-map', () => {
 
   it('references only icons the library itself uses', () => {
     const strays = entries
-      .filter(([, path]) => !usedInSrc.has(path) && !UNUSED_BY_SRC.has(path))
+      .filter(([, path]) => !usedInSrc.has(path) && !UNUSED_BY_SRC.has(path) && !DOCS_EXAMPLES.has(path))
       .map(([key, path]) => `${key}: ${path}`)
       .sort()
 

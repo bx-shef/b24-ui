@@ -1,0 +1,143 @@
+title: Создать приложение с AI
+description: 'Как собрать приложение для Битрикс24 с AI-агентом: готовый шаблон Nuxt или Vue из каталога, MCP и навыки Bitrix24 UI и JS SDK, стартовый промпт, адаптация шаблона под задачу и безопасное подключение портала.'
+navigation: false
+hero:
+  title: Создать приложение с AI
+  description: 'Выберите готовый шаблон, подключите агенту документацию Bitrix24 UI, JS SDK и иконок, скопируйте промпт. Агент берёт шаблон целиком и адаптирует его под вашу задачу.'
+  links:
+    - label: К стартовому промпту
+      to: '#prompt'
+      color: air-primary
+      iconName: 'i-bx24-outline-copy'
+    - label: Все шаблоны
+      to: /templates/
+      color: air-secondary
+sections:
+  - id: template
+    title: 1. Шаблон и фреймворк
+    description: 'Шаблон — полноценное приложение: точный перенос оригинала Nuxt UI Templates на Bitrix24 UI с раскладкой, экранами и, где она есть, серверной частью. Выбранный шаблон, его исходники на ревизии демо и фреймворк попадут в стартовый промпт.'
+  - id: agent
+    title: 2. Подключите агента
+    description: 'MCP-серверы дают агенту поиск по актуальной документации: Bitrix24 UI — компоненты, примеры, шаблоны и иконки, JS SDK — методы REST. Навык b24-ui-nuxt загружает знания о библиотеке заранее. Серверы только читают документацию и не вызывают REST на портале; авторизация не нужна.'
+    items:
+      - title: Claude Code
+        description: 'Два MCP-сервера и навык Bitrix24 UI:'
+        lang: bash
+        code: |
+          claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
+          claude mcp add --transport http b24-jssdk https://b24-js-sdk.bx-shef.by/mcp/
+          npx skills add bx-shef/b24-ui --agent claude-code
+        links:
+          - label: MCP-сервер
+            to: /docs/getting-started/ai/mcp/#claude-code
+            color: air-tertiary
+          - label: Навыки
+            to: /docs/getting-started/ai/skills/
+            color: air-tertiary
+      - title: Cursor
+        description: 'Файл .cursor/mcp.json в корне проекта и навык через Skills CLI. Кнопки установки в один клик — на страницах «MCP-сервер» и «Навыки».'
+        lang: json
+        code: |
+          {
+            "mcpServers": {
+              "b24-ui": { "type": "http", "url": "https://b24-ui.bx-shef.by/mcp/" },
+              "b24-jssdk": { "type": "http", "url": "https://b24-js-sdk.bx-shef.by/mcp/" }
+            }
+          }
+        links:
+          - label: MCP-сервер
+            to: /docs/getting-started/ai/mcp/#cursor
+            color: air-tertiary
+          - label: Навыки
+            to: /docs/getting-started/ai/skills/#cursor
+            color: air-tertiary
+      - title: VS Code
+        description: 'Файл .vscode/mcp.json в проекте. Нужны расширения GitHub Copilot и GitHub Copilot Chat.'
+        lang: json
+        code: |
+          {
+            "servers": {
+              "b24-ui": { "type": "http", "url": "https://b24-ui.bx-shef.by/mcp/" },
+              "b24-jssdk": { "type": "http", "url": "https://b24-js-sdk.bx-shef.by/mcp/" }
+            }
+          }
+        links:
+          - label: MCP-сервер
+            to: /docs/getting-started/ai/mcp/#visual-studio-code
+            color: air-tertiary
+          - label: MCP JS SDK
+            to: https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/mcp
+            target: _blank
+            color: air-tertiary
+  - id: adapt
+    title: 3. Адаптация шаблона под задачу
+    description: 'Агент меняет тексты, данные, экраны и навигацию под задачу и сохраняет то, что в шаблоне уже работает: серверные функции, авторизацию, базу данных и AI-провайдера. Перед правкой он проверяет актуальную версию пакета, наличие компонентов и исходники шаблона на закреплённой ревизии. Тестовые данные — допустимый приём, например чтобы проверить экраны без портала, но не обязательный этап.'
+    items:
+      - title: Nuxt и Vue
+        description: 'Набор компонентов один, подключение разное: модуль Nuxt или плагин Vite для Vue 3.'
+        links:
+          - label: Установка в Nuxt
+            to: /docs/getting-started/installation/nuxt/
+            color: air-tertiary
+          - label: Установка в Vue
+            to: /docs/getting-started/installation/vue/
+            color: air-tertiary
+      - title: Иконки Битрикс24
+        description: 'Коллекция bx24: имена-строки вида i-bx24-outline-check-l. Агент находит иконки инструментами MCP-сервера Bitrix24 UI, люди — в каталоге.'
+        links:
+          - label: Каталог иконок
+            to: https://b24-icons.bx-shef.by/
+            target: _blank
+            color: air-tertiary
+          - label: Иконки в Nuxt
+            to: /docs/getting-started/integrations/icons/nuxt/
+            color: air-tertiary
+  - id: prompt
+    title: 4. Стартовый промпт
+    description: 'Вставьте промпт в агента и допишите задачу вместо текста в угловых скобках. В промпте только публичные адреса: ключи и вебхуки агент кладёт в переменные окружения.'
+  - id: portal
+    title: 5. Подключение портала
+    description: 'Данные портала — через JS SDK Битрикс24 (@bxshefby/b24jssdk). Секреты не попадают ни в код браузера, ни в репозиторий.'
+    items:
+      - title: Приложение во встройке — B24Frame
+        description: 'Приложение во фрейме портала получает авторизацию от родительского окна, ключи хранить не нужно.'
+        links:
+          - label: Класс B24Frame
+            to: https://b24-js-sdk.bx-shef.by/docs/entry-points/frame
+            target: _blank
+            color: air-tertiary
+          - label: Каркас приложения во фрейме
+            to: https://b24-js-sdk.bx-shef.by/docs/examples/frame-app-skeleton
+            target: _blank
+            color: air-tertiary
+          - label: 'Вариант: тестовые данные, потом портал'
+            to: https://b24-js-sdk.bx-shef.by/docs/examples/mock-then-portal
+            target: _blank
+            color: air-tertiary
+      - title: Сервер — B24Hook
+        description: 'B24Hook работает только на сервере: адрес вебхука содержит секретный ключ. Адрес — в переменной окружения, файл .env — в .gitignore.'
+        lang: ts
+        code: |
+          // .env: B24_HOOK=https://<портал>/rest/<userId>/<секрет>
+          import { B24Hook } from '@bxshefby/b24jssdk'
+
+          const $b24 = B24Hook.fromWebhookUrl(process.env.B24_HOOK!)
+        links:
+          - label: Класс B24Hook
+            to: https://b24-js-sdk.bx-shef.by/docs/entry-points/hook
+            target: _blank
+            color: air-tertiary
+      - title: VibeCode
+        description: 'VibeCode — отдельный HTTP-сервис поверх REST Битрикс24 с ключом в заголовке X-Api-Key (vibe_api_…). Ключ — только на сервере и в переменной окружения. Для данных портала по умолчанию берите SDK; когда нужен VibeCode и как сочетать его с SDK, объясняет навык b24jssdk-vibecode.'
+        lang: bash
+        code: |
+          npx skills add bx-shef/b24-js-sdk --skill b24jssdk-core --skill b24jssdk-rest --skill b24jssdk-vibecode --agent claude-code
+        links:
+          - label: Навыки JS SDK
+            to: https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/skills
+            target: _blank
+            color: air-tertiary
+          - label: Навык b24jssdk-vibecode
+            to: https://github.com/bx-shef/b24-js-sdk/tree/main/skills/b24jssdk-vibecode
+            target: _blank
+            color: air-tertiary

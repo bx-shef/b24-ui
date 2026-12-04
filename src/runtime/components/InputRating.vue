@@ -3,7 +3,7 @@ import type { VNode } from 'vue'
 import type { RatingRootProps, RatingRootEmits } from 'reka-ui'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/input-rating'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ComponentConfig } from '../types/tv'
 
 type InputRating = ComponentConfig<typeof theme, AppConfig, 'inputRating'>
@@ -26,12 +26,12 @@ export interface InputRatingProps extends Pick<RatingRootProps, 'length' | 'step
    * @defaultValue icons.star
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * The icon displayed for empty rating values. Defaults to `icon` when not provided.
    * @IconComponent
    */
-  emptyIcon?: IconComponent
+  emptyIcon?: IconProp
   /**
    * @defaultValue 'air-primary'
    */
@@ -68,7 +68,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 
 defineOptions({ inheritAttrs: false })
 

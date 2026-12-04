@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/alert'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -22,7 +22,7 @@ export interface AlertProps {
    * Display an icon on the left side.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   /**
    * @defaultValue 'air-secondary-accent'
@@ -62,7 +62,7 @@ export interface AlertProps {
    * @defaultValue icons.close
    * @IconComponent
    */
-  closeIcon?: IconComponent
+  closeIcon?: IconProp
   class?: any
   b24ui?: Alert['slots']
 }
@@ -87,7 +87,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 

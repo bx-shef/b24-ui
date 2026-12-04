@@ -93,13 +93,13 @@ describe('ChatTool', () => {
     })
 
     const wrapper = await mountSuspended(Parent)
-    expect(wrapper.find('[data-slot="trigger"] svg').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="trigger"] svg, [data-slot="trigger"] .iconify').exists()).toBe(false)
 
     ready.value = true
     await nextTick()
 
-    // The chevron is a b24-icons component, it carries its own `data-slot="icon"`
-    expect(wrapper.find('[data-slot="trigger"] svg').exists()).toBe(true)
+    // The chevron is an Iconify name (`i-bx24-…`) rendered by `B24Icon`: an `svg` once the icon is registered (Vue), a `.iconify` span in Nuxt
+    expect(wrapper.find('[data-slot="trigger"] svg, [data-slot="trigger"] .iconify').exists()).toBe(true)
     expect(wrapper.find('[data-slot="trigger"]').attributes('disabled')).toBeUndefined()
   })
 

@@ -17,6 +17,7 @@ links:
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/chat-attachment
+navigation.badge: New
 ---
 
 ## Использование {#usage}
@@ -216,10 +217,8 @@ ignore:
   - name
   - type
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   name: 'quarterly-report.pdf'
   type: 'application/pdf'
 ---

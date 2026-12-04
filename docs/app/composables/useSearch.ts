@@ -1,12 +1,4 @@
 import type { ContentSearchLink } from '@bxshefby/b24ui-nuxt'
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-import ViewmodeCodeIcon from '@bitrix24/b24icons-vue/editor/ViewmodeCodeIcon'
-import FormattingIcon from '@bitrix24/b24icons-vue/editor/FormattingIcon'
-import FormIcon from '@bitrix24/b24icons-vue/outline/FormIcon'
-// import DemonstrationOnIcon from '@bitrix24/b24icons-vue/outline/DemonstrationOnIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 
 export function useSearch() {
   const route = useRoute()
@@ -29,7 +21,7 @@ export function useSearch() {
   const links = computed(() => [
     chatEnabled.value && {
       label: 'Спросить AI',
-      icon: AiStarsIcon,
+      icon: 'i-bx24-outline-ai-stars',
       kbds: ['meta', 'i'],
       b24ui: {
         itemLeadingIcon: 'text-primary group-data-highlighted:not-group-data-disabled:text-primary-copilot'
@@ -39,41 +31,41 @@ export function useSearch() {
     {
       label: 'Начало работы',
       description: 'Как начать работу с Bitrix24 UI.',
-      icon: PlayLIcon,
+      icon: 'i-bx24-outline-play-l',
       to: '/docs/getting-started/',
       active: route.path.startsWith('/docs/getting-started')
     },
     {
       label: 'Компоненты',
       description: 'Компоненты, доступные в Bitrix24 UI.',
-      icon: DeveloperResourcesIcon,
+      icon: 'i-bx24-outline-developer-resources',
       to: '/docs/components/',
       active: route.path.startsWith('/docs/components')
     },
     {
       label: 'Композаблы',
       description: 'Как использовать композаблы Bitrix24 UI.',
-      icon: ViewmodeCodeIcon,
+      icon: 'i-bx24-editor-viewmode-code',
       to: '/docs/composables/define-shortcuts/',
       active: route.path.startsWith('/docs/composables')
     },
     {
       label: 'Типографика',
       description: 'Возможности типографики Bitrix24 UI и их настройка.',
-      icon: FormattingIcon,
+      icon: 'i-bx24-editor-formatting',
       to: '/docs/typography/',
       active: route.path.startsWith('/docs/typography')
     },
     {
       label: 'Шаблоны',
-      icon: FormIcon,
+      icon: 'i-bx24-outline-form',
       description: 'Официальные шаблоны на Bitrix24 UI.',
       to: '/templates/'
     },
     {
       label: 'GitHub',
       description: 'Репозиторий Bitrix24 UI: следите за разработкой на GitHub.',
-      icon: GitHubIcon,
+      icon: 'i-bx24-social-github',
       to: 'https://github.com/bx-shef/b24-ui',
       target: '_blank'
     }

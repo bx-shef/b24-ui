@@ -2,13 +2,6 @@
 import type { EditorCustomHandlers, EditorToolbarItem } from '@bxshefby/b24ui-nuxt'
 import type { Editor } from '@tiptap/vue-3'
 import { ImageUpload } from './EditorImageUploadExtension'
-import HeaderIcon from '@bitrix24/b24icons-vue/editor/HeaderIcon'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
-import UnderlineIcon from '@bitrix24/b24icons-vue/outline/UnderlineIcon'
-import StrikethroughIcon from '@bitrix24/b24icons-vue/outline/StrikethroughIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
 
 const value = ref(`# Загрузка изображений
 
@@ -31,13 +24,13 @@ const items = [
   [
     {
       kind: 'imageUpload',
-      icon: ImageIcon,
+      icon: 'i-bx24-outline-image',
       label: 'Добавить изображение'
     }
   ],
   [
     {
-      icon: HeaderIcon,
+      icon: 'i-bx24-editor-header',
       content: { align: 'start' },
       items: [{
         kind: 'heading',
@@ -62,23 +55,23 @@ const items = [
     {
       kind: 'mark',
       mark: 'bold',
-      icon: BoldIcon
+      icon: 'i-bx24-outline-bold'
     }, {
       kind: 'mark',
       mark: 'italic',
-      icon: ItalicIcon
+      icon: 'i-bx24-outline-italic'
     }, {
       kind: 'mark',
       mark: 'underline',
-      icon: UnderlineIcon
+      icon: 'i-bx24-outline-underline'
     }, {
       kind: 'mark',
       mark: 'strike',
-      icon: StrikethroughIcon
+      icon: 'i-bx24-outline-strikethrough'
     }, {
       kind: 'mark',
       mark: 'code',
-      icon: DeveloperResourcesIcon
+      icon: 'i-bx24-outline-developer-resources'
     }
   ]
 ] satisfies EditorToolbarItem<typeof customHandlers>[][]

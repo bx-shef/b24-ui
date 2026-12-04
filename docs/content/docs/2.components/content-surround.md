@@ -44,16 +44,13 @@ ignore:
   - surround
   - prevIcon
   - nextIcon
-cast:
-  prevIcon: 'RocketIcon'
-  nextIcon: 'RocketIcon'
 external:
   - surround
 externalTypes:
   - ContentSurroundLink[]
 props:
-  prevIcon: 'RocketIcon'
-  nextIcon: 'RocketIcon'
+  prevIcon: i-bx24-main-rocket
+  nextIcon: i-bx24-main-rocket
   surround:
   - title: ContentSearchButton
     path: /docs/components/content-search-button/

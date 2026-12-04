@@ -129,6 +129,19 @@ describe('MCP component search', () => {
     expect(phraseOnly).toEqual(['separator: hr'])
   })
 
+  it('gives every docs page with keywords at least one Cyrillic keyword', async () => {
+    // The site is Russian: a developer searches for «кнопка», not `cta`. The
+    // English keywords stay (upstream's, and what assistants query), the Russian
+    // ones are added after them.
+    const pages = await glob('docs/**/*.md', { cwd: contentDir })
+    const withKeywords = pages
+      .map(file => ({ file, keywords: list(frontmatter(readFileSync(resolve(contentDir, file), 'utf-8')), 'keywords') }))
+      .filter(page => page.keywords.length)
+
+    expect(withKeywords.length).toBeGreaterThan(100)
+    expect(withKeywords.filter(page => !page.keywords.some(keyword => /\p{Script=Cyrillic}/u.test(keyword))).map(page => page.file)).toEqual([])
+  })
+
   it('declares every category the content actually uses', () => {
     // The defect this file was written after: four values written in
     // frontmatter with no entry in the enum.

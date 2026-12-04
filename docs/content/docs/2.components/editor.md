@@ -293,28 +293,20 @@ const value = ref('<h1>Hello World</h1>\n')
 ```vue
 <script setup lang="ts">
 import type { EditorToolbarItem } from '@bxshefby/b24ui-nuxt'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
-import AlignLeftIcon from '@bitrix24/b24icons-vue/outline/AlignLeftIcon'
-import AlignCenterIcon from '@bitrix24/b24icons-vue/outline/AlignCenterIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import NumberedListIcon from '@bitrix24/b24icons-vue/outline/NumberedListIcon'
-import QuoteIcon from '@bitrix24/b24icons-vue/outline/QuoteIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
 
 const value = ref('<h1>Hello World</h1>\n')
 
 const items: EditorToolbarItem[] = [
-  { kind: 'mark', mark: 'bold', icon: BoldIcon },
-  { kind: 'mark', mark: 'italic', icon: ItalicIcon },
+  { kind: 'mark', mark: 'bold', icon: 'i-bx24-outline-bold' },
+  { kind: 'mark', mark: 'italic', icon: 'i-bx24-outline-italic' },
   { kind: 'heading', level: 1 },
   { kind: 'heading', level: 2 },
-  { kind: 'textAlign', align: 'left', icon: AlignLeftIcon },
-  { kind: 'textAlign', align: 'center', icon: AlignCenterIcon },
-  { kind: 'bulletList', icon: BulletedListIcon },
-  { kind: 'orderedList', icon: NumberedListIcon },
-  { kind: 'blockquote', icon: QuoteIcon },
-  { kind: 'link', icon: LinkIcon }
+  { kind: 'textAlign', align: 'left', icon: 'i-bx24-outline-align-left' },
+  { kind: 'textAlign', align: 'center', icon: 'i-bx24-outline-align-center' },
+  { kind: 'bulletList', icon: 'i-bx24-outline-bulleted-list' },
+  { kind: 'orderedList', icon: 'i-bx24-outline-numbered-list' },
+  { kind: 'blockquote', icon: 'i-bx24-outline-quote' },
+  { kind: 'link', icon: 'i-bx24-outline-link' }
 ]
 </script>
 
@@ -350,8 +342,6 @@ interface EditorHandler {
 <script setup lang="ts">
 import type { Editor } from '@tiptap/vue-3'
 import type { EditorCustomHandlers, EditorToolbarItem } from '@bxshefby/b24ui-nuxt'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import TextColorIcon from '@bitrix24/b24icons-vue/editor/TextColorIcon'
 
 const value = ref('<h1>Hello World</h1>\n')
 
@@ -366,9 +356,9 @@ const customHandlers = {
 
 const items = [
   // Встроенный обработчик
-  { kind: 'mark', mark: 'bold', icon: BoldIcon },
+  { kind: 'mark', mark: 'bold', icon: 'i-bx24-outline-bold' },
   // Свой обработчик
-  { kind: 'highlight', icon: TextColorIcon }
+  { kind: 'highlight', icon: 'i-bx24-editor-text-color' }
 ] satisfies EditorToolbarItem<typeof customHandlers>[]
 </script>
 

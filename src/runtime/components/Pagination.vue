@@ -3,7 +3,7 @@ import type { PaginationRootProps, PaginationRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/pagination'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { ComponentConfig } from '../types/tv'
 
@@ -20,31 +20,31 @@ export interface PaginationProps extends Partial<Pick<PaginationRootProps, 'defa
    * @defaultValue icons.chevronDoubleLeft
    * @IconComponent
    */
-  firstIcon?: IconComponent
+  firstIcon?: IconProp
   /**
    * The icon to use for the previous page control.
    * @defaultValue icons.chevronLeft
    * @IconComponent
    */
-  prevIcon?: IconComponent
+  prevIcon?: IconProp
   /**
    * The icon to use for the next page control.
    * @defaultValue icons.chevronRight
    * @IconComponent
    */
-  nextIcon?: IconComponent
+  nextIcon?: IconProp
   /**
    * The icon to use for the last page control.
    * @defaultValue icons.chevronDoubleRight
    * @IconComponent
    */
-  lastIcon?: IconComponent
+  lastIcon?: IconProp
   /**
    * The icon to use for the ellipsis control.
    * @defaultValue icons.ellipsis
    * @IconComponent
    */
-  ellipsisIcon?: IconComponent
+  ellipsisIcon?: IconProp
   /**
    * The color of the pagination controls.
    * @defaultValue 'air-secondary-no-accent'
@@ -100,7 +100,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 
 const _props = withDefaults(defineProps<PaginationProps>(), {
@@ -136,7 +136,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pagination
 </script>
 
 <template>
-  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <PaginationRoot v-slot="{ page, pageCount }" v-bind="(rootProps as any)" :aria-label="(props.as ?? 'nav') === 'nav' && !$attrs['aria-labelledby'] ? t('pagination.label') : undefined" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <PaginationList v-slot="{ items }" data-slot="list" :class="b24ui.list({ class: props.b24ui?.list })">
       <PaginationFirst v-if="props.showControls || !!slots.first" as-child :aria-label="t('pagination.first')" data-slot="first" :class="b24ui.first({ class: props.b24ui?.first })">
         <slot name="first">

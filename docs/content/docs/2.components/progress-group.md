@@ -38,15 +38,19 @@ props:
   max: 128
   items:
     - label: 'Система'
+      icon: 'i-bx24-main-settings'
       value: 24
       color: 'air-secondary'
     - label: 'Приложения'
+      icon: 'i-bx24-main-window'
       value: 8
       color: 'air-primary-alert'
     - label: 'Документы'
+      icon: 'i-bx24-outline-file'
       value: 12
       color: 'air-primary-warning'
     - label: 'Мультимедиа'
+      icon: 'i-bx24-main-video-1'
       value: 42
       color: 'air-primary-success'
   class: 'w-96'
@@ -58,7 +62,7 @@ props:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `value?: number`{lang="ts-type"}
 - `color?: "air-primary" | "air-primary-success" | "air-primary-alert" | "air-primary-copilot" | "air-primary-warning" | "air-secondary"`{lang="ts-type"}
 - `slot?: string`{lang="ts-type"}

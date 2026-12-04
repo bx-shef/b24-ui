@@ -128,6 +128,19 @@ jobs:
           check 200 localhost:3000/docs/getting-started/
           check 200 localhost:3000/raw/docs/getting-started.md
           check 200 localhost:3000/__nuxt_content/docs/sql_dump.txt
+          # песочница на /play/ (playgrounds/repl): страница, её сборка и ресурсы из index.html отдаются тем же сервером
+          check 200 localhost:3000/play/
+          check 200 localhost:3000/play/bitrix24-b24ui.js
+          check 200 localhost:3000/play/bitrix24-b24ui.css
+          play=$(curl -fs localhost:3000/play/)
+          grep -qF 'Песочница — Bitrix24 UI' <<<"$play" && grep -qF 'id="app"' <<<"$play" \
+            || { echo "/play/: нет приложения песочницы: ${play:0:300}"; exit 1; }
+          for asset in $(grep -oE '(src|href)="\./assets/[^"]+"' <<<"$play" | sed -E 's/^(src|href)="\.\///; s/"$//'); do
+            check 200 "localhost:3000/play/$asset"
+          done
+          # без слэша на конце (/play) тоже страница песочницы: её скрипт сам переходит на /play/ (ресурсы относительные)
+          check 200 localhost:3000/play
+          grep -qF "location.replace" <<<"$(curl -fs localhost:3000/play)" || { echo "/play: нет перехода на /play/"; exit 1; }
           mcp() { curl -s -w '\n%{http_code}' -X POST localhost:3000/mcp/ \
             -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d "$1"; }
           # MCP: список инструментов (ответ — в переменную: grep -q закрыл бы трубу раньше curl, а pipefail это ловит)
@@ -151,6 +164,26 @@ jobs:
           docker exec docs node -e "fetch('http://127.0.0.1:3000/llms.txt').then(r => process.exit(r.ok ? 0 : 1))"
           # работает не от root
           [ "$(docker exec docs id -un)" = node ]
+
+      # Общий контракт трёх сайтов семейства в браузере (bx-shef/b24-ui#193, .github/contributing/site-contract.md):
+      # шапка, первый экран и «Для AI», заголовки, имена ссылок, canonical, overflow в обеих темах, клавиатура,
+      # robots/sitemap/llms/raw — против того же контейнера, что дымовая проверка: сайт второй раз не собираем.
+      # Зависимостей репозитория в этой задаче нет — ставим только playwright-core версии из каталога, браузер —
+      # Chrome раннера (Chromium Playwright — только если Chrome нет). Ширины урезаны до трёх; все семь — ночью
+      # (site-contract.yml). Чат без ключа модели выключен — --chat auto.
+      - name: Контракт сайтов в браузере
+        timeout-minutes: 10
+        env:
+          PW_DIR: ${{ runner.temp }}/pw
+        run: |
+          v=$(sed -nE 's/^[[:space:]]+playwright-core:[[:space:]]*([0-9.]+).*/\1/p' pnpm-workspace.yaml)
+          [ -n "$v" ] || { echo "нет версии playwright-core в pnpm-workspace.yaml"; exit 1; }
+          npm install --prefix "$PW_DIR" --no-save --no-audit --no-fund --ignore-scripts "playwright-core@$v"
+          chrome=$(command -v google-chrome || true)
+          [ -n "$chrome" ] || node "$PW_DIR/node_modules/playwright-core/cli.js" install --with-deps chromium
+          PLAYWRIGHT_CORE="$PW_DIR/node_modules/playwright-core" CHROME_PATH="$chrome" \
+            node test/smoke/site-contract.mjs --url http://127.0.0.1:3000 --site ui --origin "$SITE_URL" \
+              --widths 360,768,1440 --chat auto
 
       - name: Лог контейнера при сбое
         if: failure()

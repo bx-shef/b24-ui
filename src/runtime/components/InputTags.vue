@@ -4,7 +4,7 @@ import type { AppConfig } from '@nuxt/schema'
 import type { TagsInputRootProps, TagsInputRootEmits, AcceptableInputValue } from 'reka-ui'
 import theme from '#build/b24ui/input-tags'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { InputHTMLAttributes } from '../types/html'
@@ -54,7 +54,7 @@ export interface InputTagsProps<T extends InputTagItem = InputTagItem> extends P
    * @defaultValue icons.close
    * @IconComponent
    */
-  deleteIcon?: IconComponent
+  deleteIcon?: IconProp
   tag?: string
   /**
    * @defaultValue 'air-primary'
@@ -95,7 +95,7 @@ import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
 

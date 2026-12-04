@@ -3,7 +3,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import type { NuxtError } from '#app'
 import theme from '#build/b24ui/error'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { ButtonProps } from './Button.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -20,7 +20,7 @@ export interface ErrorProps {
    * The icon displayed above the status code.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * The avatar displayed above the status code.
    * Used only when `icon` is not set.

@@ -68,12 +68,10 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Тема'
   description: 'Настройте Bitrix24 UI.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   class: 'w-96'
 ---
 ::
@@ -92,12 +90,10 @@ ignore:
   - description
   - icon
   - target
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Тема'
   description: 'Настройте Bitrix24 UI.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   to: '/docs/getting-started/theme/design-system/'
   target: _blank
   class: 'w-96'
@@ -117,13 +113,11 @@ ignore:
   - title
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   orientation: 'vertical'
   title: 'Тема'
   description: 'Настройте Bitrix24 UI.'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   class: 'w-96'
 ---
 ::

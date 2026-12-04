@@ -181,7 +181,9 @@ cat > docker-compose.yml.new <<'EOF'
 name: b24-ui-docs
 
 services:
-  docs:
+  # Имя сервиса — уникальное: compose делает его DNS-именем в общей сети proxy-net, и «docs» у двух сайтов
+  # (b24-ui и b24-js-sdk) отдавал прокси то один, то другой контейнер (bx-shef/b24-ui#152).
+  b24-ui-docs:
     image: ghcr.io/bx-shef/b24-ui-docs:latest
     container_name: b24-ui-docs
     expose:
@@ -189,6 +191,10 @@ services:
     environment:
       NUXT_DEEPSEEK_API_KEY: ${NUXT_DEEPSEEK_API_KEY:-}
       NUXT_DEEPSEEK_MODEL: ${NUXT_DEEPSEEK_MODEL:-deepseek-chat}
+    # Соседний сайт на этом же сервере: по внешнему IP контейнер до него не дотягивается (hairpin NAT,
+    # таймаут), поэтому домен SDK — на хост, где прокси слушает 443. Нужно чату (документация JS SDK).
+    extra_hosts:
+      - "b24-js-sdk.bx-shef.by:host-gateway"
     restart: unless-stopped
     mem_limit: 1g
     cpus: 1.0
@@ -281,6 +287,59 @@ limit_req_zone $b24ui_mcp_key zone=b24ui_mcp:10m rate=30r/m;
 EOF
   reload
 fi
+# Resolver Docker DNS с коротким кэшем (общий для всех сайтов прокси). Watchtower пересоздаёт контейнеры,
+# и у них меняются адреса; если два сайта обновляются вместе, старый адрес одного может достаться другому.
+# С долгим кэшем прокси ещё какое-то время шлёт запросы на старый адрес — посетители видят чужой сайт
+# (так было 28.11 с b24-js-sdk и b24-ui). valid=10s ограничивает это окно 10 секундами.
+# Смотрит всю конфигурацию прокси (nginx -T), правит только default.conf; что не может поправить сам — сообщает.
+RESOLVER_RE='^[[:space:]]*resolver[[:space:]]'
+RESOLVER_OK='valid=([1-9]|10)s[[:space:]]*(;|[[:space:]])'
+resolver_lines() { grep -E "$RESOLVER_RE" || true; }
+resolver_bad() { resolver_lines | grep -vE "$RESOLVER_OK" || true; }
+ensure_resolver() {
+  local all bad_all bad_conf orig new out
+  all=$(docker exec proxy nginx -T 2>/dev/null | resolver_lines) || true
+  # nginx -T ничего не выдал (старый nginx, прокси без -T) — смотрим хотя бы файлы conf.d
+  [ -n "$all" ] || all=$(cat "$P"/conf.d/*.conf 2>/dev/null | resolver_lines) || true
+  if printf '%s\n' "$all" | grep -E "$RESOLVER_RE" | grep -qv ';'; then
+    echo "?? resolver записан на нескольких строках — поставьте valid=10s вручную"; return 0
+  fi
+  bad_all=$(printf '%s\n' "$all" | resolver_bad | grep -c . || true)
+  bad_conf=$(resolver_bad < "$CONF" | grep -c . || true)
+  if [ -n "$all" ] && [ "$bad_all" = 0 ]; then
+    echo "resolver: valid ≤ 10s"; return 0
+  fi
+  if [ "$bad_all" -gt "$bad_conf" ]; then
+    echo "?? resolver без valid=10s есть вне $CONF (nginx -T | grep resolver) — поправьте вручную"; return 0
+  fi
+  orig=$(mktemp "$P/.conf-resolver.XXXXXX"); new=$(mktemp "$P/.conf-resolver.XXXXXX")
+  cp "$CONF" "$orig"
+  if [ -n "$all" ]; then
+    sed -E "/$RESOLVER_RE/{s/[[:space:]]+valid=[^[:space:];]+//;s/[[:space:]]*;/ valid=10s;/}" "$orig" > "$new"
+  else
+    { cat "$orig"; printf '\n# Docker DNS для proxy_pass с переменной; valid=10s — новый адрес пересозданного контейнера за 10 с\nresolver 127.0.0.11 valid=10s ipv6=off;\n'; } > "$new"
+  fi
+  # файл смонтирован в контейнер — пишем в тот же inode (cat >), а не mv/sed -i
+  if ! cat "$new" > "$CONF"; then
+    cat "$orig" > "$CONF"; rm -f "$orig" "$new"
+    echo "?? не удалось записать $CONF — возвращён как был, продолжаю без resolver valid=10s"; return 0
+  fi
+  if out=$(docker exec proxy nginx -t 2>&1); then
+    reload >/dev/null 2>&1 || echo "?? перезагрузка прокси не прошла — перезагрузите его вручную"
+    if [ -n "$(resolver_bad < "$CONF")" ]; then
+      echo "?? после правки в $CONF остался resolver без valid=10s — проверьте вручную"
+    else
+      echo "resolver: $(resolver_lines < "$CONF" | head -1 | sed -E 's/^[[:space:]]+//')"
+    fi
+  else
+    cat "$orig" > "$CONF"
+    echo "?? nginx -t не прошёл с resolver valid=10s — $CONF возвращён как был, продолжаю без этой правки:"
+    printf '%s\n' "$out" | tail -3
+  fi
+  rm -f "$orig" "$new"
+}
+ensure_resolver
+
 # proxy_pass с переменной не даёт nginx упасть, пока контейнера нет, но требует resolver в конфиге.
 if grep -q '^[[:space:]]*resolver ' "$CONF"; then
   PASS="        set \$up \"$NAME:3000\";

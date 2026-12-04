@@ -2,17 +2,13 @@
 import { computed, onMounted } from 'vue'
 import theme from '#build/b24ui/dropdown-menu'
 import { useMockMenu } from './../../composables/useMockMenu'
-import More9Cubes1Icon from '@bitrix24/b24icons-vue/actions/More9Cubes1Icon'
-import CircleCheckThinIcon from '@bitrix24/b24icons-vue/main/CircleCheckThinIcon'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 
 const { dropdownMenuItems } = useMockMenu()
 
 const itemsWithColor = computed(() => Object.keys(theme.variants.color).map(color => ({
   color: (color as keyof typeof theme.variants.color),
   description: color.includes('air-') ? `Some color: ${color}` : undefined,
-  icon: More9Cubes1Icon,
+  icon: 'i-bx24-actions-more-9-cubes-1',
   label: color
 })))
 
@@ -27,7 +23,7 @@ onMounted(() => {
       <canvas ref="myCanvas" class="z-0 absolute inset-0 size-full" />
       <div class="text-center backdrop-blur-sm bg-(--ui-color-design-outline-na-bg) border border-(--ui-color-design-outline-na-stroke) text-(--ui-color-design-outline-na-content) max-w-[550px] px-[60px] py-5xl rounded-[24px] flex flex-col items-center justify-center gap-xs2">
         <B24Avatar
-          :icon="HamburgerMenuIcon"
+          icon="i-bx24-outline-hamburger-menu"
           alt="DropdownMenu"
           size="3xl"
           :b24ui="{
@@ -47,7 +43,7 @@ onMounted(() => {
             arrow
             :content="{ side: 'bottom', align: 'center' }"
           >
-            <B24Button label="Color" color="air-primary" :icon="HamburgerMenuIcon" />
+            <B24Button label="Color" color="air-primary" icon="i-bx24-outline-hamburger-menu" />
           </B24DropdownMenu>
 
           <B24DropdownMenu
@@ -56,10 +52,10 @@ onMounted(() => {
             :content="{ side: 'bottom', align: 'center' }"
             :b24ui="{ content: 'w-[270px]', viewport: 'min-w-[270px] w-[270px]' }"
           >
-            <B24Button color="air-secondary-accent" :icon="MoreMIcon" />
+            <B24Button color="air-secondary-accent" icon="i-bx24-outline-more-m" />
 
             <template #custom-trailing>
-              <CircleCheckThinIcon class="shrink-0 size-[25px] text-(--ui-color-copilot-accent-primary)" />
+              <B24Icon name="i-bx24-main-circle-check-thin" class="shrink-0 size-[25px] text-(--ui-color-copilot-accent-primary)" />
             </template>
           </B24DropdownMenu>
         </div>

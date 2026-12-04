@@ -32,27 +32,22 @@ B24App
 ```vue [layouts/dashboard.vue]
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import HomeIcon from '@bitrix24/b24icons-vue/outline/HomeIcon'
-import MessagesIcon from '@bitrix24/b24icons-vue/outline/MessagesIcon'
-import GroupIcon from '@bitrix24/b24icons-vue/outline/GroupIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
-import LogOutIcon from '@bitrix24/b24icons-vue/outline/LogOutIcon'
 
 const items = computed<NavigationMenuItem[]>(() => [{
-  label: 'Home',
-  icon: HomeIcon,
+  label: 'Главная',
+  icon: 'i-bx24-outline-home',
   to: '/dashboard'
 }, {
-  label: 'Inbox',
-  icon: MessagesIcon,
+  label: 'Входящие',
+  icon: 'i-bx24-outline-messages',
   to: '/dashboard/inbox'
 }, {
-  label: 'Users',
-  icon: GroupIcon,
+  label: 'Пользователи',
+  icon: 'i-bx24-outline-group',
   to: '/dashboard/users'
 }, {
-  label: 'Settings',
-  icon: SettingsIcon,
+  label: 'Настройки',
+  icon: 'i-bx24-outline-settings',
   to: '/dashboard/settings'
 }])
 </script>
@@ -74,8 +69,8 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
       <template #footer="{ collapsed }">
         <B24Button
-          :icon="collapsed ? LogOutIcon : undefined"
-          :label="collapsed ? undefined : 'Sign out'"
+          :icon="collapsed ? 'i-bx24-outline-log-out' : undefined"
+          :label="collapsed ? undefined : 'Выйти'"
           :class="[!collapsed && 'py-2']"
           color="air-tertiary"
           block
@@ -92,7 +87,6 @@ const items = computed<NavigationMenuItem[]>(() => [{
 
 ```vue [pages/dashboard/index.vue]
 <script setup lang="ts">
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
 
 definePageMeta({ layout: 'dashboard' })
 </script>
@@ -100,12 +94,12 @@ definePageMeta({ layout: 'dashboard' })
 <template>
   <B24DashboardPanel>
     <template #header>
-      <B24DashboardNavbar title="Home">
+      <B24DashboardNavbar title="Главная">
         <template #leading>
           <B24DashboardSidebarCollapse />
         </template>
         <template #right>
-          <B24Button :icon="PlusLIcon" label="New" />
+          <B24Button icon="i-bx24-outline-plus-l" label="Создать" />
         </template>
       </B24DashboardNavbar>
     </template>
@@ -172,7 +166,7 @@ Toolbar: те же слоты, располагается под navbar для �
 <template>
   <B24DashboardPanel id="inbox-list" resizable>
     <template #header>
-      <B24DashboardNavbar title="Inbox" />
+      <B24DashboardNavbar title="Входящие" />
     </template>
     <template #body>
       <!-- Список писем -->
@@ -181,7 +175,7 @@ Toolbar: те же слоты, располагается под navbar для �
 
   <B24DashboardPanel id="inbox-detail" class="hidden lg:flex">
     <template #header>
-      <B24DashboardNavbar title="Message" />
+      <B24DashboardNavbar title="Сообщение" />
     </template>
     <template #body>
       <!-- Содержимое письма -->
@@ -194,19 +188,18 @@ Toolbar: те же слоты, располагается под navbar для �
 
 ```vue
 <script setup lang="ts">
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
 </script>
 
 <template>
   <B24DashboardPanel>
     <template #header>
-      <B24DashboardNavbar title="Users" />
+      <B24DashboardNavbar title="Пользователи" />
       <B24DashboardToolbar>
         <template #left>
-          <B24Input :icon="SearchIcon" placeholder="Search..." />
+          <B24Input icon="i-bx24-outline-search" placeholder="Поиск…" />
         </template>
         <template #right>
-          <B24Select :items="['All', 'Active', 'Inactive']" />
+          <B24Select :items="['Все', 'Активные', 'Неактивные']" />
         </template>
       </B24DashboardToolbar>
     </template>

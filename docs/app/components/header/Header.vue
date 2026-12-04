@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-
 const route = useRoute()
 const { desktopLinks } = useHeader()
 const config = useRuntimeConfig()
@@ -37,12 +34,15 @@ defineShortcuts({
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
   <B24Header
-    mode="modal"
+    mode="drawer"
     class="bg-(--ui-color-accent-soft-element-violet)/40 dark:bg-(--ui-color-copilot-bg-content-3)/40 backdrop-blur-md"
     :b24ui="{ container: 'lg:ps-10.5 h-auto', right: 'gap-1 sm:gap-3' }"
   >
     <template #left>
       <LogoWithVersion no-padding />
+      <div class="hidden lg:block ms-1">
+        <HeaderFamilySwitch />
+      </div>
     </template>
 
     <B24NavigationMenu
@@ -51,14 +51,17 @@ defineShortcuts({
     />
 
     <template #right>
+      <!-- На широком экране — «Поиск» и сочетание клавиш (Ctrl K или ⌘K: B24Kbd показывает нужное по платформе без расхождения при гидрации), на узком — значок.
+           С xl, а не с lg: на 1024 px полная кнопка вместе с меню и переключателем выталкивала GitHub за край (контракт сайтов, #193) -->
+      <B24ContentSearchButton class="hidden xl:flex" :collapsed="false" size="sm" />
       <B24Tooltip text="Поиск" :kbds="['meta', 'K']" ignore-non-keyboard-focus>
-        <B24ContentSearchButton />
+        <B24ContentSearchButton class="xl:hidden" />
       </B24Tooltip>
 
       <B24Tooltip v-if="chatEnabled" text="Спросить AI" :kbds="['meta', 'I']" ignore-non-keyboard-focus>
         <B24Button
           color="air-selection"
-          :icon="AiStarsIcon"
+          icon="i-bx24-outline-ai-stars"
           aria-label="Спросить AI"
           @click="toggleChat"
         />
@@ -69,7 +72,7 @@ defineShortcuts({
       <div class="hidden sm:flex flex-nowrap flex-row items-center justify-end gap-3">
         <B24Button
           aria-label="Bitrix24 UI на GitHub"
-          :icon="GitHubIcon"
+          icon="i-bx24-social-github"
           :to="config.public.gitUrl"
           target="_blank"
           size="sm"

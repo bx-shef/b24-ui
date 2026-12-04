@@ -58,6 +58,7 @@ hide:
   - class
 props:
   description: Add a color mode toggle.
+  icon: 'i-bx24-outline-contrast'
   actions:
     - cursor
     - claude

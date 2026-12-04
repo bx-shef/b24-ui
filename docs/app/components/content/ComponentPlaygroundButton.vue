@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import PlayLIcon from '@bitrix24/b24icons-vue/outline/PlayLIcon'
-
 const { track } = useAnalytics()
 
 const props = defineProps<{
@@ -14,8 +12,9 @@ const props = defineProps<{
   <B24Tooltip text="Открыть в песочнице" :content="{ side: 'right' }">
     <B24Button
       :to="props.to"
+      external
       target="_blank"
-      :icon="PlayLIcon"
+      icon="i-bx24-outline-play-l"
       size="sm"
       class="absolute -bottom-[13px] -right-[13px] z-1 rounded-full lg:opacity-0 lg:group-hover/component:opacity-100 ring-muted transition-opacity duration-200"
       aria-label="Открыть в песочнице"

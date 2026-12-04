@@ -3,8 +3,6 @@ import { ref } from 'vue'
 import ExampleGrid from '../../components/ExampleGrid.vue'
 import ExampleCard from '../../components/ExampleCard.vue'
 import ExampleCardSubTitle from '../../components/ExampleCardSubTitle.vue'
-import InfoIcon from '@bitrix24/b24icons-vue/button/InfoIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 
 const description = ref('Let\'s signal the manager that the deal is not moving, the manager does not call the client back and does not respond to his messages. Let\'s assign a task to the manager on behalf of the manager')
 </script>
@@ -21,8 +19,8 @@ const description = ref('Let\'s signal the manager that the deal is not moving, 
 
         <ExampleCardSubTitle title="icon" />
         <div class="mb-4 flex flex-wrap items-center justify-start gap-4">
-          <B24Advice :description="description" :icon="InfoIcon" />
-          <B24Advice angle="top" :description="description" :icon="InfoIcon" />
+          <B24Advice :description="description" icon="i-bx24-button-info" />
+          <B24Advice angle="top" :description="description" icon="i-bx24-button-info" />
         </div>
 
         <ExampleCardSubTitle title="avatar" />
@@ -50,7 +48,7 @@ const description = ref('Let\'s signal the manager that the deal is not moving, 
               <div class="mt-2 flex flex-row flex-wrap items-start justify-between gap-2">
                 <B24Button size="sm" color="primary" label="some action 1" />
                 <B24Button size="sm" color="link" depth="dark" label="some action 2" />
-                <B24Button size="sm" color="link" depth="light" :icon="MoreMIcon" />
+                <B24Button size="sm" color="link" depth="light" icon="i-bx24-outline-more-m" />
               </div>
             </div>
           </B24Advice>

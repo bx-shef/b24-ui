@@ -4,7 +4,7 @@ import type { StepperRootProps, StepperRootEmits } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/stepper'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { DynamicSlots, GetItemKeys } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
@@ -18,7 +18,7 @@ export interface StepperItem {
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   content?: string
   disabled?: boolean
   class?: any
@@ -154,6 +154,10 @@ const currentStep = computed(() => props.items?.[currentStepIndex.value])
 const hasNext = computed(() => currentStepIndex.value < props.items?.length - 1)
 const hasPrev = computed(() => currentStepIndex.value > 0)
 
+function announce(step: number, total: number) {
+  return t('stepper.announcement', { step, total })
+}
+
 defineExpose({
   next() {
     if (hasNext.value) {
@@ -178,6 +182,7 @@ defineExpose({
     v-model="rootStep"
     :orientation="props.orientation"
     :aria-label="t('stepper.label')"
+    :announce="announce"
     data-slot="root"
     :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
   >

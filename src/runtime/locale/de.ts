@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Passwort ausblenden',
+      separator: 'oder',
       showPassword: 'Passwort anzeigen',
       submit: 'Weiter'
     },
@@ -151,6 +152,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Erste Seite',
+      label: 'Seitennavigation',
       last: 'Letzte Seite',
       next: 'Nächste Seite',
       page: 'Seite {page}',
@@ -218,6 +220,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'Tag',
       dayPeriod: 'AM/PM',
+      empty: 'Leer',
       era: 'Epoche',
       hour: 'Stunde',
       minute: 'Minute',
@@ -249,6 +252,7 @@ export default defineLocale<Messages>({
       value: 'Wert {index} von {total}'
     },
     stepper: {
+      announcement: 'Schritt {step} von {total}',
       label: 'Fortschritt'
     },
     toaster: {

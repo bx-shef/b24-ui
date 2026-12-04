@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { LinkProps } from '../Link.vue'
 import type { ComponentConfig } from '../../types/tv'
 import theme from '#build/b24ui/prose/callout'
@@ -11,7 +11,7 @@ type ProseCallout = ComponentConfig<typeof theme, AppConfig, 'callout', 'b24ui.p
 export interface ProseCalloutProps {
   to?: LinkProps['to']
   target?: LinkProps['target']
-  icon?: IconComponent
+  icon?: IconProp
   iconName?: string
   /**
    * @defaultValue 'air-primary'
@@ -27,12 +27,12 @@ export interface ProseCalloutSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { resolveIcon } from '../../utils'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 import B24Link from '../Link.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -54,14 +54,16 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.cal
 // eslint-disable-next-line vue/no-dupe-keys
 const target = computed(() => props.target || (!!props.to && typeof props.to === 'string' && props.to.startsWith('http') ? '_blank' : undefined))
 
+const baseId = useId()
+
 const iconFromIconName = computed(() => resolveIcon(props.iconName))
 </script>
 
 <template>
-  <div v-bind="!props.to ? $attrs : {}" data-slot="base" :class="b24ui.base({ class: props.class })">
+  <div v-bind="!props.to ? $attrs : {}" :id="props.to ? baseId : undefined" data-slot="base" :class="b24ui.base({ class: props.class })">
     <B24Link
       v-if="props.to"
-      v-bind="{ to: props.to, target, ...$attrs }"
+      v-bind="{ 'to': props.to, target, 'aria-labelledby': $attrs['aria-label'] ? undefined : baseId, ...$attrs }"
       class="focus:outline-none"
       raw
     >

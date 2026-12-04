@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/sidebar'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { DrawerProps } from './Drawer.vue'
 import type { LinkPropsKeys } from './Link.vue'
@@ -60,7 +60,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    * @defaultValue icons.close
    * @IconComponent
    */
-  closeIcon?: IconComponent
+  closeIcon?: IconProp
   /**
    * Display a rail on the sidebar edge to toggle collapse.
    * Only renders when `collapsible` is not `none`.
@@ -114,7 +114,7 @@ import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 
 defineOptions({ inheritAttrs: false })

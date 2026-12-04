@@ -34,6 +34,7 @@ pnpm run dev:prepare  # Generate type stubs (run after install)
 pnpm run dev          # Nuxt playground
 pnpm run dev:vue      # Vue playground
 pnpm run repl         # REPL playground
+pnpm run docs:play    # REPL build -> docs/public/play (served at /play/ of the docs site)
 pnpm run docs         # Documentation site
 pnpm run lint         # Check linting
 pnpm run lint:fix     # Fix linting
@@ -59,10 +60,10 @@ Options:
 ## Key Conventions
 
 - **Conventional commits**: All commit messages must follow [conventional commits](https://conventionalcommits.org), and the **type must have a section** in `changelog-sections` (`release-please-config.json`) — one that does not is dropped from the changelog, or, if the commit is breaking, rendered under a raw lowercase heading above every real section. `assert-commit-parses.mjs` rejects it, and rejects a port whose subject does not name the upstream commit as `(nuxt/ui@<sha>)` (e.g. `fix(Button): resolve hover state`, `feat(Modal): add fullscreen prop`). **A revert must be titled `revert(Scope): …`** — GitHub's revert button produces `Revert "…"`, which release-please rejects outright, so the revert reaches no changelog and, if it is the only commit since the last tag, opens no release PR at all.
-- **Releases are automated**: merging work into `main` publishes nothing; release-please keeps one release PR open and merging *that* tags, releases and publishes to npm. Version arithmetic (`feat`/`feature` -> minor, `fix` -> patch), the release cadence commitment, the `severity:crash` hotfix policy, the `revert:` subject a revert PR must carry, and the manual CI approval the release PR needs before it can merge all live in [releasing.md](.github/contributing/releasing.md). Filed here rather than in the References table below, which is scoped to `src/` and `test/` work.
+- **Releases are automated**: merging work into `main` publishes nothing; release-please keeps one release PR open and merging *that* tags, releases and publishes to npm. Version arithmetic (`feat`/`feature` -> minor, `fix` -> patch), the release cadence commitment, the `severity:crash` hotfix policy, the `revert:` subject a revert PR must carry, and the manual CI approval the release PR needs before it can merge all live in [releasing.md](.github/contributing/releasing.md). Only package changes cut a version: `exclude-paths` in `release-please-config.json` leaves out site, deploy, `.github`, tests and tooling (the family's common order, #237), and the changelog sections are Russian, as in b24-icons and b24-js-sdk. Filed here rather than in the References table below, which is scoped to `src/` and `test/` work.
 - **Semantic colors**: Use `text-description`, `bg-elevated`, etc. — never raw Tailwind palette colors like `text-gray-500`.
 - **Dependency pins are not ours to move**: `reka-ui` and `vaul-vue` are exact-pinned in `package.json` because upstream pins them at those exact versions; they change through a port, never through a local bump. And `vue` is declared as a required peer (`^3.5.0`) even though upstream does not declare it — `src/` uses `useTemplateRef` and `useId`, both Vue 3.5. Both facts are invariants in [.sync/PORTING.md](.sync/PORTING.md) §2 and guarded by `test/utils/peer-dependencies.spec.ts`.
-- **Icons pass `isUnsafeIcon`**: b24ui has no `Icon` component, so icon props go through `useComponentProps` (props ending in `icon`) and icons read from items through `safeIcon()` (`src/runtime/utils`; strings and objects with `template`, `__v_raw`, forged VNodes are dropped). A new `<Component :is="item.icon">` / `h(item.icon)` must use `safeIcon`, and its `v-if` / `v-else-if` must test `safeIcon(…)` too, or the fallback disappears with a dropped icon. Enforced by `test/utils/unsafe-icon-bindings.spec.ts`; see [.sync/PORTING.md](.sync/PORTING.md) §2.
+- **Icons pass `isUnsafeIcon`**: components render icons with `<Component :is>`, so icon props go through `useComponentProps` (props ending in `icon`) and icons read from items through `safeIcon()` (`src/runtime/utils`). An Iconify name (`i-bx24-outline-check-l`, `isIconName`) comes out of both as a component rendering `B24Icon` — a string never reaches `:is`; any other string and objects with `template`, `__v_raw`, forged VNodes are dropped. A new `<Component :is="item.icon">` / `h(item.icon)` must use `safeIcon`, and its `v-if` / `v-else-if` must test `safeIcon(…)` too, or the fallback disappears with a dropped icon. Enforced by `test/utils/unsafe-icon-bindings.spec.ts`; see [.sync/PORTING.md](.sync/PORTING.md) §2.
 - **`Soon` badge on docs headings**: PRs that introduce a new feature or fix often add `:badge{label="Soon" class="align-text-top"}` to the relevant docs heading. This is intentional: the docs site redeploys on merge, but the feature only ships on the next npm release — the badge bridges that gap. Do NOT flag this as inconsistent in reviews. See [documentation.md](.github/contributing/documentation.md) for details.
 - **Two build adapters**: Build-side changes (templates, auto-imports, icons, component detection, build plugins) must be checked against both adapters: `src/module.ts` for Nuxt, `src/unplugin.ts` and `src/plugins/*` for Vue. Shared logic belongs in `src/utils/`. In code that runs from the published build, only the two entry files may resolve paths from `import.meta.url`, since bundled files can land in any output chunk. Everything else anchors on `runtimeDir`. (`src/templates.ts:96-97` is a live exception on both sides — upstream added this rule without changing it.)
 - **Skill files live in `skills/`**: Whenever a request mentions editing, adding, or refining a skill (`SKILL.md`, references, recipes, guidelines, layouts), modify the tracked tree under `skills/<skill-name>/` — NOT under `.claude/skills/` (which is gitignored and local-only). The exception is when the user explicitly names the `.claude/skills/` path. If both copies exist, treat `skills/` as the source of truth and ignore `.claude/skills/`. **`skills/index.json` is generated** — after adding, removing or renaming a file there, run `pnpm run skill:sync` rather than editing it by hand; `test/utils/skill-manifest.spec.ts` fails if the committed file is stale, because `npx skills add` installs exactly what it lists and an unlisted file is silently never delivered.
@@ -149,7 +150,21 @@ Multiple commits are fine — PRs are squash merged, so no need to rebase or for
 
 When preparing a community release post for Telegram, follow the rules in [.github/contributing/telegram-release-post.md](.github/contributing/telegram-release-post.md). The message is delivered as ready-to-paste text — the agent never posts it, and the file specifies structure, tone, code-example requirements, and a pre-delivery checklist.
 
+## Coordination with sibling repositories
+
+The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk) and [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) — coordinates **only through issues** (owner's rule, 2026-11-29; plan — #116). The format is shared by the family (same rule in b24-icons and b24-js-sdk).
+
+- **Reading** a sibling repository (code, issues, PRs, sites) is always fine; **writing** — only issues and issue comments.
+- **Asking** a sibling: an issue in its repository (or a comment in an existing issue on the topic), in Russian. The first line is the marker
+  `<!-- bx-shef:request from=bx-shef/b24-ui#<N> -->`
+  (`#<N>` — the source issue here), then a checklist and a «Отчитаться» section saying where to report. Never push, open PRs or comment on PRs in a sibling repository.
+- **Reporting back:** when done, the executor comments in the source issue named in the request with the marker
+  `<!-- bx-shef:done from=bx-shef/<repo>#<номер исполненного issue> -->` and links to the PR/commit, then closes its own issue. Requests addressed to us (`bx-shef:request from=…` in an issue here) get the same treatment.
+- **Watching:** check our requests at the start of work and before closing a plan item — no waiting loops. Search: `"bx-shef:request from=bx-shef/b24-ui" org:bx-shef`. The weekly scheduled check (`b24-ui: сверка с nuxt/ui v4 и запросы соседям`) summarises their status in the source issue.
+- **Economy:** one issue per topic, no duplicate pings; batch questions instead of a comment per finding.
+
 ## Resources
 
-- [Contribution Guide](https://bitrix24.github.io/b24ui/raw/docs/getting-started/contribution.md)
-- [Bitrix24 UI GitHub](https://github.com/bitrix24/b24ui)
+- [Contribution Guide](https://b24-ui.bx-shef.by/raw/docs/getting-started/contribution.md)
+- [Bitrix24 UI GitHub](https://github.com/bx-shef/b24-ui)
+- Parent project: [bitrix24/b24ui](https://github.com/bitrix24/b24ui)

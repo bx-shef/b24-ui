@@ -27,7 +27,7 @@ const removed = computed(() => props.prop.tags?.find((tag: any) => tag.name === 
     <B24Badge
       size="xs"
       color="air-primary-warning"
-      :label="removed ? `Deprecated — removed in ${removed}` : 'Deprecated'"
+      :label="removed ? `Устарело — удалено в ${removed}` : 'Устарело'"
     />
     <MDC
       v-if="deprecated.text"

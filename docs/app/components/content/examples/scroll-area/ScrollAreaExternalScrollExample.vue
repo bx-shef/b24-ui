@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core'
-import ArrowToTheTopIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheTopIcon'
-import ArrowToTheLeftIcon from '@bitrix24/b24icons-vue/actions/ArrowToTheLeftIcon'
 
 const props = withDefaults(defineProps<{
   orientation?: 'vertical' | 'horizontal'
@@ -65,7 +63,7 @@ function scrollToStart() {
           </p>
         </div>
         <B24Button
-          :icon="isHorizontal ? ArrowToTheLeftIcon : ArrowToTheTopIcon"
+          :icon="isHorizontal ? 'i-bx24-actions-arrow-to-the-left' : 'i-bx24-actions-arrow-to-the-top'"
           color="air-tertiary"
           :class="isHorizontal && 'self-start'"
           :label="isHorizontal ? 'Начало' : 'Верх'"

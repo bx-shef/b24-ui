@@ -43,10 +43,8 @@ class: '!p-0'
 ignore:
   - title
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
 ---
 ::
@@ -62,11 +60,9 @@ class: '!p-0'
 ignore:
   - icon
   - title
-cast:
-  icon: 'RocketIcon'
 props:
   color: 'air-secondary-alert'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
 ---
 ::
@@ -119,20 +115,19 @@ ignore:
   - closeIcon
 props:
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
-  closeIcon: 'CircleCrossIcon'
+  closeIcon: 'i-bx24-outline-circle-cross'
 ---
 #code
 
 ```vue
 <script setup lang="ts">
-import CircleCrossIcon from '@bitrix24/b24icons-vue/outline/CircleCrossIcon'
 </script>
 
 <template>
   <B24Banner
     title="The subscription trial has ended. Subscribe to continue using all apps."
     close
-    :close-icon="CircleCrossIcon"
+    close-icon="i-bx24-outline-circle-cross"
   />
 </template>
 ```
@@ -155,15 +150,14 @@ external:
   - actions
 externalTypes:
   - ButtonProps[]
-cast:
-  actions: 'ComponentWithIcon'
 props:
   title: 'Пробный период подписки закончился. Оформите подписку, чтобы продолжить работу со всеми приложениями.'
   actions:
     - label: Оформить подписку
       color: 'air-primary'
-      icon: 'RocketIcon'
+      icon: i-bx24-main-rocket
     - label: Открыть сканер
+      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
       color: 'air-secondary-accent-2'
 ---
 ::

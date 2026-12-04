@@ -1,10 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/textarea'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/button/TaskIcon'
-import MicrophoneOnIcon from '@bitrix24/b24icons-vue/outline/MicrophoneOnIcon'
-import StopLIcon from '@bitrix24/b24icons-vue/outline/StopLIcon'
-import HelpIcon from '@bitrix24/b24icons-vue/main/HelpIcon'
 
 const colors = Object.keys(theme.variants.color)
 
@@ -125,27 +120,27 @@ defineShortcuts({
       <B24Textarea no-border placeholder="No Border" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24Textarea underline placeholder="Underline" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24Textarea
-        :icon="RocketIcon"
+        icon="i-bx24-main-rocket"
         placeholder="Icon"
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"
       />
       <B24Textarea
-        :trailing-icon="RocketIcon"
+        trailing-icon="i-bx24-main-rocket"
         placeholder="Trailing icon"
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"
       />
       <B24Textarea
         :avatar="{ src: '/avatar/employee.png' }"
-        :trailing-icon="TaskIcon"
+        trailing-icon="i-bx24-button-task"
         placeholder="Avatar with trailing icon"
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"
       />
       <B24Textarea
         trailing
-        :icon="TaskIcon"
+        icon="i-bx24-button-task"
         placeholder="Loading trailing..."
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"
@@ -165,7 +160,7 @@ defineShortcuts({
           <template v-if="speechIsAvailable">
             <B24Button
               v-if="!speechIsListening"
-              :icon="MicrophoneOnIcon"
+              icon="i-bx24-outline-microphone-on"
               color="air-tertiary-no-accent"
               size="sm"
               class="shrink-0"
@@ -174,7 +169,7 @@ defineShortcuts({
             />
             <B24Button
               v-if="speechIsListening"
-              :icon="StopLIcon"
+              icon="i-bx24-outline-stop-l"
               color="air-secondary"
               size="sm"
               class="shrink-0 rounded-lg"
@@ -203,7 +198,7 @@ defineShortcuts({
               </div>
             </div>
           </template>
-          <HelpIcon class="size-5 cursor-help" />
+          <B24Icon name="i-bx24-main-help" class="size-5 cursor-help" />
         </B24Tooltip>
       </div>
     </Matrix>

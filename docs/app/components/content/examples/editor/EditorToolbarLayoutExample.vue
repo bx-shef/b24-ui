@@ -1,8 +1,5 @@
 <script setup lang="ts">
 import type { EditorToolbarItem } from '@bxshefby/b24ui-nuxt'
-import BoldIcon from '@bitrix24/b24icons-vue/outline/BoldIcon'
-import ItalicIcon from '@bitrix24/b24icons-vue/outline/ItalicIcon'
-import DeveloperResourcesIcon from '@bitrix24/b24icons-vue/outline/DeveloperResourcesIcon'
 
 defineProps<{
   layout: 'fixed' | 'bubble' | 'floating'
@@ -17,17 +14,17 @@ const items: EditorToolbarItem[][] = [
     {
       kind: 'mark',
       mark: 'bold',
-      icon: BoldIcon
+      icon: 'i-bx24-outline-bold'
     },
     {
       kind: 'mark',
       mark: 'italic',
-      icon: ItalicIcon
+      icon: 'i-bx24-outline-italic'
     },
     {
       kind: 'mark',
       mark: 'code',
-      icon: DeveloperResourcesIcon
+      icon: 'i-bx24-outline-developer-resources'
     }
   ]
 ]

@@ -3,7 +3,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/timeline'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { DynamicSlots, GetItemKeys } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
@@ -14,7 +14,7 @@ export interface TimelineItem {
   date?: string
   title?: string
   description?: string
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   value?: string | number
   slot?: string

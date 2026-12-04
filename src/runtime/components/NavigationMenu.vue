@@ -4,7 +4,7 @@ import type { NavigationMenuRootProps, NavigationMenuContentProps, NavigationMen
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/navigation-menu'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { ChipProps } from './Chip.vue'
@@ -32,7 +32,7 @@ export interface NavigationMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'cu
    * Icon is only used when `orientation` is `vertical`
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * Avatar is only used when `orientation` is `vertical`
    * @AvatarProps
@@ -66,7 +66,7 @@ export interface NavigationMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'cu
   /**
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * The type of the item.
    * The `label` type is only displayed in `vertical` orientation.
@@ -152,14 +152,14 @@ export interface NavigationMenuProps<
    * @defaultValue icons.chevronDown
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * The icon displayed when the item is an external link.
    * Set to `false` to hide the external icon.
    * @defaultValue icons.external
    * @IconComponent
    */
-  externalIcon?: boolean | IconComponent
+  externalIcon?: boolean | IconProp
   items?: T
   /**
    * The orientation of the menu.
@@ -253,7 +253,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { get, isArrayOfArray, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
 import { pickLinkProps } from '../utils/link'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Avatar from './Avatar.vue'

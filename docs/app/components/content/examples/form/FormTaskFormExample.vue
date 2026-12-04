@@ -1,29 +1,6 @@
 <script setup lang="ts">
-import type { EditorToolbarItem, IconComponent } from '@bxshefby/b24ui-nuxt'
+import type { EditorToolbarItem, IconProp } from '@bxshefby/b24ui-nuxt'
 import { CalendarDate } from '@internationalized/date'
-import FileUploadIcon from '@bitrix24/b24icons-vue/main/FileUploadIcon'
-import GoToLIcon from '@bitrix24/b24icons-vue/outline/GoToLIcon'
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import MentionIcon from '@bitrix24/b24icons-vue/outline/MentionIcon'
-import BulletedListIcon from '@bitrix24/b24icons-vue/outline/BulletedListIcon'
-import NumberedListIcon from '@bitrix24/b24icons-vue/outline/NumberedListIcon'
-import PlusLIcon from '@bitrix24/b24icons-vue/outline/PlusLIcon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import TaskListIcon from '@bitrix24/b24icons-vue/outline/TaskListIcon'
-import FolderPlusIcon from '@bitrix24/b24icons-vue/outline/FolderPlusIcon'
-import UserGroupIcon from '@bitrix24/b24icons-vue/common-b24/UserGroupIcon'
-import NotificationIcon from '@bitrix24/b24icons-vue/outline/NotificationIcon'
-import BusinesProcessStagesIcon from '@bitrix24/b24icons-vue/outline/BusinesProcessStagesIcon'
-import PinIcon from '@bitrix24/b24icons-vue/outline/PinIcon'
-import BellIcon from '@bitrix24/b24icons-vue/main/BellIcon'
-import ItemIcon from '@bitrix24/b24icons-vue/crm/ItemIcon'
-import ArrowTopLIcon from '@bitrix24/b24icons-vue/outline/ArrowTopLIcon'
-import ArrowDownLIcon from '@bitrix24/b24icons-vue/outline/ArrowDownLIcon'
-import LinkIcon from '@bitrix24/b24icons-vue/outline/LinkIcon'
-import LayersIcon from '@bitrix24/b24icons-vue/outline/LayersIcon'
-import ClockIcon from '@bitrix24/b24icons-vue/outline/ClockIcon'
-import SettingsIcon from '@bitrix24/b24icons-vue/outline/SettingsIcon'
 
 const title = ref('Разработать интерфейс новой формы задачи')
 const description = ref('')
@@ -31,29 +8,29 @@ const deadline = shallowRef<CalendarDate | undefined>(new CalendarDate(2026, 6, 
 const deadlineInput = useTemplateRef('deadlineInput')
 
 const toolbarItems: EditorToolbarItem[][] = [[
-  { kind: 'mention', icon: MentionIcon, tooltip: { text: 'Упоминание' } },
-  { kind: 'bulletList', icon: BulletedListIcon, tooltip: { text: 'Маркированный список' } },
-  { kind: 'orderedList', icon: NumberedListIcon, tooltip: { text: 'Нумерованный список' } }
+  { kind: 'mention', icon: 'i-bx24-outline-mention', tooltip: { text: 'Упоминание' } },
+  { kind: 'bulletList', icon: 'i-bx24-outline-bulleted-list', tooltip: { text: 'Маркированный список' } },
+  { kind: 'orderedList', icon: 'i-bx24-outline-numbered-list', tooltip: { text: 'Нумерованный список' } }
 ]]
 
-const actionButtons: { label: string, icon: IconComponent, active?: boolean }[] = [
-  { label: 'Результаты', icon: CircleCheckIcon, active: true },
-  { label: 'Файлы', icon: FileUploadIcon, active: true },
-  { label: 'Чек-листы', icon: TaskListIcon },
-  { label: 'Проект', icon: FolderPlusIcon },
-  { label: 'Соисполнители', icon: UserGroupIcon },
-  { label: 'Наблюдатели', icon: NotificationIcon },
-  { label: 'Поток', icon: BusinesProcessStagesIcon },
-  { label: 'Теги', icon: PinIcon, active: true },
-  { label: 'Напоминания', icon: BellIcon },
-  { label: 'Элементы CRM', icon: ItemIcon },
-  { label: 'Родительская задача', icon: ArrowTopLIcon },
-  { label: 'Подзадачи', icon: ArrowDownLIcon },
-  { label: 'Связанные задачи', icon: LinkIcon },
-  { label: 'Gantt', icon: LayersIcon },
-  { label: 'Планирование по шкале времени', icon: CalendarIcon },
-  { label: 'Учёт времени', icon: ClockIcon },
-  { label: 'Пользовательские поля', icon: SettingsIcon }
+const actionButtons: { label: string, icon: IconProp, active?: boolean }[] = [
+  { label: 'Результаты', icon: 'i-bx24-outline-circle-check', active: true },
+  { label: 'Файлы', icon: 'i-bx24-main-file-upload', active: true },
+  { label: 'Чек-листы', icon: 'i-bx24-outline-task-list' },
+  { label: 'Проект', icon: 'i-bx24-outline-folder-plus' },
+  { label: 'Соисполнители', icon: 'i-bx24-common-b24-user-group' },
+  { label: 'Наблюдатели', icon: 'i-bx24-outline-notification' },
+  { label: 'Поток', icon: 'i-bx24-outline-business-process-stages' },
+  { label: 'Теги', icon: 'i-bx24-outline-pin', active: true },
+  { label: 'Напоминания', icon: 'i-bx24-main-bell' },
+  { label: 'Элементы CRM', icon: 'i-bx24-crm-item' },
+  { label: 'Родительская задача', icon: 'i-bx24-outline-arrow-top-l' },
+  { label: 'Подзадачи', icon: 'i-bx24-outline-arrow-down-l' },
+  { label: 'Связанные задачи', icon: 'i-bx24-outline-link' },
+  { label: 'Gantt', icon: 'i-bx24-outline-layers' },
+  { label: 'Планирование по шкале времени', icon: 'i-bx24-outline-calendar' },
+  { label: 'Учёт времени', icon: 'i-bx24-outline-clock' },
+  { label: 'Пользовательские поля', icon: 'i-bx24-outline-settings' }
 ]
 </script>
 
@@ -76,10 +53,10 @@ const actionButtons: { label: string, icon: IconComponent, active?: boolean }[] 
         :b24ui="{ base: 'min-h-48 px-4 py-3' }"
       >
         <div class="flex items-center gap-1 px-2 py-1.5 border-b border-(--ui-color-divider-default)">
-          <B24Button :icon="FileUploadIcon" color="air-tertiary" variant="ghost" size="sm" aria-label="Прикрепить файл" />
+          <B24Button icon="i-bx24-main-file-upload" color="air-tertiary" variant="ghost" size="sm" aria-label="Прикрепить файл" />
           <B24EditorToolbar :editor="editor" :items="toolbarItems" />
           <div class="ms-auto">
-            <B24Button :icon="GoToLIcon" color="air-tertiary" variant="ghost" size="sm" aria-label="Развернуть редактор" />
+            <B24Button icon="i-bx24-outline-go-to-l" color="air-tertiary" variant="ghost" size="sm" aria-label="Развернуть редактор" />
           </div>
         </div>
       </B24Editor>
@@ -90,14 +67,14 @@ const actionButtons: { label: string, icon: IconComponent, active?: boolean }[] 
         <div class="flex items-center gap-3 px-5 py-3">
           <span class="text-description text-sm w-28 shrink-0">Постановщик</span>
           <div class="flex items-center gap-2 min-w-0">
-            <B24Avatar :icon="PersonIcon" color="air-secondary-accent-2" size="xs" />
+            <B24Avatar icon="i-bx24-main-person" color="air-secondary-accent-2" size="xs" />
             <span class="text-sm truncate">Джейн Купер</span>
           </div>
         </div>
         <div class="flex items-center gap-3 px-5 py-3">
           <span class="text-description text-sm w-28 shrink-0">Исполнитель</span>
           <div class="flex items-center gap-2 min-w-0">
-            <B24Avatar :icon="PersonIcon" color="air-secondary-alert" size="xs" />
+            <B24Avatar icon="i-bx24-main-person" color="air-secondary-alert" size="xs" />
             <span class="text-sm truncate">Не назначен</span>
           </div>
         </div>
@@ -109,7 +86,7 @@ const actionButtons: { label: string, icon: IconComponent, active?: boolean }[] 
                 <B24Button
                   color="air-tertiary-no-accent"
                   size="sm"
-                  :icon="CalendarIcon"
+                  icon="i-bx24-outline-calendar"
                   aria-label="Выберите дату"
                   class="px-0"
                 />
@@ -127,13 +104,13 @@ const actionButtons: { label: string, icon: IconComponent, active?: boolean }[] 
       <template #header>
         <div class="flex items-center justify-between">
           <span class="text-sm font-(--ui-font-weight-medium)">Наблюдатели</span>
-          <B24Button :icon="PlusLIcon" color="air-tertiary" variant="ghost" size="xs" aria-label="Добавить наблюдателя" />
+          <B24Button icon="i-bx24-outline-plus-l" color="air-tertiary" variant="ghost" size="xs" aria-label="Добавить наблюдателя" />
         </div>
       </template>
       <div class="flex flex-wrap gap-2">
-        <B24Avatar :icon="PersonIcon" color="air-secondary-accent-2" size="xs" />
-        <B24Avatar :icon="PersonIcon" color="air-secondary-alert" size="xs" />
-        <B24Avatar :icon="PersonIcon" color="air-secondary" size="xs" />
+        <B24Avatar icon="i-bx24-main-person" color="air-secondary-accent-2" size="xs" />
+        <B24Avatar icon="i-bx24-main-person" color="air-secondary-alert" size="xs" />
+        <B24Avatar icon="i-bx24-main-person" color="air-secondary" size="xs" />
       </div>
     </B24Card>
 

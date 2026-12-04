@@ -4,7 +4,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/select'
 import type { UseComponentIconsProps } from '../composables/useComponentIcons'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { AvatarProps } from './Avatar.vue'
 import type { BadgeProps } from './Badge.vue'
 import type { ChipProps } from './Chip.vue'
@@ -25,7 +25,7 @@ export type SelectItem = SelectValue | {
    * Display an icon on the left side.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   avatar?: AvatarProps
   color?: Select['variants']['color']
   chip?: ChipProps
@@ -86,13 +86,13 @@ export interface SelectProps<T extends ArrayOrNested<SelectItem> = ArrayOrNested
    * @defaultValue icons.chevronDown
    * @IconComponent
    */
-  trailingIcon?: IconComponent
+  trailingIcon?: IconProp
   /**
    * The icon displayed when an item is selected.
    * @defaultValue icons.check
    * @IconComponent
    */
-  selectedIcon?: IconComponent
+  selectedIcon?: IconProp
   /**
    * The content of the menu.
    * @defaultValue { side: 'bottom', sideOffset: 8, collisionPadding: 8, position: 'popper' }
@@ -188,7 +188,7 @@ export interface SelectSlots<
 </script>
 
 <script setup lang="ts" generic="T extends ArrayOrNested<SelectItem>, VK extends GetItemKeys<T> = 'value', M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>">
-import { useTemplateRef, computed, onMounted, toRef } from 'vue'
+import { useTemplateRef, computed, onMounted, ref, toRef, watch } from 'vue'
 // @memo we use Primitive
 import { Primitive, SelectRoot, SelectArrow, SelectTrigger, SelectPortal, SelectContent, SelectViewport, SelectValue as RSelectValue, SelectLabel, SelectGroup, SelectItem as RSelectItem, SelectItemIndicator, SelectItemText, SelectSeparator } from 'reka-ui'
 import { defu } from 'defu'
@@ -201,7 +201,7 @@ import { useFormField } from '../composables/useFormField'
 import { usePortal } from '../composables/usePortal'
 import { get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber, omitUnsafeAttrs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
 import B24Chip from './Chip.vue'
@@ -315,6 +315,38 @@ function resolveSelectedItem(slot: 'leading' | 'default' | 'trailing', value: un
   }) as GetSelectedItem<T, M, ExcludeItem>
 }
 
+/**
+ * Items are not mounted until the select is first focused or opened (#252).
+ *
+ * While closed, reka's `SelectContent` still renders every item — teleported
+ * into a detached `DocumentFragment` — right after mount, and again whenever
+ * `items` change. It does that for two things only: typeahead on the closed
+ * trigger, which reads the item collection, and the hidden native `<select>`
+ * that carries the value into a `<form>`. Each item is several component
+ * instances (`SelectItem` with its collection item, `SelectItemText`, the
+ * indicator) plus our item markup — measured at about 1 ms per item in
+ * happy-dom, against about 3 ms for the whole closed select without them. A select
+ * with a few dozen items cost ten times its trigger; on a page of three
+ * selects that was most of the hydration time. `tv()` is not the cost: slot
+ * calls are cached and take microseconds.
+ *
+ * Typeahead needs focus first (the keydown lands on the focused trigger), and
+ * a pointer or label opens the select, so the items are mounted on the first
+ * `focus` or `update:open` — before anything can read them. A select with a
+ * `name` takes part in a form and mounts its items at once, so the native
+ * `<select>` has its options from the start; so does one rendered open
+ * (`open`, `defaultOpen`).
+ */
+const itemsMounted = ref(Boolean(props.open || props.defaultOpen))
+watch(() => props.open, (value) => {
+  if (value) {
+    itemsMounted.value = true
+  }
+})
+function mountItems() {
+  itemsMounted.value = true
+}
+
 const triggerRef = useTemplateRef('triggerRef')
 
 function autoFocus() {
@@ -356,6 +388,10 @@ function onUpdate(value: any) {
   emitFormInput()
 }
 function onUpdateOpen(value: boolean) {
+  if (value) {
+    mountItems()
+  }
+
   if (!value) {
     const event = new FocusEvent('blur')
     emits('blur', event)
@@ -378,14 +414,6 @@ function onTriggerClick(open: boolean) {
   // re-dispatch a `pointerdown` to open it, matching SelectMenu (Combobox opens on click).
   if (!open) {
     triggerRef.value?.$el?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
-  }
-}
-
-function onCloseAutoFocus(event: Event) {
-  // Keep the focus where it was moved on select instead of restoring it to the trigger after the close animation.
-  const activeElement = document.activeElement
-  if (activeElement && activeElement !== document.body && !(event.target as HTMLElement).contains(activeElement)) {
-    event.preventDefault()
   }
 }
 
@@ -420,6 +448,7 @@ defineExpose({
         data-slot="base"
         :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"
         v-bind="{ ...omitUnsafeAttrs($attrs), ...ariaAttrs }"
+        @focus="mountItems"
         @click="onTriggerClick(open)"
       >
         <B24Badge
@@ -472,8 +501,8 @@ defineExpose({
       </SelectTrigger>
 
       <SelectPortal v-bind="portalProps">
-        <FieldGroupReset>
-          <SelectContent data-slot="content" :class="b24ui.content({ class: props.b24ui?.content })" v-bind="contentProps" @close-auto-focus="onCloseAutoFocus">
+        <FieldGroupReset v-if="itemsMounted || !!name">
+          <SelectContent data-slot="content" :class="b24ui.content({ class: props.b24ui?.content })" v-bind="contentProps">
             <slot name="content-top" />
 
             <component

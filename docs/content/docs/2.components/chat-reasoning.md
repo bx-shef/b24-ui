@@ -110,10 +110,8 @@ hide:
 ignore:
   - text
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   text: 'Пользователь спрашивает про компоненты Vue...'
   class: 'w-60'
 ---
@@ -135,11 +133,9 @@ hide:
 ignore:
   - text
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   chevron: leading
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   text: 'Пользователь спрашивает про компоненты Vue...'
   class: 'w-60'
 ---
@@ -157,10 +153,8 @@ hide:
 ignore:
   - text
   - chevronIcon
-cast:
-    chevronIcon: 'RocketIcon'
 props:
-  chevronIcon: 'RocketIcon'
+  chevronIcon: i-bx24-main-rocket
   text: 'Пользователь спрашивает про компоненты Vue...'
   class: 'w-60'
 ---

@@ -2,7 +2,7 @@
 import type { ChatStatus } from 'ai'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chat-prompt-submit'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps, ButtonSlots } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -16,7 +16,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.imSend
    * @IconComponent
    */
-  icon?: IconComponent | false
+  icon?: IconProp | false
   /**
    * The color of the button when the status is `ready`.
    * @defaultValue 'air-primary'
@@ -27,7 +27,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.stop
    * @IconComponent
    */
-  streamingIcon?: IconComponent
+  streamingIcon?: IconProp
   /**
    * The color of the button when the status is `streaming`.
    * @defaultValue 'air-secondary-accent-2'
@@ -38,7 +38,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.stop
    * @IconComponent
    */
-  submittedIcon?: IconComponent
+  submittedIcon?: IconProp
   /**
    * The color of the button when the status is `submitted`.
    * @defaultValue 'air-secondary-no-accent'
@@ -49,7 +49,7 @@ export interface ChatPromptSubmitProps extends Omit<ButtonProps, LinkPropsKeys |
    * @defaultValue icons.reload
    * @IconComponent
    */
-  errorIcon?: IconComponent
+  errorIcon?: IconProp
   /**
    * The color of the button when the status is `error`.
    * @defaultValue 'air-primary-alert'
@@ -73,9 +73,9 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { transformUI } from '../utils'
-import { chatPromptQueueingInjectionKey } from '../utils/chat'
+import { chatPromptSubmitInjectionKey } from '../utils/chat'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -98,9 +98,9 @@ const appConfig = useAppConfig() as ChatPromptSubmit['AppConfig']
 // @memo we not use `variant`, `streamingVariant`, `submittedVariant`, `errorVariant`
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'color', 'status', 'disabled', 'streamingIcon', 'streamingColor', 'submittedIcon', 'submittedColor', 'errorIcon', 'errorColor', 'class', 'b24ui'))
 
-// Inside a `UChatPrompt` that would queue what is typed, the button submits it instead of stopping the response
-const queueing = inject(chatPromptQueueingInjectionKey, undefined)
-const currentStatus = computed(() => queueing?.value ? 'ready' : props.status)
+// Inside a `UChatPrompt` that would queue or send what is typed, the button submits it instead of stopping or retrying
+const prompt = inject(chatPromptSubmitInjectionKey, undefined)
+const currentStatus = computed(() => prompt?.value.queue || (props.status === 'error' && prompt?.value.send) ? 'ready' : props.status)
 
 const disabled = computed(() => currentStatus.value === 'ready' ? props.disabled : false)
 

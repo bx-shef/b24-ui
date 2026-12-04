@@ -308,7 +308,7 @@ class: 'w-full my-0'
 - **Карточка наблюдателей**: `#header` с подписью и кнопкой `+` `B24Button`; в теле иконки `B24Avatar`
 - **Кнопки действий**: ряд `flex flex-wrap gap-2` из 17 `B24Button` `size="sm"`; у каждого элемента флаг `active`: активный → `color="air-secondary-accent-2"`, неактивный → `color="air-secondary-no-accent"`. Кнопки: Results, Files, Checklists, Project, Co-executors, Observers, Flow, Tags, Reminders, CRM elements, Parent task, Subtasks, Linked tasks, Gantt, Timeline planning, Time tracking, Custom fields
 - **Футер**: `flex gap-2 justify-end` с кнопками «Сохранить» (`air-primary`) и «Отмена» (`air-tertiary`)
-- Состояние: `title` и `description` как `ref`; `deadline` как `shallowRef<CalendarDate | undefined>` (из `@internationalized/date`: `B24InputDate` не принимает нативный `Date`); `toolbarItems` — обычная `const` (без реактивных зависимостей); список действий типизирован как `{ label: string, icon: IconComponent, active?: boolean }[]`
+- Состояние: `title` и `description` как `ref`; `deadline` как `shallowRef<CalendarDate | undefined>` (из `@internationalized/date`: `B24InputDate` не принимает нативный `Date`); `toolbarItems` — обычная `const` (без реактивных зависимостей); список действий типизирован как `{ label: string, icon: string, active?: boolean }[]`
 ::
 
 ## API

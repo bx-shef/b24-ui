@@ -1,0 +1,285 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PageHero > renders with as correctly 1`] = `
+"<section data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container"></div>
+</section>"
+`;
+
+exports[`PageHero > renders with as object correctly 1`] = `
+"<section data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <h2 data-slot="title" class="text-7xl sm:text-9xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-label">Title</h2>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</section>"
+`;
+
+exports[`PageHero > renders with b24ui correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24 max-w-5xl" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageHero > renders with body slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <!--v-if-->
+      <div data-slot="body" class="mt-10">Body slot</div>
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with bottom slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container"></div>Bottom slot
+</div>"
+`;
+
+exports[`PageHero > renders with class correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="isolate absolute">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageHero > renders with default slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <!--v-if-->Default slot
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with description correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <!--v-if-->
+        <div data-slot="description" class="text-(length:--ui-font-size-2xl) sm:text-(length:--ui-font-size-3xl)/8 text-description text-balance">Description</div>
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with description slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <!--v-if-->
+        <div data-slot="description" class="text-(length:--ui-font-size-2xl) sm:text-(length:--ui-font-size-3xl)/8 text-description text-balance">Description slot</div>
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with footer slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-10">Footer slot</div>
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with header slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">Header slot</div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with headline correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">
+        <div data-slot="headline" class="mb-4 justify-center font-(--ui-font-weight-semi-bold) text-(--ui-color-accent-main-primary) flex items-center gap-1.5">Headline</div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with headline slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">
+        <div data-slot="headline" class="mb-4 justify-center">Headline slot</div>
+        <!--v-if-->
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with links correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-10">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-xl rounded-(--ui-btn-radius) normal-case --air">
+            <!--v-if-->
+            <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
+              <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Get started</span></span>
+              <!--v-if-->
+            </div>
+          </button></div>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with links slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-10">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center">Links slot</div>
+      </div>
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with orientation horizontal correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24 lg:grid-cols-2 lg:items-center" data-slot="container">
+    <!--v-if-->
+    <div class="hidden lg:block"></div>
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with orientation horizontal links correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24 lg:grid-cols-2 lg:items-center" data-slot="container">
+    <div data-slot="wrapper" class="">
+      <!--v-if-->
+      <!--v-if-->
+      <div data-slot="footer" class="mt-10">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-xl rounded-(--ui-btn-radius) normal-case --air">
+            <!--v-if-->
+            <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
+              <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Get started</span></span>
+              <!--v-if-->
+            </div>
+          </button></div>
+      </div>
+    </div>
+    <div class="hidden lg:block"></div>
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with orientation horizontal reverse correctly 1`] = `
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24 lg:grid-cols-2 lg:items-center" data-slot="container">
+    <div data-slot="wrapper" class="order-last">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <h1 data-slot="title" class="text-7xl sm:text-9xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-label">Title</h1>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <div class="hidden lg:block"></div>
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with reverse correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container"></div>
+</div>"
+`;
+
+exports[`PageHero > renders with title correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <h1 data-slot="title" class="text-7xl sm:text-9xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-label">Title</h1>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with title slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container">
+    <div data-slot="wrapper" class="text-center">
+      <div data-slot="header" class="">
+        <!--v-if-->
+        <h1 data-slot="title" class="text-7xl sm:text-9xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-label">Title slot</h1>
+        <!--v-if-->
+      </div>
+      <!--v-if-->
+      <!--v-if-->
+    </div>
+    <!--v-if-->
+  </div>
+</div>"
+`;
+
+exports[`PageHero > renders with top slot correctly 1`] = `
+"<div data-orientation="vertical" data-slot="root" class="relative isolate">Top slot<div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24" data-slot="container"></div>
+</div>"
+`;

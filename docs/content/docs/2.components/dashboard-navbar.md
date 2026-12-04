@@ -79,11 +79,9 @@ hide:
 ignore:
   - title
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
   title: 'Дашборд'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   class: 'w-full'
 class: '!px-0 !pt-0'
 ---

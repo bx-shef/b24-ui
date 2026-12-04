@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: '隱藏密碼',
+      separator: '或',
       showPassword: '顯示密碼',
       submit: '繼續'
     },
@@ -151,6 +152,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: '第一頁',
+      label: '分頁',
       last: '最後一頁',
       next: '下一頁',
       page: '第 {page} 頁',
@@ -218,6 +220,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: '日',
       dayPeriod: '上午/下午',
+      empty: '空白',
       era: '紀元',
       hour: '小時',
       minute: '分鐘',
@@ -249,6 +252,7 @@ export default defineLocale<Messages>({
       value: '第 {index} 個值，共 {total} 個'
     },
     stepper: {
+      announcement: '第 {step} 步，共 {total} 步',
       label: '進度'
     },
     toaster: {

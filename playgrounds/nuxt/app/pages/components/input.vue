@@ -1,15 +1,5 @@
 <script setup lang="ts">
 import theme from '#build/b24ui/input'
-import CalculatorIcon from '@bitrix24/b24icons-vue/main/CalculatorIcon'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/button/TaskIcon'
-import ALetterIcon from '@bitrix24/b24icons-vue/main/ALetterIcon'
-import CrossedEye2Icon from '@bitrix24/b24icons-vue/main/CrossedEye2Icon'
-import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import MicrophoneOnIcon from '@bitrix24/b24icons-vue/outline/MicrophoneOnIcon'
-import StopLIcon from '@bitrix24/b24icons-vue/outline/StopLIcon'
-import HelpIcon from '@bitrix24/b24icons-vue/main/HelpIcon'
 
 const colors = Object.keys(theme.variants.color) as Array<keyof typeof theme.variants.color>
 const sizes = Object.keys(theme.variants.size) as Array<keyof typeof theme.variants.size>
@@ -135,20 +125,20 @@ defineShortcuts({
       <B24Input placeholder="No Padding" no-padding v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24Input placeholder="No Border" no-border v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24Input placeholder="Underline" underline v-bind="{ ...singleAttrs, ...props }" class="w-full" />
-      <B24Input placeholder="Search..." :icon="ALetterIcon" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
-      <B24Input placeholder="Search..." :trailing-icon="Search2Icon" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
+      <B24Input placeholder="Search..." icon="i-bx24-main-a-letter" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
+      <B24Input placeholder="Search..." trailing-icon="i-bx24-main-search-2" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24Input :avatar="{ src: '/avatar/employee.png' }" placeholder="Search..." v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24Input placeholder="Trailing loading..." trailing v-bind="{ ...singleAttrs, ...props }" class="w-full" />
       <B24Input
         placeholder="Loading..."
-        :icon="RocketIcon"
-        :trailing-icon="TaskIcon"
+        icon="i-bx24-main-rocket"
+        trailing-icon="i-bx24-button-task"
         v-bind="{ ...singleAttrs, ...props }"
         class="w-full"
       />
-      <B24Input :icon="CalculatorIcon" type="number" :model-value="10" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
-      <B24Input :icon="CalendarIcon" type="date" :model-value="new Date().toISOString().substring(0, 10)" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
-      <B24Input :icon="CrossedEye2Icon" type="password" model-value="password" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
+      <B24Input icon="i-bx24-main-calculator" type="number" :model-value="10" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
+      <B24Input icon="i-bx24-outline-calendar" type="date" :model-value="new Date().toISOString().substring(0, 10)" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
+      <B24Input icon="i-bx24-main-crossed-eye-2" type="password" model-value="password" v-bind="{ ...singleAttrs, ...props }" class="w-full" />
 
       <div class="w-full">
         <div class="w-full relative flex items-center gap-2 bg-(--ui-color-bg-content-secondary) rounded-xs">
@@ -162,7 +152,7 @@ defineShortcuts({
           <template v-if="speechIsAvailable">
             <B24Button
               v-if="!speechIsListening"
-              :icon="MicrophoneOnIcon"
+              icon="i-bx24-outline-microphone-on"
               color="air-tertiary-no-accent"
               size="sm"
               class="shrink-0"
@@ -171,7 +161,7 @@ defineShortcuts({
             />
             <B24Button
               v-if="speechIsListening"
-              :icon="StopLIcon"
+              icon="i-bx24-outline-stop-l"
               color="air-secondary"
               size="sm"
               class="shrink-0 rounded-lg"
@@ -200,7 +190,7 @@ defineShortcuts({
               </div>
             </div>
           </template>
-          <HelpIcon class="size-5 cursor-help" />
+          <B24Icon name="i-bx24-main-help" class="size-5 cursor-help" />
         </B24Tooltip>
       </div>
     </Matrix>

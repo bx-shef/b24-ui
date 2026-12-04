@@ -3,7 +3,7 @@ import type { DialogRootProps, DialogRootEmits, DialogContentProps, DialogConten
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/slideover'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { LinkPropsKeys } from './Link.vue'
 import type { EmitsToProps } from '../types/utils'
@@ -59,7 +59,7 @@ export interface SlideoverProps extends DialogRootProps {
    * @defaultValue icons.close
    * @IconComponent
    */
-  closeIcon?: IconComponent
+  closeIcon?: IconProp
   /**
    * When `false`, the slideover will not close when clicking outside or pressing escape.
    * @defaultValue false
@@ -102,7 +102,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 
 const _props = withDefaults(defineProps<SlideoverProps>(), {

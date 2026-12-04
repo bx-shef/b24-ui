@@ -2,10 +2,11 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
+import { filterTemplates } from '../../utils/templates'
 
 export default defineMcpTool({
-  title: 'List Templates',
-  description: 'Lists the Bitrix24 UI templates with their full records and a `total` count. Pass `framework` to keep only templates whose framework matches exactly, ignoring case. An unknown value returns an empty list. Use the stable id with b24-ui-get-template. Staging records link to mock previews and upstream sources.',
+  title: 'Список шаблонов',
+  description: 'Опубликованный каталог шаблонов Bitrix24 UI: полные записи (id, заголовок, фреймворк, описание, репозиторий, `revision` — коммит демо, демо, превью, оригинальные шаблоны nuxt-ui-templates) и число `total`. С `framework` остаются только шаблоны этого фреймворка (без учёта регистра); неизвестное значение даёт пустой список. Отсюда берут точный `id` или заголовок для `b24-ui-get-template`.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -13,7 +14,7 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: {
-    framework: z.string().optional().describe('Filter templates by framework (e.g., "nuxt", "vue")')
+    framework: z.string().optional().describe('Фреймворк шаблонов: "nuxt" или "vue". Без параметра — весь каталог')
   },
   inputExamples: [
     { framework: 'nuxt' },
@@ -27,16 +28,10 @@ export default defineMcpTool({
 
     const templateListing = templatesCollectionItems?.items || []
 
-    const normalizedFramework = framework?.toLowerCase()
-    const filteredTemplates = normalizedFramework
-      ? templateListing.filter(
-          (template: { framework?: string }) =>
-            template.framework?.toLowerCase() === normalizedFramework
-        )
-      : templateListing
+    const filteredTemplates = filterTemplates(templateListing, framework)
 
     return {
-      templates: filteredTemplates.map(template => ({ ...template, previewPath: `/templates/${template.id}/` })),
+      templates: filteredTemplates,
       total: filteredTemplates.length
     }
   }

@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Собирает и проверяет образ демо одного шаблона из его репозитория на закреплённой ревизии.
+# SITE, SOURCE_REPOSITORY, SOURCE_SHA — строка матрицы из docs/content/templates.yml
+# (deploy/templates/sources.mjs). Образ остаётся локальным: публикует только workflow на push в staging.
 source_dir=${1:?Expected the canonical checkout directory}
 site=${SITE:?Expected a template ID}
 source_sha=${SOURCE_SHA:?Expected a template commit}
-source_repository="bx-shef/b24-ui-template-$site"
+source_repository=${SOURCE_REPOSITORY:-bx-shef/b24-ui-template-$site}
+[[ $source_repository == "bx-shef/b24-ui-template-$site" ]] || { echo "Unexpected repository $source_repository" >&2; exit 1; }
 image="ghcr.io/$source_repository:$GITHUB_SHA"
 target=nuxt
 case "$site" in
@@ -55,10 +59,12 @@ address=$(docker port "$container" 3000/tcp)
 url="http://$address"
 curl -fsSL --retry 20 --retry-all-errors --retry-delay 1 "$url/" -o "$context/page.html"
 grep -qi '<html' "$context/page.html"
-curl -fsS "$url/template-build.json" | jq -e --arg sourceRepository "$source_repository" '
+curl -fsS "$url/template-build.json" -o "$context/served-build.json"
+jq -e --arg sourceRepository "$source_repository" '
   .template == env.SITE and .repository == env.GITHUB_REPOSITORY and .sha == env.GITHUB_SHA
   and .sourceRepository == $sourceRepository and .sourceSha == env.SOURCE_SHA
-' >/dev/null
+  and .runId == env.GITHUB_RUN_ID
+' "$context/served-build.json" >/dev/null || { echo 'template-build.json mismatch:' >&2; cat "$context/served-build.json" >&2; exit 1; }
 if [[ $site == landing ]]; then
   curl -fsSL "$url/offers?segment=existing" -o "$context/offers.html"
   grep -Fq 'Монтаж кухни со скидкой до 20%' "$context/offers.html"
@@ -68,4 +74,11 @@ fi
 if [[ $site == chat || $site == chat-vue ]]; then
   # Exercise the guest session and database inside the image.
   curl -fsS "$url/api/chats" | jq -e 'type == "array" and length == 0' >/dev/null
+fi
+
+image_id=$(docker image inspect --format '{{.Id}}' "$image")
+build=$(jq -c '{template, repository, sha, sourceRepository, sourceSha, runId}' "$context/served-build.json")
+echo "IMAGE $site $image_id $build"
+if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
+  printf '| %s | `%s` | `%s` | `%s` | ok |\n' "$site" "$source_sha" "$GITHUB_SHA" "$image_id" >> "$GITHUB_STEP_SUMMARY"
 fi

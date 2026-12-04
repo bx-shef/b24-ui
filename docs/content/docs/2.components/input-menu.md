@@ -85,7 +85,7 @@ props:
 - `label?: string`{lang="ts-type"}
 - [`value?: string`{lang="ts-type"}](#value-key)
 - [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: IconComponent`{lang="ts-type"}](#with-icons-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icons-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`color?: InputMenu['color']`{lang="ts-type"}](#with-colors-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
@@ -229,14 +229,12 @@ ignore:
 external:
   - items
   - modelValue
-cast:
-  deleteIcon: 'RocketIcon'
 props:
   modelValue:
     - Backlog
     - Todo
   multiple: true
-  deleteIcon: 'RocketIcon'
+  deleteIcon: i-bx24-main-rocket
   items:
     - Backlog
     - Todo
@@ -344,6 +342,35 @@ props:
     - In Progress
     - Done
 ---
+::
+
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли список InputMenu после закрытия. По умолчанию `true`. Со значением `false` список остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+  - unmountOnHide
+external:
+  - items
+  - modelValue
+props:
+  modelValue: 'Backlog'
+  unmountOnHide: false
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+::note
+В режиме `mode: 'autocomplete'` пропс не действует.
 ::
 
 ### Цвет {#color}
@@ -487,14 +514,12 @@ ignore:
   - items
   - modelValue
   - icon
-cast:
-  icon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -515,14 +540,12 @@ ignore:
   - items
   - modelValue
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -543,14 +566,12 @@ ignore:
   - items
   - modelValue
   - selectedIcon
-cast:
-  selectedIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  selectedIcon: 'RocketIcon'
+  selectedIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -599,8 +620,6 @@ ignore:
   - items
   - modelValue
   - clearIcon
-cast:
-    clearIcon: 'RocketIcon'
 external:
   - items
   - modelValue
@@ -611,7 +630,7 @@ items:
 props:
   modelValue: 'Backlog'
   clear: true
-  clearIcon: 'RocketIcon'
+  clearIcon: i-bx24-main-rocket
   items:
     - Backlog
     - Todo

@@ -36,10 +36,8 @@ prettier: true
 ignore:
   - description
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   description: Сообщим руководителю, что сделка не движется: менеджер не перезванивает клиенту и не отвечает на его сообщения. Поставим менеджеру задачу от имени руководителя
 ---
 ::

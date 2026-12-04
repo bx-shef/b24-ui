@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import type { TimelineItem } from '@bxshefby/b24ui-nuxt'
 import { useTimeAgo } from '@vueuse/core'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
 
 const items = [{
   username: 'Имя сотрудника',
@@ -16,7 +14,7 @@ const items = [{
   username: 'Имя сотрудника',
   date: '2025-05-26T19:30:14+02:00',
   action: 'отметил(а) этот pull request как готовый к проверке',
-  icon: RocketIcon
+  icon: 'i-bx24-main-rocket'
 }, {
   username: 'Имя ассистента',
   date: '2025-05-27T11:01:20Z',
@@ -39,7 +37,7 @@ const items = [{
   username: 'Имя ассистента',
   date: '2025-05-27T11:01:20Z',
   action: 'слил(а) это',
-  icon: MoreMIcon
+  icon: 'i-bx24-outline-more-m'
 }] satisfies TimelineItem[]
 </script>
 

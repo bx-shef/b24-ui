@@ -215,6 +215,7 @@ props:
       src: '/b24ui/avatar/employee.png'
     actions:
       - label: 'Копировать в буфер обмена'
+        icon: 'i-bx24-outline-copy'
   messages:
     - id: '6045235a-a435-46b8-989d-2df38ca2eb47'
       role: user
@@ -312,11 +313,9 @@ ignore:
   - autoScroll.color
   - shouldScrollToBottom
   - autoScrollIcon
-cast:
-  autoScrollIcon: 'RocketIcon'
 class: 'overflow-y-auto max-h-[341px] static'
 props:
-  autoScrollIcon: 'RocketIcon'
+  autoScrollIcon: i-bx24-main-rocket
   shouldScrollToBottom: false
   messages:
     - id: '6045235a-a435-46b8-989d-2df38ca2eb47'

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { TableColumn, DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
 import { useClipboard } from '@vueuse/core'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import MenuIcon from '@bitrix24/b24icons-vue/main/MenuIcon'
 
 interface User {
   id: number
@@ -100,7 +98,7 @@ function getDropdownActions(user: User): DropdownMenuItem[][] {
         toast.add({
           title: 'ID платежа скопирован в буфер обмена!',
           color: 'air-primary-success',
-          icon: CircleCheckIcon
+          icon: 'i-bx24-outline-circle-check'
         })
       }
     }],
@@ -131,7 +129,7 @@ function getDropdownActions(user: User): DropdownMenuItem[][] {
     </template>
     <template #action-cell="{ row }">
       <B24DropdownMenu :items="getDropdownActions(row.original)" arrow :content="{ align: 'center', side: 'right', sideOffset: -2 }">
-        <B24Button color="air-tertiary-no-accent" size="sm" :icon="MenuIcon" aria-label="Действия" />
+        <B24Button color="air-tertiary-no-accent" size="sm" icon="i-bx24-main-menu" aria-label="Действия" />
       </B24DropdownMenu>
     </template>
   </B24Table>

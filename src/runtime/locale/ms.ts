@@ -11,6 +11,7 @@ export default defineLocale<Messages>({
     },
     authForm: {
       hidePassword: 'Sembunyi kata laluan',
+      separator: 'atau',
       showPassword: 'Tunjuk kata laluan',
       submit: 'Teruskan'
     },
@@ -151,6 +152,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: 'Halaman pertama',
+      label: 'penomboran halaman',
       last: 'Halaman terakhir',
       next: 'Halaman seterusnya',
       page: 'Halaman {page}',
@@ -218,6 +220,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: 'hari',
       dayPeriod: 'AM/PM',
+      empty: 'Kosong',
       era: 'era',
       hour: 'jam',
       minute: 'minit',
@@ -249,6 +252,7 @@ export default defineLocale<Messages>({
       value: 'Nilai {index} daripada {total}'
     },
     stepper: {
+      announcement: 'Langkah {step} daripada {total}',
       label: 'kemajuan'
     },
     toaster: {

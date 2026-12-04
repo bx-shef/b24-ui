@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import PersonSearchIcon from '@bitrix24/b24icons-vue/outline/PersonSearchIcon'
-
 const searchTerm = ref('')
 
 const { data: users, status, execute } = await useLazyFetch('https://jsonplaceholder.typicode.com/users', {
@@ -30,7 +28,7 @@ function onOpen() {
   <B24Drawer :handle="false" @update:open="onOpen">
     <B24Button
       label="Найдите пользователей..."
-      :icon="PersonSearchIcon"
+      icon="i-bx24-outline-person-search"
       use-dropdown
       :b24ui="{ trailingIcon: 'rotate-180' }"
     />

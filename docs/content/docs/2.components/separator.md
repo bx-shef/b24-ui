@@ -90,10 +90,8 @@ hideBgGrid: true
 class: 'p-8'
 ignore:
   - icon
-cast:
-  icon: 'RocketIcon'
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
 ---
 ::
 

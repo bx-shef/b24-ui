@@ -3,7 +3,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/progress-group'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { DynamicSlots } from '../types/utils'
 import type { ComponentConfig } from '../types/tv'
 
@@ -14,7 +14,7 @@ export interface ProgressGroupItem {
   /**
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   /** The part of `max` this segment takes up. */
   value?: number
   /**

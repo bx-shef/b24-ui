@@ -2,8 +2,6 @@
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 import type { Column } from '@tanstack/vue-table'
-import PinIcon from '@bitrix24/b24icons-vue/outline/PinIcon'
-import UnpinIcon from '@bitrix24/b24icons-vue/outline/UnpinIcon'
 
 const B24Badge = resolveComponent('B24Badge')
 const B24Button = resolveComponent('B24Button')
@@ -100,7 +98,7 @@ function getHeader(column: Column<Payment>, label: string, position: 'left' | 'r
     color: 'air-tertiary-no-accent',
     label,
     size: 'sm',
-    icon: isPinned ? UnpinIcon : PinIcon,
+    icon: isPinned ? 'i-bx24-outline-unpin' : 'i-bx24-outline-pin',
     class: '-mx-2.5 [--ui-btn-height:20px]',
     onClick() {
       column.pin(isPinned === position ? false : position)

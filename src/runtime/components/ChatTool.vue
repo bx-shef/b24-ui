@@ -3,7 +3,7 @@ import type { CollapsibleRootProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/chat-tool'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { ChatShimmerProps } from './ChatShimmer.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -23,7 +23,7 @@ export interface ChatToolProps extends Pick<CollapsibleRootProps, 'defaultOpen' 
    * The icon displayed next to the trigger.
    * @IconifyIcon
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * Whether the tool is in a loading state.
    * @defaultValue false
@@ -44,7 +44,7 @@ export interface ChatToolProps extends Pick<CollapsibleRootProps, 'defaultOpen' 
    * @defaultValue `specialized/SpinnerIcon`
    * @IconifyIcon
    */
-  loadingIcon?: IconComponent
+  loadingIcon?: IconProp
   /**
    * Whether the tool call failed.
    * @defaultValue false
@@ -55,7 +55,7 @@ export interface ChatToolProps extends Pick<CollapsibleRootProps, 'defaultOpen' 
    * @defaultValue icons.caution
    * @IconifyIcon
    */
-  errorIcon?: IconComponent
+  errorIcon?: IconProp
   /**
    * Whether the tool content is currently streaming.
    * @defaultValue false
@@ -76,7 +76,7 @@ export interface ChatToolProps extends Pick<CollapsibleRootProps, 'defaultOpen' 
    * @defaultValue icons.chevronDown
    * @IconifyIcon
    */
-  chevronIcon?: IconComponent
+  chevronIcon?: IconProp
   /**
    * Customize the [`ChatShimmer`](https://bitrix24.github.io/b24ui/docs/components/chat-shimmer/) component when streaming.
    */
@@ -107,7 +107,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
 import LoaderWaitIcon from '@bitrix24/b24icons-vue/animated/LoaderWaitIcon'

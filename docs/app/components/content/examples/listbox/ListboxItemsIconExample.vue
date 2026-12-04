@@ -1,29 +1,25 @@
 <script setup lang="ts">
 import type { ListboxItem } from '@bxshefby/b24ui-nuxt'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-import CirclePlusIcon from '@bitrix24/b24icons-vue/outline/CirclePlusIcon'
-import InfoCircleIcon from '@bitrix24/b24icons-vue/outline/InfoCircleIcon'
-import SyncCircleIcon from '@bitrix24/b24icons-vue/main/SyncCircleIcon'
 
 const items = ref<ListboxItem[]>([
   {
     label: 'Бэклог',
-    icon: InfoCircleIcon,
+    icon: 'i-bx24-outline-info-circle',
     value: 'backlog'
   },
   {
     label: 'К выполнению',
-    icon: CirclePlusIcon,
+    icon: 'i-bx24-outline-circle-plus',
     value: 'todo'
   },
   {
     label: 'В работе',
-    icon: SyncCircleIcon,
+    icon: 'i-bx24-main-sync-circle',
     value: 'in_progress'
   },
   {
     label: 'Готово',
-    icon: CircleCheckIcon,
+    icon: 'i-bx24-outline-circle-check',
     value: 'done'
   }
 ])

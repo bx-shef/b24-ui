@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { BannerProps } from '@bxshefby/b24ui-nuxt'
-import CircleCrossIcon from '@bitrix24/b24icons-vue/outline/CircleCrossIcon'
 
 const { id = 'example' } = defineProps<{
   id?: string
@@ -28,7 +27,7 @@ onBeforeMount(() => {
     :title="title || 'Это баннер, который можно закрыть'"
     :color="color"
     class="light"
-    :close-icon="closeIcon ? CircleCrossIcon : undefined"
+    :close-icon="closeIcon ? 'i-bx24-outline-circle-cross' : undefined"
     close
     @close="onClose"
   />

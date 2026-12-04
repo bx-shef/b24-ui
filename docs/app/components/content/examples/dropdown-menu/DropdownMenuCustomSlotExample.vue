@@ -1,32 +1,27 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
-import UserIcon from '@bitrix24/b24icons-vue/common-b24/UserIcon'
-import PaymentIcon from '@bitrix24/b24icons-vue/outline/PaymentIcon'
-import Settings3Icon from '@bitrix24/b24icons-vue/actions/Settings3Icon'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
-import CloudWithCheckIcon from '@bitrix24/b24icons-vue/outline/CloudWithCheckIcon'
 
 const items = [
   {
     label: 'Профиль',
-    icon: UserIcon,
+    icon: 'i-bx24-common-b24-user',
     slot: 'profile' as const
   }, {
     label: 'Оплата',
-    icon: PaymentIcon
+    icon: 'i-bx24-outline-payment'
   }, {
     label: 'Настройки',
-    icon: Settings3Icon
+    icon: 'i-bx24-actions-settings-3'
   }
 ] satisfies DropdownMenuItem[]
 </script>
 
 <template>
   <B24DropdownMenu :items="items" :b24ui="{ content: 'w-48', viewport: 'w-48' }">
-    <B24Button label="Открыть" :icon="HamburgerMenuIcon" />
+    <B24Button label="Открыть" icon="i-bx24-outline-hamburger-menu" />
 
     <template #profile-trailing>
-      <CloudWithCheckIcon class="shrink-0 size-5 text-(--ui-color-accent-main-primary)" />
+      <B24Icon name="i-bx24-outline-cloud-with-check" class="shrink-0 size-5 text-(--ui-color-accent-main-primary)" />
     </template>
   </B24DropdownMenu>
 </template>

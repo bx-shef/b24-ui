@@ -70,7 +70,7 @@ name: 'use-toast-example'
         Описание уведомления.
         ::
   
-        ::field{name="icon" type="IconComponent"}
+        ::field{name="icon" type="IconProp"}
         Иконка уведомления.
         ::
   
@@ -90,7 +90,7 @@ name: 'use-toast-example'
         Настраивает кнопку закрытия или скрывает её (значение `false`). По умолчанию `true`.
         ::
   
-        ::field{name="closeIcon" type="IconComponent"}
+        ::field{name="closeIcon" type="IconProp"}
         Иконка кнопки закрытия.
         ::
   
@@ -173,7 +173,7 @@ function updateToast(id: string | number) {
 </script>
 ```
 
-### promise() :badge{label="Soon" class="align-text-top"}
+### promise() :badge{label="2.18+" class="align-text-top"}
 
 `promise<T>(promise: Promise<T>, options: ToastPromiseOptions<T>): Promise<T>`{lang="ts-type"}
 

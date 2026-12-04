@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/banner'
-import type { IconComponent } from '../types/icons'
+import type { IconProp } from '../types/icons'
 import type { ButtonProps } from './Button.vue'
 import type { LinkProps, LinkPropsKeys } from './Link.vue'
 import type { ComponentConfig } from '../types/tv'
@@ -24,7 +24,7 @@ export interface BannerProps {
    * The icon displayed next to the title.
    * @IconComponent
    */
-  icon?: IconComponent
+  icon?: IconProp
   title?: string
   /**
    * Display a list of actions next to the title.
@@ -49,7 +49,7 @@ export interface BannerProps {
    * @defaultValue icons.close
    * @IconComponent
    */
-  closeIcon?: IconComponent
+  closeIcon?: IconProp
   class?: any
   b24ui?: Banner['slots']
 }
@@ -74,7 +74,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 import B24Link from './Link.vue'
 import B24Container from './Container.vue'
 import B24Button from './Button.vue'

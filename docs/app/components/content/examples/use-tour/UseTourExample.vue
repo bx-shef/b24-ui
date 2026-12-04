@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import MagicWandIcon from '@bitrix24/b24icons-vue/outline/MagicWandIcon'
-
 const dashboard = useTemplateRef('dashboard')
 const profile = useTemplateRef('profile')
 const settings = useTemplateRef('settings')
@@ -28,7 +26,7 @@ const tour = useTour([
 <template>
   <div class="w-full space-y-4">
     <div class="flex justify-end">
-      <B24Button :icon="MagicWandIcon" @click="tour.start()">
+      <B24Button icon="i-bx24-outline-magic-wand" @click="tour.start()">
         Начать тур
       </B24Button>
     </div>

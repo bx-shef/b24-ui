@@ -9,19 +9,19 @@
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 
 const data = ref([
-  { name: 'Alice', email: 'alice@example.com', role: 'Admin' },
-  { name: 'Bob', email: 'bob@example.com', role: 'Editor' }
+  { name: 'Анна', email: 'alice@example.com', role: 'Администратор' },
+  { name: 'Борис', email: 'bob@example.com', role: 'Редактор' }
 ])
 
 const columns: TableColumn<typeof data.value[number]>[] = [{
   accessorKey: 'name',
-  header: 'Name'
+  header: 'Имя'
 }, {
   accessorKey: 'email',
-  header: 'Email'
+  header: 'E-mail'
 }, {
   accessorKey: 'role',
-  header: 'Role'
+  header: 'Роль'
 }]
 </script>
 
@@ -35,30 +35,27 @@ const columns: TableColumn<typeof data.value[number]>[] = [{
 ```vue
 <script setup lang="ts">
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import TrashBinIcon from '@bitrix24/b24icons-vue/main/TrashBinIcon'
-import PencilDrawIcon from '@bitrix24/b24icons-vue/actions/PencilDrawIcon'
-import MenuIcon from '@bitrix24/b24icons-vue/main/MenuIcon'
 
 const search = ref('')
-const roleFilter = ref('All')
+const roleFilter = ref('Все')
 
 const rows = ref([
-  { name: 'Alice', email: 'alice@example.com', role: 'Admin', status: 'Active' },
-  { name: 'Bob', email: 'bob@example.com', role: 'Editor', status: 'Inactive' }
+  { name: 'Анна', email: 'alice@example.com', role: 'Администратор', status: 'Активен' },
+  { name: 'Борис', email: 'bob@example.com', role: 'Редактор', status: 'Неактивен' }
 ])
 
 const columns: TableColumn[] = [
-  { accessorKey: 'name', header: 'Name' },
-  { accessorKey: 'email', header: 'Email' },
-  { accessorKey: 'role', header: 'Role' },
-  { accessorKey: 'status', header: 'Status' },
+  { accessorKey: 'name', header: 'Имя' },
+  { accessorKey: 'email', header: 'E-mail' },
+  { accessorKey: 'role', header: 'Роль' },
+  { accessorKey: 'status', header: 'Статус' },
   { id: 'actions' }
 ]
 
 const filteredRows = computed(() => {
   return rows.value.filter(row => {
     const matchesSearch = !search.value || row.name.toLowerCase().includes(search.value.toLowerCase())
-    const matchesRole = roleFilter.value === 'All' || row.role === roleFilter.value
+    const matchesRole = roleFilter.value === 'Все' || row.role === roleFilter.value
     return matchesSearch && matchesRole
   })
 })
@@ -67,14 +64,14 @@ const filteredRows = computed(() => {
 <template>
   <B24DashboardPanel>
     <template #header>
-      <B24DashboardNavbar title="Users" />
+      <B24DashboardNavbar title="Пользователи" />
 
       <B24DashboardToolbar>
         <template #left>
-          <B24Input v-model="search" placeholder="Search users..." />
+          <B24Input v-model="search" placeholder="Найти пользователя…" />
         </template>
         <template #right>
-          <B24Select v-model="roleFilter" :items="['All', 'Admin', 'Editor', 'Viewer']" />
+          <B24Select v-model="roleFilter" :items="['Все', 'Администратор', 'Редактор', 'Наблюдатель']" />
         </template>
       </B24DashboardToolbar>
     </template>
@@ -82,17 +79,17 @@ const filteredRows = computed(() => {
     <template #body>
       <B24Table :data="filteredRows" :columns="columns">
         <template #status-cell="{ row }">
-          <B24Badge :color="row.original.status === 'Active' ? 'air-primary-success' : 'air-tertiary'" :label="row.original.status" />
+          <B24Badge :color="row.original.status === 'Активен' ? 'air-primary-success' : 'air-tertiary'" :label="row.original.status" />
         </template>
 
         <template #actions-cell="{ row }">
           <B24DropdownMenu
             :items="[
-              [{ label: 'Edit', icon: PencilDrawIcon, onSelect: () => edit(row.original) }],
-              [{ label: 'Delete', icon: TrashBinIcon, color: 'air-primary-alert', onSelect: () => remove(row.original) }]
+              [{ label: 'Изменить', icon: 'i-bx24-actions-pencil-draw', onSelect: () => edit(row.original) }],
+              [{ label: 'Удалить', icon: 'i-bx24-main-trash-bin', color: 'air-primary-alert', onSelect: () => remove(row.original) }]
             ]"
           >
-            <B24Button :icon="MenuIcon" color="air-tertiary-no-accent" size="sm" />
+            <B24Button icon="i-bx24-main-menu" color="air-tertiary-no-accent" size="sm" />
           </B24DropdownMenu>
         </template>
       </B24Table>
@@ -135,12 +132,12 @@ const columns: TableColumn[] = [{
   header: ({ table }) => h(B24Checkbox, {
     'modelValue': table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected(),
     'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
-    'aria-label': 'Select all'
+    'aria-label': 'Выбрать все'
   }),
   cell: ({ row }) => h(B24Checkbox, {
     'modelValue': row.getIsSelected(),
     'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
-    'aria-label': 'Select row'
+    'aria-label': 'Выбрать строку'
   })
 },
 // ... остальные колонки
@@ -225,7 +222,7 @@ B24Table по умолчанию следит за `data` глубоко. Есл
 
 ```vue
 <script setup lang="ts">
-const rows = shallowRef([{ id: '1', name: 'Alice' }])
+const rows = shallowRef([{ id: '1', name: 'Анна' }])
 
 function renameRow(id: string, name: string) {
   rows.value = rows.value.map(row => row.id === id ? { ...row, name } : row)

@@ -1,28 +1,24 @@
 <script setup lang="ts">
 import type { TimelineItem } from '@bxshefby/b24ui-nuxt'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
-import MoreMIcon from '@bitrix24/b24icons-vue/outline/MoreMIcon'
-import InfoIcon from '@bitrix24/b24icons-vue/button/InfoIcon'
 
 const items = [{
   date: '15 марта 2025',
   title: 'Старт проекта',
   subtitle: 'Инициация проекта',
   description: 'Запустили проект и согласовали работу команды. Определили вехи проекта и распределили ресурсы.',
-  icon: RocketIcon,
+  icon: 'i-bx24-main-rocket',
   value: 'kickoff'
 }, {
   date: '22 марта 2025',
   title: 'Этап проектирования',
   description: 'Исследование пользователей и дизайн-воркшопы. Созданы вайрфреймы и прототипы для тестирования.',
-  icon: SignIcon,
+  icon: 'i-bx24-main-sign',
   value: 'design'
 }, {
   date: '29 марта 2025',
   title: 'Спринт разработки',
   description: 'Разработка фронтенда и бэкенда. Реализованы основные функции и интеграции с API.',
-  icon: MoreMIcon,
+  icon: 'i-bx24-outline-more-m',
   value: 'development',
   slot: 'development' as const,
   developers: [
@@ -38,7 +34,7 @@ const items = [{
   date: '5 апреля 2025',
   title: 'Тестирование и развёртывание',
   description: 'Тестирование и оптимизация производительности. Приложение выложено в продакшн.',
-  icon: InfoIcon,
+  icon: 'i-bx24-button-info',
   value: 'deployment'
 }] satisfies TimelineItem[]
 </script>

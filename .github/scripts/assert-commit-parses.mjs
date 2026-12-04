@@ -34,6 +34,9 @@
 // title — and `commitGroupOrder.indexOf(title)` returns -1 for an unknown one,
 // which sorts it *above* index 0. Reproduced against the real config: a
 // `style(Theme)!` commit renders `### style` above `### Features` (#437).
+// (`style` has had a hidden section since #237 — the family's common config —
+// and the sections are Russian now; the mechanism is the same for any type
+// still missing from the list.)
 //
 // Rejecting the type at the door rather than adding hidden entries per type is
 // the deliberate choice of the two the issue offered. Twelve types appear in
@@ -190,7 +193,7 @@ if (!error) {
     console.log('')
     console.log('If this is a typo — `feal`, `ix`, `hore` have all happened — fix the subject.')
     console.log('If the type is deliberate, either use one that has a section (`chore` covers')
-    console.log('most of what `style`, `playground` and `cli` were used for) or add an entry')
+    console.log('most of what `playground` and `cli` were used for) or add an entry')
     console.log('to release-please-config.json in the same change.')
     process.exit(1)
   }

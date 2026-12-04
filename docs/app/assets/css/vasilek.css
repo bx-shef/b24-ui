@@ -190,6 +190,13 @@
     --ui-color-accent-soft-element-violet: #2a2466;
     --ui-color-copilot-bg-content-3: #2a2466;
 
+    /*
+     * Заливка «copilot» (бейдж версии в шапке, кнопки): фон шёл от --ui-color-copilot-accent-primary (#A9B4FF выше),
+     * а текст белый — 2:1. Заливка — #5A4BE0, белый текст на ней 6:1.
+     */
+    --ui-color-design-filled-copilot-bg: #5a4be0;
+    --ui-color-design-filled-copilot-stroke: #5a4be0;
+
     /* Текст и значки акцентных контурных и «простых» кнопок: #4B3CD0 на тёмном — 2,6:1, берём #A9B4FF (9,5:1) */
     --ui-color-design-outline-a2-content: #a9b4ff;
     --ui-color-design-outline-a2-content-icon: #a9b4ff;
@@ -229,4 +236,34 @@
 #vsk-preview-portal {
   position: relative;
   z-index: 60;
+}
+
+
+/* Доступность (#79): «Перейти к содержанию» видна только при фокусе, у цели нет рамки */
+@utility vsk-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--tai-focus);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+
+  &:where(.dark *) {
+    color: #121118;
+  }
+}
+
+@utility vsk-main-target {
+  &:focus {
+    outline: none;
+  }
 }

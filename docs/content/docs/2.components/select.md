@@ -78,7 +78,7 @@ props:
 - `label?: string`{lang="ts-type"}
 - [`value?: string`{lang="ts-type"}](#value-key)
 - [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: IconComponent`{lang="ts-type"}](#with-icons-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icons-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`color?: Select['color']`{lang="ts-type"}](#with-colors-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
@@ -491,14 +491,12 @@ ignore:
   - modelValue
   - class
   - icon
-cast:
-  icon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -521,14 +519,12 @@ ignore:
   - modelValue
   - class
   - trailingIcon
-cast:
-  trailingIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  trailingIcon: 'RocketIcon'
+  trailingIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -551,14 +547,12 @@ ignore:
   - modelValue
   - class
   - selectedIcon
-cast:
-  selectedIcon: 'RocketIcon'
 external:
   - items
   - modelValue
 props:
   modelValue: 'Backlog'
-  selectedIcon: 'RocketIcon'
+  selectedIcon: i-bx24-main-rocket
   size: md
   items:
     - Backlog
@@ -970,6 +964,10 @@ collapse: true
 | ---- | ---- |
 | `triggerRef`{lang="ts-type"} | `Ref<HTMLButtonElement \| null>`{lang="ts-type"} |
 | `viewportRef`{lang="ts-type"} | `Ref<HTMLDivElement \| null>`{lang="ts-type"} |
+
+::note
+Пункты закрытого селекта создаются при первом фокусе или открытии (с `name` — сразу, для формы), поэтому до этого `viewportRef` равен `null`.
+::
 
 ## Тема {#theme}
 

@@ -1,18 +1,16 @@
 <script setup lang="ts">
 import type { StepperItem } from '@bxshefby/b24ui-nuxt'
 import { onMounted, ref } from 'vue'
-import LocationIcon from '@bitrix24/b24icons-vue/outline/LocationIcon'
-import DeliveryIcon from '@bitrix24/b24icons-vue/outline/DeliveryIcon'
 
 const items: StepperItem[] = [
   {
     title: 'Адрес',
     description: 'Укажите свой адрес',
-    icon: LocationIcon
+    icon: 'i-bx24-outline-location'
   }, {
     title: 'Доставка',
     description: 'Выберите предпочтительный способ доставки',
-    icon: DeliveryIcon
+    icon: 'i-bx24-outline-delivery'
   }, {
     title: 'Оформление заказа',
     description: 'Подтвердите заказ'

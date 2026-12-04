@@ -3,14 +3,8 @@ import type { ToolUIPart, DynamicToolUIPart } from 'ai'
 import { DefaultChatTransport, isToolUIPart, isReasoningUIPart, isTextUIPart, getToolName } from 'ai'
 import { useChat as useAIChat } from '@ai-sdk/vue'
 import { useMemoize } from '@vueuse/core'
-import type { ChatPromptQueueItem, IconComponent } from '@bxshefby/b24ui-nuxt'
+import type { ChatPromptQueueItem, IconProp } from '@bxshefby/b24ui-nuxt'
 import { getTextFromMessage, isPartStreaming, isToolStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
-import AlertIcon from '@bitrix24/b24icons-vue/outline/AlertIcon'
-import CloseChatIcon from '@bitrix24/b24icons-vue/outline/CloseChatIcon'
-import AiStarsIcon from '@bitrix24/b24icons-vue/outline/AiStarsIcon'
-import SearchIcon from '@bitrix24/b24icons-vue/outline/SearchIcon'
-import FileIcon from '@bitrix24/b24icons-vue/outline/FileIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
 import type { DocsChatMessage } from '~~/server/api/ai.post'
 import { devRequestFromPart } from '~~/shared/devRequest'
 
@@ -19,7 +13,15 @@ const input = ref('')
 const config = useRuntimeConfig()
 const toast = useToast()
 const { track } = useAnalytics()
-const { open, messages, pending, currentPage } = useChat()
+const { open, messages, pending, currentPage, draft } = useChat()
+
+// Вопрос из ссылки `?ask=` — в поле ввода, без отправки (#139)
+watch(draft, (value) => {
+  if (value) {
+    input.value = value
+    draft.value = ''
+  }
+}, { immediate: true })
 const { framework } = useFrameworks()
 
 // app.vue монтирует панель при первом открытии, поэтому `open` уже true и боковая панель рисуется раскрытой,
@@ -35,7 +37,7 @@ const panelOpen = computed({
 
 let _skipSync = false
 
-const { messages: chatMessages, status, error, sendMessage, regenerate, stop, clearError } = useAIChat<DocsChatMessage>({
+const { messages: chatMessages, status, sendMessage, regenerate, stop, clearError } = useAIChat<DocsChatMessage>({
   messages: messages.value,
   transport: new DefaultChatTransport<DocsChatMessage>({
     api: `${config.public.baseUrl}/api/ai`,
@@ -53,7 +55,7 @@ const { messages: chatMessages, status, error, sendMessage, regenerate, stop, cl
 
     toast.add({
       description: message,
-      icon: AlertIcon,
+      icon: 'i-bx24-outline-alert',
       color: 'air-primary-alert',
       duration: 0
     })
@@ -182,20 +184,20 @@ function getToolText(part: ToolPart) {
   return getCachedToolMessage(part.state, getToolName(part), JSON.stringify(part.input || {}))
 }
 
-function getToolIcon(part: ToolPart): IconComponent {
+function getToolIcon(part: ToolPart): IconProp {
   const toolName = getToolName(part)
 
-  const iconMap: Record<string, IconComponent> = {
-    'b24-ui-get-component': FileIcon,
-    'b24-ui-get-component-metadata': FileIcon,
-    'b24-ui-get-template': FileIcon,
-    'b24-ui-get-documentation-page': FileIcon,
-    'b24-ui-get-migration-guide': FileIcon,
-    'b24-ui-get-example': FileIcon,
-    'b24-ui-get-icon': FileIcon
+  const iconMap: Record<string, IconProp> = {
+    'b24-ui-get-component': 'i-bx24-outline-file',
+    'b24-ui-get-component-metadata': 'i-bx24-outline-file',
+    'b24-ui-get-template': 'i-bx24-outline-file',
+    'b24-ui-get-documentation-page': 'i-bx24-outline-file',
+    'b24-ui-get-migration-guide': 'i-bx24-outline-file',
+    'b24-ui-get-example': 'i-bx24-outline-file',
+    'b24-ui-get-icon': 'i-bx24-outline-file'
   }
 
-  return iconMap[toolName] || SearchIcon
+  return iconMap[toolName] || 'i-bx24-outline-search'
 }
 
 // Результат `request_development` рисуется карточкой. Адрес формы в неё не передаётся: он константа окна.
@@ -266,7 +268,7 @@ function clearMessages() {
     <template #actions>
       <B24Tooltip v-if="canClear" text="Очистить беседу">
         <B24Button
-          :icon="TrashcanIcon"
+          icon="i-bx24-outline-trashcan"
           size="sm"
           color="air-tertiary"
           aria-label="Очистить беседу"
@@ -279,7 +281,7 @@ function clearMessages() {
     <template #close>
       <B24Tooltip text="Закрыть" :kbds="['meta', 'i']">
         <B24Button
-          :icon="CloseChatIcon"
+          icon="i-bx24-outline-close-chat"
           aria-label="Закрыть"
           size="sm"
           color="air-tertiary"
@@ -341,7 +343,7 @@ function clearMessages() {
             v-if="isReasoningUIPart(part)"
             :text="part.text"
             :streaming="isPartStreaming(part, streaming)"
-            :icon="AiStarsIcon"
+            icon="i-bx24-outline-ai-stars"
             chevron="leading"
           >
             <ChatMarkdown
@@ -378,7 +380,6 @@ function clearMessages() {
             v-model="input"
             v-model:queue="queue"
             :status="status"
-            :error="error"
             :placeholder="status === 'submitted' || status === 'streaming' ? 'Добавьте вопрос в очередь…' : 'Спросите о Bitrix24 UI…'"
             variant="outline"
             size="sm"

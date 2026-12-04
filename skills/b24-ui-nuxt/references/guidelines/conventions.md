@@ -52,15 +52,11 @@ export default defineNuxtConfig({
 
 ## Иконки
 
-Иконки — коллекция `bx24` ([каталог](https://b24-icons.bx-shef.by), MCP `b24-ui-search-icons`). Как найти иконку и подключить её — в [руководстве по иконкам](icons.md). Пока нет bx-shef/b24-ui#69, в проп `icon` передаётся компонент из `@bitrix24/b24icons-vue`:
+Иконки — коллекция `bx24` ([каталог](https://b24-icons.bx-shef.by), MCP `b24-ui-search-icons`). Как найти иконку и подключить её — в [руководстве по иконкам](icons.md). В проп `icon` и в поля `icon` массивов `items` передаётся имя строкой:
 
 ```vue
-<script setup>
-  import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon' // bx24: i-bx24-main-rocket
-</script>
-
 <template>
-  <B24Button :icon="RocketIcon">Button</B24Button>
+  <B24Button icon="i-bx24-main-rocket">Кнопка</B24Button>
 </template>
 ```
 
@@ -87,28 +83,22 @@ export default defineNuxtConfig({
 **Плоский массив** — простой список:
 
 ```ts
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
-
 const items = [
-  { label: 'Edit', icon: PersonIcon },
-  { label: 'Delete', icon: TrashcanIcon, color: 'air-primary-alert' }
+  { label: 'Изменить', icon: 'i-bx24-main-person' },
+  { label: 'Удалить', icon: 'i-bx24-outline-trashcan', color: 'air-primary-alert' }
 ]
 ```
 
 **Вложенный массив** — группы, между которыми автоматически рисуются разделители:
 
 ```ts
-import PersonIcon from '@bitrix24/b24icons-vue/main/PersonIcon'
-import TrashcanIcon from '@bitrix24/b24icons-vue/outline/TrashcanIcon'
-
 const items = [
   [
-    { label: 'Edit', icon: PersonIcon },
-    { label: 'Duplicate', icon: PersonIcon }
+    { label: 'Изменить', icon: 'i-bx24-main-person' },
+    { label: 'Дублировать', icon: 'i-bx24-main-person' }
   ],
   [
-    { label: 'Delete', icon: TrashcanIcon, color: 'air-primary-alert' }
+    { label: 'Удалить', icon: 'i-bx24-outline-trashcan', color: 'air-primary-alert' }
   ]
 ]
 ```
@@ -122,17 +112,15 @@ const items = [
 ### useToast
 
 ```ts
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
-
 const toast = useToast()
 
 toast.add({
-  title: 'Success',
-  description: 'Item saved',
+  title: 'Готово',
+  description: 'Сохранено',
   color: 'air-primary-success',
-  icon: CircleCheckIcon,
+  icon: 'i-bx24-outline-circle-check',
   duration: 5000,
-  actions: [{ label: 'Undo', onClick: () => {} }]
+  actions: [{ label: 'Отменить', onClick: () => {} }]
 })
 
 toast.remove('toast-id')
@@ -171,7 +159,7 @@ confetti.fire()
 ```ts
 const overlay = useOverlay()
 const modal = overlay.create(MyComponent)
-const instance = modal.open({ title: 'Confirm?' })
+const instance = modal.open({ title: 'Подтвердить?' })
 if (await instance.result) { /* подтверждено */ }
 ```
 
@@ -207,8 +195,8 @@ defineShortcuts(computed(() => ({
 
 ```ts
 const items = [
-  { label: 'New file', kbds: ['meta', 'n'], onSelect: () => newFile() },
-  { label: 'Save', kbds: ['meta', 's'], onSelect: () => save() }
+  { label: 'Новый файл', kbds: ['meta', 'n'], onSelect: () => newFile() },
+  { label: 'Сохранить', kbds: ['meta', 's'], onSelect: () => save() }
 ]
 
 defineShortcuts(extractShortcuts(items))
@@ -242,7 +230,7 @@ import { en } from '@bxshefby/b24ui-nuxt/locale'
 const locale = extendLocale(en, {
   code: 'en-AU',
   messages: {
-    commandPalette: { placeholder: 'Search a component...' }
+    commandPalette: { placeholder: 'Найти компонент…' }
   }
 })
 ```

@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import RobotIcon from '@bitrix24/b24icons-vue/outline/RobotIcon'
 </script>
 
 <template>
   <B24ChatMessage
     id="1"
     :avatar="{
-      icon: RobotIcon
+      icon: 'i-bx24-outline-robot'
     }"
     :parts="[
       {

@@ -298,7 +298,16 @@ try {
   // server-rendered HTML before any client code runs, so a hydration that hangs
   // quietly — a promise that never settles, no exception anywhere — would pass
   // the console and content checks and still ship an app nobody can use.
+  let bx24Icon
   const nuxtBoot = await boot(browser, fixtureUrl, async (page) => {
+    // A string icon (bx-shef/b24-ui#69): drawn, not an empty slot — an `<svg>`, or a `@nuxt/icon`
+    // CSS-mode `<span>` whose mask the registered `bx24` collection filled in
+    bx24Icon = await page.getByTestId('bx24').locator('[data-slot="leadingIcon"]').evaluate((el) => {
+      const box = el.getBoundingClientRect()
+      const style = getComputedStyle(el)
+      const mask = style.maskImage || style.webkitMaskImage || ''
+      return { width: box.width, svg: el.tagName.toLowerCase() === 'svg' || !!el.querySelector('svg'), mask: mask !== '' && mask !== 'none' }
+    }).catch(error => ({ error: error.message }))
     await page.getByTestId('press').click()
     // Playwright's locator method, not the DOM property the rule is about.
     // eslint-disable-next-line unicorn/prefer-dom-node-text-content
@@ -308,6 +317,7 @@ try {
   check('the Nuxt app logs nothing to the console', nuxtBoot.problems.length === 0, nuxtBoot.problems.join('\n        '))
   check('the Nuxt app rendered its content', nuxtBoot.text.includes('The package booted.'), `body text was: ${JSON.stringify(nuxtBoot.text.slice(0, 200))}`)
   check('the Nuxt app hydrated — a click moves the counter', nuxtBoot.probed === '1', `the badge read ${JSON.stringify(nuxtBoot.probed)} after one click`)
+  check('the Nuxt app draws a string icon (icon="i-bx24-…")', !!bx24Icon && bx24Icon.width > 0 && (bx24Icon.svg || bx24Icon.mask), JSON.stringify(bx24Icon))
 
   staticServer = await serveStatic(spa)
   const spaBoot = await boot(browser, staticServer.url)

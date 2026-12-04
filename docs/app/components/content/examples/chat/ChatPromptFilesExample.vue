@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import AttachIcon from '@bitrix24/b24icons-vue/outline/AttachIcon'
-
 const input = ref('')
 const files = ref<File[]>([])
 
@@ -24,7 +22,7 @@ function onSubmit() {
   >
     <template #footer="{ open }">
       <B24Button
-        :icon="AttachIcon"
+        icon="i-bx24-outline-attach"
         color="air-tertiary-no-accent"
         size="sm"
         class="me-auto"

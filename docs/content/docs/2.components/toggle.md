@@ -19,7 +19,7 @@ links:
     avatar:
       src: /b24ui/avatar/rekaui.svg
     to: https://reka-ui.com/docs/components/toggle
-navigation.badge: Soon
+navigation.badge: New
 ---
 
 ## Использование {#usage}
@@ -35,6 +35,7 @@ external:
   - modelValue
 props:
   modelValue: true
+  icon: 'i-bx24-outline-bold'
   label: Жирный
 ---
 ::
@@ -48,6 +49,7 @@ ignore:
   - label
 props:
   defaultValue: true
+  icon: 'i-bx24-outline-bold'
   label: Жирный
 ---
 ::
@@ -66,7 +68,7 @@ ignore:
   - icon
   - aria-label
 props:
-  icon: 'RocketIcon'
+  icon: i-bx24-main-rocket
   aria-label: Запуск
 ---
 ::

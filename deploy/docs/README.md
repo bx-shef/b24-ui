@@ -49,6 +49,12 @@
 - **Без ключа** (значение по умолчанию) чата на сайте нет: кнопок нет, `POST /api/ai` отвечает 404, к провайдеру
   запросы не уходят. Страницы предрендерены без ключа, поэтому браузер спрашивает у сервера `GET /api/ai/status` —
   пересборка образа для включения чата не нужна.
+- **Документация JS SDK в чате.** Сервер чата сам ходит по HTTPS на `b24-js-sdk.bx-shef.by:443` (`POST /mcp/`, ответ JSON или SSE).
+  Контейнеру нужны исходящий DNS и HTTPS на этот хост; редиректы запрещены. Не вышло — чат отвечает «документация SDK недоступна»,
+  а причина пишется в журнал контейнера (`docker logs`): строка `[api/ai] sdk docs unavailable: { tool, reason }`, где `reason` —
+  `http_<код>`, `aborted_or_timeout` (8 с), `bad_response` или код сети (`TypeError:ENOTFOUND`, `…:ECONNREFUSED`, `…:ETIMEDOUT`).
+  Проверка из контейнера: `docker exec <контейнер> node -e "fetch('https://b24-js-sdk.bx-shef.by/mcp/',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'b24-jssdk-search-documentation',arguments:{query:'batch'}}})}).then(r=>console.log(r.status),e=>console.log(e.cause))"`.
+  Оба сайта стоят на одном сервере, и по внешнему IP контейнер до соседа не достаёт (hairpin NAT, `UND_ERR_CONNECT_TIMEOUT`). Поэтому в compose у сервиса `extra_hosts: "b24-js-sdk.bx-shef.by:host-gateway"` — домен SDK ведёт на хост, где прокси слушает 443; проверено на сервере 29.11 (`status 200`). Применить на сервере: заново `install-server.sh` (он перепишет `docker-compose.yml`) или добавить эти две строки руками, затем `make prod-redeploy`.
 - **Защита.** Маршрут публичный, поэтому сервер ограничивает частоту: 20 запросов за 10 минут с одного адреса,
   400 за 10 минут и 2000 за сутки на весь чат (ответ 429 с `Retry-After` и понятным текстом). Адрес IPv6 считается по сети /64.
   Размер: не больше 40 сообщений в беседе, 2000 знаков в вопросе, 2 МБ тела (предел действует на само чтение, chunked не
@@ -209,6 +215,24 @@ pnpm ставится через corepack, версия — из `packageManager
 `pnpm install --frozen-lockfile`. В образ попадает только `docs/.output` (Nitro уже включает нужные
 `node_modules` сервера), репозитория и pnpm там нет.
 
+## Песочница `/play/`
+
+Кнопка «Открыть в песочнице» у примеров ведёт на песочницу самого сайта: `<путь сайта>/play/#<код>`
+(`docs/app/utils/playground.ts`; без домена, только `NUXT_PUBLIC_BASE_URL`, поэтому не зависит от `SITE_URL` сборки и верен на любом домене).
+Песочница — `playgrounds/repl` (Vue REPL на текущем коде библиотеки: компоненты берутся из `src/runtime`, пакет
+`@bxshefby/b24ui-nuxt` — из workspace, не с CDN).
+
+В образе её кладёт шаг `pnpm run docs:play` в `deploy/docs/Dockerfile`: `repl:build` (около 15 секунд) и копия
+`playgrounds/repl/dist` в `docs/public/play`, затем `docs:build` отдаёт каталог статикой Nitro. Ресурсы в сборке
+относительные (`base: './'`), поэтому любой `BASE_URL` работает без пересборки песочницы; `/play` без слэша
+отдаёт ту же страницу, её встроенный скрипт переходит на `/play/`. Правило `routeRules` с редиректом `/play` → `/play/` здесь не
+работает: оно перехватывает и `/play/` — получается бесконечный переход. Локально: `pnpm run docs:play`, затем сборка сайта.
+Каталог `docs/public/play` в git не хранится. Дымовая проверка `docs-image.yml` смотрит `/play/`, `/play` и ресурсы из `index.html` песочницы. Полная сборка образа (с песочницей)
+долго не растёт: `repl:build` — около 15 секунд к прежним минутам сборки сайта (замер: сайт `nuxt build` с prerender — около 6 минут, память — до 5 ГБ).
+
+Внешние зависимости самой песочницы — публичные CDN: Vue, иконки, zod и др. с `esm.sh`, Tailwind Browser с
+`cdn.jsdelivr.net` (`playgrounds/repl/src/App.vue`); песочнице нужен выход в интернет.
+
 ## GitHub Pages
 
 Старая публикация (`.github/workflows/deploy.yml`, GitHub Pages, базовый путь `/b24ui`) пока остаётся.
@@ -231,3 +255,11 @@ iframe `srcdoc` наследует политику страницы.
 выполняется как свой — видит cookie, `localStorage` (в том числе сохранённые беседы чата «Спросить AI») и DOM страницы. Это та же
 степень доверия, что у формы на offer.bx-shef.by: официальная вставка Битрикс24 работает только в своём origin. Источник скрипта
 ограничен списком хостов Битрикс24 (только https).
+
+## Имя сервиса compose
+
+Сервис сайта называется `b24-ui-docs`, а не `docs`: в общей сети `proxy-net` compose делает имя сервиса DNS-именем, и
+при общем имени `docs` у двух сайтов (b24-ui и b24-js-sdk) прокси по домену b24-ui отдавал то один, то другой контейнер
+(bx-shef/b24-ui#152). Блок прокси для домена ведёт на **имя контейнера** `b24-ui-docs:3000`. На сервере, где сервис ещё
+`docs`: заменить имя в `docker-compose.yml` и пересоздать с `docker compose up -d --remove-orphans` (иначе старый контейнер
+останется сиротой с тем же `container_name`).

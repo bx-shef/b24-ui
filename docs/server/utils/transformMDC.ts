@@ -1,18 +1,18 @@
 import type { H3Event } from 'h3'
 import { fencedBlock, pipeTable } from './markdown'
 import json5 from 'json5'
-import { camelCase, kebabCase, upperFirst } from 'scule'
+import { camelCase } from 'scule'
 import { visit } from '@nuxt/content/runtime'
 import { queryCollection } from '@nuxt/content/server'
 import * as theme from '../../.nuxt/b24ui'
 // the alias nuxt-component-meta's own route imports, so the server bundles the meta once
 // @ts-expect-error - no types available
 import meta from '#nuxt-component-meta/nitro'
+import { collapseIconType } from '../../shared/iconProp'
+import { generateComponentCode } from './componentCode'
 import { compactProps, getDefaultVariants, hasLinkPassthrough, partitionLinkProps } from './componentMeta'
 // @ts-expect-error - no types available
 import { getComponentExample } from '#component-example/nitro'
-import { CalendarDate, CalendarDateTime, Time } from '@internationalized/date'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
 
 /**
  * @see docs/server/utils/transformMDC.ts
@@ -21,34 +21,22 @@ import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
  */
 
 type ComponentAttributes = {
+  'slug'?: string
+  'prose'?: string
   ':prose'?: string
   ':props'?: string
-  ':cast'?: string
-  ':model'?: string
   ':external'?: string
   ':externalTypes'?: string
   ':ignore'?: string
   ':hide'?: string
   ':slots'?: string
-  ':slug'?: string
+  ':model'?: string
+  ':cast'?: string
 }
 
 type ThemeConfig = {
   prose: boolean
   componentName: string
-}
-
-type CodeConfig = {
-  props: Record<string, unknown>
-  model: string[]
-  external: string[]
-  externalTypes: string[]
-  ignore: string[]
-  hide: string[]
-  componentName: string
-  slots?: Record<string, string>
-  propsCast?: Record<string, unknown>
-  prose?: boolean
 }
 
 type Document = {
@@ -207,7 +195,7 @@ function propItemHandler(propValue: any): string {
   if (!propValue?.name) return ''
   const propName = propValue.name
   // Props are pre-normalized by `compactProp`, so `type` is always a string
-  let propType: string = propValue.type
+  let propType: string = collapseIconType(propValue.type)
 
   /**
    * @memo customize color property
@@ -339,373 +327,6 @@ const generateThemeConfig = ({ prose, componentName }: ThemeConfig) => {
   }
 }
 
-/**
- * @see docs/app/components/content/ComponentCode.vue
- */
-interface CastImport {
-  name: string
-  from: string
-}
-
-interface Cast {
-  get: (args: any) => any
-  template: (args: any) => string
-  imports: CastImport[]
-}
-
-type CastDateValue = [number, number, number]
-type CastDateTimeValue = [number, number, number, number, number]
-type CastTimeValue = [number, number, number]
-type CastTimeRangeValue = { start: CastTimeValue, end: CastTimeValue }
-
-const iconsTypeList = ['icon', 'loadingIcon', 'trailingIcon', 'deleteIcon', 'selectedIcon', 'incrementIcon', 'decrementIcon', 'checkedIcon', 'uncheckedIcon', 'separatorIcon', 'closeIcon', 'backIcon', 'prevIcon', 'nextIcon', 'emptyIcon']
-const convertIcon = (key: string): null | string => {
-  if (!iconsTypeList.includes(key)) {
-    return null
-  }
-
-  if (key === 'icon') {
-    return `:icon="RocketIcon"`
-  } else if (key === 'loadingIcon') {
-    return `:loading-icon="RocketIcon"`
-  } else if (key === 'trailingIcon') {
-    return `:trailing-icon="RocketIcon"`
-  } else if (key === 'deleteIcon') {
-    return `:delete-icon="RocketIcon"`
-  } else if (key === 'selectedIcon') {
-    return `:selected-icon="RocketIcon"`
-  } else if (key === 'incrementIcon') {
-    return `:increment-icon="RocketIcon"`
-  } else if (key === 'decrementIcon') {
-    return `:decrement-icon="RocketIcon"`
-  } else if (key === 'checkedIcon') {
-    return `:checked-icon="RocketIcon"`
-  } else if (key === 'uncheckedIcon') {
-    return `:unchecked-icon="RocketIcon"`
-  } else if (key === 'separatorIcon') {
-    return `:separator-icon="RocketIcon"`
-  } else if (key === 'closeIcon') {
-    return `:close-icon="RocketIcon"`
-  } else if (key === 'backIcon') {
-    return `:back-icon="RocketIcon"`
-  } else if (key === 'prevIcon') {
-    return `:prev-icon="RocketIcon"`
-  } else if (key === 'nextIcon') {
-    return `:next-icon="RocketIcon"`
-  } else if (key === 'emptyIcon') {
-    return `:next-icon="RocketIcon"`
-  }
-
-  return null
-}
-
-const castMap: Record<string, Cast> = {
-  'DateValue': {
-    get: (args: CastDateValue) => new CalendarDate(...args),
-    template: (value: CalendarDate) => {
-      return value ? `new CalendarDate(${value.year}, ${value.month}, ${value.day})` : 'null'
-    },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  },
-  // Kept in step with the same entry in `app/components/content/ComponentCode.vue`
-  // by hand: this map is a copy of that one, and a cast missing from either side
-  // fails the page it is used on with a bare 500.
-  'DateTimeValue': {
-    get: (args: CastDateTimeValue) => new CalendarDateTime(...args),
-    template: (value: CalendarDateTime) => {
-      return value ? `new CalendarDateTime(${value.year}, ${value.month}, ${value.day}, ${value.hour}, ${value.minute})` : 'null'
-    },
-    imports: [{ name: 'CalendarDateTime', from: '@internationalized/date' }]
-  },
-  'DateValue[]': {
-    get: (args: CastDateValue[]) => args.map(date => new CalendarDate(...date)),
-    template: (value: CalendarDate[]) => {
-      return value ? `[${value.map(date => `new CalendarDate(${date.year}, ${date.month}, ${date.day})`).join(', ')}]` : '[]'
-    },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  },
-  'DateRange': {
-    get: (args: { start: CastDateValue, end: CastDateValue }) => ({ start: new CalendarDate(...args.start), end: new CalendarDate(...args.end) }),
-    template: (value: { start: CalendarDate, end: CalendarDate }) => {
-      if (!value.start || !value.end) {
-        return `{ start: null, end: null }`
-      }
-
-      return `{ start: new CalendarDate(${value.start.year}, ${value.start.month}, ${value.start.day}), end: new CalendarDate(${value.end.year}, ${value.end.month}, ${value.end.day}) }`
-    },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  },
-  'TimeValue': {
-    get: (args: CastTimeValue) => new Time(...args),
-    template: (value: Time) => {
-      return value ? `new Time(${value.hour}, ${value.minute}, ${value.second})` : 'null'
-    },
-    imports: [{ name: 'Time', from: '@internationalized/date' }]
-  },
-  'TimeRangeValue': {
-    get: (args: CastTimeRangeValue) => ({ start: new Time(...args.start), end: new Time(...args.end) }),
-    template: (value: { start: Time, end: Time }) => {
-      return value ? `{ start: new Time(${value.start.hour}, ${value.start.minute}, ${value.start.second}), end: new Time(${value.end.hour}, ${value.end.minute}, ${value.end.second}) }` : 'null'
-    },
-    imports: [{ name: 'Time', from: '@internationalized/date' }]
-  },
-  'RocketIcon': {
-    get: () => RocketIcon,
-    template: () => '',
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  },
-  'ComponentWithIcon': {
-    get: (args: any) => {
-      if (Array.isArray(args)) {
-        const data = [...args]
-
-        for (const value of data) {
-          if (value?.icon) {
-            value.icon = RocketIcon
-          }
-        }
-
-        return data
-      } else {
-        return {
-          ...args,
-          icon: (args?.icon ? RocketIcon : undefined)
-        }
-      }
-    },
-    template: (value: any) => {
-      return json5.stringify(value, null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1').replace('\'RocketIcon\'', 'RocketIcon')
-    },
-    imports: [{ name: 'CalendarDate', from: '@internationalized/date' }]
-  }
-}
-
-/**
- * @see docs/app/components/content/ComponentCode.vue -> code
- */
-const generateComponentCode = ({
-  props,
-  model,
-  external,
-  externalTypes,
-  hide,
-  componentName,
-  slots,
-  propsCast,
-  prose
-}: CodeConfig) => {
-  const componentProps = Object.fromEntries(
-    Object.entries(props).filter(([key]) => !hide.includes(key))
-  )
-  const camelName = componentName
-  let code = ''
-
-  const name = `${prose ? 'Prose' : 'B24'}${upperFirst(camelName)}`
-
-  const componentTheme = ((prose ? theme.prose : theme) as any)[camelName]
-  const { componentMeta } = getComponentMeta(name)
-
-  let isUseIcon = false
-  for (const [key, value] of Object.entries(componentProps)) {
-    if (iconsTypeList.includes(key)) {
-      isUseIcon = true
-      break
-    } else if (typeof value === 'object') {
-      const parsedValue: string | { icon?: string } | null = !external?.includes(key) ? value : key
-
-      if (parsedValue && typeof parsedValue !== 'string' && parsedValue?.icon) {
-        isUseIcon = true
-        break
-      }
-    }
-  }
-  if (!isUseIcon && external?.length) {
-    for (const [_i, key] of external.entries()) {
-      const parsedValue = json5.stringify(componentProps[key], null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1')
-      if (parsedValue?.includes('icon')) {
-        isUseIcon = true
-        break
-      }
-    }
-  }
-
-  if (prose) {
-    code += `\`\`\`mdc
-::${camelName}`
-
-    const entries = Object.entries(componentProps).filter(([key, value]) => {
-      return value !== undefined && value !== null && value !== '' && !hide?.includes(key)
-    })
-
-    // A multiline value can't be written inline, it goes in the YAML block.
-    const isMultiline = (value: unknown) => typeof value === 'string' && value.includes('\n')
-
-    const proseProps = entries.filter(([, value]) => !isMultiline(value)).map(([key, value]) => `${key}="${value}"`).join(' ')
-    const blockProps = entries.filter(([, value]) => isMultiline(value)).map(([key, value]) => {
-      return `${key}: |\n${(value as string).trim().replace(/^(?=.)/gm, '  ')}`
-    }).join('\n')
-
-    if (proseProps.length) {
-      code += `{${proseProps}}`
-    }
-
-    if (blockProps.length) {
-      code += `
----
-${blockProps}
----`
-    }
-
-    if (slots?.default) {
-      code += `
-${slots.default}`
-    }
-
-    code += `
-::
-\`\`\``
-
-    return code
-  }
-
-  if (external?.length || isUseIcon) {
-    code += `
-<script setup lang="ts">
-`
-    // Collect imports from cast types
-    const importsBySource = new Map<string, Set<string>>()
-
-    if (external?.length) {
-      for (const key of external) {
-        const cast = propsCast?.[key] as string
-        if (cast && castMap[cast]) {
-          for (const imp of castMap[cast].imports) {
-            if (!importsBySource.has(imp.from)) {
-              importsBySource.set(imp.from, new Set())
-            }
-            importsBySource.get(imp.from)!.add(imp.name)
-          }
-        }
-      }
-    }
-
-    // Generate import statements
-    for (const [source, names] of importsBySource) {
-      code += `import { ${Array.from(names).join(', ')} } from '${source}'
-`
-    }
-
-    if (isUseIcon) {
-      code += `import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-`
-    }
-
-    if (externalTypes?.length) {
-      const removeArrayBrackets = (type: string): string => type.endsWith('[]') ? removeArrayBrackets(type.slice(0, -2)) : type
-
-      const types = externalTypes.map(type => removeArrayBrackets(type))
-      code += `import type { ${types.join(', ')} } from '@bxshefby/b24ui-nuxt'
-`
-    }
-
-    if (external?.length) {
-      if (importsBySource.size > 0 || externalTypes?.length || isUseIcon) {
-        code += `
-`
-      }
-
-      for (const [i, key] of external.entries()) {
-        const cast = propsCast?.[key] as string
-        const value = cast ? castMap[cast]!.template(componentProps[key]) : json5.stringify(componentProps[key], null, 2)?.replace(/,([ |\t\n]+[}|\]])/g, '$1')
-        const type = externalTypes?.[i] ? `<${externalTypes[i]}>` : ''
-        const refType = cast && ['DateValue', 'DateTimeValue', 'DateValue[]', 'DateRange', 'TimeValue'].includes(cast || '') ? 'shallowRef' : 'ref'
-
-        code += `const ${key === 'modelValue' ? 'value' : key} = ${refType}${type}(${value})
-`
-      }
-    }
-    code += `</script>
-`
-  }
-
-  code += `
-<template>
-  <${name}`
-  for (const [key, value] of Object.entries(componentProps)) {
-    if (key === 'modelValue') {
-      code += ` v-model="value"`
-      continue
-    }
-
-    const convertedIconValue = convertIcon(key)
-    if (typeof convertedIconValue === 'string') {
-      code += ` ${convertedIconValue}`
-      continue
-    }
-
-    if (model && model.includes(key)) {
-      code += ` v-model:${key}="${key}"`
-      continue
-    }
-
-    if (value === undefined || value === null || value === '' || hide?.includes(key)) {
-      continue
-    }
-
-    const prop = componentMeta?.props?.find((prop: any) => prop.name === key)
-    const propDefault = prop && (prop.default ?? prop.tags?.find((tag: any) => tag.name === 'defaultValue')?.text ?? componentTheme?.defaultVariants?.[prop.name])
-    const name = kebabCase(key)
-
-    if (typeof value === 'boolean') {
-      if (value && (propDefault === 'true' || propDefault === '`true`' || propDefault === true)) {
-        continue
-      }
-      if (!value && (!propDefault || propDefault === 'false' || propDefault === '`false`' || propDefault === false)) {
-        continue
-      }
-
-      code += value ? ` ${name}` : ` :${name}="false"`
-    } else if (typeof value === 'object') {
-      const preValue: string | { icon?: string } = !external?.includes(key) ? { ...value } : key
-      if (typeof preValue !== 'string' && preValue?.icon) {
-        preValue.icon = 'RocketIcon'
-      }
-
-      const parsedValue = (!external?.includes(key) ? json5.stringify(preValue, null, 0).replace(/,([ |\t\n]+[}|\])])/g, '$1') : preValue) as string
-
-      code += ` :${name}="${parsedValue.replace('\'RocketIcon\'', 'RocketIcon')}"`
-    } else {
-      if (propDefault === value) {
-        continue
-      }
-
-      code += ` ${typeof value === 'number' ? ':' : ''}${name}="${value}"`
-    }
-  }
-
-  if (slots && Object.keys(slots).length > 0) {
-    code += `>`
-    for (const [key, value] of Object.entries(slots)) {
-      if (key === 'default') {
-        code += slots.default
-      } else {
-        code += `
-  <template #${key}>
-    ${value}
-  </template>\n`
-      }
-    }
-    code += (Object.keys(slots).length > 1 ? '\n' : '') + `</${name}>`
-  } else {
-    code += ' />'
-  }
-  code += `\n</template>
-
-`
-
-  return code
-}
-
 function processLinks(
   nodes: Node[],
   baseUrl: string
@@ -795,40 +416,31 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
   visitAndReplace(doc, 'component-code', (node) => {
     const attributes = node[1] as ComponentAttributes
     const props = attributes[':props'] ? json5.parse(attributes[':props']) : {}
-    const propsCast = attributes[':cast'] ? json5.parse(attributes[':cast']) : {}
-    const model = attributes[':model'] ? json5.parse(attributes[':model']) : []
     const external = attributes[':external'] ? json5.parse(attributes[':external']) : []
     const externalTypes = attributes[':externalTypes'] ? json5.parse(attributes[':externalTypes']) : []
     const ignore = attributes[':ignore'] ? json5.parse(attributes[':ignore']) : []
     const hide = attributes[':hide'] ? json5.parse(attributes[':hide']) : []
     const slots = attributes[':slots'] ? json5.parse(attributes[':slots']) : {}
-    const prose = !!attributes[':prose']
-
-    const mdcSpecificName = attributes[':slug']
-
-    const finalComponentName = mdcSpecificName ? camelCase(mdcSpecificName) : componentName
-
-    /**
-     * @memo You need to understand that the code is trying to load a component by the page name, but it is not available for some pages.
-     */
-    if (['icons', 'customize components'].includes(finalComponentName.toLowerCase())) {
-      return
-    }
+    const model = attributes[':model'] ? json5.parse(attributes[':model']) : []
+    const cast = attributes[':cast'] ? json5.parse(attributes[':cast']) : {}
+    const slug = attributes.slug
+    const prose = attributes.prose !== undefined || parseBoolean(attributes[':prose'])
+    const effectiveName = slug ? camelCase(slug) : componentName
 
     const code = generateComponentCode({
       props,
-      model,
       external,
       externalTypes,
       ignore,
       hide,
-      componentName: finalComponentName,
+      componentName: effectiveName,
       slots,
-      propsCast,
+      model,
+      cast,
       prose
     })
 
-    replaceNodeWithPre(node, 'vue', code)
+    replaceNodeWithPre(node, prose ? 'mdc' : 'vue', code)
   })
 
   visitAndReplace(doc, 'component-props', (node) => {

@@ -3,7 +3,7 @@ import { ref, nextTick, inject } from 'vue'
 import { useState } from '#imports'
 import type { ToastEmits, ToastProps } from '../components/Toast.vue'
 import type { EmitsToProps } from '../types/utils'
-import icons from '../dictionary/icons'
+import icons from '../dictionary/components'
 
 /**
  * How many toasts `Toaster` keeps on screen at once, provided by `Toaster`

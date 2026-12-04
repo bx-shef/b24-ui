@@ -157,9 +157,11 @@ describe('commit messages release-please can read', () => {
     })
 
     // The twelve types #437 found in this history with no entry. Every one of
-    // them is dropped when ordinary and mis-rendered when breaking.
+    // them is dropped when ordinary and mis-rendered when breaking. `style`
+    // (22 uses) left this list in #237: it has a hidden section now, as in
+    // bx-shef/b24-icons and bx-shef/b24-js-sdk.
     it.each([
-      ['playground', 31], ['doc', 23], ['style', 22], ['playgrounds', 12],
+      ['playground', 31], ['doc', 23], ['playgrounds', 12],
       ['cli', 6], ['demo', 2], ['core', 1], ['ai', 1]
     ])('rejects `%s`, used %i times before anyone noticed', (type) => {
       expect(guardExitCode(`${type}(Button): resolve hover state`)).toBe(1)
@@ -188,8 +190,8 @@ describe('commit messages release-please can read', () => {
       expect(guardExitCode(subject)).toBe(1)
     })
 
-    it('rejects a breaking commit of an unconfigured type — the #437 case itself', () => {
-      expect(guardExitCode('style(Theme)!: drop the legacy palette\n\nBREAKING CHANGE: gone.')).toBe(1)
+    it('rejects a breaking commit of an unconfigured type — the #437 shape', () => {
+      expect(guardExitCode('playground(Theme)!: drop the legacy palette\n\nBREAKING CHANGE: gone.')).toBe(1)
     })
 
     it('rejects a configured type in the wrong case', () => {
@@ -201,7 +203,7 @@ describe('commit messages release-please can read', () => {
     it('says which types are configured, so the fix does not need a file hunt', () => {
       let output = ''
       try {
-        execFileSync('node', [SCRIPT, '--stdin'], { input: 'style(x): reindent', stdio: 'pipe' })
+        execFileSync('node', [SCRIPT, '--stdin'], { input: 'playground(x): reindent', stdio: 'pipe' })
       } catch (error) {
         output = String((error as { stdout?: Buffer }).stdout ?? '')
       }

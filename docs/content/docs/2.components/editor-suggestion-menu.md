@@ -43,7 +43,7 @@ class: 'p-8'
 - [`kind?: "textAlign" | "heading" | "link" | "image" | "blockquote" | "bulletList" | "orderedList" | "taskList" | "codeBlock" | "horizontalRule" | "paragraph" | "clearFormatting" | "duplicate" | "delete" | "moveUp" | "moveDown" | "suggestion" | "mention" | "emoji"`{lang="ts-type"}](/docs/components/editor/#handlers)
 - `label?: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
-- `icon?: IconComponent`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"}
 - `type?: "label" | "separator"`{lang="ts-type"}
 - `disabled?: boolean`{lang="ts-type"}
 

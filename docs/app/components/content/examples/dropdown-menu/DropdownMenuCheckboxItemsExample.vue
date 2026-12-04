@@ -1,10 +1,5 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@bxshefby/b24ui-nuxt'
-import HamburgerMenuIcon from '@bitrix24/b24icons-vue/outline/HamburgerMenuIcon'
-import CloudDownloadIcon from '@bitrix24/b24icons-vue/outline/CloudDownloadIcon'
-import ClockWithArrowIcon from '@bitrix24/b24icons-vue/main/ClockWithArrowIcon'
-import Bookmark2Icon from '@bitrix24/b24icons-vue/outline/Bookmark2Icon'
-import WindowScreenIcon from '@bitrix24/b24icons-vue/social/WindowScreenIcon'
 
 const showBookmarks = ref(true)
 const showHistory = ref(false)
@@ -13,12 +8,12 @@ const showDownloads = ref(false)
 const items = computed(() => [
   {
     label: 'Интерфейс',
-    icon: WindowScreenIcon,
+    icon: 'i-bx24-social-window-screen',
     type: 'label' as const
   },
   {
     label: 'Показывать закладки',
-    icon: Bookmark2Icon,
+    icon: 'i-bx24-outline-bookmark-2',
     type: 'checkbox' as const,
     checked: showBookmarks.value,
     onUpdateChecked(checked: boolean) {
@@ -30,7 +25,7 @@ const items = computed(() => [
   },
   {
     label: 'Показывать историю',
-    icon: ClockWithArrowIcon,
+    icon: 'i-bx24-main-clock-with-arrow',
     type: 'checkbox' as const,
     checked: showHistory.value,
     onUpdateChecked(checked: boolean) {
@@ -42,7 +37,7 @@ const items = computed(() => [
   },
   {
     label: 'Показывать загрузки',
-    icon: CloudDownloadIcon,
+    icon: 'i-bx24-outline-cloud-download',
     type: 'checkbox' as const,
     checked: showDownloads.value,
     onUpdateChecked(checked: boolean) {
@@ -54,6 +49,6 @@ const items = computed(() => [
 
 <template>
   <B24DropdownMenu :items="items" :content="{ align: 'start' }" :b24ui="{ content: 'w-48', viewport: 'w-48' }">
-    <B24Button label="Открыть" :icon="HamburgerMenuIcon" />
+    <B24Button label="Открыть" icon="i-bx24-outline-hamburger-menu" />
   </B24DropdownMenu>
 </template>

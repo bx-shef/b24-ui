@@ -111,6 +111,7 @@ props:
   headline: 'Компоненты'
   links:
     - label: 'GitHub'
+      icon: 'i-bx24-social-github'
       to: 'https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/PageHeader.vue'
       target: '_blank'
   class: 'w-full'

@@ -2,8 +2,6 @@
 import * as z from 'zod'
 import type { FormSubmitEvent } from '@bxshefby/b24ui-nuxt'
 import theme from '#build/b24ui/file-upload'
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
-import UploadIcon from '@bitrix24/b24icons-vue/outline/UploadIcon'
 
 const colors = Object.keys(theme.variants.color)
 const sizes = Object.keys(theme.variants.size)
@@ -125,7 +123,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         >
           <B24FileUpload v-slot="{ open, removeFile }" v-model="state.avatar" accept="image/*" :preview="singleAttrs.preview">
             <div class="flex flex-wrap items-center gap-3">
-              <B24Avatar size="lg" :src="state.avatar ? createObjectUrl(state.avatar) : undefined" :icon="ImageIcon" />
+              <B24Avatar size="lg" :src="state.avatar ? createObjectUrl(state.avatar) : undefined" icon="i-bx24-outline-image" />
 
               <B24Button :label="state.avatar ? 'Change image' : 'Upload image'" color="air-selection" @click="open()" />
             </div>
@@ -158,7 +156,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <B24FileUpload
         v-model="valueMultiple"
         v-bind="{ ...props, ...singleAttrs }"
-        :icon="ImageIcon"
+        icon="i-bx24-outline-image"
         label="Drop your images here"
         description="SVG, PNG, JPG or GIF (max. 2MB)"
         multiple
@@ -168,7 +166,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         <template #actions="{ open }">
           <B24Button
             label="Select images"
-            :icon="UploadIcon"
+            icon="i-bx24-outline-upload"
             color="air-selection"
             @click="open()"
           />

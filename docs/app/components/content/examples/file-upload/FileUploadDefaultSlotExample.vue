@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@bxshefby/b24ui-nuxt'
 import * as z from 'zod'
-import ImageIcon from '@bitrix24/b24icons-vue/outline/ImageIcon'
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024 // 2MB
 const MIN_DIMENSIONS = { width: 200, height: 200 }
@@ -72,7 +71,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <B24FormField name="avatar" label="Аватар" description="JPG, GIF или PNG. Не более 1 МБ.">
       <B24FileUpload v-slot="{ open, removeFile }" v-model="state.avatar" accept="image/*">
         <div class="flex flex-wrap items-center gap-3">
-          <B24Avatar size="lg" :src="state.avatar ? createObjectUrl(state.avatar) : undefined" :icon="ImageIcon" />
+          <B24Avatar size="lg" :src="state.avatar ? createObjectUrl(state.avatar) : undefined" icon="i-bx24-outline-image" />
 
           <B24Button :label="state.avatar ? 'Изменить изображение' : 'Загрузить изображение'" color="air-selection" @click="open()" />
         </div>

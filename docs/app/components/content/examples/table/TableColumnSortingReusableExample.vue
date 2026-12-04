@@ -2,9 +2,6 @@
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 import type { Column } from '@tanstack/vue-table'
-import SortIcon from '@bitrix24/b24icons-vue/actions/SortIcon'
-import ChevronTopLIcon from '@bitrix24/b24icons-vue/outline/ChevronTopLIcon'
-import ChevronDownLIcon from '@bitrix24/b24icons-vue/outline/ChevronDownLIcon'
 
 const B24Badge = resolveComponent('B24Badge')
 const B24Button = resolveComponent('B24Button')
@@ -115,7 +112,7 @@ function getHeader(column: Column<Payment>, label: string) {
     'aria-label': `Сортировка: ${isSorted === 'asc' ? 'по убыванию' : 'по возрастанию'}`,
     'onClick': () => column.toggleSorting(column.getIsSorted() === 'asc')
   }, {
-    trailing: () => h(isSorted ? (isSorted === 'asc' ? ChevronTopLIcon : ChevronDownLIcon) : SortIcon, {
+    trailing: () => h(isSorted ? (isSorted === 'asc' ? 'i-bx24-outline-chevron-top-l' : 'i-bx24-outline-chevron-down-l') : 'i-bx24-actions-sort', {
       class: {
         'text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)': true,
         'hidden group-hover:inline-flex': !isSorted

@@ -66,6 +66,7 @@ ChatPrompt обрабатывает такие события:
 
 - Форма отправляется по :kbd{value="enter"} или по нажатию на кнопку отправки. Если задать `submit-on-enter` значение `false`, форма отправляется по :kbd{value="ctrl"} + :kbd{value="enter"} (или :kbd{value="cmd"} + :kbd{value="enter"} в macOS), а :kbd{value="enter"} вставляет перенос строки.
 - Пока `status` равен `submitted` или `streaming`, форма не отправляется, поэтому :kbd{value="enter"} во время ответа не отправит второе сообщение.
+- Пока задан проп `error`, поле ввода заблокировано. Без него после ошибки можно отправить новое сообщение: [ChatPromptSubmit](/docs/components/chat-prompt-submit) внутри поля отправляет его, если в поле есть текст, и повторяет запрос, если поле пустое.
 - По :kbd{value="escape"} поле теряет фокус и возникает событие `close`.
 ::
 
@@ -147,7 +148,7 @@ async function onSubmit() {
 ```
 ::
 
-### Очередь {#queue} :badge{label="Soon" class="align-text-top"}
+### Очередь {#queue} :badge{label="2.18+" class="align-text-top"}
 
 Директива `v-model:queue` ставит в очередь сообщения, отправленные, пока чат в статусе `submitted` или `streaming`, вместо того чтобы игнорировать их. Очередь показывается панелью над промптом: пользователь может отправить сообщение сразу, вернуть его в поле для правки или удалить. Событие `send` срабатывает, когда сообщение выбрано для немедленной отправки, после того как оно переместилось в начало очереди. Пока в поле есть сообщение для очереди, [ChatPromptSubmit](/docs/components/chat-prompt-submit) внутри него ставит сообщение в очередь, а не останавливает ответ.
 
@@ -218,7 +219,7 @@ name: 'chat-prompt-speech-recognition-example'
 ---
 ::
 
-### С очередью сообщений {#with-queued-messages} :badge{label="Soon" class="align-text-top"}
+### С очередью сообщений {#with-queued-messages} :badge{label="2.18+" class="align-text-top"}
 
 AI SDK не ставит сообщения в очередь: вызов `sendMessage` во время ответа запускает второй запрос рядом с текущим. С пропсом `status` `B24ChatPrompt` игнорирует отправку, пока чат в статусе `submitted` или `streaming`. Чтобы сохранить такие сообщения, привяжите `v-model:queue`: промпт покажет очередь панелью над собой, где пользователь может отправить сообщение сразу, изменить или удалить его, а следующее вы отправляете, когда чат снова станет `ready`.
 
@@ -231,7 +232,7 @@ import { useChat } from '@ai-sdk/vue'
 const input = ref('')
 const queue = ref<ChatPromptQueueItem[]>([])
 
-const { status, error, sendMessage, regenerate, stop } = useChat()
+const { status, sendMessage, regenerate, stop } = useChat()
 
 function onSubmit() {
   sendMessage({ text: input.value })
@@ -266,7 +267,6 @@ function onSend() {
     v-model="input"
     v-model:queue="queue"
     :status="status"
-    :error="error"
     @submit="onSubmit"
     @send="onSend"
   >
@@ -275,7 +275,7 @@ function onSend() {
 </template>
 ```
 
-После `error` промпт отключается, а очередь ждёт, пока пользователь не перезапустит неудавшийся ответ. Остановка ответа сразу отправляет следующее сообщение из очереди.
+После `error` очередь ждёт, пока пользователь не отправит новое сообщение или не перезапустит неудавшийся ответ. Остановка ответа сразу отправляет следующее сообщение из очереди.
 
 ::note
 При подтверждении инструментов ответ, который ждёт решения пользователя, тоже имеет статус `ready`. Пропускайте `sendNext`, пока у последнего сообщения есть часть в состоянии `approval-requested`: новое сообщение оставит подтверждение без ответа.

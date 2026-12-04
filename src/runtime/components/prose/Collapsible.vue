@@ -2,7 +2,7 @@
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/prose/collapsible'
-import type { IconComponent } from '../../types/icons'
+import type { IconProp } from '../../types/icons'
 import type { CollapsibleProps } from '../Collapsible.vue'
 import type { ComponentConfig } from '../../types/tv'
 
@@ -13,7 +13,7 @@ export interface ProseCollapsibleProps {
    * The icon displayed to toggle the collapsible.
    * @defaultValue icons.chevronDown
    */
-  icon?: IconComponent
+  icon?: IconProp
   /**
    * The name displayed in the trigger label.
    * @defaultValue t('prose.collapsible.name')
@@ -45,7 +45,7 @@ import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/icons'
+import icons from '../../dictionary/components'
 import B24Collapsible from '../Collapsible.vue'
 
 const _props = defineProps<ProseCollapsibleProps>()
