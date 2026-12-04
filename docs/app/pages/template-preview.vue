@@ -160,7 +160,7 @@ async function copyPrompt() {
           Адаптировать под свой бизнес
         </h2>
         <div class="flex flex-wrap items-center gap-3">
-          <B24Button color="air-primary" label="Скопировать промпт" class="min-h-11" @click="copyPrompt" />
+          <B24Button color="air-primary" label="Скопировать промпт" :disabled="!ready" class="min-h-11" @click="copyPrompt" />
           <span role="status" class="text-sm text-description">{{ copyMessage }}</span>
         </div>
         <textarea
