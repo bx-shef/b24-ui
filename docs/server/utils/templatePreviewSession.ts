@@ -21,7 +21,7 @@ export function templatePreviewSession(event: H3Event) {
     maxAge: 8 * 60 * 60,
     cookie: {
       httpOnly: true,
-      sameSite: 'strict',
+      sameSite: 'lax',
       secure: getRequestProtocol(event) === 'https'
     },
     sessionHeader: false

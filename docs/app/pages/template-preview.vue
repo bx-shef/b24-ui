@@ -97,19 +97,33 @@ async function copyPrompt() {
             {{ preview.description }}
           </p>
           <div class="flex flex-wrap gap-2">
-            <B24Button v-if="preview.demo" :to="preview.demo" external color="air-primary" label="Открыть демо" class="min-h-11" />
-            <B24Button v-if="preview.source" :to="preview.source" external color="air-secondary-accent" label="Исходный код" class="min-h-11" />
+            <B24Button
+              v-if="preview.demo"
+              :to="preview.demo"
+              external
+              color="air-primary"
+              label="Открыть демо"
+              class="min-h-11"
+            />
+            <B24Button
+              v-if="preview.source"
+              :to="preview.source"
+              external
+              color="air-secondary-accent"
+              label="Исходный код"
+              class="min-h-11"
+            />
           </div>
         </div>
         <div v-if="preview.screenshots" class="grid grid-cols-[minmax(0,1fr)_minmax(0,0.35fr)] items-end gap-3 sm:gap-5">
           <figure>
-            <img :src="base + preview.screenshots.desktop" width="1440" height="900" alt="Главная Landing «Пульс» на компьютере" class="w-full rounded-xl border border-(--ui-color-divider-default)" />
+            <img :src="base + preview.screenshots.desktop" width="1440" height="900" :alt="`Главная ${preview.title} на компьютере`" class="w-full rounded-xl border border-(--ui-color-divider-default)">
             <figcaption class="mt-2 text-sm text-description">
               Компьютер
             </figcaption>
           </figure>
           <figure>
-            <img :src="base + preview.screenshots.mobile" width="390" height="844" alt="Главная Landing «Пульс» на телефоне" class="w-full rounded-xl border border-(--ui-color-divider-default)" />
+            <img :src="base + preview.screenshots.mobile" width="390" height="844" :alt="`Главная ${preview.title} на телефоне`" class="w-full rounded-xl border border-(--ui-color-divider-default)">
             <figcaption class="mt-2 text-sm text-description">
               Телефон
             </figcaption>
