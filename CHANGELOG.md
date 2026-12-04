@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.21.0](https://github.com/bx-shef/b24-ui/compare/v2.20.0...v2.21.0) (2026-12-04)
+
+
+### Новое
+
+* **BarList:** цвет полосы переменными CSS и item.color; палитра Chart — документация и тесты ([#273](https://github.com/bx-shef/b24-ui/issues/273)) ([a9f3b78](https://github.com/bx-shef/b24-ui/commit/a9f3b78ce072f931540cbfc1dfc54fccb5140347)), closes [#256](https://github.com/bx-shef/b24-ui/issues/256)
+* **templates:** синхронизировать каталог и убрать копии проектов ([#245](https://github.com/bx-shef/b24-ui/issues/245)) ([1358a52](https://github.com/bx-shef/b24-ui/commit/1358a520372b9fd41a3bdbed381490b10785e83d))
+* **theme:** опция tokens — только токены компонентов ([#270](https://github.com/bx-shef/b24-ui/issues/270)) ([bb05c20](https://github.com/bx-shef/b24-ui/commit/bb05c20185f7dd294223569800f675c027a5400c)), closes [#261](https://github.com/bx-shef/b24-ui/issues/261)
+
+
+### Исправления
+
+* **DashboardSidebar:** размеры по умолчанию в единице группы, единица в сохранённом размере ([#272](https://github.com/bx-shef/b24-ui/issues/272)) ([589d7a7](https://github.com/bx-shef/b24-ui/commit/589d7a7375a5f1c6547521debf96c4b8e4bc1f8c)), closes [#256](https://github.com/bx-shef/b24-ui/issues/256)
+* **docs:** приёмка 2.20 — гидрация переключателя Nuxt/Vue, /raw страниц YAML, icons-json 0.6.0 ([#262](https://github.com/bx-shef/b24-ui/issues/262)) ([c5561a7](https://github.com/bx-shef/b24-ui/commit/c5561a76b5480f889ecb935f243d201360530892))
+* **Editor:** переданные onCreate и onUpdate вызываются вместе со встроенными ([#266](https://github.com/bx-shef/b24-ui/issues/266)) ([78a1c1a](https://github.com/bx-shef/b24-ui/commit/78a1c1ad0dc79dcf47d308944ef67940403cd04a)), closes [#244](https://github.com/bx-shef/b24-ui/issues/244)
+* **NavigationMenu:** контраст активного пункта в тёмной теме 5,06:1 ([#267](https://github.com/bx-shef/b24-ui/issues/267)) ([47cb31b](https://github.com/bx-shef/b24-ui/commit/47cb31bf5857ad0e4f45297de9b4df2e24241ed9)), closes [#260](https://github.com/bx-shef/b24-ui/issues/260)
+
 ## [2.20.0](https://github.com/bx-shef/b24-ui/compare/v2.19.0...v2.20.0) (2026-12-03)
 
 
