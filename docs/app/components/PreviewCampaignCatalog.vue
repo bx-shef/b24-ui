@@ -10,9 +10,6 @@ const total = computed(() => selected.value.rate * area.value)
 const money = new Intl.NumberFormat('ru-BY', { style: 'currency', currency: 'BYN', maximumFractionDigits: 0 })
 const email = ref('')
 const confirmation = ref('')
-const copyStatus = ref('')
-const promptText = ref<HTMLTextAreaElement>()
-const promptDetails = ref<HTMLDetailsElement>()
 
 function submit() {
   confirmation.value = `Тестовая заявка принята. «${selected.value.name}», ${area.value} м², ориентир ${money.format(total.value)}.`
@@ -22,18 +19,6 @@ function submit() {
 watch([area, packageId], () => {
   confirmation.value = ''
 })
-
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(renovationPrompt)
-    copyStatus.value = 'Промпт примера скопирован.'
-  } catch {
-    if (promptDetails.value) promptDetails.value.open = true
-    promptText.value?.focus()
-    promptText.value?.select()
-    copyStatus.value = 'Текст выделен. Скопируйте его вручную.'
-  }
-}
 </script>
 
 <template>
@@ -126,32 +111,9 @@ async function copy() {
           </B24Card>
         </div>
 
-        <div class="space-y-3 border-t border-(--ui-color-divider-default) p-5 sm:px-9">
-          <div class="flex flex-wrap items-center gap-3">
-            <B24Button
-              label="Скопировать промпт примера"
-              color="air-primary"
-              :disabled="!ready"
-              class="min-h-11 whitespace-normal"
-              @click="copy"
-            />
-            <span role="status" class="text-sm text-description">{{ copyStatus }}</span>
-          </div>
-          <details ref="promptDetails">
-            <summary class="min-h-11 cursor-pointer py-2 text-label">
-              Промпт для шаблона Landing
-            </summary>
-            <textarea
-              ref="promptText"
-              aria-label="Промпт рекламной посадочной"
-              readonly
-              :value="renovationPrompt"
-              rows="8"
-              class="mt-2 w-full rounded-xl border border-(--ui-color-divider-default) bg-elevated p-3 text-sm text-label"
-            />
-          </details>
-        </div>
+        <PreviewExamplePrompt :ready="ready" :prompt="renovationPrompt" name="Промпт рекламной посадочной" />
       </article>
+      <PreviewComparisonExample :ready="ready" />
     </div>
   </section>
 </template>
