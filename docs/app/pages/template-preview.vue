@@ -16,7 +16,7 @@ if (error.value) {
 
 const preview = computed(() => data.value?.preview)
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
-const pin = ref('')
+const pin = ref<number[]>([])
 const pending = ref(false)
 const ready = ref(false)
 const loginMessage = ref('')
@@ -30,12 +30,12 @@ onMounted(() => {
 })
 
 async function unlock() {
-  if (pending.value) return
+  if (pending.value || pin.value.length !== 4) return
   pending.value = true
   loginMessage.value = ''
   try {
-    data.value = await $fetch('/api/template-preview/unlock', { method: 'POST', body: { pin: pin.value, id } })
-    pin.value = ''
+    data.value = await $fetch('/api/template-preview/unlock', { method: 'POST', body: { pin: pin.value.join(''), id } })
+    pin.value = []
     await nextTick()
     heading.value?.focus()
   } catch (error) {
@@ -75,16 +75,14 @@ async function copyPrompt() {
         </h1>
         <form method="post" class="mt-5 space-y-4" @submit.prevent="unlock">
           <B24FormField label="PIN-код" name="pin" :error="loginMessage || undefined">
-            <B24Input
+            <B24PinInput
               v-model="pin"
-              type="password"
-              inputmode="numeric"
-              autocomplete="off"
-              maxlength="4"
-              pattern="[0-9]{4}"
+              type="number"
+              :length="4"
+              mask
               required
-              :disabled="!ready"
-              class="w-full"
+              :disabled="!ready || pending"
+              :b24ui="{ base: 'min-h-11 min-w-11' }"
             />
           </B24FormField>
           <B24Button
