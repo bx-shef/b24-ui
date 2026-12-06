@@ -4,8 +4,9 @@ import { previewServices } from '#shared/templatePreview'
 definePageMeta({ path: '/templates/preview/:id/' })
 
 const route = useRoute()
-const endpoint = `/api/template-preview/${encodeURIComponent(String(route.params.id))}` as const
-const { data, error, refresh } = await useFetch(endpoint)
+const id = String(route.params.id)
+const endpoint = `/api/template-preview/${encodeURIComponent(id)}` as const
+const { data, error } = await useFetch(endpoint)
 if (error.value) {
   throw createError({ statusCode: error.value.statusCode ?? 500, fatal: true })
 }
@@ -30,22 +31,19 @@ async function unlock() {
   pending.value = true
   loginMessage.value = ''
   try {
-    await $fetch('/api/template-preview/unlock', { method: 'POST', body: { pin: pin.value } })
+    data.value = await $fetch('/api/template-preview/unlock', { method: 'POST', body: { pin: pin.value, id } })
     pin.value = ''
-    await refresh()
-    if (!preview.value) {
-      loginMessage.value = 'Не удалось открыть предпросмотр. Обновите страницу и попробуйте снова.'
-      return
-    }
     await nextTick()
     heading.value?.focus()
   } catch (error) {
     const status = (error as { statusCode?: number }).statusCode
-    loginMessage.value = status === 401
+    loginMessage.value = status === 422
       ? 'Неверный PIN-код. Попробуйте ещё раз.'
       : status === 429
         ? 'Слишком много попыток. Попробуйте позже.'
-        : 'Не удалось войти. Попробуйте ещё раз.'
+        : status === 401
+          ? 'Сеанс облачного превью истёк. Откройте ссылку снова и войдите в ChatGPT.'
+          : 'Не удалось войти. Попробуйте ещё раз.'
   } finally {
     pending.value = false
   }

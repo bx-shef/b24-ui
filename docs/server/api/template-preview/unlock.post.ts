@@ -1,4 +1,5 @@
 import { timingSafeEqual } from 'node:crypto'
+import { loadTemplatePreview } from '../../data/loadTemplatePreview'
 import { clientAddress, createRateLimiter, readJsonLimited } from '../../utils/chatGuard'
 
 const limiter = createRateLimiter({ perKey: 10, global: 30, daily: 100 })
@@ -18,12 +19,14 @@ export default defineEventHandler(async (event) => {
 
   const result = await readJsonLimited(event.node.req, 128)
   if (!result.ok) throw createError({ statusCode: result.status })
-  const candidate = (result.body as { pin?: unknown } | null)?.pin
+  const body = result.body as { pin?: unknown, id?: unknown } | null
+  const candidate = body?.pin
   if (typeof candidate !== 'string' || !/^\d{4}$/.test(candidate) || !timingSafeEqual(Buffer.from(candidate), Buffer.from(pin))) {
-    throw createError({ statusCode: 401 })
+    throw createError({ statusCode: 422, data: { code: 'invalid-pin' } })
   }
 
+  const resultPreview = await loadTemplatePreview(event, typeof body?.id === 'string' ? body.id : undefined)
   const session = await templatePreviewSession(event)
   await session.update({ unlocked: true })
-  return { unlocked: true }
+  return resultPreview
 })
