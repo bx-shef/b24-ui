@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { comparisonPrompt } from '#shared/landingCampaignExample'
-
-defineProps<{ ready: boolean }>()
+defineProps<{ ready: boolean, prompt: string }>()
 
 const split = ref(50)
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
@@ -44,6 +42,7 @@ const images = {
         <input
           v-model.number="split"
           aria-label="Граница сравнения"
+          :aria-valuetext="`До ремонта: ${split}%. После ремонта: ${100 - split}%.`"
           class="h-11 w-full cursor-pointer"
           type="range"
           min="0"
@@ -56,6 +55,6 @@ const images = {
         </div>
       </figure>
     </div>
-    <PreviewExamplePrompt :ready="ready" :prompt="comparisonPrompt" name="Промпт сравнения до и после" />
+    <PreviewExamplePrompt :ready="ready" :prompt="prompt" name="Промпт сравнения до и после" />
   </article>
 </template>

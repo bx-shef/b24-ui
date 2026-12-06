@@ -25,7 +25,7 @@
 # Запуск (от пользователя bitrix, с доступом к docker):
 #   curl -fsSLO https://raw.githubusercontent.com/bx-shef/b24-ui/main/deploy/docs/install-server.sh && bash install-server.sh
 # Необязательные переменные: DOMAIN, NUXT_DEEPSEEK_API_KEY (без вопроса), NUXT_DEEPSEEK_MODEL,
-# LETSENCRYPT_EMAIL, B24_DIR, B24_PROXY_DIR, SKIP_DNS_CHECK=1.
+# NUXT_TEMPLATE_PREVIEW_PIN, LETSENCRYPT_EMAIL, B24_DIR, B24_PROXY_DIR, SKIP_DNS_CHECK=1.
 set -Eeuo pipefail
 umask 077   # всё, что создаёт скрипт (.env с ключом, копии, журнал), — только владельцу
 
@@ -48,6 +48,10 @@ MODEL=${NUXT_DEEPSEEK_MODEL:-deepseek-chat}
 [[ $MODEL =~ ^[A-Za-z0-9._:-]+$ ]] || { echo "!! недопустимая NUXT_DEEPSEEK_MODEL: допустимы буквы, цифры, . _ : -"; exit 1; }
 if [ -n "${LETSENCRYPT_EMAIL:-}" ]; then
   [[ $LETSENCRYPT_EMAIL =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$ ]] || { echo "!! недопустимый LETSENCRYPT_EMAIL"; exit 1; }
+fi
+
+if [ -n "${NUXT_TEMPLATE_PREVIEW_PIN:-}" ]; then
+  [[ $NUXT_TEMPLATE_PREVIEW_PIN =~ ^[0-9]{4}$ ]] || { echo "!! PIN предпросмотра должен содержать ровно четыре цифры"; exit 1; }
 fi
 
 echo "== 1. Проверки"
@@ -155,6 +159,9 @@ env_set() {
 env_default() { [ -n "$(grep -E "^$1=" .env || true)" ] || env_set "$1" "$2"; }
 
 env_set DOMAIN "$D"
+if [ -n "${NUXT_TEMPLATE_PREVIEW_PIN:-}" ]; then
+  env_set NUXT_TEMPLATE_PREVIEW_PIN "$NUXT_TEMPLATE_PREVIEW_PIN"
+fi
 env_default NUXT_DEEPSEEK_MODEL "$MODEL"
 [ -z "${LETSENCRYPT_EMAIL:-}" ] || env_set LETSENCRYPT_EMAIL "$LETSENCRYPT_EMAIL"
 env_default NUXT_DEEPSEEK_API_KEY ""
@@ -191,6 +198,7 @@ services:
     environment:
       NUXT_DEEPSEEK_API_KEY: ${NUXT_DEEPSEEK_API_KEY:-}
       NUXT_DEEPSEEK_MODEL: ${NUXT_DEEPSEEK_MODEL:-deepseek-chat}
+      NUXT_TEMPLATE_PREVIEW_PIN: ${NUXT_TEMPLATE_PREVIEW_PIN:-}
     # Соседний сайт на этом же сервере: по внешнему IP контейнер до него не дотягивается (hairpin NAT,
     # таймаут), поэтому домен SDK — на хост, где прокси слушает 443. Нужно чату (документация JS SDK).
     extra_hosts:

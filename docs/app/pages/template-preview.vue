@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { previewServices } from '#shared/templatePreview'
 
-definePageMeta({ path: '/templates/preview/:id/' })
+definePageMeta({
+  path: '/templates/preview/:id/',
+  key: route => String(route.params.id)
+})
 
 const route = useRoute()
 const id = String(route.params.id)
@@ -42,7 +45,7 @@ async function unlock() {
       : status === 429
         ? 'Слишком много попыток. Попробуйте позже.'
         : status === 401
-          ? 'Сеанс облачного превью истёк. Откройте ссылку снова и войдите в ChatGPT.'
+          ? 'Доступ к предпросмотру истёк. Откройте страницу заново.'
           : 'Не удалось войти. Попробуйте ещё раз.'
   } finally {
     pending.value = false
@@ -101,7 +104,7 @@ async function copyPrompt() {
       <h1 ref="heading" tabindex="-1" class="text-4xl font-bold text-label">
         {{ id === 'landing' ? 'Каталог примеров' : preview.title }}
       </h1>
-      <PreviewCampaignCatalog v-if="id === 'landing'" :ready="ready" />
+      <PreviewCampaignCatalog v-if="preview.campaign" v-bind="preview.campaign" :ready="ready" />
 
       <section aria-labelledby="template-title" class="grid gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
         <div class="space-y-4">

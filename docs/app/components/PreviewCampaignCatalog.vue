@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { renovationArea, renovationPackages, renovationPrompt } from '#shared/landingCampaignExample'
+const props = defineProps<{
+  ready: boolean
+  renovationArea: { min: number, max: number, initial: number }
+  renovationPackages: readonly { id: string, name: string, rate: number, description: string }[]
+  renovationPrompt: string
+  comparisonPrompt: string
+}>()
 
-defineProps<{ ready: boolean }>()
-
-const area = ref<number>(renovationArea.initial)
-const packageId = ref<(typeof renovationPackages)[number]['id']>('refresh')
-const selected = computed(() => renovationPackages.find(item => item.id === packageId.value) ?? renovationPackages[0])
+const area = ref<number>(props.renovationArea.initial)
+const packageId = ref(props.renovationPackages[0]!.id)
+const selected = computed(() => props.renovationPackages.find(item => item.id === packageId.value) ?? props.renovationPackages[0]!)
 const total = computed(() => selected.value.rate * area.value)
 const money = new Intl.NumberFormat('ru-BY', { style: 'currency', currency: 'BYN', maximumFractionDigits: 0 })
 const email = ref('')
@@ -113,7 +117,7 @@ watch([area, packageId], () => {
 
         <PreviewExamplePrompt :ready="ready" :prompt="renovationPrompt" name="Промпт рекламной посадочной" />
       </article>
-      <PreviewComparisonExample :ready="ready" />
+      <PreviewComparisonExample :ready="ready" :prompt="comparisonPrompt" />
     </div>
   </section>
 </template>
