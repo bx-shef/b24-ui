@@ -98,11 +98,16 @@ async function copyPrompt() {
     </B24Container>
 
     <B24Container v-else class="max-w-6xl space-y-8 py-8 sm:space-y-12 sm:py-14">
+      <h1 ref="heading" tabindex="-1" class="text-4xl font-bold text-label">
+        {{ id === 'landing' ? 'Каталог примеров' : preview.title }}
+      </h1>
+      <PreviewCampaignCatalog v-if="id === 'landing'" :ready="ready" />
+
       <section aria-labelledby="template-title" class="grid gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
         <div class="space-y-4">
-          <h1 id="template-title" ref="heading" tabindex="-1" class="text-5xl font-bold tracking-tight text-label sm:text-6xl">
+          <h2 id="template-title" class="text-5xl font-bold tracking-tight text-label sm:text-6xl">
             {{ preview.title }}
-          </h1>
+          </h2>
           <p class="max-w-lg text-lg leading-relaxed text-description">
             {{ preview.description }}
           </p>
