@@ -1,6 +1,7 @@
 import { ref } from 'vue'
 import type { ContentNavigationItem } from '@nuxt/content'
 import { createSharedComposable } from '@vueuse/core'
+import { withoutTrailingSlash } from 'ufo'
 // import { useAppConfig } from '#imports'
 import icons from '../dictionary/components'
 import { sanitizeSnippet } from '../utils/search'
@@ -99,12 +100,19 @@ function _useContentSearch() {
 
   /**
    * Find a navigation item by path, returning the full ancestor chain (root → parent).
+   *
+   * The trailing slash is ignored: the search index names a page
+   * `/docs/components/button`, while a site with trailing-slash URLs keeps
+   * `/docs/components/button/` in its navigation. Compared as is, every such
+   * page fell out of the results — `mapSearchResults` drops a hit whose page
+   * is not in the navigation (#271).
    */
   function findNavItem(path: string, nodes?: ContentNavigationItem[], ancestors: ContentNavigationItem[] = []): { link?: ContentNavigationItem, ancestors?: ContentNavigationItem[] } {
+    const target = withoutTrailingSlash(path)
     for (const node of nodes || []) {
-      if (node.path === path) return { link: node, ancestors }
+      if (withoutTrailingSlash(node.path) === target) return { link: node, ancestors }
       if (node.children?.length) {
-        const found = findNavItem(path, node.children, [...ancestors, node])
+        const found = findNavItem(target, node.children, [...ancestors, node])
         if (found.link) return found
       }
     }
