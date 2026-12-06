@@ -180,6 +180,23 @@ describe('docs install-server.sh: behaviour on stubs', () => {
     expect(first.stdout + first.stderr).not.toContain('test-key_123')
   })
 
+  it('persists a runtime PIN, forwards it without logging and rejects malformed input', () => {
+    const sb = sandbox(BASE_CONF, 'DOMAINS="a b"\n')
+    const first = sb.run(path, { NUXT_TEMPLATE_PREVIEW_PIN: '2468' })
+    expect(first.status, first.stdout + first.stderr).toBe(0)
+    expect(first.stdout + first.stderr).not.toContain('2468')
+    expect(sb.run().status).toBe(0)
+
+    const envFile = join(sb.site, '.env')
+    const saved = readFileSync(envFile, 'utf-8')
+    expect(saved).toContain('NUXT_TEMPLATE_PREVIEW_PIN=2468')
+    expect(mode(envFile)).toBe('600')
+    expect(readFileSync(join(sb.site, 'docker-compose.yml'), 'utf-8'))
+      .toContain('NUXT_TEMPLATE_PREVIEW_PIN: ${NUXT_TEMPLATE_PREVIEW_PIN:-}')
+    expect(sb.run(path, { NUXT_TEMPLATE_PREVIEW_PIN: 'invalid' }).status).toBe(1)
+    expect(readFileSync(envFile, 'utf-8')).toBe(saved)
+  })
+
   it('on a failed certbot removes only its own blocks and keeps foreign edits', () => {
     const sb = sandbox(BASE_CONF, 'DOMAINS="a b"\n')
     const res = sb.run(path, { CERTBOT_FAIL: '1' })

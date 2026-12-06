@@ -379,6 +379,7 @@ export default defineNuxtConfig({
    * @see https://nuxt.com/docs/guide/going-further/runtime-config#example
    */
   runtimeConfig: {
+    templatePreviewPin: '', // NUXT_TEMPLATE_PREVIEW_PIN (staging runtime only)
     // Чат «Спросить AI» (docs/server/api/ai.post.ts). Ключ — только на сервере: NUXT_DEEPSEEK_API_KEY.
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
@@ -406,6 +407,8 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    '/templates/preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
+    '/api/template-preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
     '/api/navigation.json': { prerender: true },
     // Agent discovery Link headers on the homepage (RFC 8288, RFC 9727)
     '/': {
