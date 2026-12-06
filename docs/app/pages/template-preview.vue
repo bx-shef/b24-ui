@@ -3,7 +3,7 @@ import { previewServices } from '#shared/templatePreview'
 
 definePageMeta({
   path: '/templates/preview/:id/',
-  key: route => String(route.params.id)
+  key: route => 'id' in route.params ? String(route.params.id) : route.path
 })
 
 const route = useRoute()
