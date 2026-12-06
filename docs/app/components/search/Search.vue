@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
 import { watchDebounced } from '@vueuse/core'
+import { withSearchMorphology } from '@bxshefby/b24ui-nuxt/utils/content-search'
 import { MCP_PAGE, searchEmptyAction } from '~~/shared/usability'
 
 defineProps<{
   navigation?: ContentNavigationItem[]
 }>()
 
-const { status, search, init } = useSearchCollection('docs', {
+const { status, search: searchIndex, init } = useSearchCollection('docs', {
   immediate: false,
   ignoredTags: ['style']
 })
+// The index matches every word as a prefix of the exact typed form, so Russian
+// queries of several words found nothing (#271): stems, `ё`, partial matches.
+const search = withSearchMorphology(searchIndex)
 
 const { links, groups, searchTerm } = useSearch()
 const { open } = useContentSearch()
