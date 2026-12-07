@@ -132,9 +132,9 @@ items:
   - title: 'Landing'
     id: landing
     framework: nuxt
-    description: 'Посадочная страница с анимированным первым экраном, карточками, показателями и самостоятельной страницей акции /offers.'
+    description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
-    revision: 40647ca8d48b9ff6d743dc8dc0117247ca78ff38
+    revision: 7104db0623565204ed3783d9ad13dc2b697ec410
     image: /assets/templates/business/landing.webp
     uiVersion: 2.20.0
     sources:
@@ -146,8 +146,11 @@ items:
       - label: 'Демо: акция на монтаж'
         to: https://landing.templates.bx-shef.by/offers
         target: _blank
+      - label: 'Демо: ремонт комнаты'
+        to: https://landing.templates.bx-shef.by/renovation
+        target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-landing/tree/40647ca8d48b9ff6d743dc8dc0117247ca78ff38
+        to: https://github.com/bx-shef/b24-ui-template-landing/tree/7104db0623565204ed3783d9ad13dc2b697ec410
         target: _blank
   - title: 'SaaS'
     id: saas
