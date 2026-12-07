@@ -14,3 +14,5 @@ export {
   templateSummary
 } from '../../shared/templates'
 export type { TemplateRecord } from '../../shared/templates'
+// «Начать с шаблона» (#254): одна задача агенту для кнопки каталога, /vibecoding/ и MCP-промпта.
+export { START_PATH_IDS, setupProjectPrompt, templateTask } from '../../shared/templateStart'
