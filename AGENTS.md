@@ -150,6 +150,14 @@ Multiple commits are fine — PRs are squash merged, so no need to rebase or for
 
 When preparing a community release post for Telegram, follow the rules in [.github/contributing/telegram-release-post.md](.github/contributing/telegram-release-post.md). The message is delivered as ready-to-paste text — the agent never posts it, and the file specifies structure, tone, code-example requirements, and a pre-delivery checklist.
 
+## Reports to the owner
+
+Owner's rule (2026-12-07): the owner does not track numbers. In every report, question or merge request to the owner (in Russian):
+
+- never a bare `#123`, PR number or SHA alone — always give the name of the thing in plain words first, then the number in brackets, e.g. «контраст меню в тёмной теме (PR #283)»;
+- for each item: what it is about, what the visitor or developer sees before and after, why merge or not (risk, what breaks if not), what is needed from the owner;
+- no jargon without a one-line explanation; short.
+
 ## Coordination with sibling repositories
 
 The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk) and [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) — coordinates **only through issues** (owner's rule, 2026-11-29; plan — #116). The format is shared by the family (same rule in b24-icons and b24-js-sdk).
