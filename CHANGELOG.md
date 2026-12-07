@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.21.1](https://github.com/bx-shef/b24-ui/compare/v2.21.0...v2.21.1) (2026-12-07)
+
+
+### Исправления
+
+* **ContentSearch:** русский поиск по нескольким словам ([#276](https://github.com/bx-shef/b24-ui/issues/276)) ([4d00ce7](https://github.com/bx-shef/b24-ui/commit/4d00ce7ace87a110d321d704c60073c6f898dd20)), closes [#271](https://github.com/bx-shef/b24-ui/issues/271)
+* **deps:** @bxshefby/icons-json 0.7.0 — MCP иконок и пакет видят новые иконки каталога ([#284](https://github.com/bx-shef/b24-ui/issues/284)) ([6f2dcf0](https://github.com/bx-shef/b24-ui/commit/6f2dcf0856db6c7d0e9c190baa8787cc87d1592a))
+* **NavigationMenu:** тёмная тема — активный пункт действительно [#4](https://github.com/bx-shef/b24-ui/issues/4)aa3ff (5,06:1) ([#283](https://github.com/bx-shef/b24-ui/issues/283)) ([7538c21](https://github.com/bx-shef/b24-ui/commit/7538c217f8fd4a1a0b3c309a2491f6d532824047)), closes [#260](https://github.com/bx-shef/b24-ui/issues/260)
+
+
+### Документация
+
+* **agents:** правило отчётов владельцу — название словами, не только номер ([#289](https://github.com/bx-shef/b24-ui/issues/289)) ([b1c9e36](https://github.com/bx-shef/b24-ui/commit/b1c9e3688fa85c869951481cf9270700e5f54d9e))
+
 ## [2.21.0](https://github.com/bx-shef/b24-ui/compare/v2.20.0...v2.21.0) (2026-12-04)
 
 
