@@ -182,14 +182,14 @@ jobs:
           grep -qi '^x-robots-tag:.*noindex' "$headers"
           grep -qi '^cache-control:.*no-store' "$headers"
           grep -qF 'PIN-код' <<<"$locked"
-          if grep -qF 'Ремонт с понятной сметой' <<<"$locked"; then exit 1; fi
+          if grep -qF 'Адаптировать под свой бизнес' <<<"$locked"; then exit 1; fi
           curl -fsS "$base/api/template-preview/landing" | jq -e '.preview == null'
           login="$base/api/template-preview/unlock"
           [ "$(code -H 'Content-Type: application/json' --data '{"id":"landing","pin":"0000"}' "$login")" = 422 ]
           curl -fsS -c "$jar" -H 'Content-Type: application/json' --data '{"id":"landing","pin":"2468"}' "$login" \
-            | jq -e '.preview.title == "Landing" and (.preview.campaign.renovationPrompt | length > 0)'
+            | jq -e '.preview.title == "Landing" and (.preview.examples | type == "array") and (.preview | has("campaign") | not)'
           opened=$(curl -fsS -b "$jar" "$base$pilot")
-          grep -qF 'Ремонт с понятной сметой' <<<"$opened"
+          grep -qF 'Адаптировать под свой бизнес' <<<"$opened"
           sitemap=$(curl -fsS "$base/sitemap.xml")
           if grep -qF "$pilot" <<<"$sitemap"; then exit 1; fi
 

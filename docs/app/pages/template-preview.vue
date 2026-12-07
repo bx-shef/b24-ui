@@ -102,7 +102,6 @@ async function copyPrompt() {
       <h1 ref="heading" tabindex="-1" class="text-4xl font-bold text-label">
         {{ id === 'landing' ? 'Каталог примеров' : preview.title }}
       </h1>
-      <PreviewCampaignCatalog v-if="preview.campaign" v-bind="preview.campaign" :ready="ready" />
 
       <section aria-labelledby="template-title" class="grid gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
         <div class="space-y-4">
@@ -160,6 +159,26 @@ async function copyPrompt() {
           <B24Button :to="preview.scenario.href" external color="air-secondary-accent" :label="preview.scenario.label" class="min-h-11" />
         </div>
       </B24Card>
+
+      <section v-if="preview.examples.length" aria-labelledby="examples-heading" class="space-y-4">
+        <h2 id="examples-heading" class="text-2xl font-bold text-label sm:text-3xl">
+          Примеры в шаблоне
+        </h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <B24Card v-for="example in preview.examples" :key="example.href">
+            <h3 class="text-xl font-semibold text-label">
+              {{ example.title }}
+            </h3>
+            <p class="mt-1 text-description">
+              {{ example.description }}
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <B24Button :to="example.href" external color="air-primary" label="Открыть пример" class="min-h-11" />
+              <B24Button :to="example.source" external color="air-secondary-accent" label="Код страницы" class="min-h-11" />
+            </div>
+          </B24Card>
+        </div>
+      </section>
 
       <section aria-labelledby="adapt-heading" class="space-y-4">
         <h2 id="adapt-heading" class="text-2xl font-bold text-label sm:text-3xl">
