@@ -184,4 +184,13 @@ describe('шаблоны: сборка демо по манифесту ката
     // Приложение в staging/ (любой package.json) — снова копия, которую надо держать в синхроне руками
     expect(globSync(['staging/**/package.json', 'staging/**/nuxt.config.ts', 'staging/**/vite.config.ts'], { cwd: root, ignore: ['**/node_modules/**'] })).toEqual([])
   })
+
+  it('в playgrounds нет второго списка шаблонов (бывшая страница /mock-first)', () => {
+    const files = globSync(['playgrounds/**/*.{ts,vue}'], { cwd: root, ignore: ['**/node_modules/**', '**/.nuxt/**', '**/.output/**'] })
+    const listed = files.filter((file) => {
+      const text = readFileSync(resolve(root, file), 'utf8')
+      return ids.filter(id => text.includes(`'${id}'`)).length >= 3
+    })
+    expect(listed, 'список кодов шаблонов в playground — второй источник рядом с docs/content/templates.yml').toEqual([])
+  })
 })
