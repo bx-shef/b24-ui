@@ -1,0 +1,7 @@
+/* Сгенерировано scripts/air-tokens-components.mjs (#261), не править руками. Токены для `tokens: 'components'`. */
+@layer theme {
+  [data-platform="bitrix-mobile"].edge-dark {
+    --ui-color-base-0: #fff;
+    --ui-color-base-1: #fff;
+  }
+}

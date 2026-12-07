@@ -206,9 +206,11 @@
   /**
    * @memo Форк (b24-ui#260): в тёмном контексте текст активного пункта #2a94ff на #1f3048 — 4,3:1, ниже WCAG AA.
    * Светлее только у активного пункта: #4aa3ff — 5,06:1. Токен selection-content остаётся как в Битрикс24.
+   * Меняем именно --menu-item-color-active: тема активного пункта (`text-(--menu-item-color-active)`,
+   * src/theme/navigation-menu.ts) читает её напрямую, а --menu-item-color tailwind-merge у активного пункта убирает.
    */
   .dark .menu-item-horizontal-active:not(:hover),
   .dark .menu-item-vertical-active {
-    --menu-item-color: #4aa3ff;
+    --menu-item-color-active: #4aa3ff;
   }
 }
