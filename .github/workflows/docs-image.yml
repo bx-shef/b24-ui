@@ -190,6 +190,12 @@ jobs:
             | jq -e '.preview.title == "Landing" and (.preview.campaign.renovationPrompt | length > 0)'
           opened=$(curl -fsS -b "$jar" "$base$pilot")
           grep -qF 'Ремонт с понятной сметой' <<<"$opened"
+          # Тексты и снимки примеров — только у сервера: ни в чанках клиента, ни в public без PIN
+          if docker exec docs-preview-test grep -rlF 'Ремонт с понятной сметой' /app/.output/public; then exit 1; fi
+          asset="$base/api/template-preview/asset/room-after.webp"
+          [ "$(code "$asset")" = 404 ]
+          [ "$(code "$base/assets/templates/preview/room-after.webp")" = 404 ]
+          [ "$(code -b "$jar" "$asset")" = 200 ]
           sitemap=$(curl -fsS "$base/sitemap.xml")
           if grep -qF "$pilot" <<<"$sitemap"; then exit 1; fi
 

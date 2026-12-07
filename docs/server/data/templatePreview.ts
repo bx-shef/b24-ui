@@ -8,8 +8,8 @@ export const templatePreviewContent: Record<string, {
   landing: {
     description: 'Готовый проект на Nuxt и Битрикс24 UI для сайта продукта или услуги. Внутри — посадочная «Пульс» с анимированным терминалом, блоками возможностей и показателей, а также отдельная страница акции с формой.',
     captureRevision: '40647ca8d48b9ff6d743dc8dc0117247ca78ff38',
-    desktop: '/assets/templates/preview/landing-desktop.webp',
-    mobile: '/assets/templates/preview/landing-mobile.webp',
+    desktop: '/api/template-preview/asset/landing-desktop.webp',
+    mobile: '/api/template-preview/asset/landing-mobile.webp',
     scenario: {
       path: '/offers',
       label: 'Попробовать акцию',

@@ -1,22 +1,28 @@
 <script setup lang="ts">
+import type { ComparisonCopy } from './PreviewComparisonExample.vue'
+
 const props = defineProps<{
   ready: boolean
   renovationArea: { min: number, max: number, initial: number }
   renovationPackages: readonly { id: string, name: string, rate: number, description: string }[]
   renovationPrompt: string
+  renovationCopy: Record<'title' | 'lead' | 'cta' | 'packagesLegend' | 'areaLabel' | 'unit' | 'currency' | 'totalLabel' | 'totalNote' | 'emailLabel' | 'submit' | 'localNote' | 'confirmation' | 'promptName', string>
   comparisonPrompt: string
+  comparisonCopy: ComparisonCopy
 }>()
+
+const copy = computed(() => props.renovationCopy)
 
 const area = ref<number>(props.renovationArea.initial)
 const packageId = ref(props.renovationPackages[0]!.id)
 const selected = computed(() => props.renovationPackages.find(item => item.id === packageId.value) ?? props.renovationPackages[0]!)
 const total = computed(() => selected.value.rate * area.value)
-const money = new Intl.NumberFormat('ru-BY', { style: 'currency', currency: 'BYN', maximumFractionDigits: 0 })
+const money = new Intl.NumberFormat('ru-BY', { style: 'currency', currency: props.renovationCopy.currency, maximumFractionDigits: 0 })
 const email = ref('')
 const confirmation = ref('')
 
 function submit() {
-  confirmation.value = `Тестовая заявка принята. «${selected.value.name}», ${area.value} м², ориентир ${money.format(total.value)}.`
+  confirmation.value = `${copy.value.confirmation} «${selected.value.name}», ${area.value} ${copy.value.unit}, ориентир ${money.format(total.value)}.`
   email.value = ''
 }
 
@@ -35,13 +41,13 @@ watch([area, packageId], () => {
       <article aria-labelledby="renovation-example" class="min-w-0 overflow-hidden rounded-3xl border border-(--ui-color-divider-default) bg-elevated">
         <div data-campaign-hero class="space-y-4 px-5 py-8 sm:px-9 sm:py-11">
           <h3 id="renovation-example" class="max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">
-            Ремонт с понятной сметой
+            {{ copy.title }}
           </h3>
           <p class="max-w-lg">
-            Сравните два пакета для комнаты и узнайте ориентировочную стоимость до заявки.
+            {{ copy.lead }}
           </p>
           <a href="#renovation-calculator" class="inline-flex min-h-11 items-center rounded-lg bg-white px-4 font-semibold text-[#142d2a] focus-visible:outline-2 focus-visible:outline-offset-4">
-            Рассчитать стоимость
+            {{ copy.cta }}
           </a>
         </div>
 
@@ -49,7 +55,7 @@ watch([area, packageId], () => {
           <div class="min-w-0 space-y-5">
             <fieldset :disabled="!ready" class="min-w-0 space-y-2">
               <legend class="mb-2 font-semibold text-label">
-                Пакет работ
+                {{ copy.packagesLegend }}
               </legend>
               <label
                 v-for="item in renovationPackages"
@@ -61,12 +67,12 @@ watch([area, packageId], () => {
                   <span class="block font-semibold">{{ item.name }}</span>
                   <span class="block text-sm text-description">{{ item.description }}</span>
                 </span>
-                <span class="shrink-0 text-sm tabular-nums text-label">{{ item.rate }} BYN/м²</span>
+                <span class="shrink-0 text-sm tabular-nums text-label">{{ item.rate }} {{ copy.currency }}/{{ copy.unit }}</span>
               </label>
             </fieldset>
 
             <label class="block font-semibold text-label" for="renovation-area">
-              Площадь комнаты · {{ area }} м²
+              {{ copy.areaLabel }} · {{ area }} {{ copy.unit }}
             </label>
             <input
               id="renovation-area"
@@ -81,14 +87,14 @@ watch([area, packageId], () => {
 
           <B24Card class="min-w-0">
             <p class="text-sm text-description">
-              Ориентир за работы
+              {{ copy.totalLabel }}
             </p>
             <output for="renovation-area" class="mb-2 block text-4xl font-bold tabular-nums text-label">{{ money.format(total) }}</output>
             <p class="mb-4 text-sm text-description">
-              {{ area }} м² × {{ selected.rate }} BYN/м². Материалы не включены.
+              {{ area }} {{ copy.unit }} × {{ selected.rate }} {{ copy.currency }}/{{ copy.unit }}. {{ copy.totalNote }}
             </p>
             <form method="post" class="space-y-3" @submit.prevent="submit">
-              <B24FormField label="Тестовый email" name="renovation-email">
+              <B24FormField :label="copy.emailLabel" name="renovation-email">
                 <B24Input
                   v-model="email"
                   type="email"
@@ -99,14 +105,14 @@ watch([area, packageId], () => {
                 />
               </B24FormField>
               <B24Button
-                label="Отправить тестовую заявку"
+                :label="copy.submit"
                 type="submit"
                 color="air-primary"
                 :disabled="!ready"
                 class="min-h-11 whitespace-normal"
               />
               <p class="text-sm text-description">
-                Демо-заявка остаётся в браузере.
+                {{ copy.localNote }}
               </p>
               <p role="status" class="text-sm font-semibold text-label">
                 {{ confirmation }}
@@ -115,9 +121,9 @@ watch([area, packageId], () => {
           </B24Card>
         </div>
 
-        <PreviewExamplePrompt :ready="ready" :prompt="renovationPrompt" name="Промпт рекламной посадочной" />
+        <PreviewExamplePrompt :ready="ready" :prompt="renovationPrompt" :name="copy.promptName" />
       </article>
-      <PreviewComparisonExample :ready="ready" :prompt="comparisonPrompt" />
+      <PreviewComparisonExample :ready="ready" :prompt="comparisonPrompt" :copy="comparisonCopy" />
     </div>
   </section>
 </template>
