@@ -190,6 +190,10 @@ jobs:
             | jq -e '.preview.title == "Landing" and (.preview.campaign.renovationPrompt | length > 0)'
           opened=$(curl -fsS -b "$jar" "$base$pilot")
           grep -qF 'Ремонт с понятной сметой' <<<"$opened"
+          search="$base/api/template-preview/search"
+          [ "$(code -H 'Content-Type: application/json' --data '{"query":"смета"}' "$search")" = 401 ]
+          curl -fsS -b "$jar" -H 'Content-Type: application/json' --data '{"query":"смета"}' "$search" \
+            | jq -e '.source == "keywords" and .ids == ["calculator"]'
           sitemap=$(curl -fsS "$base/sitemap.xml")
           if grep -qF "$pilot" <<<"$sitemap"; then exit 1; fi
 

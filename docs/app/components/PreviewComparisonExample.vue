@@ -1,5 +1,7 @@
 <script setup lang="ts">
-defineProps<{ ready: boolean, prompt: string }>()
+import type { RouteLocationRaw } from 'vue-router'
+
+defineProps<{ ready: boolean, prompt: string, calculatorLink: RouteLocationRaw }>()
 
 const split = ref(50)
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
@@ -19,7 +21,7 @@ const images = {
         <p class="max-w-md text-description">
           Передвиньте ползунок, чтобы сравнить черновую комнату и готовый интерьер. Иллюстрации сгенерированы для этого примера.
         </p>
-        <NuxtLink to="#renovation-calculator" class="inline-flex min-h-11 items-center font-semibold text-label underline underline-offset-4">
+        <NuxtLink :to="calculatorLink" class="inline-flex min-h-11 items-center font-semibold text-label underline underline-offset-4">
           Рассчитать стоимость ремонта
         </NuxtLink>
       </div>
