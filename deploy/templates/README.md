@@ -18,7 +18,7 @@
 
 После публикации `deploy/templates/update-server.sh <commit-b24-ui>` проверяет соответствие тегов и работающих контейнеров, доступность одиннадцати демо по HTTPS и страницу Landing `/offers`. Сверить исходную ревизию каждого запущенного демо можно по `/template-build.json` на его домене: `sourceSha` равен `revision` в каталоге.
 
-Каталог документации получает список и порядок шаблонов из `docs/content/templates.yml`, превью — из `docs/public/assets/templates/business/`. [Описание бизнес-сценариев и первоисточники](business-content.md) хранится рядом с манифестом. Интерактивная страница `/mock-first` в Nuxt playground использует локальные демонстрационные данные в `playgrounds/nuxt/app/fixtures/mock-first/`.
+Каталог документации получает список и порядок шаблонов из `docs/content/templates.yml`, превью — из `docs/public/assets/templates/business/`. [Описание бизнес-сценариев и первоисточники](business-content.md) хранится рядом с манифестом.
 
 ### Серверная настройка Chat и Chat Vue
 
