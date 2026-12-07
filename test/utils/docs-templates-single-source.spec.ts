@@ -17,7 +17,7 @@ import { parse } from 'yaml'
 const root = process.cwd()
 const read = (path: string) => readFileSync(resolve(root, path), 'utf-8')
 
-interface Item { id: string, repository: string, revision?: string, links: { label: string, to: string }[] }
+interface Item { id: string, repository: string, revision?: string, uiVersion?: string, links: { label: string, to: string }[] }
 const items = (parse(read('docs/content/templates.yml')) as { items: Item[] }).items
 const ids = items.map(item => item.id)
 const idSet = new Set(ids)
@@ -119,13 +119,36 @@ describe('шаблоны: исходники и демо — одна ревиз
  * на закреплённом SHA и сверяет `/template-build.json` образа. Копий приложений в b24-ui нет.
  */
 describe('шаблоны: сборка демо по манифесту каталога', async () => {
-  const { templateSources } = await import('../../deploy/templates/sources.mjs') as { templateSources: (text: string) => { site: string, repository: string, sha: string }[] }
+  const { templateSources } = await import('../../deploy/templates/sources.mjs') as { templateSources: (text: string) => { site: string, repository: string, sha: string, uiVersion: string }[] }
+  const { checkUiVersion, lockedUiVersion } = await import('../../deploy/templates/check-ui-version.mjs') as { checkUiVersion: (uiVersion: string, lockText: string) => string, lockedUiVersion: (lockText: string) => string }
   const catalog = read('docs/content/templates.yml')
   const workflow = read('.github/workflows/template-images.yml')
   const build = read('deploy/templates/build-image.sh')
 
-  it('матрица сборки = каталог: id, repository, revision', () => {
-    expect(templateSources(catalog)).toEqual(items.map(item => ({ site: item.id, repository: item.repository, sha: item.revision })))
+  it('матрица сборки = каталог: id, repository, revision, uiVersion', () => {
+    expect(templateSources(catalog)).toEqual(items.map(item => ({ site: item.id, repository: item.repository, sha: item.revision, uiVersion: item.uiVersion })))
+  })
+
+  it('uiVersion сверяется с package-lock.json шаблона на закреплённом SHA (bx-shef/b24-ui#226)', () => {
+    // Шаг workflow после клона шаблона: версия из каталога = версия, которую ставит lock-файл
+    const steps = workflow.match(/- &ui-version[\s\S]*?run: (.*)/)
+    expect(steps?.[0]).toContain('UI_VERSION: ${{ matrix.uiVersion }}')
+    expect(steps?.[1]).toBe('node deploy/templates/check-ui-version.mjs template-source')
+    const jobs = (parse(workflow) as { jobs: Record<string, { steps?: { name?: string }[] }> }).jobs
+    for (const name of ['check', 'build']) {
+      const names = (jobs[name]?.steps ?? []).map(step => step.name)
+      const at = names.indexOf('uiVersion matches package-lock.json of the pinned template commit')
+      expect(at, name).toBeGreaterThan(names.indexOf('Check out canonical template'))
+      expect(at, name).toBeLessThan(names.indexOf('Build and smoke-test'))
+    }
+
+    const lock = (version: string) => JSON.stringify({ packages: { '': { dependencies: { '@bxshefby/b24ui-nuxt': version } }, 'node_modules/@bxshefby/b24ui-nuxt': { version } } })
+    expect(lockedUiVersion(lock('2.20.0'))).toBe('2.20.0')
+    expect(checkUiVersion('2.20.0', lock('2.20.0'))).toBe('2.20.0')
+    // Мутации: каталог отстал от lock-файла, диапазон вместо версии, пакета в lock-файле нет
+    expect(() => checkUiVersion('2.19.0', lock('2.20.0'))).toThrow(/uiVersion "2\.19\.0".*2\.20\.0/)
+    expect(() => checkUiVersion('^2.20.0', lock('2.20.0'))).toThrow(/uiVersion/)
+    expect(() => lockedUiVersion(JSON.stringify({ packages: {} }))).toThrow(/нет @bxshefby\/b24ui-nuxt/)
   })
 
   it('второго списка SHA нет: sources.json удалён, в workflow и скриптах деплоя нет SHA и списка кодов', () => {
@@ -174,6 +197,8 @@ describe('шаблоны: сборка демо по манифесту ката
     expect(swap(`revision: ${first.revision}`, 'revision: main')).toThrow(/revision/)
     expect(swap(`revision: ${first.revision}`, `revision: ${'a'.repeat(40)}`)).toThrow(/ссылка/)
     expect(swap(`repository: ${first.repository}`, 'repository: someone/fork')).toThrow(/repository/)
+    expect(swap(`uiVersion: ${first.uiVersion}`, 'uiVersion: ^2.20.0')).toThrow(/uiVersion/)
+    expect(swap(`uiVersion: ${first.uiVersion}`, 'uiVersion: latest')).toThrow(/uiVersion/)
     expect(swap(`id: ${items[1]!.id}\n`, `id: ${first.id}\n`)).toThrow()
   })
 
@@ -183,5 +208,14 @@ describe('шаблоны: сборка демо по манифесту ката
     }
     // Приложение в staging/ (любой package.json) — снова копия, которую надо держать в синхроне руками
     expect(globSync(['staging/**/package.json', 'staging/**/nuxt.config.ts', 'staging/**/vite.config.ts'], { cwd: root, ignore: ['**/node_modules/**'] })).toEqual([])
+  })
+
+  it('в playgrounds нет второго списка шаблонов (бывшая страница /mock-first)', () => {
+    const files = globSync(['playgrounds/**/*.{ts,vue}'], { cwd: root, ignore: ['**/node_modules/**', '**/.nuxt/**', '**/.output/**'] })
+    const listed = files.filter((file) => {
+      const text = readFileSync(resolve(root, file), 'utf8')
+      return ids.filter(id => text.includes(`'${id}'`)).length >= 3
+    })
+    expect(listed, 'список кодов шаблонов в playground — второй источник рядом с docs/content/templates.yml').toEqual([])
   })
 })

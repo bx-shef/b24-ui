@@ -112,4 +112,32 @@ describe('useContentSearch', () => {
       expect(wrapper.text()).not.toContain('&lt;')
     })
   })
+
+  // #271: the docs keep `/docs/components/button/` in the navigation (trailing-
+  // slash URLs), the search index names the page `/docs/components/button`.
+  // Compared as is, every component page fell out of the Ctrl+K results.
+  describe('a page whose navigation path ends with a slash', () => {
+    const navigation = [{
+      title: 'Компоненты',
+      path: '/docs/components/',
+      children: [{ title: 'Button', path: '/docs/components/button/' }]
+    }]
+
+    it('keeps the hit and finds its section', () => {
+      const { mapSearchResults } = useContentSearch()
+      const result: ContentSearchResult = { id: '/docs/components/button#color', title: 'Цвет', titles: ['Button'], level: 3, content: 'Пропс color меняет цвет Button.' }
+
+      const [item] = mapSearchResults([result], navigation)
+
+      expect(item?.to).toBe('/docs/components/button#color')
+      expect(item?.prefix).toBe('Компоненты > Button >')
+    })
+
+    it('matches the other way round too', () => {
+      const { mapSearchResults } = useContentSearch()
+      const result: ContentSearchResult = { id: '/docs/components/button/', title: 'Button', titles: [], level: 1, content: '' }
+
+      expect(mapSearchResults([result], [{ title: 'Button', path: '/docs/components/button' }])).toHaveLength(1)
+    })
+  })
 })
