@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -9,7 +9,7 @@ describe('sitemap.xml lists the site pages outside /docs', () => {
   const route = read('docs/server/routes/sitemap.xml.get.ts')
   const list = route.match(/const SITE_PAGES = \[([^\]]*)\]/)?.[1] ?? ''
 
-  it.each(['/', '/templates/', '/vibecoding/', '/showcase/'])('includes %s', (path) => {
+  it.each(['/', '/templates/', '/vibecoding/'])('includes %s', (path) => {
     expect(list).toContain(`'${path}'`)
   })
 
@@ -36,5 +36,16 @@ describe('skills page gives commands that exist', () => {
     const page = read('docs/content/docs/1.getting-started/7.ai/3.skills.md')
     const section = page.slice(page.indexOf('### Claude Code'), page.indexOf('### Other AI Tools'))
     expect(section).toContain('npx skills add bx-shef/b24-ui --agent claude-code')
+  })
+})
+
+// Витрина убрана (решение владельца 09.12.2026): страницы, коллекции и пункта в карте сайта нет, старый адрес — 301 на главную.
+describe('docs: /showcase/ removed', () => {
+  it('has no page, collection or sitemap entry, and redirects to /', () => {
+    expect(existsSync(resolve(root, 'docs/app/pages/showcase.vue'))).toBe(false)
+    expect(existsSync(resolve(root, 'docs/content/showcase.yml'))).toBe(false)
+    expect(read('docs/content.config.ts')).not.toMatch(/showcase/)
+    expect(read('docs/server/routes/sitemap.xml.get.ts')).not.toMatch(/showcase/)
+    expect(read('docs/nuxt.config.ts')).toMatch(/'\/showcase\/': \{ redirect: \{ to: '\/', statusCode: 301 \}/)
   })
 })
