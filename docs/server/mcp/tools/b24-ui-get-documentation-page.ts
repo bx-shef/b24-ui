@@ -1,12 +1,12 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { createError } from 'h3'
 import { z } from 'zod'
-import { isDocPath, withKnowledgeFrontmatter } from '../../utils/knowledge'
+import { isDocPath, isNotFoundMarkdown, withKnowledgeFrontmatter } from '../../utils/knowledge'
 import { withTrailingSlash, withoutTrailingSlash } from 'ufo'
 
 export default defineMcpTool({
   title: 'Get Documentation Page',
-  description: 'Returns the Markdown content of one documentation page by its URL path, as found in the `path` field of `b24-ui-search-documentation`. Pass `headings` to return only the named h2 sections and reduce response size. The result is the Markdown string only, headed by a short frontmatter (title, description, canonical URL and the knowledge-contract fields `product`, `version`, `source_url`). For a component, `b24-ui-get-component` returns the same content with metadata. A path with no page returns a "Page Not Found" Markdown stub rather than an error.',
+  description: 'Returns the Markdown content of one documentation page by its URL path, as found in the `path` field of `b24-ui-search-documentation`. Pass `headings` to return only the named h2 sections and reduce response size. The result is the Markdown string only, headed by a short frontmatter (title, description, canonical URL and the knowledge-contract fields `product`, `version`, `source_url`). For a component, `b24-ui-get-component` returns the same content with metadata. A path with no page is a 404 error; find paths with `b24-ui-search-documentation`.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -34,7 +34,11 @@ export default defineMcpTool({
     try {
       content = await $fetch<string>(`/raw${fixPath}.md`)
     } catch {
-      throw createError({ status: 404, message: `Documentation page not found at path: ${path}` })
+      throw createError({ status: 404, message: `Documentation page not found at path: ${path.slice(0, 100)}` })
+    }
+    // /raw отдаёт на несуществующий путь заглушку с кодом 200 — для агента это ошибка, а не страница (#300)
+    if (isNotFoundMarkdown(content)) {
+      throw createError({ status: 404, message: `Documentation page not found at path: ${path.slice(0, 100)}. Use b24-ui-search-documentation to find the path.` })
     }
 
     if (headings && headings.length > 0) {

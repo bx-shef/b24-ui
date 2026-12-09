@@ -16,6 +16,7 @@ and the banner on a new issue both look for a file with this name.
 | write or update tests | [Testing](.github/contributing/testing.md) |
 | write documentation | [Documentation](.github/contributing/documentation.md) |
 | understand how a release happens | [Releasing](.github/contributing/releasing.md) |
+| find out how much review my PR needs | [`AGENTS.md`](AGENTS.md), section «Ревью PR»; `bash tools/review-tier.sh --action` |
 
 `AGENTS.md` is written for AI coding agents and is picked up automatically by
 most of them. It is also the fastest orientation for a human — project layout,

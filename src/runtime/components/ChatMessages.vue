@@ -59,7 +59,7 @@ export interface ChatMessagesProps<T extends UIMessage[] = UIMessage[]> {
   user?: Pick<PropsBase<T>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'b24ui' | 'color'>
   /**
    * The `assistant` messages props.
-   * `{ side: 'left', variant: 'message' }`{lang="ts-type"}
+   * `{ side: 'left', variant: 'naked' }`{lang="ts-type"}
    */
   assistant?: Pick<PropsBase<T>, 'icon' | 'avatar' | 'variant' | 'side' | 'actions' | 'b24ui' | 'color'>
   /**
@@ -146,7 +146,8 @@ const { t } = useLocale()
 const appConfig = useAppConfig() as ChatMessages['AppConfig']
 
 const userProps = toRef(() => defu(props.user, { side: 'right' as const, variant: 'message' as const }))
-const assistantProps = toRef(() => defu(props.assistant, { side: 'left' as const, variant: 'message' as const }))
+// the assistant answers on the page surface, the user's messages are bubbles (#312)
+const assistantProps = toRef(() => defu(props.assistant, { side: 'left' as const, variant: 'naked' as const }))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatMessages || {}) })({

@@ -1,8 +1,8 @@
 import type { H3Event } from 'h3'
 import { defineNitroPlugin } from 'nitropack/runtime'
 import type { PageCollectionItemBase } from '@nuxt/content'
-import { withoutTrailingSlash } from 'ufo'
 import { clearMD } from '../utils/clearMD'
+import { rewriteLlmsSections } from '../utils/llms'
 
 export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('content:llms:generate:document', async (event: H3Event, doc: PageCollectionItemBase) => {
@@ -15,20 +15,8 @@ export default defineNitroPlugin((nitroApp) => {
   })
 
   nitroApp.hooks.hook('llms:generate', (_, { sections }) => {
-    sections.forEach((section) => {
-      if (section.title !== 'Documentation Sets') {
-        section.links = section.links.map(link => ({
-          ...link,
-          href: transformRawLink(link.href)
-        }))
-      }
-    })
-
-    const docSetIdx = sections.findIndex(s => s.title === 'Documentation Sets')
-    if (docSetIdx !== -1) {
-      const [docSet] = sections.splice(docSetIdx, 1)
-      sections.push(docSet)
-    }
+    const config = useRuntimeConfig()
+    rewriteLlmsSections(sections, `${config.public.canonicalUrl}${config.public.baseUrl}`)
   })
 
   /**
@@ -40,9 +28,3 @@ export default defineNitroPlugin((nitroApp) => {
     }
   })
 })
-
-function transformRawLink(href: string) {
-  const config = useRuntimeConfig()
-
-  return `${withoutTrailingSlash(href.replace(new RegExp(`^${config.public.canonicalUrl}${config.public.baseUrl}`), `${config.public.canonicalUrl}${config.public.baseUrl}/raw`))}.md`
-}

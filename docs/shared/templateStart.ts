@@ -228,6 +228,21 @@ export interface TemplateTaskOptions {
   task?: string
 }
 
+/** Команда навыка — та же, что на страницах «Навыки» и «Создать с AI». */
+export const SKILL_INSTALL = 'npx skills add bx-shef/b24-ui --agent claude-code'
+
+/** Инструменты и промпты MCP, которые называет стартовый промпт (тест сверяет с docs/server/mcp). */
+export const MCP_NAMES = {
+  tools: ['b24-ui-search-components', 'b24-ui-get-component', 'b24-ui-list-examples', 'b24-ui-get-example', 'b24-ui-list-templates'],
+  prompts: ['b24-ui-find-component-for-usecase', 'b24-ui-setup-project-with-template']
+} as const
+
+/** Эксперимент со стартовым промптом: агент делал своё поле даты вместо B24InputDate. */
+export const COMPONENT_RULE = 'Для каждого элемента интерфейса (поле даты, выбор из списка, таблица, загрузка файла, уведомление) сначала найди готовый компонент через b24-ui-search-components и бери его; свой — только если подходящего нет, и скажи об этом.'
+
+/** Навык и инструменты MCP: команда установки и что из имён — промпт, а не инструмент. */
+export const SKILL_RULE = `Навык b24-ui-nuxt (установка: ${SKILL_INSTALL}). Инструменты MCP: b24-ui-search-components, b24-ui-get-component (параметр componentName), b24-ui-list-examples, b24-ui-get-example; b24-ui-find-component-for-usecase и b24-ui-setup-project-with-template — промпты, а не инструменты.`
+
 /**
  * Задача агенту для шаблона каталога. Только публичные адреса и SHA опубликованной ревизии:
  * ни ключей, ни вебхуков — секреты агент кладёт в переменные окружения на сервере.
@@ -264,7 +279,7 @@ export function templateTask(item: TemplateRecord, options: TemplateTaskOptions 
   }
   lines.push(
     '',
-    `Сначала задай мне вопросы${task ? ' о том, чего нет в задаче,' : ''} и дождись ответов, ничего не меняя:`,
+    `Сначала задай мне вопросы${task ? ' о том, чего нет в задаче,' : ''} и дождись ответов, ничего не меняя (если работаешь без человека — прими разумные допущения и перечисли их в отчёте):`,
     ...CLARIFYING_QUESTIONS.map((question, index) => `${index + 1}. ${question}`)
   )
 
@@ -272,6 +287,8 @@ export function templateTask(item: TemplateRecord, options: TemplateTaskOptions 
 
   const rules = [
     ...ADAPTATION_RULES,
+    SKILL_RULE,
+    COMPONENT_RULE,
     'Ключи, вебхуки и пароли — только в переменных окружения на сервере (.env в .gitignore), не в коде браузера, не в репозитории и не в ответе мне.',
     ...notes,
     'Если инструмент не нашёл компонент, пропс или метод — скажи об этом, не придумывай.'

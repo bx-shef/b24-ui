@@ -5,6 +5,7 @@ import type { Collections, PageCollectionItemBase } from '@nuxt/content'
 import collections from '#content/manifest'
 import { transformMDC } from '../../utils/transformMDC'
 import { clearMD } from '../../utils/clearMD'
+import { NOT_FOUND_FRONTMATTER } from '../../utils/knowledge'
 
 // const DOMAIN = 'https://bitrix24.github.io/b24ui'
 
@@ -15,7 +16,7 @@ export default defineEventHandler(async (event) => {
   const slug = getRouterParams(event)['slug.md']
   if (!slug?.endsWith('.md')) {
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-    return `---\ntitle: Not Found\n---\n\n# Page Not Found\n\nThe requested page does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
+    return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe requested page does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
 
   let path = withLeadingSlash(slug.replace('.md', ''))
@@ -35,7 +36,7 @@ export default defineEventHandler(async (event) => {
 
   if (!page) {
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-    return `---\ntitle: Not Found\n---\n\n# Page Not Found\n\nThe page \`${config.public.baseUrl}${path}\` does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
+    return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe page \`${config.public.baseUrl}${path}\` does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
 
   const canonicalUrl = `${baseUrl}${page.path}`
