@@ -1,13 +1,48 @@
 /**
+ * Имена разделов страниц компонентов. В исходниках заголовок — `## Тема {#theme}`, а маршрут `/raw/…md`
+ * якорь `{#theme}` не отдаёт: остаётся «## Тема». Агент просит раздел по-английски (`theme`), поэтому
+ * имя сверяется и с русским заголовком (bx-shef/b24-ui#322).
+ */
+export const SECTION_TITLES: Record<string, string[]> = {
+  usage: ['использование'],
+  examples: ['примеры'],
+  api: ['api'],
+  theme: ['тема'],
+  changelog: ['история изменений'],
+  accessibility: ['доступность']
+}
+
+/** Заголовок h2 без кода и значков версии: «Доступность `2.14+`» → «доступность». */
+function normalizeHeading(text: string): string {
+  return text
+    .replace(/\{#[\w-]+\}\s*$/, '')
+    .replace(/:badge\{[^}]*\}/g, '')
+    .replace(/`[^`]*`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+}
+
+/** Запрошенный раздел совпадает с заголовком: по самому заголовку, по английскому имени или по якорю. */
+function matches(heading: string, requested: string): boolean {
+  const want = requested.toLowerCase().trim()
+  return heading === want || (SECTION_TITLES[want]?.includes(heading) ?? false)
+}
+
+/** Какие из запрошенных разделов есть в markdown. */
+export function foundSections(markdown: string, sectionTitles: string[]): string[] {
+  const headings = markdown.split('\n').filter(line => line.startsWith('## ')).map(line => normalizeHeading(line.slice(3)))
+  return sectionTitles.filter(requested => headings.some(heading => matches(heading, requested)))
+}
+
+/**
  * Extract specific h2 sections from markdown content.
  * Always includes the title (h1) and description blockquote.
  */
 export function extractSections(markdown: string, sectionTitles: string[]): string {
   const lines = markdown.split('\n')
   const result: string[] = []
-
-  // Normalize section titles for matching
-  const normalizedTitles = sectionTitles.map(t => t.toLowerCase().trim())
+  const wanted = (heading: string) => sectionTitles.some(requested => matches(normalizeHeading(heading), requested))
 
   // Always include title (h1) and description (first blockquote)
   let inHeader = true
@@ -35,13 +70,13 @@ export function extractSections(markdown: string, sectionTitles: string[]): stri
     // Check for h2 heading
     if (line.startsWith('## ')) {
       // Save previous section if it was requested
-      if (currentSection && normalizedTitles.includes(currentSection.toLowerCase())) {
+      if (currentSection && wanted(currentSection)) {
         result.push(...sectionContent)
         result.push('')
       }
 
       // Start new section
-      currentSection = line.replace('## ', '').trim()
+      currentSection = line.slice(3).trim()
       sectionContent = [line]
       continue
     }
@@ -53,7 +88,7 @@ export function extractSections(markdown: string, sectionTitles: string[]): stri
   }
 
   // Don't forget the last section
-  if (currentSection && normalizedTitles.includes(currentSection.toLowerCase())) {
+  if (currentSection && wanted(currentSection)) {
     result.push(...sectionContent)
   }
 

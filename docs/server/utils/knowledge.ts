@@ -59,7 +59,7 @@ export function withIconKnowledge<T extends { name: string, hidden?: boolean }>(
 export interface DocPageRow { title?: string | null, description?: string | null, path: string, keywords?: string[] | null }
 
 /** Ответ `b24-ui-search-documentation`: поля контракта и `sourceUrl` у каждой страницы (`url` — прежнее поле). */
-export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string, canonicalUrl: string, search?: string, path?: (path: string) => string }) {
+export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string, canonicalUrl: string, search?: string, path?: (path: string) => string, limit?: number }) {
   const slash = options.path ?? ((path: string) => (path.endsWith('/') ? path : `${path}/`))
   let found = pages
 
@@ -79,7 +79,16 @@ export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string,
     return { title: page.title, description: page.description, path: `${options.baseUrl}${slash(page.path)}`, url, sourceUrl: url }
   })
 
-  return { ...uiMeta(), pages: results.sort((a, b) => a.path.localeCompare(b.path)), total: results.length }
+  const sorted = results.sort((a, b) => a.path.localeCompare(b.path))
+  // Ответ без фильтра — около 70 КБ: агент тратит контекст на весь список (#322). Предел и честный остаток.
+  const shown = options.limit ? sorted.slice(0, options.limit) : sorted
+  const omitted = sorted.length - shown.length
+  return {
+    ...uiMeta(),
+    pages: shown,
+    total: results.length,
+    ...(omitted > 0 && { omitted, hint: `${omitted} more pages not shown. Narrow with \`search\` or \`section\`, or raise \`limit\`.` })
+  }
 }
 
 /** Заглушка «страницы нет» маршрута /raw/…md: тот же frontmatter, что у неё (bx-shef/b24-ui#300). */

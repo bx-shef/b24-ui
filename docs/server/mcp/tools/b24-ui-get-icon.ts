@@ -3,6 +3,7 @@ import { createError } from 'h3'
 import { z } from 'zod'
 import { getBx24Icon } from '../../utils/bx24Icons'
 import { withIconKnowledge } from '../../utils/knowledge'
+import { strictInput } from '~~/server/utils/mcpInput'
 
 // Форк: инструмента нет у nuxt/ui. Иконка коллекции bx24 — SVG и примеры. bx-shef/b24-ui#75.
 export default defineMcpTool({
@@ -14,9 +15,9 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     name: z.string().max(200).describe('Icon name: i-bx24-outline-check-l, bx24:outline-check-l, outline-check-l or an old component name (TrashcanIcon)')
-  },
+  }),
   inputExamples: [
     { name: 'i-bx24-outline-check-l' }
   ],

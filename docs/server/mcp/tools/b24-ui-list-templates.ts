@@ -3,6 +3,7 @@ import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
 import { filterTemplates } from '../../utils/templates'
+import { strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Список шаблонов',
@@ -13,9 +14,9 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     framework: z.string().optional().describe('Фреймворк шаблонов: "nuxt" или "vue". Без параметра — весь каталог')
-  },
+  }),
   inputExamples: [
     { framework: 'nuxt' },
     {}

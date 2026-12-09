@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { tools as mcpToolDefinitions } from '#nuxt-mcp-toolkit/tools.mjs'
 import { truncateToolResult } from './chatGuard'
 import { requestDevelopmentTool } from './chatDevRequest'
+import { inputObject } from './mcpInput'
 
 /** Инструменты MCP-сервера сайта в виде инструментов AI SDK: чат читает ту же документацию, что и внешние агенты. */
 function mcpToolsToAiTools() {
@@ -17,7 +18,7 @@ function mcpToolsToAiTools() {
     if (!name) continue
 
     const schema = def.inputSchema
-      ? z.toJSONSchema(z.object(def.inputSchema)) as Record<string, unknown>
+      ? z.toJSONSchema(inputObject(def.inputSchema)) as Record<string, unknown>
       : { type: 'object' as const, properties: {} }
 
     aiTools[name] = dynamicTool({

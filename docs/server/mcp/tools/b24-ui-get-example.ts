@@ -2,6 +2,7 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { createError } from 'h3'
 import { z } from 'zod'
 import { camelCase } from 'scule'
+import { strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Example',
@@ -12,9 +13,9 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     exampleName: z.string().describe('The name of the example (PascalCase)')
-  },
+  }),
   inputExamples: [
     { exampleName: 'TabsExample' },
     { exampleName: 'AccordionBodySlotExample' }

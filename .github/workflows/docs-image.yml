@@ -149,7 +149,9 @@ jobs:
           echo "/mcp/ tools/list → tools"
           # MCP: контентные инструменты ходят в SQLite-базу @nuxt/content (в образе она в /data, пишет node)
           for call in \
-            '{"name":"b24-ui-search-components","arguments":{"query":"button"}}|components' \
+            '{"name":"b24-ui-search-components","arguments":{"search":"button"}}|components' \
+            '{"name":"b24-ui-get-component","arguments":{"componentName":"Modal","sections":["theme"]}}|slots' \
+            '{"name":"b24-ui-search-icons","arguments":{"query":"корзина"}}|i-bx24-' \
             '{"name":"b24-ui-get-documentation-page","arguments":{"path":"/docs/getting-started/"}}|Bitrix24 UI'; do
             out=$(mcp "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":${call%%|*}}")
             if grep -q '"isError":true' <<<"$out" || ! grep -q '^200$' <<<"${out##*$'\n'}" || ! grep -qF -- "${call##*|}" <<<"$out"; then
@@ -157,6 +159,10 @@ jobs:
             fi
             echo "/mcp/ tools/call → данные: ${call%%|*}"
           done
+          # неизвестный параметр — ошибка с перечнем допустимых, а не ответ без фильтра (#322)
+          out=$(mcp '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"b24-ui-search-documentation","arguments":{"query":"modal"}}}')
+          grep -qF 'Allowed parameters: search, section, limit' <<<"$out" || { echo "/mcp/ неизвестный параметр не отвергнут: ${out:0:400}"; exit 1; }
+          echo "/mcp/ tools/call с неизвестным параметром → ошибка"
           # адрес сайта из сборки дошёл до статики
           llms=$(curl -fs localhost:3000/llms.txt)
           grep -qF "$SITE_URL" <<<"$llms" || { echo "llms.txt: нет адреса $SITE_URL"; exit 1; }

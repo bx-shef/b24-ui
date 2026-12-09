@@ -10,6 +10,8 @@ keywords:
   - модальное окно
   - диалог
   - всплывающее окно
+  - bottom sheet
+  - шторка
 links:
   - label: GitHub
     iconName: GitHubIcon

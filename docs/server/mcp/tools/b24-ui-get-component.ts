@@ -7,8 +7,10 @@ import { kebabCase } from 'scule'
 import { queryCollection } from '@nuxt/content/server'
 import { normalizeComponentName } from '~~/server/utils/normalizeComponentName'
 import { withTrailingSlash, withoutTrailingSlash } from 'ufo'
+import { strictInput } from '~~/server/utils/mcpInput'
+import { extractSections, foundSections } from '~~/server/utils/extractSections'
 
-const sectionList = ['usage', 'examples', 'api', 'theme', 'changelog']
+const sectionList = ['usage', 'examples', 'api', 'theme', 'changelog', 'accessibility']
 const sectionEnum = z.enum(sectionList)
 
 export default defineMcpTool({
@@ -20,10 +22,10 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     componentName: z.string().describe('Component name. Accepts `Button`, `B24Button`, `button` or `b24-button`.'),
     sections: z.array(sectionEnum).optional().describe(`Specific sections to return: ${sectionList.join(', ')}. If omitted, returns full documentation.`)
-  },
+  }),
   inputExamples: [
     { componentName: 'Button', sections: ['usage', 'api'] },
     { componentName: 'B24Modal' },
@@ -54,10 +56,15 @@ export default defineMcpTool({
     const fullDocumentation = await $fetch<string>(`/raw${withoutTrailingSlash(page.path)}.md`)
 
     let documentation = fullDocumentation
+    let returned: string[] = ['full']
+    let missing: string[] = []
 
     // If sections are specified, extract only those sections
     if (sections && sections.length > 0) {
       documentation = extractSections(fullDocumentation, sections)
+      // Только найденные разделы: «theme» без текста темы агент принимал за пустую тему (#322)
+      returned = foundSections(fullDocumentation, sections)
+      missing = sections.filter(section => !returned.includes(section))
     }
 
     return {
@@ -69,7 +76,8 @@ export default defineMcpTool({
       documentation,
       documentation_url: `${config.public.canonicalUrl}${config.public.baseUrl}${withTrailingSlash(page.path)}`,
       sourceUrl: `${config.public.canonicalUrl}${config.public.baseUrl}${withTrailingSlash(page.path)}`,
-      sections_returned: sections || ['full']
+      sections_returned: returned,
+      ...(missing.length && { sections_missing: missing, note: `The page has no section ${missing.join(', ')}.` })
     }
   }
 })

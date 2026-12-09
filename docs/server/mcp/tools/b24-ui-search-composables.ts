@@ -3,6 +3,7 @@ import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
 import { withTrailingSlash } from 'ufo'
+import { strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Search Composables',
@@ -13,9 +14,9 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     search: z.string().optional().describe('Single keyword, matched as a substring of the name, title or description')
-  },
+  }),
   inputExamples: [
     {},
     { search: 'toast' },

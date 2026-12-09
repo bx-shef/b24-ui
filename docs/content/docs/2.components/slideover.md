@@ -10,6 +10,8 @@ keywords:
   - боковая панель
   - выезжающая панель
   - панель сбоку
+  - bottom sheet
+  - шторка
 links:
   - label: GitHub
     iconName: GitHubIcon
