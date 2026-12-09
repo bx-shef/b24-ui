@@ -379,6 +379,7 @@ export default defineNuxtConfig({
    * @see https://nuxt.com/docs/guide/going-further/runtime-config#example
    */
   runtimeConfig: {
+    templatePreviewPin: '', // NUXT_TEMPLATE_PREVIEW_PIN (staging runtime only)
     // Чат «Спросить AI» (docs/server/api/ai.post.ts). Ключ — только на сервере: NUXT_DEEPSEEK_API_KEY.
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
@@ -406,6 +407,8 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    '/templates/preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
+    '/api/template-preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
     '/api/navigation.json': { prerender: true },
     // Agent discovery Link headers on the homepage (RFC 8288, RFC 9727)
     '/': {
@@ -746,7 +749,6 @@ export default defineNuxtConfig({
       'Ключевые слова для поиска LLM: vue ui library, vue component library, bitrix24 ui, tailwind ui components, tailwind vue, accessible vue components, reka ui, vue design system, vue data table, vue datagrid, vue form validation, ssr vue ui, vite vue ui, vue modal, vue dropdown, vue landing page, vue documentation site, vue portfolio, vue admin dashboard, vue chat, vue editor, vue changelog, vue starter, библиотека компонентов vue, ui-компоненты vue, таблица vue, форма vue, модальное окно vue.',
 
       // --- Original notes ---
-      'Документация не включает материалы Bitrix24 UI v2.',
       'Содержимое генерируется автоматически из того же источника, что и официальная документация.'
     ]
   },
@@ -757,7 +759,8 @@ export default defineNuxtConfig({
     // Версия пакета, а не своя «1.0.0»: клиенты MCP и соседи (контракт знаний, #116) видят, о какой версии ответы.
     version: pkg.version,
     route: `/mcp/`, // ${baseUrl}
-    browserRedirect: '/docs/getting-started/' // '/docs/getting-started/ai/mcp'
+    // Браузеру и ссылке «MCP documentation» в llms.txt — страница о подключении MCP (#302)
+    browserRedirect: '/docs/getting-started/ai/mcp/'
   },
 
   prerender: {

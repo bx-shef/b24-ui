@@ -261,6 +261,43 @@ slots:
 :div{class="flex items-center justify-center rounded-md border border-dashed border-(--ui-color-design-outline-na-stroke) text-(length:--ui-font-size-sm) bg-default aspect-video w-72"}[Щёлкните правой кнопкой здесь]
 ::
 
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли содержимое ContextMenu и его вложенных меню после закрытия. По умолчанию `true`. Со значением `false` содержимое остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+collapse: true
+ignore:
+  - items
+  - b24ui.content
+external:
+  - items
+externalTypes:
+  - ContextMenuItem[]
+props:
+  unmountOnHide: false
+  items:
+    - label: Системная
+      icon: 'i-bx24-outline-screen'
+    - label: Светлая
+      icon: 'i-bx24-outline-sun'
+    - label: Тёмная
+      icon: 'i-bx24-outline-moon'
+  b24ui:
+    content: 'w-48'
+slots:
+  default: |
+
+    <div class="flex items-center justify-center rounded-md border border-dashed border-(--ui-color-design-outline-na-stroke) text-(length:--ui-font-size-sm) bg-default aspect-video w-72">
+      Щёлкните правой кнопкой здесь
+    </div>
+---
+
+:div{class="flex items-center justify-center rounded-md border border-dashed border-(--ui-color-design-outline-na-stroke) text-(length:--ui-font-size-sm) bg-default aspect-video w-72"}[Щёлкните правой кнопкой здесь]
+::
+
 ## Примеры {#examples}
 
 ### С чекбоксами {#with-checkbox-items}

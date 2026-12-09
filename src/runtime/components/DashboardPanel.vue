@@ -7,7 +7,12 @@ import type { ComponentConfig } from '../types/tv'
 
 type DashboardPanel = ComponentConfig<typeof theme, AppConfig, 'dashboardPanel'>
 
-export interface DashboardPanelProps extends Pick<UseResizableProps, 'id' | 'minSize' | 'maxSize' | 'defaultSize' | 'resizable'> {
+export interface DashboardPanelProps extends Pick<UseResizableProps, 'id' | 'maxSize' | 'defaultSize' | 'resizable'> {
+  /**
+   * The minimum size of the panel, in the `unit` of `DashboardGroup`.
+   * @defaultValue 200 (px), 12.5 (rem), 15 (%)
+   */
+  minSize?: number
   class?: any
   b24ui?: DashboardPanel['slots']
 }
@@ -25,15 +30,15 @@ export interface DashboardPanelSlots {
 import { computed, useId, toRef } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { useResizable } from '../composables/useResizable'
-import { useDashboard } from '../utils/dashboard'
+import { useResizable, resolveResizableSizes } from '../composables/useResizable'
+import { useDashboard, dashboardPanelSizes } from '../utils/dashboard'
 import { tv } from '../utils/tv'
 import B24DashboardResizeHandle from './DashboardResizeHandle.vue'
 
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<DashboardPanelProps>(), {
-  minSize: 200,
+  // `minSize` depends on the group's unit: `dashboardPanelSizes`.
   resizable: false
 })
 defineSlots<DashboardPanelSlots>()
@@ -45,7 +50,15 @@ const dashboardContext = useDashboard({ storageKey: 'dashboard', unit: 'px' })
 
 const id = `${dashboardContext.storageKey}-panel-${props.id || useId()}`
 
-const { el, size, isDragging, onMouseDown, onTouchStart, onDoubleClick } = useResizable(id, toRef(() => ({ ...dashboardContext, ...props })))
+const { el, size, isDragging, onMouseDown, onTouchStart, onDoubleClick } = useResizable(id, toRef(() => ({
+  ...dashboardContext,
+  ...props,
+  ...resolveResizableSizes(dashboardPanelSizes, dashboardContext.unit, {
+    minSize: props.minSize,
+    maxSize: props.maxSize,
+    defaultSize: props.defaultSize
+  })
+})))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardPanel || {}) })({

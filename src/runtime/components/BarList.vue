@@ -13,6 +13,11 @@ export interface BarListItem {
   value: number
   /** The text shown instead of the number, for example with a unit. */
   valueLabel?: string
+  /**
+   * The color of this bar: an `air-*` color, any CSS color or a CSS gradient.
+   * Wins over the `color` prop and the `--b24ui-bar-list-color` / `--b24ui-bar-list-image` variables.
+   */
+  color?: string
   class?: any
   [key: string]: any
 }
@@ -79,6 +84,40 @@ function width(item: BarListItem) {
   return `${Math.min(100, (value / top.value) * 100)}%`
 }
 
+// The `air-*` names resolve to the same tokens the `style-filled-*` classes of the `color` variants use.
+const airColors: Record<string, string> = {
+  'air-primary': 'var(--ui-color-design-filled-bg)',
+  'air-primary-success': 'var(--ui-color-design-filled-success-bg)',
+  'air-primary-alert': 'var(--ui-color-design-filled-alert-bg)',
+  'air-primary-copilot': 'var(--ui-color-design-filled-copilot-bg)',
+  'air-primary-warning': 'var(--ui-color-design-filled-warning-bg)'
+}
+
+// Item data can come from outside: a value that loads a resource (`url()`, `image-set()`, `image()`) or
+// leaves the declaration is not a color, and is dropped.
+const unsafeColor = /url\(|image(?:-set)?\(|[;{}<>\\]/i
+
+/**
+ * The CSS variables of one bar: a gradient goes to `--b24ui-bar-list-image`, anything else to
+ * `--b24ui-bar-list-color`. Set on the bar itself, so they win over the list and the theme.
+ */
+function barColor(item: BarListItem): Record<string, string> {
+  const color = typeof item.color === 'string' ? item.color.trim() : ''
+  if (!color || unsafeColor.test(color)) {
+    return {}
+  }
+
+  if (Object.hasOwn(airColors, color)) {
+    return { '--b24ui-bar-list-color': airColors[color]!, '--b24ui-bar-list-image': 'none' }
+  }
+
+  if (/gradient\(/i.test(color)) {
+    return { '--b24ui-bar-list-image': color }
+  }
+
+  return { '--b24ui-bar-list-color': color, '--b24ui-bar-list-image': 'none' }
+}
+
 function text(item: BarListItem) {
   if (item.valueLabel) {
     return item.valueLabel
@@ -114,7 +153,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.barList ||
         :aria-valuenow="Number(item.value) || 0"
         :class="b24ui.track({ class: props.b24ui?.track })"
       >
-        <span data-slot="bar" :class="b24ui.bar({ class: props.b24ui?.bar })" :style="{ width: width(item) }" />
+        <span data-slot="bar" :class="b24ui.bar({ class: props.b24ui?.bar })" :style="{ width: width(item), ...barColor(item) }" />
       </span>
     </li>
   </Primitive>

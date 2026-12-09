@@ -362,6 +362,33 @@ props:
 ---
 ::
 
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли список SelectMenu после закрытия. По умолчанию `true`. Со значением `false` список остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+  - class
+  - unmountOnHide
+external:
+  - items
+  - modelValue
+props:
+  modelValue: 'Backlog'
+  unmountOnHide: false
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+  class: 'w-48'
+---
+::
+
 ### Цвет {#color}
 
 Пропс `color` меняет цвет кольца, когда SelectMenu в фокусе.

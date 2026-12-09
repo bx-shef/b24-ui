@@ -26,5 +26,6 @@ export const defaultOptions = {
   prose: true,
   mdc: true,
   content: false,
-  eslint: false
+  eslint: false,
+  tokens: 'full' as const
 }

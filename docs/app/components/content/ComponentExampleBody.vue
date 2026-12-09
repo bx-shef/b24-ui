@@ -2,8 +2,7 @@
 // Оверлеи из превью — в контейнер с base-mode (bx-shef/b24-ui#57)
 providePreviewPortal()
 import { camelCase, upperFirst } from 'scule'
-import { hash } from 'ohash'
-import { useElementSize } from '@vueuse/core'
+import { useElementSize, useElementVisibility } from '@vueuse/core'
 import { get, set } from '#b24ui/utils'
 
 const props = withDefaults(defineProps<{
@@ -91,9 +90,21 @@ const el = ref<HTMLElement | null>(null)
 const wrapperContainer = ref<HTMLElement | null>(null)
 const componentContainer = ref<HTMLElement | null>(null)
 
-const { $prettier } = useNuxtApp()
 const { width } = useElementSize(el)
 const config = useRuntimeConfig()
+
+/*
+ * #293: an iframe example boots a whole Nuxt app. `loading="lazy"` alone still starts
+ * every iframe within Chromium's lazy-load distance (thousands of px) — six apps at once
+ * on dashboard-sidebar, ~2900 requests, ERR_INSUFFICIENT_RESOURCES, then a 500 on a
+ * failed chunk. The src is set only once the frame comes near the viewport, and stays.
+ */
+const iframeEl = useTemplateRef<HTMLIFrameElement>('iframeEl')
+const iframeVisible = useElementVisibility(iframeEl, { rootMargin: '200px' })
+const iframeSeen = ref(false)
+watch(iframeVisible, (visible) => {
+  if (visible) iframeSeen.value = true
+}, { immediate: true })
 
 const camelName = camelCase(props.name)
 
@@ -125,39 +136,22 @@ ${codeFence}
   return codeFence
 }
 
+// Варианты Nuxt и Vue — отдельными блоками: скрытый (Vue, пока выбран Nuxt) сервер не подсвечивает
+// (CodeMarkdown `defer-highlight`), браузер подсвечивает при показе. /raw и MCP берут код не отсюда
+const { framework } = useFrameworks()
+
 const code = computed(() => {
   const rawCode = data.value?.code ?? ''
   const vueCode = addVueImports(rawCode)
 
   if (vueCode !== rawCode) {
-    return buildCodeBlock(rawCode, 'nuxt-only') + '\n\n' + buildCodeBlock(vueCode, 'vue-only')
+    return { nuxt: buildCodeBlock(rawCode, 'nuxt-only'), vue: buildCodeBlock(vueCode, 'vue-only') }
   }
 
-  return buildCodeBlock(rawCode)
+  return { nuxt: buildCodeBlock(rawCode), vue: null }
 })
 
-// getCachedData: тело гидратируется по видимости, когда `isHydrating` уже false — без него
-// штатный useAsyncData не берёт данные из payload, разбор и prettier идут заново в браузере
-// и первая отрисовка расходится с серверной (hydration mismatch)
-const { data: ast } = useAsyncData(`component-example-${camelName}${hash({ props: componentProps, collapse: props.collapse })}`, async () => {
-  if (!props.prettier) {
-    return cachedParseMarkdown(code.value)
-  }
-
-  let formatted = ''
-  try {
-    formatted = await $prettier.format(code.value, {
-      trailingComma: 'none',
-      semi: false,
-      singleQuote: true,
-      printWidth: 100
-    })
-  } catch {
-    formatted = code.value
-  }
-
-  return cachedParseMarkdown(formatted)
-}, { lazy: import.meta.client, watch: [code], getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] })
+// Код примера: разбор и подсветка — на сервере, без дерева разбора в payload (CodeMarkdown)
 
 const optionsValues = ref(props.options?.reduce((acc, option) => {
   if (option.name) {
@@ -245,8 +239,10 @@ const urlSearchParams = computed(() => {
 
           <iframe
             v-if="iframe"
+            ref="iframeEl"
             v-bind="typeof iframe === 'object' ? iframe : {}"
-            :src="`${config.public.baseUrl}/examples/${name}/?${urlSearchParams}`"
+            loading="lazy"
+            :src="iframeSeen ? `${config.public.baseUrl}/examples/${name}/?${urlSearchParams}` : undefined"
             class="relative w-full"
             :class="[props.class, { 'dark:bg-gray-950/50 rounded-t-md': props.elevated }, !iframeMobile && 'max-w-[1300px]']"
           />
@@ -275,12 +271,21 @@ const urlSearchParams = computed(() => {
       <div v-if="!!slots.code" class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent">
         <slot name="code" />
       </div>
-      <MDCRenderer
-        v-else-if="ast"
-        :body="ast.body"
-        :data="ast.data"
-        class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent"
-      />
+      <template v-else>
+        <CodeMarkdown
+          :markdown="code.nuxt"
+          :prettier="props.prettier"
+          class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent"
+        />
+        <CodeMarkdown
+          v-if="code.vue"
+          :markdown="code.vue"
+          :prettier="props.prettier"
+          defer-highlight
+          :active="framework === 'vue'"
+          class="[&_pre]:rounded-t-none! [&_div.my-5]:mt-0! scrollbar-transparent"
+        />
+      </template>
     </template>
   </div>
 </template>

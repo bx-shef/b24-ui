@@ -2,7 +2,7 @@ import { describe, expectTypeOf, it, expect, test, beforeAll, afterAll, vi } fro
 import { defineComponent, h, isReadonly, isRef, isShallow } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useAppConfig } from '#imports'
-import { B24FormField } from '#components'
+import { B24FormField, B24Icon, B24InputRating } from '#components'
 import type * as b24ui from '#build/b24ui'
 import { useComponentProps } from '../../src/runtime/composables/useComponentProps'
 import type { ThemeDefaults } from '../../src/runtime/types/theme'
@@ -75,6 +75,38 @@ describe('app.config defaultVariants', () => {
 
     const root = wrapper.find('[data-slot="root"]')
     expect(root.attributes('data-orientation')).toBe('vertical')
+  })
+})
+
+// The icon of every InputRating is set globally through `app.config.b24ui.inputRating.defaultVariants.icon`
+// (the way docs/content/docs/2.components/input-rating.md describes it, bx-shef/b24-ui#166).
+describe('app.config defaultVariants icon', () => {
+  let appConfig: { b24ui?: Record<string, any> }
+
+  beforeAll(() => {
+    appConfig = useAppConfig() as { b24ui?: Record<string, any> }
+    appConfig.b24ui ??= {}
+    appConfig.b24ui.inputRating = { defaultVariants: { icon: 'i-bx24-outline-favorite' } }
+  })
+
+  afterAll(() => {
+    delete appConfig.b24ui!.inputRating
+  })
+
+  it('replaces the default star for filled and empty stars', async () => {
+    const wrapper = await mountSuspended(B24InputRating, { props: { modelValue: 3 } })
+    const names = wrapper.findAllComponents(B24Icon).map(icon => icon.props('name'))
+
+    expect(names.length).toBeGreaterThan(0)
+    expect(new Set(names)).toEqual(new Set(['i-bx24-outline-favorite']))
+  })
+
+  it('still lets an explicit prop win', async () => {
+    const wrapper = await mountSuspended(B24InputRating, { props: { modelValue: 3, icon: 'i-bx24-main-rocket' } })
+    const names = wrapper.findAllComponents(B24Icon).map(icon => icon.props('name'))
+
+    expect(names.length).toBeGreaterThan(0)
+    expect(new Set(names)).toEqual(new Set(['i-bx24-main-rocket']))
   })
 })
 

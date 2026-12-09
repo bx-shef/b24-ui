@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { templateSourceUrl } from '../../shared/templates'
+
 const { data: page } = await useAsyncData('templates', () => queryCollection('templates').first())
 if (!page.value) {
   throw createError({ status: 404, statusText: 'Страница не найдена', fatal: true })
@@ -70,6 +72,8 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
       }"
     >
       <template #links>
+        <TemplateStart :template="template" />
+
         <B24Button
           v-for="link of template.links"
           :key="link.label"
@@ -124,6 +128,12 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
             class="underline"
           >
             {{ sourceLabel(source) }}
+          </B24Link>
+        </p>
+        <p v-if="template.revision" class="mt-1 mb-0 text-sm text-description">
+          Демо собрано из
+          <B24Link :to="templateSourceUrl(template)" target="_blank" class="underline">
+            ревизии <code>{{ template.revision.slice(0, 7) }}</code>
           </B24Link>
         </p>
       </template>

@@ -1,5 +1,127 @@
 # Changelog
 
+## [2.21.1](https://github.com/bx-shef/b24-ui/compare/v2.21.0...v2.21.1) (2026-12-07)
+
+
+### Исправления
+
+* **ContentSearch:** русский поиск по нескольким словам ([#276](https://github.com/bx-shef/b24-ui/issues/276)) ([4d00ce7](https://github.com/bx-shef/b24-ui/commit/4d00ce7ace87a110d321d704c60073c6f898dd20)), closes [#271](https://github.com/bx-shef/b24-ui/issues/271)
+* **deps:** @bxshefby/icons-json 0.7.0 — MCP иконок и пакет видят новые иконки каталога ([#284](https://github.com/bx-shef/b24-ui/issues/284)) ([6f2dcf0](https://github.com/bx-shef/b24-ui/commit/6f2dcf0856db6c7d0e9c190baa8787cc87d1592a))
+* **NavigationMenu:** тёмная тема — активный пункт действительно `#4aa3ff` (5,06:1) ([#283](https://github.com/bx-shef/b24-ui/issues/283)) ([7538c21](https://github.com/bx-shef/b24-ui/commit/7538c217f8fd4a1a0b3c309a2491f6d532824047)), closes [#260](https://github.com/bx-shef/b24-ui/issues/260)
+
+
+### Документация
+
+* **agents:** правило отчётов владельцу — название словами, не только номер ([#289](https://github.com/bx-shef/b24-ui/issues/289)) ([b1c9e36](https://github.com/bx-shef/b24-ui/commit/b1c9e3688fa85c869951481cf9270700e5f54d9e))
+
+## [2.21.0](https://github.com/bx-shef/b24-ui/compare/v2.20.0...v2.21.0) (2026-12-04)
+
+
+### Новое
+
+* **BarList:** цвет полосы переменными CSS и item.color; палитра Chart — документация и тесты ([#273](https://github.com/bx-shef/b24-ui/issues/273)) ([a9f3b78](https://github.com/bx-shef/b24-ui/commit/a9f3b78ce072f931540cbfc1dfc54fccb5140347)), closes [#256](https://github.com/bx-shef/b24-ui/issues/256)
+* **templates:** синхронизировать каталог и убрать копии проектов ([#245](https://github.com/bx-shef/b24-ui/issues/245)) ([1358a52](https://github.com/bx-shef/b24-ui/commit/1358a520372b9fd41a3bdbed381490b10785e83d))
+* **theme:** опция tokens — только токены компонентов ([#270](https://github.com/bx-shef/b24-ui/issues/270)) ([bb05c20](https://github.com/bx-shef/b24-ui/commit/bb05c20185f7dd294223569800f675c027a5400c)), closes [#261](https://github.com/bx-shef/b24-ui/issues/261)
+
+
+### Исправления
+
+* **DashboardSidebar:** размеры по умолчанию в единице группы, единица в сохранённом размере ([#272](https://github.com/bx-shef/b24-ui/issues/272)) ([589d7a7](https://github.com/bx-shef/b24-ui/commit/589d7a7375a5f1c6547521debf96c4b8e4bc1f8c)), closes [#256](https://github.com/bx-shef/b24-ui/issues/256)
+* **docs:** приёмка 2.20 — гидрация переключателя Nuxt/Vue, /raw страниц YAML, icons-json 0.6.0 ([#262](https://github.com/bx-shef/b24-ui/issues/262)) ([c5561a7](https://github.com/bx-shef/b24-ui/commit/c5561a76b5480f889ecb935f243d201360530892))
+* **Editor:** переданные onCreate и onUpdate вызываются вместе со встроенными ([#266](https://github.com/bx-shef/b24-ui/issues/266)) ([78a1c1a](https://github.com/bx-shef/b24-ui/commit/78a1c1ad0dc79dcf47d308944ef67940403cd04a)), closes [#244](https://github.com/bx-shef/b24-ui/issues/244)
+* **NavigationMenu:** контраст активного пункта в тёмной теме 5,06:1 ([#267](https://github.com/bx-shef/b24-ui/issues/267)) ([47cb31b](https://github.com/bx-shef/b24-ui/commit/47cb31bf5857ad0e4f45297de9b4df2e24241ed9)), closes [#260](https://github.com/bx-shef/b24-ui/issues/260)
+
+## [2.20.0](https://github.com/bx-shef/b24-ui/compare/v2.19.0...v2.20.0) (2026-12-03)
+
+
+### Features
+
+* **PageCard:** пропсы spotlight и spotlightColor, как в Nuxt UI ([#226](https://github.com/bx-shef/b24-ui/issues/226)) ([#248](https://github.com/bx-shef/b24-ui/issues/248)) ([fbf552d](https://github.com/bx-shef/b24-ui/commit/fbf552dce0078ca9887bf52e886cac558ccbc160))
+* **theme:** air-токены сверены с живым Битрикс24 ([#228](https://github.com/bx-shef/b24-ui/issues/228)) ([#249](https://github.com/bx-shef/b24-ui/issues/249)) ([a78a261](https://github.com/bx-shef/b24-ui/commit/a78a261cf99f7fdec7e8ae4fd2b2309b6015ab3b))
+
+
+### Bug Fixes
+
+* **docs:** компактный баннер cookie на телефоне и главная кнопка «Создать приложение с AI» ([#193](https://github.com/bx-shef/b24-ui/issues/193)) ([#250](https://github.com/bx-shef/b24-ui/issues/250)) ([21a7b6d](https://github.com/bx-shef/b24-ui/commit/21a7b6d54dda5ee922b10f64fb59b94c84b40b1d))
+
+
+### Performance
+
+* **docs:** сервер подсвечивает только видимый вариант кода примеров ([#253](https://github.com/bx-shef/b24-ui/issues/253)) ([df48510](https://github.com/bx-shef/b24-ui/commit/df48510b86c2c93b5c09a62c2557943098dadc08))
+* **Select:** закрытый селект создаёт пункты при первом фокусе или открытии ([#252](https://github.com/bx-shef/b24-ui/issues/252)) ([#255](https://github.com/bx-shef/b24-ui/issues/255)) ([7b65aaf](https://github.com/bx-shef/b24-ui/commit/7b65aaf81b25a47e3335148a8670517958a39ca7))
+
+## [2.19.0](https://github.com/bx-shef/b24-ui/compare/v2.18.0...v2.19.0) (2026-12-02)
+
+
+### Features
+
+* **BlogPost:** перенос BlogPost и BlogPosts из nuxt/ui v4 ([#176](https://github.com/bx-shef/b24-ui/issues/176)) ([e7cfdb9](https://github.com/bx-shef/b24-ui/commit/e7cfdb985eb2c849d7672736e4e5247c45eae8a6))
+* **Carousel:** перенос Carousel из nuxt/ui v4 ([#180](https://github.com/bx-shef/b24-ui/issues/180)) ([863d61b](https://github.com/bx-shef/b24-ui/commit/863d61b7a58729b5af92e9f345c774dce3b9232b))
+* **ChangelogVersion:** перенос ChangelogVersion и ChangelogVersions из nuxt/ui v4 ([#182](https://github.com/bx-shef/b24-ui/issues/182)) ([c88a373](https://github.com/bx-shef/b24-ui/commit/c88a3731b156fa4d767eefe26fd48a6119af5e07))
+* **components:** reka-ui 2.12, unmountOnHide, переводы подписей reka — 7 коммитов до 2af2eb8 (nuxt/ui@58ea976) ([#233](https://github.com/bx-shef/b24-ui/issues/233)) ([2b6880a](https://github.com/bx-shef/b24-ui/commit/2b6880a3db384869f841cdf4014276e37e421c89))
+* **ContentNavigation:** перенос из nuxt/ui v4 ([#159](https://github.com/bx-shef/b24-ui/issues/159)) ([#178](https://github.com/bx-shef/b24-ui/issues/178)) ([86eede1](https://github.com/bx-shef/b24-ui/commit/86eede1471a54123a7e749afc6f789ed0dcc9443))
+* **docs:** вход для AI на главной и страница «Создать с AI» ([#198](https://github.com/bx-shef/b24-ui/issues/198)) ([ec70af7](https://github.com/bx-shef/b24-ui/commit/ec70af796dcc87f38e90236a44364ed2aa141e44)), closes [#193](https://github.com/bx-shef/b24-ui/issues/193)
+* **docs:** каталог 11 бизнес-шаблонов на странице «Шаблоны» и в MCP ([#208](https://github.com/bx-shef/b24-ui/issues/208)) ([e5cd31f](https://github.com/bx-shef/b24-ui/commit/e5cd31fece857f8b2639d4c99f475aee49a09ada))
+* **docs:** левое меню сайта на B24ContentNavigation ([#189](https://github.com/bx-shef/b24-ui/issues/189)) ([406c8ef](https://github.com/bx-shef/b24-ui/commit/406c8efb620109c78932a6d47b4130b0b3f4078e))
+* **InputRating:** залитая звезда по умолчанию ([#166](https://github.com/bx-shef/b24-ui/issues/166)) ([#242](https://github.com/bx-shef/b24-ui/issues/242)) ([6a67bb5](https://github.com/bx-shef/b24-ui/commit/6a67bb546d4ba0c87969de23f6e14fe81a92acaf))
+* **Marquee:** перенос Marquee из nuxt/ui v4 ([#181](https://github.com/bx-shef/b24-ui/issues/181)) ([f0858e2](https://github.com/bx-shef/b24-ui/commit/f0858e28bf8a41d407af3cbdbf9f326c6990d072))
+* **mcp:** русский навык b24-ui-nuxt и подбор шаблона по каталогу по-русски ([#209](https://github.com/bx-shef/b24-ui/issues/209)) ([63085b4](https://github.com/bx-shef/b24-ui/commit/63085b4be54ee8252c77f98d8bca3b227b1bc39f))
+* **mcp:** шаблоны в MCP (ресурс, промпт, id и framework) и навык b24-ui-nuxt по nuxt/ui v4 ([#174](https://github.com/bx-shef/b24-ui/issues/174)) ([386ade1](https://github.com/bx-shef/b24-ui/commit/386ade142307477167be651c3c5353aca7895396))
+* **PageAnchors:** перенос PageAnchors из nuxt/ui v4 ([#185](https://github.com/bx-shef/b24-ui/issues/185)) ([1420b9b](https://github.com/bx-shef/b24-ui/commit/1420b9b82320fe8cabadc5f135986e7d79bafb65)), closes [#159](https://github.com/bx-shef/b24-ui/issues/159) [#172](https://github.com/bx-shef/b24-ui/issues/172)
+* **PageLogos:** перенос PageLogos и Marquee из nuxt/ui v4 ([#188](https://github.com/bx-shef/b24-ui/issues/188)) ([e7e4369](https://github.com/bx-shef/b24-ui/commit/e7e4369c521a6b7017052dde870ee1b593e529ca))
+* **PricingPlan:** перенос PricingPlan и PricingPlans из nuxt/ui v4 ([#175](https://github.com/bx-shef/b24-ui/issues/175)) ([33b7243](https://github.com/bx-shef/b24-ui/commit/33b7243115478471cbd6d2d663ed43dabdbffd49))
+* **PricingTable:** перенос PricingTable из nuxt/ui v4 ([#179](https://github.com/bx-shef/b24-ui/issues/179)) ([417daa5](https://github.com/bx-shef/b24-ui/commit/417daa508c99b90ca0c2a76a40583f0280fe8f95))
+* **ProseCodeTree:** перенос компонента из nuxt/ui v4 (nuxt/ui@657697d) ([#183](https://github.com/bx-shef/b24-ui/issues/183)) ([e61d70a](https://github.com/bx-shef/b24-ui/commit/e61d70a5f2a27b9b33fdd20a98b155ac97af2c9f))
+* **ProseIcon:** перенос из nuxt/ui v4 ([#159](https://github.com/bx-shef/b24-ui/issues/159)) ([#187](https://github.com/bx-shef/b24-ui/issues/187)) ([732b444](https://github.com/bx-shef/b24-ui/commit/732b44418b91a54dfe5106a83e309970fc8b3943))
+* **Stat,BarList:** add Stat and BarList components ([#206](https://github.com/bx-shef/b24-ui/issues/206)) ([a9c63f3](https://github.com/bx-shef/b24-ui/commit/a9c63f3eeac42f8720b480a51a90818e2e1e3150))
+* **templates:** перенести обновлённые шаблоны из staging в main ([#222](https://github.com/bx-shef/b24-ui/issues/222)) ([36ec8ec](https://github.com/bx-shef/b24-ui/commit/36ec8ec9a5daccb219bd4e734bcab7edcfa67885))
+
+
+### Bug Fixes
+
+* **ChatPromptSubmit:** после ошибки отправлять, а не повторять, если в поле есть текст; пачка 5 коммитов nuxt/ui (nuxt/ui@9f63da7) ([#205](https://github.com/bx-shef/b24-ui/issues/205)) ([f9f588d](https://github.com/bx-shef/b24-ui/commit/f9f588d3270518859a2c7087eb2dd574e141df3e))
+* **deps:** cross-spawn 7.1 — GHSA-ghv9-86vm-4v8m ([#197](https://github.com/bx-shef/b24-ui/issues/197)) ([2316858](https://github.com/bx-shef/b24-ui/commit/23168585b6dec6fd8a101daf79e611240998134b))
+* **docs:** аватар fuse.svg в примере CommandPalette больше не 404 ([#216](https://github.com/bx-shef/b24-ui/issues/216)) ([1652f8b](https://github.com/bx-shef/b24-ui/commit/1652f8b53434f898a2bebb18ff7de343ce5fa136))
+* **docs:** главная не прокручивается к демо-чату при загрузке ([#190](https://github.com/bx-shef/b24-ui/issues/190)) ([689ca65](https://github.com/bx-shef/b24-ui/commit/689ca65706c7eac3cebc7deeba150fa514990af1))
+* **docs:** главная, шаблоны, /vibecoding/ и витрина в sitemap.xml; рабочая команда навыка для Claude Code ([#199](https://github.com/bx-shef/b24-ui/issues/199)) ([7003afb](https://github.com/bx-shef/b24-ui/commit/7003afb6a610d0afec2116dea64ac8ce6de54c5c)), closes [#193](https://github.com/bx-shef/b24-ui/issues/193)
+* **docs:** иконки в блоках кода как у nuxt/ui ([#215](https://github.com/bx-shef/b24-ui/issues/215)) ([4b37612](https://github.com/bx-shef/b24-ui/commit/4b37612cc26705432a7e0b82b6c2dcf992b1809e))
+* **docs:** иконки у элементов Timeline в блоках ::component-code ([#204](https://github.com/bx-shef/b24-ui/issues/204)) ([604d0bf](https://github.com/bx-shef/b24-ui/commit/604d0bfbac3915b01a99d112f9ca8c58f13a2662))
+* **docs:** контраст главной в тёмной и светлой теме ([#195](https://github.com/bx-shef/b24-ui/issues/195)) ([c3b347e](https://github.com/bx-shef/b24-ui/commit/c3b347e41aa1094b594a2d9940a2b2f251f363fb))
+* **docs:** логотип сайта — знак «Василёк» и «UI», без товарного логотипа Bitrix24 ([#192](https://github.com/bx-shef/b24-ui/issues/192)) ([bbefe61](https://github.com/bx-shef/b24-ui/commit/bbefe611db352dedfbd1e9b450e01e1daa98af3a))
+* **icons:** @bxshefby/icons-json 0.4.2 и новые имена иконок вместо алиасов ([#201](https://github.com/bx-shef/b24-ui/issues/201)) ([19ae02c](https://github.com/bx-shef/b24-ui/commit/19ae02c3848b6d712000dea27fcc4e892ec3f02a))
+* **Stat:** make tile background and border visible with outline-no-accent design tokens ([#211](https://github.com/bx-shef/b24-ui/issues/211)) ([a8d2e41](https://github.com/bx-shef/b24-ui/commit/a8d2e4167d4ccfefc7a4e01f665a4d9ee6660eff))
+
+
+### Performance
+
+* **docs:** код примеров без дерева разбора в payload ([#218](https://github.com/bx-shef/b24-ui/issues/218)) ([4e977a8](https://github.com/bx-shef/b24-ui/commit/4e977a8bea7cb0a39e2f4fa51fa7fc1c5cde2b33))
+* **useColorMode:** без лишних пересчётов стилей; сайт — a11y Table 97, TBT Table и Button ([#214](https://github.com/bx-shef/b24-ui/issues/214)) ([656f12f](https://github.com/bx-shef/b24-ui/commit/656f12ffec9d9e82aea4aaadda1473eb3fd2a4d0))
+
+
+### Docs
+
+* **vibecoding:** ссылка на рецепт SDK «Тестовые данные, потом портал» ([#220](https://github.com/bx-shef/b24-ui/issues/220)) ([#231](https://github.com/bx-shef/b24-ui/issues/231)) ([63df2a9](https://github.com/bx-shef/b24-ui/commit/63df2a99d54988ef9160a8017d2ed53526873ca3))
+* метки версий вместо «Soon» к выпуску 2.19.0 — очередь чата, toast.promise и eslint вышли в 2.18, unmountOnHide — в 2.19 ([#235](https://github.com/bx-shef/b24-ui/issues/235)) ([5321596](https://github.com/bx-shef/b24-ui/commit/53215964d05e8f46bb1d49c001e314e91e84eacd))
+
+
+### Tests
+
+* **contract:** профильные проверки сайтов, Icons как каталог данных ([#193](https://github.com/bx-shef/b24-ui/issues/193), [#217](https://github.com/bx-shef/b24-ui/issues/217)) ([#225](https://github.com/bx-shef/b24-ui/issues/225)) ([eb10652](https://github.com/bx-shef/b24-ui/commit/eb106526c3d45a5d8806664724aa7fe4943cccb2))
+
+
+### Chore
+
+* **deps:** @bxshefby/icons-json 0.5.0 ([#212](https://github.com/bx-shef/b24-ui/issues/212)) ([e9c9a67](https://github.com/bx-shef/b24-ui/commit/e9c9a67cf1ad26b72efc52996caddd75d9472dbe))
+* **docs:** код примеров — как у nuxt/ui, иконки строками без подмен ([#200](https://github.com/bx-shef/b24-ui/issues/200)) ([43e64ae](https://github.com/bx-shef/b24-ui/commit/43e64ae8531453c3341810a900bc281391284faa))
+* **sync:** номер PR и коммит слияния в журнале пачки nuxt/ui@6c162f755 ([#210](https://github.com/bx-shef/b24-ui/issues/210)) ([9391cfa](https://github.com/bx-shef/b24-ui/commit/9391cfa4793a1d8fc408a19a371e73c1b6a125de))
+* **sync:** сверка реестра — 7 записей до 2af2eb8 слиты в [#233](https://github.com/bx-shef/b24-ui/issues/233) ([#234](https://github.com/bx-shef/b24-ui/issues/234)) ([3ef96e2](https://github.com/bx-shef/b24-ui/commit/3ef96e2e8cad0137b267f543e87993630636daaa))
+
+
+### CI
+
+* **lighthouse:** ночной замер трёх сайтов с бюджетом для b24-ui ([#213](https://github.com/bx-shef/b24-ui/issues/213)) ([1c1a681](https://github.com/bx-shef/b24-ui/commit/1c1a6819e1a1e28a8d811de34c3cfc7f430c98f5))
+* **smoke:** общий контракт трёх сайтов семейства в браузере ([#207](https://github.com/bx-shef/b24-ui/issues/207)) ([0846c77](https://github.com/bx-shef/b24-ui/commit/0846c77210ba2c1e79412aa9701c6b9630555ba6))
+
 ## [2.18.0](https://github.com/bx-shef/b24-ui/compare/v2.17.0...v2.18.0) (2026-11-30)
 
 

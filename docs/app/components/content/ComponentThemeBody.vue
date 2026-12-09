@@ -108,7 +108,17 @@ ${strippedCompoundVariants.value
 </script>
 
 <template>
-  <MDCRenderer v-if="ast" :body="ast.body" :data="ast.data" class="[content-visibility:auto] [contain-intrinsic-size:auto_260px]" />
+  <!--
+    MDCRenderer — async setup: пока грузятся чанки Prose-компонентов (их могло ещё не быть на странице —
+    код примеров показан разметкой сервера, CodeMarkdown), он рисует пусто. Без Suspense место 260px
+    пропадало на кадр, и при прокрутке к концу страницы низ прыгал на ~270px (CLS 0,2, #218)
+  -->
+  <Suspense v-if="ast">
+    <MDCRenderer :body="ast.body" :data="ast.data" class="[content-visibility:auto] [contain-intrinsic-size:auto_260px]" />
+    <template #fallback>
+      <div class="h-[260px]" aria-hidden="true" />
+    </template>
+  </Suspense>
   <!-- Место под свёрнутый блок кода: на сервере его нет, по нему тело узнаёт, что раздел виден -->
   <div v-else class="h-[260px]" aria-hidden="true" />
 </template>

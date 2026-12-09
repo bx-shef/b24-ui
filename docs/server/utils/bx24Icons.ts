@@ -6,7 +6,7 @@
  * `@bitrix24/b24icons-vue` (`CheckLIcon`). Своей копии поиска здесь нет намеренно (решение владельца:
  * MCP иконок — только в b24-ui, поиск один на двоих с каталогом).
  */
-import { createSearch } from '@bxshefby/icons-json/search'
+import { createSearch, preferredName } from '@bxshefby/icons-json/search'
 import type { Bx24SearchIndex, Bx24SearchResult } from '@bxshefby/icons-json/search'
 import index from '@bxshefby/icons-json/search.json'
 import { icons } from '@bxshefby/icons-json'
@@ -39,6 +39,19 @@ const toHit = (r: Bx24SearchResult): Bx24IconHit => ({
   legacy: r.legacy.map(l => `@bitrix24/b24icons-vue/${l}`)
 })
 
+const groups = (index as Bx24SearchIndex).groups
+
+/** Наборы и темы коллекции: неизвестное значение фильтра — ошибка, а не пустой ответ (#300). */
+export const BX24_SETS: readonly string[] = [...new Set(groups.flatMap(g => g.variants.map(v => v.set)))].sort()
+export const BX24_THEMES: readonly string[] = [...new Set(groups.flatMap(g => g.themes))].sort()
+
+/** Текст ошибки для неизвестного `set` или `theme`, или null. */
+export function bx24FilterError(options: { set?: string, theme?: string }): string | null {
+  if (options.set && !BX24_SETS.includes(options.set)) return `Unknown set ${JSON.stringify(options.set.slice(0, 50))}. Known sets: ${BX24_SETS.join(', ')}.`
+  if (options.theme && !BX24_THEMES.includes(options.theme)) return `Unknown theme ${JSON.stringify(options.theme.slice(0, 50))}. Known themes: ${BX24_THEMES.join(', ')}.`
+  return null
+}
+
 export function searchBx24Icons(query: string, options: { limit?: number, set?: string, theme?: string } = {}) {
   const { total, results } = search(query, { limit: options.limit ?? 32, set: options.set, theme: options.theme })
   return { query, collectionVersion: BX24_COLLECTION_VERSION, total, icons: results.map(toHit) }
@@ -52,14 +65,33 @@ export function bx24IconName(name: string): string | null {
   const short = name.trim().replace(/^i-bx24-|^bx24:/, '')
   if (icons.icons[short]) return short
   const parent = (icons.aliases?.[short] as { parent?: string } | undefined)?.parent
-  return parent && icons.icons[parent] ? parent : null
+  if (parent && icons.icons[parent]) return parent
+  return legacyIconName(short)
+}
+
+/**
+ * Старое имя компонента `@bitrix24/b24icons-vue` (`TrashcanIcon`, `main/TrashcanIcon` или полный путь) →
+ * имя в коллекции: поиск его знает, значит, и `b24-ui-get-icon` должен (#300). Набор из пути — предпочтительный.
+ */
+function legacyIconName(name: string): string | null {
+  // Только форма имени компонента: `[@bitrix24/b24icons-vue/][набор/]ИмяIcon` — иначе это не старое имя (#343)
+  const match = /^(?:@bitrix24\/b24icons-vue\/)?(?:([a-z0-9-]{1,40})\/)?([A-Z][A-Za-z0-9]{0,80}Icon)$/.exec(name)
+  if (!match) return null
+  const [, set, component] = match as unknown as [string, string | undefined, string]
+  const path = set ? `${set}/${component}` : component
+  const group = groups.find(g => g.legacy.some(l => l === path || l.split('/').pop() === component))
+  if (!group) return null
+  const exact = group.legacy.find(l => l === path || (!set && l.split('/').pop() === component))
+  const legacySet = exact?.split('/')[0] ?? set
+  const name2 = preferredName(group, legacySet && group.variants.some(v => v.set === legacySet) ? legacySet : undefined)
+  return icons.icons[name2] ? name2 : null
 }
 
 /** SVG иконки (размер — из коллекции, цвет — currentColor) и примеры использования. */
 export function getBx24Icon(name: string) {
   const short = bx24IconName(name)
   if (!short) return null
-  const icon = icons.icons[short]!
+  const icon = icons.icons[short]! as typeof icons.icons[string] & { hidden?: boolean }
   const width = icon.width ?? icons.width ?? 16
   const height = icon.height ?? icons.height ?? 16
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${icon.left ?? 0} ${icon.top ?? 0} ${width} ${height}">${icon.body}</svg>`
@@ -68,10 +100,14 @@ export function getBx24Icon(name: string) {
   return {
     collectionVersion: BX24_COLLECTION_VERSION,
     name: `i-bx24-${short}`,
-    ...(asked !== short ? { renamedFrom: `i-bx24-${asked}` } : {}),
+    // старое имя иконки — с префиксом коллекции, старый компонент b24icons-vue — без пути пакета (#343)
+    ...(asked !== short ? { renamedFrom: asked.endsWith('Icon') ? asked.replace(/^@bitrix24\/b24icons-vue\//, '') : `i-bx24-${asked}` } : {}),
     iconify: `bx24:${short}`,
     preview: `${BX24_CATALOG_URL}/svg/${short}.svg`,
-    catalog: `${BX24_CATALOG_URL}/?icon=${short}`,
+    // Страница иконки есть в sitemap и читается без JS (b24-icons#99). У скрытой иконки страницы нет — без ссылки, с пометкой.
+    ...(icon.hidden
+      ? { hidden: true, note: 'Hidden in the catalog (kept for old names and legacy components): no catalog page; prefer a visible icon from b24-ui-search-icons.' }
+      : { catalog: `${BX24_CATALOG_URL}/icons/${short}` }) as { hidden?: true, note?: string, catalog?: string },
     svg,
     variants: group?.variants.map(v => `i-bx24-${v.name}`) ?? [],
     usage: {

@@ -10,11 +10,11 @@ import { detectUsedComponents, resolveExtraScanDirs } from '../utils/components'
  * This plugin is responsible for getting the generated virtual templates and
  * making them available to the Vue build.
  */
-export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?: string) {
+export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?: string, runtimeDir?: string) {
   // `detectedComponents` is assigned in the `vite.config` hook (below), before
   // any template's `getContents` runs — so `experimental.componentDetection`
   // can blank the theme of unused components (see `getTemplates`).
-  const vue: { detectedComponents?: Set<string> } = {}
+  const vue: { detectedComponents?: Set<string>, runtimeDir?: string } = { runtimeDir }
   const templates = getTemplates(options, undefined, undefined, vue)
   const templateKeys = new Set(templates.map(t => `#build/${t.filename}`))
 

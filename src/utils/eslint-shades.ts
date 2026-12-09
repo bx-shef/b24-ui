@@ -34,16 +34,16 @@ export const SHADE_TOKENS: Record<string, Record<'light' | 'dark', Shades>> = {
   },
   bg: {
     light: {
-      slate: { 50: ['elevated', 'muted'], 100: ['muted'] },
-      gray: { 20: ['elevated'], 30: ['elevated'], 40: ['muted'], 50: ['muted'], 100: ['muted'], 150: ['muted'], 190: ['muted'], 200: ['muted'], 250: ['muted'] },
-      zinc: { 50: ['elevated'], 100: ['muted', 'elevated'], 200: ['muted'] },
-      stone: { 50: ['elevated'], 100: ['elevated', 'muted'], 200: ['muted'] },
-      neutral: { 50: ['elevated'], 100: ['elevated', 'muted'], 200: ['muted'] },
+      slate: { 50: ['elevated'], 100: ['muted'] },
+      gray: { 20: ['elevated'], 30: ['elevated'], 40: ['muted', 'elevated'], 50: ['muted'], 100: ['muted'], 150: ['muted'], 190: ['muted'], 200: ['muted'], 250: ['muted'] },
+      zinc: { 50: ['elevated'], 100: ['elevated', 'muted'], 200: ['muted'] },
+      stone: { 50: ['elevated'], 100: ['elevated'], 200: ['muted'] },
+      neutral: { 50: ['elevated'], 100: ['elevated'], 200: ['muted'] },
       taupe: { 50: ['elevated'], 100: ['muted'], 200: ['muted'] },
       mauve: { 50: ['elevated'], 100: ['muted'], 200: ['muted'] },
       mist: { 50: ['elevated'], 100: ['muted'], 200: ['muted'] },
-      olive: { 50: ['elevated'], 100: ['muted', 'elevated'], 200: ['muted'] },
-      base: { 20: ['elevated'], 30: ['elevated'], 40: ['muted'], 50: ['muted'], 100: ['muted'], 150: ['muted'], 190: ['muted'], 200: ['muted'], 250: ['muted'] }
+      olive: { 50: ['elevated', 'default'], 100: ['elevated', 'muted'], 200: ['muted'] },
+      base: { 20: ['elevated'], 30: ['elevated'], 40: ['muted', 'elevated'], 50: ['muted'], 100: ['muted'], 150: ['muted'], 190: ['muted'], 200: ['muted'], 250: ['muted'] }
     },
     dark: {
       gray: { 950: ['muted'] },

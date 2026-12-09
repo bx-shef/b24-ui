@@ -1,113 +1,127 @@
 title: Шаблоны Bitrix24 UI
-description: 'Одиннадцать готовых бизнес-шаблонов на Nuxt и Vue: у каждого живое демо, свой репозиторий и README.'
+description: 'Одиннадцать готовых шаблонов на Nuxt и Vue — переносы оригинальных Nuxt UI Templates на Bitrix24 UI: у каждого живое демо, свой репозиторий и README.'
 hero:
   title: Запускайте быстрее :br с шаблонами Bitrix24 UI
-  description: 'Одиннадцать готовых бизнес-шаблонов на Nuxt и Vue: откройте демо, возьмите репозиторий и запустите проект по README.'
+  description: 'Одиннадцать готовых шаблонов на Nuxt и Vue: откройте демо, возьмите исходники той же ревизии и адаптируйте приложение под свою задачу.'
 navigation: false
-# Каталог бизнес-шаблонов (bx-shef/b24-ui#116, #202) — один источник для страницы /templates/,
-# /vibecoding/ и MCP (b24-ui-list-templates, b24-ui-get-template, resource://bitrix24-ui/templates,
-# промпт b24-ui-setup-project-with-template). Код шаблонов живёт в bx-shef/b24-ui-template-{id}.
+# Каталог шаблонов (bx-shef/b24-ui#116, #202) — ОДИН источник для страницы /templates/, генератора
+# промпта /vibecoding/, MCP (b24-ui-list-templates, b24-ui-get-template, resource://bitrix24-ui/templates,
+# промпты b24-ui-setup-project-with-template и b24-ui-plan-template-adaptation) и навыка b24-ui-nuxt.
+# Второго списка нигде нет — test/utils/docs-templates-single-source.spec.ts.
+# Решение владельца 02.12.2026: шаблоны — максимально точные (1:1) переносы nuxt-ui-templates на Bitrix24 UI.
+# Код шаблонов живёт в bx-shef/b24-ui-template-{id}; revision — коммит main шаблона с зелёным CI, из
+# которого собирается демо. Это ЕДИНСТВЕННЫЙ манифест исходников: workflow template-images.yml берёт
+# матрицу (id, repository, revision) отсюда, клонирует шаблон на этом SHA, и образ отдаёт его в
+# `sourceSha` /template-build.json (deploy/templates/README.md). Ссылка «Исходный код» (to: …/tree/<revision>)
+# повторяет ревизию — совпадение держит test/utils/docs-templates-single-source.spec.ts.
 # sources — атрибуция исходных шаблонов (nuxt-ui-templates, bitrix24) на проверенной ревизии.
+# agent_notes — особые правила шаблона для задачи агенту (кнопка «Начать с шаблона», /vibecoding/ и MCP,
+# docs/shared/templateStart.ts): что сохранить и какое основное действие проверить.
 items:
   - title: 'Starter'
     id: starter
     framework: nuxt
-    description: 'Как языковая школа ведёт ученика от первого звонка до пробного занятия и записи в группу.'
+    description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
+    revision: 37f41638f63dee06f299c5013d00ebcd00abb501
     image: /assets/templates/business/starter.webp
-    uiVersion: 2.18.0
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d
       - https://github.com/bitrix24/starter-b24ui/tree/47045f3bc945dfb635df88b12446c8769bd5d925
     iconName: TodoIconsFlower
     features:
-      - title: Настроенный Nuxt
+      - title: Главная страница
         iconName: NuxtIcon
-      - title: Локальный сценарий
+      - title: Компоненты Bitrix24 UI
         iconName: TodoIconsFlower
     links:
       - label: Открыть демо
         to: https://starter.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter
+        to: https://github.com/bx-shef/b24-ui-template-starter/tree/37f41638f63dee06f299c5013d00ebcd00abb501
         target: _blank
   - title: 'Starter'
     id: starter-vue
     framework: vue
-    description: 'Приёмная юридического бюро: зарегистрируйте обращение, соберите документы и согласуйте время консультации.'
+    description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
+    revision: 20323460bacbaec500ce6d4203df0e5ecfdf5592
     image: /assets/templates/business/starter-vue.webp
-    uiVersion: 2.18.0
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643
       - https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a
     iconName: TodoIconsFlower
     features:
-      - title: Настроенный Vite
+      - title: Главная страница
         iconName: TodoIconsVite
-      - title: Локальный сценарий
+      - title: Компоненты Bitrix24 UI
         iconName: TodoIconsFlower
     links:
       - label: Открыть демо
         to: https://starter-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter-vue
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/20323460bacbaec500ce6d4203df0e5ecfdf5592
         target: _blank
   - title: 'Dashboard'
     id: dashboard
     framework: nuxt
-    description: 'Рабочее место менеджера: отберите заказы по периоду, сравните суммы и найдите заказы на этапе сборки.'
+    description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
+    revision: 277adc2637de965885d97a25e0fbe398470205ab
     image: /assets/templates/business/dashboard.webp
-    uiVersion: 2.16.1
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f
       - https://github.com/bitrix24/templates-dashboard/tree/d28230dd16bfcefaa3796aa4baf56d606db7d896
     iconName: TodoIconsChartBig
     features:
-      - title: Сделки и фильтр по периоду
+      - title: График и период отчёта
         iconName: TodoIconsChartBig
-      - title: Рабочие разделы
+      - title: Почта и клиенты
         iconName: TodoIconsColumns3
     links:
       - label: Открыть демо
         to: https://dashboard.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard
+        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/277adc2637de965885d97a25e0fbe398470205ab
         target: _blank
   - title: 'Dashboard'
     id: dashboard-vue
     framework: vue
-    description: 'Следите за замерами, утверждением эскиза и монтажом мебели. Фильтруйте заказы по названию и периоду.'
+    description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
     repository: bx-shef/b24-ui-template-dashboard-vue
+    revision: e33309d74f739fc4e65cd86b9a4eb4002c67c8b0
     image: /assets/templates/business/dashboard-vue.webp
-    uiVersion: 2.16.1
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac
       - https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b
     iconName: TodoIconsChartBig
     features:
-      - title: Сделки и фильтр по периоду
+      - title: График и таблицы
         iconName: TodoIconsChartBig
-      - title: Рабочие разделы
+      - title: Почта и команда
         iconName: TodoIconsColumns3
     links:
       - label: Открыть демо
         to: https://dashboard-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue
+        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/e33309d74f739fc4e65cd86b9a4eb4002c67c8b0
         target: _blank
   - title: 'Docs'
     id: docs
     framework: nuxt
-    description: 'Регламенты открытия смены, приёмки поставки и передачи кассы для команды кофейни.'
+    description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
+    revision: 81254545340215dce236e11ae6939f639ac19902
     image: /assets/templates/business/docs.webp
-    uiVersion: 2.18.0
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc
     links:
@@ -115,34 +129,42 @@ items:
         to: https://docs.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-docs
+        to: https://github.com/bx-shef/b24-ui-template-docs/tree/81254545340215dce236e11ae6939f639ac19902
         target: _blank
   - title: 'Landing'
     id: landing
     framework: nuxt
-    description: 'Как проходит заказ кухни: от заявки на замер и согласования проекта до монтажа и приёмки.'
+    description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
+    revision: 2bdb931dee4adde52dbf7bc5c6b6a0520022edb1
+    agent_notes:
+      - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
+      - 'Основное действие для проверки: перейти на /offers и отправить форму.'
     image: /assets/templates/business/landing.webp
-    uiVersion: 2.18.0
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0
     links:
-      - label: 'Демо: проект кухни'
+      - label: 'Демо: главная продукта'
         to: https://landing.templates.bx-shef.by/
         target: _blank
       - label: 'Демо: акция на монтаж'
         to: https://landing.templates.bx-shef.by/offers
         target: _blank
+      - label: 'Демо: ремонт комнаты'
+        to: https://landing.templates.bx-shef.by/renovation
+        target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-landing
+        to: https://github.com/bx-shef/b24-ui-template-landing/tree/2bdb931dee4adde52dbf7bc5c6b6a0520022edb1
         target: _blank
   - title: 'SaaS'
     id: saas
     framework: nuxt
-    description: 'Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков.'
+    description: 'Сайт SaaS с тарифами, руководствами, формами входа, блогом и журналом обновлений.'
     repository: bx-shef/b24-ui-template-saas
+    revision: cceaae8f2fed1cc77a9c8da06467a2b60f44f78e
     image: /assets/templates/business/saas.webp
-    uiVersion: 2.18.0
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1
     links:
@@ -150,15 +172,19 @@ items:
         to: https://saas.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-saas
+        to: https://github.com/bx-shef/b24-ui-template-saas/tree/cceaae8f2fed1cc77a9c8da06467a2b60f44f78e
         target: _blank
   - title: 'Chat'
     id: chat
     framework: nuxt
-    description: 'Разберите задержку посылки, перенос доставки или повреждение заказа по готовым сценариям контакт-центра.'
+    description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, провайдер — OpenAI, DeepSeek или совместимый.'
     repository: bx-shef/b24-ui-template-chat
+    revision: a7ea14fd0434b00aed9b425bfd7708c0bed02950
+    agent_notes:
+      - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
+      - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat.webp
-    uiVersion: 2.16.1
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32
     links:
@@ -166,15 +192,19 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/a7ea14fd0434b00aed9b425bfd7708c0bed02950
         target: _blank
   - title: 'Chat'
     id: chat-vue
     framework: vue
-    description: 'Координатор учебного центра ведёт отдельные диалоги о пробном уроке, переносе занятия и подборе группы.'
+    description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
+    revision: 22c3017f1618e6f355c75898d751be90e114d388
+    agent_notes:
+      - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
+      - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat-vue.webp
-    uiVersion: 2.16.1
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/chat-vue/tree/ce4ef47b8dab1018ea6716750a3c6e53e3767967
     links:
@@ -182,15 +212,16 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/22c3017f1618e6f355c75898d751be90e114d388
         target: _blank
   - title: 'Calendar'
     id: calendar
     framework: nuxt
-    description: 'Планировщик мебельной мастерской: проверьте неделю, назначьте замер, перенесите или отмените выезд.'
+    description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
+    revision: 11ee6f223c5793ae50826532042a2c5e1c2b7b3f
     image: /assets/templates/business/calendar.webp
-    uiVersion: 2.18.0
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3
     links:
@@ -198,15 +229,16 @@ items:
         to: https://calendar.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-calendar
+        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/11ee6f223c5793ae50826532042a2c5e1c2b7b3f
         target: _blank
   - title: 'Editor'
     id: editor
     framework: nuxt
-    description: 'Рабочая заметка юридического бюро: зафиксируйте обстоятельства дела, документы и следующий шаг.'
+    description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания; совместная работа через PartyKit и подсказки серверного ИИ.'
     repository: bx-shef/b24-ui-template-editor
+    revision: b5740c8f92c2249110f560100799eb9babff78ec
     image: /assets/templates/business/editor.webp
-    uiVersion: 2.16.1
+    uiVersion: 2.20.0
     sources:
       - https://github.com/nuxt-ui-templates/editor/tree/9289d6d8888cc2734b95875f5609f35eb4a389f2
     links:
@@ -214,5 +246,5 @@ items:
         to: https://editor.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-editor
+        to: https://github.com/bx-shef/b24-ui-template-editor/tree/b5740c8f92c2249110f560100799eb9babff78ec
         target: _blank

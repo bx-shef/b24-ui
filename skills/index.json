@@ -23,7 +23,8 @@
         "references/recipes/navigation.md",
         "references/recipes/overlays.md",
         "references/recipes/settings.md",
-        "references/recipes/task-form.md"
+        "references/recipes/task-form.md",
+        "references/recipes/template-adaptation.md"
       ]
     }
   ]

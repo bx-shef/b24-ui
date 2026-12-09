@@ -48,7 +48,7 @@ type IsClearUsed<M extends boolean, C extends boolean | object> = M extends fals
   ? (C extends true ? null : C extends object ? null : never)
   : never
 
-export interface SelectMenuProps<T extends ArrayOrNested<SelectMenuItem> = ArrayOrNested<SelectMenuItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>, C extends boolean | object = false> extends Pick<ComboboxRootProps<T>, 'open' | 'defaultOpen' | 'disabled' | 'name' | 'resetSearchTermOnBlur' | 'resetSearchTermOnSelect' | 'resetModelValueOnClear' | 'highlightOnHover' | 'loop' | 'by'>, UseComponentIconsProps, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name'> {
+export interface SelectMenuProps<T extends ArrayOrNested<SelectMenuItem> = ArrayOrNested<SelectMenuItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>, C extends boolean | object = false> extends Pick<ComboboxRootProps<T>, 'open' | 'defaultOpen' | 'disabled' | 'name' | 'resetSearchTermOnBlur' | 'resetSearchTermOnSelect' | 'resetModelValueOnClear' | 'highlightOnHover' | 'loop' | 'unmountOnHide' | 'by'>, UseComponentIconsProps, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled' | 'name'> {
   id?: string
   /** The placeholder text when the select is empty. */
   placeholder?: string
@@ -260,7 +260,7 @@ export interface SelectMenuSlots<
 </script>
 
 <script setup lang="ts" generic="T extends ArrayOrNested<SelectMenuItem>, VK extends GetItemKeys<T> | undefined = undefined, M extends boolean = false, Mod extends Omit<ModelModifiers, 'lazy'> = Omit<ModelModifiers, 'lazy'>, C extends boolean | object = false">
-import { useTemplateRef, useId, computed, ref, onMounted, toRef, toRaw, watch, nextTick } from 'vue'
+import { useTemplateRef, useId, computed, ref, onMounted, onScopeDispose, toRef, toRaw, watch, nextTick } from 'vue'
 // @memo we use Primitive
 import { Primitive, ComboboxRoot, ComboboxArrow, ComboboxAnchor, ComboboxInput, ComboboxTrigger, ComboboxCancel, ComboboxPortal, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxVirtualizer, ComboboxLabel, ComboboxSeparator, ComboboxItem, ComboboxItemIndicator, FocusScope } from 'reka-ui'
 import { defu } from 'defu'
@@ -295,6 +295,7 @@ const _props = withDefaults(defineProps<SelectMenuProps<T, VK, M, Mod, C>>(), {
   resetSearchTermOnSelect: true,
   resetModelValueOnClear: true,
   autofocusDelay: 0,
+  unmountOnHide: true,
   virtualize: false
 })
 const emits = defineEmits<SelectMenuEmits<T, VK, M, Mod, C>>()
@@ -307,7 +308,7 @@ const searchTerm = defineModel<string>('searchTerm', { default: '' })
 const { t } = useLocale()
 const appConfig = useAppConfig() as SelectMenu['AppConfig']
 const { filterGroups } = useFilter()
-const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'by'], emits)
+const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'unmountOnHide', 'by'], emits)
 const portalProps = usePortal(toRef(() => props.portal))
 const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8, position: 'popper' }) as ComboboxContentProps)
 const arrowProps = toRef(() => defu(typeof props.arrow === 'boolean' ? {} : props.arrow, { width: 20, height: 10 }) as ComboboxArrowProps)
@@ -524,7 +525,38 @@ function onUpdateOpen(value: boolean) {
     emitFormFocus()
     clearTimeout(timeoutId)
   }
+
+  moveFocus(value)
 }
+
+// A parent toggling `open` doesn't emit `update:open`, move the focus for it too.
+watch(() => props.open, (value) => {
+  if (value === undefined || value === isOpen.value) {
+    return
+  }
+
+  isOpen.value = value
+  moveFocus(value)
+})
+
+// The `FocusScope` only moves the focus when it mounts and unmounts, which happens once when the content stays mounted.
+// The content is hidden until it's positioned, so focus it on the same timer as the search input's `autofocus`.
+let focusContentTimeoutId: ReturnType<typeof setTimeout> | undefined
+function moveFocus(open: boolean) {
+  if (props.unmountOnHide) {
+    return
+  }
+
+  clearTimeout(focusContentTimeoutId)
+
+  if (open) {
+    focusContentTimeoutId = setTimeout(focusContent, props.autofocusDelay)
+  } else {
+    nextTick(restoreFocus)
+  }
+}
+
+onScopeDispose(() => clearTimeout(focusContentTimeoutId))
 
 // `ComboboxTrigger` only toggles on click, unlike `ComboboxInput` which opens on arrow keys.
 // Since the trigger is the focusable element here, replicate the same behavior.
@@ -588,6 +620,13 @@ function onClear() {
 const focusScopeRef = useTemplateRef('focusScopeRef')
 
 function onMountAutoFocus(event: Event) {
+  // With `unmountOnHide: false` the content mounts while the menu is closed, don't move the focus then.
+  const content = (event.target as HTMLElement | null)?.parentElement
+  if (!props.unmountOnHide && content?.dataset.state !== 'open') {
+    event.preventDefault()
+    return
+  }
+
   // Focus the scope instead of the search input on open when its autofocus is disabled,
   // so the focus still moves inside the menu without opening the virtual keyboard on touch devices.
   if (searchInputProps.value.autofocus === false) {
@@ -612,6 +651,22 @@ function onFocusScopeKeydown(event: KeyboardEvent) {
   input.dispatchEvent(new KeyboardEvent('keydown', { key: event.key, shiftKey: event.shiftKey, bubbles: true, cancelable: true }))
 }
 
+function focusContent() {
+  const el = focusScopeRef.value?.$el as HTMLElement | undefined
+  const input = searchInputProps.value.autofocus !== false ? el?.querySelector<HTMLElement>('input[data-slot="input"]') : null
+  const target = input ?? el
+  target?.focus({ preventScroll: true })
+}
+
+function restoreFocus() {
+  // Keep the focus where it was moved on select, only take it back from the hidden content.
+  const el = focusScopeRef.value?.$el as HTMLElement | undefined
+  const activeElement = document.activeElement
+  if (!activeElement || activeElement === document.body || el?.contains(activeElement)) {
+    triggerRef.value?.$el?.focus({ preventScroll: true })
+  }
+}
+
 // The `FocusScope` uses `loop` instead of `trapped`: a trapped scope pulls focus back while the menu is closing,
 // so focusing another element on select never lands. Pull it back here instead, only while the menu is open,
 // otherwise anything taking the focus outside closes it, like another overlay restoring focus to its trigger.
@@ -623,17 +678,7 @@ function onFocusOutside(event: Event) {
 
   event.preventDefault()
 
-  const input = searchInputProps.value.autofocus !== false ? el.querySelector<HTMLElement>('input[data-slot="input"]') : null
-  const target = input ?? el
-  target.focus({ preventScroll: true })
-}
-
-function onUnmountAutoFocus(event: Event) {
-  // Keep the focus where it was moved on select instead of restoring it to the trigger after the close animation.
-  const activeElement = document.activeElement
-  if (activeElement && activeElement !== document.body && !(event.target as HTMLElement).contains(activeElement)) {
-    event.preventDefault()
-  }
+  focusContent()
 }
 
 const viewportRef = useTemplateRef('viewportRef')
@@ -886,10 +931,10 @@ defineExpose({
             <FocusScope
               ref="focusScopeRef"
               loop
+              :present="props.unmountOnHide ? undefined : open"
               data-slot="focusScope"
               :class="b24ui.focusScope({ class: props.b24ui?.focusScope })"
               @mount-auto-focus="onMountAutoFocus"
-              @unmount-auto-focus="onUnmountAutoFocus"
               @keydown.down.up.home.end="onFocusScopeKeydown"
             >
               <slot name="content-top" />
@@ -903,7 +948,7 @@ defineExpose({
               >
                 <B24Input
                   no-border
-                  autofocus
+                  :autofocus="props.unmountOnHide"
                   autocomplete="off"
                   :size="selectSize"
                   v-bind="searchInputProps"

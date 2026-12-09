@@ -30,15 +30,28 @@ export default {
   },
   variants: {
     variant: {
+      /**
+       * A bubble. The colours come from theme tokens, so light and dark contexts each get their
+       * own pair (#312); in a chat it marks the user's messages.
+       */
       message: {
         content: [
-          '[--b24ui-default-background:#dff6c1]',
-          '[--b24ui-default-border-color:#dff6c1]',
+          '[--b24ui-default-background:var(--ui-color-design-tinted-success-bg)]',
+          '[--b24ui-default-border-color:var(--ui-color-design-tinted-success-stroke)]',
           '[--b24ui-default-border-width:var(--ui-design-tinted-success-stroke-weight)]',
-          '[--b24ui-default-color:var(--ui-color-palette-black-base)]',
-          'dark:[--b24ui-default-background:var(--ui-color-design-tinted-success-bg)]',
-          'dark:[--b24ui-default-border-color:var(--ui-color-design-tinted-success-stroke)]',
-          'dark:[--b24ui-default-color:var(--ui-color-design-plain-content)]'
+          '[--b24ui-default-color:var(--ui-color-design-plain-content)]'
+        ].join(' ')
+      },
+      /**
+       * No bubble: the text sits on the page surface. The default for assistant answers in
+       * `ChatMessages`, so long answers with code, tables and charts read on a neutral background (#312).
+       */
+      naked: {
+        content: [
+          '[--b24ui-default-background:transparent]',
+          '[--b24ui-default-border-color:transparent]',
+          '[--b24ui-default-border-width:0]',
+          '[--b24ui-default-color:var(--ui-color-design-plain-content)]'
         ].join(' ')
       },
       event: {

@@ -43,6 +43,13 @@ export interface ModalProps extends DialogRootProps {
    */
   fullscreen?: boolean
   /**
+   * Below 768 CSS px of available width (the viewport, or the frame in a Bitrix24 slider) the
+   * modal is shown as a bottom sheet (not with `fullscreen`). The same element is restyled, so form state, focus and
+   * nested dialogs survive a width change. Set `false` for a documented exception.
+   * @defaultValue true
+   */
+  sheet?: boolean
+  /**
    * Render the modal in a portal.
    * @defaultValue true
    */
@@ -117,7 +124,8 @@ const _props = withDefaults(defineProps<ModalProps>(), {
   modal: true,
   dismissible: true,
   scrollbarThin: true,
-  overlayBlur: 'auto'
+  overlayBlur: 'auto',
+  sheet: true
 })
 const emits = defineEmits<ModalEmits>()
 const slots = defineSlots<ModalSlots>()
@@ -158,7 +166,9 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
   fullscreen: props.fullscreen,
   overlayBlur: props.overlayBlur,
   overlay: props.overlay,
-  scrollable: props.scrollable
+  scrollable: props.scrollable,
+  sheet: props.sheet,
+  useFooter: !!slots.footer
 }))
 </script>
 

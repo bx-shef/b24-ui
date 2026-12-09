@@ -1,0 +1,85 @@
+# Правила уровня ревью bx-shef/b24-ui. Формат и движок — tools/review-tier.sh (копия эталона; здесь правят только этот файл).
+# Первое подходящее правило выигрывает: исключения стоят выше общих. Не подошло ничего — уровень 1.
+
+# --- только по слову владельца: уровень 2 и пометка ---
+hold LICENSE
+
+# --- уровень 0: без ревью, только основная проверка (исключения выше общих правил уровня 2) ---
+0 .gitattributes|.gitignore|.editorconfig|.vscode/*
+0 package.json only:^[[:space:]]*"version":
+0 cli/package.json only:^[[:space:]]*"version":
+0 .release-please-manifest.json
+0 .github/contributing/*|.github/PULL_REQUEST_TEMPLATE.md|.github/ISSUE_TEMPLATE/*
+0 .sync/log/*|.sync/PORTING.md
+
+# --- уровень 2: сборка, CI, зависимости, выкладка ---
+2 tools/review-tier.*
+2 package.json|pnpm-lock.yaml|pnpm-workspace.yaml|.npmrc|*/package.json
+2 .github/*
+2 deploy/*
+2 build.config.ts|tsconfig.json|*/tsconfig.json|eslint.config.mjs|vitest*.config.ts|release-please-config.json
+2 scripts/*|.sync/*.mjs|.sync/*.py
+
+# --- уровень 2: сборка модуля и его подключение у потребителя ---
+2 src/module.ts|src/templates.ts|src/unplugin.ts|src/vite.ts|src/plugins/*
+
+# --- уровень 2: сервер сайта документации (API, MCP, PIN предпросмотра шаблонов) ---
+2 docs/server/*|docs/nuxt.config.ts|docs/.env.example
+
+# --- уровень 2: CLI, который ставит шаблоны на машину разработчика ---
+2 cli/*
+
+# --- уровень 0: документы, тесты, навыки, картинки ---
+0 .claude/*|docs/content/*|test/*|skills/*
+0 *.md
+0 *.png|*.jpg|*.svg|*.webp|*.ico
+
+# --- таблица случаев для --self-test ---
+case 0 README.md
+case 0 AGENTS.md
+case 0 CHANGELOG.md
+case 0 docs/content/docs/1.getting-started/1.index.md
+case 0 docs/content/docs/2.components/.navigation.yml
+case 0 test/components/Button.spec.ts
+case 0 test/workflows/run.sh
+case 0 skills/index.json
+case 0 .claude/skills/review-panel/SKILL.md
+case 0 .github/contributing/testing.md
+case 0 .github/PULL_REQUEST_TEMPLATE.md
+case 0 .sync/log/000aba433df85a8b28dc16127a587fc18822b32f.md
+case 0 docs/public/apple-touch-icon.png
+case 0 .gitattributes
+case 0 .release-please-manifest.json
+case 1 src/runtime/components/Button.vue
+case 1 src/runtime/composables/useToast.ts
+case 1 src/theme/button.ts
+case 1 docs/app/app.vue
+case 1 docs/utils/foo.ts
+case 1 playgrounds/nuxt/app.vue
+case 1 playgrounds/nuxt/app/app.vue
+case 2 package.json
+case 2 pnpm-lock.yaml
+case 2 pnpm-workspace.yaml
+case 2 .github/workflows/ci.yml
+case 2 .github/dependabot.yml
+case 2 .github/scripts/assert-actions-pinned.py
+case 2 deploy/docs/Dockerfile
+case 2 deploy/docs/README.md
+case 2 deploy/templates/build-image.sh
+case 2 build.config.ts
+case 2 eslint.config.mjs
+case 2 vitest.config.ts
+case 2 release-please-config.json
+case 2 scripts/air-tokens-components.mjs
+case 2 .sync/dep-parity.mjs
+case 2 src/module.ts
+case 2 src/unplugin.ts
+case 2 src/plugins/colors.ts
+case 2 docs/server/api/ai.post.ts
+case 2 docs/server/api/template-preview/unlock.post.ts
+case 2 docs/server/mcp/index.ts
+case 2 docs/nuxt.config.ts
+case 2 cli/index.mjs
+case 2 playgrounds/nuxt/package.json
+case 2 tools/review-tier.sh
+case 2 LICENSE

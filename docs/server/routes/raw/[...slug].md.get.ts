@@ -5,6 +5,7 @@ import type { Collections, PageCollectionItemBase } from '@nuxt/content'
 import collections from '#content/manifest'
 import { transformMDC } from '../../utils/transformMDC'
 import { clearMD } from '../../utils/clearMD'
+import { NOT_FOUND_FRONTMATTER } from '../../utils/knowledge'
 
 // const DOMAIN = 'https://bitrix24.github.io/b24ui'
 
@@ -15,7 +16,7 @@ export default defineEventHandler(async (event) => {
   const slug = getRouterParams(event)['slug.md']
   if (!slug?.endsWith('.md')) {
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-    return `---\ntitle: Not Found\n---\n\n# Page Not Found\n\nThe requested page does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
+    return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe requested page does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
 
   let path = withLeadingSlash(slug.replace('.md', ''))
@@ -35,14 +36,7 @@ export default defineEventHandler(async (event) => {
 
   if (!page) {
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-    return `---\ntitle: Not Found\n---\n\n# Page Not Found\n\nThe page \`${config.public.baseUrl}${path}\` does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
-  }
-
-  await transformMDC(event, page as any)
-
-  if (page.body.value[0]?.[0] !== 'h1') {
-    page.body.value.unshift(['blockquote', {}, page.description])
-    page.body.value.unshift(['h1', {}, page.title])
+    return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe page \`${config.public.baseUrl}${path}\` does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
 
   const canonicalUrl = `${baseUrl}${page.path}`
@@ -57,6 +51,31 @@ export default defineEventHandler(async (event) => {
 
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
   setResponseHeader(event, 'Link', `<${canonicalUrl}>; rel="canonical", <${canonicalUrl}>; rel="alternate"; type="text/html"`)
+
+  // Страницы-коллекции YAML (/templates/, /vibecoding/, /showcase/) — без тела Markdown: раньше здесь
+  // падало с 500 на `page.body.value`. Отдаём заголовок, описание и ссылку на страницу
+  if (!Array.isArray(page.body?.value) || !page.body.value.length) {
+    // Каталог (/templates/) — список записей со ссылками: агенту не нужно разбирать HTML
+    const items = Array.isArray((page as any).items) ? (page as any).items as Array<Record<string, any>> : []
+    const list = items
+      .filter(item => typeof item?.title === 'string')
+      .map((item) => {
+        const links = (Array.isArray(item.links) ? item.links : [])
+          .filter((link: any) => typeof link?.to === 'string')
+          .map((link: any) => `[${link.label || link.to}](${link.to})`)
+        const head = `- **${item.title}**${item.framework ? ` (${item.framework})` : ''}${item.id ? `, id \`${item.id}\`` : ''}`
+        return [head, item.description, links.join(', ')].filter(Boolean).join(' — ')
+      })
+    return `${frontmatter}# ${page.title || ''}\n\n> ${page.description || ''}\n\nСтраница: <${canonicalUrl}>\n\n${list.length ? `${list.join('\n')}\n\n` : ''}## Sitemap\n\nSee the full [sitemap](${config.public.baseUrl}/sitemap.md) for all pages.\n`
+  }
+
+  await transformMDC(event, page as any)
+
+  if (page.body.value[0]?.[0] !== 'h1') {
+    page.body.value.unshift(['blockquote', {}, page.description])
+    page.body.value.unshift(['h1', {}, page.title])
+  }
+
   // @see docs/server/plugins/llms.ts
   const body = clearMD(stringify({ ...page.body, type: 'minimark' }, { format: 'markdown/html' }))
   return frontmatter + body + `\n\n## Sitemap\n\nSee the full [sitemap](${config.public.baseUrl}/sitemap.md) for all pages.\n`

@@ -182,6 +182,19 @@ export default defineNuxtConfig({
 componentDetection: ['Modal', 'DropdownMenu', 'Popover']
 ```
 
+### Только токены компонентов: `tokens: 'components'`
+
+По умолчанию (`tokens: 'full'`) в CSS едут все air-токены дизайн-системы. С `tokens: 'components'` — только те, что читают компоненты и темы, и их зависимости: блокирующий CSS меньше. Токенов чата (`--ui-color-chat-*`), левого меню (`--ui-color-leftmenu-*`), `bitrix-gpt` и палитры (`--ui-color-palette-*`) там нет — если приложение пишет `bg-(--ui-color-chat-…)` или `var(--ui-color-palette-…)` само, оставьте `'full'`.
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  b24ui: {
+    tokens: 'components'
+  }
+})
+```
+
 ## Настройка через CSS `@theme`
 
 Дизайн-токены Tailwind настраиваются в `main.css`:

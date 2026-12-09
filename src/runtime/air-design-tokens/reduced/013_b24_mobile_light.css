@@ -1,0 +1,6 @@
+/* Сгенерировано scripts/air-tokens-components.mjs (#261), не править руками. Токены для `tokens: 'components'`. */
+@layer theme {
+  [data-platform="bitrix-mobile"].light, [data-platform="bitrix-mobile"].light .base-mode {
+    --air-theme-bg-color: var(--ui-color-base-white-fixed);
+  }
+}

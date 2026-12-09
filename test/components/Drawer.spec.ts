@@ -1,3 +1,4 @@
+import { h } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -85,6 +86,109 @@ describe('Drawer', () => {
 
     expect(document.activeElement).toBe(trigger)
     trigger.remove()
+  })
+
+  // vaul-vue cancels reka-ui's `openAutoFocus`, so focus used to stay on <body>
+  // and Tab walked the page under the drawer (#296).
+  describe('focus trap (#296)', () => {
+    const tabbables = (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])'))
+
+    it('moves focus inside the drawer on open', async () => {
+      const outside = document.createElement('button')
+      document.body.appendChild(outside)
+      outside.focus()
+
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: { open: false, portal: false, title: 'Title', close: true }
+      })
+      await wrapper.setProps({ open: true })
+      await new Promise(resolve => setTimeout(resolve, 20))
+
+      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
+      expect(content).toBeTruthy()
+      expect(content.contains(document.activeElement)).toBe(true)
+      expect(document.activeElement).toBe(tabbables(content)[0])
+
+      wrapper.unmount()
+      outside.remove()
+    })
+
+    it('focuses the content itself when it has nothing tabbable', async () => {
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: { open: false, portal: false, title: 'Title', handle: false }
+      })
+      await wrapper.setProps({ open: true })
+      await new Promise(resolve => setTimeout(resolve, 20))
+
+      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
+      expect(document.activeElement).toBe(content)
+
+      wrapper.unmount()
+    })
+
+    it('keeps focus inside when focus leaves the drawer', async () => {
+      const outside = document.createElement('button')
+      document.body.appendChild(outside)
+
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: { open: false, portal: false, title: 'Title', close: true }
+      })
+      await wrapper.setProps({ open: true })
+      await new Promise(resolve => setTimeout(resolve, 20))
+
+      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
+      outside.focus()
+      await new Promise(resolve => setTimeout(resolve, 20))
+      expect(content.contains(document.activeElement)).toBe(true)
+
+      wrapper.unmount()
+      outside.remove()
+    })
+
+    it('calls a content.onOpenAutoFocus handler once and keeps the focus it set', async () => {
+      let calls = 0
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: {
+          open: false,
+          portal: false,
+          title: 'Title',
+          close: true,
+          content: {
+            onOpenAutoFocus: () => {
+              calls++
+              document.querySelector<HTMLInputElement>('[data-slot="content"] input')?.focus()
+            }
+          }
+        },
+        slots: { body: () => h('input', { 'data-test': 'field' }) }
+      })
+      await wrapper.setProps({ open: true })
+      await new Promise(resolve => setTimeout(resolve, 20))
+
+      expect(calls).toBe(1)
+      expect(document.activeElement?.getAttribute('data-test')).toBe('field')
+      wrapper.unmount()
+    })
+
+    it('closes on Escape', async () => {
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: { open: false, portal: false, title: 'Title', close: true }
+      })
+      await wrapper.setProps({ open: true })
+      await new Promise(resolve => setTimeout(resolve, 20))
+
+      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
+      content.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      await new Promise(resolve => setTimeout(resolve, 20))
+
+      expect(wrapper.emitted('update:open')?.some(e => e[0] === false)).toBe(true)
+      wrapper.unmount()
+    })
   })
 
   it('does not disable outside pointer events with `noBodyStyles`', async () => {

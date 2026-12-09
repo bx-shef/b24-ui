@@ -104,7 +104,33 @@ props:
 
 ### Иконка {#icon}
 
-Пропс `icon` меняет иконку звёзд.
+По умолчанию звёзды — залитая иконка `i-bx24-solid-favorite`. Заполненные звёзды окрашены цветом `color`, пустые — той же формы, приглушённым цветом. Половина звезды при `step` `0.5` — та же иконка, обрезанная по ширине.
+
+Пропс `icon` меняет иконку звёзд одного рейтинга, `empty-icon` — только пустых. Контурная звезда — `icon="i-bx24-outline-favorite"`:
+
+```vue
+<template>
+  <B24InputRating icon="i-bx24-outline-favorite" :default-value="3" />
+</template>
+```
+
+Для всех рейтингов приложения иконку задаёт `app.config.ts`:
+
+```ts [app.config.ts]
+export default defineAppConfig({
+  b24ui: {
+    inputRating: {
+      defaultVariants: {
+        icon: 'i-bx24-main-rocket'
+      }
+    }
+  }
+})
+```
+
+Иконку можно взять любую из [каталога](https://b24-icons.bx-shef.by): имя пишется `i-bx24-<набор>-<имя>`.
+
+Пример ниже — `icon` с другой иконкой:
 
 ::component-code
 ---

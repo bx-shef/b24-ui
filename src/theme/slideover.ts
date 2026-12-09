@@ -98,6 +98,22 @@ export default {
       true: {
         overlay: 'motion-safe:data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)]'
       }
+    },
+    /**
+     * Below 768px, whatever the `side`, the slideover is a tall bottom sheet (#298):
+     * full width, `100dvh - 2rem` high, rounded top, the close button inside the panel.
+     */
+    sheet: {
+      true: {
+        content: [
+          'max-md:inset-x-0! max-md:top-auto! max-md:bottom-0!',
+          'max-md:w-full! max-md:h-[calc(100dvh-2rem)]! max-md:max-h-full!',
+          'max-md:rounded-t-[18px]! max-md:rounded-b-none!'
+        ].join(' '),
+        // without `#footer` the body is the last zone and keeps clear of the home indicator
+        body: 'max-md:pb-[max(0.625rem,env(safe-area-inset-bottom))]',
+        footer: 'max-md:pb-[max(13px,env(safe-area-inset-bottom))]'
+      }
     }
   },
   compoundVariants: [
@@ -231,11 +247,40 @@ export default {
       class: {
         content: 'motion-safe:data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[slide-out-to-left_200ms_var(--ease-out)]'
       }
+    },
+    // endregion ////
+    // region sheet (#298) ////
+    {
+      // the footer grows by the safe area beyond its 13px padding: the body clears it by as much
+      sheet: true,
+      useFooter: true,
+      class: {
+        body: 'max-md:mb-[calc(64px_+_max(0px,env(safe-area-inset-bottom)_-_13px))]! max-md:pb-2.5!'
+      }
+    },
+    {
+      sheet: true,
+      transition: true,
+      class: {
+        content: 'max-md:motion-safe:data-[state=open]:animate-[slide-in-from-bottom_200ms_var(--ease-out)]! max-md:motion-safe:data-[state=closed]:animate-[slide-out-to-bottom_200ms_var(--ease-out)]!'
+      }
+    },
+    {
+      // the close button that hangs outside the panel on a side panel goes inside the sheet
+      sheet: true,
+      side: ['right', 'bottom', 'left'],
+      inset: false,
+      class: {
+        // physical sides, as the desktop placement of this button
+        close: 'max-md:top-3! max-md:left-auto! max-md:right-3! max-md:translate-x-0! max-md:px-1! max-md:rounded-full! max-md:z-10',
+        header: 'max-md:pr-14'
+      }
     }
     // endregion ////
   ],
   defaultVariants: {
     side: 'bottom',
-    overlayBlur: 'off'
+    overlayBlur: 'off',
+    sheet: true
   }
 }

@@ -219,6 +219,37 @@ name: 'popover-dismissible-example'
 ---
 ::
 
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли содержимое Popover после закрытия. По умолчанию `true`. Со значением `false` содержимое остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+props:
+  unmountOnHide: false
+slots:
+  default: |
+
+    <B24Button label="Open" />
+
+  content: |
+
+    <Placeholder class="size-48 m-4 inline-flex" />
+---
+
+:b24-button{label="Open"}
+
+#content
+:placeholder{class="size-48 m-4 inline-flex"}
+::
+
+::note
+Пропс работает только в режиме `click`. Режим `hover` построен на `HoverCard` из Reka UI, у которого такой настройки нет.
+::
+
 ## Примеры {#examples}
 
 ### Управление открытием {#control-open-state}

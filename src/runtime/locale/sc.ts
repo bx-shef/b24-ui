@@ -152,6 +152,7 @@ export default defineLocale<Messages>({
     },
     pagination: {
       first: '第一页',
+      label: '分页',
       last: '最后一页',
       next: '下一页',
       page: '第 {page} 页',
@@ -219,6 +220,7 @@ export default defineLocale<Messages>({
     inputDate: {
       day: '日',
       dayPeriod: '上午/下午',
+      empty: '空',
       era: '纪元',
       hour: '小时',
       minute: '分钟',
@@ -250,6 +252,7 @@ export default defineLocale<Messages>({
       value: '第 {index} 个值，共 {total} 个'
     },
     stepper: {
+      announcement: '第 {step} 步，共 {total} 步',
       label: '进度'
     },
     toaster: {

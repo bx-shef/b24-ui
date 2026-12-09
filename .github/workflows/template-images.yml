@@ -1,0 +1,144 @@
+name: Template images
+# Демо шаблонов: 11 образов из самостоятельных репозиториев bx-shef/b24-ui-template-<id>
+# на ревизиях из ЕДИНСТВЕННОГО манифеста docs/content/templates.yml (поле revision).
+# PR (в main и в ветку staging) — сборка и смоук-тест всех образов, без входа в ghcr и без push.
+# Публикация (`:<sha b24-ui>` и `:staging`, который тянет Watchtower на сервере демо) — только
+# push в ветку staging/mock-first-templates-116, по решению владельца (deploy/templates/README.md).
+on:
+  push:
+    branches: [staging/mock-first-templates-116]
+    paths:
+      - 'deploy/templates/**'
+      - 'docs/content/templates.yml'
+      - '.github/workflows/template-images.yml'
+  pull_request:
+    branches: [main, staging/mock-first-templates-116]
+    paths:
+      - 'deploy/templates/**'
+      - 'docs/content/templates.yml'
+      - '.github/workflows/template-images.yml'
+permissions:
+  contents: read
+
+concurrency:
+  group: template-images-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.sources.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Matrix from docs/content/templates.yml
+        id: sources
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --ignore-scripts --prefix deploy/templates yaml@2.9.0 >/dev/null
+          node deploy/templates/sources.mjs docs/content/templates.yml
+
+  check:
+    if: github.event_name == 'pull_request'
+    needs: sources
+    runs-on: ubuntu-24.04
+    strategy: &image-matrix
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.sources.outputs.matrix) }}
+    steps:
+      - &checkout-deployment
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - &template-ci
+        name: CI of the pinned template commit is green
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+          SOURCE_SHA: ${{ matrix.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: deploy/templates/check-source-ci.sh
+      - &checkout-template
+        name: Check out canonical template
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.sha }}
+          path: template-source
+          persist-credentials: false
+      - &ui-version
+        name: uiVersion matches package-lock.json of the pinned template commit
+        env:
+          UI_VERSION: ${{ matrix.uiVersion }}
+        run: node deploy/templates/check-ui-version.mjs template-source
+      - &check-image
+        name: Build and smoke-test
+        env:
+          SITE: ${{ matrix.site }}
+          SOURCE_REPOSITORY: ${{ matrix.repository }}
+          SOURCE_SHA: ${{ matrix.sha }}
+          TEMPLATES_GA4_ID: ${{ vars.TEMPLATES_GA4_ID }}
+          TEMPLATES_METRIKA_ID: ${{ vars.TEMPLATES_METRIKA_ID }}
+        run: deploy/templates/build-image.sh template-source
+
+  build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging/mock-first-templates-116'
+    needs: sources
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    strategy: *image-matrix
+    steps:
+      - *checkout-deployment
+      - *template-ci
+      - *checkout-template
+      - *ui-version
+      - *check-image
+      - name: Publish tested image by build commit
+        env:
+          SITE: ${{ matrix.site }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "ghcr.io/bx-shef/b24-ui-template-$SITE:$GITHUB_SHA"
+
+  promote:
+    needs: [sources, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging/mock-first-templates-116'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Promote the tested image set to staging
+        env:
+          SOURCES: ${{ needs.sources.outputs.matrix }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t sites < <(jq -r '.[].site' <<< "$SOURCES")
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for site in "${sites[@]}"; do
+            image="ghcr.io/bx-shef/b24-ui-template-$site"
+            docker pull "$image:$GITHUB_SHA"
+            source_sha=$(jq -r --arg site "$site" '.[] | select(.site == $site) | .sha' <<< "$SOURCES")
+            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.source"}}' "$image:$GITHUB_SHA") == "https://github.com/bx-shef/b24-ui-template-$site" ]]
+            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image:$GITHUB_SHA") == "$source_sha" ]]
+            docker tag "$image:$GITHUB_SHA" "$image:staging"
+          done
+          git fetch --depth=1 origin "$GITHUB_REF"
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- deploy/templates docs/content/templates.yml .github/workflows/template-images.yml; then
+            echo 'Skipping promotion because the staging build inputs changed'
+            exit 0
+          fi
+          for site in "${sites[@]}"; do
+            docker push "ghcr.io/bx-shef/b24-ui-template-$site:staging"
+          done

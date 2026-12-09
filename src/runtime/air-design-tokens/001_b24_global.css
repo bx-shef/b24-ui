@@ -547,5 +547,51 @@
     --ui-color-on-primary-rgb: var(--ui-color-palette-white-base-rgb);
     --ui-color-primary: var(--ui-color-palette-blue-50);
     --ui-color-primary-rgb: var(--ui-color-palette-blue-50-rgb);
+
+    /* air-design-tokens портала Битрикс24 (#228) */
+    --ui-area-box-shadow-default-x: 0px;
+    --ui-area-box-shadow-secondary-x: 0px;
+    --ui-area-box-shadow-secondary-y: 1px;
+    --ui-area-box-shadow-secondary-blur: blur(2px);
+    --ui-area-box-shadow-secondary-spread: 0px;
+    --ui-color-area-box-shadow-secondary-color: #00000021;
+    --ui-area-box-shadow-accent-1-x: 0px;
+    --ui-area-box-shadow-accent-1-y: 2px;
+    --ui-area-box-shadow-accent-1-blur: blur(4px);
+    --ui-area-box-shadow-accent-1-spread: 0px;
+    --ui-color-area-box-shadow-accent-1-color: #00000005;
+    --ui-area-box-shadow-accent-2-x: 0px;
+    --ui-area-box-shadow-accent-2-y: 5px;
+    --ui-area-box-shadow-accent-2-blur: blur(16px);
+    --ui-area-box-shadow-accent-2-spread: 0px;
+    --ui-color-area-box-shadow-accent-2-color: #00000008;
+    --ui-area-box-shadow-default-y: 1px;
+    --ui-area-box-shadow-default-blur: blur(1px);
+    --ui-area-box-shadow-default-spread: 0px;
+    --ui-color-area-box-shadow-default-color: #0000000a;
+    --ui-box-shadow-chips-default-x: 0px;
+    --ui-box-shadow-chips-default-y: 1px;
+    --ui-box-shadow-chips-default-blur: blur(1px);
+    --ui-box-shadow-chips-default-spread: 0px;
+    --ui-box-shadow-chips-default-color: #00000005;
+    --ui-box-shadow-popup-default-x: 0px;
+    --ui-box-shadow-popup-default-y: 8px;
+    --ui-box-shadow-popup-default-blur: blur(17px);
+    --ui-box-shadow-popup-default-spread: 0px;
+    --ui-box-shadow-popup-default-color: #00000036;
+    --ui-box-shadow-popup-secondary-x: 0px;
+    --ui-box-shadow-popup-secondary-y: 7px;
+    --ui-box-shadow-popup-secondary-blur: blur(14px);
+    --ui-box-shadow-popup-secondary-spread: 0px;
+    --ui-box-shadow-popup-secondary-color: #0000001c;
+    --ui-table-inner-padding-lr: 18px;
+    --ui-table-inner-padding-lr-special: 14px;
+    --ui-table-inner-padding-lr-m: 8px;
+    --ui-table-cell-l-padding-tb: 21px;
+    --ui-table-cell-l-padding-tb-special: 19px;
+    --ui-table-cell-m-padding-tb: 16px;
+    --ui-table-cell-m-padding-tb-special: 14px;
+    --ui-table-cell-title-l-padding-tb: 12px;
+    --ui-table-cell-title-m-padding-tb: 6px
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "@bxshefby/b24ui-nuxt",
   "description": "Bitrix24 UI Kit for building REST-API web applications with Nuxt & Vue",
-  "version": "2.18.0",
+  "version": "2.21.1",
   "packageManager": "pnpm@12.23.0",
   "repository": {
     "type": "git",
@@ -112,7 +112,8 @@
     }
   },
   "imports": {
-    "#build/b24ui.css": "./.nuxt/b24ui.static.css"
+    "#build/b24ui.css": "./.nuxt/b24ui.static.css",
+    "#build/b24ui-tokens.css": "./dist/runtime/air-design-tokens/index.css"
   },
   "style": "./dist/runtime/index.css",
   "main": "./dist/module.mjs",
@@ -150,6 +151,7 @@
     "docs:full:generate": "pnpm build && pnpm docs:generate",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "tokens:components": "node scripts/air-tokens-components.mjs",
     "skill:sync": "node scripts/sync-skill-manifest.mjs",
     "skill:check": "node scripts/sync-skill-manifest.mjs --check",
     "snapshots:baseline": "node scripts/regen-indistinguishable-baseline.mjs",
@@ -179,6 +181,7 @@
     "@standard-schema/spec": "catalog:",
     "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/vite": "catalog:",
+    "@tanstack/table-core": "catalog:",
     "@tanstack/vue-table": "catalog:",
     "@tanstack/vue-virtual": "catalog:",
     "@tiptap/core": "catalog:",
@@ -206,6 +209,7 @@
     "colortranslator": "catalog:",
     "consola": "catalog:",
     "defu": "catalog:",
+    "embla-carousel": "catalog:",
     "embla-carousel-auto-height": "catalog:",
     "embla-carousel-auto-scroll": "catalog:",
     "embla-carousel-autoplay": "catalog:",
@@ -241,14 +245,12 @@
     "@nuxt/module-builder": "catalog:",
     "@nuxt/test-utils": "catalog:",
     "@tanstack/charts": "catalog:",
-    "@tanstack/table-core": "catalog:",
     "@types/canvas-confetti": "catalog:",
     "@types/node": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "@vue/test-utils": "catalog:",
     "ai": "catalog:",
-    "embla-carousel": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-better-tailwindcss": "catalog:",
     "happy-dom": "catalog:",

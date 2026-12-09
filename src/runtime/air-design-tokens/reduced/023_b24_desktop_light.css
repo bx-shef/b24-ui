@@ -1,0 +1,7 @@
+/* Сгенерировано scripts/air-tokens-components.mjs (#261), не править руками. Токены для `tokens: 'components'`. */
+@layer theme {
+  [data-platform="bitrix-desktop"].light, [data-platform="bitrix-desktop"].light .base-mode {
+    --ui-color-base-0: #000;
+    --ui-color-base-1: #333;
+  }
+}

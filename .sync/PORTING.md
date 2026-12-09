@@ -221,6 +221,17 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   write and `next()` stops advancing. Call the divergence out in the PR
   "deviations" section, and never regenerate `test/components/{Timeline,Stepper}`
   snapshots to make a port compile — those specs guard this on purpose.
+- **Select — a closed select mounts its items on first focus or open (#252).**
+  reka's `SelectContent` renders every item into a detached `DocumentFragment`
+  while closed (typeahead on the trigger, the native `<select>` of forms), and
+  again on every `items` change; on a page of a few selects that was most of
+  the hydration time. b24ui gates the content under `SelectPortal` with
+  `v-if="itemsMounted || !!name"`: `itemsMounted` turns on at the trigger's
+  `focus`, at `update:open` and when `open`/`defaultOpen` is set; a `name` (prop or `B24FormField`) mounts the items at once so the
+  native `<select>` has its options. Upstream has no such gate. When a port
+  touches the portal/content block or `onUpdateOpen`, keep the gate and the
+  `@focus` on `SelectTrigger`; the `closed select mounts its items …` tests in
+  `test/components/Select.spec.ts` guard it.
 - **A component that embeds `B24Avatar` forwards its own `color` as the avatar's
   default.** Upstream's `Avatar` has a `color` prop, but no upstream component
   passes one down to an embedded `UAvatar` — `ChatMessage` binds only `size`,
@@ -464,6 +475,17 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   `test/composables/useContentSearch.spec.ts`, whose rendering cases mount what
   `mapFile` returns rather than a hand-built item — built the other way round
   first, and a revert passed them.
+- **`useContentSearch` finds a page in the navigation ignoring the trailing
+  slash.** Upstream's `findNavItem` compares `node.path === path`. The search
+  index names a page `/docs/components/button`; a site with trailing-slash URLs
+  (our docs, and b24-js-sdk's copy of the template) keeps
+  `/docs/components/button/` in its navigation, and `mapSearchResults` drops a
+  hit whose page it cannot find — so on our docs every component, composable
+  and typography page was missing from the Ctrl+K results (#271). Both sides go
+  through `withoutTrailingSlash`. Guarded by
+  `test/composables/useContentSearch.spec.ts` («a page whose navigation path
+  ends with a slash»). The Russian-aware query side is not a port concern: it is
+  the b24ui-only `utils/content-search.ts`, which upstream has no counterpart for.
 - **`skills/` is b24ui-authored — never replay upstream skill or doc prose into
   it.** The package was seeded from nuxt/ui's skill, and every defect the #93
   audit found was an inherited upstream idiom rather than an ordinary typo:
@@ -480,14 +502,14 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   adding, removing or renaming anything under `skills/`, run
   `pnpm run skill:sync` rather than editing it, or the file an installer reads
   goes stale and CI says so.
-- **`vue` is a peer dependency here and is not one upstream.** Upstream keeps
-  `vue` in `devDependencies` only, so nothing in the dependency graph states
-  which Vue the package needs — and `reka-ui`, which we depend on, declares
-  `vue: >= 3.4.0`, so a consumer on 3.4 satisfies every declared constraint,
-  installs cleanly, and then hits `useTemplateRef is not a function` on the
-  first mount. `src/` imports `useTemplateRef` in 19 files and `useId` in 12,
-  both Vue 3.5 APIs, so the real floor is `^3.5.0` (#99). Porting an upstream
-  manifest change would delete the entry and look correct doing so. Guarded by
+- **`vue` is a peer dependency here — and, since `nuxt/ui@027a0ee`, upstream too.**
+  Upstream kept `vue` in `devDependencies` only until then, so nothing in the
+  dependency graph stated which Vue the package needs — and `reka-ui` declared
+  `vue: >= 3.4.0` before 2.12, so a consumer on 3.4 satisfied every declared
+  constraint, installed cleanly, and then hit `useTemplateRef is not a function`
+  on the first mount. `src/` imports `useTemplateRef` in 19 files and `useId` in 12,
+  both Vue 3.5 APIs, so the real floor is `^3.5.0` (#99); upstream now declares
+  the same range. If upstream ever lowers or drops it, do not follow. Guarded by
   `test/utils/peer-dependencies.spec.ts`, which derives the floor from the Vue
   APIs `src/` actually imports rather than trusting the number.
 - **`reka-ui` and `vaul-vue` are exact-pinned because upstream pins them.**
@@ -1145,3 +1167,4 @@ same bug facing the other way and needs reading rather than diffing.
 - 2026-11-30 — maintainer decision (bx-shef/b24-ui#159, bx-shef/b24-ui#172): `PageLogos` is ported from upstream's current v4 file whole — props (`as` as `{ root, title }`, `title`, `items` — an icon name rendered by `Icon` or `{ src, alt }` rendered by `Avatar` — `marquee` as `boolean | MarqueeProps`, `class`, `b24ui`), the default slot, theme slots and the `marquee` variant; its marquee mode renders the `Marquee` ported in bx-shef/b24-ui#181, as upstream's does. The PageLogos half of `623d6d2b` (`as` object) arrives with the file, and so do the Marquee hunks of `f9515294` (motion-safe) and `5a04c6c4` (quotes), marked `resolved_by` in the ledger; from now on a `PageLogos` commit is a port. Fork adaptations: `ui` → `b24ui`; the title is 18px (`--ui-font-size-2xl`) in the `outline` design content. Tests: upstream's spec lists the default-slot case twice and passes `ui.title` without a title — the copy is replaced by an icon-name `items` case and the override case gets a title (#454). The docs `ComponentCodeBody` spread an array prop into an object (`:items="{ '0': … }"`); it now copies an array as an array. Removed it from the §1 "upstream only" list and re-derived both lists (186 upstream / 198 here). Last reviewed: 2026-11-30.
 - 2026-11-30 — maintainer decision (bx-shef/b24-ui#159): `prose/CodeTree` is ported from upstream 1:1 (props `items`, `modelValue`, `defaultValue`, `expandAll`, the `update:modelValue` emit, the default slot, theme slots and the `active` variant; borders, selection, hover and focus on air tokens; folder and chevron through `dictionary/components` — `folder`, `folderOpen`, `chevronDown`), registered as `ProseCodeTree` in the prose barrel and as the MDC tag `code-tree`. One addition: an `items[].component` that `isUnsafeContent` rejects is dropped, as for Toast content, because `:items` can come from markdown; slot code blocks and VNodes pass. The docs-only `CodeTreeIntersection` wrapper (upstream's template guides) stays unported — the fork has no guides. Removed it from the §1 "upstream only" list (186 upstream / 198 here). The closed `n/a` of `fbb9e220` arrives with the file; its journal says so. Last reviewed: 2026-11-30.
 - 2026-11-30 — maintainer decision (bx-shef/b24-ui#159): `prose/Icon` is ported from upstream 1:1 (`name: string`, `class`, `b24ui.base`; theme `size-4 shrink-0 align-sub` as is), registered as `ProseIcon` in the prose barrel and as the MDC tag `icon`. It renders `B24Icon`, so a name that `isIconName` rejects renders nothing and an object passes `isUnsafeIcon`. It does not collide with the fork's own icon components: `B24Icon` (top-level `Icon`, same name as upstream's `UIcon`) is a different component name, and `ProseCodeIcon` (file-type glyph with the fork-only `iconName`) is another prose component. Removed it from the §1 "upstream only" list (186 upstream / 198 here). No earlier ledger entry closed a `prose/Icon` commit as n/a. Last reviewed: 2026-11-30.
+- 2026-12-04 — fix of #271: added the §2 **`useContentSearch` finds a page in the navigation ignoring the trailing slash** invariant. Found while checking Russian multi-word search in the browser: `withSearchMorphology` returned twenty hits for «цвета кнопок» and the palette showed two, because every hit on a page with a trailing-slash navigation path was dropped by `mapSearchResults`. Last reviewed: 2026-12-04.

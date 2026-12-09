@@ -46,7 +46,8 @@ const CLAIM_FILES = [
   'docs/app/components/content/examples/sidebar/SidebarChatExample.vue',
   'skills/b24-ui-nuxt/SKILL.md',
   'skills/b24-ui-nuxt/references/components.md',
-  'skills/index.json'
+  'skills/index.json',
+  'docs/content/index.yml'
 ]
 
 /** How far below the real count a claim may sit before it reads as abandoned. */

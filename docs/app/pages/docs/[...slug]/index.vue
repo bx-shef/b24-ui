@@ -114,9 +114,14 @@ const isDark = computed(() => {
   return colorMode.value === 'dark'
 })
 const isMounted = ref(false)
+/*
+ * #294: before hydration the card has no context class and inherits the theme of `<html>`
+ * (color-mode sets it before paint). A forced `light` here left the card white with
+ * dark-theme code highlighting until hydration finished — on heavy component pages, never.
+ */
 const cardColorContext = computed(() => {
   if (import.meta.server || !isMounted.value) {
-    return 'light'
+    return undefined
   }
   return isDark.value ? 'dark' : 'light'
 })

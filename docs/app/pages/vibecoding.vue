@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
 import { resolveIcon } from '@bxshefby/b24ui-nuxt/utils'
-import { buildStartPrompt, vibeTemplates } from '../../shared/vibecoding'
+import { VIBECODING_PATH, buildStartPrompt, vibeTemplates } from '../../shared/vibecoding'
 import type { VibeFramework } from '../../shared/vibecoding'
 
 const { data: page } = await useAsyncData('vibecoding', () => queryCollection('vibecoding').first())
@@ -9,7 +9,8 @@ if (!page.value) {
   throw createError({ status: 404, statusText: 'Страница не найдена', fatal: true })
 }
 
-// Шаблоны — из коллекции `templates` (тот же каталог, что /templates/ и MCP), не из этой страницы.
+// Шаблоны — из коллекции `templates` (тот же каталог, что /templates/, MCP и навык), не из этой страницы.
+// Ссылки на исходники и README — на ревизии, из которой собрано демо (docs/shared/templates.ts).
 const { data: catalog } = await useAsyncData('vibecoding-templates', () => queryCollection('templates').first())
 const templates = computed(() => vibeTemplates(catalog.value?.items))
 
@@ -29,8 +30,16 @@ const { framework: siteFramework, setFramework } = useFrameworks()
 // Начальное значение — 'nuxt' (как у разметки сервера), cookie применяется после монтирования
 const framework = ref<VibeFramework>('nuxt')
 const templateId = ref<string>('none')
+// Выбор шаблона живёт в адресе: /vibecoding/?template=<id> (кнопка «Начать с шаблона» в каталоге, #254)
+const route = useRoute()
+const router = useRouter()
 onMounted(() => {
   framework.value = siteFramework.value === 'vue' ? 'vue' : 'nuxt'
+  const wanted = templates.value.find(item => item.id === route.query.template)
+  if (wanted) {
+    if (wanted.framework !== framework.value) onFramework(wanted.framework)
+    templateId.value = wanted.id
+  }
 })
 watch(siteFramework, (value) => {
   framework.value = value === 'vue' ? 'vue' : 'nuxt'
@@ -43,7 +52,7 @@ function onFramework(value: string | number) {
 }
 
 const templateItems = computed(() => [
-  { value: 'none', label: 'Без шаблона', description: 'Новый проект по инструкции установки.' },
+  { value: 'none', label: 'Подобрать с агентом', description: 'Агент подберёт шаблон из каталога под задачу; если ни один не подходит, начнёт по инструкции установки.' },
   ...templates.value
     .filter(item => item.framework === framework.value)
     .map(item => ({ value: item.id, label: item.title, description: item.description }))
@@ -54,6 +63,11 @@ watch(framework, () => {
   }
 })
 const selected = computed(() => templates.value.find(item => item.id === templateId.value) ?? null)
+watch(templateId, (id) => {
+  const template = id === 'none' ? undefined : id
+  if (route.query.template === template) return
+  router.replace({ path: VIBECODING_PATH, query: { ...route.query, template }, hash: route.hash })
+})
 
 const prompt = computed(() => buildStartPrompt(framework.value, selected.value))
 const { copy, copied } = useClipboard({ copiedDuring: 2000 })
@@ -135,12 +149,13 @@ function iconOf(name?: string) {
             <div v-if="selected" class="flex flex-wrap gap-2">
               <B24Button
                 v-if="selected.repo"
-                label="Репозиторий шаблона"
+                :label="selected.revision ? 'Исходники (ревизия демо)' : 'Репозиторий шаблона'"
                 :to="selected.repo"
                 target="_blank"
                 color="air-tertiary"
                 icon="i-bx24-social-github"
               />
+              <B24Button v-if="selected.readme" label="README" :to="selected.readme" target="_blank" color="air-tertiary" />
               <B24Button v-if="selected.preview" label="Демо" :to="selected.preview" target="_blank" color="air-tertiary" />
             </div>
           </div>

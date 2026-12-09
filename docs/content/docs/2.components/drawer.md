@@ -383,7 +383,7 @@ name: 'drawer-open-example'
 
 ### Адаптивный Drawer {#responsive-drawer}
 
-Например, на десктопе можно показывать компонент [Modal](/docs/components/modal/), а на мобильных устройствах — Drawer.
+Modal и Slideover сами становятся нижней шторкой на ширине меньше 768 px (пропс `sheet`, [Modal на телефоне](/docs/components/modal/#sheet)) — отдельный Drawer для этого не нужен. Пример ниже — для случая, когда на телефоне нужен именно жест перетаскивания Drawer: на десктопе — Modal, на телефоне — Drawer.
 
 ::component-example
 ---

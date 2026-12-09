@@ -173,7 +173,7 @@ function updateToast(id: string | number) {
 </script>
 ```
 
-### promise() :badge{label="Soon" class="align-text-top"}
+### promise() :badge{label="2.18+" class="align-text-top"}
 
 `promise<T>(promise: Promise<T>, options: ToastPromiseOptions<T>): Promise<T>`{lang="ts-type"}
 

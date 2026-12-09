@@ -2,6 +2,8 @@
 
 This file provides guidance for AI coding agents working on the Bitrix24 UI repository.
 
+**Start here:** [docs/project-map.md](docs/project-map.md) — goals, readiness criteria, parts (library, docs site, MCP and skills, playground, 11 template demos — `deploy/templates/README.md`), dependencies, current state and priorities. Update it in the same PR that changes the state (release, demo rollout, a large task, an owner decision). Cross-project goals and roadmap live in [bx-shef/ecosystem](https://github.com/bx-shef/ecosystem).
+
 ## Project Overview
 
 Bitrix24 UI is a component library built on [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/), and [Tailwind Variants](https://www.tailwind-variants.org/). It provides accessible, themeable components for both Nuxt and Vue applications.
@@ -60,7 +62,7 @@ Options:
 ## Key Conventions
 
 - **Conventional commits**: All commit messages must follow [conventional commits](https://conventionalcommits.org), and the **type must have a section** in `changelog-sections` (`release-please-config.json`) — one that does not is dropped from the changelog, or, if the commit is breaking, rendered under a raw lowercase heading above every real section. `assert-commit-parses.mjs` rejects it, and rejects a port whose subject does not name the upstream commit as `(nuxt/ui@<sha>)` (e.g. `fix(Button): resolve hover state`, `feat(Modal): add fullscreen prop`). **A revert must be titled `revert(Scope): …`** — GitHub's revert button produces `Revert "…"`, which release-please rejects outright, so the revert reaches no changelog and, if it is the only commit since the last tag, opens no release PR at all.
-- **Releases are automated**: merging work into `main` publishes nothing; release-please keeps one release PR open and merging *that* tags, releases and publishes to npm. Version arithmetic (`feat`/`feature` -> minor, `fix` -> patch), the release cadence commitment, the `severity:crash` hotfix policy, the `revert:` subject a revert PR must carry, and the manual CI approval the release PR needs before it can merge all live in [releasing.md](.github/contributing/releasing.md). Filed here rather than in the References table below, which is scoped to `src/` and `test/` work.
+- **Releases are automated**: merging work into `main` publishes nothing; release-please keeps one release PR open and merging *that* tags, releases and publishes to npm. Version arithmetic (`feat`/`feature` -> minor, `fix` -> patch), the release cadence commitment, the `severity:crash` hotfix policy, the `revert:` subject a revert PR must carry, and the manual CI approval the release PR needs before it can merge all live in [releasing.md](.github/contributing/releasing.md). Only package changes cut a version: `exclude-paths` in `release-please-config.json` leaves out site, deploy, `.github`, tests and tooling (the family's common order, #237), and the changelog sections are Russian, as in b24-icons and b24-js-sdk. Filed here rather than in the References table below, which is scoped to `src/` and `test/` work.
 - **Semantic colors**: Use `text-description`, `bg-elevated`, etc. — never raw Tailwind palette colors like `text-gray-500`.
 - **Dependency pins are not ours to move**: `reka-ui` and `vaul-vue` are exact-pinned in `package.json` because upstream pins them at those exact versions; they change through a port, never through a local bump. And `vue` is declared as a required peer (`^3.5.0`) even though upstream does not declare it — `src/` uses `useTemplateRef` and `useId`, both Vue 3.5. Both facts are invariants in [.sync/PORTING.md](.sync/PORTING.md) §2 and guarded by `test/utils/peer-dependencies.spec.ts`.
 - **Icons pass `isUnsafeIcon`**: components render icons with `<Component :is>`, so icon props go through `useComponentProps` (props ending in `icon`) and icons read from items through `safeIcon()` (`src/runtime/utils`). An Iconify name (`i-bx24-outline-check-l`, `isIconName`) comes out of both as a component rendering `B24Icon` — a string never reaches `:is`; any other string and objects with `template`, `__v_raw`, forged VNodes are dropped. A new `<Component :is="item.icon">` / `h(item.icon)` must use `safeIcon`, and its `v-if` / `v-else-if` must test `safeIcon(…)` too, or the fallback disappears with a dropped icon. Enforced by `test/utils/unsafe-icon-bindings.spec.ts`; see [.sync/PORTING.md](.sync/PORTING.md) §2.
@@ -140,6 +142,8 @@ PR Review:
 - [ ] `pnpm run lint` passes
 - [ ] `pnpm run typecheck` passes
 - [ ] `pnpm run test` passes
+- [ ] `pnpm run test:workflows` passes (it also checks the review-level rules)
+- [ ] the PR description states the review level (`bash tools/review-tier.sh --action`)
 - [ ] Documentation is updated if applicable
 - [ ] Commit message follows conventional commits
 - [ ] PR description follows [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) (linked issue, type of change, description, checklist)
@@ -150,9 +154,86 @@ Multiple commits are fine — PRs are squash merged, so no need to rebase or for
 
 When preparing a community release post for Telegram, follow the rules in [.github/contributing/telegram-release-post.md](.github/contributing/telegram-release-post.md). The message is delivered as ready-to-paste text — the agent never posts it, and the file specifies structure, tone, code-example requirements, and a pre-delivery checklist.
 
+## Ревью PR
+
+Объём ревью задаёт **уровень** PR по путям изменённых файлов: `tools/review-tier.sh --action`
+(`--explain` — по файлам). Правила репозитория — `tools/review-tier.rules`; сам движок — копия
+эталона bx-shef/toolsai, здесь его не правят. Уровень PR — наибольший из уровней его файлов; не
+подошло ни одно правило — уровень 1. Порядок действий — навык `review-panel`
+([SKILL.md](.claude/skills/review-panel/SKILL.md)). Основная проверка — `pnpm run lint`, `pnpm run typecheck`, `pnpm run test:workflows` и `pnpm test` (для правок модуля — ещё `pnpm run test:module`); `test:workflows` же сверяет правила уровней (`test/workflows/review-tier.test.sh`).
+
+| уровень | что меняется | ревью | примеры |
+| --- | --- | --- | --- |
+| 0 | документы (`*.md`, `docs/content`, навык `skills/`), тесты, версии, лента релиза, `.gitattributes`, картинки | без ревью: основная проверка | правка страницы документации, строка в CHANGELOG, подъём версии, новый тест |
+| 1 | мелкое поведение: всё, что не 0 и не 2 | `/code-review medium --max-findings 5`; уровень `max` запрещён | компонент или композабл в `src/runtime`, тема в `src/theme`, страница сайта `docs/app`, playground |
+| 2 | безопасность, сборка модуля и пакета, зависимости, CI, Docker и выкладка, сервер сайта (API, MCP, PIN предпросмотра шаблонов), CLI | двое проверяющих параллельно: «Безопасность» и «Инженер/QA»; панель из пяти — для денег и лицензий и по правилу панели на задачу; `/code-review` при ревью уровня 2 не зовём | `package.json`, `pnpm-lock.yaml`, воркфлоу, `deploy/`, `src/module.ts`, `docs/server/**` |
+
+- **Ручной уровень** главнее автоматического: `tools/review-tier.sh --level N` или `REVIEW_TIER=N`; его же
+  задаёт слово владельца («уровень 2», «панель», «без ревью») или строка «Уровень ревью: N» в описании PR.
+  Вывод показывает оба: «вручную N, по путям M». Легенда уровней — `tools/review-tier.sh --levels`.
+- Агент вправе **поднять** уровень сам (сомнение; правка выросла из рассуждения, а не из замера; в тексте
+  цена или условия лицензии), **понизить** вправе только владелец: ручной уровень ниже автоматического
+  печатает предупреждение. Пути с пометкой «слово владельца» — стоп до слова владельца.
+- Ревью уровня 2 — двое проверяющих параллельно: «Безопасность» и «Инженер/QA» (QA — внутри роли
+  инженера, мутаций не больше 3 на PR). В Codex Безопасность — `gpt-6.2-sol`, высокое усилие, Инженер/QA — `gpt-6.2-sol`, среднее; максимум усилия — никогда. Ревью проверяет образ, Dockerfile, ключи, порты, выкладку.
+  Панель из пяти (Документация, Инженер, QA, Безопасность, CTO; в Codex Безопасность и CTO — `gpt-6.2-sol`, высокое усилие,
+  остальные — `gpt-6.2-sol`, среднее) — если PR трогает деньги или лицензии, а также минимум раз на задачу перед последним PR, кроме задач только уровня 0.
+- Повтор: после правок перепроверяет только нашедший замечание — продолжением того же агента, а не новым;
+  полное ревью заново — только если PR переписан; серия связанных PR — одно ревью (двое или панель) на
+  общий дифф.
+- Находки чинятся в том же PR; отклонённая находка — с доводом и замером, а не молча. Отчёт —
+  по-русски, коротко.
+
+Если `/code-review` недоступен, сообщить владельцу и согласовать замену; не называть ручную проверку запуском скилла.
+
+### Режим агентов: «экономия» и штатный
+
+**Режим «экономия»** (с 14.11.2026, до слова владельца):
+
+**Повод.** 14.11.2026 к 16:00 кончился недельный лимит токенов на все модели, и работа встала посреди
+задач. Больше всего токенов ушло на то, что названо в правилах ниже, — цифры там же.
+
+**Основная сессия** — та, где с вами разговаривает владелец. **Исполнитель** — сессия или агент
+(субагент), который работает по заданию рядом с ней: пишет код и тексты, гоняет проверки. Проверяющие
+ревью — не исполнители: их число задаёт уровень PR (правило 5).
+
+1. **Один фоновый исполнитель.** Кроме основной сессии работает не больше одного исполнителя — одна
+   фоновая сессия или один агент. Параллельные сессии шли по 3–3,6 тыс. сообщений каждая.
+2. **Новые сессии и агентов запускают только по слову владельца.** Сессия, которую владелец сам попросил
+   запустить, — в порядке. Чужую сессию останавливают, только спросив: она может работать по просьбе
+   владельца.
+3. **Исполнители — на Sonnet, усилие среднее.** Для ревью безопасности и CTO в согласованной Codex-панели — `gpt-6.2-sol`, высокое. Максимальное
+   усилие — никогда. Один агент-исполнитель на Opus потратил 560 тыс. токенов.
+4. **Проверки считают.** Мутаций — не больше 3 на PR (мутация — намеренная поломка кода, чтобы убедиться,
+   что тест краснеет). Основная проверка репозитория в Linux — один прогон на PR; по ходу работы —
+   точечные локальные запуски нужных тестов. На стенде — одна сборка за раз. Два агента, дорабатывавшие
+   PR, сделали 38 и 63 мутации и потратили по 440–545 тыс. токенов.
+5. **Ревью — по уровню PR.** Состав проверяющих, их модель и усилие, повтор — в таблице уровней и списке
+   под ней выше. Одна панель из пяти стоила около 1,8 млн токенов.
+6. **Узкие задания.** Исполнителю и проверяющему — файлы и строки, которые смотреть, а не «прочитай всё
+   дерево». Отчёт — не больше 8 находок, коротко. Лишних прогонов — проверок, мутаций, агентов — нет.
+7. **Основную сессию начинают заново каждое утро.** Контекст в 400 тыс. токенов и больше не тянут: каждый
+   вызов перечитывает его целиком, а основная сессия на Opus с контекстом около 450 тыс. токенов платила
+   за это на каждом вызове.
+8. **Состояние сессий читают, а не будят.** Что делает сессия — в её событиях (`list_events`); каждое
+   сообщение — новый ход сессии с перечитыванием её контекста. В цикле не опрашивают.
+9. **Упёрлись в лимит — продолжают, а не начинают.** После сброса лимита — того же агента или ту же сессию
+   сообщением; новых не запускают.
+
+**Штатный режим** (возвращает владелец): Opus, высокое — деньги, лицензии, безопасность, установщик,
+сложный дизайн; Sonnet — механика (ветки, тексты, снимки, чек-листы); низкое усилие — неприоритетное.
+
+## Reports to the owner
+
+Owner's rule (2026-12-07): the owner does not track numbers. In every report, question or merge request to the owner (in Russian):
+
+- never a bare `#123`, PR number or SHA alone — always give the name of the thing in plain words first, then the number in brackets, e.g. «контраст меню в тёмной теме (PR #283)»;
+- for each item: what it is about, what the visitor or developer sees before and after, why merge or not (risk, what breaks if not), what is needed from the owner;
+- no jargon without a one-line explanation; short.
+
 ## Coordination with sibling repositories
 
-The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk) and [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) — coordinates **only through issues** (owner's rule, 2026-11-29; plan — #116). The format is shared by the family (same rule in b24-icons and b24-js-sdk).
+The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk) and [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) — coordinates **only through issues** (owner's rule, 2026-11-29; current plan — `docs/project-map.md`, audit parent — #304). The format is shared by the family (same rule in b24-icons and b24-js-sdk).
 
 - **Reading** a sibling repository (code, issues, PRs, sites) is always fine; **writing** — only issues and issue comments.
 - **Asking** a sibling: an issue in its repository (or a comment in an existing issue on the topic), in Russian. The first line is the marker

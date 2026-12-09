@@ -344,6 +344,35 @@ props:
 ---
 ::
 
+### Размонтирование :badge{label="2.19+" class="align-text-top"} {#unmount}
+
+Пропс `unmount-on-hide` определяет, размонтируется ли список InputMenu после закрытия. По умолчанию `true`. Со значением `false` список остаётся в DOM и только скрывается.
+
+::component-code
+---
+prettier: true
+ignore:
+  - items
+  - modelValue
+  - unmountOnHide
+external:
+  - items
+  - modelValue
+props:
+  modelValue: 'Backlog'
+  unmountOnHide: false
+  items:
+    - Backlog
+    - Todo
+    - In Progress
+    - Done
+---
+::
+
+::note
+В режиме `mode: 'autocomplete'` пропс не действует.
+::
+
 ### Цвет {#color}
 
 Пропс `color` меняет цвет кольца, когда InputMenu в фокусе.
