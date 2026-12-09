@@ -31,6 +31,7 @@ const pages = [
   '/docs/getting-started/theme/design-system/',
   '/docs/getting-started/theme/css-variables/',
   '/docs/getting-started/theme/components/',
+  '/docs/getting-started/theme/design-quality/',
   '/docs/getting-started/integrations/icons/nuxt/',
   '/docs/getting-started/integrations/icons/vue/',
   '/docs/getting-started/integrations/color-mode/nuxt/',
