@@ -293,7 +293,7 @@ Bitrix24 UI автоматически подключает `useColorMode` из 
 - `B24ColorModeAvatar` — показывает свой аватар для каждой схемы
 - `B24ColorModeImage` — показывает своё изображение для каждой схемы
 
-Для собственного переключателя схемы используйте `useColorMode` вместе с `ClientOnly`, чтобы избежать расхождения при гидратации:
+Для собственного переключателя схемы используйте `useColorMode`. В Nuxt — из `#imports`, выбор пишется в `colorMode.preference`; оборачивайте переключатель в `ClientOnly`, чтобы избежать расхождения при гидратации:
 
 ```vue
 <script setup lang="ts">
@@ -317,25 +317,29 @@ const isDark = computed({
 </template>
 ```
 
+Во Vue (Vite) — из `@bxshefby/b24ui-nuxt/composables`. Выбор так же пишется в `colorMode.preference` (`light`, `dark`, `edge-light`, `edge-dark`, `system`); `colorMode.value` — только для чтения, это схема, которая применена сейчас:
+
+```vue
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useColorMode } from '@bxshefby/b24ui-nuxt/composables'
+
+const colorMode = useColorMode()
+
+const isDark = computed({
+  get: () => colorMode.value === 'dark',
+  set: (v) => { colorMode.preference = v ? 'dark' : 'light' }
+})
+</script>
+
+<template>
+  <B24Switch v-model="isDark" />
+</template>
+```
+
 ## Официальные шаблоны
 
-Начните проект с шаблона, а не с нуля:
-
-**Дашборд**
-```bash
-git clone https://github.com/bx-shef/b24-ui-template-dashboard.git <project-name>
-cd <project-name>
-pnpm install
-pnpm run dev
-```
-
-**Стартер**
-```bash
-git clone https://github.com/bx-shef/b24-ui-template-starter.git <project-name>
-cd <project-name>
-pnpm install
-pnpm run dev
-```
+Начните проект с шаблона, а не с нуля. Список шаблонов, их репозитории и ревизии берите из каталога, а не по памяти — раздел «Шаблоны проектов» в [SKILL.md](../../SKILL.md) (MCP `b24-ui-list-templates`, `b24-ui-get-template`).
 
 ## Адаптивность
 

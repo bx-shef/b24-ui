@@ -1,8 +1,8 @@
 title: 'Bitrix24 UI'
-description: '140+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
+description: '150+ компонентов Vue в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
 hero:
   title: 'Bitrix24 UI'
-  description: '140+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
+  description: '150+ компонентов Vue в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
   command: 'pnpm add @bxshefby/b24ui-nuxt tailwindcss'
   links:
     - label: Начать
@@ -24,7 +24,7 @@ hero:
       color: 'air-primary'
       iconName: 'i-bx24-outline-ai-stars'
 reasons:
-  - title: 140+ компонентов
+  - title: 150+ компонентов
     description: Кнопки, формы, таблицы, окна, меню, чат, календарь, дашборд и другие. У каждого компонента есть описание и живые примеры.
     iconName: components
     to: /docs/components/

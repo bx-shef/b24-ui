@@ -35,3 +35,25 @@ describe('навык b24-ui-nuxt и README: установка Vue', () => {
     expect(read('docs/server/utils/bx24Icons.ts')).toContain('@iconify/vue + addCollection(icons)')
   })
 })
+
+// Пункты 6–8 той же приёмки: один раздел о шаблонах, цветовая схема и для Vue.
+describe('навык b24-ui-nuxt: без противоречий (#301, п. 6–8)', () => {
+  const conventions = read('skills/b24-ui-nuxt/references/guidelines/conventions.md')
+
+  it('о шаблонах — один раздел в SKILL.md, со ссылкой на /vibecoding/; conventions не перечисляет шаблоны сам', () => {
+    expect(skill.split('\n').filter(line => /^## .*[Шш]аблон/.test(line))).toEqual(['## Шаблоны проектов'])
+    expect(skill).toContain('https://b24-ui.bx-shef.by/vibecoding/')
+    expect(conventions).not.toMatch(/git clone https:\/\/github\.com\/[\w-]+\/[\w-]*template/)
+  })
+
+  // Число компонентов (п. 7) держит component-count-claims.spec.ts — в том числе главную (docs/content/index.yml).
+
+  it('цветовая схема: и в Nuxt, и во Vue выбор пишется в preference — value только для чтения', () => {
+    expect(read('src/runtime/composables/color-mode/useColorMode.ts')).not.toMatch(/set value\(/)
+    expect(conventions).toContain('import { useColorMode } from \'@bxshefby/b24ui-nuxt/composables\'')
+    expect(conventions.match(/colorMode\.preference = v/g)).toHaveLength(2)
+    for (const doc of [conventions, read('docs/content/docs/1.getting-started/6.integrations/3.color-mode/2.vue.md')]) {
+      expect(doc).not.toMatch(/colorMode\.value =[^=]/)
+    }
+  })
+})
