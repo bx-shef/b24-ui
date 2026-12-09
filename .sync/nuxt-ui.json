@@ -4056,38 +4056,38 @@
       "summary": "docs: drop the `botid/nuxt` module — the fork's docs never used it"
     },
     "e10484b64679111ae0761345aacdeb220f04488b": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
       "decision": "port",
       "summary": "fix(module): transpile `reka-ui` only when a layer resolves another copy"
     },
     "8c67f0d1e87588342f6e5a627cc85fd51c6ede5a": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
       "decision": "port",
       "summary": "chore(deps): update nuxt framework to ^4.7.1 (@nuxt/kit, @nuxt/schema, nuxt, kit override)"
     },
     "80eb97d934fb23a7ecc60a40365f79c137cf16c9": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
       "decision": "port",
       "summary": "fix(Table): no hydration mismatch with an empty header or footer"
     },
     "7da2e1aa683dfd3648ab876f210b77810a548586": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
       "decision": "port",
       "summary": "fix(eslint): keep centering and block-axis utilities with a trailing `!` out of enforce-logical-properties"
     },
     "f43642d48d13b15b6494a76bee9672c6dbe423d8": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
       "decision": "port",
       "summary": "fix(CommandPalette/Listbox): empty and loading states render outside the listbox"
     },
     "f821ed865bdda280918de0ab679538f18d9c8e67": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
       "decision": "port",
       "summary": "fix(SelectMenu/InputMenu): the empty option lives inside the controlled listbox"
     }
