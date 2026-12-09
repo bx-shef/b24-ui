@@ -52,7 +52,7 @@
 
 ## Зависимости
 
-- **[bx-shef/b24-icons](https://github.com/bx-shef/b24-icons)** — коллекция `@bxshefby/icons-json` (сейчас ^0.7.0), иконки `i-bx24-…`. Поиск иконок в MCP берёт их `search.mjs`.
+- **[bx-shef/b24-icons](https://github.com/bx-shef/b24-icons)** — коллекция `@bxshefby/icons-json` (сейчас ^0.7.1), иконки `i-bx24-…`. Поиск иконок в MCP берёт их `search.mjs`.
 - **[bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk)** — интеграция с порталом. Русский поиск (`withSearchMorphology`) передан туда, запрос по его ограничениям — #326.
 - **11 репозиториев `bx-shef/b24-ui-template-<id>`** — источники демо. Правки там делают их сессии, мы закрепляем ревизии.
 - **Родитель bitrix24/b24ui и nuxt/ui v4** — источник переносов. Еженедельная сверка запланирована, push в `bitrix24/*` запрещён.
