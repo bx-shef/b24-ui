@@ -1,6 +1,16 @@
 {
   "skills": [
     {
+      "name": "b24-ui-design-review",
+      "description": "Проверка интерфейса на @bxshefby/b24ui-nuxt по стандарту качества BX-SHEF — экраны приёмки, раскладка, контраст, цели нажатия, формы, оверлеи, темы. Используйте, когда нужно принять, отревьюить или исправить вёрстку сайта, шаблона или приложения Bitrix24.",
+      "files": [
+        "SKILL.md",
+        "references/checklist.md",
+        "references/measurements.md",
+        "references/report-template.md"
+      ]
+    },
+    {
       "name": "b24-ui-nuxt",
       "description": "Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.",
       "files": [
