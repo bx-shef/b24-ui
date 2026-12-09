@@ -119,7 +119,9 @@ export function useBlurOnOpen<E extends (event: any, ...args: any[]) => any>(
     const holder = activeElement()
 
     // Something outside the overlay legitimately took focus — leave it there.
-    if (holder && holder.isConnected) return
+    // A Drawer is unmounted only after its close animation, so focus can still sit
+    // inside the already closed overlay (#296); that is not a legitimate claim.
+    if (holder && holder.isConnected && !holder.closest('[data-state="closed"]')) return
 
     target.focus()
   }

@@ -91,7 +91,7 @@ export interface DrawerSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { computed, ref, toRef } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { DrawerRoot, DrawerRootNested, DrawerTrigger, DrawerPortal, DrawerOverlay, DrawerContent, DrawerTitle, DrawerDescription, DrawerHandle, DrawerClose } from 'vaul-vue'
 import { useAppConfig } from '#imports'
@@ -131,6 +131,25 @@ const rootProps = useForwardProps(props, ['activeSnapPoint', 'closeThreshold', '
 const portalProps = usePortal(toRef(() => props.portal))
 // reka-ui sets `pointer-events: none` on `<body>` for modal dialogs, so `noBodyStyles` must opt out of it too
 const contentProps = toRef(() => props.noBodyStyles ? { disableOutsidePointerEvents: false, ...props.content } : props.content)
+const contentRef = ref<{ $el?: HTMLElement } | null>(null)
+
+// vaul-vue cancels reka-ui's `openAutoFocus`, so nothing moves focus into the drawer
+// and the focus trap has no "last focused" element to pull back to: focus stayed on
+// `<body>` and Tab walked the page under the drawer (#296). Do what `Modal` gets
+// from reka-ui: focus the first tabbable element, else the content itself.
+const TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+function focusContent(e: Event) {
+  // `modal=false` drawers are not trapped, so leave focus where the user had it
+  if (!props.modal) return
+  const userHandler = (props.content as any)?.onOpenAutoFocus as ((e: Event) => void) | undefined
+  userHandler?.(e)
+
+  const el = contentRef.value?.$el
+  if (!el) return
+  const target = Array.from(el.querySelectorAll<HTMLElement>(TABBABLE)).find(node => !node.closest('[aria-hidden="true"]')) || el
+  target.focus({ preventScroll: true })
+}
+
 const contentEvents = computed(() => {
   if (!props.dismissible) {
     const events = ['interactOutside', 'escapeKeyDown']
@@ -182,7 +201,14 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || 
       <FieldGroupReset>
         <DrawerOverlay v-if="props.overlay" data-slot="overlay" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
-        <DrawerContent data-slot="content" :class="b24ui.content({ class: [!slots.default && props.class, props.b24ui?.content] })" v-bind="contentProps" v-on="contentEvents">
+        <DrawerContent
+          ref="contentRef"
+          data-slot="content"
+          :class="b24ui.content({ class: [!slots.default && props.class, props.b24ui?.content] })"
+          v-bind="contentProps"
+          v-on="contentEvents"
+          @open-auto-focus="focusContent"
+        >
           <DrawerHandle v-if="props.handle" data-slot="handle" :class="b24ui.handle({ class: props.b24ui?.handle })" />
 
           <VisuallyHidden v-if="(!props.title && !slots.title) || (!props.description && !slots.description) || !!slots.content">
