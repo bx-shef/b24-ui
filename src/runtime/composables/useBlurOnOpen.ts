@@ -121,7 +121,9 @@ export function useBlurOnOpen<E extends (event: any, ...args: any[]) => any>(
     // Something outside the overlay legitimately took focus — leave it there.
     // A Drawer is unmounted only after its close animation, so focus can still sit
     // inside the already closed overlay (#296); that is not a legitimate claim.
-    if (holder && holder.isConnected && !holder.closest('[data-state="closed"]')) return
+    // Only a closed dialog counts: closed accordion items, collapsibles and tabs
+    // carry `data-state="closed"` too, and focus there is the user's choice.
+    if (holder && holder.isConnected && !holder.closest('[role="dialog"][data-state="closed"]')) return
 
     target.focus()
   }

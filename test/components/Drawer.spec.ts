@@ -1,3 +1,4 @@
+import { h } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -145,6 +146,32 @@ describe('Drawer', () => {
 
       wrapper.unmount()
       outside.remove()
+    })
+
+    it('calls a content.onOpenAutoFocus handler once and keeps the focus it set', async () => {
+      let calls = 0
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: {
+          open: false,
+          portal: false,
+          title: 'Title',
+          close: true,
+          content: {
+            onOpenAutoFocus: () => {
+              calls++
+              document.querySelector<HTMLInputElement>('[data-slot="content"] input')?.focus()
+            }
+          }
+        },
+        slots: { body: () => h('input', { 'data-test': 'field' }) }
+      })
+      await wrapper.setProps({ open: true })
+      await new Promise(resolve => setTimeout(resolve, 20))
+
+      expect(calls).toBe(1)
+      expect(document.activeElement?.getAttribute('data-test')).toBe('field')
+      wrapper.unmount()
     })
 
     it('closes on Escape', async () => {

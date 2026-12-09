@@ -138,15 +138,15 @@ const contentRef = ref<{ $el?: HTMLElement } | null>(null)
 // `<body>` and Tab walked the page under the drawer (#296). Do what `Modal` gets
 // from reka-ui: focus the first tabbable element, else the content itself.
 const TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-function focusContent(e: Event) {
+function focusContent() {
   // `modal=false` drawers are not trapped, so leave focus where the user had it
   if (!props.modal) return
-  const userHandler = (props.content as any)?.onOpenAutoFocus as ((e: Event) => void) | undefined
-  userHandler?.(e)
-
+  // a `content.onOpenAutoFocus` handler is bound with the content props and runs first:
+  // if it put focus inside the drawer, keep it there
   const el = contentRef.value?.$el
-  if (!el) return
-  const target = Array.from(el.querySelectorAll<HTMLElement>(TABBABLE)).find(node => !node.closest('[aria-hidden="true"]')) || el
+  if (!el || el.contains(document.activeElement)) return
+  const target = Array.from(el.querySelectorAll<HTMLElement>(TABBABLE))
+    .find(node => !node.closest('[aria-hidden="true"]') && ((node as any).checkVisibility?.() ?? true)) || el
   target.focus({ preventScroll: true })
 }
 
