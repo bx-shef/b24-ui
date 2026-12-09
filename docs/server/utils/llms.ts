@@ -12,9 +12,10 @@ export const SITE_SECTION_TITLE = 'Шаблоны и создание прило
 
 /** Ссылка на страницу документации → её Markdown; всё остальное — без изменений. */
 export function rawDocLink(href: string, site: string): string {
-  const docs = `${site}/docs/`
-  if (!href.startsWith(docs)) return href
-  return `${withoutTrailingSlash(`${site}/raw/docs/${href.slice(docs.length)}`)}.md`
+  // Вводная страница раздела — без слэша (`/docs/components` из `0.index.md`), её тоже в Markdown
+  const docs = `${site}/docs`
+  if (href !== docs && !href.startsWith(`${docs}/`)) return href
+  return `${withoutTrailingSlash(`${site}/raw${href.slice(site.length)}`)}.md`
 }
 
 /** Каталог шаблонов и сценарий «Создать с AI»: страниц нет в коллекции docs, поэтому их нет и в разделах модуля. */

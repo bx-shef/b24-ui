@@ -12,6 +12,10 @@ describe('llms.txt: разделы', () => {
   it('страница документации → её Markdown; адрес MCP и страницы вне /docs/ — как есть', () => {
     expect(rawDocLink(`${site}/docs/components/button/`, site)).toBe(`${site}/raw/docs/components/button.md`)
     expect(rawDocLink(`${site}/docs/getting-started/`, site)).toBe(`${site}/raw/docs/getting-started.md`)
+    // Вводные страницы разделов (`0.index.md`) — без слэша
+    expect(rawDocLink(`${site}/docs/components`, site)).toBe(`${site}/raw/docs/components.md`)
+    expect(rawDocLink(`${site}/docs/getting-started`, site)).toBe(`${site}/raw/docs/getting-started.md`)
+    expect(rawDocLink(`${site}/docsearch/`, site)).toBe(`${site}/docsearch/`)
     expect(rawDocLink(`${site}/mcp/`, site)).toBe(`${site}/mcp/`)
     expect(rawDocLink(`${site}/templates/`, site)).toBe(`${site}/templates/`)
     expect(rawDocLink('https://other.example/docs/x/', site)).toBe('https://other.example/docs/x/')
