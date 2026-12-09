@@ -58,14 +58,16 @@ defineShortcuts({
         <B24ContentSearchButton class="xl:hidden" />
       </B24Tooltip>
 
-      <B24Tooltip v-if="chatEnabled" text="Спросить AI" :kbds="['meta', 'I']" ignore-non-keyboard-focus>
-        <B24Button
-          color="air-selection"
-          icon="i-bx24-outline-ai-stars"
-          aria-label="Спросить AI"
-          @click="toggleChat"
-        />
-      </B24Tooltip>
+      <ClientOnly>
+        <B24Tooltip v-if="chatEnabled" text="Спросить AI" :kbds="['meta', 'I']" ignore-non-keyboard-focus>
+          <B24Button
+            color="air-selection"
+            icon="i-bx24-outline-ai-stars"
+            aria-label="Спросить AI"
+            @click="toggleChat"
+          />
+        </B24Tooltip>
+      </ClientOnly>
 
       <B24ColorModeButton />
 

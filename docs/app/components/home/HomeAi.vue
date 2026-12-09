@@ -34,15 +34,20 @@ const { copy, copied } = useClipboard({ source: config, copiedDuring: 2000 })
             Чат сайта отвечает по документации Bitrix24 UI и JS SDK: какой компонент взять, какие у него пропсы, как вызвать метод.
           </p>
           <div class="mt-auto">
-            <B24Button
-              v-if="chatEnabled"
-              label="Спросить AI"
-              icon="i-bx24-solid-robot"
-              color="air-primary-copilot"
-              data-action="ask-ai"
-              @click="chatOpen = true"
-            />
-            <B24Button v-else label="Документация для AI" to="/docs/getting-started/ai/mcp/" color="air-secondary" />
+            <ClientOnly>
+              <B24Button
+                v-if="chatEnabled"
+                label="Спросить AI"
+                icon="i-bx24-solid-robot"
+                color="air-primary-copilot"
+                data-action="ask-ai"
+                @click="chatOpen = true"
+              />
+              <B24Button v-else label="Документация для AI" to="/docs/getting-started/ai/mcp/" color="air-secondary" />
+              <template #fallback>
+                <B24Button label="Документация для AI" to="/docs/getting-started/ai/mcp/" color="air-secondary" />
+              </template>
+            </ClientOnly>
           </div>
         </div>
       </B24Card>
