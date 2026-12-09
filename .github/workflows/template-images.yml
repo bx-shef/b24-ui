@@ -69,6 +69,11 @@ jobs:
           ref: ${{ matrix.sha }}
           path: template-source
           persist-credentials: false
+      - &ui-version
+        name: uiVersion matches package-lock.json of the pinned template commit
+        env:
+          UI_VERSION: ${{ matrix.uiVersion }}
+        run: node deploy/templates/check-ui-version.mjs template-source
       - &check-image
         name: Build and smoke-test
         env:
@@ -91,6 +96,7 @@ jobs:
       - *checkout-deployment
       - *template-ci
       - *checkout-template
+      - *ui-version
       - *check-image
       - name: Publish tested image by build commit
         env:

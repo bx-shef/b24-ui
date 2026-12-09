@@ -32,11 +32,14 @@ function secretsIn(text: string): string[] {
 
 /**
  * Ревизии демо из каталога — публичные SHA коммитов, не секреты. Вырезаются только ровно они
- * и только в адресе исходников GitHub, чтобы проверка секретов не ослабла для остального текста.
+ * и только в адресе исходников GitHub, в команде `git checkout` и в строке «опубликованная ревизия»
+ * задачи агенту (#254), чтобы проверка секретов не ослабла для остального текста.
  */
 const REVISIONS = (templates.items as { revision?: string }[]).map(item => item.revision).filter(Boolean) as string[]
 function withoutRevisions(text: string): string {
-  return REVISIONS.reduce((acc, sha) => acc.replace(new RegExp(`(https://github\\.com/[\\w.-]+/[\\w.-]+/(?:tree|blob)/)${sha}`, 'g'), '$1<revision>'), text)
+  return REVISIONS.reduce((acc, sha) => acc
+    .replace(new RegExp(`(https://github\\.com/[\\w.-]+/[\\w.-]+/(?:tree|blob)/)${sha}`, 'g'), '$1<revision>')
+    .replace(new RegExp(`^(git checkout |- опубликованная ревизия: )${sha}`, 'gm'), '$1<revision>'), text)
 }
 
 describe('главная: вход для AI', () => {
@@ -132,7 +135,7 @@ describe('/vibecoding/', () => {
   })
 
   it('промпт: фреймворк, шаблон и адреса MCP; копируется одной кнопкой', () => {
-    const [template] = vibeTemplates(templates.items)
+    const template = vibeTemplates(templates.items).find(item => item.framework === 'vue')
     const text = buildStartPrompt('vue', template)
     expect(text).toContain('Vue 3')
     expect(text).toContain(`«${template!.title}»`)
@@ -179,6 +182,8 @@ describe('/vibecoding/', () => {
     const sha = REVISIONS[0]!
     expect(secretsIn(withoutRevisions(`https://github.com/bx-shef/x/tree/${sha}`))).toEqual([])
     expect(secretsIn(withoutRevisions(`token ${sha}`))).not.toEqual([])
+    expect(secretsIn(withoutRevisions(`git checkout ${sha}`))).toEqual([])
+    expect(secretsIn(withoutRevisions(`echo git checkout ${sha}`))).not.toEqual([])
     expect(secretsIn(withoutRevisions(`https://github.com/bx-shef/x/tree/${'f'.repeat(40)}`))).not.toEqual([])
   })
 })

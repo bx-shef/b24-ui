@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
 import { resolveIcon } from '@bxshefby/b24ui-nuxt/utils'
-import { buildStartPrompt, vibeTemplates } from '../../shared/vibecoding'
+import { VIBECODING_PATH, buildStartPrompt, vibeTemplates } from '../../shared/vibecoding'
 import type { VibeFramework } from '../../shared/vibecoding'
 
 const { data: page } = await useAsyncData('vibecoding', () => queryCollection('vibecoding').first())
@@ -30,8 +30,16 @@ const { framework: siteFramework, setFramework } = useFrameworks()
 // Начальное значение — 'nuxt' (как у разметки сервера), cookie применяется после монтирования
 const framework = ref<VibeFramework>('nuxt')
 const templateId = ref<string>('none')
+// Выбор шаблона живёт в адресе: /vibecoding/?template=<id> (кнопка «Начать с шаблона» в каталоге, #254)
+const route = useRoute()
+const router = useRouter()
 onMounted(() => {
   framework.value = siteFramework.value === 'vue' ? 'vue' : 'nuxt'
+  const wanted = templates.value.find(item => item.id === route.query.template)
+  if (wanted) {
+    if (wanted.framework !== framework.value) onFramework(wanted.framework)
+    templateId.value = wanted.id
+  }
 })
 watch(siteFramework, (value) => {
   framework.value = value === 'vue' ? 'vue' : 'nuxt'
@@ -55,6 +63,11 @@ watch(framework, () => {
   }
 })
 const selected = computed(() => templates.value.find(item => item.id === templateId.value) ?? null)
+watch(templateId, (id) => {
+  const template = id === 'none' ? undefined : id
+  if (route.query.template === template) return
+  router.replace({ path: VIBECODING_PATH, query: { ...route.query, template }, hash: route.hash })
+})
 
 const prompt = computed(() => buildStartPrompt(framework.value, selected.value))
 const { copy, copied } = useClipboard({ copiedDuring: 2000 })
