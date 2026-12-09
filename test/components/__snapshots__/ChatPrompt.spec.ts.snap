@@ -96,7 +96,7 @@ exports[`ChatPrompt > renders with files correctly 1`] = `
   <!--v-if-->
   <!--v-if-->
   <div data-slot="files" class="flex flex-wrap items-center gap-2 mt-0.5">
-    <div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2.5 p-2 text-(length:--ui-font-size-sm) data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-(--ui-border-radius-lg) border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary)">
+    <div data-status="idle" data-orientation="horizontal" data-variant="card" data-slot="root" class="group/attachment relative flex max-w-full w-fit shrink-0 gap-2 p-2 text-(length:--ui-font-size-sm) data-[orientation=vertical]:w-30 data-[variant=thumbnail]:w-14 items-center min-w-40 pe-2.5 rounded-(--ui-border-radius-lg) border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary)">
       <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-bg-content-secondary) text-(--ui-color-design-plain-na-content-secondary) w-10">
         <!--v-if--><span class="iconify i-bx24:outline-file absolute shrink-0 size-5" aria-hidden="true" data-slot="leadingIcon"></span>
       </div>
