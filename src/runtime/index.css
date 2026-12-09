@@ -27,8 +27,15 @@
   /*
    * Text colour of the page. Without it unstyled text keeps the browser's black and
    * vanishes on the dark theme; the token follows light / dark / edge-* contexts.
+   * `color` inherits as a resolved value, so every context class recomputes it too:
+   * otherwise a light island on a dark page inherits the dark page's near-white text.
    */
-  body {
+  body,
+  .light,
+  .dark,
+  .edge-light,
+  .edge-dark,
+  .base-mode {
     color: var(--ui-color-base-1);
   }
 

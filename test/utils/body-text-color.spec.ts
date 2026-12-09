@@ -12,9 +12,15 @@ const css = readFileSync(resolve(root, 'src/runtime/index.css'), 'utf8')
 describe('body text colour (#313)', () => {
   it('sets color on body inside @layer base via a themed token', () => {
     const base = css.slice(css.indexOf('@layer base'), css.indexOf('@layer theme'))
-    const rule = [...base.matchAll(/(?:^|\n)\s*body\s*\{([^}]*)\}/g)].map(m => m[1]).join('\n')
+    const rules = [...base.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(m => /(?:^|[;\s])color:\s*var\(--ui-color-base-1\)/.test(m[2]!))
+      .map(m => m[1]!.replace(/\/\*[\s\S]*?\*\//g, '').split(',').map(s => s.trim()))
 
-    expect(rule).toMatch(/color:\s*var\(--ui-color-base-1\)/)
+    // `color` inherits resolved: each context class must recompute it, or a light
+    // island on a dark page inherits the page's near-white text
+    for (const selector of ['body', '.light', '.dark', '.edge-light', '.edge-dark', '.base-mode']) {
+      expect(rules.some(parts => parts.includes(selector)), selector).toBe(true)
+    }
   })
 
   it('the token has a value in every color-mode context', () => {
