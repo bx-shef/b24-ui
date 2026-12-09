@@ -6,10 +6,12 @@ import { describe, expect, it } from 'vitest'
 const root = resolve(__dirname, '../..')
 const plugin = readFileSync(join(root, 'docs/app/plugins/mdc-highlighter.client.ts'), 'utf-8')
 
-function mdcRuntime(): string {
+// Все установленные копии @nuxtjs/mdc: после обновления их может быть несколько версий.
+function mdcRuntimes(): string[] {
   const pnpm = join(root, 'node_modules/.pnpm')
-  const dir = readdirSync(pnpm).find(d => d.startsWith('@nuxtjs+mdc@'))
-  return readFileSync(join(pnpm, dir!, 'node_modules/@nuxtjs/mdc/dist/runtime/highlighter/rehype-nuxt.js'), 'utf-8')
+  return readdirSync(pnpm)
+    .filter(d => d.startsWith('@nuxtjs+mdc@'))
+    .map(d => readFileSync(join(pnpm, d, 'node_modules/@nuxtjs/mdc/dist/runtime/highlighter/rehype-nuxt.js'), 'utf-8'))
 }
 
 describe('docs: MDC highlights code in the browser', () => {
@@ -20,7 +22,9 @@ describe('docs: MDC highlights code in the browser', () => {
   })
 
   it('MDC still reads that flag (an upgrade that drops it brings the 414 back)', () => {
-    expect(mdcRuntime()).toContain('window.sessionStorage.getItem("mdc-shiki-highlighter") === "browser"')
+    const runtimes = mdcRuntimes()
+    expect(runtimes.length).toBeGreaterThan(0)
+    for (const code of runtimes) expect(code).toContain('window.sessionStorage.getItem("mdc-shiki-highlighter") === "browser"')
   })
 
   it('the server keeps its highlight route', () => {
