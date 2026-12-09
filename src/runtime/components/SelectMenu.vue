@@ -959,12 +959,6 @@ defineExpose({
                 />
               </ComboboxInput>
 
-              <ComboboxEmpty data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
-                <slot name="empty" :search-term="searchTerm">
-                  {{ searchTerm ? t('selectMenu.noMatch', { searchTerm }) : t('selectMenu.noData') }}
-                </slot>
-              </ComboboxEmpty>
-
               <div
                 :id="listboxId"
                 ref="viewportRef"
@@ -975,6 +969,12 @@ defineExpose({
                 data-slot="viewport"
                 :class="b24ui.viewport({ class: props.b24ui?.viewport })"
               >
+                <ComboboxEmpty data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
+                  <slot name="empty" :search-term="searchTerm">
+                    {{ searchTerm ? t('selectMenu.noMatch', { searchTerm }) : t('selectMenu.noData') }}
+                  </slot>
+                </ComboboxEmpty>
+
                 <template v-if="!!props.virtualize">
                   <ReuseCreateItemTemplate v-if="createItem && createItemPosition === 'top'" />
 

@@ -205,6 +205,14 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
       expect(await lint(code, 'a.vue')).toEqual([])
       expect((await lint(code, 'a.vue', { rules: { 'enforce-logical-properties': 'warn' } })).map(m => m.ruleId)).toContain('better-tailwindcss/enforce-logical-properties')
     })
+
+    it('preserves centering and block-axis utilities with a trailing important modifier', async () => {
+      const code = vue('<div class="left-1/2! md:hover:right-1/2! border-t! rounded-b! left-4!" />')
+      const messages = await lint(code, 'a.vue', { rules: { 'enforce-logical-properties': 'warn', 'no-conflicting-classes': 'off' } })
+
+      // only `left-4!` has a logical name; the ignored ones must not be reported
+      expect(messages.map(m => m.message)).toEqual([expect.stringContaining('inset-s-4!')])
+    })
   })
 
   describe('suggested tokens exist', () => {
