@@ -1,0 +1,278 @@
+[
+ {
+  "n": "templates-menu",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "home-cta-bottom",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "home-features",
+  "vp": "d",
+  "theme": "light",
+  "err": "locator.hover: Timeout 5000ms exceeded."
+ },
+ {
+  "n": "offers-quiz",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-error",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-sent",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "project-hero",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "project-steps",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "project-form",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "renovation-calc",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "renovation-compare",
+  "vp": "d",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "templates-menu",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "home-cta-bottom",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "home-features",
+  "vp": "d",
+  "theme": "dark",
+  "err": "locator.hover: Timeout 5000ms exceeded."
+ },
+ {
+  "n": "offers-quiz",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-error",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-sent",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "project-hero",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "project-steps",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "project-form",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "renovation-calc",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "renovation-compare",
+  "vp": "d",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "mobile-menu",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "templates-menu",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "home-cta-bottom",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "home-features",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "offers-quiz",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-error",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-sent",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "project-hero",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "project-steps",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "project-form",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "renovation-calc",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "renovation-compare",
+  "vp": "m",
+  "theme": "light",
+  "ok": 1
+ },
+ {
+  "n": "mobile-menu",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "templates-menu",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "home-cta-bottom",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "home-features",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "offers-quiz",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-error",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "offers-form-sent",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "project-hero",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "project-steps",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "project-form",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "renovation-calc",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ },
+ {
+  "n": "renovation-compare",
+  "vp": "m",
+  "theme": "dark",
+  "ok": 1
+ }
+]

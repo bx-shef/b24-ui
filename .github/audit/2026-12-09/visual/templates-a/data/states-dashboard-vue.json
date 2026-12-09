@@ -1,0 +1,746 @@
+[
+ {
+  "n": "nav-hover",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "nav-focus",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "team-menu",
+  "vp": "d",
+  "theme": "light",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "user-menu",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "about-template",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "search-palette",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "sidebar-collapsed",
+  "vp": "d",
+  "theme": "light",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "notifications",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "create-menu",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "date-range",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "period-select",
+  "vp": "d",
+  "theme": "light",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "home-table",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "chart-hover",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-row-hover",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal-errors",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-row-menu",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-filter",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-columns",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-delete-modal",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-search-focus",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-bottom",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "inbox-mail-open",
+  "vp": "d",
+  "theme": "light",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "inbox-unread-tab",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-top",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-bottom",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-members-top",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-members-bottom",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-top",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-bottom",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-security-top",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-security-bottom",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-input-focus",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "members-row-menu",
+  "vp": "d",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "nav-hover",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "nav-focus",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "team-menu",
+  "vp": "d",
+  "theme": "dark",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "user-menu",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "about-template",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "search-palette",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "sidebar-collapsed",
+  "vp": "d",
+  "theme": "dark",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "notifications",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "create-menu",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "date-range",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "period-select",
+  "vp": "d",
+  "theme": "dark",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "home-table",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "chart-hover",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-row-hover",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal-errors",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-row-menu",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-filter",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-columns",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-delete-modal",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-search-focus",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-bottom",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "inbox-mail-open",
+  "vp": "d",
+  "theme": "dark",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "inbox-unread-tab",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-top",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-bottom",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-members-top",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-members-bottom",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-top",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-bottom",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-security-top",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-security-bottom",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-input-focus",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "members-row-menu",
+  "vp": "d",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "mobile-menu",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "notifications",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "create-menu",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "date-range",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "period-select",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "home-table",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "chart-hover",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-row-hover",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal-errors",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-row-menu",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-filter",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-columns",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-delete-modal",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-search-focus",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "cust-bottom",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "inbox-mail-open",
+  "vp": "m",
+  "theme": "light",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "inbox-unread-tab",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-top",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-bottom",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-members-top",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-members-bottom",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-top",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-bottom",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-security-top",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-security-bottom",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "settings-input-focus",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "members-row-menu",
+  "vp": "m",
+  "theme": "light",
+  "ok": true
+ },
+ {
+  "n": "mobile-menu",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "notifications",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "create-menu",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "date-range",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "period-select",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "home-table",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "chart-hover",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-row-hover",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-add-modal-errors",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-row-menu",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-filter",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-columns",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-delete-modal",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-search-focus",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "cust-bottom",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "inbox-mail-open",
+  "vp": "m",
+  "theme": "dark",
+  "err": "locator.click: Timeout 30000ms exceeded."
+ },
+ {
+  "n": "inbox-unread-tab",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-top",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-bottom",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-members-top",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-members-bottom",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-top",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-notifications-bottom",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-security-top",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-security-bottom",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "settings-input-focus",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ },
+ {
+  "n": "members-row-menu",
+  "vp": "m",
+  "theme": "dark",
+  "ok": true
+ }
+]
