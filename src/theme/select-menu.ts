@@ -30,7 +30,8 @@ export default () => {
     variants: {
       virtualize: {
         true: {
-          viewport: 'p-1 isolate'
+          viewport: 'p-1 isolate',
+          empty: '-m-1'
         },
         false: {
           viewport: ''

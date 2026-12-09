@@ -895,18 +895,18 @@ defineExpose({
         <Component.Content data-slot="content" :class="b24ui.content({ class: props.b24ui?.content })" v-bind="contentProps" @focus-outside.prevent>
           <slot name="content-top" />
 
-          <Component.Empty data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
-            <slot name="empty" :search-term="searchTerm">
-              {{ searchTerm ? t('inputMenu.noMatch', { searchTerm }) : t('inputMenu.noData') }}
-            </slot>
-          </Component.Empty>
-
           <div
             ref="viewportRef"
             role="presentation"
             data-slot="viewport"
             :class="b24ui.viewport({ class: props.b24ui?.viewport })"
           >
+            <Component.Empty data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
+              <slot name="empty" :search-term="searchTerm">
+                {{ searchTerm ? t('inputMenu.noMatch', { searchTerm }) : t('inputMenu.noData') }}
+              </slot>
+            </Component.Empty>
+
             <template v-if="!!props.virtualize">
               <ReuseCreateItemTemplate v-if="createItem && createItemPosition === 'top'" />
 
