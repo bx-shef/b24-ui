@@ -166,14 +166,18 @@ function makeExplain() {
         />
       </template>
       <template #head-links>
-        <B24Button
-          v-if="chatEnabled"
-          icon="i-bx24-outline-ai-stars"
-          label="Объяснить с AI"
-          color="air-selection"
-          size="sm"
-          @click="makeExplain"
-        />
+        <!-- Только в браузере: включён ли чат, страница узнаёт у сервера после загрузки, а на тяжёлой
+             странице (DateTimePicker) шапка гидрируется позже ответа — кнопка расходилась с HTML (#303). -->
+        <ClientOnly>
+          <B24Button
+            v-if="chatEnabled"
+            icon="i-bx24-outline-ai-stars"
+            label="Объяснить с AI"
+            color="air-selection"
+            size="sm"
+            @click="makeExplain"
+          />
+        </ClientOnly>
 
         <PageHeaderLinks />
 
