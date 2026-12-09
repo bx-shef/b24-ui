@@ -7,7 +7,7 @@ import { withTrailingSlash } from 'ufo'
 
 export default defineMcpTool({
   title: 'Search Documentation',
-  description: 'Search documentation pages by title, description, or section. With no params, lists all pages.',
+  description: 'Search documentation pages by title, path, description, keywords (English and Russian), or section. With no params, lists all pages.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -15,7 +15,7 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: {
-    search: z.string().optional().describe('Search terms to filter pages by title, path or description. Every term has to match.'),
+    search: z.string().optional().describe('Search terms to filter pages by title, path, description or keywords. Every term has to match.'),
     section: z.string().optional().describe('Filter by documentation section (e.g., "getting-started", "components", "composables")')
   },
   inputExamples: [
@@ -30,7 +30,7 @@ export default defineMcpTool({
     const config = useRuntimeConfig()
 
     let query = queryCollection(event, 'docs')
-      .select('title', 'description', 'path')
+      .select('title', 'description', 'path', 'keywords')
 
     if (section) {
       query = query.where('path', 'LIKE', `/docs/${section}/%`)

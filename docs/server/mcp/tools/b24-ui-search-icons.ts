@@ -1,6 +1,7 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
+import { createError } from 'h3'
 import { z } from 'zod'
-import { searchBx24Icons } from '../../utils/bx24Icons'
+import { bx24FilterError, searchBx24Icons } from '../../utils/bx24Icons'
 import { withIconsKnowledge } from '../../utils/knowledge'
 
 // Форк: коллекция bx24 (bx-shef/b24-icons), а не Iconify API, как у nuxt/ui — bx24 там нет. bx-shef/b24-ui#75.
@@ -16,8 +17,8 @@ export default defineMcpTool({
   inputSchema: {
     query: z.string().describe('Search query in Russian or English, or an old component name (e.g. "корзина", "arrow down", "CheckLIcon")'),
     limit: z.number().min(1).max(200).optional().describe('Maximum number of icon groups (default: 32)'),
-    set: z.string().optional().describe('Only icons that have a variant in this set: outline, solid, main, actions, crm, editor, file-type, social, common-service, …'),
-    theme: z.string().optional().describe('Only icons in this catalog theme (Russian title, e.g. "Стрелки и навигация")')
+    set: z.string().optional().describe('Only icons that have a variant in this set: outline, solid, main, actions, crm, editor, file-type, social, common-service, … An unknown set is an error listing the known ones.'),
+    theme: z.string().optional().describe('Only icons in this catalog theme (exact Russian title, e.g. "Стрелки и навигация"). An unknown theme is an error listing the known ones.')
   },
   inputExamples: [
     { query: 'корзина' },
@@ -26,6 +27,9 @@ export default defineMcpTool({
   ],
   cache: '1h',
   handler({ query, limit, set, theme }) {
+    // Неизвестный набор или тема — ошибка со списком допустимых, а не пустой ответ (#300)
+    const error = bx24FilterError({ set, theme })
+    if (error) throw createError({ status: 400, message: error })
     return withIconsKnowledge(searchBx24Icons(query, { limit, set, theme }))
   }
 })
