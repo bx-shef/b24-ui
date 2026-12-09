@@ -1,0 +1,4073 @@
+[
+ {
+  "site": "b24-ui",
+  "path": "/",
+  "url": "https://b24-ui.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 293825,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24",
+  "titleLen": 53,
+  "titleCount": 1,
+  "description": "140+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.",
+  "descLen": 110,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-ui.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Bitrix24 UI"
+  ],
+  "og": {
+   "title": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24",
+   "description": "140+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.",
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "url": "https://b24-ui.bx-shef.by/",
+   "type": null,
+   "site_name": "Bitrix24 UI",
+   "locale": null,
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "SoftwareApplication",
+     "ImageObject",
+     "Organization"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon-32.png",
+    "type": "image/png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/apple-touch-icon.png"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-ui.bx-shef.by/raw/index.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "status": 200,
+   "ctype": "image/jpeg",
+   "bytes": 69459,
+   "sha1": "6b51b951bfbf",
+   "type": "jpeg",
+   "h": 630,
+   "w": 1200,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-ui.jpg"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-ui.bx-shef.by/",
+   "title": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Bitrix24 UI",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-ui.bx-shef.by/"
+   ],
+   "description": "140+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.",
+   "ogTitle": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24"
+  }
+ },
+ {
+  "site": "b24-ui",
+  "path": "/templates/",
+  "url": "https://b24-ui.bx-shef.by/templates/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 253161,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Шаблоны Bitrix24 UI - Bitrix24 UI",
+  "titleLen": 33,
+  "titleCount": 1,
+  "description": "Одиннадцать готовых шаблонов на Nuxt и Vue — переносы оригинальных Nuxt UI Templates на Bitrix24 UI: у каждого живое демо, свой репозиторий и README.",
+  "descLen": 149,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-ui.bx-shef.by/templates/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Запускайте быстрее с шаблонами Bitrix24 UI"
+  ],
+  "og": {
+   "title": "Шаблоны Bitrix24 UI - Bitrix24 UI",
+   "description": "Одиннадцать готовых шаблонов на Nuxt и Vue — переносы оригинальных Nuxt UI Templates на Bitrix24 UI: у каждого живое демо, свой репозиторий и README.",
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "url": "https://b24-ui.bx-shef.by/templates/",
+   "type": null,
+   "site_name": "Bitrix24 UI",
+   "locale": null,
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "ImageObject",
+     "Organization"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon-32.png",
+    "type": "image/png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/apple-touch-icon.png"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "status": 200,
+   "ctype": "image/jpeg",
+   "bytes": 69459,
+   "sha1": "6b51b951bfbf",
+   "type": "jpeg",
+   "h": 630,
+   "w": 1200,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-ui.jpg"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-ui.bx-shef.by/templates/",
+   "title": "Шаблоны Bitrix24 UI - Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Запускайте быстрее\nс шаблонами Bitrix24 UI",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-ui.bx-shef.by/templates/"
+   ],
+   "description": "Одиннадцать готовых шаблонов на Nuxt и Vue — переносы оригинальных Nuxt UI Templates на Bitrix24 UI: у каждого живое демо, свой репозиторий и README.",
+   "ogTitle": "Шаблоны Bitrix24 UI - Bitrix24 UI"
+  }
+ },
+ {
+  "site": "b24-ui",
+  "path": "/docs/getting-started/installation/nuxt/",
+  "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 460475,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Установка - Bitrix24 UI",
+  "titleLen": 23,
+  "titleCount": 1,
+  "description": "Как установить и настроить Bitrix24 UI в приложении на Nuxt.",
+  "descLen": 60,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Установка"
+  ],
+  "og": {
+   "title": "Установка - Bitrix24 UI",
+   "description": "Как установить и настроить Bitrix24 UI в приложении на Nuxt.",
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+   "type": null,
+   "site_name": "Bitrix24 UI",
+   "locale": null,
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "Article+TechArticle",
+     "BreadcrumbList",
+     "ImageObject",
+     "Organization",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon-32.png",
+    "type": "image/png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/apple-touch-icon.png"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-ui.bx-shef.by/raw/docs/getting-started/installation/nuxt.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "status": 200,
+   "ctype": "image/jpeg",
+   "bytes": 69459,
+   "sha1": "6b51b951bfbf",
+   "type": "jpeg",
+   "h": 630,
+   "w": 1200,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-ui.jpg"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+   "title": "Установка - Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Установка",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/"
+   ],
+   "description": "Как установить и настроить Bitrix24 UI в приложении на Nuxt.",
+   "ogTitle": "Установка - Bitrix24 UI"
+  }
+ },
+ {
+  "site": "b24-ui",
+  "path": "/docs/components/",
+  "url": "https://b24-ui.bx-shef.by/docs/components/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 726744,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Компоненты Vue - Bitrix24 UI",
+  "titleLen": 28,
+  "titleCount": 1,
+  "description": "Создавайте эффектные, доступные и адаптивные интерфейсы с помощью набора из 150+ компонентов Vue на основе Tailwind CSS и Reka UI.",
+  "descLen": 130,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-ui.bx-shef.by/docs/components/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Компоненты"
+  ],
+  "og": {
+   "title": "Компоненты Vue - Bitrix24 UI",
+   "description": "Создавайте эффектные, доступные и адаптивные интерфейсы с помощью набора из 150+ компонентов Vue на основе Tailwind CSS и Reka UI.",
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "url": "https://b24-ui.bx-shef.by/docs/components/",
+   "type": null,
+   "site_name": "Bitrix24 UI",
+   "locale": null,
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "Article+TechArticle",
+     "BreadcrumbList",
+     "ImageObject",
+     "Organization",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon-32.png",
+    "type": "image/png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/apple-touch-icon.png"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-ui.bx-shef.by/raw/docs/components.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "status": 200,
+   "ctype": "image/jpeg",
+   "bytes": 69459,
+   "sha1": "6b51b951bfbf",
+   "type": "jpeg",
+   "h": 630,
+   "w": 1200,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-ui.jpg"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-ui.bx-shef.by/docs/components/",
+   "title": "Компоненты Vue - Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Компоненты",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-ui.bx-shef.by/docs/components/"
+   ],
+   "description": "Создавайте эффектные, доступные и адаптивные интерфейсы с помощью набора из 150+ компонентов Vue на основе Tailwind CSS и Reka UI.",
+   "ogTitle": "Компоненты Vue - Bitrix24 UI"
+  }
+ },
+ {
+  "site": "b24-ui",
+  "path": "/docs/components/button/",
+  "url": "https://b24-ui.bx-shef.by/docs/components/button/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 988905,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Компонент Button - Bitrix24 UI",
+  "titleLen": 30,
+  "titleCount": 1,
+  "description": "Кнопка-ссылка или кнопка, выполняющая действие.",
+  "descLen": 47,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-ui.bx-shef.by/docs/components/button/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Button"
+  ],
+  "og": {
+   "title": "Компонент Button - Bitrix24 UI",
+   "description": "Кнопка-ссылка или кнопка, выполняющая действие.",
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "url": "https://b24-ui.bx-shef.by/docs/components/button/",
+   "type": null,
+   "site_name": "Bitrix24 UI",
+   "locale": null,
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "Article+TechArticle",
+     "BreadcrumbList",
+     "ImageObject",
+     "Organization",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon-32.png",
+    "type": "image/png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/apple-touch-icon.png"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-ui.bx-shef.by/raw/docs/components/button.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "status": 200,
+   "ctype": "image/jpeg",
+   "bytes": 69459,
+   "sha1": "6b51b951bfbf",
+   "type": "jpeg",
+   "h": 630,
+   "w": 1200,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-ui.jpg"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-ui.bx-shef.by/docs/components/button/",
+   "title": "Компонент Button - Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Button",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-ui.bx-shef.by/docs/components/button/"
+   ],
+   "description": "Кнопка-ссылка или кнопка, выполняющая действие.",
+   "ogTitle": "Компонент Button - Bitrix24 UI"
+  }
+ },
+ {
+  "site": "b24-ui",
+  "path": "/showcase/",
+  "url": "https://b24-ui.bx-shef.by/showcase/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 116165,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Витрина - Bitrix24 UI",
+  "titleLen": 21,
+  "titleCount": 1,
+  "description": "Посмотрите на проекты, созданные на Bitrix24 UI.",
+  "descLen": 48,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-ui.bx-shef.by/showcase/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [],
+  "og": {
+   "title": "Витрина - Bitrix24 UI",
+   "description": "Посмотрите на проекты, созданные на Bitrix24 UI.",
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "url": "https://b24-ui.bx-shef.by/showcase/",
+   "type": null,
+   "site_name": "Bitrix24 UI",
+   "locale": null,
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-ui.bx-shef.by/og-image.jpg"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "ImageObject",
+     "Organization"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon-32.png",
+    "type": "image/png",
+    "sizes": "32x32"
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/apple-touch-icon.png"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://b24-ui.bx-shef.by/og-image.jpg",
+   "status": 200,
+   "ctype": "image/jpeg",
+   "bytes": 69459,
+   "sha1": "6b51b951bfbf",
+   "type": "jpeg",
+   "h": 630,
+   "w": 1200,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-ui.jpg"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-ui.bx-shef.by/showcase/",
+   "title": "Витрина - Bitrix24 UI",
+   "lang": "ru",
+   "h1": [],
+   "canonical": [
+    "https://b24-ui.bx-shef.by/showcase/"
+   ],
+   "description": "Посмотрите на проекты, созданные на Bitrix24 UI.",
+   "ogTitle": "Витрина - Bitrix24 UI"
+  }
+ },
+ {
+  "site": "b24-js-sdk",
+  "path": "/",
+  "url": "https://b24-js-sdk.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 231473,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "bx-shef JS SDK - JS SDK для Битрикс24",
+  "titleLen": 37,
+  "titleCount": 1,
+  "description": "JS SDK Битрикс24 для работы с REST API Битрикс24 в локальных и промышленных приложениях или через вебхуки.",
+  "descLen": 106,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-js-sdk.bx-shef.by"
+  ],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [
+   "REST API Битрикс24 на TypeScript"
+  ],
+  "og": {
+   "title": "bx-shef JS SDK - JS SDK для Битрикс24",
+   "description": "JS SDK Битрикс24 для работы с REST API Битрикс24 в локальных и промышленных приложениях или через вебхуки.",
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "url": "https://b24-js-sdk.bx-shef.by",
+   "type": "website",
+   "site_name": "JS SDK для Битрикс24",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "JS SDK для REST API Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "SoftwareApplication",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-js-sdk.bx-shef.by/raw/index.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 352350,
+   "sha1": "9c1f45653a26",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-js-sdk.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-js-sdk.bx-shef.by/",
+   "title": "bx-shef JS SDK - JS SDK для Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "REST API Битрикс24 на TypeScript",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-js-sdk.bx-shef.by/"
+   ],
+   "description": "JS SDK Битрикс24 для работы с REST API Битрикс24 в локальных и промышленных приложениях или через вебхуки.",
+   "ogTitle": "bx-shef JS SDK - JS SDK для Битрикс24"
+  }
+ },
+ {
+  "site": "b24-js-sdk",
+  "path": "/docs/getting-started/installation/nodejs",
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/nodejs",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 320641,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Проект на Node.js - JS SDK для Битрикс24",
+  "titleLen": 40,
+  "titleCount": 1,
+  "description": "Руководство по установке JS SDK Битрикс24 в приложения на Node.js.",
+  "descLen": 66,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/nodejs"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Проект на Node.js"
+  ],
+  "og": {
+   "title": "Проект на Node.js - JS SDK для Битрикс24",
+   "description": "Руководство по установке JS SDK Битрикс24 в приложения на Node.js.",
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/nodejs",
+   "type": "website",
+   "site_name": "JS SDK для Битрикс24",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "JS SDK для REST API Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "Article+TechArticle",
+     "BreadcrumbList",
+     "ImageObject",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/nodejs.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 352350,
+   "sha1": "9c1f45653a26",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-js-sdk.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/nodejs",
+   "title": "Проект на Node.js - JS SDK для Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Проект на Node.js",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/nodejs"
+   ],
+   "description": "Руководство по установке JS SDK Битрикс24 в приложения на Node.js.",
+   "ogTitle": "Проект на Node.js - JS SDK для Битрикс24"
+  }
+ },
+ {
+  "site": "b24-js-sdk",
+  "path": "/docs/actions",
+  "url": "https://b24-js-sdk.bx-shef.by/docs/actions",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 245808,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Действия - JS SDK для Битрикс24",
+  "titleLen": 31,
+  "titleCount": 1,
+  "description": "Действия SDK для вызова REST API Битрикс24: одиночные вызовы, постраничная выборка, пакеты команд и руководства по выбору метода, фильтрации и ошибкам.",
+  "descLen": 151,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-js-sdk.bx-shef.by/docs/actions"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Действия"
+  ],
+  "og": {
+   "title": "Действия - JS SDK для Битрикс24",
+   "description": "Действия SDK для вызова REST API Битрикс24: одиночные вызовы, постраничная выборка, пакеты команд и руководства по выбору метода, фильтрации и ошибкам.",
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "url": "https://b24-js-sdk.bx-shef.by/docs/actions",
+   "type": "website",
+   "site_name": "JS SDK для Битрикс24",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "JS SDK для REST API Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "Article+TechArticle",
+     "BreadcrumbList",
+     "ImageObject",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-js-sdk.bx-shef.by/raw/docs/actions.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 352350,
+   "sha1": "9c1f45653a26",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-js-sdk.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-js-sdk.bx-shef.by/docs/actions",
+   "title": "Действия - JS SDK для Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Действия",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-js-sdk.bx-shef.by/docs/actions"
+   ],
+   "description": "Действия SDK для вызова REST API Битрикс24: одиночные вызовы, постраничная выборка, пакеты команд и руководства по выбору метода, фильтрации и ошибкам.",
+   "ogTitle": "Действия - JS SDK для Битрикс24"
+  }
+ },
+ {
+  "site": "b24-js-sdk",
+  "path": "/docs/actions/call",
+  "url": "https://b24-js-sdk.bx-shef.by/docs/actions/call",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 737065,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Call.make - JS SDK для Битрикс24",
+  "titleLen": 32,
+  "titleCount": 1,
+  "description": "Метод для вызова REST API Битрикс24 версий 2 и 3: один запрос к одному методу.",
+  "descLen": 78,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-js-sdk.bx-shef.by/docs/actions/call"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Call.make"
+  ],
+  "og": {
+   "title": "Call.make - JS SDK для Битрикс24",
+   "description": "Метод для вызова REST API Битрикс24 версий 2 и 3: один запрос к одному методу.",
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "url": "https://b24-js-sdk.bx-shef.by/docs/actions/call",
+   "type": "website",
+   "site_name": "JS SDK для Битрикс24",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "JS SDK для REST API Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "Article+TechArticle",
+     "BreadcrumbList",
+     "ImageObject",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "https://b24-js-sdk.bx-shef.by/raw/docs/actions/call.md",
+    "type": "text/markdown"
+   }
+  ],
+  "ogImage": {
+   "url": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 352350,
+   "sha1": "9c1f45653a26",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-js-sdk.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-js-sdk.bx-shef.by/docs/actions/call",
+   "title": "Call.make - JS SDK для Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Call.make",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-js-sdk.bx-shef.by/docs/actions/call"
+   ],
+   "description": "Метод для вызова REST API Битрикс24 версий 2 и 3: один запрос к одному методу.",
+   "ogTitle": "Call.make - JS SDK для Битрикс24"
+  }
+ },
+ {
+  "site": "b24-js-sdk",
+  "path": "/request",
+  "url": "https://b24-js-sdk.bx-shef.by/request",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 126071,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заявка на разработку - JS SDK для Битрикс24",
+  "titleLen": 43,
+  "titleCount": 1,
+  "description": "Нужна интеграция с Битрикс24, доработка, приложение или помощь со SDK — опишите задачу, мы свяжемся с вами.",
+  "descLen": 107,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-js-sdk.bx-shef.by/request"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Заявка на разработку"
+  ],
+  "og": {
+   "title": "Заявка на разработку - JS SDK для Битрикс24",
+   "description": "Нужна интеграция с Битрикс24, доработка, приложение или помощь со SDK — опишите задачу, мы свяжемся с вами.",
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "url": "https://b24-js-sdk.bx-shef.by/request",
+   "type": "website",
+   "site_name": "JS SDK для Битрикс24",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "JS SDK для REST API Битрикс24"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://b24-js-sdk.bx-shef.by/og-image.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite",
+     "WebPage",
+     "Organization",
+     "ImageObject"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "type": "image/x-icon"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://b24-js-sdk.bx-shef.by/og-image.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 352350,
+   "sha1": "9c1f45653a26",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-b24-js-sdk.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://b24-js-sdk.bx-shef.by/request",
+   "title": "Заявка на разработку - JS SDK для Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Заявка на разработку",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-js-sdk.bx-shef.by/request"
+   ],
+   "description": "Нужна интеграция с Битрикс24, доработка, приложение или помощь со SDK — опишите задачу, мы свяжемся с вами.",
+   "ogTitle": "Заявка на разработку - JS SDK для Битрикс24"
+  }
+ },
+ {
+  "site": "b24-icons",
+  "path": "/",
+  "url": "https://b24-icons.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 79059,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "bx24 icons — иконки Битрикс24",
+  "titleLen": 29,
+  "titleCount": 1,
+  "description": "Иконки Битрикс24 как коллекция Iconify bx24: поиск по-русски и по-английски, темы, имена для Nuxt, b24-ui, Vue, React и SVG.",
+  "descLen": 124,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-icons.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Иконки Битрикс24"
+  ],
+  "og": {
+   "title": "bx24 icons — иконки Битрикс24",
+   "description": "Иконки Битрикс24 как коллекция Iconify bx24: поиск, темы, имена для Nuxt, b24-ui, Vue, React и SVG.",
+   "image": null,
+   "url": "https://b24-icons.bx-shef.by/",
+   "type": "website",
+   "site_name": null,
+   "locale": null,
+   "image:width": null,
+   "image:height": null,
+   "image:alt": null
+  },
+  "twitter": {
+   "card": null,
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "/raw/index.md",
+    "type": "text/markdown"
+   }
+  ],
+  "rendered": {
+   "url": "https://b24-icons.bx-shef.by/",
+   "title": "bx24 icons — иконки Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Иконки Битрикс24",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-icons.bx-shef.by/"
+   ],
+   "description": "Иконки Битрикс24 как коллекция Iconify bx24: поиск по-русски и по-английски, темы, имена для Nuxt, b24-ui, Vue, React и SVG.",
+   "ogTitle": "bx24 icons — иконки Битрикс24"
+  }
+ },
+ {
+  "site": "b24-icons",
+  "path": "/icons/",
+  "url": "https://b24-icons.bx-shef.by/icons/",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 369636,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Все иконки bx24 списком — иконки Битрикс24",
+  "titleLen": 42,
+  "titleCount": 1,
+  "description": "Полный список 1687 иконок коллекции bx24 по алфавиту: ссылки на страницы с SVG и примерами для Nuxt, b24-ui, Vue и React.",
+  "descLen": 121,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-icons.bx-shef.by/icons/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Все иконки списком"
+  ],
+  "og": {
+   "title": "bx24 icons — иконки Битрикс24",
+   "description": "Иконки Битрикс24 как коллекция Iconify bx24: поиск, темы, имена для Nuxt, b24-ui, Vue, React и SVG.",
+   "image": null,
+   "url": "https://b24-icons.bx-shef.by/",
+   "type": "website",
+   "site_name": null,
+   "locale": null,
+   "image:width": null,
+   "image:height": null,
+   "image:alt": null
+  },
+  "twitter": {
+   "card": null,
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   }
+  ],
+  "alternates": [],
+  "rendered": {
+   "url": "https://b24-icons.bx-shef.by/icons/",
+   "title": "Все иконки bx24 списком — иконки Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Все иконки списком",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-icons.bx-shef.by/icons/"
+   ],
+   "description": "Полный список 1687 иконок коллекции bx24 по алфавиту: ссылки на страницы с SVG и примерами для Nuxt, b24-ui, Vue и React.",
+   "ogTitle": "bx24 icons — иконки Битрикс24"
+  }
+ },
+ {
+  "site": "b24-icons",
+  "path": "/ai",
+  "url": "https://b24-icons.bx-shef.by/ai",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 59071,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Иконки bx24 для AI-агентов — MCP, Skills, llms.txt, справочник",
+  "titleLen": 62,
+  "titleCount": 1,
+  "description": "Как AI-агенту найти и подключить иконки Битрикс24 bx24: MCP-сервер и навыки b24-ui, llms.txt, codemod перехода со старой библиотеки, справочник для b24-ui, Nuxt, Vue и React.",
+  "descLen": 174,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-icons.bx-shef.by/ai"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Иконки bx24 для AI-агентов"
+  ],
+  "og": {
+   "title": "bx24 icons — иконки Битрикс24",
+   "description": "Иконки Битрикс24 как коллекция Iconify bx24: поиск, темы, имена для Nuxt, b24-ui, Vue, React и SVG.",
+   "image": null,
+   "url": "https://b24-icons.bx-shef.by/",
+   "type": "website",
+   "site_name": null,
+   "locale": null,
+   "image:width": null,
+   "image:height": null,
+   "image:alt": null
+  },
+  "twitter": {
+   "card": null,
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   }
+  ],
+  "alternates": [
+   {
+    "rel": "alternate",
+    "href": "/raw/ai.md",
+    "type": "text/markdown"
+   }
+  ],
+  "rendered": {
+   "url": "https://b24-icons.bx-shef.by/ai",
+   "title": "Иконки bx24 для AI-агентов — MCP, Skills, llms.txt, справочник",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Иконки bx24 для AI-агентов",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-icons.bx-shef.by/ai"
+   ],
+   "description": "Как AI-агенту найти и подключить иконки Битрикс24 bx24: MCP-сервер и навыки b24-ui, llms.txt, codemod перехода со старой библиотеки, справочник для b24-ui, Nuxt, Vue и React.",
+   "ogTitle": "bx24 icons — иконки Битрикс24"
+  }
+ },
+ {
+  "site": "b24-icons",
+  "path": "/icons/actions-arrow-down",
+  "url": "https://b24-icons.bx-shef.by/icons/actions-arrow-down",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 68988,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "actions-arrow-down — иконка bx24 для Битрикс24",
+  "titleLen": 46,
+  "titleCount": 1,
+  "description": "Иконка actions-arrow-down коллекции bx24: стрелка, вниз, направление, нижний, pointer, bottom, direction, lower. Имя для Nuxt и b24-ui — i-bx24-actions-arrow-down, SVG, примеры для Vue и React.",
+  "descLen": 193,
+  "descCount": 1,
+  "canonical": [
+   "https://b24-icons.bx-shef.by/icons/actions-arrow-down"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "actions-arrow-down"
+  ],
+  "og": {
+   "title": "actions-arrow-down — иконка bx24",
+   "description": "Иконка actions-arrow-down коллекции bx24 для Nuxt, b24-ui, Vue, React и SVG.",
+   "image": null,
+   "url": "https://b24-icons.bx-shef.by/icons/actions-arrow-down",
+   "type": "website",
+   "site_name": null,
+   "locale": null,
+   "image:width": null,
+   "image:height": null,
+   "image:alt": null
+  },
+  "twitter": {
+   "card": null,
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "type": "image/svg+xml"
+   }
+  ],
+  "alternates": [],
+  "rendered": {
+   "url": "https://b24-icons.bx-shef.by/icons/actions-arrow-down",
+   "title": "actions-arrow-down — иконка bx24 для Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "actions-arrow-down",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://b24-icons.bx-shef.by/icons/actions-arrow-down"
+   ],
+   "description": "Иконка actions-arrow-down коллекции bx24: стрелка, вниз, направление, нижний, pointer, bottom, direction, lower. Имя для Nuxt и b24-ui — i-bx24-actions-arrow-down, SVG, примеры для Vue и React.",
+   "ogTitle": "actions-arrow-down — иконка bx24"
+  }
+ },
+ {
+  "site": "starter",
+  "path": "/",
+  "url": "https://starter.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 49134,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "titleLen": 35,
+  "titleCount": 1,
+  "description": "Готовая основа приложения на Nuxt и Bitrix24 UI. Собирайте быстрые и доступные интерфейсы из компонентов библиотеки.",
+  "descLen": 116,
+  "descCount": 1,
+  "canonical": [
+   "https://starter.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Стартовый шаблон Nuxt"
+  ],
+  "og": {
+   "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+   "description": "Готовая основа приложения на Nuxt и Bitrix24 UI. Собирайте быстрые и доступные интерфейсы из компонентов библиотеки.",
+   "image": "https://starter.templates.bx-shef.by/og.png",
+   "url": "https://starter.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Bitrix24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Стартовый шаблон Nuxt · Bitrix24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://starter.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 41922,
+   "sha1": "2beb63d3196a",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-starter.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://starter.templates.bx-shef.by/",
+   "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Стартовый шаблон Nuxt",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://starter.templates.bx-shef.by/"
+   ],
+   "description": "Готовая основа приложения на Nuxt и Bitrix24 UI. Собирайте быстрые и доступные интерфейсы из компонентов библиотеки.",
+   "ogTitle": "Стартовый шаблон Nuxt · Bitrix24 UI"
+  }
+ },
+ {
+  "site": "starter-vue",
+  "path": "/",
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 2530,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "titleLen": 34,
+  "titleCount": 1,
+  "description": "Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI. Инструкция по установке, возможности и исходный код.",
+  "descLen": 111,
+  "descCount": 1,
+  "canonical": [
+   "https://starter-vue.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Стартовый шаблон Vue"
+  ],
+  "og": {
+   "title": "Стартовый шаблон Vue · Bitrix24 UI",
+   "description": "Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI. Инструкция по установке, возможности и исходный код.",
+   "image": "https://starter-vue.templates.bx-shef.by/og.png",
+   "url": "https://starter-vue.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Bitrix24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Стартовый шаблон Vue на Bitrix24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": [
+   "#ffffff"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://starter-vue.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 37624,
+   "sha1": "ccf8819d28da",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-starter-vue.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://starter-vue.templates.bx-shef.by/",
+   "title": "Стартовый шаблон Vue · Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Стартовый шаблон Vue",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://starter-vue.templates.bx-shef.by/"
+   ],
+   "description": "Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI. Инструкция по установке, возможности и исходный код.",
+   "ogTitle": "Стартовый шаблон Vue · Bitrix24 UI"
+  }
+ },
+ {
+  "site": "dashboard",
+  "path": "/",
+  "url": "https://dashboard.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 108821,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы интернет-магазина · Лавка заказов",
+  "titleLen": 40,
+  "titleCount": 1,
+  "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+  "descLen": 108,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Обзор"
+  ],
+  "og": {
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "image": "https://dashboard.templates.bx-shef.by/og.png",
+   "url": "https://dashboard.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Лавка заказов",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы интернет-магазина — Торговля"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 102420,
+   "sha1": "b8e83ec6ad36",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard.templates.bx-shef.by/",
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Обзор",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard.templates.bx-shef.by/"
+   ],
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "ogTitle": "Заказы интернет-магазина · Лавка заказов"
+  }
+ },
+ {
+  "site": "dashboard",
+  "path": "/inbox",
+  "url": "https://dashboard.templates.bx-shef.by/inbox",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 88888,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы интернет-магазина · Лавка заказов",
+  "titleLen": 40,
+  "titleCount": 1,
+  "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+  "descLen": 108,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard.templates.bx-shef.by/inbox"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Входящие"
+  ],
+  "og": {
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "image": "https://dashboard.templates.bx-shef.by/og.png",
+   "url": "https://dashboard.templates.bx-shef.by/inbox",
+   "type": "website",
+   "site_name": "Лавка заказов",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы интернет-магазина — Торговля"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 102420,
+   "sha1": "b8e83ec6ad36",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard.templates.bx-shef.by/inbox",
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Входящие",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard.templates.bx-shef.by/inbox"
+   ],
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "ogTitle": "Заказы интернет-магазина · Лавка заказов"
+  }
+ },
+ {
+  "site": "dashboard",
+  "path": "/customers",
+  "url": "https://dashboard.templates.bx-shef.by/customers",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 156990,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы интернет-магазина · Лавка заказов",
+  "titleLen": 40,
+  "titleCount": 1,
+  "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+  "descLen": 108,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard.templates.bx-shef.by/customers"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Клиенты"
+  ],
+  "og": {
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "image": "https://dashboard.templates.bx-shef.by/og.png",
+   "url": "https://dashboard.templates.bx-shef.by/customers",
+   "type": "website",
+   "site_name": "Лавка заказов",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы интернет-магазина — Торговля"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 102420,
+   "sha1": "b8e83ec6ad36",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard.templates.bx-shef.by/customers",
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Клиенты",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard.templates.bx-shef.by/customers"
+   ],
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "ogTitle": "Заказы интернет-магазина · Лавка заказов"
+  }
+ },
+ {
+  "site": "dashboard",
+  "path": "/settings",
+  "url": "https://dashboard.templates.bx-shef.by/settings",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 83754,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы интернет-магазина · Лавка заказов",
+  "titleLen": 40,
+  "titleCount": 1,
+  "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+  "descLen": 108,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard.templates.bx-shef.by/settings"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Настройки"
+  ],
+  "og": {
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "image": "https://dashboard.templates.bx-shef.by/og.png",
+   "url": "https://dashboard.templates.bx-shef.by/settings",
+   "type": "website",
+   "site_name": "Лавка заказов",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы интернет-магазина — Торговля"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 102420,
+   "sha1": "b8e83ec6ad36",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard.templates.bx-shef.by/settings",
+   "title": "Заказы интернет-магазина · Лавка заказов",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Настройки",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard.templates.bx-shef.by/settings"
+   ],
+   "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды.",
+   "ogTitle": "Заказы интернет-магазина · Лавка заказов"
+  }
+ },
+ {
+  "site": "dashboard-vue",
+  "path": "/",
+  "url": "https://dashboard-vue.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 6121,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "titleLen": 43,
+  "titleCount": 1,
+  "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+  "descLen": 80,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard-vue.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Заказы мебельной мастерской"
+  ],
+  "og": {
+   "title": "Заказы мебельной мастерской · Контур мебели",
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "image": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "url": "https://dashboard-vue.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Контур мебели",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы мебельной мастерской — Мебельная мастерская"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 97057,
+   "sha1": "7e9497abf573",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard-vue.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/",
+   "title": "Заказы мебельной мастерской · Контур мебели",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Обзор",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard-vue.templates.bx-shef.by/"
+   ],
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "ogTitle": "Заказы мебельной мастерской · Контур мебели"
+  }
+ },
+ {
+  "site": "dashboard-vue",
+  "path": "/inbox",
+  "url": "https://dashboard-vue.templates.bx-shef.by/inbox",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 6121,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "titleLen": 43,
+  "titleCount": 1,
+  "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+  "descLen": 80,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard-vue.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [
+   "Заказы мебельной мастерской"
+  ],
+  "og": {
+   "title": "Заказы мебельной мастерской · Контур мебели",
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "image": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "url": "https://dashboard-vue.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Контур мебели",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы мебельной мастерской — Мебельная мастерская"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 97057,
+   "sha1": "7e9497abf573",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard-vue.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/inbox",
+   "title": "Входящие · Контур мебели",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Входящие",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard-vue.templates.bx-shef.by/inbox"
+   ],
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "ogTitle": "Входящие · Контур мебели"
+  }
+ },
+ {
+  "site": "dashboard-vue",
+  "path": "/customers",
+  "url": "https://dashboard-vue.templates.bx-shef.by/customers",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 6121,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "titleLen": 43,
+  "titleCount": 1,
+  "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+  "descLen": 80,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard-vue.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [
+   "Заказы мебельной мастерской"
+  ],
+  "og": {
+   "title": "Заказы мебельной мастерской · Контур мебели",
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "image": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "url": "https://dashboard-vue.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Контур мебели",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы мебельной мастерской — Мебельная мастерская"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 97057,
+   "sha1": "7e9497abf573",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard-vue.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/customers",
+   "title": "Клиенты · Контур мебели",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Клиенты",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard-vue.templates.bx-shef.by/customers"
+   ],
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "ogTitle": "Клиенты · Контур мебели"
+  }
+ },
+ {
+  "site": "dashboard-vue",
+  "path": "/settings",
+  "url": "https://dashboard-vue.templates.bx-shef.by/settings",
+  "status": 200,
+  "ctype": "text/html",
+  "redirect": null,
+  "bytes": 6121,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "titleLen": 43,
+  "titleCount": 1,
+  "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+  "descLen": 80,
+  "descCount": 1,
+  "canonical": [
+   "https://dashboard-vue.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [
+   "Заказы мебельной мастерской"
+  ],
+  "og": {
+   "title": "Заказы мебельной мастерской · Контур мебели",
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "image": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "url": "https://dashboard-vue.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Контур мебели",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Заказы мебельной мастерской — Мебельная мастерская"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 97057,
+   "sha1": "7e9497abf573",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-dashboard-vue.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://dashboard-vue.templates.bx-shef.by/settings",
+   "title": "Профиль · Контур мебели",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Настройки",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://dashboard-vue.templates.bx-shef.by/settings"
+   ],
+   "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+   "ogTitle": "Профиль · Контур мебели"
+  }
+ },
+ {
+  "site": "docs",
+  "path": "/",
+  "url": "https://docs.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 167202,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Документация Битрикс24 UI",
+  "titleLen": 25,
+  "titleCount": 1,
+  "description": "Создайте базу знаний для команды на компонентах Битрикс24 UI и Nuxt Content.",
+  "descLen": 76,
+  "descCount": 1,
+  "canonical": [
+   "https://docs.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Создайте свою базу знаний"
+  ],
+  "og": {
+   "title": "Документация Битрикс24 UI",
+   "description": "Создайте базу знаний для команды на компонентах Битрикс24 UI и Nuxt Content.",
+   "image": "https://docs.templates.bx-shef.by/og.png",
+   "url": "https://docs.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Документация Битрикс24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Главная страница документации Битрикс24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://docs.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 89601,
+   "sha1": "6bddb5ec4f6f",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-docs.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://docs.templates.bx-shef.by/",
+   "title": "Документация Битрикс24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Создайте свою базу знаний",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://docs.templates.bx-shef.by/"
+   ],
+   "description": "Создайте базу знаний для команды на компонентах Битрикс24 UI и Nuxt Content.",
+   "ogTitle": "Документация Битрикс24 UI"
+  }
+ },
+ {
+  "site": "docs",
+  "path": "/getting-started",
+  "url": "https://docs.templates.bx-shef.by/getting-started",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 83564,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Введение - Документация Битрикс24 UI",
+  "titleLen": 36,
+  "titleCount": 1,
+  "description": "Как устроить базу знаний команды и выбрать первый регламент для публикации.",
+  "descLen": 75,
+  "descCount": 1,
+  "canonical": [
+   "https://docs.templates.bx-shef.by/getting-started"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Введение"
+  ],
+  "og": {
+   "title": "Введение",
+   "description": "Как устроить базу знаний команды и выбрать первый регламент для публикации.",
+   "image": "https://docs.templates.bx-shef.by/_og/s/o_9127346fb7911785.png",
+   "url": "https://docs.templates.bx-shef.by/getting-started",
+   "type": "article",
+   "site_name": "Документация Битрикс24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Главная страница документации Битрикс24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://docs.templates.bx-shef.by/_og/s/o_9127346fb7911785.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://docs.templates.bx-shef.by/_og/s/o_9127346fb7911785.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 12316,
+   "sha1": "ad0e0d3b542c",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-docs_getting_started.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://docs.templates.bx-shef.by/getting-started",
+   "title": "Введение - Документация Битрикс24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Введение",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://docs.templates.bx-shef.by/getting-started"
+   ],
+   "description": "Как устроить базу знаний команды и выбрать первый регламент для публикации.",
+   "ogTitle": "Введение"
+  }
+ },
+ {
+  "site": "docs",
+  "path": "/getting-started/installation",
+  "url": "https://docs.templates.bx-shef.by/getting-started/installation",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 90861,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Установка - Документация Битрикс24 UI",
+  "titleLen": 37,
+  "titleCount": 1,
+  "description": "Скопируйте репозиторий, установите зависимости и проверьте первую страницу.",
+  "descLen": 75,
+  "descCount": 1,
+  "canonical": [
+   "https://docs.templates.bx-shef.by/getting-started/installation"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Установка"
+  ],
+  "og": {
+   "title": "Установка",
+   "description": "Скопируйте репозиторий, установите зависимости и проверьте первую страницу.",
+   "image": "https://docs.templates.bx-shef.by/_og/s/o_205053209ee8da9d.png",
+   "url": "https://docs.templates.bx-shef.by/getting-started/installation",
+   "type": "article",
+   "site_name": "Документация Битрикс24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Главная страница документации Битрикс24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://docs.templates.bx-shef.by/_og/s/o_205053209ee8da9d.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://docs.templates.bx-shef.by/_og/s/o_205053209ee8da9d.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 12642,
+   "sha1": "c4cc18d33930",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-docs_getting_started_installation.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://docs.templates.bx-shef.by/getting-started/installation",
+   "title": "Установка - Документация Битрикс24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Установка",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://docs.templates.bx-shef.by/getting-started/installation"
+   ],
+   "description": "Скопируйте репозиторий, установите зависимости и проверьте первую страницу.",
+   "ogTitle": "Установка"
+  }
+ },
+ {
+  "site": "docs",
+  "path": "/guide/start",
+  "url": "https://docs.templates.bx-shef.by/guide/start",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 87305,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Открытие смены - Документация Битрикс24 UI",
+  "titleLen": 42,
+  "titleCount": 1,
+  "description": "Что проверяет старший бариста перед открытием.",
+  "descLen": 46,
+  "descCount": 1,
+  "canonical": [
+   "https://docs.templates.bx-shef.by/guide/start"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Открытие смены"
+  ],
+  "og": {
+   "title": "Открытие смены",
+   "description": "Что проверяет старший бариста перед открытием.",
+   "image": "https://docs.templates.bx-shef.by/_og/s/o_5b7259f76abce64e.png",
+   "url": "https://docs.templates.bx-shef.by/guide/start",
+   "type": "article",
+   "site_name": "Документация Битрикс24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Главная страница документации Битрикс24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://docs.templates.bx-shef.by/_og/s/o_5b7259f76abce64e.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://docs.templates.bx-shef.by/_og/s/o_5b7259f76abce64e.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 11644,
+   "sha1": "fe40c6e6afcc",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-docs_guide_start.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://docs.templates.bx-shef.by/guide/start",
+   "title": "Открытие смены - Документация Битрикс24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Открытие смены",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://docs.templates.bx-shef.by/guide/start"
+   ],
+   "description": "Что проверяет старший бариста перед открытием.",
+   "ogTitle": "Открытие смены"
+  }
+ },
+ {
+  "site": "landing",
+  "path": "/",
+  "url": "https://landing.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 77269,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Пульс · Демонстрация мониторинга сервисов",
+  "titleLen": 41,
+  "titleCount": 1,
+  "description": "Русская посадочная для сервиса мониторинга на Битрикс24 UI. Журнал запуска, возможности и показатели демонстрационного контура.",
+  "descLen": 127,
+  "descCount": 1,
+  "canonical": [
+   "https://landing.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Сигналы системы. Ясная картина."
+  ],
+  "og": {
+   "title": "Пульс · Демонстрация мониторинга сервисов",
+   "description": "Русская посадочная для сервиса мониторинга на Битрикс24 UI. Журнал запуска, возможности и показатели демонстрационного контура.",
+   "image": "https://landing.templates.bx-shef.by/og.png",
+   "url": "https://landing.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Пульс",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Пульс — демонстрация мониторинга сервисов"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://landing.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 145431,
+   "sha1": "2ea09d837464",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-landing.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://landing.templates.bx-shef.by/",
+   "title": "Пульс · Демонстрация мониторинга сервисов",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Сигналы системы.\nЯсная картина.",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://landing.templates.bx-shef.by/"
+   ],
+   "description": "Русская посадочная для сервиса мониторинга на Битрикс24 UI. Журнал запуска, возможности и показатели демонстрационного контура.",
+   "ogTitle": "Пульс · Демонстрация мониторинга сервисов"
+  }
+ },
+ {
+  "site": "landing",
+  "path": "/offers",
+  "url": "https://landing.templates.bx-shef.by/offers",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 73007,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Декабрьский монтаж кухни · Форма дерева",
+  "titleLen": 39,
+  "titleCount": 1,
+  "description": "Сравните стоимость сборки кухни, установки встроенной техники и подключения мойки в Минске. Условия демонстрационного предложения для новых и постоянных клиентов.",
+  "descLen": 162,
+  "descCount": 1,
+  "canonical": [
+   "https://landing.templates.bx-shef.by/offers"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Монтаж кухни со скидкой до 20%"
+  ],
+  "og": {
+   "title": "Декабрьский монтаж кухни · Форма дерева",
+   "description": "Сравните стоимость сборки кухни, установки встроенной техники и подключения мойки в Минске. Условия демонстрационного предложения для новых и постоянных клиентов.",
+   "image": "https://landing.templates.bx-shef.by/og-offers.png",
+   "url": "https://landing.templates.bx-shef.by/offers",
+   "type": "website",
+   "site_name": "Пульс",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Декабрьский монтаж кухни в Минске — скидка до 20%"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://landing.templates.bx-shef.by/og-offers.png"
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   },
+   {
+    "valid": true,
+    "types": [
+     "WebPage"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://landing.templates.bx-shef.by/og-offers.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 450402,
+   "sha1": "20a07ab37b06",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-landing_offers.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://landing.templates.bx-shef.by/offers",
+   "title": "Декабрьский монтаж кухни · Форма дерева",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Монтаж кухни со скидкой до 20%",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://landing.templates.bx-shef.by/offers"
+   ],
+   "description": "Сравните стоимость сборки кухни, установки встроенной техники и подключения мойки в Минске. Условия демонстрационного предложения для новых и постоянных клиентов.",
+   "ogTitle": "Декабрьский монтаж кухни · Форма дерева"
+  }
+ },
+ {
+  "site": "landing",
+  "path": "/project",
+  "url": "https://landing.templates.bx-shef.by/project",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 81344,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Кухни на заказ в Минске · Форма дерева",
+  "titleLen": 38,
+  "titleCount": 1,
+  "description": "Замер, проект и монтаж кухни в Минске. Посмотрите угловую кухню «Линия» и выберите работы для своего помещения.",
+  "descLen": 111,
+  "descCount": 1,
+  "canonical": [
+   "https://landing.templates.bx-shef.by/project"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Кухня по вашим размерам"
+  ],
+  "og": {
+   "title": "Кухни на заказ в Минске · Форма дерева",
+   "description": "Замер, проект и монтаж кухни в Минске. Посмотрите угловую кухню «Линия» и выберите работы для своего помещения.",
+   "image": "https://landing.templates.bx-shef.by/og-project.png",
+   "url": "https://landing.templates.bx-shef.by/project",
+   "type": "website",
+   "site_name": "Пульс",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Проект кухни «Линия» в дубовом шпоне"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   },
+   {
+    "valid": true,
+    "types": [
+     "WebPage"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://landing.templates.bx-shef.by/og-project.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 365814,
+   "sha1": "2b89359e851a",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-landing_project.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://landing.templates.bx-shef.by/project",
+   "title": "Кухни на заказ в Минске · Форма дерева",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Кухня по вашим размерам",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://landing.templates.bx-shef.by/project"
+   ],
+   "description": "Замер, проект и монтаж кухни в Минске. Посмотрите угловую кухню «Линия» и выберите работы для своего помещения.",
+   "ogTitle": "Кухни на заказ в Минске · Форма дерева"
+  }
+ },
+ {
+  "site": "landing",
+  "path": "/renovation",
+  "url": "https://landing.templates.bx-shef.by/renovation",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 67768,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Ремонт комнаты с понятной сметой · Светлый метр",
+  "titleLen": 47,
+  "titleCount": 1,
+  "description": "Сравните два пакета ремонта комнаты в Минске, рассчитайте ориентировочную стоимость работ по площади и посмотрите комнату до и после ремонта.",
+  "descLen": 141,
+  "descCount": 1,
+  "canonical": [
+   "https://landing.templates.bx-shef.by/renovation"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Ремонт с понятной сметой"
+  ],
+  "og": {
+   "title": "Ремонт комнаты с понятной сметой · Светлый метр",
+   "description": "Сравните два пакета ремонта комнаты в Минске, рассчитайте ориентировочную стоимость работ по площади и посмотрите комнату до и после ремонта.",
+   "image": "https://landing.templates.bx-shef.by/og-offers.png",
+   "url": "https://landing.templates.bx-shef.by/renovation",
+   "type": "website",
+   "site_name": "Пульс",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Демонстрационная посадочная ремонта комнаты"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   },
+   {
+    "valid": true,
+    "types": [
+     "WebPage"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://landing.templates.bx-shef.by/og-offers.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 450402,
+   "sha1": "20a07ab37b06",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-landing_offers.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://landing.templates.bx-shef.by/renovation",
+   "title": "Ремонт комнаты с понятной сметой · Светлый метр",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Ремонт с понятной сметой",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://landing.templates.bx-shef.by/renovation"
+   ],
+   "description": "Сравните два пакета ремонта комнаты в Минске, рассчитайте ориентировочную стоимость работ по площади и посмотрите комнату до и после ремонта.",
+   "ogTitle": "Ремонт комнаты с понятной сметой · Светлый метр"
+  }
+ },
+ {
+  "site": "saas",
+  "path": "/",
+  "url": "https://saas.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 188904,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "titleLen": 40,
+  "titleCount": 1,
+  "description": "«Маршрут» объединяет обращения, график бригад и акты выполненных работ. Пройдите путь от первого звонка до закрытия заказа.",
+  "descLen": 123,
+  "descCount": 1,
+  "canonical": [
+   "https://saas.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "og": {
+   "title": "Управляйте выездным сервисом в Битрикс24",
+   "description": "«Маршрут» объединяет обращения, график бригад и акты выполненных работ. Пройдите путь от первого звонка до закрытия заказа.",
+   "image": "https://saas.templates.bx-shef.by/og.png",
+   "url": "https://saas.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Маршрут",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Диспетчерская выездного сервиса — Выездной сервис"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://saas.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 95211,
+   "sha1": "9b29a483a028",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-saas.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://saas.templates.bx-shef.by/",
+   "title": "Управляйте выездным сервисом в Битрикс24",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Управляйте выездным сервисом в Битрикс24",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://saas.templates.bx-shef.by/"
+   ],
+   "description": "«Маршрут» объединяет обращения, график бригад и акты выполненных работ. Пройдите путь от первого звонка до закрытия заказа.",
+   "ogTitle": "Управляйте выездным сервисом в Битрикс24"
+  }
+ },
+ {
+  "site": "saas",
+  "path": "/pricing",
+  "url": "https://saas.templates.bx-shef.by/pricing",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 81322,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Тариф для вашей команды · Маршрут",
+  "titleLen": 33,
+  "titleCount": 1,
+  "description": "Сравните варианты учёта работ. Цены демонстрационные, оплата не проводится.",
+  "descLen": 75,
+  "descCount": 1,
+  "canonical": [
+   "https://saas.templates.bx-shef.by/pricing"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Тариф для вашей команды"
+  ],
+  "og": {
+   "title": "Тариф для вашей команды",
+   "description": "Сравните варианты учёта работ. Цены демонстрационные, оплата не проводится.",
+   "image": "https://saas.templates.bx-shef.by/_og/s/o_ea40d5d9b518ad63.png",
+   "url": "https://saas.templates.bx-shef.by/pricing",
+   "type": "website",
+   "site_name": "Маршрут",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Диспетчерская выездного сервиса — Выездной сервис"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://saas.templates.bx-shef.by/_og/s/o_ea40d5d9b518ad63.png"
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://saas.templates.bx-shef.by/_og/s/o_ea40d5d9b518ad63.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 13674,
+   "sha1": "cc8651bf61dd",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-saas_pricing.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://saas.templates.bx-shef.by/pricing",
+   "title": "Тариф для вашей команды · Маршрут",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Тариф для вашей команды",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://saas.templates.bx-shef.by/pricing"
+   ],
+   "description": "Сравните варианты учёта работ. Цены демонстрационные, оплата не проводится.",
+   "ogTitle": "Тариф для вашей команды"
+  }
+ },
+ {
+  "site": "saas",
+  "path": "/blog",
+  "url": "https://saas.templates.bx-shef.by/blog",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 77032,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Журнал сервисной команды · Маршрут",
+  "titleLen": 34,
+  "titleCount": 1,
+  "description": "Опыт диспетчеров и мастеров от первого звонка до подписания акта.",
+  "descLen": 65,
+  "descCount": 1,
+  "canonical": [
+   "https://saas.templates.bx-shef.by/blog"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Журнал сервисной команды"
+  ],
+  "og": {
+   "title": "Журнал сервисной команды",
+   "description": "Опыт диспетчеров и мастеров от первого звонка до подписания акта.",
+   "image": "https://saas.templates.bx-shef.by/_og/s/o_03fe7956b02ef1c8.png",
+   "url": "https://saas.templates.bx-shef.by/blog",
+   "type": "website",
+   "site_name": "Маршрут",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Диспетчерская выездного сервиса — Выездной сервис"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://saas.templates.bx-shef.by/_og/s/o_03fe7956b02ef1c8.png"
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://saas.templates.bx-shef.by/_og/s/o_03fe7956b02ef1c8.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 13761,
+   "sha1": "53c31e93cc8c",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-saas_blog.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://saas.templates.bx-shef.by/blog",
+   "title": "Журнал сервисной команды · Маршрут",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Журнал сервисной команды",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://saas.templates.bx-shef.by/blog"
+   ],
+   "description": "Опыт диспетчеров и мастеров от первого звонка до подписания акта.",
+   "ogTitle": "Журнал сервисной команды"
+  }
+ },
+ {
+  "site": "saas",
+  "path": "/blog/shift-handover",
+  "url": "https://saas.templates.bx-shef.by/blog/shift-handover",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 63618,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Передача незакрытой заявки · Маршрут",
+  "titleLen": 36,
+  "titleCount": 1,
+  "description": "Что оставить следующему диспетчеру.",
+  "descLen": 35,
+  "descCount": 1,
+  "canonical": [
+   "https://saas.templates.bx-shef.by/blog/shift-handover"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Передача незакрытой заявки"
+  ],
+  "og": {
+   "title": "Передача незакрытой заявки",
+   "description": "Что оставить следующему диспетчеру.",
+   "image": "https://saas.templates.bx-shef.by/media/shift-handover.jpg",
+   "url": "https://saas.templates.bx-shef.by/blog/shift-handover",
+   "type": "website",
+   "site_name": "Маршрут",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Диспетчерская выездного сервиса — Выездной сервис"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://saas.templates.bx-shef.by/media/shift-handover.jpg",
+   "status": 200,
+   "ctype": "image/jpeg",
+   "bytes": 57489,
+   "sha1": "6ebca77ec384",
+   "type": "jpeg",
+   "h": 720,
+   "w": 1280,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-saas_blog_shift_handover.jpg"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://saas.templates.bx-shef.by/blog/shift-handover",
+   "title": "Передача незакрытой заявки · Маршрут",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Передача незакрытой заявки",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://saas.templates.bx-shef.by/blog/shift-handover"
+   ],
+   "description": "Что оставить следующему диспетчеру.",
+   "ogTitle": "Передача незакрытой заявки"
+  }
+ },
+ {
+  "site": "saas",
+  "path": "/docs/getting-started",
+  "url": "https://saas.templates.bx-shef.by/docs/getting-started",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 74623,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Первый выезд · Маршрут",
+  "titleLen": 22,
+  "titleCount": 1,
+  "description": "Как принять обращение и назначить мастера.",
+  "descLen": 42,
+  "descCount": 1,
+  "canonical": [
+   "https://saas.templates.bx-shef.by/docs/getting-started"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Первый выезд"
+  ],
+  "og": {
+   "title": "Первый выезд",
+   "description": "Как принять обращение и назначить мастера.",
+   "image": "https://saas.templates.bx-shef.by/_og/s/o_e919e7ebf3e7088c.png",
+   "url": "https://saas.templates.bx-shef.by/docs/getting-started",
+   "type": "website",
+   "site_name": "Маршрут",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Диспетчерская выездного сервиса — Выездной сервис"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": "https://saas.templates.bx-shef.by/_og/s/o_e919e7ebf3e7088c.png"
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://saas.templates.bx-shef.by/_og/s/o_e919e7ebf3e7088c.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 10762,
+   "sha1": "9d3cc41605fa",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-saas_docs_getting_started.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://saas.templates.bx-shef.by/docs/getting-started",
+   "title": "Первый выезд · Маршрут",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Первый выезд",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://saas.templates.bx-shef.by/docs/getting-started"
+   ],
+   "description": "Как принять обращение и назначить мастера.",
+   "ogTitle": "Первый выезд"
+  }
+ },
+ {
+  "site": "saas",
+  "path": "/login",
+  "url": "https://saas.templates.bx-shef.by/login",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 28213,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Вход · Маршрут · Маршрут",
+  "titleLen": 24,
+  "titleCount": 1,
+  "description": "Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков.",
+  "descLen": 93,
+  "descCount": 1,
+  "canonical": [
+   "https://saas.templates.bx-shef.by/login"
+  ],
+  "canonicalSelf": true,
+  "robots": "noindex, follow",
+  "h1Static": [
+   "Вход в демо"
+  ],
+  "og": {
+   "title": "Вход в демо · Маршрут",
+   "description": "Демонстрационная форма выездного сервиса",
+   "image": "https://saas.templates.bx-shef.by/og.png",
+   "url": "https://saas.templates.bx-shef.by/login",
+   "type": "website",
+   "site_name": "Маршрут",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Вход в демо"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://saas.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 95211,
+   "sha1": "9b29a483a028",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-saas.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://saas.templates.bx-shef.by/login",
+   "title": "Вход · Маршрут · Маршрут",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Вход в демо",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://saas.templates.bx-shef.by/login"
+   ],
+   "description": "Рабочее пространство сервисной компании: сравните варианты для одной бригады и сети участков.",
+   "ogTitle": "Вход в демо · Маршрут"
+  }
+ },
+ {
+  "site": "chat",
+  "path": "/",
+  "url": "https://chat.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 65647,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "titleLen": 22,
+  "titleCount": 1,
+  "description": "Чат на Nuxt и компонентах Bitrix24 UI. Задавайте вопросы, прикладывайте файлы и делитесь перепиской.",
+  "descLen": 100,
+  "descCount": 1,
+  "canonical": [
+   "https://chat.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": "index, follow",
+  "h1Static": [
+   "Доброе утро"
+  ],
+  "og": {
+   "title": "Чат с ИИ · Bitrix24 UI",
+   "description": "Чат на Nuxt и компонентах Bitrix24 UI. Задавайте вопросы, прикладывайте файлы и делитесь перепиской.",
+   "image": "https://chat.templates.bx-shef.by/og.png",
+   "url": "https://chat.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Bitrix24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": null
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": [
+   "#ffffff"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://chat.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 43101,
+   "sha1": "6584aa72719e",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-chat.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://chat.templates.bx-shef.by/",
+   "title": "Чат с ИИ · Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Доброе утро",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://chat.templates.bx-shef.by/"
+   ],
+   "description": "Чат на Nuxt и компонентах Bitrix24 UI. Задавайте вопросы, прикладывайте файлы и делитесь перепиской.",
+   "ogTitle": "Чат с ИИ · Bitrix24 UI"
+  }
+ },
+ {
+  "site": "chat-vue",
+  "path": "/",
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html; charset=utf-8",
+  "redirect": null,
+  "bytes": 4411,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "titleLen": 22,
+  "titleCount": 1,
+  "description": "Задавайте вопросы, продолжайте диалоги и делитесь ответами. Vue, Bitrix24 UI и серверная модель в Docker.",
+  "descLen": 105,
+  "descCount": 1,
+  "canonical": [
+   "https://chat-vue.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [
+   "Чат с ИИ"
+  ],
+  "og": {
+   "title": "Чат с ИИ · Bitrix24 UI",
+   "description": "Задавайте вопросы, продолжайте диалоги и делитесь ответами. Vue, Bitrix24 UI и серверная модель в Docker.",
+   "image": "https://chat-vue.templates.bx-shef.by/og.png",
+   "url": "https://chat-vue.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Bitrix24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Чат с ИИ на Vue и компонентах Bitrix24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://chat-vue.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 37252,
+   "sha1": "994e281924df",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-chat-vue.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://chat-vue.templates.bx-shef.by/",
+   "title": "Чат с ИИ · Bitrix24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Доброе утро",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://chat-vue.templates.bx-shef.by/"
+   ],
+   "description": "Задавайте вопросы, продолжайте диалоги и делитесь ответами. Vue, Bitrix24 UI и серверная модель в Docker.",
+   "ogTitle": "Чат с ИИ · Bitrix24 UI"
+  }
+ },
+ {
+  "site": "calendar",
+  "path": "/",
+  "url": "https://calendar.templates.bx-shef.by/",
+  "status": 302,
+  "ctype": "text/html",
+  "redirect": "https://calendar.templates.bx-shef.by/month/2026-12-09",
+  "bytes": 103,
+  "xRobots": null,
+  "lang": null,
+  "title": null,
+  "titleLen": 0,
+  "titleCount": 0,
+  "description": null,
+  "descLen": 0,
+  "descCount": 0,
+  "canonical": [],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [],
+  "og": {
+   "title": null,
+   "description": null,
+   "image": null,
+   "url": null,
+   "type": null,
+   "site_name": null,
+   "locale": null,
+   "image:width": null,
+   "image:height": null,
+   "image:alt": null
+  },
+  "twitter": {
+   "card": null,
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [],
+  "icons": [],
+  "alternates": [],
+  "rendered": {
+   "url": "https://calendar.templates.bx-shef.by/month/2026-12-09",
+   "title": "Календарь монтажной бригады",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "декабрь\n2026",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [],
+   "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом.",
+   "ogTitle": "Календарь монтажной бригады"
+  }
+ },
+ {
+  "site": "calendar",
+  "path": "/week/2026-12-08",
+  "url": "https://calendar.templates.bx-shef.by/week/2026-12-08",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 172558,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Календарь монтажной бригады",
+  "titleLen": 27,
+  "titleCount": 1,
+  "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом.",
+  "descLen": 129,
+  "descCount": 1,
+  "canonical": [],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [
+   "декабрь 2026"
+  ],
+  "og": {
+   "title": "Календарь монтажной бригады",
+   "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом.",
+   "image": "https://calendar.templates.bx-shef.by/og.png",
+   "url": null,
+   "type": "website",
+   "site_name": "Бригада",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Расписание замеров и монтажа — Монтажная бригада"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://calendar.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 229846,
+   "sha1": "eab4bcd0125d",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-calendar_week_2026_12_08.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://calendar.templates.bx-shef.by/week/2026-12-08",
+   "title": "Календарь монтажной бригады",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "декабрь\n2026",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [],
+   "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом.",
+   "ogTitle": "Календарь монтажной бригады"
+  }
+ },
+ {
+  "site": "calendar",
+  "path": "/month/2026-12-08",
+  "url": "https://calendar.templates.bx-shef.by/month/2026-12-08",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 361076,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Календарь монтажной бригады",
+  "titleLen": 27,
+  "titleCount": 1,
+  "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом.",
+  "descLen": 129,
+  "descCount": 1,
+  "canonical": [],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [
+   "декабрь 2026"
+  ],
+  "og": {
+   "title": "Календарь монтажной бригады",
+   "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом.",
+   "image": "https://calendar.templates.bx-shef.by/og.png",
+   "url": null,
+   "type": "website",
+   "site_name": "Бригада",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Расписание замеров и монтажа — Монтажная бригада"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": [
+   "white"
+  ],
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico"
+   }
+  ],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://calendar.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 229846,
+   "sha1": "eab4bcd0125d",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-calendar_week_2026_12_08.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://calendar.templates.bx-shef.by/month/2026-12-08",
+   "title": "Календарь монтажной бригады",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "декабрь\n2026",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [],
+   "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом.",
+   "ogTitle": "Календарь монтажной бригады"
+  }
+ },
+ {
+  "site": "calendar",
+  "path": "/list/2026-12-08",
+  "url": "https://calendar.templates.bx-shef.by/list/2026-12-08",
+  "status": 404,
+  "ctype": "application/json",
+  "redirect": null,
+  "bytes": 258,
+  "xRobots": null,
+  "lang": null,
+  "title": null,
+  "titleLen": 0,
+  "titleCount": 0,
+  "description": null,
+  "descLen": 0,
+  "descCount": 0,
+  "canonical": [],
+  "canonicalSelf": false,
+  "robots": null,
+  "h1Static": [],
+  "og": {
+   "title": null,
+   "description": null,
+   "image": null,
+   "url": null,
+   "type": null,
+   "site_name": null,
+   "locale": null,
+   "image:width": null,
+   "image:height": null,
+   "image:alt": null
+  },
+  "twitter": {
+   "card": null,
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [],
+  "icons": [],
+  "alternates": [],
+  "rendered": {
+   "url": "https://calendar.templates.bx-shef.by/list/2026-12-08",
+   "title": "Страница не найдена",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Page Not Found: /list/2026-12-08",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [],
+   "description": "Проверьте адрес или откройте календарь.",
+   "ogTitle": "Расписание замеров и монтажа · Бригада"
+  }
+ },
+ {
+  "site": "editor",
+  "path": "/",
+  "url": "https://editor.templates.bx-shef.by/",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "redirect": null,
+  "bytes": 27820,
+  "xRobots": null,
+  "lang": "ru",
+  "title": "Редактор документов · Битрикс24 UI",
+  "titleLen": 34,
+  "titleCount": 1,
+  "description": "Редактируйте документы в браузере. Форматирование, таблицы, изображения, упоминания и совместная работа на Битрикс24 UI.",
+  "descLen": 120,
+  "descCount": 1,
+  "canonical": [
+   "https://editor.templates.bx-shef.by/"
+  ],
+  "canonicalSelf": true,
+  "robots": null,
+  "h1Static": [],
+  "og": {
+   "title": "Редактор документов · Битрикс24 UI",
+   "description": "Редактируйте документы в браузере. Форматирование, таблицы, изображения, упоминания и совместная работа на Битрикс24 UI.",
+   "image": "https://editor.templates.bx-shef.by/og.png",
+   "url": "https://editor.templates.bx-shef.by/",
+   "type": "website",
+   "site_name": "Редактор Битрикс24 UI",
+   "locale": "ru_RU",
+   "image:width": "1200",
+   "image:height": "630",
+   "image:alt": "Редактор документов на Битрикс24 UI"
+  },
+  "twitter": {
+   "card": "summary_large_image",
+   "title": null,
+   "description": null,
+   "image": null
+  },
+  "themeColor": null,
+  "jsonld": [
+   {
+    "valid": true,
+    "types": [
+     "WebSite"
+    ]
+   }
+  ],
+  "icons": [],
+  "alternates": [],
+  "ogImage": {
+   "url": "https://editor.templates.bx-shef.by/og.png",
+   "status": 200,
+   "ctype": "image/png",
+   "bytes": 268529,
+   "sha1": "48636987c114",
+   "type": "png",
+   "w": 1200,
+   "h": 630,
+   "file": "/tmp/claude-0/s/951203965857/scratchpad/seo/shots/og-editor.png"
+  },
+  "ogImageAbsolute": true,
+  "rendered": {
+   "url": "https://editor.templates.bx-shef.by/",
+   "title": "Редактор документов · Битрикс24 UI",
+   "lang": "ru",
+   "h1": [
+    {
+     "text": "Редактор документов ✨",
+     "visible": true,
+     "srOnly": false
+    }
+   ],
+   "canonical": [
+    "https://editor.templates.bx-shef.by/"
+   ],
+   "description": "Редактируйте документы в браузере. Форматирование, таблицы, изображения, упоминания и совместная работа на Битрикс24 UI.",
+   "ogTitle": "Редактор документов · Битрикс24 UI"
+  }
+ }
+]
