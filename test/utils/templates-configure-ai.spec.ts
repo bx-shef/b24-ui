@@ -40,6 +40,13 @@ describe('templates configure-ai.sh', () => {
     expect(code).toContain('up -d --force-recreate chat chat-vue editor')
   })
 
+  it('refuses --public until the proxy overwrites X-Forwarded-For, and drops the old endpoint so the key cannot go elsewhere', () => {
+    expect(code).toContain('proxy_set_header X-Forwarded-For $remote_addr;')
+    expect(code.indexOf('X-Forwarded-For')).toBeLessThan(code.indexOf('read -rsp'))
+    expect(code).toMatch(/for name in CHAT_BASE_URL CHAT_MODELS/)
+    expect(code).toContain('base=https://api.deepseek.com')
+  })
+
   it('is documented in the deploy README', () => {
     const readme = readFileSync(resolve(process.cwd(), 'deploy/templates/README.md'), 'utf-8')
     expect(readme).toContain('configure-ai.sh')

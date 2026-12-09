@@ -8,7 +8,8 @@
 set -Eeuo pipefail
 umask 077
 dir=${B24_TEMPLATES_DIR:-/home/bitrix/b24-ui-templates}
-base=${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+proxy_conf=${B24_PROXY_CONF:-/home/bitrix/b24-proxy/conf.d/b24-ui-templates.conf}
+base=https://api.deepseek.com
 model=deepseek-flash public= party=
 while (($#)); do
   case $1 in
@@ -20,6 +21,13 @@ while (($#)); do
 done
 [[ $model =~ ^[A-Za-z0-9._-]+$ ]] || { echo 'Bad model name' >&2; exit 2; }
 [[ -z $party || $party =~ ^[a-z0-9.-]+(:[0-9]+)?$ ]] || { echo 'PartyKit host: no scheme, no path' >&2; exit 2; }
+# Лимит на посетителя считается по X-Forwarded-For: без перезаписи заголовка прокси клиент подставит любой адрес.
+if [[ -n $public ]]; then
+  grep -Fq 'proxy_set_header X-Forwarded-For $remote_addr;' "$proxy_conf" 2>/dev/null || {
+    echo "$proxy_conf does not overwrite X-Forwarded-For. Rerun install-server.sh (with the owner's go-ahead), then --public." >&2
+    exit 1
+  }
+fi
 cd "$dir"
 exec 9>.install.lock
 flock -n 9 || { echo 'Another template deployment is running' >&2; exit 1; }
@@ -37,11 +45,12 @@ printf '%s' "$models" | jq -e --arg m "$model" '.data | map(.id) | index($m) != 
   exit 1
 }
 
-set_env() { # file KEY=value ...: replace the listed keys, keep every other line
+set_env() { # file KEY=value ...: replace the listed keys (and the old endpoint/model list), keep every other line
   local file=$1 tmp pattern=; shift
-  for pair in "$@"; do pattern+="${pattern:+|}${pair%%=*}"; done
+  # An old CHAT_BASE_URL would win over the DeepSeek address and receive the new key.
+  for name in CHAT_BASE_URL CHAT_MODELS "${@%%=*}"; do pattern+="${pattern:+|}$name"; done
   tmp=$(mktemp "$file.XXXXXX")
-  { grep -Ev "^(${pattern})=" "$file" || true; printf '%s\n' "$@"; } > "$tmp"
+  { grep -Ev "^[[:space:]]*(export[[:space:]]+)?(${pattern})=" "$file" || true; printf '%s\n' "$@"; } > "$tmp"
   chmod 600 "$tmp"
   mv "$tmp" "$file"
 }
