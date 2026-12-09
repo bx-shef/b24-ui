@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
-import { AI_SOURCES, VIBECODING_PATH, buildStartPrompt, vibeTemplates } from '../../docs/shared/vibecoding'
+import { AI_SOURCES, SKILL_INSTALL, VIBECODING_PATH, buildStartPrompt, vibeTemplates } from '../../docs/shared/vibecoding'
 import { ADAPTATION_RULES } from '../../docs/shared/templates'
 
 // Единая точка входа «AI» на главной и страница /vibecoding/ (bx-shef/b24-ui#193).
@@ -157,6 +157,24 @@ describe('/vibecoding/', () => {
       expect(text).not.toMatch(/Сначала интерфейс на тестовых данных/)
       expect(text).not.toMatch(/Когда интерфейс готов, подключи портал/)
     }
+  })
+
+  it('промпт без шаблона: установка навыка, компонент на каждый элемент, путь без шаблона, работа без человека', () => {
+    for (const framework of ['nuxt', 'vue'] as const) {
+      const text = buildStartPrompt(framework)
+      expect(text).toContain(SKILL_INSTALL)
+      expect(text).toContain(framework === 'vue' ? AI_SOURCES.installVue : AI_SOURCES.installNuxt)
+      expect(text).toMatch(/Для каждого элемента интерфейса[^\n]*b24-ui-search-components/)
+      expect(text).toContain('b24-ui-get-component (параметр componentName)')
+      expect(text).toMatch(/b24-ui-find-component-for-usecase[^\n]*промпты, а не инструменты/)
+      expect(text).toContain('если работаешь без человека')
+      // Нумерация правил сплошная
+      const numbers = [...text.matchAll(/^(\d+)\. /gm)].map(m => Number(m[1]))
+      const rules = numbers.slice(0, numbers.indexOf(1, 1))
+      expect(rules).toEqual(rules.map((_, i) => i + 1))
+    }
+    // Команда — та же, что на странице «Навыки»
+    expect(read('docs/content/docs/1.getting-started/7.ai/3.skills.md')).toContain(SKILL_INSTALL)
   })
 
   it('на странице нет ничего похожего на токены', () => {

@@ -18,8 +18,14 @@ export const AI_SOURCES = {
   uiMcp: 'https://b24-ui.bx-shef.by/mcp/',
   sdkMcp: 'https://b24-js-sdk.bx-shef.by/mcp/',
   icons: 'https://b24-icons.bx-shef.by/',
-  sdk: 'https://b24-js-sdk.bx-shef.by/'
+  sdk: 'https://b24-js-sdk.bx-shef.by/',
+  /** Установка без шаблона — страницы «Установка» документации */
+  installNuxt: 'https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/',
+  installVue: 'https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/'
 } as const
+
+/** Команда навыка — та же, что на страницах «Навыки» и «Создать с AI». */
+export const SKILL_INSTALL = 'npx skills add bx-shef/b24-ui --agent claude-code'
 
 /** Запись коллекции `templates` (docs/content/templates.yml) — только то, что нужно странице. */
 export interface TemplateItem extends TemplateRecord {
@@ -85,7 +91,8 @@ export function buildStartPrompt(framework: VibeFramework, template?: VibeTempla
       lines.push(`Исходники — на ревизии, из которой собрано демо${template.preview ? ` ${template.preview}` : ''}${template.readme ? `; запуск — по README: ${template.readme}` : ''}.`)
     }
   } else {
-    lines.push(`Шаблон подбери в каталоге: MCP b24-ui-list-templates или промпт b24-ui-setup-project-with-template (для людей — ${TEMPLATE_LINKS.catalog}). Если ни один не подходит, начни по инструкции установки и скажи об этом.`)
+    const install = framework === 'vue' ? AI_SOURCES.installVue : AI_SOURCES.installNuxt
+    lines.push(`Шаблон подбери в каталоге: инструмент MCP b24-ui-list-templates (для людей — ${TEMPLATE_LINKS.catalog}). Если ни один не подходит, скажи об этом и создай проект с нуля по странице установки ${install}; первые четыре правила ниже тогда — про шаблон, который ты не берёшь.`)
   }
 
   lines.push(
@@ -97,15 +104,16 @@ export function buildStartPrompt(framework: VibeFramework, template?: VibeTempla
   )
   const next = ADAPTATION_RULES.length + 1
   lines.push(
-    `${next}. Компоненты, примеры и шаблоны бери из MCP-сервера Bitrix24 UI ${AI_SOURCES.uiMcp} и навыка b24-ui-nuxt. Иконки — коллекция bx24 (i-bx24-…), каталог ${AI_SOURCES.icons}.`,
-    `${next + 1}. Данные портала: методы REST проверяй в документации SDK (MCP-сервер ${AI_SOURCES.sdkMcp}), не называй по памяти. Пакет @bxshefby/b24jssdk добавляй, только если он нужен для конкретной операции сценария.`,
-    `${next + 2}. Во встройке портала — B24Frame. B24Hook — только на сервере: адрес вебхука содержит секрет.`,
-    `${next + 3}. Вебхук и ключи — только в переменных окружения (.env), не в коде и не в репозитории; .env — в .gitignore.`,
-    `${next + 4}. Если инструмент не нашёл компонент, пропс или метод — скажи об этом, не придумывай.`
+    `${next}. Компоненты, примеры и шаблоны бери из MCP-сервера Bitrix24 UI ${AI_SOURCES.uiMcp} и навыка b24-ui-nuxt (установка: ${SKILL_INSTALL}). Инструменты сервера: b24-ui-search-components, b24-ui-get-component (параметр componentName), b24-ui-list-examples, b24-ui-get-example; имена b24-ui-find-component-for-usecase и b24-ui-setup-project-with-template — промпты, а не инструменты. Иконки — коллекция bx24 (i-bx24-…), каталог ${AI_SOURCES.icons}.`,
+    `${next + 1}. Для каждого элемента интерфейса (поле даты, выбор из списка, таблица, загрузка файла, уведомление) сначала найди готовый компонент через b24-ui-search-components и бери его; свой — только если подходящего нет, и скажи об этом.`,
+    `${next + 2}. Данные портала: методы REST проверяй в документации SDK (MCP-сервер ${AI_SOURCES.sdkMcp}), не называй по памяти. Пакет @bxshefby/b24jssdk добавляй, только если он нужен для конкретной операции сценария.`,
+    `${next + 3}. Во встройке портала — B24Frame. B24Hook — только на сервере: адрес вебхука содержит секрет.`,
+    `${next + 4}. Вебхук и ключи — только в переменных окружения (.env), не в коде и не в репозитории; .env — в .gitignore.`,
+    `${next + 5}. Если инструмент не нашёл компонент, пропс или метод — скажи об этом, не придумывай.`
   )
   lines.push(
     '',
-    'Сначала задай мне вопросы и дождись ответов:',
+    'Сначала задай мне вопросы и дождись ответов (если работаешь без человека — прими разумные допущения и перечисли их в отчёте):',
     ...CLARIFYING_QUESTIONS.map((question, index) => `${index + 1}. ${question}`),
     '',
     'Источники BX-SHEF и Битрикс24:',
