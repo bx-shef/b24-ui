@@ -13,11 +13,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 
 ## MCP-сервер
 
-Точные данные по запросу — пропсы, слоты, примеры, иконки, шаблоны — даёт [MCP-сервер Bitrix24 UI](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/). Если он не подключён, подключите:
-
-```bash
-claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
-```
+Точные данные по запросу — пропсы, слоты, примеры, иконки, шаблоны — даёт [MCP-сервер Bitrix24 UI](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/). Если он не подключён, не добавляйте его сами: направьте пользователя к [инструкции по подключению](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/), а пока пользуйтесь [документацией](https://b24-ui.bx-shef.by/llms.txt).
 
 Основные инструменты:
 - `b24-ui-search-components` — поиск компонентов по имени, категории или задаче (без параметров — все)
@@ -27,8 +23,6 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 - `b24-ui-get-component-metadata` — пропсы, слоты, события (без текста документации)
 - `b24-ui-get-example` — исходный код примера
 - `b24-ui-list-templates` / `b24-ui-get-template` — готовые шаблоны проектов (точный `id` из списка — в `b24-ui-get-template`)
-
-Для Cursor, VS Code и других клиентов — [конфигурация подключения](https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/).
 
 ## Основные правила (действуют всегда)
 
