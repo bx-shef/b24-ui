@@ -80,6 +80,12 @@ describe('docs: ленивые примеры на страницах компо
     expect(code(read('components/content/ComponentExampleBody.vue'))).toMatch(/<iframe[^>]*\/examples\//)
   })
 
+  it('iframe-пример получает src только у экрана (#293): lazy один не спасает от шести приложений разом', () => {
+    const src = code(read('components/content/ComponentExampleBody.vue'))
+    expect(src).toMatch(/:src="iframeSeen \? `[^`]*\/examples\//)
+    expect(src).toMatch(/useElementVisibility\(iframeEl/)
+  })
+
   it('Prettier: воркер создаётся при первом format(), а не при старте страницы', () => {
     const src = read('plugins/prettier.ts')
     expect(src).toContain('createPrettierWorkerApi(() => new PrettierWorker())')
