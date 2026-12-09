@@ -9,6 +9,8 @@
   }
   :root, :host, body {
     --ui-btn-radius: var(--ui-border-radius-2xs);
+  }
+  :root, :host {
     --ui-font-family-primary: var(--ui-font-family-system);
     --ui-font-family-secondary: var(--ui-font-family-system);
   }
