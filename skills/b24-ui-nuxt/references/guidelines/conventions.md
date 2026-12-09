@@ -323,7 +323,7 @@ const isDark = computed({
 
 **Дашборд**
 ```bash
-git clone https://github.com/bitrix24/templates-dashboard.git <project-name>
+git clone https://github.com/bx-shef/b24-ui-template-dashboard.git <project-name>
 cd <project-name>
 pnpm install
 pnpm run dev
@@ -331,7 +331,7 @@ pnpm run dev
 
 **Стартер**
 ```bash
-git clone https://github.com/bitrix24/starter-b24ui.git <project-name>
+git clone https://github.com/bx-shef/b24-ui-template-starter.git <project-name>
 cd <project-name>
 pnpm install
 pnpm run dev
