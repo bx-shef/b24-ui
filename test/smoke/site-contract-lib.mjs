@@ -25,7 +25,7 @@ export const PROFILES = {
     kind: 'docs',
     canonical: 'slash',
     chat: 'required',
-    pages: ['/', '/docs/getting-started/'],
+    pages: ['/', '/docs/getting-started/', '/docs/components/dashboard-sidebar/'],
     llms: { full: 'required', maxIndex: null, links: [], ownLinks: false },
     raw: { path: '/raw/docs/getting-started.md', required: true },
     search: 'header',

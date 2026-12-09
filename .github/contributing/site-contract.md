@@ -122,7 +122,7 @@ HTML-заглушка SPA). 5xx, редирект, обрыв — FAIL: адре
 
 | профиль | вид | canonical | чат | страницы | `llms-full.txt` | Markdown | поиск | мобильное меню |
 |---|---|---|---|---|---|---|---|---|
-| `ui` | документация | со слешем на конце (`/docs/getting-started/`, главная `https://b24-ui.bx-shef.by/`) | `required` на проде, `auto` в CI (ключа нет) | `/`, `/docs/getting-started/` | обязателен | `/raw/docs/getting-started.md`, обязателен | в шапке | `drawer` |
+| `ui` | документация | со слешем на конце (`/docs/getting-started/`, главная `https://b24-ui.bx-shef.by/`) | `required` на проде, `auto` в CI (ключа нет) | `/`, `/docs/getting-started/`, `/docs/components/dashboard-sidebar/` | обязателен | `/raw/docs/getting-started.md`, обязателен | в шапке | `drawer` |
 | `sdk` | документация | без слеша (`/docs/actions/batch`, главная без `/`) | `auto` | `/`, `/docs/actions/batch` | обязателен | `/raw/index.md`, обязателен | в шапке | `drawer` |
 | `icons` | каталог данных | как в адресе (`/`, `/icons/`, `/ai`) | `auto` | `/`, `/icons/`, `/icons/common-service-viber`, `/ai` | необязателен (есть — исправен) | `/raw/ai.md`, необязателен (есть — исправен) | в шапке или основное поле на странице | `compact` |
 
