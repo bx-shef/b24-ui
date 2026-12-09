@@ -113,6 +113,17 @@ export interface ModuleOptions {
   eslint?: boolean | Partial<Bitrix24UIESLintOptions>
 
   /**
+   * Which air design tokens (`--ui-*`, `--air-*` CSS custom properties) go into the stylesheet
+   * - `'full'`: every token of the Bitrix24 Air design system, including ones no component
+   *   reads (chat, left menu, `bitrix-gpt` gradients, palette)
+   * - `'components'`: only the tokens the components and theme read, with the tokens those
+   *   refer to — a smaller render-blocking stylesheet
+   * @defaultValue `'full'`
+   * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/nuxt/#tokens
+   */
+  tokens?: 'full' | 'components'
+
+  /**
    * Experimental features
    */
   experimental?: {

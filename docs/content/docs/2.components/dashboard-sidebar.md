@@ -108,7 +108,7 @@ class: '!p-0 !justify-start'
 
 ### Размер {#size}
 
-Пропсы `min-size`, `max-size`, `default-size` и `collapsed-size` (в `px`) задают размер бокового меню.
+Пропсы `min-size`, `max-size`, `default-size` и `collapsed-size` задают размер бокового меню. Числа читаются в единице пропса `unit` компонента [DashboardGroup](/docs/components/dashboard-group/#props): `px` (по умолчанию), `rem` или `%`.
 
 ::component-code
 ---
@@ -136,12 +136,53 @@ class: '!p-0 !justify-start'
 :placeholder{class="ms-2 h-96"}
 ::
 
-::tip{to="/docs/components/dashboard-group/#props"}
-По умолчанию размеры считаются в процентах. Единицу меняет пропс `unit` компонента `DashboardGroup`.
-::
+Значения по умолчанию зависят от единицы группы :badge{label="Soon" class="align-text-top"}:
+
+| `unit` | `min-size` | `max-size` | `default-size` | `collapsed-size` |
+|---|---|---|---|---|
+| `px` | `200` | `250` | `240` | `66` |
+| `rem` | `12.5` | `15.625` | `15` | `4.125` |
+| `%` | `10` | `20` | `15` | `0` |
+
+Набор `rem` — те же пиксели, делённые на 16. Для `%` пиксельного эквивалента нет (он зависит от ширины окна), поэтому там значения Nuxt UI; чтобы свёрнутое меню оставалось полосой значков, задайте `collapsed-size` явно или выберите `px`.
 
 ::note
-По умолчанию `collapsed-size` равен `0`, но у бокового меню есть `min-w-16`, чтобы оно оставалось видимым.
+Размер и признак сворачивания запоминаются вместе с единицей. Если поменять `unit` у `DashboardGroup`, сохранённый под другой единицей размер не читается — меню начинает с `default-size`. Значение, сохранённое без единицы (до этой версии), считается пикселями.
+::
+
+### Фиксированная панель со сворачиванием {#fixed-collapse}
+
+Без `resizable` ширину не перетаскивают: меню стоит на `default-size` и сворачивается до `collapsed-size` кнопкой [`DashboardSidebarCollapse`](/docs/components/dashboard-sidebar-collapse/). `:persistent="false"` у `DashboardGroup` отключает запоминание: после перезагрузки меню снова развёрнуто.
+
+::component-example
+---
+collapse: true
+iframe:
+  height: 500px;
+  class: 'max-w-[1000px]'
+overflowHidden: true
+name: 'dashboard-sidebar-fixed-example'
+props:
+  class: 'w-full'
+---
+::
+
+### Шторка ниже `lg` {#slideover-below-lg}
+
+Колонка бокового меню видна от `lg` (1024 px). Ниже её нет: меню открывается шторкой (`mode`) по кнопке [`DashboardSidebarToggle`](/docs/components/dashboard-sidebar-toggle/). Кнопка встроена в [`DashboardNavbar`](/docs/components/dashboard-navbar/), поэтому navbar (или своя кнопка `DashboardSidebarToggle`) нужен на каждой странице — иначе на узком экране меню не открыть.
+
+::component-example
+---
+collapse: true
+iframe:
+  height: 500px;
+  class: 'max-w-[1000px]'
+iframeMobile: true
+overflowHidden: true
+name: 'dashboard-sidebar-slideover-example'
+props:
+  class: 'w-full'
+---
 ::
 
 ### Сторона {#side}

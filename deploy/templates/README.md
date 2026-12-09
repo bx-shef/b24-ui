@@ -4,12 +4,12 @@
 
 **Один манифест исходников — `revision` в [docs/content/templates.yml](../../docs/content/templates.yml).** Исходники одиннадцати демо находятся в репозиториях `bx-shef/b24-ui-template-<id>`; у каждой записи каталога есть `repository` и `revision` — полный SHA коммита main шаблона. Из этого же поля строятся ссылка «Исходный код» на странице `/templates/`, промпт `/vibecoding/` и ответы MCP (`b24-ui-list-templates`, `b24-ui-get-template`, `resource://bitrix24-ui/templates`). Отдельного списка SHA (бывший `deploy/templates/sources.json`) и копий приложений в `staging/mock-first/<id>/` в репозитории нет — это держит `test/utils/docs-templates-single-source.spec.ts`.
 
-Как обновить демо: возьмите SHA коммита в main шаблона с зелёным CI («Проверка шаблона»), замените `revision` и ссылку `…/tree/<revision>` в `templates.yml`, сверьте `uiVersion` с `package-lock.json` шаблона и откройте PR в main.
+Как обновить демо: возьмите SHA коммита в main шаблона с зелёным CI («Проверка шаблона»), замените `revision`, ссылку `…/tree/<revision>` и `uiVersion` (версия `@bxshefby/b24ui-nuxt` из `package-lock.json` шаблона на этом SHA) в `templates.yml` и откройте PR в main. Расхождение `uiVersion` с lock-файлом роняет сборку — шаг [check-ui-version.mjs](check-ui-version.mjs).
 
-[sources.mjs](sources.mjs) разбирает каталог в матрицу `{site, repository, sha}` и отказывает, если SHA неполный, репозиторий не `bx-shef/b24-ui-template-<id>` или ссылка на GitHub ведёт не на ту же ревизию. Workflow [template-images.yml](../../.github/workflows/template-images.yml) для каждой строки матрицы:
+[sources.mjs](sources.mjs) разбирает каталог в матрицу `{site, repository, sha, uiVersion}` и отказывает, если SHA неполный, `uiVersion` — не точная версия, репозиторий не `bx-shef/b24-ui-template-<id>` или ссылка на GitHub ведёт не на ту же ревизию. Workflow [template-images.yml](../../.github/workflows/template-images.yml) для каждой строки матрицы:
 
 1. [check-source-ci.sh](check-source-ci.sh) — проверки закреплённого коммита в репозитории шаблона завершены и зелёные;
-2. клонирует шаблон на закреплённом SHA ([build-image.sh](build-image.sh) сверяет `HEAD` с ним);
+2. клонирует шаблон на закреплённом SHA ([build-image.sh](build-image.sh) сверяет `HEAD` с ним) и сверяет `uiVersion` каталога с версией `@bxshefby/b24ui-nuxt`, которую ставит `package-lock.json` шаблона ([check-ui-version.mjs](check-ui-version.mjs));
 3. пишет `template-build.json` (в корень проекта для импорта при сборке и в `public/`), собирает образ по [Dockerfile](Dockerfile), запускает контейнер и проверяет главную страницу и `/template-build.json`. Для Landing также проверяется `/offers?segment=existing`, для чатов — `/api/chats`.
 
 Поля `/template-build.json`: `template` — id шаблона, `sourceRepository` и `sourceSha` — репозиторий шаблона и закреплённый SHA (они же в OCI-метках `org.opencontainers.image.source`/`revision`), `repository` и `sha` — сборка b24-ui, `runId`, `number`, `attempt` — запуск GitHub Actions, `ga4` и `metrika` — счётчики. Шаблоны читают `repository`, `sha` и `runId` (ссылка «О шаблоне» на запуск сборки) и `sourceSha` (ссылка на исходники) — имена полей не менять. В логе шага и в сводке запуска — строка `IMAGE <id> <ID образа> <template-build.json>`.
@@ -18,7 +18,7 @@
 
 После публикации `deploy/templates/update-server.sh <commit-b24-ui>` проверяет соответствие тегов и работающих контейнеров, доступность одиннадцати демо по HTTPS и страницу Landing `/offers`. Сверить исходную ревизию каждого запущенного демо можно по `/template-build.json` на его домене: `sourceSha` равен `revision` в каталоге.
 
-Каталог документации получает список и порядок шаблонов из `docs/content/templates.yml`, превью — из `docs/public/assets/templates/business/`. [Описание бизнес-сценариев и первоисточники](business-content.md) хранится рядом с манифестом. Интерактивная страница `/mock-first` в Nuxt playground использует локальные демонстрационные данные в `playgrounds/nuxt/app/fixtures/mock-first/`.
+Каталог документации получает список и порядок шаблонов из `docs/content/templates.yml`, превью — из `docs/public/assets/templates/business/`. [Описание бизнес-сценариев и первоисточники](business-content.md) хранится рядом с манифестом.
 
 ### Серверная настройка Chat и Chat Vue
 

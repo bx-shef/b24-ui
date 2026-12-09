@@ -165,6 +165,34 @@ jobs:
           # работает не от root
           [ "$(docker exec docs id -un)" = node ]
 
+      - name: Закрытый предпросмотр шаблона
+        shell: bash
+        run: |
+          pilot=/templates/preview/landing/
+          code() { curl -sS -o /dev/null -w '%{http_code}' "$@"; }
+          [ "$(code "http://127.0.0.1:3000$pilot")" = 404 ]
+          docker run -d --name docs-preview-test -p 127.0.0.1:3001:3000 \
+            -e NUXT_TEMPLATE_PREVIEW_PIN=2468 b24-ui-docs:ci
+          trap 'docker rm -f docs-preview-test >/dev/null' EXIT
+          base=http://127.0.0.1:3001
+          for i in $(seq 1 60); do curl -fs "$base/llms.txt" >/dev/null && break; sleep 1; done
+          jar=$(mktemp)
+          headers=$(mktemp)
+          locked=$(curl -fsS -D "$headers" "$base$pilot")
+          grep -qi '^x-robots-tag:.*noindex' "$headers"
+          grep -qi '^cache-control:.*no-store' "$headers"
+          grep -qF 'PIN-код' <<<"$locked"
+          if grep -qF 'Адаптировать под свой бизнес' <<<"$locked"; then exit 1; fi
+          curl -fsS "$base/api/template-preview/landing" | jq -e '.preview == null'
+          login="$base/api/template-preview/unlock"
+          [ "$(code -H 'Content-Type: application/json' --data '{"id":"landing","pin":"0000"}' "$login")" = 422 ]
+          curl -fsS -c "$jar" -H 'Content-Type: application/json' --data '{"id":"landing","pin":"2468"}' "$login" \
+            | jq -e '.preview.title == "Landing" and (.preview.examples | type == "array") and (.preview | has("campaign") | not)'
+          opened=$(curl -fsS -b "$jar" "$base$pilot")
+          grep -qF 'Адаптировать под свой бизнес' <<<"$opened"
+          sitemap=$(curl -fsS "$base/sitemap.xml")
+          if grep -qF "$pilot" <<<"$sitemap"; then exit 1; fi
+
       # Общий контракт трёх сайтов семейства в браузере (bx-shef/b24-ui#193, .github/contributing/site-contract.md):
       # шапка, первый экран и «Для AI», заголовки, имена ссылок, canonical, overflow в обеих темах, клавиатура,
       # robots/sitemap/llms/raw — против того же контейнера, что дымовая проверка: сайт второй раз не собираем.

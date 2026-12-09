@@ -2,6 +2,9 @@
  * BarList
  * A list of horizontal bars to compare values.
  * ---
+ * The bar paints `--b24ui-bar-list-color` (a color) and `--b24ui-bar-list-image` (a gradient),
+ * falling back to the `color` variant. Set them on the list, on `:root` / `.dark`, or per item
+ * with `item.color` (bx-shef/b24-ui#256). A `bg-*` class in `b24ui.bar` still replaces them.
  */
 export default {
   slots: {
@@ -16,7 +19,8 @@ export default {
     ].join(' '),
     bar: [
       'block h-full rounded-(--ui-border-radius-pill)',
-      'bg-(--b24ui-background)',
+      'bg-[color:var(--b24ui-bar-list-color,var(--b24ui-background))]',
+      'bg-[image:var(--b24ui-bar-list-image,none)]',
       'transition-[width] duration-200 ease-out motion-reduce:transition-none'
     ].join(' ')
   },
