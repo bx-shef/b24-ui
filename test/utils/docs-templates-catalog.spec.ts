@@ -69,15 +69,16 @@ describe('каталог шаблонов', () => {
     }
   })
 
-  it('у Landing три демо: страница продукта, акция на монтаж и ремонт комнаты', () => {
+  it('у Landing четыре демо: продукт, проект кухни, акция на монтаж и ремонт комнаты', () => {
     const landing = items.find(item => item.id === 'landing')!
     const demos = landing.links.filter(link => link.to.includes('templates.bx-shef.by'))
     expect(demos.map(link => link.to)).toEqual([
       'https://landing.templates.bx-shef.by/',
+      'https://landing.templates.bx-shef.by/project',
       'https://landing.templates.bx-shef.by/offers',
       'https://landing.templates.bx-shef.by/renovation'
     ])
-    expect(demos.map(link => link.label)).toEqual(['Демо: главная продукта', 'Демо: акция на монтаж', 'Демо: ремонт комнаты'])
+    expect(demos.map(link => link.label)).toEqual(['Демо: главная продукта', 'Демо: проект кухни', 'Демо: акция на монтаж', 'Демо: ремонт комнаты'])
   })
 
   it('Vue — три шаблона, Nuxt — восемь (тот же фильтр, что у MCP)', () => {
