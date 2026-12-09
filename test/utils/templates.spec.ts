@@ -24,6 +24,21 @@ describe('getTemplates', () => {
     expect(cssTemplate?.write).toBe(true)
   })
 
+  // Viewport scrollbars and the canvas take `color-scheme` from the root element: set on `body` alone
+  // it styles native controls but leaves the page scrollbar light on a dark page.
+  it.each([
+    ['', ''],
+    ['b24', 'b24:']
+  ])('applies the color scheme to `html` and not to `body` (prefix %j)', async (prefix, applied) => {
+    const cssTemplate = getTemplates({ theme: { prefix } } as ModuleOptions).find(template => template.filename === CSS_TEMPLATE_FILENAME)
+    const css = await (cssTemplate!.getContents as any)({ nuxt: {}, app: {}, options: {} }) as string
+    const rule = (selector: string) => css.match(new RegExp(`\\n  ${selector} \\{([^}]*)\\}`))?.[1] ?? ''
+
+    expect(rule('html')).toContain(`@apply ${applied}scheme-light ${applied}dark:scheme-dark ${applied}edge-light:scheme-light ${applied}edge-dark:scheme-light;`)
+    expect(rule('body')).toContain(`@apply ${applied}antialiased`)
+    expect(rule('body')).not.toContain('scheme-')
+  })
+
   it('skips prose themes with `prose: false`', () => {
     const hasProse = (overrides: Partial<ModuleOptions>) => {
       return getTemplates({ ...overrides } as ModuleOptions).some(template => template.filename === 'b24ui/prose/index.ts')
