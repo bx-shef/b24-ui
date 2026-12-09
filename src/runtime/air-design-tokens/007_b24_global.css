@@ -44,7 +44,16 @@
     --main-grid-border-radius: var(--ui-border-radius-md);
     --ui-form-section-border-radius: var(--ui-border-radius-md);
     --ui-form-collapse-block-border-radius: var(--ui-border-radius-sm);
+  }
 
+  /*
+   * Font tokens live on the root only (bx-shef/b24-ui#318). Declared on `body`
+   * as well, they shadowed an app's `:root { --ui-font-family-primary: … }`:
+   * the root override reached `html`, and every element below inherited the
+   * system font from `body`. An app overrides the font on `:root` (or on any
+   * subtree); `body` inherits.
+   */
+  :root, :host {
     --ui-font-family-primary: var(--ui-font-family-system);
     --ui-font-family-secondary: var(--ui-font-family-system);
   }

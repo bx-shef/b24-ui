@@ -96,6 +96,31 @@ describe('Modal', () => {
     trigger.remove()
   })
 
+  // #296 review: the restore must not treat any `data-state="closed"` ancestor as the
+  // closed overlay — collapsed accordion items and tabs carry it too.
+  it('leaves focus on a control inside a collapsed item outside the modal', async () => {
+    const trigger = document.createElement('button')
+    document.body.appendChild(trigger)
+    trigger.focus()
+    const item = document.createElement('div')
+    item.setAttribute('data-state', 'closed')
+    const accordionTrigger = document.createElement('button')
+    item.appendChild(accordionTrigger)
+    document.body.appendChild(item)
+
+    const wrapper = await mountSuspended(Modal, {
+      props: { open: false, portal: false, title: 'Title' }
+    })
+    await wrapper.setProps({ open: true })
+    await wrapper.setProps({ open: false })
+    accordionTrigger.focus()
+    await new Promise(resolve => setTimeout(resolve, 20))
+
+    expect(document.activeElement).toBe(accordionTrigger)
+    trigger.remove()
+    item.remove()
+  })
+
   describe('SSR', () => {
     const TITLE = 'SSR Modal Content'
 
