@@ -43,6 +43,13 @@ export interface SlideoverProps extends DialogRootProps {
    */
   inset?: boolean
   /**
+   * Below 768 CSS px of available width (the viewport, or the frame in a Bitrix24 slider) the
+   * slideover is shown as a bottom sheet of almost the full height, whatever the `side`. The same element is restyled, so form state, focus and
+   * nested dialogs survive a width change. Set `false` for a documented exception.
+   * @defaultValue true
+   */
+  sheet?: boolean
+  /**
    * Render the slideover in a portal.
    * @defaultValue true
    */
@@ -113,7 +120,8 @@ const _props = withDefaults(defineProps<SlideoverProps>(), {
   modal: true,
   dismissible: true,
   side: 'bottom',
-  overlayBlur: 'off'
+  overlayBlur: 'off',
+  sheet: true
 })
 const emits = defineEmits<SlideoverEmits>()
 const slots = defineSlots<SlideoverSlots>()
@@ -152,7 +160,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.slideover 
   side: props.side,
   inset: props.inset,
   overlayBlur: props.overlayBlur,
-  useFooter: !!slots.footer
+  useFooter: !!slots.footer,
+  sheet: props.sheet
 }))
 
 const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bottom'].includes(props?.side) && (props.close || !!slots.close)))

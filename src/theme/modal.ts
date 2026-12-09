@@ -93,9 +93,70 @@ export default {
       true: {
         body: 'scrollbar-thin'
       }
+    },
+    /**
+     * Without `#footer` the body is the last zone: it carries the bottom padding the footer
+     * would have, so buttons put in the body do not sit on the window's edge (#316).
+     */
+    useFooter: {
+      false: {
+        body: 'pb-4 sm:pb-6'
+      }
+    },
+    /**
+     * Below 768px the modal is a bottom sheet (#298). Layout classes are in compoundVariants:
+     * they depend on `fullscreen` and `scrollable`.
+     */
+    sheet: {
+      true: ''
     }
   },
   compoundVariants: [
+    // region sheet (#298) ////
+    {
+      sheet: true,
+      fullscreen: false,
+      class: {
+        content: [
+          'max-md:w-full! max-md:max-w-full!',
+          'max-md:rounded-b-none! max-md:max-h-[90dvh]!'
+        ].join(' '),
+        footer: 'max-md:pb-[max(1rem,env(safe-area-inset-bottom))]'
+      }
+    },
+    {
+      sheet: true,
+      fullscreen: false,
+      useFooter: false,
+      class: {
+        body: 'max-md:pb-[max(1rem,env(safe-area-inset-bottom))]'
+      }
+    },
+    {
+      sheet: true,
+      fullscreen: false,
+      scrollable: false,
+      class: {
+        content: 'max-md:top-auto! max-md:bottom-0! max-md:left-0! max-md:translate-x-0! max-md:translate-y-0!'
+      }
+    },
+    {
+      sheet: true,
+      fullscreen: false,
+      scrollable: true,
+      class: {
+        overlay: 'max-md:place-items-end! max-md:p-0! max-md:pt-8!'
+      }
+    },
+    {
+      sheet: true,
+      fullscreen: false,
+      transition: true,
+      class: {
+        content: 'max-md:motion-safe:data-[state=open]:animate-[slide-in-from-bottom_200ms_var(--ease-out)]! max-md:motion-safe:data-[state=closed]:animate-[slide-out-to-bottom_200ms_var(--ease-out)]!'
+      }
+    },
+    // endregion ////
     {
       scrollable: true,
       fullscreen: false,
@@ -125,6 +186,8 @@ export default {
   ],
   defaultVariants: {
     scrollbarThin: true,
-    overlayBlur: 'auto'
+    overlayBlur: 'auto',
+    sheet: true,
+    useFooter: false
   }
 }
