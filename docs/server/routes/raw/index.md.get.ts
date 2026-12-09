@@ -8,7 +8,7 @@ export default defineCachedEventHandler(async (event) => {
   const page = await queryCollection(event, 'index').first() as any
 
   const title = page?.title || 'Bitrix24 UI'
-  const description = page?.description || 'Полная библиотека UI-компонентов для Vue (Nuxt по желанию): 140+ доступных компонентов на Tailwind CSS для создания современных веб-приложений.'
+  const description = page?.description || 'Полная библиотека UI-компонентов для Vue (Nuxt по желанию): 150+ доступных компонентов на Tailwind CSS для создания современных веб-приложений.'
 
   const frontmatter = [
     '---',
@@ -30,7 +30,7 @@ ${description}
 
 Bitrix24 UI — бесплатная библиотека UI-компонентов для Vue с открытым исходным кодом на основе [Reka UI](https://reka-ui.com/) и [Tailwind CSS](https://tailwindcss.com/). Работает и с Nuxt, и с обычными Vue-приложениями.
 
-- 140+ доступных компонентов, готовых к использованию в продакшене
+- 150+ доступных компонентов, готовых к использованию в продакшене
 - Основа — Reka UI (примитивы, соответствующие WAI-ARIA)
 - Темы на Tailwind CSS: CSS-переменные и Tailwind Variants
 - Поддержка TypeScript с полным автодополнением

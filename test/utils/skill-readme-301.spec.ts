@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 
@@ -36,7 +36,7 @@ describe('навык b24-ui-nuxt и README: установка Vue', () => {
   })
 })
 
-// Пункты 6–8 той же приёмки: один раздел о шаблонах, одно число компонентов, цветовая схема и для Vue.
+// Пункты 6–8 той же приёмки: один раздел о шаблонах, цветовая схема и для Vue.
 describe('навык b24-ui-nuxt: без противоречий (#301, п. 6–8)', () => {
   const conventions = read('skills/b24-ui-nuxt/references/guidelines/conventions.md')
 
@@ -46,16 +46,7 @@ describe('навык b24-ui-nuxt: без противоречий (#301, п. 6�
     expect(conventions).not.toMatch(/git clone https:\/\/github\.com\/[\w-]+\/[\w-]*template/)
   })
 
-  it('число компонентов везде одно и не больше настоящего (навык, документация, llms.txt, /raw)', () => {
-    const roots = ['skills', 'docs/content', 'docs/app', 'docs/server', 'docs/shared']
-    const files = ['README.md', 'docs/nuxt.config.ts', ...roots.flatMap(dir => readdirSync(resolve(process.cwd(), dir), { recursive: true, encoding: 'utf-8' })
-      .filter(f => /\.(?:md|json|ts|vue|yml)$/.test(f))
-      .map(f => `${dir}/${f}`))]
-    const counts = new Set(files.flatMap(f => [...read(f).matchAll(/(\d{2,3})\+ [^.\n]{0,45}?компонент/g)].map(m => Number(m[1]))))
-    expect(counts.size).toBe(1)
-    const components = readdirSync(resolve(process.cwd(), 'src/runtime/components')).filter(f => f.endsWith('.vue')).length
-    expect([...counts][0]).toBeLessThanOrEqual(components)
-  })
+  // Число компонентов (п. 7) держит component-count-claims.spec.ts — в том числе главную (docs/content/index.yml).
 
   it('цветовая схема: и в Nuxt, и во Vue выбор пишется в preference — value только для чтения', () => {
     expect(read('src/runtime/composables/color-mode/useColorMode.ts')).not.toMatch(/set value\(/)

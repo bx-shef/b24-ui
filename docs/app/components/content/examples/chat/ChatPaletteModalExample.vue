@@ -11,7 +11,7 @@ const messages = ref<ChatMessageProps[]>([{
 }, {
   id: '2',
   role: 'assistant',
-  parts: [{ type: 'text', text: 'Bitrix24 UI — библиотека Vue-компонентов на основе Reka UI, Tailwind CSS и Tailwind Variants. В ней 140+ доступных компонентов для создания современных веб-приложений.' }]
+  parts: [{ type: 'text', text: 'Bitrix24 UI — библиотека Vue-компонентов на основе Reka UI, Tailwind CSS и Tailwind Variants. В ней 150+ доступных компонентов для создания современных веб-приложений.' }]
 }])
 const input = ref('')
 
