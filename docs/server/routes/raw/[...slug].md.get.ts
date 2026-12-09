@@ -52,7 +52,7 @@ export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
   setResponseHeader(event, 'Link', `<${canonicalUrl}>; rel="canonical", <${canonicalUrl}>; rel="alternate"; type="text/html"`)
 
-  // Страницы-коллекции YAML (/templates/, /vibecoding/, /showcase/) — без тела Markdown: раньше здесь
+  // Страницы-коллекции YAML (/templates/, /vibecoding/) — без тела Markdown: раньше здесь
   // падало с 500 на `page.body.value`. Отдаём заголовок, описание и ссылку на страницу
   if (!Array.isArray(page.body?.value) || !page.body.value.length) {
     // Каталог (/templates/) — список записей со ссылками: агенту не нужно разбирать HTML

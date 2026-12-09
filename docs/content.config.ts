@@ -141,23 +141,6 @@ export const collections = {
   //     })
   //   })
   // }),
-  showcase: defineCollection({
-    type: 'page',
-    source: 'showcase.yml',
-    schema: Page.extend({
-      items: z.array(z.object({
-        name: z.string(),
-        url: z.string(),
-        screenshotUrl: z.string().optional(),
-        screenshotOptions: z.object({
-          delay: z.number().optional(),
-          width: z.number().optional(),
-          cookies: z.array(z.string()).optional(),
-          removeElements: z.array(z.string()).optional()
-        }).optional()
-      }))
-    })
-  }),
   vibecoding: defineCollection({
     type: 'page',
     source: 'vibecoding.yml',

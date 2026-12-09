@@ -24,7 +24,7 @@ describe('переключатель Nuxt/Vue гидрируется без ра
 })
 
 describe('/raw/<страница>.md для страниц-коллекций YAML', () => {
-  // /templates/, /vibecoding/, /showcase/ — страницы без тела Markdown: transformMDC падал, сайт отдавал 500
+  // /templates/, /vibecoding/ — страницы без тела Markdown: transformMDC падал, сайт отдавал 500
   const source = read('docs/server/routes/raw/[...slug].md.get.ts')
 
   it('страница без тела отвечает Markdown до transformMDC', () => {

@@ -10,7 +10,7 @@ function xmlEscape(str: string): string {
  * Pages outside the `docs` collection that search engines should know about.
  * `/dev-request/` is left out on purpose: it is `noindex`.
  */
-const SITE_PAGES = ['/', '/templates/', '/vibecoding/', '/showcase/']
+const SITE_PAGES = ['/', '/templates/', '/vibecoding/']
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
