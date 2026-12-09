@@ -3,6 +3,7 @@ import { createError } from 'h3'
 import { z } from 'zod'
 import { isDocPath, isNotFoundMarkdown, withKnowledgeFrontmatter } from '../../utils/knowledge'
 import { withTrailingSlash, withoutTrailingSlash } from 'ufo'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Documentation Page',
@@ -13,16 +14,16 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     /** @memo fix `/b24ui` if you need */
     path: z.string().describe('The path to the content page (e.g., /b24ui/docs/components/button/)'),
     headings: z.array(z.string()).optional().describe('Specific h2 heading titles to extract (e.g., ["Usage", "API"]). If omitted, returns full page.')
-  },
+  }),
   inputExamples: [
     { path: '/b24ui/docs/components/button/', headings: ['Usage', 'API'] },
     { path: '/b24ui/docs/getting-started/installation/nuxt/' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ path, headings }) {
     let content
     const config = useRuntimeConfig()

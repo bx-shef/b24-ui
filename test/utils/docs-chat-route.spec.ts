@@ -268,6 +268,6 @@ describe('docs chat tools', () => {
   it('cuts every MCP tool result before the model sees it', () => {
     const source = readFileSync(resolve(process.cwd(), 'docs/server/utils/chatTools.ts'), 'utf-8')
 
-    expect(source).toMatch(/return truncateToolResult\(await def\.handler\(args, \{\}\)\)/)
+    expect(source).toMatch(/return truncateToolResult\(await def\.handler\(parsed\.data, \{\}\)\)/)
   })
 })

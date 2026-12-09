@@ -162,7 +162,7 @@ function getToolMessage(state: ToolState, toolName: string, input: Record<string
     'b24-ui-search-components': `${search}: компоненты${input.category ? ` (${input.category})` : ''}${input.search ? ` по запросу «${input.search}»` : ''}`,
     'b24-ui-search-composables': `${search}: composables${input.search ? ` по запросу «${input.search}»` : ''}`,
     'b24-ui-search-documentation': `${search}: документация${input.section ? ` (${input.section})` : ''}${input.search ? ` по запросу «${input.search}»` : ''}`,
-    'b24-ui-search-icons': `${search}: иконки${input.query ? ` по запросу «${input.query}»` : ''}`,
+    'b24-ui-search-icons': `${search}: иконки${(input.search || input.query) ? ` по запросу «${input.search || input.query}»` : ''}`,
     'b24-ui-get-icon': `${read}: иконка ${input.name || ''}`,
     'b24-ui-get-component': `${read}: компонент ${upperName(input.componentName || '')}`,
     'b24-ui-get-component-metadata': `${read}: метаданные компонента ${upperName(input.componentName || '')}`,

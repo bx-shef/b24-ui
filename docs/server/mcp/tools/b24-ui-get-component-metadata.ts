@@ -6,6 +6,7 @@ import { kebabCase } from 'scule'
 import { queryCollection } from '@nuxt/content/server'
 import { normalizeComponentName } from '~~/server/utils/normalizeComponentName'
 import { withTrailingSlash } from 'ufo'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Component Metadata',
@@ -16,16 +17,16 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     componentName: z.string().describe('Component name. Accepts `Button`, `B24Button`, `button` or `b24-button`.'),
     full: z.boolean().optional().describe('Return raw metadata with recursive prop schemas (very large). Defaults to false (compact props)')
-  },
+  }),
   inputExamples: [
     { componentName: 'Button' },
     { componentName: 'B24Table' },
     { componentName: 'Tabs', full: true }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ componentName, full }) {
     const event = useEvent()
     const config = useRuntimeConfig()
