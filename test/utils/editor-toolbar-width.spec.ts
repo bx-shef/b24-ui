@@ -9,14 +9,14 @@ import theme from '../../src/theme/editor-toolbar'
 describe('EditorToolbar menu width (#297)', () => {
   for (const layout of ['bubble', 'floating'] as const) {
     it(`${layout} wraps and stays narrower than the screen`, () => {
-      const base = tv(theme as any)({ layout } as any).base()
+      const base = (tv(theme as any) as any)({ layout }).base()
       expect(base).toContain('flex-wrap')
       expect(base).toContain('max-w-[calc(100vw-1rem)]')
-      expect(tv(theme as any)({ layout } as any).group()).toContain('flex-wrap')
+      expect((tv(theme as any) as any)({ layout }).group()).toContain('flex-wrap')
     })
   }
 
   it('fixed toolbar keeps its layout', () => {
-    expect(tv(theme as any)({ layout: 'fixed' } as any).base()).not.toContain('max-w-')
+    expect((tv(theme as any) as any)({ layout: 'fixed' }).base()).not.toContain('max-w-')
   })
 })
