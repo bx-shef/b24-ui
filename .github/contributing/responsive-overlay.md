@@ -12,7 +12,7 @@
 
 ## Что есть сейчас
 
-Все утверждения — по исходникам на `main`.
+Все утверждения — по исходникам `main` на момент написания записки.
 
 | Что | Где | Факт |
 |---|---|---|
@@ -20,7 +20,7 @@
 | Вид Modal | `src/theme/modal.ts` | Всегда окно по центру: `w-[calc(100vw-2rem)] max-w-[32rem]`, `top-1/2 left-1/2`, высота `max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)]`. Варианта «шторка» нет; от ширины зависят только отступы (`sm:`). |
 | Slideover | `src/runtime/components/Slideover.vue` | Тоже `DialogRoot`. Пропс `side`: `top`, `right`, `bottom`, `left`; значение по умолчанию — `'bottom'` (строка 115). `inset` — отступ от краёв. |
 | Вид Slideover | `src/theme/slideover.ts` | Сторона задаётся вариантом и от ширины не зависит. `right` и `left` на узком экране — панель `w-[calc(100%-60px)]`. |
-| Drawer | `src/runtime/components/Drawer.vue` | Обёртка над `DrawerRoot` из vaul-vue: жест перетаскивания, `direction` (по умолчанию `'bottom'`), `snapPoints`, `nested`, `handle`. Фокус внутри не удерживается — [#296](https://github.com/bx-shef/b24-ui/issues/296). |
+| Drawer | `src/runtime/components/Drawer.vue` | Обёртка над `DrawerRoot` из vaul-vue: жест перетаскивания, `direction` (по умолчанию `'bottom'`), `snapPoints`, `nested`, `handle`. Фокус внутри не удерживался — [#296](https://github.com/bx-shef/b24-ui/issues/296), исправлено. |
 | Программные оверлеи | `src/runtime/composables/useOverlay.ts`, `src/runtime/components/OverlayProvider.vue` | `create()` регистрирует компонент, `open()` монтирует и возвращает `result`. Компонент произвольный; о ширине экрана композабл не знает. |
 | Ширина экрана | `src/runtime/composables/useDevice.ts` | `screen.isMobile = !md`, где `md` — `useMediaQuery('(min-width: 768px)')`. Мерится окно. На сервере все запросы — `false`, то есть `isMobile` на сервере `true`. |
 | Платформа | `src/runtime/plugins/platform.ts`, `src/runtime/index.css` | `data-platform` на `html` по User-Agent; варианты `bitrix-mobile:`, `bitrix-desktop:`, `web:`. Это признак клиента, не ширины. |
