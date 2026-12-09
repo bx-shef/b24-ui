@@ -99,9 +99,7 @@ export default {
      * would have, so buttons put in the body do not sit on the window's edge (#316).
      */
     useFooter: {
-      false: {
-        body: 'pb-4 sm:pb-6'
-      }
+      false: ''
     },
     /**
      * Below 768px the modal is a bottom sheet (#298). Layout classes are in compoundVariants:
@@ -119,7 +117,7 @@ export default {
       class: {
         content: [
           'max-md:w-full! max-md:max-w-full!',
-          'max-md:rounded-b-none! max-md:max-h-[90dvh]!'
+          'max-md:rounded-b-none!'
         ].join(' '),
         footer: 'max-md:pb-[max(1rem,env(safe-area-inset-bottom))]'
       }
@@ -137,7 +135,9 @@ export default {
       fullscreen: false,
       scrollable: false,
       class: {
-        content: 'max-md:top-auto! max-md:bottom-0! max-md:left-0! max-md:translate-x-0! max-md:translate-y-0!'
+        // a scrollable modal scrolls the overlay, not the body: no height limit there,
+        // or content taller than the limit runs past the window's background
+        content: 'max-md:top-auto! max-md:bottom-0! max-md:left-0! max-md:translate-x-0! max-md:translate-y-0! max-md:max-h-[90dvh]!'
       }
     },
     {
@@ -157,6 +157,14 @@ export default {
       }
     },
     // endregion ////
+    {
+      // without `#footer` the body is the last zone and carries the footer's bottom padding (#316)
+      useFooter: false,
+      fullscreen: false,
+      class: {
+        body: 'pb-4 sm:pb-6'
+      }
+    },
     {
       scrollable: true,
       fullscreen: false,

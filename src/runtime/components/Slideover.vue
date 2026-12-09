@@ -217,7 +217,7 @@ const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bo
                   size="lg"
                   :b24ui="{
                     baseLine: 'ps-1 pe-1',
-                    label: 'hidden sm:flex'
+                    label: props.sheet ? 'hidden md:flex' : 'hidden sm:flex'
                   }"
                   v-bind="(typeof props.close === 'object' ? props.close : {})"
                   data-slot="close"

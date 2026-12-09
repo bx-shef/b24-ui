@@ -52,6 +52,41 @@ describe('overlay sheet below 768px (#298)', () => {
 
   it('Slideover close button hanging outside the panel moves inside the sheet', () => {
     expect(s({ side: 'right', inset: false }).close()).toContain('max-md:translate-x-0!')
-    expect(s({ side: 'right', inset: false }).header()).toContain('max-md:pe-14')
+    expect(s({ side: 'right', inset: false }).close()).toContain('max-md:right-3!')
+    expect(s({ side: 'right', inset: false }).header()).toContain('max-md:pr-14')
+  })
+
+  // review of #335
+  it('fixed Modal sheet docks to the edge and limits its height; scrollable one does not limit it', () => {
+    const fixed = m().content()
+    for (const cls of ['max-md:translate-x-0!', 'max-md:translate-y-0!', 'max-md:left-0!', 'max-md:max-h-[90dvh]!']) {
+      expect(fixed).toContain(cls)
+    }
+    // the overlay scrolls a scrollable modal: a height limit cuts the background off the body
+    expect(m({ scrollable: true }).content()).not.toMatch(/max-md:max-h-/)
+  })
+
+  it('fullscreen Modal keeps its own body padding and gets no sheet classes', () => {
+    const f = m({ fullscreen: true })
+    expect(f.body()).toContain('py-4')
+    expect(f.body()).not.toContain('pb-4')
+    for (const slot of ['content', 'overlay', 'body', 'footer'] as const) {
+      expect(f[slot]()).not.toContain('max-md:')
+    }
+  })
+
+  it('Slideover footer clears the home indicator, and the body clears the taller footer', () => {
+    expect(s().footer()).toContain('env(safe-area-inset-bottom)')
+    expect(s({ useFooter: true }).body()).toMatch(/max-md:mb-\[calc\(64px_\+_max\(0px,env\(safe-area-inset-bottom\)_-_13px\)\)\]!/)
+    expect(s({ useFooter: false }).body()).toContain('max-md:pb-[max(0.625rem,env(safe-area-inset-bottom))]')
+  })
+
+  it('inset and top Slideovers still become a full-width bottom sheet', () => {
+    for (const v of [{ inset: true }, { side: 'top' }]) {
+      const content = s(v).content()
+      for (const cls of ['max-md:inset-x-0!', 'max-md:bottom-0!', 'max-md:rounded-b-none!']) {
+        expect(content).toContain(cls)
+      }
+    }
   })
 })
