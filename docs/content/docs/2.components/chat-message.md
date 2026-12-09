@@ -117,7 +117,7 @@ props:
 ::
 
 ::note
-В компоненте [`ChatMessages`](/docs/components/chat-messages/) пропс `variant` равен `message` и у сообщений ассистента (`assistant`), и у сообщений пользователя (`user`).
+В компоненте [`ChatMessages`](/docs/components/chat-messages/) у сообщений пользователя (`user`) пропс `variant` равен `message` (пузырь), у ответов ассистента (`assistant`) — `naked` (без пузыря, на фоне страницы).
 ::
 
 ### Цвет {#color}

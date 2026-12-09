@@ -183,7 +183,9 @@ props:
 Пропс `assistant` меняет пропсы [ChatMessage](/docs/components/chat-message/) у сообщений ассистента (`assistant`). По умолчанию:
 
 - `side: 'left'`{lang="ts-type"}
-- `variant: 'message'`{lang="ts-type"}
+- `variant: 'naked'`{lang="ts-type"}
+
+Ответ ассистента лежит на фоне страницы без пузыря: длинный ответ с кодом, таблицей и графиком читается на нейтральном фоне, а пузырь отличает сообщения пользователя. Пузырь и у ответа — `:assistant="{ variant: 'message' }"`.
 
 ::component-code
 ---
