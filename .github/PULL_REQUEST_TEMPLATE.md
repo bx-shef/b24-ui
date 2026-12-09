@@ -28,6 +28,12 @@ dialog too, not just here.
 <!-- Describe your changes in detail -->
 <!-- Why is this change required? What problem does it solve? -->
 
+### Уровень ревью
+
+<!-- `bash tools/review-tier.sh --action` — 0, 1 или 2 (AGENTS.md, раздел «Ревью PR»). -->
+
+Уровень ревью:
+
 ### Checklist
 
 <!-- Put an `x` in all the boxes that apply. -->
