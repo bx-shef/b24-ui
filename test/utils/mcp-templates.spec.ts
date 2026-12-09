@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { ADAPTATION_RULES, filterTemplates, findTemplate, templateAdaptationPrompt, templatePrompt, templateSummary } from '../../docs/server/utils/templates'
@@ -84,8 +84,7 @@ describe('MCP: шаблоны', () => {
       'docs/server/mcp/tools/b24-ui-get-template.ts',
       'docs/server/mcp/resources/b24-ui-templates.ts',
       'docs/server/mcp/prompts/b24-ui-setup-project-with-template.ts',
-      'docs/server/mcp/prompts/b24-ui-plan-template-adaptation.ts',
-      'docs/server/mcp/prompts/b24-ui-plan-mock-template.ts'
+      'docs/server/mcp/prompts/b24-ui-plan-template-adaptation.ts'
     ]) {
       const source = read(file)
       for (const [, text] of source.matchAll(/(?:title|description|message): [`']([^`']+)[`']/g)) {
@@ -104,8 +103,7 @@ describe('MCP: шаблоны', () => {
       'docs/server/mcp/tools/b24-ui-get-template.ts',
       'docs/server/mcp/resources/b24-ui-templates.ts',
       'docs/server/mcp/prompts/b24-ui-setup-project-with-template.ts',
-      'docs/server/mcp/prompts/b24-ui-plan-template-adaptation.ts',
-      'docs/server/mcp/prompts/b24-ui-plan-mock-template.ts'
+      'docs/server/mcp/prompts/b24-ui-plan-template-adaptation.ts'
     ]) {
       const source = read(file)
       expect(source, file).toContain('queryCollection(event, \'templates\')')
@@ -172,12 +170,8 @@ describe('MCP: план адаптации шаблона (решение вла
     expect(text).toContain('Точные id: chat')
   })
 
-  it('новое имя и устаревший алиас отдают один и тот же план', () => {
-    const plan = read('docs/server/mcp/prompts/b24-ui-plan-template-adaptation.ts')
-    const alias = read('docs/server/mcp/prompts/b24-ui-plan-mock-template.ts')
-    const body = (source: string) => source.slice(source.indexOf('inputSchema'))
-    expect(body(alias)).toBe(body(plan))
-    expect(alias).toMatch(/title: '[^']*\(устарело\)'/)
-    expect(alias).toContain('b24-ui-plan-template-adaptation')
+  it('устаревшего алиаса плана нет: в prompts/list только b24-ui-plan-template-adaptation (#300)', () => {
+    expect(existsSync(resolve(root, 'docs/server/mcp/prompts/b24-ui-plan-mock-template.ts'))).toBe(false)
+    expect(existsSync(resolve(root, 'docs/server/mcp/prompts/b24-ui-plan-template-adaptation.ts'))).toBe(true)
   })
 })

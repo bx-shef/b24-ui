@@ -4,6 +4,7 @@ description: 'Диалог, который выезжает с любой сто
 category: overlay
 keywords:
   - sheet
+  - слайдер
   - side panel
   - off-canvas
   - боковая панель

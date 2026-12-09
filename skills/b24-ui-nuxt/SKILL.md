@@ -202,5 +202,4 @@ nuxt-ui-templates на Bitrix24 UI. Для нового приложения в�
 
 Тестовые данные — допустимый приём, а не обязательный этап. План и готовый
 промпт — [рецепт](references/recipes/template-adaptation.md) или MCP-промпт
-`b24-ui-plan-template-adaptation` (прежнее имя `b24-ui-plan-mock-template`
-устарело).
+`b24-ui-plan-template-adaptation`.
