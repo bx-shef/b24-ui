@@ -1,0 +1,117 @@
+{
+ "llms_status": 200,
+ "llms_ctype": "text/plain; charset=utf-8",
+ "claimed_icons": 1687,
+ "claimed_version": "0.7.0",
+ "icons_json": {
+  "prefix": "bx24",
+  "icons": 1697,
+  "aliases": 58,
+  "version": "0.7.0"
+ },
+ "search_json": {
+  "topKeys": [
+   "prefix",
+   "version",
+   "groups"
+  ],
+  "groups": 1275,
+  "iconsInGroups": 1687,
+  "version": "0.7.0"
+ },
+ "llms_full": {
+  "bytes": 224725,
+  "distinct_i_bx24_names": 1687,
+  "list_lines": 1275
+ },
+ "links": [
+  {
+   "u": "https://github.com/bx-shef/b24-icons#readme",
+   "status": "skipped (GitHub not touched)"
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/",
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 79059,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/icons/",
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 369636,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/ai",
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 59071,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/raw/ai.md",
+   "status": 200,
+   "ctype": "text/markdown; charset=utf-8",
+   "bytes": 2799,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/llms-full.txt",
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "bytes": 319688,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-ui.bx-shef.by/vibecoding/",
+   "status": 200,
+   "ctype": "text/html;charset=utf-8",
+   "bytes": 259766,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-ui.bx-shef.by/mcp/",
+   "status": 405,
+   "ctype": "application/json",
+   "bytes": 110,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/data/icons.json",
+   "status": 200,
+   "ctype": "application/json",
+   "bytes": 1358826,
+   "redirect": ""
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/data/search.json",
+   "status": 200,
+   "ctype": "application/json",
+   "bytes": 400584,
+   "redirect": ""
+  },
+  {
+   "u": "https://github.com/bx-shef/b24-icons",
+   "status": "skipped (GitHub not touched)"
+  }
+ ],
+ "probes": [
+  {
+   "u": "https://b24-icons.bx-shef.by/icons/actions-agenda-gap",
+   "status": 200,
+   "ctype": "text/html"
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/svg/actions-agenda-gap.svg",
+   "status": 200,
+   "ctype": "image/svg+xml"
+  },
+  {
+   "u": "https://b24-icons.bx-shef.by/raw/ai.md",
+   "status": 200,
+   "ctype": "text/markdown; charset=utf-8"
+  }
+ ]
+}

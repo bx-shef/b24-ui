@@ -1,0 +1,646 @@
+{
+  "view": "year",
+  "texts": [
+    {
+      "name": "title-month",
+      "text": "2026",
+      "rect": {
+        "x": 256,
+        "y": 21.5,
+        "w": 44.7,
+        "h": 28
+      },
+      "color": [
+        248,
+        248,
+        248,
+        1
+      ],
+      "colorRaw": "rgb(248, 248, 248)",
+      "opacity": 1,
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "cls": "font-bold text-highlighted truncate"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ДДень",
+      "rect": {
+        "x": 724,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "color": [
+        167,
+        169,
+        171,
+        1
+      ],
+      "colorRaw": "rgb(167, 169, 171)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ННеделя",
+      "rect": {
+        "x": 782,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "color": [
+        167,
+        169,
+        171,
+        1
+      ],
+      "colorRaw": "rgb(167, 169, 171)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ММесяц",
+      "rect": {
+        "x": 840,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "color": [
+        167,
+        169,
+        171,
+        1
+      ],
+      "colorRaw": "rgb(167, 169, 171)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-active",
+      "text": "ГГод",
+      "rect": {
+        "x": 898,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "color": [
+        21,
+        135,
+        250,
+        1
+      ],
+      "colorRaw": "rgb(21, 135, 250)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "header-btn-text:Сегодня",
+      "text": "Сегодня",
+      "rect": {
+        "x": 1319.7,
+        "y": 21.5,
+        "w": 72.3,
+        "h": 28
+      },
+      "color": [
+        167,
+        169,
+        171,
+        1
+      ],
+      "colorRaw": "rgb(167, 169, 171)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "28px",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+    },
+    {
+      "name": "month-title",
+      "text": "ноябрь",
+      "rect": {
+        "x": 852,
+        "y": 556,
+        "w": 54,
+        "h": 21
+      },
+      "color": [
+        248,
+        248,
+        248,
+        1
+      ],
+      "colorRaw": "rgb(248, 248, 248)",
+      "opacity": 1,
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "cls": "inline-block text-base sm:text-lg font-semibold rounded-md outline-primary/25 focus-visible:outline-3 text-highlighted"
+    },
+    {
+      "name": "weekday-letter",
+      "text": "П",
+      "rect": {
+        "x": 852,
+        "y": 586,
+        "w": 38.6,
+        "h": 15
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "10px",
+      "fontWeight": "500",
+      "lineHeight": "15px",
+      "cls": ""
+    },
+    {
+      "name": "month-title-current",
+      "text": "декабрь",
+      "rect": {
+        "x": 1146,
+        "y": 556,
+        "w": 63,
+        "h": 21
+      },
+      "color": [
+        21,
+        135,
+        250,
+        1
+      ],
+      "colorRaw": "rgb(21, 135, 250)",
+      "opacity": 1,
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "lineHeight": "21px",
+      "cls": "inline-block text-base sm:text-lg font-semibold rounded-md outline-primary/25 focus-visible:outline-3 text-primary"
+    },
+    {
+      "name": "weekday-letter",
+      "text": "П",
+      "rect": {
+        "x": 1146,
+        "y": 586,
+        "w": 38.6,
+        "h": 15
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "10px",
+      "fontWeight": "500",
+      "lineHeight": "15px",
+      "cls": ""
+    },
+    {
+      "name": "date",
+      "text": "8",
+      "rect": {
+        "x": 1203.8,
+        "y": 631,
+        "w": 0,
+        "h": 24
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "lineHeight": "16.2px",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-default hove",
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "ariaCurrent": null
+    },
+    {
+      "name": "date-today",
+      "text": "9",
+      "rect": {
+        "x": 1242.4,
+        "y": 631,
+        "w": 0,
+        "h": 24
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "600",
+      "lineHeight": "16.2px",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 font-semibold tex",
+      "bgRaw": "oklch(0.707 0.165 254.624)",
+      "ariaCurrent": null
+    },
+    {
+      "name": "date-weekend",
+      "text": "12",
+      "rect": {
+        "x": 1358.1,
+        "y": 631,
+        "w": 0,
+        "h": 24
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "lineHeight": "16.2px",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-muted hover:",
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "ariaCurrent": null
+    }
+  ],
+  "boxes": [
+    {
+      "name": "header",
+      "rect": {
+        "x": 240,
+        "y": 0,
+        "w": 1200,
+        "h": 64
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(50, 50, 50)",
+      "radius": "0px",
+      "shadow": "none",
+      "cls": "absolute top-0 pt-2 inset-x-0 z-10 flex items-center gap-2 sm:gap-4 h-[calc(var(--ui-header-height)+0.5rem)] px-4 border-b border-default glass-material [view-transition-name:header]"
+    },
+    {
+      "name": "tabs-list",
+      "rect": {
+        "x": 720,
+        "y": 17.5,
+        "w": 240,
+        "h": 37
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgba(255, 255, 255, 0.2)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "relative flex p-1 group rounded-full border-(--ui-color-divider-vibrant-accent-more) w-full border-b -mb-px max-sm:pointer-coarse:p-1.5"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 724,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(167, 169, 171)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 782,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(167, 169, 171)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 840,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(167, 169, 171)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-active-box",
+      "rect": {
+        "x": 898,
+        "y": 21.5,
+        "w": 58,
+        "h": 28
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(21, 135, 250)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tabs-indicator",
+      "rect": {
+        "x": 898,
+        "y": 53.5,
+        "w": 58,
+        "h": 1
+      },
+      "bgRaw": "rgb(42, 148, 255)",
+      "bg": [
+        42,
+        148,
+        255,
+        1
+      ],
+      "borderRaw": "oklch(0.97 0 none)",
+      "radius": "1584px",
+      "shadow": "none",
+      "cls": "absolute transition-[translate,width] duration-200 motion-reduce:transition-none rounded-(--ui-border-radius-pill) left-0 w-(--reka-tabs-indicator-size) translate-x-(--reka-tabs-indicator-position) -b"
+    },
+    {
+      "name": "header-btn:Назад",
+      "rect": {
+        "x": 1287.7,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "header-btn:Сегодня",
+      "rect": {
+        "x": 1319.7,
+        "y": 21.5,
+        "w": 72.3,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+    },
+    {
+      "name": "header-btn:Вперёд",
+      "rect": {
+        "x": 1396,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "cell-8",
+      "rect": {
+        "x": 1203.8,
+        "y": 631,
+        "w": 0,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "oklch(0.97 0 none)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-default hove"
+    },
+    {
+      "name": "cell-9",
+      "rect": {
+        "x": 1242.4,
+        "y": 631,
+        "w": 0,
+        "h": 24
+      },
+      "bgRaw": "oklch(0.707 0.165 254.624)",
+      "bg": [
+        80,
+        162,
+        255,
+        1
+      ],
+      "borderRaw": "oklch(0.97 0 none)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 font-semibold tex"
+    },
+    {
+      "name": "cell-12",
+      "rect": {
+        "x": 1358.1,
+        "y": 631,
+        "w": 0,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(102, 103, 105)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-muted hover:"
+    },
+    {
+      "name": "calendar-checkbox",
+      "rect": {
+        "x": 22,
+        "y": 163,
+        "w": 16,
+        "h": 16
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(202, 203, 204)",
+      "radius": "4px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(102, 103, 105) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0)",
+      "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-trans",
+      "label": "Монтажи"
+    },
+    {
+      "name": "calendar-checkbox",
+      "rect": {
+        "x": 22,
+        "y": 205,
+        "w": 16,
+        "h": 16
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(202, 203, 204)",
+      "radius": "4px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(102, 103, 105) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0)",
+      "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-trans",
+      "label": "Личное"
+    },
+    {
+      "name": "calendar-checkbox",
+      "rect": {
+        "x": 22,
+        "y": 247,
+        "w": 16,
+        "h": 16
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(202, 203, 204)",
+      "radius": "4px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(102, 103, 105) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0)",
+      "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-trans",
+      "label": "Проектирование"
+    }
+  ],
+  "lines": [],
+  "vars": {
+    "--ui-color-divider-default": "#323232",
+    "--ui-color-bg-content-primary": "#262626",
+    "--ui-color-base-1": "#f8f8f8",
+    "--ui-color-base-50": "#a8adb4",
+    "--ui-color-base-60": "#959ca4",
+    "--weekend-bg": "#0000001f",
+    "--glass-bg": "#1c1c1e8c",
+    "--ui-bg": "oklch(14.5% 0 none)",
+    "--ui-bg-elevated": "oklch(20.5% 0 none)",
+    "--ui-primary": "oklch(70.7% 0.165 254.624)",
+    "--ui-color-accent-main-primary": "#1587fa",
+    "--calendar-bg-light": "oklch(98.5% 0 none)",
+    "--calendar-bg-dark": "oklch(14.5% 0 none)",
+    "--ui-color-divider-accent": "#383838",
+    "--ui-border-accented": "",
+    "--color-info": "",
+    "--color-success": "",
+    "--color-warning": ""
+  },
+  "theme": "dark",
+  "vp": "desktop",
+  "screenshot": "probe-year-desktop-dark.png"
+}

@@ -1,0 +1,5 @@
+const L = require('./lib.cjs')
+;(async () => { const b = await L.chromium.launch(); const { page } = await L.open(b, { theme: 'light', vp: 'desktop', dsf: 1 }); await L.go(page, 'month')
+console.log(await page.evaluate(() => { const e = document.querySelector('[data-event]'); return e.parentElement.outerHTML.slice(0, 600) + '\n---\n' + e.outerHTML.slice(0,900) }))
+await L.go(page, 'year'); console.log(await page.evaluate(() => { const a=[...document.querySelectorAll('section[data-month="12"] .grid a')].find(a=>a.textContent.trim()==='9'); const s=getComputedStyle(a); return a.outerHTML+' | '+s.backgroundColor+' '+s.color+' today='+new Date().toString() }))
+await b.close() })()

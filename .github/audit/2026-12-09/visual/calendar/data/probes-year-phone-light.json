@@ -1,0 +1,557 @@
+{
+  "view": "year",
+  "texts": [
+    {
+      "name": "title-month",
+      "text": "2026",
+      "rect": {
+        "x": 52,
+        "y": 23.5,
+        "w": 39.8,
+        "h": 24
+      },
+      "color": [
+        51,
+        51,
+        51,
+        1
+      ],
+      "colorRaw": "rgb(51, 51, 51)",
+      "opacity": 1,
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "24px",
+      "cls": "font-bold text-highlighted truncate"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ДДень",
+      "rect": {
+        "x": 204,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        130,
+        139,
+        149,
+        1
+      ],
+      "colorRaw": "rgb(130, 139, 149)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ННеделя",
+      "rect": {
+        "x": 228,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        130,
+        139,
+        149,
+        1
+      ],
+      "colorRaw": "rgb(130, 139, 149)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ММесяц",
+      "rect": {
+        "x": 252,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        130,
+        139,
+        149,
+        1
+      ],
+      "colorRaw": "rgb(130, 139, 149)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-active",
+      "text": "ГГод",
+      "rect": {
+        "x": 276,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        0,
+        117,
+        255,
+        1
+      ],
+      "colorRaw": "rgb(0, 117, 255)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "month-title",
+      "text": "ноябрь",
+      "rect": {
+        "x": 140.7,
+        "y": 548.6,
+        "w": 50.4,
+        "h": 20
+      },
+      "color": [
+        51,
+        51,
+        51,
+        1
+      ],
+      "colorRaw": "rgb(51, 51, 51)",
+      "opacity": 1,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "20px",
+      "cls": "inline-block text-base sm:text-lg font-semibold rounded-md outline-primary/25 focus-visible:outline-3 text-highlighted"
+    },
+    {
+      "name": "month-title-current",
+      "text": "декабрь",
+      "rect": {
+        "x": 265.3,
+        "y": 548.6,
+        "w": 58.8,
+        "h": 20
+      },
+      "color": [
+        0,
+        117,
+        255,
+        1
+      ],
+      "colorRaw": "rgb(0, 117, 255)",
+      "opacity": 1,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "lineHeight": "20px",
+      "cls": "inline-block text-base sm:text-lg font-semibold rounded-md outline-primary/25 focus-visible:outline-3 text-primary"
+    },
+    {
+      "name": "date",
+      "text": "8",
+      "rect": {
+        "x": 280.8,
+        "y": 591.1,
+        "w": 15.5,
+        "h": 15.5
+      },
+      "color": [
+        23,
+        23,
+        23,
+        1
+      ],
+      "colorRaw": "oklch(0.205 0 none)",
+      "opacity": 1,
+      "fontSize": "9px",
+      "fontWeight": "400",
+      "lineHeight": "13.5px",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-default hove",
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "ariaCurrent": null
+    },
+    {
+      "name": "date-today",
+      "text": "9",
+      "rect": {
+        "x": 296.4,
+        "y": 591.1,
+        "w": 15.5,
+        "h": 15.5
+      },
+      "color": [
+        23,
+        23,
+        23,
+        1
+      ],
+      "colorRaw": "oklch(0.205 0 none)",
+      "opacity": 1,
+      "fontSize": "9px",
+      "fontWeight": "600",
+      "lineHeight": "13.5px",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 font-semibold tex",
+      "bgRaw": "oklch(0.546 0.245 262.881)",
+      "ariaCurrent": null
+    },
+    {
+      "name": "date-weekend",
+      "text": "12",
+      "rect": {
+        "x": 342.9,
+        "y": 591.1,
+        "w": 15.5,
+        "h": 15.5
+      },
+      "color": [
+        201,
+        204,
+        208,
+        1
+      ],
+      "colorRaw": "rgb(201, 204, 208)",
+      "opacity": 1,
+      "fontSize": "9px",
+      "fontWeight": "400",
+      "lineHeight": "13.5px",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-muted hover:",
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "ariaCurrent": null
+    }
+  ],
+  "boxes": [
+    {
+      "name": "header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 64
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(240, 240, 240)",
+      "radius": "0px",
+      "shadow": "none",
+      "cls": "absolute top-0 pt-2 inset-x-0 z-10 flex items-center gap-2 sm:gap-4 h-[calc(var(--ui-header-height)+0.5rem)] px-4 border-b border-default glass-material [view-transition-name:header]"
+    },
+    {
+      "name": "tabs-list",
+      "rect": {
+        "x": 198,
+        "y": 17.5,
+        "w": 108,
+        "h": 37
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgba(0, 0, 0, 0.15)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "relative flex p-1 group rounded-full border-(--ui-color-divider-vibrant-accent-more) w-full border-b -mb-px max-sm:pointer-coarse:p-1.5"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 204,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(130, 139, 149)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 228,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(130, 139, 149)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 252,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(130, 139, 149)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-active-box",
+      "rect": {
+        "x": 276,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(0, 117, 255)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tabs-indicator",
+      "rect": {
+        "x": 276,
+        "y": 23.5,
+        "w": 24,
+        "h": 1
+      },
+      "bgRaw": "rgb(0, 117, 255)",
+      "bg": [
+        0,
+        117,
+        255,
+        1
+      ],
+      "borderRaw": "oklch(0.205 0 none)",
+      "radius": "1584px",
+      "shadow": "none",
+      "cls": "absolute transition-[translate,width] duration-200 motion-reduce:transition-none rounded-(--ui-border-radius-pill) left-0 w-(--reka-tabs-indicator-size) translate-x-(--reka-tabs-indicator-position) -b"
+    },
+    {
+      "name": "header-btn:Открыть меню",
+      "rect": {
+        "x": 16,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(255, 255, 255)",
+      "bg": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "borderRaw": "rgb(237, 238, 240)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "header-btn:Назад",
+      "rect": {
+        "x": 314,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(255, 255, 255)",
+      "bg": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "borderRaw": "rgb(237, 238, 240)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "header-btn:Вперёд",
+      "rect": {
+        "x": 346,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(255, 255, 255)",
+      "bg": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "borderRaw": "rgb(237, 238, 240)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "toolbar-btn:Сегодня",
+      "rect": {
+        "x": 16,
+        "y": 799,
+        "w": 72.3,
+        "h": 28
+      },
+      "bgRaw": "rgb(255, 255, 255)",
+      "bg": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "borderRaw": "rgb(237, 238, 240)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "toolbar-btn:Новое событие",
+      "rect": {
+        "x": 346,
+        "y": 798,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(255, 255, 255)",
+      "bg": [
+        255,
+        255,
+        255,
+        1
+      ],
+      "borderRaw": "rgb(237, 238, 240)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "cell-8",
+      "rect": {
+        "x": 280.8,
+        "y": 591.1,
+        "w": 15.5,
+        "h": 15.5
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "oklch(0.205 0 none)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-default hove"
+    },
+    {
+      "name": "cell-9",
+      "rect": {
+        "x": 296.4,
+        "y": 591.1,
+        "w": 15.5,
+        "h": 15.5
+      },
+      "bgRaw": "oklch(0.546 0.245 262.881)",
+      "bg": [
+        21,
+        93,
+        252,
+        1
+      ],
+      "borderRaw": "oklch(0.205 0 none)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 font-semibold tex"
+    },
+    {
+      "name": "cell-12",
+      "rect": {
+        "x": 342.9,
+        "y": 591.1,
+        "w": 15.5,
+        "h": 15.5
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(201, 204, 208)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "inline-flex items-center justify-center w-full max-w-4 aspect-square sm:size-6 sm:max-w-none text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3 text-muted hover:"
+    }
+  ],
+  "lines": [],
+  "vars": {
+    "--ui-color-divider-default": "#f0f0f0",
+    "--ui-color-bg-content-primary": "#fff",
+    "--ui-color-base-1": "#333",
+    "--ui-color-base-50": "#a8adb4",
+    "--ui-color-base-60": "#959ca4",
+    "--weekend-bg": "#00000006",
+    "--glass-bg": "#ffffff6b",
+    "--ui-bg": "oklch(98.5% 0 none)",
+    "--ui-bg-elevated": "oklch(97% 0 none)",
+    "--ui-primary": "oklch(54.6% 0.245 262.881)",
+    "--ui-color-accent-main-primary": "#0075ff",
+    "--calendar-bg-light": "oklch(98.5% 0 none)",
+    "--calendar-bg-dark": "oklch(14.5% 0 none)",
+    "--ui-color-divider-accent": "#e2e2e2",
+    "--ui-border-accented": "",
+    "--color-info": "",
+    "--color-success": "",
+    "--color-warning": ""
+  },
+  "theme": "light",
+  "vp": "phone",
+  "screenshot": "probe-year-phone-light.png"
+}

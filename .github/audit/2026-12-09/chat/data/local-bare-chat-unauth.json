@@ -1,0 +1,73 @@
+{
+  "origin": "http://127.0.0.1:4653",
+  "checkedAt": "2026-12-09T03:49:44.983Z",
+  "csrfFound": true,
+  "exchanges": [
+    {
+      "request": "GET /api/model",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"configured\":false,\"requiresToken\":true,\"github\":false,\"dictation\":false,\"models\":[{\"value\":\"gpt-4.1-mini\",\"label\":\"gpt-4.1-mini\",\"webSearch\":true,\"reasoning\":false}]}"
+    },
+    {
+      "request": "GET /",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "text/html;charset=utf-8"
+      },
+      "body": "<html…>"
+    },
+    {
+      "request": "POST /api/chats",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"id\":\"dc7f525e-197c-4b73-8689-bd29a4469584\",\"title\":\"\",\"userId\":\"df19d672-98e3-4951-af77-16ec6fe8adee\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:49:44.000Z\"}"
+    },
+    {
+      "request": "POST /api/chats/dc7f525e-197c-4b73-8689-bd29a4469584",
+      "status": 503,
+      "statusText": "Server Error",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-cache"
+      },
+      "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:4653/api/chats/dc7f525e-197c-4b73-8689-bd29a4469584\",\n  \"statusCode\": 503,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Серверная модель ещё не настроена.\"\n}"
+    },
+    {
+      "request": "DELETE /api/chats/dc7f525e-197c-4b73-8689-bd29a4469584",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[{\"id\":\"dc7f525e-197c-4b73-8689-bd29a4469584\",\"title\":\"\",\"userId\":\"df19d672-98e3-4951-af77-16ec6fe8adee\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:49:44.000Z\"}]"
+    },
+    {
+      "request": "POST /api/chats/d22b818b-2ed1-4688-8027-ae5d51109fd5",
+      "status": 404,
+      "statusText": "Chat not found",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-cache"
+      },
+      "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:4653/api/chats/d22b818b-2ed1-4688-8027-ae5d51109fd5\",\n  \"statusCode\": 404,\n  \"statusMessage\": \"Chat not found\",\n  \"message\": \"Chat not found\"\n}"
+    },
+    {
+      "request": "POST /api/transcription/token",
+      "status": 401,
+      "statusText": "Server Error",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-cache"
+      },
+      "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:4653/api/transcription/token\",\n  \"statusCode\": 401,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Введите код доступа к серверной модели.\"\n}"
+    }
+  ]
+}

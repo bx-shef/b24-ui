@@ -1,0 +1,328 @@
+{
+ "cookieToast": {
+  "present": 1,
+  "box": null,
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  },
+  "coveredControls": [
+   "Новый клиент",
+   "Удалить 1",
+   "Все",
+   "Столбцы"
+  ],
+  "stillAfter6s": 1,
+  "afterDecline": 0,
+  "afterReload": 0
+ },
+ "home0": {
+  "cards": "932 +13% 1849 +15% 282 369 BYN +2% 246 -2%",
+  "chartPathCmds": 30,
+  "total": "55 214 BYN",
+  "sales": [
+   "#4599 8 дек., 20:03 Отклонён james.anderson@example.com 690,00 BYN",
+   "#4597 8 дек., 03:03 Оплачен emma.davis@example.com 982,00 BYN",
+   "#4600 7 дек., 19:03 Возврат emma.davis@example.com 498,00 BYN",
+   "#4598 7 дек., 15:03 Возврат emma.davis@example.com 270,00 BYN",
+   "#4596 7 дек., 09:03 Оплачен james.anderson@example.com 867,00 BYN"
+  ],
+  "filterBtns": [
+   "25 нояб. 2026 г. - 9 дек. 2026 г.",
+   "По Дням"
+  ]
+ },
+ "demoNoticeOnHome": null,
+ "periodWeekly": {
+  "opts": [
+   "По Дням",
+   "По Неделям"
+  ],
+  "after": {
+   "cards": "959 +18% 1846 -2% 399 311 BYN +14% 176 +3%",
+   "chartPathCmds": 1,
+   "total": "15 333 BYN",
+   "sales": [
+    "#4597 8 дек., 22:03 Возврат emma.davis@example.com 928,00 BYN",
+    "#4598 8 дек., 05:03 Оплачен mia.white@example.com 364,00 BYN",
+    "#4600 7 дек., 11:03 Возврат james.anderson@example.com 237,00 BYN",
+    "#4596 7 дек., 11:03 Оплачен ethan.harris@example.com 921,00 BYN",
+    "#4599 7 дек., 08:03 Отклонён william.brown@example.com 678,00 BYN"
+   ],
+   "filterBtns": [
+    "25 нояб. 2026 г. - 9 дек. 2026 г.",
+    "По Неделям"
+   ]
+  }
+ },
+ "range7days": {
+  "presets": [
+   "Последние 7 дней",
+   "Последние 14 дней",
+   "Последние 30 дней",
+   "Последние 3 месяца",
+   "Последние 6 месяцев",
+   "Последний год"
+  ],
+  "after": {
+   "cards": "603 -5% 1195 +10% 352 430 BYN +27% 289 +9%",
+   "chartPathCmds": 1,
+   "total": "41 746 BYN",
+   "sales": [
+    "#4600 8 дек., 14:03 Оплачен emma.davis@example.com 626,00 BYN",
+    "#4598 8 дек., 08:03 Оплачен william.brown@example.com 370,00 BYN",
+    "#4597 8 дек., 07:03 Отклонён emma.davis@example.com 148,00 BYN",
+    "#4599 8 дек., 06:03 Отклонён mia.white@example.com 939,00 BYN",
+    "#4596 7 дек., 04:03 Оплачен emma.davis@example.com 901,00 BYN"
+   ],
+   "filterBtns": [
+    "2 дек. 2026 г. - 9 дек. 2026 г.",
+    "По Дням",
+    "ноябрь - декабрь 2026"
+   ]
+  }
+ },
+ "rangeYear": {
+  "cards": "952 +1% 1102 -5% 395 056 BYN 0% 109 -2%",
+  "chartPathCmds": 106,
+  "total": "217 265 BYN",
+  "sales": [
+   "#4599 9 дек., 01:03 Отклонён mia.white@example.com 717,00 BYN",
+   "#4597 8 дек., 16:03 Возврат william.brown@example.com 994,00 BYN",
+   "#4598 8 дек., 04:03 Возврат james.anderson@example.com 160,00 BYN",
+   "#4600 7 дек., 18:03 Отклонён emma.davis@example.com 897,00 BYN",
+   "#4596 7 дек., 04:03 Оплачен ethan.harris@example.com 689,00 BYN"
+  ],
+  "filterBtns": [
+   "9 дек. 2025 г. - 9 дек. 2026 г.",
+   "По Неделям",
+   "декабрь 2025 - январь 2026"
+  ]
+ },
+ "sameRangeAgain": {
+  "first": {
+   "cards": "444 +15% 1655 +14% 465 598 BYN +6% 110 +10%",
+   "total": "25 364 BYN"
+  },
+  "second": {
+   "cards": "849 -11% 1936 +12% 265 301 BYN +21% 188 +13%",
+   "total": "19 193 BYN"
+  },
+  "identical": false
+ },
+ "notifications": "Уведомления\n\nЕМ\n\nЕлена Морозова\nв этот час\n\nУточнение размеров кухни\n\nИЛ\n\nИрина Левина\n1 час назад\n\nСогласование образца фасада\n\nПС\n\nПавел Серов\n2 часа назад\n\nДоставка комплекта ручек\n\nАК\n\nАнна Карпов",
+ "cust0": {
+  "n": 10,
+  "first3": [
+   "1 ЕМ Елена Морозова @Елена Морозова client1@example.com Минск Отписан",
+   "2 ИЛ Ирина Левина @Ирина Левина client2@example.com Гродно Подписан",
+   "3 ПС Павел Серов @Павел Серов client3@example.com Витебск Подписан"
+  ],
+  "footer": [
+   "1 из 12 записей выбрано."
+  ],
+  "storage": [
+   "dashboard-vue:drafts",
+   "dashboard-vue:replies",
+   "dashboard-vue:clients",
+   "dashboard-vue:members",
+   "dashboard-sidebar-default",
+   "dashboard-vue:palette",
+   "dashboard-vue:team",
+   "dashboard-vue:inbox",
+   "dashboard-vue:profile",
+   "dashboard-vue:consent",
+   "vueuse-color-scheme",
+   "dashboard-vue:teams"
+  ]
+ },
+ "custSearch": {
+  "gmail": 1,
+  "gmailAllMatch": false,
+  "sample": [
+   "Нет данных"
+  ],
+  "noneRows": [
+   "Нет данных"
+  ]
+ },
+ "custSort": {
+  "before": [
+   "client1@example.com",
+   "client2@example.com",
+   "client3@example.com"
+  ],
+  "click1": [
+   "client1@example.com",
+   "client2@example.com",
+   "client3@example.com"
+  ],
+  "click1Asc": false,
+  "click1Desc": false,
+  "click2": [
+   "client12@example.com",
+   "client11@example.com",
+   "client10@example.com"
+  ],
+  "click2Asc": false,
+  "click2Desc": false
+ },
+ "custStatus": {
+  "opts": [
+   "Все",
+   "Подписан",
+   "Отписан",
+   "Ошибка доставки"
+  ],
+  "n": 4,
+  "allUnsub": true,
+  "sample": [
+   "7 ОП Олег Петров @Олег Петров client7@example.com Витебск Отписан",
+   "4 АК Анна Карпова @Анна Карпова client4@example.com Брест Отписан"
+  ]
+ },
+ "custPaging": {
+  "p1": "12 ММ Мария Макарова @Мария Макарова client12@example.com Брест Подписан",
+  "p2": "2 ИЛ Ирина Левина @Ирина Левина client2@example.com Гродно Подписан",
+  "changed": true,
+  "footer": [
+   "1 из 12 записей выбрано."
+  ]
+ },
+ "custSelect": {
+  "checkboxes": 10,
+  "afterOne": [
+   "2 из 12 записей выбрано."
+  ],
+  "delBtn": "Удалить\n2",
+  "afterAll": [
+   "11 из 12 записей выбрано."
+  ]
+ },
+ "custAdd": {
+  "validation": "Новый клиент | Введите имя и электронную почту клиента. | Имя | Введите минимум два символа | Эл. почта | Введите корректную почту | Отмена | Создать",
+  "firstRow": "12 ММ Мария Макарова @Мария Макарова client12@example.com Брест Подписан",
+  "foundBySearch": [
+   "1796789032779 АП Аудит Проверкин @Аудит Проверкин audit-check@example.com — Подписан"
+  ],
+  "netOnCreate": [],
+  "afterReload": [
+   "1796789032779 АП Аудит Проверкин @Аудит Проверкин audit-check@example.com — Подписан"
+  ],
+  "storage": [
+   "dashboard-vue:drafts",
+   "dashboard-vue:replies",
+   "dashboard-vue:clients",
+   "dashboard-vue:members",
+   "dashboard-sidebar-default",
+   "dashboard-vue:palette",
+   "dashboard-vue:team",
+   "dashboard-vue:inbox",
+   "dashboard-vue:profile",
+   "dashboard-vue:consent",
+   "vueuse-color-scheme",
+   "dashboard-vue:teams"
+  ]
+ },
+ "custRowActions": {
+  "items": [
+   "Скопировать номер клиента",
+   "Карточка клиента",
+   "Оплаты клиента",
+   "Удалить клиента"
+  ],
+  "card": "Карточка клиента | Аудит Проверкин | audit-check@example.com | —",
+  "pay": "Оплаты клиента | Аудит Проверкин | audit-check@example.com | — | Сохранённых оплат нет.",
+  "confirmDialog": 0,
+  "leftAfterDelete": 0,
+  "leftAfterReload": 0
+ },
+ "inbox": {
+  "items": [
+   "Елена Морозова | 04:02 | Уточнение размеров кухни | Добрый день! После укладки плитки изме",
+   "Елена Морозова | 04:02",
+   "Ирина Левина | 08 дек. | Согласование образца фасада | Получили образцы дуба и ясеня. Выби",
+   "Ирина Левина | 08 дек.",
+   "Павел Серов | 08 дек. | Доставка комплекта ручек | Комплект ручек готов к отгрузке. Подтве",
+   "Анна Карпова | 07 дек. | Эскиз встроенного шкафа | В эскизе шкафа просим перенести секцию "
+  ],
+  "candidates": 0,
+  "subj": "Уточнение размеров кухни",
+  "hasTextarea": 1,
+  "reply": {
+   "net": [],
+   "shownInThread": true,
+   "toast": [
+    "Аудит: проверочный ответ",
+    "Ответ для Елена Морозова (client1@example.com)",
+    "Уведомление Ответ сохранёнОтвет добавлен в демопереписку.",
+    "Ответ сохранён"
+   ],
+   "taAfter": "",
+   "afterReload": true
+  },
+  "storage": [
+   "dashboard-vue:drafts",
+   "dashboard-vue:replies",
+   "dashboard-vue:clients",
+   "dashboard-vue:members",
+   "dashboard-sidebar-default",
+   "dashboard-panel-inbox-1",
+   "dashboard-vue:palette",
+   "dashboard-vue:team",
+   "dashboard-vue:inbox",
+   "dashboard-vue:profile",
+   "dashboard-vue:consent",
+   "vueuse-color-scheme",
+   "dashboard-vue:teams",
+   "dashboard-vue:mail-flags"
+  ]
+ },
+ "settings": {
+  "before": "Мария Соколова",
+  "toast": [
+   "Сохранить изменения",
+   "Уведомление ГотовоИзменения сохранены.",
+   "Изменения сохранены."
+  ],
+  "net": [],
+  "afterReload": "Аудит Имя",
+  "persisted": true
+ },
+ "settingsNotif": {
+  "switches": 5,
+  "before": "true",
+  "afterClick": "false",
+  "afterReload": "false"
+ },
+ "settingsMembers": {
+  "dlg": "Пригласить сотрудника | Добавить",
+  "inputs": 1,
+  "before": 5,
+  "after": 6,
+  "appears": true
+ },
+ "settingsSecurity": {
+  "toast": [
+   "Пароль",
+   "Проверьте смену пароля на тестовых данных. Введённый пароль используется только для проверки формы.",
+   "Восстановите исходные записи демонстрации на этом устройстве.",
+   "Уведомление Проверка пройденаДемонстрационный пароль принят. Введённые данные удалены из формы.",
+   "Демонстрационный пароль принят. Введённые данные удалены из формы."
+  ],
+  "net": [],
+  "resetDialog": 1,
+  "storageAfterReset": {
+   "dashboard-vue:clients": "[{\"id\":1,\"name\":\"Елена Морозова\",\"email\":\"client1@example.com\",\"location\":\"Минск",
+   "dashboard-vue:members": "[{\"name\":\"Елена Морозова\",\"username\":\"specialist1@example.com\",\"role\":\"owner\",\"a",
+   "dashboard-vue:profile": "{\"name\":\"Мария Соколова\",\"email\":\"maria@example.com\",\"username\":\"maria\",\"bio\":\"\"",
+   "dashboard-vue:consent": "pending"
+  }
+ },
+ "search": {
+  "opened": 1,
+  "options": [
+   "Клиенты"
+  ]
+ }
+}

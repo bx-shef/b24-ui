@@ -1,0 +1,312 @@
+{
+  "starter-desktop": {
+    "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+    "h1": "Стартовый шаблон Nuxt",
+    "links": [
+      {
+        "t": "B24 UI",
+        "h": "https://starter.templates.bx-shef.by/",
+        "target": ""
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/tree/f9a5f673293223b2eb633dcc3248c28a23170190",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать работу",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+        "target": "_blank"
+      },
+      {
+        "t": "Создать форк",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/fork",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать разработку",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+        "target": "_blank"
+      },
+      {
+        "t": "Открыть на GitHub",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/tree/f9a5f673293223b2eb633dcc3248c28a23170190",
+        "target": "_blank"
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/tree/f9a5f673293223b2eb633dcc3248c28a23170190",
+        "target": "_blank"
+      }
+    ],
+    "buttons": [
+      "Starter",
+      "Переключить на тёмную тему",
+      "О шаблоне"
+    ],
+    "htmlClassBefore": "light",
+    "GET /intake": {
+      "status": 404,
+      "h1": "404",
+      "body": "404\nPage not found: /intake\n\nPage not found: /intake\n\nGo back home"
+    },
+    "GET /mock-first": {
+      "status": 404,
+      "h1": "404",
+      "body": "404\nPage not found: /mock-first\n\nPage not found: /mock-first\n\nGo back home"
+    },
+    "GET /llms.txt": {
+      "status": 200,
+      "h1": null,
+      "body": "# Стартовый шаблон Nuxt · Bitrix24 UI\n\nГотовая основа приложения на Nuxt и Bitrix24 UI. Собирайте быстрые и доступные интерфейсы из компонентов библиотеки.\n\n- [Демонстрация](https://starter.templates."
+    },
+    "GET /nonexistent-xyz": {
+      "status": 404,
+      "h1": "404",
+      "body": "404\nPage not found: /nonexistent-xyz\n\nPage not found: /nonexistent-xyz\n\nGo back home"
+    },
+    "errs": [
+      "Failed to load resource: the server responded with a status of 404 (Page not found: /intake)",
+      "Failed to load resource: the server responded with a status of 404 (Page not found: /mock-first)",
+      "Failed to load resource: the server responded with a status of 404 (Page not found: /nonexistent-xyz)"
+    ],
+    "net": []
+  },
+  "starter-mobile": {
+    "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+    "h1": "Стартовый шаблон Nuxt",
+    "links": [
+      {
+        "t": "B24 UI",
+        "h": "https://starter.templates.bx-shef.by/",
+        "target": ""
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/tree/f9a5f673293223b2eb633dcc3248c28a23170190",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать работу",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+        "target": "_blank"
+      },
+      {
+        "t": "Создать форк",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/fork",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать разработку",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+        "target": "_blank"
+      },
+      {
+        "t": "Открыть на GitHub",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/tree/f9a5f673293223b2eb633dcc3248c28a23170190",
+        "target": "_blank"
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter/tree/f9a5f673293223b2eb633dcc3248c28a23170190",
+        "target": "_blank"
+      }
+    ],
+    "buttons": [
+      "Starter",
+      "Переключить на тёмную тему",
+      "О шаблоне"
+    ],
+    "htmlClassBefore": "light",
+    "GET /intake": {
+      "status": 404,
+      "h1": "404",
+      "body": "404\nPage not found: /intake\n\nPage not found: /intake\n\nGo back home"
+    },
+    "GET /mock-first": {
+      "status": 404,
+      "h1": "404",
+      "body": "404\nPage not found: /mock-first\n\nPage not found: /mock-first\n\nGo back home"
+    },
+    "GET /llms.txt": {
+      "status": 200,
+      "h1": null,
+      "body": "# Стартовый шаблон Nuxt · Bitrix24 UI\n\nГотовая основа приложения на Nuxt и Bitrix24 UI. Собирайте быстрые и доступные интерфейсы из компонентов библиотеки.\n\n- [Демонстрация](https://starter.templates."
+    },
+    "GET /nonexistent-xyz": {
+      "status": 404,
+      "h1": "404",
+      "body": "404\nPage not found: /nonexistent-xyz\n\nPage not found: /nonexistent-xyz\n\nGo back home"
+    },
+    "errs": [
+      "Failed to load resource: the server responded with a status of 404 (Page not found: /intake)",
+      "Failed to load resource: the server responded with a status of 404 (Page not found: /mock-first)",
+      "Failed to load resource: the server responded with a status of 404 (Page not found: /nonexistent-xyz)"
+    ],
+    "net": []
+  },
+  "starter-vue-desktop": {
+    "title": "Стартовый шаблон Vue · Bitrix24 UI",
+    "h1": "Стартовый шаблон Vue",
+    "links": [
+      {
+        "t": "Bitrix24 UI",
+        "h": "https://starter-vue.templates.bx-shef.by/",
+        "target": ""
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/tree/cf86a30ff446c228e66e677e1b196f4b0cc07a84",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать работу",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+        "target": "_blank"
+      },
+      {
+        "t": "Создать форк",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/fork",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать разработку",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+        "target": "_blank"
+      },
+      {
+        "t": "Открыть на GitHub",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/tree/cf86a30ff446c228e66e677e1b196f4b0cc07a84",
+        "target": "_blank"
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/tree/cf86a30ff446c228e66e677e1b196f4b0cc07a84",
+        "target": "_blank"
+      }
+    ],
+    "buttons": [
+      "Starter",
+      "Переключить на тёмную тему",
+      "О шаблоне"
+    ],
+    "htmlClassBefore": "light",
+    "GET /intake": {
+      "status": 200,
+      "h1": null,
+      "body": "Bitrix24 UI\nStarter\nО шаблоне\n\nСоздано с Bitrix24 UI · © 2026"
+    },
+    "GET /mock-first": {
+      "status": 200,
+      "h1": "От запроса до первой консультации",
+      "body": "Bitrix24 UI\nStarter\nОт запроса до первой консультации\nПриёмная юридического бюро регистрирует обращение, собирает документы и согласует встречу.\nОткрыть памятку\nУстановка Bitrix24 UI в Vue\nОткрыть код"
+    },
+    "GET /llms.txt": {
+      "status": 200,
+      "h1": null,
+      "body": "# Ð¡Ñ‚Ð°Ñ€Ñ‚Ð¾Ð²Ñ‹Ð¹ ÑˆÐ°Ð±Ð»Ð¾Ð½ Vue Â· Bitrix24 UI\n\nÐ¡Ñ‚Ð°Ñ€Ñ‚Ð¾Ð²Ð°Ñ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ð° Vue Ð¸ Vite Ñ TypeScript. Ð“Ð»Ð°Ð²Ð½Ð°Ñ Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ Ð²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ÑÑ‚Ð¸ ÑˆÐ°Ð±Ð»Ð¾Ð½Ð° Ð¸ Ð²ÐµÐ´"
+    },
+    "GET /nonexistent-xyz": {
+      "status": 200,
+      "h1": null,
+      "body": "Bitrix24 UI\nStarter\nО шаблоне\n\nСоздано с Bitrix24 UI · © 2026"
+    },
+    "intake": {
+      "disabledInitially": true,
+      "status0": "Проверено 0 из 3",
+      "checkboxes": 3,
+      "status2": "Проверено 2 из 3",
+      "disabledAt2": true,
+      "status3": "Проверено 3 из 3",
+      "disabledAt3": false,
+      "statusAfter": "Карточка готова к передаче юристу.",
+      "netOnSubmit": [],
+      "inputs": 0,
+      "statusAfterReload": "Проверено 0 из 3"
+    },
+    "errs": [],
+    "net": []
+  },
+  "starter-vue-mobile": {
+    "title": "Стартовый шаблон Vue · Bitrix24 UI",
+    "h1": "Стартовый шаблон Vue",
+    "links": [
+      {
+        "t": "Bitrix24 UI",
+        "h": "https://starter-vue.templates.bx-shef.by/",
+        "target": ""
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/tree/cf86a30ff446c228e66e677e1b196f4b0cc07a84",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать работу",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+        "target": "_blank"
+      },
+      {
+        "t": "Создать форк",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/fork",
+        "target": "_blank"
+      },
+      {
+        "t": "Начать разработку",
+        "h": "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+        "target": "_blank"
+      },
+      {
+        "t": "Открыть на GitHub",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/tree/cf86a30ff446c228e66e677e1b196f4b0cc07a84",
+        "target": "_blank"
+      },
+      {
+        "t": "",
+        "h": "https://github.com/bx-shef/b24-ui-template-starter-vue/tree/cf86a30ff446c228e66e677e1b196f4b0cc07a84",
+        "target": "_blank"
+      }
+    ],
+    "buttons": [
+      "Starter",
+      "Переключить на тёмную тему",
+      "О шаблоне"
+    ],
+    "htmlClassBefore": "light",
+    "GET /intake": {
+      "status": 200,
+      "h1": null,
+      "body": "Bitrix24 UI\nStarter\nО шаблоне\n\nСоздано с Bitrix24 UI · © 2026"
+    },
+    "GET /mock-first": {
+      "status": 200,
+      "h1": "От запроса до первой консультации",
+      "body": "Bitrix24 UI\nStarter\nОт запроса до первой консультации\nПриёмная юридического бюро регистрирует обращение, собирает документы и согласует встречу.\nОткрыть памятку\nУстановка Bitrix24 UI в Vue\nОткрыть код"
+    },
+    "GET /llms.txt": {
+      "status": 200,
+      "h1": null,
+      "body": "# Ð¡Ñ‚Ð°Ñ€Ñ‚Ð¾Ð²Ñ‹Ð¹ ÑˆÐ°Ð±Ð»Ð¾Ð½ Vue Â· Bitrix24 UI\n\nÐ¡Ñ‚Ð°Ñ€Ñ‚Ð¾Ð²Ð°Ñ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ð° Vue Ð¸ Vite Ñ TypeScript. Ð“Ð»Ð°Ð²Ð½Ð°Ñ Ð¿Ð¾ÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ Ð²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ÑÑ‚Ð¸ ÑˆÐ°Ð±Ð»Ð¾Ð½Ð° Ð¸ Ð²ÐµÐ´"
+    },
+    "GET /nonexistent-xyz": {
+      "status": 200,
+      "h1": null,
+      "body": "Bitrix24 UI\nStarter\nО шаблоне\n\nСоздано с Bitrix24 UI · © 2026"
+    },
+    "intake": {
+      "disabledInitially": true,
+      "status0": "Проверено 0 из 3",
+      "checkboxes": 3,
+      "status2": "Проверено 2 из 3",
+      "disabledAt2": true,
+      "status3": "Проверено 3 из 3",
+      "disabledAt3": false,
+      "statusAfter": "Карточка готова к передаче юристу.",
+      "netOnSubmit": [],
+      "inputs": 0,
+      "statusAfterReload": "Проверено 0 из 3"
+    },
+    "errs": [],
+    "net": []
+  }
+}

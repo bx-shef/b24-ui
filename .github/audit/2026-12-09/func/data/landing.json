@@ -1,0 +1,316 @@
+{
+  "desktop": {
+    "index": {
+      "st": 200,
+      "h1": "Сигналы системы.\nЯсная картина.",
+      "links": [
+        "Пульс→/",
+        "Возможности→/#features",
+        "Показатели→/#metrics",
+        "Пример акции→/offers",
+        "Взять шаблон→https://github.com/bx-shef/b24-ui-template-landing",
+        "Открыть демо→#features",
+        "→#metrics",
+        "Открыть инструкцию→https://github.com/bx-shef/b24-ui-template-landing#readme",
+        "Пример проекта→/project",
+        "Пример ремонта→/renovation",
+        "Библиотека UI→https://b24-ui.bx-shef.by/",
+        "GitHub→https://github.com/bx-shef/b24-ui-template-landing"
+      ],
+      "forms": 0,
+      "inputs": 0
+    },
+    "offers": {
+      "st": 200,
+      "new": [
+        "360 BYN / Вместо 400 BYN · скидка 10%",
+        "540 BYN / Вместо 600 BYN · скидка 10%",
+        "720 BYN / Вместо 800 BYN · скидка 10%"
+      ],
+      "existing": [
+        "320 BYN / Вместо 400 BYN · скидка 20%",
+        "480 BYN / Вместо 600 BYN · скидка 20%",
+        "640 BYN / Вместо 800 BYN · скидка 20%"
+      ],
+      "url": "https://landing.templates.bx-shef.by/offers?segment=existing#prices",
+      "recommended": "Сборка и техника | Подходящий пакет · 480 BYN | Запросить этот пакет",
+      "chosen": "Полный монтаж · 640 BYN",
+      "emptyValid": {
+        "valid": false,
+        "msg": "Please fill out this field."
+      },
+      "sentEmpty": 0,
+      "sentBad": 0,
+      "status": "Демо-заявка на пакет «Полный монтаж» принята в браузере.",
+      "emailAfter": "audit@example.com",
+      "net": [],
+      "demoNote": [
+        "Заявка на монтаж",
+        "Форма работает в деморежиме. Введите тестовый адрес.",
+        ""
+      ]
+    },
+    "renovation": {
+      "st": 200,
+      "cases": [
+        {
+          "total": "1 440 Br",
+          "line": "32 м² × 45 BYN/м². Материалы не включены."
+        },
+        {
+          "pkg": "Освежить",
+          "area": 32,
+          "total": "1 440 Br",
+          "line": "32 м² × 45 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "32"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 32,
+          "total": "2 720 Br",
+          "line": "32 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "32"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 80,
+          "total": "6 800 Br",
+          "line": "80 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "80"
+        },
+        {
+          "pkg": "Освежить",
+          "area": 12,
+          "total": "540 Br",
+          "line": "12 м² × 45 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "12"
+        },
+        {
+          "pkg": "Освежить",
+          "area": 57,
+          "total": "2 565 Br",
+          "line": "57 м² × 45 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "57"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 81,
+          "total": "6 800 Br",
+          "line": "80 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "80"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 5,
+          "total": "1 020 Br",
+          "line": "12 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "12"
+        }
+      ],
+      "afterRange": {
+        "total": "1 700 Br",
+        "line": "20 м² × 85 BYN/м². Материалы не включены."
+      },
+      "splitInfo": true,
+      "status": "Тестовая заявка принята. «Обновить», 20 м², ориентир 1 700 Br. Данные остались в браузере.",
+      "net": []
+    },
+    "project": {
+      "st": 200,
+      "s0": [
+        "Угловая кухня · 320 × 210 см · Шпон дуба",
+        "Угловая кухня · 320 × 210 см · Шпон дуба"
+      ],
+      "s1": [
+        "Угловая кухня · 450 × 180 см · Шпон дуба",
+        "Угловая кухня · 450 × 180 см · Шпон дуба"
+      ],
+      "s2": [
+        "Прямая кухня · 450 см · Шпон дуба",
+        "Прямая кухня · 450 см · Шпон дуба"
+      ],
+      "numberInputsWhenStraight": 1,
+      "invalid": {
+        "disabled": true,
+        "spec": null
+      },
+      "status": [
+        "Демо-заявка на замер принята. Прямая кухня · 300 см · Шпон дуба. Данные остались в браузере."
+      ],
+      "net": []
+    },
+    "allNonGet": [],
+    "thirdParty": [],
+    "errs": []
+  },
+  "mobile": {
+    "index": {
+      "st": 200,
+      "h1": "Сигналы системы.\nЯсная картина.",
+      "links": [
+        "Пульс→/",
+        "Открыть демо→#features",
+        "Взять шаблон→https://github.com/bx-shef/b24-ui-template-landing",
+        "→#metrics",
+        "Открыть инструкцию→https://github.com/bx-shef/b24-ui-template-landing#readme",
+        "Пример проекта→/project",
+        "Пример акции→/offers",
+        "Пример ремонта→/renovation",
+        "Библиотека UI→https://b24-ui.bx-shef.by/",
+        "GitHub→https://github.com/bx-shef/b24-ui-template-landing"
+      ],
+      "forms": 0,
+      "inputs": 0
+    },
+    "offers": {
+      "st": 200,
+      "new": [
+        "360 BYN / Вместо 400 BYN · скидка 10%",
+        "540 BYN / Вместо 600 BYN · скидка 10%",
+        "720 BYN / Вместо 800 BYN · скидка 10%"
+      ],
+      "existing": [
+        "320 BYN / Вместо 400 BYN · скидка 20%",
+        "480 BYN / Вместо 600 BYN · скидка 20%",
+        "640 BYN / Вместо 800 BYN · скидка 20%"
+      ],
+      "url": "https://landing.templates.bx-shef.by/offers?segment=existing#prices",
+      "recommended": "Сборка и техника | Подходящий пакет · 480 BYN | Запросить этот пакет",
+      "chosen": "Полный монтаж · 640 BYN",
+      "emptyValid": {
+        "valid": false,
+        "msg": "Please fill out this field."
+      },
+      "sentEmpty": 0,
+      "sentBad": 0,
+      "status": "Демо-заявка на пакет «Полный монтаж» принята в браузере.",
+      "emailAfter": "audit@example.com",
+      "net": [],
+      "demoNote": [
+        "Заявка на монтаж",
+        "Форма работает в деморежиме. Введите тестовый адрес.",
+        ""
+      ]
+    },
+    "renovation": {
+      "st": 200,
+      "cases": [
+        {
+          "total": "1 440 Br",
+          "line": "32 м² × 45 BYN/м². Материалы не включены."
+        },
+        {
+          "pkg": "Освежить",
+          "area": 32,
+          "total": "1 440 Br",
+          "line": "32 м² × 45 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "32"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 32,
+          "total": "2 720 Br",
+          "line": "32 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "32"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 80,
+          "total": "6 800 Br",
+          "line": "80 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "80"
+        },
+        {
+          "pkg": "Освежить",
+          "area": 12,
+          "total": "540 Br",
+          "line": "12 м² × 45 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "12"
+        },
+        {
+          "pkg": "Освежить",
+          "area": 57,
+          "total": "2 565 Br",
+          "line": "57 м² × 45 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "57"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 81,
+          "total": "6 800 Br",
+          "line": "80 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "80"
+        },
+        {
+          "pkg": "Обновить",
+          "area": 5,
+          "total": "1 020 Br",
+          "line": "12 м² × 85 BYN/м². Материалы не включены.",
+          "err": null,
+          "submitDisabled": false,
+          "inputNow": "12"
+        }
+      ],
+      "afterRange": {
+        "total": "1 700 Br",
+        "line": "20 м² × 85 BYN/м². Материалы не включены."
+      },
+      "splitInfo": true,
+      "status": "Тестовая заявка принята. «Обновить», 20 м², ориентир 1 700 Br. Данные остались в браузере.",
+      "net": []
+    },
+    "project": {
+      "st": 200,
+      "s0": [
+        "Угловая кухня · 320 × 210 см · Шпон дуба",
+        "Угловая кухня · 320 × 210 см · Шпон дуба"
+      ],
+      "s1": [
+        "Угловая кухня · 450 × 180 см · Шпон дуба",
+        "Угловая кухня · 450 × 180 см · Шпон дуба"
+      ],
+      "s2": [
+        "Прямая кухня · 450 см · Шпон дуба",
+        "Прямая кухня · 450 см · Шпон дуба"
+      ],
+      "numberInputsWhenStraight": 1,
+      "invalid": {
+        "disabled": true,
+        "spec": null
+      },
+      "status": [
+        "Демо-заявка на замер принята. Прямая кухня · 300 см · Шпон дуба. Данные остались в браузере."
+      ],
+      "net": []
+    },
+    "allNonGet": [],
+    "thirdParty": [],
+    "errs": []
+  }
+}

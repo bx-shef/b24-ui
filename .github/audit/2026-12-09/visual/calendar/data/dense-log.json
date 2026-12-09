@@ -1,0 +1,1126 @@
+{
+  "created": [
+    1,
+    1,
+    1
+  ],
+  "shots": [
+    "dense-day-desktop-light.png",
+    "dense-week-desktop-light.png",
+    "dense-month-desktop-light.png",
+    "dense-day-phone-light.png",
+    "dense-week-phone-light.png",
+    "dense-month-phone-light.png",
+    "dense-day-small-light.png",
+    "dense-week-small-light.png",
+    "dense-month-small-light.png",
+    "dense-day-desktop-dark.png",
+    "dense-week-desktop-dark.png",
+    "dense-month-desktop-dark.png",
+    "dense-day-phone-dark.png",
+    "dense-week-phone-dark.png",
+    "dense-month-phone-dark.png",
+    "dense-day-small-dark.png",
+    "dense-week-small-dark.png",
+    "dense-month-small-dark.png"
+  ],
+  "deleted": [
+    "аудит 1",
+    "аудит 2",
+    "аудит 3"
+  ],
+  "left": [],
+  "eventsToday": [
+    "Планёрка бригады 09:15-09:30 work",
+    "Проверка эскизов 14:00-15:00 work",
+    "Проработка эскизов 20:00-22:00 side-project",
+    "Проработка эскизов 09:00-11:00 side-project",
+    "Проверка чертежей 09:30-10:30 work",
+    "Перерыв на кофе 10:00-10:45 personal",
+    "Бриф по проекту 13:00-14:00 work",
+    "Встреча с отделом продаж 13:45-15:00 work",
+    "аудит 1 09:15-10:15 work",
+    "аудит 2 09:45-10:45 work",
+    "аудит 3 10:00-11:00 work"
+  ],
+  "clip-day-desktop-light": [
+    {
+      "title": "Проработка эскизов",
+      "w": 186,
+      "h": 125,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "аудит 1",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 186,
+      "h": 29,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "аудит 2",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "аудит 3",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 186,
+      "h": 45,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 562,
+      "h": 61,
+      "textW": 538,
+      "fullW": 538,
+      "clipped": false
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 562,
+      "h": 77,
+      "textW": 538,
+      "fullW": 538,
+      "clipped": false
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 562,
+      "h": 61,
+      "textW": 538,
+      "fullW": 538,
+      "clipped": false
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 1126,
+      "h": 125,
+      "textW": 1102,
+      "fullW": 1102,
+      "clipped": false
+    }
+  ],
+  "clip-week-desktop-light": [
+    {
+      "title": "Проработка эскизов",
+      "w": 25,
+      "h": 125,
+      "textW": 1,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 25,
+      "h": 29,
+      "textW": 1,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 25,
+      "h": 45,
+      "textW": 1,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 78,
+      "h": 61,
+      "textW": 54,
+      "fullW": 100,
+      "clipped": true
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 78,
+      "h": 77,
+      "textW": 54,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 78,
+      "h": 61,
+      "textW": 54,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 158,
+      "h": 125,
+      "textW": 134,
+      "fullW": 134,
+      "clipped": false
+    }
+  ],
+  "clip-day-phone-light": [
+    {
+      "title": "Проработка эскизов",
+      "w": 53,
+      "h": 125,
+      "textW": 29,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 53,
+      "h": 29,
+      "textW": 29,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 53,
+      "h": 45,
+      "textW": 29,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 165,
+      "h": 61,
+      "textW": 141,
+      "fullW": 141,
+      "clipped": false
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 165,
+      "h": 77,
+      "textW": 141,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 165,
+      "h": 61,
+      "textW": 141,
+      "fullW": 141,
+      "clipped": false
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 331,
+      "h": 125,
+      "textW": 307,
+      "fullW": 307,
+      "clipped": false
+    }
+  ],
+  "clip-week-phone-light": [
+    {
+      "title": "Проработка эскизов",
+      "w": 24,
+      "h": 125,
+      "textW": 0,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 24,
+      "h": 29,
+      "textW": 0,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 24,
+      "h": 45,
+      "textW": 0,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 100,
+      "clipped": true
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 53,
+      "h": 77,
+      "textW": 29,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 108,
+      "h": 125,
+      "textW": 84,
+      "fullW": 123,
+      "clipped": true
+    }
+  ],
+  "clip-day-small-light": [
+    {
+      "title": "Проработка эскизов",
+      "w": 42,
+      "h": 125,
+      "textW": 18,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 42,
+      "h": 29,
+      "textW": 18,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 42,
+      "h": 45,
+      "textW": 18,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 130,
+      "h": 61,
+      "textW": 106,
+      "fullW": 106,
+      "clipped": false
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 130,
+      "h": 77,
+      "textW": 106,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 130,
+      "h": 61,
+      "textW": 106,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 261,
+      "h": 125,
+      "textW": 237,
+      "fullW": 237,
+      "clipped": false
+    }
+  ],
+  "clip-week-small-light": [
+    {
+      "title": "Проработка эскизов",
+      "w": 24,
+      "h": 125,
+      "textW": 0,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 24,
+      "h": 29,
+      "textW": 0,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 24,
+      "h": 45,
+      "textW": 0,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 100,
+      "clipped": true
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 42,
+      "h": 77,
+      "textW": 18,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 85,
+      "h": 125,
+      "textW": 61,
+      "fullW": 123,
+      "clipped": true
+    }
+  ],
+  "clip-day-desktop-dark": [
+    {
+      "title": "Проработка эскизов",
+      "w": 186,
+      "h": 125,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "аудит 1",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 186,
+      "h": 29,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "аудит 2",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "аудит 3",
+      "w": 186,
+      "h": 61,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 186,
+      "h": 45,
+      "textW": 162,
+      "fullW": 162,
+      "clipped": false
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 562,
+      "h": 61,
+      "textW": 538,
+      "fullW": 538,
+      "clipped": false
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 562,
+      "h": 77,
+      "textW": 538,
+      "fullW": 538,
+      "clipped": false
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 562,
+      "h": 61,
+      "textW": 538,
+      "fullW": 538,
+      "clipped": false
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 1126,
+      "h": 125,
+      "textW": 1102,
+      "fullW": 1102,
+      "clipped": false
+    }
+  ],
+  "clip-week-desktop-dark": [
+    {
+      "title": "Проработка эскизов",
+      "w": 25,
+      "h": 125,
+      "textW": 1,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 25,
+      "h": 29,
+      "textW": 1,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 25,
+      "h": 61,
+      "textW": 1,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 25,
+      "h": 45,
+      "textW": 1,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 78,
+      "h": 61,
+      "textW": 54,
+      "fullW": 100,
+      "clipped": true
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 78,
+      "h": 77,
+      "textW": 54,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 78,
+      "h": 61,
+      "textW": 54,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 158,
+      "h": 125,
+      "textW": 134,
+      "fullW": 134,
+      "clipped": false
+    }
+  ],
+  "clip-day-phone-dark": [
+    {
+      "title": "Проработка эскизов",
+      "w": 53,
+      "h": 125,
+      "textW": 29,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 53,
+      "h": 29,
+      "textW": 29,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 53,
+      "h": 45,
+      "textW": 29,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 165,
+      "h": 61,
+      "textW": 141,
+      "fullW": 141,
+      "clipped": false
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 165,
+      "h": 77,
+      "textW": 141,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 165,
+      "h": 61,
+      "textW": 141,
+      "fullW": 141,
+      "clipped": false
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 331,
+      "h": 125,
+      "textW": 307,
+      "fullW": 307,
+      "clipped": false
+    }
+  ],
+  "clip-week-phone-dark": [
+    {
+      "title": "Проработка эскизов",
+      "w": 24,
+      "h": 125,
+      "textW": 0,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 24,
+      "h": 29,
+      "textW": 0,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 24,
+      "h": 45,
+      "textW": 0,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 100,
+      "clipped": true
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 53,
+      "h": 77,
+      "textW": 29,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 53,
+      "h": 61,
+      "textW": 29,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 108,
+      "h": 125,
+      "textW": 84,
+      "fullW": 123,
+      "clipped": true
+    }
+  ],
+  "clip-day-small-dark": [
+    {
+      "title": "Проработка эскизов",
+      "w": 42,
+      "h": 125,
+      "textW": 18,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 42,
+      "h": 29,
+      "textW": 18,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 42,
+      "h": 45,
+      "textW": 18,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 130,
+      "h": 61,
+      "textW": 106,
+      "fullW": 106,
+      "clipped": false
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 130,
+      "h": 77,
+      "textW": 106,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 130,
+      "h": 61,
+      "textW": 106,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 261,
+      "h": 125,
+      "textW": 237,
+      "fullW": 237,
+      "clipped": false
+    }
+  ],
+  "clip-week-small-dark": [
+    {
+      "title": "Проработка эскизов",
+      "w": 24,
+      "h": 125,
+      "textW": 0,
+      "fullW": 123,
+      "clipped": true
+    },
+    {
+      "title": "аудит 1",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 42,
+      "clipped": true
+    },
+    {
+      "title": "Планёрка бригады",
+      "w": 24,
+      "h": 29,
+      "textW": 0,
+      "fullW": 112,
+      "clipped": true
+    },
+    {
+      "title": "Проверка чертежей",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 119,
+      "clipped": true
+    },
+    {
+      "title": "аудит 2",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "аудит 3",
+      "w": 24,
+      "h": 61,
+      "textW": 0,
+      "fullW": 44,
+      "clipped": true
+    },
+    {
+      "title": "Перерыв на кофе",
+      "w": 24,
+      "h": 45,
+      "textW": 0,
+      "fullW": 104,
+      "clipped": true
+    },
+    {
+      "title": "Бриф по проекту",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 100,
+      "clipped": true
+    },
+    {
+      "title": "Встреча с отделом продаж",
+      "w": 42,
+      "h": 77,
+      "textW": 18,
+      "fullW": 163,
+      "clipped": true
+    },
+    {
+      "title": "Проверка эскизов",
+      "w": 42,
+      "h": 61,
+      "textW": 18,
+      "fullW": 109,
+      "clipped": true
+    },
+    {
+      "title": "Проработка эскизов",
+      "w": 85,
+      "h": 125,
+      "textW": 61,
+      "fullW": 123,
+      "clipped": true
+    }
+  ]
+}

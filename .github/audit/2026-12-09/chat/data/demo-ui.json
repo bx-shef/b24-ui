@@ -1,0 +1,201 @@
+[
+  {
+    "site": "chat",
+    "view": "desktop",
+    "theme": "light",
+    "htmlClass": "light",
+    "net": [],
+    "visible": {
+      "url": "/",
+      "dialogs": [
+        "Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+      ],
+      "toasts": [],
+      "text": "Чат Новый чат CTRL O Поиск CTRL K О шаблоне Доброе утро gpt-4.1-mini Для чего нужен Bitrix24 UI? Помоги создать composable для Vue Расскажи про UnJS Для чего нужен VueUse? Как использовать Tailwind CSS? Какая погода в Бордо? Построй диаграмму продаж Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+    },
+    "accessText": [
+      "Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+    ]
+  },
+  {
+    "site": "chat",
+    "view": "desktop",
+    "theme": "dark",
+    "htmlClass": "dark",
+    "net": [],
+    "visible": {
+      "url": "/",
+      "dialogs": [
+        "Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+      ],
+      "toasts": [],
+      "text": "Чат Новый чат CTRL O Поиск CTRL K О шаблоне Доброе утро gpt-4.1-mini Для чего нужен Bitrix24 UI? Помоги создать composable для Vue Расскажи про UnJS Для чего нужен VueUse? Как использовать Tailwind CSS? Какая погода в Бордо? Построй диаграмму продаж Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+    },
+    "accessText": [
+      "Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+    ]
+  },
+  {
+    "site": "chat",
+    "view": "mobile",
+    "theme": "light",
+    "htmlClass": "light",
+    "net": [],
+    "visible": {
+      "url": "/",
+      "dialogs": [
+        "Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+      ],
+      "toasts": [],
+      "text": "Доброе утро gpt-4.1-mini Для чего нужен Bitrix24 UI? Помоги создать composable для Vue Расскажи про UnJS Для чего нужен VueUse? Как использовать Tailwind CSS? Какая погода в Бордо? Построй диаграмму продаж Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+    },
+    "accessText": [
+      "Подключение к модели Администратору нужно подключить ИИ-провайдера на сервере. Готово"
+    ]
+  },
+  {
+    "site": "chat-vue",
+    "view": "desktop",
+    "theme": "light",
+    "htmlClass": "light",
+    "net": [
+      {
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "body": "{\"operator\":false}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/provider",
+        "status": 200,
+        "body": "{\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"models\":[{\"label\":\"gpt-4o-mini\",\"value\":\"gpt-4o-mini\",\"webSearch\":true,\"reasoning\":false}],\"github\":false,\"dictation\":false,\"configured\":false}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/chats",
+        "status": 200,
+        "body": "{\"id\":\"2cb7ac89-02d1-460e-91c8-4990f0732883\",\"title\":\"\",\"userId\":\"b1102d8a-ed95-412f-94bd-fd548a07b906\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:51:06.000Z\"}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/chats/<id>",
+        "status": 503,
+        "body": "{ \"error\": true, \"status\": 503, \"message\": \"Администратор ещё не подключил модель на сервере.\" }"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/chats/<id>",
+        "status": 200,
+        "body": ""
+      }
+    ],
+    "visible": {
+      "url": "/chat/<id>",
+      "dialogs": [],
+      "toasts": [],
+      "text": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Без названия О шаблоне Без названия Привет! Для чего нужен Bitrix24 UI? 3:51 AM Думаю… gpt-4o-mini"
+    },
+    "accessText": [
+      "Доступ к модели Модель подключает администратор в настройках Docker."
+    ]
+  },
+  {
+    "site": "chat-vue",
+    "view": "desktop",
+    "theme": "dark",
+    "htmlClass": "dark",
+    "net": [
+      {
+        "method": "GET",
+        "path": "/api/provider",
+        "status": 200,
+        "body": "{\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"models\":[{\"label\":\"gpt-4o-mini\",\"value\":\"gpt-4o-mini\",\"webSearch\":true,\"reasoning\":false}],\"github\":false,\"dictation\":false,\"configured\":false}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "body": "{\"operator\":false}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/chats",
+        "status": 200,
+        "body": "{\"id\":\"417f2750-10aa-4ada-8761-5d249d9b6593\",\"title\":\"\",\"userId\":\"04ad7da6-c186-4895-8766-357abecbfe12\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:51:17.000Z\"}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/chats/<id>",
+        "status": 503,
+        "body": "{ \"error\": true, \"status\": 503, \"message\": \"Администратор ещё не подключил модель на сервере.\" }"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/chats/<id>",
+        "status": 200,
+        "body": ""
+      }
+    ],
+    "visible": {
+      "url": "/chat/<id>",
+      "dialogs": [],
+      "toasts": [
+        "Уведомление Администратор ещё не подключил модель на сервере."
+      ],
+      "text": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Без названия О шаблоне Без названия Привет! Для чего нужен Bitrix24 UI? 3:51 AM gpt-4o-mini Уведомление Администратор ещё не подключил модель на сервере. Администратор ещё не подключил модель на сервере."
+    },
+    "accessText": [
+      "Доступ к модели Модель подключает администратор в настройках Docker."
+    ]
+  },
+  {
+    "site": "chat-vue",
+    "view": "mobile",
+    "theme": "light",
+    "htmlClass": "light",
+    "net": [
+      {
+        "method": "GET",
+        "path": "/api/provider",
+        "status": 200,
+        "body": "{\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"models\":[{\"label\":\"gpt-4o-mini\",\"value\":\"gpt-4o-mini\",\"webSearch\":true,\"reasoning\":false}],\"github\":false,\"dictation\":false,\"configured\":false}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "body": "{\"operator\":false}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/chats",
+        "status": 200,
+        "body": "{\"id\":\"9a0724d8-63bb-4a7e-bd0f-21c09afc9c75\",\"title\":\"\",\"userId\":\"b4566de0-54c8-4efa-820e-68b9f373536f\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:51:30.000Z\"}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/chats/<id>",
+        "status": 503,
+        "body": "{ \"error\": true, \"status\": 503, \"message\": \"Администратор ещё не подключил модель на сервере.\" }"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/chats/<id>",
+        "status": 200,
+        "body": ""
+      }
+    ],
+    "visible": {
+      "url": "/chat/<id>",
+      "dialogs": [],
+      "toasts": [
+        "Уведомление Администратор ещё не подключил модель на сервере."
+      ],
+      "text": "Без названия Привет! Для чего нужен Bitrix24 UI? 3:51 AM gpt-4o-mini Уведомление Администратор ещё не подключил модель на сервере. Администратор ещё не подключил модель на сервере."
+    },
+    "accessText": [
+      "Доступ к модели Модель подключает администратор в настройках Docker."
+    ]
+  }
+]

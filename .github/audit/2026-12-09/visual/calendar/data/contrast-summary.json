@@ -1,0 +1,2458 @@
+{
+ "day-desktop-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "title-year": {
+    "fg": "#666769",
+    "bg": "#262626",
+    "ratio": 2.67,
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "text": "2026"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "hour-label": {
+    "fg": "#555657",
+    "bg": "#151516",
+    "ratio": 2.48,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "06:00"
+   },
+   "weekday-name": {
+    "fg": "#666769",
+    "bg": "#141415",
+    "ratio": 3.25,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "ср"
+   },
+   "weekday-date-today": {
+    "fg": "#f5f5f5",
+    "bg": "#50a2ff",
+    "ratio": 2.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "allday-label": {
+    "fg": "#555657",
+    "bg": "#141415",
+    "ratio": 2.5,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#24824e",
+    "bg": "#0d1b14",
+    "ratio": 3.7,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Перерыв на кофе"
+   },
+   "event-time": {
+    "fg": "#1f6d42",
+    "bg": "#0d1b14",
+    "ratio": 2.82,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "10:00 – 10:45"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 18
+    },
+    {
+     "line": "#262626",
+     "bg": "#262626",
+     "ratio": 1.0,
+     "samples": 2
+    },
+    {
+     "line": "#141415",
+     "bg": "#141415",
+     "ratio": 1.0,
+     "samples": 2
+    },
+    {
+     "line": "#2e3c48",
+     "bg": "#0c1a26",
+     "ratio": 1.56,
+     "samples": 2
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 8
+    },
+    {
+     "line": "#323232",
+     "bg": "#231709",
+     "ratio": 1.37,
+     "samples": 2
+    },
+    {
+     "line": "#323232",
+     "bg": "#0c1a26",
+     "ratio": 1.37,
+     "samples": 2
+    },
+    {
+     "line": "#f8f8f8",
+     "bg": "#9b9b9b",
+     "ratio": 2.62,
+     "samples": 1
+    },
+    {
+     "line": "#323232",
+     "bg": "#141415",
+     "ratio": 1.44,
+     "samples": 1
+    }
+   ],
+   "declared": {
+    "hour": "rgb(50, 50, 50)",
+    "col": "rgb(50, 50, 50)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-09",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "cellBg": null
+ },
+ "day-desktop-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "title-year": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "text": "2026"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "hour-label": {
+    "fg": "#dfe0e3",
+    "bg": "#fafafa",
+    "ratio": 1.26,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "07:00"
+   },
+   "weekday-name": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "ср"
+   },
+   "weekday-date-today": {
+    "fg": "#171717",
+    "bg": "#155dfc",
+    "ratio": 3.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "allday-label": {
+    "fg": "#dfe0e3",
+    "bg": "#ffffff",
+    "ratio": 1.32,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#b26809",
+    "bg": "#efe3d5",
+    "ratio": 3.41,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Проработка эскизов"
+   },
+   "event-time": {
+    "fg": "#be8132",
+    "bg": "#efe3d5",
+    "ratio": 2.61,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "09:00 – 11:00"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 18
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#ffffff",
+     "ratio": 1.0,
+     "samples": 4
+    },
+    {
+     "line": "#d0deea",
+     "bg": "#d8e6f2",
+     "ratio": 1.08,
+     "samples": 2
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 8
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#efe3d5",
+     "ratio": 1.21,
+     "samples": 2
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#d8e6f2",
+     "ratio": 1.22,
+     "samples": 2
+    },
+    {
+     "line": "#333333",
+     "bg": "#959595",
+     "ratio": 4.22,
+     "samples": 1
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#ffffff",
+     "ratio": 1.14,
+     "samples": 1
+    }
+   ],
+   "declared": {
+    "hour": "rgb(240, 240, 240)",
+    "col": "rgb(240, 240, 240)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-09",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "cellBg": null
+ },
+ "day-phone-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "hour-label": {
+    "fg": "#555657",
+    "bg": "#151516",
+    "ratio": 2.48,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "06:00"
+   },
+   "weekday-name": {
+    "fg": "#666769",
+    "bg": "#141415",
+    "ratio": 3.25,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "ср"
+   },
+   "weekday-date-today": {
+    "fg": "#f5f5f5",
+    "bg": "#50a2ff",
+    "ratio": 2.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "allday-label": {
+    "fg": "#555657",
+    "bg": "#141415",
+    "ratio": 2.5,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#24824e",
+    "bg": "#0d1b14",
+    "ratio": 3.7,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Перерыв на кофе"
+   },
+   "event-time": {
+    "fg": "#1f6d42",
+    "bg": "#0d1b14",
+    "ratio": 2.82,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "10:00 – 10:45"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 18
+    },
+    {
+     "line": "#262626",
+     "bg": "#262626",
+     "ratio": 1.0,
+     "samples": 2
+    },
+    {
+     "line": "#2e3c48",
+     "bg": "#0c1a26",
+     "ratio": 1.56,
+     "samples": 2
+    },
+    {
+     "line": "#141415",
+     "bg": "#151516",
+     "ratio": 1.01,
+     "samples": 1
+    },
+    {
+     "line": "#141415",
+     "bg": "#141415",
+     "ratio": 1.0,
+     "samples": 1
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 6
+    },
+    {
+     "line": "#323232",
+     "bg": "#231709",
+     "ratio": 1.37,
+     "samples": 2
+    },
+    {
+     "line": "#323232",
+     "bg": "#0c1a26",
+     "ratio": 1.37,
+     "samples": 2
+    },
+    {
+     "line": "#f8f8f8",
+     "bg": "#202021",
+     "ratio": 15.33,
+     "samples": 1
+    },
+    {
+     "line": "#323232",
+     "bg": "#141415",
+     "ratio": 1.44,
+     "samples": 1
+    },
+    {
+     "line": "#262626",
+     "bg": "#262626",
+     "ratio": 1.0,
+     "samples": 1
+    }
+   ],
+   "declared": {
+    "hour": "rgb(50, 50, 50)",
+    "col": "rgb(50, 50, 50)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-09",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "cellBg": null
+ },
+ "day-phone-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "hour-label": {
+    "fg": "#dfe0e3",
+    "bg": "#fafafa",
+    "ratio": 1.26,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "07:00"
+   },
+   "weekday-name": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "ср"
+   },
+   "weekday-date-today": {
+    "fg": "#171717",
+    "bg": "#155dfc",
+    "ratio": 3.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "allday-label": {
+    "fg": "#dfe0e3",
+    "bg": "#ffffff",
+    "ratio": 1.32,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#b26809",
+    "bg": "#efe3d5",
+    "ratio": 3.41,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Проработка эскизов"
+   },
+   "event-time": {
+    "fg": "#be8132",
+    "bg": "#efe3d5",
+    "ratio": 2.61,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "09:00 – 11:00"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 18
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#ffffff",
+     "ratio": 1.0,
+     "samples": 3
+    },
+    {
+     "line": "#d0deea",
+     "bg": "#d8e6f2",
+     "ratio": 1.08,
+     "samples": 2
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#fefeff",
+     "ratio": 1.01,
+     "samples": 1
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 6
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#efe3d5",
+     "ratio": 1.21,
+     "samples": 2
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#d8e6f2",
+     "ratio": 1.22,
+     "samples": 2
+    },
+    {
+     "line": "#333333",
+     "bg": "#ffffff",
+     "ratio": 12.63,
+     "samples": 1
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#ffffff",
+     "ratio": 1.14,
+     "samples": 1
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#ffffff",
+     "ratio": 1.0,
+     "samples": 1
+    }
+   ],
+   "declared": {
+    "hour": "rgb(240, 240, 240)",
+    "col": "rgb(240, 240, 240)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-09",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "cellBg": null
+ },
+ "month-desktop-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "title-year": {
+    "fg": "#666769",
+    "bg": "#262626",
+    "ratio": 2.67,
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ММесяц"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "weekday-name": {
+    "fg": "#666769",
+    "bg": "#131314",
+    "ratio": 3.28,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "пн"
+   },
+   "date-other-month": {
+    "fg": "#555657",
+    "bg": "#0a0a0a",
+    "ratio": 2.69,
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "text": "30"
+   },
+   "date": {
+    "fg": "#f5f5f5",
+    "bg": "#0a0a0a",
+    "ratio": 18.16,
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "text": "дек. 1"
+   },
+   "date-today": {
+    "fg": "#f5f5f5",
+    "bg": "#50a2ff",
+    "ratio": 2.42,
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "chip-title": {
+    "fg": "#f5f5f5",
+    "bg": "#262626",
+    "ratio": 13.88,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Планёрка бригады"
+   },
+   "chip-time": {
+    "fg": "#666769",
+    "bg": "#262626",
+    "ratio": 2.67,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "09:15"
+   },
+   "allday-chip-title": {
+    "fg": "#24824e",
+    "bg": "#0c1a13",
+    "ratio": 3.73,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "День рождения Анны"
+   },
+   "more-button-text": {
+    "fg": "#666769",
+    "bg": "#262626",
+    "ratio": 2.67,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "+5Ещё 5"
+   }
+  },
+  "lines": {
+   "rowSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 15
+    },
+    {
+     "line": "#323232",
+     "bg": "#080808",
+     "ratio": 1.56,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 6
+    },
+    {
+     "line": "#0056bf",
+     "bg": "#0a0a0a",
+     "ratio": 2.91,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 5
+    },
+    {
+     "line": "#0056bf",
+     "bg": "#080808",
+     "ratio": 2.94,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 2
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 15
+    },
+    {
+     "line": "#323232",
+     "bg": "#080808",
+     "ratio": 1.56,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 8
+    },
+    {
+     "line": "#0056bf",
+     "bg": "#0a0a0a",
+     "ratio": 2.91,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 1
+    }
+   ]
+  },
+  "columnBg": null,
+  "cellBg": [
+   {
+    "bg": "#0a0a0a",
+    "samples": 20
+   },
+   {
+    "bg": "#080808",
+    "samples": 8
+   }
+  ]
+ },
+ "month-desktop-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "title-year": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ММесяц"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "weekday-name": {
+    "fg": "#c9ccd0",
+    "bg": "#f9f9f9",
+    "ratio": 1.53,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "сб"
+   },
+   "date-other-month": {
+    "fg": "#dfe0e3",
+    "bg": "#f4f4f4",
+    "ratio": 1.2,
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "text": "2"
+   },
+   "date": {
+    "fg": "#171717",
+    "bg": "#f4f4f4",
+    "ratio": 16.3,
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "text": "5"
+   },
+   "date-today": {
+    "fg": "#171717",
+    "bg": "#155dfc",
+    "ratio": 3.42,
+    "fontSize": "12px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "chip-title": {
+    "fg": "#171717",
+    "bg": "#f4f4f4",
+    "ratio": 16.3,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Пробежка"
+   },
+   "chip-time": {
+    "fg": "#c9ccd0",
+    "bg": "#f4f4f4",
+    "ratio": 1.47,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "08:00"
+   },
+   "allday-chip-title": {
+    "fg": "#24824e",
+    "bg": "#d5e3dc",
+    "ratio": 3.62,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "День рождения Анны"
+   },
+   "more-button-text": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "+5Ещё 5"
+   }
+  },
+  "lines": {
+   "rowSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 15
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#f4f4f4",
+     "ratio": 1.04,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 6
+    },
+    {
+     "line": "#0154c8",
+     "bg": "#fafafa",
+     "ratio": 6.48,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 5
+    },
+    {
+     "line": "#0154c8",
+     "bg": "#f4f4f4",
+     "ratio": 6.15,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 2
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 15
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#f4f4f4",
+     "ratio": 1.05,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 4
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#f4f4f4",
+     "ratio": 1.04,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 4
+    },
+    {
+     "line": "#0154c8",
+     "bg": "#fafafa",
+     "ratio": 6.48,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 1
+    }
+   ]
+  },
+  "columnBg": null,
+  "cellBg": [
+   {
+    "bg": "#fafafa",
+    "samples": 20
+   },
+   {
+    "bg": "#f4f4f4",
+    "samples": 8
+   }
+  ]
+ },
+ "month-phone-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ММесяц"
+   },
+   "weekday-name": {
+    "fg": "#666769",
+    "bg": "#141618",
+    "ratio": 3.2,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "чт"
+   },
+   "date-other-month": {
+    "fg": "#555657",
+    "bg": "#0a0a0a",
+    "ratio": 2.69,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "30"
+   },
+   "date": {
+    "fg": "#f5f5f5",
+    "bg": "#0a0a0a",
+    "ratio": 18.16,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "дек. 1"
+   },
+   "date-today": {
+    "fg": "#f5f5f5",
+    "bg": "#50a2ff",
+    "ratio": 2.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "chip-title": {
+    "fg": "#24824e",
+    "bg": "#262626",
+    "ratio": 3.16,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Тренировка"
+   },
+   "allday-chip-title": {
+    "fg": "#24824e",
+    "bg": "#0c1a13",
+    "ratio": 3.73,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "День рождения Анны"
+   },
+   "more-button-text": {
+    "fg": "#666769",
+    "bg": "#262626",
+    "ratio": 2.67,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "+5Ещё 5"
+   }
+  },
+  "lines": {
+   "rowSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 15
+    },
+    {
+     "line": "#323232",
+     "bg": "#080808",
+     "ratio": 1.56,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 5
+    },
+    {
+     "line": "#0056bf",
+     "bg": "#0a0a0a",
+     "ratio": 2.91,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 3
+    },
+    {
+     "line": "#0056bf",
+     "bg": "#080808",
+     "ratio": 2.94,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 2
+    },
+    {
+     "line": "#29292a",
+     "bg": "#a3a5a7",
+     "ratio": 5.88,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 1
+    },
+    {
+     "line": "#262626",
+     "bg": "#262626",
+     "ratio": 1.0,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 1
+    },
+    {
+     "line": "#a7a9ab",
+     "bg": "#262626",
+     "ratio": 6.42,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 1
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 14
+    },
+    {
+     "line": "#323232",
+     "bg": "#080808",
+     "ratio": 1.56,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 8
+    },
+    {
+     "line": "#262626",
+     "bg": "#262626",
+     "ratio": 1.0,
+     "declared": "rgb(50, 50, 50)",
+     "samples": 1
+    },
+    {
+     "line": "#0056bf",
+     "bg": "#0a0a0a",
+     "ratio": 2.91,
+     "declared": "rgb(0, 86, 191)",
+     "samples": 1
+    }
+   ]
+  },
+  "columnBg": null,
+  "cellBg": [
+   {
+    "bg": "#0a0a0a",
+    "samples": 19
+   },
+   {
+    "bg": "#080808",
+    "samples": 8
+   },
+   {
+    "bg": "#262626",
+    "samples": 1
+   }
+  ]
+ },
+ "month-phone-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ММесяц"
+   },
+   "weekday-name": {
+    "fg": "#c9ccd0",
+    "bg": "#f9f9f9",
+    "ratio": 1.53,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "сб"
+   },
+   "date-other-month": {
+    "fg": "#dfe0e3",
+    "bg": "#f4f4f4",
+    "ratio": 1.2,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "2"
+   },
+   "date": {
+    "fg": "#171717",
+    "bg": "#f4f4f4",
+    "ratio": 16.3,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "5"
+   },
+   "date-today": {
+    "fg": "#171717",
+    "bg": "#155dfc",
+    "ratio": 3.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "chip-title": {
+    "fg": "#b26809",
+    "bg": "#efe3d5",
+    "ratio": 3.41,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Проработка эскизов"
+   },
+   "allday-chip-title": {
+    "fg": "#24824e",
+    "bg": "#d5e3dc",
+    "ratio": 3.62,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "День рождения Анны"
+   },
+   "more-button-text": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "+5Ещё 5"
+   }
+  },
+  "lines": {
+   "rowSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 15
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#f4f4f4",
+     "ratio": 1.04,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 5
+    },
+    {
+     "line": "#0154c8",
+     "bg": "#fafafa",
+     "ratio": 6.48,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 3
+    },
+    {
+     "line": "#0154c8",
+     "bg": "#f4f4f4",
+     "ratio": 6.15,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 2
+    },
+    {
+     "line": "#fbfbfc",
+     "bg": "#858e97",
+     "ratio": 3.22,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 1
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#ffffff",
+     "ratio": 1.0,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 1
+    },
+    {
+     "line": "#828b95",
+     "bg": "#ffffff",
+     "ratio": 3.46,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 1
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 14
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#f4f4f4",
+     "ratio": 1.05,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 4
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#f4f4f4",
+     "ratio": 1.04,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 4
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#ffffff",
+     "ratio": 1.0,
+     "declared": "rgb(240, 240, 240)",
+     "samples": 1
+    },
+    {
+     "line": "#0154c8",
+     "bg": "#fafafa",
+     "ratio": 6.48,
+     "declared": "rgb(1, 84, 200)",
+     "samples": 1
+    }
+   ]
+  },
+  "columnBg": null,
+  "cellBg": [
+   {
+    "bg": "#fafafa",
+    "samples": 19
+   },
+   {
+    "bg": "#f4f4f4",
+    "samples": 8
+   },
+   {
+    "bg": "#ffffff",
+    "samples": 1
+   }
+  ]
+ },
+ "week-desktop-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "title-year": {
+    "fg": "#666769",
+    "bg": "#262626",
+    "ratio": 2.67,
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "hour-label": {
+    "fg": "#555657",
+    "bg": "#151516",
+    "ratio": 2.48,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "06:00"
+   },
+   "weekday-name": {
+    "fg": "#666769",
+    "bg": "#141415",
+    "ratio": 3.25,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "пн"
+   },
+   "weekday-date": {
+    "fg": "#f8f8f8",
+    "bg": "#141415",
+    "ratio": 17.34,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "7"
+   },
+   "weekday-date-today": {
+    "fg": "#f5f5f5",
+    "bg": "#50a2ff",
+    "ratio": 2.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "allday-label": {
+    "fg": "#555657",
+    "bg": "#141415",
+    "ratio": 2.5,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#24824e",
+    "bg": "#0d1b14",
+    "ratio": 3.7,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Перерыв на кофе"
+   },
+   "event-time": {
+    "fg": "#1f6d42",
+    "bg": "#0d1b14",
+    "ratio": 2.82,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "10:00 – 10:45"
+   },
+   "allday-chip-title": {
+    "fg": "#24824e",
+    "bg": "#13211a",
+    "ratio": 3.47,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "День рождения Анны"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 92
+    },
+    {
+     "line": "#323232",
+     "bg": "#080808",
+     "ratio": 1.56,
+     "samples": 38
+    },
+    {
+     "line": "#262626",
+     "bg": "#262626",
+     "ratio": 1.0,
+     "samples": 14
+    },
+    {
+     "line": "#141415",
+     "bg": "#141415",
+     "ratio": 1.0,
+     "samples": 9
+    },
+    {
+     "line": "#2e3c48",
+     "bg": "#0c1a26",
+     "ratio": 1.56,
+     "samples": 4
+    },
+    {
+     "line": "#101011",
+     "bg": "#101011",
+     "ratio": 1.0,
+     "samples": 2
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 45
+    },
+    {
+     "line": "#323232",
+     "bg": "#080808",
+     "ratio": 1.56,
+     "samples": 22
+    },
+    {
+     "line": "#323232",
+     "bg": "#0c1a26",
+     "ratio": 1.37,
+     "samples": 8
+    },
+    {
+     "line": "#323232",
+     "bg": "#141415",
+     "ratio": 1.44,
+     "samples": 5
+    },
+    {
+     "line": "#323232",
+     "bg": "#0a0f14",
+     "ratio": 1.5,
+     "samples": 2
+    },
+    {
+     "line": "#212121",
+     "bg": "#202020",
+     "ratio": 1.01,
+     "samples": 2
+    }
+   ],
+   "declared": {
+    "hour": "rgb(50, 50, 50)",
+    "col": "rgb(50, 50, 50)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-07",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-08",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-09",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-10",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-11",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-12",
+    "bg": "#080808",
+    "declared": "rgba(0, 0, 0, 0.12)"
+   },
+   {
+    "date": "2026-12-13",
+    "bg": "#080808",
+    "declared": "rgba(0, 0, 0, 0.12)"
+   }
+  ],
+  "cellBg": null
+ },
+ "week-desktop-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "title-year": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "hour-label": {
+    "fg": "#dfe0e3",
+    "bg": "#fafafa",
+    "ratio": 1.26,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "07:00"
+   },
+   "weekday-name": {
+    "fg": "#c9ccd0",
+    "bg": "#f9f9f9",
+    "ratio": 1.53,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "сб"
+   },
+   "weekday-date": {
+    "fg": "#333333",
+    "bg": "#f9f9f9",
+    "ratio": 12.0,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "12"
+   },
+   "weekday-date-today": {
+    "fg": "#171717",
+    "bg": "#155dfc",
+    "ratio": 3.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "allday-label": {
+    "fg": "#dfe0e3",
+    "bg": "#ffffff",
+    "ratio": 1.32,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#b26809",
+    "bg": "#efe3d5",
+    "ratio": 3.41,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Проработка эскизов"
+   },
+   "event-time": {
+    "fg": "#be8132",
+    "bg": "#efe3d5",
+    "ratio": 2.61,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "09:00 – 11:00"
+   },
+   "allday-chip-title": {
+    "fg": "#24824e",
+    "bg": "#d9e7e0",
+    "ratio": 3.76,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "День рождения Анны"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 92
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#f4f4f4",
+     "ratio": 1.04,
+     "samples": 38
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#ffffff",
+     "ratio": 1.0,
+     "samples": 23
+    },
+    {
+     "line": "#d0deea",
+     "bg": "#d8e6f2",
+     "ratio": 1.08,
+     "samples": 4
+    },
+    {
+     "line": "#f9f9f9",
+     "bg": "#f9f9f9",
+     "ratio": 1.0,
+     "samples": 4
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#fefeff",
+     "ratio": 1.01,
+     "samples": 1
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 45
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#f4f4f4",
+     "ratio": 1.05,
+     "samples": 11
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#f4f4f4",
+     "ratio": 1.04,
+     "samples": 11
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#d8e6f2",
+     "ratio": 1.22,
+     "samples": 8
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#ffffff",
+     "ratio": 1.14,
+     "samples": 5
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#fefefe",
+     "ratio": 1.01,
+     "samples": 3
+    }
+   ],
+   "declared": {
+    "hour": "rgb(240, 240, 240)",
+    "col": "rgb(240, 240, 240)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-07",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-08",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-09",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-10",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-11",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-12",
+    "bg": "#f4f4f4",
+    "declared": "rgba(0, 0, 0, 0.024)"
+   },
+   {
+    "date": "2026-12-13",
+    "bg": "#f4f4f4",
+    "declared": "rgba(0, 0, 0, 0.024)"
+   }
+  ],
+  "cellBg": null
+ },
+ "week-phone-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "hour-label": {
+    "fg": "#555657",
+    "bg": "#151516",
+    "ratio": 2.48,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "06:00"
+   },
+   "weekday-name": {
+    "fg": "#666769",
+    "bg": "#141415",
+    "ratio": 3.25,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "ср"
+   },
+   "weekday-date-today": {
+    "fg": "#f5f5f5",
+    "bg": "#50a2ff",
+    "ratio": 2.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "weekday-date": {
+    "fg": "#f8f8f8",
+    "bg": "#141415",
+    "ratio": 17.34,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "10"
+   },
+   "allday-label": {
+    "fg": "#555657",
+    "bg": "#141415",
+    "ratio": 2.5,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#24824e",
+    "bg": "#0d1b14",
+    "ratio": 3.7,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Перерыв на кофе"
+   },
+   "event-time": {
+    "fg": "#1f6d42",
+    "bg": "#0d1b14",
+    "ratio": 2.82,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "10:00 – 10:45"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 52
+    },
+    {
+     "line": "#262626",
+     "bg": "#262626",
+     "ratio": 1.0,
+     "samples": 6
+    },
+    {
+     "line": "#141415",
+     "bg": "#141415",
+     "ratio": 1.0,
+     "samples": 5
+    },
+    {
+     "line": "#2e3c48",
+     "bg": "#0c1a26",
+     "ratio": 1.56,
+     "samples": 2
+    },
+    {
+     "line": "#2f3d36",
+     "bg": "#0d1b14",
+     "ratio": 1.56,
+     "samples": 2
+    },
+    {
+     "line": "#141415",
+     "bg": "#151516",
+     "ratio": 1.01,
+     "samples": 1
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#323232",
+     "bg": "#0a0a0a",
+     "ratio": 1.54,
+     "samples": 22
+    },
+    {
+     "line": "#323232",
+     "bg": "#0c1a26",
+     "ratio": 1.37,
+     "samples": 5
+    },
+    {
+     "line": "#323232",
+     "bg": "#141415",
+     "ratio": 1.44,
+     "samples": 3
+    },
+    {
+     "line": "#323232",
+     "bg": "#231709",
+     "ratio": 1.37,
+     "samples": 2
+    },
+    {
+     "line": "#212121",
+     "bg": "#202020",
+     "ratio": 1.01,
+     "samples": 2
+    },
+    {
+     "line": "#f8f8f8",
+     "bg": "#202021",
+     "ratio": 15.33,
+     "samples": 1
+    }
+   ],
+   "declared": {
+    "hour": "rgb(50, 50, 50)",
+    "col": "rgb(50, 50, 50)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-09",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-10",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-11",
+    "bg": "#0a0a0a",
+    "declared": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "cellBg": null
+ },
+ "week-phone-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "декабрь"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ННеделя"
+   },
+   "hour-label": {
+    "fg": "#dfe0e3",
+    "bg": "#fafafa",
+    "ratio": 1.26,
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "text": "07:00"
+   },
+   "weekday-name": {
+    "fg": "#c9ccd0",
+    "bg": "#ffffff",
+    "ratio": 1.61,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "ср"
+   },
+   "weekday-date-today": {
+    "fg": "#171717",
+    "bg": "#155dfc",
+    "ratio": 3.42,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "weekday-date": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "13px",
+    "fontWeight": "600",
+    "text": "10"
+   },
+   "allday-label": {
+    "fg": "#dfe0e3",
+    "bg": "#ffffff",
+    "ratio": 1.32,
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "text": "весь день"
+   },
+   "event-title": {
+    "fg": "#b26809",
+    "bg": "#efe3d5",
+    "ratio": 3.41,
+    "fontSize": "12px",
+    "fontWeight": "500",
+    "text": "Проработка эскизов"
+   },
+   "event-time": {
+    "fg": "#be8132",
+    "bg": "#efe3d5",
+    "ratio": 2.61,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "text": "09:00 – 11:00"
+   }
+  },
+  "lines": {
+   "hourLines": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 52
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#ffffff",
+     "ratio": 1.0,
+     "samples": 11
+    },
+    {
+     "line": "#d0deea",
+     "bg": "#d8e6f2",
+     "ratio": 1.08,
+     "samples": 2
+    },
+    {
+     "line": "#d1dfd8",
+     "bg": "#d9e7e0",
+     "ratio": 1.08,
+     "samples": 2
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#fefeff",
+     "ratio": 1.01,
+     "samples": 1
+    }
+   ],
+   "columnSeparators": [
+    {
+     "line": "#f0f0f0",
+     "bg": "#fafafa",
+     "ratio": 1.09,
+     "samples": 22
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#d8e6f2",
+     "ratio": 1.22,
+     "samples": 5
+    },
+    {
+     "line": "#f0f0f0",
+     "bg": "#ffffff",
+     "ratio": 1.14,
+     "samples": 3
+    },
+    {
+     "line": "#fafafa",
+     "bg": "#efe3d5",
+     "ratio": 1.21,
+     "samples": 2
+    },
+    {
+     "line": "#ffffff",
+     "bg": "#fefefe",
+     "ratio": 1.01,
+     "samples": 2
+    },
+    {
+     "line": "#333333",
+     "bg": "#ffffff",
+     "ratio": 12.63,
+     "samples": 1
+    }
+   ],
+   "declared": {
+    "hour": "rgb(240, 240, 240)",
+    "col": "rgb(240, 240, 240)",
+    "colW": "1px"
+   }
+  },
+  "columnBg": [
+   {
+    "date": "2026-12-09",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-10",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "date": "2026-12-11",
+    "bg": "#fafafa",
+    "declared": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "cellBg": null
+ },
+ "year-desktop-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ГГод"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "month-title": {
+    "fg": "#f8f8f8",
+    "bg": "#0a0a0a",
+    "ratio": 18.64,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "text": "ноябрь"
+   },
+   "weekday-letter": {
+    "fg": "#555657",
+    "bg": "#0a0a0a",
+    "ratio": 2.69,
+    "fontSize": "10px",
+    "fontWeight": "500",
+    "text": "П"
+   },
+   "month-title-current": {
+    "fg": "#1587fa",
+    "bg": "#0a0a0a",
+    "ratio": 5.54,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "text": "декабрь"
+   }
+  },
+  "lines": {},
+  "columnBg": null,
+  "cellBg": null
+ },
+ "year-desktop-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "18px",
+    "fontWeight": "700",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ГГод"
+   },
+   "header-btn-text:Сегодня": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "text": "Сегодня"
+   },
+   "month-title": {
+    "fg": "#333333",
+    "bg": "#fafafa",
+    "ratio": 12.1,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "text": "ноябрь"
+   },
+   "weekday-letter": {
+    "fg": "#dfe0e3",
+    "bg": "#fafafa",
+    "ratio": 1.26,
+    "fontSize": "10px",
+    "fontWeight": "500",
+    "text": "П"
+   },
+   "month-title-current": {
+    "fg": "#0075ff",
+    "bg": "#fafafa",
+    "ratio": 4.03,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "text": "декабрь"
+   }
+  },
+  "lines": {},
+  "columnBg": null,
+  "cellBg": null
+ },
+ "year-phone-dark": {
+  "texts": {
+   "title-month": {
+    "fg": "#f8f8f8",
+    "bg": "#262626",
+    "ratio": 14.25,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#a7a9ab",
+    "bg": "#262626",
+    "ratio": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#1587fa",
+    "bg": "#262626",
+    "ratio": 4.24,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ГГод"
+   },
+   "month-title": {
+    "fg": "#f8f8f8",
+    "bg": "#0a0a0a",
+    "ratio": 18.64,
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "text": "ноябрь"
+   },
+   "month-title-current": {
+    "fg": "#1587fa",
+    "bg": "#0a0a0a",
+    "ratio": 5.54,
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "text": "декабрь"
+   },
+   "date": {
+    "fg": "#f5f5f5",
+    "bg": "#0a0a0a",
+    "ratio": 18.16,
+    "fontSize": "9px",
+    "fontWeight": "400",
+    "text": "8"
+   },
+   "date-today": {
+    "fg": "#f5f5f5",
+    "bg": "#50a2ff",
+    "ratio": 2.42,
+    "fontSize": "9px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "date-weekend": {
+    "fg": "#666769",
+    "bg": "#0a0a0a",
+    "ratio": 3.5,
+    "fontSize": "9px",
+    "fontWeight": "400",
+    "text": "12"
+   }
+  },
+  "lines": {},
+  "columnBg": null,
+  "cellBg": null
+ },
+ "year-phone-light": {
+  "texts": {
+   "title-month": {
+    "fg": "#333333",
+    "bg": "#ffffff",
+    "ratio": 12.63,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "text": "2026"
+   },
+   "tab-inactive": {
+    "fg": "#828b95",
+    "bg": "#ffffff",
+    "ratio": 3.46,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ДДень"
+   },
+   "tab-active": {
+    "fg": "#0075ff",
+    "bg": "#ffffff",
+    "ratio": 4.21,
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "text": "ГГод"
+   },
+   "month-title": {
+    "fg": "#333333",
+    "bg": "#fafafa",
+    "ratio": 12.1,
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "text": "ноябрь"
+   },
+   "month-title-current": {
+    "fg": "#0075ff",
+    "bg": "#fafafa",
+    "ratio": 4.03,
+    "fontSize": "14px",
+    "fontWeight": "600",
+    "text": "декабрь"
+   },
+   "date": {
+    "fg": "#171717",
+    "bg": "#fafafa",
+    "ratio": 17.18,
+    "fontSize": "9px",
+    "fontWeight": "400",
+    "text": "8"
+   },
+   "date-today": {
+    "fg": "#171717",
+    "bg": "#155dfc",
+    "ratio": 3.42,
+    "fontSize": "9px",
+    "fontWeight": "600",
+    "text": "9"
+   },
+   "date-weekend": {
+    "fg": "#c9ccd0",
+    "bg": "#fafafa",
+    "ratio": 1.54,
+    "fontSize": "9px",
+    "fontWeight": "400",
+    "text": "12"
+   }
+  },
+  "lines": {},
+  "columnBg": null,
+  "cellBg": null
+ }
+}

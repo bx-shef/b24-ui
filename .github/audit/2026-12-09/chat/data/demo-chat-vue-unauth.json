@@ -1,0 +1,78 @@
+{
+  "origin": "https://chat-vue.templates.bx-shef.by",
+  "checkedAt": "2026-12-09T03:49:59.976Z",
+  "csrfFound": true,
+  "exchanges": [
+    {
+      "request": "GET /api/provider",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json;charset=UTF-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"provider\":\"openai\",\"model\":\"gpt-4o-mini\",\"models\":[{\"label\":\"gpt-4o-mini\",\"value\":\"gpt-4o-mini\",\"webSearch\":true,\"reasoning\":false}],\"github\":false,\"dictation\":false,\"configured\":false}"
+    },
+    {
+      "request": "GET /api/session",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json;charset=UTF-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"operator\":false}"
+    },
+    {
+      "request": "GET /",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
+      },
+      "body": "<html…>"
+    },
+    {
+      "request": "POST /api/chats",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json;charset=UTF-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"id\":\"65e01b44-99f0-4579-a576-f91215d8121a\",\"title\":\"\",\"userId\":\"918135b9-f200-4458-bb80-15e06fd9ba60\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:49:59.000Z\"}"
+    },
+    {
+      "request": "POST /api/chats/65e01b44-99f0-4579-a576-f91215d8121a",
+      "status": 503,
+      "statusText": "Service Unavailable",
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": "{\n  \"error\": true,\n  \"status\": 503,\n  \"message\": \"Администратор ещё не подключил модель на сервере.\"\n}"
+    },
+    {
+      "request": "DELETE /api/chats/65e01b44-99f0-4579-a576-f91215d8121a",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json;charset=UTF-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "[{\"id\":\"65e01b44-99f0-4579-a576-f91215d8121a\",\"title\":\"\",\"userId\":\"918135b9-f200-4458-bb80-15e06fd9ba60\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:49:59.000Z\"}]"
+    },
+    {
+      "request": "POST /api/chats/06b718ed-14df-4ae8-b5db-52f839f8ad37",
+      "status": 404,
+      "statusText": "Not Found",
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": "{\n  \"error\": true,\n  \"status\": 404,\n  \"statusText\": \"Chat not found\",\n  \"message\": \"Chat not found\"\n}"
+    }
+  ]
+}

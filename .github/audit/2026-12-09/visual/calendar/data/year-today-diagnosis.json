@@ -1,0 +1,84 @@
+{
+  "desktop": {
+    "width": "0px",
+    "height": "24px",
+    "minWidth": "auto",
+    "maxWidth": "0px",
+    "aspect": "1 / 1",
+    "display": "flex",
+    "rect": [
+      1242.421875,
+      631,
+      0,
+      24
+    ],
+    "gridCols": "38.5625px 38.5781px 38.5625px 38.5781px 38.5625px 38.5781px 38.5781px",
+    "justifyItems": "center",
+    "allWidths": [
+      0
+    ],
+    "rules": [
+      "utilities .aspect-square { aspect-ratio: 1 / 1; }",
+      "utilities .size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }",
+      "utilities .w-full { width: var(--width-full); }",
+      "utilities .max-w-4 { max-width: calc(var(--spacing) * 4); }",
+      "utilities (width >= 40rem) .sm\\:size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }",
+      "utilities (width >= 40rem) .sm\\:max-w-none { max-width: var(--spacing-none); }"
+    ]
+  },
+  "tablet": {
+    "width": "0px",
+    "height": "24px",
+    "minWidth": "auto",
+    "maxWidth": "0px",
+    "aspect": "1 / 1",
+    "display": "flex",
+    "rect": [
+      604.546875,
+      800,
+      0,
+      24
+    ],
+    "gridCols": "32.75px 32.7656px 32.7656px 32.75px 32.7656px 32.7656px 32.7656px",
+    "justifyItems": "center",
+    "allWidths": [
+      0
+    ],
+    "rules": [
+      "utilities .aspect-square { aspect-ratio: 1 / 1; }",
+      "utilities .size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }",
+      "utilities .w-full { width: var(--width-full); }",
+      "utilities .max-w-4 { max-width: calc(var(--spacing) * 4); }",
+      "utilities (width >= 40rem) .sm\\:size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }",
+      "utilities (width >= 40rem) .sm\\:max-w-none { max-width: var(--spacing-none); }"
+    ]
+  },
+  "phone": {
+    "width": "15.5312px",
+    "height": "15.5312px",
+    "minWidth": "auto",
+    "maxWidth": "16px",
+    "aspect": "1 / 1",
+    "display": "flex",
+    "rect": [
+      296.359375,
+      591.09375,
+      15.53125,
+      15.53125
+    ],
+    "gridCols": "15.5156px 15.5156px 15.5312px 15.5156px 15.5312px 15.5156px 15.5312px",
+    "justifyItems": "center",
+    "allWidths": [
+      15.515625,
+      15.53125
+    ],
+    "rules": [
+      "utilities .aspect-square { aspect-ratio: 1 / 1; }",
+      "utilities .size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }",
+      "utilities .w-full { width: var(--width-full); }",
+      "utilities .max-w-4 { max-width: calc(var(--spacing) * 4); }",
+      "utilities (width >= 40rem) .sm\\:size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }",
+      "utilities (width >= 40rem) .sm\\:max-w-none { max-width: var(--spacing-none); }"
+    ]
+  }
+}

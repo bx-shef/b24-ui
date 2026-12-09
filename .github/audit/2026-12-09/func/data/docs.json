@@ -1,0 +1,462 @@
+{
+  "desktop": {
+    "home": {
+      "st": 200,
+      "href": "/getting-started",
+      "urlAfter": "https://docs.templates.bx-shef.by/getting-started",
+      "h1": "Введение"
+    },
+    "nav": {
+      "navVisibleInitially": 12,
+      "opener": null,
+      "links": [
+        "/",
+        "/getting-started",
+        "/getting-started/installation",
+        "/getting-started/usage",
+        "/essentials/markdown-syntax",
+        "/essentials/code-blocks",
+        "/essentials/prose-components",
+        "/essentials/images-embeds",
+        "/ai/mcp",
+        "/ai/llms",
+        "/guide/content",
+        "/guide/handover",
+        "/guide/start"
+      ],
+      "urlAfter": "https://docs.templates.bx-shef.by/getting-started/installation",
+      "h1": "Установка"
+    },
+    "toc": {
+      "opener": null,
+      "items": [
+        "Быстрый старт→#быстрый-старт",
+        "Производственная сборка→#производственная-сборка",
+        "Быстрый старт→#быстрый-старт",
+        "Производственная сборка→#производственная-сборка"
+      ],
+      "clicked": "#производственная-сборка",
+      "hash": "#производственная-сборка",
+      "target": {
+        "top": 257,
+        "text": "Производственная сборка"
+      },
+      "vh": 900
+    },
+    "prevNext": {
+      "sur": [
+        "Введение | Как устроить базу знаний команды и выбрать первый→/getting-started",
+        "Использование | Добавьте Markdown в коллекцию, настройте шап→/getting-started/usage"
+      ],
+      "urlAfter": "https://docs.templates.bx-shef.by/getting-started/usage"
+    },
+    "markdown": {
+      "/essentials/markdown-syntax": {
+        "h2": 6,
+        "h3": 0,
+        "ul": 26,
+        "ol": 5,
+        "table": 1,
+        "pre": 0,
+        "codeColored": false,
+        "blockquote": 1,
+        "img": 0,
+        "imgBroken": [],
+        "tabs": 0,
+        "accordion": 7,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 0,
+        "iframes": 0,
+        "st": 200
+      },
+      "/essentials/code-blocks": {
+        "h2": 5,
+        "h3": 0,
+        "ul": 23,
+        "ol": 0,
+        "table": 0,
+        "pre": 5,
+        "codeColored": true,
+        "blockquote": 0,
+        "img": 0,
+        "imgBroken": [],
+        "tabs": 2,
+        "accordion": 10,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 5,
+        "iframes": 0,
+        "st": 200
+      },
+      "/essentials/prose-components": {
+        "h2": 8,
+        "h3": 0,
+        "ul": 26,
+        "ol": 0,
+        "table": 0,
+        "pre": 0,
+        "codeColored": false,
+        "blockquote": 0,
+        "img": 0,
+        "imgBroken": [],
+        "tabs": 2,
+        "accordion": 12,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 0,
+        "iframes": 0,
+        "st": 200
+      },
+      "/essentials/images-embeds": {
+        "h2": 3,
+        "h3": 0,
+        "ul": 21,
+        "ol": 0,
+        "table": 0,
+        "pre": 1,
+        "codeColored": true,
+        "blockquote": 0,
+        "img": 1,
+        "imgBroken": [],
+        "tabs": 0,
+        "accordion": 7,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 1,
+        "iframes": 0,
+        "st": 200
+      },
+      "tabSwitch": true,
+      "accordionOpens": false,
+      "codeCopyButton": 1
+    },
+    "articleActions": {
+      "button": 1,
+      "status": [
+        "Статья скопирована."
+      ],
+      "clipStart": "---\ntitle: \"Приёмка поставки\"\ndescription: \"Проверка молока, кофе и расходных материалов.\"\ncanonical_url: \"https://docs.",
+      "clipLen": 1042
+    },
+    "search": {
+      "textButton": 1,
+      "iconButton": 0,
+      "dialog": 1,
+      "q": {
+        "накладной": [
+          "Приёмка поставки >Сверьте накладную...количество с накладной и отметьте сроки годности.",
+          "Приёмка поставки >Оформите решение...ало Подтвердить позиции в накладной Не хватает коробки Указать фактическо",
+          "Компоненты статьи >Сворачиваемые детали...ковки, номер накладной и имя принявшего сотрудника.",
+          "Синтаксис Markdown >Цитаты...тличается от накладной, сохраните исходный документ и зафиксируйте расхождение от"
+        ],
+        "накладная": [],
+        "установка": [
+          "УстановкаСкопируйте репозиторий, установите зависимости и проверьте первую страницу."
+        ],
+        "срок годности": [
+          "Приёмка поставки >Сверьте накладную...во с накладной и отметьте сроки годности.",
+          "Передача смены >Передайте задачу...ующую смену, срок и ответственного.",
+          "Компоненты статьи >Последовательность...й и отметьте срок проверки.",
+          "Синтаксис Markdown >Таблицы...тветственный Срок Приёмка поставки Старший смены До размещения на складе Проверк"
+        ],
+        "открытие смены": [
+          "Открытие смены...ариста перед открытием.",
+          "Передача сменыКак передать остатки и незавершённые задачи.",
+          "Открытие смены >Подготовьте точку...ния в задачу смены.",
+          "Открытие смены >Передайте точку команде...ать в задачу смены Касса Результат сверки и имя старшего бариста Коф"
+        ],
+        "передать смену бариста": [
+          "Передача сменыКак передать остатки и незавершённые задачи.",
+          "Открытие смены...ряет старший бариста перед открытием.",
+          "Передача смены >Передайте задачу...те следующую смену, срок и ответственного.",
+          "Открытие смены >Передайте точку команде...имя старшего бариста Кофемашина Готовность к работе или описание неи"
+        ],
+        "markdown": [
+          "Синтаксис MarkdownЗаголовки, ссылки, списки, таблицы и цитаты для рабочего регламента.",
+          "ИспользованиеДобавьте Markdown в коллекцию, настройте шапку, подвал и оглавление.",
+          "Введение...иняет статьи Markdown, навигацию, поиск и сервер MCP. Исходники хранятся в репозитории рядом с прил",
+          "Сервер MCP > Инструменты >Полный текст...ает исходный Markdown, из которого может процитировать нужный пункт."
+        ],
+        "mcp": [
+          "Сервер MCPПодключите помощника к поиску и чтению опубликованных статей.",
+          "Сервер MCP >Подключение...оступен по адресу https://docs.templates.bx-shef.by/mcp. В MCP-клиенте добавьте удал",
+          "Сервер MCP >Собственный инструментФайлы в server/mcp/tools/ регистрируются модулем MCP Toolkit. Сверяйте ответ",
+          "Введение >Возможности...для коллеги. MCP и файлы для языковых моделей используют те же статьи, что и браузер."
+        ],
+        "зависимости npm": [
+          "Установка..., установите зависимости и проверьте первую страницу.",
+          "Установка >Быстрый старт...eckout port/upstream-docs npm ci npm run dev Откройте адрес из терминала и перейдит",
+          "Установка >Производственная сборкаnpm run typecheck npm run build node .output/server/index.mjs Публикация сем",
+          "Блоки кода >Группа командnpm ci npm run dev docker run --rm -p 3000:3000 ghcr.io/bx-shef/b24-ui-template-docs:"
+        ],
+        "кофемашина": [
+          "Открытие смены >Передайте точку команде...шего бариста Кофемашина Готовность к работе или описание неисправнос",
+          "Открытие смены >Подготовьте точкуПроверьте готовность кофемашины, наличие молока и стаканов. Запишите отклонен"
+        ],
+        "абракадабра": []
+      },
+      "navigatedTo": "https://docs.templates.bx-shef.by/guide/content#сверьте-накладную",
+      "pageHasWord": true,
+      "anchorInView": 143
+    },
+    "aiPages": {
+      "/ai/llms": {
+        "st": 200,
+        "h1": "Файлы для языковых моделей",
+        "links": [
+          "/ai/mcp",
+          "/ai/llms",
+          "/llms.txt",
+          "/llms-full.txt",
+          "/ai/mcp",
+          "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/3.ai/2.llms.md"
+        ],
+        "codes": [
+          "curl https://docs.templates.bx-shef.by/llms.txt\n\ncurl https://docs.templates.bx-shef.by/raw/getting-started/installation.md\n"
+        ]
+      },
+      "/ai/mcp": {
+        "st": 200,
+        "h1": "Сервер MCP",
+        "links": [
+          "/ai/mcp",
+          "/ai/llms",
+          "/ai/llms",
+          "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/3.ai/1.mcp.md"
+        ],
+        "codes": [
+          "{\n\n  \"mcpServers\": {\n\n    \"b24-docs\": {\n\n      \"url\": \"https://docs.templates.bx-shef.by/mcp\"\n\n    }\n\n  }\n\n}\n",
+          "{ \"path\": \"/guide/handover\" }\n"
+        ]
+      }
+    },
+    "notFound": {
+      "st": 404,
+      "text": "Битрикс24 UI | Документация | Поиск по статьям | CTRL | K | 404 | Страница не найдена | Попробовать снова | JS SDK | Иконки | О шаблоне | Битрикс24 UI · Документация"
+    },
+    "errs": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ]
+  },
+  "mobile": {
+    "home": {
+      "st": 200,
+      "href": "/getting-started",
+      "urlAfter": "https://docs.templates.bx-shef.by/getting-started",
+      "h1": "Введение"
+    },
+    "nav": {
+      "ERROR": "TimeoutError: locator.click: Timeout 7000ms exceeded."
+    },
+    "toc": {
+      "opener": null,
+      "items": [
+        "Быстрый старт→#быстрый-старт",
+        "Производственная сборка→#производственная-сборка"
+      ],
+      "clicked": "#производственная-сборка",
+      "hash": "#производственная-сборка",
+      "target": {
+        "top": 175,
+        "text": "Производственная сборка"
+      },
+      "vh": 844
+    },
+    "prevNext": {
+      "sur": [
+        "Введение | Как устроить базу знаний команды и выбрать первый→/getting-started",
+        "Использование | Добавьте Markdown в коллекцию, настройте шап→/getting-started/usage"
+      ],
+      "urlAfter": "https://docs.templates.bx-shef.by/getting-started/usage"
+    },
+    "markdown": {
+      "/essentials/markdown-syntax": {
+        "h2": 6,
+        "h3": 0,
+        "ul": 26,
+        "ol": 5,
+        "table": 1,
+        "pre": 0,
+        "codeColored": false,
+        "blockquote": 1,
+        "img": 0,
+        "imgBroken": [],
+        "tabs": 0,
+        "accordion": 7,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 0,
+        "iframes": 0,
+        "st": 200
+      },
+      "/essentials/code-blocks": {
+        "h2": 5,
+        "h3": 0,
+        "ul": 23,
+        "ol": 0,
+        "table": 0,
+        "pre": 5,
+        "codeColored": true,
+        "blockquote": 0,
+        "img": 0,
+        "imgBroken": [],
+        "tabs": 2,
+        "accordion": 10,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 5,
+        "iframes": 0,
+        "st": 200
+      },
+      "/essentials/prose-components": {
+        "h2": 8,
+        "h3": 0,
+        "ul": 26,
+        "ol": 0,
+        "table": 0,
+        "pre": 0,
+        "codeColored": false,
+        "blockquote": 0,
+        "img": 0,
+        "imgBroken": [],
+        "tabs": 2,
+        "accordion": 12,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 0,
+        "iframes": 0,
+        "st": 200
+      },
+      "/essentials/images-embeds": {
+        "h2": 3,
+        "h3": 0,
+        "ul": 21,
+        "ol": 0,
+        "table": 0,
+        "pre": 1,
+        "codeColored": true,
+        "blockquote": 0,
+        "img": 1,
+        "imgBroken": [],
+        "tabs": 0,
+        "accordion": 7,
+        "callouts": 0,
+        "rawMdc": [],
+        "copyBtns": 1,
+        "iframes": 0,
+        "st": 200
+      },
+      "tabSwitch": true,
+      "accordionOpens": false,
+      "codeCopyButton": 1
+    },
+    "articleActions": {
+      "button": 1,
+      "status": [
+        "Статья скопирована."
+      ],
+      "clipStart": "---\ntitle: \"Приёмка поставки\"\ndescription: \"Проверка молока, кофе и расходных материалов.\"\ncanonical_url: \"https://docs.",
+      "clipLen": 1042
+    },
+    "search": {
+      "textButton": 1,
+      "iconButton": 1,
+      "dialog": 1,
+      "q": {
+        "накладной": [
+          "Приёмка поставки >Сверьте накладную...количество с накладной и отметьте сроки годности.",
+          "Приёмка поставки >Оформите решение...ало Подтвердить позиции в накладной Не хватает коробки Указать фактическо",
+          "Компоненты статьи >Сворачиваемые детали...ковки, номер накладной и имя принявшего сотрудника.",
+          "Синтаксис Markdown >Цитаты...тличается от накладной, сохраните исходный документ и зафиксируйте расхождение от"
+        ],
+        "накладная": [],
+        "установка": [
+          "УстановкаСкопируйте репозиторий, установите зависимости и проверьте первую страницу."
+        ],
+        "срок годности": [
+          "Приёмка поставки >Сверьте накладную...во с накладной и отметьте сроки годности.",
+          "Передача смены >Передайте задачу...ующую смену, срок и ответственного.",
+          "Компоненты статьи >Последовательность...й и отметьте срок проверки.",
+          "Синтаксис Markdown >Таблицы...тветственный Срок Приёмка поставки Старший смены До размещения на складе Проверк"
+        ],
+        "открытие смены": [
+          "Открытие смены...ариста перед открытием.",
+          "Передача сменыКак передать остатки и незавершённые задачи.",
+          "Открытие смены >Подготовьте точку...ния в задачу смены.",
+          "Открытие смены >Передайте точку команде...ать в задачу смены Касса Результат сверки и имя старшего бариста Коф"
+        ],
+        "передать смену бариста": [
+          "Передача сменыКак передать остатки и незавершённые задачи.",
+          "Открытие смены...ряет старший бариста перед открытием.",
+          "Передача смены >Передайте задачу...те следующую смену, срок и ответственного.",
+          "Открытие смены >Передайте точку команде...имя старшего бариста Кофемашина Готовность к работе или описание неи"
+        ],
+        "markdown": [
+          "Синтаксис MarkdownЗаголовки, ссылки, списки, таблицы и цитаты для рабочего регламента.",
+          "ИспользованиеДобавьте Markdown в коллекцию, настройте шапку, подвал и оглавление.",
+          "Введение...иняет статьи Markdown, навигацию, поиск и сервер MCP. Исходники хранятся в репозитории рядом с прил",
+          "Сервер MCP > Инструменты >Полный текст...ает исходный Markdown, из которого может процитировать нужный пункт."
+        ],
+        "mcp": [
+          "Сервер MCPПодключите помощника к поиску и чтению опубликованных статей.",
+          "Сервер MCP >Подключение...оступен по адресу https://docs.templates.bx-shef.by/mcp. В MCP-клиенте добавьте удал",
+          "Сервер MCP >Собственный инструментФайлы в server/mcp/tools/ регистрируются модулем MCP Toolkit. Сверяйте ответ",
+          "Введение >Возможности...для коллеги. MCP и файлы для языковых моделей используют те же статьи, что и браузер."
+        ],
+        "зависимости npm": [
+          "Установка..., установите зависимости и проверьте первую страницу.",
+          "Установка >Быстрый старт...eckout port/upstream-docs npm ci npm run dev Откройте адрес из терминала и перейдит",
+          "Установка >Производственная сборкаnpm run typecheck npm run build node .output/server/index.mjs Публикация сем",
+          "Блоки кода >Группа командnpm ci npm run dev docker run --rm -p 3000:3000 ghcr.io/bx-shef/b24-ui-template-docs:"
+        ],
+        "кофемашина": [
+          "Открытие смены >Передайте точку команде...шего бариста Кофемашина Готовность к работе или описание неисправнос",
+          "Открытие смены >Подготовьте точкуПроверьте готовность кофемашины, наличие молока и стаканов. Запишите отклонен"
+        ],
+        "абракадабра": []
+      },
+      "navigatedTo": "https://docs.templates.bx-shef.by/guide/content#сверьте-накладную",
+      "pageHasWord": true,
+      "anchorInView": 175
+    },
+    "aiPages": {
+      "/ai/llms": {
+        "st": 200,
+        "h1": "Файлы для языковых моделей",
+        "links": [
+          "/ai/mcp",
+          "/ai/llms",
+          "/llms.txt",
+          "/llms-full.txt",
+          "/ai/mcp",
+          "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/3.ai/2.llms.md"
+        ],
+        "codes": [
+          "curl https://docs.templates.bx-shef.by/llms.txt\n\ncurl https://docs.templates.bx-shef.by/raw/getting-started/installation.md\n"
+        ]
+      },
+      "/ai/mcp": {
+        "st": 200,
+        "h1": "Сервер MCP",
+        "links": [
+          "/ai/mcp",
+          "/ai/llms",
+          "/ai/llms",
+          "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/3.ai/1.mcp.md"
+        ],
+        "codes": [
+          "{\n\n  \"mcpServers\": {\n\n    \"b24-docs\": {\n\n      \"url\": \"https://docs.templates.bx-shef.by/mcp\"\n\n    }\n\n  }\n\n}\n",
+          "{ \"path\": \"/guide/handover\" }\n"
+        ]
+      }
+    },
+    "notFound": {
+      "st": 404,
+      "text": "B24 UI | Документация | 404 | Страница не найдена | Попробовать снова | JS SDK | Иконки | О шаблоне | Битрикс24 UI · Документация"
+    },
+    "errs": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ]
+  }
+}

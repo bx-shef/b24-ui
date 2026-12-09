@@ -1,0 +1,279 @@
+{
+  "cookieToast": {
+    "present": 1,
+    "box": null,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "coveredControls": [
+      "Открыть боковую панель",
+      "Новый клиент",
+      "Найти по адресу…",
+      "Удалить 1",
+      "Все",
+      "Столбцы"
+    ],
+    "stillAfter6s": 1,
+    "afterDecline": 0,
+    "afterReload": 0
+  },
+  "home0": {
+    "cards": "511 +23% 1421 +1% 217 863 BYN +10% 290 -4%",
+    "chartPathCmds": 30,
+    "total": "61 490 BYN",
+    "sales": [
+      "#4597 8 дек., 20:03 Оплачен emma.davis@example.com 193,00 BYN",
+      "#4599 8 дек., 09:03 Ошибка william.brown@example.com 488,00 BYN",
+      "#4600 8 дек., 00:03 Ошибка mia.white@example.com 199,00 BYN",
+      "#4596 7 дек., 15:03 Оплачен james.anderson@example.com 699,00 BYN",
+      "#4598 7 дек., 06:03 Ошибка mia.white@example.com 402,00 BYN"
+    ],
+    "filterBtns": [
+      "25 нояб. 2026 г. - 9 дек. 2026 г.",
+      "По Дням"
+    ]
+  },
+  "demoNoticeOnHome": null,
+  "periodWeekly": {
+    "opts": [
+      "По Дням",
+      "По Неделям"
+    ],
+    "after": {
+      "cards": "681 +2% 1505 -1% 277 162 BYN -2% 217 +8%",
+      "chartPathCmds": 6,
+      "total": "15 364 BYN",
+      "sales": [
+        "#4597 9 дек., 01:03 Ошибка james.anderson@example.com 248,00 BYN",
+        "#4596 8 дек., 22:03 Оплачен ethan.harris@example.com 392,00 BYN",
+        "#4598 8 дек., 15:03 Оплачен william.brown@example.com 509,00 BYN",
+        "#4600 7 дек., 10:03 Оплачен ethan.harris@example.com 734,00 BYN",
+        "#4599 7 дек., 10:03 Ошибка james.anderson@example.com 382,00 BYN"
+      ],
+      "filterBtns": [
+        "25 нояб. 2026 г. - 9 дек. 2026 г.",
+        "По Неделям"
+      ]
+    }
+  },
+  "range7days": {
+    "ERROR": "TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  "rangeYear": {
+    "ERROR": "TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  "sameRangeAgain": {
+    "ERROR": "TimeoutError: locator.click: Timeout 6000ms exceeded."
+  },
+  "notifications": "Уведомления\n\nИрина Миронова\n37 минут назад\n\nприслал сообщение\n\nАС\n\nАлла Смолина\nоколо 2 часов назад\n\nподписался на рассылку\n\nАнтон Павлов\nоколо 4 часов назад\n\nприслал сообщение\n\nРоман Якшин\nоколо 4 ча",
+  "cust0": {
+    "n": 10,
+    "first3": [
+      "1 Алексей Орлов @Алексей Орлов client.2886@example.test Гомель Подписан",
+      "2 Ирина Миронова @Ирина Миронова client.3101@example.test Брест Отписан",
+      "3 Антон Павлов @Антон Павлов client.3107@example.test Брест Ошибка Доставки"
+    ],
+    "footer": [
+      "1 из 20 строк выбрано."
+    ],
+    "storage": [
+      "dashboard:team",
+      "dashboard:color-mode",
+      "dashboard:teams",
+      "dashboard:removed-customers",
+      "dashboard:palette",
+      "dashboard:added-customers",
+      "dashboard:profile"
+    ]
+  },
+  "custSearch": {
+    "gmail": 9,
+    "gmailAllMatch": true,
+    "sample": [
+      "2 Ирина Миронова @Ирина Миронова client.3101@example.test Брест Отписан",
+      "3 Антон Павлов @Антон Павлов client.3107@example.test Брест Ошибка Доставки"
+    ],
+    "noneRows": [
+      "Нет данных"
+    ]
+  },
+  "custSort": {
+    "before": [
+      "client.2886@example.test",
+      "client.3101@example.test",
+      "client.3107@example.test"
+    ],
+    "click1": [
+      "client.2879@example.test",
+      "client.2886@example.test",
+      "client.2891@example.test"
+    ],
+    "click1Asc": true,
+    "click1Desc": false,
+    "click2": [
+      "client.3565@example.test",
+      "client.3413@example.test",
+      "client.3225@example.test"
+    ],
+    "click2Asc": false,
+    "click2Desc": true
+  },
+  "custStatus": {
+    "opts": [
+      "Все",
+      "Подписан",
+      "Отписан",
+      "Ошибка доставки"
+    ],
+    "n": 5,
+    "allUnsub": true,
+    "sample": [
+      "17 Юрий Ветров @Юрий Ветров client.3225@example.test Брест Отписан",
+      "13 Павел Громов @Павел Громов client.3174@example.test Гомель Отписан"
+    ]
+  },
+  "custPaging": {
+    "p1": "19 Яна Усова @Яна Усова client.3565@example.test Гомель Ошибка Доставки",
+    "p2": "15 Кирилл Жуков @Кирилл Жуков client.3105@example.test Брест Подписан",
+    "changed": true,
+    "footer": [
+      "1 из 20 строк выбрано."
+    ]
+  },
+  "custSelect": {
+    "checkboxes": 10,
+    "afterOne": [
+      "2 из 20 строк выбрано."
+    ],
+    "delBtn": "Удалить\n2",
+    "afterAll": [
+      "11 из 20 строк выбрано."
+    ]
+  },
+  "custAdd": {
+    "validation": "Новый клиент | Введите имя и электронную почту клиента. | Имя | Введите минимум два символа | Эл. почта | Введите корректную почту | Отмена | Создать",
+    "firstRow": "19 Яна Усова @Яна Усова client.3565@example.test Гомель Ошибка Доставки",
+    "foundBySearch": [
+      "1796789041299 Аудит Проверкин @Аудит Проверкин audit-check@example.com — Подписан"
+    ],
+    "netOnCreate": [],
+    "afterReload": [
+      "1796789041299 Аудит Проверкин @Аудит Проверкин audit-check@example.com — Подписан"
+    ],
+    "storage": [
+      "dashboard:team",
+      "dashboard:color-mode",
+      "dashboard:teams",
+      "dashboard:removed-customers",
+      "dashboard:palette",
+      "dashboard:added-customers",
+      "dashboard:profile"
+    ]
+  },
+  "custRowActions": {
+    "items": [
+      "Скопировать номер клиента",
+      "Карточка клиента",
+      "Оплаты клиента",
+      "Удалить клиента"
+    ],
+    "card": "Аудит Проверкин | Карточка клиента | audit-check@example.com | — | Привязанных оплат пока нет.",
+    "pay": "Аудит Проверкин | Карточка клиента | audit-check@example.com | — | Привязанных оплат пока нет.",
+    "confirmDialog": 0,
+    "leftAfterDelete": 0,
+    "leftAfterReload": 0
+  },
+  "inbox": {
+    "items": [
+      "Алексей Орлов | 03:46 | Поставка к открытию нового склада | К открытию нового склада нужны",
+      "Ирина Миронова | 03:39 | Уточнение размера в заказе | В заказе указан размер M. На складе ",
+      "Ирина Миронова | 03:39",
+      "Антон Павлов | 00:46 | Самовывоз из пункта выдачи | Заказ оплачен. Подтвердите, пожалуйста",
+      "Анна Коваль | 08 дек. | Коммерческое предложение для магазина | Направляем предложение на ",
+      "Сергей Лесов | 08 дек. | Согласование графика доставки | Можем принять груз в четверг посл"
+    ],
+    "candidates": 0,
+    "subj": "Уточнение размера в заказе",
+    "hasTextarea": 1,
+    "reply": {
+      "net": [],
+      "shownInThread": true,
+      "toast": [
+        "Можем принять груз в четверг после 14 часов. Передайте водителю телефон ответственного.",
+        "Волонтёры заберут партию в среду. Подготовьте упаковочный лист и контакт ответственного.",
+        "Уведомление Ответ сохранёнОтвет добавлен в демопереписку.",
+        "Ответ сохранён"
+      ],
+      "taAfter": "",
+      "afterReload": true
+    },
+    "storage": [
+      "dashboard:team",
+      "dashboard:responses",
+      "dashboard:color-mode",
+      "dashboard:removed-customers",
+      "dashboard:unread",
+      "dashboard:important",
+      "dashboard:teams",
+      "dashboard:drafts",
+      "dashboard:archived",
+      "dashboard:palette",
+      "dashboard:added-customers",
+      "dashboard:muted",
+      "dashboard:profile",
+      "dashboard:sent"
+    ]
+  },
+  "settings": {
+    "before": "Анна Коваль",
+    "toast": [
+      "Сохранить изменения",
+      "Уведомление ГотовоИзменения сохранены.",
+      "Изменения сохранены."
+    ],
+    "net": [],
+    "afterReload": "Аудит Имя",
+    "persisted": true
+  },
+  "settingsNotif": {
+    "switches": 5,
+    "before": "true",
+    "afterClick": "false",
+    "afterReload": "false"
+  },
+  "settingsMembers": {
+    "dlg": "Пригласить в демокоманду | Профиль создаётся в этом браузере. | Добавить",
+    "inputs": 1,
+    "before": 0,
+    "after": 2,
+    "appears": true
+  },
+  "settingsSecurity": {
+    "toast": [
+      "Пароль",
+      "Подтвердите текущий пароль перед сменой.",
+      "Уведомление Формат пароля проверенДемонстрация работает без настоящих учётных записей.",
+      "Формат пароля проверен",
+      "Демонстрация работает без настоящих учётных записей."
+    ],
+    "net": [],
+    "resetDialog": 1,
+    "storageAfterReset": {
+      "dashboard:sent": "[]",
+      "dashboard:added-members": "[{\"name\":\"audit-member@example.com\",\"username\":\"audit-member@example.com\",\"role\"",
+      "dashboard:removed-members": "[]",
+      "dashboard:added-customers": "[{\"name\":\"Аудит Проверкин\",\"email\":\"audit-check@example.com\",\"id\":1796789041299,",
+      "dashboard:profile": "{\"name\":\"Аудит Имя\",\"email\":\"anna@example.test\",\"username\":\"anna.koval\"}"
+    }
+  },
+  "search": {
+    "opened": 1,
+    "options": [
+      "Клиенты"
+    ]
+  },
+  "errs": [],
+  "nonGet": [],
+  "apiGets": []
+}

@@ -1,0 +1,349 @@
+{
+  "desktop": {
+    "steps": [
+      {
+        "step": "create",
+        "mut": [
+          "POST /api/events 201 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}"
+        ],
+        "api": {
+          "status": 200,
+          "total": 22,
+          "audit": [
+            {
+              "id": "8bb629a2-2f18-4a45-b013-271ccc211ec2",
+              "title": "аудит замер desktop",
+              "start": "2026-12-10T15:00:00",
+              "end": "2026-12-10T16:00:00"
+            }
+          ]
+        }
+      },
+      {
+        "step": "drag -2h",
+        "label": "аудит замер desktop, 13:00 – 14:00",
+        "mut": [
+          "POST /api/events 201 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}",
+          "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T14:00:00\"}"
+        ],
+        "api": {
+          "status": 200,
+          "total": 22,
+          "audit": [
+            {
+              "id": "8bb629a2-2f18-4a45-b013-271ccc211ec2",
+              "title": "аудит замер desktop",
+              "start": "2026-12-10T13:00:00",
+              "end": "2026-12-10T14:00:00"
+            }
+          ]
+        }
+      },
+      {
+        "step": "resize +1h",
+        "label": "аудит замер desktop, 13:00 – 15:00",
+        "mut": [
+          "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T14:00:00\"}",
+          "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T15:00:00\"}"
+        ],
+        "api": {
+          "status": 200,
+          "total": 22,
+          "audit": [
+            {
+              "id": "8bb629a2-2f18-4a45-b013-271ccc211ec2",
+              "title": "аудит замер desktop",
+              "start": "2026-12-10T13:00:00",
+              "end": "2026-12-10T15:00:00"
+            }
+          ]
+        }
+      },
+      {
+        "step": "edit title",
+        "mut": [
+          "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T15:00:00\"}",
+          "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит правка desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T15:00:00\"}"
+        ],
+        "api": {
+          "status": 200,
+          "total": 22,
+          "audit": [
+            {
+              "id": "8bb629a2-2f18-4a45-b013-271ccc211ec2",
+              "title": "аудит правка desktop",
+              "start": "2026-12-10T13:00:00",
+              "end": "2026-12-10T15:00:00"
+            }
+          ]
+        }
+      },
+      {
+        "step": "delete",
+        "mut": [
+          "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит правка desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T15:00:00\"}",
+          "DELETE /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 "
+        ],
+        "api": {
+          "status": 200,
+          "total": 21,
+          "audit": []
+        }
+      }
+    ],
+    "url": "https://calendar.templates.bx-shef.by/week/2026-12-09",
+    "eventsShown": 21,
+    "before": {
+      "status": 200,
+      "total": 21,
+      "audit": []
+    },
+    "cookies": [
+      {
+        "name": "hidden-calendars",
+        "httpOnly": false,
+        "expires": "session"
+      },
+      {
+        "name": "calendar-palette-accent",
+        "httpOnly": false,
+        "expires": "session"
+      },
+      {
+        "name": "calendar-palette-neutral",
+        "httpOnly": false,
+        "expires": "session"
+      }
+    ],
+    "draftForm": {
+      "titleInputs": 1,
+      "text": "Монтажи\nВесь день\nНачало\n10\n.\n12\n.\n2026\n15\n:\n00\nКонец\n10\n.\n12\n.\n2026\n16\n:\n00"
+    },
+    "draftTitleValue": "аудит замер desktop",
+    "createdLabel": "аудит замер desktop, 15:00 – 16:00",
+    "afterReload": {
+      "label": "аудит замер desktop, 15:00 – 16:00",
+      "api": {
+        "status": 200,
+        "total": 22,
+        "audit": [
+          {
+            "id": "8bb629a2-2f18-4a45-b013-271ccc211ec2",
+            "title": "аудит замер desktop",
+            "start": "2026-12-10T15:00:00",
+            "end": "2026-12-10T16:00:00"
+          }
+        ]
+      }
+    },
+    "otherVisitor": {
+      "status": 200,
+      "total": 21,
+      "audit": []
+    },
+    "hourPx": 64,
+    "editFormVisible": 1,
+    "afterEditReload": {
+      "status": 200,
+      "total": 22,
+      "audit": [
+        {
+          "id": "8bb629a2-2f18-4a45-b013-271ccc211ec2",
+          "title": "аудит правка desktop",
+          "start": "2026-12-10T13:00:00",
+          "end": "2026-12-10T15:00:00"
+        }
+      ]
+    },
+    "deleteBtn": 1,
+    "afterDeleteUi": {
+      "dialogs": 0,
+      "toasts": []
+    },
+    "views": {
+      "day": {
+        "status": 200,
+        "events": 8
+      },
+      "month": {
+        "status": 200,
+        "events": 218
+      },
+      "year": {
+        "status": 200,
+        "events": 0
+      }
+    },
+    "search": {
+      "opened": 1,
+      "options": [
+        "Встреча с замерщикомчетверг, 10 декабря 2026 г."
+      ]
+    },
+    "final": {
+      "status": 200,
+      "total": 21,
+      "audit": []
+    },
+    "allMut": [
+      "POST /api/events 201 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}",
+      "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T14:00:00\"}",
+      "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит замер desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T15:00:00\"}",
+      "PATCH /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 {\"id\":\"8bb629a2-2f18-4a45-b013-271ccc211ec2\",\"calendarId\":\"work\",\"title\":\"аудит правка desktop\",\"start\":\"2026-12-10T13:00:00\",\"end\":\"2026-12-10T15:00:00\"}",
+      "DELETE /api/events/8bb629a2-2f18-4a45-b013-271ccc211ec2 200 "
+    ],
+    "errs": []
+  },
+  "mobile": {
+    "steps": [
+      {
+        "step": "create",
+        "mut": [
+          "POST /api/events 201 {\"id\":\"3e36e095-806c-4854-80e7-0e120d447ab2\",\"calendarId\":\"work\",\"title\":\"аудит замер mobile\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}"
+        ],
+        "api": {
+          "status": 200,
+          "total": 22,
+          "audit": [
+            {
+              "id": "3e36e095-806c-4854-80e7-0e120d447ab2",
+              "title": "аудит замер mobile",
+              "start": "2026-12-10T15:00:00",
+              "end": "2026-12-10T16:00:00"
+            }
+          ]
+        }
+      },
+      {
+        "step": "edit title",
+        "mut": [
+          "POST /api/events 201 {\"id\":\"3e36e095-806c-4854-80e7-0e120d447ab2\",\"calendarId\":\"work\",\"title\":\"аудит замер mobile\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}",
+          "PATCH /api/events/3e36e095-806c-4854-80e7-0e120d447ab2 200 {\"id\":\"3e36e095-806c-4854-80e7-0e120d447ab2\",\"calendarId\":\"work\",\"title\":\"аудит правка mobile\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}"
+        ],
+        "api": {
+          "status": 200,
+          "total": 22,
+          "audit": [
+            {
+              "id": "3e36e095-806c-4854-80e7-0e120d447ab2",
+              "title": "аудит правка mobile",
+              "start": "2026-12-10T15:00:00",
+              "end": "2026-12-10T16:00:00"
+            }
+          ]
+        }
+      },
+      {
+        "step": "delete",
+        "mut": [
+          "PATCH /api/events/3e36e095-806c-4854-80e7-0e120d447ab2 200 {\"id\":\"3e36e095-806c-4854-80e7-0e120d447ab2\",\"calendarId\":\"work\",\"title\":\"аудит правка mobile\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}",
+          "DELETE /api/events/3e36e095-806c-4854-80e7-0e120d447ab2 200 "
+        ],
+        "api": {
+          "status": 200,
+          "total": 21,
+          "audit": []
+        }
+      }
+    ],
+    "url": "https://calendar.templates.bx-shef.by/week/2026-12-09",
+    "eventsShown": 15,
+    "before": {
+      "status": 200,
+      "total": 21,
+      "audit": []
+    },
+    "cookies": [
+      {
+        "name": "hidden-calendars",
+        "httpOnly": false,
+        "expires": "session"
+      },
+      {
+        "name": "calendar-palette-accent",
+        "httpOnly": false,
+        "expires": "session"
+      },
+      {
+        "name": "calendar-palette-neutral",
+        "httpOnly": false,
+        "expires": "session"
+      }
+    ],
+    "draftForm": {
+      "titleInputs": 1,
+      "text": "Монтажи\nВесь день\nНачало\n10\n.\n12\n.\n2026\n15\n:\n00\nКонец\n10\n.\n12\n.\n2026\n16\n:\n00"
+    },
+    "draftTitleValue": "аудит замер mobile",
+    "createdLabel": "аудит замер mobile, 15:00 – 16:00",
+    "afterReload": {
+      "label": "аудит замер mobile, 15:00 – 16:00",
+      "api": {
+        "status": 200,
+        "total": 22,
+        "audit": [
+          {
+            "id": "3e36e095-806c-4854-80e7-0e120d447ab2",
+            "title": "аудит замер mobile",
+            "start": "2026-12-10T15:00:00",
+            "end": "2026-12-10T16:00:00"
+          }
+        ]
+      }
+    },
+    "otherVisitor": {
+      "status": 200,
+      "total": 21,
+      "audit": []
+    },
+    "editFormVisible": 1,
+    "afterEditReload": {
+      "status": 200,
+      "total": 22,
+      "audit": [
+        {
+          "id": "3e36e095-806c-4854-80e7-0e120d447ab2",
+          "title": "аудит правка mobile",
+          "start": "2026-12-10T15:00:00",
+          "end": "2026-12-10T16:00:00"
+        }
+      ]
+    },
+    "deleteBtn": 1,
+    "afterDeleteUi": {
+      "dialogs": 0,
+      "toasts": []
+    },
+    "views": {
+      "day": {
+        "status": 200,
+        "events": 8
+      },
+      "month": {
+        "status": 200,
+        "events": 218
+      },
+      "year": {
+        "status": 200,
+        "events": 0
+      }
+    },
+    "search": {
+      "opened": 1,
+      "options": [
+        "Встреча с замерщикомчетверг, 10 декабря 2026 г."
+      ]
+    },
+    "final": {
+      "status": 200,
+      "total": 21,
+      "audit": []
+    },
+    "allMut": [
+      "POST /api/events 201 {\"id\":\"3e36e095-806c-4854-80e7-0e120d447ab2\",\"calendarId\":\"work\",\"title\":\"аудит замер mobile\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}",
+      "PATCH /api/events/3e36e095-806c-4854-80e7-0e120d447ab2 200 {\"id\":\"3e36e095-806c-4854-80e7-0e120d447ab2\",\"calendarId\":\"work\",\"title\":\"аудит правка mobile\",\"start\":\"2026-12-10T15:00:00\",\"end\":\"2026-12-10T16:00:00\"}",
+      "DELETE /api/events/3e36e095-806c-4854-80e7-0e120d447ab2 200 "
+    ],
+    "errs": []
+  }
+}

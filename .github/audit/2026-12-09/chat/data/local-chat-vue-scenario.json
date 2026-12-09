@@ -1,0 +1,1610 @@
+{
+  "kind": "chat-vue",
+  "origin": "http://127.0.0.1:4652",
+  "note": "Провайдер — заглушка scripts/fake-provider.mjs, не языковая модель",
+  "pageErrors": [],
+  "steps": [
+    {
+      "step": "01 главная и ввод кода оператора",
+      "visible": {
+        "path": "/",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "Чат Новый чат CTRL O Поиск CTRL K О шаблоне Доброе утро stub-model-a Как Битрикс24 помогает отделу продаж? Помоги составить план встречи Расскажи об автоматизации CRM Как составить отчёт по сделкам? Как организовать задачи отдела? Какая погода в Минске? Построй график продаж",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": []
+    },
+    {
+      "step": "02 создание беседы и первый потоковый ответ",
+      "client": {
+        "trigger": "regenerate-message",
+        "model": "stub-model-a",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200,
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Заглушка: Первый вопрос: наз О шаблоне Заглушка: Первый вопрос: наз Первый вопрос: назови столицу Франции 3:55 AM Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2. Реплики пользователя: Первый вопрос: назови столицу Франции. stub-model-a",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 28,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-a",
+          "stream": false,
+          "messages": [
+            "system:Сформулируй короткий заголовок этого чата. До 30 символов, б",
+            "user:Первый вопрос: назови столицу Франции"
+          ],
+          "tools": []
+        },
+        {
+          "n": 29,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-a",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "03 продолжение с контекстом",
+      "client": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Второй вопрос: а Италии?"
+            }
+          ],
+          "id": "qP3TiCBTQcoq7HFr",
+          "role": "user"
+        },
+        "model": "stub-model-a",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Заглушка: Первый вопрос: наз О шаблоне Заглушка: Первый вопрос: наз Первый вопрос: назови столицу Франции 3:55 AM Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2. Реплики пользователя: Первый вопрос: назови столицу Франции. Второй вопрос: а Италии? Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии?. stub-model-a",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 30,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-a",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "04 переключение модели",
+      "clientModel": "stub-model-b",
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "-model-a. Сообщений в запросе: 2. Реплики пользователя: Первый вопрос: назови столицу Франции. Второй вопрос: а Италии? Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии?. Третий вопрос после смены модели Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 31,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "05 остановка генерации",
+      "buttonsWhileStreaming": [
+        "О шаблоне",
+        "Параметры сообщения",
+        "Выбрать модель",
+        "Доступ к модели",
+        "Остановить генерацию"
+      ],
+      "streamDone": true,
+      "failed": "net::ERR_ABORTED",
+      "endedEarly": true,
+      "wordsShown": 35,
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "мены модели Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели. Длинный ответ #long Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слово9 Слово10 Слово11 Слово12 Слово13 Слово14 Слово15 Слово16 Слово17 Слово18 Слово19 Слово20 Слово21 Слово22 Слово23 Слово24 Слово25 Слово26 Слово27 Слово28 Слово29 Слово30 Слово31 Слово32 Слово33 Слово34 Слово35 stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 32,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 32,
+          "event": "client-aborted",
+          "sentChunks": 23,
+          "totalChunks": 83
+        }
+      ]
+    },
+    {
+      "step": "06 повтор ответа (regenerate)",
+      "client": {
+        "trigger": "regenerate-message",
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "complete": true,
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "во65 Слово66 Слово67 Слово68 Слово69 Слово70 Слово71 Слово72 Слово73 Слово74 Слово75 Слово76 Слово77 Слово78 Слово79 Слово80 Слово81 Слово82 Слово83 Слово84 Слово85 Слово86 Слово87 Слово88 Слово89 Слово90 Слово91 Слово92 Слово93 Слово94 Слово95 Слово96 Слово97 Слово98 Слово99 Слово100 Слово101 Слово102 Слово103 Слово104 Слово105 Слово106 Слово107 Слово108 Слово109 Слово110 Слово111 Слово112 Слово113 Слово114 Слово115 Слово116 Слово117 Слово118 Слово119 Слово120 КОНЕЦ-ДЛИННОГО-ОТВЕТА stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 33,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "07 Markdown, код, таблица",
+      "rendered": {
+        "table": 1,
+        "pre": 1,
+        "li": 4,
+        "a": true,
+        "blockquote": 1,
+        "rawPipes": false
+      },
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "9 Слово110 Слово111 Слово112 Слово113 Слово114 Слово115 Слово116 Слово117 Слово118 Слово119 Слово120 КОНЕЦ-ДЛИННОГО-ОТВЕТА Покажи разметку #markdown Разметка из заглушки Список: первый пункт с inline-кодом второй пункт со ссылкой шаг один шаг два export function useCounter(start = 0) { const count = ref(start) const inc = () => count.value++ return { count, inc } } Модель Запросов Статус stub-model-a 12 готово stub-model-b 7 в работе Цитата: это ответ заглушки, а не языковой модели. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 36,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "08 карточка погоды",
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "inline-кодом второй пункт со ссылкой шаг один шаг два export function useCounter(start = 0) { const count = ref(start) const inc = () => count.value++ return { count, inc } } Модель Запросов Статус stub-model-a 12 готово stub-model-b 7 в работе Цитата: это ответ заглушки, а не языковой модели. Какая погода в Бордо? 39° C Бордо · Демо H:46° L:37° Туман 77% 5 км/ч ср 40° 30° чт 39° 33° пт 41° 34° сб 39° 30° вс 45° 28° Карточка инструмента построена (заглушка). Сообщений в запросе: 14. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 37,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 38,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "09 карточка диаграммы",
+      "svg": 0,
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": ", inc } } Модель Запросов Статус stub-model-a 12 готово stub-model-b 7 в работе Цитата: это ответ заглушки, а не языковой модели. Какая погода в Бордо? 39° C Бордо · Демо H:46° L:37° Туман 77% 5 км/ч ср 40° 30° чт 39° 33° пт 41° 34° сб 39° 30° вс 45° 28° Карточка инструмента построена (заглушка). Сообщений в запросе: 14. Построй диаграмму продаж Продажи по месяцам Янв Фев Мар Апр 0 50 100 150 200 тыс. руб. Факт План Карточка инструмента построена (заглушка). Сообщений в запросе: 18. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 39,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 40,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "10 перезагрузка страницы",
+      "hasFirst": true,
+      "hasMarkdownTable": 1,
+      "hasChart": true,
+      "sentWithoutReauth": true,
+      "status": 200,
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": ":55 AM Продажи по месяцам Янв Фев Мар Апр 0 50 100 150 200 тыс. руб. Факт План Карточка инструмента построена (заглушка). Сообщений в запросе: 18. Вопрос после перезагрузки Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 20. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели | Длинный ответ #long | Покажи разметку #markdown | Какая погода в Бордо? | Построй диаграмму продаж | Вопрос после перезагрузки. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 41,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "11 ошибка 401",
+      "done": true,
+      "failed": "net::ERR_ABORTED",
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [
+          "Уведомление An error occurred.",
+          "An error occurred."
+        ],
+        "dialogs": [],
+        "lastAssistant": "т План Карточка инструмента построена (заглушка). Сообщений в запросе: 18. Вопрос после перезагрузки 3:55 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 20. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели | Длинный ответ #long | Покажи разметку #markdown | Какая погода в Бордо? | Построй диаграмму продаж | Вопрос после перезагрузки. Проверка #401 stub-model-b Уведомление An error occurred. An error occurred.",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Повторить"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 42,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "11 ошибка 429",
+      "done": true,
+      "failed": "net::ERR_ABORTED",
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [
+          "Уведомление An error occurred.",
+          "An error occurred."
+        ],
+        "dialogs": [],
+        "lastAssistant": "мента построена (заглушка). Сообщений в запросе: 18. Вопрос после перезагрузки 3:55 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 20. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели | Длинный ответ #long | Покажи разметку #markdown | Какая погода в Бордо? | Построй диаграмму продаж | Вопрос после перезагрузки. Проверка #401 3:55 AM Проверка #429 stub-model-b Уведомление An error occurred. An error occurred.",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Повторить"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 43,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 44,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 45,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "11 ошибка 500",
+      "done": true,
+      "failed": "net::ERR_ABORTED",
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [
+          "Уведомление An error occurred.",
+          "An error occurred."
+        ],
+        "dialogs": [],
+        "lastAssistant": "шка). Сообщений в запросе: 18. Вопрос после перезагрузки 3:55 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 20. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели | Длинный ответ #long | Покажи разметку #markdown | Какая погода в Бордо? | Построй диаграмму продаж | Вопрос после перезагрузки. Проверка #401 3:55 AM Проверка #429 3:55 AM Проверка #500 stub-model-b Уведомление An error occurred. An error occurred.",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Повторить"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 46,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 47,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 48,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "11 обрыв потока",
+      "done": true,
+      "failed": "net::ERR_ABORTED",
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [
+          "Уведомление An error occurred.",
+          "An error occurred."
+        ],
+        "dialogs": [],
+        "lastAssistant": "резагрузки 3:55 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 20. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели | Длинный ответ #long | Покажи разметку #markdown | Какая погода в Бордо? | Построй диаграмму продаж | Вопрос после перезагрузки. Проверка #401 3:55 AM Проверка #429 3:55 AM Проверка #500 3:55 AM Проверка #cut Ответ заглушки. Модель: stub-model-b Уведомление An error occurred. An error occurred.",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Повторить"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 49,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500",
+            "user:Проверка #cut"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "12 ошибка 500 один раз и повтор",
+      "toastsBeforeRetry": [],
+      "retryBody": {
+        "trigger": "regenerate-message",
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "retryStatus": 200,
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "AM Проверка #500 3:55 AM Проверка #cut 3:56 AM Ответ заглушки. Модель: Проверка #500once Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 27. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели | Длинный ответ #long | Покажи разметку #markdown | Какая погода в Бордо? | Построй диаграмму продаж | Вопрос после перезагрузки | Проверка #401 | Проверка #429 | Проверка #500 | Проверка #cut | Проверка #500once. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 50,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500",
+            "user:Проверка #cut",
+            "assistant:Ответ заглушки. Модель: ",
+            "user:Проверка #500once"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 51,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500",
+            "user:Проверка #cut",
+            "assistant:Ответ заглушки. Модель: ",
+            "user:Проверка #500once"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        },
+        {
+          "n": 52,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500",
+            "user:Проверка #cut",
+            "assistant:Ответ заглушки. Модель: ",
+            "user:Проверка #500once"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "13 провайдер не отвечает (таймаут), 15 с",
+      "after15s": {
+        "done": true,
+        "toasts": [],
+        "tail": " | Проверка #401 | Проверка #429 | Проверка #500 | Проверка #cut | Проверка #500once. Проверка #hang Думаю… stub-model-b"
+      },
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "M Проверка #cut 3:56 AM Ответ заглушки. Модель: Проверка #500once 3:56 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 27. Реплики пользователя: Первый вопрос: назови столицу Франции | Второй вопрос: а Италии? | Третий вопрос после смены модели | Длинный ответ #long | Покажи разметку #markdown | Какая погода в Бордо? | Построй диаграмму продаж | Вопрос после перезагрузки | Проверка #401 | Проверка #429 | Проверка #500 | Проверка #cut | Проверка #500once. Проверка #hang stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 53,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500",
+            "user:Проверка #cut",
+            "assistant:Ответ заглушки. Модель: ",
+            "user:Проверка #500once",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #hang"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "14 история бесед: вторая беседа и боковая панель",
+      "chats": [
+        "Заглушка: Вторая беседа: при",
+        "Заглушка: Первый вопрос: наз"
+      ],
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Заглушка: Вторая беседа: при Заглушка: Первый вопрос: наз О шаблоне Заглушка: Вторая беседа: при Вторая беседа: привет 3:56 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2. Реплики пользователя: Вторая беседа: привет. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 54,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": false,
+          "messages": [
+            "system:Сформулируй короткий заголовок этого чата. До 30 символов, б",
+            "user:Вторая беседа: привет"
+          ],
+          "tools": []
+        },
+        {
+          "n": 55,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Вторая беседа: привет"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "15 desktop-dark",
+      "htmlClass": "dark",
+      "sent": null,
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Заглушка: Вторая беседа: при Заглушка: Первый вопрос: наз О шаблоне Заглушка: Вторая беседа: при Вторая беседа: привет 3:56 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2. Реплики пользователя: Вторая беседа: привет. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": []
+    },
+    {
+      "step": "15 mobile-light",
+      "htmlClass": "light",
+      "sent": {
+        "status": true
+      },
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Заглушка: Вторая беседа: при Заглушка: Первый вопрос: наз О шаблоне Заглушка: Вторая беседа: при Вторая беседа: привет 3:56 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2. Реплики пользователя: Вторая беседа: привет. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 56,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500",
+            "user:Проверка #cut",
+            "assistant:Ответ заглушки. Модель: ",
+            "user:Проверка #500once",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #hang",
+            "user:Вопрос с телефона mobile-light"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    },
+    {
+      "step": "15 mobile-dark",
+      "htmlClass": "dark",
+      "sent": {
+        "status": true
+      },
+      "visible": {
+        "path": "/chat/<id>",
+        "toasts": [],
+        "dialogs": [],
+        "lastAssistant": "Чат Новый чат CTRL O Поиск CTRL K Сегодня Заглушка: Вторая беседа: при Заглушка: Первый вопрос: наз О шаблоне Заглушка: Вторая беседа: при Вторая беседа: привет 3:56 AM Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2. Реплики пользователя: Вторая беседа: привет. stub-model-b",
+        "buttons": [
+          "О шаблоне",
+          "Параметры сообщения",
+          "Выбрать модель",
+          "Доступ к модели",
+          "Диктовка"
+        ]
+      },
+      "providerRequests": [
+        {
+          "n": 57,
+          "path": "/chat-vue/v1/chat/completions",
+          "model": "stub-model-b",
+          "stream": true,
+          "messages": [
+            "system:You are a knowledgeable and helpful AI assistant.  Your goal",
+            "user:Первый вопрос: назови столицу Франции",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 2",
+            "user:Второй вопрос: а Италии?",
+            "assistant:Ответ заглушки. Модель: stub-model-a. Сообщений в запросе: 4",
+            "user:Третий вопрос после смены модели",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 6",
+            "user:Длинный ответ #long",
+            "assistant:Слово1 Слово2 Слово3 Слово4 Слово5 Слово6 Слово7 Слово8 Слов",
+            "user:Покажи разметку #markdown",
+            "assistant:**Разметка из заглушки**\n\nСписок:\n- первый пункт с `inline-к",
+            "user:Какая погода в Бордо?",
+            "assistant:null",
+            "tool:{\"location\":\"Бордо\",\"temperature\":39,\"temperatureHigh\":46,\"t",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Построй диаграмму продаж",
+            "assistant:null",
+            "tool:{\"title\":\"Продажи по месяцам\",\"type\":\"bar\",\"data\":[{\"month\":",
+            "assistant:Карточка инструмента построена (заглушка). Сообщений в запро",
+            "user:Вопрос после перезагрузки",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #401",
+            "user:Проверка #429",
+            "user:Проверка #500",
+            "user:Проверка #cut",
+            "assistant:Ответ заглушки. Модель: ",
+            "user:Проверка #500once",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 2",
+            "user:Проверка #hang",
+            "user:Вопрос с телефона mobile-light",
+            "assistant:Ответ заглушки. Модель: stub-model-b. Сообщений в запросе: 3",
+            "user:Вопрос с телефона mobile-dark"
+          ],
+          "tools": [
+            "chart",
+            "weather"
+          ]
+        }
+      ]
+    }
+  ],
+  "clientStreamRequests": [
+    {
+      "body": {
+        "trigger": "regenerate-message",
+        "model": "stub-model-a",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Второй вопрос: а Италии?"
+            }
+          ],
+          "id": "qP3TiCBTQcoq7HFr",
+          "role": "user"
+        },
+        "model": "stub-model-a",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Третий вопрос после смены модели"
+            }
+          ],
+          "id": "ASQfk7fT7mmCm4us",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Длинный ответ #long"
+            }
+          ],
+          "id": "IYZmBOi5Al6REJep",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "body": {
+        "trigger": "regenerate-message",
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Покажи разметку #markdown"
+            }
+          ],
+          "id": "X6cpJuJ3FH8px0V9",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Какая погода в Бордо?"
+            }
+          ],
+          "id": "XttJKyk0qaDy5nZu",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Построй диаграмму продаж"
+            }
+          ],
+          "id": "uWna4K5qmnHNUkJ0",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Вопрос после перезагрузки"
+            }
+          ],
+          "id": "MqclIMG84AB0BgiV",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Проверка #401"
+            }
+          ],
+          "id": "WbvRJxJpdKmKHydy",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Проверка #429"
+            }
+          ],
+          "id": "tNZYNOiNVUDqFwgo",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Проверка #500"
+            }
+          ],
+          "id": "J6OrM7EhKCK8e5f1",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Проверка #cut"
+            }
+          ],
+          "id": "RYT0yHGGCWwltZy9",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Проверка #500once"
+            }
+          ],
+          "id": "hbedlQo1PJkacURM",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "regenerate-message",
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Проверка #hang"
+            }
+          ],
+          "id": "ar7ldKRCprNk68gj",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "body": {
+        "trigger": "regenerate-message",
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      },
+      "status": 200
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Вопрос с телефона mobile-light"
+            }
+          ],
+          "id": "4Z42iBVOzp8980U3",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      }
+    },
+    {
+      "body": {
+        "trigger": "submit-message",
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "text": "Вопрос с телефона mobile-dark"
+            }
+          ],
+          "id": "tJRZdQVP988j90QM",
+          "role": "user"
+        },
+        "model": "stub-model-b",
+        "webSearch": true,
+        "reasoning": true
+      }
+    }
+  ]
+}
