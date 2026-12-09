@@ -521,7 +521,7 @@ exports[`Listbox > renders with labelKey correctly 1`] = `
 exports[`Listbox > renders with loading correctly 1`] = `
 "<div dir="ltr" data-slot="root" dd-gg="1" class="flex flex-col min-h-0 min-w-0 ring ring-inset ring-(--ui-color-design-outline-stroke) rounded-lg overflow-hidden outline-(--b24ui-border-color) has-focus-visible:outline-3 has-focus-visible:ring-(--b24ui-border-color) style-filled">
   <!--v-if-->
-  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-(--ui-color-divider-default)" role="listbox" tabindex="0" aria-orientation="vertical" aria-multiselectable="false" data-orientation="vertical">
+  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-(--ui-color-divider-default)">
     <div data-slot="loading" class="flex items-center justify-center text-muted py-6"><span class="iconify i-bx24:animated-loader-wait shrink-0 size-6" aria-hidden="true" data-slot="loadingIcon"></span></div>
   </div>
   <!--v-if-->
@@ -531,7 +531,7 @@ exports[`Listbox > renders with loading correctly 1`] = `
 exports[`Listbox > renders with loadingIcon correctly 1`] = `
 "<div dir="ltr" data-slot="root" dd-gg="1" class="flex flex-col min-h-0 min-w-0 ring ring-inset ring-(--ui-color-design-outline-stroke) rounded-lg overflow-hidden outline-(--b24ui-border-color) has-focus-visible:outline-3 has-focus-visible:ring-(--b24ui-border-color) style-filled">
   <!--v-if-->
-  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-(--ui-color-divider-default)" role="listbox" tabindex="0" aria-orientation="vertical" aria-multiselectable="false" data-orientation="vertical">
+  <div data-slot="content" class="relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none divide-y divide-(--ui-color-divider-default)">
     <div data-slot="loading" class="flex items-center justify-center text-muted py-6"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-6">
         <path fill="currentColor" fill-rule="evenodd" d="m13.505 12 3.905 3.904-1.505 1.505L12 13.505l-3.905 3.904-1.505-1.505L10.495 12 6.59 8.095 8.095 6.59 12 10.495l3.905-3.905 1.505 1.505z" clip-rule="evenodd"></path>
       </svg></div>
