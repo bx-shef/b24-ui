@@ -64,6 +64,28 @@ describe('docs: ленивые примеры на страницах компо
     expect(src).toMatch(/<Suspense v-if="ast">\s*<MDCRenderer[^>]*\/>\s*<template #fallback>\s*<div class="h-\[260px\]"/)
   })
 
+  it('iframe-примеры: loading="lazy" у каждого iframe с примером, иначе шесть Nuxt-приложений стартуют разом (#293)', () => {
+    const files = readdirSync(resolve(__dirname, '../../docs/app'), { recursive: true, encoding: 'utf8' })
+      .filter(file => file.endsWith('.vue'))
+    const offenders: string[] = []
+    for (const file of files) {
+      const src = code(read(file))
+      for (const tag of src.match(/<iframe\b[^>]*>/g) ?? []) {
+        // srcdoc-формы запроса (DevRequestForm) — не примеры, они вне условия
+        if (/\/examples\//.test(tag) && !/\bloading="lazy"/.test(tag)) offenders.push(`${file}: ${tag.slice(0, 80)}`)
+      }
+    }
+    expect(offenders).toEqual([])
+    // страница примера внутри iframe: тег с адресом /examples/ действительно существует
+    expect(code(read('components/content/ComponentExampleBody.vue'))).toMatch(/<iframe[^>]*\/examples\//)
+  })
+
+  it('iframe-пример получает src только у экрана (#293): lazy один не спасает от шести приложений разом', () => {
+    const src = code(read('components/content/ComponentExampleBody.vue'))
+    expect(src).toMatch(/:src="iframeSeen \? `[^`]*\/examples\//)
+    expect(src).toMatch(/useElementVisibility\(iframeEl/)
+  })
+
   it('Prettier: воркер создаётся при первом format(), а не при старте страницы', () => {
     const src = read('plugins/prettier.ts')
     expect(src).toContain('createPrettierWorkerApi(() => new PrettierWorker())')
