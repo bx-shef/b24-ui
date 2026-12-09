@@ -13,11 +13,15 @@ export default {
   },
   variants: {
     layout: {
+      /**
+       * A menu over the text never gets wider than the screen (#297): groups wrap to the next
+       * row instead of stretching the page on a phone.
+       */
       bubble: {
-        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1'
+        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]'
       },
       floating: {
-        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1'
+        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]'
       },
       fixed: {
         base: ''
