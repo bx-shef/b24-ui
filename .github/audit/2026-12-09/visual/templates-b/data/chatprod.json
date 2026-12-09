@@ -1,0 +1,5158 @@
+{
+ "P-chat-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(246, 250, 251)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 480,
+     "y": 323,
+     "w": 704,
+     "h": 32
+    },
+    "s": {
+     "fontSize": "24px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "color": "rgb(51, 51, 51)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 448,
+     "y": 16,
+     "w": 768,
+     "h": 868
+    },
+    "s": {
+     "gap": "24px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 480,
+     "y": 379,
+     "w": 704,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(82, 92, 105)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 492,
+     "y": 391,
+     "w": 684,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(201, 204, 208)"
+   },
+   "formBtns": [
+    {
+     "a": "Открыть меню сообщения",
+     "r": {
+      "x": 963,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Модель",
+     "r": {
+      "x": 999,
+      "y": 417,
+      "w": 113,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(51, 51, 51)",
+     "bw": "0px",
+     "bc": "rgb(51, 51, 51)"
+    },
+    {
+     "a": "Настройки подключения к модели",
+     "r": {
+      "x": 1116,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Отправить",
+     "r": {
+      "x": 1148,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(0, 117, 255)",
+     "c": "rgb(255, 255, 255)",
+     "bw": "0px",
+     "bc": "rgb(0, 117, 255)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Для чего нужен Bitrix24 UI?",
+     "r": {
+      "x": 480,
+      "y": 477,
+      "w": 212,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Помоги создать composable для Vue",
+     "r": {
+      "x": 700,
+      "y": 477,
+      "w": 271,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Расскажи про UnJS",
+     "r": {
+      "x": 979,
+      "y": 477,
+      "w": 164,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Для чего нужен VueUse?",
+     "r": {
+      "x": 480,
+      "y": 513,
+      "w": 197,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Как использовать Tailwind CSS?",
+     "r": {
+      "x": 685,
+      "y": 513,
+      "w": 241,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Какая погода в Бордо?",
+     "r": {
+      "x": 933,
+      "y": 513,
+      "w": 184,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Построй диаграмму продаж",
+     "r": {
+      "x": 480,
+      "y": 549,
+      "w": 219,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 900
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 16,
+       "y": 29,
+       "w": 31,
+       "h": 32
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(51, 51, 51)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 190,
+       "y": 28,
+       "w": 34,
+       "h": 34
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат\nCTRL\nO",
+      "r": {
+       "x": 16,
+       "y": 86,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgb(0, 117, 255)",
+      "c": "rgb(255, 255, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск\nCTRL\nK",
+      "r": {
+       "x": 16,
+       "y": 128,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 16,
+       "y": 848,
+       "w": 106,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(130, 139, 149)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 240,
+     "y": 16,
+     "w": 1184,
+     "h": 868
+    },
+    "s": {
+     "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "0px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "rgb(246, 250, 251)",
+   "docW": 1440,
+   "winW": 1440
+  },
+  "modal": {
+   "r": {
+    "x": 464,
+    "y": 369,
+    "w": 512,
+    "h": 161
+   },
+   "text": "Подключение к модели\n\nАдминистратору нужно подключить ИИ-провайдера на сервере.\n\nГотово",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 462,
+      "y": 367,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Подключение к модели",
+     "r": {
+      "x": 488,
+      "y": 389,
+      "w": 229,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 488,
+      "y": 407,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 928,
+      "y": 385,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Администратору нужно подключит",
+     "r": {
+      "x": 488,
+      "y": 427,
+      "w": 464,
+      "h": 21
+     },
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Готово",
+     "r": {
+      "x": 488,
+      "y": 472,
+      "w": 72,
+      "h": 34
+     },
+     "fs": "14px",
+     "fw": "500"
+    }
+   ]
+  },
+  "afterSend": {
+   "url": "https://chat.templates.bx-shef.by/",
+   "dialog": 1,
+   "alerts": ""
+  }
+ },
+ "P-chat-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(31, 31, 31)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 480,
+     "y": 323,
+     "w": 704,
+     "h": 32
+    },
+    "s": {
+     "fontSize": "24px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "color": "rgb(248, 248, 248)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 448,
+     "y": 16,
+     "w": 768,
+     "h": 868
+    },
+    "s": {
+     "gap": "24px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 480,
+     "y": 379,
+     "w": 704,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(202, 203, 204)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 492,
+     "y": 391,
+     "w": 684,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(102, 103, 105)"
+   },
+   "formBtns": [
+    {
+     "a": "Открыть меню сообщения",
+     "r": {
+      "x": 963,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Модель",
+     "r": {
+      "x": 999,
+      "y": 417,
+      "w": 113,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(248, 248, 248)",
+     "bw": "0px",
+     "bc": "rgb(248, 248, 248)"
+    },
+    {
+     "a": "Настройки подключения к модели",
+     "r": {
+      "x": 1116,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Отправить",
+     "r": {
+      "x": 1148,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(21, 135, 250)",
+     "c": "rgb(255, 255, 255)",
+     "bw": "0px",
+     "bc": "rgb(21, 135, 250)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Для чего нужен Bitrix24 UI?",
+     "r": {
+      "x": 480,
+      "y": 477,
+      "w": 212,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Помоги создать composable для Vue",
+     "r": {
+      "x": 700,
+      "y": 477,
+      "w": 271,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Расскажи про UnJS",
+     "r": {
+      "x": 979,
+      "y": 477,
+      "w": 164,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Для чего нужен VueUse?",
+     "r": {
+      "x": 480,
+      "y": 513,
+      "w": 197,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Как использовать Tailwind CSS?",
+     "r": {
+      "x": 685,
+      "y": 513,
+      "w": 241,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Какая погода в Бордо?",
+     "r": {
+      "x": 933,
+      "y": 513,
+      "w": 184,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Построй диаграмму продаж",
+     "r": {
+      "x": 480,
+      "y": 549,
+      "w": 219,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 900
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 16,
+       "y": 29,
+       "w": 31,
+       "h": 32
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(248, 248, 248)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 190,
+       "y": 28,
+       "w": 34,
+       "h": 34
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат\nCTRL\nO",
+      "r": {
+       "x": 16,
+       "y": 86,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgb(31, 48, 72)",
+      "c": "rgb(42, 148, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск\nCTRL\nK",
+      "r": {
+       "x": 16,
+       "y": 128,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 16,
+       "y": 848,
+       "w": 106,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(167, 169, 171)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 240,
+     "y": 16,
+     "w": 1184,
+     "h": 868
+    },
+    "s": {
+     "backgroundColor": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "0px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "rgb(31, 31, 31)",
+   "docW": 1440,
+   "winW": 1440
+  },
+  "modal": {
+   "r": {
+    "x": 464,
+    "y": 369,
+    "w": 512,
+    "h": 161
+   },
+   "text": "Подключение к модели\n\nАдминистратору нужно подключить ИИ-провайдера на сервере.\n\nГотово",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 462,
+      "y": 367,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Подключение к модели",
+     "r": {
+      "x": 488,
+      "y": 389,
+      "w": 229,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 488,
+      "y": 407,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 928,
+      "y": 385,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Администратору нужно подключит",
+     "r": {
+      "x": 488,
+      "y": 427,
+      "w": 464,
+      "h": 21
+     },
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Готово",
+     "r": {
+      "x": 488,
+      "y": 472,
+      "w": 72,
+      "h": 34
+     },
+     "fs": "14px",
+     "fw": "500"
+    }
+   ]
+  }
+ },
+ "P-chat-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(31, 31, 31)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 233,
+     "w": 342,
+     "h": 28
+    },
+    "s": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(248, 248, 248)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 8,
+     "y": 8,
+     "w": 374,
+     "h": 828
+    },
+    "s": {
+     "gap": "16px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 24,
+     "y": 277,
+     "w": 342,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(202, 203, 204)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 36,
+     "y": 289,
+     "w": 322,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(102, 103, 105)"
+   },
+   "formBtns": [
+    {
+     "a": "Открыть меню сообщения",
+     "r": {
+      "x": 151,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Модель",
+     "r": {
+      "x": 187,
+      "y": 315,
+      "w": 108,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(248, 248, 248)",
+     "bw": "0px",
+     "bc": "rgb(248, 248, 248)"
+    },
+    {
+     "a": "Настройки подключения к модели",
+     "r": {
+      "x": 298,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Отправить",
+     "r": {
+      "x": 330,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(21, 135, 250)",
+     "c": "rgb(255, 255, 255)",
+     "bw": "0px",
+     "bc": "rgb(21, 135, 250)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Для чего нужен Bitrix24 UI?",
+     "r": {
+      "x": 24,
+      "y": 367,
+      "w": 212,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Помоги создать composable для Vue",
+     "r": {
+      "x": 24,
+      "y": 403,
+      "w": 271,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Расскажи про UnJS",
+     "r": {
+      "x": 24,
+      "y": 439,
+      "w": 164,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Для чего нужен VueUse?",
+     "r": {
+      "x": 24,
+      "y": 475,
+      "w": 197,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Как использовать Tailwind CSS?",
+     "r": {
+      "x": 24,
+      "y": 511,
+      "w": 241,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Какая погода в Бордо?",
+     "r": {
+      "x": 24,
+      "y": 547,
+      "w": 184,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Построй диаграмму продаж",
+     "r": {
+      "x": 24,
+      "y": 583,
+      "w": 219,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(248, 248, 248)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(31, 48, 72)",
+      "c": "rgb(42, 148, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(167, 169, 171)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 8,
+     "y": 8,
+     "w": 374,
+     "h": 828
+    },
+    "s": {
+     "backgroundColor": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "8px",
+     "marginLeft": "8px",
+     "marginRight": "8px"
+    }
+   },
+   "bodyBg": "rgb(31, 31, 31)",
+   "docW": 390,
+   "winW": 390
+  },
+  "modal": {
+   "r": {
+    "x": 16,
+    "y": 339,
+    "w": 358,
+    "h": 166
+   },
+   "text": "Подключение к модели\n\nАдминистратору нужно подключить ИИ-провайдера на сервере.\n\nГотово",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 14,
+      "y": 337,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Подключение к модели",
+     "r": {
+      "x": 32,
+      "y": 359,
+      "w": 229,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 32,
+      "y": 377,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 334,
+      "y": 355,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Администратору нужно подключит",
+     "r": {
+      "x": 32,
+      "y": 397,
+      "w": 326,
+      "h": 42
+     },
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Готово",
+     "r": {
+      "x": 32,
+      "y": 455,
+      "w": 72,
+      "h": 34
+     },
+     "fs": "14px",
+     "fw": "500"
+    }
+   ]
+  },
+  "afterSend": {
+   "url": "https://chat.templates.bx-shef.by/",
+   "dialog": 1,
+   "alerts": ""
+  }
+ },
+ "P-chat-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(246, 250, 251)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 233,
+     "w": 342,
+     "h": 28
+    },
+    "s": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(51, 51, 51)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 8,
+     "y": 8,
+     "w": 374,
+     "h": 828
+    },
+    "s": {
+     "gap": "16px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 24,
+     "y": 277,
+     "w": 342,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(82, 92, 105)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 36,
+     "y": 289,
+     "w": 322,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(201, 204, 208)"
+   },
+   "formBtns": [
+    {
+     "a": "Открыть меню сообщения",
+     "r": {
+      "x": 151,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Модель",
+     "r": {
+      "x": 187,
+      "y": 315,
+      "w": 108,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(51, 51, 51)",
+     "bw": "0px",
+     "bc": "rgb(51, 51, 51)"
+    },
+    {
+     "a": "Настройки подключения к модели",
+     "r": {
+      "x": 298,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Отправить",
+     "r": {
+      "x": 330,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(0, 117, 255)",
+     "c": "rgb(255, 255, 255)",
+     "bw": "0px",
+     "bc": "rgb(0, 117, 255)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Для чего нужен Bitrix24 UI?",
+     "r": {
+      "x": 24,
+      "y": 367,
+      "w": 212,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Помоги создать composable для Vue",
+     "r": {
+      "x": 24,
+      "y": 403,
+      "w": 271,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Расскажи про UnJS",
+     "r": {
+      "x": 24,
+      "y": 439,
+      "w": 164,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Для чего нужен VueUse?",
+     "r": {
+      "x": 24,
+      "y": 475,
+      "w": 197,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Как использовать Tailwind CSS?",
+     "r": {
+      "x": 24,
+      "y": 511,
+      "w": 241,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Какая погода в Бордо?",
+     "r": {
+      "x": 24,
+      "y": 547,
+      "w": 184,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Построй диаграмму продаж",
+     "r": {
+      "x": 24,
+      "y": 583,
+      "w": 219,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(51, 51, 51)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(0, 117, 255)",
+      "c": "rgb(255, 255, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(130, 139, 149)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 8,
+     "y": 8,
+     "w": 374,
+     "h": 828
+    },
+    "s": {
+     "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "8px",
+     "marginLeft": "8px",
+     "marginRight": "8px"
+    }
+   },
+   "bodyBg": "rgb(246, 250, 251)",
+   "docW": 390,
+   "winW": 390
+  },
+  "modal": {
+   "r": {
+    "x": 16,
+    "y": 339,
+    "w": 358,
+    "h": 166
+   },
+   "text": "Подключение к модели\n\nАдминистратору нужно подключить ИИ-провайдера на сервере.\n\nГотово",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 14,
+      "y": 337,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Подключение к модели",
+     "r": {
+      "x": 32,
+      "y": 359,
+      "w": 229,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 32,
+      "y": 377,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 334,
+      "y": 355,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Администратору нужно подключит",
+     "r": {
+      "x": 32,
+      "y": 397,
+      "w": 326,
+      "h": 42
+     },
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Готово",
+     "r": {
+      "x": 32,
+      "y": 455,
+      "w": 72,
+      "h": 34
+     },
+     "fs": "14px",
+     "fw": "500"
+    }
+   ]
+  }
+ },
+ "P-chat-s-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(246, 250, 251)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 131,
+     "w": 272,
+     "h": 28
+    },
+    "s": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(51, 51, 51)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 8,
+     "y": 8,
+     "w": 304,
+     "h": 624
+    },
+    "s": {
+     "gap": "16px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 24,
+     "y": 175,
+     "w": 272,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(82, 92, 105)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 36,
+     "y": 187,
+     "w": 252,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(201, 204, 208)"
+   },
+   "formBtns": [
+    {
+     "a": "Открыть меню сообщения",
+     "r": {
+      "x": 81,
+      "y": 213,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Модель",
+     "r": {
+      "x": 117,
+      "y": 213,
+      "w": 108,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(51, 51, 51)",
+     "bw": "0px",
+     "bc": "rgb(51, 51, 51)"
+    },
+    {
+     "a": "Настройки подключения к модели",
+     "r": {
+      "x": 228,
+      "y": 213,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Отправить",
+     "r": {
+      "x": 260,
+      "y": 213,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(0, 117, 255)",
+     "c": "rgb(255, 255, 255)",
+     "bw": "0px",
+     "bc": "rgb(0, 117, 255)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Для чего нужен Bitrix24 UI?",
+     "r": {
+      "x": 24,
+      "y": 265,
+      "w": 212,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Помоги создать composable для Vue",
+     "r": {
+      "x": 24,
+      "y": 301,
+      "w": 271,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Расскажи про UnJS",
+     "r": {
+      "x": 24,
+      "y": 337,
+      "w": 164,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Для чего нужен VueUse?",
+     "r": {
+      "x": 24,
+      "y": 373,
+      "w": 197,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Как использовать Tailwind CSS?",
+     "r": {
+      "x": 24,
+      "y": 409,
+      "w": 241,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Какая погода в Бордо?",
+     "r": {
+      "x": 24,
+      "y": 445,
+      "w": 184,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Построй диаграмму продаж",
+     "r": {
+      "x": 24,
+      "y": 481,
+      "w": 219,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(237, 238, 240)",
+      "borderTopWidth": "1px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(51, 51, 51)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(0, 117, 255)",
+      "c": "rgb(255, 255, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(130, 139, 149)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 8,
+     "y": 8,
+     "w": 304,
+     "h": 624
+    },
+    "s": {
+     "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "8px",
+     "marginLeft": "8px",
+     "marginRight": "8px"
+    }
+   },
+   "bodyBg": "rgb(246, 250, 251)",
+   "docW": 320,
+   "winW": 320
+  },
+  "modal": {
+   "r": {
+    "x": 16,
+    "y": 232,
+    "w": 288,
+    "h": 176
+   },
+   "text": "Подключение к модели\n\nАдминистратору нужно подключить ИИ-провайдера на сервере.\n\nГотово",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 14,
+      "y": 230,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Подключение к модели",
+     "r": {
+      "x": 32,
+      "y": 248,
+      "w": 226,
+      "h": 36
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 32,
+      "y": 284,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 264,
+      "y": 248,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Администратору нужно подключит",
+     "r": {
+      "x": 32,
+      "y": 300,
+      "w": 256,
+      "h": 42
+     },
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Готово",
+     "r": {
+      "x": 32,
+      "y": 358,
+      "w": 72,
+      "h": 34
+     },
+     "fs": "14px",
+     "fw": "500"
+    }
+   ]
+  }
+ },
+ "P-chat-t-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(31, 31, 31)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 40,
+     "y": 385,
+     "w": 688,
+     "h": 32
+    },
+    "s": {
+     "fontSize": "24px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "color": "rgb(248, 248, 248)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 736,
+     "h": 992
+    },
+    "s": {
+     "gap": "24px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 40,
+     "y": 441,
+     "w": 688,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(202, 203, 204)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 52,
+     "y": 453,
+     "w": 668,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(102, 103, 105)"
+   },
+   "formBtns": [
+    {
+     "a": "Открыть меню сообщения",
+     "r": {
+      "x": 507,
+      "y": 479,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Модель",
+     "r": {
+      "x": 543,
+      "y": 479,
+      "w": 113,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(248, 248, 248)",
+     "bw": "0px",
+     "bc": "rgb(248, 248, 248)"
+    },
+    {
+     "a": "Настройки подключения к модели",
+     "r": {
+      "x": 660,
+      "y": 479,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Отправить",
+     "r": {
+      "x": 692,
+      "y": 479,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(21, 135, 250)",
+     "c": "rgb(255, 255, 255)",
+     "bw": "0px",
+     "bc": "rgb(21, 135, 250)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Для чего нужен Bitrix24 UI?",
+     "r": {
+      "x": 40,
+      "y": 539,
+      "w": 212,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Помоги создать composable для Vue",
+     "r": {
+      "x": 260,
+      "y": 539,
+      "w": 271,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Расскажи про UnJS",
+     "r": {
+      "x": 539,
+      "y": 539,
+      "w": 164,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Для чего нужен VueUse?",
+     "r": {
+      "x": 40,
+      "y": 575,
+      "w": 197,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Как использовать Tailwind CSS?",
+     "r": {
+      "x": 245,
+      "y": 575,
+      "w": 241,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Какая погода в Бордо?",
+     "r": {
+      "x": 493,
+      "y": 575,
+      "w": 184,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    },
+    {
+     "t": "Построй диаграмму продаж",
+     "r": {
+      "x": 40,
+      "y": 611,
+      "w": 219,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgb(38, 38, 38)",
+      "borderRadius": "12px",
+      "boxShadow": "none",
+      "borderTopColor": "rgb(55, 56, 56)",
+      "borderTopWidth": "1px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(248, 248, 248)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(31, 48, 72)",
+      "c": "rgb(42, 148, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(167, 169, 171)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 736,
+     "h": 992
+    },
+    "s": {
+     "backgroundColor": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "16px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "rgb(31, 31, 31)",
+   "docW": 768,
+   "winW": 768
+  },
+  "modal": {
+   "r": {
+    "x": 128,
+    "y": 431,
+    "w": 512,
+    "h": 161
+   },
+   "text": "Подключение к модели\n\nАдминистратору нужно подключить ИИ-провайдера на сервере.\n\nГотово",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 126,
+      "y": 429,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Подключение к модели",
+     "r": {
+      "x": 152,
+      "y": 451,
+      "w": 229,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 152,
+      "y": 469,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 592,
+      "y": 447,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Администратору нужно подключит",
+     "r": {
+      "x": 152,
+      "y": 489,
+      "w": 464,
+      "h": 21
+     },
+     "fs": "14px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Готово",
+     "r": {
+      "x": 152,
+      "y": 534,
+      "w": 72,
+      "h": 34
+     },
+     "fs": "14px",
+     "fw": "500"
+    }
+   ]
+  }
+ },
+ "P-chatvue-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "oklch(0.985 0 none)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 480,
+     "y": 323,
+     "w": 704,
+     "h": 32
+    },
+    "s": {
+     "fontSize": "24px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "color": "rgb(51, 51, 51)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 448,
+     "y": 16,
+     "w": 768,
+     "h": 868
+    },
+    "s": {
+     "gap": "24px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 480,
+     "y": 379,
+     "w": 704,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(82, 92, 105)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 492,
+     "y": 391,
+     "w": 684,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(201, 204, 208)"
+   },
+   "formBtns": [
+    {
+     "a": "Параметры сообщения",
+     "r": {
+      "x": 963,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Выбрать модель",
+     "r": {
+      "x": 999,
+      "y": 417,
+      "w": 113,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(51, 51, 51)",
+     "bw": "0px",
+     "bc": "rgb(51, 51, 51)"
+    },
+    {
+     "a": "Доступ к модели",
+     "r": {
+      "x": 1116,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Диктовка",
+     "r": {
+      "x": 1148,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Как Битрикс24 помогает отделу продаж?",
+     "r": {
+      "x": 480,
+      "y": 477,
+      "w": 299,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Помоги составить план встречи",
+     "r": {
+      "x": 787,
+      "y": 477,
+      "w": 240,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Расскажи об автоматизации CRM",
+     "r": {
+      "x": 480,
+      "y": 513,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как составить отчёт по сделкам?",
+     "r": {
+      "x": 737,
+      "y": 513,
+      "w": 248,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как организовать задачи отдела?",
+     "r": {
+      "x": 480,
+      "y": 549,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Какая погода в Минске?",
+     "r": {
+      "x": 737,
+      "y": 549,
+      "w": 190,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Построй график продаж",
+     "r": {
+      "x": 936,
+      "y": 549,
+      "w": 191,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 900
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 16,
+       "y": 33,
+       "w": 51,
+       "h": 24
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(0, 117, 255)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 190,
+       "y": 28,
+       "w": 34,
+       "h": 34
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат\nCTRL\nO",
+      "r": {
+       "x": 16,
+       "y": 86,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgb(0, 117, 255)",
+      "c": "rgb(255, 255, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск\nCTRL\nK",
+      "r": {
+       "x": 16,
+       "y": 128,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 16,
+       "y": 848,
+       "w": 106,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(130, 139, 149)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 240,
+     "y": 16,
+     "w": 1184,
+     "h": 868
+    },
+    "s": {
+     "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "0px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "oklch(0.985 0 none)",
+   "docW": 1440,
+   "winW": 1440
+  },
+  "modal": {
+   "r": {
+    "x": 464,
+    "y": 410,
+    "w": 512,
+    "h": 79
+   },
+   "text": "Доступ к модели\n\nМодель подключает администратор в настройках Docker.",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 462,
+      "y": 408,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Доступ к модели",
+     "r": {
+      "x": 488,
+      "y": 430,
+      "w": 166,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 488,
+      "y": 448,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 928,
+      "y": 426,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Модель подключает администрато",
+     "r": {
+      "x": 488,
+      "y": 468,
+      "w": 464,
+      "h": 21
+     },
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  },
+  "afterSend": {
+   "url": "https://chat-vue.templates.bx-shef.by/chat/81f3d122-4209-41ff-a6e4-ad367a55bb27",
+   "dialog": 0,
+   "alerts": "Уведомление Администратор ещё не подключил модель на сервере."
+  }
+ },
+ "P-chatvue-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "oklch(0.145 0 none)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 480,
+     "y": 323,
+     "w": 704,
+     "h": 32
+    },
+    "s": {
+     "fontSize": "24px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "color": "rgb(248, 248, 248)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 448,
+     "y": 16,
+     "w": 768,
+     "h": 868
+    },
+    "s": {
+     "gap": "24px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 480,
+     "y": 379,
+     "w": 704,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(202, 203, 204)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 492,
+     "y": 391,
+     "w": 684,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(102, 103, 105)"
+   },
+   "formBtns": [
+    {
+     "a": "Параметры сообщения",
+     "r": {
+      "x": 963,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Выбрать модель",
+     "r": {
+      "x": 999,
+      "y": 417,
+      "w": 113,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(248, 248, 248)",
+     "bw": "0px",
+     "bc": "rgb(248, 248, 248)"
+    },
+    {
+     "a": "Доступ к модели",
+     "r": {
+      "x": 1116,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Диктовка",
+     "r": {
+      "x": 1148,
+      "y": 417,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Как Битрикс24 помогает отделу продаж?",
+     "r": {
+      "x": 480,
+      "y": 477,
+      "w": 299,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Помоги составить план встречи",
+     "r": {
+      "x": 787,
+      "y": 477,
+      "w": 240,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Расскажи об автоматизации CRM",
+     "r": {
+      "x": 480,
+      "y": 513,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как составить отчёт по сделкам?",
+     "r": {
+      "x": 737,
+      "y": 513,
+      "w": 248,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как организовать задачи отдела?",
+     "r": {
+      "x": 480,
+      "y": 549,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Какая погода в Минске?",
+     "r": {
+      "x": 737,
+      "y": 549,
+      "w": 190,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Построй график продаж",
+     "r": {
+      "x": 936,
+      "y": 549,
+      "w": 191,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 900
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 16,
+       "y": 33,
+       "w": 51,
+       "h": 24
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(21, 135, 250)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 190,
+       "y": 28,
+       "w": 34,
+       "h": 34
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат\nCTRL\nO",
+      "r": {
+       "x": 16,
+       "y": 86,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgb(31, 48, 72)",
+      "c": "rgb(42, 148, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск\nCTRL\nK",
+      "r": {
+       "x": 16,
+       "y": 128,
+       "w": 206,
+       "h": 38
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 16,
+       "y": 848,
+       "w": 106,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(167, 169, 171)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 240,
+     "y": 16,
+     "w": 1184,
+     "h": 868
+    },
+    "s": {
+     "backgroundColor": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "0px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "oklch(0.145 0 none)",
+   "docW": 1440,
+   "winW": 1440
+  },
+  "modal": {
+   "r": {
+    "x": 464,
+    "y": 410,
+    "w": 512,
+    "h": 79
+   },
+   "text": "Доступ к модели\n\nМодель подключает администратор в настройках Docker.",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 462,
+      "y": 408,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Доступ к модели",
+     "r": {
+      "x": 488,
+      "y": 430,
+      "w": 166,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 488,
+      "y": 448,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 928,
+      "y": 426,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Модель подключает администрато",
+     "r": {
+      "x": 488,
+      "y": 468,
+      "w": 464,
+      "h": 21
+     },
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  }
+ },
+ "P-chatvue-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "oklch(0.145 0 none)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 32,
+     "y": 233,
+     "w": 326,
+     "h": 28
+    },
+    "s": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(248, 248, 248)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 358,
+     "h": 812
+    },
+    "s": {
+     "gap": "16px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 32,
+     "y": 277,
+     "w": 326,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(202, 203, 204)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 44,
+     "y": 289,
+     "w": 306,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(102, 103, 105)"
+   },
+   "formBtns": [
+    {
+     "a": "Параметры сообщения",
+     "r": {
+      "x": 142,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Выбрать модель",
+     "r": {
+      "x": 178,
+      "y": 315,
+      "w": 108,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(248, 248, 248)",
+     "bw": "0px",
+     "bc": "rgb(248, 248, 248)"
+    },
+    {
+     "a": "Доступ к модели",
+     "r": {
+      "x": 290,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Диктовка",
+     "r": {
+      "x": 322,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Как Битрикс24 помогает отделу продаж?",
+     "r": {
+      "x": 32,
+      "y": 367,
+      "w": 299,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Помоги составить план встречи",
+     "r": {
+      "x": 32,
+      "y": 403,
+      "w": 240,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Расскажи об автоматизации CRM",
+     "r": {
+      "x": 32,
+      "y": 439,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как составить отчёт по сделкам?",
+     "r": {
+      "x": 32,
+      "y": 475,
+      "w": 248,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как организовать задачи отдела?",
+     "r": {
+      "x": 32,
+      "y": 511,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Какая погода в Минске?",
+     "r": {
+      "x": 32,
+      "y": 547,
+      "w": 190,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Построй график продаж",
+     "r": {
+      "x": 32,
+      "y": 583,
+      "w": 191,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(21, 135, 250)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(31, 48, 72)",
+      "c": "rgb(42, 148, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(167, 169, 171)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 358,
+     "h": 812
+    },
+    "s": {
+     "backgroundColor": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "16px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "oklch(0.145 0 none)",
+   "docW": 390,
+   "winW": 390
+  },
+  "modal": {
+   "r": {
+    "x": 16,
+    "y": 372,
+    "w": 358,
+    "h": 100
+   },
+   "text": "Доступ к модели\n\nМодель подключает администратор в настройках Docker.",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 14,
+      "y": 370,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Доступ к модели",
+     "r": {
+      "x": 32,
+      "y": 392,
+      "w": 166,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 32,
+      "y": 410,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 334,
+      "y": 388,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Модель подключает администрато",
+     "r": {
+      "x": 32,
+      "y": 430,
+      "w": 326,
+      "h": 42
+     },
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  },
+  "afterSend": {
+   "url": "https://chat-vue.templates.bx-shef.by/chat/e0f8b31c-3566-4b0c-9f04-c962a0015331",
+   "dialog": 0,
+   "alerts": "Уведомление Администратор ещё не подключил модель на сервере."
+  }
+ },
+ "P-chatvue-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "oklch(0.985 0 none)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 32,
+     "y": 233,
+     "w": 326,
+     "h": 28
+    },
+    "s": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(51, 51, 51)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 358,
+     "h": 812
+    },
+    "s": {
+     "gap": "16px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 32,
+     "y": 277,
+     "w": 326,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(82, 92, 105)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 44,
+     "y": 289,
+     "w": 306,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(201, 204, 208)"
+   },
+   "formBtns": [
+    {
+     "a": "Параметры сообщения",
+     "r": {
+      "x": 142,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Выбрать модель",
+     "r": {
+      "x": 178,
+      "y": 315,
+      "w": 108,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(51, 51, 51)",
+     "bw": "0px",
+     "bc": "rgb(51, 51, 51)"
+    },
+    {
+     "a": "Доступ к модели",
+     "r": {
+      "x": 290,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Диктовка",
+     "r": {
+      "x": 322,
+      "y": 315,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Как Битрикс24 помогает отделу продаж?",
+     "r": {
+      "x": 32,
+      "y": 367,
+      "w": 299,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Помоги составить план встречи",
+     "r": {
+      "x": 32,
+      "y": 403,
+      "w": 240,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Расскажи об автоматизации CRM",
+     "r": {
+      "x": 32,
+      "y": 439,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как составить отчёт по сделкам?",
+     "r": {
+      "x": 32,
+      "y": 475,
+      "w": 248,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как организовать задачи отдела?",
+     "r": {
+      "x": 32,
+      "y": 511,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Какая погода в Минске?",
+     "r": {
+      "x": 32,
+      "y": 547,
+      "w": 190,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Построй график продаж",
+     "r": {
+      "x": 32,
+      "y": 583,
+      "w": 191,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(0, 117, 255)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(0, 117, 255)",
+      "c": "rgb(255, 255, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(130, 139, 149)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 358,
+     "h": 812
+    },
+    "s": {
+     "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "16px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "oklch(0.985 0 none)",
+   "docW": 390,
+   "winW": 390
+  },
+  "modal": {
+   "r": {
+    "x": 16,
+    "y": 372,
+    "w": 358,
+    "h": 100
+   },
+   "text": "Доступ к модели\n\nМодель подключает администратор в настройках Docker.",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 14,
+      "y": 370,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Доступ к модели",
+     "r": {
+      "x": 32,
+      "y": 392,
+      "w": 166,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 32,
+      "y": 410,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 334,
+      "y": 388,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Модель подключает администрато",
+     "r": {
+      "x": 32,
+      "y": 430,
+      "w": 326,
+      "h": 42
+     },
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  }
+ },
+ "P-chatvue-s-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "oklch(0.985 0 none)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 32,
+     "y": 131,
+     "w": 256,
+     "h": 28
+    },
+    "s": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(51, 51, 51)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 288,
+     "h": 608
+    },
+    "s": {
+     "gap": "16px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 32,
+     "y": 175,
+     "w": 256,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(82, 92, 105)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 44,
+     "y": 187,
+     "w": 236,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(201, 204, 208)"
+   },
+   "formBtns": [
+    {
+     "a": "Параметры сообщения",
+     "r": {
+      "x": 72,
+      "y": 213,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Выбрать модель",
+     "r": {
+      "x": 108,
+      "y": 213,
+      "w": 108,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(51, 51, 51)",
+     "bw": "0px",
+     "bc": "rgb(51, 51, 51)"
+    },
+    {
+     "a": "Доступ к модели",
+     "r": {
+      "x": 220,
+      "y": 213,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "a": "Диктовка",
+     "r": {
+      "x": 252,
+      "y": 213,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)",
+     "c": "rgb(130, 139, 149)",
+     "bw": "0px",
+     "bc": "rgba(255, 255, 255, 0)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Как Битрикс24 помогает отделу продаж?",
+     "r": {
+      "x": 32,
+      "y": 265,
+      "w": 299,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Помоги составить план встречи",
+     "r": {
+      "x": 32,
+      "y": 301,
+      "w": 240,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Расскажи об автоматизации CRM",
+     "r": {
+      "x": 32,
+      "y": 337,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как составить отчёт по сделкам?",
+     "r": {
+      "x": 32,
+      "y": 373,
+      "w": 248,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как организовать задачи отдела?",
+     "r": {
+      "x": 32,
+      "y": 409,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Какая погода в Минске?",
+     "r": {
+      "x": 32,
+      "y": 445,
+      "w": 190,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Построй график продаж",
+     "r": {
+      "x": 32,
+      "y": 481,
+      "w": 191,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(130, 139, 149)",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(255, 255, 255, 0)",
+      "borderTopWidth": "0px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(0, 117, 255)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(0, 117, 255)",
+      "c": "rgb(255, 255, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(82, 92, 105)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(255, 255, 255, 0)",
+      "c": "rgb(130, 139, 149)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 288,
+     "h": 608
+    },
+    "s": {
+     "backgroundColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "16px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "oklch(0.985 0 none)",
+   "docW": 320,
+   "winW": 320
+  },
+  "modal": {
+   "r": {
+    "x": 16,
+    "y": 270,
+    "w": 288,
+    "h": 100
+   },
+   "text": "Доступ к модели\n\nМодель подключает администратор в настройках Docker.",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 14,
+      "y": 268,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Доступ к модели",
+     "r": {
+      "x": 32,
+      "y": 290,
+      "w": 166,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 32,
+      "y": 308,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 264,
+      "y": 286,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Модель подключает администрато",
+     "r": {
+      "x": 32,
+      "y": 328,
+      "w": 256,
+      "h": 42
+     },
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  }
+ },
+ "P-chatvue-t-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "oklch(0.145 0 none)",
+   "overflowX": 0
+  },
+  "m": {
+   "h1": {
+    "r": {
+     "x": 40,
+     "y": 385,
+     "w": 688,
+     "h": 32
+    },
+    "s": {
+     "fontSize": "24px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "color": "rgb(248, 248, 248)"
+    }
+   },
+   "container": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 736,
+     "h": 992
+    },
+    "s": {
+     "gap": "24px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "768px"
+    }
+   },
+   "form": {
+    "r": {
+     "x": 40,
+     "y": 441,
+     "w": 688,
+     "h": 75
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingBottom": "8px",
+     "paddingLeft": "12px",
+     "outlineColor": "rgb(202, 203, 204)"
+    }
+   },
+   "ta": {
+    "r": {
+     "x": 52,
+     "y": 453,
+     "w": 668,
+     "h": 21
+    },
+    "s": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)",
+     "paddingLeft": "6px",
+     "paddingTop": "1px"
+    },
+    "ph": "rgb(102, 103, 105)"
+   },
+   "formBtns": [
+    {
+     "a": "Параметры сообщения",
+     "r": {
+      "x": 507,
+      "y": 479,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Выбрать модель",
+     "r": {
+      "x": 543,
+      "y": 479,
+      "w": 113,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(248, 248, 248)",
+     "bw": "0px",
+     "bc": "rgb(248, 248, 248)"
+    },
+    {
+     "a": "Доступ к модели",
+     "r": {
+      "x": 660,
+      "y": 479,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "a": "Диктовка",
+     "r": {
+      "x": 692,
+      "y": 479,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "c": "rgb(167, 169, 171)",
+     "bw": "0px",
+     "bc": "rgba(0, 0, 0, 0)"
+    }
+   ],
+   "chips": [
+    {
+     "t": "Как Битрикс24 помогает отделу продаж?",
+     "r": {
+      "x": 40,
+      "y": 539,
+      "w": 299,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Помоги составить план встречи",
+     "r": {
+      "x": 347,
+      "y": 539,
+      "w": 240,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Расскажи об автоматизации CRM",
+     "r": {
+      "x": 40,
+      "y": 575,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как составить отчёт по сделкам?",
+     "r": {
+      "x": 297,
+      "y": 575,
+      "w": 248,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Как организовать задачи отдела?",
+     "r": {
+      "x": 40,
+      "y": 611,
+      "w": 249,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Какая погода в Минске?",
+     "r": {
+      "x": 297,
+      "y": 611,
+      "w": 190,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    },
+    {
+     "t": "Построй график продаж",
+     "r": {
+      "x": 496,
+      "y": 611,
+      "w": 191,
+      "h": 28
+     },
+     "s": {
+      "fontSize": "13px",
+      "height": "28px",
+      "color": "rgb(167, 169, 171)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "borderTopColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "0px"
+     }
+    }
+   ],
+   "side": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)",
+    "items": [
+     {
+      "t": "Чат",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(21, 135, 250)",
+      "fs": "16px"
+     },
+     {
+      "t": "Свернуть боковую пан",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "14px"
+     },
+     {
+      "t": "Новый чат⌘Ctrlo",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgb(31, 48, 72)",
+      "c": "rgb(42, 148, 255)",
+      "fs": "15px"
+     },
+     {
+      "t": "Поиск⌘Ctrlk",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(202, 203, 204)",
+      "fs": "15px"
+     },
+     {
+      "t": "О шаблоне",
+      "r": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "c": "rgb(167, 169, 171)",
+      "fs": "13px"
+     }
+    ]
+   },
+   "panel": {
+    "r": {
+     "x": 16,
+     "y": 16,
+     "w": 736,
+     "h": 992
+    },
+    "s": {
+     "backgroundColor": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0px 0px 0px 1px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+     "borderRadius": "12px",
+     "marginTop": "16px",
+     "marginLeft": "16px",
+     "marginRight": "16px"
+    }
+   },
+   "bodyBg": "oklch(0.145 0 none)",
+   "docW": 768,
+   "winW": 768
+  },
+  "modal": {
+   "r": {
+    "x": 128,
+    "y": 472,
+    "w": 512,
+    "h": 79
+   },
+   "text": "Доступ к модели\n\nМодель подключает администратор в настройках Docker.",
+   "els": [
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 126,
+      "y": 470,
+      "w": 1,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "H2",
+     "t": "Доступ к модели",
+     "r": {
+      "x": 152,
+      "y": 492,
+      "w": 166,
+      "h": 18
+     },
+     "fs": "19px",
+     "fw": "700"
+    },
+    {
+     "tag": "P",
+     "t": "",
+     "r": {
+      "x": 152,
+      "y": 510,
+      "w": 0,
+      "h": 0
+     },
+     "fs": "16px",
+     "fw": "400"
+    },
+    {
+     "tag": "BUTTON",
+     "t": "Закрыть",
+     "r": {
+      "x": 592,
+      "y": 488,
+      "w": 24,
+      "h": 24
+     },
+     "fs": "14px",
+     "fw": "500"
+    },
+    {
+     "tag": "P",
+     "t": "Модель подключает администрато",
+     "r": {
+      "x": 152,
+      "y": 530,
+      "w": 464,
+      "h": 21
+     },
+     "fs": "14px",
+     "fw": "400"
+    }
+   ]
+  }
+ }
+}

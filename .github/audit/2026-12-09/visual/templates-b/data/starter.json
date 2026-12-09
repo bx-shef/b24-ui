@@ -1,0 +1,9778 @@
+{
+ "starter-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 32,
+     "y": 218,
+     "w": 1376,
+     "h": 72
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 1440,
+     "h": 534
+    },
+    "p": {
+     "paddingTop": "160px",
+     "paddingBottom": "160px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 32,
+     "y": 314,
+     "w": 1376,
+     "h": 32
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 32,
+     "y": 386,
+     "w": 1376,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 526,
+      "y": 386,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 660,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 735,
+      "y": 386,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 750,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 32,
+      "y": 720,
+      "w": 1376,
+      "h": 42
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 96,
+      "y": 1404,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 588
+    },
+    "c": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 588
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 32,
+     "y": 786,
+     "w": 1376,
+     "h": 23
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 1376,
+     "h": 180
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "437.328px 437.328px 437.344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 437,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 34,
+     "y": 875,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 66,
+     "y": 873,
+     "w": 403,
+     "h": 21
+    },
+    "descR": {
+     "x": 66,
+     "y": 898,
+     "w": 403,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 32,
+      "y": 1308,
+      "w": 1376,
+      "h": 353
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 515,
+        "y": 1527,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 734,
+        "y": 1527,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1817,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1883
+  },
+  "colorBtn": 1
+ },
+ "startervue-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 32,
+     "y": 218,
+     "w": 1376,
+     "h": 72
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 1440,
+     "h": 534
+    },
+    "p": {
+     "paddingTop": "160px",
+     "paddingBottom": "160px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 32,
+     "y": 314,
+     "w": 1376,
+     "h": 32
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 32,
+     "y": 386,
+     "w": 1376,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 526,
+      "y": 386,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 660,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 735,
+      "y": 386,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 750,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 32,
+      "y": 720,
+      "w": 1376,
+      "h": 42
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 96,
+      "y": 1385,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 569
+    },
+    "c": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 569
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 32,
+     "y": 786,
+     "w": 1376,
+     "h": 23
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 1376,
+     "h": 160
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "437.328px 437.328px 437.344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 437,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 34,
+     "y": 875,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 66,
+     "y": 873,
+     "w": 345,
+     "h": 21
+    },
+    "descR": {
+     "x": 66,
+     "y": 898,
+     "w": 345,
+     "h": 20
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 32,
+      "y": 1289,
+      "w": 1376,
+      "h": 353
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 515,
+        "y": 1508,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 734,
+        "y": 1508,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1798,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1864
+  },
+  "colorBtn": 1
+ },
+ "startervue-intake-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 928,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 994
+  }
+ },
+ "startervue-mock-first-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 272,
+     "y": 170,
+     "w": 896,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 1440,
+     "h": 510
+    },
+    "p": {
+     "paddingTop": "112px",
+     "paddingBottom": "112px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 32,
+     "y": 338,
+     "w": 1376,
+     "h": 32
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 32,
+     "y": 410,
+     "w": 1376,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 379,
+      "y": 410,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 394,
+      "y": 419,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 610,
+      "y": 410,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 891,
+      "y": 410,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "color": "rgb(130, 139, 149)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 906,
+      "y": 419,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 32,
+      "y": 696,
+      "w": 1376,
+      "h": 42
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 96,
+      "y": 1341,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 96,
+      "y": 2104,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 32,
+      "y": 1245,
+      "w": 1376,
+      "h": 507
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 535,
+        "y": 1622,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 757,
+        "y": 1622,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 32,
+      "y": 2008,
+      "w": 1376,
+      "h": 500
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 479,
+        "y": 2373,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 733,
+        "y": 2373,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2663,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2729
+  },
+  "form": {
+   "group": {
+    "x": 464,
+    "y": 1464,
+    "w": 512,
+    "h": 89
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 464,
+     "y": 1464,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 96,
+     "y": 1565,
+     "w": 1248,
+     "h": 24
+    },
+    "fs": "16px",
+    "c": "rgb(1, 84, 200)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 534,
+      "y": 1621,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(0, 117, 255)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 757,
+      "y": 1621,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(230, 244, 255)",
+     "c": "rgb(1, 84, 200)",
+     "op": "1"
+    }
+   ]
+  }
+ },
+ "starter-t-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 186,
+     "w": 720,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 768,
+     "h": 574
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 24,
+     "y": 354,
+     "w": 720,
+     "h": 64
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 24,
+     "y": 458,
+     "w": 720,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 190,
+      "y": 458,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 324,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 399,
+      "y": 458,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 414,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 24,
+      "y": 728,
+      "w": 720,
+      "h": 36
+     },
+     "t": {
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.6px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 72,
+      "y": 1497,
+      "w": 624,
+      "h": 80
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 673
+    },
+    "c": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 673
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 24,
+     "y": 788,
+     "w": 720,
+     "h": 23
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 24,
+     "y": 875,
+     "w": 720,
+     "h": 334
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "344px 344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 24,
+     "y": 875,
+     "w": 344,
+     "h": 84
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 26,
+     "y": 877,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 58,
+     "y": 875,
+     "w": 310,
+     "h": 21
+    },
+    "descR": {
+     "x": 58,
+     "y": 900,
+     "w": 310,
+     "h": 59
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 24,
+      "y": 1401,
+      "w": 720,
+      "h": 420
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 179,
+        "y": 1687,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 398,
+        "y": 1687,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1945,
+     "w": 768,
+     "h": 136
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2081
+  }
+ },
+ "startervue-t-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 186,
+     "w": 720,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 768,
+     "h": 574
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 24,
+     "y": 354,
+     "w": 720,
+     "h": 64
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 24,
+     "y": 458,
+     "w": 720,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 190,
+      "y": 458,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 324,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 399,
+      "y": 458,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 414,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 24,
+      "y": 728,
+      "w": 720,
+      "h": 36
+     },
+     "t": {
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.6px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 72,
+      "y": 1480,
+      "w": 624,
+      "h": 80
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 656
+    },
+    "c": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 656
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 24,
+     "y": 788,
+     "w": 720,
+     "h": 45
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 24,
+     "y": 897,
+     "w": 720,
+     "h": 295
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "344px 344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 24,
+     "y": 897,
+     "w": 344,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 26,
+     "y": 899,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 58,
+     "y": 897,
+     "w": 310,
+     "h": 21
+    },
+    "descR": {
+     "x": 58,
+     "y": 922,
+     "w": 310,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 24,
+      "y": 1384,
+      "w": 720,
+      "h": 420
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 179,
+        "y": 1670,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 398,
+        "y": 1670,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1928,
+     "w": 768,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2068
+  }
+ },
+ "startervue-intake-t-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1052,
+     "w": 768,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1192
+  }
+ },
+ "startervue-mock-first-t-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 138,
+     "w": 720,
+     "h": 216
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 768,
+     "h": 550
+    },
+    "p": {
+     "paddingTop": "80px",
+     "paddingBottom": "80px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 24,
+     "y": 378,
+     "w": 720,
+     "h": 64
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 24,
+     "y": 482,
+     "w": 720,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 43,
+      "y": 482,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 58,
+      "y": 491,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 274,
+      "y": 482,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 555,
+      "y": 482,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "color": "rgb(130, 139, 149)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 570,
+      "y": 491,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 24,
+      "y": 704,
+      "w": 720,
+      "h": 36
+     },
+     "t": {
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.6px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 72,
+      "y": 1395,
+      "w": 624,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 72,
+      "y": 2120,
+      "w": 624,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 24,
+      "y": 1299,
+      "w": 720,
+      "h": 534
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 199,
+        "y": 1702,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 421,
+        "y": 1702,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 24,
+      "y": 2024,
+      "w": 720,
+      "h": 527
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 143,
+        "y": 2417,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 397,
+        "y": 2417,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2675,
+     "w": 768,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2815
+  },
+  "form": {
+   "group": {
+    "x": 128,
+    "y": 1544,
+    "w": 512,
+    "h": 89
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 128,
+     "y": 1544,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 72,
+     "y": 1646,
+     "w": 624,
+     "h": 24
+    },
+    "fs": "16px",
+    "c": "rgb(1, 84, 200)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 198,
+      "y": 1702,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(0, 117, 255)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 421,
+      "y": 1702,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(230, 244, 255)",
+     "c": "rgb(1, 84, 200)",
+     "op": "1"
+    }
+   ]
+  }
+ },
+ "starter-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 358,
+     "h": 96
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 564
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 274,
+     "w": 358,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 422,
+     "w": 358,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 103,
+      "y": 422,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 236,
+      "y": 431,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 106,
+      "y": 480,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 121,
+      "y": 489,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 16,
+      "y": 686,
+      "w": 358,
+      "h": 33
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 40,
+      "y": 1686,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 622,
+     "w": 390,
+     "h": 952
+    },
+    "c": {
+     "x": 0,
+     "y": 622,
+     "w": 390,
+     "h": 952
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 743,
+     "w": 358,
+     "h": 42
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 849,
+     "w": 358,
+     "h": 661
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "358px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 849,
+     "w": 358,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 851,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 849,
+     "w": 324,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 874,
+     "w": 324,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1638,
+      "w": 358,
+      "h": 384
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 97,
+        "y": 1886,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 99,
+        "y": 1936,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2114,
+     "w": 390,
+     "h": 136
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2250
+  },
+  "colorBtn": 1
+ },
+ "startervue-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 358,
+     "h": 96
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 537
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 274,
+     "w": 358,
+     "h": 81
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 395,
+     "w": 358,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 103,
+      "y": 395,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 236,
+      "y": 404,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 106,
+      "y": 453,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 121,
+      "y": 462,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 16,
+      "y": 659,
+      "w": 358,
+      "h": 66
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 40,
+      "y": 1635,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 595,
+     "w": 390,
+     "h": 928
+    },
+    "c": {
+     "x": 0,
+     "y": 595,
+     "w": 390,
+     "h": 928
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 749,
+     "w": 358,
+     "h": 63
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 876,
+     "w": 358,
+     "h": 583
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "358px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 876,
+     "w": 358,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 878,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 876,
+     "w": 324,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 901,
+     "w": 324,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1587,
+      "w": 358,
+      "h": 384
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 97,
+        "y": 1835,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 99,
+        "y": 1885,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2063,
+     "w": 390,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2203
+  },
+  "colorBtn": 1
+ },
+ "startervue-intake-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 872,
+     "w": 390,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1012
+  }
+ },
+ "startervue-mock-first-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 114,
+     "w": 358,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 563
+    },
+    "p": {
+     "paddingTop": "56px",
+     "paddingBottom": "56px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 282,
+     "w": 358,
+     "h": 81
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 403,
+     "w": 358,
+     "h": 162
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 92,
+      "y": 403,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 107,
+      "y": 412,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 66,
+      "y": 461,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 110,
+      "y": 519,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "color": "rgb(130, 139, 149)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 125,
+      "y": 528,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 16,
+      "y": 685,
+      "w": 358,
+      "h": 33
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 40,
+      "y": 1529,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 40,
+      "y": 2263,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1481,
+      "w": 358,
+      "h": 606
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 96,
+        "y": 1959,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 121,
+        "y": 2005,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 16,
+      "y": 2215,
+      "w": 358,
+      "h": 604
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 80,
+        "y": 2682,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 81,
+        "y": 2732,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2910,
+     "w": 390,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 3050
+  },
+  "form": {
+   "group": {
+    "x": 40,
+    "y": 1753,
+    "w": 310,
+    "h": 137
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 40,
+     "y": 1753,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 40,
+     "y": 1902,
+     "w": 310,
+     "h": 24
+    },
+    "fs": "16px",
+    "c": "rgb(1, 84, 200)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 95,
+      "y": 1958,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(0, 117, 255)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 120,
+      "y": 2004,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(230, 244, 255)",
+     "c": "rgb(1, 84, 200)",
+     "op": "1"
+    }
+   ]
+  }
+ },
+ "starter-s-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "8px",
+     "paddingRight": "8px",
+     "maxWidth": "1440px",
+     "gap": "4px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 288,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 320,
+     "h": 639
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 322,
+     "w": 288,
+     "h": 135
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 497,
+     "w": 288,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 68,
+      "y": 497,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 201,
+      "y": 506,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 71,
+      "y": 555,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 86,
+      "y": 564,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 16,
+      "y": 761,
+      "w": 288,
+      "h": 66
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 40,
+      "y": 1893,
+      "w": 240,
+      "h": 108
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 697,
+     "w": 320,
+     "h": 1084
+    },
+    "c": {
+     "x": 0,
+     "y": 697,
+     "w": 320,
+     "h": 1084
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 851,
+     "w": 288,
+     "h": 63
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 978,
+     "w": 288,
+     "h": 739
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "288px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 978,
+     "w": 288,
+     "h": 84
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 980,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 978,
+     "w": 254,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 1003,
+     "w": 254,
+     "h": 59
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1845,
+      "w": 288,
+      "h": 444
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 62,
+        "y": 2153,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 64,
+        "y": 2203,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2381,
+     "w": 320,
+     "h": 136
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2517
+  }
+ },
+ "startervue-s-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 288,
+     "h": 96
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 320,
+     "h": 564
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 274,
+     "w": 288,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 422,
+     "w": 288,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 68,
+      "y": 422,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 201,
+      "y": 431,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 71,
+      "y": 480,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 86,
+      "y": 489,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 16,
+      "y": 686,
+      "w": 288,
+      "h": 66
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 40,
+      "y": 1722,
+      "w": 240,
+      "h": 144
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 622,
+     "w": 320,
+     "h": 988
+    },
+    "c": {
+     "x": 0,
+     "y": 622,
+     "w": 320,
+     "h": 988
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 776,
+     "w": 288,
+     "h": 84
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 924,
+     "w": 288,
+     "h": 622
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "288px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 924,
+     "w": 288,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 926,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 924,
+     "w": 254,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 949,
+     "w": 254,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1674,
+      "w": 288,
+      "h": 480
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 62,
+        "y": 2018,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 64,
+        "y": 2068,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2246,
+     "w": 320,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2386
+  }
+ },
+ "startervue-intake-s-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 668,
+     "w": 320,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 808
+  }
+ },
+ "startervue-mock-first-s-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(255, 255, 255)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 114,
+     "w": 288,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "28px",
+     "lineHeight": "36px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "letterSpacing": "-0.7px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 320,
+     "h": 554
+    },
+    "p": {
+     "paddingTop": "56px",
+     "paddingBottom": "56px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 246,
+     "w": 288,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(130, 139, 149)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 394,
+     "w": 288,
+     "h": 162
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 57,
+      "y": 394,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 72,
+      "y": 403,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 31,
+      "y": 452,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(230, 244, 255)",
+      "color": "rgb(1, 84, 200)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 75,
+      "y": 510,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "color": "rgb(130, 139, 149)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 90,
+      "y": 519,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 16,
+      "y": 676,
+      "w": 288,
+      "h": 33
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(82, 92, 105)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 40,
+      "y": 1559,
+      "w": 240,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 40,
+      "y": 2333,
+      "w": 240,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1511,
+      "w": 288,
+      "h": 646
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 61,
+        "y": 2029,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 86,
+        "y": 2075,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 16,
+      "y": 2285,
+      "w": 288,
+      "h": 664
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(230, 244, 255)",
+      "borderRadius": "14px",
+      "color": "rgb(1, 84, 200)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(1, 84, 200)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 45,
+        "y": 2813,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(0, 117, 255)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 46,
+        "y": 2863,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(230, 244, 255)",
+        "color": "rgb(1, 84, 200)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 3041,
+     "w": 320,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 3181
+  },
+  "form": {
+   "group": {
+    "x": 40,
+    "y": 1807,
+    "w": 240,
+    "h": 153
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 40,
+     "y": 1807,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 40,
+     "y": 1972,
+     "w": 240,
+     "h": 48
+    },
+    "fs": "16px",
+    "c": "rgb(1, 84, 200)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 60,
+      "y": 2052,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(0, 117, 255)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 85,
+      "y": 2098,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(230, 244, 255)",
+     "c": "rgb(1, 84, 200)",
+     "op": "1"
+    }
+   ]
+  }
+ },
+ "starter-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 32,
+     "y": 218,
+     "w": 1376,
+     "h": 72
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 1440,
+     "h": 534
+    },
+    "p": {
+     "paddingTop": "160px",
+     "paddingBottom": "160px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 32,
+     "y": 314,
+     "w": 1376,
+     "h": 32
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 32,
+     "y": 386,
+     "w": 1376,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 526,
+      "y": 386,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 660,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 735,
+      "y": 386,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 750,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 32,
+      "y": 720,
+      "w": 1376,
+      "h": 42
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 96,
+      "y": 1404,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 588
+    },
+    "c": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 588
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 32,
+     "y": 786,
+     "w": 1376,
+     "h": 23
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 1376,
+     "h": 180
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "437.328px 437.328px 437.344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 437,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 34,
+     "y": 875,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 66,
+     "y": 873,
+     "w": 403,
+     "h": 21
+    },
+    "descR": {
+     "x": 66,
+     "y": 898,
+     "w": 403,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 32,
+      "y": 1308,
+      "w": 1376,
+      "h": 353
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 515,
+        "y": 1527,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 734,
+        "y": 1527,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1817,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1883
+  },
+  "colorBtn": 1
+ },
+ "startervue-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 32,
+     "y": 218,
+     "w": 1376,
+     "h": 72
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 1440,
+     "h": 534
+    },
+    "p": {
+     "paddingTop": "160px",
+     "paddingBottom": "160px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 32,
+     "y": 314,
+     "w": 1376,
+     "h": 32
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 32,
+     "y": 386,
+     "w": 1376,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 526,
+      "y": 386,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 660,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 735,
+      "y": 386,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 750,
+      "y": 395,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 32,
+      "y": 720,
+      "w": 1376,
+      "h": 42
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 96,
+      "y": 1385,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 569
+    },
+    "c": {
+     "x": 0,
+     "y": 592,
+     "w": 1440,
+     "h": 569
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 32,
+     "y": 786,
+     "w": 1376,
+     "h": 23
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 1376,
+     "h": 160
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "437.328px 437.328px 437.344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 32,
+     "y": 873,
+     "w": 437,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 34,
+     "y": 875,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 66,
+     "y": 873,
+     "w": 345,
+     "h": 21
+    },
+    "descR": {
+     "x": 66,
+     "y": 898,
+     "w": 345,
+     "h": 20
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 32,
+      "y": 1289,
+      "w": 1376,
+      "h": 353
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 515,
+        "y": 1508,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 734,
+        "y": 1508,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1798,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1864
+  },
+  "colorBtn": 1
+ },
+ "startervue-intake-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 928,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 994
+  }
+ },
+ "startervue-mock-first-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 272,
+     "y": 170,
+     "w": 896,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 1440,
+     "h": 510
+    },
+    "p": {
+     "paddingTop": "112px",
+     "paddingBottom": "112px",
+     "paddingLeft": "32px",
+     "paddingRight": "32px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 32,
+     "y": 338,
+     "w": 1376,
+     "h": 32
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 32,
+     "y": 410,
+     "w": 1376,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 379,
+      "y": 410,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 394,
+      "y": 419,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 610,
+      "y": 410,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 891,
+      "y": 410,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(167, 169, 171)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 906,
+      "y": 419,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 32,
+      "y": 696,
+      "w": 1376,
+      "h": 42
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "42px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 96,
+      "y": 1341,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 96,
+      "y": 2104,
+      "w": 1248,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 32,
+      "y": 1245,
+      "w": 1376,
+      "h": 507
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 535,
+        "y": 1622,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 757,
+        "y": 1622,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 32,
+      "y": 2008,
+      "w": 1376,
+      "h": 500
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "64px",
+      "paddingRight": "64px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 479,
+        "y": 2373,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 733,
+        "y": 2373,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2663,
+     "w": 1440,
+     "h": 66
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2729
+  },
+  "form": {
+   "group": {
+    "x": 464,
+    "y": 1464,
+    "w": 512,
+    "h": 89
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 464,
+     "y": 1464,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 96,
+     "y": 1565,
+     "w": 1248,
+     "h": 24
+    },
+    "fs": "16px",
+    "c": "rgb(70, 139, 236)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 534,
+      "y": 1621,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(21, 135, 250)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 757,
+      "y": 1621,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(6, 32, 64)",
+     "c": "rgb(70, 139, 236)",
+     "op": "1"
+    }
+   ]
+  }
+ },
+ "starter-t-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 186,
+     "w": 720,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 768,
+     "h": 574
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 24,
+     "y": 354,
+     "w": 720,
+     "h": 64
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 24,
+     "y": 458,
+     "w": 720,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 190,
+      "y": 458,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 324,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 399,
+      "y": 458,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 414,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 24,
+      "y": 728,
+      "w": 720,
+      "h": 36
+     },
+     "t": {
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.6px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 72,
+      "y": 1497,
+      "w": 624,
+      "h": 80
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 673
+    },
+    "c": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 673
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 24,
+     "y": 788,
+     "w": 720,
+     "h": 23
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 24,
+     "y": 875,
+     "w": 720,
+     "h": 334
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "344px 344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 24,
+     "y": 875,
+     "w": 344,
+     "h": 84
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 26,
+     "y": 877,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 58,
+     "y": 875,
+     "w": 310,
+     "h": 21
+    },
+    "descR": {
+     "x": 58,
+     "y": 900,
+     "w": 310,
+     "h": 59
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 24,
+      "y": 1401,
+      "w": 720,
+      "h": 420
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 179,
+        "y": 1687,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 398,
+        "y": 1687,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1945,
+     "w": 768,
+     "h": 136
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2081
+  }
+ },
+ "startervue-t-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 186,
+     "w": 720,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 768,
+     "h": 574
+    },
+    "p": {
+     "paddingTop": "128px",
+     "paddingBottom": "128px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 24,
+     "y": 354,
+     "w": 720,
+     "h": 64
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 24,
+     "y": 458,
+     "w": 720,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 190,
+      "y": 458,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 324,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 399,
+      "y": 458,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 414,
+      "y": 467,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 24,
+      "y": 728,
+      "w": 720,
+      "h": 36
+     },
+     "t": {
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.6px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 72,
+      "y": 1480,
+      "w": 624,
+      "h": 80
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 656
+    },
+    "c": {
+     "x": 0,
+     "y": 632,
+     "w": 768,
+     "h": 656
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "64px",
+     "rowGap": "64px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 24,
+     "y": 788,
+     "w": 720,
+     "h": 45
+    },
+    "t": {
+     "fontSize": "15px",
+     "lineHeight": "22.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 24,
+     "y": 897,
+     "w": 720,
+     "h": 295
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "344px 344px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 24,
+     "y": 897,
+     "w": 344,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 26,
+     "y": 899,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 58,
+     "y": 897,
+     "w": 310,
+     "h": 21
+    },
+    "descR": {
+     "x": 58,
+     "y": 922,
+     "w": 310,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 24,
+      "y": 1384,
+      "w": 720,
+      "h": 420
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 179,
+        "y": 1670,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 398,
+        "y": 1670,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1928,
+     "w": 768,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2068
+  }
+ },
+ "startervue-intake-t-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 1052,
+     "w": 768,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1192
+  }
+ },
+ "startervue-mock-first-t-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 24,
+     "y": 138,
+     "w": 720,
+     "h": 216
+    },
+    "t": {
+     "fontSize": "72px",
+     "lineHeight": "72px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.8px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 768,
+     "h": 550
+    },
+    "p": {
+     "paddingTop": "80px",
+     "paddingBottom": "80px",
+     "paddingLeft": "24px",
+     "paddingRight": "24px",
+     "gap": "96px 64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 24,
+     "y": 378,
+     "w": 720,
+     "h": 64
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "32px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 24,
+     "y": 482,
+     "w": 720,
+     "h": 46
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 43,
+      "y": 482,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 58,
+      "y": 491,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 274,
+      "y": 482,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 555,
+      "y": 482,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(167, 169, 171)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 570,
+      "y": 491,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 24,
+      "y": 704,
+      "w": 720,
+      "h": 36
+     },
+     "t": {
+      "fontSize": "24px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.6px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 72,
+      "y": 1395,
+      "w": 624,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 72,
+      "y": 2120,
+      "w": 624,
+      "h": 40
+     },
+     "t": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 24,
+      "y": 1299,
+      "w": 720,
+      "h": 534
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 199,
+        "y": 1702,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 421,
+        "y": 1702,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 24,
+      "y": 2024,
+      "w": 720,
+      "h": 527
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "96px",
+      "paddingBottom": "96px",
+      "paddingLeft": "48px",
+      "paddingRight": "48px",
+      "gap": "64px"
+     },
+     "title": {
+      "fontSize": "36px",
+      "lineHeight": "40px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.9px"
+     },
+     "desc": {
+      "fontSize": "18px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 143,
+        "y": 2417,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 397,
+        "y": 2417,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2675,
+     "w": 768,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2815
+  },
+  "form": {
+   "group": {
+    "x": 128,
+    "y": 1544,
+    "w": 512,
+    "h": 89
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 128,
+     "y": 1544,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 72,
+     "y": 1646,
+     "w": 624,
+     "h": 24
+    },
+    "fs": "16px",
+    "c": "rgb(70, 139, 236)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 198,
+      "y": 1702,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(21, 135, 250)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 421,
+      "y": 1702,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(6, 32, 64)",
+     "c": "rgb(70, 139, 236)",
+     "op": "1"
+    }
+   ]
+  }
+ },
+ "starter-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 358,
+     "h": 96
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 564
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 274,
+     "w": 358,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 422,
+     "w": 358,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 103,
+      "y": 422,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 236,
+      "y": 431,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 106,
+      "y": 480,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 121,
+      "y": 489,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 16,
+      "y": 686,
+      "w": 358,
+      "h": 33
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 40,
+      "y": 1686,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 622,
+     "w": 390,
+     "h": 952
+    },
+    "c": {
+     "x": 0,
+     "y": 622,
+     "w": 390,
+     "h": 952
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 743,
+     "w": 358,
+     "h": 42
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 849,
+     "w": 358,
+     "h": 661
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "358px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 849,
+     "w": 358,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 851,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 849,
+     "w": 324,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 874,
+     "w": 324,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1638,
+      "w": 358,
+      "h": 384
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 97,
+        "y": 1886,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 99,
+        "y": 1936,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2114,
+     "w": 390,
+     "h": 136
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2250
+  },
+  "colorBtn": 1
+ },
+ "startervue-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 358,
+     "h": 96
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 537
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 274,
+     "w": 358,
+     "h": 81
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 395,
+     "w": 358,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 103,
+      "y": 395,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 236,
+      "y": 404,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 106,
+      "y": 453,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 121,
+      "y": 462,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 16,
+      "y": 659,
+      "w": 358,
+      "h": 66
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 40,
+      "y": 1635,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 595,
+     "w": 390,
+     "h": 928
+    },
+    "c": {
+     "x": 0,
+     "y": 595,
+     "w": 390,
+     "h": 928
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 749,
+     "w": 358,
+     "h": 63
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 876,
+     "w": 358,
+     "h": 583
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "358px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 876,
+     "w": 358,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 878,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 876,
+     "w": 324,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 901,
+     "w": 324,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1587,
+      "w": 358,
+      "h": 384
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 97,
+        "y": 1835,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 99,
+        "y": 1885,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2063,
+     "w": 390,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2203
+  },
+  "colorBtn": 1
+ },
+ "startervue-intake-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 872,
+     "w": 390,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 1012
+  }
+ },
+ "startervue-mock-first-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 114,
+     "w": 358,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 563
+    },
+    "p": {
+     "paddingTop": "56px",
+     "paddingBottom": "56px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 282,
+     "w": 358,
+     "h": 81
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 403,
+     "w": 358,
+     "h": 162
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 92,
+      "y": 403,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 107,
+      "y": 412,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 66,
+      "y": 461,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 110,
+      "y": 519,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(167, 169, 171)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 125,
+      "y": 528,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 16,
+      "y": 685,
+      "w": 358,
+      "h": 33
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 40,
+      "y": 1529,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 40,
+      "y": 2263,
+      "w": 310,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1481,
+      "w": 358,
+      "h": 606
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 96,
+        "y": 1959,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 121,
+        "y": 2005,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 16,
+      "y": 2215,
+      "w": 358,
+      "h": 604
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 80,
+        "y": 2682,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 81,
+        "y": 2732,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2910,
+     "w": 390,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 3050
+  },
+  "form": {
+   "group": {
+    "x": 40,
+    "y": 1753,
+    "w": 310,
+    "h": 137
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 40,
+     "y": 1753,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 40,
+     "y": 1902,
+     "w": 310,
+     "h": 24
+    },
+    "fs": "16px",
+    "c": "rgb(70, 139, 236)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 95,
+      "y": 1958,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(21, 135, 250)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 120,
+      "y": 2004,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(6, 32, 64)",
+     "c": "rgb(70, 139, 236)",
+     "op": "1"
+    }
+   ]
+  }
+ },
+ "starter-s-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "8px",
+     "paddingRight": "8px",
+     "maxWidth": "1440px",
+     "gap": "4px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 288,
+     "h": 144
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 320,
+     "h": 639
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 322,
+     "w": 288,
+     "h": 135
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 497,
+     "w": 288,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 68,
+      "y": 497,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 201,
+      "y": 506,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 71,
+      "y": 555,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 86,
+      "y": 564,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для разработки на Nuxt",
+     "r": {
+      "x": 16,
+      "y": 761,
+      "w": 288,
+      "h": 66
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы создать приложение на Nuxt?",
+     "r": {
+      "x": 40,
+      "y": 1893,
+      "w": 240,
+      "h": 108
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 697,
+     "w": 320,
+     "h": 1084
+    },
+    "c": {
+     "x": 0,
+     "y": 697,
+     "w": 320,
+     "h": 1084
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 851,
+     "w": 288,
+     "h": 63
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 978,
+     "w": 288,
+     "h": 739
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "288px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 978,
+     "w": 288,
+     "h": 84
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 980,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 978,
+     "w": 254,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 1003,
+     "w": 254,
+     "h": 59
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1845,
+      "w": 288,
+      "h": 444
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 62,
+        "y": 2153,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 64,
+        "y": 2203,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2381,
+     "w": 320,
+     "h": 136
+    },
+    "t": {
+     "fontSize": "11px",
+     "lineHeight": "14.3px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2517
+  }
+ },
+ "startervue-s-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 154,
+     "w": 288,
+     "h": 96
+    },
+    "t": {
+     "fontSize": "48px",
+     "lineHeight": "48px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-1.2px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 320,
+     "h": 564
+    },
+    "p": {
+     "paddingTop": "96px",
+     "paddingBottom": "96px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 274,
+     "w": 288,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 422,
+     "w": 288,
+     "h": 104
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 68,
+      "y": 422,
+      "w": 185,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 201,
+      "y": 431,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Начать работу"
+    },
+    {
+     "r": {
+      "x": 71,
+      "y": 480,
+      "w": 178,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 86,
+      "y": 489,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Создать форк"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Всё для современного приложения на Vue",
+     "r": {
+      "x": 16,
+      "y": 686,
+      "w": 288,
+      "h": 66
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Готовы собрать своё приложение на Vue?",
+     "r": {
+      "x": 40,
+      "y": 1722,
+      "w": 240,
+      "h": 144
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": {
+     "x": 0,
+     "y": 622,
+     "w": 320,
+     "h": 988
+    },
+    "c": {
+     "x": 0,
+     "y": 622,
+     "w": 320,
+     "h": 988
+    },
+    "p": {
+     "paddingTop": "64px",
+     "paddingBottom": "64px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "32px",
+     "rowGap": "32px"
+    }
+   },
+   "sectionDesc": {
+    "r": {
+     "x": 16,
+     "y": 776,
+     "w": 288,
+     "h": 84
+    },
+    "t": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "features": {
+    "r": {
+     "x": 16,
+     "y": 924,
+     "w": 288,
+     "h": 622
+    },
+    "p": {
+     "gap": "32px",
+     "columnGap": "32px",
+     "rowGap": "32px",
+     "gridTemplateColumns": "288px"
+    }
+   },
+   "feature0": {
+    "r": {
+     "x": 16,
+     "y": 924,
+     "w": 288,
+     "h": 64
+    },
+    "title": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "600",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "desc": {
+     "fontSize": "13px",
+     "lineHeight": "19.5px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    },
+    "icon": {
+     "x": 18,
+     "y": 926,
+     "w": 20,
+     "h": 20
+    },
+    "titleR": {
+     "x": 50,
+     "y": 924,
+     "w": 254,
+     "h": 21
+    },
+    "descR": {
+     "x": 50,
+     "y": 949,
+     "w": 254,
+     "h": 39
+    }
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1674,
+      "w": 288,
+      "h": 480
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Начать разработку",
+       "r": {
+        "x": 62,
+        "y": 2018,
+        "w": 195,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Открыть на GitHub",
+       "r": {
+        "x": 64,
+        "y": 2068,
+        "w": 192,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 2246,
+     "w": 320,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 2386
+  }
+ },
+ "startervue-intake-s-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 0,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": null,
+    "t": null
+   },
+   "heroContainer": {
+    "r": null,
+    "p": null
+   },
+   "heroDesc": {
+    "r": null,
+    "t": null
+   },
+   "heroLinks": {
+    "r": null,
+    "p": null
+   },
+   "heroButtons": [],
+   "h2": [],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 668,
+     "w": 320,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 808
+  }
+ },
+ "startervue-mock-first-s-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "mainText": 1373,
+  "m": {
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "inner": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 57
+    },
+    "pad": {
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "maxWidth": "1440px",
+     "gap": "12px"
+    }
+   },
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 114,
+     "w": 288,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "28px",
+     "lineHeight": "36px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "letterSpacing": "-0.7px"
+    }
+   },
+   "heroContainer": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 320,
+     "h": 554
+    },
+    "p": {
+     "paddingTop": "56px",
+     "paddingBottom": "56px",
+     "paddingLeft": "16px",
+     "paddingRight": "16px",
+     "gap": "64px",
+     "maxWidth": "1440px"
+    }
+   },
+   "heroDesc": {
+    "r": {
+     "x": 16,
+     "y": 246,
+     "w": 288,
+     "h": 108
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "27px",
+     "fontWeight": "400",
+     "color": "rgb(167, 169, 171)",
+     "letterSpacing": "normal"
+    }
+   },
+   "heroLinks": {
+    "r": {
+     "x": 16,
+     "y": 394,
+     "w": 288,
+     "h": 162
+    },
+    "p": {
+     "gap": "12px 24px",
+     "columnGap": "24px",
+     "rowGap": "12px",
+     "marginTop": "0px"
+    }
+   },
+   "heroButtons": [
+    {
+     "r": {
+      "x": 57,
+      "y": 394,
+      "w": 206,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(21, 135, 250)",
+      "color": "rgb(255, 255, 255)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 72,
+      "y": 403,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть памятку"
+    },
+    {
+     "r": {
+      "x": 31,
+      "y": 452,
+      "w": 258,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgb(6, 32, 64)",
+      "color": "rgb(70, 139, 236)",
+      "borderRadius": "10px"
+     },
+     "icon": null,
+     "text": "Установка Bitrix24 UI в Vue"
+    },
+    {
+     "r": {
+      "x": 75,
+      "y": 510,
+      "w": 169,
+      "h": 46
+     },
+     "t": {
+      "fontSize": "16px",
+      "height": "46px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(167, 169, 171)",
+      "borderRadius": "10px"
+     },
+     "icon": {
+      "x": 90,
+      "y": 519,
+      "w": 28,
+      "h": 28
+     },
+     "text": "Открыть код"
+    }
+   ],
+   "h2": [
+    {
+     "text": "Первичный приём",
+     "r": {
+      "x": 16,
+      "y": 676,
+      "w": 288,
+      "h": 33
+     },
+     "t": {
+      "fontSize": "22px",
+      "lineHeight": "33px",
+      "fontWeight": "700",
+      "color": "rgb(202, 203, 204)",
+      "letterSpacing": "-0.55px"
+     }
+    },
+    {
+     "text": "Карточка готова к консультации?",
+     "r": {
+      "x": 40,
+      "y": 1559,
+      "w": 240,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    },
+    {
+     "text": "Запустите шаблон локально",
+     "r": {
+      "x": 40,
+      "y": 2333,
+      "w": 240,
+      "h": 72
+     },
+     "t": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     }
+    }
+   ],
+   "section": {
+    "r": null,
+    "c": null,
+    "p": null
+   },
+   "sectionDesc": {
+    "r": null,
+    "t": null
+   },
+   "features": {
+    "r": null,
+    "p": null
+   },
+   "feature0": {
+    "r": null,
+    "title": null,
+    "desc": null,
+    "icon": null,
+    "titleR": null,
+    "descR": null
+   },
+   "cta": [
+    {
+     "r": {
+      "x": 16,
+      "y": 1511,
+      "w": 288,
+      "h": 646
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Подтвердить готовность",
+       "r": {
+        "x": 61,
+        "y": 2029,
+        "w": 199,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      },
+      {
+       "text": "CRM в Битрикс24",
+       "r": {
+        "x": 86,
+        "y": 2075,
+        "w": 148,
+        "h": 34
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "14px",
+        "height": "34px"
+       }
+      }
+     ]
+    },
+    {
+     "r": {
+      "x": 16,
+      "y": 2285,
+      "w": 288,
+      "h": 664
+     },
+     "cls": "relative isolate rounded-(--ui-border-radius-xl) overflow-hidden bg-(--ui-color-design-tinted-bg-alt) border-(--ui-color-design-tinted-stroke) border-(length:--ui-design-tinted-stroke-weight) text-(--",
+     "bg": {
+      "backgroundColor": "rgb(6, 32, 64)",
+      "borderRadius": "14px",
+      "color": "rgb(70, 139, 236)"
+     },
+     "cont": {
+      "paddingTop": "48px",
+      "paddingBottom": "48px",
+      "paddingLeft": "24px",
+      "paddingRight": "24px",
+      "gap": "32px"
+     },
+     "title": {
+      "fontSize": "28px",
+      "lineHeight": "36px",
+      "fontWeight": "700",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "-0.7px"
+     },
+     "desc": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontWeight": "400",
+      "color": "rgb(70, 139, 236)",
+      "letterSpacing": "normal"
+     },
+     "btns": [
+      {
+       "text": "Установка Bitrix24 UI в Vue",
+       "r": {
+        "x": 45,
+        "y": 2813,
+        "w": 230,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(21, 135, 250)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      },
+      {
+       "text": "Исходный код шаблона",
+       "r": {
+        "x": 46,
+        "y": 2863,
+        "w": 228,
+        "h": 38
+       },
+       "s": {
+        "backgroundColor": "rgb(6, 32, 64)",
+        "color": "rgb(70, 139, 236)",
+        "fontSize": "15px",
+        "height": "38px"
+       }
+      }
+     ]
+    }
+   ],
+   "footer": {
+    "r": {
+     "x": 0,
+     "y": 3041,
+     "w": 320,
+     "h": 140
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "18.2px",
+     "fontWeight": "400",
+     "color": "rgb(0, 0, 0)",
+     "letterSpacing": "normal"
+    }
+   },
+   "docH": 3181
+  },
+  "form": {
+   "group": {
+    "x": 40,
+    "y": 1807,
+    "w": 240,
+    "h": 153
+   },
+   "items": [],
+   "legend": {
+    "r": {
+     "x": 40,
+     "y": 1807,
+     "w": 122,
+     "h": 19
+    },
+    "fs": "13px",
+    "fw": "400"
+   },
+   "status": {
+    "r": {
+     "x": 40,
+     "y": 1972,
+     "w": 240,
+     "h": 48
+    },
+    "fs": "16px",
+    "c": "rgb(70, 139, 236)"
+   },
+   "btns": [
+    {
+     "t": "Подтвердить готовность",
+     "r": {
+      "x": 60,
+      "y": 2052,
+      "w": 198,
+      "h": 34
+     },
+     "bg": "rgb(21, 135, 250)",
+     "c": "rgb(255, 255, 255)",
+     "op": "0.3"
+    },
+    {
+     "t": "CRM в Битрикс24",
+     "r": {
+      "x": 85,
+      "y": 2098,
+      "w": 148,
+      "h": 34
+     },
+     "bg": "rgb(6, 32, 64)",
+     "c": "rgb(70, 139, 236)",
+     "op": "1"
+    }
+   ]
+  }
+ }
+}

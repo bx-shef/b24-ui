@@ -1,0 +1,3225 @@
+{
+ "E-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(238, 242, 244)",
+   "overflowX": 0
+  },
+  "m": {
+   "pm": {
+    "r": {
+     "x": 272,
+     "y": 58,
+     "w": 896,
+     "h": 2967
+    },
+    "s": {
+     "paddingTop": "56px",
+     "paddingLeft": "56px",
+     "maxWidth": "none",
+     "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+   },
+   "bodyBg": "rgb(238, 242, 244)",
+   "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+   "h1": {
+    "r": {
+     "x": 328,
+     "y": 114,
+     "w": 784,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h2": {
+    "r": {
+     "x": 328,
+     "y": 376,
+     "w": 784,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h3": {
+    "r": {
+     "x": 328,
+     "y": 926,
+     "w": 784,
+     "h": 24
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "p": {
+    "r": {
+     "x": 328,
+     "y": 162,
+     "w": 784,
+     "h": 56
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "28px",
+     "fontWeight": "400",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "pre": {
+    "r": {
+     "x": 328,
+     "y": 1018,
+     "w": 784,
+     "h": 146
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(144, 164, 174)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+     "backgroundColor": "rgb(250, 250, 250)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderTopColor": "rgb(237, 238, 240)",
+     "borderTopWidth": "1px",
+     "borderRadius": "10px"
+    }
+   },
+   "code": {
+    "fontSize": "13px",
+    "lineHeight": "18.2px",
+    "fontWeight": "500",
+    "color": "rgb(82, 92, 105)",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+    "backgroundColor": "rgb(237, 238, 240)",
+    "borderTopColor": "rgb(237, 238, 240)",
+    "borderTopWidth": "1px",
+    "borderTopStyle": "solid",
+    "paddingLeft": "6px"
+   },
+   "table": {
+    "r": {
+     "x": 328,
+     "y": 1648,
+     "w": 322,
+     "h": 84
+    },
+    "s": {
+     "borderCollapse": "collapse",
+     "width": "322.438px",
+     "marginTop": "0px"
+    },
+    "th": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textAlign": "center"
+    },
+    "td": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px"
+    },
+    "cells": [
+     {
+      "x": 328,
+      "y": 1704,
+      "w": 75,
+      "h": 28
+     },
+     {
+      "x": 403,
+      "y": 1704,
+      "w": 178,
+      "h": 28
+     },
+     {
+      "x": 581,
+      "y": 1704,
+      "w": 70,
+      "h": 28
+     }
+    ]
+   },
+   "task": {
+    "ul": {
+     "listStyleType": "disc",
+     "paddingLeft": "24px"
+    },
+    "li": {
+     "r": {
+      "x": 352,
+      "y": 1426,
+      "w": 760,
+      "h": 52
+     },
+     "s": {
+      "display": "list-item",
+      "listStyleType": "disc"
+     }
+    },
+    "label": {
+     "x": 358,
+     "y": 1428,
+     "w": 13,
+     "h": 20
+    },
+    "div": {
+     "x": 358,
+     "y": 1450,
+     "w": 754,
+     "h": 28
+    },
+    "input": {
+     "r": {
+      "x": 358,
+      "y": 1431,
+      "w": 13,
+      "h": 13
+     },
+     "s": {
+      "appearance": "auto",
+      "width": "13px",
+      "accentColor": "auto"
+     }
+    }
+   },
+   "blockquote": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(82, 92, 105)",
+    "marginTop": "20px",
+    "marginBottom": "20px",
+    "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "borderLeftColor": "rgb(1, 84, 200)",
+    "borderLeftWidth": "4px",
+    "fontStyle": "italic",
+    "paddingLeft": "16px"
+   },
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+    "btns": [
+     {
+      "a": "Битрикс24 UI",
+      "r": {
+       "x": 52,
+       "y": 13,
+       "w": 116,
+       "h": 32
+      },
+      "c": "rgb(0, 0, 0)",
+      "op": "1"
+     },
+     {
+      "a": "Редактор",
+      "r": {
+       "x": 174,
+       "y": 20,
+       "w": 88,
+       "h": 24
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Отменить",
+      "r": {
+       "x": 1143,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(130, 139, 149)",
+      "op": "0.3"
+     },
+     {
+      "a": "Повторить",
+      "r": {
+       "x": 1173,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(130, 139, 149)",
+      "op": "0.3"
+     },
+     {
+      "a": "Добавить",
+      "r": {
+       "x": 1214,
+       "y": 15,
+       "w": 99,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Переключить на тёмную те",
+      "r": {
+       "x": 1326,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Исходный код на GitHub",
+      "r": {
+       "x": 1356,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     }
+    ]
+   },
+   "docW": 1440,
+   "winW": 1440
+  },
+  "bubble": [
+   {
+    "r": {
+     "x": 1143,
+     "y": 14,
+     "w": 169,
+     "h": 28
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Отменить",
+      "x": 1143,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Повторить",
+      "x": 1173,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 1207,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Добавить",
+      "x": 1214,
+      "w": 98,
+      "h": 28
+     }
+    ]
+   },
+   {
+    "r": {
+     "x": 242,
+     "y": 119,
+     "w": 426,
+     "h": 38
+    },
+    "bg": "rgb(255, 255, 255)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Улучшить",
+      "x": 247,
+      "w": 98,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 352,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Абзац",
+      "x": 359,
+      "w": 72,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 437,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Полужирный",
+      "x": 444,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Курсив",
+      "x": 474,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Подчёркивание",
+      "x": 504,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Зачёркивание",
+      "x": 534,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Код",
+      "x": 564,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 598,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "?",
+      "x": 605,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Изображение",
+      "x": 635,
+      "w": 28,
+      "h": 28
+     }
+    ]
+   }
+  ],
+  "link": {
+   "pop": {
+    "x": 438,
+    "y": 161,
+    "w": 363,
+    "h": 38
+   },
+   "input": {
+    "x": 440,
+    "y": 163,
+    "w": 264,
+    "h": 34
+   },
+   "btns": [
+    {
+     "t": "Применить ссылку",
+     "r": {
+      "x": 704,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(255, 255, 255)"
+    },
+    {
+     "t": "Открыть в новом окне",
+     "r": {
+      "x": 741,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "t": "Удалить ссылку",
+     "r": {
+      "x": 769,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)"
+    }
+   ]
+  },
+  "slash": {
+   "r": {
+    "x": 328,
+    "y": 480,
+    "w": 229,
+    "h": 380
+   },
+   "items": 15,
+   "vh": 900
+  },
+  "handle": [
+   {
+    "x": 264,
+    "y": 376,
+    "w": 28,
+    "h": 28,
+    "vis": "1"
+   },
+   {
+    "x": 292,
+    "y": 376,
+    "w": 28,
+    "h": 28,
+    "vis": "1"
+   }
+  ],
+  "handleCount": 0
+ },
+ "E-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "pm": {
+    "r": {
+     "x": 272,
+     "y": 58,
+     "w": 896,
+     "h": 2967
+    },
+    "s": {
+     "paddingTop": "56px",
+     "paddingLeft": "56px",
+     "maxWidth": "none",
+     "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+   },
+   "bodyBg": "rgb(0, 0, 0)",
+   "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+   "h1": {
+    "r": {
+     "x": 328,
+     "y": 114,
+     "w": 784,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h2": {
+    "r": {
+     "x": 328,
+     "y": 376,
+     "w": 784,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h3": {
+    "r": {
+     "x": 328,
+     "y": 926,
+     "w": 784,
+     "h": 24
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "p": {
+    "r": {
+     "x": 328,
+     "y": 162,
+     "w": 784,
+     "h": 56
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "28px",
+     "fontWeight": "400",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "pre": {
+    "r": {
+     "x": 328,
+     "y": 1018,
+     "w": 784,
+     "h": 146
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(186, 190, 216)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderTopColor": "rgb(55, 56, 56)",
+     "borderTopWidth": "1px",
+     "borderRadius": "10px"
+    }
+   },
+   "code": {
+    "fontSize": "13px",
+    "lineHeight": "18.2px",
+    "fontWeight": "500",
+    "color": "rgb(202, 203, 204)",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+    "backgroundColor": "rgb(55, 56, 56)",
+    "borderTopColor": "rgb(55, 56, 56)",
+    "borderTopWidth": "1px",
+    "borderTopStyle": "solid",
+    "paddingLeft": "6px"
+   },
+   "table": {
+    "r": {
+     "x": 328,
+     "y": 1648,
+     "w": 322,
+     "h": 84
+    },
+    "s": {
+     "borderCollapse": "collapse",
+     "width": "322.438px",
+     "marginTop": "0px"
+    },
+    "th": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textAlign": "center"
+    },
+    "td": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px"
+    },
+    "cells": [
+     {
+      "x": 328,
+      "y": 1704,
+      "w": 75,
+      "h": 28
+     },
+     {
+      "x": 403,
+      "y": 1704,
+      "w": 178,
+      "h": 28
+     },
+     {
+      "x": 581,
+      "y": 1704,
+      "w": 70,
+      "h": 28
+     }
+    ]
+   },
+   "task": {
+    "ul": {
+     "listStyleType": "disc",
+     "paddingLeft": "24px"
+    },
+    "li": {
+     "r": {
+      "x": 352,
+      "y": 1426,
+      "w": 760,
+      "h": 52
+     },
+     "s": {
+      "display": "list-item",
+      "listStyleType": "disc"
+     }
+    },
+    "label": {
+     "x": 358,
+     "y": 1428,
+     "w": 13,
+     "h": 20
+    },
+    "div": {
+     "x": 358,
+     "y": 1450,
+     "w": 754,
+     "h": 28
+    },
+    "input": {
+     "r": {
+      "x": 358,
+      "y": 1431,
+      "w": 13,
+      "h": 13
+     },
+     "s": {
+      "appearance": "auto",
+      "width": "13px",
+      "accentColor": "auto"
+     }
+    }
+   },
+   "blockquote": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(202, 203, 204)",
+    "marginTop": "20px",
+    "marginBottom": "20px",
+    "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "borderLeftColor": "rgb(0, 86, 191)",
+    "borderLeftWidth": "4px",
+    "fontStyle": "italic",
+    "paddingLeft": "16px"
+   },
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 58
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+    "btns": [
+     {
+      "a": "Битрикс24 UI",
+      "r": {
+       "x": 52,
+       "y": 13,
+       "w": 116,
+       "h": 32
+      },
+      "c": "rgb(0, 0, 0)",
+      "op": "1"
+     },
+     {
+      "a": "Редактор",
+      "r": {
+       "x": 174,
+       "y": 20,
+       "w": 88,
+       "h": 24
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Отменить",
+      "r": {
+       "x": 1143,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(167, 169, 171)",
+      "op": "0.3"
+     },
+     {
+      "a": "Повторить",
+      "r": {
+       "x": 1173,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(167, 169, 171)",
+      "op": "0.3"
+     },
+     {
+      "a": "Добавить",
+      "r": {
+       "x": 1214,
+       "y": 15,
+       "w": 99,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Переключить на светлую т",
+      "r": {
+       "x": 1326,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Исходный код на GitHub",
+      "r": {
+       "x": 1356,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     }
+    ]
+   },
+   "docW": 1440,
+   "winW": 1440
+  },
+  "bubble": [
+   {
+    "r": {
+     "x": 1143,
+     "y": 14,
+     "w": 169,
+     "h": 28
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Отменить",
+      "x": 1143,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Повторить",
+      "x": 1173,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 1207,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Добавить",
+      "x": 1214,
+      "w": 98,
+      "h": 28
+     }
+    ]
+   },
+   {
+    "r": {
+     "x": 242,
+     "y": 119,
+     "w": 426,
+     "h": 38
+    },
+    "bg": "rgb(38, 38, 38)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Улучшить",
+      "x": 247,
+      "w": 98,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 352,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Абзац",
+      "x": 359,
+      "w": 72,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 437,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Полужирный",
+      "x": 444,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Курсив",
+      "x": 474,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Подчёркивание",
+      "x": 504,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Зачёркивание",
+      "x": 534,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Код",
+      "x": 564,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 598,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "?",
+      "x": 605,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Изображение",
+      "x": 635,
+      "w": 28,
+      "h": 28
+     }
+    ]
+   }
+  ],
+  "link": {
+   "pop": {
+    "x": 438,
+    "y": 161,
+    "w": 363,
+    "h": 38
+   },
+   "input": {
+    "x": 440,
+    "y": 163,
+    "w": 264,
+    "h": 34
+   },
+   "btns": [
+    {
+     "t": "Применить ссылку",
+     "r": {
+      "x": 704,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(38, 38, 38)"
+    },
+    {
+     "t": "Открыть в новом окне",
+     "r": {
+      "x": 741,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "t": "Удалить ссылку",
+     "r": {
+      "x": 769,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "slash": {
+   "r": {
+    "x": 328,
+    "y": 480,
+    "w": 229,
+    "h": 380
+   },
+   "items": 15,
+   "vh": 900
+  },
+  "handle": [
+   {
+    "x": 264,
+    "y": 376,
+    "w": 28,
+    "h": 28,
+    "vis": "1"
+   },
+   {
+    "x": 292,
+    "y": 376,
+    "w": 28,
+    "h": 28,
+    "vis": "1"
+   }
+  ],
+  "handleCount": 0
+ },
+ "E-t-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(238, 242, 244)",
+   "overflowX": 0
+  },
+  "m": {
+   "pm": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 768,
+     "h": 2953
+    },
+    "s": {
+     "paddingTop": "56px",
+     "paddingLeft": "56px",
+     "maxWidth": "none",
+     "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+   },
+   "bodyBg": "rgb(238, 242, 244)",
+   "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+   "h1": {
+    "r": {
+     "x": 56,
+     "y": 114,
+     "w": 656,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h2": {
+    "r": {
+     "x": 56,
+     "y": 376,
+     "w": 656,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h3": {
+    "r": {
+     "x": 56,
+     "y": 883,
+     "w": 656,
+     "h": 24
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "p": {
+    "r": {
+     "x": 56,
+     "y": 162,
+     "w": 656,
+     "h": 56
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "28px",
+     "fontWeight": "400",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "pre": {
+    "r": {
+     "x": 56,
+     "y": 975,
+     "w": 656,
+     "h": 146
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(144, 164, 174)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+     "backgroundColor": "rgb(250, 250, 250)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderTopColor": "rgb(237, 238, 240)",
+     "borderTopWidth": "1px",
+     "borderRadius": "10px"
+    }
+   },
+   "code": {
+    "fontSize": "13px",
+    "lineHeight": "18.2px",
+    "fontWeight": "500",
+    "color": "rgb(82, 92, 105)",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+    "backgroundColor": "rgb(237, 238, 240)",
+    "borderTopColor": "rgb(237, 238, 240)",
+    "borderTopWidth": "1px",
+    "borderTopStyle": "solid",
+    "paddingLeft": "6px"
+   },
+   "table": {
+    "r": {
+     "x": 56,
+     "y": 1605,
+     "w": 322,
+     "h": 84
+    },
+    "s": {
+     "borderCollapse": "collapse",
+     "width": "322.438px",
+     "marginTop": "0px"
+    },
+    "th": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textAlign": "center"
+    },
+    "td": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px"
+    },
+    "cells": [
+     {
+      "x": 56,
+      "y": 1661,
+      "w": 75,
+      "h": 28
+     },
+     {
+      "x": 131,
+      "y": 1661,
+      "w": 178,
+      "h": 28
+     },
+     {
+      "x": 309,
+      "y": 1661,
+      "w": 70,
+      "h": 28
+     }
+    ]
+   },
+   "task": {
+    "ul": {
+     "listStyleType": "disc",
+     "paddingLeft": "24px"
+    },
+    "li": {
+     "r": {
+      "x": 80,
+      "y": 1383,
+      "w": 632,
+      "h": 52
+     },
+     "s": {
+      "display": "list-item",
+      "listStyleType": "disc"
+     }
+    },
+    "label": {
+     "x": 86,
+     "y": 1385,
+     "w": 13,
+     "h": 20
+    },
+    "div": {
+     "x": 86,
+     "y": 1407,
+     "w": 626,
+     "h": 28
+    },
+    "input": {
+     "r": {
+      "x": 86,
+      "y": 1388,
+      "w": 13,
+      "h": 13
+     },
+     "s": {
+      "appearance": "auto",
+      "width": "13px",
+      "accentColor": "auto"
+     }
+    }
+   },
+   "blockquote": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(82, 92, 105)",
+    "marginTop": "20px",
+    "marginBottom": "20px",
+    "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "borderLeftColor": "rgb(1, 84, 200)",
+    "borderLeftWidth": "4px",
+    "fontStyle": "italic",
+    "paddingLeft": "16px"
+   },
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 768,
+     "h": 58
+    },
+    "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+    "btns": [
+     {
+      "a": "Битрикс24 UI",
+      "r": {
+       "x": 52,
+       "y": 13,
+       "w": 116,
+       "h": 32
+      },
+      "c": "rgb(0, 0, 0)",
+      "op": "1"
+     },
+     {
+      "a": "Редактор",
+      "r": {
+       "x": 174,
+       "y": 20,
+       "w": 88,
+       "h": 24
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Отменить",
+      "r": {
+       "x": 471,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(130, 139, 149)",
+      "op": "0.3"
+     },
+     {
+      "a": "Повторить",
+      "r": {
+       "x": 501,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(130, 139, 149)",
+      "op": "0.3"
+     },
+     {
+      "a": "Добавить",
+      "r": {
+       "x": 542,
+       "y": 15,
+       "w": 99,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Переключить на тёмную те",
+      "r": {
+       "x": 654,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Исходный код на GitHub",
+      "r": {
+       "x": 684,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     }
+    ]
+   },
+   "docW": 768,
+   "winW": 768
+  },
+  "bubble": [
+   {
+    "r": {
+     "x": 471,
+     "y": 14,
+     "w": 169,
+     "h": 28
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Отменить",
+      "x": 471,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Повторить",
+      "x": 501,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 535,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Добавить",
+      "x": 542,
+      "w": 98,
+      "h": 28
+     }
+    ]
+   },
+   {
+    "r": {
+     "x": 8,
+     "y": 120,
+     "w": 426,
+     "h": 38
+    },
+    "bg": "rgb(255, 255, 255)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Улучшить",
+      "x": 13,
+      "w": 98,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 117,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Абзац",
+      "x": 124,
+      "w": 72,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 203,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Полужирный",
+      "x": 210,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Курсив",
+      "x": 240,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Подчёркивание",
+      "x": 270,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Зачёркивание",
+      "x": 300,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Код",
+      "x": 330,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 364,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "?",
+      "x": 371,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Изображение",
+      "x": 401,
+      "w": 28,
+      "h": 28
+     }
+    ]
+   }
+  ],
+  "link": {
+   "pop": {
+    "x": 204,
+    "y": 161,
+    "w": 363,
+    "h": 38
+   },
+   "input": {
+    "x": 206,
+    "y": 163,
+    "w": 264,
+    "h": 34
+   },
+   "btns": [
+    {
+     "t": "Применить ссылку",
+     "r": {
+      "x": 470,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(255, 255, 255)"
+    },
+    {
+     "t": "Открыть в новом окне",
+     "r": {
+      "x": 507,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "t": "Удалить ссылку",
+     "r": {
+      "x": 535,
+      "y": 166,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)"
+    }
+   ]
+  },
+  "slash": {
+   "r": {
+    "x": 56,
+    "y": 554,
+    "w": 229,
+    "h": 429
+   },
+   "items": 15,
+   "vh": 1024
+  },
+  "handle": [
+   {
+    "x": -8,
+    "y": 376,
+    "w": 28,
+    "h": 28,
+    "vis": "1"
+   },
+   {
+    "x": 20,
+    "y": 376,
+    "w": 28,
+    "h": 28,
+    "vis": "1"
+   }
+  ],
+  "handleCount": 0
+ },
+ "E-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(238, 242, 244)",
+   "overflowX": 0
+  },
+  "m": {
+   "pm": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 3234
+    },
+    "s": {
+     "paddingTop": "16px",
+     "paddingLeft": "16px",
+     "maxWidth": "none",
+     "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+   },
+   "bodyBg": "rgb(238, 242, 244)",
+   "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 74,
+     "w": 358,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h2": {
+    "r": {
+     "x": 16,
+     "y": 420,
+     "w": 358,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h3": {
+    "r": {
+     "x": 16,
+     "y": 791,
+     "w": 358,
+     "h": 24
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "p": {
+    "r": {
+     "x": 16,
+     "y": 122,
+     "w": 358,
+     "h": 84
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "28px",
+     "fontWeight": "400",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "pre": {
+    "r": {
+     "x": 16,
+     "y": 911,
+     "w": 358,
+     "h": 194
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(144, 164, 174)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+     "backgroundColor": "rgb(250, 250, 250)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderTopColor": "rgb(237, 238, 240)",
+     "borderTopWidth": "1px",
+     "borderRadius": "10px"
+    }
+   },
+   "code": {
+    "fontSize": "13px",
+    "lineHeight": "18.2px",
+    "fontWeight": "500",
+    "color": "rgb(82, 92, 105)",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+    "backgroundColor": "rgb(237, 238, 240)",
+    "borderTopColor": "rgb(237, 238, 240)",
+    "borderTopWidth": "1px",
+    "borderTopStyle": "solid",
+    "paddingLeft": "6px"
+   },
+   "table": {
+    "r": {
+     "x": 16,
+     "y": 1617,
+     "w": 322,
+     "h": 84
+    },
+    "s": {
+     "borderCollapse": "collapse",
+     "width": "322.438px",
+     "marginTop": "0px"
+    },
+    "th": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textAlign": "center"
+    },
+    "td": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(82, 92, 105)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px"
+    },
+    "cells": [
+     {
+      "x": 16,
+      "y": 1673,
+      "w": 75,
+      "h": 28
+     },
+     {
+      "x": 91,
+      "y": 1673,
+      "w": 178,
+      "h": 28
+     },
+     {
+      "x": 269,
+      "y": 1673,
+      "w": 70,
+      "h": 28
+     }
+    ]
+   },
+   "task": {
+    "ul": {
+     "listStyleType": "disc",
+     "paddingLeft": "24px"
+    },
+    "li": {
+     "r": {
+      "x": 40,
+      "y": 1367,
+      "w": 334,
+      "h": 52
+     },
+     "s": {
+      "display": "list-item",
+      "listStyleType": "disc"
+     }
+    },
+    "label": {
+     "x": 46,
+     "y": 1369,
+     "w": 13,
+     "h": 20
+    },
+    "div": {
+     "x": 46,
+     "y": 1391,
+     "w": 328,
+     "h": 28
+    },
+    "input": {
+     "r": {
+      "x": 46,
+      "y": 1372,
+      "w": 13,
+      "h": 13
+     },
+     "s": {
+      "appearance": "auto",
+      "width": "13px",
+      "accentColor": "auto"
+     }
+    }
+   },
+   "blockquote": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(82, 92, 105)",
+    "marginTop": "20px",
+    "marginBottom": "20px",
+    "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "borderLeftColor": "rgb(1, 84, 200)",
+    "borderLeftWidth": "4px",
+    "fontStyle": "italic",
+    "paddingLeft": "16px"
+   },
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+    "btns": [
+     {
+      "a": "Битрикс24 UI",
+      "r": {
+       "x": 12,
+       "y": 13,
+       "w": 116,
+       "h": 32
+      },
+      "c": "rgb(0, 0, 0)",
+      "op": "1"
+     },
+     {
+      "a": "Редактор",
+      "r": {
+       "x": 134,
+       "y": 20,
+       "w": 88,
+       "h": 24
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Отменить",
+      "r": {
+       "x": 234,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(130, 139, 149)",
+      "op": "0.3"
+     },
+     {
+      "a": "Повторить",
+      "r": {
+       "x": 264,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(130, 139, 149)",
+      "op": "0.3"
+     },
+     {
+      "a": "Добавить",
+      "r": {
+       "x": 305,
+       "y": 15,
+       "w": 99,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Переключить на тёмную те",
+      "r": {
+       "x": 417,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     },
+     {
+      "a": "Исходный код на GitHub",
+      "r": {
+       "x": 447,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "c": "rgb(130, 139, 149)",
+      "op": "1"
+     }
+    ]
+   },
+   "docW": 390,
+   "winW": 390
+  },
+  "bubble": [
+   {
+    "r": {
+     "x": 233,
+     "y": 14,
+     "w": 169,
+     "h": 28
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Отменить",
+      "x": 233,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Повторить",
+      "x": 263,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 297,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Добавить",
+      "x": 304,
+      "w": 98,
+      "h": 28
+     }
+    ]
+   },
+   {
+    "r": {
+     "x": 8,
+     "y": 79,
+     "w": 426,
+     "h": 38
+    },
+    "bg": "rgb(255, 255, 255)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Улучшить",
+      "x": 13,
+      "w": 98,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 117,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Абзац",
+      "x": 124,
+      "w": 72,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 203,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Полужирный",
+      "x": 210,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Курсив",
+      "x": 240,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Подчёркивание",
+      "x": 270,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Зачёркивание",
+      "x": 300,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Код",
+      "x": 330,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 364,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "?",
+      "x": 371,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Изображение",
+      "x": 401,
+      "w": 28,
+      "h": 28
+     }
+    ]
+   }
+  ],
+  "link": {
+   "pop": {
+    "x": 19,
+    "y": 121,
+    "w": 363,
+    "h": 38
+   },
+   "input": {
+    "x": 21,
+    "y": 123,
+    "w": 264,
+    "h": 34
+   },
+   "btns": [
+    {
+     "t": "Применить ссылку",
+     "r": {
+      "x": 285,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(255, 255, 255)"
+    },
+    {
+     "t": "Открыть в новом окне",
+     "r": {
+      "x": 322,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)"
+    },
+    {
+     "t": "Удалить ссылку",
+     "r": {
+      "x": 350,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(255, 255, 255, 0)"
+    }
+   ]
+  },
+  "slash": {
+   "r": {
+    "x": 16,
+    "y": 453,
+    "w": 229,
+    "h": 357
+   },
+   "items": 15,
+   "vh": 844
+  },
+  "handle": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": "1"
+   },
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": "1"
+   }
+  ],
+  "handleCount": 0
+ },
+ "E-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "pm": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 390,
+     "h": 3234
+    },
+    "s": {
+     "paddingTop": "16px",
+     "paddingLeft": "16px",
+     "maxWidth": "none",
+     "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+   },
+   "bodyBg": "rgb(0, 0, 0)",
+   "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 74,
+     "w": 358,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h2": {
+    "r": {
+     "x": 16,
+     "y": 420,
+     "w": 358,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h3": {
+    "r": {
+     "x": 16,
+     "y": 791,
+     "w": 358,
+     "h": 24
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "p": {
+    "r": {
+     "x": 16,
+     "y": 122,
+     "w": 358,
+     "h": 84
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "28px",
+     "fontWeight": "400",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "pre": {
+    "r": {
+     "x": 16,
+     "y": 911,
+     "w": 358,
+     "h": 194
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(186, 190, 216)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderTopColor": "rgb(55, 56, 56)",
+     "borderTopWidth": "1px",
+     "borderRadius": "10px"
+    }
+   },
+   "code": {
+    "fontSize": "13px",
+    "lineHeight": "18.2px",
+    "fontWeight": "500",
+    "color": "rgb(202, 203, 204)",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+    "backgroundColor": "rgb(55, 56, 56)",
+    "borderTopColor": "rgb(55, 56, 56)",
+    "borderTopWidth": "1px",
+    "borderTopStyle": "solid",
+    "paddingLeft": "6px"
+   },
+   "table": {
+    "r": {
+     "x": 16,
+     "y": 1617,
+     "w": 322,
+     "h": 84
+    },
+    "s": {
+     "borderCollapse": "collapse",
+     "width": "322.438px",
+     "marginTop": "0px"
+    },
+    "th": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textAlign": "center"
+    },
+    "td": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px"
+    },
+    "cells": [
+     {
+      "x": 16,
+      "y": 1673,
+      "w": 75,
+      "h": 28
+     },
+     {
+      "x": 91,
+      "y": 1673,
+      "w": 178,
+      "h": 28
+     },
+     {
+      "x": 269,
+      "y": 1673,
+      "w": 70,
+      "h": 28
+     }
+    ]
+   },
+   "task": {
+    "ul": {
+     "listStyleType": "disc",
+     "paddingLeft": "24px"
+    },
+    "li": {
+     "r": {
+      "x": 40,
+      "y": 1367,
+      "w": 334,
+      "h": 52
+     },
+     "s": {
+      "display": "list-item",
+      "listStyleType": "disc"
+     }
+    },
+    "label": {
+     "x": 46,
+     "y": 1369,
+     "w": 13,
+     "h": 20
+    },
+    "div": {
+     "x": 46,
+     "y": 1391,
+     "w": 328,
+     "h": 28
+    },
+    "input": {
+     "r": {
+      "x": 46,
+      "y": 1372,
+      "w": 13,
+      "h": 13
+     },
+     "s": {
+      "appearance": "auto",
+      "width": "13px",
+      "accentColor": "auto"
+     }
+    }
+   },
+   "blockquote": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(202, 203, 204)",
+    "marginTop": "20px",
+    "marginBottom": "20px",
+    "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "borderLeftColor": "rgb(0, 86, 191)",
+    "borderLeftWidth": "4px",
+    "fontStyle": "italic",
+    "paddingLeft": "16px"
+   },
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 58
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+    "btns": [
+     {
+      "a": "Битрикс24 UI",
+      "r": {
+       "x": 12,
+       "y": 13,
+       "w": 116,
+       "h": 32
+      },
+      "c": "rgb(0, 0, 0)",
+      "op": "1"
+     },
+     {
+      "a": "Редактор",
+      "r": {
+       "x": 134,
+       "y": 20,
+       "w": 88,
+       "h": 24
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Отменить",
+      "r": {
+       "x": 234,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(167, 169, 171)",
+      "op": "0.3"
+     },
+     {
+      "a": "Повторить",
+      "r": {
+       "x": 264,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(167, 169, 171)",
+      "op": "0.3"
+     },
+     {
+      "a": "Добавить",
+      "r": {
+       "x": 305,
+       "y": 15,
+       "w": 99,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Переключить на светлую т",
+      "r": {
+       "x": 417,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Исходный код на GitHub",
+      "r": {
+       "x": 447,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     }
+    ]
+   },
+   "docW": 390,
+   "winW": 390
+  },
+  "bubble": [
+   {
+    "r": {
+     "x": 233,
+     "y": 14,
+     "w": 169,
+     "h": 28
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Отменить",
+      "x": 233,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Повторить",
+      "x": 263,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 297,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Добавить",
+      "x": 304,
+      "w": 98,
+      "h": 28
+     }
+    ]
+   },
+   {
+    "r": {
+     "x": 8,
+     "y": 79,
+     "w": 426,
+     "h": 38
+    },
+    "bg": "rgb(38, 38, 38)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Улучшить",
+      "x": 13,
+      "w": 98,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 117,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Абзац",
+      "x": 124,
+      "w": 72,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 203,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Полужирный",
+      "x": 210,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Курсив",
+      "x": 240,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Подчёркивание",
+      "x": 270,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Зачёркивание",
+      "x": 300,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Код",
+      "x": 330,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 364,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "?",
+      "x": 371,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Изображение",
+      "x": 401,
+      "w": 28,
+      "h": 28
+     }
+    ]
+   }
+  ],
+  "link": {
+   "pop": {
+    "x": 19,
+    "y": 121,
+    "w": 363,
+    "h": 38
+   },
+   "input": {
+    "x": 21,
+    "y": 123,
+    "w": 264,
+    "h": 34
+   },
+   "btns": [
+    {
+     "t": "Применить ссылку",
+     "r": {
+      "x": 285,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(38, 38, 38)"
+    },
+    {
+     "t": "Открыть в новом окне",
+     "r": {
+      "x": 322,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "t": "Удалить ссылку",
+     "r": {
+      "x": 350,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "slash": {
+   "r": {
+    "x": 16,
+    "y": 453,
+    "w": 229,
+    "h": 357
+   },
+   "items": 15,
+   "vh": 844
+  },
+  "handle": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": "1"
+   },
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": "1"
+   }
+  ],
+  "handleCount": 0
+ },
+ "E-s-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(0, 0, 0)",
+   "overflowX": 0
+  },
+  "m": {
+   "pm": {
+    "r": {
+     "x": 0,
+     "y": 58,
+     "w": 320,
+     "h": 3495
+    },
+    "s": {
+     "paddingTop": "16px",
+     "paddingLeft": "16px",
+     "maxWidth": "none",
+     "backgroundColor": "rgba(0, 0, 0, 0)"
+    }
+   },
+   "bodyBg": "rgb(0, 0, 0)",
+   "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+   "h1": {
+    "r": {
+     "x": 16,
+     "y": 74,
+     "w": 288,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "22px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h2": {
+    "r": {
+     "x": 16,
+     "y": 476,
+     "w": 288,
+     "h": 28
+    },
+    "t": {
+     "fontSize": "18px",
+     "lineHeight": "28px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "h3": {
+    "r": {
+     "x": 16,
+     "y": 808,
+     "w": 288,
+     "h": 24
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "p": {
+    "r": {
+     "x": 16,
+     "y": 122,
+     "w": 288,
+     "h": 112
+    },
+    "t": {
+     "fontSize": "16px",
+     "lineHeight": "28px",
+     "fontWeight": "400",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    }
+   },
+   "pre": {
+    "r": {
+     "x": 16,
+     "y": 928,
+     "w": 288,
+     "h": 242
+    },
+    "t": {
+     "fontSize": "13px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(186, 190, 216)",
+     "marginTop": "20px",
+     "marginBottom": "20px",
+     "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderTopColor": "rgb(55, 56, 56)",
+     "borderTopWidth": "1px",
+     "borderRadius": "10px"
+    }
+   },
+   "code": {
+    "fontSize": "13px",
+    "lineHeight": "18.2px",
+    "fontWeight": "500",
+    "color": "rgb(202, 203, 204)",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace",
+    "backgroundColor": "rgb(55, 56, 56)",
+    "borderTopColor": "rgb(55, 56, 56)",
+    "borderTopWidth": "1px",
+    "borderTopStyle": "solid",
+    "paddingLeft": "6px"
+   },
+   "table": {
+    "r": {
+     "x": 16,
+     "y": 1682,
+     "w": 288,
+     "h": 140
+    },
+    "s": {
+     "borderCollapse": "collapse",
+     "width": "288px",
+     "marginTop": "0px"
+    },
+    "th": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "700",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textAlign": "center"
+    },
+    "td": {
+     "fontSize": "16px",
+     "lineHeight": "24px",
+     "fontWeight": "400",
+     "color": "rgb(202, 203, 204)",
+     "marginTop": "0px",
+     "marginBottom": "0px",
+     "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+     "paddingTop": "0px",
+     "paddingLeft": "0px",
+     "borderTopWidth": "0px",
+     "borderBottomWidth": "0px"
+    },
+    "cells": [
+     {
+      "x": 16,
+      "y": 1766,
+      "w": 75,
+      "h": 56
+     },
+     {
+      "x": 91,
+      "y": 1766,
+      "w": 149,
+      "h": 56
+     },
+     {
+      "x": 240,
+      "y": 1766,
+      "w": 64,
+      "h": 56
+     }
+    ]
+   },
+   "task": {
+    "ul": {
+     "listStyleType": "disc",
+     "paddingLeft": "24px"
+    },
+    "li": {
+     "r": {
+      "x": 40,
+      "y": 1432,
+      "w": 264,
+      "h": 52
+     },
+     "s": {
+      "display": "list-item",
+      "listStyleType": "disc"
+     }
+    },
+    "label": {
+     "x": 46,
+     "y": 1434,
+     "w": 13,
+     "h": 20
+    },
+    "div": {
+     "x": 46,
+     "y": 1456,
+     "w": 258,
+     "h": 28
+    },
+    "input": {
+     "r": {
+      "x": 46,
+      "y": 1437,
+      "w": 13,
+      "h": 13
+     },
+     "s": {
+      "appearance": "auto",
+      "width": "13px",
+      "accentColor": "auto"
+     }
+    }
+   },
+   "blockquote": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(202, 203, 204)",
+    "marginTop": "20px",
+    "marginBottom": "20px",
+    "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Ubuntu, \"Helvetica Neue\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "borderLeftColor": "rgb(0, 86, 191)",
+    "borderLeftWidth": "4px",
+    "fontStyle": "italic",
+    "paddingLeft": "16px"
+   },
+   "header": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 320,
+     "h": 58
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.75)",
+    "btns": [
+     {
+      "a": "Битрикс24 UI",
+      "r": {
+       "x": 12,
+       "y": 13,
+       "w": 116,
+       "h": 32
+      },
+      "c": "rgb(0, 0, 0)",
+      "op": "1"
+     },
+     {
+      "a": "Редактор",
+      "r": {
+       "x": 134,
+       "y": 20,
+       "w": 88,
+       "h": 24
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Отменить",
+      "r": {
+       "x": 234,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(167, 169, 171)",
+      "op": "0.3"
+     },
+     {
+      "a": "Повторить",
+      "r": {
+       "x": 264,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": true,
+      "c": "rgb(167, 169, 171)",
+      "op": "0.3"
+     },
+     {
+      "a": "Добавить",
+      "r": {
+       "x": 305,
+       "y": 15,
+       "w": 99,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Переключить на светлую т",
+      "r": {
+       "x": 417,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "dis": false,
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     },
+     {
+      "a": "Исходный код на GitHub",
+      "r": {
+       "x": 447,
+       "y": 15,
+       "w": 28,
+       "h": 28
+      },
+      "c": "rgb(167, 169, 171)",
+      "op": "1"
+     }
+    ]
+   },
+   "docW": 320,
+   "winW": 320
+  },
+  "bubble": [
+   {
+    "r": {
+     "x": 233,
+     "y": 14,
+     "w": 169,
+     "h": 28
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Отменить",
+      "x": 233,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Повторить",
+      "x": 263,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 297,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Добавить",
+      "x": 304,
+      "w": 98,
+      "h": 28
+     }
+    ]
+   },
+   {
+    "r": {
+     "x": 8,
+     "y": 80,
+     "w": 426,
+     "h": 38
+    },
+    "bg": "rgb(38, 38, 38)",
+    "sh": "none",
+    "items": [
+     {
+      "a": "Улучшить",
+      "x": 13,
+      "w": 98,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 117,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Абзац",
+      "x": 124,
+      "w": 72,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 203,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "Полужирный",
+      "x": 210,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Курсив",
+      "x": 240,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Подчёркивание",
+      "x": 270,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Зачёркивание",
+      "x": 300,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Код",
+      "x": 330,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "|",
+      "x": 364,
+      "w": 1,
+      "h": 28
+     },
+     {
+      "a": "?",
+      "x": 371,
+      "w": 28,
+      "h": 28
+     },
+     {
+      "a": "Изображение",
+      "x": 401,
+      "w": 28,
+      "h": 28
+     }
+    ]
+   }
+  ],
+  "link": {
+   "pop": {
+    "x": 8,
+    "y": 121,
+    "w": 363,
+    "h": 38
+   },
+   "input": {
+    "x": 10,
+    "y": 123,
+    "w": 264,
+    "h": 34
+   },
+   "btns": [
+    {
+     "t": "Применить ссылку",
+     "r": {
+      "x": 274,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgb(38, 38, 38)"
+    },
+    {
+     "t": "Открыть в новом окне",
+     "r": {
+      "x": 311,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "t": "Удалить ссылку",
+     "r": {
+      "x": 339,
+      "y": 126,
+      "w": 28,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  "slash": {
+   "r": {
+    "x": 16,
+    "y": 331,
+    "w": 229,
+    "h": 276
+   },
+   "items": 15,
+   "vh": 640
+  },
+  "handle": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": "1"
+   },
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "vis": "1"
+   }
+  ],
+  "handleCount": 0
+ },
+ "room": "Битрикс24 UI\nРедактор\nСовместный документ\n\nВладелец этого редактора пока не подключил сервер совместных документов.\n\nОткрыть личный редактор"
+}
