@@ -25,7 +25,11 @@ async function run(urls) {
     page.on('pageerror', e => errors.push(String(e)))
     const response = await page.goto(url, { waitUntil: 'networkidle' })
     // Тема часто задаётся классом, а не системной настройкой
-    await page.evaluate(t => document.documentElement.classList.toggle('dark', t === 'dark'), theme)
+    await page.evaluate((t) => {
+      const c = document.documentElement.classList
+      c.remove('light', 'dark')
+      c.add(t)
+    }, theme)
     rows.push({ url, width, theme, status: response?.status(), errors, ...(await page.evaluate(overflow)) })
     await page.screenshot({ path: `shots/${encodeURIComponent(url)}-${width}-${theme}.png` })
     await context.close()
@@ -35,7 +39,9 @@ async function run(urls) {
 }
 ```
 
-Проверьте, как тема включается в проверяемом приложении: класс `dark` на `html`, атрибут или сохранённая настройка. Снимок подтверждает, что тема действительно сменилась.
+Проверьте, как тема включается в проверяемом приложении: класс `dark` на `html`, атрибут или сохранённая настройка. Класс противоположной темы снимайте: у части приложений на `html` стоит `light`, и добавленный рядом `dark` даёт смесь двух тем. Снимок подтверждает, что тема действительно сменилась.
+
+Матрица из 8 ширин и 2 тем на каждый маршрут — полный охват. Когда времени мало, сначала снимите 390 и 1440 в обеих темах на всех маршрутах, затем остальные ширины на маршрутах с таблицами, формами и оверлеями; несделанные ячейки запишите как «не проверено».
 
 ## Горизонтальная прокрутка и элементы за краем (`DQ-LAY-01`, `DQ-LAY-02`)
 
@@ -49,6 +55,8 @@ function overflow() {
     if (!r.width || !r.height) continue
     const style = getComputedStyle(el)
     if (style.visibility === 'hidden' || style.display === 'none') continue
+    // служебный текст для экранного диктора (sr-only) и точки в 1–2 px — не содержимое
+    if (r.width <= 2 || r.height <= 2 || (style.clip !== 'auto' && style.position === 'absolute')) continue
     if (r.right > vw + 1 || r.left < -1) {
       // элемент внутри собственной прокручиваемой области — не нарушение (DQ-LAY-03)
       let p = el.parentElement, scrolled = false
@@ -64,17 +72,21 @@ function overflow() {
 }
 ```
 
-`pageOverflow: true` — нарушение `DQ-LAY-01`. Список `offenders` показывает, какой элемент его вызывает.
+`pageOverflow: true` — нарушение `DQ-LAY-01`. Список `offenders` показывает, какой элемент его вызывает. Сам по себе список при `pageOverflow: false` — повод посмотреть на снимок, а не нарушение: в него попадают декоративные и сдвинутые за край элементы. Нарушение `DQ-LAY-02` — когда на снимке срезан текст или кнопка.
 
 ## Контраст (`DQ-CLR-01` — `DQ-CLR-04`)
 
 ```js
 function contrast(selector) {
+  // холст переводит в sRGB любой цвет, который понимает браузер: rgb(), oklch(), color-mix()
+  const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   const parse = (c) => {
-    const m = c.match(/rgba?\(([^)]+)\)/)
-    if (!m) return null
-    const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number)
-    return { r, g, b, a }
+    ctx.clearRect(0, 0, 1, 1)
+    ctx.fillStyle = '#000'
+    ctx.fillStyle = c
+    ctx.fillRect(0, 0, 1, 1)
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data
+    return a ? { r: r * 255 / a, g: g * 255 / a, b: b * 255 / a, a: a / 255 } : { r: 0, g: 0, b: 0, a: 0 }
   }
   const lum = ({ r, g, b }) => {
     const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
@@ -106,7 +118,39 @@ function contrast(selector) {
 }
 ```
 
-Ограничения: фрагмент понимает цвета в виде `rgb()` и `rgba()`; фон-градиент, картинку и цвет в `oklch()` или `color-mix()` он не разберёт — такие пары замеряйте пипеткой по снимку. Для состояний сначала приведите элемент в состояние: `page.hover(selector)`, `page.focus(selector)`, переход на страницу активного пункта.
+Ограничения: фон-градиент и картинку фрагмент не разберёт — такие пары замеряйте пипеткой по снимку. Белый текст на прозрачном фоне с результатом около 1:1 — признак потерянной заливки состояния (`DQ-CLR-07`): сверьте со снимком. Для состояний сначала приведите элемент в состояние: `page.hover(selector)`, `page.focus(selector)`, переход на страницу активного пункта.
+
+### Контраст по пикселям снимка
+
+Расчёт по стилям показывает, что задумано; снимок — что получилось. Для значимого дефекта подтвердите число по пикселям: самый тёмный и самый светлый цвет в области элемента.
+
+```js
+async function pixelContrast(page, selector) {
+  const png = await page.locator(selector).first().screenshot()
+  const probe = await page.context().newPage()
+  const result = await probe.evaluate(async (src) => {
+    const img = new Image()
+    img.src = src
+    await img.decode()
+    const c = document.createElement('canvas')
+    c.width = img.width; c.height = img.height
+    const ctx = c.getContext('2d')
+    ctx.drawImage(img, 0, 0)
+    const d = ctx.getImageData(0, 0, c.width, c.height).data
+    const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
+    const lums = []
+    for (let i = 0; i < d.length; i += 4) lums.push(0.2126 * f(d[i]) + 0.7152 * f(d[i + 1]) + 0.0722 * f(d[i + 2]))
+    lums.sort((x, y) => x - y)
+    // 2-й и 98-й процентили: без единичных пикселей сглаживания
+    const lo = lums[Math.floor(lums.length * 0.02)], hi = lums[Math.floor(lums.length * 0.98)]
+    return { ratio: Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100, pixels: lums.length }
+  }, 'data:image/png;base64,' + png.toString('base64'))
+  await probe.close()
+  return { selector, ...result }
+}
+```
+
+Берите селектор самого текста, а не строки с иконками и рамками: посторонние цвета завышают число. Результат около 1 — текст на снимке не отличим от фона.
 
 Сплошная проверка обычного состояния — axe-core:
 
@@ -134,6 +178,27 @@ function touchTargets(min = 44) {
 ```
 
 Запускайте на ширине меньше 768. Ссылка внутри абзаца текста — исключение WCAG: её высоту задаёт строка. Перед тем как записать нарушение, проверьте, не расширена ли область нажатия псевдоэлементом или отступом родителя.
+
+## Что лежит поверх действия (`DQ-FUN-07`, `DQ-NTF-03`)
+
+```js
+function covered(selector) {
+  const sel = selector || 'button, a[href], [role="tab"], [role="switch"], input:not([type="hidden"]), select, textarea'
+  const out = []
+  for (const el of document.querySelectorAll(sel)) {
+    const r = el.getBoundingClientRect()
+    if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+    if (top && top !== el && !el.contains(top) && !top.contains(el)) {
+      const by = top.closest('[role="alert"], [role="status"], [role="dialog"], [data-slot="viewport"], li') || top
+      out.push({ name: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 40), by: (by.textContent || '').trim().slice(0, 40) })
+    }
+  }
+  return out
+}
+```
+
+Запускайте в чистом браузере сразу после загрузки, ни на что не отвечая, на 1440 и на 390. Непустой список — действия, до которых посетитель не дотянется, пока не закроет чужой элемент; `by` показывает, какой.
 
 ## Удержание фокуса в оверлее (`DQ-OVL-06`, `DQ-OVL-07`)
 
@@ -185,6 +250,36 @@ function overlayMode(dialogSelector = '[role="dialog"]') {
 На странице бывает несколько элементов с `role="dialog"` (например, полоса согласия на cookie): передавайте точный селектор проверяемого оверлея, иначе замер относится к первому найденному.
 
 Ожидание: меньше 768 px — `sheet`; от 768 — `center` у `B24Modal`, `side` у `B24Slideover`. `fits: false` — нарушение `DQ-OVL-05` на любой ширине.
+
+## Низ окна: кнопки и кромка (`DQ-OVL-16` — `DQ-OVL-19`, `DQ-OVL-22`)
+
+```js
+function overlayFooter(dialogSelector = '[role="dialog"]') {
+  const el = document.querySelector(dialogSelector)
+  if (!el) return { error: 'not open' }
+  const d = el.getBoundingClientRect()
+  const radius = parseFloat(getComputedStyle(el).borderBottomRightRadius) || 0
+  const buttons = [...el.querySelectorAll('button, a[href], [role="button"]')]
+    .map(b => ({ b, r: b.getBoundingClientRect() }))
+    .filter(({ r }) => r.width && r.height)
+  if (!buttons.length) return { error: 'no buttons' }
+  const lowest = Math.max(...buttons.map(({ r }) => r.bottom))
+  // нижний ряд: всё, что кончается не выше 8 px от самой нижней кнопки
+  const row = buttons.filter(({ r }) => lowest - r.bottom <= 8).sort((a, b) => a.r.left - b.r.left)
+  const last = row[row.length - 1].r
+  return {
+    gapBottom: Math.round(d.bottom - lowest),
+    gapRight: Math.round(d.right - last.right),
+    gapLeft: Math.round(row[0].r.left - d.left),
+    between: row.slice(1).map((x, i) => Math.round(x.r.left - row[i].r.right)),
+    radius,
+    order: row.map(({ b }) => (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 24)),
+    inFooter: row.every(({ b }) => !!b.closest('[data-slot="footer"]'))
+  }
+}
+```
+
+Норма: `gapBottom` 24 (16 ниже 640 px) — ноль означает кнопки на кромке окна; `gapRight` равен боковому отступу окна; `between` — 12; в `order` основное действие — последнее; `inFooter: true`. Число дополняет снимок окна, но не заменяет его: срез кнопки скруглением виден только глазами (`DQ-OVL-17`).
 
 ## Блокировка прокрутки под оверлеем (`DQ-OVL-08`)
 
