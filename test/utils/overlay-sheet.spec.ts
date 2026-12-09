@@ -9,8 +9,8 @@ import slideover from '../../src/theme/slideover'
  * fullscreen Modal is not a sheet. #316: without `#footer` the Modal body carries the
  * bottom padding, so buttons in the body do not sit on the window edge.
  */
-const m = (v: Record<string, unknown> = {}) => tv(modal as any)({ transition: true, ...v } as any)
-const s = (v: Record<string, unknown> = {}) => tv(slideover as any)({ transition: true, ...v } as any)
+const m = (v: Record<string, unknown> = {}): any => (tv(modal as any) as any)({ transition: true, ...v })
+const s = (v: Record<string, unknown> = {}): any => (tv(slideover as any) as any)({ transition: true, ...v })
 
 describe('overlay sheet below 768px (#298)', () => {
   it('Modal is a bottom sheet by default', () => {
@@ -71,7 +71,7 @@ describe('overlay sheet below 768px (#298)', () => {
     expect(f.body()).toContain('py-4')
     expect(f.body()).not.toContain('pb-4')
     for (const slot of ['content', 'overlay', 'body', 'footer'] as const) {
-      expect(f[slot]()).not.toContain('max-md:')
+      expect((f as any)[slot]()).not.toContain('max-md:')
     }
   })
 
