@@ -100,15 +100,17 @@ function iconOf(name?: string) {
           :icon="iconOf(link.iconName)"
           size="md"
         />
-        <B24Button
-          v-if="chatEnabled"
-          label="Спросить AI о документации"
-          icon="i-bx24-solid-robot"
-          color="air-primary-copilot"
-          size="md"
-          data-action="ask-ai"
-          @click="chatOpen = true"
-        />
+        <ClientOnly>
+          <B24Button
+            v-if="chatEnabled"
+            label="Спросить AI о документации"
+            icon="i-bx24-solid-robot"
+            color="air-primary-copilot"
+            size="md"
+            data-action="ask-ai"
+            @click="chatOpen = true"
+          />
+        </ClientOnly>
       </div>
     </B24Container>
 
