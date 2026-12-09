@@ -6,7 +6,7 @@
 
 import { ADAPTATION_RULES, TEMPLATE_LINKS, UI_PACKAGE, templateDemoUrl, templateReadmeUrl, templateRevision, templateSourceUrl } from './templates'
 import type { TemplateRecord } from './templates'
-import { CLARIFYING_QUESTIONS, sourceLines, templateTask, vibecodeLines } from './templateStart'
+import { CLARIFYING_QUESTIONS, COMPONENT_RULE, SKILL_INSTALL, SKILL_RULE, sourceLines, templateTask, vibecodeLines } from './templateStart'
 
 export type VibeFramework = 'nuxt' | 'vue'
 
@@ -24,8 +24,7 @@ export const AI_SOURCES = {
   installVue: 'https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/'
 } as const
 
-/** Команда навыка — та же, что на страницах «Навыки» и «Создать с AI». */
-export const SKILL_INSTALL = 'npx skills add bx-shef/b24-ui --agent claude-code'
+export { SKILL_INSTALL }
 
 /** Запись коллекции `templates` (docs/content/templates.yml) — только то, что нужно странице. */
 export interface TemplateItem extends TemplateRecord {
@@ -92,7 +91,7 @@ export function buildStartPrompt(framework: VibeFramework, template?: VibeTempla
     }
   } else {
     const install = framework === 'vue' ? AI_SOURCES.installVue : AI_SOURCES.installNuxt
-    lines.push(`Шаблон подбери в каталоге: инструмент MCP b24-ui-list-templates (для людей — ${TEMPLATE_LINKS.catalog}). Если ни один не подходит, скажи об этом и создай проект с нуля по странице установки ${install}; первые четыре правила ниже тогда — про шаблон, который ты не берёшь.`)
+    lines.push(`Шаблон подбери в каталоге: инструмент MCP b24-ui-list-templates (для людей — ${TEMPLATE_LINKS.catalog}). Если ни один не подходит, скажи об этом и создай проект с нуля по странице установки ${install}; правила 1–${ADAPTATION_RULES.length} ниже тогда — про шаблон, который ты не берёшь.`)
   }
 
   lines.push(
@@ -104,8 +103,8 @@ export function buildStartPrompt(framework: VibeFramework, template?: VibeTempla
   )
   const next = ADAPTATION_RULES.length + 1
   lines.push(
-    `${next}. Компоненты, примеры и шаблоны бери из MCP-сервера Bitrix24 UI ${AI_SOURCES.uiMcp} и навыка b24-ui-nuxt (установка: ${SKILL_INSTALL}). Инструменты сервера: b24-ui-search-components, b24-ui-get-component (параметр componentName), b24-ui-list-examples, b24-ui-get-example; имена b24-ui-find-component-for-usecase и b24-ui-setup-project-with-template — промпты, а не инструменты. Иконки — коллекция bx24 (i-bx24-…), каталог ${AI_SOURCES.icons}.`,
-    `${next + 1}. Для каждого элемента интерфейса (поле даты, выбор из списка, таблица, загрузка файла, уведомление) сначала найди готовый компонент через b24-ui-search-components и бери его; свой — только если подходящего нет, и скажи об этом.`,
+    `${next}. Компоненты, примеры и шаблоны бери из MCP-сервера Bitrix24 UI ${AI_SOURCES.uiMcp}. ${SKILL_RULE} Иконки — коллекция bx24 (i-bx24-…), каталог ${AI_SOURCES.icons}.`,
+    `${next + 1}. ${COMPONENT_RULE}`,
     `${next + 2}. Данные портала: методы REST проверяй в документации SDK (MCP-сервер ${AI_SOURCES.sdkMcp}), не называй по памяти. Пакет @bxshefby/b24jssdk добавляй, только если он нужен для конкретной операции сценария.`,
     `${next + 3}. Во встройке портала — B24Frame. B24Hook — только на сервере: адрес вебхука содержит секрет.`,
     `${next + 4}. Вебхук и ключи — только в переменных окружения (.env), не в коде и не в репозитории; .env — в .gitignore.`,

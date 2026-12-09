@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parse } from 'yaml'
 import { AI_SOURCES, SKILL_INSTALL, VIBECODING_PATH, buildStartPrompt, vibeTemplates } from '../../docs/shared/vibecoding'
 import { ADAPTATION_RULES } from '../../docs/shared/templates'
+import { COMPONENT_RULE, MCP_NAMES, SKILL_RULE } from '../../docs/shared/templateStart'
 
 // Единая точка входа «AI» на главной и страница /vibecoding/ (bx-shef/b24-ui#193).
 const read = (file: string) => readFileSync(resolve(__dirname, '../..', file), 'utf8')
@@ -170,11 +171,27 @@ describe('/vibecoding/', () => {
       expect(text).toContain('если работаешь без человека')
       // Нумерация правил сплошная
       const numbers = [...text.matchAll(/^(\d+)\. /gm)].map(m => Number(m[1]))
-      const rules = numbers.slice(0, numbers.indexOf(1, 1))
+      const restart = numbers.indexOf(1, 1)
+      expect(restart).toBeGreaterThan(0)
+      const rules = numbers.slice(0, restart)
       expect(rules).toEqual(rules.map((_, i) => i + 1))
     }
     // Команда — та же, что на странице «Навыки»
     expect(read('docs/content/docs/1.getting-started/7.ai/3.skills.md')).toContain(SKILL_INSTALL)
+    // Названные инструменты и промпты есть на сервере MCP
+    for (const tool of MCP_NAMES.tools) expect(existsSync(resolve(__dirname, '../..', `docs/server/mcp/tools/${tool}.ts`)), tool).toBe(true)
+    for (const prompt of MCP_NAMES.prompts) expect(existsSync(resolve(__dirname, '../..', `docs/server/mcp/prompts/${prompt}.ts`)), prompt).toBe(true)
+    const named = [...buildStartPrompt('nuxt').matchAll(/b24-ui-[a-z-]+/g)].map(m => m[0])
+    for (const name of named) expect([...MCP_NAMES.tools, ...MCP_NAMES.prompts, 'b24-ui-nuxt'], name).toContain(name)
+  })
+
+  it('промпт с шаблоном: те же правила навыка и компонента', () => {
+    for (const item of vibeTemplates(templates.items)) {
+      const text = buildStartPrompt(item.framework, item)
+      expect(text).toContain(SKILL_RULE)
+      expect(text).toContain(COMPONENT_RULE)
+      expect(text).toContain('если работаешь без человека')
+    }
   })
 
   it('на странице нет ничего похожего на токены', () => {
