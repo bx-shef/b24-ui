@@ -202,8 +202,8 @@ const links = [{
   label: 'Компоненты',
   to: '/docs/components'
 }, {
-  label: 'Примеры',
-  to: '/showcase'
+  label: 'Шаблоны',
+  to: '/templates'
 }]
 </script>
 

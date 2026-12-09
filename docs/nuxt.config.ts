@@ -433,6 +433,9 @@ export default defineNuxtConfig({
     // match the rewritten path. This rule re-applies it on the actual
     // served response.
     '/raw/**': { headers: { Vary: 'Accept, User-Agent' } },
+    // Витрина убрана (решение владельца 09.12.2026): старые ссылки — на главную
+    '/showcase/': { redirect: { to: '/', statusCode: 301 }, prerender: false },
+    '/showcase': { redirect: { to: '/', statusCode: 301 }, prerender: false },
     // v4 redirects - default root pages
     '/docs/': { redirect: '/docs/getting-started/', prerender: false },
     // the version lives in the package, not the url — `/migration/` is the page

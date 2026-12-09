@@ -1,9 +1,0 @@
-title: Витрина
-description: Посмотрите на проекты, созданные на Bitrix24 UI.
-navigation: false
-hero:
-  title: Витрина
-  description: Подборка проектов, созданных на Bitrix24 UI.
-items:
-  - name: SomeCase
-    url: https://www.bitrix24.com/tools/crm/
