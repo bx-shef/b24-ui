@@ -1,6 +1,7 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 // @ts-expect-error - no types available
 import { listComponentExamples } from '#component-example/nitro'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'List Examples',
@@ -11,7 +12,8 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  cache: '1h',
+  inputSchema: strictInput({}),
+  cache: mcpCache('1h'),
   handler() {
     return listComponentExamples()
   }

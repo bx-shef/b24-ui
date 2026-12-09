@@ -2,6 +2,7 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { createError } from 'h3'
 import { z } from 'zod'
 import { camelCase } from 'scule'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Example',
@@ -12,14 +13,14 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     exampleName: z.string().describe('The name of the example (PascalCase)')
-  },
+  }),
   inputExamples: [
     { exampleName: 'TabsExample' },
     { exampleName: 'AccordionBodySlotExample' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ exampleName }) {
     try {
       // Examples are prerendered under their camelCase name. The dynamic route
