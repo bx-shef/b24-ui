@@ -2,6 +2,8 @@
 
 exports[`Avatar > renders with alt correctly 1`] = `"<span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset)"><span data-slot="fallback" class="font-(--ui-font-weight-medium) text-(--b24ui-color) truncate">b</span></span>"`;
 
+exports[`Avatar > renders with alt starting a word with an emoji correctly 1`] = `"<span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset)"><span data-slot="fallback" class="font-(--ui-font-weight-medium) text-(--b24ui-color) truncate">B👋</span></span>"`;
+
 exports[`Avatar > renders with as (object) correctly 1`] = `
 "<section data-slot="root" class="air-secondary-accent inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-8 text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset)">
   <p src="https://github.com/bitrix24.png" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></p>

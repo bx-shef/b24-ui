@@ -62,13 +62,13 @@ const props = useComponentProps('avatar', _props)
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs<{ root: any, img?: any }>(props.as, { root: 'span' }))
 
-const fallback = computed(() => props.text || (props.alt || '')
+// Letters are counted as code points: `charAt` and `substring` cut an emoji (a surrogate pair) in half
+const fallback = computed(() => props.text || Array.from((props.alt || '')
   .replace(/[+\-*)(}\][{]/g, '')
   .split(' ')
-  .map(word => word.charAt(0))
+  .map(word => Array.from(word)[0] ?? '')
   .join('')
-  .substring(0, 2)
-)
+).slice(0, 2).join(''))
 
 const appConfig = useAppConfig() as Avatar['AppConfig']
 
