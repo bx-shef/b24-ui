@@ -36,7 +36,7 @@ claude mcp add --transport http b24-ui https://b24-ui.bx-shef.by/mcp/
 2. **Всегда используйте семантические цвета** — `text-description`, `bg-elevated`, `border-muted` и т. д. Не берите цвета палитры Tailwind напрямую, например `text-gray-500`.
 3. **Имена слотов смотрите в сгенерированных файлах темы** — Nuxt: `.nuxt/b24ui/<component>.ts`, Vue: `node_modules/.b24ui-nuxt/b24ui/<component>.ts`. В них есть все слоты, варианты и классы по умолчанию любого компонента.
 4. **Приоритет переопределений** (побеждает самый высокий): пропс `b24ui` / пропс `class` → глобальная конфигурация → значения темы по умолчанию.
-5. **Иконки — коллекция `bx24`** (каталог https://b24-icons.bx-shef.by, MCP `b24-ui-search-icons`). Имена не придумывайте: ищите по [руководству по иконкам](references/guidelines/icons.md). В пропсах b24-ui и в `B24Icon` пишите строку `i-bx24-…`; иконки не импортируются. Коллекцию ставит сам b24-ui, вне него — `pnpm add @bxshefby/icons-json`.
+5. **Иконки — коллекция `bx24`** (каталог https://b24-icons.bx-shef.by, MCP `b24-ui-search-icons`). Имена не придумывайте: ищите по [руководству по иконкам](references/guidelines/icons.md). В пропсах b24-ui и в `B24Icon` пишите строку `i-bx24-…`; иконки не импортируются. Для пропсов b24-ui и `B24Icon` коллекцию подключает сам b24-ui; `<Icon>` из `@iconify/vue` вне b24-ui — `pnpm add @bxshefby/icons-json` и один раз `addCollection` при старте ([руководство](references/guidelines/icons.md)).
 
 ## Как пользоваться навыком
 
@@ -152,7 +152,7 @@ export default defineConfig({
 
 ```ts
 // src/main.ts
-import './assets/main.css'
+import './assets/css/main.css'
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import b24UiPlugin from '@bxshefby/b24ui-nuxt/vue-plugin'
@@ -185,7 +185,7 @@ app.mount('#app')
 ```
 
 > Добавьте `class="isolate"` корневому `<div id="app">` в `index.html`.
-> Для Inertia укажите `b24ui({ router: 'inertia' })` в `vite.config.ts`.
+> Для Inertia укажите `bitrix24UIPluginVite({ router: 'inertia' })` в `vite.config.ts`.
 
 ## Шаблоны приложений и Vibecoding
 
