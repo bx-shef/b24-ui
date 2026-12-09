@@ -1,0 +1,294 @@
+b24-ui	docs/project-map.md	нет	-	-
+b24-ui	PROJECT_MAP.md	нет	-	-
+b24-ui	AGENTS.md	есть	2026-12-07	178 стр
+b24-ui	CLAUDE.md	нет	-	-
+b24-ui	CONTRIBUTING.md	есть	2026-12-01	89 стр
+b24-ui	README.md	есть	2026-11-28	166 стр
+b24-ui	CHANGELOG.md	есть	2026-12-09	2955 стр
+b24-ui	SECURITY.md	есть	2026-11-27	77 стр
+b24-ui	llms.txt	нет	-	-
+b24-ui	public/llms.txt	нет	-	-
+b24-ui	.github/PULL_REQUEST_TEMPLATE.md	есть	2026-09-15	38 стр
+b24-ui	.github/pull_request_template.md	нет	-	-
+b24-ui	.github/copilot-instructions.md	нет	-	-
+b24-ui	.github/contributing	есть	2026-12-04	10 файлов
+b24-ui	skills	есть	2026-12-04	22 файлов
+b24-ui	.claude	нет	-	-
+b24-ui	docs/adr	нет	-	-
+b24-ui	deploy/README.md	нет	-	-
+b24-ui	deploy/docs/README.md	есть	2026-12-06	278 стр
+b24-ui	deploy/templates/README.md	есть	2026-12-07	33 стр
+b24-ui	.github/workflows	есть	2026-12-07	11 файлов
+b24-js-sdk	docs/project-map.md	есть	2026-11-29	49 стр
+b24-js-sdk	PROJECT_MAP.md	нет	-	-
+b24-js-sdk	AGENTS.md	есть	2026-12-03	474 стр
+b24-js-sdk	CLAUDE.md	есть	2026-11-24	1 стр
+b24-js-sdk	CONTRIBUTING.md	есть	2026-11-26	27 стр
+b24-js-sdk	README.md	есть	2026-11-28	115 стр
+b24-js-sdk	CHANGELOG.md	есть	2026-12-07	1242 стр
+b24-js-sdk	SECURITY.md	есть	2026-11-27	198 стр
+b24-js-sdk	llms.txt	нет	-	-
+b24-js-sdk	public/llms.txt	нет	-	-
+b24-js-sdk	.github/PULL_REQUEST_TEMPLATE.md	есть	2026-11-26	24 стр
+b24-js-sdk	.github/pull_request_template.md	нет	-	-
+b24-js-sdk	.github/copilot-instructions.md	нет	-	-
+b24-js-sdk	.github/contributing	есть	2026-12-01	16 файлов
+b24-js-sdk	skills	есть	2026-12-04	31 файлов
+b24-js-sdk	.claude	есть	2026-12-01	3 файлов
+b24-js-sdk	docs/adr	нет	-	-
+b24-js-sdk	deploy/README.md	есть	2026-12-01	91 стр
+b24-js-sdk	deploy/docs/README.md	нет	-	-
+b24-js-sdk	deploy/templates/README.md	нет	-	-
+b24-js-sdk	.github/workflows	есть	2026-12-04	12 файлов
+b24-icons	docs/project-map.md	нет	-	-
+b24-icons	PROJECT_MAP.md	нет	-	-
+b24-icons	AGENTS.md	есть	2026-12-06	122 стр
+b24-icons	CLAUDE.md	есть	2026-11-27	1 стр
+b24-icons	CONTRIBUTING.md	нет	-	-
+b24-icons	README.md	есть	2026-12-04	338 стр
+b24-icons	CHANGELOG.md	есть	2026-12-04	157 стр
+b24-icons	SECURITY.md	есть	2026-11-27	35 стр
+b24-icons	llms.txt	нет	-	-
+b24-icons	public/llms.txt	нет	-	-
+b24-icons	.github/PULL_REQUEST_TEMPLATE.md	есть	2026-11-27	19 стр
+b24-icons	.github/pull_request_template.md	нет	-	-
+b24-icons	.github/copilot-instructions.md	нет	-	-
+b24-icons	.github/contributing	есть	2026-12-04	1 файлов
+b24-icons	skills	нет	-	-
+b24-icons	.claude	нет	-	-
+b24-icons	docs/adr	нет	-	-
+b24-icons	deploy/README.md	есть	2026-11-28	63 стр
+b24-icons	deploy/docs/README.md	нет	-	-
+b24-icons	deploy/templates/README.md	нет	-	-
+b24-icons	.github/workflows	есть	2026-12-03	8 файлов
+templates/calendar	docs/project-map.md	нет	-	-
+templates/calendar	PROJECT_MAP.md	нет	-	-
+templates/calendar	AGENTS.md	есть	2026-12-02	43 стр
+templates/calendar	CLAUDE.md	нет	-	-
+templates/calendar	CONTRIBUTING.md	нет	-	-
+templates/calendar	README.md	есть	2026-12-02	50 стр
+templates/calendar	CHANGELOG.md	нет	-	-
+templates/calendar	SECURITY.md	нет	-	-
+templates/calendar	llms.txt	нет	-	-
+templates/calendar	public/llms.txt	есть	2026-12-02	13 стр
+templates/calendar	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/calendar	.github/pull_request_template.md	нет	-	-
+templates/calendar	.github/copilot-instructions.md	нет	-	-
+templates/calendar	.github/contributing	нет	-	-
+templates/calendar	skills	нет	-	-
+templates/calendar	.claude	нет	-	-
+templates/calendar	docs/adr	нет	-	-
+templates/calendar	deploy/README.md	нет	-	-
+templates/calendar	deploy/docs/README.md	нет	-	-
+templates/calendar	deploy/templates/README.md	нет	-	-
+templates/calendar	.github/workflows	есть	2026-12-04	1 файлов
+templates/chat	docs/project-map.md	нет	-	-
+templates/chat	PROJECT_MAP.md	нет	-	-
+templates/chat	AGENTS.md	есть	2026-12-02	43 стр
+templates/chat	CLAUDE.md	нет	-	-
+templates/chat	CONTRIBUTING.md	нет	-	-
+templates/chat	README.md	есть	2026-12-02	57 стр
+templates/chat	CHANGELOG.md	нет	-	-
+templates/chat	SECURITY.md	нет	-	-
+templates/chat	llms.txt	нет	-	-
+templates/chat	public/llms.txt	есть	2026-12-02	9 стр
+templates/chat	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/chat	.github/pull_request_template.md	нет	-	-
+templates/chat	.github/copilot-instructions.md	нет	-	-
+templates/chat	.github/contributing	нет	-	-
+templates/chat	skills	нет	-	-
+templates/chat	.claude	нет	-	-
+templates/chat	docs/adr	нет	-	-
+templates/chat	deploy/README.md	нет	-	-
+templates/chat	deploy/docs/README.md	нет	-	-
+templates/chat	deploy/templates/README.md	нет	-	-
+templates/chat	.github/workflows	есть	2026-12-04	1 файлов
+templates/chat-vue	docs/project-map.md	нет	-	-
+templates/chat-vue	PROJECT_MAP.md	нет	-	-
+templates/chat-vue	AGENTS.md	есть	2026-12-02	43 стр
+templates/chat-vue	CLAUDE.md	нет	-	-
+templates/chat-vue	CONTRIBUTING.md	нет	-	-
+templates/chat-vue	README.md	есть	2026-12-04	84 стр
+templates/chat-vue	CHANGELOG.md	нет	-	-
+templates/chat-vue	SECURITY.md	нет	-	-
+templates/chat-vue	llms.txt	нет	-	-
+templates/chat-vue	public/llms.txt	есть	2026-12-02	7 стр
+templates/chat-vue	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/chat-vue	.github/pull_request_template.md	нет	-	-
+templates/chat-vue	.github/copilot-instructions.md	нет	-	-
+templates/chat-vue	.github/contributing	нет	-	-
+templates/chat-vue	skills	нет	-	-
+templates/chat-vue	.claude	нет	-	-
+templates/chat-vue	docs/adr	нет	-	-
+templates/chat-vue	deploy/README.md	нет	-	-
+templates/chat-vue	deploy/docs/README.md	нет	-	-
+templates/chat-vue	deploy/templates/README.md	нет	-	-
+templates/chat-vue	.github/workflows	есть	2026-12-04	1 файлов
+templates/dashboard	docs/project-map.md	нет	-	-
+templates/dashboard	PROJECT_MAP.md	нет	-	-
+templates/dashboard	AGENTS.md	есть	2026-12-02	42 стр
+templates/dashboard	CLAUDE.md	нет	-	-
+templates/dashboard	CONTRIBUTING.md	нет	-	-
+templates/dashboard	README.md	есть	2026-12-02	69 стр
+templates/dashboard	CHANGELOG.md	нет	-	-
+templates/dashboard	SECURITY.md	нет	-	-
+templates/dashboard	llms.txt	нет	-	-
+templates/dashboard	public/llms.txt	есть	2026-12-02	7 стр
+templates/dashboard	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/dashboard	.github/pull_request_template.md	нет	-	-
+templates/dashboard	.github/copilot-instructions.md	нет	-	-
+templates/dashboard	.github/contributing	нет	-	-
+templates/dashboard	skills	нет	-	-
+templates/dashboard	.claude	нет	-	-
+templates/dashboard	docs/adr	нет	-	-
+templates/dashboard	deploy/README.md	нет	-	-
+templates/dashboard	deploy/docs/README.md	нет	-	-
+templates/dashboard	deploy/templates/README.md	нет	-	-
+templates/dashboard	.github/workflows	есть	2026-12-04	1 файлов
+templates/dashboard-vue	docs/project-map.md	нет	-	-
+templates/dashboard-vue	PROJECT_MAP.md	нет	-	-
+templates/dashboard-vue	AGENTS.md	есть	2026-12-02	41 стр
+templates/dashboard-vue	CLAUDE.md	нет	-	-
+templates/dashboard-vue	CONTRIBUTING.md	нет	-	-
+templates/dashboard-vue	README.md	есть	2026-12-02	66 стр
+templates/dashboard-vue	CHANGELOG.md	нет	-	-
+templates/dashboard-vue	SECURITY.md	нет	-	-
+templates/dashboard-vue	llms.txt	нет	-	-
+templates/dashboard-vue	public/llms.txt	есть	2026-12-02	13 стр
+templates/dashboard-vue	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/dashboard-vue	.github/pull_request_template.md	нет	-	-
+templates/dashboard-vue	.github/copilot-instructions.md	нет	-	-
+templates/dashboard-vue	.github/contributing	нет	-	-
+templates/dashboard-vue	skills	нет	-	-
+templates/dashboard-vue	.claude	нет	-	-
+templates/dashboard-vue	docs/adr	нет	-	-
+templates/dashboard-vue	deploy/README.md	нет	-	-
+templates/dashboard-vue	deploy/docs/README.md	нет	-	-
+templates/dashboard-vue	deploy/templates/README.md	нет	-	-
+templates/dashboard-vue	.github/workflows	есть	2026-12-04	1 файлов
+templates/docs	docs/project-map.md	нет	-	-
+templates/docs	PROJECT_MAP.md	нет	-	-
+templates/docs	AGENTS.md	есть	2026-12-02	43 стр
+templates/docs	CLAUDE.md	нет	-	-
+templates/docs	CONTRIBUTING.md	нет	-	-
+templates/docs	README.md	есть	2026-12-04	55 стр
+templates/docs	CHANGELOG.md	нет	-	-
+templates/docs	SECURITY.md	нет	-	-
+templates/docs	llms.txt	нет	-	-
+templates/docs	public/llms.txt	нет	-	-
+templates/docs	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/docs	.github/pull_request_template.md	нет	-	-
+templates/docs	.github/copilot-instructions.md	нет	-	-
+templates/docs	.github/contributing	нет	-	-
+templates/docs	skills	нет	-	-
+templates/docs	.claude	нет	-	-
+templates/docs	docs/adr	нет	-	-
+templates/docs	deploy/README.md	нет	-	-
+templates/docs	deploy/docs/README.md	нет	-	-
+templates/docs	deploy/templates/README.md	нет	-	-
+templates/docs	.github/workflows	есть	2026-12-04	1 файлов
+templates/editor	docs/project-map.md	нет	-	-
+templates/editor	PROJECT_MAP.md	нет	-	-
+templates/editor	AGENTS.md	есть	2026-12-02	42 стр
+templates/editor	CLAUDE.md	нет	-	-
+templates/editor	CONTRIBUTING.md	нет	-	-
+templates/editor	README.md	есть	2026-12-02	57 стр
+templates/editor	CHANGELOG.md	нет	-	-
+templates/editor	SECURITY.md	нет	-	-
+templates/editor	llms.txt	нет	-	-
+templates/editor	public/llms.txt	есть	2026-12-02	7 стр
+templates/editor	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/editor	.github/pull_request_template.md	нет	-	-
+templates/editor	.github/copilot-instructions.md	нет	-	-
+templates/editor	.github/contributing	нет	-	-
+templates/editor	skills	нет	-	-
+templates/editor	.claude	нет	-	-
+templates/editor	docs/adr	нет	-	-
+templates/editor	deploy/README.md	нет	-	-
+templates/editor	deploy/docs/README.md	нет	-	-
+templates/editor	deploy/templates/README.md	нет	-	-
+templates/editor	.github/workflows	есть	2026-12-04	1 файлов
+templates/landing	docs/project-map.md	нет	-	-
+templates/landing	PROJECT_MAP.md	нет	-	-
+templates/landing	AGENTS.md	есть	2026-12-02	41 стр
+templates/landing	CLAUDE.md	нет	-	-
+templates/landing	CONTRIBUTING.md	есть	2026-12-01	18 стр
+templates/landing	README.md	есть	2026-12-07	77 стр
+templates/landing	CHANGELOG.md	нет	-	-
+templates/landing	SECURITY.md	нет	-	-
+templates/landing	llms.txt	нет	-	-
+templates/landing	public/llms.txt	есть	2026-12-07	11 стр
+templates/landing	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/landing	.github/pull_request_template.md	есть	2026-12-01	11 стр
+templates/landing	.github/copilot-instructions.md	нет	-	-
+templates/landing	.github/contributing	нет	-	-
+templates/landing	skills	нет	-	-
+templates/landing	.claude	нет	-	-
+templates/landing	docs/adr	нет	-	-
+templates/landing	deploy/README.md	нет	-	-
+templates/landing	deploy/docs/README.md	нет	-	-
+templates/landing	deploy/templates/README.md	нет	-	-
+templates/landing	.github/workflows	есть	2026-12-04	1 файлов
+templates/saas	docs/project-map.md	нет	-	-
+templates/saas	PROJECT_MAP.md	нет	-	-
+templates/saas	AGENTS.md	есть	2026-12-02	42 стр
+templates/saas	CLAUDE.md	нет	-	-
+templates/saas	CONTRIBUTING.md	нет	-	-
+templates/saas	README.md	есть	2026-12-09	46 стр
+templates/saas	CHANGELOG.md	нет	-	-
+templates/saas	SECURITY.md	нет	-	-
+templates/saas	llms.txt	нет	-	-
+templates/saas	public/llms.txt	есть	2026-12-02	14 стр
+templates/saas	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/saas	.github/pull_request_template.md	нет	-	-
+templates/saas	.github/copilot-instructions.md	нет	-	-
+templates/saas	.github/contributing	нет	-	-
+templates/saas	skills	нет	-	-
+templates/saas	.claude	нет	-	-
+templates/saas	docs/adr	нет	-	-
+templates/saas	deploy/README.md	нет	-	-
+templates/saas	deploy/docs/README.md	нет	-	-
+templates/saas	deploy/templates/README.md	нет	-	-
+templates/saas	.github/workflows	есть	2026-12-04	1 файлов
+templates/starter	docs/project-map.md	нет	-	-
+templates/starter	PROJECT_MAP.md	нет	-	-
+templates/starter	AGENTS.md	есть	2026-12-02	40 стр
+templates/starter	CLAUDE.md	нет	-	-
+templates/starter	CONTRIBUTING.md	нет	-	-
+templates/starter	README.md	есть	2026-12-02	57 стр
+templates/starter	CHANGELOG.md	нет	-	-
+templates/starter	SECURITY.md	нет	-	-
+templates/starter	llms.txt	нет	-	-
+templates/starter	public/llms.txt	есть	2026-12-02	8 стр
+templates/starter	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/starter	.github/pull_request_template.md	нет	-	-
+templates/starter	.github/copilot-instructions.md	нет	-	-
+templates/starter	.github/contributing	нет	-	-
+templates/starter	skills	нет	-	-
+templates/starter	.claude	нет	-	-
+templates/starter	docs/adr	нет	-	-
+templates/starter	deploy/README.md	нет	-	-
+templates/starter	deploy/docs/README.md	нет	-	-
+templates/starter	deploy/templates/README.md	нет	-	-
+templates/starter	.github/workflows	есть	2026-12-04	1 файлов
+templates/starter-vue	docs/project-map.md	нет	-	-
+templates/starter-vue	PROJECT_MAP.md	нет	-	-
+templates/starter-vue	AGENTS.md	есть	2026-12-02	40 стр
+templates/starter-vue	CLAUDE.md	нет	-	-
+templates/starter-vue	CONTRIBUTING.md	нет	-	-
+templates/starter-vue	README.md	есть	2026-12-02	57 стр
+templates/starter-vue	CHANGELOG.md	нет	-	-
+templates/starter-vue	SECURITY.md	нет	-	-
+templates/starter-vue	llms.txt	нет	-	-
+templates/starter-vue	public/llms.txt	есть	2026-12-02	8 стр
+templates/starter-vue	.github/PULL_REQUEST_TEMPLATE.md	нет	-	-
+templates/starter-vue	.github/pull_request_template.md	нет	-	-
+templates/starter-vue	.github/copilot-instructions.md	нет	-	-
+templates/starter-vue	.github/contributing	нет	-	-
+templates/starter-vue	skills	нет	-	-
+templates/starter-vue	.claude	нет	-	-
+templates/starter-vue	docs/adr	нет	-	-
+templates/starter-vue	deploy/README.md	нет	-	-
+templates/starter-vue	deploy/docs/README.md	нет	-	-
+templates/starter-vue	deploy/templates/README.md	нет	-	-
+templates/starter-vue	.github/workflows	есть	2026-12-04	1 файлов
