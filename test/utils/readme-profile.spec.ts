@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const root = resolve(__dirname, '../..')
@@ -26,5 +27,33 @@ describe('README: паспорт репозитория (#203)', () => {
 
   it('незнакомый репозиторий — ошибка, а не тихий успех', () => {
     expect(() => run('--check', 'not-a-bx-shef-repo', 'README.md')).toThrow()
+  })
+
+  const copy = (transform = (text: string) => text) => {
+    const dir = mkdtempSync(join(tmpdir(), 'readme-profile-'))
+    copyFileSync(resolve(root, 'LICENSE'), join(dir, 'LICENSE'))
+    mkdirSync(join(dir, 'docs/public'), { recursive: true })
+    copyFileSync(resolve(root, 'docs/public/og-image.jpg'), join(dir, 'docs/public/og-image.jpg'))
+    writeFileSync(join(dir, 'README.md'), transform(readFileSync(resolve(root, 'README.md'), 'utf8')))
+    return join(dir, 'README.md')
+  }
+
+  it('копия README без порчи проходит --check', () => {
+    expect(() => run('--check', 'b24-ui', copy())).not.toThrow()
+  })
+
+  it('--write дважды даёт тот же файл, а испорченный блок --check ловит и --write чинит', () => {
+    const readme = copy(text => text.replace('Компоненты Nuxt и Vue для приложений Битрикс24.', 'Устаревший текст.'))
+    expect(() => run('--check', 'b24-ui', readme)).toThrow()
+    run('--write', 'b24-ui', readme)
+    const once = readFileSync(readme, 'utf8')
+    run('--write', 'b24-ui', readme)
+    expect(readFileSync(readme, 'utf8')).toBe(once)
+    expect(once).toBe(readFileSync(resolve(root, 'README.md'), 'utf8'))
+  })
+
+  it('одиночный или повторённый маркер — ошибка', () => {
+    expect(() => run('--check', 'b24-ui', copy(text => text.replace('<!-- bx-shef-header:end -->', '')))).toThrow()
+    expect(() => run('--check', 'b24-ui', copy(text => text + '\n<!-- bx-shef-family:start -->\n'))).toThrow()
   })
 })

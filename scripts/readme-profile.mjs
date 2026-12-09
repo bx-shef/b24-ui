@@ -12,11 +12,22 @@ const projects = new Map(Object.entries(registry.repositories).map(([name, proje
 ]))
 const publicPages = new Map(Object.entries(registry.publicPages))
 
+function ownSite(value) {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && /(?:^|\.)bx-shef\.by$/.test(url.hostname)
+  } catch {
+    return false
+  }
+}
+
 // The public catalog is the allowlist and source of template URLs and descriptions.
 for (const item of catalog.items) {
   const name = `b24-ui-template-${item.id}`
   const website = item.links.find(link => /^(?:Открыть демо$|Демо:)/.test(link.label))?.to
-  if (!/^[a-z0-9-]+$/.test(item.id) || item.repository !== `bx-shef/${name}` || !website || projects.has(name)) {
+  // Catalog text lands in Markdown tables and HTML attributes: keep it to one plain line.
+  const plain = value => typeof value === 'string' && /^[^\n\r|<>[\]`]+$/.test(value)
+  if (!/^[a-z0-9-]+$/.test(item.id) || item.repository !== `bx-shef/${name}` || !ownSite(website) || !plain(item.title) || !plain(item.description) || projects.has(name)) {
     throw new Error(`Некорректная запись в каталоге: ${item.id}`)
   }
   projects.set(name, {

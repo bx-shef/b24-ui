@@ -51,7 +51,7 @@ README этого репозитория правят по ним; измени�
 
 ## Проверка
 
-19. **Меняя README, прогоните** `pnpm vitest run test/utils/package-name.spec.ts test/utils/documented-scripts.spec.ts`
+19. **Меняя README, прогоните** `pnpm vitest run test/utils/package-name.spec.ts test/utils/documented-scripts.spec.ts test/utils/readme-profile.spec.ts`
     и `pnpm run lint`: старое имя пакета и ссылки на несуществующие скрипты они ловят.
 20. **Числа и версии в README не пишем руками**, если их можно получить с сайта или из бейджа: счёт компонентов устаревает первым.
 

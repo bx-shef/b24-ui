@@ -148,10 +148,6 @@ app.mount('#app')
 > [!TIP]
 > Правила для AI-ассистентов лежат в [`AGENTS.md`](AGENTS.md): файл подхватывают AI-агенты для программирования, он подсказывает устройство компонентов, темизацию, тесты и правила документации.
 
-## Лицензия
-
-[MIT](LICENSE). Исходный проект — [bitrix24/b24ui](https://github.com/bitrix24/b24ui).
-
 ## Благодарности
 
 - [nuxt/nuxt](https://github.com/nuxt/nuxt)
@@ -159,6 +155,10 @@ app.mount('#app')
 - [unovue/reka-ui](https://github.com/unovue/reka-ui)
 - [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss)
 - [vueuse/vueuse](https://github.com/vueuse/vueuse)
+
+## Лицензия
+
+[MIT](LICENSE). Исходный проект — [bitrix24/b24ui](https://github.com/bitrix24/b24ui).
 
 ---
 

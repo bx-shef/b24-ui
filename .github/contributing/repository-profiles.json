@@ -77,7 +77,6 @@
       "licenseLabel": "Собственная лицензия",
       "banner": "docs/banner.svg",
       "releaseSource": "github",
-      "module": "РТЕА.10012",
       "peers": ["toolsai", "shef-cowork-tools", "shef-ai-providers", "toolsai-server-check"]
     },
     "toolsai-server-check": {
@@ -90,7 +89,6 @@
       "licenseLabel": "Собственная лицензия",
       "banner": "docs/banner.svg",
       "releaseSource": "github",
-      "module": "РТЕА.30008",
       "peers": ["toolsai", "toolsai-crm", "shef-cowork-tools", "shef-ai-providers"]
     },
     "shef-cowork-tools": {
