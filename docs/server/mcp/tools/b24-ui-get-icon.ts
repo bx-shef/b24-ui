@@ -15,7 +15,7 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: {
-    name: z.string().describe('Icon name: i-bx24-outline-check-l, bx24:outline-check-l, outline-check-l or an old component name (TrashcanIcon)')
+    name: z.string().max(200).describe('Icon name: i-bx24-outline-check-l, bx24:outline-check-l, outline-check-l or an old component name (TrashcanIcon)')
   },
   inputExamples: [
     { name: 'i-bx24-outline-check-l' }
@@ -24,7 +24,7 @@ export default defineMcpTool({
   handler({ name }) {
     const icon = getBx24Icon(name)
     if (!icon) {
-      throw createError({ status: 404, message: `Icon '${name}' not found in the bx24 collection. Use the b24-ui-search-icons tool to find the exact name.` })
+      throw createError({ status: 404, message: `Icon ${JSON.stringify(name.slice(0, 100))} not found in the bx24 collection. Use the b24-ui-search-icons tool to find the exact name.` })
     }
     return withIconKnowledge(icon)
   }
