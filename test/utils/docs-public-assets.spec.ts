@@ -30,3 +30,21 @@ describe('docs: referenced avatar files exist', () => {
     expect(existsSync(join(root, 'docs/public', ref))).toBe(true)
   })
 })
+
+// Картинки примеров (#303: marquee ссылался на /b24ui/assets/templates/nuxt/dashboard-*.png, которых нет — 404).
+describe('docs: referenced asset files exist', () => {
+  const sources = [...files(join(root, 'docs/content')), ...files(join(root, 'docs/app'))]
+    .filter(f => /\.(?:md|vue|ts|yml)$/.test(f))
+  const refs = new Set<string>()
+  for (const file of sources) {
+    for (const m of readFileSync(file, 'utf-8').matchAll(/['"(](\/(?:b24ui\/)?assets\/[\w./-]+\.(?:png|jpe?g|webp|svg|gif|avif))/g)) refs.add(m[1]!)
+  }
+
+  it('finds references at all', () => {
+    expect(refs.size).toBeGreaterThan(5)
+  })
+
+  it.each([...refs])('%s', (ref) => {
+    expect(existsSync(join(root, 'docs/public', ref))).toBe(true)
+  })
+})
