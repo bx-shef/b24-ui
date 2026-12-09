@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const shots = [
   { src: '/assets/templates/nuxt/dashboard-light.png', alt: 'Шаблон панели, светлая тема' },
-  { src: '/b24ui/assets/templates/nuxt/starter-light.png', alt: 'Стартовый шаблон, светлая тема' },
+  { src: '/assets/templates/nuxt/starter-light.png', alt: 'Стартовый шаблон, светлая тема' },
   { src: '/assets/templates/nuxt/dashboard-dark.png', alt: 'Шаблон панели, тёмная тема' },
-  { src: '/b24ui/assets/templates/nuxt/starter-dark.png', alt: 'Стартовый шаблон, тёмная тема' }
+  { src: '/assets/templates/nuxt/starter-dark.png', alt: 'Стартовый шаблон, тёмная тема' }
 ]
 
 const columns = [
