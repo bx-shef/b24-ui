@@ -23,7 +23,7 @@ describe('навык b24-ui-nuxt и README: установка Vue', () => {
 
   it('README ставит те же пакеты, что документация: без @bitrix24/b24icons-vue', () => {
     const readme = read('README.md')
-    const installs = readme.split('\n').filter(line => /^(pnpm add|yarn add|npm install|bun add) @bxshefby\/b24ui-nuxt/.test(line))
+    const installs = readme.split('\n').filter(line => /^(?:pnpm add|yarn add|npm install|bun add) @bxshefby\/b24ui-nuxt/.test(line))
     expect(installs).toHaveLength(4)
     for (const line of installs) expect(line).toMatch(/@bxshefby\/b24ui-nuxt tailwindcss$/)
     expect(readme).not.toContain('@bitrix24/b24icons-vue')
