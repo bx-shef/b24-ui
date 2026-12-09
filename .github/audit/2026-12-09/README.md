@@ -10,6 +10,7 @@
 | `chat/` | функциональная приёмка Chat и Chat Vue: ответ модели, сценарий пользователя, сравнение с оригиналом | b24-ui#309, b24-ui-template-chat#12, b24-ui-template-chat-vue#11 |
 | `func/` | реальный пользовательский результат в остальных девяти шаблонах; правило приёмки основной функции | b24-ui#310 и задачи в репозиториях шаблонов |
 | `visual/templates-b/` | визуальный аудит Starter, Starter Vue, Docs, Editor, Chat, Chat Vue | b24-ui#312–#315, задачи «Визуальный аудит» в репозиториях шаблонов |
+| `visual/overlays/` | визуальный контракт Modal, Slideover, Drawer: 108 окон, сравнительная таблица, предлагаемый контракт зон | b24-ui#316, комментарий в #298, b24-ui-template-dashboard#15, b24-ui-template-dashboard-vue#15 |
 | `visual/calendar/` | визуальный аудит Calendar: четыре вида, обе темы, четыре ширины; замеры по пикселям | b24-ui#311, b24-ui-template-calendar#12–#17 |
 
 В каждом каталоге: `REPORT.md` — выводы, `data/` — замеры, `scripts/` — чем повторить, снимки — JPEG. Строка `sk-stub-…` в `chat/scripts/fake-provider.mjs` — метка подставного провайдера, не ключ.
