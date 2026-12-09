@@ -227,6 +227,7 @@ const urlSearchParams = computed(() => {
           <iframe
             v-if="iframe"
             v-bind="typeof iframe === 'object' ? iframe : {}"
+            loading="lazy"
             :src="`${config.public.baseUrl}/examples/${name}/?${urlSearchParams}`"
             class="relative w-full"
             :class="[props.class, { 'dark:bg-gray-950/50 rounded-t-md': props.elevated }, !iframeMobile && 'max-w-[1300px]']"
