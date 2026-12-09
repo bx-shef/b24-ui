@@ -1,4 +1,5 @@
-import { createHead } from '@unhead/vue/client'
+import { createHead as createClientHead } from '@unhead/vue/client'
+import { createHead as createServerHead } from '@unhead/vue/server'
 import type { Plugin } from 'vue'
 
 export default {
@@ -9,7 +10,7 @@ export default {
       return
     }
 
-    const head = createHead()
+    const head = import.meta.env.SSR ? createServerHead() : createClientHead()
     app.use(head)
   }
 } satisfies Plugin

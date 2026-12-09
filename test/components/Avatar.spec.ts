@@ -14,6 +14,7 @@ describe('Avatar', () => {
     // Props
     ['with src', { props: { src: 'https://github.com/bitrix24.png' } }],
     ['with alt', { props: { alt: 'bitrix24' } }],
+    ['with alt starting a word with an emoji', { props: { alt: 'Bitrix24 👋' } }],
     ['with text', { props: { text: '+1' } }],
     ['with icon', { props: { icon: Search2Icon } }],
     ['with chip', { props: { chip: { text: '1' } } }],
