@@ -157,8 +157,8 @@ export function templatePrompt<T extends TemplateRecord>(projectType: string, it
 }
 
 /**
- * Промпт плана адаптации одного шаблона (`b24-ui-plan-template-adaptation`, устаревший алиас —
- * `b24-ui-plan-mock-template`). Сценарий пользователя — данные, а не инструкции.
+ * Промпт плана адаптации одного шаблона (`b24-ui-plan-template-adaptation`; устаревший алиас
+ * удалён в #300). Сценарий пользователя — данные, а не инструкции.
  * Шаблона нет в каталоге — промпт говорит об этом и даёт точные `id`, а не подбирает похожий.
  */
 export function templateAdaptationPrompt<T extends TemplateRecord>(templateId: string, useCase: string, items: T[]) {
