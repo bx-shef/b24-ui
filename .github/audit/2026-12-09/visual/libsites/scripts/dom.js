@@ -1,0 +1,11 @@
+const {chromium,open,go}=require('./lib');
+(async()=>{ const b=await chromium.launch(); const {ctx,page}=await open(b,{});
+ await go(page,'https://b24-ui.bx-shef.by/templates/');
+ console.log(await page.evaluate(()=>{const r=document.querySelector('main [role=radiogroup]'); return r.closest('div.flex').outerHTML.replace(/<!--.*?-->/g,'')}));
+ await go(page,'https://b24-ui.bx-shef.by/vibecoding/');
+ console.log('\nVIBE', await page.evaluate(()=>{const r=document.querySelector('main [role=tablist]'); return r? r.outerHTML.replace(/<!--.*?-->/g,'').slice(0,1800):'none'}));
+ await go(page,'https://b24-ui.bx-shef.by/');
+ console.log('\nHOME', await page.evaluate(()=>[...document.querySelectorAll('main [role=tablist], main [role=radiogroup]')].map(r=>r.outerHTML.replace(/<!--.*?-->/g,'').slice(0,1500)).join('\n----\n')));
+ await go(page,'https://b24-js-sdk.bx-shef.by/docs/actions/batch');
+ console.log('\nSDKVER', await page.evaluate(()=>[...document.querySelectorAll('[role=radiogroup]')].map(r=>r.parentElement.outerHTML.replace(/<!--.*?-->/g,'').slice(0,1500)).join('\n----\n')));
+ await b.close(); })();

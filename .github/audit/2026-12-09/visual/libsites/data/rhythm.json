@@ -1,0 +1,8319 @@
+{
+ "ui-gs_d": {
+  "container": "DIV.",
+  "n": 30,
+  "gaps": {
+   "h2→p": {
+    "8": 2
+   },
+   "p→p": {
+    "8": 2
+   },
+   "p→div.grid": {
+    "20": 1
+   },
+   "div.grid→h2": {
+    "20": 1
+   },
+   "p→h2": {
+    "8": 1
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "h3→p": {
+    "8": 6
+   },
+   "p→list": {
+    "8": 6
+   },
+   "list→h3": {
+    "8": 3
+   },
+   "list→h2": {
+    "8": 2
+   },
+   "list→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "h2→div.w-full": {
+    "20": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 830,
+  "pw": 830,
+  "first": [
+   {
+    "k": "h2",
+    "top": 315,
+    "bottom": 351,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Что такое Bitrix24 UI?"
+   },
+   {
+    "k": "p",
+    "top": 359,
+    "bottom": 431,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Библиотека Vue-компонентов для"
+   },
+   {
+    "k": "p",
+    "top": 439,
+    "bottom": 511,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Если вы делаете Vue-проект с T"
+   },
+   {
+    "k": "div.grid",
+    "top": 531,
+    "bottom": 875,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Удобство для разработчика  Пон"
+   },
+   {
+    "k": "h2",
+    "top": 895,
+    "bottom": 931,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Что нового в v2?"
+   },
+   {
+    "k": "p",
+    "top": 939,
+    "bottom": 963,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Поддерживаются почти все компо"
+   },
+   {
+    "k": "p",
+    "top": 971,
+    "bottom": 995,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Подробности — в руководстве по"
+   },
+   {
+    "k": "h2",
+    "top": 1003,
+    "bottom": 1039,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Основные технологии"
+   },
+   {
+    "k": "h3",
+    "top": 1047,
+    "bottom": 1080,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Reka UI"
+   },
+   {
+    "k": "p",
+    "top": 1088,
+    "bottom": 1112,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Компоненты Bitrix24 UI построе"
+   },
+   {
+    "k": "list",
+    "top": 1120,
+    "bottom": 1294,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Соответствие WAI-ARIA: следует"
+   },
+   {
+    "k": "h3",
+    "top": 1302,
+    "bottom": 1335,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Tailwind CSS"
+   },
+   {
+    "k": "p",
+    "top": 1343,
+    "bottom": 1367,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Bitrix24 UI использует последн"
+   },
+   {
+    "k": "list",
+    "top": 1375,
+    "bottom": 1549,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Быстрая сборка: полная сборка "
+   }
+  ]
+ },
+ "ui-install-nuxt_d": {
+  "container": "DIV.",
+  "n": 55,
+  "gaps": {
+   "h2→h3": {
+    "8": 1
+   },
+   "h3→p": {
+    "8": 10
+   },
+   "p→code": {
+    "20": 5
+   },
+   "code→div.group": {
+    "20": 5
+   },
+   "div.group→div.grid": {
+    "20": 1
+   },
+   "div.grid→h3": {
+    "20": 1
+   },
+   "h3→code": {
+    "16": 1
+   },
+   "code→h2": {
+    "16": 1
+   },
+   "h2→p": {
+    "8": 1
+   },
+   "p→h3": {
+    "8": 2
+   },
+   "p→list": {
+    "8": 7
+   },
+   "list→code": {
+    "20": 6
+   },
+   "code→h3": {
+    "20": 2
+   },
+   "code→callout": {
+    "20": 2
+   },
+   "callout→h3": {
+    "20": 2
+   },
+   "code→p": {
+    "20": 2
+   },
+   "div.group→h3": {
+    "20": 3
+   },
+   "p→p": {
+    "8": 1
+   },
+   "list→p": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h4": {
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 830,
+  "pw": 830,
+  "first": [
+   {
+    "k": "h2",
+    "top": 291,
+    "bottom": 327,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Настройка"
+   },
+   {
+    "k": "h3",
+    "top": 335,
+    "bottom": 368,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Шаблон для Nuxt"
+   },
+   {
+    "k": "p",
+    "top": 376,
+    "bottom": 424,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Начните с одного из официальны"
+   },
+   {
+    "k": "code",
+    "top": 444,
+    "bottom": 596,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Dashboard Starter git clone ht"
+   },
+   {
+    "k": "div.group",
+    "top": 616,
+    "bottom": 676,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(75, 60, 208)",
+    "txt": "Аргумент <project-name> — имя "
+   },
+   {
+    "k": "div.grid",
+    "top": 696,
+    "bottom": 878,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Dashboard  Шаблон дашборда с м"
+   },
+   {
+    "k": "h3",
+    "top": 898,
+    "bottom": 931,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Добавление в проект на Nuxt"
+   },
+   {
+    "k": "code",
+    "top": 947,
+    "bottom": 2267,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Установите пакет Bitrix24 UI p"
+   },
+   {
+    "k": "h2",
+    "top": 2283,
+    "bottom": 2319,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Опции"
+   },
+   {
+    "k": "p",
+    "top": 2327,
+    "bottom": 2351,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Bitrix24 UI настраивается опци"
+   },
+   {
+    "k": "h3",
+    "top": 2359,
+    "bottom": 2392,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "colorMode"
+   },
+   {
+    "k": "p",
+    "top": 2400,
+    "bottom": 2424,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Опция colorMode включает или о"
+   },
+   {
+    "k": "list",
+    "top": 2432,
+    "bottom": 2458,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "По умолчанию: true"
+   },
+   {
+    "k": "code",
+    "top": 2478,
+    "bottom": 2690,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "nuxt.config.ts export default "
+   }
+  ]
+ },
+ "ui-button_d": {
+  "container": "DIV.",
+  "n": 62,
+  "gaps": {
+   "h2→p": {
+    "8": 1
+   },
+   "p→code": {
+    "20": 20
+   },
+   "code→h3": {
+    "20": 12
+   },
+   "h3→p": {
+    "8": 12
+   },
+   "code→p": {
+    "20": 7
+   },
+   "code→h2": {
+    "20": 1
+   },
+   "h2→h3": {
+    "8": 1
+   },
+   "h3→table": {
+    "16": 2
+   },
+   "table→div.group": {
+    "20": 1
+   },
+   "div.group→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 830,
+  "pw": 830,
+  "first": [
+   {
+    "k": "h2",
+    "top": 325,
+    "bottom": 361,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 369,
+    "bottom": 393,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Слот по умолчанию задаёт подпи"
+   },
+   {
+    "k": "code",
+    "top": 413,
+    "bottom": 565,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Кнопка <template>    <B24Butto"
+   },
+   {
+    "k": "h3",
+    "top": 585,
+    "bottom": 618,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Подпись"
+   },
+   {
+    "k": "p",
+    "top": 626,
+    "bottom": 650,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс label задаёт подпись But"
+   },
+   {
+    "k": "code",
+    "top": 670,
+    "bottom": 900,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "label Кнопка <template>    <B2"
+   },
+   {
+    "k": "h3",
+    "top": 920,
+    "bottom": 953,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Цвет"
+   },
+   {
+    "k": "p",
+    "top": 961,
+    "bottom": 985,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс color меняет цвет Button"
+   },
+   {
+    "k": "code",
+    "top": 1005,
+    "bottom": 1234,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "color air-secondary-no-accent "
+   },
+   {
+    "k": "h3",
+    "top": 1254,
+    "bottom": 1287,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Размер"
+   },
+   {
+    "k": "p",
+    "top": 1295,
+    "bottom": 1319,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс size меняет размер Butto"
+   },
+   {
+    "k": "code",
+    "top": 1339,
+    "bottom": 1581,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "size xl Кнопка <template>    <"
+   },
+   {
+    "k": "h3",
+    "top": 1601,
+    "bottom": 1634,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Иконка"
+   },
+   {
+    "k": "p",
+    "top": 1642,
+    "bottom": 1666,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс icon показывает иконку в"
+   }
+  ]
+ },
+ "ui-table_d": {
+  "container": "DIV.",
+  "n": 145,
+  "gaps": {
+   "h2→p": {
+    "8": 1
+   },
+   "p→p": {
+    "8": 5
+   },
+   "p→div.my-5": {
+    "20": 1
+   },
+   "div.my-5→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 18
+   },
+   "h3→p": {
+    "8": 29
+   },
+   "p→code": {
+    "20": 19
+   },
+   "code→h3": {
+    "20": 9
+   },
+   "p→list": {
+    "8": 2
+   },
+   "list→p": {
+    "8": 1
+   },
+   "p→div.group": {
+    "20": 7
+   },
+   "div.group→code": {
+    "20": 7
+   },
+   "code→div.group": {
+    "20": 18
+   },
+   "list→code": {
+    "20": 2
+   },
+   "div.group→p": {
+    "20": 2
+   },
+   "p→h3": {
+    "8": 1
+   },
+   "code→h2": {
+    "20": 2
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "p→callout": {
+    "20": 2
+   },
+   "callout→code": {
+    "20": 2
+   },
+   "div.group→div.group": {
+    "20": 3
+   },
+   "p→h4": {
+    "8": 1
+   },
+   "h4→list": {
+    "8": 1
+   },
+   "h3→table": {
+    "16": 2
+   },
+   "table→div.group": {
+    "20": 1
+   },
+   "table→h3": {
+    "16": 1
+   },
+   "code→p": {
+    "20": 1
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h4": {
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 830,
+  "pw": 830,
+  "first": [
+   {
+    "k": "h2",
+    "top": 325,
+    "bottom": 361,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 369,
+    "bottom": 417,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Table построен на TanStack Tab"
+   },
+   {
+    "k": "p",
+    "top": 425,
+    "bottom": 497,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Он отрисовывает данные в виде "
+   },
+   {
+    "k": "div.my-5",
+    "top": 517,
+    "bottom": 1049,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Перемешать Столбцы \t\t#\tДата\tСт"
+   },
+   {
+    "k": "div.group",
+    "top": 1069,
+    "bottom": 1107,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "В этом примере показан самый ч"
+   },
+   {
+    "k": "h3",
+    "top": 1127,
+    "bottom": 1160,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Данные"
+   },
+   {
+    "k": "p",
+    "top": 1168,
+    "bottom": 1192,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс data — массив объектов; "
+   },
+   {
+    "k": "code",
+    "top": 1212,
+    "bottom": 1720,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Id\tDate\tStatus\tEmail\tAmount  4"
+   },
+   {
+    "k": "h3",
+    "top": 1740,
+    "bottom": 1773,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Столбцы"
+   },
+   {
+    "k": "p",
+    "top": 1781,
+    "bottom": 1805,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс columns — массив объекто"
+   },
+   {
+    "k": "list",
+    "top": 1813,
+    "bottom": 2365,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "accessorKey: ключ объекта стро"
+   },
+   {
+    "k": "p",
+    "top": 2373,
+    "bottom": 2445,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Чтобы отрисовать компоненты ил"
+   },
+   {
+    "k": "div.group",
+    "top": 2465,
+    "bottom": 2504,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Заголовки и ячейки данных можн"
+   },
+   {
+    "k": "code",
+    "top": 2524,
+    "bottom": 3039,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "#\tДата\tСтатус\tEmail\tСумма  #46"
+   }
+  ]
+ },
+ "ui-modal_d": {
+  "container": "DIV.",
+  "n": 97,
+  "gaps": {
+   "h2→p": {
+    "8": 2
+   },
+   "p→p": {
+    "8": 4
+   },
+   "p→code": {
+    "20": 17
+   },
+   "code→p": {
+    "20": 1
+   },
+   "p→h3": {
+    "8": 1
+   },
+   "h3→p": {
+    "8": 19
+   },
+   "code→h3": {
+    "20": 11
+   },
+   "code→div.group": {
+    "20": 6
+   },
+   "div.group→h3": {
+    "20": 3
+   },
+   "p→list": {
+    "8": 1
+   },
+   "list→code": {
+    "20": 1
+   },
+   "p→div.group": {
+    "20": 2
+   },
+   "div.group→code": {
+    "20": 2
+   },
+   "div.group→div.group": {
+    "20": 3
+   },
+   "p→callout": {
+    "20": 2
+   },
+   "callout→code": {
+    "20": 1
+   },
+   "code→callout": {
+    "20": 1
+   },
+   "callout→h3": {
+    "20": 1
+   },
+   "div.group→h2": {
+    "20": 2
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "callout→p": {
+    "20": 1
+   },
+   "div.group→p": {
+    "20": 1
+   },
+   "code→div.relative": {
+    "20": 2
+   },
+   "div.relative→h3": {
+    "0": 2
+   },
+   "h3→table": {
+    "16": 3
+   },
+   "table→h3": {
+    "16": 2
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "p→h2": {
+    "8": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 830,
+  "pw": 830,
+  "first": [
+   {
+    "k": "h2",
+    "top": 325,
+    "bottom": 361,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 369,
+    "bottom": 393,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Поместите в слот по умолчанию "
+   },
+   {
+    "k": "p",
+    "top": 401,
+    "bottom": 425,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Затем слот #content задаёт сод"
+   },
+   {
+    "k": "code",
+    "top": 445,
+    "bottom": 714,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Открыть <template>    <B24Moda"
+   },
+   {
+    "k": "p",
+    "top": 734,
+    "bottom": 758,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Слоты #header, #body и #footer"
+   },
+   {
+    "k": "h3",
+    "top": 766,
+    "bottom": 799,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Заголовок"
+   },
+   {
+    "k": "p",
+    "top": 807,
+    "bottom": 831,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс title задаёт заголовок в"
+   },
+   {
+    "k": "code",
+    "top": 851,
+    "bottom": 1199,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "title Открыть <template>    <B"
+   },
+   {
+    "k": "h3",
+    "top": 1219,
+    "bottom": 1252,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Описание"
+   },
+   {
+    "k": "p",
+    "top": 1260,
+    "bottom": 1284,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс description задаёт описа"
+   },
+   {
+    "k": "code",
+    "top": 1304,
+    "bottom": 1710,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "description Открыть <template>"
+   },
+   {
+    "k": "h3",
+    "top": 1730,
+    "bottom": 1763,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Закрытие"
+   },
+   {
+    "k": "p",
+    "top": 1771,
+    "bottom": 1795,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс close настраивает кнопку"
+   },
+   {
+    "k": "p",
+    "top": 1803,
+    "bottom": 1827,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Можно передать любое свойство "
+   }
+  ]
+ },
+ "ui-form_d": {
+  "container": "DIV.",
+  "n": 69,
+  "gaps": {
+   "h2→p": {
+    "8": 1
+   },
+   "p→p": {
+    "8": 7
+   },
+   "p→h3": {
+    "8": 1
+   },
+   "h3→p": {
+    "8": 10
+   },
+   "p→list": {
+    "8": 4
+   },
+   "list→callout": {
+    "20": 1
+   },
+   "callout→code": {
+    "20": 2
+   },
+   "code→h3": {
+    "20": 6
+   },
+   "list→div.group": {
+    "20": 1
+   },
+   "div.group→code": {
+    "20": 3
+   },
+   "p→callout": {
+    "20": 1
+   },
+   "list→p": {
+    "8": 2
+   },
+   "p→div.group": {
+    "20": 2
+   },
+   "div.group→div.my-5": {
+    "20": 1
+   },
+   "div.my-5→div.group": {
+    "20": 1
+   },
+   "p→code": {
+    "20": 6
+   },
+   "code→p": {
+    "20": 2
+   },
+   "code→h2": {
+    "20": 1
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "code→div.relative": {
+    "20": 2
+   },
+   "div.relative→h3": {
+    "0": 1
+   },
+   "div.relative→h2": {
+    "0": 1
+   },
+   "h3→table": {
+    "16": 3
+   },
+   "table→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "table→h3": {
+    "16": 2
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 830,
+  "pw": 830,
+  "first": [
+   {
+    "k": "h2",
+    "top": 325,
+    "bottom": 361,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 369,
+    "bottom": 417,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Компонент Form проверяет данны"
+   },
+   {
+    "k": "p",
+    "top": 425,
+    "bottom": 473,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Вместе с компонентом FormField"
+   },
+   {
+    "k": "h3",
+    "top": 481,
+    "bottom": 514,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Валидация по схеме"
+   },
+   {
+    "k": "p",
+    "top": 522,
+    "bottom": 546,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Нужны два пропса:"
+   },
+   {
+    "k": "list",
+    "top": 554,
+    "bottom": 612,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "state — реактивный объект с со"
+   },
+   {
+    "k": "callout",
+    "top": 632,
+    "bottom": 672,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Библиотека валидации по умолча"
+   },
+   {
+    "k": "code",
+    "top": 692,
+    "bottom": 1772,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Valibot Zod Regle Yup Joi Supe"
+   },
+   {
+    "k": "h3",
+    "top": 1792,
+    "bottom": 1825,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Собственная валидация"
+   },
+   {
+    "k": "p",
+    "top": 1833,
+    "bottom": 1857,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс validate подключает вашу"
+   },
+   {
+    "k": "p",
+    "top": 1865,
+    "bottom": 1889,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Функция валидации должна верну"
+   },
+   {
+    "k": "list",
+    "top": 1897,
+    "bottom": 1955,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "message — сообщение об ошибке."
+   },
+   {
+    "k": "div.group",
+    "top": 1975,
+    "bottom": 2019,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Её можно использовать вместе с"
+   },
+   {
+    "k": "code",
+    "top": 2039,
+    "bottom": 3061,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Email Пароль Отправить <script"
+   }
+  ]
+ },
+ "sdk-gs_d": {
+  "container": "DIV.",
+  "n": 38,
+  "gaps": {
+   "h2→p": {
+    "8": 2
+   },
+   "p→h2": {
+    "8": 2
+   },
+   "h2→code": {
+    "20": 1
+   },
+   "code→p": {
+    "20": 1
+   },
+   "p→p": {
+    "8": 1
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→h3": {
+    "16": 1
+   },
+   "h3→p": {
+    "8": 3
+   },
+   "p→code": {
+    "20": 3
+   },
+   "code→h3": {
+    "20": 6
+   },
+   "code→h2": {
+    "20": 2
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "h3→code": {
+    "20": 5
+   },
+   "h3→table": {
+    "16": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→list": {
+    "8": 2
+   },
+   "list→h2": {
+    "8": 1
+   },
+   "list→hr": {
+    "16": 1
+   },
+   "hr→p": {
+    "16": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 832,
+  "pw": 832,
+  "first": [
+   {
+    "k": "h2",
+    "top": 290,
+    "bottom": 326,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Обзор"
+   },
+   {
+    "k": "p",
+    "top": 334,
+    "bottom": 382,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "SDK для работы с REST API Битр"
+   },
+   {
+    "k": "h2",
+    "top": 390,
+    "bottom": 426,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Установка"
+   },
+   {
+    "k": "code",
+    "top": 446,
+    "bottom": 539,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "pnpm yarn npm bun pnpm add @bx"
+   },
+   {
+    "k": "p",
+    "top": 559,
+    "bottom": 607,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Уже используете @bitrix24/b24j"
+   },
+   {
+    "k": "p",
+    "top": 615,
+    "bottom": 663,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Нужен Node.js 22 или новее. По"
+   },
+   {
+    "k": "h2",
+    "top": 671,
+    "bottom": 707,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Выбор подходящего класса"
+   },
+   {
+    "k": "p",
+    "top": 715,
+    "bottom": 739,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Выберите класс в зависимости о"
+   },
+   {
+    "k": "table",
+    "top": 755,
+    "bottom": 936,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Сценарий\tКласс\tОписание Прилож"
+   },
+   {
+    "k": "h3",
+    "top": 952,
+    "bottom": 985,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Для клиентских приложений (B24"
+   },
+   {
+    "k": "p",
+    "top": 993,
+    "bottom": 1017,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Если вы разрабатываете приложе"
+   },
+   {
+    "k": "code",
+    "top": 1037,
+    "bottom": 2105,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Где выполняется: приложение вн"
+   },
+   {
+    "k": "h3",
+    "top": 2125,
+    "bottom": 2158,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Для серверных приложений с веб"
+   },
+   {
+    "k": "p",
+    "top": 2166,
+    "bottom": 2190,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Для серверных приложений с пос"
+   }
+  ]
+ },
+ "sdk-install_d": {
+  "container": "DIV.",
+  "n": 5,
+  "gaps": {
+   "callout→h2": {
+    "20": 1
+   },
+   "h2→p": {
+    "8": 1
+   },
+   "p→div.group": {
+    "20": 1
+   },
+   "div.group→code": {
+    "20": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 832,
+  "pw": 832,
+  "first": [
+   {
+    "k": "callout",
+    "top": 310,
+    "bottom": 352,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Страница ещё дорабатывается. Ч"
+   },
+   {
+    "k": "h2",
+    "top": 372,
+    "bottom": 408,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Добавление в проект на Nuxt"
+   },
+   {
+    "k": "p",
+    "top": 416,
+    "bottom": 440,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Чтобы использовать JS SDK Битр"
+   },
+   {
+    "k": "div.group",
+    "top": 460,
+    "bottom": 500,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Требуется Nuxt 4. Перед начало"
+   },
+   {
+    "k": "code",
+    "top": 520,
+    "bottom": 1841,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Установите пакет JS SDK Битрик"
+   }
+  ]
+ },
+ "sdk-frame_d": {
+  "container": "DIV.",
+  "n": 67,
+  "gaps": {
+   "div.group→p": {
+    "20": 1
+   },
+   "p→h2": {
+    "8": 3
+   },
+   "h2→code": {
+    "20": 2
+   },
+   "code→p": {
+    "20": 16
+   },
+   "p→p": {
+    "8": 5
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→p": {
+    "16": 1
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "h3→code": {
+    "20": 15
+   },
+   "p→h3": {
+    "8": 13
+   },
+   "p→code": {
+    "20": 1
+   },
+   "code→div.group": {
+    "20": 2
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "h3→p": {
+    "8": 1
+   },
+   "p→list": {
+    "8": 1
+   },
+   "list→h2": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 832,
+  "pw": 832,
+  "first": [
+   {
+    "k": "div.group",
+    "top": 392,
+    "bottom": 457,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Не вызывайте new B24Frame(...)"
+   },
+   {
+    "k": "p",
+    "top": 477,
+    "bottom": 549,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "B24Frame наследует AbstractB24"
+   },
+   {
+    "k": "h2",
+    "top": 557,
+    "bottom": 593,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Конструктор"
+   },
+   {
+    "k": "code",
+    "top": 613,
+    "bottom": 796,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "constructor(    queryParams: B"
+   },
+   {
+    "k": "p",
+    "top": 816,
+    "bottom": 936,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "httpOptions — настройки axios "
+   },
+   {
+    "k": "p",
+    "top": 944,
+    "bottom": 968,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "B24FrameQueryParams описывает "
+   },
+   {
+    "k": "table",
+    "top": 984,
+    "bottom": 1183,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Поле\tТип\tОписание DOMAIN\tstrin"
+   },
+   {
+    "k": "p",
+    "top": 1199,
+    "bottom": 1247,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "В отличие от B24Hook и B24OAut"
+   },
+   {
+    "k": "h2",
+    "top": 1255,
+    "bottom": 1291,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Геттеры"
+   },
+   {
+    "k": "h3",
+    "top": 1299,
+    "bottom": 1332,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "isInit"
+   },
+   {
+    "k": "code",
+    "top": 1352,
+    "bottom": 1398,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "get isInit(): boolean "
+   },
+   {
+    "k": "p",
+    "top": 1418,
+    "bottom": 1466,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "true, когда обмен с родительск"
+   },
+   {
+    "k": "h3",
+    "top": 1474,
+    "bottom": 1507,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "isFirstRun"
+   },
+   {
+    "k": "code",
+    "top": 1527,
+    "bottom": 1573,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "get isFirstRun(): boolean "
+   }
+  ]
+ },
+ "sdk-batch_d": {
+  "container": "DIV.",
+  "n": 32,
+  "gaps": {
+   "h2→code": {
+    "8": 4,
+    "20": 1
+   },
+   "code→h2": {
+    "0": 2,
+    "20": 2
+   },
+   "code→h3": {
+    "20": 2
+   },
+   "h3→p": {
+    "8": 2
+   },
+   "p→table": {
+    "16": 2
+   },
+   "table→h3": {
+    "16": 1
+   },
+   "h3→h4": {
+    "8": 1
+   },
+   "h4→code": {
+    "20": 3
+   },
+   "code→h4": {
+    "20": 2
+   },
+   "h3→table": {
+    "16": 1
+   },
+   "table→callout": {
+    "20": 1
+   },
+   "callout→h3": {
+    "20": 1
+   },
+   "table→p": {
+    "16": 1
+   },
+   "p→div.rest-api-ver2-only": {
+    "20": 1
+   },
+   "div.rest-api-ver2-only→div.group": {
+    "20": 1
+   },
+   "div.group→callout": {
+    "20": 1
+   },
+   "callout→h2": {
+    "20": 1
+   },
+   "h2→div.rest-api-ver2-only": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h4": {
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 832,
+  "pw": 832,
+  "first": [
+   {
+    "k": "h2",
+    "top": 366,
+    "bottom": 402,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Обзор"
+   },
+   {
+    "k": "code",
+    "top": 410,
+    "bottom": 802,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Используйте BatchV2.make(), чт"
+   },
+   {
+    "k": "h2",
+    "top": 822,
+    "bottom": 858,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Сигнатура метода"
+   },
+   {
+    "k": "code",
+    "top": 878,
+    "bottom": 963,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "make<T = unknown>(    options:"
+   },
+   {
+    "k": "h3",
+    "top": 983,
+    "bottom": 1016,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Параметры"
+   },
+   {
+    "k": "p",
+    "top": 1024,
+    "bottom": 1048,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Объект options содержит следую"
+   },
+   {
+    "k": "table",
+    "top": 1064,
+    "bottom": 1233,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Параметр\tТип\tОбязательный\tОпис"
+   },
+   {
+    "k": "h3",
+    "top": 1249,
+    "bottom": 1282,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Форматы команд (options.calls)"
+   },
+   {
+    "k": "h4",
+    "top": 1290,
+    "bottom": 1318,
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "1. Массив кортежей (BatchComma"
+   },
+   {
+    "k": "code",
+    "top": 1338,
+    "bottom": 1462,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "calls: [    ['method1', params"
+   },
+   {
+    "k": "h4",
+    "top": 1482,
+    "bottom": 1510,
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "2. Массив объектов (BatchComma"
+   },
+   {
+    "k": "code",
+    "top": 1530,
+    "bottom": 1654,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "calls: [    { method: 'method1"
+   },
+   {
+    "k": "h4",
+    "top": 1674,
+    "bottom": 1702,
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "3. Объект с именованными коман"
+   },
+   {
+    "k": "code",
+    "top": 1722,
+    "bottom": 1846,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "calls: {    command1: { method"
+   }
+  ]
+ },
+ "ic-icon_d": {
+  "container": "DIV.",
+  "n": 4,
+  "gaps": {
+   "div.rounded-xl→div.group/items": {
+    "12": 1
+   },
+   "div.group/items→div.mt-4": {
+    "16": 1
+   },
+   "div.mt-4→div.mt-6": {
+    "24": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "22px",
+    "lh": "28px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "0.325px"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 337,
+  "pw": null,
+  "first": [
+   {
+    "k": "div.rounded-xl",
+    "top": 204,
+    "bottom": 460,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(31, 35, 41)",
+    "txt": ""
+   },
+   {
+    "k": "div.group/items",
+    "top": 472,
+    "bottom": 496,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "12px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Светлый Тёмный Шахматка"
+   },
+   {
+    "k": "div.mt-4",
+    "top": 512,
+    "bottom": 588,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Скачать SVG Открыть в каталоге"
+   },
+   {
+    "k": "div.mt-6",
+    "top": 612,
+    "bottom": 697,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "24px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "ВАРИАНТЫ outline · L outline ·"
+   }
+  ]
+ },
+ "ic-ai_d": {
+  "container": "DIV.w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-4xl",
+  "n": 12,
+  "gaps": {
+   "nav.text-sm→h1": {
+    "16": 1
+   },
+   "h1→p": {
+    "8": 1
+   },
+   "p→div.mt-6": {
+    "24": 1
+   },
+   "div.mt-6→code": {
+    "32": 1
+   },
+   "code→code": {
+    "32": 7
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "22px",
+    "lh": "28px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(69, 69, 76)"
+   },
+   "pre": {
+    "fs": "12px",
+    "lh": "16.2px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(69, 69, 76)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 896,
+  "pw": 832,
+  "first": [
+   {
+    "k": "nav.text-sm",
+    "top": 90,
+    "bottom": 108,
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "16px",
+    "color": "rgb(69, 69, 76)",
+    "txt": "Каталог / Для AI"
+   },
+   {
+    "k": "h1",
+    "top": 124,
+    "bottom": 152,
+    "fs": "22px",
+    "lh": "28px",
+    "fw": "600",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Иконки bx24 для AI-агентов"
+   },
+   {
+    "k": "p",
+    "top": 160,
+    "bottom": 212,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "8px",
+    "mb": "0px",
+    "color": "rgb(69, 69, 76)",
+    "txt": "1687 иконок коллекции bx24 v0."
+   },
+   {
+    "k": "div.mt-6",
+    "top": 236,
+    "bottom": 397,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "24px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Задать вопрос  Чат документаци"
+   },
+   {
+    "k": "code",
+    "top": 429,
+    "bottom": 593,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "MCP  MCP-сервер b24-ui ищет ик"
+   },
+   {
+    "k": "code",
+    "top": 625,
+    "bottom": 753,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Skills  Навык b24-ui-nuxt учит"
+   },
+   {
+    "k": "code",
+    "top": 785,
+    "bottom": 951,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "llms.txt и данные  Для агента "
+   },
+   {
+    "k": "code",
+    "top": 983,
+    "bottom": 1163,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Переход со старой библиотеки  "
+   },
+   {
+    "k": "code",
+    "top": 1195,
+    "bottom": 1295,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: b24-ui  С @bxshefb"
+   },
+   {
+    "k": "code",
+    "top": 1327,
+    "bottom": 1453,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: Nuxt, Nuxt UI // n"
+   },
+   {
+    "k": "code",
+    "top": 1485,
+    "bottom": 1611,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: Vue import { Icon,"
+   },
+   {
+    "k": "code",
+    "top": 1643,
+    "bottom": 1769,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: React import { Ico"
+   }
+  ]
+ },
+ "ic-home_d": {
+  "container": "DIV.max-w-xl lg:pt-6",
+  "n": 3,
+  "gaps": {
+   "h1→p": {
+    "12": 1
+   },
+   "p→section.mt-4": {
+    "16": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "24px",
+    "lh": "32px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "-0.6px"
+   },
+   "h2": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(69, 69, 76)"
+   },
+   "pre": {
+    "fs": "12px",
+    "lh": "19.5px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "oklab(0.999994 0.0000455678 0.0000200868 / 0.9)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(69, 69, 76)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 576,
+  "pw": 576,
+  "first": [
+   {
+    "k": "h1",
+    "top": 122,
+    "bottom": 154,
+    "fs": "24px",
+    "lh": "32px",
+    "fw": "600",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Иконки Битрикс24"
+   },
+   {
+    "k": "p",
+    "top": 166,
+    "bottom": 264,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "12px",
+    "mb": "0px",
+    "color": "rgb(69, 69, 76)",
+    "txt": "1687 иконок коллекции Iconify "
+   },
+   {
+    "k": "section.mt-4",
+    "top": 280,
+    "bottom": 334,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Для AI Создать приложение с AI"
+   }
+  ]
+ },
+ "ui-home_d": {
+  "container": "MAIN.",
+  "n": 7,
+  "gaps": {
+   "div.w-full→div.w-full": {
+    "0": 4
+   },
+   "div.w-full→code": {
+    "0": 1
+   },
+   "code→div.w-full": {
+    "0": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "60px",
+    "lh": "60px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(75, 60, 208)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "32px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 1440,
+  "pw": null,
+  "first": [
+   {
+    "k": "div.w-full",
+    "top": 58,
+    "bottom": 552,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Bitrix24 UI  140+ Vue-компонен"
+   },
+   {
+    "k": "div.w-full",
+    "top": 552,
+    "bottom": 1087,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Для AI  Задайте вопрос по доку"
+   },
+   {
+    "k": "div.w-full",
+    "top": 1087,
+    "bottom": 1909,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Настоящие компоненты  Это не к"
+   },
+   {
+    "k": "div.w-full",
+    "top": 1909,
+    "bottom": 2457,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Почему Bitrix24 UI 140+ компон"
+   },
+   {
+    "k": "div.w-full",
+    "top": 2457,
+    "bottom": 3169,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Готовые шаблоны  Запустите про"
+   },
+   {
+    "k": "code",
+    "top": 3169,
+    "bottom": 4140,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Быстрый старт  Три шага до пер"
+   },
+   {
+    "k": "div.w-full",
+    "top": 4140,
+    "bottom": 4509,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Нужна помощь с интерфейсом?  О"
+   }
+  ]
+ },
+ "sdk-home_d": {
+  "container": "DIV.flex-1 min-w-0",
+  "n": 4,
+  "gaps": {
+   "header.border-b→code": {
+    "0": 1
+   },
+   "code→div.flex": {
+    "0": 1
+   },
+   "div.flex→footer.": {
+    "0": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "36px",
+    "lh": "45px",
+    "fw": "700",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "18px",
+    "lh": "28px",
+    "fw": "700",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 1440,
+  "pw": null,
+  "first": [
+   {
+    "k": "header.border-b",
+    "top": 0,
+    "bottom": 58,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "bx-shef JS SDK v3.4.1 UI JS SD"
+   },
+   {
+    "k": "code",
+    "top": 58,
+    "bottom": 1715,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "REST API Битрикс24 на TypeScri"
+   },
+   {
+    "k": "div.flex",
+    "top": 1715,
+    "bottom": 1716,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": ""
+   },
+   {
+    "k": "footer.",
+    "top": 1716,
+    "bottom": 1782,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Заявка на разработку npm Релиз"
+   }
+  ]
+ },
+ "ui-templates_d": {
+  "container": "MAIN.",
+  "n": 9,
+  "gaps": {
+   "div.w-full→section.relative": {
+    "0": 1
+   },
+   "section.relative→section.relative": {
+    "0": 7
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "60px",
+    "lh": "60px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "32px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "-0.6px"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 1440,
+  "pw": null,
+  "first": [
+   {
+    "k": "div.w-full",
+    "top": 58,
+    "bottom": 525,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Запускайте быстрее с шаблонами"
+   },
+   {
+    "k": "section.relative",
+    "top": 525,
+    "bottom": 1008,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Starter Готовая основа приложе"
+   },
+   {
+    "k": "section.relative",
+    "top": 1008,
+    "bottom": 1491,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Dashboard Рабочий кабинет с от"
+   },
+   {
+    "k": "section.relative",
+    "top": 1491,
+    "bottom": 1974,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Docs База знаний команды на Nu"
+   },
+   {
+    "k": "section.relative",
+    "top": 1974,
+    "bottom": 2457,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Landing Посадочная страница с "
+   },
+   {
+    "k": "section.relative",
+    "top": 2457,
+    "bottom": 2940,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "SaaS Сайт SaaS с тарифами, рук"
+   },
+   {
+    "k": "section.relative",
+    "top": 2940,
+    "bottom": 3423,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Chat Серверный чат с языковой "
+   },
+   {
+    "k": "section.relative",
+    "top": 3423,
+    "bottom": 3906,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Calendar Календарь с представл"
+   },
+   {
+    "k": "section.relative",
+    "top": 3906,
+    "bottom": 4389,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Editor Редактор документов на "
+   }
+  ]
+ },
+ "ui-vibecoding_d": {
+  "container": "DIV.mx-auto max-w-4xl flex flex-col gap-10 sm:gap-14",
+  "n": 5,
+  "gaps": {
+   "section.scroll-mt-24→code": {
+    "56": 2
+   },
+   "code→section.scroll-mt-24": {
+    "56": 1
+   },
+   "code→code": {
+    "56": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "36px",
+    "lh": "40px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(75, 60, 208)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "22px",
+    "lh": "28px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "15px",
+    "lh": "21px",
+    "fw": "600",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 896,
+  "pw": null,
+  "first": [
+   {
+    "k": "section.scroll-mt-24",
+    "top": 324,
+    "bottom": 1216,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "1. Шаблон и фреймворк  Шаблон "
+   },
+   {
+    "k": "code",
+    "top": 1272,
+    "bottom": 2312,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "2. Подключите агента  MCP-серв"
+   },
+   {
+    "k": "section.scroll-mt-24",
+    "top": 2368,
+    "bottom": 2717,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "3. Адаптация шаблона под задач"
+   },
+   {
+    "k": "code",
+    "top": 2773,
+    "bottom": 3368,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "4. Стартовый промпт  Вставьте "
+   },
+   {
+    "k": "code",
+    "top": 3424,
+    "bottom": 4255,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "5. Подключение портала  Данные"
+   }
+  ]
+ },
+ "ui-gs_m": {
+  "container": "DIV.",
+  "n": 30,
+  "gaps": {
+   "h2→p": {
+    "8": 2
+   },
+   "p→p": {
+    "8": 2
+   },
+   "p→div.grid": {
+    "20": 1
+   },
+   "div.grid→h2": {
+    "20": 1
+   },
+   "p→h2": {
+    "8": 1
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "h3→p": {
+    "8": 6
+   },
+   "p→list": {
+    "8": 6
+   },
+   "list→h3": {
+    "8": 3
+   },
+   "list→h2": {
+    "8": 2
+   },
+   "list→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "h2→div.w-full": {
+    "20": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 340,
+  "pw": 340,
+  "first": [
+   {
+    "k": "h2",
+    "top": 421,
+    "bottom": 457,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Что такое Bitrix24 UI?"
+   },
+   {
+    "k": "p",
+    "top": 465,
+    "bottom": 609,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Библиотека Vue-компонентов для"
+   },
+   {
+    "k": "p",
+    "top": 617,
+    "bottom": 785,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Если вы делаете Vue-проект с T"
+   },
+   {
+    "k": "div.grid",
+    "top": 805,
+    "bottom": 1473,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Удобство для разработчика  Пон"
+   },
+   {
+    "k": "h2",
+    "top": 1493,
+    "bottom": 1529,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Что нового в v2?"
+   },
+   {
+    "k": "p",
+    "top": 1537,
+    "bottom": 1585,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Поддерживаются почти все компо"
+   },
+   {
+    "k": "p",
+    "top": 1593,
+    "bottom": 1641,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Подробности — в руководстве по"
+   },
+   {
+    "k": "h2",
+    "top": 1649,
+    "bottom": 1685,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Основные технологии"
+   },
+   {
+    "k": "h3",
+    "top": 1693,
+    "bottom": 1726,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Reka UI"
+   },
+   {
+    "k": "p",
+    "top": 1734,
+    "bottom": 1782,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Компоненты Bitrix24 UI построе"
+   },
+   {
+    "k": "list",
+    "top": 1790,
+    "bottom": 2172,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Соответствие WAI-ARIA: следует"
+   },
+   {
+    "k": "h3",
+    "top": 2180,
+    "bottom": 2213,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Tailwind CSS"
+   },
+   {
+    "k": "p",
+    "top": 2221,
+    "bottom": 2293,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Bitrix24 UI использует последн"
+   },
+   {
+    "k": "list",
+    "top": 2301,
+    "bottom": 2657,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Быстрая сборка: полная сборка "
+   }
+  ]
+ },
+ "ui-install-nuxt_m": {
+  "container": "DIV.",
+  "n": 55,
+  "gaps": {
+   "h2→h3": {
+    "8": 1
+   },
+   "h3→p": {
+    "8": 10
+   },
+   "p→code": {
+    "20": 5
+   },
+   "code→div.group": {
+    "20": 5
+   },
+   "div.group→div.grid": {
+    "20": 1
+   },
+   "div.grid→h3": {
+    "20": 1
+   },
+   "h3→code": {
+    "16": 1
+   },
+   "code→h2": {
+    "16": 1
+   },
+   "h2→p": {
+    "8": 1
+   },
+   "p→h3": {
+    "8": 2
+   },
+   "p→list": {
+    "8": 7
+   },
+   "list→code": {
+    "20": 6
+   },
+   "code→h3": {
+    "20": 2
+   },
+   "code→callout": {
+    "20": 2
+   },
+   "callout→h3": {
+    "20": 2
+   },
+   "code→p": {
+    "20": 2
+   },
+   "div.group→h3": {
+    "20": 3
+   },
+   "p→p": {
+    "8": 1
+   },
+   "list→p": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h4": {
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 340,
+  "pw": 340,
+  "first": [
+   {
+    "k": "h2",
+    "top": 373,
+    "bottom": 409,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Настройка"
+   },
+   {
+    "k": "h3",
+    "top": 417,
+    "bottom": 450,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Шаблон для Nuxt"
+   },
+   {
+    "k": "p",
+    "top": 458,
+    "bottom": 530,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Начните с одного из официальны"
+   },
+   {
+    "k": "code",
+    "top": 550,
+    "bottom": 741,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Dashboard Starter git clone ht"
+   },
+   {
+    "k": "div.group",
+    "top": 761,
+    "bottom": 838,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(75, 60, 208)",
+    "txt": "Аргумент <project-name> — имя "
+   },
+   {
+    "k": "div.grid",
+    "top": 858,
+    "bottom": 1186,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Dashboard  Шаблон дашборда с м"
+   },
+   {
+    "k": "h3",
+    "top": 1206,
+    "bottom": 1239,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Добавление в проект на Nuxt"
+   },
+   {
+    "k": "code",
+    "top": 1255,
+    "bottom": 3000,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Установите пакет Bitrix24 UI p"
+   },
+   {
+    "k": "h2",
+    "top": 3016,
+    "bottom": 3052,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Опции"
+   },
+   {
+    "k": "p",
+    "top": 3060,
+    "bottom": 3108,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Bitrix24 UI настраивается опци"
+   },
+   {
+    "k": "h3",
+    "top": 3116,
+    "bottom": 3149,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "colorMode"
+   },
+   {
+    "k": "p",
+    "top": 3157,
+    "bottom": 3229,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Опция colorMode включает или о"
+   },
+   {
+    "k": "list",
+    "top": 3237,
+    "bottom": 3263,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "По умолчанию: true"
+   },
+   {
+    "k": "code",
+    "top": 3283,
+    "bottom": 3495,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "nuxt.config.ts export default "
+   }
+  ]
+ },
+ "ui-button_m": {
+  "container": "DIV.",
+  "n": 62,
+  "gaps": {
+   "h2→p": {
+    "8": 1
+   },
+   "p→code": {
+    "20": 20
+   },
+   "code→h3": {
+    "20": 12
+   },
+   "h3→p": {
+    "8": 12
+   },
+   "code→p": {
+    "20": 7
+   },
+   "code→h2": {
+    "20": 1
+   },
+   "h2→h3": {
+    "8": 1
+   },
+   "h3→table": {
+    "16": 2
+   },
+   "table→div.group": {
+    "20": 1
+   },
+   "div.group→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 340,
+  "pw": 340,
+  "first": [
+   {
+    "k": "h2",
+    "top": 407,
+    "bottom": 443,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 451,
+    "bottom": 499,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Слот по умолчанию задаёт подпи"
+   },
+   {
+    "k": "code",
+    "top": 519,
+    "bottom": 671,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Кнопка <template>    <B24Butto"
+   },
+   {
+    "k": "h3",
+    "top": 691,
+    "bottom": 724,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Подпись"
+   },
+   {
+    "k": "p",
+    "top": 732,
+    "bottom": 756,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс label задаёт подпись But"
+   },
+   {
+    "k": "code",
+    "top": 776,
+    "bottom": 1006,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "label Кнопка <template>    <B2"
+   },
+   {
+    "k": "h3",
+    "top": 1026,
+    "bottom": 1059,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Цвет"
+   },
+   {
+    "k": "p",
+    "top": 1067,
+    "bottom": 1091,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс color меняет цвет Button"
+   },
+   {
+    "k": "code",
+    "top": 1111,
+    "bottom": 1360,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "color air-secondary-no-accent "
+   },
+   {
+    "k": "h3",
+    "top": 1380,
+    "bottom": 1413,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Размер"
+   },
+   {
+    "k": "p",
+    "top": 1421,
+    "bottom": 1445,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс size меняет размер Butto"
+   },
+   {
+    "k": "code",
+    "top": 1465,
+    "bottom": 1726,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "size xl Кнопка <template>    <"
+   },
+   {
+    "k": "h3",
+    "top": 1746,
+    "bottom": 1779,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Иконка"
+   },
+   {
+    "k": "p",
+    "top": 1787,
+    "bottom": 1835,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс icon показывает иконку в"
+   }
+  ]
+ },
+ "ui-table_m": {
+  "container": "DIV.",
+  "n": 145,
+  "gaps": {
+   "h2→p": {
+    "8": 1
+   },
+   "p→p": {
+    "8": 5
+   },
+   "p→div.my-5": {
+    "20": 1
+   },
+   "div.my-5→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 18
+   },
+   "h3→p": {
+    "8": 29
+   },
+   "p→code": {
+    "20": 19
+   },
+   "code→h3": {
+    "20": 9
+   },
+   "p→list": {
+    "8": 2
+   },
+   "list→p": {
+    "8": 1
+   },
+   "p→div.group": {
+    "20": 7
+   },
+   "div.group→code": {
+    "20": 7
+   },
+   "code→div.group": {
+    "20": 18
+   },
+   "list→code": {
+    "20": 2
+   },
+   "div.group→p": {
+    "20": 2
+   },
+   "p→h3": {
+    "8": 1
+   },
+   "code→h2": {
+    "20": 2
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "p→callout": {
+    "20": 2
+   },
+   "callout→code": {
+    "20": 2
+   },
+   "div.group→div.group": {
+    "20": 3
+   },
+   "p→h4": {
+    "8": 1
+   },
+   "h4→list": {
+    "8": 1
+   },
+   "h3→table": {
+    "16": 2
+   },
+   "table→div.group": {
+    "20": 1
+   },
+   "table→h3": {
+    "16": 1
+   },
+   "code→p": {
+    "20": 1
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h4": {
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 340,
+  "pw": 340,
+  "first": [
+   {
+    "k": "h2",
+    "top": 425,
+    "bottom": 461,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 469,
+    "bottom": 565,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Table построен на TanStack Tab"
+   },
+   {
+    "k": "p",
+    "top": 573,
+    "bottom": 717,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Он отрисовывает данные в виде "
+   },
+   {
+    "k": "div.my-5",
+    "top": 737,
+    "bottom": 1277,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Перемешать Столбцы \t\t#\tДата\tСт"
+   },
+   {
+    "k": "div.group",
+    "top": 1297,
+    "bottom": 1368,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "В этом примере показан самый ч"
+   },
+   {
+    "k": "h3",
+    "top": 1388,
+    "bottom": 1421,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Данные"
+   },
+   {
+    "k": "p",
+    "top": 1429,
+    "bottom": 1477,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс data — массив объектов; "
+   },
+   {
+    "k": "code",
+    "top": 1497,
+    "bottom": 2005,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Id\tDate\tStatus\tEmail\tAmount  4"
+   },
+   {
+    "k": "h3",
+    "top": 2025,
+    "bottom": 2058,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Столбцы"
+   },
+   {
+    "k": "p",
+    "top": 2066,
+    "bottom": 2114,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс columns — массив объекто"
+   },
+   {
+    "k": "list",
+    "top": 2122,
+    "bottom": 3090,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "accessorKey: ключ объекта стро"
+   },
+   {
+    "k": "p",
+    "top": 3098,
+    "bottom": 3242,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Чтобы отрисовать компоненты ил"
+   },
+   {
+    "k": "div.group",
+    "top": 3262,
+    "bottom": 3319,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Заголовки и ячейки данных можн"
+   },
+   {
+    "k": "code",
+    "top": 3339,
+    "bottom": 3854,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "#\tДата\tСтатус\tEmail\tСумма  #46"
+   }
+  ]
+ },
+ "ui-modal_m": {
+  "container": "DIV.",
+  "n": 97,
+  "gaps": {
+   "h2→p": {
+    "8": 2
+   },
+   "p→p": {
+    "8": 4
+   },
+   "p→code": {
+    "20": 17
+   },
+   "code→p": {
+    "20": 1
+   },
+   "p→h3": {
+    "8": 1
+   },
+   "h3→p": {
+    "8": 19
+   },
+   "code→h3": {
+    "20": 11
+   },
+   "code→div.group": {
+    "20": 6
+   },
+   "div.group→h3": {
+    "20": 3
+   },
+   "p→list": {
+    "8": 1
+   },
+   "list→code": {
+    "20": 1
+   },
+   "p→div.group": {
+    "20": 2
+   },
+   "div.group→code": {
+    "20": 2
+   },
+   "div.group→div.group": {
+    "20": 3
+   },
+   "p→callout": {
+    "20": 2
+   },
+   "callout→code": {
+    "20": 1
+   },
+   "code→callout": {
+    "20": 1
+   },
+   "callout→h3": {
+    "20": 1
+   },
+   "div.group→h2": {
+    "20": 2
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "callout→p": {
+    "20": 1
+   },
+   "div.group→p": {
+    "20": 1
+   },
+   "code→div.relative": {
+    "20": 2
+   },
+   "div.relative→h3": {
+    "0": 2
+   },
+   "h3→table": {
+    "16": 3
+   },
+   "table→h3": {
+    "16": 2
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "p→h2": {
+    "8": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 340,
+  "pw": 340,
+  "first": [
+   {
+    "k": "h2",
+    "top": 407,
+    "bottom": 443,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 451,
+    "bottom": 499,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Поместите в слот по умолчанию "
+   },
+   {
+    "k": "p",
+    "top": 507,
+    "bottom": 579,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Затем слот #content задаёт сод"
+   },
+   {
+    "k": "code",
+    "top": 599,
+    "bottom": 868,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Открыть <template>    <B24Moda"
+   },
+   {
+    "k": "p",
+    "top": 888,
+    "bottom": 936,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Слоты #header, #body и #footer"
+   },
+   {
+    "k": "h3",
+    "top": 944,
+    "bottom": 977,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Заголовок"
+   },
+   {
+    "k": "p",
+    "top": 985,
+    "bottom": 1033,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс title задаёт заголовок в"
+   },
+   {
+    "k": "code",
+    "top": 1053,
+    "bottom": 1420,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "title Открыть <template>    <B"
+   },
+   {
+    "k": "h3",
+    "top": 1440,
+    "bottom": 1473,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Описание"
+   },
+   {
+    "k": "p",
+    "top": 1481,
+    "bottom": 1529,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс description задаёт описа"
+   },
+   {
+    "k": "code",
+    "top": 1549,
+    "bottom": 2014,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "description Открыть <template>"
+   },
+   {
+    "k": "h3",
+    "top": 2034,
+    "bottom": 2067,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Закрытие"
+   },
+   {
+    "k": "p",
+    "top": 2075,
+    "bottom": 2147,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс close настраивает кнопку"
+   },
+   {
+    "k": "p",
+    "top": 2155,
+    "bottom": 2203,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Можно передать любое свойство "
+   }
+  ]
+ },
+ "ui-form_m": {
+  "container": "DIV.",
+  "n": 69,
+  "gaps": {
+   "h2→p": {
+    "8": 1
+   },
+   "p→p": {
+    "8": 7
+   },
+   "p→h3": {
+    "8": 1
+   },
+   "h3→p": {
+    "8": 10
+   },
+   "p→list": {
+    "8": 4
+   },
+   "list→callout": {
+    "20": 1
+   },
+   "callout→code": {
+    "20": 2
+   },
+   "code→h3": {
+    "20": 6
+   },
+   "list→div.group": {
+    "20": 1
+   },
+   "div.group→code": {
+    "20": 3
+   },
+   "p→callout": {
+    "20": 1
+   },
+   "list→p": {
+    "8": 2
+   },
+   "p→div.group": {
+    "20": 2
+   },
+   "div.group→div.my-5": {
+    "20": 1
+   },
+   "div.my-5→div.group": {
+    "20": 1
+   },
+   "p→code": {
+    "20": 6
+   },
+   "code→p": {
+    "20": 2
+   },
+   "code→h2": {
+    "20": 1
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "code→div.relative": {
+    "20": 2
+   },
+   "div.relative→h3": {
+    "0": 1
+   },
+   "div.relative→h2": {
+    "0": 1
+   },
+   "h3→table": {
+    "16": 3
+   },
+   "table→div.group": {
+    "20": 1
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "table→h3": {
+    "16": 2
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→div.h-[260px]": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(95, 105, 117)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 340,
+  "pw": 340,
+  "first": [
+   {
+    "k": "h2",
+    "top": 407,
+    "bottom": 443,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Использование"
+   },
+   {
+    "k": "p",
+    "top": 451,
+    "bottom": 595,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Компонент Form проверяет данны"
+   },
+   {
+    "k": "p",
+    "top": 603,
+    "bottom": 675,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Вместе с компонентом FormField"
+   },
+   {
+    "k": "h3",
+    "top": 683,
+    "bottom": 716,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Валидация по схеме"
+   },
+   {
+    "k": "p",
+    "top": 724,
+    "bottom": 748,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Нужны два пропса:"
+   },
+   {
+    "k": "list",
+    "top": 756,
+    "bottom": 866,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "state — реактивный объект с со"
+   },
+   {
+    "k": "callout",
+    "top": 886,
+    "bottom": 943,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Библиотека валидации по умолча"
+   },
+   {
+    "k": "code",
+    "top": 963,
+    "bottom": 2337,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Valibot Zod Regle Yup Joi Supe"
+   },
+   {
+    "k": "h3",
+    "top": 2357,
+    "bottom": 2390,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Собственная валидация"
+   },
+   {
+    "k": "p",
+    "top": 2398,
+    "bottom": 2446,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Пропс validate подключает вашу"
+   },
+   {
+    "k": "p",
+    "top": 2454,
+    "bottom": 2502,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Функция валидации должна верну"
+   },
+   {
+    "k": "list",
+    "top": 2510,
+    "bottom": 2594,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "message — сообщение об ошибке."
+   },
+   {
+    "k": "div.group",
+    "top": 2614,
+    "bottom": 2675,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Её можно использовать вместе с"
+   },
+   {
+    "k": "code",
+    "top": 2695,
+    "bottom": 4051,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(82, 92, 105)",
+    "txt": "Email Пароль Отправить <script"
+   }
+  ]
+ },
+ "sdk-gs_m": {
+  "container": "DIV.",
+  "n": 38,
+  "gaps": {
+   "h2→p": {
+    "8": 2
+   },
+   "p→h2": {
+    "8": 2
+   },
+   "h2→code": {
+    "20": 1
+   },
+   "code→p": {
+    "20": 1
+   },
+   "p→p": {
+    "8": 1
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→h3": {
+    "16": 1
+   },
+   "h3→p": {
+    "8": 3
+   },
+   "p→code": {
+    "20": 3
+   },
+   "code→h3": {
+    "20": 6
+   },
+   "code→h2": {
+    "20": 2
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "h3→code": {
+    "20": 5
+   },
+   "h3→table": {
+    "16": 1
+   },
+   "table→h2": {
+    "16": 1
+   },
+   "h2→list": {
+    "8": 2
+   },
+   "list→h2": {
+    "8": 1
+   },
+   "list→hr": {
+    "16": 1
+   },
+   "hr→p": {
+    "16": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 342,
+  "pw": 342,
+  "first": [
+   {
+    "k": "h2",
+    "top": 336,
+    "bottom": 372,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Обзор"
+   },
+   {
+    "k": "p",
+    "top": 380,
+    "bottom": 500,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "SDK для работы с REST API Битр"
+   },
+   {
+    "k": "h2",
+    "top": 508,
+    "bottom": 544,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Установка"
+   },
+   {
+    "k": "code",
+    "top": 564,
+    "bottom": 657,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "pnpm yarn npm bun pnpm add @bx"
+   },
+   {
+    "k": "p",
+    "top": 677,
+    "bottom": 749,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Уже используете @bitrix24/b24j"
+   },
+   {
+    "k": "p",
+    "top": 757,
+    "bottom": 829,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Нужен Node.js 22 или новее. По"
+   },
+   {
+    "k": "h2",
+    "top": 837,
+    "bottom": 873,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Выбор подходящего класса"
+   },
+   {
+    "k": "p",
+    "top": 881,
+    "bottom": 929,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Выберите класс в зависимости о"
+   },
+   {
+    "k": "table",
+    "top": 945,
+    "bottom": 1277,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Сценарий\tКласс\tОписание Прилож"
+   },
+   {
+    "k": "h3",
+    "top": 1293,
+    "bottom": 1359,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Для клиентских приложений (B24"
+   },
+   {
+    "k": "p",
+    "top": 1367,
+    "bottom": 1415,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Если вы разрабатываете приложе"
+   },
+   {
+    "k": "code",
+    "top": 1435,
+    "bottom": 2661,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Где выполняется: приложение вн"
+   },
+   {
+    "k": "h3",
+    "top": 2681,
+    "bottom": 2747,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Для серверных приложений с веб"
+   },
+   {
+    "k": "p",
+    "top": 2755,
+    "bottom": 2803,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Для серверных приложений с пос"
+   }
+  ]
+ },
+ "sdk-install_m": {
+  "container": "DIV.",
+  "n": 5,
+  "gaps": {
+   "callout→h2": {
+    "20": 1
+   },
+   "h2→p": {
+    "8": 1
+   },
+   "p→div.group": {
+    "20": 1
+   },
+   "div.group→code": {
+    "20": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 342,
+  "pw": 342,
+  "first": [
+   {
+    "k": "callout",
+    "top": 356,
+    "bottom": 415,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(255, 255, 255)",
+    "txt": "Страница ещё дорабатывается. Ч"
+   },
+   {
+    "k": "h2",
+    "top": 435,
+    "bottom": 471,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Добавление в проект на Nuxt"
+   },
+   {
+    "k": "p",
+    "top": 479,
+    "bottom": 551,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Чтобы использовать JS SDK Битр"
+   },
+   {
+    "k": "div.group",
+    "top": 571,
+    "bottom": 627,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Требуется Nuxt 4. Перед начало"
+   },
+   {
+    "k": "code",
+    "top": 647,
+    "bottom": 2384,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Установите пакет JS SDK Битрик"
+   }
+  ]
+ },
+ "sdk-frame_m": {
+  "container": "DIV.",
+  "n": 67,
+  "gaps": {
+   "div.group→p": {
+    "20": 1
+   },
+   "p→h2": {
+    "8": 3
+   },
+   "h2→code": {
+    "20": 2
+   },
+   "code→p": {
+    "20": 16
+   },
+   "p→p": {
+    "8": 5
+   },
+   "p→table": {
+    "16": 1
+   },
+   "table→p": {
+    "16": 1
+   },
+   "h2→h3": {
+    "8": 2
+   },
+   "h3→code": {
+    "20": 15
+   },
+   "p→h3": {
+    "8": 13
+   },
+   "p→code": {
+    "20": 1
+   },
+   "code→div.group": {
+    "20": 2
+   },
+   "div.group→h3": {
+    "20": 1
+   },
+   "h3→p": {
+    "8": 1
+   },
+   "p→list": {
+    "8": 1
+   },
+   "list→h2": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 342,
+  "pw": 342,
+  "first": [
+   {
+    "k": "div.group",
+    "top": 486,
+    "bottom": 628,
+    "fs": "14px",
+    "lh": "16.8px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Не вызывайте new B24Frame(...)"
+   },
+   {
+    "k": "p",
+    "top": 648,
+    "bottom": 816,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "B24Frame наследует AbstractB24"
+   },
+   {
+    "k": "h2",
+    "top": 824,
+    "bottom": 860,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Конструктор"
+   },
+   {
+    "k": "code",
+    "top": 880,
+    "bottom": 1102,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "constructor(    queryParams: B"
+   },
+   {
+    "k": "p",
+    "top": 1122,
+    "bottom": 1386,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "httpOptions — настройки axios "
+   },
+   {
+    "k": "p",
+    "top": 1394,
+    "bottom": 1466,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "B24FrameQueryParams описывает "
+   },
+   {
+    "k": "table",
+    "top": 1482,
+    "bottom": 1726,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Поле\tТип\tОписание DOMAIN\tstrin"
+   },
+   {
+    "k": "p",
+    "top": 1742,
+    "bottom": 1862,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "В отличие от B24Hook и B24OAut"
+   },
+   {
+    "k": "h2",
+    "top": 1870,
+    "bottom": 1906,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Геттеры"
+   },
+   {
+    "k": "h3",
+    "top": 1914,
+    "bottom": 1947,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "isInit"
+   },
+   {
+    "k": "code",
+    "top": 1967,
+    "bottom": 2012,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "get isInit(): boolean "
+   },
+   {
+    "k": "p",
+    "top": 2032,
+    "bottom": 2128,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "true, когда обмен с родительск"
+   },
+   {
+    "k": "h3",
+    "top": 2136,
+    "bottom": 2169,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "isFirstRun"
+   },
+   {
+    "k": "code",
+    "top": 2189,
+    "bottom": 2235,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "get isFirstRun(): boolean "
+   }
+  ]
+ },
+ "sdk-batch_m": {
+  "container": "DIV.",
+  "n": 32,
+  "gaps": {
+   "h2→code": {
+    "8": 4,
+    "20": 1
+   },
+   "code→h2": {
+    "0": 2,
+    "20": 2
+   },
+   "code→h3": {
+    "20": 2
+   },
+   "h3→p": {
+    "8": 2
+   },
+   "p→table": {
+    "16": 2
+   },
+   "table→h3": {
+    "16": 1
+   },
+   "h3→h4": {
+    "8": 1
+   },
+   "h4→code": {
+    "20": 3
+   },
+   "code→h4": {
+    "20": 2
+   },
+   "h3→table": {
+    "16": 1
+   },
+   "table→callout": {
+    "20": 1
+   },
+   "callout→h3": {
+    "20": 1
+   },
+   "table→p": {
+    "16": 1
+   },
+   "p→div.rest-api-ver2-only": {
+    "20": 1
+   },
+   "div.rest-api-ver2-only→div.group": {
+    "20": 1
+   },
+   "div.group→callout": {
+    "20": 1
+   },
+   "callout→h2": {
+    "20": 1
+   },
+   "h2→div.rest-api-ver2-only": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "300",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h4": {
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "normal",
+    "fw": "500",
+    "ff": "ui-monospace",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "13px",
+    "lh": "17.55px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 342,
+  "pw": 342,
+  "first": [
+   {
+    "k": "h2",
+    "top": 520,
+    "bottom": 556,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Обзор"
+   },
+   {
+    "k": "code",
+    "top": 564,
+    "bottom": 1146,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Используйте BatchV2.make(), чт"
+   },
+   {
+    "k": "h2",
+    "top": 1166,
+    "bottom": 1202,
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Сигнатура метода"
+   },
+   {
+    "k": "code",
+    "top": 1222,
+    "bottom": 1307,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "make<T = unknown>(    options:"
+   },
+   {
+    "k": "h3",
+    "top": 1327,
+    "bottom": 1360,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Параметры"
+   },
+   {
+    "k": "p",
+    "top": 1368,
+    "bottom": 1416,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Объект options содержит следую"
+   },
+   {
+    "k": "table",
+    "top": 1432,
+    "bottom": 1712,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "16px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Параметр\tТип\tОбязательный\tОпис"
+   },
+   {
+    "k": "h3",
+    "top": 1728,
+    "bottom": 1794,
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Форматы команд (options.calls)"
+   },
+   {
+    "k": "h4",
+    "top": 1802,
+    "bottom": 1857,
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "1. Массив кортежей (BatchComma"
+   },
+   {
+    "k": "code",
+    "top": 1877,
+    "bottom": 2001,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "calls: [    ['method1', params"
+   },
+   {
+    "k": "h4",
+    "top": 2021,
+    "bottom": 2076,
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "2. Массив объектов (BatchComma"
+   },
+   {
+    "k": "code",
+    "top": 2096,
+    "bottom": 2259,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "calls: [    { method: 'method1"
+   },
+   {
+    "k": "h4",
+    "top": 2279,
+    "bottom": 2334,
+    "fs": "18px",
+    "lh": "27px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "8px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "3. Объект с именованными коман"
+   },
+   {
+    "k": "code",
+    "top": 2354,
+    "bottom": 2497,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "20px",
+    "mb": "20px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "calls: {    command1: { method"
+   }
+  ]
+ },
+ "ic-icon_m": {
+  "container": "DIV.",
+  "n": 4,
+  "gaps": {
+   "div.rounded-xl→div.group/items": {
+    "12": 1
+   },
+   "div.group/items→div.mt-4": {
+    "16": 1
+   },
+   "div.mt-4→div.mt-6": {
+    "24": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "18px",
+    "lh": "28px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "0.325px"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 358,
+  "pw": null,
+  "first": [
+   {
+    "k": "div.rounded-xl",
+    "top": 204,
+    "bottom": 460,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(31, 35, 41)",
+    "txt": ""
+   },
+   {
+    "k": "div.group/items",
+    "top": 472,
+    "bottom": 496,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "12px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Светлый Тёмный Шахматка"
+   },
+   {
+    "k": "div.mt-4",
+    "top": 512,
+    "bottom": 588,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Скачать SVG Открыть в каталоге"
+   },
+   {
+    "k": "div.mt-6",
+    "top": 612,
+    "bottom": 697,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "24px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "ВАРИАНТЫ outline · L outline ·"
+   }
+  ]
+ },
+ "ic-ai_m": {
+  "container": "DIV.w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-4xl",
+  "n": 12,
+  "gaps": {
+   "nav.text-sm→h1": {
+    "16": 1
+   },
+   "h1→p": {
+    "8": 1
+   },
+   "p→div.mt-6": {
+    "24": 1
+   },
+   "div.mt-6→code": {
+    "32": 1
+   },
+   "code→code": {
+    "32": 7
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "18px",
+    "lh": "28px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(69, 69, 76)"
+   },
+   "pre": {
+    "fs": "12px",
+    "lh": "16.2px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(69, 69, 76)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 390,
+  "pw": 358,
+  "first": [
+   {
+    "k": "nav.text-sm",
+    "top": 90,
+    "bottom": 108,
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "16px",
+    "color": "rgb(69, 69, 76)",
+    "txt": "Каталог / Для AI"
+   },
+   {
+    "k": "h1",
+    "top": 124,
+    "bottom": 152,
+    "fs": "18px",
+    "lh": "28px",
+    "fw": "600",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Иконки bx24 для AI-агентов"
+   },
+   {
+    "k": "p",
+    "top": 160,
+    "bottom": 286,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "8px",
+    "mb": "0px",
+    "color": "rgb(69, 69, 76)",
+    "txt": "1687 иконок коллекции bx24 v0."
+   },
+   {
+    "k": "div.mt-6",
+    "top": 310,
+    "bottom": 726,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "24px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Задать вопрос  Чат документаци"
+   },
+   {
+    "k": "code",
+    "top": 758,
+    "bottom": 1008,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "MCP  MCP-сервер b24-ui ищет ик"
+   },
+   {
+    "k": "code",
+    "top": 1040,
+    "bottom": 1222,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Skills  Навык b24-ui-nuxt учит"
+   },
+   {
+    "k": "code",
+    "top": 1254,
+    "bottom": 1475,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "llms.txt и данные  Для агента "
+   },
+   {
+    "k": "code",
+    "top": 1507,
+    "bottom": 1757,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Переход со старой библиотеки  "
+   },
+   {
+    "k": "code",
+    "top": 1789,
+    "bottom": 1943,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: b24-ui  С @bxshefb"
+   },
+   {
+    "k": "code",
+    "top": 1975,
+    "bottom": 2137,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: Nuxt, Nuxt UI // n"
+   },
+   {
+    "k": "code",
+    "top": 2169,
+    "bottom": 2331,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: Vue import { Icon,"
+   },
+   {
+    "k": "code",
+    "top": 2363,
+    "bottom": 2525,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "32px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Справочник: React import { Ico"
+   }
+  ]
+ },
+ "ic-home_m": {
+  "container": "DIV.max-w-xl lg:pt-6",
+  "n": 4,
+  "gaps": {
+   "h1→p": {
+    "12": 1
+   },
+   "p→section.mt-4": {
+    "16": 1
+   },
+   "section.mt-4→button.ui-btn": {
+    "8": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "22px",
+    "lh": "28px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "-0.55px"
+   },
+   "h2": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(27, 26, 34)",
+    "ls": "normal"
+   },
+   "p": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(69, 69, 76)"
+   },
+   "pre": {
+    "fs": "12px",
+    "lh": "19.5px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "oklab(0.999994 0.0000455678 0.0000200868 / 0.9)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(69, 69, 76)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 358,
+  "pw": 358,
+  "first": [
+   {
+    "k": "h1",
+    "top": 82,
+    "bottom": 110,
+    "fs": "22px",
+    "lh": "28px",
+    "fw": "600",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Иконки Битрикс24"
+   },
+   {
+    "k": "p",
+    "top": 122,
+    "bottom": 268,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "12px",
+    "mb": "0px",
+    "color": "rgb(69, 69, 76)",
+    "txt": "1687 иконок коллекции Iconify "
+   },
+   {
+    "k": "section.mt-4",
+    "top": 284,
+    "bottom": 374,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "16px",
+    "mb": "0px",
+    "color": "rgb(27, 26, 34)",
+    "txt": "Для AI Создать приложение с AI"
+   },
+   {
+    "k": "button.ui-btn",
+    "top": 382,
+    "bottom": 410,
+    "fs": "13px",
+    "lh": "28px",
+    "fw": "400",
+    "mt": "8px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Как подключить: Nuxt, Vue, Rea"
+   }
+  ]
+ },
+ "ui-home_m": {
+  "container": "MAIN.",
+  "n": 7,
+  "gaps": {
+   "div.w-full→div.w-full": {
+    "0": 4
+   },
+   "div.w-full→code": {
+    "0": 1
+   },
+   "code→div.w-full": {
+    "0": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "36px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(75, 60, 208)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "22px",
+    "lh": "28px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "th": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "td": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(82, 92, 105)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 390,
+  "pw": null,
+  "first": [
+   {
+    "k": "div.w-full",
+    "top": 58,
+    "bottom": 598,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Bitrix24 UI  140+ Vue-компонен"
+   },
+   {
+    "k": "div.w-full",
+    "top": 598,
+    "bottom": 1764,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Для AI  Задайте вопрос по доку"
+   },
+   {
+    "k": "div.w-full",
+    "top": 1764,
+    "bottom": 3359,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Настоящие компоненты  Это не к"
+   },
+   {
+    "k": "div.w-full",
+    "top": 3359,
+    "bottom": 4863,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Почему Bitrix24 UI 140+ компон"
+   },
+   {
+    "k": "div.w-full",
+    "top": 4863,
+    "bottom": 5461,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Готовые шаблоны  Запустите про"
+   },
+   {
+    "k": "code",
+    "top": 5461,
+    "bottom": 6484,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Быстрый старт  Три шага до пер"
+   },
+   {
+    "k": "div.w-full",
+    "top": 6484,
+    "bottom": 6888,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Нужна помощь с интерфейсом?  О"
+   }
+  ]
+ },
+ "sdk-home_m": {
+  "container": "DIV.flex-1 min-w-0",
+  "n": 4,
+  "gaps": {
+   "header.border-b→code": {
+    "0": 1
+   },
+   "code→div.flex": {
+    "0": 1
+   },
+   "div.flex→footer.": {
+    "0": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "24px",
+    "lh": "30px",
+    "fw": "700",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "18px",
+    "lh": "28px",
+    "fw": "700",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "ff": "\"Inter Tight\"",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "400",
+    "ff": "\"Inter Tight\"",
+    "color": "rgba(0, 0, 0, 0.55)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 390,
+  "pw": null,
+  "first": [
+   {
+    "k": "header.border-b",
+    "top": 0,
+    "bottom": 58,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "bx-shef JS SDK v3.4.1"
+   },
+   {
+    "k": "code",
+    "top": 58,
+    "bottom": 3883,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "REST API Битрикс24 на TypeScri"
+   },
+   {
+    "k": "div.flex",
+    "top": 3883,
+    "bottom": 3884,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": ""
+   },
+   {
+    "k": "footer.",
+    "top": 3884,
+    "bottom": 4125,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(0, 0, 0)",
+    "txt": "Заявка на разработку npm Релиз"
+   }
+  ]
+ },
+ "ui-templates_m": {
+  "container": "MAIN.",
+  "n": 9,
+  "gaps": {
+   "div.w-full→section.relative": {
+    "0": 1
+   },
+   "section.relative→section.relative": {
+    "0": 7
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "28px",
+    "lh": "36px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "22px",
+    "lh": "33px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "-0.55px"
+   },
+   "inlineCode": {
+    "fs": "13px",
+    "lh": "18.2px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "li": {
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "ff": "system-ui",
+    "color": "rgb(29, 30, 31)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 390,
+  "pw": null,
+  "first": [
+   {
+    "k": "div.w-full",
+    "top": 58,
+    "bottom": 389,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Запускайте быстрее с шаблонами"
+   },
+   {
+    "k": "section.relative",
+    "top": 389,
+    "bottom": 1168,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Starter Готовая основа приложе"
+   },
+   {
+    "k": "section.relative",
+    "top": 1168,
+    "bottom": 1926,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Dashboard Рабочий кабинет с от"
+   },
+   {
+    "k": "section.relative",
+    "top": 1926,
+    "bottom": 2597,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Docs База знаний команды на Nu"
+   },
+   {
+    "k": "section.relative",
+    "top": 2597,
+    "bottom": 3427,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Landing Посадочная страница с "
+   },
+   {
+    "k": "section.relative",
+    "top": 3427,
+    "bottom": 4077,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "SaaS Сайт SaaS с тарифами, рук"
+   },
+   {
+    "k": "section.relative",
+    "top": 4077,
+    "bottom": 4748,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Chat Серверный чат с языковой "
+   },
+   {
+    "k": "section.relative",
+    "top": 4748,
+    "bottom": 5398,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Calendar Календарь с представл"
+   },
+   {
+    "k": "section.relative",
+    "top": 5398,
+    "bottom": 6068,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "Editor Редактор документов на "
+   }
+  ]
+ },
+ "ui-vibecoding_m": {
+  "container": "DIV.mx-auto max-w-4xl flex flex-col gap-10 sm:gap-14",
+  "n": 5,
+  "gaps": {
+   "section.scroll-mt-24→code": {
+    "40": 2
+   },
+   "code→section.scroll-mt-24": {
+    "40": 1
+   },
+   "code→code": {
+    "40": 1
+   }
+  },
+  "types": {
+   "h1": {
+    "fs": "24px",
+    "lh": "32px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(75, 60, 208)",
+    "ls": "normal"
+   },
+   "h2": {
+    "fs": "18px",
+    "lh": "28px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "h3": {
+    "fs": "15px",
+    "lh": "21px",
+    "fw": "600",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "pre": {
+    "fs": "14px",
+    "lh": "19.6px",
+    "fw": "400",
+    "ff": "ui-monospace",
+    "color": "rgb(207, 231, 128)",
+    "ls": "normal"
+   },
+   "sidebarLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   },
+   "headerLink": {
+    "fs": "13px",
+    "lh": "18px",
+    "fw": "700",
+    "ff": "system-ui",
+    "color": "rgb(0, 0, 0)",
+    "ls": "normal"
+   }
+  },
+  "proseW": 346,
+  "pw": null,
+  "first": [
+   {
+    "k": "section.scroll-mt-24",
+    "top": 394,
+    "bottom": 1848,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "1. Шаблон и фреймворк  Шаблон "
+   },
+   {
+    "k": "code",
+    "top": 1888,
+    "bottom": 3488,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "2. Подключите агента  MCP-серв"
+   },
+   {
+    "k": "section.scroll-mt-24",
+    "top": 3528,
+    "bottom": 4263,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "3. Адаптация шаблона под задач"
+   },
+   {
+    "k": "code",
+    "top": 4303,
+    "bottom": 4943,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "4. Стартовый промпт  Вставьте "
+   },
+   {
+    "k": "code",
+    "top": 4983,
+    "bottom": 6437,
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "mt": "0px",
+    "mb": "0px",
+    "color": "rgb(29, 30, 31)",
+    "txt": "5. Подключение портала  Данные"
+   }
+  ]
+ }
+}

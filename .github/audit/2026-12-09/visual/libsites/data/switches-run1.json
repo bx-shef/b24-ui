@@ -1,0 +1,7590 @@
+{
+ "family-ui-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 159.8,
+     "y": 14,
+     "w": 170.3,
+     "h": 30
+    },
+    "bg": "rgba(0, 0, 0, 0.04)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 161.8,
+      "y": 16,
+      "w": 37.2,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 199.9,
+      "y": 16,
+      "w": 69.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 270.8,
+      "y": 16,
+      "w": 57.3,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 159.8,
+    "y": 14,
+    "w": 170.3,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 143.8,
+   "y": 0,
+   "width": 202.3,
+   "height": 62
+  },
+  "hover": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 199.9,
+    "y": 16,
+    "w": 69.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 199.9,
+    "y": 16,
+    "w": 69.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 159.8,
+     "y": 14,
+     "w": 170.3,
+     "h": 30
+    },
+    "bg": "rgba(0, 0, 0, 0.04)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 161.8,
+      "y": 16,
+      "w": 37.2,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 199.9,
+      "y": 16,
+      "w": 69.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.55",
+     "outline": "none 1px rgb(75, 60, 208) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 270.8,
+      "y": 16,
+      "w": 57.3,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 159.8,
+    "y": 14,
+    "w": 170.3,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "family-ui-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 159.8,
+     "y": 14,
+     "w": 170.3,
+     "h": 30
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 161.8,
+      "y": 16,
+      "w": 37.2,
+      "h": 26
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 199.9,
+      "y": 16,
+      "w": 69.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 270.8,
+      "y": 16,
+      "w": 57.3,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 159.8,
+    "y": 14,
+    "w": 170.3,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 143.8,
+   "y": 0,
+   "width": 202.3,
+   "height": 62
+  },
+  "hover": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 199.9,
+    "y": 16,
+    "w": 69.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(202, 203, 204)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(202, 203, 204)",
+   "shadow": "none",
+   "outline": "none 3px rgb(202, 203, 204) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 199.9,
+    "y": 16,
+    "w": 69.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(202, 203, 204)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(202, 203, 204)",
+   "shadow": "none",
+   "outline": "none 3px rgb(202, 203, 204) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 159.8,
+     "y": 14,
+     "w": 170.3,
+     "h": 30
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 161.8,
+      "y": 16,
+      "w": 37.2,
+      "h": 26
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 199.9,
+      "y": 16,
+      "w": 69.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(167, 169, 171)",
+     "outline": "none 1px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 270.8,
+      "y": 16,
+      "w": 57.3,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 159.8,
+    "y": 14,
+    "w": 170.3,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "family-sdk-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 261.4,
+     "y": 14,
+     "w": 163,
+     "h": 30
+    },
+    "bg": "rgba(0, 0, 0, 0.04)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 263.4,
+      "y": 16,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 300.3,
+      "y": 16,
+      "w": 67.3,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 368.6,
+      "y": 16,
+      "w": 53.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 261.4,
+    "y": 14,
+    "w": 163,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 245.39999999999998,
+   "y": 0,
+   "width": 195,
+   "height": 62
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 263.4,
+    "y": 16,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 263.4,
+    "y": 16,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 261.4,
+     "y": 14,
+     "w": 163,
+     "h": 30
+    },
+    "bg": "rgba(0, 0, 0, 0.04)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 263.4,
+      "y": 16,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(75, 60, 208) off 2px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 300.3,
+      "y": 16,
+      "w": 67.3,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 368.6,
+      "y": 16,
+      "w": 53.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 261.4,
+    "y": 14,
+    "w": 163,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "family-sdk-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 261.4,
+     "y": 14,
+     "w": 163,
+     "h": 30
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 263.4,
+      "y": 16,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 300.3,
+      "y": 16,
+      "w": 67.3,
+      "h": 26
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 368.6,
+      "y": 16,
+      "w": 53.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 261.4,
+    "y": 14,
+    "w": 163,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 245.39999999999998,
+   "y": 0,
+   "width": 195,
+   "height": 62
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 263.4,
+    "y": 16,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(202, 203, 204)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(202, 203, 204)",
+   "shadow": "none",
+   "outline": "none 3px rgb(202, 203, 204) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 263.4,
+    "y": 16,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(202, 203, 204)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(202, 203, 204)",
+   "shadow": "none",
+   "outline": "none 3px rgb(202, 203, 204) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 261.4,
+     "y": 14,
+     "w": 163,
+     "h": 30
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 263.4,
+      "y": 16,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(169, 180, 255) off 2px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 300.3,
+      "y": 16,
+      "w": 67.3,
+      "h": 26
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 368.6,
+      "y": 16,
+      "w": 53.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 261.4,
+    "y": 14,
+    "w": 163,
+    "h": 30
+   },
+   "parentCls": "hidden lg:block ms-1",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "family-icons-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 233,
+     "y": 13.5,
+     "w": 163.9,
+     "h": 30
+    },
+    "bg": "rgba(0, 0, 0, 0.04)",
+    "color": "rgb(27, 26, 34)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(27, 26, 34)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04",
+    "outline": "none 3px rgb(27, 26, 34) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 235,
+      "y": 15.5,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 271.9,
+      "y": 15.5,
+      "w": 65.5,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 338.3,
+      "y": 15.5,
+      "w": 56.5,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 32,
+    "y": 13.5,
+    "w": 459.2,
+    "h": 30
+   },
+   "parentCls": "lg:flex-1 flex items-center gap-1.5",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 217,
+   "y": 0,
+   "width": 195.9,
+   "height": 62
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 235,
+    "y": 15.5,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 235,
+    "y": 15.5,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 233,
+     "y": 13.5,
+     "w": 163.9,
+     "h": 30
+    },
+    "bg": "rgba(0, 0, 0, 0.04)",
+    "color": "rgb(27, 26, 34)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(27, 26, 34)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04",
+    "outline": "none 3px rgb(27, 26, 34) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 235,
+      "y": 15.5,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.55",
+     "outline": "none 1px rgb(75, 60, 208) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 271.9,
+      "y": 15.5,
+      "w": 65.5,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 338.3,
+      "y": 15.5,
+      "w": 56.5,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 32,
+    "y": 13.5,
+    "w": 459.2,
+    "h": 30
+   },
+   "parentCls": "lg:flex-1 flex items-center gap-1.5",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "family-icons-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 233,
+     "y": 13.5,
+     "w": 163.9,
+     "h": 30
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(243, 242, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(243, 242, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(243, 242, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 235,
+      "y": 15.5,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 271.9,
+      "y": 15.5,
+      "w": 65.5,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 338.3,
+      "y": 15.5,
+      "w": 56.5,
+      "h": 26
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 32,
+    "y": 13.5,
+    "w": 459.2,
+    "h": 30
+   },
+   "parentCls": "lg:flex-1 flex items-center gap-1.5",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 217,
+   "y": 0,
+   "width": 195.9,
+   "height": 62
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 235,
+    "y": 15.5,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(202, 203, 204)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(202, 203, 204)",
+   "shadow": "none",
+   "outline": "none 3px rgb(202, 203, 204) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 235,
+    "y": 15.5,
+    "w": 35.9,
+    "h": 26
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(202, 203, 204)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "4px 12px",
+   "border": "0px rgb(202, 203, 204)",
+   "shadow": "none",
+   "outline": "none 3px rgb(202, 203, 204) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 233,
+     "y": 13.5,
+     "w": 163.9,
+     "h": 30
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(243, 242, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(243, 242, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(243, 242, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 235,
+      "y": 15.5,
+      "w": 35.9,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(167, 169, 171)",
+     "outline": "none 1px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 271.9,
+      "y": 15.5,
+      "w": 65.5,
+      "h": 26
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 338.3,
+      "y": 15.5,
+      "w": 56.5,
+      "h": 26
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "4px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 32,
+    "y": 13.5,
+    "w": 459.2,
+    "h": 30
+   },
+   "parentCls": "lg:flex-1 flex items-center gap-1.5",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "family-ui-mobile_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 358,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(246, 250, 251)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240)",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 18,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(82, 92, 105)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(82, 92, 105)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(82, 92, 105) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(95, 105, 117)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(95, 105, 117)",
+     "shadow": "none",
+     "outline": "none 3px rgb(95, 105, 117) off 0px",
+     "label": {
+      "color": "rgb(95, 105, 117)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(95, 105, 117)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(95, 105, 117)",
+     "shadow": "none",
+     "outline": "none 3px rgb(95, 105, 117) off 0px",
+     "label": {
+      "color": "rgb(95, 105, 117)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 342,
+    "w": 390,
+    "h": 502
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 342,
+   "width": 390,
+   "height": 66
+  },
+  "hover": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 136.3,
+    "y": 360,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(95, 105, 117)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(95, 105, 117)",
+   "shadow": "none",
+   "outline": "none 3px rgb(95, 105, 117) off 0px",
+   "label": {
+    "color": "rgb(95, 105, 117)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 136.3,
+    "y": 360,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(95, 105, 117)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(95, 105, 117)",
+   "shadow": "none",
+   "outline": "none 3px rgb(95, 105, 117) off 0px",
+   "label": {
+    "color": "rgb(95, 105, 117)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 358,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(246, 250, 251)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240)",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 18,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(82, 92, 105)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(82, 92, 105)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(82, 92, 105) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(95, 105, 117)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(95, 105, 117)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(95, 105, 117) ",
+     "outline": "none 1px rgb(75, 60, 208) off 0px",
+     "label": {
+      "color": "rgb(95, 105, 117)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(95, 105, 117)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(95, 105, 117)",
+     "shadow": "none",
+     "outline": "none 3px rgb(95, 105, 117) off 0px",
+     "label": {
+      "color": "rgb(95, 105, 117)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 342,
+    "w": 390,
+    "h": 502
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "family-ui-mobile_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 358,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 18,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 342,
+    "w": 390,
+    "h": 502
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 342,
+   "width": 390,
+   "height": 66
+  },
+  "hover": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 136.3,
+    "y": 360,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(167, 169, 171)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(167, 169, 171)",
+   "shadow": "none",
+   "outline": "none 3px rgb(167, 169, 171) off 0px",
+   "label": {
+    "color": "rgb(167, 169, 171)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "JS SDK",
+   "active": false,
+   "rect": {
+    "x": 136.3,
+    "y": 360,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(167, 169, 171)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(167, 169, 171)",
+   "shadow": "none",
+   "outline": "none 3px rgb(167, 169, 171) off 0px",
+   "label": {
+    "color": "rgb(167, 169, 171)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 358,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": true,
+     "rect": {
+      "x": 18,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(167, 169, 171)",
+     "outline": "none 1px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 360,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 342,
+    "w": 390,
+    "h": 502
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "family-sdk-mobile_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 74,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(246, 250, 251)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240)",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "none",
+     "outline": "none 3px rgb(130, 139, 149) off 0px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 136.3,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(82, 92, 105)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(82, 92, 105)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(82, 92, 105) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "none",
+     "outline": "none 3px rgb(130, 139, 149) off 0px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 58,
+    "w": 390,
+    "h": 536.2
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 58,
+   "width": 390,
+   "height": 66
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 76,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(130, 139, 149)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(130, 139, 149)",
+   "shadow": "none",
+   "outline": "none 3px rgb(130, 139, 149) off 0px",
+   "label": {
+    "color": "rgb(130, 139, 149)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 76,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(130, 139, 149)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(130, 139, 149)",
+   "shadow": "none",
+   "outline": "none 3px rgb(130, 139, 149) off 0px",
+   "label": {
+    "color": "rgb(130, 139, 149)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 74,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(246, 250, 251)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240)",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(75, 60, 208) off 2px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 136.3,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(82, 92, 105)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(82, 92, 105)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(82, 92, 105) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "none",
+     "outline": "none 3px rgb(130, 139, 149) off 0px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 58,
+    "w": 390,
+    "h": 536.2
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "family-sdk-mobile_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 74,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 136.3,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 58,
+    "w": 390,
+    "h": 536.2
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 58,
+   "width": 390,
+   "height": 66
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 76,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(167, 169, 171)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(167, 169, 171)",
+   "shadow": "none",
+   "outline": "none 3px rgb(167, 169, 171) off 0px",
+   "label": {
+    "color": "rgb(167, 169, 171)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 76,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(167, 169, 171)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(167, 169, 171)",
+   "shadow": "none",
+   "outline": "none 3px rgb(167, 169, 171) off 0px",
+   "label": {
+    "color": "rgb(167, 169, 171)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 74,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(169, 180, 255) off 2px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": true,
+     "rect": {
+      "x": 136.3,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": false,
+     "rect": {
+      "x": 254.7,
+      "y": 76,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 58,
+    "w": 390,
+    "h": 536.2
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "family-icons-mobile_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 312,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(246, 250, 251)",
+    "color": "rgb(27, 26, 34)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(27, 26, 34)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240)",
+    "outline": "none 3px rgb(27, 26, 34) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "none",
+     "outline": "none 3px rgb(130, 139, 149) off 0px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "none",
+     "outline": "none 3px rgb(130, 139, 149) off 0px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 254.7,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(82, 92, 105)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(82, 92, 105)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(82, 92, 105) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 296,
+    "w": 390,
+    "h": 548
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 296,
+   "width": 390,
+   "height": 66
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 314,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(130, 139, 149)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(130, 139, 149)",
+   "shadow": "none",
+   "outline": "none 3px rgb(130, 139, 149) off 0px",
+   "label": {
+    "color": "rgb(130, 139, 149)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 314,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(130, 139, 149)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(130, 139, 149)",
+   "shadow": "none",
+   "outline": "none 3px rgb(130, 139, 149) off 0px",
+   "label": {
+    "color": "rgb(130, 139, 149)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 312,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(246, 250, 251)",
+    "color": "rgb(27, 26, 34)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(27, 26, 34)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(240, 240, 240)",
+    "outline": "none 3px rgb(27, 26, 34) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(130, 139, 149)",
+     "outline": "none 1px rgb(75, 60, 208) off 0px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(130, 139, 149)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(130, 139, 149)",
+     "shadow": "none",
+     "outline": "none 3px rgb(130, 139, 149) off 0px",
+     "label": {
+      "color": "rgb(130, 139, 149)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 254.7,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(82, 92, 105)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(82, 92, 105)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(82, 92, 105) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 296,
+    "w": 390,
+    "h": 548
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "family-icons-mobile_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 312,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(243, 242, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(243, 242, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(243, 242, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 254.7,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 296,
+    "w": 390,
+    "h": 548
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 296,
+   "width": 390,
+   "height": 66
+  },
+  "hover": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 314,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(167, 169, 171)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(167, 169, 171)",
+   "shadow": "none",
+   "outline": "none 3px rgb(167, 169, 171) off 0px",
+   "label": {
+    "color": "rgb(167, 169, 171)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "UI",
+   "active": false,
+   "rect": {
+    "x": 18,
+    "y": 314,
+    "w": 117.3,
+    "h": 30
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(167, 169, 171)",
+   "fs": "13px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "9999px",
+   "pad": "6px 12px",
+   "border": "0px rgb(167, 169, 171)",
+   "shadow": "none",
+   "outline": "none 3px rgb(167, 169, 171) off 0px",
+   "label": {
+    "color": "rgb(167, 169, 171)",
+    "fs": "13px",
+    "fw": "400",
+    "lh": "18px"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 312,
+     "w": 358,
+     "h": 34
+    },
+    "bg": "rgb(31, 31, 31)",
+    "color": "rgb(243, 242, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "9999px",
+    "pad": "2px",
+    "border": "0px rgb(243, 242, 248)",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(50, 50, 50) 0p",
+    "outline": "none 3px rgb(243, 242, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "UI",
+     "active": false,
+     "rect": {
+      "x": 18,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(167, 169, 171)",
+     "outline": "none 1px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "JS SDK",
+     "active": false,
+     "rect": {
+      "x": 136.3,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "400",
+      "lh": "18px"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Icons",
+     "active": true,
+     "rect": {
+      "x": 254.7,
+      "y": 314,
+      "w": 117.3,
+      "h": 30
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(202, 203, 204)",
+     "fs": "13px",
+     "fw": "700",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "9999px",
+     "pad": "6px 12px",
+     "border": "0px rgb(202, 203, 204)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0",
+     "outline": "none 3px rgb(202, 203, 204) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "13px",
+      "fw": "700",
+      "lh": "18px"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 0,
+    "y": 296,
+    "w": 390,
+    "h": 548
+   },
+   "parentCls": "p-4 sm:p-6 overflow-y-auto",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "fw-templates-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 402,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 624,
+      "y": 402,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 677.9,
+      "y": 402,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 402,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 608,
+   "y": 386,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 677.9,
+    "y": 402,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 677.9,
+    "y": 402,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 402,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 624,
+      "y": 402,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 677.9,
+      "y": 402,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(75, 60, 208) off 2px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 402,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "fw-templates-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 402,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 624,
+      "y": 402,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.521356 0.0388246 -0.212899 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(90, 75, 224)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 677.9,
+      "y": 402,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 402,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 608,
+   "y": 386,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 677.9,
+    "y": 402,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 677.9,
+    "y": 402,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 402,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 624,
+      "y": 402,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.521356 0.0388246 -0.212899 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(90, 75, 224)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 677.9,
+      "y": 402,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(90, 75, 224) off 2px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 402,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "fw-templates-mobile_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 22,
+     "y": 322,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 22,
+      "y": 322,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 75.9,
+      "y": 322,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 22,
+    "y": 322,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 390
+  },
+  "clip": {
+   "x": 6,
+   "y": 306,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 75.9,
+    "y": 322,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 75.9,
+    "y": 322,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 22,
+     "y": 306,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 22,
+      "y": 306,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 75.9,
+      "y": 306,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(75, 60, 208) off 2px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 22,
+    "y": 306,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "fw-templates-mobile_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 22,
+     "y": 322,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 22,
+      "y": 322,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.521356 0.0388246 -0.212899 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(90, 75, 224)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 75.9,
+      "y": 322,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 22,
+    "y": 322,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 390
+  },
+  "clip": {
+   "x": 6,
+   "y": 306,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 75.9,
+    "y": 322,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 75.9,
+    "y": 322,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 22,
+     "y": 306,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 22,
+      "y": 306,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.521356 0.0388246 -0.212899 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(90, 75, 224)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 75.9,
+      "y": 306,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(90, 75, 224) off 2px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 22,
+    "y": 306,
+    "w": 192,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] w-48",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "fw-docs-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 1295.8,
+     "y": 71.5,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 1295.8,
+      "y": 71.5,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 1349.6,
+      "y": 71.5,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1295.8,
+    "y": 71.5,
+    "w": 112.2,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 1279.8,
+   "y": 55.5,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 1349.6,
+    "y": 71.5,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 1349.6,
+    "y": 71.5,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 1295.8,
+     "y": 71.5,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 1295.8,
+      "y": 71.5,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 1349.6,
+      "y": 71.5,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(75, 60, 208) off 2px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1295.8,
+    "y": 71.5,
+    "w": 112.2,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "fw-docs-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 1295.8,
+     "y": 71.5,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 1295.8,
+      "y": 71.5,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.521356 0.0388246 -0.212899 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(90, 75, 224)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 1349.6,
+      "y": 71.5,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1295.8,
+    "y": 71.5,
+    "w": 112.2,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 1279.8,
+   "y": 55.5,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 1349.6,
+    "y": 71.5,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 1349.6,
+    "y": 71.5,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 1295.8,
+     "y": 71.5,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 1295.8,
+      "y": 71.5,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.521356 0.0388246 -0.212899 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(90, 75, 224)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 1349.6,
+      "y": 71.5,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(90, 75, 224) off 2px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1295.8,
+    "y": 71.5,
+    "w": 112.2,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "fw-docs-mobilemenu_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 582.8,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 16,
+      "y": 582.8,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.557506 0.107115 -0.231627 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(133, 58, 245)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 69.9,
+      "y": 582.8,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(237, 238, 240)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 16,
+    "y": 582.8,
+    "w": 358,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 566.8,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 69.9,
+    "y": 582.8,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(255, 255, 255)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(237, 238, 240)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(82, 92, 105)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 69.9,
+    "y": 582.8,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(255, 255, 255)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(237, 238, 240)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(82, 92, 105)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 582.8,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(29, 30, 31)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 16,
+      "y": 582.8,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.557506 0.107115 -0.231627 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(133, 58, 245)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 69.9,
+      "y": 582.8,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(255, 255, 255)",
+     "color": "rgb(29, 30, 31)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(237, 238, 240)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(133, 58, 245) off 2px",
+     "label": {
+      "color": "rgb(82, 92, 105)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 16,
+    "y": 582.8,
+    "w": 358,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "fw-docs-mobilemenu_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 582.8,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 16,
+      "y": 582.8,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.640424 0.107104 -0.197417 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(161, 97, 255)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 69.9,
+      "y": 582.8,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 16,
+    "y": 582.8,
+    "w": 358,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 390
+  },
+  "clip": {
+   "x": 0,
+   "y": 566.8,
+   "width": 136.2,
+   "height": 59
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 69.9,
+    "y": 582.8,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 69.9,
+    "y": 582.8,
+    "w": 50.4,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(248, 248, 248)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "system-ui",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 16,
+     "y": 582.8,
+     "w": 104.2,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(248, 248, 248)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 16,
+      "y": 582.8,
+      "w": 54.9,
+      "h": 27
+     },
+     "bg": "oklab(0.640424 0.107104 -0.197417 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(161, 97, 255)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 69.9,
+      "y": 582.8,
+      "w": 50.4,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(248, 248, 248)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "system-ui",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(161, 97, 255) off 2px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 16,
+    "y": 582.8,
+    "w": 358,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px]",
+   "vw": 390
+  },
+  "focusMatches": true
+ },
+ "fwtabs-vibecoding-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 272,
+     "y": 447.5,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(0, 0, 0, 0.1)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 276,
+      "y": 451.5,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "none",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 331.8,
+      "y": 451.5,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 272,
+    "y": 447.5,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 256,
+   "y": 431.5,
+   "width": 224,
+   "height": 70
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 331.8,
+    "y": 451.5,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(29, 30, 31)",
+   "shadow": "none",
+   "outline": "none 3px rgb(29, 30, 31) off 0px",
+   "label": {
+    "color": "rgb(29, 30, 31)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "Vue",
+   "active": true,
+   "rect": {
+    "x": 331.8,
+    "y": 451.5,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 272,
+     "y": 447.5,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(0, 0, 0, 0.1)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": false,
+     "rect": {
+      "x": 276,
+      "y": 451.5,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": true,
+     "rect": {
+      "x": 331.8,
+      "y": 451.5,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(29, 30, 31) 0p",
+     "outline": "none 1px rgb(75, 60, 208) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 272,
+    "y": 447.5,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "fwtabs-vibecoding-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 272,
+     "y": 447.5,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(255, 255, 255, 0.2)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 276,
+      "y": 451.5,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(169, 180, 255)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(169, 180, 255)",
+     "shadow": "none",
+     "outline": "none 3px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(169, 180, 255)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 331.8,
+      "y": 451.5,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 272,
+    "y": 447.5,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 256,
+   "y": 431.5,
+   "width": 224,
+   "height": 70
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 331.8,
+    "y": 451.5,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(42, 148, 255)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(42, 148, 255)",
+   "shadow": "none",
+   "outline": "none 3px rgb(42, 148, 255) off 0px",
+   "label": {
+    "color": "rgb(42, 148, 255)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "Vue",
+   "active": true,
+   "rect": {
+    "x": 331.8,
+    "y": 451.5,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(169, 180, 255)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(169, 180, 255)",
+   "shadow": "none",
+   "outline": "none 3px rgb(169, 180, 255) off 0px",
+   "label": {
+    "color": "rgb(169, 180, 255)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 272,
+     "y": 447.5,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(255, 255, 255, 0.2)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": false,
+     "rect": {
+      "x": 276,
+      "y": 451.5,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": true,
+     "rect": {
+      "x": 331.8,
+      "y": 451.5,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(169, 180, 255)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(169, 180, 255)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(42, 148, 255) ",
+     "outline": "none 1px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(169, 180, 255)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 272,
+    "y": 447.5,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "fwtabs-home-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 430.9,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(0, 0, 0, 0.1)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 628,
+      "y": 434.9,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "none",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 683.8,
+      "y": 434.9,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 430.9,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 608,
+   "y": 414.9,
+   "width": 224,
+   "height": 70
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 683.8,
+    "y": 434.9,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(29, 30, 31)",
+   "shadow": "none",
+   "outline": "none 3px rgb(29, 30, 31) off 0px",
+   "label": {
+    "color": "rgb(29, 30, 31)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "Vue",
+   "active": true,
+   "rect": {
+    "x": 683.8,
+    "y": 80.6,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 430.9,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(29, 30, 31)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(0, 0, 0, 0.1)",
+    "shadow": "none",
+    "outline": "none 3px rgb(29, 30, 31) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": false,
+     "rect": {
+      "x": 628,
+      "y": 434.9,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": true,
+     "rect": {
+      "x": 683.8,
+      "y": 434.9,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(29, 30, 31) 0p",
+     "outline": "none 1px rgb(75, 60, 208) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 430.9,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "fwtabs-home-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 430.9,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(255, 255, 255, 0.2)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 628,
+      "y": 434.9,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(169, 180, 255)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(169, 180, 255)",
+     "shadow": "none",
+     "outline": "none 3px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(169, 180, 255)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 683.8,
+      "y": 434.9,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 430.9,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 608,
+   "y": 414.9,
+   "width": 224,
+   "height": 70
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 683.8,
+    "y": 434.9,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(42, 148, 255)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(42, 148, 255)",
+   "shadow": "none",
+   "outline": "none 3px rgb(42, 148, 255) off 0px",
+   "label": {
+    "color": "rgb(42, 148, 255)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "Vue",
+   "active": true,
+   "rect": {
+    "x": 683.8,
+    "y": 80.6,
+    "w": 50.6,
+    "h": 29
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(169, 180, 255)",
+   "fs": "14px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "system-ui",
+   "radius": "10px",
+   "pad": "6px 12px",
+   "border": "0px rgb(169, 180, 255)",
+   "shadow": "none",
+   "outline": "none 3px rgb(169, 180, 255) off 0px",
+   "label": {
+    "color": "rgb(169, 180, 255)",
+    "fs": "14px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 624,
+     "y": 430.9,
+     "w": 192,
+     "h": 38
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(248, 248, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "system-ui",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(255, 255, 255, 0.2)",
+    "shadow": "none",
+    "outline": "none 3px rgb(248, 248, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": false,
+     "rect": {
+      "x": 628,
+      "y": 434.9,
+      "w": 55.8,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": true,
+     "rect": {
+      "x": 683.8,
+      "y": 434.9,
+      "w": 50.6,
+      "h": 29
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(169, 180, 255)",
+     "fs": "14px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "system-ui",
+     "radius": "10px",
+     "pad": "6px 12px",
+     "border": "0px rgb(169, 180, 255)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(42, 148, 255) ",
+     "outline": "none 1px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(169, 180, 255)",
+      "fs": "14px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 624,
+    "y": 430.9,
+    "w": 192,
+    "h": 37
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col w-48",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "rest-sdk-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 1289,
+     "y": 69,
+     "w": 81,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "none",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "v2",
+     "active": true,
+     "rect": {
+      "x": 1289,
+      "y": 69,
+      "w": 40.8,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "v3",
+     "active": false,
+     "rect": {
+      "x": 1328.8,
+      "y": 69,
+      "w": 41.2,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1231,
+    "y": 69,
+    "w": 177,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] shrink-0",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 1273,
+   "y": 53,
+   "width": 113,
+   "height": 59
+  },
+  "hover": {
+   "text": "v3",
+   "active": false,
+   "rect": {
+    "x": 1328.8,
+    "y": 69,
+    "w": 41.2,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "v3",
+   "active": false,
+   "rect": {
+    "x": 1328.8,
+    "y": 69,
+    "w": 41.2,
+    "h": 27
+   },
+   "bg": "rgba(0, 0, 0, 0.06)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgba(0, 0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 1289,
+     "y": 69,
+     "w": 81,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "none",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "v2",
+     "active": true,
+     "rect": {
+      "x": 1289,
+      "y": 69,
+      "w": 40.8,
+      "h": 27
+     },
+     "bg": "oklab(0.473868 0.0329638 -0.213501 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0.08)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "v3",
+     "active": false,
+     "rect": {
+      "x": 1328.8,
+      "y": 69,
+      "w": 41.2,
+      "h": 27
+     },
+     "bg": "rgba(0, 0, 0, 0.06)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgba(0, 0, 0, 0)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(75, 60, 208) off 2px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1231,
+    "y": 69,
+    "w": 177,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] shrink-0",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "rest-sdk-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 1289,
+     "y": 69,
+     "w": 81,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "none",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "v2",
+     "active": true,
+     "rect": {
+      "x": 1289,
+      "y": 69,
+      "w": 40.8,
+      "h": 27
+     },
+     "bg": "oklab(0.789449 0.0135426 -0.106511 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(169, 180, 255)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "v3",
+     "active": false,
+     "rect": {
+      "x": 1328.8,
+      "y": 69,
+      "w": 41.2,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1231,
+    "y": 69,
+    "w": 177,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] shrink-0",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 1273,
+   "y": 53,
+   "width": 113,
+   "height": 59
+  },
+  "hover": {
+   "text": "v3",
+   "active": false,
+   "rect": {
+    "x": 1328.8,
+    "y": 69,
+    "w": 41.2,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "active": {
+   "text": "v3",
+   "active": false,
+   "rect": {
+    "x": 1328.8,
+    "y": 69,
+    "w": 41.2,
+    "h": 27
+   },
+   "bg": "rgb(38, 38, 38)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "12px",
+   "fw": "400",
+   "lh": "18px",
+   "ff": "\"Inter Tight\"",
+   "radius": "0px 6px 6px 0px",
+   "pad": "7px 13px",
+   "border": "1px rgb(55, 56, 56)",
+   "shadow": "none",
+   "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(202, 203, 204)",
+    "fs": "12px",
+    "fw": "400",
+    "lh": "11px"
+   },
+   "icons": 2
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 1289,
+     "y": 69,
+     "w": 81,
+     "h": 27
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(0, 0, 0)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "0px",
+    "border": "0px rgb(0, 0, 0)",
+    "shadow": "none",
+    "outline": "none 3px rgb(0, 0, 0) off 0px"
+   },
+   "segs": [
+    {
+     "text": "v2",
+     "active": true,
+     "rect": {
+      "x": 1289,
+      "y": 69,
+      "w": 40.8,
+      "h": 27
+     },
+     "bg": "oklab(0.789449 0.0135426 -0.106511 / 0.24)",
+     "color": "rgb(255, 255, 255)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "6px 0px 0px 6px",
+     "pad": "7px 13px",
+     "border": "1px rgb(169, 180, 255)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 3
+    },
+    {
+     "text": "v3",
+     "active": false,
+     "rect": {
+      "x": 1328.8,
+      "y": 69,
+      "w": 41.2,
+      "h": 27
+     },
+     "bg": "rgb(38, 38, 38)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "12px",
+     "fw": "400",
+     "lh": "18px",
+     "ff": "\"Inter Tight\"",
+     "radius": "0px 6px 6px 0px",
+     "pad": "7px 13px",
+     "border": "1px rgb(55, 56, 56)",
+     "shadow": "none",
+     "outline": "solid 2px rgb(169, 180, 255) off 2px",
+     "label": {
+      "color": "rgb(202, 203, 204)",
+      "fs": "12px",
+      "fw": "400",
+      "lh": "11px"
+     },
+     "icons": 2
+    }
+   ],
+   "parentRect": {
+    "x": 1231,
+    "y": 69,
+    "w": 177,
+    "h": 27
+   },
+   "parentCls": "flex flex-row flex-nowrap items-center justify-start gap-[6px] shrink-0",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "tabs-icons-home-desktop_light": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 736,
+     "y": 144.2,
+     "w": 672,
+     "h": 37
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(27, 26, 34)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(0, 0, 0, 0.1)",
+    "shadow": "none",
+    "outline": "none 3px rgb(27, 26, 34) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 740,
+      "y": 148.2,
+      "w": 47.3,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "none",
+     "outline": "none 3px rgb(0, 0, 0) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 787.3,
+      "y": 148.2,
+      "w": 42.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "React",
+     "active": false,
+     "rect": {
+      "x": 830.1,
+      "y": 148.2,
+      "w": 52.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "HTML",
+     "active": false,
+     "rect": {
+      "x": 882.9,
+      "y": 148.2,
+      "w": 55,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 736,
+    "y": 144.2,
+    "w": 672,
+    "h": 243.5
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 720,
+   "y": 128.2,
+   "width": 704,
+   "height": 69
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 787.3,
+    "y": 148.2,
+    "w": 42.8,
+    "h": 28
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(29, 30, 31)",
+   "fs": "13px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "\"Inter Tight\"",
+   "radius": "10px",
+   "pad": "6px 10px",
+   "border": "0px rgb(29, 30, 31)",
+   "shadow": "none",
+   "outline": "none 3px rgb(29, 30, 31) off 0px",
+   "label": {
+    "color": "rgb(29, 30, 31)",
+    "fs": "13px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "Vue",
+   "active": true,
+   "rect": {
+    "x": 787.3,
+    "y": 148.2,
+    "w": 42.8,
+    "h": 28
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "fs": "13px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "\"Inter Tight\"",
+   "radius": "10px",
+   "pad": "6px 10px",
+   "border": "0px rgb(0, 0, 0)",
+   "shadow": "none",
+   "outline": "none 3px rgb(0, 0, 0) off 0px",
+   "label": {
+    "color": "rgb(0, 0, 0)",
+    "fs": "13px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 736,
+     "y": 144.2,
+     "w": 672,
+     "h": 37
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(27, 26, 34)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(0, 0, 0, 0.1)",
+    "shadow": "none",
+    "outline": "none 3px rgb(27, 26, 34) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": false,
+     "rect": {
+      "x": 740,
+      "y": 148.2,
+      "w": 47.3,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": true,
+     "rect": {
+      "x": 787.3,
+      "y": 148.2,
+      "w": 42.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(0, 0, 0)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(0, 0, 0)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(29, 30, 31) 0p",
+     "outline": "none 1px rgb(75, 60, 208) off 0px",
+     "label": {
+      "color": "rgb(0, 0, 0)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "React",
+     "active": false,
+     "rect": {
+      "x": 830.1,
+      "y": 148.2,
+      "w": 52.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "HTML",
+     "active": false,
+     "rect": {
+      "x": 882.9,
+      "y": 148.2,
+      "w": 55,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgba(0, 0, 0, 0.55)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgba(0, 0, 0, 0.55)",
+     "shadow": "none",
+     "outline": "none 3px rgba(0, 0, 0, 0.55) off 0px",
+     "label": {
+      "color": "rgba(0, 0, 0, 0.55)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 736,
+    "y": 144.2,
+    "w": 672,
+    "h": 165.5
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col",
+   "vw": 1440
+  },
+  "focusMatches": true
+ },
+ "tabs-icons-home-desktop_dark": {
+  "default": {
+   "container": {
+    "rect": {
+     "x": 736,
+     "y": 144.2,
+     "w": 672,
+     "h": 37
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(243, 242, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(255, 255, 255, 0.2)",
+    "shadow": "none",
+    "outline": "none 3px rgb(243, 242, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": true,
+     "rect": {
+      "x": 740,
+      "y": 148.2,
+      "w": 47.3,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(169, 180, 255)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(169, 180, 255)",
+     "shadow": "none",
+     "outline": "none 3px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(169, 180, 255)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": false,
+     "rect": {
+      "x": 787.3,
+      "y": 148.2,
+      "w": 42.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "React",
+     "active": false,
+     "rect": {
+      "x": 830.1,
+      "y": 148.2,
+      "w": 52.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "HTML",
+     "active": false,
+     "rect": {
+      "x": 882.9,
+      "y": 148.2,
+      "w": 55,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 736,
+    "y": 144.2,
+    "w": 672,
+    "h": 243.5
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col",
+   "vw": 1440
+  },
+  "clip": {
+   "x": 720,
+   "y": 128.2,
+   "width": 704,
+   "height": 69
+  },
+  "hover": {
+   "text": "Vue",
+   "active": false,
+   "rect": {
+    "x": 787.3,
+    "y": 148.2,
+    "w": 42.8,
+    "h": 28
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(42, 148, 255)",
+   "fs": "13px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "\"Inter Tight\"",
+   "radius": "10px",
+   "pad": "6px 10px",
+   "border": "0px rgb(42, 148, 255)",
+   "shadow": "none",
+   "outline": "none 3px rgb(42, 148, 255) off 0px",
+   "label": {
+    "color": "rgb(42, 148, 255)",
+    "fs": "13px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "active": {
+   "text": "Vue",
+   "active": true,
+   "rect": {
+    "x": 787.3,
+    "y": 148.2,
+    "w": 42.8,
+    "h": 28
+   },
+   "bg": "rgba(0, 0, 0, 0)",
+   "color": "rgb(169, 180, 255)",
+   "fs": "13px",
+   "fw": "500",
+   "lh": "normal",
+   "ff": "\"Inter Tight\"",
+   "radius": "10px",
+   "pad": "6px 10px",
+   "border": "0px rgb(169, 180, 255)",
+   "shadow": "none",
+   "outline": "none 3px rgb(169, 180, 255) off 0px",
+   "label": {
+    "color": "rgb(169, 180, 255)",
+    "fs": "13px",
+    "fw": "500",
+    "lh": "normal"
+   },
+   "icons": 0
+  },
+  "focus": {
+   "container": {
+    "rect": {
+     "x": 736,
+     "y": 144.2,
+     "w": 672,
+     "h": 37
+    },
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(243, 242, 248)",
+    "fs": "16px",
+    "fw": "400",
+    "lh": "24px",
+    "ff": "\"Inter Tight\"",
+    "radius": "0px",
+    "pad": "4px",
+    "border": "0px rgba(255, 255, 255, 0.2)",
+    "shadow": "none",
+    "outline": "none 3px rgb(243, 242, 248) off 0px"
+   },
+   "segs": [
+    {
+     "text": "Nuxt",
+     "active": false,
+     "rect": {
+      "x": 740,
+      "y": 148.2,
+      "w": 47.3,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "Vue",
+     "active": true,
+     "rect": {
+      "x": 787.3,
+      "y": 148.2,
+      "w": 42.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(169, 180, 255)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(169, 180, 255)",
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(42, 148, 255) ",
+     "outline": "none 1px rgb(169, 180, 255) off 0px",
+     "label": {
+      "color": "rgb(169, 180, 255)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "React",
+     "active": false,
+     "rect": {
+      "x": 830.1,
+      "y": 148.2,
+      "w": 52.8,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    },
+    {
+     "text": "HTML",
+     "active": false,
+     "rect": {
+      "x": 882.9,
+      "y": 148.2,
+      "w": 55,
+      "h": 28
+     },
+     "bg": "rgba(0, 0, 0, 0)",
+     "color": "rgb(167, 169, 171)",
+     "fs": "13px",
+     "fw": "500",
+     "lh": "normal",
+     "ff": "\"Inter Tight\"",
+     "radius": "10px",
+     "pad": "6px 10px",
+     "border": "0px rgb(167, 169, 171)",
+     "shadow": "none",
+     "outline": "none 3px rgb(167, 169, 171) off 0px",
+     "label": {
+      "color": "rgb(167, 169, 171)",
+      "fs": "13px",
+      "fw": "500",
+      "lh": "normal"
+     },
+     "icons": 0
+    }
+   ],
+   "parentRect": {
+    "x": 736,
+    "y": 144.2,
+    "w": 672,
+    "h": 165.5
+   },
+   "parentCls": "style-outline-accent-2 flex items-center gap-2 flex-col",
+   "vw": 1440
+  },
+  "focusMatches": true
+ }
+}
