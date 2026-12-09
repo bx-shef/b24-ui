@@ -328,7 +328,8 @@ function updateLastMessageHeight() {
   // right — `tryOnMounted` falls back to running `update()` synchronously when
   // there is no component instance — but the reactivity it paid for was never
   // used: `parentHeight` is read once, on the next line, and never again.
-  const parentHeight = parent.value.getBoundingClientRect().height
+  // The visible height, without the container's borders and scrollbar (the viewport when the page scrolls)
+  const parentHeight = parent.value.clientHeight
 
   const lastMessage = props.messages.findLast(m => m.role === 'user')
   if (!lastMessage) {
