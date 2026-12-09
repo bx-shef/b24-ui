@@ -289,10 +289,14 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
       return `${sources}
 
 @layer base {
+  html {
+    @apply ${prefix}scheme-light ${prefix}dark:scheme-dark ${prefix}edge-light:scheme-light ${prefix}edge-dark:scheme-light;
+  }
+
   body {
     scrollbar-gutter: stable;
     background: var(--air-theme-background);
-    @apply ${prefix}antialiased ${prefix}font-(family-name:--ui-font-family-system) ${prefix}scheme-light ${prefix}dark:scheme-dark ${prefix}edge-light:scheme-light ${prefix}edge-dark:scheme-light;
+    @apply ${prefix}antialiased ${prefix}font-(family-name:--ui-font-family-system);
   }
 
   /* @deprecate This rule is deprecated and will be removed in version 3.0.0 */
@@ -329,7 +333,7 @@ ${themeBlocks}`
   // `package.json` `imports` so tooling that resolves `#build/b24ui.css` through
   // Node module resolution (Prettier, Tailwind IntelliSense) has something to
   // read. Strips `@source` directives (paths don't exist on consumer machines)
-  // and the body rule (the runtime template handles it with the user's prefix,
+  // and the base rules (the runtime template handles them with the user's prefix,
   // avoiding an unprefixed `@apply` that breaks tooling when `theme.prefix` is set).
   templates.push({
     filename: 'b24ui.static.css',
