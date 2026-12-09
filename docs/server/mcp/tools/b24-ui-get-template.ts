@@ -4,6 +4,7 @@ import { createError } from 'h3'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
 import { findTemplate } from '../../utils/templates'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Шаблон',
@@ -14,15 +15,15 @@ export default defineMcpTool({
     idempotentHint: true,
     openWorldHint: false
   },
-  inputSchema: {
+  inputSchema: strictInput({
     templateName: z.string().describe('id или заголовок шаблона (например, "landing", "dashboard-vue")'),
     framework: z.string().optional().describe('Фреймворк варианта ("nuxt" или "vue"), если заголовки совпадают')
-  },
+  }),
   inputExamples: [
     { templateName: 'landing' },
     { templateName: 'Dashboard', framework: 'vue' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ templateName, framework }) {
     const event = useEvent()
 
