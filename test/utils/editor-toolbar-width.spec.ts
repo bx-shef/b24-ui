@@ -12,6 +12,7 @@ describe('EditorToolbar menu width (#297)', () => {
       const base = tv(theme as any)({ layout } as any).base()
       expect(base).toContain('flex-wrap')
       expect(base).toContain('max-w-[calc(100vw-1rem)]')
+      expect(tv(theme as any)({ layout } as any).group()).toContain('flex-wrap')
     })
   }
 

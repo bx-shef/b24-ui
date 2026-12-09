@@ -14,14 +14,17 @@ export default {
   variants: {
     layout: {
       /**
-       * A menu over the text never gets wider than the screen (#297): groups wrap to the next
-       * row instead of stretching the page on a phone.
+       * A menu over the text never gets wider than the screen (#297): groups, and buttons in a
+       * long group, wrap to the next row instead of stretching the page on a phone. The 1rem
+       * matches the 8px `shift` padding of the menu in EditorToolbar.vue.
        */
       bubble: {
-        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]'
+        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]',
+        group: 'flex-wrap'
       },
       floating: {
-        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]'
+        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]',
+        group: 'flex-wrap'
       },
       fixed: {
         base: ''
