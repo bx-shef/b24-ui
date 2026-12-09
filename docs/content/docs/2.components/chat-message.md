@@ -118,6 +118,8 @@ props:
 
 ::note
 В компоненте [`ChatMessages`](/docs/components/chat-messages/) у сообщений пользователя (`user`) пропс `variant` равен `message` (пузырь), у ответов ассистента (`assistant`) — `naked` (без пузыря, на фоне страницы).
+
+У `naked` нет отступов внутри сообщения, поэтому пропс `color` с заливкой ставьте вместе с `variant: 'message'`.
 ::
 
 ### Цвет {#color}
