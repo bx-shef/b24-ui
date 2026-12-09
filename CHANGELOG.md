@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.22.0](https://github.com/bx-shef/b24-ui/compare/v2.21.1...v2.22.0) (2026-12-09)
+
+
+### Новое
+
+* **Modal, Slideover:** нижняя шторка на ширине меньше 768 px ([#335](https://github.com/bx-shef/b24-ui/issues/335)) ([14bf89a](https://github.com/bx-shef/b24-ui/commit/14bf89a70acb363a1f257a5319245a3efb507012))
+
+
+### Исправления
+
+* **ChatMessages:** ответ ассистента без пузыря, цвет пузыря из токена ([#341](https://github.com/bx-shef/b24-ui/issues/341)) ([d64af63](https://github.com/bx-shef/b24-ui/commit/d64af63a242745ddf9402483db843bd3b51ad03f))
+* **Drawer:** фокус внутри шторки ([#296](https://github.com/bx-shef/b24-ui/issues/296)) ([#338](https://github.com/bx-shef/b24-ui/issues/338)) ([67b09d8](https://github.com/bx-shef/b24-ui/commit/67b09d86bf3659cabc58bd45cb9b23e9de9873e2))
+* **EditorToolbar:** меню над текстом не шире экрана ([#336](https://github.com/bx-shef/b24-ui/issues/336)) ([09c1fe1](https://github.com/bx-shef/b24-ui/commit/09c1fe1d6c88181c2bc7927d36de50280d3ab4ef))
+* **theme:** задан цвет текста у body из токена темы ([#330](https://github.com/bx-shef/b24-ui/issues/330)) ([a81a290](https://github.com/bx-shef/b24-ui/commit/a81a290c3a262cfec1a11adb11571c6f6f484bdb))
+* **theme:** токены шрифта объявлены на корне, не на body ([#331](https://github.com/bx-shef/b24-ui/issues/331)) ([c888ae3](https://github.com/bx-shef/b24-ui/commit/c888ae3fa6c61a0ac735441f831e2356882bb189))
+
+
+### Документация
+
+* **skill:** навык и README сходятся с документацией ([#301](https://github.com/bx-shef/b24-ui/issues/301), пункты 1–5) ([#346](https://github.com/bx-shef/b24-ui/issues/346)) ([278ed47](https://github.com/bx-shef/b24-ui/commit/278ed471b4c177e52412ef0fcb4698bcdd925632))
+* карта проекта b24-ui — цели, критерии, части, зависимости, состояние ([#329](https://github.com/bx-shef/b24-ui/issues/329)) ([8950968](https://github.com/bx-shef/b24-ui/commit/895096856187e6b27f4d27fc9ed6d25f9497cb68))
+* унифицировать паспорт публичного репозитория ([#223](https://github.com/bx-shef/b24-ui/issues/223)) ([f81add9](https://github.com/bx-shef/b24-ui/commit/f81add95f15611eaff5b02f4bbed6e65d7f13dd5))
+
 ## [2.21.1](https://github.com/bx-shef/b24-ui/compare/v2.21.0...v2.21.1) (2026-12-07)
 
 
