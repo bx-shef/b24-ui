@@ -1,0 +1,44 @@
+{
+ "site": "https://b24-ui.bx-shef.by/",
+ "vp": "d",
+ "q": "Как открыть модальное окно?",
+ "cookieBanner": true,
+ "entryCount": 1,
+ "entryVisible": true,
+ "entrySize": {
+  "w": 34,
+  "h": 34
+ },
+ "textarea": true,
+ "placeholder": "Спросите о Bitrix24 UI…",
+ "panel": {
+  "rect": [
+   1041,
+   74,
+   373,
+   810
+  ],
+  "iw": 1440,
+  "ih": 900,
+  "role": "log",
+  "docOverflow": false,
+  "suggest": [
+   "Как собрать макет дашборда?",
+   "Как сделать таблицу с постраничной навигацией?",
+   "Как создать форму с валидацией?",
+   "Как показать уведомление (toast)?",
+   "Как задать горячие клавиши?",
+   "Как открыть модальное окно из кода?"
+  ]
+ },
+ "elapsedMs": 18000,
+ "answer": "Какие сделки сегодня без активности?\n-----\nТаких две: «Консультация» и «Годовое обслуживание». Запланировать звонок?\n-----\nКак открыть модальное окно?\n-----\nПоиск выполнен: компоненты по запросу «modal»\nПоиск выполнен: composables по запросу «overlay»\nПрочитано: компонент Modal\nПрочитано: страница /docs/composables/use-overlay/\nПрочитано: страница /docs/components/modal/\nПрочитано: пример ModalExample\n\nЕсть два способа — декларативный (через v-model) и программный (через useOverlay).\n\n1. Обычный компонент B24Modal с v-model:open\n\n<script setup lang=\"ts\">\n\n\nconst open = ref(false)\n\n\n</script>\n\n\n\n\n<template>\n\n\n  <B24Button label=\"Открыть\" @click=\"open = true\" />\n\n\n\n\n  <B24Modal v-model:open=\"open\" title=\"Заголовок\" description=\"Текст окна\">\n\n\n    <template #footer>\n\n\n      <B24Button label=\"Закрыть\" @click=\"open = false\" />\n\n\n    </template>\n\n\n  </B24Modal>\n\n\n</template>\n\n2. Программно через useOverlay (автоимпортируемый composable, состояние общее на всё приложение). overlay.create() принимает компонент-оверлей, а modal.open() возвращает промис со значением из события close:\n\n<script setup lang=\"ts\">\n\n\nimport { ModalExample } from '#components'\n\n\n\n\nconst overlay = useOverlay()\n\n\n\n\nconst modal = overlay.create(ModalExample, {\n\n\n  props: { count: 1 },\n\n\n  destroyOnClose: true\n\n\n})\n\n\n\n\nasync function openModal() {\n\n\n  const result = await modal.open()\n\n\n  console.log(result) // значение из emit('close', ...)\n\n\n}\n\n\n</script>\n\n\n\n\n<template>\n\n\n  <B24Button label=\"Открыть модальное окно\" @click=\"openModal\" />\n\n\n</template>\n\nСам компонент оверлея должен объявить событие close, иначе промис не разрешится:\n\n<script setup lang=\"ts\">\n\n\nconst emit = defineEmits<{ close: [boolean] }>()\n\n\n</script>\n\n\n\n\n<template>\n\n\n  <B24Modal :close=\"{ onClick: () => emit('close', false) }\" title=\"Программное окно\">\n\n\n    <template #footer>\n\n\n      <B24Button label=\"Закрыть\" @click=\"emit('close', false)\" />\n\n\n      <B24Button color=\"air-primary-success\" label=\"OK\" @click=\"emit('close', true)\" />\n\n\n    </template>\n\n\n  </B24Modal>\n\n\n</template>\n\nЕщё у экземпляра оверлея есть close(), patch(), а у useOverlay — closeAll(), isOpen(), unmount(). Похожие компоненты — B24Slideover и B24Drawer, тоже работают с useOverlay.\n\nВажно: при программном открытии оверлей получает через inject только то, что объявлено рядом с B24App — данные со страницы передавай пропсами.\n\nИсточники: Modal, useOverlay — версия 2.21.0.",
+ "answerLen": 2411,
+ "closedByEsc": false,
+ "api": [
+  "POST 200 https://b24-ui.bx-shef.by/api/ai"
+ ],
+ "consoleErrors": [],
+ "pageErrors": [],
+ "bad": []
+}

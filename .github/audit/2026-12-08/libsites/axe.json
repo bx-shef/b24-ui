@@ -1,0 +1,2122 @@
+[
+ {
+  "url": "https://b24-ui.bx-shef.by/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 9,
+    "ex": [
+     {
+      "t": ".--style-filled.ui-btn-md[type=\"button\"] > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .inline-block.mt-\\(--ui-btn-title-compensation\\)[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font size: 10.5pt (14px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".--style-filled-success > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .inline-block.mt-\\(--ui-btn-title-compensation\\)[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 2.06 (foreground color: #ffffff, background color: #1bce7b, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": "button[aria-haspopup=\"dialog\"] > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .inline-block.mt-\\(--ui-btn-title-compensation\\)[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 4.2 (foreground color: #0075ff, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".flex-wrap.gap-2.flex > .ui-label-md.ui-label__scope.font-\\(--ui-label-font-weight\\) > .h-\\(--ui-label-height\\).gap-1[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font size: 9.0pt (12px), font weight: bold). Expected cont"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 10,
+    "ex": [
+     {
+      "t": ".--style-filled.ui-btn-md[type=\"button\"] > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .inline-block.mt-\\(--ui-btn-title-compensation\\)[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".--style-filled-success > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .inline-block.mt-\\(--ui-btn-title-compensation\\)[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 2.87 (foreground color: #ffffff, background color: #1cae6a, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".flex-wrap.gap-2.flex > .--style-filled-copilot.ui-btn-md[type=\"button\"] > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .inline-block.mt-\\(--ui-btn-title-compensation\\)[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 3.7 (foreground color: #ffffff, background color: #a161ff, font size: 10.5pt (14px), font weight: normal). Expected c"
+     },
+     {
+      "t": "button[aria-haspopup=\"dialog\"] > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .inline-block.mt-\\(--ui-btn-title-compensation\\)[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 4.23 (foreground color: #1587fa, background color: #262626, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/templates/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/templates/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": []
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/vibecoding/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "help": "Scrollable region must have keyboard access",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".max-h-\\[28rem\\]",
+      "s": "Element should have focusable content"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/vibecoding/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "help": "Scrollable region must have keyboard access",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".max-h-\\[28rem\\]",
+      "s": "Element should have focusable content"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/showcase/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 2,
+    "ex": [
+     {
+      "t": "div[data-slot=\"title\"]",
+      "s": "Element has insufficient color contrast of 2.12 (foreground color: #ffffff, background color: #f2a100, font size: 10.5pt (14px), font weight: bold). Expected co"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-md\\)\\/\\(--ui-font-line-height-3xs\\)",
+      "s": "Element has insufficient color contrast of 2.12 (foreground color: #ffffff, background color: #f2a100, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "help": "Page should contain a level-one heading",
+    "n": 1,
+    "ex": [
+     {
+      "t": "html",
+      "s": "Fix all of the following:\n  Page must have a level-one heading"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/showcase/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 2,
+    "ex": [
+     {
+      "t": "div[data-slot=\"title\"]",
+      "s": "Element has insufficient color contrast of 2.12 (foreground color: #ffffff, background color: #f2a100, font size: 10.5pt (14px), font weight: bold). Expected co"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-md\\)\\/\\(--ui-font-line-height-3xs\\)",
+      "s": "Element has insufficient color contrast of 2.12 (foreground color: #ffffff, background color: #f2a100, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "help": "Page should contain a level-one heading",
+    "n": 1,
+    "ex": [
+     {
+      "t": "html",
+      "s": "Fix all of the following:\n  Page must have a level-one heading"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/getting-started/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".--style-selection.ui-btn-sm.ui-btn > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .mt-\\(--ui-btn-title-compensation\\).inline-block[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 9.8pt (13px), font weight: normal). Expected co"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/getting-started/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".light",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/modal/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 8,
+    "ex": [
+     {
+      "t": ".style-filled-success.py-xs.ps-sm:nth-child(16)",
+      "s": "Element has insufficient color contrast of 2.06 (foreground color: #ffffff, background color: #1bce7b, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".style-filled-success.py-xs.ps-sm:nth-child(38)",
+      "s": "Element has insufficient color contrast of 2.06 (foreground color: #ffffff, background color: #1bce7b, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".style-filled-warning.py-xs.ps-sm:nth-child(42)",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #faa72c, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".style-tinted-alert",
+      "s": "Element has insufficient color contrast of 2.66 (foreground color: #ff5752, background color: #ffe8e8, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".light",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/modal/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 553,
+    "ex": [
+     {
+      "t": "a[href$=\"toggle/\"] > .static.ms-auto[data-slot=\"linkTrailing\"] > .style-filled-alert.top-1.end-1\\.5 > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"toggle-group/\"] > .static.ms-auto[data-slot=\"linkTrailing\"] > .style-filled-alert.top-1.end-1\\.5 > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"bar-list/\"] > .static.ms-auto[data-slot=\"linkTrailing\"] > .style-filled-alert.top-1.end-1\\.5 > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"chart/\"] > .static.ms-auto[data-slot=\"linkTrailing\"] > .style-filled-alert.top-1.end-1\\.5 > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".light",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/button/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 11,
+    "ex": [
+     {
+      "t": ".my-5:nth-child(15) > .group\\/component.relative > .\\[mask-image\\:linear-gradient\\(0deg\\,rgba\\(255\\,255\\,255\\,0\\.09\\)\\,rgba\\(255\\,255\\,255\\,0\\.18\\)\\).bg-grid-example.vsk-preview > .--style-filled.ui-btn-md.rounded-\\(--ui-btn-radius\\) > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\)",
+      "s": "Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font size: 10.5pt (14px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".pe-\\[calc\\(var\\(--ui-btn-padding-right\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\]",
+      "s": "Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font size: 10.5pt (14px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".my-5:nth-child(22) > .group\\/component.relative > .\\[mask-image\\:linear-gradient\\(0deg\\,rgba\\(255\\,255\\,255\\,0\\.09\\)\\,rgba\\(255\\,255\\,255\\,0\\.18\\)\\).bg-grid-example.vsk-preview > .--style-filled.ui-btn-md.rounded-\\(--ui-btn-radius\\) > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\)",
+      "s": "Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font size: 10.5pt (14px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".my-5:nth-child(29) > .group\\/component.relative > .\\[mask-image\\:linear-gradient\\(0deg\\,rgba\\(255\\,255\\,255\\,0\\.09\\)\\,rgba\\(255\\,255\\,255\\,0\\.18\\)\\).bg-grid-example.vsk-preview > .--style-filled.ui-btn-md.rounded-\\(--ui-btn-radius\\) > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0",
+      "s": "Element has insufficient color contrast of 1.61 (foreground color: #525c69, background color: #0075ff, font size: 12.0pt (16px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".light",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/button/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 282,
+    "ex": [
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": "a[href$=\"toggle/\"] > .static.ms-auto[data-slot=\"linkTrailing\"] > .style-filled-alert.top-1.end-1\\.5 > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"toggle-group/\"] > .static.ms-auto[data-slot=\"linkTrailing\"] > .style-filled-alert.top-1.end-1\\.5 > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"bar-list/\"] > .static.ms-auto[data-slot=\"linkTrailing\"] > .style-filled-alert.top-1.end-1\\.5 > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".light",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/navigation-menu/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "aria-allowed-attr",
+    "impact": "critical",
+    "help": "Elements must only use supported ARIA attributes",
+    "n": 4,
+    "ex": [
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-1",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     },
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-2",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     },
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-3",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     },
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-4",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     }
+    ]
+   },
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "n": 10,
+    "ex": [
+     {
+      "t": ".my-5:nth-child(21) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .data-\\[collapsed\\=true\\]\\:w-\\[50px\\].rtl\\:ps-0[data-collapsed=\"true\"] > .isolate[data-slot=\"list\"] > .data-\\[state\\=open\\]\\:rounded-\\(--menu-item-border-radius\\).data-\\[state\\=open\\]\\:border-\\(length\\:--leftmenu-group-stroke-weight\\).data-\\[state\\=open\\]\\:border-\\(--leftmenu-group-stroke\\):nth-child(1) > .data-\\[state\\=open\\]\\:bg-\\(--menu-item-background-hover\\).data-\\[state\\=open\\]\\:text-\\(length\\:--ui-font-size-sm\\).data-\\[state\\=open\\]\\:opacity-70",
+      "s": "Element does not have inner text that is visible to screen readers"
+     },
+     {
+      "t": ".my-5:nth-child(21) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .data-\\[collapsed\\=true\\]\\:w-\\[50px\\].rtl\\:ps-0[data-collapsed=\"true\"] > .isolate[data-slot=\"list\"] > .data-\\[state\\=open\\]\\:rounded-\\(--menu-item-border-radius\\).data-\\[state\\=open\\]\\:border-\\(length\\:--leftmenu-group-stroke-weight\\).data-\\[state\\=open\\]\\:border-\\(--leftmenu-group-stroke\\):nth-child(3) > .data-\\[state\\=open\\]\\:bg-\\(--menu-item-background-hover\\).data-\\[state\\=open\\]\\:text-\\(length\\:--ui-font-size-sm\\).data-\\[state\\=open\\]\\:opacity-70",
+      "s": "Element does not have inner text that is visible to screen readers"
+     },
+     {
+      "t": ".my-5:nth-child(44) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .gap-\\[4px\\].flex-wrap.flex-row > .isolate.inline-flex[data-slot=\"root\"] > .min-w-\\[175px\\][role=\"combobox\"][aria-autocomplete=\"none\"]",
+      "s": "Element does not have inner text that is visible to screen readers"
+     },
+     {
+      "t": ".my-5:nth-child(44) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .data-\\[collapsed\\=true\\]\\:w-\\[50px\\].rtl\\:ps-0[data-collapsed=\"true\"] > .isolate[data-slot=\"list\"] > .data-\\[state\\=open\\]\\:rounded-\\(--menu-item-border-radius\\).data-\\[state\\=open\\]\\:border-\\(length\\:--leftmenu-group-stroke-weight\\).data-\\[state\\=open\\]\\:border-\\(--leftmenu-group-stroke\\):nth-child(1) > .data-\\[state\\=open\\]\\:bg-\\(--menu-item-background-hover\\).data-\\[state\\=open\\]\\:text-\\(length\\:--ui-font-size-sm\\)[data-grace-area-trigger=\"\"]",
+      "s": "Element does not have inner text that is visible to screen readers"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 19,
+    "ex": [
+     {
+      "t": "#reka-navigation-menu-v-0-7-1-6-2-0-0-0-0-0-trigger-item-2 > .gap-1.justify-between[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 3.87 (foreground color: #0075ff, background color: #edf7ff, font size: 11.3pt (15px), font weight: normal). Expected "
+     },
+     {
+      "t": "#reka-navigation-menu-v-0-7-1-6-7-0-0-0-0-0-trigger-item-2 > .gap-1.justify-between[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 3.87 (foreground color: #0075ff, background color: #edf7ff, font size: 11.3pt (15px), font weight: normal). Expected "
+     },
+     {
+      "t": "strong",
+      "s": "Element has insufficient color contrast of 2.06 (foreground color: #ffffff, background color: #1bce7b, font size: 10.5pt (14px), font weight: bold). Expected co"
+     },
+     {
+      "t": ".style-filled-warning.py-xs.ps-sm:nth-child(15)",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #faa72c, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".light",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-name",
+    "impact": "serious",
+    "help": "Links must have discernible text",
+    "n": 1,
+    "ex": [
+     {
+      "t": "a[data-grace-area-trigger=\"\"][target=\"_blank\"][rel=\"noopener noreferrer\"]",
+      "s": "Element does not have text that is visible to screen readers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/navigation-menu/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "aria-allowed-attr",
+    "impact": "critical",
+    "help": "Elements must only use supported ARIA attributes",
+    "n": 4,
+    "ex": [
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-1",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     },
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-2",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     },
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-3",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     },
+     {
+      "t": "#reka-dropdown-menu-trigger-v-0-7-1-6-67-0-0-0-0-4",
+      "s": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+     }
+    ]
+   },
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "n": 10,
+    "ex": [
+     {
+      "t": ".my-5:nth-child(21) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .data-\\[collapsed\\=true\\]\\:w-\\[50px\\].rtl\\:ps-0[data-collapsed=\"true\"] > .isolate[data-slot=\"list\"] > .data-\\[state\\=open\\]\\:rounded-\\(--menu-item-border-radius\\).data-\\[state\\=open\\]\\:border-\\(length\\:--leftmenu-group-stroke-weight\\).data-\\[state\\=open\\]\\:border-\\(--leftmenu-group-stroke\\):nth-child(1) > .data-\\[state\\=open\\]\\:bg-\\(--menu-item-background-hover\\).data-\\[state\\=open\\]\\:text-\\(length\\:--ui-font-size-sm\\).data-\\[state\\=open\\]\\:opacity-70",
+      "s": "Element does not have inner text that is visible to screen readers"
+     },
+     {
+      "t": ".my-5:nth-child(21) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .data-\\[collapsed\\=true\\]\\:w-\\[50px\\].rtl\\:ps-0[data-collapsed=\"true\"] > .isolate[data-slot=\"list\"] > .data-\\[state\\=open\\]\\:rounded-\\(--menu-item-border-radius\\).data-\\[state\\=open\\]\\:border-\\(length\\:--leftmenu-group-stroke-weight\\).data-\\[state\\=open\\]\\:border-\\(--leftmenu-group-stroke\\):nth-child(3) > .data-\\[state\\=open\\]\\:bg-\\(--menu-item-background-hover\\).data-\\[state\\=open\\]\\:text-\\(length\\:--ui-font-size-sm\\).data-\\[state\\=open\\]\\:opacity-70",
+      "s": "Element does not have inner text that is visible to screen readers"
+     },
+     {
+      "t": ".my-5:nth-child(44) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .gap-\\[4px\\].flex-wrap.flex-row > .isolate.inline-flex[data-slot=\"root\"] > .min-w-\\[175px\\][role=\"combobox\"][aria-autocomplete=\"none\"]",
+      "s": "Element does not have inner text that is visible to screen readers"
+     },
+     {
+      "t": ".my-5:nth-child(44) > .group\\/component.relative > .border-\\(--ui-color-divider-accent\\).rounded-t-md.z-1 > .p-4.bg-grid-example.vsk-preview > .gap-\\[4px\\].flex-col > .data-\\[collapsed\\=true\\]\\:w-\\[50px\\].rtl\\:ps-0[data-collapsed=\"true\"] > .isolate[data-slot=\"list\"] > .data-\\[state\\=open\\]\\:rounded-\\(--menu-item-border-radius\\).data-\\[state\\=open\\]\\:border-\\(length\\:--leftmenu-group-stroke-weight\\).data-\\[state\\=open\\]\\:border-\\(--leftmenu-group-stroke\\):nth-child(1) > .data-\\[state\\=open\\]\\:bg-\\(--menu-item-background-hover\\).data-\\[state\\=open\\]\\:text-\\(length\\:--ui-font-size-sm\\)[data-grace-area-trigger=\"\"]",
+      "s": "Element does not have inner text that is visible to screen readers"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 375,
+    "ex": [
+     {
+      "t": "a[href$=\"toggle/\"] > .static.ms-auto.gap-1\\.5 > .top-1.end-1\\.5.bg-\\(--ui-color-accent-main-link\\) > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"toggle-group/\"] > .static.ms-auto.gap-1\\.5 > .top-1.end-1\\.5.bg-\\(--ui-color-accent-main-link\\) > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"bar-list/\"] > .static.ms-auto.gap-1\\.5 > .top-1.end-1\\.5.bg-\\(--ui-color-accent-main-link\\) > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": "a[href$=\"chart/\"] > .static.ms-auto.gap-1\\.5 > .top-1.end-1\\.5.bg-\\(--ui-color-accent-main-link\\) > .h-\\(--ui-label-height\\).gap-0\\.5[data-slot=\"wrapper\"] > .decoration-from-font.underline-offset-1.text-ellipsis",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".light",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".lg\\:flex.hidden[data-slot=\"center\"] > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-name",
+    "impact": "serious",
+    "help": "Links must have discernible text",
+    "n": 1,
+    "ex": [
+     {
+      "t": "a[data-grace-area-trigger=\"\"][target=\"_blank\"][rel=\"noopener noreferrer\"]",
+      "s": "Element does not have text that is visible to screen readers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".language-ts[data-state=\"active\"] > code > .line[line=\"3\"] > span",
+      "s": "Element has insufficient color contrast of 2.23 (foreground color: #546e7a, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".language-ts[data-state=\"active\"] > code > .line[line=\"6\"] > span:nth-child(16)",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".language-ts[data-state=\"active\"] > code > .line[line=\"6\"] > span:nth-child(22)",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".\\[\\&\\>div\\]\\:min-w-0",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 17,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".language-ts[data-state=\"active\"] > code > .line[line=\"3\"] > span",
+      "s": "Element has insufficient color contrast of 2.44 (foreground color: #676e95, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".language-ts[data-state=\"active\"] > code > .line[line=\"6\"] > span:nth-child(16)",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".language-ts[data-state=\"active\"] > code > .line[line=\"6\"] > span:nth-child(22)",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".\\[\\&\\>div\\]\\:min-w-0",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 138,
+    "ex": [
+     {
+      "t": ".my-0.w-full[data-slot=\"root\"] > .language-ts > code > .line[line=\"1\"] > .sHwdD",
+      "s": "Element has insufficient color contrast of 2.23 (foreground color: #546e7a, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".my-0.w-full[data-slot=\"root\"] > .language-ts > code > .line[line=\"11\"] > .swJcz",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".my-0.w-full[data-slot=\"root\"] > .language-ts > code > .line[line=\"12\"] > .swJcz",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".my-5[data-code-runtime=\"\"]:nth-child(12) > .my-0.w-full[data-slot=\"root\"] > .language-ts > code > .line[line=\"27\"] > .sHwdD",
+      "s": "Element has insufficient color contrast of 2.23 (foreground color: #546e7a, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 144,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".menu-item-horizontal-active > .gap-1.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "help": "Links must be distinguishable without relying on color",
+    "n": 6,
+    "ex": [
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(5) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(6) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[href$=\"actions\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[href$=\"entry-points\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/mcp",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/mcp",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 6,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".menu-item-horizontal-active > .gap-1.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "help": "Links must be distinguishable without relying on color",
+    "n": 6,
+    "ex": [
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(2) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[rel=\"nofollow\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[rel=\"nofollow\"]:nth-child(9)",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": "a[href$=\"mcp/\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": "a[href$=\"b24-icons.bx-shef.by\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/skills",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".line[line=\"1\"] > .sHwdD",
+      "s": "Element has insufficient color contrast of 2.23 (foreground color: #546e7a, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": "span[line=\"4\"] > .sHwdD",
+      "s": "Element has insufficient color contrast of 2.23 (foreground color: #546e7a, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": "span[line=\"8\"] > .sHwdD",
+      "s": "Element has insufficient color contrast of 2.23 (foreground color: #546e7a, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/skills",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 10,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".menu-item-horizontal-active > .gap-1.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "help": "Links must be distinguishable without relying on color",
+    "n": 4,
+    "ex": [
+     {
+      "t": "a[href$=\"agentskills.io\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(8) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(10) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(38) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/actions/call",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 29,
+    "ex": [
+     {
+      "t": ".rest-api-ver2-only:nth-child(6) > .my-5.group[data-slot=\"root\"] > .language-ts > code > .line[line=\"1\"] > .sHwdD",
+      "s": "Element has insufficient color contrast of 2.23 (foreground color: #546e7a, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".rest-api-ver2-only:nth-child(6) > .my-5.group[data-slot=\"root\"] > .language-ts > code > .line[line=\"5\"] > .swJcz",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".rest-api-ver2-only:nth-child(6) > .my-5.group[data-slot=\"root\"] > .language-ts > code > .line[line=\"6\"] > .swJcz",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     },
+     {
+      "t": ".rest-api-ver2-only:nth-child(6) > .my-5.group[data-slot=\"root\"] > .language-ts > code > .line[line=\"7\"] > .swJcz",
+      "s": "Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font size: 10.5pt (14px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/actions/call",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 36,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".menu-item-horizontal-active > .gap-1.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "help": "Links must be distinguishable without relying on color",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".rest-api-ver2-only:nth-child(29) > .text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0 > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[rel=\"nofollow\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": "div:nth-child(1) > .text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(34) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/examples",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/examples",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 22,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".text-\\(--menu-item-color-active\\) > .gap-1.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".--style-selection.ui-btn-sm.rounded-\\(--ui-btn-radius\\) > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon-space\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.text-clip > .mt-\\(--ui-btn-title-compensation\\).max-w-full[data-slot=\"labelInner\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 9.8pt (13px), font weight: normal). Expected co"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".pb-24 > main",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "help": "Links must be distinguishable without relying on color",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(12) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline:nth-child(1)",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).last\\:mb-0:nth-child(12) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-visible\\:underline:nth-child(3)",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/api-reference",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".border-\\(--ui-color-design-outline-stroke\\)",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/api-reference",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 5,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".menu-item-horizontal-active > .gap-1.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     },
+     {
+      "t": ".before\\:bg-\\(--ui-color-design-selection-bg\\) > .ms-\\[9px\\].truncate[data-slot=\"linkTitle\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     }
+    ]
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "help": "Main landmark should not be contained in another landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".border-\\(--ui-color-design-outline-stroke\\)",
+      "s": "The main landmark is contained in another landmark."
+     }
+    ]
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "help": "Document should not have more than one main landmark",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "Document has more than one main landmark"
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 3,
+    "ex": [
+     {
+      "t": ".xl\\:flex > .\\[\\&\\>div\\]\\:min-w-0[data-component=\"section\"][data-reka-navigation-menu=\"\"]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".min-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     },
+     {
+      "t": ".lg\\:max-h-\\[calc\\(100vh-var\\(--b24ui-header-height\\)\\)\\]",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "help": "Links must be distinguishable without relying on color",
+    "n": 4,
+    "ex": [
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).text-pretty:nth-child(1) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[href=\"/docs/tools/types-index\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).text-pretty:nth-child(2) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[rel=\"nofollow\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": ".text-\\(length\\:--ui-font-size-xl\\).leading-\\(--ui-font-line-height-lg\\).text-pretty:nth-child(10) > .text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\)[href=\"/docs/tools/types-index\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     },
+     {
+      "t": "a[href$=\"deferred-batch\"]",
+      "s": "The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link text: #7fdefc, surrounding text: #cacbcc)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/request",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".\\[\\&\\>div\\]\\:min-w-0",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".py-10",
+      "s": "Some page content is not contained by landmarks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/request",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 2,
+    "ex": [
+     {
+      "t": ".decoration-from-font",
+      "s": "Element has insufficient color contrast of 1.97 (foreground color: #ffffff, background color: #a9b4ff, font size: 6.8pt (9px), font weight: normal). Expected co"
+     },
+     {
+      "t": ".inline",
+      "s": "Element has insufficient color contrast of 2.05 (foreground color: #4b3cd0, background color: #262626, font size: 12.0pt (16px), font weight: normal). Expected "
+     }
+    ]
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".\\[\\&\\>div\\]\\:min-w-0",
+      "s": "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+     }
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".py-10",
+      "s": "Some page content is not contained by landmarks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.gap-1[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/actions-arrow-down",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/actions-arrow-down",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/ai",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/ai",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "n": 1,
+    "ex": [
+     {
+      "t": ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.gap-1[data-slot=\"linkLabelWrapper\"] > .truncate[data-slot=\"linkLabel\"]",
+      "s": "Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font size: 11.3pt (15px), font weight: normal). Expected c"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/main-calendar-1",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/main-calendar-1",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/outline-search",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/outline-search",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/this-404",
+  "t": "light",
+  "status": 404,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/this-404",
+  "t": "dark",
+  "status": 404,
+  "htmlClass": "dark",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/crm-deal",
+  "t": "light",
+  "status": 200,
+  "htmlClass": "edge-light",
+  "v": []
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/crm-deal",
+  "t": "dark",
+  "status": 200,
+  "htmlClass": "dark",
+  "v": []
+ }
+]

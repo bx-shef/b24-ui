@@ -1,0 +1,19 @@
+const {chromium,VPS,pool}=require('./lib.js'); const fs=require('fs');
+const data=JSON.parse(fs.readFileSync('play_buttons.json')); const jobs=[];
+for(const c of data){ if(!c.n)continue; const idx=[...new Set([0,Math.floor(c.n/2),c.n-1])]; for(const i of idx)jobs.push({comp:c.comp,i,of:c.n,href:c.btns[i].href,mentions:c.btns[i].mentions,codeLen:c.btns[i].codeLen,code:c.btns[i].code,vp:'d'}); jobs.push({comp:c.comp,i:0,of:c.n,href:c.btns[0].href,mentions:c.btns[0].mentions,codeLen:c.btns[0].codeLen,code:c.btns[0].code,vp:'m'}); }
+console.log('jobs',jobs.length);
+(async()=>{const b=await chromium.launch();const out=[];
+ await pool(jobs,3,async j=>{const vp=VPS[j.vp];const ctx=await b.newContext({viewport:vp,deviceScaleFactor:1,isMobile:j.vp!=='d',hasTouch:j.vp!=='d'});const p=await ctx.newPage();const errs=[],bad=[],failed=[];
+  p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,220))});p.on('pageerror',e=>errs.push('PE '+String(e.message).slice(0,220)));p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url().slice(0,120))});p.on('requestfailed',r=>failed.push(r.url().slice(0,120)));
+  const url='https://b24-ui.bx-shef.by'+j.href; const r={comp:j.comp,i:j.i,of:j.of,vp:j.vp,urlLen:url.length,mentionsComponent:j.mentions,codeLen:j.codeLen};
+  try{const resp=await p.goto(url,{waitUntil:'load',timeout:60000});r.status=resp.status();
+   if(j.vp!=='d'){await p.waitForTimeout(2500); const tg=p.locator('button:has-text("Результат")').first(); if(await tg.count()){await tg.click().catch(()=>{});r.toggled=true}}
+   let fi=null;for(let k=0;k<14;k++){await p.waitForTimeout(1000);const f=p.frames().find(f=>f!==p.mainFrame());if(!f)continue;try{fi=await f.evaluate(()=>{const a=document.querySelector('#app');return {els:a?a.querySelectorAll('*').length:0,len:document.body.innerText.trim().length,txt:document.body.innerText.trim().slice(0,80)}})}catch(e){} if(fi&&fi.els>0&&k>=3)break}
+   r.preview=fi; const m=await p.evaluate(()=>({err:[...document.querySelectorAll('.msg.err')].map(e=>e.textContent.trim().slice(0,260)),warn:[...document.querySelectorAll('.msg.warn')].map(e=>e.textContent.trim().slice(0,160)),editor:(document.querySelector('.cm-content,.CodeMirror')?.textContent||''),iw:innerWidth,sw:document.documentElement.scrollWidth,frameVisible:[...document.querySelectorAll('iframe')].some(f=>{const x=f.getBoundingClientRect();return x.width>50&&x.height>50&&x.left<innerWidth&&x.right>0})}));
+   r.replErr=m.err;r.replWarn=m.warn;r.editorLen=m.editor.length;r.editorHasCode=j.code?m.editor.replace(/\s/g,'').includes(j.code.replace(/\s/g,'').slice(0,60)):null;r.overflow=m.sw>m.iw+1;r.iw=m.iw;r.frameVisible=m.frameVisible;
+   r.blank=!fi||fi.els===0; if(r.blank||r.replErr.length||errs.length||r.overflow||(j.vp==='m'&&j.comp<'c')){r.shot=`shots/play/${j.comp}_${j.i}_${j.vp}.png`;await p.screenshot({path:r.shot})}
+  }catch(e){r.error=String(e.message).slice(0,200)}
+  r.consoleErrors=[...new Set(errs)].slice(0,6);r.bad=bad.slice(0,5);r.failed=failed.slice(0,5);out.push(r);console.log(j.comp,j.i+'/'+j.of,j.vp,r.status,r.blank?'BLANK':'',r.replErr&&r.replErr.length?'REPLERR':'',errs.length?'CE'+errs.length:'',r.overflow?'OVF':'');await ctx.close();});
+ fs.writeFileSync('play_results.json',JSON.stringify(out,null,1));
+ const esc=s=>'"'+String(s??'').replace(/"/g,'""').replace(/\n/g,' ')+'"';fs.writeFileSync('play_matrix.csv','component,button_index,buttons_on_page,viewport,http_status,code_mentions_component,editor_has_same_code,preview_elements,preview_blank,repl_error,console_errors,overflow,url_length,screenshot\n'+out.map(r=>[r.comp,r.i,r.of,r.vp,r.status,r.mentionsComponent,r.editorHasCode,r.preview?.els,r.blank,(r.replErr||[]).join(' | '),(r.consoleErrors||[]).join(' | '),r.overflow,r.urlLen,r.shot||''].map(esc).join(',')).join('\n'));
+ await b.close()})();

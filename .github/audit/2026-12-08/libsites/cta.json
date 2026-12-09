@@ -1,0 +1,356 @@
+[
+ {
+  "vp": "d",
+  "name": "ui home: copy install",
+  "ok": true,
+  "clipboard": "pnpm add @bxshefby/b24ui-nuxt tailwindcss",
+  "size": [
+   122,
+   28
+  ],
+  "labelAfter": "Скопировать конфиг"
+ },
+ {
+  "vp": "d",
+  "name": "ui home: Спросить AI opens chat",
+  "ok": true,
+  "geom": {
+   "ta": [
+    985,
+    1744,
+    1363,
+    1765
+   ],
+   "iw": 1440,
+   "ih": 900,
+   "sw": 1440,
+   "dialog": false,
+   "bodyOverflow": "visible"
+  }
+ },
+ {
+  "vp": "d",
+  "name": "ui home: Создать приложение с AI → /vibecoding/",
+  "ok": true,
+  "h1": "Создать приложение с AI",
+  "size": [
+   225,
+   34
+  ]
+ },
+ {
+  "vp": "d",
+  "name": "vibecoding: К стартовому промпту",
+  "ok": true,
+  "hash": "#prompt",
+  "pos": {
+   "top": 96,
+   "ih": 900
+  }
+ },
+ {
+  "vp": "d",
+  "name": "vibecoding: copy buttons",
+  "n": 1,
+  "ok": true,
+  "res": [
+   {
+    "label": "Скопировать промпт",
+    "len": 3818,
+    "ok": true,
+    "head": "Создай приложение для Битрикс24 на Nuxt и Bitrix24 UI (пакет"
+   }
+  ]
+ },
+ {
+  "vp": "d",
+  "name": "vibecoding: controls",
+  "n": 18,
+  "small": 18,
+  "list": "Спросить AI о документации:250x34 ; Nuxt:56x29 ; Vue:51x29 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; Скопировать код в буфер обмена:28x28 ; Скопировать код в буфер обмена:28x28 ; Скопировать код в буфер обмена:28x28 ; Промпт скопирован:188x34 ; Скопировать код в буфер обмена:28x28 ; Скопировать код в буфер обмена:28x28"
+ },
+ {
+  "vp": "d",
+  "name": "vibecoding: Спросить AI о документации",
+  "ok": true
+ },
+ {
+  "vp": "d",
+  "name": "ui home/vibecoding errors",
+  "errs": []
+ },
+ {
+  "vp": "d",
+  "name": "templates: Начать с шаблона",
+  "n": 8,
+  "tag": "BUTTON ",
+  "ok": true,
+  "after": {
+   "url": "https://b24-ui.bx-shef.by/templates/",
+   "pages": 0,
+   "newPageUrl": null,
+   "dialog": 1,
+   "dialogText": "Начать с шаблона «Starter» (Nuxt)\n\nВыберите, где запускать. Задача агенту собирается из каталога: репозиторий, ревизия демо, README и правила шаблона. В сервис ничего не отправляется — вы копируете текст и открываете его сами.\n\nГде запускать\nБитрикс24 Вайбкод\n\nПлатформа Битрикс24 для приложений с AI",
+   "clip": "EMPTY",
+   "geom": {
+    "rect": [
+     336,
+     32,
+     1104,
+     1028
+    ],
+    "iw": 1440,
+    "ih": 900,
+    "btns": [
+     "Закрыть:24x24",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     "Скопировать задачу:189x34",
+     "Кабинет Вайбкод:146x34",
+     "Быстрый старт:130x34",
+     "Открыть в «Создать с AI»:205x34"
+    ]
+   },
+   "copyLen": 4325,
+   "escCloses": true
+  }
+ },
+ {
+  "vp": "d",
+  "name": "tpl tabs",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible').filter({ hasText: /^Vue$/ }).first()\u001b[22m\n"
+ },
+ {
+  "vp": "d",
+  "name": "templates errors",
+  "errs": []
+ },
+ {
+  "vp": "d",
+  "name": "sdk home: copy npm",
+  "ok": true,
+  "clipboard": "npm i @bxshefby/b24jssdk\n",
+  "size": [
+   28,
+   28
+  ]
+ },
+ {
+  "vp": "d",
+  "name": "sdk home: code tabs",
+  "ok": true,
+  "code": "npm i @bxshefby/b24jssdk\n"
+ },
+ {
+  "vp": "d",
+  "name": "sdk home: Быстрый старт",
+  "ok": true,
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started"
+ },
+ {
+  "vp": "d",
+  "name": "sdk errors",
+  "errs": []
+ },
+ {
+  "vp": "d",
+  "name": "icons: search «календарь»",
+  "ok": true,
+  "result": "1275 карточек. Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.",
+  "url": "https://b24-icons.bx-shef.by/?q=%D0%BA%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D1%8C"
+ },
+ {
+  "vp": "d",
+  "name": "icons: click icon copies name",
+  "ok": false,
+  "note": "no card button found"
+ },
+ {
+  "vp": "d",
+  "name": "icons: Спросить AI → UI ?ask=",
+  "ok": true,
+  "target": "_blank",
+  "draft": "Как подобрать и подключить иконки bx24 в приложении на Bitrix24 UI?",
+  "urlAfter": "https://b24-ui.bx-shef.by/",
+  "userMsgs": 2
+ },
+ {
+  "vp": "d",
+  "name": "icons errors",
+  "errs": []
+ },
+ {
+  "vp": "m",
+  "name": "ui home: copy install",
+  "ok": true,
+  "clipboard": "pnpm add @bxshefby/b24ui-nuxt tailwindcss",
+  "size": [
+   122,
+   28
+  ],
+  "labelAfter": "Скопировать конфиг"
+ },
+ {
+  "vp": "m",
+  "name": "ui home: Спросить AI opens chat",
+  "ok": true,
+  "geom": {
+   "ta": [
+    63,
+    3229,
+    331,
+    3250
+   ],
+   "iw": 390,
+   "ih": 844,
+   "sw": 390,
+   "dialog": false,
+   "bodyOverflow": "visible"
+  }
+ },
+ {
+  "vp": "m",
+  "name": "ui home: Создать приложение с AI → /vibecoding/",
+  "ok": true,
+  "h1": "Создать приложение с AI",
+  "size": [
+   225,
+   34
+  ]
+ },
+ {
+  "vp": "m",
+  "name": "vibe prompt anchor",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main a:has-text(\"К стартовому промпту\"):visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#prompt\" data-slot"
+ },
+ {
+  "vp": "m",
+  "name": "vibe copy",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible').filter({ hasText: /Скопировать/ }).first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button"
+ },
+ {
+  "vp": "m",
+  "name": "vibecoding: controls",
+  "n": 18,
+  "small": 18,
+  "list": "Спросить AI о документации:250x34 ; Nuxt:56x29 ; Vue:51x29 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; :16x16 ; Скопировать код в буфер обмена:28x28 ; Скопировать код в буфер обмена:28x28 ; Скопировать код в буфер обмена:28x28 ; Скопировать промпт:194x34 ; Скопировать код в буфер обмена:28x28 ; Скопировать код в буфер обмена:28x28"
+ },
+ {
+  "vp": "m",
+  "name": "vibe ask",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:has-text(\"Спросить AI о документации\"):visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"bu"
+ },
+ {
+  "vp": "m",
+  "name": "ui home/vibecoding errors",
+  "errs": []
+ },
+ {
+  "vp": "m",
+  "name": "templates: Начать с шаблона",
+  "n": 8,
+  "tag": "BUTTON ",
+  "ok": true,
+  "after": {
+   "url": "https://b24-ui.bx-shef.by/templates/",
+   "pages": 0,
+   "newPageUrl": null,
+   "dialog": 1,
+   "dialogText": "Начать с шаблона «Starter» (Nuxt)\n\nВыберите, где запускать. Задача агенту собирается из каталога: репозиторий, ревизия демо, README и правила шаблона. В сервис ничего не отправляется — вы копируете текст и открываете его сами.\n\nГде запускать\nБитрикс24 Вайбкод\n\nПлатформа Битрикс24 для приложений с AI",
+   "clip": "EMPTY",
+   "geom": {
+    "rect": [
+     16,
+     16,
+     374,
+     1471
+    ],
+    "iw": 390,
+    "ih": 844,
+    "btns": [
+     "Закрыть:24x24",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     ":14x14",
+     "Скопировать задачу:189x34",
+     "Кабинет Вайбкод:146x34",
+     "Быстрый старт:130x34",
+     "Открыть в «Создать с AI»:205x34"
+    ]
+   },
+   "copyLen": 4325,
+   "escCloses": true
+  }
+ },
+ {
+  "vp": "m",
+  "name": "tpl tabs",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main button:visible').filter({ hasText: /^Vue$/ }).first()\u001b[22m\n"
+ },
+ {
+  "vp": "m",
+  "name": "templates errors",
+  "errs": []
+ },
+ {
+  "vp": "m",
+  "name": "sdk home: copy npm",
+  "ok": true,
+  "clipboard": "npm i @bxshefby/b24jssdk\n",
+  "size": [
+   28,
+   28
+  ]
+ },
+ {
+  "vp": "m",
+  "name": "sdk home: code tabs",
+  "ok": true,
+  "code": "npm i @bxshefby/b24jssdk\n"
+ },
+ {
+  "vp": "m",
+  "name": "sdk home: Быстрый старт",
+  "ok": true,
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started"
+ },
+ {
+  "vp": "m",
+  "name": "sdk errors",
+  "errs": []
+ },
+ {
+  "vp": "m",
+  "name": "icons: search «календарь»",
+  "ok": true,
+  "result": "1275 карточек. Клик по иконке копирует её имя; ищите по-русски, по-английски и по старому имени компонента.",
+  "url": "https://b24-icons.bx-shef.by/?q=%D0%BA%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%D1%8C"
+ },
+ {
+  "vp": "m",
+  "name": "icons: click icon copies name",
+  "ok": false,
+  "note": "no card button found"
+ },
+ {
+  "vp": "m",
+  "name": "icons: Спросить AI → UI ?ask=",
+  "ok": true,
+  "target": "_blank",
+  "draft": "Как подобрать и подключить иконки bx24 в приложении на Bitrix24 UI?",
+  "urlAfter": "https://b24-ui.bx-shef.by/",
+  "userMsgs": 2
+ },
+ {
+  "vp": "m",
+  "name": "icons errors",
+  "errs": []
+ }
+]

@@ -1,0 +1,157 @@
+# bx-shef JS SDK
+
+> JS SDK Битрикс24 для работы с REST API Битрикс24 в локальных и промышленных приложениях или через вебхуки.
+
+## Установка (Nuxt, Vue, React, Node.js, UMD)
+
+- [Проект на Vue](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/vue.md): Руководство по установке JS SDK Битрикс24 в приложения на Vue.
+- [Проект на Nuxt](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/nuxt.md): Руководство по установке JS SDK Битрикс24 в приложения на Nuxt.
+- [Проект на React](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/react.md): Руководство по установке JS SDK Битрикс24 в приложения на React.
+- [Проект на Node.js](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/nodejs.md): Руководство по установке JS SDK Битрикс24 в приложения на Node.js.
+- [UMD](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/umd.md): Руководство по использованию UMD-версии JS SDK Битрикс24 в приложениях.
+
+## Начало работы — обзор
+
+- [Быстрый старт](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started.md): Краткое руководство по работе с SDK для REST API Битрикс24
+
+## Действия — обзор
+
+- [Действия](https://b24-js-sdk.bx-shef.by/raw/docs/actions.md): Действия SDK для вызова REST API Битрикс24: одиночные вызовы, постраничная выборка, пакеты команд и руководства по выбору метода, фильтрации и ошибкам.
+
+## Точки входа — обзор
+
+- [Точки входа](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points.md): Классы B24Frame, B24Hook и B24OAuth — точки входа SDK для работы с REST API Битрикс24 из браузера и с сервера, а также помощники и Pull.
+
+## Инструменты — обзор
+
+- [Инструменты](https://b24-js-sdk.bx-shef.by/raw/docs/tools.md): Вспомогательные возможности SDK: логгер и журналирование, лимитеры запросов, ядро (результаты, HTTP-клиент), утилиты, типы, коды ошибок и безопасность.
+
+## Справочник API — обзор
+
+- [Справочник API](https://b24-js-sdk.bx-shef.by/raw/docs/api-reference.md): Индекс публичной поверхности @bxshefby/b24jssdk по областям: каждый экспортируемый значением символ, его назначение, руководство и исходный код.
+
+## Начало работы
+
+- [Проект на Vue](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/vue.md): Руководство по установке JS SDK Битрикс24 в приложения на Vue.
+- [Проект на Nuxt](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/nuxt.md): Руководство по установке JS SDK Битрикс24 в приложения на Nuxt.
+- [Проект на React](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/react.md): Руководство по установке JS SDK Битрикс24 в приложения на React.
+- [Проект на Node.js](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/nodejs.md): Руководство по установке JS SDK Битрикс24 в приложения на Node.js.
+- [UMD](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/umd.md): Руководство по использованию UMD-версии JS SDK Битрикс24 в приложениях.
+- [Переход с @bitrix24/b24jssdk](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/migration/from-bitrix24.md): Как перейти с пакетов @bitrix24/b24jssdk и @bitrix24/b24jssdk-nuxt на @bxshefby/b24jssdk и @bxshefby/b24jssdk-nuxt.
+- [Миграция на v1](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/migration/v1.md): Подробное руководство по переходу приложения с Bitrix24 JS SDK v0 на Bitrix24 JS SDK v1.
+- [Миграция на v3 (удаление устаревшего REST-API)](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/migration/v3.md): Как отказаться от устаревшего REST-API, удалённого в Bitrix24 JS SDK 3.0.0.
+- [Изменения поведения внутри 2.x](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/migration/within-2x.md): Изменения внутри линейки 2.x, которые требуют правок с вашей стороны, хотя ни один API не удалён: что ломается, как это заметить и что делать.
+- [Участие в разработке](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/contribution.md): Как принять участие в разработке Bitrix24 JS SDK: структура репозитория, локальная разработка, проверки, соглашения о коммитах и работа с документацией.
+- [Навыки для AI](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/ai/skills.md): Файлы навыков под конкретные задачи для AI-агентов, работающих с @bxshefby/b24jssdk.
+- [LLMs.txt](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/ai/llms-txt.md): Как помочь AI-инструментам (Cursor, Windsurf, GitHub Copilot, ChatGPT, Claude) разобраться в методах, инструментах и лучших практиках JS SDK Битрикс24.
+- [MCP-сервер](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/ai/mcp.md): Подключите AI-агента (Claude Code, Cursor, VS Code, Windsurf) к MCP-серверу документации: агент сам находит нужные страницы и примеры JS SDK Битрикс24.
+
+## Действия
+
+- [Call.make](https://b24-js-sdk.bx-shef.by/raw/docs/actions/call.md): Метод для вызова REST API Битрикс24 версий 2 и 3: один запрос к одному методу.
+- [CallList.make](https://b24-js-sdk.bx-shef.by/raw/docs/actions/call-list.md): Метод для быстрого получения всех данных из списочных методов REST API Битрикс24 (версии 2 и 3) с постраничной выборкой.
+- [CallTailV3.make](https://b24-js-sdk.bx-shef.by/raw/docs/actions/call-tail.md): Метод для получения всех записей tail-метода REST API версии 3 через собственный keyset-курсор сервера.
+- [FetchList.make](https://b24-js-sdk.bx-shef.by/raw/docs/actions/fetch-list.md): Возвращает AsyncGenerator, который позволяет обрабатывать данные из списочных методов REST API Битрикс24 (версии 2 и 3) по мере получения, не загружая весь массив в память сразу. Особенно полезно при работе с очень большими объёмами данных.
+- [FetchTailV3.make](https://b24-js-sdk.bx-shef.by/raw/docs/actions/fetch-tail.md): Асинхронный генератор, который потоком отдаёт все записи tail-метода REST API версии 3 через собственный keyset-курсор сервера.
+- [Batch.make](https://b24-js-sdk.bx-shef.by/raw/docs/actions/batch.md): Метод для выполнения пакетных запросов к REST API Битрикс24 (версии 2 и 3): до 50 команд за один вызов API.
+- [BatchByChunk.make](https://b24-js-sdk.bx-shef.by/raw/docs/actions/batch-by-chunk.md): Метод для выполнения пакетных запросов с автоматическим разбиением на порции для любого числа команд. Автоматически разделяет большие наборы команд на пакеты по 50 и выполняет их последовательно. Используйте только массивы кортежей или массивы объектов.
+- [DeferredBatchV3](https://b24-js-sdk.bx-shef.by/raw/docs/actions/deferred-batch.md): Отложенный (фоновый) пакет REST API Битрикс24 версии 3: отправьте тысячи команд одним вызовом, следите за статусом задания и получайте декодированные строки — одним вызовом через make() или пошагово.
+- [Выбор подходящего метода](https://b24-js-sdk.bx-shef.by/raw/docs/actions/choosing-the-right-method.md): Руководство по выбору между Call, CallList, FetchList, Batch, BatchByChunk и DeferredBatch в REST API v2 и v3.
+- [Фильтрация](https://b24-js-sdk.bx-shef.by/raw/docs/actions/filtering.md): Справочник по построению параметров filter в REST API Битрикс24 v2 (операторы-префиксы) и v3 (массив троек), включая форматирование дат и правило удаления order.
+- [Коды ошибок и их обработка](https://b24-js-sdk.bx-shef.by/raw/docs/actions/errors.md): Справочник по кодам SdkError и AjaxError, которые выбрасывает SDK, а также по кодам ошибок REST Битрикс24, проявляющимся через них.
+- [Обнаружение методов v3 (OpenAPI)](https://b24-js-sdk.bx-shef.by/raw/docs/actions/discovering-v3-methods.md): Используйте rest.documentation.openapi, чтобы получить собственный машиночитаемый список всех доступных методов REST API v3 портала — источник истины, на который опирается SDK вместо жёстко заданного списка. Особенно полезно для AI-агентов и генерации кода.
+- [Обнаружение полей сущности (*.field.list)](https://b24-js-sdk.bx-shef.by/raw/docs/actions/discovering-entity-fields.md): Спросите у портала, какие поля есть у сущности, какого типа каждое и можно ли по нему фильтровать, сортировать или записывать — вместо догадок или скачивания всего документа OpenAPI. Здесь же описано правило camelCase для названий полей v3.
+
+## Точки входа
+
+- [Класс B24Hook](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/hook.md): Серверная точка входа для работы с REST API Битрикс24 через входящий вебхук (постоянный токен).
+- [Класс B24Frame](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame.md): Предназначен для управления приложениями Битрикс24, которые работают внутри iframe встройки (placement). Наследует AbstractB24 и предоставляет менеджеры для авторизации, обмена сообщениями с родительским окном, слайдеров, диалогов, встроек и опций.
+- [Инициализация B24Frame](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame-initialize-b24-frame.md): Функция для инициализации B24Frame
+- [Класс Auth Manager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame-auth.md): Предназначен для управления авторизацией в приложениях Битрикс24. Обрабатывает данные авторизации, полученные от родительского окна, и предоставляет методы для их обновления и чтения.
+- [Класс Dialog Manager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame-dialog.md): Обёртка над системными диалогами BX24 (выбор пользователя, выбор прав доступа, выбор сущностей CRM), которые можно открыть из iframe приложения Битрикс24.
+- [Класс Options Manager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame-options.md): Управляет настройками приложения и пользователя в приложении Битрикс24. Позволяет инициализировать данные, получать и устанавливать опции через сообщения родительскому окну.
+- [Класс Parent Manager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame-parent.md): Методы для управления родительским окном приложения в Битрикс24: изменение размера окна, управление прокруткой, начало звонков и открытие мессенджера.
+- [Класс Placement Manager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame-placement.md): Управляет размещением виджетов во встройках (placement) приложения Битрикс24.
+- [Класс Slider Manager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame-slider.md): Методы для работы со слайдерами в приложении Битрикс24. Позволяют открывать и закрывать слайдеры, а также управлять их содержимым.
+- [Класс B24OAuth](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/oauth.md): Серверная точка входа для работы с REST API Битрикс24 через токен доступа OAuth 2.0 (с автоматическим обновлением).
+- [B24HelperManager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper.md): Агрегирующий менеджер, который одним пакетным REST-запросом загружает данные профиля, приложения, оплаты, лицензии, валют и опций, а также подключает клиент Pull.
+- [Композабл useB24Helper](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-use-b24-helper.md): Композабл на замыкании, который владеет одним экземпляром B24HelperManager и предоставляет помощники жизненного цикла (инициализация, уничтожение, связка с клиентом Pull).
+- [ProfileManager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-profile-manager.md): Разобранный ответ REST-метода `profile`: идентификатор, имя, фамилия, пол, фото, часовой пояс, признак администратора.
+- [AppManager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-app-manager.md): Разобранный ответ REST-метода `app.info`: идентификатор приложения, код, версия, статус, признак установки.
+- [PaymentManager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-payment-manager.md): Статус оплаты приложения Битрикс24 — берётся из `app.info`.
+- [LicenseManager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-license-manager.md): Сведения о лицензии Битрикс24 из `app.info` и автоматическая перенастройка менеджера ограничений под соответствующий тариф.
+- [CurrencyManager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-currency-manager.md): Справочник валют в памяти: базовая валюта, форматировщики по валютам и форматирование числа в строку.
+- [OptionsManager](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-options-manager.md): Типизированный доступ к `app.option.get` / `user.option.get` и метод save(), который пакетно отправляет `*.option.set` с необязательным уведомлением через Pull.
+- [Pull (Push & Pull)](https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/pull.md): Real-time message stream from Bitrix24 to your application — WebSocket primary, long-polling fallback. Frame-only.
+
+## Инструменты
+
+- [Logger](https://b24-js-sdk.bx-shef.by/raw/docs/tools/logger.md): Логгер по образцу PHP Monolog: структурированная система журналирования с каналами, обработчиками, процессорами и форматтерами. Реализация следует принципам PSR-3 и шаблону «цепочка обязанностей».
+- [Обработчик Telegram](https://b24-js-sdk.bx-shef.by/raw/docs/tools/logger-telegram.md): Отправка журнала в Telegram
+- [AjaxResult](https://b24-js-sdk.bx-shef.by/raw/docs/tools/core-ajax-result.md): Специализированный Result, который возвращают все REST-помощники. Предоставляет `isMore() / getNext() / getTotal() / getStatus()` для постраничных ответов и неизменяемые данные.
+- [Http (TypeHttp)](https://b24-js-sdk.bx-shef.by/raw/docs/tools/core-http.md): Низкоуровневый транспортный интерфейс, который возвращает `b24.getHttpClient(version)`. Прямой доступ к клиентам на основе axios, параметрам ограничений, статистике и сбросу.
+- [B24LangList](https://b24-js-sdk.bx-shef.by/raw/docs/tools/core-lang-list.md): Перечисление языков интерфейса облачного Битрикс24 и карта локалей BCP-47.
+- [RequestIdGenerator](https://b24-js-sdk.bx-shef.by/raw/docs/tools/core-request-id-generator.md): Реализация `IRequestIdGenerator` по умолчанию. Генерирует идентификаторы запросов UUID v7 и предоставляет имена заголовка и параметра запроса, которые использует SDK.
+- [Result](https://b24-js-sdk.bx-shef.by/raw/docs/tools/core-result.md): Универсальный результат операции с флагом успеха, данными и картой ошибок. Аналог \\Bitrix\\Main\\Result из Bitrix Framework.
+- [Система ограничений](https://b24-js-sdk.bx-shef.by/raw/docs/tools/limiters.md): Система ограничений — комплексный механизм управления частотой запросов, временем выполнения операций и адаптивными задержками.
+- [Журналирование и маскирование учётных данных](https://b24-js-sdk.bx-shef.by/raw/docs/tools/logging.md): Что SDK автоматически скрывает, прежде чем сведения о запросе попадут в логгер или в AjaxError, что он не скрывает и как подключить собственный логгер через setLogger(...), не открывая заново утечки учётных данных.
+- [Безопасность приложений-приёмников событий](https://b24-js-sdk.bx-shef.by/raw/docs/tools/security.md): Два приёма защиты для любого сервера, который принимает исходящие события Битрикс24 или обратные вызовы установки и удаления OAuth: отвечайте 200 до проверки и сравнивайте application_token за постоянное время.
+- [Browser](https://b24-js-sdk.bx-shef.by/raw/docs/tools/browser.md): Простой детектор браузера, платформы и возможностей по user-agent. Полезен для ветвлений во время выполнения во фронтенд-коде.
+- [Environment](https://b24-js-sdk.bx-shef.by/raw/docs/tools/environment.md): Определение среды выполнения — `getEnvironment()`, `isBrowserLikeRuntime()` и перечисление `Environment` для ветвления между кодом браузера, воркера и Node.js.
+- [Object helpers](https://b24-js-sdk.bx-shef.by/raw/docs/tools/object-helpers.md): Небольшие помощники для объектов и перечислений без зависимостей — `pick`, `omit`, `getEnumValue` и защита типа `isArrayOfArray`.
+- [Text](https://b24-js-sdk.bx-shef.by/raw/docs/tools/text.md): Утилиты для текста и дат — UUID v4 / v7, кодирование и декодирование HTML-сущностей, преобразование типов, помощники регистра, `toDateTime` / `toB24Format` на основе Luxon, форматирование чисел и построитель строки запроса.
+- [Type](https://b24-js-sdk.bx-shef.by/raw/docs/tools/type.md): Защиты типов во время выполнения — строки, числа, простые объекты, массивы, узлы DOM, Blob, FormData, формы сообщений JSON-RPC.
+- [useFormatter](https://b24-js-sdk.bx-shef.by/raw/docs/tools/use-formatters.md): Композабл, возвращающий общие экземпляры `FormatterNumbers` и `FormatterIban`, предварительно настроенные спецификациями стран.
+- [HealthCheck.make()](https://b24-js-sdk.bx-shef.by/raw/docs/tools/health-check.md): Метод проверки доступности REST API Битрикс24. Выполняет простой запрос к REST API, чтобы проверить работоспособность сервиса.
+- [Ping.make()](https://b24-js-sdk.bx-shef.by/raw/docs/tools/ping.md): Метод измерения скорости ответа REST API Битрикс24. Выполняет тестовый запрос и возвращает время ответа в миллисекундах.
+- [Common types](https://b24-js-sdk.bx-shef.by/raw/docs/tools/types-common.md): Базовые строительные блоки SDK — строковые псевдонимы скаляров, формы метаданных полей (Fields, MultiField, UserFieldType) и перечисление DataType.
+- [Обзор типов](https://b24-js-sdk.bx-shef.by/raw/docs/tools/types-index.md): Карта всех модулей types/* в SDK — у каких есть отдельная страница, какие описаны на других страницах и какие ещё предстоит описать.
+- [IResult](https://b24-js-sdk.bx-shef.by/raw/docs/tools/types-iresult.md): Универсальный интерфейс результата операции. Реализуется `Result<T>` и (транзитивно) `AjaxResult<T>`.
+- [Типы полезной нагрузки](https://b24-js-sdk.bx-shef.by/raw/docs/tools/types-payloads.md): Конверт ответа REST — PayloadTime, GetPayload, ListPayload, BatchPayload, SuccessPayload и объединение Payload, с примечанием о состоянии конвертов v2 и v3.
+- [TypeB24](https://b24-js-sdk.bx-shef.by/raw/docs/tools/types-type-b24.md): Публичный контракт, который реализует каждый класс точки входа (B24Frame, B24Hook, B24OAuth). Единый источник истины для поверхности SDK.
+- [Telemetry](https://b24-js-sdk.bx-shef.by/raw/docs/tools/telemetry.md): Идентификатор запроса, версия SDK и тип SDK — параметры запроса, добавляемые к каждому вызову REST Битрикс24.
+- [Коды ошибок](https://b24-js-sdk.bx-shef.by/raw/docs/tools/error-codes.md): Коды с закреплённой классификацией — «жёсткие» (выбрасываются) и «мягкие» (возвращаются как AjaxError внутри AjaxResult) — и правило категорий, охватывающее всё остальное в restApi:v3.
+
+## Справочник API
+
+
+
+## Рецепты
+
+- [Аналитика CRM — воронка продаж](https://b24-js-sdk.bx-shef.by/raw/docs/examples/crm-analytics.md): Потоково получает все сделки через actions.v2.fetchList.make, группирует по стадиям и выводит отчёт по воронке (количество, конверсия в %, средний чек, доля выигранных).
+- [Рецепт: экспорт сделок в CSV](https://b24-js-sdk.bx-shef.by/raw/docs/examples/dashboard-deals-csv.md): Потоковая выгрузка всех сделок CRM, подходящих под фильтр по дате, в CSV-файл с помощью вебхука и FetchListV2.
+- [Список сущностей с постраничной навигацией](https://b24-js-sdk.bx-shef.by/raw/docs/examples/entity-list.md): Отображает постраничный список сущностей Битрикс24 с помощью компонентов B24UI и действия callList из SDK.
+- [Рецепты обработки ошибок](https://b24-js-sdk.bx-shef.by/raw/docs/examples/error-handling.md): Показывает четыре слоя ошибок (SdkError / AjaxError / сетевые / мягкие) и параметры hardErrorCodes / softErrorCodes / retryOnNetworkError менеджера ограничений.
+- [Регистрация исходящих событий](https://b24-js-sdk.bx-shef.by/raw/docs/examples/event-registration.md): CLI-утилита: просмотр, привязка и отвязка исходящих событий вебхуков Битрикс24 через event.get / event.bind / event.unbind. Дополняет рецепт обработчика вебхука.
+- [Рукопожатие при установке через OAuth](https://b24-js-sdk.bx-shef.by/raw/docs/examples/oauth-install.md): Express-сервер, который обрабатывает события ONAPPINSTALL / ONAPPUPDATE / ONAPPUNINSTALL приложения маркетплейса Битрикс24, сохраняет токены по порталам и создаёт клиент B24OAuth по требованию с колбэком обновления, связанным с хранилищем.
+- [Рецепт: сделки на b24ui — SDK, интерфейс и иконки вместе](https://b24-js-sdk.bx-shef.by/raw/docs/examples/deal-board-ui.md): Страница приложения внутри Битрикс24 на Nuxt: B24Frame читает сделки через crm.item.list, b24ui рисует сводку и список, иконки bx24 подписывают состояния, карточка сделки открывается в слайдере портала. Код проверяется в CI.
+- [Рецепт: каркас приложения во фрейме](https://b24-js-sdk.bx-shef.by/raw/docs/examples/frame-app-skeleton.md): Минимально жизнеспособное iframe-приложение Битрикс24: рукопожатие при инициализации, установка заголовка, сохранение состояния приложения, открытие слайдера, корректное закрытие.
+- [Массовая рассылка](https://b24-js-sdk.bx-shef.by/raw/docs/examples/mass-messaging.md): Фильтрует контакты в CRM, персонализирует шаблон и отправляет IM-уведомления ответственным менеджерам.
+- [Рецепт: сначала тестовые данные, потом портал](https://b24-js-sdk.bx-shef.by/raw/docs/examples/mock-then-portal.md): Как собрать интерфейс приложения Битрикс24 на тестовых данных без портала и ключей, а потом подключить портал через B24Frame, не переписывая экраны.
+- [Мастер установки приложения](https://b24-js-sdk.bx-shef.by/raw/docs/examples/app-installation-wizard.md): Многошаговая установка: создаёт пользовательские поля, регистрирует встройки (placement), празднует конфетти и завершает установку в самом конце, потому что в ответ портал перезагружает страницу.
+- [Автоматизация задач при смене стадии](https://b24-js-sdk.bx-shef.by/raw/docs/examples/task-automation.md): Опрашивает стадии сделок каждые 60 с. Когда срабатывает отслеживаемый переход, создаёт задачу с описанием, сроком и приоритетом.
+- [Рецепт: проверочный запуск вебхука из CLI](https://b24-js-sdk.bx-shef.by/raw/docs/examples/webhook-cli-node.md): Скрипт на Node в 30 строк, который авторизуется на портале Битрикс24 через входящий вебхук и выводит вызывающего пользователя — удобно запустить его первым после создания вебхука.
+- [Экспорт компаний через Node и вебхук](https://b24-js-sdk.bx-shef.by/raw/docs/examples/node-hook-company-export.md): Экспорт компаний Битрикс24 в CSV-файл из чистого скрипта на Node.js с помощью B24Hook.
+- [Рецепт: массовое обновление сделок](https://b24-js-sdk.bx-shef.by/raw/docs/examples/bulk-update-deals.md): Перевод тысяч сделок CRM на новую стадию с помощью BatchByChunkV2: автоматическое разбиение на части, обработка частичных ошибок и одна строка прогресса.
+- [Синхронизация контактов с ERP / 1С](https://b24-js-sdk.bx-shef.by/raw/docs/examples/erp-sync.md): Двусторонняя синхронизация контактов между Битрикс24 и внешней ERP. Сопоставление по ИНН (основной способ) или по email (запасной). Запуск по cron каждый час.
+- [Диск — хранилища, папки, файлы](https://b24-js-sdk.bx-shef.by/raw/docs/examples/disk-files.md): Получает список хранилищ и содержимое папок, создаёт вложенные папки, изучает файлы. Загрузка файлов (multipart) намеренно не рассматривается.
+- [Рецепт: подписка на события Pull](https://b24-js-sdk.bx-shef.by/raw/docs/examples/pull-subscribe-frame.md): Открывает живой канал из приложения во фрейме Битрикс24 и реагирует на push-события с помощью useB24Helper и клиента Pull.
+- [Telegram-бот для новых сделок](https://b24-js-sdk.bx-shef.by/raw/docs/examples/telegram-bot.md): Опрашивает новые сделки CRM каждые две минуты и отправляет в чат Telegram карточку в формате HTML.
+- [Обработчик исходящего вебхука](https://b24-js-sdk.bx-shef.by/raw/docs/examples/webhook-handler.md): Express-сервер, который принимает исходящие события Битрикс24, получает подробности через REST и распределяет их по имени события. Всегда возвращает 200.
+- [AI-ассистент — разобрать сделку и создать задачу на следующий шаг](https://b24-js-sdk.bx-shef.by/raw/docs/examples/ai-assistant.md): Загружает сделку и её дела, спрашивает у GPT-4o оптимальное следующее действие и создаёт задачу, привязанную к сделке, с приоритетом и сроком.
+- [Веб-поиск и LLM с записью в таймлайн](https://b24-js-sdk.bx-shef.by/raw/docs/examples/web-search-llm.md): Двухшаговый RAG: спросите любого провайдера веб-поиска, пропустите результат через свою LLM со ссылками [N] и опубликуйте ответ комментарием в таймлайне сделки CRM.
+
+## MCP-сервер
+
+Сайт работает как MCP-сервер (Model Context Protocol, транспорт Streamable HTTP, без авторизации): https://b24-js-sdk.bx-shef.by/mcp/. Инструменты — поиск по документации, список и текст страниц, примеры кода; промпты — подбор метода SDK и генерация примера.
+
+- [Адрес MCP-сервера](https://b24-js-sdk.bx-shef.by/mcp/): Подключите к этому адресу клиент MCP (Claude Code, Cursor, VS Code, Windsurf), чтобы агент сам читал документацию и примеры.
+- [Как подключить MCP-сервер](https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/ai/mcp.md): Команды и настройки для Claude Code, Cursor, VS Code и Windsurf; список инструментов и промптов.
+
+## Полная документация
+
+- [bx-shef JS SDK — полная документация](https://b24-js-sdk.bx-shef.by/llms-full.txt): Полная документация JS SDK для Битрикс24: все страницы сайта в Markdown (синтаксис MDC).
+
+## Notes
+
+- Текст собран автоматически из страниц этого сайта (bx-shef/b24-js-sdk).

@@ -1,0 +1,4 @@
+const {chromium,measure}=require('./lib.js');
+(async()=>{const b=await chromium.launch();for(const w of [320,340,360]){const ctx=await b.newContext({viewport:{width:w,height:640},deviceScaleFactor:1});const p=await ctx.newPage();await p.goto('https://b24-js-sdk.bx-shef.by/',{waitUntil:'load'});await p.waitForTimeout(3500);const m=await measure(p);console.log(w,m.scrollWidth,m.overflow,JSON.stringify(m.offenders));
+ const hdr=await p.evaluate(()=>{const h=document.querySelector('header');return {hw:h.scrollWidth,items:[...h.querySelectorAll('a,button')].filter(e=>e.getBoundingClientRect().width>0).map(e=>(e.getAttribute('aria-label')||e.textContent.trim()).slice(0,20)+'@'+Math.round(e.getBoundingClientRect().left)+'-'+Math.round(e.getBoundingClientRect().right))}});console.log(JSON.stringify(hdr));
+ if(w===320)await p.screenshot({path:'shots/sdk_home_320_desktopmode.png'});await ctx.close()}await b.close()})();

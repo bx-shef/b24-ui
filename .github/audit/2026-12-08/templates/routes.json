@@ -1,0 +1,1190 @@
+{
+ "starter": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+    "final": "/",
+    "h1": "Стартовый шаблон Nuxt"
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-starter/tree/f9a5f673293223b2eb633dcc3248c28a23170190",
+   "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+   "https://github.com/bx-shef/b24-ui-template-starter/fork"
+  ],
+  "queueLeft": 0
+ },
+ "starter-vue": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Стартовый шаблон Vue · Bitrix24 UI",
+    "final": "/",
+    "h1": "Стартовый шаблон Vue"
+   }
+  ],
+  "notFoundStatus": 200,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-starter-vue/tree/cf86a30ff446c228e66e677e1b196f4b0cc07a84",
+   "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+   "https://github.com/bx-shef/b24-ui-template-starter-vue/fork"
+  ],
+  "queueLeft": 0
+ },
+ "landing": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Пульс · Демонстрация мониторинга сервисов",
+    "final": "/",
+    "h1": "Сигналы системы.\nЯсная картина."
+   },
+   {
+    "path": "/project",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Кухни на заказ в Минске · Форма дерева",
+    "final": "/project",
+    "h1": "Кухня по вашим размерам"
+   },
+   {
+    "path": "/offers",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Декабрьский монтаж кухни · Форма дерева",
+    "final": "/offers",
+    "h1": "Монтаж кухни со скидкой до 20%"
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-landing",
+   "https://b24-ui.bx-shef.by/",
+   "https://www.bitrix24.ru/features/crm/sites/",
+   "https://www.bitrix24.ru/features/company/calendar/",
+   "https://www.bitrix24.ru/features/tasks/flow/"
+  ],
+  "queueLeft": 0
+ },
+ "dashboard-vue": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Заказы мебельной мастерской · Контур мебели",
+    "final": "/",
+    "h1": "Обзор"
+   },
+   {
+    "path": "/inbox",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Входящие · Контур мебели",
+    "final": "/inbox",
+    "h1": "Входящие"
+   },
+   {
+    "path": "/customers",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Клиенты · Контур мебели",
+    "final": "/customers",
+    "h1": "Клиенты"
+   },
+   {
+    "path": "/settings",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Профиль · Контур мебели",
+    "final": "/settings",
+    "h1": "Настройки"
+   },
+   {
+    "path": "/settings/members",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Сотрудники · Контур мебели",
+    "final": "/settings/members",
+    "h1": "Настройки"
+   },
+   {
+    "path": "/settings/notifications",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Уведомления · Контур мебели",
+    "final": "/settings/notifications",
+    "h1": "Настройки"
+   },
+   {
+    "path": "/settings/security",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Безопасность · Контур мебели",
+    "final": "/settings/security",
+    "h1": "Настройки"
+   }
+  ],
+  "notFoundStatus": 200,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-dashboard-vue",
+   "https://github.com/bx-shef/b24-ui",
+   "https://b24-ui.bx-shef.by/"
+  ],
+  "queueLeft": 0
+ },
+ "dashboard": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Заказы интернет-магазина · Лавка заказов",
+    "final": "/",
+    "h1": "Обзор"
+   },
+   {
+    "path": "/inbox",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Заказы интернет-магазина · Лавка заказов",
+    "final": "/inbox",
+    "h1": "Входящие"
+   },
+   {
+    "path": "/customers",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Заказы интернет-магазина · Лавка заказов",
+    "final": "/customers",
+    "h1": "Клиенты"
+   },
+   {
+    "path": "/settings",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Заказы интернет-магазина · Лавка заказов",
+    "final": "/settings",
+    "h1": "Настройки"
+   },
+   {
+    "path": "/settings/members",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Заказы интернет-магазина · Лавка заказов",
+    "final": "/settings/members",
+    "h1": "Настройки"
+   },
+   {
+    "path": "/settings/notifications",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Заказы интернет-магазина · Лавка заказов",
+    "final": "/settings/notifications",
+    "h1": "Настройки"
+   },
+   {
+    "path": "/settings/security",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Заказы интернет-магазина · Лавка заказов",
+    "final": "/settings/security",
+    "h1": "Настройки"
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-dashboard",
+   "https://b24-ui.bx-shef.by/"
+  ],
+  "queueLeft": 0
+ },
+ "chat": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Чат с ИИ · Bitrix24 UI",
+    "final": "/",
+    "h1": "Добрый день"
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [],
+  "queueLeft": 0
+ },
+ "chat-vue": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Чат с ИИ · Bitrix24 UI",
+    "final": "/",
+    "h1": "Добрый день"
+   }
+  ],
+  "notFoundStatus": 200,
+  "external": [],
+  "queueLeft": 0
+ },
+ "docs": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Документация Битрикс24 UI",
+    "final": "/",
+    "h1": "Создайте свою базу знаний"
+   },
+   {
+    "path": "/getting-started",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Введение - Документация Битрикс24 UI",
+    "final": "/getting-started",
+    "h1": "Введение"
+   },
+   {
+    "path": "/getting-started/installation",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Установка - Документация Битрикс24 UI",
+    "final": "/getting-started/installation",
+    "h1": "Установка"
+   },
+   {
+    "path": "/getting-started/usage",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Использование - Документация Битрикс24 UI",
+    "final": "/getting-started/usage",
+    "h1": "Использование"
+   },
+   {
+    "path": "/essentials/markdown-syntax",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Синтаксис Markdown - Документация Битрикс24 UI",
+    "final": "/essentials/markdown-syntax",
+    "h1": "Синтаксис Markdown"
+   },
+   {
+    "path": "/essentials/code-blocks",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Блоки кода - Документация Битрикс24 UI",
+    "final": "/essentials/code-blocks",
+    "h1": "Блоки кода"
+   },
+   {
+    "path": "/essentials/prose-components",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Компоненты статьи - Документация Битрикс24 UI",
+    "final": "/essentials/prose-components",
+    "h1": "Компоненты статьи"
+   },
+   {
+    "path": "/essentials/images-embeds",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Изображения и вставки - Документация Битрикс24 UI",
+    "final": "/essentials/images-embeds",
+    "h1": "Изображения и вставки"
+   },
+   {
+    "path": "/ai/mcp",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Сервер MCP - Документация Битрикс24 UI",
+    "final": "/ai/mcp",
+    "h1": "Сервер MCP"
+   },
+   {
+    "path": "/ai/llms",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Файлы для языковых моделей - Документация Битрикс24 UI",
+    "final": "/ai/llms",
+    "h1": "Файлы для языковых моделей"
+   },
+   {
+    "path": "/guide/content",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Приёмка поставки - Документация Битрикс24 UI",
+    "final": "/guide/content",
+    "h1": "Приёмка поставки"
+   },
+   {
+    "path": "/guide/handover",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Передача смены - Документация Битрикс24 UI",
+    "final": "/guide/handover",
+    "h1": "Передача смены"
+   },
+   {
+    "path": "/guide/start",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Открытие смены - Документация Битрикс24 UI",
+    "final": "/guide/start",
+    "h1": "Открытие смены"
+   },
+   {
+    "path": "/template-build.json",
+    "status": 200,
+    "depth": 4,
+    "from": "/getting-started/installation",
+    "title": "",
+    "final": "/template-build.json",
+    "h1": ""
+   },
+   {
+    "path": "/llms.txt",
+    "status": 200,
+    "depth": 4,
+    "from": "/ai/llms",
+    "title": "",
+    "final": "/llms.txt",
+    "h1": ""
+   },
+   {
+    "path": "/llms-full.txt",
+    "status": 200,
+    "depth": 4,
+    "from": "/ai/llms",
+    "title": "",
+    "final": "/llms-full.txt",
+    "h1": ""
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-docs",
+   "https://b24-ui.bx-shef.by/",
+   "https://content.nuxt.com/docs/getting-started/installation",
+   "https://b24-js-sdk.bx-shef.by/",
+   "https://b24-icons.bx-shef.by/",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/1.getting-started/1.index.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/1.getting-started/2.installation.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/1.getting-started/3.usage.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/2.essentials/1.markdown-syntax.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/2.essentials/2.code-blocks.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/2.essentials/3.prose-components.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/2.essentials/4.images-embeds.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/3.ai/1.mcp.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/3.ai/2.llms.md",
+   "https://www.bitrix24.ru/features/company/knowledge-base/",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/guide/content.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/guide/handover.md",
+   "https://github.com/bx-shef/b24-ui-template-docs/edit/port/upstream-docs/content/guide/start.md"
+  ],
+  "queueLeft": 0
+ },
+ "editor": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Редактор документов · Битрикс24 UI",
+    "final": "/",
+    "h1": "Редактор документов ✨\n"
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-editor",
+   "https://shiki.dev/",
+   "https://b24-ui.bx-shef.by/"
+  ],
+  "queueLeft": 0
+ },
+ "saas": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Управляйте выездным сервисом в Битрикс24",
+    "final": "/",
+    "h1": "Управляйте выездным сервисом в Битрикс24"
+   },
+   {
+    "path": "/pricing",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Тариф для вашей команды · Маршрут",
+    "final": "/pricing",
+    "h1": "Тариф для вашей команды"
+   },
+   {
+    "path": "/blog",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Журнал сервисной команды · Маршрут",
+    "final": "/blog",
+    "h1": "Журнал сервисной команды"
+   },
+   {
+    "path": "/changelog",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Обновления сервиса · Маршрут",
+    "final": "/changelog",
+    "h1": "Обновления сервиса"
+   },
+   {
+    "path": "/docs/getting-started",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Первый выезд · Маршрут",
+    "final": "/docs/getting-started",
+    "h1": "Первый выезд"
+   },
+   {
+    "path": "/docs/getting-started/installation",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Настройка участка · Маршрут",
+    "final": "/docs/getting-started/installation",
+    "h1": "Настройка участка"
+   },
+   {
+    "path": "/docs/getting-started/usage",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Работа диспетчера · Маршрут",
+    "final": "/docs/getting-started/usage",
+    "h1": "Работа диспетчера"
+   },
+   {
+    "path": "/docs/essentials/markdown-syntax",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Описание заявки · Маршрут",
+    "final": "/docs/essentials/markdown-syntax",
+    "h1": "Описание заявки"
+   },
+   {
+    "path": "/docs/essentials/code-blocks",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Складские артикулы · Маршрут",
+    "final": "/docs/essentials/code-blocks",
+    "h1": "Складские артикулы"
+   },
+   {
+    "path": "/docs/essentials/prose-components",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Акт и закрытие · Маршрут",
+    "final": "/docs/essentials/prose-components",
+    "h1": "Акт и закрытие"
+   },
+   {
+    "path": "/docs/essentials/images-embeds",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Вложения с объекта · Маршрут",
+    "final": "/docs/essentials/images-embeds",
+    "h1": "Вложения с объекта"
+   },
+   {
+    "path": "/blog/shift-handover",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Передача незакрытой заявки · Маршрут",
+    "final": "/blog/shift-handover",
+    "h1": "Передача незакрытой заявки"
+   },
+   {
+    "path": "/blog/signed-work-order",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Материалы в акте · Маршрут",
+    "final": "/blog/signed-work-order",
+    "h1": "Материалы в акте"
+   },
+   {
+    "path": "/blog/service-area",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Первый участок · Маршрут",
+    "final": "/blog/service-area",
+    "h1": "Первый участок"
+   },
+   {
+    "path": "/blog/first-contact",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Первый звонок · Маршрут",
+    "final": "/blog/first-contact",
+    "h1": "Первый звонок"
+   },
+   {
+    "path": "/blog/parts",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Резерв детали · Маршрут",
+    "final": "/blog/parts",
+    "h1": "Резерв детали"
+   },
+   {
+    "path": "/blog/visit-photo",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Фото после монтажа · Маршрут",
+    "final": "/blog/visit-photo",
+    "h1": "Фото после монтажа"
+   },
+   {
+    "path": "/docs",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Первый выезд · Маршрут",
+    "final": "/docs/getting-started",
+    "h1": "Первый выезд"
+   },
+   {
+    "path": "/login",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Вход · Маршрут · Маршрут",
+    "final": "/login",
+    "h1": "Вход в демо"
+   },
+   {
+    "path": "/signup",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Регистрация · Маршрут · Маршрут",
+    "final": "/signup",
+    "h1": "Регистрация в демо"
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [
+   "https://github.com/bx-shef/b24-ui-template-saas",
+   "https://b24-ui.bx-shef.by/",
+   "https://b24-js-sdk.bx-shef.by/",
+   "https://b24-icons.bx-shef.by/"
+  ],
+  "queueLeft": 0
+ },
+ "calendar": {
+  "routes": [
+   {
+    "path": "/",
+    "status": 200,
+    "depth": 0,
+    "from": "root",
+    "title": "Календарь монтажной бригады",
+    "final": "/month/2026-12-08",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-08",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-08",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/week/2026-12-08",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Календарь монтажной бригады",
+    "final": "/week/2026-12-08",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/month/2026-12-08",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Календарь монтажной бригады",
+    "final": "/month/2026-12-08",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/year/2026-12-08",
+    "status": 200,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Календарь монтажной бригады",
+    "final": "/year/2026-12-08",
+    "h1": "2026"
+   },
+   {
+    "path": "/list/2026-12-08",
+    "status": 404,
+    "depth": 1,
+    "from": "sitemap",
+    "title": "Страница не найдена",
+    "final": "/list/2026-12-08",
+    "h1": "Page Not Found: /list/2026-12-08"
+   },
+   {
+    "path": "/month/2026-11-08",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/month/2026-11-08",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/month/2027-01-08",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/month/2027-01-08",
+    "h1": "январь\n2027"
+   },
+   {
+    "path": "/day/2026-10-26",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-10-26",
+    "h1": "октябрь\n2026"
+   },
+   {
+    "path": "/day/2026-10-27",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-10-27",
+    "h1": "октябрь\n2026"
+   },
+   {
+    "path": "/day/2026-10-28",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-10-28",
+    "h1": "октябрь\n2026"
+   },
+   {
+    "path": "/day/2026-10-29",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-10-29",
+    "h1": "октябрь\n2026"
+   },
+   {
+    "path": "/day/2026-10-30",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-10-30",
+    "h1": "октябрь\n2026"
+   },
+   {
+    "path": "/day/2026-10-31",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-10-31",
+    "h1": "октябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-01",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-01",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-02",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-02",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-03",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-03",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-04",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-04",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-05",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-05",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-06",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-06",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-07",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-07",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-08",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-08",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-09",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-09",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-10",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-10",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-11",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-11",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-12",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-12",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-13",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-13",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-14",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-14",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-15",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-15",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-16",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-16",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-17",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-17",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-18",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-18",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-19",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-19",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-20",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-20",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-21",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-21",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-22",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-22",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-23",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-23",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-24",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-24",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-25",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-25",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-26",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-26",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-27",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-27",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-28",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-28",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-29",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-29",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-11-30",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-11-30",
+    "h1": "ноябрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-01",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-01",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-02",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-02",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-03",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-03",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-04",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-04",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-05",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-05",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-06",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-06",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-07",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-07",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-09",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-09",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-10",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-10",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-11",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-11",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-12",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-12",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-13",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-13",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-14",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-14",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-15",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-15",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-16",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-16",
+    "h1": "декабрь\n2026"
+   },
+   {
+    "path": "/day/2026-12-17",
+    "status": 200,
+    "depth": 1,
+    "from": "/",
+    "title": "Календарь монтажной бригады",
+    "final": "/day/2026-12-17",
+    "h1": "декабрь\n2026"
+   }
+  ],
+  "notFoundStatus": 404,
+  "external": [],
+  "queueLeft": 815
+ }
+}

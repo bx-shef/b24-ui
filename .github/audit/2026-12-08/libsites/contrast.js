@@ -1,0 +1,17 @@
+const {chromium,VPS,open}=require('./lib.js'); const fs=require('fs');
+const targets=[['https://b24-icons.bx-shef.by/','icons_home'],['https://b24-icons.bx-shef.by/icons/','icons_list'],['https://b24-icons.bx-shef.by/ai','icons_ai'],['https://b24-ui.bx-shef.by/','ui_home'],['https://b24-ui.bx-shef.by/docs/components/modal/','ui_modal'],['https://b24-ui.bx-shef.by/templates/','ui_templates'],['https://b24-js-sdk.bx-shef.by/','sdk_home'],['https://b24-js-sdk.bx-shef.by/docs/getting-started','sdk_docs']];
+(async()=>{const b=await chromium.launch();const out=[];
+for(const [url,name] of targets)for(const t of ['dark','light']){const {ctx,p}=await open(b,url,{vp:VPS.d,theme:t,wait:2500});
+ const res=await p.evaluate(()=>{
+  const parse=c=>{const m=c.match(/rgba?\(([^)]+)\)/);if(m){const a=m[1].split(/[,\s\/]+/).filter(Boolean).map(Number);return [a[0],a[1],a[2],a[3]===undefined?1:a[3]]}
+    const cv=document.createElement('canvas');cv.width=cv.height=1;const x=cv.getContext('2d');x.clearRect(0,0,1,1);x.fillStyle=c;x.fillRect(0,0,1,1);const d=x.getImageData(0,0,1,1).data;return [d[0],d[1],d[2],d[3]/255]};
+  const over=(f,b)=>{const a=f[3]+b[3]*(1-f[3]);if(a===0)return [0,0,0,0];return [0,1,2].map(i=>(f[i]*f[3]+b[i]*b[3]*(1-f[3]))/a).concat(a)};
+  const lum=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2])};
+  const cr=(a,b)=>{const l1=lum(a),l2=lum(b);return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05)};
+  const bgOf=el=>{const chain=[];let e=el;while(e){chain.push(e);e=e.parentElement}let bg=[255,255,255,1];const layers=[];for(const n of chain.reverse()){for(const ps of ['::before',null,'::after']){if(ps&&n!==el&&!el.contains(n)&&false)continue;const cs=getComputedStyle(n,ps);if(ps&&(cs.content==='none'||cs.content==='normal'))continue;if(ps&&cs.position!=='absolute')continue;const c=parse(cs.backgroundColor);if(c[3]>0){bg=over(c,bg);layers.push((ps||'')+n.tagName+':'+cs.backgroundColor)}}}return {bg,layers}};
+  const items=[...document.querySelectorAll('header a, header button')].filter(a=>{const r=a.getBoundingClientRect();return r.width>0&&a.textContent.trim()});
+  return items.map(a=>{const cs=getComputedStyle(a);const span=[...a.querySelectorAll('span')].filter(s=>s.textContent.trim()&&!s.children.length)[0]||a;const fg0=parse(getComputedStyle(span).color);const {bg,layers}=bgOf(span);const fg=over(fg0,bg);const r=a.getBoundingClientRect();
+   return {text:a.textContent.trim().slice(0,24),href:a.getAttribute('href'),active:a.getAttribute('aria-current')==='page'||a.hasAttribute('data-active')||/active/.test(a.className),ariaCurrent:a.getAttribute('aria-current'),dataActive:a.getAttribute('data-active'),color:getComputedStyle(span).color,bg:bg.map(x=>Math.round(x*100)/100),layers:layers.slice(-3),contrast:Math.round(cr(fg,bg)*100)/100,fontSize:getComputedStyle(span).fontSize,fontWeight:getComputedStyle(span).fontWeight,rect:[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)],cls:a.className.slice(0,200)}})});
+ await p.screenshot({path:`shots/contrast_${name}_${t}.png`,clip:{x:0,y:0,width:1440,height:120}});
+ out.push({url,theme:t,items:res}); for(const i of res) if(i.active||i.contrast<4.5) console.log(name,t,i.active?'ACTIVE':'      ',i.text,'|',i.color,'on',i.bg.join(','),'=>',i.contrast,i.fontSize,i.fontWeight); await ctx.close();}
+fs.writeFileSync('contrast.json',JSON.stringify(out,null,1));await b.close();})();

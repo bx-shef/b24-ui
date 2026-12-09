@@ -1,0 +1,1239 @@
+{
+ "starter|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 19,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 > .ps-\\(--ui-btn-padding-left\\).pe-\\[calc\\(var\\(--ui-btn-p :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".text-\\(length\\:--ui-font-size-2xl\\) :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   }
+  ]
+ },
+ "starter|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".--style-filled.ui-btn-xl[rel=\"noopener noreferrer\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\ :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si",
+     ".--style-filled.ui-btn-lg[rel=\"noopener noreferrer\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\ :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "starter-vue|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 17,
+    "ex": [
+     ".text-\\(length\\:--ui-font-size-2xl\\) :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".--style-filled.ui-btn-xl[rel=\"noopener noreferrer\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\ :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "starter-vue|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     ".router-link-active :: Element has insufficient color contrast of 1.24 (foreground color: #000000, background color: #1d1d1d, font si",
+     ".--style-filled.ui-btn-xl[rel=\"noopener noreferrer\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\ :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "starter-vue|/intake|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-1 > .ps-\\(--ui-btn-padding-left\\).pe-\\[calc\\(var\\(--ui-btn-p :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "starter-vue|/intake|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".rounded-md :: Element has insufficient color contrast of 1.24 (foreground color: #000000, background color: #1d1d1d, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "dashboard|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 1,
+    "ex": [
+     ".px-3 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 4,
+    "ex": [
+     "#reka-accordion-trigger-v-0-2 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\" :: Element has insufficient color contrast of 3.29 (foreground color: #848b94, background color: #fafafa, font si",
+     ".mb-1\\.5 :: Element has insufficient color contrast of 1.61 (foreground color: #c9ccd0, background color: #ffffff, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 1,
+    "ex": [
+     ".px-3 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 9,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-b :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si",
+     ".bg-transparent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensati :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard|/customers|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 22,
+    "ex": [
+     ".pe-\\[34px\\] :: Element does not have inner text that is visible to screen readers",
+     "#v-0-11-4 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 12,
+    "ex": [
+     "#reka-accordion-trigger-v-0-2 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\" :: Element has insufficient color contrast of 3.29 (foreground color: #848b94, background color: #fafafa, font si",
+     ".--style-filled-alert > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-comp :: Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #f85450, font si"
+    ]
+   },
+   {
+    "id": "image-alt",
+    "impact": "critical",
+    "n": 10,
+    "ex": [
+     "img[src=\"https://i.pravatar.cc/128?u=1\"] :: Element does not have an alt attribute",
+     "img[src=\"https://i.pravatar.cc/128?u=2\"] :: Element does not have an alt attribute"
+    ]
+   }
+  ]
+ },
+ "dashboard|/customers|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 22,
+    "ex": [
+     ".pe-\\[34px\\] :: Element does not have inner text that is visible to screen readers",
+     "#v-0-11-4 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 19,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-b :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si",
+     ".bg-transparent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensati :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si"
+    ]
+   },
+   {
+    "id": "image-alt",
+    "impact": "critical",
+    "n": 10,
+    "ex": [
+     "img[src=\"https://i.pravatar.cc/128?u=1\"] :: Element does not have an alt attribute",
+     "img[src=\"https://i.pravatar.cc/128?u=2\"] :: Element does not have an alt attribute"
+    ]
+   }
+  ]
+ },
+ "dashboard|/inbox|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 11,
+    "ex": [
+     "#reka-accordion-trigger-v-0-2 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\" :: Element has insufficient color contrast of 3.29 (foreground color: #848b94, background color: #fafafa, font si",
+     "div:nth-child(1) > .text-toned.border-bg.hover\\:border-primary > .line-clamp-1.text-dimmed :: Element has insufficient color contrast of 1.32 (foreground color: #dfe0e3, background color: #ffffff, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 10,
+    "ex": [
+     "div:nth-child(1) > .text-toned.border-bg.hover\\:border-primary :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Уточнение размера в заказе\"] :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "dashboard|/inbox|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 38,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-b :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si",
+     ".--style-outline-no-accent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 10,
+    "ex": [
+     "div:nth-child(1) > .text-toned.border-bg.hover\\:border-primary :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Уточнение размера в заказе\"] :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "dashboard|/settings|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#reka-accordion-trigger-v-0-2 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\" :: Element has insufficient color contrast of 3.29 (foreground color: #848b94, background color: #fafafa, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard|/settings|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 15,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-b :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si",
+     ".--style-outline-no-accent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon :: Element has insufficient color contrast of 3.13 (foreground color: #71717b, background color: #262626, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 1,
+    "ex": [
+     ".px-3 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 5,
+    "ex": [
+     ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tru :: Element has insufficient color contrast of 1.12 (foreground color: #ffffff, background color: #eef2f4, font si",
+     "#reka-accordion-trigger-v-2 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"]  :: Element has insufficient color contrast of 2.92 (foreground color: #848b94, background color: #e9edef, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 1,
+    "ex": [
+     ".px-3 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 8,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si",
+     ".--style-outline-no-accent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/customers|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 22,
+    "ex": [
+     ".pe-\\[34px\\] :: Element does not have inner text that is visible to screen readers",
+     "#v-11 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 15,
+    "ex": [
+     "a[href=\"/\"] > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tr :: Element has insufficient color contrast of 1.12 (foreground color: #ffffff, background color: #eef2f4, font si",
+     "a[href$=\"customers\"] > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\ :: Element has insufficient color contrast of 1.12 (foreground color: #ffffff, background color: #eef2f4, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/customers|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 22,
+    "ex": [
+     ".pe-\\[34px\\] :: Element does not have inner text that is visible to screen readers",
+     "#v-11 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 18,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si",
+     ".bg-transparent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensati :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/inbox|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 9,
+    "ex": [
+     "a[href=\"/\"] > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tr :: Element has insufficient color contrast of 1.12 (foreground color: #ffffff, background color: #eef2f4, font si",
+     "a[href$=\"inbox\"] > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px :: Element has insufficient color contrast of 1.12 (foreground color: #ffffff, background color: #eef2f4, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 5,
+    "ex": [
+     ".text-toned :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Согласование образца фасада\"] :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/inbox|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 12,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si",
+     ".--style-outline-no-accent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 5,
+    "ex": [
+     ".text-toned :: Text inside the element is not included in the accessible name",
+     "button[aria-label=\"Согласование образца фасада\"] :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/settings|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     "a[href=\"/\"] > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tr :: Element has insufficient color contrast of 1.12 (foreground color: #ffffff, background color: #eef2f4, font si",
+     "#reka-accordion-trigger-v-2 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"]  :: Element has insufficient color contrast of 2.92 (foreground color: #848b94, background color: #e9edef, font si"
+    ]
+   }
+  ]
+ },
+ "dashboard-vue|/settings|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 9,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0 > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si",
+     ".--style-outline-no-accent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon :: Element has insufficient color contrast of 1.21 (foreground color: #000000, background color: #1b1b1b, font si"
+    ]
+   }
+  ]
+ },
+ "docs|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 41,
+    "ex": [
+     ".--style-outline-no-accent > .ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".text-\\(length\\:--ui-font-size-2xl\\) > p :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".text-\\(--ui-color-accent-main-link\\) :: The link has insufficient color contrast of 1.95:1 with the surrounding text. (Minimum contrast is 3:1, link t"
+    ]
+   },
+   {
+    "id": "list",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     "section:nth-child(2) > .py-16.lg\\:py-32.sm\\:py-24 > div[data-slot=\"wrapper\"] > .mt-16[data :: List element has direct children that are not allowed: div",
+     "section:nth-child(3) > .py-16.lg\\:py-32.sm\\:py-24 > div[data-slot=\"wrapper\"] > .mt-16[data :: List element has direct children that are not allowed: div"
+    ]
+   }
+  ]
+ },
+ "docs|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 4,
+    "ex": [
+     "a[trailing-icon=\"i-bx24-outline-arrow-right-m\"] > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui- :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si",
+     "span[line=\"2\"] > .swJcz :: Element has insufficient color contrast of 4.22 (foreground color: #f07178, background color: #363636, font si"
+    ]
+   },
+   {
+    "id": "list",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     "section:nth-child(2) > .py-16.lg\\:py-32.sm\\:py-24 > div[data-slot=\"wrapper\"] > .mt-16[data :: List element has direct children that are not allowed: div",
+     "section:nth-child(3) > .py-16.lg\\:py-32.sm\\:py-24 > div[data-slot=\"wrapper\"] > .mt-16[data :: List element has direct children that are not allowed: div"
+    ]
+   }
+  ]
+ },
+ "docs|/getting-started|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 27,
+    "ex": [
+     ".ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\] > .tracki :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     "#reka-accordion-trigger-v-0-6-0 > .truncate[data-slot=\"linkTitle\"] :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   }
+  ]
+ },
+ "docs|/getting-started|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     ".font-\\(--ui-font-weight-medium\\) > .truncate[data-slot=\"linkTitle\"] :: Element has insufficient color contrast of 4.23 (foreground color: #1587fa, background color: #262626, font si",
+     ".mb-2\\.5 :: Element has insufficient color contrast of 4.23 (foreground color: #1587fa, background color: #262626, font si"
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-v :: The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link t",
+     ".text-\\(--ui-color-accent-main-link\\).dark\\:text-\\(--ui-color-blue-40\\).hover\\:not-focus-v :: The link has insufficient color contrast of 1.06:1 with the surrounding text. (Minimum contrast is 3:1, link t"
+    ]
+   }
+  ]
+ },
+ "docs|/essentials/prose-components|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 45,
+    "ex": [
+     ".ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\] > .tracki :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     "#reka-accordion-trigger-v-0-6-0 > .truncate[data-slot=\"linkTitle\"] :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   }
+  ]
+ },
+ "docs|/essentials/prose-components|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 11,
+    "ex": [
+     ".text-\\(--b24ui-background\\) > .truncate[data-slot=\"linkTitle\"] :: Element has insufficient color contrast of 4.23 (foreground color: #1587fa, background color: #262626, font si",
+     ".mb-2\\.5 :: Element has insufficient color contrast of 4.23 (foreground color: #1587fa, background color: #262626, font si"
+    ]
+   }
+  ]
+ },
+ "docs|/essentials/code-blocks|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 58,
+    "ex": [
+     ".--style-outline-no-accent.ui-btn-md.font-\\(--ui-btn-font-weight\\) > .ps-\\[calc\\(var\\(--ui :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     "#reka-accordion-trigger-v-0-6-0 > .truncate[data-slot=\"linkTitle\"] :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   }
+  ]
+ },
+ "docs|/essentials/code-blocks|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 9,
+    "ex": [
+     ".text-\\(--b24ui-background\\) > .truncate[data-slot=\"linkTitle\"] :: Element has insufficient color contrast of 4.23 (foreground color: #1587fa, background color: #262626, font si",
+     ".mb-2\\.5 :: Element has insufficient color contrast of 4.23 (foreground color: #1587fa, background color: #262626, font si"
+    ]
+   }
+  ]
+ },
+ "landing|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 9,
+    "ex": [
+     ".--style-filled.ui-btn-md.hidden > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-le :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz",
+     "a[href$=\"#features\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-left\\).gap-\\(- :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz"
+    ]
+   }
+  ]
+ },
+ "landing|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".--style-filled.ui-btn-md.hidden > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-le :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si",
+     "a[href$=\"#features\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-left\\).gap-\\(- :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "landing|/offers|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 16,
+    "ex": [
+     "a[href$=\"project#preview\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-left\\).g :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz",
+     ".ui-btn-xl.--style-filled[href$=\"offers#prices\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--u :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz"
+    ]
+   }
+  ]
+ },
+ "landing|/offers|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 7,
+    "ex": [
+     "a[href$=\"project#preview\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-left\\).g :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si",
+     ".ui-btn-xl.--style-filled[href$=\"offers#prices\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--u :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "landing|/project|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 20,
+    "ex": [
+     ".--style-filled.hidden[href$=\"project#preview\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz",
+     ".ui-btn-xl.--style-filled[href$=\"#request\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz"
+    ]
+   }
+  ]
+ },
+ "landing|/project|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 14,
+    "ex": [
+     ".--style-filled.hidden[href$=\"project#preview\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si",
+     ".ui-btn-xl.--style-filled[href$=\"#request\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 62,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0-0 > .pe-\\[calc\\(var\\(--ui-btn-padding-right\\)_-_var\\(--u :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".lg\\:inline-flex.ui-btn-md[href$=\"login\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-p :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 21,
+    "ex": [
+     ".lg\\:inline-flex.--style-filled[href$=\"signup\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si",
+     ".mt-10[data-slot=\"footer\"] > .flex-wrap.gap-x-6.gap-y-3 > .--style-filled.ui-btn-xl[href$= :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/pricing|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 40,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0-0 > .pe-\\[calc\\(var\\(--ui-btn-padding-right\\)_-_var\\(--u :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.gap-1[data-slot=\"linkLabelWrap :: Element has insufficient color contrast of 3.87 (foreground color: #0075ff, background color: #edf7ff, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/pricing|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 26,
+    "ex": [
+     ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.gap-1[data-slot=\"linkLabelWrap :: Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font siz",
+     ".lg\\:inline-flex.--style-filled[href$=\"signup\"] > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/signup|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 8,
+    "ex": [
+     ".left-8 > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-btn-icon- :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".--style-outline-no-accent[type=\"button\"]:nth-child(1) > .ps-\\(--ui-btn-padding-left\\).pe- :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si"
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "p > .focus-visible\\:outline-1.focus-visible\\:rounded-\\[4px\\].text-start :: The link has insufficient color contrast of 1.21:1 with the surrounding text. (Minimum contrast is 3:1, link t"
+    ]
+   }
+  ]
+ },
+ "saas|/signup|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".font-\\(--ui-font-weight-normal\\) > span[data-slot=\"label\"] :: Element has insufficient color contrast of 2.67 (foreground color: #666769, background color: #262626, font si",
+     ".--style-filled > .ps-\\(--ui-btn-padding-left\\).pe-\\(--ui-btn-padding-right\\).gap-\\(--ui-b :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   },
+   {
+    "id": "link-in-text-block",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "p > .focus-visible\\:outline-1.focus-visible\\:rounded-\\[4px\\].text-start :: The link has insufficient color contrast of 1.31:1 with the surrounding text. (Minimum contrast is 3:1, link t"
+    ]
+   }
+  ]
+ },
+ "saas|/blog|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 16,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0-0 > .pe-\\[calc\\(var\\(--ui-btn-padding-right\\)_-_var\\(--u :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.justify-between[data-slot=\"lin :: Element has insufficient color contrast of 3.87 (foreground color: #0075ff, background color: #edf7ff, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/blog|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 4,
+    "ex": [
+     ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.justify-between[data-slot=\"lin :: Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font siz",
+     ".--style-filled > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-left\\).gap-\\(--ui-b :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/docs/getting-started|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 28,
+    "ex": [
+     "#reka-dropdown-menu-trigger-v-0-0-0 > .pe-\\[calc\\(var\\(--ui-btn-padding-right\\)_-_var\\(--u :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.gap-1[data-slot=\"linkLabelWrap :: Element has insufficient color contrast of 3.87 (foreground color: #0075ff, background color: #edf7ff, font si"
+    ]
+   }
+  ]
+ },
+ "saas|/docs/getting-started|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 5,
+    "ex": [
+     ".text-\\(--menu-item-color-active\\) > .rtl\\:flex-row-reverse.gap-1[data-slot=\"linkLabelWrap :: Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font siz",
+     ".--style-filled > .pe-\\(--ui-btn-padding-right\\).ps-\\(--ui-btn-padding-left\\).gap-\\(--ui-b :: Element has insufficient color contrast of 3.57 (foreground color: #ffffff, background color: #1587fa, font si"
+    ]
+   }
+  ]
+ },
+ "chat|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 9,
+    "ex": [
+     ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tru :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz",
+     ".ps-\\(--ui-btn-padding-left\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.tex :: Element has insufficient color contrast of 3.28 (foreground color: #828b95, background color: #f6fafb, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#select-menu-v-0-0-0-5 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "chat|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tru :: Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font siz"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#select-menu-v-0-0-0-5 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "chat|/share|light": {
+  "dark": "light",
+  "v": []
+ },
+ "chat|/share|dark": {
+  "dark": "dark",
+  "v": []
+ },
+ "chat-vue|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 9,
+    "ex": [
+     ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tru :: Element has insufficient color contrast of 4.2 (foreground color: #ffffff, background color: #0075ff, font siz",
+     ".ps-\\(--ui-btn-padding-left\\) > .tracking-\\(--ui-btn-letter-spacing\\).overflow-visible.tex :: Element has insufficient color contrast of 3.31 (foreground color: #828b95, background color: #fafafa, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#select-menu-v-0-5 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "chat-vue|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".leading-9 > .h-5\\.5.rtl\\:flex-row-reverse[data-slot=\"linkLabelWrapper\"] > .ms-\\[9px\\].tru :: Element has insufficient color contrast of 4.3 (foreground color: #2a94ff, background color: #1f3048, font siz"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#select-menu-v-0-5 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/month/2026-12-08|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 119,
+    "ex": [
+     ".ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 2.2 (foreground color: #a7adb4, background color: #fcfcfc, font siz"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 96,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name",
+     "div[data-index=\"258\"] > .grid-cols-7.grid.min-w-0 > .contents:nth-child(15) > .max-lg\\:bg- :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/month/2026-12-08|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 115,
+    "ex": [
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 4.4 (foreground color: #7b7c7e, background color: #141415, font siz",
+     "div[aria-label=\"понедельник, 30 ноября 2026 г.\"] :: Element has insufficient color contrast of 3.25 (foreground color: #666769, background color: #141415, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 96,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name",
+     "div[data-index=\"258\"] > .grid-cols-7.grid.min-w-0 > .contents:nth-child(15) > .max-lg\\:bg- :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/week/2026-12-08|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 47,
+    "ex": [
+     ".ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 2.2 (foreground color: #a7adb4, background color: #fcfcfc, font siz"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 5,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name",
+     ".contents:nth-child(25) > .bg-success\\/15.hover\\:bg-success\\/25[aria-label=\"Тренировка, 18 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/week/2026-12-08|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 43,
+    "ex": [
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 4.4 (foreground color: #7b7c7e, background color: #141415, font siz",
+     "div[aria-label=\"понедельник, 30 ноября 2026 г.\"] :: Element has insufficient color contrast of 3.25 (foreground color: #666769, background color: #141415, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 5,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name",
+     ".contents:nth-child(25) > .bg-success\\/15.hover\\:bg-success\\/25[aria-label=\"Тренировка, 18 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/day/2026-12-08|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 28,
+    "ex": [
+     ".ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 2.2 (foreground color: #a7adb4, background color: #fcfcfc, font siz"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name",
+     ".bg-success\\/15 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/day/2026-12-08|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 24,
+    "ex": [
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 4.4 (foreground color: #7b7c7e, background color: #141415, font siz",
+     "div[aria-label=\"понедельник, 30 ноября 2026 г.\"] :: Element has insufficient color contrast of 3.25 (foreground color: #666769, background color: #141415, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name",
+     ".bg-success\\/15 :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/year/2026-12-08|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 8,
+    "ex": [
+     ".ps-\\[calc\\(var\\(--ui-btn-padding-left\\)_-_var\\(--ui-btn-icon-compensation\\)\\)\\].pe-\\(--ui :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 2.2 (foreground color: #a7adb4, background color: #fcfcfc, font siz"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "calendar|/year/2026-12-08|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "n": 3,
+    "ex": [
+     "#v-0-4 :: Element does not have inner text that is visible to screen readers",
+     "#v-0-5 :: Element does not have inner text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 3,
+    "ex": [
+     ".ms-\\[9px\\] :: Element has insufficient color contrast of 4.4 (foreground color: #7b7c7e, background color: #141415, font siz",
+     "div[data-value=\"2026-11-30\"] :: Element has insufficient color contrast of 3.25 (foreground color: #666769, background color: #141415, font si"
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".items-end :: Text inside the element is not included in the accessible name"
+    ]
+   }
+  ]
+ },
+ "editor|/|light": {
+  "dark": "light",
+  "v": [
+   {
+    "id": "aria-input-field-name",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".tiptap :: aria-label attribute does not exist or is empty"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 17,
+    "ex": [
+     ".ps-\\(--ui-btn-padding-left\\) > .flex-row.tracking-\\(--ui-btn-letter-spacing\\).overflow-vi :: Element has insufficient color contrast of 3.45 (foreground color: #828b95, background color: #ffffff, font si",
+     ".pe-\\(--ui-btn-padding-right\\) > .flex-row.tracking-\\(--ui-btn-letter-spacing\\).overflow-v :: Element has insufficient color contrast of 3.36 (foreground color: #828b95, background color: #fbfcfc, font si"
+    ]
+   }
+  ]
+ },
+ "editor|/|dark": {
+  "dark": "dark",
+  "v": [
+   {
+    "id": "aria-input-field-name",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".tiptap :: aria-label attribute does not exist or is empty"
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".whitespace-nowrap :: Element has insufficient color contrast of 1.24 (foreground color: #000000, background color: #1d1d1d, font si"
+    ]
+   }
+  ]
+ }
+}

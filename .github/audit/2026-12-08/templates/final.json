@@ -1,0 +1,143 @@
+{
+ "editor_bubble_390": [
+  {
+   "l": 8,
+   "r": 434,
+   "w": 426,
+   "top": 80,
+   "vw": 434,
+   "n": 9,
+   "beyond": [],
+   "scrollContainer": null
+  }
+ ],
+ "editor_bubble_320": [
+  {
+   "l": 8,
+   "r": 434,
+   "w": 426,
+   "top": 80,
+   "vw": 434,
+   "n": 9,
+   "beyond": [],
+   "scrollContainer": null
+  }
+ ],
+ "dashboard_inbox_390": "no dialog",
+ "dashboard-vue_inbox_390": {
+  "dlg": [
+   60,
+   385
+  ],
+  "bs": [
+   {
+    "t": "Сохранить черновик",
+    "l": 132,
+    "r": 303,
+    "clipR": 369,
+    "visiblePx": 171,
+    "w": 171
+   },
+   {
+    "t": "Отправить",
+    "l": 311,
+    "r": 431,
+    "clipR": 369,
+    "visiblePx": 58,
+    "w": 120
+   }
+  ]
+ },
+ "calendar_menu_esc_390": {
+  "open": 1,
+  "afterEsc": 0
+ },
+ "calendar_newevent_esc_1440": {
+  "open": 1,
+  "afterEsc": 0
+ },
+ "landing/_1440_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 1440,
+  "vw": 1440,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/_390_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 390,
+  "vw": 390,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/_320_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 320,
+  "vw": 320,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/offers_1440_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 1440,
+  "vw": 1440,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/offers_390_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 390,
+  "vw": 390,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/offers_320_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 320,
+  "vw": 320,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/project_1440_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 1440,
+  "vw": 1440,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/project_390_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 390,
+  "vw": 390,
+  "overflow": false,
+  "cons": 0
+ },
+ "landing/project_320_light": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "sw": 320,
+  "vw": 320,
+  "overflow": false,
+  "cons": 0
+ },
+ "docs_modal": {
+  "html": "edge-light",
+  "rect": [
+   512,
+   192
+  ],
+  "radius": "18px",
+  "titleFs": "16px/400",
+  "titleL": -2,
+  "titleT": -2,
+  "btns": []
+ }
+}

@@ -373,7 +373,8 @@ export default createConfigForNuxt({
     }
   ]
 }).prepend({
-  ignores: []
+  // Скрипты разовой приёмки (bx-shef/b24-ui#304): архив доказательств, не код проекта.
+  ignores: ['.github/audit/**']
 }).append({
   files: ['src/runtime/components/**/*.vue'],
   plugins: {

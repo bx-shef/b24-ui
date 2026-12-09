@@ -1,0 +1,46 @@
+const { open, rect, chromium } = require('./lib'); const fs = require('fs');
+(async () => { const b = await chromium.launch(); const out = {}; const log = (k, v) => { out[k] = v; console.log(k, JSON.stringify(v).slice(0, 1200)); fs.writeFileSync('claims5.json', JSON.stringify(out, null, 1)); };
+  const demos = ['starter', 'starter-vue', 'dashboard', 'dashboard-vue', 'docs', 'landing', 'saas', 'chat', 'chat-vue', 'calendar', 'editor'];
+  // theme switch (real) + favicon + soft404
+  for (const id of demos) { const { ctx, page } = await open(b, id, '/', 1440, 900, 'light'); const m = {};
+    m.icons = await page.evaluate(() => [...document.querySelectorAll('link[rel~=icon],link[rel="apple-touch-icon"]')].map(l => l.rel + ' ' + l.getAttribute('href')));
+    const sw = page.locator('button[aria-label*="тёмную"], button[aria-label*="темную"], button[aria-label*="светлую"]').first(); m.switch = await sw.count();
+    const cls0 = await page.evaluate(() => [document.documentElement.className, getComputedStyle(document.body).backgroundColor]);
+    if (m.switch) { await sw.click().catch(e => m.swErr = e.message.slice(0, 50)); await page.waitForTimeout(400); const cls1 = await page.evaluate(() => [document.documentElement.className, getComputedStyle(document.body).backgroundColor]); m.toggle = cls0.join(' ') + ' => ' + cls1.join(' ');
+      await page.reload({ waitUntil: 'networkidle' }).catch(() => {}); await page.waitForTimeout(500); m.afterReload = await page.evaluate(() => document.documentElement.className); m.ls = await page.evaluate(() => Object.keys(localStorage).filter(k => /color|theme/i.test(k)).map(k => k + '=' + localStorage[k])); }
+    else m.cls0 = cls0;
+    const r = await page.goto(`https://${id}.templates.bx-shef.by/no-such-page-xyz`, { waitUntil: 'networkidle' }).catch(() => null); await page.waitForTimeout(500);
+    m.nf = { status: r?.status(), h1: await page.evaluate(() => (document.querySelector('h1,h2')?.innerText || '').slice(0, 60)), text: await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 110)), dark: await page.evaluate(() => document.documentElement.className) };
+    await page.screenshot({ path: `shots/claims/${id}_404.png` }); log('theme_' + id, m); await ctx.close(); }
+  // dashboard forms
+  for (const id of ['dashboard', 'dashboard-vue']) for (const vw of [1440, 390]) { const { ctx, page } = await open(b, id, '/customers', vw, vw === 1440 ? 900 : 844); const m = {};
+    await page.getByRole('button', { name: /Новый клиент/ }).first().click(); await page.waitForTimeout(500);
+    m.modal = await page.evaluate(() => { const d = document.querySelector('[role=dialog]'); const r = d.getBoundingClientRect(); const cs = getComputedStyle(d); const btns = [...d.querySelectorAll('button')].map(x => { const q = x.getBoundingClientRect(); return (x.innerText || x.getAttribute('aria-label')).trim() + ' ' + Math.round(q.left) + ',' + Math.round(q.top) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height); }); const inp = d.querySelector('input').getBoundingClientRect(); const h = d.querySelector('h2'); return { rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], radius: cs.borderRadius, btns, inputH: Math.round(inp.height), inputL: Math.round(inp.left - r.left), titleFs: h && getComputedStyle(h).fontSize + '/' + getComputedStyle(h).fontWeight, titleL: h && Math.round(h.getBoundingClientRect().left - r.left), titleT: h && Math.round(h.getBoundingClientRect().top - r.top) }; });
+    await page.locator('[role=dialog] button[type=submit]').click(); await page.waitForTimeout(500);
+    m.errEmpty = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] [id$=error], [role=dialog] [class*=alert]')].map(e => e.innerText.trim()).filter(Boolean)); await page.screenshot({ path: `shots/claims/${id}_addcustomer_empty_${vw}.png` });
+    const ins = page.locator('[role=dialog] input'); await ins.nth(0).fill('Тест Аудит'); await ins.nth(1).fill('не-почта'); await page.locator('[role=dialog] button[type=submit]').click(); await page.waitForTimeout(400);
+    m.errBadMail = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] [id$=error]')].map(e => e.innerText.trim()).filter(Boolean));
+    await ins.nth(1).fill('audit@example.test'); await page.locator('[role=dialog] button[type=submit]').click(); await page.waitForTimeout(900);
+    m.closedAfter = !(await page.locator('[role=dialog]').count()); m.rowAdded = await page.evaluate(() => /Тест Аудит/.test(document.body.innerText)); m.toast = await page.evaluate(() => (document.body.innerText.match(/Клиент[^\n]*добавлен/) || [''])[0]);
+    // pagination
+    const nx = page.getByRole('button', { name: 'Следующая страница' }); if (await nx.count()) { await nx.scrollIntoViewIfNeeded().catch(() => {}); m.nextInfo = await nx.evaluate(e => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vh: innerHeight, vw: innerWidth, disabled: e.disabled, top: top === e || e.contains(top) ? 'self' : (top?.tagName + '.' + (top?.className || '').toString().slice(0, 60) + ' "' + (top?.innerText || '').slice(0, 20) + '"') }; }); }
+    await page.screenshot({ path: `shots/claims/${id}_customers_after_${vw}.png` });
+    m.cons = page.cons.slice(0, 2); log(`${id}_customers_${vw}`, m); await ctx.close();
+    // settings
+    const s = await open(b, id, '/settings', vw, vw === 1440 ? 900 : 844); const p2 = s.page; const m2 = {};
+    m2.tabs = await p2.evaluate(() => { const links = [...document.querySelectorAll('a[href^="/settings"]')].filter(e => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().top < 200); let c = links[0]?.parentElement; while (c && getComputedStyle(c).overflowX === 'visible') c = c.parentElement; return { items: links.map(e => e.innerText.trim() + ' ' + Math.round(e.getBoundingClientRect().left) + '-' + Math.round(e.getBoundingClientRect().right)), clip: c ? [c.scrollWidth, c.clientWidth, getComputedStyle(c).overflowX] : null }; });
+    const nameInp = p2.locator('form input').first(); await nameInp.fill(''); await p2.locator('form button[type=submit]').first().click().catch(() => {}); await p2.waitForTimeout(500);
+    m2.errEmpty = await p2.evaluate(() => [...document.querySelectorAll('form [id$=error]')].map(e => e.innerText.trim()).filter(Boolean).slice(0, 4)); m2.saveBtn = await rect(p2, 'form button[type=submit]');
+    await p2.screenshot({ path: `shots/claims/${id}_settings_${vw}.png` }); log(`${id}_settings_${vw}`, m2); await s.ctx.close(); }
+  // landing offers form + real light theme
+  for (const vw of [1440, 390]) { const { ctx, page } = await open(b, 'landing', '/offers', vw, vw === 1440 ? 900 : 844, 'light'); const m = { cls: await page.evaluate(() => document.documentElement.className + ' ' + getComputedStyle(document.body).backgroundColor) };
+    const f = page.locator('form').last(); await f.scrollIntoViewIfNeeded(); await f.locator('button[type=submit]').click(); await page.waitForTimeout(400); m.emptyInvalid = await f.evaluate(e => [...e.querySelectorAll('input')].map(i => i.name + ':' + i.type + ':' + i.checkValidity() + ':' + i.validationMessage.slice(0, 30))); m.customErr = await f.evaluate(e => [...e.querySelectorAll('[id$=error],[role=alert]')].map(x => x.innerText));
+    const ins = f.locator('input:not([type=radio]):not([type=checkbox])'); for (let i = 0; i < await ins.count(); i++) { const t = await ins.nth(i).getAttribute('type'); await ins.nth(i).fill(t === 'email' ? 'audit@example.test' : t === 'tel' ? '+375291234567' : 'Аудит'); }
+    await f.locator('button[type=submit]').click(); await page.waitForTimeout(800); m.after = await page.evaluate(() => (document.body.innerText.match(/(Заявка|Спасибо|принят|отправлен)[^\n]{0,90}/i) || [''])[0]); await page.screenshot({ path: `shots/claims/landing_offers_form_${vw}.png` }); m.cons = page.cons.slice(0, 2); log(`landing_offers_${vw}`, m); await ctx.close(); }
+  // docs search
+  for (const vw of [1440, 390]) { const { ctx, page } = await open(b, 'docs', '/getting-started', vw, vw === 1440 ? 900 : 844); const m = {};
+    await page.keyboard.press('Control+k'); await page.waitForTimeout(600); m.openByKbd = await page.locator('[role=dialog]').count();
+    if (!m.openByKbd) { await page.locator('button[aria-label*="оиск"], button:has-text("Поиск")').first().click().catch(() => {}); await page.waitForTimeout(600); m.openByBtn = await page.locator('[role=dialog]').count(); }
+    await page.keyboard.type('установка'); await page.waitForTimeout(900); m.results = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] [role=option]')].map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 50)).slice(0, 4)); m.dlg = await rect(page, '[role=dialog]'); await page.screenshot({ path: `shots/claims/docs_search_${vw}.png` });
+    await page.keyboard.press('Enter'); await page.waitForTimeout(900); m.navTo = page.url().replace('https://docs.templates.bx-shef.by', ''); m.closed = !(await page.locator('[role=dialog]').count()); log(`docs_search_${vw}`, m); await ctx.close(); }
+  await b.close(); })();

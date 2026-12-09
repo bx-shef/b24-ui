@@ -1,0 +1,159 @@
+ui search-components {"search":"modal"} http200 1027ms   1095b | { "components": [ { "name": "modal", "title": "Modal", "description": "Всплывающее окно для показа сообщений или получен
+ui search-components {"search":"модальное окно"} http200 586ms   5082b | { "components": [ { "name": "modal", "title": "Modal", "description": "Всплывающее окно для показа сообщений или получен
+ui search-components {"search":"segmented"} http200 713ms   2998b | { "components": [ { "name": "field-group", "title": "FieldGroup", "description": "Объединяет несколько элементов, похожи
+ui search-components {"search":"bottom sheet"} http200 489ms   2085b | { "components": [ { "name": "drawer", "title": "Drawer", "description": "Выдвижная шторка с плавными анимациями появлени
+ui search-components {"search":"шторка"} http200 495ms   1077b | { "components": [ { "name": "drawer", "title": "Drawer", "description": "Выдвижная шторка с плавными анимациями появлени
+ui search-components {"search":"слайдер"} http200 1004ms   2617b | { "components": [ { "name": "carousel", "title": "Carousel", "description": "Карусель с прокруткой, перетаскиванием и см
+ui search-components {"search":"таблица"} http200 473ms   3126b | { "components": [ { "name": "table", "title": "Table", "description": "Адаптивная таблица данных.", "category": "data", 
+ui search-components {"search":"график"} http200 465ms   1193b | { "components": [ { "name": "chart", "title": "Chart", "description": "Строит данные линиями, областями, столбцами или к
+ui search-components {} http200 887ms   123606b | { "components": [ { "name": "accordion", "title": "Accordion", "description": "Набор сворачиваемых панелей, расположенны
+ui search-components {"category":"nope"} http200 761ms   79b | { "components": [], "total": 0, "filters": { "category": "nope" } }
+ui search-components {"search":"zzzqqq"} http200 483ms   79b | { "components": [], "total": 0, "filters": { "search": "zzzqqq" } }
+ui search-components {"search":123} http200 453ms isError  152b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-search-components: Invalid input: expected s
+ui get-component {"componentName":"Modal"} http200 730ms   33298b | { "product": "b24-ui", "version": "2.21.0", "name": "Modal", "title": "Modal", "description": "Всплывающее окно для пока
+ui get-component {"componentName":"modal"} http200 716ms   33298b | { "product": "b24-ui", "version": "2.21.0", "name": "modal", "title": "Modal", "description": "Всплывающее окно для пока
+ui get-component {"componentName":"B24Modal"} http200 1454ms   33298b | { "product": "b24-ui", "version": "2.21.0", "name": "Modal", "title": "Modal", "description": "Всплывающее окно для пока
+ui get-component {"componentName":"Drawer"} http200 614ms   21949b | { "product": "b24-ui", "version": "2.21.0", "name": "Drawer", "title": "Drawer", "description": "Выдвижная шторка с плав
+ui get-component {"componentName":"Slideover"} http200 651ms   26535b | { "product": "b24-ui", "version": "2.21.0", "name": "Slideover", "title": "Slideover", "description": "Диалог, который в
+ui get-component {"componentName":"Modal","sections":["usage"]} http200 509ms   693b | { "product": "b24-ui", "version": "2.21.0", "name": "Modal", "title": "Modal", "description": "Всплывающее окно для пока
+ui get-component {"componentName":"Modal","sections":["bogus"]} http200 460ms isError  182b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-get-component: Invalid option: expected one 
+ui get-component {"componentName":"NoSuchThing"} http200 473ms isError  56b | [404] Component 'NoSuchThing' not found in documentation
+ui get-component {} http200 480ms isError  158b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-get-component: Invalid input: expected strin
+ui get-component {"componentName":""} http200 484ms isError  45b | [404] Component '' not found in documentation
+ui get-component {"componentName":"PricingTable"} http200 595ms   15112b | { "product": "b24-ui", "version": "2.21.0", "name": "PricingTable", "title": "PricingTable", "description": "Таблица тар
+ui get-component {"componentName":"BarList"} http200 472ms   6387b | { "product": "b24-ui", "version": "2.21.0", "name": "BarList", "title": "BarList", "description": "Горизонтальные полосы
+ui get-component {"componentName":"Chart"} http200 602ms   26861b | { "product": "b24-ui", "version": "2.21.0", "name": "Chart", "title": "Chart", "description": "Строит данные линиями, об
+ui get-component {"componentName":"ChatPrompt"} http200 613ms   19685b | { "product": "b24-ui", "version": "2.21.0", "name": "ChatPrompt", "title": "ChatPrompt", "description": "Улучшенный Text
+ui get-component-metadata {"componentName":"Modal"} http200 465ms   6659b | { "name": "Modal", "title": "Modal", "description": "Всплывающее окно для показа сообщений или получения данных от польз
+ui get-component-metadata {"componentName":"Modal","full":true} http200 606ms   21512b | { "name": "Modal", "title": "Modal", "description": "Всплывающее окно для показа сообщений или получения данных от польз
+ui get-component-metadata {"componentName":"Button"} http200 596ms   12171b | { "name": "Button", "title": "Button", "description": "Кнопка-ссылка или кнопка, выполняющая действие.", "category": "el
+ui get-component-metadata {"componentName":"BarList"} http200 693ms   1856b | { "name": "BarList", "title": "BarList", "description": "Горизонтальные полосы для сравнения значений: сотрудники, клиен
+ui get-component-metadata {"componentName":"DashboardSidebar"} http200 485ms   5009b | { "name": "DashboardSidebar", "title": "DashboardSidebar", "description": "Боковое меню дашборда с изменяемым размером и
+ui get-component-metadata {"componentName":"NoSuchThing"} http200 506ms isError  56b | [404] Component 'NoSuchThing' not found in documentation
+ui get-component-metadata {"componentName":"Modal","full":"yes"} http200 474ms isError  156b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-get-component-metadata: Invalid input: expec
+ui search-documentation {} http200 713ms   70761b | { "product": "b24-ui", "version": "2.21.0", "pages": [ { "title": "Компоненты", "description": "Создавайте эффектные, до
+ui search-documentation {"search":"tokens"} http200 476ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"search":"токены"} http200 471ms   517b | { "product": "b24-ui", "version": "2.21.0", "pages": [ { "title": "CSS-переменные", "description": "Bitrix24 UI использу
+ui search-documentation {"search":"design tokens"} http200 531ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"search":"адаптив"} http200 698ms   3489b | { "product": "b24-ui", "version": "2.21.0", "pages": [ { "title": "Компоненты", "description": "Создавайте эффектные, до
+ui search-documentation {"search":"responsive"} http200 1275ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"search":"theme"} http200 473ms   1644b | { "product": "b24-ui", "version": "2.21.0", "pages": [ { "title": "Theme", "description": "Headless-компонент для оформл
+ui search-documentation {"search":"тёмная тема"} http200 479ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"search":"dark"} http200 485ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"search":"mock"} http200 472ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"search":"vibecoding"} http200 466ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"search":"jssdk"} http200 493ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui search-documentation {"section":"composables"} http200 474ms   4087b | { "product": "b24-ui", "version": "2.21.0", "pages": [ { "title": "Композаблы", "description": null, "path": "/docs/comp
+ui search-documentation {"section":"nope"} http200 466ms   77b | { "product": "b24-ui", "version": "2.21.0", "pages": [], "total": 0 }
+ui get-documentation-page {"path":"/docs/components/modal"} http200 739ms   31658b | --- product: "b24-ui" version: "2.21.0" source_url: "https://b24-ui.bx-shef.by/docs/components/modal/" title: "Modal" de
+ui get-documentation-page {"path":"/docs/components/modal/"} http200 715ms   31658b | --- product: "b24-ui" version: "2.21.0" source_url: "https://b24-ui.bx-shef.by/docs/components/modal/" title: "Modal" de
+ui get-documentation-page {"path":"/docs/getting-started/installation/nuxt"} http200 579ms   9573b | --- product: "b24-ui" version: "2.21.0" source_url: "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/" 
+ui get-documentation-page {"path":"/docs/getting-started/ai/mcp"} http200 591ms   12245b | --- product: "b24-ui" version: "2.21.0" source_url: "https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/" title: "MCP
+ui get-documentation-page {"path":"/docs/getting-started/theme/design-tokens"} http200 620ms   290b | --- product: "b24-ui" version: "2.21.0" source_url: "https://b24-ui.bx-shef.by/docs/getting-started/theme/design-tokens/
+ui get-documentation-page {"path":"/nope"} http200 758ms isError  39b | [400] Invalid documentation path: /nope
+ui get-documentation-page {"path":"../../../etc/passwd"} http200 458ms isError  53b | [400] Invalid documentation path: ../../../etc/passwd
+ui get-documentation-page {"path":"/docs/components/modal","headings":["Usage"]} http200 475ms   364b | --- product: "b24-ui" version: "2.21.0" source_url: "https://b24-ui.bx-shef.by/docs/components/modal/" title: "Modal" de
+ui get-documentation-page {} http200 460ms isError  158b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-get-documentation-page: Invalid input: expec
+ui list-examples {} http200 587ms   13222b | [ "AccordionBodySlotExample", "AccordionContentSlotExample", "AccordionCustomSlotExample", "AccordionDragAndDropExample"
+ui get-example {"exampleName":"ModalExample"} http200 474ms   537b | <script setup lang="ts"> defineProps<{ count: number }>() const emit = defineEmits<{ close: [boolean] }>() </script> <te
+ui get-example {"exampleName":"nope"} http200 472ms isError  96b | [404] Example 'nope' not found. Use the b24-ui-list-examples tool to see all available examples.
+ui get-example {} http200 458ms isError  154b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-get-example: Invalid input: expected string,
+ui search-icons {"query":"корзина"} http200 494ms   4411b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "корзина", "collectionVersion": "0.7.0", "t
+ui search-icons {"query":"cart"} http200 770ms   3256b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "cart", "collectionVersion": "0.7.0", "tota
+ui search-icons {"query":"удалить"} http200 794ms   15111b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "удалить", "collectionVersion": "0.7.0", "t
+ui search-icons {"query":"trash"} http200 462ms   3485b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "trash", "collectionVersion": "0.7.0", "tot
+ui search-icons {"query":"настройки"} http200 616ms   17653b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "настройки", "collectionVersion": "0.7.0", 
+ui search-icons {"query":"колокольчик уведомления"} http200 475ms   1136b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "колокольчик уведомления", "collectionVersi
+ui search-icons {"query":"area chart"} http200 718ms   625b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "area chart", "collectionVersion": "0.7.0",
+ui search-icons {"query":"pie"} http200 474ms   1776b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "pie", "collectionVersion": "0.7.0", "total
+ui search-icons {"query":"вставить строку"} http200 476ms   1181b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "вставить строку", "collectionVersion": "0.
+ui search-icons {"query":"h2"} http200 487ms   596b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "h2", "collectionVersion": "0.7.0", "total"
+ui search-icons {"query":"календарь год"} http200 690ms   634b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "календарь год", "collectionVersion": "0.7.
+ui search-icons {"query":"Bell1Icon"} http200 470ms   646b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "Bell1Icon", "collectionVersion": "0.7.0", 
+ui search-icons {"query":"GoToLIcon"} http200 475ms   1171b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "GoToLIcon", "collectionVersion": "0.7.0", 
+ui search-icons {"query":"единорог"} http200 469ms   158b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "единорог", "collectionVersion": "0.7.0", "
+ui search-icons {"query":"zzzqqq"} http200 465ms   156b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "zzzqqq", "collectionVersion": "0.7.0", "to
+ui search-icons {"query":""} http200 604ms   18940b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "", "collectionVersion": "0.7.0", "total": 
+ui search-icons {"query":"cart","limit":0} http200 492ms isError  135b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-search-icons: Too small: expected number to 
+ui search-icons {"query":"cart","limit":100000} http200 470ms isError  135b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-search-icons: Too big: expected number to be
+ui search-icons {"query":"cart","set":"nope"} http200 463ms   154b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "cart", "collectionVersion": "0.7.0", "tota
+ui search-icons {"query":"cart","theme":"nope"} http200 454ms   154b | { "product": "b24-ui", "version": "2.21.0", "iconVersion": "0.7.0", "query": "cart", "collectionVersion": "0.7.0", "tota
+ui search-icons {} http200 465ms isError  149b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-search-icons: Invalid input: expected string
+ui get-icon {"name":"trash"} http200 479ms isError  109b | [404] Icon 'trash' not found in the bx24 collection. Use the b24-ui-search-icons tool to find the exact name.
+ui get-icon {"name":"bx24:trash"} http200 495ms isError  114b | [404] Icon 'bx24:trash' not found in the bx24 collection. Use the b24-ui-search-icons tool to find the exact name.
+ui get-icon {"name":"nope-icon"} http200 464ms isError  113b | [404] Icon 'nope-icon' not found in the bx24 collection. Use the b24-ui-search-icons tool to find the exact name.
+ui get-icon {} http200 715ms isError  144b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-get-icon: Invalid input: expected string, re
+ui list-templates {} http200 588ms   13004b | { "templates": [ { "title": "Starter", "id": "starter", "framework": "nuxt", "description": "Готовая основа приложения н
+ui list-templates {"framework":"vue"} http200 470ms   3995b | { "templates": [ { "title": "Starter", "id": "starter-vue", "framework": "vue", "description": "Шаблон Vue и Vite с Type
+ui list-templates {"framework":"nuxt"} http200 581ms   9045b | { "templates": [ { "title": "Starter", "id": "starter", "framework": "nuxt", "description": "Готовая основа приложения н
+ui list-templates {"framework":"react"} http200 469ms   35b | { "templates": [], "total": 0 }
+ui get-template {"templateName":"dashboard"} http200 515ms   1135b | { "title": "Dashboard", "id": "dashboard", "framework": "nuxt", "description": "Рабочий кабинет с отчётами, почтой, спис
+ui get-template {"templateName":"Starter"} http200 490ms   1148b | { "title": "Starter", "id": "starter", "framework": "nuxt", "description": "Готовая основа приложения на Nuxt и Bitrix24
+ui get-template {"templateName":"Starter","framework":"vue"} http200 464ms   1182b | { "title": "Starter", "id": "starter-vue", "framework": "vue", "description": "Шаблон Vue и Vite с TypeScript и компонен
+ui get-template {"templateName":"DASHBOARD-VUE"} http200 479ms   1155b | { "title": "Dashboard", "id": "dashboard-vue", "framework": "vue", "description": "Рабочий кабинет на Vue с графиком выр
+ui get-template {"templateName":"crm"} http200 465ms isError  107b | [404] Шаблон «crm» не найден в опубликованном каталоге. Список шаблонов — инструмент b24-ui-list-templates.
+ui get-template {} http200 467ms isError  156b | MCP error -32602: Input validation error: Invalid arguments for tool b24-ui-get-template: Invalid input: expected string
+ui search-composables {} http200 510ms   3242b | { "composables": [ { "name": "define-locale", "title": "defineLocale", "description": "Утилита для создания собственной 
+ui search-composables {"search":"overlay"} http200 453ms   308b | { "composables": [ { "name": "use-overlay", "title": "useOverlay", "description": "Композабл для программного управления
+ui search-composables {"search":"toast"} http200 464ms   300b | { "composables": [ { "name": "use-toast", "title": "useToast", "description": "Композабл для показа уведомлений (toast) 
+ui search-composables {"search":"zzz"} http200 469ms   37b | { "composables": [], "total": 0 }
+ui get-migration-guide {} http200 481ms   4270b | { "title": "Миграция на v2", "description": "Подробное руководство по переходу приложения с Bitrix24 UI v1 на Bitrix24 U
+ui no-such-tool {} http200 453ms isError  45b | MCP error -32602: Tool no-such-tool not found
+ui resources/read:components {"uri":"resource://bitrix24-ui/components"} http200 965ms   50852b | {"result":{"contents":[{"uri":"resource://bitrix24-ui/components","mimeType":"application/json","text":"[\n  {\n    \"pa
+ui resources/read:composables {"uri":"resource://bitrix24-ui/composables"} http200 464ms   2241b | {"result":{"contents":[{"uri":"resource://bitrix24-ui/composables","mimeType":"application/json","text":"[\n  {\n    \"p
+ui resources/read:documentation-pages {"uri":"resource://bitrix24-ui/documentation-pages"} http200 1123ms   56189b | {"result":{"contents":[{"uri":"resource://bitrix24-ui/documentation-pages","mimeType":"application/json","text":"[\n  {\
+ui resources/read:examples {"uri":"resource://bitrix24-ui/examples"} http200 579ms   14690b | {"result":{"contents":[{"uri":"resource://bitrix24-ui/examples","mimeType":"application/json","text":"[\n  \"AccordionBo
+ui resources/read:templates {"uri":"resource://bitrix24-ui/templates"} http200 566ms   14310b | {"result":{"contents":[{"uri":"resource://bitrix24-ui/templates","mimeType":"application/json","text":"{\n  \"templates\
+ui resources/read:nope {"uri":"resource://bitrix24-ui/nope"} http200 468ms  -32602 MCP error -32602: Resource resource://bitrix24-ui/nope not found 127b | {"jsonrpc":"2.0","id":207,"error":{"code":-32602,"message":"MCP error -32602: Resource resource://bitrix24-ui/nope not f
+ui prompts/get:b24-ui-find-component-for-usecase {"name":"b24-ui-find-component-for-usecase","arguments":{"usecase":"бо http200 741ms   50974b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Help me find the best Bitrix24 UI component for t
+ui prompts/get:b24-ui-implement-component-with-props {"name":"b24-ui-implement-component-with-props","arguments":{"componen http200 720ms   42334b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Generate a complete implementation of the Modal c
+ui prompts/get:b24-ui-plan-mock-template {"name":"b24-ui-plan-mock-template","arguments":{"templateId":"dashboa http200 465ms   2782b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Составь план адаптации шаблона «Dashboard» (Nuxt)
+ui prompts/get:b24-ui-plan-template-adaptation {"name":"b24-ui-plan-template-adaptation","arguments":{"templateId":"d http200 467ms   2793b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Составь план адаптации шаблона «Dashboard» (Nuxt)
+ui prompts/get:b24-ui-plan-template-adaptation {"name":"b24-ui-plan-template-adaptation","arguments":{"templateId":"n http200 465ms   421b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Шаблона \"nope\" нет в опубликованном каталоге Bi
+ui prompts/get:b24-ui-setup-project-with-template {"name":"b24-ui-setup-project-with-template","arguments":{"projectType http200 605ms   15819b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Подбери шаблон для задачи «дашборд» на Nuxt по оп
+ui prompts/get:b24-ui-setup-project-with-template {"name":"b24-ui-setup-project-with-template","arguments":{}} http200 608ms   15747b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Подбери шаблон для задачи «задача не указана — ут
+ui prompts/get:b24-ui-find-component-for-usecase {"name":"b24-ui-find-component-for-usecase","arguments":{}} http200 465ms  -32602 MCP error -32602: Invalid arguments for prompt b24-ui-find-component-for-usecase: Invalid input: expected string, received undefined at usecase 206b | {"jsonrpc":"2.0","id":215,"error":{"code":-32602,"message":"MCP error -32602: Invalid arguments for prompt b24-ui-find-c
+ui prompts/get:nope {"name":"nope","arguments":{}} http200 460ms  -32602 MCP error -32602: Prompt nope not found 102b | {"jsonrpc":"2.0","id":216,"error":{"code":-32602,"message":"MCP error -32602: Prompt nope not found"}}
+ui no/such:unknown-method {} http200 710ms  -32601 Method not found 79b | {"jsonrpc":"2.0","id":217,"error":{"code":-32601,"message":"Method not found"}}
+ui x:malformed-json "" http400 494ms  -32700 Parse error: Invalid JSON 89b | {"jsonrpc":"2.0","error":{"code":-32700,"message":"Parse error: Invalid JSON"},"id":null}
+ui x:batch-array "" http200 594ms   13391b | [{"result":{},"jsonrpc":"2.0","id":1},{"result":{"tools":[{"name":"b24-ui-get-component-metadata","title":"Get Component
+sdk search-documentation {"query":"batch"} http200 1016ms   4958b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "BatchByChunk.make", "path": "/docs/actio
+sdk search-documentation {"query":"deferredBatch"} http200 1287ms   5511b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "DeferredBatchV3", "path": "/docs/actions
+sdk search-documentation {"query":"пагинация"} http200 1193ms   4728b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Аналитика CRM — воронка продаж › Примеча
+sdk search-documentation {"query":"получить все сделки больше 50"} http200 829ms   4756b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "AI-ассистент — разобрать сделку и создат
+sdk search-documentation {"query":"загрузить файл на Диск"} http200 1080ms   4233b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Диск — хранилища, папки, файлы", "path":
+sdk search-documentation {"query":"авторизация"} http200 850ms   4985b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Точки входа › Выбор подходящего класса ›
+sdk search-documentation {"query":"B24Frame"} http200 892ms   4650b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Класс B24Frame", "path": "/docs/entry-po
+sdk search-documentation {"query":"initializeB24Frame"} http200 905ms   5256b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Коды ошибок и их обработка › Коды SdkErr
+sdk search-documentation {"query":"обработка ошибок"} http200 896ms   4469b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Коды ошибок и их обработка", "path": "/d
+sdk search-documentation {"query":"b24ui"} http200 830ms   4859b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Рецепт: сделки на b24ui — SDK, интерфейс
+sdk search-documentation {"query":"вебхук"} http200 903ms   4508b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Быстрый старт › Выбор подходящего класса
+sdk search-documentation {"query":"OAuth refresh token"} http200 894ms   5108b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Класс B24OAuth › Создание экземпляра B24
+sdk search-documentation {"query":"callListMethod"} http200 819ms   4733b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Миграция на v1 › Устарело › TypeB24.call
+sdk search-documentation {"query":"callBatch"} http200 1021ms   4816b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Миграция на v1 › Устарело › TypeB24.call
+sdk search-documentation {"query":"crm.deal.list"} http200 816ms   3179b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Быстрый старт › Первые шаги с API › Прим
+sdk search-documentation {"query":"создать приложение"} http200 913ms   4777b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [ { "title": "Мастер установки приложения", "path": "/
+sdk search-documentation {"query":"zzzqqq"} http200 1053ms   90b | { "product": "@bxshefby/b24jssdk", "version": "3.4.1", "results": [], "total": 0 }
+sdk search-documentation {"query":""} http200 468ms isError  159b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-search-documentation: Too small: expected
+sdk search-documentation {"query":"batch","limit":0} http200 454ms isError  146b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-search-documentation: Too small: expected
+sdk search-documentation {"query":"batch","limit":-1} http200 634ms isError  146b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-search-documentation: Too small: expected
+sdk search-documentation {"query":"batch","limit":100000} http200 638ms isError  145b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-search-documentation: Too big: expected n
+sdk search-documentation {"query":42} http200 454ms isError  157b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-search-documentation: Invalid input: expe
+sdk search-documentation {} http200 457ms isError  160b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-search-documentation: Invalid input: expe
+sdk list-documentation-pages {} http200 1025ms   33462b | [ { "title": "Быстрый старт", "description": null, "path": "/docs/getting-started/.navigation", "url": "https://b24-js-s
+sdk list-getting-started-guides {} http200 455ms   4521b | [ { "title": "LLMs.txt", "description": "Как помочь AI-инструментам (Cursor, Windsurf, GitHub Copilot, ChatGPT, Claude) 
+sdk get-documentation-page {"path":"/docs/getting-started/installation/nuxt"} http200 477ms   4419b | --- title: "Проект на Nuxt" description: "Руководство по установке JS SDK Битрикс24 в приложения на Nuxt." canonical_url
+sdk get-documentation-page {"path":"/docs/getting-started/ai/mcp"} http200 627ms   5645b | --- title: "MCP-сервер" description: "Подключите AI-агента (Claude Code, Cursor, VS Code, Windsurf) к MCP-серверу докуме
+sdk get-documentation-page {"path":"/nope"} http200 663ms isError  118b | Путь должен выглядеть как /docs/actions/call (якорь #… допустим). Список страниц — b24-jssdk-list-documentation-pages.
+sdk get-documentation-page {"path":"../../etc/passwd"} http200 616ms isError  178b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-get-documentation-page: Путь должен начин
+sdk get-documentation-page {} http200 648ms isError  161b | MCP error -32602: Input validation error: Invalid arguments for tool b24-jssdk-get-documentation-page: Invalid input: ex
+sdk get-example {} http200 460ms   356b | { "examples": [ "batch-rest-api-ver2", "batch-rest-api-ver2-data-storage", "batch-rest-api-ver2-data-storage-delete", "c
+sdk get-example {"exampleName":"nope"} http200 528ms isError  311b | Пример «nope» не найден. Доступные примеры: batch-rest-api-ver2, batch-rest-api-ver2-data-storage, batch-rest-api-ver2-d
+sdk no-such-tool {} http200 462ms isError  45b | MCP error -32602: Tool no-such-tool not found
+sdk resources/list:resources {} http200 464ms   52b | {"result":{"resources":[]},"jsonrpc":"2.0","id":251}
+sdk prompts/get:b24-jssdk-find-api-method {"name":"b24-jssdk-find-api-method","arguments":{"usecase":"выгрузить  http200 855ms   4073b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Подбери лучший метод JS SDK Битрикс24 или метод R
+sdk prompts/get:b24-jssdk-generate-example {"name":"b24-jssdk-generate-example","arguments":{"usecase":"batch обн http200 452ms   371b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Напиши полный пример кода с @bxshefby/b24jssdk дл
+sdk prompts/get:b24-jssdk-generate-example {"name":"b24-jssdk-generate-example","arguments":{"usecase":"x","restA http200 455ms   345b | {"result":{"messages":[{"role":"user","content":{"type":"text","text":"Напиши полный пример кода с @bxshefby/b24jssdk дл
+sdk prompts/get:b24-jssdk-find-api-method {"name":"b24-jssdk-find-api-method","arguments":{}} http200 461ms  -32602 MCP error -32602: Invalid arguments for prompt b24-jssdk-find-api-method: Invalid input: expected string, received undefined at usecase 198b | {"jsonrpc":"2.0","id":255,"error":{"code":-32602,"message":"MCP error -32602: Invalid arguments for prompt b24-jssdk-fin
+sdk no/such:unknown-method {} http200 602ms  -32601 Method not found 79b | {"jsonrpc":"2.0","id":256,"error":{"code":-32601,"message":"Method not found"}}
+sdk x:malformed-json "" http400 468ms  -32700 Parse error: Invalid JSON 89b | {"jsonrpc":"2.0","error":{"code":-32700,"message":"Parse error: Invalid JSON"},"id":null}

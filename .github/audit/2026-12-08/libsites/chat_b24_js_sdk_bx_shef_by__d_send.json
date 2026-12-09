@@ -1,0 +1,44 @@
+{
+ "site": "https://b24-js-sdk.bx-shef.by/",
+ "vp": "d",
+ "q": "Как вызвать метод crm.deal.list через B24Hook?",
+ "cookieBanner": true,
+ "entryCount": 1,
+ "entryVisible": true,
+ "entrySize": {
+  "w": 34,
+  "h": 34
+ },
+ "textarea": true,
+ "placeholder": "Задайте вопрос…",
+ "panel": {
+  "rect": [
+   1025,
+   0,
+   415,
+   900
+  ],
+  "iw": 1440,
+  "ih": 900,
+  "role": null,
+  "docOverflow": false,
+  "suggest": [
+   "Как подключить SDK к порталу через вебхук?",
+   "Чем B24Hook отличается от B24Frame и B24OAuth?",
+   "Как вызвать метод REST API v3?",
+   "Как получить все сделки, если их больше 50?",
+   "Как выполнить пакетный запрос (batch)?",
+   "Как обработать ошибку вызова метода?"
+  ]
+ },
+ "elapsedMs": 20064,
+ "answer": "Как вызвать метод crm.deal.list через B24Hook?\n-----\nВремя размышления: 1 секунда\nПоискал в документации\nПоискал в документации\nВремя размышления: 1 секунда\nПоискал в документации\nПрочитал страницу «/docs/actions/call-list»\nВремя размышления: 1 секунда\nПрочитал страницу «/docs/entry-points/hook»\nВремя размышления: 2 секунды\n\nB24Hook — серверная точка входа (Node.js), init() не нужен: actions.v2.* доступны сразу после создания экземпляра.\n\nОдин запрос через actions.v2.call.make:\n\nimport { B24Hook, LoggerFactory } from '@bxshefby/b24jssdk'\n\nconst $logger = LoggerFactory.createForBrowser('node:hook', process.env.NODE_ENV === 'development')\n\nif (!process.env.B24_HOOK) throw new Error('B24_HOOK env variable is required')\n\nconst $b24 = B24Hook.fromWebhookUrl(process.env.B24_HOOK)\n\ntype Deal = { ID: string, TITLE: string, OPPORTUNITY: string, STAGE_ID: string }\n\nconst response = await $b24.actions.v2.call.make<Deal[]>({\n  method: 'crm.deal.list',\n  params: {\n    select: ['ID', 'TITLE', 'OPPORTUNITY', 'STAGE_ID'],\n    filter: { '>ID': 0 }\n  },\n  requestId: 'deals-page'\n})\n\nif (!response.isSuccess) {\n  $logger.error('REST error', { messages: response.getErrorMessages() })\n  process.exit(1)\n}\n\n// v2-обёртка: данные лежат в result, плюс total / next\nconst data = response.getData()\n$logger.info('Deals', data?.result)\n\nВсе сделки с постраничным обходом через actions.v2.callList.make:\n\nconst response = await $b24.actions.v2.callList.make<Deal>({\n  method: 'crm.deal.list',\n  params: {\n    select: ['ID', 'TITLE', 'OPPORTUNITY'],\n    filter: { STAGE_ID: 'WON' }\n  },\n  idKey: 'ID',                 // по умолчанию и так 'ID'\n  // customKeyForResult не нужен: crm.deal.list возвращает прямой массив\n  requestId: 'deals-all',\n  progress: ({ pages, rows }) => console.log(`${pages} pages, ${rows} rows`)\n})\n\nif (!response.isSuccess) {\n  $logger.error('REST error', { messages: response.getErrorMessages() })\n}\nconst deals = response.getData() ?? []\n\nЧто важно помнить:\n\ncallList сам листает страницы по курсору >ID, сортировка всегда фиксированная по возрастанию ID — свой order передавать нельзя (он будет вырезан), сужайте выборку через filter.\nФлаги start тоже зарезервированы. Лимит страницы в v2 — 50 записей, поэтому callList удобнее ручного цикла.\nВсегда проверяйте isSuccess: при достижении maxPages или отмене через signal прочитанные строки возвращаются вместе с ошибкой.\nУсловия фильтра пишите строчными ключами (filter), а не FILTER.\nfromWebhookUrl требует HTTPS и только серверное окружение — URL вебхука содержит секрет, в браузерный код его класть нельзя.\ncrm.deal.list — метод REST API v2; если нужна версия 3, эквивалент — crm.item.list с entityTypeId: EnumCrmEntityTypeId.deal и customKeyForResult: 'items'.",
+ "answerLen": 2731,
+ "closedByEsc": false,
+ "api": [
+  "POST 200 https://b24-js-sdk.bx-shef.by/api/ai"
+ ],
+ "consoleErrors": [],
+ "pageErrors": [],
+ "bad": []
+}
