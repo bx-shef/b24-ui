@@ -17,16 +17,23 @@ function mcpToolsToAiTools() {
       : null)
     if (!name) continue
 
-    const schema = def.inputSchema
-      ? z.toJSONSchema(inputObject(def.inputSchema)) as Record<string, unknown>
+    const input = def.inputSchema ? inputObject(def.inputSchema) : undefined
+    const schema = input
+      ? z.toJSONSchema(input) as Record<string, unknown>
       : { type: 'object' as const, properties: {} }
 
     aiTools[name] = dynamicTool({
       description: def.description || '',
       inputSchema: jsonSchema(schema),
       execute: async (args: any) => {
+        // Модель чата проверяется той же схемой, что и внешний агент MCP: лишний параметр,
+        // `limit: 0` и строка вместо числа — ошибка, а не молча другой ответ (#322).
+        const parsed = input ? input.safeParse(args ?? {}) : { success: true as const, data: args }
+        if (!parsed.success) {
+          return { error: parsed.error.issues.map(issue => issue.message).join(' ') }
+        }
         try {
-          return truncateToolResult(await def.handler(args, {}))
+          return truncateToolResult(await def.handler(parsed.data, {}))
         } catch (error: any) {
           return { error: error.statusCode ? `[${error.statusCode}] ${error.message}` : error.message || String(error) }
         }

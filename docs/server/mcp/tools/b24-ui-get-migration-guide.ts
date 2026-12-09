@@ -3,7 +3,7 @@ import { useEvent } from 'nitropack/runtime'
 import { createError } from 'h3'
 import { queryCollection } from '@nuxt/content/server'
 import { withTrailingSlash } from 'ufo'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Migration Guide',
@@ -15,7 +15,7 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: strictInput({}),
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler() {
     const event = useEvent()
     const config = useRuntimeConfig()

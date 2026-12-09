@@ -21,7 +21,26 @@ export function strictInput<T extends z.ZodRawShape>(shape: T): T {
   }) as unknown as T
 }
 
-/** Сырой объект параметров для инструмента, где схема могла стать строгой (`strictInput`). */
+/** Схема zod для инструмента, где параметры — строгая схема (`strictInput`) или сырой объект. */
 export function inputObject(schema: unknown): z.ZodType {
-  return schema instanceof z.ZodType ? schema : z.object(schema as z.ZodRawShape)
+  // Признак `_zod`, а не `instanceof`: при двух копиях zod в сборке `instanceof` ложен.
+  return schema && typeof schema === 'object' && '_zod' in schema
+    ? schema as z.ZodType
+    : z.object((schema ?? {}) as z.ZodRawShape)
+}
+
+/**
+ * Ключ кеша по именам и значениям параметров. Ключ toolkit по умолчанию — только значения
+ * (`Object.values(args)`): `{ search: 'form' }` и `{ section: 'form' }` давали один ответ из кеша.
+ */
+export function cacheKey(args: Record<string, unknown> = {}): string {
+  return Object.keys(args).sort()
+    .filter(key => args[key] !== undefined)
+    .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(JSON.stringify(args[key]))}`)
+    .join('&') || 'none'
+}
+
+/** Кеш инструмента MCP с ключом `cacheKey`. */
+export function mcpCache(maxAge: string) {
+  return { maxAge, getKey: cacheKey }
 }

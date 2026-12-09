@@ -7,7 +7,7 @@ import { kebabCase } from 'scule'
 import { queryCollection } from '@nuxt/content/server'
 import { normalizeComponentName } from '~~/server/utils/normalizeComponentName'
 import { withTrailingSlash, withoutTrailingSlash } from 'ufo'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 import { extractSections, foundSections } from '~~/server/utils/extractSections'
 
 const sectionList = ['usage', 'examples', 'api', 'theme', 'changelog', 'accessibility']
@@ -31,7 +31,7 @@ export default defineMcpTool({
     { componentName: 'B24Modal' },
     { componentName: 'Table', sections: ['examples'] }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ componentName, sections }) {
     const event = useEvent()
     const config = useRuntimeConfig()
@@ -61,6 +61,7 @@ export default defineMcpTool({
 
     // If sections are specified, extract only those sections
     if (sections && sections.length > 0) {
+      sections = [...new Set(sections)]
       documentation = extractSections(fullDocumentation, sections)
       // Только найденные разделы: «theme» без текста темы агент принимал за пустую тему (#322)
       returned = foundSections(fullDocumentation, sections)

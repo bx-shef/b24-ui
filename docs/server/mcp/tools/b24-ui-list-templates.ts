@@ -3,7 +3,7 @@ import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
 import { filterTemplates } from '../../utils/templates'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Список шаблонов',
@@ -21,7 +21,7 @@ export default defineMcpTool({
     { framework: 'nuxt' },
     {}
   ],
-  cache: '1h',
+  cache: mcpCache('1h'),
   async handler({ framework }) {
     const event = useEvent()
 

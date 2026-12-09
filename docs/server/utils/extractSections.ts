@@ -26,7 +26,7 @@ function normalizeHeading(text: string): string {
 /** Запрошенный раздел совпадает с заголовком: по самому заголовку, по английскому имени или по якорю. */
 function matches(heading: string, requested: string): boolean {
   const want = requested.toLowerCase().trim()
-  return heading === want || (SECTION_TITLES[want]?.includes(heading) ?? false)
+  return heading === want || (Object.hasOwn(SECTION_TITLES, want) && SECTION_TITLES[want]!.includes(heading))
 }
 
 /** Какие из запрошенных разделов есть в markdown. */

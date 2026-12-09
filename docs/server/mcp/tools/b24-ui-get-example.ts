@@ -2,7 +2,7 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { createError } from 'h3'
 import { z } from 'zod'
 import { camelCase } from 'scule'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Example',
@@ -20,7 +20,7 @@ export default defineMcpTool({
     { exampleName: 'TabsExample' },
     { exampleName: 'AccordionBodySlotExample' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ exampleName }) {
     try {
       // Examples are prerendered under their camelCase name. The dynamic route

@@ -81,7 +81,7 @@ export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string,
 
   const sorted = results.sort((a, b) => a.path.localeCompare(b.path))
   // Ответ без фильтра — около 70 КБ: агент тратит контекст на весь список (#322). Предел и честный остаток.
-  const shown = options.limit ? sorted.slice(0, options.limit) : sorted
+  const shown = options.limit !== undefined ? sorted.slice(0, Math.max(0, options.limit)) : sorted
   const omitted = sorted.length - shown.length
   return {
     ...uiMeta(),

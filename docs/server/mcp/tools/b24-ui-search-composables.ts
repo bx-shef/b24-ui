@@ -3,7 +3,7 @@ import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
 import { withTrailingSlash } from 'ufo'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Search Composables',
@@ -22,7 +22,7 @@ export default defineMcpTool({
     { search: 'toast' },
     { search: 'overlay' }
   ],
-  cache: '1h',
+  cache: mcpCache('1h'),
   async handler({ search }) {
     const event = useEvent()
     const config = useRuntimeConfig()

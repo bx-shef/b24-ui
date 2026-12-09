@@ -3,7 +3,7 @@ import { useEvent } from 'nitropack/runtime'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
 import { withTrailingSlash } from 'ufo'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Search Components',
@@ -25,7 +25,7 @@ export default defineMcpTool({
     { search: 'segmented control' },
     { category: 'form', search: 'input' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ category, search, limit }) {
     const event = useEvent()
     const config = useRuntimeConfig()

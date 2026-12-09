@@ -3,7 +3,7 @@ import { createError } from 'h3'
 import { z } from 'zod'
 import { isDocPath, isNotFoundMarkdown, withKnowledgeFrontmatter } from '../../utils/knowledge'
 import { withTrailingSlash, withoutTrailingSlash } from 'ufo'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Documentation Page',
@@ -23,7 +23,7 @@ export default defineMcpTool({
     { path: '/b24ui/docs/components/button/', headings: ['Usage', 'API'] },
     { path: '/b24ui/docs/getting-started/installation/nuxt/' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ path, headings }) {
     let content
     const config = useRuntimeConfig()

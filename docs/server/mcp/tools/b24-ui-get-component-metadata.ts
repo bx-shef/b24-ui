@@ -6,7 +6,7 @@ import { kebabCase } from 'scule'
 import { queryCollection } from '@nuxt/content/server'
 import { normalizeComponentName } from '~~/server/utils/normalizeComponentName'
 import { withTrailingSlash } from 'ufo'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Get Component Metadata',
@@ -26,7 +26,7 @@ export default defineMcpTool({
     { componentName: 'B24Table' },
     { componentName: 'Tabs', full: true }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ componentName, full }) {
     const event = useEvent()
     const config = useRuntimeConfig()

@@ -4,7 +4,7 @@ import { createError } from 'h3'
 import { z } from 'zod'
 import { queryCollection } from '@nuxt/content/server'
 import { findTemplate } from '../../utils/templates'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Шаблон',
@@ -23,7 +23,7 @@ export default defineMcpTool({
     { templateName: 'landing' },
     { templateName: 'Dashboard', framework: 'vue' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ templateName, framework }) {
     const event = useEvent()
 

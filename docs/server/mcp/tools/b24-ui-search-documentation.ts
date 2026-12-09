@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { docSearchResult } from '../../utils/knowledge'
 import { queryCollection } from '@nuxt/content/server'
 import { withTrailingSlash } from 'ufo'
-import { strictInput } from '~~/server/utils/mcpInput'
+import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Search Documentation',
@@ -16,7 +16,7 @@ export default defineMcpTool({
     openWorldHint: false
   },
   inputSchema: strictInput({
-    search: z.string().optional().describe('Search terms to filter pages by title, path, description or keywords. Every term has to match.'),
+    search: z.string().max(200).optional().describe('Search terms to filter pages by title, path, description or keywords. Every term has to match.'),
     section: z.string().optional().describe('Filter by documentation section (e.g., "getting-started", "components", "composables")'),
     limit: z.number().int().min(1).max(500).optional().describe('Maximum number of pages (default: 50)')
   }),
@@ -26,7 +26,7 @@ export default defineMcpTool({
     { search: 'installation' },
     { search: 'color', section: 'getting-started' }
   ],
-  cache: '30m',
+  cache: mcpCache('30m'),
   async handler({ search, section, limit }) {
     const event = useEvent()
     const config = useRuntimeConfig()
