@@ -2,6 +2,8 @@
 
 This file provides guidance for AI coding agents working on the Bitrix24 UI repository.
 
+**Start here:** [docs/project-map.md](docs/project-map.md) — goals, readiness criteria, parts (library, docs site, MCP and skills, playground, 11 template demos — `deploy/templates/README.md`), dependencies, current state and priorities. Update it in the same PR that changes the state (release, demo rollout, a large task, an owner decision). Cross-project goals and roadmap live in [bx-shef/ecosystem](https://github.com/bx-shef/ecosystem).
+
 ## Project Overview
 
 Bitrix24 UI is a component library built on [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/), and [Tailwind Variants](https://www.tailwind-variants.org/). It provides accessible, themeable components for both Nuxt and Vue applications.
@@ -231,7 +233,7 @@ Owner's rule (2026-12-07): the owner does not track numbers. In every report, qu
 
 ## Coordination with sibling repositories
 
-The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk) and [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) — coordinates **only through issues** (owner's rule, 2026-11-29; plan — #116). The format is shared by the family (same rule in b24-icons and b24-js-sdk).
+The BX-SHEF family — this repository, [bx-shef/b24-js-sdk](https://github.com/bx-shef/b24-js-sdk) and [bx-shef/b24-icons](https://github.com/bx-shef/b24-icons) — coordinates **only through issues** (owner's rule, 2026-11-29; current plan — `docs/project-map.md`, audit parent — #304). The format is shared by the family (same rule in b24-icons and b24-js-sdk).
 
 - **Reading** a sibling repository (code, issues, PRs, sites) is always fine; **writing** — only issues and issue comments.
 - **Asking** a sibling: an issue in its repository (or a comment in an existing issue on the topic), in Russian. The first line is the marker
