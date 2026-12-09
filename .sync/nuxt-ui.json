@@ -4134,56 +4134,56 @@
       "summary": "fix(ChatMessages): measure the room against the visible height"
     },
     "37c05bccc199f6a7e5a14be63c194499512a45fe": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "port",
       "summary": "feat(ChatPrompt): a queue kept by the app (queue without v-model: submit/send/remove emits, AI SDK messages); docs chat and playground refactor n/a"
     },
     "50ae642e55723f82b920407d689aa957da03bd74": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "n/a",
       "summary": "docs(templates): update screenshots — upstream's own images; ours are a different set"
     },
     "644410798c9baeceafcc008323bc13916e97b972": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "n/a",
       "summary": "docs: page header copy dropdown replaced by 'open as markdown' in toc — our docs header is our own and keeps its page links"
     },
     "47a797bfa7547d94b4c08b60dc154939ccde3d80": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "port",
       "summary": "feat(Toaster): disableHoverPause and disableWindowBlurPause forwarded to ToastProvider"
     },
     "cfba70ce8b4f5b4dc4a42af826c48d8b9e80cebe": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "port",
       "summary": "fix(Avatar): emoji kept whole in initials from alt"
     },
     "21fb7759ee0398764de96b5b5ce9866c71e3626b": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "port",
       "summary": "fix(NavigationMenu): nested accordions no longer emit/read the top-level modelValue"
     },
     "21bd7f2d99a2a53873c93ed71f1896b7e7a731fb": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "port",
       "summary": "fix(vue): useRuntimeHook is a no-op during SSR in the Vue stubs"
     },
     "d50772ba05ccfed48cc380d1b60afdb2da7d2c64": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "port",
       "summary": "fix(vue): the head plugin creates a server unhead instance during SSR"
     },
     "170890b9d54a94c578913299b22baead8d15ede6": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
       "decision": "port",
       "summary": "docs(skills): the skill no longer tells the agent to add the MCP server itself; points the user to the setup guide"
     }
