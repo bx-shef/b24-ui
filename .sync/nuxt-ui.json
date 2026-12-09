@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "7da2e1aa683dfd3648ab876f210b77810a548586",
+  "cursor": "f43642d48d13b15b6494a76bee9672c6dbe423d8",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4078,6 +4078,12 @@
       "b24ui_sha": "pending-merge",
       "decision": "port",
       "summary": "fix(eslint): keep centering and block-axis utilities with a trailing `!` out of enforce-logical-properties"
+    },
+    "f43642d48d13b15b6494a76bee9672c6dbe423d8": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "fix(CommandPalette/Listbox): empty and loading states render outside the listbox"
     }
   }
 }

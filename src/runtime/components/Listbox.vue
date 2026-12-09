@@ -398,6 +398,7 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
     </ListboxFilter>
 
     <ListboxContent
+      v-if="!props.loading && filteredItems.length"
       data-slot="content"
       v-bind="{ ...pick($attrs, fieldAttrs), ...ariaAttrs }"
       :aria-required="props.required || undefined"
@@ -405,23 +406,8 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
       :aria-labelledby="($attrs['aria-labelledby'] as string | undefined) ?? ($attrs['aria-label'] ? undefined : labelId)"
       :class="b24ui.content({ class: props.b24ui?.content })"
     >
-      <div v-if="props.loading" data-slot="loading" :class="b24ui.loading({ class: props.b24ui?.loading })">
-        <slot name="loading">
-          <Component
-            :is="props.loadingIcon || icons.loading"
-            data-slot="loadingIcon"
-            :class="b24ui.loadingIcon({ class: props.b24ui?.loadingIcon })"
-          />
-        </slot>
-      </div>
-      <div v-else-if="!filteredItems.length" data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
-        <slot name="empty" :search-term="searchTerm">
-          {{ searchTerm ? t('listbox.noMatch', { searchTerm }) : t('listbox.noData') }}
-        </slot>
-      </div>
-
       <ListboxVirtualizer
-        v-else-if="!!props.virtualize"
+        v-if="!!props.virtualize"
         v-slot="{ option: item, virtualItem }"
         :options="(filteredItems as any[])"
         :text-content="(item: any) => get(item, props.labelKey as string)"
@@ -436,5 +422,22 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
         </ListboxGroup>
       </template>
     </ListboxContent>
+
+    <div v-else data-slot="content" :class="b24ui.content({ class: props.b24ui?.content })">
+      <div v-if="props.loading" data-slot="loading" :class="b24ui.loading({ class: props.b24ui?.loading })">
+        <slot name="loading">
+          <Component
+            :is="props.loadingIcon || icons.loading"
+            data-slot="loadingIcon"
+            :class="b24ui.loadingIcon({ class: props.b24ui?.loadingIcon })"
+          />
+        </slot>
+      </div>
+      <div v-else data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
+        <slot name="empty" :search-term="searchTerm">
+          {{ searchTerm ? t('listbox.noMatch', { searchTerm }) : t('listbox.noData') }}
+        </slot>
+      </div>
+    </div>
   </ListboxRoot>
 </template>
