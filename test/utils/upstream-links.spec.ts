@@ -14,13 +14,17 @@ const root = process.cwd()
 const PATTERNS = [
   /bitrix24\.github\.io\/b24ui/,
   /skills add bitrix24\/b24ui/,
-  /github\.com\/bitrix24\/b24ui(?!\/(?:issues|pull)\/\d)/
+  /github\.com\/bitrix24\/b24ui(?!\/(?:issues|pull)\/\d)/,
+  // Шаблоны родителя ставят пакет @bitrix24/…; шаблоны форка — bx-shef/b24-ui-template-* из каталога (#301)
+  /github\.com\/bitrix24\/(?:templates-|starter-b24ui)/
 ]
 
 /** Attribution and history: the migration chapter and a diff from the old module name. */
 const ALLOWED = new Set([
   'docs/content/docs/1.getting-started/3.package.md',
-  'docs/content/docs/4.typography/5.code.md'
+  'docs/content/docs/4.typography/5.code.md',
+  // `sources` каталога — оригиналы шаблонов, атрибуция (#301)
+  'docs/content/templates.yml'
 ])
 
 const files = await glob(['skills/**/*', 'docs/content/**/*', 'AGENTS.md'], {

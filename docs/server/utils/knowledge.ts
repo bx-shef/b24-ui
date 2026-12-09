@@ -56,27 +56,37 @@ export function withIconKnowledge<T extends { name: string, hidden?: boolean }>(
   }
 }
 
-export interface DocPageRow { title?: string | null, description?: string | null, path: string }
+export interface DocPageRow { title?: string | null, description?: string | null, path: string, keywords?: string[] | null }
 
 /** Ответ `b24-ui-search-documentation`: поля контракта и `sourceUrl` у каждой страницы (`url` — прежнее поле). */
 export function docSearchResult(pages: DocPageRow[], options: { baseUrl: string, canonicalUrl: string, search?: string, path?: (path: string) => string }) {
   const slash = options.path ?? ((path: string) => (path.endsWith('/') ? path : `${path}/`))
-  let results = pages.map((page) => {
-    const url = `${options.canonicalUrl}${options.baseUrl}${slash(page.path)}`
-    return { title: page.title, description: page.description, path: `${options.baseUrl}${slash(page.path)}`, url, sourceUrl: url }
-  })
+  let found = pages
 
   if (options.search) {
-    // Как у nuxt/ui: каждое слово запроса должно найтись в заголовке, пути или описании.
-    const terms = options.search.toLowerCase().split(/\s+/).filter(Boolean)
-    results = results.filter((page) => {
-      const haystack = `${page.title ?? ''} ${page.path} ${page.description ?? ''}`.toLowerCase()
+    // Как у nuxt/ui: каждое слово запроса должно найтись в заголовке, пути или описании — и в ключевых
+    // словах страницы: страницы на русском, а агент спрашивает по-английски (#300). «ё» = «е».
+    const fold = (text: string) => text.toLowerCase().replace(/ё/g, 'е')
+    const terms = fold(options.search).split(/\s+/).filter(Boolean)
+    found = pages.filter((page) => {
+      const haystack = fold(`${page.title ?? ''} ${options.baseUrl}${slash(page.path)} ${page.description ?? ''} ${(page.keywords ?? []).join(' ')}`)
       return terms.every(term => haystack.includes(term))
     })
   }
 
+  const results = found.map((page) => {
+    const url = `${options.canonicalUrl}${options.baseUrl}${slash(page.path)}`
+    return { title: page.title, description: page.description, path: `${options.baseUrl}${slash(page.path)}`, url, sourceUrl: url }
+  })
+
   return { ...uiMeta(), pages: results.sort((a, b) => a.path.localeCompare(b.path)), total: results.length }
 }
+
+/** Заглушка «страницы нет» маршрута /raw/…md: тот же frontmatter, что у неё (bx-shef/b24-ui#300). */
+export const NOT_FOUND_FRONTMATTER = '---\ntitle: Not Found\n---\n'
+
+/** Markdown — заглушка «страницы нет», а не страница. */
+export const isNotFoundMarkdown = (md: string) => md.startsWith(NOT_FOUND_FRONTMATTER)
 
 /** Путь страницы документации из аргумента инструмента: `/docs/…` (с префиксом сайта или без), без `..` и `//`. */
 export function isDocPath(path: string, baseUrl = ''): boolean {

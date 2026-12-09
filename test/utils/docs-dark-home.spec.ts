@@ -45,15 +45,16 @@ describe('главная: контраст в светлой и тёмной т�
 })
 
 describe('ChatMessage (тема библиотеки): текст пузыря «message» в тёмной теме', () => {
+  // #312: пузырь берёт цвета из токенов во всех темах, без `dark:` и без hex
   const content = String((chatMessage.variants.variant.message as { content: string }).content)
 
   it('основной цвет текста темы, а не зелёный tinted-success-content на зелёном фоне', () => {
-    expect(content).toContain('dark:[--b24ui-default-color:var(--ui-color-design-plain-content)]')
-    expect(content).not.toContain('dark:[--b24ui-default-color:var(--ui-color-design-tinted-success-content)]')
+    expect(content).toContain('[--b24ui-default-color:var(--ui-color-design-plain-content)]')
+    expect(content).not.toContain('tinted-success-content')
   })
 
-  it('фон и рамка пузыря в тёмной теме — прежние', () => {
-    expect(content).toContain('dark:[--b24ui-default-background:var(--ui-color-design-tinted-success-bg)]')
-    expect(content).toContain('dark:[--b24ui-default-border-color:var(--ui-color-design-tinted-success-stroke)]')
+  it('фон и рамка пузыря — токены tinted-success', () => {
+    expect(content).toContain('[--b24ui-default-background:var(--ui-color-design-tinted-success-bg)]')
+    expect(content).toContain('[--b24ui-default-border-color:var(--ui-color-design-tinted-success-stroke)]')
   })
 })

@@ -39,19 +39,19 @@
 Нужны Vue 3.5+ и Tailwind CSS 4.
 
 ```bash
-pnpm add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+pnpm add @bxshefby/b24ui-nuxt tailwindcss
 ```
 
 ```bash
-yarn add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+yarn add @bxshefby/b24ui-nuxt tailwindcss
 ```
 
 ```bash
-npm install @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+npm install @bxshefby/b24ui-nuxt tailwindcss
 ```
 
 ```bash
-bun add @bxshefby/b24ui-nuxt @bitrix24/b24icons-vue tailwindcss
+bun add @bxshefby/b24ui-nuxt tailwindcss
 ```
 
 Приложение уже стоит на пакете родительского проекта? Переход — [Имя пакета](https://b24-ui.bx-shef.by/docs/getting-started/package/).
