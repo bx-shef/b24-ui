@@ -1,0 +1,29 @@
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+// #303: браузерная подсветка MDC включается заранее, иначе длинный код уходит в адрес GET и получает 414.
+const root = resolve(__dirname, '../..')
+const plugin = readFileSync(join(root, 'docs/app/plugins/mdc-highlighter.client.ts'), 'utf-8')
+
+function mdcRuntime(): string {
+  const pnpm = join(root, 'node_modules/.pnpm')
+  const dir = readdirSync(pnpm).find(d => d.startsWith('@nuxtjs+mdc@'))
+  return readFileSync(join(pnpm, dir!, 'node_modules/@nuxtjs/mdc/dist/runtime/highlighter/rehype-nuxt.js'), 'utf-8')
+}
+
+describe('docs: MDC highlights code in the browser', () => {
+  it('sets the flag MDC reads, before other plugins', () => {
+    expect(plugin).toMatch(/sessionStorage\.setItem\(MDC_HIGHLIGHTER_KEY, 'browser'\)/)
+    expect(plugin).toMatch(/MDC_HIGHLIGHTER_KEY = 'mdc-shiki-highlighter'/)
+    expect(plugin).toMatch(/enforce: 'pre'/)
+  })
+
+  it('MDC still reads that flag (an upgrade that drops it brings the 414 back)', () => {
+    expect(mdcRuntime()).toContain('window.sessionStorage.getItem("mdc-shiki-highlighter") === "browser"')
+  })
+
+  it('the server keeps its highlight route', () => {
+    expect(readFileSync(join(root, 'docs/nuxt.config.ts'), 'utf-8')).toMatch(/noApiRoute: false/)
+  })
+})
