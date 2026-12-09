@@ -46,17 +46,23 @@ describe('навык b24-ui-nuxt: без противоречий (#301, п. 6�
     expect(conventions).not.toMatch(/git clone https:\/\/github\.com\/[\w-]+\/[\w-]*template/)
   })
 
-  it('число компонентов везде одно и не больше настоящего', () => {
-    const files = ['README.md', 'skills/b24-ui-nuxt/SKILL.md', 'skills/b24-ui-nuxt/references/components.md', 'skills/index.json', 'docs/content/index.yml', 'docs/content/docs/1.getting-started/1.index.md', 'docs/content/docs/2.components/0.index.md', 'docs/content/docs/1.getting-started/7.ai/3.skills.md']
-    const counts = new Set(files.flatMap(f => [...read(f).matchAll(/(\d{2,3})\+ (?:доступных )?(?:Vue-)?компонент/g)].map(m => Number(m[1]))))
+  it('число компонентов везде одно и не больше настоящего (навык, документация, llms.txt, /raw)', () => {
+    const roots = ['skills', 'docs/content', 'docs/app', 'docs/server', 'docs/shared']
+    const files = ['README.md', 'docs/nuxt.config.ts', ...roots.flatMap(dir => readdirSync(resolve(process.cwd(), dir), { recursive: true, encoding: 'utf-8' })
+      .filter(f => /\.(?:md|json|ts|vue|yml)$/.test(f))
+      .map(f => `${dir}/${f}`))]
+    const counts = new Set(files.flatMap(f => [...read(f).matchAll(/(\d{2,3})\+ [^.\n]{0,45}?компонент/g)].map(m => Number(m[1]))))
     expect(counts.size).toBe(1)
     const components = readdirSync(resolve(process.cwd(), 'src/runtime/components')).filter(f => f.endsWith('.vue')).length
     expect([...counts][0]).toBeLessThanOrEqual(components)
   })
 
-  it('цветовая схема: Nuxt — preference, Vue — value из @bxshefby/b24ui-nuxt/composables', () => {
-    expect(conventions).toContain('colorMode.preference = v')
+  it('цветовая схема: и в Nuxt, и во Vue выбор пишется в preference — value только для чтения', () => {
+    expect(read('src/runtime/composables/color-mode/useColorMode.ts')).not.toMatch(/set value\(/)
     expect(conventions).toContain('import { useColorMode } from \'@bxshefby/b24ui-nuxt/composables\'')
-    expect(conventions).toContain('colorMode.value = v')
+    expect(conventions.match(/colorMode\.preference = v/g)).toHaveLength(2)
+    for (const doc of [conventions, read('docs/content/docs/1.getting-started/6.integrations/3.color-mode/2.vue.md')]) {
+      expect(doc).not.toMatch(/colorMode\.value =[^=]/)
+    }
   })
 })

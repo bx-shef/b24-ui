@@ -317,7 +317,7 @@ const isDark = computed({
 </template>
 ```
 
-Во Vue (Vite) — из `@bxshefby/b24ui-nuxt/composables`; у него нет `preference`, схема пишется прямо в `colorMode.value` (режимы: `light`, `dark`, `edge-light`, `edge-dark`, `auto`):
+Во Vue (Vite) — из `@bxshefby/b24ui-nuxt/composables`. Выбор так же пишется в `colorMode.preference` (`light`, `dark`, `edge-light`, `edge-dark`, `system`); `colorMode.value` — только для чтения, это схема, которая применена сейчас:
 
 ```vue
 <script setup lang="ts">
@@ -328,7 +328,7 @@ const colorMode = useColorMode()
 
 const isDark = computed({
   get: () => colorMode.value === 'dark',
-  set: (v) => { colorMode.value = v ? 'dark' : 'light' }
+  set: (v) => { colorMode.preference = v ? 'dark' : 'light' }
 })
 </script>
 
