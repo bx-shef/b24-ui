@@ -12,6 +12,9 @@ keywords:
   - всплывающее окно
   - bottom sheet
   - шторка
+  - адаптивное окно
+  - responsive
+  - mobile
 links:
   - label: GitHub
     iconName: GitHubIcon
