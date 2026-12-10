@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { addVueImports } from '../../app/utils/vue-imports'
 import { fencedBlock, pipeTable } from './markdown'
 import json5 from 'json5'
 import { camelCase } from 'scule'
@@ -101,6 +102,19 @@ function replaceNodeWithMarkdown(node: any[], markdown: string) {
   node[1] = {}
   node[2] = markdown
   node.length = 3
+}
+
+function replaceExample(node: any[], lang: string, code: string, filename?: string) {
+  const vue = lang === 'vue' ? addVueImports(code) : code
+  if (vue === code) {
+    replaceNodeWithPre(node, lang, code, filename)
+    return
+  }
+
+  replaceNodeWithMarkdown(node, [
+    '**Nuxt:**', fencedBlock(code, lang, filename),
+    '**Vue:**', fencedBlock(vue, lang, filename)
+  ].join('\n\n'))
 }
 
 function visitAndReplace(doc: Document, type: string, handler: (node: any[]) => void) {
@@ -440,7 +454,7 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
       prose
     })
 
-    replaceNodeWithPre(node, prose ? 'mdc' : 'vue', code)
+    replaceExample(node, prose ? 'mdc' : 'vue', code)
   })
 
   visitAndReplace(doc, 'component-props', (node) => {
@@ -514,7 +528,7 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
     try {
       const component = getComponentExample(name)
       if (component) {
-        replaceNodeWithPre(node, lang, component.code, `${propsName}.vue`)
+        replaceExample(node, lang, component.code, `${propsName}.vue`)
       }
     } catch (error) {
       console.error(error, name) // components[name], components
