@@ -570,7 +570,7 @@
     --ui-btn-background: var(--ui-color-design-filled-bg);
     --ui-btn-border-color: var(--ui-color-design-filled-stroke);
     --ui-btn-border-width: var(--ui-design-filled-stroke-weight);
-    --ui-btn-color: var(--ui-color-design-filled-content);
+    --ui-btn-color: var(--ui-color-base-black-fixed);
     --ui-btn-split-divider-color: var(--ui-color-design-filled-content-divider);
   }
 
