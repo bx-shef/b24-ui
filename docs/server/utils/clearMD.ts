@@ -16,16 +16,27 @@ function outsideCode(text: string, fn: (text: string) => string): string {
   let output = ''
   let cursor = 0
   let open: { start: number, fence: string, depth: number } | undefined
-  for (const match of text.matchAll(/^((?: {0,3}>[ \t]?)*?) {0,3}(`{3,}|~{3,})([^\r\n]*)/gm)) {
-    const depth = match[1]!.split('>').length - 1
-    const fence = match[2]!
-    const rest = match[3]!
+  let offset = 0
+  for (const line of text.split(/(?<=\n)/)) {
+    const start = offset
+    offset += line.length
+    const prefix = /^(?: {0,3}>[ \t]?)+/.exec(line)?.[0] || ''
+    const depth = prefix.split('>').length - 1
+    if (open && depth < open.depth) {
+      output += text.slice(open.start, start)
+      open = undefined
+      cursor = start
+    }
+    const match = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)/.exec(line.slice(prefix.length))
+    if (!match) continue
+    const fence = match[1]!
+    const rest = match[2]!
     if (!open) {
       if (fence[0] === '`' && rest.includes('`')) continue
-      output += fn(text.slice(cursor, match.index))
-      open = { start: match.index, fence, depth }
+      output += fn(text.slice(cursor, start))
+      open = { start, fence, depth }
     } else if (depth === open.depth && fence[0] === open.fence[0] && fence.length >= open.fence.length && !rest.trim()) {
-      cursor = match.index + match[0].length
+      cursor = offset
       output += text.slice(open.start, cursor)
       open = undefined
     }
