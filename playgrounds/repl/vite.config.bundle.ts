@@ -17,9 +17,12 @@ export default defineConfig({
   publicDir: false,
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/entry.ts'),
+      entry: {
+        'bitrix24-b24ui': resolve(__dirname, 'src/entry.ts'),
+        'bitrix24-b24ui.locale': resolve(__dirname, '../../src/runtime/locale/index.ts')
+      },
       formats: ['es'],
-      fileName: 'bitrix24-b24ui'
+      fileName: (_format, entryName) => `${entryName}.js`
     },
     outDir: resolve(__dirname, 'public'),
     emptyOutDir: false,
@@ -31,7 +34,7 @@ export default defineConfig({
           vue: 'Vue'
         },
         assetFileNames: 'bitrix24-b24ui.[ext]',
-        inlineDynamicImports: true
+        chunkFileNames: 'bitrix24-b24ui.[hash].js'
       }
     }
   }
