@@ -567,8 +567,8 @@
 
   /* region default button color */
   .ui-btn.--air.--style-filled {
-    --ui-btn-background: var(--ui-color-accent-main-primary-alt);
-    --ui-btn-border-color: var(--ui-color-accent-main-primary-alt);
+    --ui-btn-background: var(--b24ui-btn-filled-background, var(--ui-color-accent-main-primary-alt));
+    --ui-btn-border-color: var(--ui-btn-background);
     --ui-btn-border-width: var(--ui-design-filled-stroke-weight);
     --ui-btn-color: var(--ui-color-design-filled-content);
     --ui-btn-split-divider-color: var(--ui-color-design-filled-content-divider);
