@@ -105,7 +105,7 @@ function replaceNodeWithMarkdown(node: any[], markdown: string) {
 }
 
 function replaceExample(node: any[], lang: string, code: string, filename?: string) {
-  if (lang === 'vue' && /\b(?:useAppConfig|useAsyncData|useLazyFetch|useFetch|useNuxtApp)\s*\(/.test(code)) {
+  if (lang === 'vue' && /\b(?:useAppConfig|useRuntimeConfig|use(?:Lazy)?(?:AsyncData|Fetch)|useNuxtApp)\s*[(<]/.test(code)) {
     replaceNodeWithMarkdown(node, `**Nuxt:**\n\n${fencedBlock(code, lang, filename)}`)
     return
   }
