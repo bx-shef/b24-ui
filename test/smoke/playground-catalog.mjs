@@ -34,13 +34,7 @@ async function checkPreview(url) {
     // Vue reports some setup/async errors after mount.
     await preview.waitForTimeout(350)
     if (await error.isVisible()) throw new Error(await error.textContent())
-    const editor = preview.locator('.cm-content').first()
-    await editor.press('Control+a')
-    const loaded = await editor.evaluate((element) => {
-      const clipboardData = new DataTransfer()
-      element.dispatchEvent(new ClipboardEvent('copy', { bubbles: true, cancelable: true, clipboardData }))
-      return clipboardData.getData('text/plain')
-    })
+    const loaded = await preview.locator('.CodeMirror').first().evaluate(element => element.CodeMirror.getValue())
     if (loaded.trim() !== code.trim()) throw new Error('Editor did not load the linked example')
   } finally {
     await preview.close()
