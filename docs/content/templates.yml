@@ -136,12 +136,12 @@ items:
     framework: nuxt
     description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
-    revision: de9e83197e965740f1d43ef3010444aa92b0a934
+    revision: e88210772613ee4683cce29854e6ab5576354a56
     agent_notes:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
       - 'Основное действие для проверки: перейти на /offers и отправить форму.'
     image: /assets/templates/business/landing.webp
-    uiVersion: 2.21.1
+    uiVersion: 2.22.0
     sources:
       - https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0
     links:
@@ -158,7 +158,7 @@ items:
         to: https://landing.templates.bx-shef.by/renovation
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-landing/tree/de9e83197e965740f1d43ef3010444aa92b0a934
+        to: https://github.com/bx-shef/b24-ui-template-landing/tree/e88210772613ee4683cce29854e6ab5576354a56
         target: _blank
   - title: 'SaaS'
     id: saas
