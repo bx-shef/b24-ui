@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FileUploadItem } from '@bxshefby/b24ui-nuxt'
+import { onScopeDispose } from 'vue'
 import { useIntervalFn } from '@vueuse/core'
 
 interface UploadFileItem extends FileUploadItem {
