@@ -668,7 +668,7 @@
     --ui-btn-background: var(--ui-color-design-filled-success-bg);
     --ui-btn-border-color: var(--ui-color-design-filled-success-stroke);
     --ui-btn-border-width: var(--ui-design-filled-success-stroke-weight);
-    --ui-btn-color: var(--ui-color-design-filled-success-content);
+    --ui-btn-color: var(--ui-color-base-black-fixed);
     --ui-btn-split-divider-color: var(--ui-color-design-filled-success-content-divider);
   }
 
@@ -676,7 +676,7 @@
     --ui-btn-background: var(--ui-color-design-filled-alert-bg);
     --ui-btn-border-color: var(--ui-color-design-filled-alert-stroke);
     --ui-btn-border-width: var(--ui-design-filled-success-stroke-weight);
-    --ui-btn-color: var(--ui-color-design-filled-alert-content);
+    --ui-btn-color: var(--ui-color-base-black-fixed);
     --ui-btn-split-divider-color: var(--ui-color-design-filled-alert-content-divider);
   }
 

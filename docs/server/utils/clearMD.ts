@@ -141,8 +141,10 @@ export function clearMD(content: string): string {
 
   result = fixBr(result)
   result = clearLangTsType(result)
-  result = convertHtmlTablesToMarkdown(result)
-  result = outsideCode(result, text => cleanSpaces(clearNewLine(clearTags(text))))
+  result = outsideCode(result, (text) => {
+    const tables = convertHtmlTablesToMarkdown(text)
+    return cleanSpaces(clearNewLine(clearTags(tables)))
+  })
 
   return result
 }

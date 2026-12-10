@@ -6,9 +6,9 @@
 
 | Задача | Компонент | Документация | Почему |
 |---|---|---|---|
-| Диалог подтверждения, сфокусированная задача, форма | `B24Modal` | [modal.md](https://b24-ui.bx-shef.by/raw/docs/components/modal.md) | Блокирует страницу, по центру, забирает фокус |
-| Панель сведений, настройки, второстепенное содержимое | `B24Slideover` | [slideover.md](https://b24-ui.bx-shef.by/raw/docs/components/slideover.md) | Выезжает от края, прерывает работу меньше, чем модальное окно |
-| Нижняя шторка, ориентированная на мобильные | `B24Drawer` | [drawer.md](https://b24-ui.bx-shef.by/raw/docs/components/drawer.md) | Привычный на мобильных приём, закрывается свайпом |
+| Диалог подтверждения, сфокусированная задача, форма | `B24Modal` | [modal.md](https://b24-ui.bx-shef.by/raw/docs/components/modal.md) | Удерживает фокус. От 768 CSS px по центру, на телефоне снизу |
+| Панель сведений, настройки, второстепенное содержимое | `B24Slideover` | [slideover.md](https://b24-ui.bx-shef.by/raw/docs/components/slideover.md) | На телефоне открывается расширенной нижней шторкой |
+| Шторка с жестом перетаскивания | `B24Drawer` | [drawer.md](https://b24-ui.bx-shef.by/raw/docs/components/drawer.md) | Привычный на мобильных приём, закрывается свайпом |
 | Контекстная информация, привязанная к элементу-триггеру | `B24Popover` | [popover.md](https://b24-ui.bx-shef.by/raw/docs/components/popover.md) | Без затемнения, позиционируется относительно триггера |
 | Простая подсказка при наведении | `B24Tooltip` | [tooltip.md](https://b24-ui.bx-shef.by/raw/docs/components/tooltip.md) | Неинтерактивная, только при наведении или фокусе |
 

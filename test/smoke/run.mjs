@@ -308,6 +308,32 @@ try {
       const mask = style.maskImage || style.webkitMaskImage || ''
       return { width: box.width, svg: el.tagName.toLowerCase() === 'svg' || !!el.querySelector('svg'), mask: mask !== '' && mask !== 'none' }
     }).catch(error => ({ error: error.message }))
+    for (const mode of ['light', 'dark', 'edge-light', 'edge-dark']) {
+      const surface = page.locator(`[data-contrast="${mode}"]`)
+      const selectors = ['button:has-text("Success")', 'button:has-text("Alert")']
+      if (!mode.startsWith('edge-')) selectors.push('p', '[data-slot="headCell"]', '[data-slot="cellWeek"]')
+      for (const selector of selectors) {
+        const ratio = await surface.locator(selector).first().evaluate((element) => {
+          const label = element.querySelector('[data-slot="labelInner"]') || element
+          let background = label
+          while (background && getComputedStyle(background).backgroundColor === 'rgba(0, 0, 0, 0)') {
+            background = background.parentElement
+          }
+          // Filled buttons and the light/dark fixture surfaces have opaque sRGB backgrounds.
+          function luminance(rgb) {
+            const channels = rgb.match(/^rgb\((\d+), (\d+), (\d+)\)$/)
+            if (!channels) throw new Error(`Expected opaque RGB, got ${rgb}`)
+            const [r, g, b] = channels.slice(1).map(value => Number(value) / 255)
+              .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+          }
+          const fg = luminance(getComputedStyle(label).color)
+          const bg = luminance(getComputedStyle(background).backgroundColor)
+          return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+        })
+        check(`${mode} ${selector} contrast ≥ 4.5:1`, ratio >= 4.5, ratio.toFixed(2))
+      }
+    }
     await page.getByTestId('press').click()
     // Playwright's locator method, not the DOM property the rule is about.
     // eslint-disable-next-line unicorn/prefer-dom-node-text-content
