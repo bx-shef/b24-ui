@@ -31,8 +31,7 @@ export function getPlaygroundUrl(code: string, site: PlaygroundSite = {}): strin
 
 /** A single-file Vue preview cannot load the host app's server APIs or sibling files. */
 export function getExamplePlaygroundUrl(code: string, site: PlaygroundSite = {}): string | null {
-  const script = code.match(/<script\b[^>]*>([\s\S]*?)<\/script>/i)?.[1] ?? ''
-  if (/\b(?:useAppConfig|useRuntimeConfig|use(?:Lazy)?(?:AsyncData|Fetch)|useNuxtApp|queryCollection)\s*[(<]/.test(script)) return null
-  if (/\bfrom\s*['"](?:\.{1,2}\/|~\/|@\/|#)/.test(script)) return null
+  if (/\b(?:useAppConfig|useRuntimeConfig|use(?:Lazy)?(?:AsyncData|Fetch)|useNuxtApp|queryCollection)\s*[(<]/.test(code)) return null
+  if (/\bfrom\s*['"](?:\.{1,2}\/|~\/|@\/|#)/.test(code)) return null
   return getPlaygroundUrl(code, site)
 }
