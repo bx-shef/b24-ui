@@ -113,7 +113,7 @@ const ariaLabel = computed(() => {
 // Observe the menu itself: its theme can hide it at a custom breakpoint.
 const menuElement = shallowRef<HTMLElement>()
 useResizeObserver(menuElement, () => {
-  if (open.value && menuElement.value && getComputedStyle(menuElement.value).display === 'none') {
+  if (open.value && menuElement.value?.isConnected && menuElement.value.getClientRects().length === 0) {
     open.value = false
   }
 })
