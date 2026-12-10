@@ -29,11 +29,11 @@ export default {
     ].join(' '),
     wrapper: '',
     body: [
-      'size-full',
+      'w-full min-h-0',
       'flex-1 overflow-y-auto pb-2.5 px-5'
     ].join(' '),
     footer: [
-      'absolute inset-x-0 bottom-0',
+      'mt-auto shrink-0',
       'base-mode',
       'bg-(--ui-color-bg-content-primary)',
       'flex items-center justify-center gap-2.5', //
@@ -58,9 +58,7 @@ export default {
   },
   variants: {
     useFooter: {
-      true: {
-        body: 'mb-[64px]'
-      }
+      true: ''
     },
     overlayBlur: {
       auto: {
@@ -251,11 +249,11 @@ export default {
     // endregion ////
     // region sheet (#298) ////
     {
-      // the footer grows by the safe area beyond its 13px padding: the body clears it by as much
+      // The footer owns the safe area when present.
       sheet: true,
       useFooter: true,
       class: {
-        body: 'max-md:mb-[calc(64px_+_max(0px,env(safe-area-inset-bottom)_-_13px))]! max-md:pb-2.5!'
+        body: 'max-md:pb-2.5!'
       }
     },
     {

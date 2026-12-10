@@ -117,6 +117,15 @@ step(`${site}: служебные адреса (${base})`)
   const raw = await get(profile.raw.path)
   verdict(`${profile.raw.path} — 200, Markdown${profile.raw.required ? '' : ' (необязателен)'}`, profile.raw.required, raw, isMarkdown(raw))
 
+  if (site === 'ui') {
+    for (const suffix of ['', '.md']) {
+      const missing = await get(`/raw/docs/site-contract-missing-page${suffix}`)
+      check('Отсутствующая raw-страница возвращает Markdown и HTTP 404', missing.status === 404
+      && missing.type.includes('text/markdown') && missing.text.includes('# Page Not Found')
+      && missing.text.includes('/sitemap.md'), `${suffix || '(без расширения)'}: ${missing.status} ${missing.type}`)
+    }
+  }
+
   if (profile.llms.ownLinks) {
     const links = ownLinks(llmsText, origin)
     const broken = []
