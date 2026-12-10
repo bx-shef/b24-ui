@@ -20,6 +20,7 @@
 // config file wins over the rc.
 export default defineNuxtConfig({
   modules: ['@bxshefby/b24ui-nuxt'],
+  css: ['~/assets/css/main.css'],
   devtools: { enabled: false },
   experimental: { normalizeComponentNames: true },
   compatibilityDate: '2024-07-09'

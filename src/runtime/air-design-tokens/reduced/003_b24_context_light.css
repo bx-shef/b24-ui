@@ -18,7 +18,7 @@
   :root, :host, .light, .base-mode {
     --b24ui-typography-legend-color: var(--ui-color-design-plain-na-content);
     --b24ui-typography-label-color: var(--ui-color-design-plain-content);
-    --b24ui-typography-description-color: var(--ui-color-design-plain-na-content);
+    --b24ui-typography-description-color: var(--ui-color-base-2);
     --b24ui-icon-color: var(--ui-color-base-5);
     --b24ui-icon-color-secondary: var(--ui-color-design-tinted-content-icon-secondary);
     --b24ui-icon-color-secondary-hover: color-mix(in srgb,var(--ui-color-design-tinted-content-icon-secondary) 100%,var(--ui-color-bg-state-hover-default-overlay-hex) var(--ui-color-bg-state-hover-default-overlay-opacity));
@@ -65,15 +65,15 @@
     --ui-color-design-filled-success-bg: var(--ui-color-accent-main-success);
     --ui-color-design-filled-success-stroke: var(--ui-color-accent-main-success);
     --ui-design-filled-success-stroke-weight: 0px;
-    --ui-color-design-filled-success-content: var(--ui-color-base-white-fixed);
-    --ui-color-design-filled-success-content-icon: var(--ui-color-base-white-fixed);
+    --ui-color-design-filled-success-content: var(--ui-color-base-black-fixed);
+    --ui-color-design-filled-success-content-icon: var(--ui-color-base-black-fixed);
     --ui-color-design-filled-success-content-divider: #ffffff3d;
     --ui-color-design-filled-alert-bg: var(--ui-color-accent-main-alert);
     --ui-color-design-filled-alert-stroke: var(--ui-color-accent-main-alert);
     --ui-design-filled-alert-stroke-weight: 0px;
-    --ui-color-design-filled-alert-content: var(--ui-color-base-white-fixed);
+    --ui-color-design-filled-alert-content: var(--ui-color-base-black-fixed);
     --ui-color-design-filled-alert-content-secondary: #ffffffb3;
-    --ui-color-design-filled-alert-content-icon: var(--ui-color-base-white-fixed);
+    --ui-color-design-filled-alert-content-icon: var(--ui-color-base-black-fixed);
     --ui-color-design-filled-alert-content-icon-secondary: var(--ui-color-red-25);
     --ui-color-design-filled-alert-content-divider: #ffffff3d;
     --ui-color-design-filled-warning-bg: var(--ui-color-accent-main-warning);
