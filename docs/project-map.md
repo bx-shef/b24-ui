@@ -46,7 +46,7 @@
 | Сайт документации | `docs/` (Nuxt), образ `docs-image.yml` | <https://b24-ui.bx-shef.by>. Каждый push в `main` → ghcr → Watchtower |
 | MCP и навыки | `docs/server/mcp/` (13 инструментов, ресурсы, промпты), `skills/b24-ui-nuxt`, `/.well-known/skills/`, `llms.txt`, `/raw/…md` | Вместе с сайтом |
 | Песочница | `/play/` в образе сайта, `playgrounds/` | Вместе с сайтом |
-| Каталог шаблонов | `docs/content/templates.yml` — единственный манифест: репозиторий, `revision`, `uiVersion`. Демо собирает `deploy/templates/` ([README](../deploy/templates/README.md)) | `*.templates.bx-shef.by`. Push в ветку `staging/mock-first-templates-116` = выкладка демо, `/template-build.json` на каждом демо |
+| Каталог шаблонов | `docs/content/templates.yml` — единственный манифест: репозиторий, `revision`, `uiVersion`. Демо собирает `deploy/templates/` ([README](../deploy/templates/README.md)) | `*.templates.bx-shef.by`. Слияние изменений манифеста или сборки в `main` запускает выкладку демо, `/template-build.json` на каждом демо |
 | Кнопка «Начать с шаблона» | `docs/shared/templateStart.ts`, `/vibecoding/`, MCP-промпт `b24-ui-setup-project-with-template` — один генератор | Вместе с сайтом |
 | Проверки | `ci.yml`, `site-contract.yml`, `smoke.yml`, `template-images.yml`, `dependency-review.yml`, `pr-title.yml` | Обязательные для PR: `ci`, заголовок, зависимости |
 

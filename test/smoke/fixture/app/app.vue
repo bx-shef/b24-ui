@@ -42,6 +42,7 @@
     <section v-for="mode in ['light', 'dark', 'edge-light', 'edge-dark']" :key="mode" :class="mode">
       <div class="bg-default" :data-contrast="mode">
         <p class="text-description">Secondary text</p>
+        <B24Button color="air-primary" label="Primary" />
         <B24Button color="air-primary-success" label="Success" />
         <B24Button color="air-primary-alert" label="Alert" />
         <B24Calendar v-if="!mode.startsWith('edge-')" week-numbers />
