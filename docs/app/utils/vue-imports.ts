@@ -21,6 +21,7 @@ const AUTO_IMPORTS: Record<string, string[]> = {
     'defineModel',
     'useId'
   ],
+  'vue-router': ['useRoute', 'useRouter'],
   '@vueuse/core': [
     // @memo we use auto import
     // 'useColorMode',
