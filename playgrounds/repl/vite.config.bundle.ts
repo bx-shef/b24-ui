@@ -19,6 +19,7 @@ export default defineConfig({
     lib: {
       entry: {
         'bitrix24-b24ui': resolve(__dirname, 'src/entry.ts'),
+        'bitrix24-b24ui.ai-sdk': resolve(__dirname, 'src/ai-sdk.ts'),
         'bitrix24-b24ui.locale': resolve(__dirname, '../../src/runtime/locale/index.ts')
       },
       formats: ['es'],

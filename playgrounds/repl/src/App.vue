@@ -40,7 +40,7 @@ const builtinImportMap = computed(() => ({
     '@tiptap/extension-emoji': 'https://esm.sh/@tiptap/extension-emoji@3.33.0',
     '@tiptap/extension-text-align': 'https://esm.sh/@tiptap/extension-text-align@3.33.0',
     '@vueuse/integrations/useSortable': 'https://esm.sh/@vueuse/integrations@14.4.0/useSortable?external=vue',
-    'ai': 'https://esm.sh/ai@7.0.184',
+    'ai': './bitrix24-b24ui.ai-sdk.js',
     'motion-v': 'https://esm.sh/motion-v@2.13.0?external=vue',
     'valibot': 'https://esm.sh/valibot@1.5.0',
     'maska/vue': 'https://esm.sh/maska@3.2.2/vue?external=vue',
