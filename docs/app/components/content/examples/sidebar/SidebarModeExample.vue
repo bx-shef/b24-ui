@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { NavigationMenuItem, SidebarProps } from '@bxshefby/b24ui-nuxt'
 
-// В примере пропсы игнорируем
-defineProps<Pick<SidebarProps, 'mode'>>()
+defineProps<{
+  mode?: SidebarProps['mode']
+}>()
 
 const open = ref(true)
 

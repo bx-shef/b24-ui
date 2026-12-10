@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
+import { addVueImports } from '../../docs/app/utils/vue-imports'
 import { inflateSync } from 'node:zlib'
 import { getPlaygroundBase, getPlaygroundUrl } from '../../docs/app/utils/playground'
 
@@ -55,7 +56,7 @@ describe('docs playground: песочница родителя не вернул
   })
 
   it('кнопка примеров строит адрес от настроек сайта', () => {
-    expect(read('docs/app/components/content/ComponentExampleBody.vue')).toContain('getPlaygroundUrl(addVueImports(rawCode), config.public)')
+    expect(read('docs/app/components/content/ComponentExampleBody.vue')).toContain('getExamplePlaygroundUrl(addVueImports(rawCode), config.public)')
     expect(read('docs/app/components/content/ComponentCodeBody.vue')).toContain('runtimeConfig.public')
   })
 })
@@ -123,4 +124,11 @@ describe('docs playground: интерфейс по-русски', () => {
     expect(app).not.toContain('Open on GitHub')
     expect(app).toContain(':locale="ru"')
   })
+})
+
+it('adds Vue imports with setup before or after lang', () => {
+  for (const tag of ['<script setup lang="ts">', '<script lang="ts" setup>']) {
+    const code = `${tag}\nconst value = ref(false)\n</script>`
+    expect(addVueImports(code)).toContain(`${tag}\nimport { ref } from 'vue'`)
+  }
 })
