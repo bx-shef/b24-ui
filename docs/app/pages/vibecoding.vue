@@ -45,7 +45,6 @@ watch(siteFramework, (value) => {
   framework.value = value === 'vue' ? 'vue' : 'nuxt'
 })
 
-const frameworkItems = [{ label: 'Nuxt', value: 'nuxt' }, { label: 'Vue', value: 'vue' }]
 function onFramework(value: string | number) {
   framework.value = value === 'vue' ? 'vue' : 'nuxt'
   setFramework(framework.value, 'vibecoding')
@@ -131,15 +130,7 @@ function iconOf(name?: string) {
           </p>
 
           <div v-if="section.id === 'template'" class="flex flex-col gap-4">
-            <B24Tabs
-              :model-value="framework"
-              :items="frameworkItems"
-              :content="false"
-              size="md"
-              class="w-48"
-              aria-label="Фреймворк"
-              @update:model-value="onFramework"
-            />
+            <FrameworkTabs v-model="framework" source="vibecoding" />
             <B24RadioGroup
               v-model="templateId"
               :items="templateItems"
