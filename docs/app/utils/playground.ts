@@ -28,3 +28,11 @@ export function getPlaygroundUrl(code: string, site: PlaygroundSite = {}): strin
   const binary = strFromU8(zipped, true)
   return `${getPlaygroundBase(site)}#${btoa(binary)}`
 }
+
+/** A single-file Vue preview cannot load the host app's server APIs or sibling files. */
+export function getExamplePlaygroundUrl(code: string, site: PlaygroundSite = {}): string | null {
+  const script = code.match(/<script\b[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? ''
+  if (/\b(?:useAppConfig|useRuntimeConfig|use(?:Lazy)?(?:AsyncData|Fetch)|useNuxtApp|queryCollection)\s*[(<]/.test(script)) return null
+  if (/\bfrom\s*['"](?:\.{1,2}\/|~\/|@\/|#)/.test(script)) return null
+  return getPlaygroundUrl(code, site)
+}

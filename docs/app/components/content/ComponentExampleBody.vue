@@ -170,7 +170,7 @@ const optionsValues = ref(props.options?.reduce((acc, option) => {
 const playgroundUrl = computed(() => {
   const rawCode = data.value?.code
   if (!rawCode) return null
-  return getPlaygroundUrl(addVueImports(rawCode), config.public)
+  return getExamplePlaygroundUrl(addVueImports(rawCode), config.public)
 })
 
 const urlSearchParams = computed(() => {
