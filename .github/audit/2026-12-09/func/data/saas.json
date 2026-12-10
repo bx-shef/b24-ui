@@ -1,0 +1,276 @@
+{
+  "desktop": {
+    "home": {
+      "st": 200,
+      "h1": "Управляйте выездным сервисом в Битрикс24",
+      "cta": [
+        "Документация→/docs",
+        "Тарифы→/pricing",
+        "Блог→/blog",
+        "Обновления→/changelog",
+        "Войти→/login",
+        "Регистрация→/signup",
+        "Начать работу→/signup"
+      ],
+      "video": 1
+    },
+    "pricing": {
+      "st": 200,
+      "month": [
+        "19 BYN",
+        "59 BYN",
+        "149 BYN"
+      ],
+      "year": [
+        "190 BYN",
+        "590 BYN",
+        "1490 BYN"
+      ],
+      "href": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+      "url": "https://saas.templates.bx-shef.by/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+      "signupText": "← На главную | Регистрация в демо | Период расчёта — год. | Тариф «Бригада» | Google | GitHub | или | Имя в демо | Email | Демо-пароль | Проверить регистрацию | Продолжая, вы принимаете условия использования. | Перейти ко входу"
+    },
+    "signup": {
+      "emptyErrors": "Имя в демо | Укажите имя для демонстрации. | Email | Укажите корректный email. | Демо-пароль | Введите не менее 8 символов. | Проверить регистрацию",
+      "badErrors": "Имя в демо | Укажите имя для демонстрации. | Email | Укажите корректный email. | Демо-пароль | Введите не менее 8 символов. | Проверить регистрацию",
+      "status": [
+        "Форма заполнена. Для создания учётной записи подключите сервис авторизации."
+      ],
+      "urlAfter": "https://saas.templates.bx-shef.by/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+      "netNonGet": [],
+      "googleToast": [
+        "Уведомление GoogleПример входа через Google",
+        "Пример входа через Google"
+      ],
+      "cookies": [],
+      "ls": [
+        "vueuse-color-scheme",
+        "content_checksum_docs",
+        "content_collection_docs"
+      ]
+    },
+    "login": {
+      "st": 200,
+      "h1": "Вход в демо",
+      "status": [
+        "Форма заполнена. Для создания учётной записи подключите сервис авторизации."
+      ],
+      "urlAfter": "https://saas.templates.bx-shef.by/login",
+      "netNonGet": [],
+      "forgotHref": "/",
+      "termsHref": "/"
+    },
+    "blog": {
+      "st": 200,
+      "posts": [
+        "/blog/shift-handover",
+        "/blog/signed-work-order",
+        "/blog/service-area",
+        "/blog/first-contact",
+        "/blog/parts",
+        "/blog/visit-photo"
+      ],
+      "st2": 200,
+      "art": {
+        "h1": "Передача незакрытой заявки",
+        "words": 55,
+        "imgsBroken": []
+      }
+    },
+    "changelog": {
+      "st": 200,
+      "h1": "Обновления сервиса",
+      "versions": 20,
+      "sample": [
+        "Журнал работ",
+        "Профиль",
+        "Интеграции",
+        "Отчёты",
+        "График",
+        "Мобильный режим",
+        "Справочники",
+        "Тёмная тема",
+        "Бригады",
+        "Старт сервиса"
+      ]
+    },
+    "docs": {
+      "st": 200,
+      "url": "https://saas.templates.bx-shef.by/docs/getting-started",
+      "nav": [
+        "/docs",
+        "/docs/getting-started",
+        "/docs/getting-started/installation",
+        "/docs/getting-started/usage",
+        "/docs/essentials/markdown-syntax",
+        "/docs/essentials/code-blocks",
+        "/docs/essentials/prose-components",
+        "/docs/essentials/images-embeds"
+      ],
+      "toc": [
+        "Примите обращение",
+        "Назначьте бригаду",
+        "Примите обращение",
+        "Назначьте бригаду"
+      ],
+      "st2": 200,
+      "h1b": "Настройка участка",
+      "codeBlocks": 0
+    },
+    "search": {
+      "hasOpenerButton": 2,
+      "res": {
+        "гарантии": [
+          "Акт и закрытие >Закройте заявку...укажите срок гарантии. Передайте замечания заказчика отв"
+        ],
+        "передача смены": [
+          "Настройка участка >Добавьте мастеров... и доступные смены."
+        ],
+        "материалы склад": [
+          "Складские артикулыКак запросить деталь на объект."
+        ],
+        "zzqq": []
+      },
+      "navigatedTo": "https://saas.templates.bx-shef.by/docs/essentials/prose-components#%D0%B7%D0%B0%D0%BA%D1%80%D0%BE%D0%B9%D1%82%D0%B5-%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83",
+      "pageContainsQuery": true
+    },
+    "errs": [],
+    "api": []
+  },
+  "mobile": {
+    "home": {
+      "st": 200,
+      "h1": "Управляйте выездным сервисом в Битрикс24",
+      "cta": [
+        "Вход→/login",
+        "Начать работу→/signup",
+        "Тарифы→/pricing",
+        "Регистрация→/signup",
+        "Документация→/docs",
+        "Блог→/blog",
+        "Обновления→/changelog"
+      ],
+      "video": 1
+    },
+    "pricing": {
+      "st": 200,
+      "month": [
+        "19 BYN",
+        "59 BYN",
+        "149 BYN"
+      ],
+      "year": [
+        "190 BYN",
+        "590 BYN",
+        "1490 BYN"
+      ],
+      "href": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+      "url": "https://saas.templates.bx-shef.by/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+      "signupText": "← На главную | Регистрация в демо | Период расчёта — год. | Тариф «Бригада» | Google | GitHub | или | Имя в демо | Email | Демо-пароль | Проверить регистрацию | Продолжая, вы принимаете условия использования. | Перейти ко входу"
+    },
+    "signup": {
+      "emptyErrors": "Имя в демо | Укажите имя для демонстрации. | Email | Укажите корректный email. | Демо-пароль | Введите не менее 8 символов. | Проверить регистрацию",
+      "badErrors": "Имя в демо | Укажите имя для демонстрации. | Email | Укажите корректный email. | Демо-пароль | Введите не менее 8 символов. | Проверить регистрацию",
+      "status": [
+        "Форма заполнена. Для создания учётной записи подключите сервис авторизации."
+      ],
+      "urlAfter": "https://saas.templates.bx-shef.by/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+      "netNonGet": [],
+      "googleToast": [
+        "Уведомление GoogleПример входа через Google",
+        "Пример входа через Google"
+      ],
+      "cookies": [],
+      "ls": [
+        "vueuse-color-scheme",
+        "content_checksum_docs",
+        "content_collection_docs"
+      ]
+    },
+    "login": {
+      "st": 200,
+      "h1": "Вход в демо",
+      "status": [
+        "Форма заполнена. Для создания учётной записи подключите сервис авторизации."
+      ],
+      "urlAfter": "https://saas.templates.bx-shef.by/login",
+      "netNonGet": [],
+      "forgotHref": "/",
+      "termsHref": "/"
+    },
+    "blog": {
+      "st": 200,
+      "posts": [
+        "/blog/shift-handover",
+        "/blog/signed-work-order",
+        "/blog/service-area",
+        "/blog/first-contact",
+        "/blog/parts",
+        "/blog/visit-photo"
+      ],
+      "st2": 200,
+      "art": {
+        "h1": "Передача незакрытой заявки",
+        "words": 52,
+        "imgsBroken": []
+      }
+    },
+    "changelog": {
+      "st": 200,
+      "h1": "Обновления сервиса",
+      "versions": 20,
+      "sample": [
+        "Журнал работ",
+        "Профиль",
+        "Интеграции",
+        "Отчёты",
+        "График",
+        "Мобильный режим",
+        "Справочники",
+        "Тёмная тема",
+        "Бригады",
+        "Старт сервиса"
+      ]
+    },
+    "docs": {
+      "st": 200,
+      "url": "https://saas.templates.bx-shef.by/docs/getting-started",
+      "nav": [
+        "/docs",
+        "/docs/getting-started",
+        "/docs/getting-started/installation",
+        "/docs/getting-started/usage",
+        "/docs/essentials/markdown-syntax",
+        "/docs/essentials/code-blocks",
+        "/docs/essentials/prose-components",
+        "/docs/essentials/images-embeds"
+      ],
+      "toc": [
+        "Примите обращение",
+        "Назначьте бригаду"
+      ],
+      "st2": 200,
+      "h1b": "Настройка участка",
+      "codeBlocks": 0
+    },
+    "search": {
+      "hasOpenerButton": 1,
+      "res": {
+        "гарантии": [
+          "Акт и закрытие >Закройте заявку...укажите срок гарантии. Передайте замечания заказчика отв"
+        ],
+        "передача смены": [
+          "Настройка участка >Добавьте мастеров... и доступные смены."
+        ],
+        "материалы склад": [
+          "Складские артикулыКак запросить деталь на объект."
+        ],
+        "zzqq": []
+      },
+      "navigatedTo": "https://saas.templates.bx-shef.by/docs/essentials/prose-components#%D0%B7%D0%B0%D0%BA%D1%80%D0%BE%D0%B9%D1%82%D0%B5-%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83",
+      "pageContainsQuery": true
+    },
+    "errs": [],
+    "api": []
+  }
+}

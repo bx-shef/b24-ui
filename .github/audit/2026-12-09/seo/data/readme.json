@@ -1,0 +1,2006 @@
+[
+ {
+  "id": "b24-ui",
+  "repo": "bx-shef/b24-ui",
+  "fetched": true,
+  "head": "76dde32 2026-12-09",
+  "readme": {
+   "bytes": 5988,
+   "lines": 167,
+   "h1": "Bitrix24 UI — `@bxshefby/b24ui-nuxt`",
+   "h2": [
+    "Что умеет",
+    "Документация и AI",
+    "Установка",
+    "Нужна разработка",
+    "Участие в разработке",
+    "Лицензия",
+    "Благодарности",
+    "Другие проекты семейства"
+   ],
+   "firstPara": "Библиотека интерфейса Битрикс24 для Nuxt и Vue: компоненты в стиле портала для приложений на REST API.",
+   "cyrShare": 0.42,
+   "images": [
+    "docs/public/og-image.jpg",
+    "https://img.shields.io/badge/Bitrix24-UI%20Kit-2fc6f6?style=flat&labelColor=121118",
+    "https://img.shields.io/github/license/bx-shef/b24-ui?style=flat&labelColor=121118&color=4B3CD0"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/llms.txt",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/llms-full.txt",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/mcp",
+     "status": 405
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/package/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+     "status": 200
+    },
+    {
+     "url": "https://cowork.bx-shef.by/?type=dev&product=b24-ui#start",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/contribution/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by",
+     "status": 200
+    },
+    {
+     "url": "https://cowork.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "@bxshefby/b24ui-nuxt",
+   "version": "2.21.1",
+   "license": "MIT",
+   "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+   },
+   "packageManager": "pnpm@12.23.0",
+   "scripts": [
+    "build",
+    "prepack",
+    "cli",
+    "dev",
+    "dev:generate",
+    "dev:preview",
+    "dev:build",
+    "dev:vue",
+    "dev:vue:build",
+    "dev:prepare",
+    "repl",
+    "repl:bundle",
+    "repl:build",
+    "repl:prepare",
+    "repl:preview",
+    "docs:play",
+    "docs",
+    "docs:build",
+    "docs:generate",
+    "docs:preview",
+    "docs:full:generate",
+    "lint",
+    "lint:fix",
+    "tokens:components",
+    "skill:sync",
+    "skill:check",
+    "snapshots:baseline",
+    "typecheck",
+    "test",
+    "test:vue",
+    "test:nuxt",
+    "bench",
+    "test:workflows",
+    "test:module",
+    "test:update",
+    "test:smoke",
+    "test:coverage"
+   ],
+   "b24ui": null,
+   "b24jssdk": null,
+   "nuxt": "catalog:",
+   "vue": "catalog:"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Bitrix24 UI — форк bitrix24/b24ui: 150+ компонентов Vue и Nuxt для приложений Битрикс24, пакет @bxshefby/b24ui-nuxt, иконки bx24, документация на русском, MCP и навык для AI-агентов",
+   "homepage": "https://b24-ui.bx-shef.by",
+   "topics": [
+    "bitrix24",
+    "design-system",
+    "mcp",
+    "nuxt",
+    "tailwindcss",
+    "typescript",
+    "ui-components",
+    "vue"
+   ],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "b24-js-sdk",
+  "repo": "bx-shef/b24-js-sdk",
+  "fetched": true,
+  "head": "1a00f1e 2026-12-07",
+  "readme": {
+   "bytes": 3265,
+   "lines": 116,
+   "h1": "@bxshefby/b24jssdk",
+   "h2": [
+    "Установка",
+    "Переход с пакета Битрикс24",
+    "Быстрый старт",
+    "Документация",
+    "Для AI-агентов",
+    "Участие в разработке",
+    "Безопасность",
+    "Журнал изменений"
+   ],
+   "firstPara": "JavaScript/TypeScript SDK для REST API Битрикс24. Поддерживает три сценария использования:",
+   "cyrShare": 0.34,
+   "images": [
+    "https://img.shields.io/npm/v/@bxshefby/b24jssdk",
+    "https://img.shields.io/npm/l/@bxshefby/b24jssdk",
+    "https://github.com/bx-shef/b24-js-sdk/actions/workflows/ci.yml/badge.svg"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/migration/from-bitrix24/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/mcp/",
+     "status": 405
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/mcp/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/skills/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/llms.txt",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/llms-full.txt",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "version"
+   ],
+   "cmdsMissingInPkg": [
+    "version"
+   ],
+   "nodeMentions": [],
+   "pnpmMentions": [],
+   "envInReadme": [
+    "B24_HOOK"
+   ],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "@bxshefby/b24jssdk-main",
+   "version": "3.4.1",
+   "private": true,
+   "license": "MIT",
+   "engines": null,
+   "packageManager": "pnpm@12.8.1",
+   "scripts": [
+    "dev:prepare",
+    "package-jssdk:prepare",
+    "package-jssdk:build",
+    "package-jssdk:lint",
+    "package-jssdk:typecheck",
+    "test:typecheck",
+    "package-jssdk-nuxt:prepare",
+    "package-jssdk-nuxt:build",
+    "package-jssdk-nuxt:lint",
+    "package-jssdk-nuxt:typecheck",
+    "playground-cli:typecheck",
+    "playground-nuxt:dev",
+    "playground-nuxt:prepare",
+    "playground-nuxt:build",
+    "playground-nuxt:generate",
+    "playground-nuxt:preview",
+    "playground-nuxt:typecheck",
+    "docs:dev",
+    "docs:prepare",
+    "docs:build",
+    "docs:generate",
+    "docs:preview",
+    "docs:lint",
+    "docs:typecheck",
+    "skills:typecheck-blocks",
+    "docs:typecheck-blocks",
+    "jsdoc:typecheck-blocks",
+    "contributing:typecheck-blocks",
+    "skills:install",
+    "skills:typecheck",
+    "package-jssdk:test:run-unit",
+    "package-jssdk:test:run-types",
+    "pull:test-codec",
+    "skills:test",
+    "skills:verify",
+    "package-jssdk:test",
+    "package-jssdk:test:run",
+    "package-jssdk:test-contributing-snippets",
+    "package-jssdk:test-integration-js-docs",
+    "package-jssdk:test-integration-core",
+    "package-jssdk:test:run-underLoad-v3-call",
+    "package-jssdk:test:run-underLoad-v3-list",
+    "package-jssdk:test:run-underLoad-v3-batch",
+    "package-jssdk:test:run-underLoad-v3-batchByChunk",
+    "package-jssdk:test:run-underLoad-v2-call",
+    "package-jssdk:test:run-underLoad-v2-call-with-operating",
+    "package-jssdk:test:run-underLoad-v2-batch",
+    "package-jssdk:test:run-underLoad-v2-batchByChunk",
+    "lint",
+    "lint:fix",
+    "lint:md",
+    "lint:md-fix",
+    "lint:md-links",
+    "lint:v3-refs",
+    "lint:v3-coverage",
+    "docs:lint-pages",
+    "docs:lint-pages:strict",
+    "docs:lint-links",
+    "docs:lint-api-index",
+    "docs:lint:test",
+    "typecheck",
+    "release:bump"
+   ],
+   "b24ui": null,
+   "b24jssdk": "workspace:*",
+   "nuxt": "^4.5.2",
+   "vue": null
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": true,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": [
+    ".dockerignore"
+   ]
+  },
+  "envExampleNames": [
+   "B24_WEBHOOK",
+   "B24_HOOK",
+   "TG_BOT_TOKEN",
+   "TG_CHAT_ID"
+  ],
+  "envNotInReadme": [
+   "B24_WEBHOOK",
+   "TG_BOT_TOKEN",
+   "TG_CHAT_ID"
+  ],
+  "github": {
+   "description": "JS SDK для REST API Битрикс24 — форк bitrix24/b24jssdk: пакеты @bxshefby/b24jssdk и @bxshefby/b24jssdk-nuxt, документация на русском, MCP для AI-агентов",
+   "homepage": "https://b24-js-sdk.bx-shef.by",
+   "topics": [
+    "bitrix24",
+    "bitrix24-rest-api",
+    "javascript",
+    "mcp",
+    "nuxt",
+    "sdk",
+    "typescript"
+   ],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "b24-icons",
+  "repo": "bx-shef/b24-icons",
+  "fetched": true,
+  "head": "eb214d0 2026-12-06",
+  "readme": {
+   "bytes": 14419,
+   "lines": 339,
+   "h1": "Иконки bx24 — `@bxshefby/icons-json`",
+   "h2": [
+    "Что умеет",
+    "Ресурсы",
+    "Как устроено",
+    "Подключение",
+    "Поиск, MCP и ИИ-агенты",
+    "Переход со старой библиотеки",
+    "Разработка",
+    "Лицензия",
+    "Другие проекты семейства"
+   ],
+   "firstPara": "Коллекция иконок Битрикс24 для Iconify.",
+   "cyrShare": 0.42,
+   "images": [
+    "docs/og-image.png",
+    "https://img.shields.io/badge/Bitrix24-Iconify-2fc6f6?style=flat&amp;labelColor=121118&amp;color=2fc6f6",
+    "https://img.shields.io/github/v/release/bx-shef/b24-icons?style=flat&amp;labelColor=121118&amp;color=4B3CD0",
+    "https://img.shields.io/npm/v/@bxshefby/icons-json?style=flat&amp;labelColor=121118&amp;color=4B3CD0",
+    "https://img.shields.io/badge/%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-4B3CD0?style=flat&amp;labelColor=121118&amp;color=4B3CD0"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/mcp/",
+     "status": 405
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/ai/mcp/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/templates/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "build",
+    "test",
+    "admin",
+    "site"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "20"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [
+    "2.17.0"
+   ],
+   "hasCatalogLink": true,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "bx24-icons-monorepo",
+   "version": "0.7.0",
+   "private": true,
+   "license": "MIT",
+   "engines": {
+    "node": ">=20"
+   },
+   "packageManager": "pnpm@10.28.0",
+   "scripts": [
+    "build",
+    "check",
+    "test",
+    "admin",
+    "site",
+    "site:check"
+   ],
+   "b24ui": null,
+   "b24jssdk": null,
+   "nuxt": null,
+   "vue": "^3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": [
+    ".dockerignore"
+   ]
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Иконки Битрикс24 как коллекция Iconify bx24: пакеты @bxshefby/icons-json и @bxshefby/icons-svg, переход со старой библиотеки — @bxshefby/icons-migrate (codemod и навык для AI-агентов); каталог с поиском на русском, для агентов — MCP b24-ui",
+   "homepage": "https://b24-icons.bx-shef.by",
+   "topics": [
+    "b24-ui",
+    "bitrix24",
+    "icon-set",
+    "iconify",
+    "icons",
+    "nuxt",
+    "svg",
+    "vue"
+   ],
+   "license": "NOASSERTION",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "starter",
+  "repo": "bx-shef/b24-ui-template-starter",
+  "fetched": true,
+  "head": "f9a5f67 2026-12-04",
+  "readme": {
+   "bytes": 3316,
+   "lines": 58,
+   "h1": "Starter · Битрикс24 UI",
+   "h2": [
+    "Страница",
+    "Проверка и production-сборка",
+    "Предпросмотр",
+    "Источники и другие примеры",
+    "Сборка и статистика"
+   ],
+   "firstPara": "[Открыть демо](https://starter.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e",
+   "cyrShare": 0.44,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://starter.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+     "status": 200
+    },
+    {
+     "url": "https://starter.templates.bx-shef.by/llms.txt",
+     "status": 200
+    },
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build",
+    "preview"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-starter",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Стартовый шаблон Nuxt на компонентах Bitrix24 UI от BX-SHEF с локальным демо-сценарием.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "starter-vue",
+  "repo": "bx-shef/b24-ui-template-starter-vue",
+  "fetched": true,
+  "head": "cf86a30 2026-12-04",
+  "readme": {
+   "bytes": 3678,
+   "lines": 58,
+   "h1": "Starter Vue · Битрикс24 UI",
+   "h2": [
+    "Что попробовать",
+    "Проверка и production-сборка",
+    "Предпросмотр",
+    "Источники и другие примеры",
+    "Сборка и статистика"
+   ],
+   "firstPara": "[Открыть демо](https://starter-vue.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282",
+   "cyrShare": 0.44,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Vue%20%2B%20Vite-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+     "status": 200
+    },
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/mock-first",
+     "status": 200
+    },
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/llms.txt",
+     "status": 200
+    },
+    {
+     "url": "https://starter.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build",
+    "preview"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-starter-vue",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": null,
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Стартовый шаблон Vue 3 и Vite на компонентах Bitrix24 UI от BX-SHEF с Vue Router и локальным демо-сценарием.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "dashboard",
+  "repo": "bx-shef/b24-ui-template-dashboard",
+  "fetched": true,
+  "head": "277adc2 2026-12-09",
+  "readme": {
+   "bytes": 4190,
+   "lines": 70,
+   "h1": "Dashboard · Битрикс24 UI",
+   "h2": [
+    "Что попробовать",
+    "Запуск",
+    "Предпросмотр",
+    "Источники и другие примеры",
+    "Сборка и статистика"
+   ],
+   "firstPara": "[Открыть демо](https://dashboard.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a09",
+   "cyrShare": 0.57,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/llms.txt",
+     "status": 200
+    },
+    {
+     "url": "https://starter.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build",
+    "preview"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-dashboard",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE",
+    "LICENSE.upstream"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон рабочего стола на Nuxt и Bitrix24 UI от BX-SHEF. Сделки, фильтры и сортировка на локальных данных.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "dashboard-vue",
+  "repo": "bx-shef/b24-ui-template-dashboard-vue",
+  "fetched": true,
+  "head": "e33309d 2026-12-09",
+  "readme": {
+   "bytes": 3816,
+   "lines": 67,
+   "h1": "Dashboard Vue · Битрикс24 UI",
+   "h2": [
+    "Что попробовать",
+    "Запуск",
+    "Предпросмотр",
+    "Источники и другие примеры",
+    "Сборка и статистика"
+   ],
+   "firstPara": "[Открыть демо](https://dashboard-vue.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539",
+   "cyrShare": 0.55,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Vue%20%2B%20Vite-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/llms.txt",
+     "status": 200
+    },
+    {
+     "url": "https://starter.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build",
+    "preview"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-dashboard-vue",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": null,
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон рабочего стола на Vue 3, Vite и Bitrix24 UI от BX-SHEF. Сделки, фильтры и сортировка на локальных данных.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "docs",
+  "repo": "bx-shef/b24-ui-template-docs",
+  "fetched": true,
+  "head": "e5a5613 2026-12-04",
+  "readme": {
+   "bytes": 2889,
+   "lines": 56,
+   "h1": "Docs · Битрикс24 UI",
+   "h2": [
+    "Что попробовать",
+    "Локальный запуск",
+    "Публикация"
+   ],
+   "firstPara": "[Открыть демо](https://docs.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0",
+   "cyrShare": 0.6,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/templates/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": true,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-docs",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон документации на Nuxt Content и Bitrix24 UI от BX-SHEF. Поиск по статьям, исходный Markdown, llms.txt и MCP для чтения документации.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "landing",
+  "repo": "bx-shef/b24-ui-template-landing",
+  "fetched": true,
+  "head": "7104db0 2026-12-07",
+  "readme": {
+   "bytes": 5664,
+   "lines": 78,
+   "h1": "Landing · Битрикс24 UI",
+   "h2": [
+    "Что попробовать",
+    "Ремонт комнаты",
+    "Акционная посадочная",
+    "Проверка и production-сборка",
+    "Предпросмотр",
+    "Источники и другие примеры",
+    "Сборка и статистика",
+    "Соответствие исходному шаблону"
+   ],
+   "firstPara": "[Открыть демо](https://landing.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f",
+   "cyrShare": 0.6,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://landing.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/project#preview",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/renovation",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/offers?segment=existing#conditions",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/llms.txt",
+     "status": 200
+    },
+    {
+     "url": "https://starter.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build",
+    "preview"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-landing",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон страницы продукта на Nuxt и Bitrix24 UI от BX-SHEF с блоком преимуществ и локальной формой заявки на демо.",
+   "homepage": "https://landing.templates.bx-shef.by",
+   "topics": [
+    "bitrix24",
+    "landing-page",
+    "nuxt",
+    "typescript"
+   ],
+   "license": "MIT",
+   "is_template": true,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "saas",
+  "repo": "bx-shef/b24-ui-template-saas",
+  "fetched": true,
+  "head": "6017048 2026-12-09",
+  "readme": {
+   "bytes": 2933,
+   "lines": 47,
+   "h1": "SaaS · Битрикс24 UI",
+   "h2": [
+    "Запуск",
+    "Устройство шаблона"
+   ],
+   "firstPara": "[Открыть демо](https://saas.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae",
+   "cyrShare": 0.54,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/changelog",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/templates/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": true,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-saas",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE",
+    "LICENSE.upstream"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон SaaS на Nuxt и Bitrix24 UI от BX-SHEF с тарифами, демо-формами входа и регистрации, документацией, блогом и историей изменений.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "chat",
+  "repo": "bx-shef/b24-ui-template-chat",
+  "fetched": true,
+  "head": "b908674 2026-12-07",
+  "readme": {
+   "bytes": 3220,
+   "lines": 58,
+   "h1": "Chat · Битрикс24 UI",
+   "h2": [
+    "Запуск на Node.js 24",
+    "Docker",
+    "Проверка"
+   ],
+   "firstPara": "[Открыть демо](https://chat.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432",
+   "cyrShare": 0.51,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build",
+    "test:integration"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [
+    "CHAT_MODEL"
+   ],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": false
+  },
+  "pkg": {
+   "name": "b24-ui-template-chat",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint",
+    "test",
+    "test:integration"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": true,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [
+   "CHAT_PROVIDER",
+   "CHAT_MODEL",
+   "CHAT_MODELS",
+   "CHAT_API_KEY",
+   "CHAT_OPERATOR_TOKEN",
+   "CHAT_DATA_DIR",
+   "CHAT_BASE_URL",
+   "NUXT_APP_SECRET",
+   "NUXT_OAUTH_GITHUB_CLIENT_ID",
+   "NUXT_OAUTH_GITHUB_CLIENT_SECRET",
+   "AI_GATEWAY_API_KEY",
+   "NUXT_CSURF_ENCRYPT_SECRET",
+   "CHAT_UPLOAD_TOTAL_BYTES",
+   "CHAT_UPLOAD_OWNER_BYTES"
+  ],
+  "envNotInReadme": [
+   "NUXT_APP_SECRET",
+   "NUXT_OAUTH_GITHUB_CLIENT_ID",
+   "NUXT_OAUTH_GITHUB_CLIENT_SECRET",
+   "AI_GATEWAY_API_KEY",
+   "NUXT_CSURF_ENCRYPT_SECRET",
+   "CHAT_UPLOAD_TOTAL_BYTES",
+   "CHAT_UPLOAD_OWNER_BYTES"
+  ],
+  "github": {
+   "description": "Шаблон чата на Nuxt и Bitrix24 UI от BX-SHEF с локальными ответами, отменой, повтором после ошибки и очисткой истории.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "chat-vue",
+  "repo": "bx-shef/b24-ui-template-chat-vue",
+  "fetched": true,
+  "head": "288dc60 2026-12-04",
+  "readme": {
+   "bytes": 6515,
+   "lines": 85,
+   "h1": "Chat Vue · Битрикс24 UI",
+   "h2": [
+    "Запуск",
+    "Проверка",
+    "Предпросмотр",
+    "Источники и другие примеры",
+    "Сборка и статистика",
+    "Проверка настоящего AI-провайдера"
+   ],
+   "firstPara": "[Открыть демо](https://chat-vue.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/chat-vue/tree/ce4ef47b8dab1018ea6716750a3",
+   "cyrShare": 0.6,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Vue%20%2B%20Vite-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://starter.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "build",
+    "typecheck",
+    "test",
+    "test:provider-browser"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [
+    "CHAT_MODEL",
+    "SESSION_SECRET",
+    "GITHUB_OAUTH_CLIENT_ID",
+    "GITHUB_OAUTH_CLIENT_SECRET",
+    "GITHUB_OAUTH_REDIRECT_URI",
+    "AI_GATEWAY_API_KEY"
+   ],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": false,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-chat-vue",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "preview",
+    "lint",
+    "typecheck",
+    "start",
+    "postbuild",
+    "test",
+    "test:provider-browser"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": null,
+   "vue": "^3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE",
+    "LICENSE.upstream"
+   ],
+   "envExample": true,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [
+   "CHAT_PROVIDER",
+   "CHAT_MODEL",
+   "CHAT_API_KEY",
+   "CHAT_OPERATOR_TOKEN",
+   "CHAT_DATA_DIR",
+   "CHAT_MODELS",
+   "AI_GATEWAY_API_KEY",
+   "GITHUB_OAUTH_CLIENT_ID",
+   "GITHUB_OAUTH_CLIENT_SECRET",
+   "GITHUB_OAUTH_REDIRECT_URI"
+  ],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон чата на Vue 3, Vite и Bitrix24 UI от BX-SHEF. У каждого диалога свой URL. История сохраняется в браузере, ответы формируются локально.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "calendar",
+  "repo": "bx-shef/b24-ui-template-calendar",
+  "fetched": true,
+  "head": "11ee6f2 2026-12-09",
+  "readme": {
+   "bytes": 3078,
+   "lines": 51,
+   "h1": "Calendar · Битрикс24 UI",
+   "h2": [
+    "Работа с расписанием",
+    "Запуск и сборка"
+   ],
+   "firstPara": "[Открыть демо](https://calendar.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b13",
+   "cyrShare": 0.58,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/templates/",
+     "status": 200
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": true,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-calendar",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": false,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон календаря встреч по сделкам на Nuxt и Bitrix24 UI от BX-SHEF. Недельный календарь, список, создание, перенос и отмена встреч на локальных данных.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ },
+ {
+  "id": "editor",
+  "repo": "bx-shef/b24-ui-template-editor",
+  "fetched": true,
+  "head": "a0e1f62 2026-12-09",
+  "readme": {
+   "bytes": 4188,
+   "lines": 58,
+   "h1": "Editor · Битрикс24 UI",
+   "h2": [
+    "Запуск",
+    "Docker"
+   ],
+   "firstPara": "[Открыть демо](https://editor.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/editor/tree/9289d6d8888cc2734b95875f5609f35",
+   "cyrShare": 0.6,
+   "images": [
+    "screenshots/readme-cover.webp",
+    "https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0",
+    "https://img.shields.io/badge/Node.js-24-4B3CD0",
+    "https://img.shields.io/badge/license-MIT-4B3CD0",
+    "screenshots/desktop.png"
+   ],
+   "ownLinks": [
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/templates/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/",
+     "status": 200
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200
+    }
+   ],
+   "cmds": [
+    "dev",
+    "lint",
+    "typecheck",
+    "build"
+   ],
+   "cmdsMissingInPkg": [],
+   "nodeMentions": [
+    "24"
+   ],
+   "pnpmMentions": [],
+   "envInReadme": [
+    "NUXT_PUBLIC_PARTYKIT_HOST",
+    "CHAT_MODEL"
+   ],
+   "mentionsLicense": true,
+   "mentionsB24uiVersion": [],
+   "hasCatalogLink": true,
+   "hasDocsLink": true
+  },
+  "pkg": {
+   "name": "b24-ui-template-editor",
+   "version": "0.0.0",
+   "private": true,
+   "engines": {
+    "node": "^24.0.0"
+   },
+   "packageManager": null,
+   "scripts": [
+    "dev",
+    "build",
+    "typecheck",
+    "preview",
+    "lint"
+   ],
+   "b24ui": "2.20.0",
+   "b24jssdk": null,
+   "nuxt": "4.7.0",
+   "vue": "3.5.46"
+  },
+  "files": {
+   "license": [
+    "LICENSE"
+   ],
+   "envExample": true,
+   "nvmrc": null,
+   "nodeVersionFile": null,
+   "docker": []
+  },
+  "envExampleNames": [
+   "NUXT_PUBLIC_PARTYKIT_HOST",
+   "CHAT_PROVIDER",
+   "CHAT_MODEL",
+   "CHAT_API_KEY",
+   "CHAT_BASE_URL",
+   "CHAT_OPERATOR_TOKEN",
+   "CHAT_DATA_DIR",
+   "EDITOR_IMAGE_QUOTA_BYTES",
+   "EDITOR_IMAGE_MAX_FILES"
+  ],
+  "envNotInReadme": [],
+  "github": {
+   "description": "Шаблон редактора заметок к сделкам на Nuxt и Bitrix24 UI от BX-SHEF. Форматирование текста, ссылки и сохранение черновика в браузере.",
+   "homepage": null,
+   "topics": [],
+   "license": "MIT",
+   "is_template": false,
+   "archived": false,
+   "default_branch": "main",
+   "visibility": "public",
+   "has_issues": true
+  }
+ }
+]

@@ -1,0 +1,842 @@
+[
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Заказы мебельной мастерской · Контур мебели",
+  "h1": [
+   "Обзор"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/inbox",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Входящие · Контур мебели",
+  "h1": [
+   "Входящие"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/customers",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Клиенты · Контур мебели",
+  "h1": [
+   "Клиенты"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Профиль · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/members",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Сотрудники · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/notifications",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Уведомления · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "dashboard-vue",
+  "r": "/settings/security",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Безопасность · Контур мебели",
+  "h1": [
+   "Настройки"
+  ],
+  "overflowX": false
+ }
+]

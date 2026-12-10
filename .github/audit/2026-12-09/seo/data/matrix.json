@@ -1,0 +1,1069 @@
+{
+ "b24-ui": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "дефект",
+   "note": "/showcase/: в HTML 0"
+  },
+  "og_tags": {
+   "status": "дефект",
+   "note": "нет og:type, og:locale"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 30 из 205)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "ok"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite, WebPage, Organization, SoftwareApplication, ImageObject, Article+TechArticle, BreadcrumbList"
+  },
+  "favicon": {
+   "status": "ok"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "ok"
+  },
+  "github_meta": {
+   "status": "ok"
+  },
+  "og_image_content": {
+   "status": "ok",
+   "note": "просмотрено: читаемо, по-русски, соответствует продукту",
+   "manual": true
+  }
+ },
+ "b24-js-sdk": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 30 из 100)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "ok"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite, WebPage, Organization, SoftwareApplication, ImageObject, Article+TechArticle, BreadcrumbList"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "ok"
+  },
+  "github_meta": {
+   "status": "ok"
+  },
+  "og_image_content": {
+   "status": "ok",
+   "note": "просмотрено: читаемо, по-русски, соответствует продукту",
+   "manual": true
+  }
+ },
+ "b24-icons": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "дефект",
+   "note": "нет og:image, og:site_name, og:locale; og:url 2 стр. указывает на https://b24-icons.bx-shef.by/"
+  },
+  "og_image": {
+   "status": "нет"
+  },
+  "twitter_card": {
+   "status": "нет"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 30 из 1690)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "ok"
+  },
+  "json_ld": {
+   "status": "нет"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "ok"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "лицензия не распознана GitHub"
+  },
+  "og_image_content": {
+   "status": "нет",
+   "note": "og:image отсутствует",
+   "manual": true
+  }
+ },
+ "starter": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 1 из 1)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "нет",
+   "note": "404"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты"
+  },
+  "og_image_content": {
+   "status": "ok",
+   "note": "просмотрено: читаемо, по-русски, соответствует продукту",
+   "manual": true
+  }
+ },
+ "starter-vue": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 1 из 1)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "дефект",
+   "note": "Content-Type text/plain без charset"
+  },
+  "llms_full_txt": {
+   "status": "дефект",
+   "note": "отдаётся HTML-оболочка со статусом 200"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "ok"
+  },
+  "status_404": {
+   "status": "дефект",
+   "note": "неизвестный адрес → 200"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты"
+  },
+  "og_image_content": {
+   "status": "ok",
+   "note": "просмотрено: читаемо, по-русски, соответствует продукту",
+   "manual": true
+  }
+ },
+ "dashboard": {
+  "title_description": {
+   "status": "дефект",
+   "note": "одинаковый title на страницах; одинаковое description"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "дефект",
+   "note": "вариант со слэшем /inbox/ отдаёт 200 и canonical на себя"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 7 из 7)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "нет",
+   "note": "404"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "/favicon.ico: 200 image/x-icon, 78 байт — не значок; link rel=icon нет"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты; description расходится с демо и README"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "снимок экрана приложения: в превью текст нечитаем, названия продукта нет",
+   "manual": true
+  }
+ },
+ "dashboard-vue": {
+  "title_description": {
+   "status": "дефект",
+   "note": "одинаковый title на страницах; одинаковое description"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "дефект",
+   "note": "в исходном HTML canonical 3 внутр. страниц → https://dashboard-vue.templates.bx-shef.by/"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "дефект",
+   "note": "og:url 3 стр. указывает на https://dashboard-vue.templates.bx-shef.by/"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 7 из 7)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "дефект",
+   "note": "Content-Type text/plain без charset"
+  },
+  "llms_full_txt": {
+   "status": "дефект",
+   "note": "отдаётся HTML-оболочка со статусом 200"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "/favicon.ico: 200 text/html, 6121 байт — не значок; link rel=icon нет"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "дефект",
+   "note": "неизвестный адрес → 200"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "снимок экрана приложения: в превью текст нечитаем, названия продукта нет",
+   "manual": true
+  }
+ },
+ "docs": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 13 из 13)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "ok"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты"
+  },
+  "og_image_content": {
+   "status": "ok",
+   "note": "просмотрено: читаемо, по-русски, соответствует продукту",
+   "manual": true
+  }
+ },
+ "landing": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 4 из 4)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "нет",
+   "note": "404"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite, WebPage"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "ok"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "/renovation («Светлый метр») отдаёт og-offers.png с кухней «Форма дерева»",
+   "manual": true
+  }
+ },
+ "saas": {
+  "title_description": {
+   "status": "дефект",
+   "note": "повтор бренда: Вход · Маршрут · Маршрут"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "дефект",
+   "note": "https://saas.templates.bx-shef.by/media/shift-handover.jpg 200 1280×720"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 17 из 17)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "noindex: /login"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "нет",
+   "note": "404"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "ok"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "/blog/shift-handover: картинка 1280×720 при заявленных 1200×630, на ней экран документации",
+   "manual": true
+  }
+ },
+ "chat": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 1 из 1)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "нет",
+   "note": "404"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "/favicon.ico: 200 image/x-icon, 78 байт — не значок; link rel=icon нет"
+  },
+  "theme_color": {
+   "status": "ok"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце; в README нет 7 переменных из .env.example"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты; description расходится с демо и README"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "снимок экрана приложения: в превью текст нечитаем, названия продукта нет",
+   "manual": true
+  }
+ },
+ "chat-vue": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 1 из 1)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "дефект",
+   "note": "отдаётся HTML-оболочка со статусом 200"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "/favicon.ico: 200 text/html; charset=utf-8, 4411 байт — не значок; link rel=icon нет"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "дефект",
+   "note": "неизвестный адрес → 200"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты; description расходится с демо и README"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "снимок экрана приложения: в превью текст нечитаем, названия продукта нет",
+   "manual": true
+  }
+ },
+ "calendar": {
+  "title_description": {
+   "status": "дефект",
+   "note": "одинаковый title на страницах; одинаковое description"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "нет"
+  },
+  "h1": {
+   "status": "ok"
+  },
+  "og_tags": {
+   "status": "дефект",
+   "note": "нет og:url"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "дефект",
+   "note": "https://calendar.templates.bx-shef.by/ → 302; https://calendar.templates.bx-shef.by/list/2026-12-08 → 404 (проверено 6 из 6)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "нет",
+   "note": "404"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "нет apple-touch-icon и manifest"
+  },
+  "theme_color": {
+   "status": "ok"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты; description расходится с демо и README"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "снимок экрана приложения: в превью текст нечитаем, названия продукта нет",
+   "manual": true
+  }
+ },
+ "editor": {
+  "title_description": {
+   "status": "ok"
+  },
+  "html_lang": {
+   "status": "ok"
+  },
+  "canonical": {
+   "status": "ok"
+  },
+  "h1": {
+   "status": "дефект",
+   "note": "/: в HTML 0"
+  },
+  "og_tags": {
+   "status": "ok"
+  },
+  "og_image": {
+   "status": "ok"
+  },
+  "twitter_card": {
+   "status": "ok"
+  },
+  "robots_txt": {
+   "status": "ok"
+  },
+  "sitemap": {
+   "status": "ok",
+   "note": " (проверено 1 из 1)"
+  },
+  "indexing": {
+   "status": "ok",
+   "note": "открыт"
+  },
+  "llms_txt": {
+   "status": "ok"
+  },
+  "llms_full_txt": {
+   "status": "нет",
+   "note": "404"
+  },
+  "json_ld": {
+   "status": "ok",
+   "note": "WebSite"
+  },
+  "favicon": {
+   "status": "дефект",
+   "note": "/favicon.ico: 200 image/x-icon, 78 байт — не значок; link rel=icon нет"
+  },
+  "theme_color": {
+   "status": "нет"
+  },
+  "status_404": {
+   "status": "ok",
+   "note": "неизвестный адрес → 404"
+  },
+  "http_to_https": {
+   "status": "ok"
+  },
+  "www": {
+   "status": "не проверено",
+   "note": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "readme": {
+   "status": "дефект",
+   "note": "назначение не в первом абзаце"
+  },
+  "github_meta": {
+   "status": "дефект",
+   "note": "homepage пуст; topics пусты; description расходится с демо и README"
+  },
+  "og_image_content": {
+   "status": "дефект",
+   "note": "снимок экрана приложения: в превью текст нечитаем, названия продукта нет",
+   "manual": true
+  }
+ }
+}

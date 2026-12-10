@@ -1,0 +1,1430 @@
+{
+ "dashboard/light": {
+  "tokens": {
+   "--ui-color-accent-main-primary": [
+    "",
+    ""
+   ],
+   "--color-primary": [
+    "",
+    ""
+   ],
+   "--ui-color-bg-content-primary": [
+    "#fff",
+    "#fff"
+   ],
+   "--ui-color-base-1": [
+    "#333",
+    "#333"
+   ],
+   "--b24ui-background": [
+    "",
+    ""
+   ],
+   "--b24ui-color": [
+    "",
+    ""
+   ],
+   "--b24ui-border-color": [
+    "",
+    ""
+   ],
+   "--ui-color-design-filled-bg": [
+    "",
+    ""
+   ],
+   "--ui-color-design-selection-bg": [
+    "#edf7ff",
+    "#edf7ff"
+   ],
+   "--ui-color-design-selection-content": [
+    "",
+    ""
+   ]
+  },
+  "nav": [
+   {
+    "t": "Обзор",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "4\nВходящие",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Клиенты",
+    "cur": "page",
+    "act": "",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Настройки",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Профиль",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Команда",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Уведомления",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Безопасность",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Обратная связь",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Поддержка",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(255, 255, 255)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(255, 255, 255)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   }
+  ],
+  "buttons": [
+   {
+    "t": "Лавка заказов",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Поиск…\nCTRL\nK",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(237, 238, 240)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Настройки",
+    "color": "rgb(82, 92, 105)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "border": "rgb(82, 92, 105)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 38,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-"
+   },
+   {
+    "t": "АК\nАнна Коваль",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "О шаблоне",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 28,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Новый клиент",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(237, 238, 240)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Удалить\n1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "color(srgb 0.970874 0.331239 0.312203)",
+    "border": "color(srgb 0.970874 0.331239 0.312203)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Все",
+    "color": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(51, 51, 51)",
+    "bw": "0px",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+    "h": 34,
+    "cls": "relative inline-flex items-center group px-3 w-full py-0 border-0 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:pointer-events-auto disabled:select-none disabled:opacity-30 di"
+   },
+   {
+    "t": "Столбцы",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Эл. почта",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(255, 255, 255)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "2",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(237, 238, 240)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ],
+  "checks": [
+   {
+    "st": "indeterminate",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!--[--><span data-state=\"indeterminate\" style=\"pointer-events:none;\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring"
+   },
+   {
+    "st": "checked",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!--[--><span data-state=\"checked\" style=\"pointer-events:none;\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring-1 rin"
+   },
+   {
+    "st": "unchecked",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!--[--><!----><!--]-->"
+   }
+  ],
+  "rows": [
+   {
+    "sel": "true",
+    "bg": "rgb(244, 252, 222)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   },
+   {
+    "sel": "false",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   }
+  ],
+  "settingsButtons": [
+   {
+    "t": "Профиль",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) data-[state=open]:bg-(--menu-item-background-hover) border-0 menu-item-vertical h-9.5 min-h-"
+   },
+   {
+    "t": "Профиль",
+    "color": "rgb(51, 51, 51)",
+    "bg": "rgb(237, 247, 255)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px-2.5 border hover:border-(--ui-color-design-plain-na-"
+   },
+   {
+    "t": "Документация",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--menu-item-background) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px"
+   },
+   {
+    "t": "Сохранить изменения",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   },
+   {
+    "t": "Выбрать",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   }
+  ]
+ },
+ "dashboard/dark": {
+  "tokens": {
+   "--ui-color-accent-main-primary": [
+    "",
+    ""
+   ],
+   "--color-primary": [
+    "",
+    ""
+   ],
+   "--ui-color-bg-content-primary": [
+    "#262626",
+    "#262626"
+   ],
+   "--ui-color-base-1": [
+    "#f8f8f8",
+    "#f8f8f8"
+   ],
+   "--b24ui-background": [
+    "",
+    ""
+   ],
+   "--b24ui-color": [
+    "",
+    ""
+   ],
+   "--b24ui-border-color": [
+    "",
+    ""
+   ],
+   "--ui-color-design-filled-bg": [
+    "",
+    ""
+   ],
+   "--ui-color-design-selection-bg": [
+    "#1f3048",
+    "#1f3048"
+   ],
+   "--ui-color-design-selection-content": [
+    "#2a94ff",
+    "#2a94ff"
+   ]
+  },
+  "nav": [
+   {
+    "t": "Обзор",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "4\nВходящие",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Клиенты",
+    "cur": "page",
+    "act": "",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background",
+    "color": "rgb(42, 148, 255)",
+    "bg": "rgb(31, 48, 72)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Настройки",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Профиль",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Команда",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Уведомления",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Безопасность",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Обратная связь",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Поддержка",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(38, 38, 38)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(38, 38, 38)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   }
+  ],
+  "buttons": [
+   {
+    "t": "Лавка заказов",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Поиск…\nCTRL\nK",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(55, 56, 56)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Настройки",
+    "color": "rgb(202, 203, 204)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "border": "rgb(202, 203, 204)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 38,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-"
+   },
+   {
+    "t": "АК\nАнна Коваль",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "О шаблоне",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 28,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Новый клиент",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(38, 38, 38)",
+    "border": "rgb(55, 56, 56)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Удалить\n1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "color(srgb 0.921378 0.270322 0.232248)",
+    "border": "color(srgb 0.921378 0.270322 0.232248)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Все",
+    "color": "rgb(248, 248, 248)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(248, 248, 248)",
+    "bw": "0px",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+    "h": 34,
+    "cls": "relative inline-flex items-center group px-3 w-full py-0 border-0 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:pointer-events-auto disabled:select-none disabled:opacity-30 di"
+   },
+   {
+    "t": "Столбцы",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Эл. почта",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(255, 255, 255)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "2",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgb(38, 38, 38)",
+    "border": "rgb(55, 56, 56)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ],
+  "checks": [
+   {
+    "st": "indeterminate",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!--[--><span data-state=\"indeterminate\" style=\"pointer-events:none;\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring"
+   },
+   {
+    "st": "checked",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!--[--><span data-state=\"checked\" style=\"pointer-events:none;\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring-1 rin"
+   },
+   {
+    "st": "unchecked",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!--[--><!----><!--]-->"
+   }
+  ],
+  "rows": [
+   {
+    "sel": "true",
+    "bg": "rgb(23, 23, 23)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   },
+   {
+    "sel": "false",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   }
+  ],
+  "settingsButtons": [
+   {
+    "t": "Профиль",
+    "color": "rgb(42, 148, 255)",
+    "bg": "rgb(31, 48, 72)",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) data-[state=open]:bg-(--menu-item-background-hover) border-0 menu-item-vertical h-9.5 min-h-"
+   },
+   {
+    "t": "Профиль",
+    "color": "rgb(42, 148, 255)",
+    "bg": "rgb(31, 48, 72)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px-2.5 border hover:border-(--ui-color-design-plain-na-"
+   },
+   {
+    "t": "Документация",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--menu-item-background) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px"
+   },
+   {
+    "t": "Сохранить изменения",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   },
+   {
+    "t": "Выбрать",
+    "color": "oklch(0.552 0.016 285.938)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   }
+  ]
+ },
+ "dashboard-vue/light": {
+  "tokens": {
+   "--ui-color-accent-main-primary": [
+    "",
+    ""
+   ],
+   "--color-primary": [
+    "",
+    ""
+   ],
+   "--ui-color-bg-content-primary": [
+    "#fff",
+    "#fff"
+   ],
+   "--ui-color-base-1": [
+    "#333",
+    "#333"
+   ],
+   "--b24ui-background": [
+    "",
+    ""
+   ],
+   "--b24ui-color": [
+    "",
+    ""
+   ],
+   "--b24ui-border-color": [
+    "",
+    ""
+   ],
+   "--ui-color-design-filled-bg": [
+    "",
+    ""
+   ],
+   "--ui-color-design-selection-bg": [
+    "#edf7ff",
+    "#edf7ff"
+   ],
+   "--ui-color-design-selection-content": [
+    "",
+    ""
+   ]
+  },
+  "nav": [
+   {
+    "t": "Обзор",
+    "cur": "page",
+    "act": "",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "4\nВходящие",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Клиенты",
+    "cur": "page",
+    "act": "",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Настройки",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Профиль",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Команда",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Уведомления",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Безопасность",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Обратная связь",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Поддержка",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   }
+  ],
+  "buttons": [
+   {
+    "t": "М\nМастерская",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Поиск…\nCTRL\nK",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(237, 238, 240)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Настройки",
+    "color": "rgb(82, 92, 105)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "border": "rgb(82, 92, 105)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 38,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-"
+   },
+   {
+    "t": "МС\nМария Соколова",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "О шаблоне",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 28,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Новый клиент",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(255, 255, 255)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Удалить\n1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "color(srgb 0.970874 0.331239 0.312203)",
+    "border": "color(srgb 0.970874 0.331239 0.312203)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Все",
+    "color": "rgb(51, 51, 51)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(51, 51, 51)",
+    "bw": "0px",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+    "h": 34,
+    "cls": "relative inline-flex items-center group px-3 w-full py-0 border-0 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:pointer-events-auto disabled:select-none disabled:opacity-30 di"
+   },
+   {
+    "t": "Столбцы",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Эл. почта",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "border": "rgba(255, 255, 255, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(255, 255, 255)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "2",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(237, 238, 240)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ],
+  "checks": [
+   {
+    "st": "indeterminate",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<span data-state=\"indeterminate\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring-1 ring-(--b24ui-background) bg-(--b2"
+   },
+   {
+    "st": "checked",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<span data-state=\"checked\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring-1 ring-(--b24ui-background) bg-(--b24ui-ba"
+   },
+   {
+    "st": "unchecked",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!---->"
+   }
+  ],
+  "rows": [
+   {
+    "sel": "true",
+    "bg": "rgb(244, 252, 222)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   },
+   {
+    "sel": "false",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   }
+  ],
+  "settingsButtons": [
+   {
+    "t": "Профиль",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) data-[state=open]:bg-(--menu-item-background-hover) border-0 menu-item-vertical h-9.5 min-h-"
+   },
+   {
+    "t": "Профиль",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(237, 247, 255)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px-2.5 border hover:border-(--ui-color-design-plain-na-"
+   },
+   {
+    "t": "Документация",
+    "color": "rgb(82, 92, 105)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--menu-item-background) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px"
+   },
+   {
+    "t": "Сохранить изменения",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   },
+   {
+    "t": "Выбрать",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(255, 255, 255, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   }
+  ]
+ },
+ "dashboard-vue/dark": {
+  "tokens": {
+   "--ui-color-accent-main-primary": [
+    "",
+    ""
+   ],
+   "--color-primary": [
+    "",
+    ""
+   ],
+   "--ui-color-bg-content-primary": [
+    "#262626",
+    "#262626"
+   ],
+   "--ui-color-base-1": [
+    "#f8f8f8",
+    "#f8f8f8"
+   ],
+   "--b24ui-background": [
+    "",
+    ""
+   ],
+   "--b24ui-color": [
+    "",
+    ""
+   ],
+   "--b24ui-border-color": [
+    "",
+    ""
+   ],
+   "--ui-color-design-filled-bg": [
+    "",
+    ""
+   ],
+   "--ui-color-design-selection-bg": [
+    "#1f3048",
+    "#1f3048"
+   ],
+   "--ui-color-design-selection-content": [
+    "#2a94ff",
+    "#2a94ff"
+   ]
+  },
+  "nav": [
+   {
+    "t": "Обзор",
+    "cur": "page",
+    "act": "",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background",
+    "color": "rgb(42, 148, 255)",
+    "bg": "rgb(31, 48, 72)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "4\nВходящие",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Клиенты",
+    "cur": "page",
+    "act": "",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background",
+    "color": "rgb(42, 148, 255)",
+    "bg": "rgb(31, 48, 72)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Настройки",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Профиль",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Команда",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Уведомления",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Безопасность",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Обратная связь",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "Поддержка",
+    "cur": null,
+    "act": null,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--m",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 38
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(38, 38, 38)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   },
+   {
+    "t": "",
+    "cur": null,
+    "act": null,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(38, 38, 38)",
+    "bbg": "rgba(0, 0, 0, 0)",
+    "h": 34
+   }
+  ],
+  "buttons": [
+   {
+    "t": "М\nМастерская",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Поиск…\nCTRL\nK",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(55, 56, 56)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Настройки",
+    "color": "rgb(202, 203, 204)",
+    "bg": "color(srgb 0 0 0 / 0.0291262)",
+    "border": "rgb(202, 203, 204)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 38,
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-"
+   },
+   {
+    "t": "МС\nМария Соколова",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "О шаблоне",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 28,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Новый клиент",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(255, 255, 255)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Удалить\n1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "color(srgb 0.921378 0.270322 0.232248)",
+    "border": "color(srgb 0.921378 0.270322 0.232248)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Все",
+    "color": "rgb(248, 248, 248)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(248, 248, 248)",
+    "bw": "0px",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+    "h": 34,
+    "cls": "relative inline-flex items-center group px-3 w-full py-0 border-0 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:pointer-events-auto disabled:select-none disabled:opacity-30 di"
+   },
+   {
+    "t": "Столбцы",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "Эл. почта",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgba(0, 0, 0, 0)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "1",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(255, 255, 255)",
+    "bw": "0px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   },
+   {
+    "t": "2",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgb(38, 38, 38)",
+    "border": "rgb(55, 56, 56)",
+    "bw": "1px",
+    "shadow": "none",
+    "h": 34,
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ],
+  "checks": [
+   {
+    "st": "indeterminate",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<span data-state=\"indeterminate\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring-1 ring-(--b24ui-background) bg-(--b2"
+   },
+   {
+    "st": "checked",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<span data-state=\"checked\" data-slot=\"indicator\" class=\"rounded-(--ui-border-radius-2xs) flex items-center justify-center size-full text-(--b24ui-color) ring-1 ring-(--b24ui-background) bg-(--b24ui-ba"
+   },
+   {
+    "st": "unchecked",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "cursor-pointer flex items-center justify-center shrink-0 rounded-(--ui-border-radius-2xs) text-label ring ring-inset ring-(--ui-color-base-5) focus-visible:outline-(--b24ui-border-color) outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 size-4",
+    "inner": "<!---->"
+   }
+  ],
+  "rows": [
+   {
+    "sel": "true",
+    "bg": "rgb(23, 23, 23)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   },
+   {
+    "sel": "false",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "data-[selected=true]:bg-(--ui-color-bg-content-tertiary) light:data-[selected=true]:bg-[#f4fcde]",
+    "h": 75
+   }
+  ],
+  "settingsButtons": [
+   {
+    "t": "Профиль",
+    "color": "rgb(42, 148, 255)",
+    "bg": "rgb(31, 48, 72)",
+    "cls": "min-w-9.5 w-full max-w-full m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) data-[state=open]:bg-(--menu-item-background-hover) border-0 menu-item-vertical h-9.5 min-h-"
+   },
+   {
+    "t": "Профиль",
+    "color": "rgb(42, 148, 255)",
+    "bg": "rgb(31, 48, 72)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px-2.5 border hover:border-(--ui-color-design-plain-na-"
+   },
+   {
+    "t": "Документация",
+    "color": "rgb(202, 203, 204)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4) rounded-(--menu-item-border-radius) text-(--menu-item-color) bg-(--menu-item-background) hover:bg-(--menu-item-background-hover) menu-item-horizontal h-8 min-h-8 px"
+   },
+   {
+    "t": "Сохранить изменения",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   },
+   {
+    "t": "Выбрать",
+    "color": "rgb(0, 0, 0)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn"
+   }
+  ]
+ }
+}

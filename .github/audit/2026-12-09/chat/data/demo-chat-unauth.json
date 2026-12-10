@@ -1,0 +1,73 @@
+{
+  "origin": "https://chat.templates.bx-shef.by",
+  "checkedAt": "2026-12-09T03:49:40.341Z",
+  "csrfFound": true,
+  "exchanges": [
+    {
+      "request": "GET /api/model",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"configured\":false,\"requiresToken\":true,\"github\":false,\"dictation\":false,\"models\":[{\"value\":\"gpt-4.1-mini\",\"label\":\"gpt-4.1-mini\",\"webSearch\":true,\"reasoning\":false}]}"
+    },
+    {
+      "request": "GET /",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "text/html;charset=utf-8"
+      },
+      "body": "<html…>"
+    },
+    {
+      "request": "POST /api/chats",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "{\"id\":\"03f1b42a-ee8f-4514-971e-2c014ec5cac1\",\"title\":\"\",\"userId\":\"45708896-255d-4c61-b7d9-479fcfbf7232\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:49:39.000Z\"}"
+    },
+    {
+      "request": "POST /api/chats/03f1b42a-ee8f-4514-971e-2c014ec5cac1",
+      "status": 503,
+      "statusText": "Service Unavailable",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-cache"
+      },
+      "body": "{\n  \"error\": true,\n  \"url\": \"https://chat.templates.bx-shef.by/api/chats/03f1b42a-ee8f-4514-971e-2c014ec5cac1\",\n  \"statusCode\": 503,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Серверная модель ещё не настроена.\"\n}"
+    },
+    {
+      "request": "DELETE /api/chats/03f1b42a-ee8f-4514-971e-2c014ec5cac1",
+      "status": 200,
+      "statusText": "OK",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[{\"id\":\"03f1b42a-ee8f-4514-971e-2c014ec5cac1\",\"title\":\"\",\"userId\":\"45708896-255d-4c61-b7d9-479fcfbf7232\",\"visibility\":\"private\",\"createdAt\":\"2026-12-09T03:49:39.000Z\"}]"
+    },
+    {
+      "request": "POST /api/chats/06552fe2-e93a-4171-bdc9-65a5a52d16d7",
+      "status": 404,
+      "statusText": "Not Found",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-cache"
+      },
+      "body": "{\n  \"error\": true,\n  \"url\": \"https://chat.templates.bx-shef.by/api/chats/06552fe2-e93a-4171-bdc9-65a5a52d16d7\",\n  \"statusCode\": 404,\n  \"statusMessage\": \"Chat not found\",\n  \"message\": \"Chat not found\"\n}"
+    },
+    {
+      "request": "POST /api/transcription/token",
+      "status": 401,
+      "statusText": "Unauthorized",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-cache"
+      },
+      "body": "{\n  \"error\": true,\n  \"url\": \"https://chat.templates.bx-shef.by/api/transcription/token\",\n  \"statusCode\": 401,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Введите код доступа к серверной модели.\"\n}"
+    }
+  ]
+}

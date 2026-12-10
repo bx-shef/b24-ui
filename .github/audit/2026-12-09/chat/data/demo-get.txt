@@ -1,0 +1,155 @@
+=== GET https://chat.templates.bx-shef.by/
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: text/html;charset=utf-8
+set-cookie: model=<redacted>
+set-cookie: dashboard-sidebar-default=<redacted>
+set-cookie: web-search=<redacted>
+set-cookie: reasoning=<redacted>
+set-cookie: __Host-csrf=<redacted>
+x-powered-by: Nuxt
+<!DOCTYPE html><html  lang="ru" data-platform="web" data-version="air"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Чат с ИИ · Bitrix24 UI</title><script type="importmap">{"imports":{"#entry":"/_nuxt/CLmyJJN8.js"}}</script><script data-hid="ui-kbd-macos">/Macintosh;/.test(navigator.userAgent)&&document.documentElement.classList.add('ui-macos')</script><style id="bitrix24-ui-colors">@layer theme {
+  :root, :host {
+    
+  }
+  :root, :host, .light {
+    
+  }
+  .dark {
+    
+  }
+}</style><link rel="stylesheet" href="/_nuxt/entry.CeWqT
+=== GET https://chat.templates.bx-shef.by/api/model
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: application/json
+{"configured":false,"requiresToken":true,"github":false,"dictation":false,"models":[{"value":"gpt-4.1-mini","label":"gpt-4.1-mini","webSearch":true,"reasoning":false}]}
+=== GET https://chat.templates.bx-shef.by/api/provider
+HTTP/1.1 200 Connection Established
+HTTP/2 404 
+server: nginx/1.31.10
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+cache-control: no-cache
+{
+  "error": true,
+  "url": "https://chat.templates.bx-shef.by/api/provider",
+  "statusCode": 404,
+  "statusMessage": "Page not found: /api/provider",
+  "message": "Page not found: /api/provider",
+  "data": {
+    "path": "/api/provider"
+  }
+}
+=== GET https://chat.templates.bx-shef.by/api/chats
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: application/json
+set-cookie: nuxt-auth-session=<redacted>
+[]
+=== GET https://chat.templates.bx-shef.by/api/session
+HTTP/1.1 200 Connection Established
+HTTP/2 404 
+server: nginx/1.31.10
+content-type: application/json
+x-content-type-options: nosniff
+x-frame-options: DENY
+cache-control: no-cache
+{
+  "error": true,
+  "url": "https://chat.templates.bx-shef.by/api/session",
+  "statusCode": 404,
+  "statusMessage": "Page not found: /api/session",
+  "message": "Page not found: /api/session",
+  "data": {
+    "path": "/api/session"
+  }
+}
+=== GET https://chat.templates.bx-shef.by/api/_auth/session
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: application/json
+{}
+=== GET https://chat-vue.templates.bx-shef.by/
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: text/html; charset=utf-8
+set-cookie: csrf-token=<redacted>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат с ИИ · Bitrix24 UI</title>
+    <meta name="description" content="Задавайте вопросы, продолжайте диалоги и делитесь ответами. Vue, Bitrix24 UI и серверная модель в Docker.">
+    <meta property="og:title" content="Чат с ИИ · Bitrix24 UI">
+    <meta property="og:description" content="Задавайте вопросы, продолжайте диалоги и �
+=== GET https://chat-vue.templates.bx-shef.by/api/model
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: text/html; charset=utf-8
+cache-control: private, no-store
+set-cookie: csrf-token=<redacted>
+x-robots-tag: noindex, nofollow
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат с ИИ · Bitrix24 UI</title>
+    <meta name="description" content="Задавайте вопросы, продолжайте диалоги и делитесь ответами. Vue, Bitrix24 UI и серверная модель в Docker.">
+    <meta property="og:title" content="Чат с ИИ · Bitrix24 UI">
+    <meta property="og:description" content="Задавайте вопросы, продолжайте диалоги и �
+=== GET https://chat-vue.templates.bx-shef.by/api/provider
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: application/json;charset=UTF-8
+cache-control: private, no-store
+set-cookie: csrf-token=<redacted>
+x-robots-tag: noindex, nofollow
+{"provider":"openai","model":"gpt-4o-mini","models":[{"label":"gpt-4o-mini","value":"gpt-4o-mini","webSearch":true,"reasoning":false}],"github":false,"dictation":false,"configured":false}
+=== GET https://chat-vue.templates.bx-shef.by/api/chats
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: application/json;charset=UTF-8
+cache-control: private, no-store
+set-cookie: csrf-token=<redacted>
+set-cookie: h3=<redacted>
+x-robots-tag: noindex, nofollow
+[]
+=== GET https://chat-vue.templates.bx-shef.by/api/session
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: application/json;charset=UTF-8
+cache-control: private, no-store
+set-cookie: csrf-token=<redacted>
+set-cookie: h3=<redacted>
+x-robots-tag: noindex, nofollow
+{"operator":false}
+=== GET https://chat-vue.templates.bx-shef.by/api/_auth/session
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: nginx/1.31.10
+content-type: text/html; charset=utf-8
+cache-control: private, no-store
+set-cookie: csrf-token=<redacted>
+x-robots-tag: noindex, nofollow
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат с ИИ · Bitrix24 UI</title>
+    <meta name="description" content="Задавайте вопросы, продолжайте диалоги и делитесь ответами. Vue, Bitrix24 UI и серверная модель в Docker.">
+    <meta property="og:title" content="Чат с ИИ · Bitrix24 UI">
+    <meta property="og:description" content="Задавайте вопросы, продолжайте диалоги и �

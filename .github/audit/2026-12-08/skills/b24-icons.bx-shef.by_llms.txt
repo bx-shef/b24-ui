@@ -1,0 +1,25 @@
+# bx24 — иконки Битрикс24
+
+> 1687 иконок Битрикс24 как коллекция Iconify `bx24` (версия 0.7.0). Имя: `i-bx24-<набор>-<имя>` в Nuxt, Nuxt UI и b24-ui; `bx24:<набор>-<имя>` в @iconify/vue, @iconify/react и <iconify-icon>.
+
+## Подключение
+
+- npm: `@bxshefby/icons-json` (коллекция Iconify JSON и поиск `createSearch`), `@bxshefby/icons-svg` (файлы SVG), `@bxshefby/icons-migrate` (переход с `@bitrix24/b24icons-vue`)
+- Nuxt: `icon: { customCollections: [icons] }` из `@bxshefby/icons-json`; b24-ui (`@bxshefby/b24ui-nuxt` 2.17+) — строки в пропах, коллекция подключена модулем
+- Vue / React: `addCollection(icons)` из `@iconify/vue` / `@iconify/react`
+- Переход со старой библиотеки: `npx @bxshefby/icons-migrate src` (отчёт), затем `--write`; README: https://github.com/bx-shef/b24-icons#readme
+
+## Поиск иконки
+
+- Каталог: https://b24-icons.bx-shef.by/ ; все иконки списком: https://b24-icons.bx-shef.by/icons/ ; для AI-агентов: https://b24-icons.bx-shef.by/ai (Markdown: https://b24-icons.bx-shef.by/raw/ai.md)
+- Полный текст со всеми иконками: https://b24-icons.bx-shef.by/llms-full.txt
+- Создать приложение с AI (b24-ui, JS SDK и иконки вместе): https://b24-ui.bx-shef.by/vibecoding/
+- Страница иконки: https://b24-icons.bx-shef.by/icons/<набор>-<имя> (SVG, варианты, примеры кода)
+- MCP (поиск по-русски, по-английски и по старому имени компонента): https://b24-ui.bx-shef.by/mcp/ — инструменты `b24-ui-search-icons`, `b24-ui-get-icon`
+
+## Данные
+
+- Коллекция Iconify JSON: https://b24-icons.bx-shef.by/data/icons.json
+- Поисковый индекс (группы, ключевые слова ru/en, старые имена): https://b24-icons.bx-shef.by/data/search.json
+- Файл одной иконки: https://b24-icons.bx-shef.by/svg/<набор>-<имя>.svg
+- Исходники и лицензия MIT: https://github.com/bx-shef/b24-icons

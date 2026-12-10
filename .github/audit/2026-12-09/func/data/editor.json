@@ -1,0 +1,208 @@
+{
+  "desktop": {
+    "headerButtons": [
+      "Битрикс24 UI",
+      "Редактор",
+      "Отменить",
+      "Повторить",
+      "Добавить",
+      "Переключить на тёмную тему",
+      "Исходный код на GitHub"
+    ],
+    "docStart": "Редактор документов ✨\n\n\nРедактируйте текст, таблицы, изображения и задачи в одном документе на компонентах Битрикс24 UI для Vue и Nuxt.\n\nОткройте пример комнаты или добавьте ?room=имя-комнаты к ссылке, чтобы работать вместе на подключённом сервере PartyKit.\n\nФорматирование текста\n\nВыделите важное, д",
+    "fileInputs": 1,
+    "afterType": true,
+    "storage": {
+      "ls": [
+        "b24-editor-color-mode"
+      ],
+      "ss": [
+        "vue-router:scroll"
+      ],
+      "idb": [],
+      "cookies": [
+        ""
+      ]
+    },
+    "netAfterType": [],
+    "saveControls": [],
+    "afterReloadHasMarker": false,
+    "upload": {
+      "status": 200,
+      "body": "ERR Error: response.text: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache\nResponse body is not available for a response that was navigated away from. Read re",
+      "net": [
+        "POST https://editor.templates.bx-shef.by/api/upload 200"
+      ],
+      "imgs": [
+        {
+          "src": "/images/898357b4-131c-453f-a136-7217f6ee7f90.png",
+          "ok": 64
+        },
+        {
+          "src": null,
+          "ok": 0
+        },
+        {
+          "src": "/placeholder.jpeg",
+          "ok": 2784
+        },
+        {
+          "src": null,
+          "ok": 0
+        }
+      ],
+      "url": "/images/898357b4-131c-453f-a136-7217f6ee7f90.png",
+      "imgInDocAfterReload": 0,
+      "directGet": {
+        "status": 200,
+        "type": "image/png",
+        "len": 147
+      },
+      "badType": {
+        "status": 403,
+        "body": "{\n  \"error\": true,\n  \"url\": \"https://editor.templates.bx-shef.by/api/upload\",\n  \"statusCode\": 403,\n  \"statusMessage\": \"CSRF Token Mismatch\",\n  \"message\": \"CSRF Token not found\"\n}"
+      }
+    },
+    "ai": {
+      "buttons": 1,
+      "btnInfo": [
+        {
+          "label": "Улучшить",
+          "title": "",
+          "disabled": false,
+          "vis": true
+        }
+      ],
+      "menu": [
+        {
+          "t": "Исправить ошибки",
+          "disabled": true
+        },
+        {
+          "t": "Дополнить",
+          "disabled": true
+        },
+        {
+          "t": "Сократить",
+          "disabled": true
+        },
+        {
+          "t": "Упростить",
+          "disabled": true
+        },
+        {
+          "t": "Продолжить предложение",
+          "disabled": true
+        },
+        {
+          "t": "Подвести итог",
+          "disabled": true
+        },
+        {
+          "t": "Перевести",
+          "disabled": false
+        }
+      ],
+      "netAfterClick": [
+        "GET https://editor.templates.bx-shef.by/api/_nuxt_icon/bx24.json?icons=outline-double-check 200"
+      ],
+      "toasts": [],
+      "popoverAI": 0,
+      "completionNoToken": {
+        "status": 403,
+        "body": "{\n  \"error\": true,\n  \"url\": \"https://editor.templates.bx-shef.by/api/completion\",\n  \"statusCode\": 403,\n  \"statusMessage\": \"CSRF Token Mismatch\",\n  \"message\": \"CSRF Token not found\"\n}"
+      }
+    },
+    "room": {
+      "text": "Битрикс24 UI\nРедактор\nСовместный документ\n\nВладелец этого редактора пока не подключил сервер совместных документов.\n\nОткрыть личный редактор",
+      "ws": [],
+      "editorPresent": 0
+    },
+    "errs": []
+  },
+  "mobile": {
+    "headerButtons": [
+      "Битрикс24 UI",
+      "Редактор",
+      "Отменить",
+      "Повторить",
+      "Добавить",
+      "Переключить на тёмную тему",
+      "Исходный код на GitHub"
+    ],
+    "docStart": "Редактор документов ✨\n\n\nРедактируйте текст, таблицы, изображения и задачи в одном документе на компонентах Битрикс24 UI для Vue и Nuxt.\n\nОткройте пример комнаты или добавьте ?room=имя-комнаты к ссылке, чтобы работать вместе на подключённом сервере PartyKit.\n\nФорматирование текста\n\nВыделите важное, д",
+    "fileInputs": 1,
+    "afterType": true,
+    "storage": {
+      "ls": [
+        "b24-editor-color-mode"
+      ],
+      "ss": [
+        "vue-router:scroll"
+      ],
+      "idb": [],
+      "cookies": [
+        ""
+      ]
+    },
+    "netAfterType": [],
+    "saveControls": [],
+    "afterReloadHasMarker": false,
+    "ai": {
+      "buttons": 1,
+      "btnInfo": [
+        {
+          "label": "Улучшить",
+          "title": "",
+          "disabled": false,
+          "vis": true
+        }
+      ],
+      "menu": [
+        {
+          "t": "Исправить ошибки",
+          "disabled": true
+        },
+        {
+          "t": "Дополнить",
+          "disabled": true
+        },
+        {
+          "t": "Сократить",
+          "disabled": true
+        },
+        {
+          "t": "Упростить",
+          "disabled": true
+        },
+        {
+          "t": "Продолжить предложение",
+          "disabled": true
+        },
+        {
+          "t": "Подвести итог",
+          "disabled": true
+        },
+        {
+          "t": "Перевести",
+          "disabled": false
+        }
+      ],
+      "netAfterClick": [
+        "GET https://editor.templates.bx-shef.by/api/_nuxt_icon/bx24.json?icons=outline-double-check 200"
+      ],
+      "toasts": [],
+      "popoverAI": 0,
+      "completionNoToken": {
+        "status": 403,
+        "body": "{\n  \"error\": true,\n  \"url\": \"https://editor.templates.bx-shef.by/api/completion\",\n  \"statusCode\": 403,\n  \"statusMessage\": \"CSRF Token Mismatch\",\n  \"message\": \"CSRF Token not found\"\n}"
+      }
+    },
+    "room": {
+      "text": "Битрикс24 UI\nРедактор\nСовместный документ\n\nВладелец этого редактора пока не подключил сервер совместных документов.\n\nОткрыть личный редактор",
+      "ws": [],
+      "editorPresent": 0
+    },
+    "errs": []
+  }
+}

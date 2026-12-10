@@ -1,0 +1,450 @@
+{
+ "starter-d-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-d-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-d-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-d-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-d-light.png": {
+  "cls": "light",
+  "bg": "rgb(238, 242, 244)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-d-light.png": {
+  "cls": "light",
+  "bg": "rgb(246, 250, 251)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-d-light.png": {
+  "cls": "light",
+  "bg": "oklch(0.985 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "starter-t-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-t-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-t-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-t-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-t-light.png": {
+  "cls": "light",
+  "bg": "rgb(238, 242, 244)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-t-light.png": {
+  "cls": "light",
+  "bg": "rgb(246, 250, 251)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-t-light.png": {
+  "cls": "light",
+  "bg": "oklch(0.985 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "starter-m-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-m-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-m-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-m-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-m-light.png": {
+  "cls": "light",
+  "bg": "rgb(238, 242, 244)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-m-light.png": {
+  "cls": "light",
+  "bg": "rgb(246, 250, 251)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-m-light.png": {
+  "cls": "light",
+  "bg": "oklch(0.985 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "starter-s-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-s-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-s-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-s-light.png": {
+  "cls": "light",
+  "bg": "rgb(255, 255, 255)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-s-light.png": {
+  "cls": "light",
+  "bg": "rgb(238, 242, 244)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-s-light.png": {
+  "cls": "light",
+  "bg": "rgb(246, 250, 251)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-s-light.png": {
+  "cls": "light",
+  "bg": "oklch(0.985 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "starter-d-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-d-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-d-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-d-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(38, 38, 38)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-d-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-d-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(31, 31, 31)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-d-dark.png": {
+  "cls": "dark",
+  "bg": "oklch(0.145 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "starter-t-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-t-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-t-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-t-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(38, 38, 38)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-t-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-t-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(31, 31, 31)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-t-dark.png": {
+  "cls": "dark",
+  "bg": "oklch(0.145 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "starter-m-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-m-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-m-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-m-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(38, 38, 38)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-m-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-m-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(31, 31, 31)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-m-dark.png": {
+  "cls": "dark",
+  "bg": "oklch(0.145 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "starter-s-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-home-s-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "startervue-intake-s-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://starter-vue.templates.bx-shef.by/intake",
+  "title": "Стартовый шаблон Vue · Bitrix24 UI",
+  "errs": []
+ },
+ "docs-home-s-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(38, 38, 38)",
+  "overflowX": 0,
+  "url": "https://docs.templates.bx-shef.by/",
+  "title": "Документация Битрикс24 UI",
+  "errs": []
+ },
+ "editor-s-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(0, 0, 0)",
+  "overflowX": 0,
+  "url": "https://editor.templates.bx-shef.by/",
+  "title": "Редактор документов · Битрикс24 UI",
+  "errs": []
+ },
+ "chat-s-dark.png": {
+  "cls": "dark",
+  "bg": "rgb(31, 31, 31)",
+  "overflowX": 0,
+  "url": "https://chat.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ },
+ "chatvue-s-dark.png": {
+  "cls": "dark",
+  "bg": "oklch(0.145 0 none)",
+  "overflowX": 0,
+  "url": "https://chat-vue.templates.bx-shef.by/",
+  "title": "Чат с ИИ · Bitrix24 UI",
+  "errs": []
+ }
+}

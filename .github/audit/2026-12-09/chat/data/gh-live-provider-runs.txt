@@ -1,0 +1,49 @@
+== b24-ui-template-chat 47759172694
+fix/chat-dec7-verify
+verify: success | failed steps: 
+live-provider: failure | failed steps: Проверить модель через собранный сервер
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0973905Z [36;1m: "${CHAT_PROVIDER:?Укажите CHAT_SMOKE_PROVIDER}" "${CHAT_MODEL:?Укажите CHAT_SMOKE_MODEL}" "${CHAT_API_KEY:?Настройте CHAT_SMOKE_API_KEY}"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0974217Z [36;1mif [[ "$CHAT_PROVIDER" == gateway ]]; then[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0974394Z [36;1m  export AI_GATEWAY_API_KEY="$CHAT_API_KEY"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0974555Z [36;1m  unset CHAT_API_KEY[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0974806Z [36;1mexport CHAT_DATA_DIR="$RUNNER_TEMP/chat-live"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0975212Z [36;1mexport CHAT_OPERATOR_TOKEN="$(node -p 'crypto.randomUUID()')"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0975443Z [36;1mexport CHAT_SMOKE_OPERATOR_TOKEN="$CHAT_OPERATOR_TOKEN"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0975672Z [36;1mexport CHAT_SMOKE_URL=http://127.0.0.1:4173[0m
+== b24-ui-template-chat 47757953257
+main
+verify: failure | failed steps: Проверить установленные версии и рекомендации безопасности
+live-provider: skipped | failed steps: 
+verify	UNKNOWN STEP	2026-12-07T05:40:04.2414991Z (node:2299) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vul
+verify	UNKNOWN STEP	2026-12-07T05:40:14.8041340Z ##[error]Process completed with exit code 1.
+== b24-ui-template-chat-vue 47759172675
+fix/chat-vue-mobile-suggestions
+verify: success | failed steps: 
+live-provider: failure | failed steps: Проверить модель через собранный сервер
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8316908Z [36;1m: "${CHAT_PROVIDER:?Укажите CHAT_SMOKE_PROVIDER}" "${CHAT_MODEL:?Укажите CHAT_SMOKE_MODEL}" "${CHAT_API_KEY:?Настройте CHAT_SMOKE_API_KEY}"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8317386Z [36;1mif [[ "$CHAT_PROVIDER" == gateway ]]; then[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8317694Z [36;1m  export AI_GATEWAY_API_KEY="$CHAT_API_KEY"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8317970Z [36;1m  unset CHAT_API_KEY[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8318447Z [36;1mexport CHAT_DATA_DIR="$RUNNER_TEMP/chat-live"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8318796Z [36;1mexport CHAT_OPERATOR_TOKEN="$(node -p 'crypto.randomUUID()')"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8319438Z [36;1mexport CHAT_SMOKE_OPERATOR_TOKEN="$CHAT_OPERATOR_TOKEN"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8319953Z [36;1mexport CHAT_SMOKE_URL=http://127.0.0.1:4173[0m
+== b24-ui-template-chat-vue 47757913786
+fix/chat-vue-mobile-suggestions
+verify: failure | failed steps: Проверить установленные версии и рекомендации безопасности
+live-provider: skipped | failed steps: 
+verify	UNKNOWN STEP	2026-12-07T05:39:45.6561124Z ##[error]Process completed with exit code 1.
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.0973905Z [36;1m: "${CHAT_PROVIDER:?Укажите CHAT_SMOKE_PROVIDER}" "${CHAT_MODEL:?Укажите CHAT_SMOKE_MODEL}" "${CHAT_API_KEY:?Настройте CHAT_SMOKE_API_KEY}"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.1010128Z   CHAT_PROVIDER: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.1010233Z   CHAT_MODEL: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.1010336Z   CHAT_BASE_URL: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.1010467Z   CHAT_API_KEY: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.1056511Z /home/runner/work/_temp/586df55f-ce03-4ffb-aeac-1737451c6753.sh: line 2: CHAT_PROVIDER: Укажите CHAT_SMOKE_PROVIDER
+live-provider	UNKNOWN STEP	2026-12-07T05:51:56.1063634Z ##[error]Process completed with exit code 1.
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8316908Z [36;1m: "${CHAT_PROVIDER:?Укажите CHAT_SMOKE_PROVIDER}" "${CHAT_MODEL:?Укажите CHAT_SMOKE_MODEL}" "${CHAT_API_KEY:?Настройте CHAT_SMOKE_API_KEY}"[0m
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8350242Z   CHAT_PROVIDER: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8350487Z   CHAT_MODEL: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8350724Z   CHAT_BASE_URL: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8350941Z   CHAT_API_KEY: 
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8396171Z /home/runner/work/_temp/c930c155-3fef-437e-82e9-8984660ce355.sh: line 2: CHAT_PROVIDER: Укажите CHAT_SMOKE_PROVIDER
+live-provider	UNKNOWN STEP	2026-12-07T05:51:39.8403976Z ##[error]Process completed with exit code 1.

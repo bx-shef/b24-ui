@@ -1,0 +1,4418 @@
+[
+ {
+  "url": "https://b24-icons.bx-shef.by/",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "bx24 icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(169, 180, 255)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 8.62,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "rect": [
+     32,
+     15,
+     110,
+     28
+    ],
+    "cls": "router-link-active router-link-exact-active flex items-center gap-2 font-semibold text-lg"
+   },
+   {
+    "text": "v0.7.0",
+    "href": "https://www.npmjs.com/package/@bxshefby/icons-json/v/0.7.0",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 7.21,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "rect": [
+     156,
+     18,
+     59,
+     20
+    ],
+    "cls": "ms-2 rounded-full px-2 py-0.5 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none f"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     235,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     272,
+     16,
+     65,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     338,
+     16,
+     57,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "Все иконки",
+    "href": "/icons/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     503,
+     13,
+     105,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Для AI",
+    "href": "/ai",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     612,
+     13,
+     70,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     686,
+     13,
+     143,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     833,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/",
+  "theme": "light",
+  "items": [
+   {
+    "text": "bx24 icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(75, 60, 208)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 6.79,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "rect": [
+     32,
+     15,
+     110,
+     28
+    ],
+    "cls": "router-link-active router-link-exact-active flex items-center gap-2 font-semibold text-lg"
+   },
+   {
+    "text": "v0.7.0",
+    "href": "https://www.npmjs.com/package/@bxshefby/icons-json/v/0.7.0",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 4.67,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "rect": [
+     156,
+     18,
+     59,
+     20
+    ],
+    "cls": "ms-2 rounded-full px-2 py-0.5 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none f"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     235,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     272,
+     16,
+     65,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     222.53,
+     220.91,
+     229.03,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.59,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     338,
+     16,
+     57,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "Все иконки",
+    "href": "/icons/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     503,
+     13,
+     105,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Для AI",
+    "href": "/ai",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     612,
+     13,
+     70,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     686,
+     13,
+     143,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     833,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "bx24 icons",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(169, 180, 255)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 8.62,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "rect": [
+     32,
+     15,
+     110,
+     28
+    ],
+    "cls": "flex items-center gap-2 font-semibold text-lg"
+   },
+   {
+    "text": "v0.7.0",
+    "href": "https://www.npmjs.com/package/@bxshefby/icons-json/v/0.7.0",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 7.21,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "rect": [
+     156,
+     18,
+     59,
+     20
+    ],
+    "cls": "ms-2 rounded-full px-2 py-0.5 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none f"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     235,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     272,
+     16,
+     65,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     338,
+     16,
+     57,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "Все иконки",
+    "href": "/icons/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(42, 148, 255)",
+    "bg": [
+     31,
+     48,
+     72,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "A:rgb(31, 48, 72)"
+    ],
+    "contrast": 4.3,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     503,
+     13,
+     105,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Для AI",
+    "href": "/ai",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     612,
+     13,
+     70,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     686,
+     13,
+     143,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     833,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/icons/",
+  "theme": "light",
+  "items": [
+   {
+    "text": "bx24 icons",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(75, 60, 208)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 6.79,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "rect": [
+     32,
+     15,
+     110,
+     28
+    ],
+    "cls": "flex items-center gap-2 font-semibold text-lg"
+   },
+   {
+    "text": "v0.7.0",
+    "href": "https://www.npmjs.com/package/@bxshefby/icons-json/v/0.7.0",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 4.67,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "rect": [
+     156,
+     18,
+     59,
+     20
+    ],
+    "cls": "ms-2 rounded-full px-2 py-0.5 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none f"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     235,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     272,
+     16,
+     65,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     222.53,
+     220.91,
+     229.03,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.59,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     338,
+     16,
+     57,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "Все иконки",
+    "href": "/icons/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     226.87,
+     225.22,
+     233.5,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "A:rgba(0, 0, 0, 0.08)"
+    ],
+    "contrast": 12.91,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     503,
+     13,
+     105,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Для AI",
+    "href": "/ai",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     612,
+     13,
+     70,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     686,
+     13,
+     143,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     833,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/ai",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "bx24 icons",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(169, 180, 255)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 8.62,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "rect": [
+     32,
+     15,
+     110,
+     28
+    ],
+    "cls": "flex items-center gap-2 font-semibold text-lg"
+   },
+   {
+    "text": "v0.7.0",
+    "href": "https://www.npmjs.com/package/@bxshefby/icons-json/v/0.7.0",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 7.21,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "rect": [
+     156,
+     18,
+     59,
+     20
+    ],
+    "cls": "ms-2 rounded-full px-2 py-0.5 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none f"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     235,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     272,
+     16,
+     65,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     338,
+     16,
+     57,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "Все иконки",
+    "href": "/icons/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     503,
+     13,
+     105,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Для AI",
+    "href": "/ai",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(42, 148, 255)",
+    "bg": [
+     31,
+     48,
+     72,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "A:rgb(31, 48, 72)"
+    ],
+    "contrast": 4.3,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     612,
+     13,
+     70,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     686,
+     13,
+     143,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     833,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-icons.bx-shef.by/ai",
+  "theme": "light",
+  "items": [
+   {
+    "text": "bx24 icons",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(75, 60, 208)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 6.79,
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "rect": [
+     32,
+     15,
+     110,
+     28
+    ],
+    "cls": "flex items-center gap-2 font-semibold text-lg"
+   },
+   {
+    "text": "v0.7.0",
+    "href": "https://www.npmjs.com/package/@bxshefby/icons-json/v/0.7.0",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 4.67,
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "rect": [
+     156,
+     18,
+     59,
+     20
+    ],
+    "cls": "ms-2 rounded-full px-2 py-0.5 text-xs font-mono text-(--b24ui-typography-description-color) ring ring-inset ring-(--ui-color-divider-default) hover:text-(--b24ui-typography-label-color) outline-none f"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     235,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     272,
+     16,
+     65,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     222.53,
+     220.91,
+     229.03,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.59,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     338,
+     16,
+     57,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "Все иконки",
+    "href": "/icons/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     503,
+     13,
+     105,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Для AI",
+    "href": "/ai",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     226.87,
+     225.22,
+     233.5,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "A:rgba(0, 0, 0, 0.08)"
+    ],
+    "contrast": 12.91,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     612,
+     13,
+     70,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     686,
+     13,
+     143,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     833,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(248, 248, 248)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 16,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     54,
+     24
+    ],
+    "cls": "router-link-active router-link-exact-active flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     164,
+     16,
+     37,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     203,
+     16,
+     70,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     273,
+     16,
+     57,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     131,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Шаблоны",
+    "href": "/templates/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     634,
+     13,
+     91,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     729,
+     13,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     847,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "BUTTON:rgb(38, 38, 38)"
+    ],
+    "contrast": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     1114,
+     15,
+     164,
+     28
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/",
+  "theme": "light",
+  "items": [
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 15.43,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     54,
+     24
+    ],
+    "cls": "router-link-active router-link-exact-active flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     222.53,
+     220.91,
+     229.03,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.59,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     164,
+     16,
+     37,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     203,
+     16,
+     70,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     273,
+     16,
+     57,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     131,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Шаблоны",
+    "href": "/templates/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     634,
+     13,
+     91,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     729,
+     13,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     847,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.62)",
+    "bg": [
+     231.8,
+     230.11,
+     238.57,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "BUTTON:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 5.77,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     1116,
+     15,
+     162,
+     28
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/modal/",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "UI",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(248, 248, 248)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 16,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     54,
+     24
+    ],
+    "cls": "flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     164,
+     16,
+     37,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     203,
+     16,
+     70,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     273,
+     16,
+     57,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     131,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Шаблоны",
+    "href": "/templates/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     634,
+     13,
+     91,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     729,
+     13,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     847,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "BUTTON:rgb(38, 38, 38)"
+    ],
+    "contrast": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     1160,
+     15,
+     164,
+     28
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+   },
+   {
+    "text": "Начало работы",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     34,
+     69,
+     134,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Компоненты",
+    "href": "/docs/components/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(74, 163, 255)",
+    "bg": [
+     31,
+     48,
+     72,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "A:rgb(31, 48, 72)"
+    ],
+    "contrast": 5.06,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     172,
+     69,
+     115,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Композаблы",
+    "href": "/docs/composables/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     291,
+     69,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Типографика",
+    "href": "/docs/typography/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     409,
+     69,
+     118,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/docs/components/modal/",
+  "theme": "light",
+  "items": [
+   {
+    "text": "UI",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 15.43,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     54,
+     24
+    ],
+    "cls": "flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     222.53,
+     220.91,
+     229.03,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.59,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     164,
+     16,
+     37,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     203,
+     16,
+     70,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     273,
+     16,
+     57,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     131,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Шаблоны",
+    "href": "/templates/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     634,
+     13,
+     91,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     729,
+     13,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     847,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.62)",
+    "bg": [
+     231.8,
+     230.11,
+     238.57,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "BUTTON:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 5.77,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     1162,
+     15,
+     162,
+     28
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+   },
+   {
+    "text": "Начало работы",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     34,
+     69,
+     134,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Компоненты",
+    "href": "/docs/components/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     226.87,
+     225.22,
+     233.5,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "A:rgba(0, 0, 0, 0.08)"
+    ],
+    "contrast": 12.91,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     172,
+     69,
+     115,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Композаблы",
+    "href": "/docs/composables/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     291,
+     69,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Типографика",
+    "href": "/docs/typography/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     409,
+     69,
+     118,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/templates/",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "UI",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(248, 248, 248)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 16,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     54,
+     24
+    ],
+    "cls": "flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     164,
+     16,
+     37,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     203,
+     16,
+     70,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     273,
+     16,
+     57,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     131,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Шаблоны",
+    "href": "/templates/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(74, 163, 255)",
+    "bg": [
+     31,
+     48,
+     72,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "A:rgb(31, 48, 72)"
+    ],
+    "contrast": 5.06,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     634,
+     13,
+     91,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     729,
+     13,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     847,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "BUTTON:rgb(38, 38, 38)"
+    ],
+    "contrast": 6.42,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     1114,
+     15,
+     164,
+     28
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-ui.bx-shef.by/templates/",
+  "theme": "light",
+  "items": [
+   {
+    "text": "UI",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 15.43,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     54,
+     24
+    ],
+    "cls": "flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     222.53,
+     220.91,
+     229.03,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.59,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     164,
+     16,
+     37,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none"
+   },
+   {
+    "text": "JS SDK",
+    "href": "https://b24-js-sdk.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     203,
+     16,
+     70,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     236.74,
+     235.01,
+     243.65,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.57,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     273,
+     16,
+     57,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center outline-none focus-visible:ring-2 fo"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     131,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Шаблоны",
+    "href": "/templates/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     226.87,
+     225.22,
+     233.5,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "A:rgba(0, 0, 0, 0.08)"
+    ],
+    "contrast": 12.91,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     634,
+     13,
+     91,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     729,
+     13,
+     114,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     246.6,
+     244.8,
+     253.8,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.41,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     847,
+     13,
+     104,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.62)",
+    "bg": [
+     231.8,
+     230.11,
+     238.57,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(251, 250, 253)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "BUTTON:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 5.77,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     1116,
+     15,
+     162,
+     28
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "bx-shef JS SDK",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 1.24,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     162,
+     24
+    ],
+    "cls": "router-link-active router-link-exact-active flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     263,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "JS SDK",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     300,
+     16,
+     67,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-c"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     369,
+     16,
+     54,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     121,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Примеры",
+    "href": "/docs/examples",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     624,
+     13,
+     86,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     714,
+     13,
+     134,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     853,
+     13,
+     99,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 7.21,
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "rect": [
+     1242,
+     12,
+     34,
+     34
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/",
+  "theme": "light",
+  "items": [
+   {
+    "text": "bx-shef JS SDK",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     162,
+     24
+    ],
+    "cls": "router-link-active router-link-exact-active flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     234.43,
+     233.86,
+     243.07,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.55,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     263,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "JS SDK",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     220.37,
+     219.82,
+     228.49,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.4,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     300,
+     16,
+     67,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-c"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     234.43,
+     233.86,
+     243.07,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.55,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     369,
+     16,
+     54,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     121,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Примеры",
+    "href": "/docs/examples",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     624,
+     13,
+     86,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     714,
+     13,
+     134,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     853,
+     13,
+     99,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 4.65,
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "rect": [
+     1242,
+     12,
+     34,
+     34
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started",
+  "theme": "dark",
+  "items": [
+   {
+    "text": "bx-shef JS SDK",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 1.24,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     162,
+     24
+    ],
+    "cls": "flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     263,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "JS SDK",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     38,
+     38,
+     38,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)",
+     "A:rgb(38, 38, 38)"
+    ],
+    "contrast": 9.31,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     300,
+     16,
+     67,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-c"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     31,
+     31,
+     31,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "NAV:rgb(31, 31, 31)"
+    ],
+    "contrast": 6.99,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     369,
+     16,
+     54,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(42, 148, 255)",
+    "bg": [
+     31,
+     48,
+     72,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)",
+     "A:rgb(31, 48, 72)"
+    ],
+    "contrast": 4.3,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     121,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Примеры",
+    "href": "/docs/examples",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     624,
+     13,
+     86,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     714,
+     13,
+     134,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(202, 203, 204)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 10.46,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     853,
+     13,
+     99,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(167, 169, 171)",
+    "bg": [
+     27.6,
+     24.2,
+     55.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(18, 17, 24)",
+     "HEADER:oklab(0.310182 0.0228421 -0.10931 / 0.4)"
+    ],
+    "contrast": 7.21,
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "rect": [
+     1242,
+     12,
+     34,
+     34
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ]
+ },
+ {
+  "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started",
+  "theme": "light",
+  "items": [
+   {
+    "text": "bx-shef JS SDK",
+    "href": "/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "16px",
+    "fontWeight": "700",
+    "rect": [
+     42,
+     17,
+     162,
+     24
+    ],
+    "cls": "flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
+   },
+   {
+    "text": "UI",
+    "href": "https://b24-ui.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     234.43,
+     233.86,
+     243.07,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.55,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     263,
+     16,
+     36,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "JS SDK",
+    "href": "/",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     220.37,
+     219.82,
+     228.49,
+     1
+    ],
+    "layers": [
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)",
+     "A:rgba(0, 0, 0, 0.06)"
+    ],
+    "contrast": 15.4,
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "rect": [
+     300,
+     16,
+     67,
+     26
+    ],
+    "cls": "bg-(--ui-color-bg-content-primary) text-(--b24ui-typography-label-color) font-(--ui-font-weight-bold) shadow-xs rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-c"
+   },
+   {
+    "text": "Icons",
+    "href": "https://b24-icons.bx-shef.by/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     234.43,
+     233.86,
+     243.07,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "NAV:rgba(0, 0, 0, 0.04)"
+    ],
+    "contrast": 4.55,
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "rect": [
+     369,
+     16,
+     54,
+     26
+    ],
+    "cls": "text-(--b24ui-typography-description-color) hover:text-(--b24ui-typography-label-color) rounded-full px-3 py-1 text-sm leading-[18px] whitespace-nowrap text-center transition-colors"
+   },
+   {
+    "text": "Документация",
+    "href": "/docs/getting-started",
+    "active": true,
+    "ariaCurrent": "page",
+    "dataActive": "",
+    "color": "rgb(29, 30, 31)",
+    "bg": [
+     224.66,
+     224.11,
+     232.94,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)",
+     "A:rgba(0, 0, 0, 0.08)"
+    ],
+    "contrast": 12.75,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     499,
+     13,
+     121,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Примеры",
+    "href": "/docs/examples",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     624,
+     13,
+     86,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Создать с AI",
+    "href": "https://b24-ui.bx-shef.by/vibecoding/",
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     714,
+     13,
+     134,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Ресурсы",
+    "href": null,
+    "active": false,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgb(0, 0, 0)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 19.17,
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "rect": [
+     853,
+     13,
+     99,
+     32
+    ],
+    "cls": "min-w-9.5 w-full max-w-full p-0 m-0 group relative cursor-pointer flex items-center gap-0.5 font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg) focus:outline-none focus-visible:rounded-(--m"
+   },
+   {
+    "text": "Поиск…⌘Ctrlk",
+    "href": null,
+    "active": true,
+    "ariaCurrent": null,
+    "dataActive": null,
+    "color": "rgba(0, 0, 0, 0.55)",
+    "bg": [
+     244.2,
+     243.6,
+     253.2,
+     1
+    ],
+    "layers": [
+     "BODY:rgb(247, 248, 252)",
+     "HEADER:oklab(0.952927 0.00870714 -0.0225004 / 0.4)"
+    ],
+    "contrast": 4.65,
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "rect": [
+     1242,
+     12,
+     34,
+     34
+    ],
+    "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+   }
+  ]
+ }
+]

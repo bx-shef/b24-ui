@@ -1,0 +1,962 @@
+[
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 5216,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 2333,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 1194,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 2005,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 1194,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "d",
+  "theme": "light",
+  "cls": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 1971,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 6436,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 3429,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1751,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 2934,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1751,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "t",
+  "theme": "light",
+  "cls": "light",
+  "sw": 768,
+  "cw": 768,
+  "sh": 2580,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 6449,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 3197,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 1571,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 3502,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 1628,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "m",
+  "theme": "light",
+  "cls": "light",
+  "sw": 390,
+  "cw": 390,
+  "sh": 2716,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 6758,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 3292,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 1594,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 3359,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 1732,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "s",
+  "theme": "light",
+  "cls": "light",
+  "sw": 320,
+  "cw": 320,
+  "sh": 2856,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 5216,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 2333,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 900,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 1194,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 2005,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 1194,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "d",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "sh": 1971,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 6436,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 3429,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1024,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1751,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 2934,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 1751,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "t",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 768,
+  "cw": 768,
+  "sh": 2580,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 6449,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 3197,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 844,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 1571,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 3502,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 1628,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "m",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 390,
+  "cw": 390,
+  "sh": 2716,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 6758,
+  "title": "Управляйте выездным сервисом в Битрикс24",
+  "h1": [
+   "Управляйте выездным сервисом в Битрикс24"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/pricing",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 3292,
+  "title": "Тариф для вашей команды · Маршрут",
+  "h1": [
+   "Тариф для вашей команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/signup",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Регистрация · Маршрут · Маршрут",
+  "h1": [
+   "Регистрация в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/login",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 640,
+  "title": "Вход · Маршрут · Маршрут",
+  "h1": [
+   "Вход в демо"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/docs",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 1594,
+  "title": "Первый выезд · Маршрут",
+  "h1": [
+   "Первый выезд"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 3359,
+  "title": "Журнал сервисной команды · Маршрут",
+  "h1": [
+   "Журнал сервисной команды"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/blog/shift-handover",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 1732,
+  "title": "Передача незакрытой заявки · Маршрут",
+  "h1": [
+   "Передача незакрытой заявки"
+  ],
+  "overflowX": false
+ },
+ {
+  "id": "saas",
+  "r": "/changelog",
+  "vp": "s",
+  "theme": "dark",
+  "cls": "dark",
+  "sw": 320,
+  "cw": 320,
+  "sh": 2856,
+  "title": "Обновления сервиса · Маршрут",
+  "h1": [
+   "Обновления сервиса"
+  ],
+  "overflowX": false
+ }
+]

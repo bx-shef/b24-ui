@@ -1,0 +1,277 @@
+{
+  "desktop": {
+    "home0": {
+      "cards": [
+        "Клиенты"
+      ],
+      "chartPathCmds": 30,
+      "total": "59 254 BYN",
+      "sales": [
+        "#4600 9 дек., 01:56 Ошибка james.anderson@example.com 673,00 BYN",
+        "#4598 8 дек., 20:56 Ошибка ethan.harris@example.com 202,00 BYN",
+        "#4596 8 дек., 15:56 Оплачен ethan.harris@example.com 543,00 BYN",
+        "#4599 7 дек., 21:56 Оплачен william.brown@example.com 288,00 BYN",
+        "#4597 7 дек., 18:56 Возврат james.anderson@example.com 721,00 BYN"
+      ],
+      "filterBtns": [
+        "25 нояб. 2026 г. - 9 дек. 2026 г.",
+        "По Дням"
+      ]
+    },
+    "demoNoticeOnHome": null,
+    "periodWeekly": {
+      "opts": [
+        "По Дням",
+        "По Неделям"
+      ],
+      "after": {
+        "cards": [
+          "Клиенты"
+        ],
+        "chartPathCmds": 6,
+        "total": "13 978 BYN",
+        "sales": [
+          "#4598 9 дек., 01:57 Возврат william.brown@example.com 789,00 BYN",
+          "#4596 9 дек., 01:57 Оплачен mia.white@example.com 841,00 BYN",
+          "#4599 8 дек., 19:57 Ошибка ethan.harris@example.com 447,00 BYN",
+          "#4597 8 дек., 03:57 Оплачен mia.white@example.com 380,00 BYN",
+          "#4600 7 дек., 11:57 Ошибка william.brown@example.com 438,00 BYN"
+        ],
+        "filterBtns": [
+          "25 нояб. 2026 г. - 9 дек. 2026 г.",
+          "По Неделям"
+        ]
+      }
+    },
+    "range7days": {
+      "presets": [
+        "Последние 7 дней",
+        "Последние 14 дней",
+        "Последние 30 дней",
+        "Последние 3 месяца",
+        "Последние 6 месяцев",
+        "Последний год"
+      ],
+      "after": {
+        "cards": [
+          "Клиенты"
+        ],
+        "chartPathCmds": 16,
+        "total": "44 633 BYN",
+        "sales": [
+          "#4599 8 дек., 23:57 Оплачен james.anderson@example.com 226,00 BYN",
+          "#4598 8 дек., 15:57 Возврат james.anderson@example.com 481,00 BYN",
+          "#4597 8 дек., 05:57 Возврат william.brown@example.com 214,00 BYN",
+          "#4600 7 дек., 10:57 Ошибка william.brown@example.com 144,00 BYN",
+          "#4596 7 дек., 10:57 Возврат william.brown@example.com 951,00 BYN"
+        ],
+        "filterBtns": [
+          "2 дек. 2026 г. - 9 дек. 2026 г.",
+          "По Дням",
+          "ноябрь - декабрь 2026"
+        ]
+      }
+    },
+    "rangeYear": {
+      "cards": [
+        "Клиенты"
+      ],
+      "chartPathCmds": 106,
+      "total": "221 576 BYN",
+      "sales": [
+        "#4598 8 дек., 16:57 Ошибка william.brown@example.com 596,00 BYN",
+        "#4597 7 дек., 23:57 Ошибка william.brown@example.com 991,00 BYN",
+        "#4600 7 дек., 14:57 Ошибка james.anderson@example.com 680,00 BYN",
+        "#4599 7 дек., 14:57 Возврат emma.davis@example.com 535,00 BYN",
+        "#4596 7 дек., 14:57 Ошибка emma.davis@example.com 432,00 BYN"
+      ],
+      "filterBtns": [
+        "9 дек. 2025 г. - 9 дек. 2026 г.",
+        "По Неделям",
+        "декабрь 2025 - январь 2026"
+      ]
+    },
+    "sameRangeAgain": {
+      "first": {
+        "cards": [
+          "Клиенты"
+        ],
+        "total": "22 436 BYN"
+      },
+      "second": {
+        "cards": [
+          "Клиенты"
+        ],
+        "total": "23 629 BYN"
+      },
+      "identical": false
+    },
+    "notifications": {
+      "ERROR": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+    },
+    "cust0": {
+      "n": 10,
+      "first3": [
+        "1 Алексей Орлов @Алексей Орлов client.2886@example.test Гомель Подписан",
+        "2 Ирина Миронова @Ирина Миронова client.3101@example.test Брест Отписан",
+        "3 Антон Павлов @Антон Павлов client.3107@example.test Брест Ошибка Доставки"
+      ],
+      "footer": [
+        "1 из 20 строк выбрано."
+      ],
+      "storage": [
+        "dashboard:team",
+        "dashboard:color-mode",
+        "dashboard:teams",
+        "dashboard:removed-customers",
+        "dashboard:palette",
+        "dashboard:added-customers",
+        "dashboard:profile"
+      ]
+    },
+    "custSearch": {
+      "gmail": 1,
+      "gmailAllMatch": false,
+      "sample": [
+        "Нет данных"
+      ],
+      "noneRows": [
+        "Нет данных"
+      ]
+    },
+    "custSort": {
+      "before": [
+        "client.2886@example.test",
+        "client.3101@example.test",
+        "client.3107@example.test"
+      ],
+      "click1": [
+        "client.2879@example.test",
+        "client.2886@example.test",
+        "client.2891@example.test"
+      ],
+      "click1Asc": true,
+      "click1Desc": false,
+      "click2": [
+        "client.3565@example.test",
+        "client.3413@example.test",
+        "client.3225@example.test"
+      ],
+      "click2Asc": false,
+      "click2Desc": true
+    },
+    "custStatus": {
+      "ERROR": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+    },
+    "custPaging": {
+      "p1": "19 Яна Усова @Яна Усова client.3565@example.test Гомель Ошибка Доставки",
+      "p2": "15 Кирилл Жуков @Кирилл Жуков client.3105@example.test Брест Подписан",
+      "changed": true,
+      "footer": [
+        "1 из 20 строк выбрано."
+      ]
+    },
+    "custSelect": {
+      "checkboxes": 10,
+      "afterOne": [
+        "2 из 20 строк выбрано."
+      ],
+      "delBtn": "Удалить\n2",
+      "afterAll": [
+        "11 из 20 строк выбрано."
+      ]
+    },
+    "custAdd": {
+      "ERROR": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+    },
+    "custRowActions": {
+      "ERROR": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+    },
+    "inbox": {
+      "items": [
+        "Алексей Орлов | 03:46 | Поставка к открытию нового склада | К открытию нового склада нужны",
+        "Ирина Миронова | 03:39 | Уточнение размера в заказе | В заказе указан размер M. На складе ",
+        "Ирина Миронова | 03:39",
+        "Антон Павлов | 00:46 | Самовывоз из пункта выдачи | Заказ оплачен. Подтвердите, пожалуйста",
+        "Анна Коваль | 08 дек. | Коммерческое предложение для магазина | Направляем предложение на ",
+        "Сергей Лесов | 08 дек. | Согласование графика доставки | Можем принять груз в четверг посл"
+      ],
+      "candidates": 40,
+      "subj": "Поиск… | CTRL | K",
+      "hasTextarea": 0,
+      "reply": null,
+      "storage": [
+        "dashboard:team",
+        "dashboard:color-mode",
+        "dashboard:removed-customers",
+        "dashboard:unread",
+        "dashboard:teams",
+        "dashboard:archived",
+        "dashboard:palette",
+        "dashboard:added-customers",
+        "dashboard:profile",
+        "dashboard:sent"
+      ]
+    },
+    "settings": {
+      "before": "Анна Коваль",
+      "toast": [
+        "Сохранить изменения",
+        "Уведомление ГотовоИзменения сохранены.",
+        "Изменения сохранены."
+      ],
+      "net": [],
+      "afterReload": "Аудит Имя",
+      "persisted": true
+    },
+    "settingsNotif": {
+      "switches": 5,
+      "before": "true",
+      "afterClick": "false",
+      "afterReload": "false"
+    },
+    "settingsMembers": {
+      "dlg": "Пригласить в демокоманду | Профиль создаётся в этом браузере. | Добавить",
+      "inputs": 1,
+      "before": 0,
+      "after": 2,
+      "appears": true
+    },
+    "settingsSecurity": {
+      "toast": [
+        "Пароль",
+        "Подтвердите текущий пароль перед сменой.",
+        "Уведомление Формат пароля проверенДемонстрация работает без настоящих учётных записей.",
+        "Формат пароля проверен",
+        "Демонстрация работает без настоящих учётных записей."
+      ],
+      "net": [],
+      "resetDialog": 1,
+      "storageAfterReset": [
+        "dashboard:team",
+        "dashboard:color-mode",
+        "dashboard:removed-customers",
+        "dashboard:roles",
+        "dashboard:notification-settings",
+        "dashboard:unread",
+        "dashboard:teams",
+        "dashboard:added-members",
+        "dashboard:archived",
+        "dashboard:palette",
+        "dashboard:added-customers",
+        "dashboard:removed-members",
+        "dashboard:profile",
+        "dashboard:sent"
+      ]
+    },
+    "search": {
+      "opened": 1,
+      "options": [
+        "Клиенты"
+      ]
+    },
+    "errs": [],
+    "nonGet": [],
+    "apiGets": []
+  }
+}

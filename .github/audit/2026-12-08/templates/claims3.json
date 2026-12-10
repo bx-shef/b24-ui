@@ -1,0 +1,362 @@
+{
+ "saas_pricing_390": {
+  "tabs": [
+   "Месяц 92x23",
+   "Год 92x23"
+  ],
+  "before": [
+   "19 BYN",
+   "59 BYN",
+   "149 BYN"
+  ],
+  "after": [
+   "190 BYN",
+   "590 BYN",
+   "1490 BYN"
+  ],
+  "cta": [
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%A1%D0%B5%D1%82%D1%8C+%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%BE%D0%B2&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Регистрация",
+    "href": "/signup",
+    "h": 18
+   }
+  ]
+ },
+ "saas/signup_390": {
+  "back": [
+   32,
+   32,
+   156,
+   66
+  ],
+  "card": [
+   16,
+   89,
+   374,
+   756
+  ],
+  "overlap": false,
+  "overlapPx": 0,
+  "vh": 844,
+  "docH": 844,
+  "canScroll": false,
+  "cardTopCut": false,
+  "planText": "Тариф «Бригада»",
+  "period": "Период расчёта — год.",
+  "fields": [
+   "name:text:34",
+   "email:email:34",
+   "password:password:34"
+  ],
+  "errorsEmpty": [
+   "Укажите имя для демонстрации.",
+   "Укажите корректный email.",
+   "Введите не менее 8 символов."
+  ],
+  "invalidNative": 0,
+  "afterSubmit": "Форма заполнена. Для создания учётной записи подключите сервис авторизации.",
+  "url": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+  "cons": []
+ },
+ "saas/login_390": {
+  "back": [
+   32,
+   32,
+   156,
+   66
+  ],
+  "card": [
+   16,
+   149,
+   374,
+   695
+  ],
+  "overlap": false,
+  "overlapPx": 0,
+  "vh": 844,
+  "docH": 844,
+  "canScroll": false,
+  "cardTopCut": false,
+  "planText": "",
+  "period": "",
+  "fields": [
+   "email:email:34",
+   "password:password:34",
+   "remember:checkbox:1"
+  ],
+  "errorsEmpty": [
+   "Укажите корректный email.",
+   "Введите не менее 8 символов."
+  ],
+  "invalidNative": 0,
+  "afterSubmit": "Форма заполнена. Для создания учётной записи подключите сервис авторизации.",
+  "url": "/login",
+  "cons": []
+ },
+ "saas_pricing_320": {
+  "tabs": [
+   "Месяц 92x23",
+   "Год 92x23"
+  ],
+  "before": [
+   "19 BYN",
+   "59 BYN",
+   "149 BYN"
+  ],
+  "after": [
+   "190 BYN",
+   "590 BYN",
+   "1490 BYN"
+  ],
+  "cta": [
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%A1%D0%B5%D1%82%D1%8C+%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%BE%D0%B2&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Регистрация",
+    "href": "/signup",
+    "h": 18
+   }
+  ]
+ },
+ "saas/signup_320": {
+  "back": [
+   32,
+   32,
+   156,
+   66
+  ],
+  "card": [
+   16,
+   -13,
+   304,
+   654
+  ],
+  "overlap": true,
+  "overlapPx": 34,
+  "vh": 640,
+  "docH": 654,
+  "canScroll": true,
+  "cardTopCut": true,
+  "planText": "Тариф «Бригада»",
+  "period": "Период расчёта — год.",
+  "fields": [
+   "name:text:34",
+   "email:email:34",
+   "password:password:34"
+  ],
+  "errorsEmpty": [
+   "Укажите имя для демонстрации.",
+   "Укажите корректный email.",
+   "Введите не менее 8 символов."
+  ],
+  "invalidNative": 0,
+  "afterSubmit": "Форма заполнена. Для создания учётной записи подключите сервис авторизации.",
+  "url": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+  "cons": []
+ },
+ "saas/login_320": {
+  "back": [
+   32,
+   32,
+   156,
+   66
+  ],
+  "card": [
+   16,
+   47,
+   304,
+   593
+  ],
+  "overlap": true,
+  "overlapPx": 19,
+  "vh": 640,
+  "docH": 640,
+  "canScroll": false,
+  "cardTopCut": false,
+  "planText": "",
+  "period": "",
+  "fields": [
+   "email:email:34",
+   "password:password:34",
+   "remember:checkbox:1"
+  ],
+  "errorsEmpty": [
+   "Укажите корректный email.",
+   "Введите не менее 8 символов."
+  ],
+  "invalidNative": 0,
+  "afterSubmit": "Форма заполнена. Для создания учётной записи подключите сервис авторизации.",
+  "url": "/login",
+  "cons": []
+ },
+ "saas_pricing_1440": {
+  "tabs": [
+   "Месяц 92x23",
+   "Год 92x23"
+  ],
+  "before": [
+   "19 BYN",
+   "59 BYN",
+   "149 BYN"
+  ],
+  "after": [
+   "190 BYN",
+   "590 BYN",
+   "1490 BYN"
+  ],
+  "cta": [
+   {
+    "t": "Регистрация",
+    "href": "/signup",
+    "h": 34
+   },
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Выбрать тариф",
+    "href": "/signup?plan=%D0%A1%D0%B5%D1%82%D1%8C+%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%BE%D0%B2&cycle=year",
+    "h": 38
+   },
+   {
+    "t": "Регистрация",
+    "href": "/signup",
+    "h": 18
+   }
+  ]
+ },
+ "saas/signup_1440": {
+  "back": [
+   32,
+   32,
+   156,
+   66
+  ],
+  "card": [
+   528,
+   109,
+   912,
+   792
+  ],
+  "overlap": false,
+  "overlapPx": 0,
+  "vh": 900,
+  "docH": 900,
+  "canScroll": false,
+  "cardTopCut": false,
+  "planText": "Тариф «Бригада»",
+  "period": "Период расчёта — год.",
+  "fields": [
+   "name:text:34",
+   "email:email:34",
+   "password:password:34"
+  ],
+  "errorsEmpty": [
+   "Укажите имя для демонстрации.",
+   "Укажите корректный email.",
+   "Введите не менее 8 символов."
+  ],
+  "invalidNative": 0,
+  "afterSubmit": "Форма заполнена. Для создания учётной записи подключите сервис авторизации.",
+  "url": "/signup?plan=%D0%91%D1%80%D0%B8%D0%B3%D0%B0%D0%B4%D0%B0&cycle=year",
+  "cons": []
+ },
+ "saas/login_1440": {
+  "back": [
+   32,
+   32,
+   156,
+   66
+  ],
+  "card": [
+   528,
+   169,
+   912,
+   731
+  ],
+  "overlap": false,
+  "overlapPx": 0,
+  "vh": 900,
+  "docH": 900,
+  "canScroll": false,
+  "cardTopCut": false,
+  "planText": "",
+  "period": "",
+  "fields": [
+   "email:email:34",
+   "password:password:34",
+   "remember:checkbox:1"
+  ],
+  "errorsEmpty": [
+   "Укажите корректный email.",
+   "Введите не менее 8 символов."
+  ],
+  "invalidNative": 0,
+  "afterSubmit": "Форма заполнена. Для создания учётной записи подключите сервис авторизации.",
+  "url": "/login",
+  "cons": []
+ },
+ "chat-vue_suggest_320": {
+  "n": 0,
+  "items": [],
+  "pageSW": 320,
+  "mainScroller": [
+   315,
+   288,
+   "flex flex-col gap-4 flex-1 overflow-y-auto scrollbar-thin p-"
+  ]
+ },
+ "chat-vue_suggest_390": {
+  "n": 0,
+  "items": [],
+  "pageSW": 390,
+  "mainScroller": null
+ },
+ "chat_suggest_320": {
+  "n": 0,
+  "items": [],
+  "pageSW": 320,
+  "mainScroller": null
+ },
+ "chat_suggest_390": {
+  "n": 0,
+  "items": [],
+  "pageSW": 390,
+  "mainScroller": null
+ }
+}

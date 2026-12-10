@@ -1,0 +1,90 @@
+{
+ "https://b24-ui.bx-shef.by": {
+  "total": 205,
+  "non200": [],
+  "noDesc": [],
+  "canonMismatch": [],
+  "h1not1": [
+   {
+    "url": "https://b24-ui.bx-shef.by/showcase/",
+    "h1": 0
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/components/dashboard-navbar/",
+    "h1": 4
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/components/dashboard-panel/",
+    "h1": 2
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/components/error/",
+    "h1": 8
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/components/page-header/",
+    "h1": 5
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/components/page-hero/",
+    "h1": 8
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/typography/headers-and-text/",
+    "h1": 2
+   }
+  ],
+  "dupTitle": [
+   {
+    "title": "Введение - Bitrix24 UI",
+    "urls": [
+     "https://b24-ui.bx-shef.by/docs/getting-started/",
+     "https://b24-ui.bx-shef.by/docs/typography/"
+    ]
+   }
+  ],
+  "dupDesc": [
+   {
+    "desc": "Bitrix24 UI интегрирован с VueUse и позволяет легко переключаться между светлой и тёмной темой.",
+    "urls": [
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/color-mode/nuxt/",
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/color-mode/vue/"
+    ]
+   },
+   {
+    "desc": "Bitrix24 UI поставляется с конфигурацией ESLint, которая проверяет Tailwind CSS-классы приложения по",
+    "urls": [
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/eslint/nuxt/",
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/eslint/vue/"
+    ]
+   },
+   {
+    "desc": "Bitrix24 UI поддерживает 20 локалей и двунаправленную (LTR/RTL) интернационализацию.",
+    "urls": [
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/i18n/nuxt/",
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/i18n/vue/"
+    ]
+   },
+   {
+    "desc": "Иконки Bitrix24 в Bitrix24 UI — коллекция Iconify bx24: имя вида i-bx24-outline-check-l в пропсе ico",
+    "urls": [
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/icons/nuxt/",
+     "https://b24-ui.bx-shef.by/docs/getting-started/integrations/icons/vue/"
+    ]
+   }
+  ],
+  "descLong": 1,
+  "descShort": 44
+ },
+ "https://b24-js-sdk.bx-shef.by": {
+  "total": 100,
+  "non200": [],
+  "noDesc": [],
+  "canonMismatch": [],
+  "h1not1": [],
+  "dupTitle": [],
+  "dupDesc": [],
+  "descLong": 22,
+  "descShort": 2
+ }
+}

@@ -1,0 +1,8 @@
+ui {"before":{"cls":"edge-light","bg":"rgb(251, 250, 253)","ls":"auto"},"label0":"Переключить на тёмную тему","size":[32,34],"after":{"cls":"dark","bg":"rgb(18, 17, 24)","ls":"dark"},"label1":"Переключить на светлую тему","afterReload":{"cls":"dark","bg":"rgb(18, 17, 24)","ls":"dark"},"systemDarkAuto":{"cls":"dark","bg":"rgb(18, 17, 24)","label":"Переключить на светлую тему"}}
+sdk {"before":{"cls":"edge-light","bg":"rgb(247, 248, 252)","ls":"auto"},"label0":"Переключить на тёмную тему","size":[34,34],"after":{"cls":"dark","bg":"rgb(18, 17, 24)","ls":"dark"},"label1":"Переключить на светлую тему","afterReload":{"cls":"dark","bg":"rgb(18, 17, 24)","ls":"dark"},"systemDarkAuto":{"cls":"dark","bg":"rgb(18, 17, 24)","label":"Переключить на светлую тему"}}
+icons {"before":{"cls":"edge-light","bg":"rgb(251, 250, 253)","ls":"auto"},"label0":"Переключить на тёмную тему","size":[32,34],"after":{"cls":"dark","bg":"rgb(18, 17, 24)","ls":"dark"},"label1":"Переключить на светлую тему","afterReload":{"cls":"dark","bg":"rgb(18, 17, 24)","ls":"dark"},"systemDarkAuto":{"cls":"dark","bg":"rgb(18, 17, 24)","label":"Переключить на светлую тему"}}
+nav [{"href":"/docs/examples/.navigation","text":"Примеры","parent":"grid grid-cols-1 sm:grid-cols-2 gap-4","y":400}]
+{"title":"Примеры - JS SDK для Битрикс24","h1":"Примеры","len":536,"canonical":"https://b24-js-sdk.bx-shef.by/docs/examples/.navigation"}
+pin {"title":"Предпросмотр шаблона","h1":"Предпросмотр шаблона","inputs":5,"text":"Предпросмотр шаблона\nPIN-код\nВойти","robots":"noindex, nofollow","bad":[]}
+{"h1":0,"text":"Страница ещё обновляется\nЧасть данных пока отсутствует — скоро мы всё допишем."}
+anchors {"pages":24,"total":187,"missing":[]}

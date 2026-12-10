@@ -1,0 +1,69 @@
+{
+  "dashboard": {
+    "mobileBefore": {
+      "btn": "25 нояб. 2026 г. - 9 дек. 2026 г.",
+      "pts": 30,
+      "overflowX": 0,
+      "periodBtn": {
+        "left": 304,
+        "right": 415,
+        "vw": 390
+      }
+    },
+    "dayCells": 30,
+    "mobileAfterPick": {
+      "btn": "3 нояб. 2026 г. - 12 нояб. 2026 г.",
+      "pts": 20,
+      "overflowX": 0,
+      "periodBtn": {
+        "left": 309,
+        "right": 421,
+        "vw": 390
+      }
+    },
+    "addedVisible": true,
+    "resetDialog": "Сбросить локальные данные? | Сохранённые ответы, клиенты и настройки будут удалены. | Подтвердить сброс",
+    "urlAfterReset": "https://dashboard.templates.bx-shef.by/",
+    "afterResetStillThere": false,
+    "cookieToastBack": 0,
+    "inboxCount0": 10,
+    "composeBtn": 1,
+    "composeDialog": "Новое письмо | Сохранить письмо"
+  },
+  "dashboard-vue": {
+    "mobileBefore": {
+      "btn": "25 нояб. 2026 г. - 9 дек. 2026 г.",
+      "pts": 30,
+      "overflowX": 0,
+      "periodBtn": {
+        "left": 304,
+        "right": 415,
+        "vw": 390
+      }
+    },
+    "dayCells": 30,
+    "mobileAfterPick": {
+      "btn": "3 нояб. 2026 г. - 12 нояб. 2026 г.",
+      "pts": 1,
+      "overflowX": 0,
+      "periodBtn": {
+        "left": 309,
+        "right": 421,
+        "vw": 390
+      }
+    },
+    "addedVisible": true,
+    "resetDialog": "Удалить ваши изменения? | Письма, клиенты и настройки вернутся к исходному состоянию. | Отмена | Сбросить",
+    "urlAfterReset": "https://dashboard-vue.templates.bx-shef.by/",
+    "afterResetStillThere": false,
+    "cookieToastBack": 2,
+    "inboxCount0": 6,
+    "composeBtn": 1,
+    "composeDialog": "Новое письмо | Сохранить письмо"
+  },
+  "saas": {
+    "nameValue": "Аудит",
+    "errorsAfterNameFilled": "Имя в демо | Укажите имя для демонстрации. | Email | Укажите корректный email. | Демо-пароль | Введите не менее 8 символов. | Проверить регистрацию",
+    "forgotLandsOn": "https://saas.templates.bx-shef.by/"
+  }
+}

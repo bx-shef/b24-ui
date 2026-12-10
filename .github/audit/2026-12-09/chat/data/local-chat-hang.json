@@ -1,0 +1,11 @@
+{
+  "kind": "chat",
+  "status": 200,
+  "seconds": 120,
+  "events": [
+    "data: {\"type\":\"data-chat-title\",\"data\":{\"message\":\"Обновление названия…\"},\"transient\":true}",
+    "data: {\"type\":\"start\",\"messageId\":\"t2KYhmnWHmScdoWn\"}",
+    "data: {\"type\":\"abort\",\"reason\":\"TimeoutError: The operation was aborted due to timeout\"}",
+    "data: [DONE]"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+ "ui": {
+  "h1": "system-ui 28px/300 → Inter Light(sys)×6",
+  "p": "system-ui 16px/400 → Inter(sys)×40",
+  "h2": "system-ui 24px/400 → Inter(sys)×13",
+  "sidebar": "system-ui 15px/400 → Inter(sys)×3",
+  "headerNav": "system-ui 15px/400 → ",
+  "family": "system-ui 13px/700 → Inter(sys)×2",
+  "btn": "system-ui 13px/400 → Inter(sys)×9",
+  "toc": "system-ui 15px/400 → Inter(sys)×13",
+  "td": "system-ui 13px/400 → Liberation Mono(sys)×2"
+ },
+ "ui-home": {
+  "h1": "system-ui 60px/700 → Inter(sys)×11",
+  "p": "system-ui 18px/400 → Inter(sys)×109",
+  "h2": "system-ui 24px/700 → Inter(sys)×6",
+  "btn": "system-ui 13px/400 → "
+ },
+ "ui-templates": {
+  "h1": "system-ui 60px/700 → Inter(sys)×41",
+  "h2": "system-ui 24px/700 → Inter(sys)×7",
+  "desc": "system-ui 24px/400 → Inter(sys)×133"
+ },
+ "sdk": {
+  "h1": "\"Inter Tight\" 28px/300 → Inter Tight(web)×14",
+  "p": "\"Inter Tight\" 16px/400 → Liberation Mono(sys)×80, Inter Tight(web)×149",
+  "h2": "\"Inter Tight\" 24px/400 → Inter Tight(web)×11",
+  "headerNav": "\"Inter Tight\" 15px/400 → ",
+  "family": "\"Inter Tight\" 13px/400 → Inter Tight(web)×2"
+ },
+ "ic": {
+  "h1": "\"Inter Tight\" 24px/600 → Inter Tight(web)×16",
+  "p": "\"Inter Tight\" 16px/400 → Liberation Mono(sys)×4, Inter Tight(web)×239",
+  "family": "\"Inter Tight\" 13px/400 → Inter Tight(web)×2",
+  "headerNav": "system-ui 15px/400 → "
+ }
+}

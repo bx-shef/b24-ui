@@ -1,0 +1,96 @@
+{
+ "b24-ui": {
+  "sitemap": 205,
+  "navInternal": 211,
+  "external": 81,
+  "navNotInSitemap": [
+   {
+    "url": "https://b24-ui.bx-shef.by/llms.txt",
+    "regions": [
+     "body"
+    ],
+    "from": "/"
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/llms-full.txt",
+    "regions": [
+     "body"
+    ],
+    "from": "/"
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/getting-started/integrations/color-mode",
+    "regions": [
+     "body"
+    ],
+    "from": "/"
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/getting-started/integrations/i18n",
+    "regions": [
+     "body"
+    ],
+    "from": "/"
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/dev-request",
+    "regions": [
+     "body",
+     "footer"
+    ],
+    "from": "/"
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/docs/composables",
+    "regions": [
+     "header"
+    ],
+    "from": "/docs/getting-started/"
+   },
+   {
+    "url": "https://b24-ui.bx-shef.by/play",
+    "regions": [
+     "body"
+    ],
+    "from": "/docs/components/modal/"
+   }
+  ],
+  "sitemapNotInNavCount": 1
+ },
+ "b24-js-sdk": {
+  "sitemap": 100,
+  "navInternal": 103,
+  "external": 83,
+  "navNotInSitemap": [
+   {
+    "url": "https://b24-js-sdk.bx-shef.by/llms.txt",
+    "regions": [
+     "body"
+    ],
+    "from": "/"
+   },
+   {
+    "url": "https://b24-js-sdk.bx-shef.by/llms-full.txt",
+    "regions": [
+     "body"
+    ],
+    "from": "/"
+   },
+   {
+    "url": "https://b24-js-sdk.bx-shef.by/docs/examples/.navigation",
+    "regions": [
+     "body"
+    ],
+    "from": "/docs/examples"
+   }
+  ],
+  "sitemapNotInNavCount": 0
+ },
+ "b24-icons": {
+  "sitemap": 1690,
+  "navInternal": 1690,
+  "external": 11,
+  "navNotInSitemap": [],
+  "sitemapNotInNavCount": 0
+ }
+}

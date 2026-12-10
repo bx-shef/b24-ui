@@ -1,0 +1,6290 @@
+{
+  "view": "month",
+  "texts": [
+    {
+      "name": "title-month",
+      "text": "декабрь",
+      "rect": {
+        "x": 52,
+        "y": 23.5,
+        "w": 65.3,
+        "h": 24
+      },
+      "color": [
+        248,
+        248,
+        248,
+        1
+      ],
+      "colorRaw": "rgb(248, 248, 248)",
+      "opacity": 1,
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "24px",
+      "cls": "font-bold text-highlighted truncate"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ДДень",
+      "rect": {
+        "x": 204,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        167,
+        169,
+        171,
+        1
+      ],
+      "colorRaw": "rgb(167, 169, 171)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ННеделя",
+      "rect": {
+        "x": 228,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        167,
+        169,
+        171,
+        1
+      ],
+      "colorRaw": "rgb(167, 169, 171)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-active",
+      "text": "ММесяц",
+      "rect": {
+        "x": 252,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        21,
+        135,
+        250,
+        1
+      ],
+      "colorRaw": "rgb(21, 135, 250)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive",
+      "text": "ГГод",
+      "rect": {
+        "x": 276,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "color": [
+        167,
+        169,
+        171,
+        1
+      ],
+      "colorRaw": "rgb(167, 169, 171)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "weekday-name",
+      "text": "пн",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 55.7,
+        "h": 39
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "18.2px",
+      "cls": "flex items-center justify-end pe-2 text-sm text-muted border-default"
+    },
+    {
+      "name": "weekday-name",
+      "text": "вт",
+      "rect": {
+        "x": 55.7,
+        "y": 64,
+        "w": 55.7,
+        "h": 39
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "18.2px",
+      "cls": "border-s flex items-center justify-end pe-2 text-sm text-muted border-default"
+    },
+    {
+      "name": "weekday-name",
+      "text": "ср",
+      "rect": {
+        "x": 111.4,
+        "y": 64,
+        "w": 55.7,
+        "h": 39
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "18.2px",
+      "cls": "border-s flex items-center justify-end pe-2 text-sm text-muted border-default"
+    },
+    {
+      "name": "weekday-name",
+      "text": "чт",
+      "rect": {
+        "x": 167.1,
+        "y": 64,
+        "w": 55.7,
+        "h": 39
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "18.2px",
+      "cls": "border-s flex items-center justify-end pe-2 text-sm text-muted border-default"
+    },
+    {
+      "name": "weekday-name",
+      "text": "пт",
+      "rect": {
+        "x": 222.8,
+        "y": 64,
+        "w": 55.7,
+        "h": 39
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "18.2px",
+      "cls": "border-s flex items-center justify-end pe-2 text-sm text-muted border-default"
+    },
+    {
+      "name": "weekday-name",
+      "text": "сб",
+      "rect": {
+        "x": 278.6,
+        "y": 64,
+        "w": 55.7,
+        "h": 39
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "18.2px",
+      "cls": "border-s bg-(--weekend-bg) flex items-center justify-end pe-2 text-sm text-muted border-default"
+    },
+    {
+      "name": "weekday-name",
+      "text": "вс",
+      "rect": {
+        "x": 334.3,
+        "y": 64,
+        "w": 55.7,
+        "h": 39
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "18.2px",
+      "cls": "border-s bg-(--weekend-bg) flex items-center justify-end pe-2 text-sm text-muted border-default"
+    },
+    {
+      "name": "date-other-month",
+      "text": "23",
+      "rect": {
+        "x": 21.7,
+        "y": -26,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "24",
+      "rect": {
+        "x": 77.4,
+        "y": -26,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "25",
+      "rect": {
+        "x": 133.1,
+        "y": -26,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "26",
+      "rect": {
+        "x": 188.8,
+        "y": -26,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "27",
+      "rect": {
+        "x": 244.6,
+        "y": -26,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "28",
+      "rect": {
+        "x": 300.3,
+        "y": -26,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "29",
+      "rect": {
+        "x": 356,
+        "y": -26,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "30",
+      "rect": {
+        "x": 21.7,
+        "y": 114,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "дек. 1",
+      "rect": {
+        "x": 65.2,
+        "y": 114,
+        "w": 44.3,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "2",
+      "rect": {
+        "x": 133.1,
+        "y": 114,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "3",
+      "rect": {
+        "x": 188.8,
+        "y": 114,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "4",
+      "rect": {
+        "x": 244.6,
+        "y": 114,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "5",
+      "rect": {
+        "x": 300.3,
+        "y": 114,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "6",
+      "rect": {
+        "x": 356,
+        "y": 114,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "7",
+      "rect": {
+        "x": 21.7,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "8",
+      "rect": {
+        "x": 77.4,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-today",
+      "text": "9",
+      "rect": {
+        "x": 133.1,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "10",
+      "rect": {
+        "x": 188.8,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "11",
+      "rect": {
+        "x": 244.6,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "12",
+      "rect": {
+        "x": 300.3,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "13",
+      "rect": {
+        "x": 356,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "14",
+      "rect": {
+        "x": 21.7,
+        "y": 394,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "15",
+      "rect": {
+        "x": 77.4,
+        "y": 394,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "16",
+      "rect": {
+        "x": 133.1,
+        "y": 394,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "17",
+      "rect": {
+        "x": 188.8,
+        "y": 394,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "18",
+      "rect": {
+        "x": 244.6,
+        "y": 394,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "19",
+      "rect": {
+        "x": 300.3,
+        "y": 394,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "20",
+      "rect": {
+        "x": 356,
+        "y": 394,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "21",
+      "rect": {
+        "x": 21.7,
+        "y": 534,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "22",
+      "rect": {
+        "x": 77.4,
+        "y": 534,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "23",
+      "rect": {
+        "x": 133.1,
+        "y": 534,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "24",
+      "rect": {
+        "x": 188.8,
+        "y": 534,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "25",
+      "rect": {
+        "x": 244.6,
+        "y": 534,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "26",
+      "rect": {
+        "x": 300.3,
+        "y": 534,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "27",
+      "rect": {
+        "x": 356,
+        "y": 534,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "28",
+      "rect": {
+        "x": 21.7,
+        "y": 674,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "29",
+      "rect": {
+        "x": 77.4,
+        "y": 674,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "30",
+      "rect": {
+        "x": 133.1,
+        "y": 674,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date",
+      "text": "31",
+      "rect": {
+        "x": 188.8,
+        "y": 674,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        245,
+        245,
+        245,
+        1
+      ],
+      "colorRaw": "oklch(0.97 0 none)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "янв. 1",
+      "rect": {
+        "x": 233.1,
+        "y": 674,
+        "w": 43.5,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "2",
+      "rect": {
+        "x": 300.3,
+        "y": 674,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "3",
+      "rect": {
+        "x": 356,
+        "y": 674,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "4",
+      "rect": {
+        "x": 21.7,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "5",
+      "rect": {
+        "x": 77.4,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "6",
+      "rect": {
+        "x": 133.1,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "7",
+      "rect": {
+        "x": 188.8,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "8",
+      "rect": {
+        "x": 244.6,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "9",
+      "rect": {
+        "x": 300.3,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "date-other-month",
+      "text": "10",
+      "rect": {
+        "x": 356,
+        "y": 814,
+        "w": 32,
+        "h": 32
+      },
+      "color": [
+        85,
+        86,
+        87,
+        1
+      ],
+      "colorRaw": "rgb(85, 86, 87)",
+      "opacity": 1,
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "lineHeight": "18.2px",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 6,
+        "y": 10,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "План монтажа",
+      "rect": {
+        "x": 6,
+        "y": 32,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 86
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 61.7,
+        "y": 10,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 117.4,
+        "y": 10,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Тренировка",
+      "rect": {
+        "x": 173.1,
+        "y": 10,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 71
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 173.1,
+        "y": 32,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Встреча с замерщиком",
+      "rect": {
+        "x": 173.1,
+        "y": 54,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 140
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 228.8,
+        "y": 10,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Разбор выполненных заказов",
+      "rect": {
+        "x": 228.8,
+        "y": 32,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 177
+    },
+    {
+      "name": "chip-title",
+      "text": "Согласовать чертежи",
+      "rect": {
+        "x": 228.8,
+        "y": 54,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 130
+    },
+    {
+      "name": "chip-title",
+      "text": "Ужин с бригадой",
+      "rect": {
+        "x": 284.6,
+        "y": 10,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 102
+    },
+    {
+      "name": "chip-title",
+      "text": "Пробежка",
+      "rect": {
+        "x": 340.3,
+        "y": 10,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 61
+    },
+    {
+      "name": "chip-title",
+      "text": "Полить цветы",
+      "rect": {
+        "x": 340.3,
+        "y": 32,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 83
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 6,
+        "y": 150,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Автосервис",
+      "rect": {
+        "x": 6,
+        "y": 172,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 70
+    },
+    {
+      "name": "chip-title",
+      "text": "Проработка эскизов",
+      "rect": {
+        "x": 6,
+        "y": 194,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 123
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 61.7,
+        "y": 150,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 117.4,
+        "y": 150,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 173.1,
+        "y": 150,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Встреча с замерщиком",
+      "rect": {
+        "x": 173.1,
+        "y": 172,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 140
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 228.8,
+        "y": 150,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Согласовать чертежи",
+      "rect": {
+        "x": 228.8,
+        "y": 172,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 130
+    },
+    {
+      "name": "chip-title",
+      "text": "Пробежка",
+      "rect": {
+        "x": 284.6,
+        "y": 150,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 61
+    },
+    {
+      "name": "allday-chip-title",
+      "text": "День рождения Анны",
+      "rect": {
+        "x": 298.6,
+        "y": 290,
+        "w": 29.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 30,
+      "scrollW": 130
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 6,
+        "y": 290,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "План монтажа",
+      "rect": {
+        "x": 6,
+        "y": 312,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 86
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 61.7,
+        "y": 290,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Проработка эскизов",
+      "rect": {
+        "x": 117.4,
+        "y": 290,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 123
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 117.4,
+        "y": 312,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Проверка чертежей",
+      "rect": {
+        "x": 117.4,
+        "y": 334,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 119
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 173.1,
+        "y": 290,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Встреча с замерщиком",
+      "rect": {
+        "x": 173.1,
+        "y": 312,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 140
+    },
+    {
+      "name": "chip-title",
+      "text": "Обед с Марией",
+      "rect": {
+        "x": 173.1,
+        "y": 334,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 91
+    },
+    {
+      "name": "chip-title",
+      "text": "Тренировка",
+      "rect": {
+        "x": 173.1,
+        "y": 356,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 71
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 228.8,
+        "y": 290,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Разбор выполненных заказов",
+      "rect": {
+        "x": 228.8,
+        "y": 312,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 177
+    },
+    {
+      "name": "chip-title",
+      "text": "Согласовать чертежи",
+      "rect": {
+        "x": 228.8,
+        "y": 334,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 130
+    },
+    {
+      "name": "chip-title",
+      "text": "Пробежка",
+      "rect": {
+        "x": 284.6,
+        "y": 312,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 61
+    },
+    {
+      "name": "chip-title",
+      "text": "Полить цветы",
+      "rect": {
+        "x": 340.3,
+        "y": 290,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 83
+    },
+    {
+      "name": "allday-chip-title",
+      "text": "Форум мебельщиков",
+      "rect": {
+        "x": 75.7,
+        "y": 430,
+        "w": 141.1,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": false,
+      "clientW": 141,
+      "scrollW": 141
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 6,
+        "y": 430,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 61.7,
+        "y": 452,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Тренировка",
+      "rect": {
+        "x": 61.7,
+        "y": 474,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 71
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 117.4,
+        "y": 452,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Проработка эскизов",
+      "rect": {
+        "x": 117.4,
+        "y": 474,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 123
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 173.1,
+        "y": 452,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Встреча с замерщиком",
+      "rect": {
+        "x": 173.1,
+        "y": 474,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 140
+    },
+    {
+      "name": "chip-title",
+      "text": "Тренировка",
+      "rect": {
+        "x": 173.1,
+        "y": 496,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 71
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 228.8,
+        "y": 430,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Согласовать чертежи",
+      "rect": {
+        "x": 228.8,
+        "y": 452,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 130
+    },
+    {
+      "name": "chip-title",
+      "text": "Концерт",
+      "rect": {
+        "x": 284.6,
+        "y": 430,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 50
+    },
+    {
+      "name": "chip-title",
+      "text": "Пробежка",
+      "rect": {
+        "x": 340.3,
+        "y": 430,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 61
+    },
+    {
+      "name": "chip-title",
+      "text": "Полить цветы",
+      "rect": {
+        "x": 340.3,
+        "y": 452,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 83
+    },
+    {
+      "name": "chip-title",
+      "text": "Рынок",
+      "rect": {
+        "x": 340.3,
+        "y": 474,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": false,
+      "clientW": 44,
+      "scrollW": 44
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 6,
+        "y": 570,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "План монтажа",
+      "rect": {
+        "x": 6,
+        "y": 592,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 86
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 61.7,
+        "y": 570,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Проверка эскизов",
+      "rect": {
+        "x": 61.7,
+        "y": 592,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 109
+    },
+    {
+      "name": "chip-title",
+      "text": "Тренировка",
+      "rect": {
+        "x": 61.7,
+        "y": 614,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 71
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 117.4,
+        "y": 570,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Проработка эскизов",
+      "rect": {
+        "x": 117.4,
+        "y": 592,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 123
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 173.1,
+        "y": 570,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Замер с дизайнером",
+      "rect": {
+        "x": 173.1,
+        "y": 592,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 125
+    },
+    {
+      "name": "chip-title",
+      "text": "Встреча с замерщиком",
+      "rect": {
+        "x": 173.1,
+        "y": 614,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 140
+    },
+    {
+      "name": "chip-title",
+      "text": "Тренировка",
+      "rect": {
+        "x": 173.1,
+        "y": 636,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 71
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 228.8,
+        "y": 570,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Разбор выполненных заказов",
+      "rect": {
+        "x": 228.8,
+        "y": 592,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 177
+    },
+    {
+      "name": "chip-title",
+      "text": "Согласовать чертежи",
+      "rect": {
+        "x": 228.8,
+        "y": 614,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 130
+    },
+    {
+      "name": "chip-title",
+      "text": "Пробежка",
+      "rect": {
+        "x": 340.3,
+        "y": 570,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 61
+    },
+    {
+      "name": "chip-title",
+      "text": "Полить цветы",
+      "rect": {
+        "x": 340.3,
+        "y": 592,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 83
+    },
+    {
+      "name": "chip-title",
+      "text": "Рынок",
+      "rect": {
+        "x": 340.3,
+        "y": 614,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": false,
+      "clientW": 44,
+      "scrollW": 44
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 6,
+        "y": 710,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Проработка эскизов",
+      "rect": {
+        "x": 6,
+        "y": 732,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 123
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 61.7,
+        "y": 710,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 117.4,
+        "y": 710,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Замер с дизайнером",
+      "rect": {
+        "x": 117.4,
+        "y": 732,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 125
+    },
+    {
+      "name": "chip-title",
+      "text": "Презентация проекта",
+      "rect": {
+        "x": 117.4,
+        "y": 754,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 129
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 173.1,
+        "y": 710,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Встреча с замерщиком",
+      "rect": {
+        "x": 173.1,
+        "y": 732,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 140
+    },
+    {
+      "name": "chip-title",
+      "text": "Тренировка",
+      "rect": {
+        "x": 173.1,
+        "y": 754,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 71
+    },
+    {
+      "name": "chip-title",
+      "text": "Планёрка бригады",
+      "rect": {
+        "x": 228.8,
+        "y": 710,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "colorRaw": "rgb(25, 118, 200)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 112
+    },
+    {
+      "name": "chip-title",
+      "text": "Согласовать чертежи",
+      "rect": {
+        "x": 228.8,
+        "y": 732,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        178,
+        104,
+        9,
+        1
+      ],
+      "colorRaw": "rgb(178, 104, 9)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 130
+    },
+    {
+      "name": "chip-title",
+      "text": "Пробежка",
+      "rect": {
+        "x": 340.3,
+        "y": 710,
+        "w": 43.7,
+        "h": 16.2
+      },
+      "color": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "colorRaw": "rgb(36, 130, 78)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "lineHeight": "16.2px",
+      "cls": "font-medium truncate max-sm:flex-1 max-sm:text-clip max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-0.75rem),transparent)]",
+      "clipped": true,
+      "clientW": 44,
+      "scrollW": 61
+    },
+    {
+      "name": "more-button-text",
+      "text": "+5Ещё 5",
+      "rect": {
+        "x": 113.4,
+        "y": 354,
+        "w": 51.7,
+        "h": 24
+      },
+      "color": [
+        102,
+        103,
+        105,
+        1
+      ],
+      "colorRaw": "rgb(102, 103, 105)",
+      "opacity": 1,
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    }
+  ],
+  "boxes": [
+    {
+      "name": "header",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 64
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(50, 50, 50)",
+      "radius": "0px",
+      "shadow": "none",
+      "cls": "absolute top-0 pt-2 inset-x-0 z-10 flex items-center gap-2 sm:gap-4 h-[calc(var(--ui-header-height)+0.5rem)] px-4 border-b border-default glass-material [view-transition-name:header]"
+    },
+    {
+      "name": "tabs-list",
+      "rect": {
+        "x": 198,
+        "y": 17.5,
+        "w": 108,
+        "h": 37
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgba(255, 255, 255, 0.2)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "relative flex p-1 group rounded-full border-(--ui-color-divider-vibrant-accent-more) w-full border-b -mb-px max-sm:pointer-coarse:p-1.5"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 204,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(167, 169, 171)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 228,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(167, 169, 171)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-active-box",
+      "rect": {
+        "x": 252,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(21, 135, 250)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tab-inactive-box",
+      "rect": {
+        "x": 276,
+        "y": 23.5,
+        "w": 24,
+        "h": 24
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bg": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "borderRaw": "rgb(167, 169, 171)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "group relative inline-flex items-center min-w-0 data-[state=inactive]:text-(--ui-color-design-plain-na-content) hover:data-[state=inactive]:not-disabled:text-(--ui-color-design-selection-content) font"
+    },
+    {
+      "name": "tabs-indicator",
+      "rect": {
+        "x": 252,
+        "y": 23.5,
+        "w": 24,
+        "h": 1
+      },
+      "bgRaw": "rgb(42, 148, 255)",
+      "bg": [
+        42,
+        148,
+        255,
+        1
+      ],
+      "borderRaw": "oklch(0.97 0 none)",
+      "radius": "1584px",
+      "shadow": "none",
+      "cls": "absolute transition-[translate,width] duration-200 motion-reduce:transition-none rounded-(--ui-border-radius-pill) left-0 w-(--reka-tabs-indicator-size) translate-x-(--reka-tabs-indicator-position) -b"
+    },
+    {
+      "name": "header-btn:Открыть меню",
+      "rect": {
+        "x": 16,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "header-btn:Назад",
+      "rect": {
+        "x": 314,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "header-btn:Вперёд",
+      "rect": {
+        "x": 346,
+        "y": 21.5,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "toolbar-btn:Сегодня",
+      "rect": {
+        "x": 16,
+        "y": 799,
+        "w": 72.3,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "toolbar-btn:Новое событие",
+      "rect": {
+        "x": 346,
+        "y": 798,
+        "w": 28,
+        "h": 28
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    },
+    {
+      "name": "weekday-band",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 390,
+        "h": 40
+      },
+      "bgRaw": "rgba(28, 28, 30, 0.55)",
+      "bg": [
+        27,
+        27,
+        29,
+        0.549
+      ],
+      "borderRaw": "rgb(50, 50, 50)",
+      "radius": "0px",
+      "shadow": "none",
+      "cls": "absolute top-[calc(var(--ui-header-height)+0.5rem)] inset-x-0 z-30 h-10 grid grid-cols-7 glass-material bg-(--glass-bg) border-b border-default overflow-hidden [scrollbar-gutter:stable] [view-transiti"
+    },
+    {
+      "name": "today-circle",
+      "rect": {
+        "x": 133.1,
+        "y": 254,
+        "w": 32,
+        "h": 32
+      },
+      "bgRaw": "oklch(0.707 0.165 254.624)",
+      "bg": [
+        80,
+        162,
+        255,
+        1
+      ],
+      "borderRaw": "oklch(0.97 0 none)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold roun"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 8,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 30,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 8,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 8,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 8,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 30,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 52,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 8,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 30,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 52,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 280.6,
+        "y": 8,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 8,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 30,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 148,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 170,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 192,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 148,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 148,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 148,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 170,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 148,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 170,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 280.6,
+        "y": 148,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "allday-chip",
+      "rect": {
+        "x": 280.6,
+        "y": 288,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:outline-3 outline-success/25",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip-dot",
+      "rect": {
+        "x": 281.6,
+        "y": 291.1,
+        "w": 14,
+        "h": 14
+      },
+      "bgRaw": "rgb(36, 130, 78)",
+      "bg": [
+        36,
+        130,
+        78,
+        1
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "bg-success rounded-full flex items-center justify-center p-0.5 -mx-0.75"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 288,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 310,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 288,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 288,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 310,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 332,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 288,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 310,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 332,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 354,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 288,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 310,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 332,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 280.6,
+        "y": 310,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 288,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "allday-chip",
+      "rect": {
+        "x": 57.7,
+        "y": 428,
+        "w": 163.1,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:outline-3 outline-info/25 bg",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip-dot",
+      "rect": {
+        "x": 58.7,
+        "y": 431.1,
+        "w": 14,
+        "h": 14
+      },
+      "bgRaw": "rgb(25, 118, 200)",
+      "bg": [
+        25,
+        118,
+        200,
+        1
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "9999px",
+      "shadow": "none",
+      "cls": "bg-info rounded-full flex items-center justify-center p-0.5 -mx-0.75"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 428,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 450,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 472,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 450,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 472,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 450,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 472,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 494,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 428,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 450,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 280.6,
+        "y": 428,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 428,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 450,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 472,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 568,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 590,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 568,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 590,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 612,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 568,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 590,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 568,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 590,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 612,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 634,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 568,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 590,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 612,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 568,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 590,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 612,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 708,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 2,
+        "y": 730,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 57.7,
+        "y": 708,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 708,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 730,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 113.4,
+        "y": 752,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 708,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 730,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 169.1,
+        "y": 752,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 708,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.557973 -0.0492076 -0.142457 / 0.15)",
+      "bg": [
+        27,
+        121,
+        201,
+        0.149
+      ],
+      "borderRaw": "rgb(25, 118, 200)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 224.8,
+        "y": 730,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.587537 0.05986 0.117103 / 0.15)",
+      "bg": [
+        181,
+        101,
+        7,
+        0.149
+      ],
+      "borderRaw": "rgb(178, 104, 9)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "chip",
+      "rect": {
+        "x": 336.3,
+        "y": 708,
+        "w": 51.7,
+        "h": 20.2
+      },
+      "bgRaw": "oklab(0.539186 -0.107147 0.0511923 / 0.15)",
+      "bg": [
+        34,
+        128,
+        81,
+        0.149
+      ],
+      "borderRaw": "rgb(36, 130, 78)",
+      "radius": "8px",
+      "shadow": "none",
+      "cls": "self-start mx-0.5 max-lg:**:data-time:hidden select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:o",
+      "padding": "2px 4px"
+    },
+    {
+      "name": "more-button",
+      "rect": {
+        "x": 113.4,
+        "y": 354,
+        "w": 51.7,
+        "h": 24
+      },
+      "bgRaw": "rgb(38, 38, 38)",
+      "bg": [
+        38,
+        38,
+        38,
+        1
+      ],
+      "borderRaw": "rgb(55, 56, 56)",
+      "radius": "6px",
+      "shadow": "none",
+      "cls": "ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled"
+    }
+  ],
+  "lines": [],
+  "vars": {
+    "--ui-color-divider-default": "#323232",
+    "--ui-color-bg-content-primary": "#262626",
+    "--ui-color-base-1": "#f8f8f8",
+    "--ui-color-base-50": "#a8adb4",
+    "--ui-color-base-60": "#959ca4",
+    "--weekend-bg": "#0000001f",
+    "--glass-bg": "#1c1c1e8c",
+    "--ui-bg": "oklch(14.5% 0 none)",
+    "--ui-bg-elevated": "oklch(20.5% 0 none)",
+    "--ui-primary": "oklch(70.7% 0.165 254.624)",
+    "--ui-color-accent-main-primary": "#1587fa",
+    "--calendar-bg-light": "oklch(98.5% 0 none)",
+    "--calendar-bg-dark": "oklch(14.5% 0 none)",
+    "--ui-color-divider-accent": "#383838",
+    "--ui-border-accented": "",
+    "--color-info": "",
+    "--color-success": "",
+    "--color-warning": ""
+  },
+  "cells": [
+    {
+      "date": "2026-11-23",
+      "rect": {
+        "x": 0,
+        "y": -28,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "0px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default"
+    },
+    {
+      "date": "2026-11-24",
+      "rect": {
+        "x": 55.7,
+        "y": -28,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2026-11-25",
+      "rect": {
+        "x": 111.4,
+        "y": -28,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2026-11-26",
+      "rect": {
+        "x": 167.1,
+        "y": -28,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2026-11-27",
+      "rect": {
+        "x": 222.8,
+        "y": -28,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2026-11-28",
+      "rect": {
+        "x": 278.6,
+        "y": -28,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-11-29",
+      "rect": {
+        "x": 334.3,
+        "y": -28,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-11-30",
+      "rect": {
+        "x": 0,
+        "y": 112,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "0px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-b-accented"
+    },
+    {
+      "date": "2026-12-01",
+      "rect": {
+        "x": 55.7,
+        "y": 112,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(0, 86, 191)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-s-accented"
+    },
+    {
+      "date": "2026-12-02",
+      "rect": {
+        "x": 111.4,
+        "y": 112,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-03",
+      "rect": {
+        "x": 167.1,
+        "y": 112,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-04",
+      "rect": {
+        "x": 222.8,
+        "y": 112,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-05",
+      "rect": {
+        "x": 278.6,
+        "y": 112,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-06",
+      "rect": {
+        "x": 334.3,
+        "y": 112,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-07",
+      "rect": {
+        "x": 0,
+        "y": 252,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "0px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default"
+    },
+    {
+      "date": "2026-12-08",
+      "rect": {
+        "x": 55.7,
+        "y": 252,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-09",
+      "rect": {
+        "x": 111.4,
+        "y": 252,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-10",
+      "rect": {
+        "x": 167.1,
+        "y": 252,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-11",
+      "rect": {
+        "x": 222.8,
+        "y": 252,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-12",
+      "rect": {
+        "x": 278.6,
+        "y": 252,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-13",
+      "rect": {
+        "x": 334.3,
+        "y": 252,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-14",
+      "rect": {
+        "x": 0,
+        "y": 392,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "0px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default"
+    },
+    {
+      "date": "2026-12-15",
+      "rect": {
+        "x": 55.7,
+        "y": 392,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-16",
+      "rect": {
+        "x": 111.4,
+        "y": 392,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-17",
+      "rect": {
+        "x": 167.1,
+        "y": 392,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-18",
+      "rect": {
+        "x": 222.8,
+        "y": 392,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-19",
+      "rect": {
+        "x": 278.6,
+        "y": 392,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-20",
+      "rect": {
+        "x": 334.3,
+        "y": 392,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-21",
+      "rect": {
+        "x": 0,
+        "y": 532,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "0px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default"
+    },
+    {
+      "date": "2026-12-22",
+      "rect": {
+        "x": 55.7,
+        "y": 532,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-23",
+      "rect": {
+        "x": 111.4,
+        "y": 532,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-24",
+      "rect": {
+        "x": 167.1,
+        "y": 532,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2026-12-25",
+      "rect": {
+        "x": 222.8,
+        "y": 532,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2026-12-26",
+      "rect": {
+        "x": 278.6,
+        "y": 532,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-27",
+      "rect": {
+        "x": 334.3,
+        "y": 532,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented bg-(--weekend-bg)"
+    },
+    {
+      "date": "2026-12-28",
+      "rect": {
+        "x": 0,
+        "y": 672,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "0px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-b-accented"
+    },
+    {
+      "date": "2026-12-29",
+      "rect": {
+        "x": 55.7,
+        "y": 672,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2026-12-30",
+      "rect": {
+        "x": 111.4,
+        "y": 672,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2026-12-31",
+      "rect": {
+        "x": 167.1,
+        "y": 672,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(0, 86, 191)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-b-accented"
+    },
+    {
+      "date": "2027-01-01",
+      "rect": {
+        "x": 222.8,
+        "y": 672,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(0, 86, 191)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s border-s-accented"
+    },
+    {
+      "date": "2027-01-02",
+      "rect": {
+        "x": 278.6,
+        "y": 672,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2027-01-03",
+      "rect": {
+        "x": 334.3,
+        "y": 672,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2027-01-04",
+      "rect": {
+        "x": 0,
+        "y": 812,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "0px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default"
+    },
+    {
+      "date": "2027-01-05",
+      "rect": {
+        "x": 55.7,
+        "y": 812,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2027-01-06",
+      "rect": {
+        "x": 111.4,
+        "y": 812,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2027-01-07",
+      "rect": {
+        "x": 167.1,
+        "y": 812,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2027-01-08",
+      "rect": {
+        "x": 222.8,
+        "y": 812,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s"
+    },
+    {
+      "date": "2027-01-09",
+      "rect": {
+        "x": 278.6,
+        "y": 812,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    },
+    {
+      "date": "2027-01-10",
+      "rect": {
+        "x": 334.3,
+        "y": 812,
+        "w": 55.7,
+        "h": 140
+      },
+      "bgRaw": "rgba(0, 0, 0, 0.12)",
+      "bL": "rgb(50, 50, 50)",
+      "bLw": "1px",
+      "bB": "rgb(50, 50, 50)",
+      "bBw": "1px",
+      "cls": "row-span-full border-b border-default border-s bg-(--weekend-bg)"
+    }
+  ],
+  "theme": "dark",
+  "vp": "phone",
+  "screenshot": "probe-month-phone-dark.png"
+}

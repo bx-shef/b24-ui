@@ -1,0 +1,1322 @@
+{
+ "L-chat-d-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(246, 250, 251)",
+   "overflowX": 0
+  },
+  "conv": {
+   "arts": [
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 490,
+      "y": 74,
+      "w": 684,
+      "h": 74
+     },
+     "content": {
+      "r": {
+       "x": 933,
+       "y": 74,
+       "w": 240,
+       "h": 42
+      },
+      "s": {
+       "backgroundColor": "rgb(223, 246, 193)",
+       "color": "rgb(51, 51, 51)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(223, 246, 193)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(51, 51, 51)",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     },
+     "pre": null,
+     "table": null,
+     "code": null
+    },
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 490,
+      "y": 152,
+      "w": 684,
+      "h": 616
+     },
+     "content": {
+      "r": {
+       "x": 490,
+       "y": 152,
+       "w": 632,
+       "h": 584
+      },
+      "s": {
+       "backgroundColor": "rgb(223, 246, 193)",
+       "color": "rgb(51, 51, 51)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(223, 246, 193)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(82, 92, 105)",
+      "marginTop": "0px",
+      "marginBottom": "8px"
+     },
+     "pre": {
+      "r": {
+       "x": 502,
+       "y": 432,
+       "w": 608,
+       "h": 65
+      },
+      "s": {
+       "backgroundColor": "rgb(252, 252, 253)",
+       "fontSize": "14px",
+       "lineHeight": "19.6px",
+       "paddingTop": "12px",
+       "paddingLeft": "16px",
+       "borderRadius": "10px",
+       "borderTopColor": "rgb(237, 238, 240)",
+       "borderTopWidth": "1px",
+       "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace"
+      }
+     },
+     "table": {
+      "r": {
+       "x": 503,
+       "y": 518,
+       "w": 606,
+       "h": 137
+      },
+      "th": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "backgroundColor": "rgba(0, 0, 0, 0)",
+       "borderBottomColor": "rgb(130, 139, 149)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(130, 139, 149)",
+       "fontWeight": "400"
+      },
+      "td": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "borderBottomColor": "rgb(82, 92, 105)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(82, 92, 105)"
+      }
+     },
+     "code": {
+      "fontSize": "13px",
+      "backgroundColor": "rgb(237, 238, 240)",
+      "color": "rgb(130, 139, 149)",
+      "paddingLeft": "6px",
+      "borderRadius": "10px"
+     }
+    }
+   ],
+   "prompt": {
+    "r": {
+     "x": 490,
+     "y": 809,
+     "w": 684,
+     "h": 74
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px 12px 0px 0px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px"
+    },
+    "ta": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)"
+    },
+    "btns": [
+     {
+      "a": "Открыть меню сообщения",
+      "r": {
+       "x": 958,
+       "y": 848,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)"
+     },
+     {
+      "a": "Модель",
+      "r": {
+       "x": 994,
+       "y": 848,
+       "w": 107,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Настройки подключения к модели",
+      "r": {
+       "x": 1106,
+       "y": 848,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)"
+     },
+     {
+      "a": "Отправить",
+      "r": {
+       "x": 1138,
+       "y": 848,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgb(0, 117, 255)"
+     }
+    ]
+   },
+   "panelBg": {
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "bodyBg": "rgb(246, 250, 251)",
+   "sidebar": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 900
+    },
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  },
+  "errorText": ""
+ },
+ "L-chat-d-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(31, 31, 31)",
+   "overflowX": 0
+  },
+  "conv": {
+   "arts": [
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 490,
+      "y": 74,
+      "w": 684,
+      "h": 74
+     },
+     "content": {
+      "r": {
+       "x": 933,
+       "y": 74,
+       "w": 240,
+       "h": 42
+      },
+      "s": {
+       "backgroundColor": "rgb(5, 39, 23)",
+       "color": "rgb(202, 203, 204)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(5, 39, 23)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(202, 203, 204)",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     },
+     "pre": null,
+     "table": null,
+     "code": null
+    },
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 490,
+      "y": 152,
+      "w": 684,
+      "h": 616
+     },
+     "content": {
+      "r": {
+       "x": 490,
+       "y": 152,
+       "w": 632,
+       "h": 584
+      },
+      "s": {
+       "backgroundColor": "rgb(5, 39, 23)",
+       "color": "rgb(202, 203, 204)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(5, 39, 23)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(202, 203, 204)",
+      "marginTop": "0px",
+      "marginBottom": "8px"
+     },
+     "pre": {
+      "r": {
+       "x": 502,
+       "y": 432,
+       "w": 608,
+       "h": 65
+      },
+      "s": {
+       "backgroundColor": "rgb(54, 54, 54)",
+       "fontSize": "14px",
+       "lineHeight": "19.6px",
+       "paddingTop": "12px",
+       "paddingLeft": "16px",
+       "borderRadius": "10px",
+       "borderTopColor": "rgb(55, 56, 56)",
+       "borderTopWidth": "1px",
+       "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace"
+      }
+     },
+     "table": {
+      "r": {
+       "x": 503,
+       "y": 518,
+       "w": 606,
+       "h": 137
+      },
+      "th": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "backgroundColor": "rgba(0, 0, 0, 0)",
+       "borderBottomColor": "rgb(167, 169, 171)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(167, 169, 171)",
+       "fontWeight": "400"
+      },
+      "td": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "borderBottomColor": "rgb(202, 203, 204)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(202, 203, 204)"
+      }
+     },
+     "code": {
+      "fontSize": "13px",
+      "backgroundColor": "rgb(55, 56, 56)",
+      "color": "rgb(167, 169, 171)",
+      "paddingLeft": "6px",
+      "borderRadius": "10px"
+     }
+    }
+   ],
+   "prompt": {
+    "r": {
+     "x": 490,
+     "y": 809,
+     "w": 684,
+     "h": 74
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px 12px 0px 0px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px"
+    },
+    "ta": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)"
+    },
+    "btns": [
+     {
+      "a": "Открыть меню сообщения",
+      "r": {
+       "x": 958,
+       "y": 848,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Модель",
+      "r": {
+       "x": 994,
+       "y": 848,
+       "w": 107,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Настройки подключения к модели",
+      "r": {
+       "x": 1106,
+       "y": 848,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Отправить",
+      "r": {
+       "x": 1138,
+       "y": 848,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgb(21, 135, 250)"
+     }
+    ]
+   },
+   "panelBg": {
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "bodyBg": "rgb(31, 31, 31)",
+   "sidebar": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 240,
+     "h": 900
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)"
+   }
+  },
+  "errorText": ""
+ },
+ "L-chat-m-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(246, 250, 251)",
+   "overflowX": 0
+  },
+  "conv": {
+   "arts": [
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 34,
+      "y": -136,
+      "w": 322,
+      "h": 74
+     },
+     "content": {
+      "r": {
+       "x": 115,
+       "y": -136,
+       "w": 240,
+       "h": 42
+      },
+      "s": {
+       "backgroundColor": "rgb(223, 246, 193)",
+       "color": "rgb(51, 51, 51)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(223, 246, 193)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(51, 51, 51)",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     },
+     "pre": null,
+     "table": null,
+     "code": null
+    },
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 34,
+      "y": -58,
+      "w": 322,
+      "h": 823
+     },
+     "content": {
+      "r": {
+       "x": 34,
+       "y": -58,
+       "w": 322,
+       "h": 791
+      },
+      "s": {
+       "backgroundColor": "rgb(223, 246, 193)",
+       "color": "rgb(51, 51, 51)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(223, 246, 193)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(82, 92, 105)",
+      "marginTop": "0px",
+      "marginBottom": "8px"
+     },
+     "pre": {
+      "r": {
+       "x": 46,
+       "y": 322,
+       "w": 298,
+       "h": 123
+      },
+      "s": {
+       "backgroundColor": "rgb(252, 252, 253)",
+       "fontSize": "14px",
+       "lineHeight": "19.6px",
+       "paddingTop": "12px",
+       "paddingLeft": "16px",
+       "borderRadius": "10px",
+       "borderTopColor": "rgb(237, 238, 240)",
+       "borderTopWidth": "1px",
+       "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace"
+      }
+     },
+     "table": {
+      "r": {
+       "x": 47,
+       "y": 466,
+       "w": 296,
+       "h": 137
+      },
+      "th": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "backgroundColor": "rgba(0, 0, 0, 0)",
+       "borderBottomColor": "rgb(130, 139, 149)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(130, 139, 149)",
+       "fontWeight": "400"
+      },
+      "td": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "borderBottomColor": "rgb(82, 92, 105)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(82, 92, 105)"
+      }
+     },
+     "code": {
+      "fontSize": "13px",
+      "backgroundColor": "rgb(237, 238, 240)",
+      "color": "rgb(130, 139, 149)",
+      "paddingLeft": "6px",
+      "borderRadius": "10px"
+     }
+    }
+   ],
+   "prompt": {
+    "r": {
+     "x": 34,
+     "y": 761,
+     "w": 322,
+     "h": 74
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px 12px 0px 0px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px"
+    },
+    "ta": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)"
+    },
+    "btns": [
+     {
+      "a": "Открыть меню сообщения",
+      "r": {
+       "x": 145,
+       "y": 800,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)"
+     },
+     {
+      "a": "Модель",
+      "r": {
+       "x": 181,
+       "y": 800,
+       "w": 102,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Настройки подключения к модели",
+      "r": {
+       "x": 288,
+       "y": 800,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)"
+     },
+     {
+      "a": "Отправить",
+      "r": {
+       "x": 320,
+       "y": 800,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgb(0, 117, 255)"
+     }
+    ]
+   },
+   "panelBg": {
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "bodyBg": "rgb(246, 250, 251)",
+   "sidebar": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  },
+  "errorText": ""
+ },
+ "L-chat-m-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(31, 31, 31)",
+   "overflowX": 0
+  },
+  "conv": {
+   "arts": [
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 34,
+      "y": -5,
+      "w": 322,
+      "h": 74
+     },
+     "content": {
+      "r": {
+       "x": 115,
+       "y": -5,
+       "w": 240,
+       "h": 42
+      },
+      "s": {
+       "backgroundColor": "rgb(5, 39, 23)",
+       "color": "rgb(202, 203, 204)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(5, 39, 23)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(202, 203, 204)",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     },
+     "pre": null,
+     "table": null,
+     "code": null
+    },
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 34,
+      "y": 73,
+      "w": 322,
+      "h": 823
+     },
+     "content": {
+      "r": {
+       "x": 34,
+       "y": 73,
+       "w": 322,
+       "h": 791
+      },
+      "s": {
+       "backgroundColor": "rgb(5, 39, 23)",
+       "color": "rgb(202, 203, 204)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(5, 39, 23)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(202, 203, 204)",
+      "marginTop": "0px",
+      "marginBottom": "8px"
+     },
+     "pre": {
+      "r": {
+       "x": 46,
+       "y": 453,
+       "w": 298,
+       "h": 123
+      },
+      "s": {
+       "backgroundColor": "rgb(54, 54, 54)",
+       "fontSize": "14px",
+       "lineHeight": "19.6px",
+       "paddingTop": "12px",
+       "paddingLeft": "16px",
+       "borderRadius": "10px",
+       "borderTopColor": "rgb(55, 56, 56)",
+       "borderTopWidth": "1px",
+       "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace"
+      }
+     },
+     "table": {
+      "r": {
+       "x": 47,
+       "y": 597,
+       "w": 296,
+       "h": 137
+      },
+      "th": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "backgroundColor": "rgba(0, 0, 0, 0)",
+       "borderBottomColor": "rgb(167, 169, 171)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(167, 169, 171)",
+       "fontWeight": "400"
+      },
+      "td": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "borderBottomColor": "rgb(202, 203, 204)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(202, 203, 204)"
+      }
+     },
+     "code": {
+      "fontSize": "13px",
+      "backgroundColor": "rgb(55, 56, 56)",
+      "color": "rgb(167, 169, 171)",
+      "paddingLeft": "6px",
+      "borderRadius": "10px"
+     }
+    }
+   ],
+   "prompt": {
+    "r": {
+     "x": 34,
+     "y": 761,
+     "w": 322,
+     "h": 74
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px 12px 0px 0px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px"
+    },
+    "ta": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)"
+    },
+    "btns": [
+     {
+      "a": "Открыть меню сообщения",
+      "r": {
+       "x": 145,
+       "y": 800,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Модель",
+      "r": {
+       "x": 181,
+       "y": 800,
+       "w": 102,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Настройки подключения к модели",
+      "r": {
+       "x": 288,
+       "y": 800,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Отправить",
+      "r": {
+       "x": 320,
+       "y": 800,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgb(21, 135, 250)"
+     }
+    ]
+   },
+   "panelBg": {
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "bodyBg": "rgb(31, 31, 31)",
+   "sidebar": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)"
+   }
+  },
+  "errorText": ""
+ },
+ "L-chat-s-dark": {
+  "theme": {
+   "cls": "dark",
+   "bg": "rgb(31, 31, 31)",
+   "overflowX": 0
+  },
+  "conv": {
+   "arts": [
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 34,
+      "y": -529,
+      "w": 252,
+      "h": 96
+     },
+     "content": {
+      "r": {
+       "x": 97,
+       "y": -529,
+       "w": 189,
+       "h": 64
+      },
+      "s": {
+       "backgroundColor": "rgb(5, 39, 23)",
+       "color": "rgb(202, 203, 204)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(5, 39, 23)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(202, 203, 204)",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     },
+     "pre": null,
+     "table": null,
+     "code": null
+    },
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 34,
+      "y": -429,
+      "w": 252,
+      "h": 966
+     },
+     "content": {
+      "r": {
+       "x": 34,
+       "y": -429,
+       "w": 252,
+       "h": 934
+      },
+      "s": {
+       "backgroundColor": "rgb(5, 39, 23)",
+       "color": "rgb(202, 203, 204)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(5, 39, 23)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(202, 203, 204)",
+      "marginTop": "0px",
+      "marginBottom": "8px"
+     },
+     "pre": {
+      "r": {
+       "x": 46,
+       "y": 29,
+       "w": 228,
+       "h": 123
+      },
+      "s": {
+       "backgroundColor": "rgb(54, 54, 54)",
+       "fontSize": "14px",
+       "lineHeight": "19.6px",
+       "paddingTop": "12px",
+       "paddingLeft": "16px",
+       "borderRadius": "10px",
+       "borderTopColor": "rgb(55, 56, 56)",
+       "borderTopWidth": "1px",
+       "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace"
+      }
+     },
+     "table": {
+      "r": {
+       "x": 47,
+       "y": 173,
+       "w": 276,
+       "h": 154
+      },
+      "th": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "backgroundColor": "rgba(0, 0, 0, 0)",
+       "borderBottomColor": "rgb(167, 169, 171)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(167, 169, 171)",
+       "fontWeight": "400"
+      },
+      "td": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "borderBottomColor": "rgb(202, 203, 204)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(202, 203, 204)"
+      }
+     },
+     "code": {
+      "fontSize": "13px",
+      "backgroundColor": "rgb(55, 56, 56)",
+      "color": "rgb(167, 169, 171)",
+      "paddingLeft": "6px",
+      "borderRadius": "10px"
+     }
+    }
+   ],
+   "prompt": {
+    "r": {
+     "x": 34,
+     "y": 557,
+     "w": 252,
+     "h": 74
+    },
+    "s": {
+     "backgroundColor": "rgb(38, 38, 38)",
+     "borderTopColor": "rgb(202, 203, 204)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px 12px 0px 0px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(55, 56, 56) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px"
+    },
+    "ta": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(248, 248, 248)"
+    },
+    "btns": [
+     {
+      "a": "Открыть меню сообщения",
+      "r": {
+       "x": 75,
+       "y": 596,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Модель",
+      "r": {
+       "x": 111,
+       "y": 596,
+       "w": 102,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Настройки подключения к модели",
+      "r": {
+       "x": 218,
+       "y": 596,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Отправить",
+      "r": {
+       "x": 250,
+       "y": 596,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgb(21, 135, 250)"
+     }
+    ]
+   },
+   "panelBg": {
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "bodyBg": "rgb(31, 31, 31)",
+   "sidebar": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "oklab(0.268617 0.000012286 0.00000536442 / 0.7)"
+   }
+  },
+  "errorText": ""
+ },
+ "L-chat-t-light": {
+  "theme": {
+   "cls": "light",
+   "bg": "rgb(246, 250, 251)",
+   "overflowX": 0
+  },
+  "conv": {
+   "arts": [
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 50,
+      "y": 74,
+      "w": 668,
+      "h": 74
+     },
+     "content": {
+      "r": {
+       "x": 477,
+       "y": 74,
+       "w": 240,
+       "h": 42
+      },
+      "s": {
+       "backgroundColor": "rgb(223, 246, 193)",
+       "color": "rgb(51, 51, 51)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(223, 246, 193)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(51, 51, 51)",
+      "marginTop": "0px",
+      "marginBottom": "0px"
+     },
+     "pre": null,
+     "table": null,
+     "code": null
+    },
+    {
+     "cls": "group/message relative w-full scroll-mt-4 sm:scroll-mt-6",
+     "r": {
+      "x": 50,
+      "y": 152,
+      "w": 668,
+      "h": 729
+     },
+     "content": {
+      "r": {
+       "x": 50,
+       "y": 152,
+       "w": 632,
+       "h": 584
+      },
+      "s": {
+       "backgroundColor": "rgb(223, 246, 193)",
+       "color": "rgb(51, 51, 51)",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "paddingRight": "12px",
+       "paddingBottom": "8px",
+       "borderRadius": "10px",
+       "fontSize": "16px",
+       "lineHeight": "24px",
+       "boxShadow": "none",
+       "borderTopColor": "rgb(223, 246, 193)",
+       "borderTopWidth": "0px"
+      }
+     },
+     "p": {
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(82, 92, 105)",
+      "marginTop": "0px",
+      "marginBottom": "8px"
+     },
+     "pre": {
+      "r": {
+       "x": 62,
+       "y": 432,
+       "w": 608,
+       "h": 65
+      },
+      "s": {
+       "backgroundColor": "rgb(252, 252, 253)",
+       "fontSize": "14px",
+       "lineHeight": "19.6px",
+       "paddingTop": "12px",
+       "paddingLeft": "16px",
+       "borderRadius": "10px",
+       "borderTopColor": "rgb(237, 238, 240)",
+       "borderTopWidth": "1px",
+       "fontFamily": "ui-monospace, SFMono-Regular, \"SF Mono\", Consolas, \"Liberation Mono\", Menlo, monospace"
+      }
+     },
+     "table": {
+      "r": {
+       "x": 63,
+       "y": 518,
+       "w": 606,
+       "h": 137
+      },
+      "th": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "backgroundColor": "rgba(0, 0, 0, 0)",
+       "borderBottomColor": "rgb(130, 139, 149)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(130, 139, 149)",
+       "fontWeight": "400"
+      },
+      "td": {
+       "fontSize": "13px",
+       "paddingTop": "8px",
+       "paddingLeft": "12px",
+       "borderBottomColor": "rgb(82, 92, 105)",
+       "borderBottomWidth": "0px",
+       "color": "rgb(82, 92, 105)"
+      }
+     },
+     "code": {
+      "fontSize": "13px",
+      "backgroundColor": "rgb(237, 238, 240)",
+      "color": "rgb(130, 139, 149)",
+      "paddingLeft": "6px",
+      "borderRadius": "10px"
+     }
+    }
+   ],
+   "prompt": {
+    "r": {
+     "x": 50,
+     "y": 933,
+     "w": 668,
+     "h": 74
+    },
+    "s": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "borderTopColor": "rgb(82, 92, 105)",
+     "borderTopWidth": "0px",
+     "borderRadius": "12px 12px 0px 0px",
+     "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(237, 238, 240) 0px 0px 0px 1px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px"
+    },
+    "ta": {
+     "fontSize": "15px",
+     "lineHeight": "19.5px",
+     "color": "rgb(51, 51, 51)"
+    },
+    "btns": [
+     {
+      "a": "Открыть меню сообщения",
+      "r": {
+       "x": 502,
+       "y": 972,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)"
+     },
+     {
+      "a": "Модель",
+      "r": {
+       "x": 538,
+       "y": 972,
+       "w": 107,
+       "h": 28
+      },
+      "bg": "rgba(0, 0, 0, 0)"
+     },
+     {
+      "a": "Настройки подключения к модели",
+      "r": {
+       "x": 650,
+       "y": 972,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgba(255, 255, 255, 0)"
+     },
+     {
+      "a": "Отправить",
+      "r": {
+       "x": 682,
+       "y": 972,
+       "w": 28,
+       "h": 28
+      },
+      "bg": "rgb(0, 117, 255)"
+     }
+    ]
+   },
+   "panelBg": {
+    "backgroundColor": "rgba(0, 0, 0, 0)"
+   },
+   "bodyBg": "rgb(246, 250, 251)",
+   "sidebar": {
+    "r": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  },
+  "errorText": ""
+ }
+}

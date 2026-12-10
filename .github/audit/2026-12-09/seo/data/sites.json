@@ -1,0 +1,3558 @@
+[
+ {
+  "id": "b24-ui",
+  "origin": "https://b24-ui.bx-shef.by",
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "status": 200,
+    "ctype": "image/vnd.microsoft.icon",
+    "bytes": 5010,
+    "type": "ico"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "status": 200,
+    "ctype": "image/svg+xml",
+    "bytes": 2354,
+    "type": "svg"
+   },
+   {
+    "rel": "icon",
+    "href": "/favicon-32.png",
+    "sizes": "32x32",
+    "status": 200,
+    "ctype": "image/png",
+    "bytes": 1593,
+    "type": "png",
+    "w": 32,
+    "h": 32
+   },
+   {
+    "rel": "apple-touch-icon",
+    "href": "/apple-touch-icon.png",
+    "status": 200,
+    "ctype": "image/png",
+    "bytes": 37788,
+    "type": "png",
+    "w": 180,
+    "h": 180
+   }
+  ],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/vnd.microsoft.icon",
+   "bytes": 5010,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nDisallow: /vercel/\nDisallow: /node_modules/\nDisallow: /docs/src/\nDisallow: /home/\nDisallow: /_plausible\nDisallow: /dev/\nDisallow: /api/\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-Web\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Amazonbot\nAllow: /\n\nUser-agent: cohere-ai\nAllow: /\n\nUser-agent: DeepSeekBot\nAllow: /\n\nSitemap: https://b24-ui.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://b24-ui.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml; charset=utf-8",
+   "isIndex": false,
+   "children": [],
+   "count": 205,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 204,
+   "checked": [
+    {
+     "url": "https://b24-ui.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Bitrix24 UI — Vue-компоненты для приложений Битрикс24",
+     "description": "140+ Vue-компонентов в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/advice/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/advice/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Advice - Bitrix24 UI",
+     "description": "Пара строк текста и аватар"
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/badge/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/badge/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Badge - Bitrix24 UI",
+     "description": "Короткая метка статуса или категории."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/button/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/button/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Button - Bitrix24 UI",
+     "description": "Кнопка-ссылка или кнопка, выполняющая действие."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/chart/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/chart/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Chart - Bitrix24 UI",
+     "description": "Строит данные линиями, областями, столбцами или кольцом; SVG отрисовывается на сервере."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/chat-prompt/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/chat-prompt/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент ChatPrompt - Bitrix24 UI",
+     "description": "Улучшенный Textarea для отправки запросов в чатах с AI."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/checkbox-group/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/checkbox-group/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент CheckboxGroup - Bitrix24 UI",
+     "description": "Список с множественным выбором на кнопочных элементах."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/color-mode-select/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/color-mode-select/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент ColorModeSelect - Bitrix24 UI",
+     "description": "Select для переключения между системной, тёмной и светлой темой."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/content-search/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/content-search/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент ContentSearch - Bitrix24 UI",
+     "description": "Готовая командная палитра для вашей документации."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/dashboard-group/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/dashboard-group/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент DashboardGroup - Bitrix24 UI",
+     "description": "Контейнер дашборда с фиксированной раскладкой, управлением состоянием бокового меню и сохранением состояния интерфейса."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/dashboard-sidebar/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/dashboard-sidebar/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент DashboardSidebar - Bitrix24 UI",
+     "description": "Боковое меню дашборда с изменяемым размером и возможностью сворачивания."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/drawer/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/drawer/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Drawer - Bitrix24 UI",
+     "description": "Выдвижная шторка с плавными анимациями появления и скрытия."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/editor-suggestion-menu/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/editor-suggestion-menu/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент EditorSuggestionMenu - Bitrix24 UI",
+     "description": "Меню слэш-команд, которое показывает подсказки по форматированию и действиям при вводе /."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/footer/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/footer/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Footer - Bitrix24 UI",
+     "description": "Адаптивный подвал для копирайта, ссылок и дополнительной информации."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/input-date/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/input-date/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент InputDate - Bitrix24 UI",
+     "description": "Поле ввода для выбора даты."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/kbd/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/kbd/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Kbd - Bitrix24 UI",
+     "description": "Элемент kbd для обозначения ввода с клавиатуры."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/modal/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/modal/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Modal - Bitrix24 UI",
+     "description": "Всплывающее окно для показа сообщений или получения данных от пользователя."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/page-card/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/page-card/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент PageCard - Bitrix24 UI",
+     "description": "Готовая стилизованная карточка с заголовком, описанием и необязательной ссылкой."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/page-header/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/page-header/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент PageHeader - Bitrix24 UI",
+     "description": "Адаптивная шапка страницы."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/pagination/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/pagination/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Pagination - Bitrix24 UI",
+     "description": "Навигационный компонент с кнопками или ссылками для постраничного вывода."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/progress/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/progress/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Progress - Bitrix24 UI",
+     "description": "Индикатор выполнения, показывающий, насколько завершена задача."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/select-menu/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/select-menu/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент SelectMenu - Bitrix24 UI",
+     "description": "Удобный компонент выбора с поиском."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/splitter/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/splitter/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Splitter - Bitrix24 UI",
+     "description": "Панели, которые делят одну область и меняют размер перетаскиванием разделителя между ними."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/tabs/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/tabs/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент Tabs - Bitrix24 UI",
+     "description": "Набор вкладок, панели которых показываются по одной."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/components/toggle-group/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/components/toggle-group/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компонент ToggleGroup - Bitrix24 UI",
+     "description": "Набор кнопок, каждую из которых можно нажать и отжать."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/composables/extend-locale/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/composables/extend-locale/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Композабл extendLocale - Bitrix24 UI",
+     "description": "Утилита для расширения существующей локали собственными переводами."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/composables/use-speech-recognition/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/composables/use-speech-recognition/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Композабл useSpeechRecognition - Bitrix24 UI",
+     "description": "Композабл распознавания речи на основе Web Speech API."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/ai/skills/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/getting-started/ai/skills/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Навыки - Bitrix24 UI",
+     "description": "Как установить навыки Bitrix24 UI, чтобы AI-агенты для кода глубоко разбирались в компонентах, темах и лучших практиках."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/integrations/content/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/getting-started/integrations/content/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Content - Bitrix24 UI",
+     "description": "Bitrix24 UI интегрирован с Nuxt Content: красивая типографика и единообразное оформление компонентов."
+    },
+    {
+     "url": "https://b24-ui.bx-shef.by/docs/getting-started/integrations/icons/vue/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-ui.bx-shef.by/docs/getting-started/integrations/icons/vue/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Иконки - Bitrix24 UI для Vue",
+     "description": "Иконки Bitrix24 в Bitrix24 UI — коллекция Iconify bx24: имя вида i-bx24-outline-check-l в пропсе icon и в компоненте B24Icon."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 46244,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Bitrix24 UI",
+    "h2": [
+     "Установка (Nuxt и Vue)",
+     "Начало работы",
+     "Компоненты",
+     "Композаблы",
+     "Типографика",
+     "MCP Server",
+     "Documentation Sets",
+     "Notes"
+    ],
+    "cyrillicShare": 0.5,
+    "linkCount": 204,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/getting-started/installation/nuxt.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/getting-started/integrations/ssr.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/bar-list.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/chat-prompt-submit.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/content-search.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/description-list.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/header.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/page-anchors.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/popover.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/components/stat.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/composables/extend-locale.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/raw/docs/typography/card.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 2963809,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Установка",
+    "h2": [
+     "Настройка",
+     "Опции",
+     "Настройка",
+     "Опции",
+     "Что такое Bitrix24 UI?",
+     "Что нового в v2?",
+     "Основные технологии",
+     "Ключевые возможности",
+     "FAQ",
+     "Настройка",
+     "Опции",
+     "Настройка"
+    ],
+    "cyrillicShare": 0.22,
+    "linkCount": 535,
+    "foreignHostLinks": [
+     "https://b24-icons.bx-shef.by",
+     "https://b24-js-sdk.bx-shef.by/",
+     "https://b24-js-sdk.bx-shef.by/ai/knowledge-contract.v1.json",
+     "https://b24-icons.bx-shef.by/",
+     "https://b24-js-sdk.bx-shef.by/docs/entry-points/frame-initialize-b24-frame",
+     "https://b24-js-sdk.bx-shef.by/docs/actions/call-list",
+     "https://b24-js-sdk.bx-shef.by/docs/actions/fetch-list",
+     "https://b24-js-sdk.bx-shef.by/mcp/"
+    ]
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": "404 - Bitrix24 UI",
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "text/html;charset=utf-8"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://b24-ui.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/templates",
+   "status": 200,
+   "location": null,
+   "canonical": "https://b24-ui.bx-shef.by/templates/"
+  },
+  "security": {
+   "hsts": true
+  }
+ },
+ {
+  "id": "b24-js-sdk",
+  "origin": "https://b24-js-sdk.bx-shef.by",
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico?v=2",
+    "status": 200,
+    "ctype": "image/vnd.microsoft.icon",
+    "bytes": 5010,
+    "type": "ico"
+   }
+  ],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/vnd.microsoft.icon",
+   "bytes": 5010,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\n\nSitemap: https://b24-js-sdk.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://b24-js-sdk.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml; charset=utf-8",
+   "isIndex": false,
+   "children": [],
+   "count": 100,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": true,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://b24-js-sdk.bx-shef.by",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "bx-shef JS SDK - JS SDK для Битрикс24",
+     "description": "JS SDK Битрикс24 для работы с REST API Битрикс24 в локальных и промышленных приложениях или через вебхуки."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/actions/batch",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/actions/batch",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Batch.make - JS SDK для Битрикс24",
+     "description": "Метод для выполнения пакетных запросов к REST API Битрикс24 (версии 2 и 3): до 50 команд за один вызов API."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/actions/call-list",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/actions/call-list",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "CallList.make - JS SDK для Битрикс24",
+     "description": "Метод для быстрого получения всех данных из списочных методов REST API Битрикс24 (версии 2 и 3) с постраничной выборкой."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/actions/deferred-batch",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/actions/deferred-batch",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "DeferredBatchV3 - JS SDK для Битрикс24 restApi:v3",
+     "description": "Отложенный (фоновый) пакет REST API Битрикс24 версии 3: отправьте тысячи команд одним вызовом, следите за статусом задания и получайте декодированные строки — одним вызовом через make() или пошагово."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/actions/errors",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/actions/errors",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Коды ошибок и их обработка - JS SDK для Битрикс24",
+     "description": "Справочник по кодам SdkError и AjaxError, которые выбрасывает SDK, а также по кодам ошибок REST Битрикс24, проявляющимся через них."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/actions/filtering",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/actions/filtering",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Фильтрация - JS SDK для Битрикс24",
+     "description": "Справочник по построению параметров filter в REST API Битрикс24 v2 (операторы-префиксы) и v3 (массив троек), включая форматирование дат и правило удаления order."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/entry-points/frame",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/entry-points/frame",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Класс B24Frame - JS SDK для Битрикс24",
+     "description": "Предназначен для управления приложениями Битрикс24, которые работают внутри iframe встройки (placement). Наследует AbstractB24 и предоставляет менеджеры для авторизации, обмена сообщениями с родительским окном, слайдеров, диалогов, встроек и опций."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/entry-points/frame-initialize-b24-frame",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/entry-points/frame-initialize-b24-frame",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Инициализация B24Frame - JS SDK для Битрикс24",
+     "description": "Функция для инициализации B24Frame"
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/entry-points/frame-placement",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/entry-points/frame-placement",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Класс Placement Manager - JS SDK для Битрикс24",
+     "description": "Управляет размещением виджетов во встройках (placement) приложения Битрикс24."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/entry-points/helper-app-manager",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/entry-points/helper-app-manager",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "AppManager - JS SDK для Битрикс24",
+     "description": "Разобранный ответ REST-метода `app.info`: идентификатор приложения, код, версия, статус, признак установки."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/entry-points/helper-options-manager",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/entry-points/helper-options-manager",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "OptionsManager - JS SDK для Битрикс24",
+     "description": "Типизированный доступ к `app.option.get` / `user.option.get` и метод save(), который пакетно отправляет `*.option.set` с необязательным уведомлением через Pull."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/entry-points/helper-use-b24-helper",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/entry-points/helper-use-b24-helper",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Композабл useB24Helper - JS SDK для Битрикс24",
+     "description": "Композабл на замыкании, который владеет одним экземпляром B24HelperManager и предоставляет помощники жизненного цикла (инициализация, уничтожение, связка с клиентом Pull)."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/entry-points/pull",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/entry-points/pull",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Pull (Push & Pull) - JS SDK для Битрикс24",
+     "description": "Real-time message stream from Bitrix24 to your application — WebSocket primary, long-polling fallback. Frame-only."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/examples/app-installation-wizard",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/examples/app-installation-wizard",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Мастер установки приложения - JS SDK для Битрикс24",
+     "description": "Многошаговая установка: создаёт пользовательские поля, регистрирует встройки (placement), празднует конфетти и завершает установку в самом конце, потому что в ответ портал перезагружает страницу."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/examples/dashboard-deals-csv",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/examples/dashboard-deals-csv",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Рецепт: экспорт сделок в CSV - JS SDK для Битрикс24",
+     "description": "Потоковая выгрузка всех сделок CRM, подходящих под фильтр по дате, в CSV-файл с помощью вебхука и FetchListV2."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/examples/entity-list",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/examples/entity-list",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Список сущностей с постраничной навигацией - JS SDK для Битрикс24",
+     "description": "Отображает постраничный список сущностей Битрикс24 с помощью компонентов B24UI и действия callList из SDK."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/examples/event-registration",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/examples/event-registration",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Регистрация исходящих событий - JS SDK для Битрикс24",
+     "description": "CLI-утилита: просмотр, привязка и отвязка исходящих событий вебхуков Битрикс24 через event.get / event.bind / event.unbind. Дополняет рецепт обработчика вебхука."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/examples/mock-then-portal",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/examples/mock-then-portal",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Рецепт: сначала тестовые данные, потом портал - JS SDK для Битрикс24",
+     "description": "Как собрать интерфейс приложения Битрикс24 на тестовых данных без портала и ключей, а потом подключить портал через B24Frame, не переписывая экраны."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/examples/pull-subscribe-frame",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/examples/pull-subscribe-frame",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Рецепт: подписка на события Pull - JS SDK для Битрикс24",
+     "description": "Открывает живой канал из приложения во фрейме Битрикс24 и реагирует на push-события с помощью useB24Helper и клиента Pull."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/examples/web-search-llm",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/examples/web-search-llm",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Веб-поиск и LLM с записью в таймлайн - JS SDK для Битрикс24",
+     "description": "Двухшаговый RAG: спросите любого провайдера веб-поиска, пропустите результат через свою LLM со ссылками [N] и опубликуйте ответ комментарием в таймлайне сделки CRM."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/getting-started",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Быстрый старт - JS SDK для Битрикс24",
+     "description": "Краткое руководство по работе с SDK для REST API Битрикс24"
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/skills",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/getting-started/ai/skills",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Навыки для AI - JS SDK для Битрикс24",
+     "description": "Файлы навыков под конкретные задачи для AI-агентов, работающих с @bxshefby/b24jssdk."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/nuxt",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/nuxt",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Проект на Nuxt - JS SDK для Битрикс24",
+     "description": "Руководство по установке JS SDK Битрикс24 в приложения на Nuxt."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/vue",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/getting-started/installation/vue",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Проект на Vue - JS SDK для Битрикс24",
+     "description": "Руководство по установке JS SDK Битрикс24 в приложения на Vue."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/getting-started/migration/v3",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/getting-started/migration/v3",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Миграция на v3 (удаление устаревшего REST-API) - JS SDK для Битрикс24",
+     "description": "Как отказаться от устаревшего REST-API, удалённого в Bitrix24 JS SDK 3.0.0."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/tools/browser",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/tools/browser",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Browser - JS SDK для Битрикс24",
+     "description": "Простой детектор браузера, платформы и возможностей по user-agent. Полезен для ветвлений во время выполнения во фронтенд-коде."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/tools/core-lang-list",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/tools/core-lang-list",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "B24LangList - JS SDK для Битрикс24",
+     "description": "Перечисление языков интерфейса облачного Битрикс24 и карта локалей BCP-47."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/tools/environment",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/tools/environment",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Environment - JS SDK для Битрикс24",
+     "description": "Определение среды выполнения — `getEnvironment()`, `isBrowserLikeRuntime()` и перечисление `Environment` для ветвления между кодом браузера, воркера и Node.js."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/tools/limiters",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/tools/limiters",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Система ограничений - JS SDK для Битрикс24",
+     "description": "Система ограничений — комплексный механизм управления частотой запросов, временем выполнения операций и адаптивными задержками."
+    },
+    {
+     "url": "https://b24-js-sdk.bx-shef.by/docs/tools/logging",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-js-sdk.bx-shef.by/docs/tools/logging",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Журналирование и маскирование учётных данных - JS SDK для Битрикс24",
+     "description": "Что SDK автоматически скрывает, прежде чем сведения о запросе попадут в логгер или в AjaxError, что он не скрывает и как подключить собственный логгер через setLogger(...), не открывая заново утечки учётных данных."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 35981,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "bx-shef JS SDK",
+    "h2": [
+     "Установка (Nuxt, Vue, React, Node.js, UMD)",
+     "Начало работы — обзор",
+     "Действия — обзор",
+     "Точки входа — обзор",
+     "Инструменты — обзор",
+     "Справочник API — обзор",
+     "Начало работы",
+     "Действия",
+     "Точки входа",
+     "Инструменты",
+     "Справочник API",
+     "Рецепты"
+    ],
+    "cyrillicShare": 0.59,
+    "linkCount": 99,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/installation/vue.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/tools.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/getting-started/ai/llms-txt.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/actions/batch-by-chunk.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/frame.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/oauth.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/entry-points/helper-options-manager.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/tools/core-result.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/tools/type.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/tools/types-type-b24.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/examples/oauth-install.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-js-sdk.bx-shef.by/raw/docs/examples/node-hook-company-export.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 1279578,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Проект на Vue",
+    "h2": [
+     "Добавление в проект на Vue",
+     "Добавление в проект на Nuxt",
+     "Добавление в проект на React",
+     "Добавление в проект на Node.js",
+     "Добавление в проект",
+     "Примеры",
+     "Обзор",
+     "Установка",
+     "Выбор подходящего класса",
+     "Первые шаги с API",
+     "Советы для начинающих",
+     "Что дальше"
+    ],
+    "cyrillicShare": 0.57,
+    "linkCount": 371,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/mcp/",
+     "https://b24-icons.bx-shef.by",
+     "https://b24-ui.bx-shef.by/raw/docs/components/card.md",
+     "https://b24-ui.bx-shef.by/raw/docs/components/table.md",
+     "https://b24-ui.bx-shef.by/raw/docs/components/pagination.md",
+     "https://b24-ui.bx-shef.by/raw/docs/components/empty.md",
+     "https://b24-ui.bx-shef.by/raw/docs/components/button.md",
+     "https://b24-ui.bx-shef.by/raw/docs/components/skeleton.md"
+    ]
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://b24-js-sdk.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/docs/getting-started/installation/nodejs/",
+   "status": 301,
+   "location": "/docs/getting-started/installation/nodejs",
+   "canonical": null
+  },
+  "security": {
+   "hsts": true
+  }
+ },
+ {
+  "id": "b24-icons",
+  "origin": "https://b24-icons.bx-shef.by",
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.svg",
+    "status": 200,
+    "ctype": "image/svg+xml",
+    "bytes": 2354,
+    "type": "svg"
+   }
+  ],
+  "faviconIco": {
+   "status": 404,
+   "ctype": "text/html",
+   "bytes": 3226,
+   "type": null
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://b24-icons.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://b24-icons.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "text/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 1690,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 1,
+   "checked": [
+    {
+     "url": "https://b24-icons.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "bx24 icons — иконки Битрикс24",
+     "description": "Иконки Битрикс24 как коллекция Iconify bx24: поиск по-русски и по-английски, темы, имена для Nuxt, b24-ui, Vue, React и SVG."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/actions-left-semicircular-anticlockwise-arrow-3",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/actions-left-semicircular-anticlockwise-arrow-3",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "actions-left-semicircular-anticlockwise-arrow-3 — иконка bx24 для Битрикс24",
+     "description": "Иконка actions-left-semicircular-anticlockwise-arrow-3 коллекции bx24: отменить, повернуть против часовой, вернуть, откатить, undo, rotate, counter-clockwise, revert. Имя для Nuxt и b24-ui — i-bx24-actions-left-semicircular-anticlockwise-arrow-3, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/actions-zoom-in",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/actions-zoom-in",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "actions-zoom-in — иконка bx24 для Битрикс24",
+     "description": "Иконка actions-zoom-in коллекции bx24: приблизить, увеличить масштаб, лупа плюс, magnify, enlarge, scale up. Имя для Nuxt и b24-ui — i-bx24-actions-zoom-in, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/button-search",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/button-search",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "button-search — иконка bx24 для Битрикс24",
+     "description": "Иконка button-search коллекции bx24: поиск, найти, искать, find, lookup. Имя для Nuxt и b24-ui — i-bx24-button-search, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/common-service-email",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/common-service-email",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "common-service-email — иконка bx24 для Битрикс24",
+     "description": "Иконка common-service-email коллекции bx24: почта, письмо, электронная почта, mail, message, envelope. Имя для Nuxt и b24-ui — i-bx24-common-service-email, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/common-service-toloka",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/common-service-toloka",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "common-service-toloka — иконка bx24 для Битрикс24",
+     "description": "Иконка common-service-toloka коллекции bx24: толока, краудсорсинг, разметка данных, яндекс, crowdsourcing, data labeling, yandex, tasks. Имя для Nuxt и b24-ui — i-bx24-common-service-toloka, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/crm-crm-payment",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/crm-crm-payment",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "crm-crm-payment — иконка bx24 для Битрикс24",
+     "description": "Иконка crm-crm-payment коллекции bx24: црм, оплата, клиенты, платеж, продажи, customers, pay, sales. Имя для Nuxt и b24-ui — i-bx24-crm-crm-payment, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/editor-enclose-text-in-code-tag",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/editor-enclose-text-in-code-tag",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "editor-enclose-text-in-code-tag — иконка bx24 для Битрикс24",
+     "description": "Иконка editor-enclose-text-in-code-tag коллекции bx24: обернуть, текст, код, тег, вставить, надпись, программирование, метка. Имя для Nuxt и b24-ui — i-bx24-editor-enclose-text-in-code-tag, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/file-type-add",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/file-type-add",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "file-type-add — иконка bx24 для Битрикс24",
+     "description": "Иконка file-type-add коллекции bx24: добавить, создать, новый, create, new, plus. Имя для Nuxt и b24-ui — i-bx24-file-type-add, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/file-type-psd",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/file-type-psd",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "file-type-psd — иконка bx24 для Битрикс24",
+     "description": "Иконка file-type-psd коллекции bx24: фотошоп, графика, изображение, photoshop, adobe, graphics, layers. Имя для Nuxt и b24-ui — i-bx24-file-type-psd, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-calendar-24",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-calendar-24",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-calendar-24 — иконка bx24 для Битрикс24",
+     "description": "Иконка main-calendar-24 коллекции bx24: календарь, дата, расписание, date, schedule, planner. Имя для Nuxt и b24-ui — i-bx24-main-calendar-24, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-crown-2",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-crown-2",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-crown-2 — иконка bx24 для Битрикс24",
+     "description": "Иконка main-crown-2 коллекции bx24: корона, премиум, vip, premium, king, pro. Имя для Nuxt и b24-ui — i-bx24-main-crown-2, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-file-sync",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-file-sync",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-file-sync — иконка bx24 для Битрикс24",
+     "description": "Иконка main-file-sync коллекции bx24: файл, синхронизация, документ, обновить, document, synchronize, refresh. Имя для Nuxt и b24-ui — i-bx24-main-file-sync, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-links-3",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-links-3",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-links-3 — иконка bx24 для Битрикс24",
+     "description": "Иконка main-links-3 коллекции bx24: ссылки, связи, urls. Имя для Nuxt и b24-ui — i-bx24-main-links-3, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-opened-eye",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-opened-eye",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-opened-eye — иконка bx24 для Битрикс24",
+     "description": "Иконка main-opened-eye коллекции bx24: открытый, глаз, раскрытый, просмотр, open, view, see, visible. Имя для Nuxt и b24-ui — i-bx24-main-opened-eye, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-record-video",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-record-video",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-record-video — иконка bx24 для Битрикс24",
+     "description": "Иконка main-record-video коллекции bx24: запись, видео, записать, ролик, видеозвонок, rec, movie, capture. Имя для Nuxt и b24-ui — i-bx24-main-record-video, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-stopwatch",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-stopwatch",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-stopwatch — иконка bx24 для Битрикс24",
+     "description": "Иконка main-stopwatch коллекции bx24: секундомер, таймер, timer. Имя для Nuxt и b24-ui — i-bx24-main-stopwatch, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/main-window-ring",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/main-window-ring",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "main-window-ring — иконка bx24 для Битрикс24",
+     "description": "Иконка main-window-ring коллекции bx24: окно, звонок, кольцо, app window, bell, call. Имя для Nuxt и b24-ui — i-bx24-main-window-ring, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-bluetooth",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-bluetooth",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-bluetooth — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-bluetooth коллекции bx24: блютуз, беспроводная связь, wireless, connection. Имя для Nuxt и b24-ui — i-bx24-outline-bluetooth, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-chevron-top-s",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-chevron-top-s",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-chevron-top-s — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-chevron-top-s коллекции bx24: шеврон, верх, стрелка, вверх, уголок, arrow, up, caret. Имя для Nuxt и b24-ui — i-bx24-outline-chevron-top-s, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-delivery",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-delivery",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-delivery — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-delivery коллекции bx24: доставка, курьер, shipping, courier, transport. Имя для Nuxt и b24-ui — i-bx24-outline-delivery, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-find-filters",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-find-filters",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-find-filters — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-find-filters коллекции bx24: найти, фильтры, искать, поиск, search, funnel, locate. Имя для Nuxt и b24-ui — i-bx24-outline-find-filters, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-key",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-key",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-key — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-key коллекции bx24: ключ, пароль, доступ, password, access, lock. Имя для Nuxt и b24-ui — i-bx24-outline-key, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-mobile-selected",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-mobile-selected",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-mobile-selected — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-mobile-selected коллекции bx24: мобильный, выбранный, телефон, выделено, phone, chosen, smartphone, active. Имя для Nuxt и b24-ui — i-bx24-outline-mobile-selected, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-person-search",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-person-search",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-person-search — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-person-search коллекции bx24: человек, поиск, пользователь, найти, сотрудник, искать, контакт, user. Имя для Nuxt и b24-ui — i-bx24-outline-person-search, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-repeat-cycle",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-repeat-cycle",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-repeat-cycle — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-repeat-cycle коллекции bx24: повтор, цикл, повторить, loop, again, period, recurring. Имя для Nuxt и b24-ui — i-bx24-outline-repeat-cycle, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-sport-marathon",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-sport-marathon",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-sport-marathon — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-sport-marathon коллекции bx24: спорт, марафон, бег, fitness, run. Имя для Nuxt и b24-ui — i-bx24-outline-sport-marathon, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/outline-unlock-m",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/outline-unlock-m",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "outline-unlock-m — иконка bx24 для Битрикс24",
+     "description": "Иконка outline-unlock-m коллекции bx24: разблокировать, открыть замок, open, access. Имя для Nuxt и b24-ui — i-bx24-outline-unlock-m, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/social-vk",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/social-vk",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "social-vk — иконка bx24 для Битрикс24",
+     "description": "Иконка social-vk коллекции bx24: вконтакте, вк, соцсеть, соц сеть, vkontakte, social network, social, vk.com. Имя для Nuxt и b24-ui — i-bx24-social-vk, SVG, примеры для Vue и React."
+    },
+    {
+     "url": "https://b24-icons.bx-shef.by/icons/solid-key",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://b24-icons.bx-shef.by/icons/solid-key",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "solid-key — иконка bx24 для Битрикс24",
+     "description": "Иконка solid-key коллекции bx24: ключ, пароль, доступ, password, access, lock. Имя для Nuxt и b24-ui — i-bx24-solid-key, SVG, примеры для Vue и React."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 2263,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "bx24 — иконки Битрикс24",
+    "h2": [
+     "Подключение",
+     "Поиск иконки",
+     "Данные"
+    ],
+    "cyrillicShare": 0.41,
+    "linkCount": 13,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/vibecoding/",
+     "https://b24-ui.bx-shef.by/mcp/"
+    ],
+    "linkCheck": [
+     {
+      "url": "https://github.com/bx-shef/b24-icons#readme",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/icons/",
+      "status": 200,
+      "ctype": "text/html"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/ai",
+      "status": 200,
+      "ctype": "text/html"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/raw/ai.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/llms-full.txt",
+      "status": 200,
+      "ctype": "text/plain; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/vibecoding/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/icons/<набор",
+      "status": 404,
+      "ctype": "text/html"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/mcp/",
+      "status": 405,
+      "ctype": "application/json"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/data/icons.json",
+      "status": 200,
+      "ctype": "application/json"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/data/search.json",
+      "status": 200,
+      "ctype": "application/json"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/svg/<набор",
+      "status": 404,
+      "ctype": "text/html"
+     }
+    ],
+    "broken": [
+     {
+      "url": "https://b24-icons.bx-shef.by/icons/<набор",
+      "status": 404,
+      "ctype": "text/html"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/mcp/",
+      "status": 405,
+      "ctype": "application/json"
+     },
+     {
+      "url": "https://b24-icons.bx-shef.by/svg/<набор",
+      "status": 404,
+      "ctype": "text/html"
+     }
+    ]
+   },
+   "llms-full.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 319688,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "bx24 — иконки Битрикс24",
+    "h2": [
+     "Подключение",
+     "Поиск иконки",
+     "Данные",
+     "Все иконки (1275 групп)"
+    ],
+    "cyrillicShare": 0.53,
+    "linkCount": 14,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/vibecoding/",
+     "https://b24-ui.bx-shef.by/mcp/"
+    ]
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": "bx24 icons — иконки Битрикс24",
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "text/html"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://b24-icons.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/icons",
+   "status": 200,
+   "location": null,
+   "canonical": "https://b24-icons.bx-shef.by/icons/"
+  },
+  "security": {
+   "hsts": true
+  }
+ },
+ {
+  "id": "starter",
+  "origin": "https://starter.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/vnd.microsoft.icon",
+   "bytes": 10462,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://starter.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://starter.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 1,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://starter.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://starter.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Стартовый шаблон Nuxt · Bitrix24 UI",
+     "description": "Готовая основа приложения на Nuxt и Bitrix24 UI. Собирайте быстрые и доступные интерфейсы из компонентов библиотеки."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 643,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Стартовый шаблон Nuxt · Bitrix24 UI",
+    "h2": [],
+    "cyrillicShare": 0.41,
+    "linkCount": 4,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/"
+    ],
+    "linkCheck": [
+     {
+      "url": "https://starter.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/nuxt/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-starter",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d",
+      "status": 403,
+      "ctype": "application/json; charset=utf-8"
+     }
+    ],
+    "broken": [
+     {
+      "url": "https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d",
+      "status": 403,
+      "ctype": "application/json; charset=utf-8"
+     }
+    ]
+   },
+   "llms-full.txt": {
+    "status": 404,
+    "ctype": "application/json",
+    "bytes": 249
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://starter.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "starter-vue",
+  "origin": "https://starter-vue.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/x-icon",
+   "bytes": 5010,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://starter-vue.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://starter-vue.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "text/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 1,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://starter-vue.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://starter-vue.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Стартовый шаблон Vue · Bitrix24 UI",
+     "description": "Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI. Инструкция по установке, возможности и исходный код."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain",
+    "bytes": 738,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": false,
+    "h1": "Стартовый шаблон Vue · Bitrix24 UI",
+    "h2": [],
+    "cyrillicShare": 0.53,
+    "linkCount": 4,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/"
+    ],
+    "linkCheck": [
+     {
+      "url": "https://starter-vue.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-starter-vue",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://starter-vue.templates.bx-shef.by/mock-first",
+      "status": 200,
+      "ctype": "text/html"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 2530,
+    "isHtml": true,
+    "badUtf8": false,
+    "charsetInHeader": false,
+    "h1": null,
+    "h2": [],
+    "cyrillicShare": 0.23,
+    "linkCount": 4,
+    "foreignHostLinks": []
+   }
+  },
+  "notFound": {
+   "status": 200,
+   "title": "Стартовый шаблон Vue · Bitrix24 UI",
+   "robots": null,
+   "canonical": [
+    "https://starter-vue.templates.bx-shef.by/"
+   ]
+  },
+  "notFoundAsset": {
+   "status": 200,
+   "ctype": "text/html"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://starter-vue.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "dashboard",
+  "origin": "https://dashboard.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/x-icon",
+   "bytes": 78,
+   "type": "unknown:646174613a696d6167652f67"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://dashboard.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://dashboard.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 7,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://dashboard.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды."
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/inbox",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard.templates.bx-shef.by/inbox",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды."
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/customers",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard.templates.bx-shef.by/customers",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды."
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/settings",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard.templates.bx-shef.by/settings",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды."
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/settings/members",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard.templates.bx-shef.by/settings/members",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды."
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/settings/notifications",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard.templates.bx-shef.by/settings/notifications",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды."
+    },
+    {
+     "url": "https://dashboard.templates.bx-shef.by/settings/security",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard.templates.bx-shef.by/settings/security",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской базой и настройками команды."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [
+    {
+     "title": "Заказы интернет-магазина · Лавка заказов",
+     "n": 7,
+     "ex": [
+      "https://dashboard.templates.bx-shef.by/",
+      "https://dashboard.templates.bx-shef.by/inbox",
+      "https://dashboard.templates.bx-shef.by/customers"
+     ]
+    }
+   ],
+   "dupDesc": [
+    {
+     "description": "Рабочее место интернет-магазина с графиком выручки, входящей почтой, клиентской ",
+     "n": 7,
+     "ex": [
+      "https://dashboard.templates.bx-shef.by/",
+      "https://dashboard.templates.bx-shef.by/inbox",
+      "https://dashboard.templates.bx-shef.by/customers"
+     ]
+    }
+   ],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 699,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Dashboard · Лавка заказов",
+    "h2": [],
+    "cyrillicShare": 0.67,
+    "linkCount": 3,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/templates/"
+    ],
+    "linkCheck": [
+     {
+      "url": "https://dashboard.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-dashboard",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/templates/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 404,
+    "ctype": "application/json",
+    "bytes": 251
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://dashboard.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/inbox/",
+   "status": 200,
+   "location": null,
+   "canonical": "https://dashboard.templates.bx-shef.by/inbox/"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "dashboard-vue",
+  "origin": "https://dashboard-vue.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "text/html",
+   "bytes": 6121,
+   "type": "unknown:3c21646f6374797065206874"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://dashboard-vue.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://dashboard-vue.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "text/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 7,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов."
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/inbox",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/",
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов."
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/customers",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/",
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов."
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/",
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов."
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings/members",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/",
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов."
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings/notifications",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/",
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов."
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings/security",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/",
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/inbox",
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/"
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/customers",
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/"
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings",
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/"
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings/members",
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/"
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings/notifications",
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/"
+    },
+    {
+     "url": "https://dashboard-vue.templates.bx-shef.by/settings/security",
+     "canonical": "https://dashboard-vue.templates.bx-shef.by/"
+    }
+   ],
+   "dupTitles": [
+    {
+     "title": "Заказы мебельной мастерской · Контур мебели",
+     "n": 7,
+     "ex": [
+      "https://dashboard-vue.templates.bx-shef.by/",
+      "https://dashboard-vue.templates.bx-shef.by/inbox",
+      "https://dashboard-vue.templates.bx-shef.by/customers"
+     ]
+    }
+   ],
+   "dupDesc": [
+    {
+     "description": "Следите за выручкой мастерской, отвечайте на обращения и ведите список клиентов.",
+     "n": 7,
+     "ex": [
+      "https://dashboard-vue.templates.bx-shef.by/",
+      "https://dashboard-vue.templates.bx-shef.by/inbox",
+      "https://dashboard-vue.templates.bx-shef.by/customers"
+     ]
+    }
+   ],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain",
+    "bytes": 947,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": false,
+    "h1": "Заказы мебельной мастерской · Контур мебели",
+    "h2": [
+     "Как работает пример?"
+    ],
+    "cyrillicShare": 0.77,
+    "linkCount": 3,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://dashboard-vue.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html"
+     },
+     {
+      "url": "https://www.bitrix24.ru/features/tasks/",
+      "status": 200,
+      "ctype": "text/html; charset=UTF-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-dashboard-vue",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 6121,
+    "isHtml": true,
+    "badUtf8": false,
+    "charsetInHeader": false,
+    "h1": null,
+    "h2": [],
+    "cyrillicShare": 0.12,
+    "linkCount": 4,
+    "foreignHostLinks": []
+   }
+  },
+  "notFound": {
+   "status": 200,
+   "title": "Заказы мебельной мастерской · Контур мебели",
+   "robots": null,
+   "canonical": [
+    "https://dashboard-vue.templates.bx-shef.by/"
+   ]
+  },
+  "notFoundAsset": {
+   "status": 200,
+   "ctype": "text/html"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://dashboard-vue.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/inbox/",
+   "status": 200,
+   "location": null,
+   "canonical": "https://dashboard-vue.templates.bx-shef.by/"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "docs",
+  "origin": "https://docs.templates.bx-shef.by",
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico",
+    "status": 200,
+    "ctype": "image/vnd.microsoft.icon",
+    "bytes": 4286,
+    "type": "ico"
+   }
+  ],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/vnd.microsoft.icon",
+   "bytes": 4286,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://docs.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://docs.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml; charset=utf-8",
+   "isIndex": false,
+   "children": [],
+   "count": 13,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://docs.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Документация Битрикс24 UI",
+     "description": "Создайте базу знаний для команды на компонентах Битрикс24 UI и Nuxt Content."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/getting-started",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/getting-started",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Введение - Документация Битрикс24 UI",
+     "description": "Как устроить базу знаний команды и выбрать первый регламент для публикации."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/getting-started/installation",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/getting-started/installation",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Установка - Документация Битрикс24 UI",
+     "description": "Скопируйте репозиторий, установите зависимости и проверьте первую страницу."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/getting-started/usage",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/getting-started/usage",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Использование - Документация Битрикс24 UI",
+     "description": "Добавьте Markdown в коллекцию, настройте шапку, подвал и оглавление."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/essentials/markdown-syntax",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/essentials/markdown-syntax",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Синтаксис Markdown - Документация Битрикс24 UI",
+     "description": "Заголовки, ссылки, списки, таблицы и цитаты для рабочего регламента."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/essentials/code-blocks",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/essentials/code-blocks",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Блоки кода - Документация Битрикс24 UI",
+     "description": "Команды и фрагменты конфигурации с подсветкой, вкладками и копированием."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/essentials/prose-components",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/essentials/prose-components",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Компоненты статьи - Документация Битрикс24 UI",
+     "description": "Встраивайте раскрывающиеся ответы, карточки, подсказки и вкладки."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/essentials/images-embeds",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/essentials/images-embeds",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Изображения и вставки - Документация Битрикс24 UI",
+     "description": "Иллюстрации и другие материалы внутри инструкции."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/ai/mcp",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/ai/mcp",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Сервер MCP - Документация Битрикс24 UI",
+     "description": "Подключите помощника к поиску и чтению опубликованных статей."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/ai/llms",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/ai/llms",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Файлы для языковых моделей - Документация Битрикс24 UI",
+     "description": "Используйте llms.txt для навигации и llms-full.txt для чтения справочника."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/guide/content",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/guide/content",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Приёмка поставки - Документация Битрикс24 UI",
+     "description": "Проверка молока, кофе и расходных материалов."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/guide/handover",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/guide/handover",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Передача смены - Документация Битрикс24 UI",
+     "description": "Как передать остатки и незавершённые задачи."
+    },
+    {
+     "url": "https://docs.templates.bx-shef.by/guide/start",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://docs.templates.bx-shef.by/guide/start",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Открытие смены - Документация Битрикс24 UI",
+     "description": "Что проверяет старший бариста перед открытием."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 3358,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Документация Битрикс24 UI",
+    "h2": [
+     "Overview",
+     "Documentation Sets",
+     "Начало работы",
+     "Основы",
+     "AI",
+     "Регламенты",
+     "MCP Server"
+    ],
+    "cyrillicShare": 0.49,
+    "linkCount": 15,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/index.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/llms-full.txt",
+      "status": 200,
+      "ctype": "text/plain; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/getting-started.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/getting-started/installation.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/getting-started/usage.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/essentials/markdown-syntax.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/essentials/code-blocks.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/essentials/prose-components.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/essentials/images-embeds.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/ai/mcp.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/ai/llms.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     },
+     {
+      "url": "https://docs.templates.bx-shef.by/raw/guide/content.md",
+      "status": 200,
+      "ctype": "text/markdown; charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 24569,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Документация Битрикс24 UI",
+    "h2": [
+     "Resources for Agents",
+     "Возможности",
+     "Пример для бизнеса",
+     "Быстрый старт",
+     "Производственная сборка",
+     "Написание статьи",
+     "Проверка оплаты",
+     "Настройки приложения",
+     "Заголовки",
+     "Оформление текста",
+     "Списки",
+     "Таблицы"
+    ],
+    "cyrillicShare": 0.66,
+    "linkCount": 19,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/"
+    ]
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://docs.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/getting-started/",
+   "status": 200,
+   "location": null,
+   "canonical": "https://docs.templates.bx-shef.by/getting-started"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "landing",
+  "origin": "https://landing.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/vnd.microsoft.icon",
+   "bytes": 5010,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://landing.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://landing.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 4,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://landing.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://landing.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Пульс · Демонстрация мониторинга сервисов",
+     "description": "Русская посадочная для сервиса мониторинга на Битрикс24 UI. Журнал запуска, возможности и показатели демонстрационного контура."
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/project",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://landing.templates.bx-shef.by/project",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Кухни на заказ в Минске · Форма дерева",
+     "description": "Замер, проект и монтаж кухни в Минске. Посмотрите угловую кухню «Линия» и выберите работы для своего помещения."
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/offers",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://landing.templates.bx-shef.by/offers",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Декабрьский монтаж кухни · Форма дерева",
+     "description": "Сравните стоимость сборки кухни, установки встроенной техники и подключения мойки в Минске. Условия демонстрационного предложения для новых и постоянных клиентов."
+    },
+    {
+     "url": "https://landing.templates.bx-shef.by/renovation",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://landing.templates.bx-shef.by/renovation",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Ремонт комнаты с понятной сметой · Светлый метр",
+     "description": "Сравните два пакета ремонта комнаты в Минске, рассчитайте ориентировочную стоимость работ по площади и посмотрите комнату до и после ремонта."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 1501,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Landing · Битрикс24 UI",
+    "h2": [],
+    "cyrillicShare": 0.73,
+    "linkCount": 5,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://landing.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-landing",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://landing.templates.bx-shef.by/project",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://landing.templates.bx-shef.by/offers",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://landing.templates.bx-shef.by/renovation",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 404,
+    "ctype": "application/json",
+    "bytes": 249
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://landing.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/offers/",
+   "status": 200,
+   "location": null,
+   "canonical": "https://landing.templates.bx-shef.by/offers"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "saas",
+  "origin": "https://saas.templates.bx-shef.by",
+  "icons": [
+   {
+    "rel": "icon",
+    "href": "/favicon.ico",
+    "status": 200,
+    "ctype": "image/vnd.microsoft.icon",
+    "bytes": 4286,
+    "type": "ico"
+   }
+  ],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/vnd.microsoft.icon",
+   "bytes": 4286,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://saas.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://saas.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 17,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://saas.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Управляйте выездным сервисом в Битрикс24",
+     "description": "«Маршрут» объединяет обращения, график бригад и акты выполненных работ. Пройдите путь от первого звонка до закрытия заказа."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/pricing",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/pricing",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Тариф для вашей команды · Маршрут",
+     "description": "Сравните варианты учёта работ. Цены демонстрационные, оплата не проводится."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/blog",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Журнал сервисной команды · Маршрут",
+     "description": "Опыт диспетчеров и мастеров от первого звонка до подписания акта."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/changelog",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/changelog",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Обновления сервиса · Маршрут",
+     "description": "Изменения в планировании выездов, документах и работе смены."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs/getting-started",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/docs/getting-started",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Первый выезд · Маршрут",
+     "description": "Как принять обращение и назначить мастера."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs/getting-started/installation",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/docs/getting-started/installation",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Настройка участка · Маршрут",
+     "description": "Подготовка графика и справочников."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs/getting-started/usage",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/docs/getting-started/usage",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Работа диспетчера · Маршрут",
+     "description": "Ежедневная очередь обращений."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs/essentials/markdown-syntax",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/docs/essentials/markdown-syntax",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Описание заявки · Маршрут",
+     "description": "Правила заполнения карточки ремонта."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs/essentials/code-blocks",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/docs/essentials/code-blocks",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Складские артикулы · Маршрут",
+     "description": "Как запросить деталь на объект."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs/essentials/prose-components",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/docs/essentials/prose-components",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Акт и закрытие · Маршрут",
+     "description": "Как проверить объём работ перед подписью."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/docs/essentials/images-embeds",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/docs/essentials/images-embeds",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Вложения с объекта · Маршрут",
+     "description": "Как приложить фотографии и акты."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog/shift-handover",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/blog/shift-handover",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Передача незакрытой заявки · Маршрут",
+     "description": "Что оставить следующему диспетчеру."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog/signed-work-order",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/blog/signed-work-order",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Материалы в акте · Маршрут",
+     "description": "Как согласовать замену на объекте."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog/service-area",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/blog/service-area",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Первый участок · Маршрут",
+     "description": "Как определить границы работы бригад."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog/first-contact",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/blog/first-contact",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Первый звонок · Маршрут",
+     "description": "Какие данные нужны до назначения мастера."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog/parts",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/blog/parts",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Резерв детали · Маршрут",
+     "description": "Что склад узнаёт от мастера."
+    },
+    {
+     "url": "https://saas.templates.bx-shef.by/blog/visit-photo",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://saas.templates.bx-shef.by/blog/visit-photo",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Фото после монтажа · Маршрут",
+     "description": "Как подготовить материалы для заказчика."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 1136,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Диспетчерская выездного сервиса · Маршрут",
+    "h2": [
+     "Как работает пример?"
+    ],
+    "cyrillicShare": 0.77,
+    "linkCount": 4,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://saas.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://saas.templates.bx-shef.by/pricing",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://www.bitrix24.ru/features/tasks/flow/",
+      "status": 200,
+      "ctype": "text/html; charset=UTF-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-saas",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 404,
+    "ctype": "application/json",
+    "bytes": 246
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://saas.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/pricing/",
+   "status": 200,
+   "location": null,
+   "canonical": "https://saas.templates.bx-shef.by/pricing"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "chat",
+  "origin": "https://chat.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/x-icon",
+   "bytes": 78,
+   "type": "unknown:646174613a696d6167652f67"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://chat.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://chat.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 1,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://chat.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://chat.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": "index, follow",
+     "title": "Чат с ИИ · Bitrix24 UI",
+     "description": "Чат на Nuxt и компонентах Bitrix24 UI. Задавайте вопросы, прикладывайте файлы и делитесь перепиской."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 1121,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Чат Битрикс24 UI",
+    "h2": [],
+    "cyrillicShare": 0.74,
+    "linkCount": 3,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://chat.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-chat",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32",
+      "status": 403,
+      "ctype": "application/json; charset=utf-8"
+     }
+    ],
+    "broken": [
+     {
+      "url": "https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32",
+      "status": 403,
+      "ctype": "application/json; charset=utf-8"
+     }
+    ]
+   },
+   "llms-full.txt": {
+    "status": 404,
+    "ctype": "application/json",
+    "bytes": 246
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://chat.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "chat-vue",
+  "origin": "https://chat-vue.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "text/html; charset=utf-8",
+   "bytes": 4411,
+   "type": "unknown:3c21646f6374797065206874"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://chat-vue.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://chat-vue.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 1,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://chat-vue.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://chat-vue.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Чат с ИИ · Bitrix24 UI",
+     "description": "Задавайте вопросы, продолжайте диалоги и делитесь ответами. Vue, Bitrix24 UI и серверная модель в Docker."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 698,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Чат с ИИ · Vue и Bitrix24 UI",
+    "h2": [],
+    "cyrillicShare": 0.62,
+    "linkCount": 3,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/templates/"
+    ],
+    "linkCheck": [
+     {
+      "url": "https://chat-vue.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-chat-vue",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/templates/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 200,
+    "ctype": "text/html; charset=utf-8",
+    "bytes": 4411,
+    "isHtml": true,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": null,
+    "h2": [],
+    "cyrillicShare": 0.11,
+    "linkCount": 4,
+    "foreignHostLinks": []
+   }
+  },
+  "notFound": {
+   "status": 200,
+   "title": "Чат с ИИ · Bitrix24 UI",
+   "robots": null,
+   "canonical": [
+    "https://chat-vue.templates.bx-shef.by/"
+   ]
+  },
+  "notFoundAsset": {
+   "status": 200,
+   "ctype": "text/html; charset=utf-8"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://chat-vue.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "calendar",
+  "origin": "https://calendar.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/vnd.microsoft.icon",
+   "bytes": 4286,
+   "type": "ico"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://calendar.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://calendar.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 6,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 302,
+     "redirect": "https://calendar.templates.bx-shef.by/month/2026-12-09",
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": null,
+     "description": null
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/day/2026-12-08",
+     "status": 200,
+     "redirect": null,
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Календарь монтажной бригады",
+     "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом."
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/week/2026-12-08",
+     "status": 200,
+     "redirect": null,
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Календарь монтажной бригады",
+     "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом."
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/month/2026-12-08",
+     "status": 200,
+     "redirect": null,
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Календарь монтажной бригады",
+     "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом."
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/year/2026-12-08",
+     "status": 200,
+     "redirect": null,
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": "Календарь монтажной бригады",
+     "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и переключайтесь между днём, неделей, месяцем и годом."
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/list/2026-12-08",
+     "status": 404,
+     "redirect": null,
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": null,
+     "description": null
+    }
+   ],
+   "non200": [
+    {
+     "url": "https://calendar.templates.bx-shef.by/",
+     "status": 302,
+     "redirect": "https://calendar.templates.bx-shef.by/month/2026-12-09",
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": null,
+     "description": null
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/list/2026-12-08",
+     "status": 404,
+     "redirect": null,
+     "canonical": null,
+     "canonicalSelf": false,
+     "robots": null,
+     "title": null,
+     "description": null
+    }
+   ],
+   "canonMismatch": [
+    {
+     "url": "https://calendar.templates.bx-shef.by/day/2026-12-08",
+     "canonical": null
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/week/2026-12-08",
+     "canonical": null
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/month/2026-12-08",
+     "canonical": null
+    },
+    {
+     "url": "https://calendar.templates.bx-shef.by/year/2026-12-08",
+     "canonical": null
+    }
+   ],
+   "dupTitles": [
+    {
+     "title": "Календарь монтажной бригады",
+     "n": 4,
+     "ex": [
+      "https://calendar.templates.bx-shef.by/day/2026-12-08",
+      "https://calendar.templates.bx-shef.by/week/2026-12-08",
+      "https://calendar.templates.bx-shef.by/month/2026-12-08"
+     ]
+    }
+   ],
+   "dupDesc": [
+    {
+     "description": "Календарь на Битрикс24 UI. Назначайте замеры и монтажи, переносите встречи и пер",
+     "n": 4,
+     "ex": [
+      "https://calendar.templates.bx-shef.by/day/2026-12-08",
+      "https://calendar.templates.bx-shef.by/week/2026-12-08",
+      "https://calendar.templates.bx-shef.by/month/2026-12-08"
+     ]
+    }
+   ],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 1315,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Расписание замеров и монтажа · Бригада",
+    "h2": [
+     "Как работает календарь"
+    ],
+    "cyrillicShare": 0.83,
+    "linkCount": 3,
+    "foreignHostLinks": [],
+    "linkCheck": [
+     {
+      "url": "https://calendar.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://www.bitrix24.ru/features/company/calendar/",
+      "status": 200,
+      "ctype": "text/html; charset=UTF-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-calendar",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 404,
+    "ctype": "application/json",
+    "bytes": 250
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://calendar.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "slashVariant": {
+   "tested": "/week/2026-12-08/",
+   "status": 200,
+   "location": null,
+   "canonical": null
+  },
+  "security": {
+   "hsts": false
+  }
+ },
+ {
+  "id": "editor",
+  "origin": "https://editor.templates.bx-shef.by",
+  "icons": [],
+  "faviconIco": {
+   "status": 200,
+   "ctype": "image/x-icon",
+   "bytes": 78,
+   "type": "unknown:646174613a696d6167652f67"
+  },
+  "robots": {
+   "status": 200,
+   "ctype": "text/plain; charset=utf-8",
+   "text": "User-agent: *\nAllow: /\nSitemap: https://editor.templates.bx-shef.by/sitemap.xml\n",
+   "isHtml": false,
+   "sitemaps": [
+    "https://editor.templates.bx-shef.by/sitemap.xml"
+   ],
+   "disallowAll": false
+  },
+  "sitemap": {
+   "status": 200,
+   "ctype": "application/xml",
+   "isIndex": false,
+   "children": [],
+   "count": 1,
+   "foreign": [],
+   "foreignCount": 0,
+   "hasLastmod": false,
+   "trailingSlash": 0,
+   "checked": [
+    {
+     "url": "https://editor.templates.bx-shef.by/",
+     "status": 200,
+     "redirect": null,
+     "canonical": "https://editor.templates.bx-shef.by/",
+     "canonicalSelf": true,
+     "robots": null,
+     "title": "Редактор документов · Битрикс24 UI",
+     "description": "Редактируйте документы в браузере. Форматирование, таблицы, изображения, упоминания и совместная работа на Битрикс24 UI."
+    }
+   ],
+   "non200": [],
+   "canonMismatch": [],
+   "dupTitles": [],
+   "dupDesc": [],
+   "noDesc": []
+  },
+  "llms": {
+   "llms.txt": {
+    "status": 200,
+    "ctype": "text/plain; charset=utf-8",
+    "bytes": 771,
+    "isHtml": false,
+    "badUtf8": false,
+    "charsetInHeader": true,
+    "h1": "Редактор документов · Битрикс24 UI",
+    "h2": [],
+    "cyrillicShare": 0.68,
+    "linkCount": 3,
+    "foreignHostLinks": [
+     "https://b24-ui.bx-shef.by/"
+    ],
+    "linkCheck": [
+     {
+      "url": "https://editor.templates.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     },
+     {
+      "url": "https://github.com/bx-shef/b24-ui-template-editor",
+      "status": 200,
+      "ctype": "text/html; charset=utf-8"
+     },
+     {
+      "url": "https://b24-ui.bx-shef.by/",
+      "status": 200,
+      "ctype": "text/html;charset=utf-8"
+     }
+    ],
+    "broken": []
+   },
+   "llms-full.txt": {
+    "status": 404,
+    "ctype": "application/json",
+    "bytes": 248
+   }
+  },
+  "notFound": {
+   "status": 404,
+   "title": null,
+   "robots": null,
+   "canonical": []
+  },
+  "notFoundAsset": {
+   "status": 404,
+   "ctype": "application/json"
+  },
+  "http": {
+   "status": 301,
+   "location": "https://editor.templates.bx-shef.by/",
+   "error": null
+  },
+  "www": {
+   "status": 0,
+   "location": null,
+   "error": "curl: (56) CONNECT tunnel failed, response 502"
+  },
+  "security": {
+   "hsts": false
+  }
+ }
+]

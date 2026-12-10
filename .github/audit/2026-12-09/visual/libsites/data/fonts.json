@@ -1,0 +1,302 @@
+{
+ "ui_light": {
+  "body": "system-ui, -apple-system 16px/24px/400 ls normal c rgb(29, 30, 31)",
+  "h1": "system-ui, -apple-system 28px/42px/300 ls normal c rgb(0, 0, 0)",
+  "p": "system-ui, -apple-system 16px/24px/400 ls normal c rgb(82, 92, 105)",
+  "nav": "system-ui, -apple-system 13px/18px/700 ls normal c rgb(0, 0, 0)",
+  "pre": "ui-monospace, SFMono-Regular 14px/19.6px/400 ls normal c rgb(207, 231, 128)",
+  "hl": [],
+  "fontHist": {
+   "9": 8,
+   "11": 3,
+   "12": 98,
+   "13": 89,
+   "14": 266,
+   "15": 175,
+   "16": 27,
+   "28": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "--ui-color-bg-content-primary=#0000000f",
+   "--ui-color-bg-content-secondary=#0000000a",
+   "--ui-color-divider-default=#0000000a",
+   "--ui-color-design-tinted-na-bg=#00000026"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "edge-light",
+  "bodyCls": ""
+ },
+ "ui_dark": {
+  "body": "system-ui, -apple-system 16px/24px/400 ls normal c rgb(248, 248, 248)",
+  "h1": "system-ui, -apple-system 28px/42px/300 ls normal c rgb(202, 203, 204)",
+  "p": "system-ui, -apple-system 16px/24px/400 ls normal c rgb(202, 203, 204)",
+  "nav": "system-ui, -apple-system 13px/18px/700 ls normal c rgb(202, 203, 204)",
+  "pre": "ui-monospace, SFMono-Regular 14px/19.6px/400 ls normal c rgb(207, 231, 128)",
+  "hl": [],
+  "fontHist": {
+   "9": 8,
+   "11": 3,
+   "12": 98,
+   "13": 89,
+   "14": 266,
+   "15": 175,
+   "16": 27,
+   "28": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "--ui-color-bg-content-primary=#262626",
+   "--ui-color-bg-content-secondary=#1f1f1f",
+   "--ui-color-divider-default=#323232",
+   "--ui-color-design-tinted-na-bg=#373838"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "dark",
+  "bodyCls": ""
+ },
+ "sdk_light": {
+  "body": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(0, 0, 0)",
+  "h1": "\"Inter Tight\", system-ui 28px/42px/300 ls normal c rgb(0, 0, 0)",
+  "p": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(0, 0, 0)",
+  "nav": "\"Inter Tight\", system-ui 13px/18px/400 ls normal c rgba(0, 0, 0, 0.55)",
+  "pre": "ui-monospace, SFMono-Regular 14px/19.6px/400 ls normal c rgb(207, 231, 128)",
+  "hl": [
+   {
+    "t": "new",
+    "c": "rgb(255, 203, 107)",
+    "bg": "rgba(0, 0, 0, 0.15)",
+    "codeColor": "rgb(0, 0, 0)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": " B24Frame",
+    "c": "rgb(255, 203, 107)",
+    "bg": "rgba(0, 0, 0, 0.15)",
+    "codeColor": "rgb(0, 0, 0)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": "(",
+    "c": "rgb(137, 221, 255)",
+    "bg": "rgba(0, 0, 0, 0.15)",
+    "codeColor": "rgb(0, 0, 0)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": "...",
+    "c": "rgb(238, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0.15)",
+    "codeColor": "rgb(0, 0, 0)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": ")",
+    "c": "rgb(137, 221, 255)",
+    "bg": "rgba(0, 0, 0, 0.15)",
+    "codeColor": "rgb(0, 0, 0)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": "B24Frame",
+    "c": "rgb(255, 203, 107)",
+    "bg": "rgba(0, 0, 0, 0.15)",
+    "codeColor": "rgb(0, 0, 0)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   }
+  ],
+  "fontHist": {
+   "12": 9,
+   "13": 139,
+   "14": 185,
+   "15": 48,
+   "16": 16,
+   "18": 17,
+   "28": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\"",
+   "--ui-color-bg-content-primary=#0000000f",
+   "--ui-color-bg-content-secondary=#0000000a",
+   "--ui-color-divider-default=#0000000a",
+   "--ui-color-design-tinted-na-bg=#00000026"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "edge-light",
+  "bodyCls": ""
+ },
+ "sdk_dark": {
+  "body": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(0, 0, 0)",
+  "h1": "\"Inter Tight\", system-ui 28px/42px/300 ls normal c rgb(202, 203, 204)",
+  "p": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(202, 203, 204)",
+  "nav": "\"Inter Tight\", system-ui 13px/18px/400 ls normal c rgb(167, 169, 171)",
+  "pre": "ui-monospace, SFMono-Regular 14px/19.6px/400 ls normal c rgb(207, 231, 128)",
+  "hl": [
+   {
+    "t": "new",
+    "c": "rgb(255, 203, 107)",
+    "bg": "rgb(55, 56, 56)",
+    "codeColor": "rgb(167, 169, 171)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": " B24Frame",
+    "c": "rgb(255, 203, 107)",
+    "bg": "rgb(55, 56, 56)",
+    "codeColor": "rgb(167, 169, 171)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": "(",
+    "c": "rgb(137, 221, 255)",
+    "bg": "rgb(55, 56, 56)",
+    "codeColor": "rgb(167, 169, 171)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": "...",
+    "c": "rgb(186, 190, 216)",
+    "bg": "rgb(55, 56, 56)",
+    "codeColor": "rgb(167, 169, 171)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": ")",
+    "c": "rgb(137, 221, 255)",
+    "bg": "rgb(55, 56, 56)",
+    "codeColor": "rgb(167, 169, 171)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   },
+   {
+    "t": "B24Frame",
+    "c": "rgb(255, 203, 107)",
+    "bg": "rgb(55, 56, 56)",
+    "codeColor": "rgb(167, 169, 171)",
+    "cls": "px-1.5 py-0.5 font-[family-name:var(--ui-font-family-system-mono)] font-(--ui-font-weight-medium) text-(length:--ui-font"
+   }
+  ],
+  "fontHist": {
+   "12": 9,
+   "13": 139,
+   "14": 185,
+   "15": 48,
+   "16": 16,
+   "18": 17,
+   "28": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Ubuntu,\"Helvetica Neue\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\"",
+   "--ui-color-bg-content-primary=#262626",
+   "--ui-color-bg-content-secondary=#1f1f1f",
+   "--ui-color-divider-default=#323232",
+   "--ui-color-design-tinted-na-bg=#373838"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "dark",
+  "bodyCls": ""
+ },
+ "ic_light": {
+  "body": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(27, 26, 34)",
+  "h1": "\"Inter Tight\", system-ui 24px/32px/600 ls -0.6px c rgb(27, 26, 34)",
+  "p": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(69, 69, 76)",
+  "nav": "\"Inter Tight\", system-ui 13px/18px/400 ls normal c rgba(0, 0, 0, 0.55)",
+  "pre": "ui-monospace, SFMono-Regular 12px/19.5px/400 ls normal c oklab(0.999994 0.0000455678 0.0000200868 / 0.9)",
+  "hl": [],
+  "fontHist": {
+   "10": 60,
+   "12": 84,
+   "13": 49,
+   "14": 1,
+   "15": 2,
+   "16": 62,
+   "24": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "--ui-color-bg-content-primary=#0000000f",
+   "--ui-color-bg-content-secondary=#0000000a",
+   "--ui-color-divider-default=#0000000a",
+   "--ui-color-design-tinted-na-bg=#00000026"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "edge-light",
+  "bodyCls": ""
+ },
+ "ic_dark": {
+  "body": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(243, 242, 248)",
+  "h1": "\"Inter Tight\", system-ui 24px/32px/600 ls -0.6px c rgb(255, 255, 255)",
+  "p": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(201, 199, 212)",
+  "nav": "\"Inter Tight\", system-ui 13px/18px/400 ls normal c rgb(167, 169, 171)",
+  "pre": "ui-monospace, SFMono-Regular 12px/19.5px/400 ls normal c oklab(0.999994 0.0000455678 0.0000200868 / 0.9)",
+  "hl": [],
+  "fontHist": {
+   "10": 60,
+   "12": 84,
+   "13": 49,
+   "14": 1,
+   "15": 2,
+   "16": 62,
+   "24": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "--ui-color-bg-content-primary=#262626",
+   "--ui-color-bg-content-secondary=#1f1f1f",
+   "--ui-color-divider-default=#323232",
+   "--ui-color-design-tinted-na-bg=#373838"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "dark",
+  "bodyCls": ""
+ },
+ "ic-icon_light": {
+  "body": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(27, 26, 34)",
+  "h1": "\"Inter Tight\", system-ui 22px/28px/600 ls normal c rgb(27, 26, 34)",
+  "p": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(69, 69, 76)",
+  "nav": "\"Inter Tight\", system-ui 13px/18px/400 ls normal c rgba(0, 0, 0, 0.55)",
+  "pre": null,
+  "hl": [],
+  "fontHist": {
+   "12": 31,
+   "13": 12,
+   "14": 3,
+   "16": 1,
+   "22": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "--ui-color-bg-content-primary=#0000000f",
+   "--ui-color-bg-content-secondary=#0000000a",
+   "--ui-color-divider-default=#0000000a",
+   "--ui-color-design-tinted-na-bg=#00000026"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "edge-light",
+  "bodyCls": ""
+ },
+ "ic-icon_dark": {
+  "body": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(243, 242, 248)",
+  "h1": "\"Inter Tight\", system-ui 22px/28px/600 ls normal c rgb(255, 255, 255)",
+  "p": "\"Inter Tight\", system-ui 16px/24px/400 ls normal c rgb(201, 199, 212)",
+  "nav": "\"Inter Tight\", system-ui 13px/18px/400 ls normal c rgb(167, 169, 171)",
+  "pre": null,
+  "hl": [],
+  "fontHist": {
+   "12": 31,
+   "13": 12,
+   "14": 3,
+   "16": 1,
+   "22": 1
+  },
+  "rootVars": [
+   "--ui-font-family-primary=\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "--ui-color-bg-content-primary=#262626",
+   "--ui-color-bg-content-secondary=#1f1f1f",
+   "--ui-color-divider-default=#323232",
+   "--ui-color-design-tinted-na-bg=#373838"
+  ],
+  "mainCls": "min-h-[calc(100vh-var(--b24ui-header-height))]",
+  "htmlCls": "dark",
+  "bodyCls": ""
+ }
+}

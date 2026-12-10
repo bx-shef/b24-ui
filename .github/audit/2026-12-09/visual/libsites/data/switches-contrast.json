@@ -1,0 +1,1794 @@
+{
+ "family-ui-desktop_light": {
+  "page_bg": [
+   234,
+   230,
+   254
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": true,
+    "bg_px": [
+     212,
+     208,
+     230
+    ],
+    "edge_px": [
+     212,
+     209,
+     230
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 13.96,
+    "bg_vs_page": 1.24
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     226,
+     222,
+     244
+    ],
+    "edge_px": [
+     225,
+     221,
+     243
+    ],
+    "text_rgb": [
+     102,
+     100,
+     110
+    ],
+    "text_vs_bg": 4.44,
+    "bg_vs_page": 1.08
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     227,
+     224,
+     244
+    ],
+    "edge_px": [
+     227,
+     224,
+     244
+    ],
+    "text_rgb": [
+     102,
+     101,
+     110
+    ],
+    "text_vs_bg": 4.45,
+    "bg_vs_page": 1.06
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.14
+ },
+ "family-ui-desktop_dark": {
+  "page_bg": [
+   36,
+   31,
+   78
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": true,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     36,
+     36,
+     36
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     30,
+     30,
+     30
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.08
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.08
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.09
+ },
+ "family-sdk-desktop_light": {
+  "page_bg": [
+   241,
+   239,
+   254
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     232,
+     230,
+     244
+    ],
+    "edge_px": [
+     232,
+     230,
+     244
+    ],
+    "text_rgb": [
+     104,
+     103,
+     110
+    ],
+    "text_vs_bg": 4.51,
+    "bg_vs_page": 1.09
+   },
+   {
+    "text": "JS SDK",
+    "active": true,
+    "bg_px": [
+     218,
+     216,
+     230
+    ],
+    "edge_px": [
+     218,
+     217,
+     230
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 14.95,
+    "bg_vs_page": 1.24
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     233,
+     231,
+     244
+    ],
+    "edge_px": [
+     231,
+     229,
+     242
+    ],
+    "text_rgb": [
+     105,
+     104,
+     110
+    ],
+    "text_vs_bg": 4.53,
+    "bg_vs_page": 1.08
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.14
+ },
+ "family-sdk-desktop_dark": {
+  "page_bg": [
+   35,
+   30,
+   74
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.06
+   },
+   {
+    "text": "JS SDK",
+    "active": true,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     38,
+     38,
+     38
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.02
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     30,
+     30,
+     30
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.06
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.09
+ },
+ "family-icons-desktop_light": {
+  "page_bg": [
+   236,
+   232,
+   254
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     227,
+     223,
+     245
+    ],
+    "edge_px": [
+     227,
+     223,
+     245
+    ],
+    "text_rgb": [
+     102,
+     100,
+     110
+    ],
+    "text_vs_bg": 4.45,
+    "bg_vs_page": 1.09
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     227,
+     223,
+     244
+    ],
+    "edge_px": [
+     227,
+     223,
+     244
+    ],
+    "text_rgb": [
+     102,
+     100,
+     110
+    ],
+    "text_vs_bg": 4.45,
+    "bg_vs_page": 1.09
+   },
+   {
+    "text": "Icons",
+    "active": true,
+    "bg_px": [
+     215,
+     211,
+     230
+    ],
+    "edge_px": [
+     215,
+     211,
+     230
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 14.35,
+    "bg_vs_page": 1.22
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.12
+ },
+ "family-icons-desktop_dark": {
+  "page_bg": [
+   36,
+   30,
+   77
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.07
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.07
+   },
+   {
+    "text": "Icons",
+    "active": true,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     38,
+     38,
+     38
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.01
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.09
+ },
+ "family-ui-mobile_light": {
+  "page_bg": [
+   255,
+   255,
+   255
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": true,
+    "bg_px": [
+     255,
+     255,
+     255
+    ],
+    "edge_px": [
+     254,
+     255,
+     255
+    ],
+    "text_rgb": [
+     82,
+     92,
+     105
+    ],
+    "text_vs_bg": 6.79,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     246,
+     250,
+     251
+    ],
+    "edge_px": [
+     246,
+     250,
+     251
+    ],
+    "text_rgb": [
+     95,
+     105,
+     117
+    ],
+    "text_vs_bg": 5.31,
+    "bg_vs_page": 1.05
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     246,
+     250,
+     251
+    ],
+    "edge_px": [
+     246,
+     250,
+     251
+    ],
+    "text_rgb": [
+     95,
+     105,
+     117
+    ],
+    "text_vs_bg": 5.31,
+    "bg_vs_page": 1.05
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.05
+ },
+ "family-ui-mobile_dark": {
+  "page_bg": [
+   38,
+   38,
+   38
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": true,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     36,
+     36,
+     36
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.09
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.09
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.09
+ },
+ "family-sdk-mobile_light": {
+  "page_bg": [
+   255,
+   255,
+   255
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     246,
+     250,
+     251
+    ],
+    "edge_px": [
+     246,
+     250,
+     251
+    ],
+    "text_rgb": [
+     130,
+     139,
+     149
+    ],
+    "text_vs_bg": 3.29,
+    "bg_vs_page": 1.05
+   },
+   {
+    "text": "JS SDK",
+    "active": true,
+    "bg_px": [
+     255,
+     255,
+     255
+    ],
+    "edge_px": [
+     255,
+     255,
+     255
+    ],
+    "text_rgb": [
+     82,
+     92,
+     105
+    ],
+    "text_vs_bg": 6.79,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     246,
+     250,
+     251
+    ],
+    "edge_px": [
+     244,
+     248,
+     249
+    ],
+    "text_rgb": [
+     130,
+     139,
+     149
+    ],
+    "text_vs_bg": 3.29,
+    "bg_vs_page": 1.05
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.05
+ },
+ "family-sdk-mobile_dark": {
+  "page_bg": [
+   38,
+   38,
+   38
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.09
+   },
+   {
+    "text": "JS SDK",
+    "active": true,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     38,
+     38,
+     38
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "Icons",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     30,
+     30,
+     30
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.09
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.09
+ },
+ "family-icons-mobile_light": {
+  "page_bg": [
+   255,
+   255,
+   255
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     246,
+     250,
+     251
+    ],
+    "edge_px": [
+     246,
+     250,
+     251
+    ],
+    "text_rgb": [
+     130,
+     139,
+     149
+    ],
+    "text_vs_bg": 3.29,
+    "bg_vs_page": 1.05
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     246,
+     250,
+     251
+    ],
+    "edge_px": [
+     246,
+     250,
+     251
+    ],
+    "text_rgb": [
+     130,
+     139,
+     149
+    ],
+    "text_vs_bg": 3.29,
+    "bg_vs_page": 1.05
+   },
+   {
+    "text": "Icons",
+    "active": true,
+    "bg_px": [
+     255,
+     255,
+     255
+    ],
+    "edge_px": [
+     242,
+     246,
+     247
+    ],
+    "text_rgb": [
+     82,
+     92,
+     105
+    ],
+    "text_vs_bg": 6.79,
+    "bg_vs_page": 1.0
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.05
+ },
+ "family-icons-mobile_dark": {
+  "page_bg": [
+   38,
+   38,
+   38
+  ],
+  "segs": [
+   {
+    "text": "UI",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.09
+   },
+   {
+    "text": "JS SDK",
+    "active": false,
+    "bg_px": [
+     31,
+     31,
+     31
+    ],
+    "edge_px": [
+     31,
+     31,
+     31
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.99,
+    "bg_vs_page": 1.09
+   },
+   {
+    "text": "Icons",
+    "active": true,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     30,
+     30,
+     30
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.0
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.09
+ },
+ "fw-templates-desktop_light": {
+  "page_bg": [
+   234,
+   244,
+   249
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     197,
+     202,
+     240
+    ],
+    "edge_px": [
+     180,
+     184,
+     221
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 13.08,
+    "bg_vs_page": 1.44
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     221,
+     231,
+     235
+    ],
+    "edge_px": [
+     172,
+     176,
+     212
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 16.7,
+    "bg_vs_page": 1.13
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.28
+ },
+ "fw-templates-desktop_dark": {
+  "page_bg": [
+   26,
+   29,
+   44
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     43,
+     41,
+     88
+    ],
+    "edge_px": [
+     90,
+     75,
+     224
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 8.28,
+    "bg_vs_page": 1.24
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     90,
+     75,
+     224
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.1
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.12
+ },
+ "fw-templates-mobile_light": {
+  "page_bg": [
+   232,
+   233,
+   252
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     195,
+     193,
+     241
+    ],
+    "edge_px": [
+     180,
+     177,
+     223
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 12.22,
+    "bg_vs_page": 1.43
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     218,
+     222,
+     237
+    ],
+    "edge_px": [
+     170,
+     169,
+     213
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 15.65,
+    "bg_vs_page": 1.12
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.28
+ },
+ "fw-templates-mobile_dark": {
+  "page_bg": [
+   31,
+   28,
+   56
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     46,
+     41,
+     96
+    ],
+    "edge_px": [
+     90,
+     75,
+     224
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 8.07,
+    "bg_vs_page": 1.25
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     90,
+     75,
+     224
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.08
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.15
+ },
+ "fw-docs-desktop_light": {
+  "page_bg": [
+   221,
+   228,
+   241
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     194,
+     196,
+     244
+    ],
+    "edge_px": [
+     179,
+     180,
+     225
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 12.5,
+    "bg_vs_page": 1.32
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     217,
+     224,
+     240
+    ],
+    "edge_px": [
+     168,
+     169,
+     214
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 15.87,
+    "bg_vs_page": 1.04
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.27
+ },
+ "fw-docs-desktop_dark": {
+  "page_bg": [
+   53,
+   56,
+   89
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     44,
+     44,
+     108
+    ],
+    "edge_px": [
+     90,
+     75,
+     224
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 7.68,
+    "bg_vs_page": 1.11
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     90,
+     75,
+     224
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.34
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.21
+ },
+ "fw-docs-mobilemenu_light": {
+  "page_bg": [
+   255,
+   255,
+   255
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     226,
+     208,
+     253
+    ],
+    "edge_px": [
+     133,
+     58,
+     245
+    ],
+    "text_rgb": [
+     82,
+     92,
+     105
+    ],
+    "text_vs_bg": 4.74,
+    "bg_vs_page": 1.43
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     255,
+     255,
+     255
+    ],
+    "edge_px": [
+     133,
+     58,
+     245
+    ],
+    "text_rgb": [
+     82,
+     92,
+     105
+    ],
+    "text_vs_bg": 6.79,
+    "bg_vs_page": 1.0
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.43
+ },
+ "fw-docs-mobilemenu_dark": {
+  "page_bg": [
+   38,
+   38,
+   38
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     67,
+     51,
+     89
+    ],
+    "edge_px": [
+     161,
+     97,
+     255
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 6.96,
+    "bg_vs_page": 1.34
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     161,
+     97,
+     255
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.0
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.34
+ },
+ "fwtabs-vibecoding-desktop_light": {
+  "page_bg": [
+   232,
+   242,
+   250
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     230,
+     243,
+     249
+    ],
+    "edge_px": [
+     230,
+     243,
+     249
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 18.55,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     232,
+     245,
+     249
+    ],
+    "edge_px": [
+     230,
+     244,
+     249
+    ],
+    "text_rgb": [
+     104,
+     110,
+     112
+    ],
+    "text_vs_bg": 4.64,
+    "bg_vs_page": 1.02
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.02
+ },
+ "fwtabs-vibecoding-desktop_dark": {
+  "page_bg": [
+   31,
+   33,
+   54
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     30,
+     33,
+     52
+    ],
+    "edge_px": [
+     30,
+     33,
+     53
+    ],
+    "text_rgb": [
+     169,
+     180,
+     255
+    ],
+    "text_vs_bg": 8.06,
+    "bg_vs_page": 1.01
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     31,
+     34,
+     52
+    ],
+    "edge_px": [
+     29,
+     33,
+     51
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 6.66,
+    "bg_vs_page": 1.01
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.01
+ },
+ "fwtabs-home-desktop_light": {
+  "page_bg": [
+   233,
+   245,
+   249
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     234,
+     247,
+     249
+    ],
+    "edge_px": [
+     234,
+     246,
+     249
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 19.17,
+    "bg_vs_page": 1.01
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     234,
+     246,
+     249
+    ],
+    "edge_px": [
+     234,
+     247,
+     250
+    ],
+    "text_rgb": [
+     105,
+     111,
+     112
+    ],
+    "text_vs_bg": 4.65,
+    "bg_vs_page": 1.01
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.01
+ },
+ "fwtabs-home-desktop_dark": {
+  "page_bg": [
+   25,
+   29,
+   44
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     27,
+     31,
+     45
+    ],
+    "edge_px": [
+     27,
+     31,
+     45
+    ],
+    "text_rgb": [
+     169,
+     180,
+     255
+    ],
+    "text_vs_bg": 8.32,
+    "bg_vs_page": 1.02
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     26,
+     30,
+     44
+    ],
+    "edge_px": [
+     26,
+     31,
+     44
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 7.04,
+    "bg_vs_page": 1.01
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.01
+ },
+ "rest-sdk-desktop_light": {
+  "page_bg": [
+   244,
+   244,
+   253
+  ],
+  "segs": [
+   {
+    "text": "v2",
+    "active": true,
+    "bg_px": [
+     204,
+     200,
+     243
+    ],
+    "edge_px": [
+     188,
+     183,
+     224
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 13.12,
+    "bg_vs_page": 1.46
+   },
+   {
+    "text": "v3",
+    "active": false,
+    "bg_px": [
+     229,
+     229,
+     238
+    ],
+    "edge_px": [
+     177,
+     172,
+     213
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 16.77,
+    "bg_vs_page": 1.14
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.28
+ },
+ "rest-sdk-desktop_dark": {
+  "page_bg": [
+   27,
+   24,
+   55
+  ],
+  "segs": [
+   {
+    "text": "v2",
+    "active": true,
+    "bg_px": [
+     61,
+     61,
+     102
+    ],
+    "edge_px": [
+     169,
+     180,
+     255
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 6.28,
+    "bg_vs_page": 1.67
+   },
+   {
+    "text": "v3",
+    "active": false,
+    "bg_px": [
+     38,
+     38,
+     38
+    ],
+    "edge_px": [
+     169,
+     180,
+     255
+    ],
+    "text_rgb": [
+     202,
+     203,
+     204
+    ],
+    "text_vs_bg": 9.31,
+    "bg_vs_page": 1.13
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.48
+ },
+ "tabs-icons-home-desktop_light": {
+  "page_bg": [
+   239,
+   241,
+   253
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     238,
+     241,
+     253
+    ],
+    "edge_px": [
+     238,
+     241,
+     252
+    ],
+    "text_rgb": [
+     0,
+     0,
+     0
+    ],
+    "text_vs_bg": 18.64,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     238,
+     242,
+     253
+    ],
+    "edge_px": [
+     239,
+     243,
+     254
+    ],
+    "text_rgb": [
+     107,
+     109,
+     114
+    ],
+    "text_vs_bg": 4.63,
+    "bg_vs_page": 1.0
+   },
+   {
+    "text": "React",
+    "active": false,
+    "bg_px": [
+     237,
+     243,
+     253
+    ],
+    "edge_px": [
+     237,
+     243,
+     253
+    ],
+    "text_rgb": [
+     107,
+     109,
+     114
+    ],
+    "text_vs_bg": 4.63,
+    "bg_vs_page": 1.01
+   },
+   {
+    "text": "HTML",
+    "active": false,
+    "bg_px": [
+     237,
+     244,
+     254
+    ],
+    "edge_px": [
+     236,
+     243,
+     253
+    ],
+    "text_rgb": [
+     107,
+     110,
+     114
+    ],
+    "text_vs_bg": 4.64,
+    "bg_vs_page": 1.02
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.01
+ },
+ "tabs-icons-home-desktop_dark": {
+  "page_bg": [
+   23,
+   24,
+   41
+  ],
+  "segs": [
+   {
+    "text": "Nuxt",
+    "active": true,
+    "bg_px": [
+     23,
+     25,
+     41
+    ],
+    "edge_px": [
+     23,
+     25,
+     41
+    ],
+    "text_rgb": [
+     169,
+     180,
+     255
+    ],
+    "text_vs_bg": 8.83,
+    "bg_vs_page": 1.01
+   },
+   {
+    "text": "Vue",
+    "active": false,
+    "bg_px": [
+     22,
+     25,
+     41
+    ],
+    "edge_px": [
+     24,
+     27,
+     42
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 7.39,
+    "bg_vs_page": 1.01
+   },
+   {
+    "text": "React",
+    "active": false,
+    "bg_px": [
+     22,
+     26,
+     41
+    ],
+    "edge_px": [
+     22,
+     26,
+     41
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 7.34,
+    "bg_vs_page": 1.01
+   },
+   {
+    "text": "HTML",
+    "active": false,
+    "bg_px": [
+     23,
+     28,
+     42
+    ],
+    "edge_px": [
+     21,
+     27,
+     41
+    ],
+    "text_rgb": [
+     167,
+     169,
+     171
+    ],
+    "text_vs_bg": 7.21,
+    "bg_vs_page": 1.03
+   }
+  ],
+  "active_bg_vs_inactive_bg": 1.0
+ }
+}

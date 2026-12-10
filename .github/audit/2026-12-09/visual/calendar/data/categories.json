@@ -1,0 +1,56 @@
+{
+ "light-bg": {
+  "info-success": 9.9,
+  "info-warning": 16.2,
+  "success-warning": 10.1
+ },
+ "dark-bg": {
+  "info-success": 14.3,
+  "info-warning": 20.5,
+  "success-warning": 13.6
+ },
+ "text/stripe": {
+  "info-success": 83.0,
+  "info-warning": 108.4,
+  "success-warning": 73.3
+ },
+ "legend-vs-event": {
+  "info": {
+   "checkbox": "#0075ff",
+   "event": "#1976c8",
+   "dE": 33.6
+  },
+  "success": {
+   "checkbox": "#1bce7b",
+   "event": "#24824e",
+   "dE": 34.0
+  },
+  "warning": {
+   "checkbox": "#faa72c",
+   "event": "#b26809",
+   "dE": 27.3
+  }
+ },
+ "text-on-own-bg": {
+  "info": {
+   "light": 3.7,
+   "dark": 3.75
+  },
+  "success": {
+   "light": 3.76,
+   "dark": 3.7
+  },
+  "warning": {
+   "light": 3.41,
+   "dark": 4.07
+  }
+ },
+ "blues": {
+  "today-circle-light": "#155dfc",
+  "tabs-active": "#0075ff",
+  "event-info": "#1976c8",
+  "month-border": "#0154c8",
+  "dE today-vs-tabs": 17.9,
+  "dE today-vs-event": 49.6
+ }
+}
