@@ -66,7 +66,7 @@ exports[`Slideover > renders with body slot correctly 1`] = `
     </div>
   </button>
   <!--v-if-->
-  <div data-slot="body" class="size-full flex-1 overflow-y-auto pb-2.5 px-5 max-md:pb-[max(0.625rem,env(safe-area-inset-bottom))]">Body slot</div>
+  <div data-slot="body" class="w-full min-h-0 flex-1 overflow-y-auto pb-2.5 px-5 max-md:pb-[max(0.625rem,env(safe-area-inset-bottom))]">Body slot</div>
   <!--v-if-->
 </div>
 
@@ -97,7 +97,7 @@ exports[`Slideover > renders with bottom side and footer slot correctly 1`] = `
     <!--v-if-->
   </div>
   <!--v-if-->
-  <div data-slot="footer" class="absolute inset-x-0 bottom-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
+  <div data-slot="footer" class="mt-auto shrink-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
 </div>
 
 
@@ -158,7 +158,7 @@ exports[`Slideover > renders with bottom side inset and footer slot correctly 1`
     </button>
   </div>
   <!--v-if-->
-  <div data-slot="footer" class="absolute inset-x-0 bottom-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
+  <div data-slot="footer" class="mt-auto shrink-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
 </div>
 
 
@@ -386,7 +386,7 @@ exports[`Slideover > renders with footer slot correctly 1`] = `
   </button>
   <!--v-if-->
   <!--v-if-->
-  <div data-slot="footer" class="absolute inset-x-0 bottom-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
+  <div data-slot="footer" class="mt-auto shrink-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
 </div>
 
 
@@ -471,7 +471,7 @@ exports[`Slideover > renders with left side inset and footer slot correctly 1`] 
     </button>
   </div>
   <!--v-if-->
-  <div data-slot="footer" class="absolute inset-x-0 bottom-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
+  <div data-slot="footer" class="mt-auto shrink-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
 </div>
 
 
@@ -587,7 +587,7 @@ exports[`Slideover > renders with right side inset and footer slot correctly 1`]
     </button>
   </div>
   <!--v-if-->
-  <div data-slot="footer" class="absolute inset-x-0 bottom-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
+  <div data-slot="footer" class="mt-auto shrink-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
 </div>
 
 
@@ -739,7 +739,7 @@ exports[`Slideover > renders with top side inset and footer slot correctly 1`] =
     </button>
   </div>
   <!--v-if-->
-  <div data-slot="footer" class="absolute inset-x-0 bottom-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
+  <div data-slot="footer" class="mt-auto shrink-0 base-mode bg-(--ui-color-bg-content-primary) flex items-center justify-center gap-2.5 border-t-1 border-t-(--ui-color-divider-less) shadow-top-md py-[13px] px-[13px] max-md:pb-[max(13px,env(safe-area-inset-bottom))]">Footer slot</div>
 </div>
 
 
