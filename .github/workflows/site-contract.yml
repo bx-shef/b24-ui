@@ -140,3 +140,23 @@ jobs:
           path: lighthouse/
           retention-days: 14
           if-no-files-found: ignore
+
+  playground:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Проверка ссылок и превью каталога
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 4
+        run: |
+          version=$(sed -nE 's/^[[:space:]]+playwright-core:[[:space:]]*([0-9.]+).*/\1/p' pnpm-workspace.yaml)
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund --ignore-scripts "playwright-core@$version"
+          CHROME_PATH=$(command -v google-chrome) PLAYWRIGHT_CORE="$RUNNER_TEMP/pw/node_modules/playwright-core" node test/smoke/playground-catalog.mjs

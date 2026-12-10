@@ -258,6 +258,7 @@ const urlSearchParams = computed(() => {
 
         <ClientOnly>
           <ComponentPlaygroundButton v-if="playgroundUrl" :to="playgroundUrl" :component="camelName" source="example" />
+          <span v-else hidden data-playground-unavailable />
 
           <LazyComponentThemeVisualizer
             :container="componentContainer"

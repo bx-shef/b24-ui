@@ -492,6 +492,7 @@ const componentContainer = ref<HTMLElement | null>(null)
 
       <ClientOnly>
         <ComponentPlaygroundButton v-if="playgroundUrl" :to="playgroundUrl" :component="camelName" source="code" />
+        <span v-else hidden data-playground-unavailable />
 
         <LazyComponentThemeVisualizer
           :container="componentContainer"
