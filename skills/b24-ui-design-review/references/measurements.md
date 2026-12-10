@@ -241,15 +241,14 @@ function overlayMode(dialogSelector = '[role="dialog"]') {
     viewport: [vw, vh],
     rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
     mode,
-    fits: r.left >= 0 && r.top >= 0 && r.right <= vw + 1 && r.bottom <= vh + 1,
-    expected: vw < 768 ? 'sheet' : 'center | side'
+    fits: r.left >= 0 && r.top >= 0 && r.right <= vw + 1 && r.bottom <= vh + 1
   }
 }
 ```
 
 На странице бывает несколько элементов с `role="dialog"` (например, полоса согласия на cookie): передавайте точный селектор проверяемого оверлея, иначе замер относится к первому найденному.
 
-Ожидание: меньше 768 px — `sheet`; от 768 — `center` у `B24Modal`, `side` у `B24Slideover`. `fits: false` — нарушение `DQ-OVL-05` на любой ширине.
+При включённом `sheet` и ширине меньше 768 CSS px ожидайте нижнюю шторку у Modal без `fullscreen` и у Slideover. От 768 px проверьте центр у Modal и выбранную сторону у Slideover. Для полноэкранного Modal, явного `sheet: false` и Drawer сравните геометрию с заданным режимом. У Drawer дополнительно проверьте жест перетаскивания. `fits: false` — нарушение `DQ-OVL-05` на любой ширине.
 
 ## Низ окна: кнопки и кромка (`DQ-OVL-16` — `DQ-OVL-19`, `DQ-OVL-22`)
 

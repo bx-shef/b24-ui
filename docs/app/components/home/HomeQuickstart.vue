@@ -4,21 +4,6 @@ type Step = { title: string, nuxt: StepCode, vue: StepCode }
 
 defineProps<{ steps: Step[] }>()
 
-const { framework, setFramework } = useFrameworks()
-// Начальное значение — 'nuxt' (как у разметки сервера), cookie применяется после монтирования
-const tab = ref('nuxt')
-onMounted(() => {
-  tab.value = framework.value
-})
-watch(framework, (value) => {
-  tab.value = value
-})
-function onTab(value: string | number) {
-  tab.value = String(value)
-  setFramework(String(value) as 'nuxt' | 'vue', 'quickstart')
-}
-const tabs = [{ label: 'Nuxt', value: 'nuxt' }, { label: 'Vue', value: 'vue' }]
-
 function fence(step: StepCode) {
   return `\`\`\`${step.lang} [${step.filename}]\n${step.code.trimEnd()}\n\`\`\``
 }
@@ -34,14 +19,7 @@ function fence(step: StepCode) {
         Три шага до первой кнопки.
       </p>
       <div class="flex sm:justify-center">
-        <B24Tabs
-          :model-value="tab"
-          :items="tabs"
-          :content="false"
-          size="md"
-          class="w-48"
-          @update:model-value="onTab"
-        />
+        <FrameworkTabs source="quickstart" />
       </div>
     </div>
 
