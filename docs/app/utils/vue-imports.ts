@@ -42,7 +42,7 @@ const AUTO_IMPORTS: Record<string, string[]> = {
  * Handles both Vue core APIs and VueUse composables.
  */
 export function addVueImports(code: string): string {
-  const scriptMatch = code.match(/(<script\b(?=[^>]*\ssetup(?:\s|>))[^>]*>\n?)([\s\S]*?)<\/script\s*>/i)
+  const scriptMatch = code.match(/(<script\b(?=[^>]*\ssetup(?:\s|>))[^>]+>\n?)([\s\S]*?)<\/script\s*>/i)
   if (!scriptMatch) return code
 
   const scriptContent = scriptMatch[2]!
