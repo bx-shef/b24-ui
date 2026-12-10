@@ -55,12 +55,13 @@ try {
         const tabs = await group.evaluate((element) => {
           const ids = []
           for (let p = element.parentElement; p; p = p.parentElement) {
-            if (p.getAttribute('role') === 'tabpanel' && p.id) ids.unshift(p.id)
+            const trigger = p.getAttribute('aria-labelledby')
+            if (p.getAttribute('role') === 'tabpanel' && trigger) ids.unshift(trigger)
           }
           return ids
         })
         for (const id of tabs) {
-          const tab = page.locator(`[role="tab"][aria-controls=${JSON.stringify(id)}]`)
+          const tab = page.locator(`[role="tab"][id=${JSON.stringify(id)}]`)
           if (await tab.count() && await tab.getAttribute('aria-selected') !== 'true') await tab.click()
         }
         await group.scrollIntoViewIfNeeded()
