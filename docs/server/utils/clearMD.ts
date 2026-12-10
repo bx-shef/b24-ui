@@ -13,16 +13,35 @@ function fixBr(content: string): string {
 // Applies `fn` to the text outside fenced code blocks: a code sample keeps
 // its own `::` lines (an MDC block closes with one) and its spacing.
 function outsideCode(text: string, fn: (text: string) => string): string {
-  const codeBlocks: string[] = []
-
-  const textWithoutCode = text.replace(/```[\s\S]*?```/g, (match) => {
-    codeBlocks.push(match)
-    return `__CODE_BLOCK_${codeBlocks.length - 1}__`
-  })
-
-  return fn(textWithoutCode).replace(/__CODE_BLOCK_(\d+)__/g, (_, index) => {
-    return codeBlocks[Number.parseInt(index)] || ''
-  })
+  let output = ''
+  let cursor = 0
+  let open: { start: number, fence: string, depth: number } | undefined
+  let offset = 0
+  for (const line of text.split(/(?<=\n)/)) {
+    const start = offset
+    offset += line.length
+    const prefix = /^(?: {0,3}>[ \t]?)+/.exec(line)?.[0] || ''
+    const depth = prefix.split('>').length - 1
+    if (open && depth < open.depth) {
+      output += text.slice(open.start, start)
+      open = undefined
+      cursor = start
+    }
+    const match = /^ {0,3}(`{3,}|~{3,})([^\r\n]*)/.exec(line.slice(prefix.length))
+    if (!match) continue
+    const fence = match[1]!
+    const rest = match[2]!
+    if (!open) {
+      if (fence[0] === '`' && rest.includes('`')) continue
+      output += fn(text.slice(cursor, start))
+      open = { start, fence, depth }
+    } else if (depth === open.depth && fence[0] === open.fence[0] && fence.length >= open.fence.length && !rest.trim()) {
+      cursor = offset
+      output += text.slice(open.start, cursor)
+      open = undefined
+    }
+  }
+  return output + (open ? text.slice(open.start) : fn(text.slice(cursor)))
 }
 
 function cleanSpaces(text: string): string {

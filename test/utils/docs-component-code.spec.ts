@@ -135,3 +135,15 @@ describe('docs: примеры в контенте и ComponentCode', () => {
     expect(body).not.toMatch(/\{ \.\.\.value \}/)
   })
 })
+
+it('preserves nested fences and indentation in concatenated Markdown', () => {
+  const code = ['````md', '```vue', '<template>', '    <p>one  two</p>', '</template>', '```', '````']
+  const text = ['Before  example', ...code, '# Next  page'].join('\n')
+  expect(clearMD(text)).toBe(['Before example', ...code, '# Next page'].join('\n'))
+})
+
+it('ends an unclosed quoted fence with its blockquote', () => {
+  const quote = ['> ```mdc', '>   ::note'].join('\n')
+  const table = '<table><tr><th>A</th></tr><tr><td>B</td></tr></table>'
+  expect(clearMD(`${quote}\n\n${table}`)).toContain(`${quote}\n\n| A |`)
+})
