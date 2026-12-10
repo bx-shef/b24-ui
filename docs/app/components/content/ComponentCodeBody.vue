@@ -349,7 +349,7 @@ ${props.slots.default}`
 
       code += value ? ` ${name}` : ` :${name}="false"`
     } else if (typeof value === 'object') {
-      const parsedValue = !props.external?.includes(key) ? json5.stringify(value, { quote: "'", space: 2 }).replace(/,([ |\t\n]+[}|\])])/g, '$1') : key
+      const parsedValue = !props.external?.includes(key) ? json5.stringify(value, { quote: '\'', space: 2 }).replace(/,([ |\t\n]+[}|\])])/g, '$1') : key
 
       code += ` :${name}="${parsedValue.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`
     } else {

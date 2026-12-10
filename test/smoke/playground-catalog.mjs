@@ -11,8 +11,9 @@ const response = await fetch(new URL('llms.txt', site))
 if (!response.ok) throw new Error(`llms.txt HTTP ${response.status}`)
 const routes = [...new Set(Array.from((await response.text()).matchAll(/\/raw\/docs\/components\/([\w-]+)\.md\)/g), match => match[1]))].sort()
 if (!routes.length) throw new Error('No component pages in llms.txt')
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined })
+const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROME_PATH || undefined })
 const context = await browser.newContext()
+await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.origin })
 const page = await context.newPage()
 const seen = new Set()
 const failures = []
@@ -29,14 +30,16 @@ async function checkPreview(url) {
     const error = preview.locator('.msg.err').first()
     await Promise.race([
       frame.locator('#app[data-v-app]').waitFor({ state: 'attached' }),
-      error.waitFor({ state: 'visible' }).then(async () => { throw new Error(await error.innerText()) })
+      error.waitFor({ state: 'visible' }).then(async () => { throw new Error(await error.textContent()) })
     ])
     // Vue reports some setup/async errors after mount.
     await preview.waitForTimeout(350)
-    if (await error.isVisible()) throw new Error(await error.innerText())
-    const editor = await preview.locator('.cm-content').first().innerText()
-    const firstLine = code.trimStart().split('\n')[0].trim()
-    if (!editor.includes(firstLine)) throw new Error('Editor did not load the linked example')
+    if (await error.isVisible()) throw new Error(await error.textContent())
+    const editor = preview.locator('.cm-content').first()
+    await editor.press('Control+a')
+    await editor.press('Control+c')
+    const loaded = await preview.evaluate(() => navigator.clipboard.readText())
+    if (loaded.trim() !== code.trim()) throw new Error('Editor did not load the linked example')
   } finally {
     await preview.close()
   }
@@ -56,7 +59,10 @@ try {
         const action = group.locator('a[href*="/play/#"], [data-playground-unavailable]').first()
         await action.waitFor({ state: 'attached' })
         const href = await action.getAttribute('href')
-        if (!href) { skipped++; continue }
+        if (!href) {
+          skipped++
+          continue
+        }
         if (seen.has(href)) continue
         seen.add(href)
         const url = new URL(href, site)
