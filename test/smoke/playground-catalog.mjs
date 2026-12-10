@@ -13,7 +13,6 @@ const routes = [...new Set(Array.from((await response.text()).matchAll(/\/raw\/d
 if (!routes.length) throw new Error('No component pages in llms.txt')
 const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROME_PATH || undefined })
 const context = await browser.newContext()
-await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.origin })
 const page = await context.newPage()
 const seen = new Set()
 const failures = []
@@ -37,8 +36,11 @@ async function checkPreview(url) {
     if (await error.isVisible()) throw new Error(await error.textContent())
     const editor = preview.locator('.cm-content').first()
     await editor.press('Control+a')
-    await editor.press('Control+c')
-    const loaded = await preview.evaluate(() => navigator.clipboard.readText())
+    const loaded = await editor.evaluate((element) => {
+      const clipboardData = new DataTransfer()
+      element.dispatchEvent(new ClipboardEvent('copy', { bubbles: true, cancelable: true, clipboardData }))
+      return clipboardData.getData('text/plain')
+    })
     if (loaded.trim() !== code.trim()) throw new Error('Editor did not load the linked example')
   } finally {
     await preview.close()
@@ -55,6 +57,18 @@ try {
       const count = await groups.count()
       for (let i = 0; i < count; i++) {
         const group = groups.nth(i)
+        // Some examples live in inactive, still-mounted tabs. Open outer tabs first.
+        const tabs = await group.evaluate((element) => {
+          const ids = []
+          for (let p = element.parentElement; p; p = p.parentElement) {
+            if (p.getAttribute('role') === 'tabpanel' && p.id) ids.unshift(p.id)
+          }
+          return ids
+        })
+        for (const id of tabs) {
+          const tab = page.locator(`[role="tab"][aria-controls=${JSON.stringify(id)}]`)
+          if (await tab.count() && await tab.getAttribute('aria-selected') !== 'true') await tab.click()
+        }
         await group.scrollIntoViewIfNeeded()
         const action = group.locator('a[href*="/play/#"], [data-playground-unavailable]').first()
         await action.waitFor({ state: 'attached' })
