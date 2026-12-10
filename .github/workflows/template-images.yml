@@ -1,18 +1,16 @@
 name: Template images
 # Демо шаблонов: 11 образов из самостоятельных репозиториев bx-shef/b24-ui-template-<id>
 # на ревизиях из ЕДИНСТВЕННОГО манифеста docs/content/templates.yml (поле revision).
-# PR (в main и в ветку staging) — сборка и смоук-тест всех образов, без входа в ghcr и без push.
-# Публикация (`:<sha b24-ui>` и `:staging`, который тянет Watchtower на сервере демо) — только
-# push в ветку staging/mock-first-templates-116, по решению владельца (deploy/templates/README.md).
+# PR проверяет образы. Push в main публикует их с тегом сборки и тегом сервера :staging.
 on:
   push:
-    branches: [staging/mock-first-templates-116]
+    branches: [main]
     paths:
       - 'deploy/templates/**'
       - 'docs/content/templates.yml'
       - '.github/workflows/template-images.yml'
   pull_request:
-    branches: [main, staging/mock-first-templates-116]
+    branches: [main]
     paths:
       - 'deploy/templates/**'
       - 'docs/content/templates.yml'
@@ -85,7 +83,7 @@ jobs:
         run: deploy/templates/build-image.sh template-source
 
   build:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/staging/mock-first-templates-116'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: sources
     runs-on: ubuntu-24.04
     permissions:
@@ -109,7 +107,7 @@ jobs:
 
   promote:
     needs: [sources, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/staging/mock-first-templates-116'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -136,7 +134,7 @@ jobs:
           done
           git fetch --depth=1 origin "$GITHUB_REF"
           if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- deploy/templates docs/content/templates.yml .github/workflows/template-images.yml; then
-            echo 'Skipping promotion because the staging build inputs changed'
+            echo 'Skipping promotion because the main build inputs changed'
             exit 0
           fi
           for site in "${sites[@]}"; do
