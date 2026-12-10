@@ -14,10 +14,13 @@ export function vueOverrides(): Plugin {
     name: 'repl:vue-overrides',
     enforce: 'pre',
     async resolveId(id, importer, options) {
-      if (!importer || !id.startsWith('.') || !/Icon\.vue$/.test(id)) {
+      if (!importer || !id.startsWith('.') || !/(?:Icon|Link)\.vue$/.test(id)) {
         return
       }
       const target = resolve(importer.split('?')[0]!, '..', id)
+      if (target === resolve(srcRuntime, 'components/Link.vue')) {
+        return this.resolve(resolve(srcRuntime, 'vue/overrides/none/Link.vue'), importer, { ...options, skipSelf: true })
+      }
       if (target === resolve(srcRuntime, 'components/Icon.vue')) {
         return this.resolve(resolve(srcRuntime, 'vue/components/Icon.vue'), importer, { ...options, skipSelf: true })
       }
