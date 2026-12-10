@@ -67,7 +67,7 @@ export interface HeaderSlots {
 import { computed, watch, toRef } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
-import { createReusableTemplate } from '@vueuse/core'
+import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
 import { useAppConfig, useRoute } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -108,6 +108,12 @@ const [DefineToggleTemplate, ReuseToggleTemplate] = createReusableTemplate()
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
   return (slotText || props.title || 'Nuxt UI').trim()
+})
+
+// The menu and its toggle are hidden at the theme's lg breakpoint.
+const desktop = useMediaQuery('(min-width: 64rem)')
+watch(desktop, (matches) => {
+  if (matches) open.value = false
 })
 
 watch(() => route.fullPath, () => {
