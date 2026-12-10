@@ -27,6 +27,10 @@ const builtinImportMap = computed(() => ({
   imports: {
     ...vueImportMap.value.imports,
     '@bitrix24/b24ui-builtin': './bitrix24-b24ui.js',
+    'vue-router': './bitrix24-b24ui.js',
+    '@bxshefby/b24ui-nuxt/utils/ai': './bitrix24-b24ui.js',
+    '@bxshefby/b24ui-nuxt/utils/editor': './bitrix24-b24ui.js',
+    '@bxshefby/b24ui-nuxt/locale': './bitrix24-b24ui.js',
     '@bxshefby/b24ui-nuxt/composables': './bitrix24-b24ui.js',
     '@bitrix24/b24icons-vue': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7',
     '@bitrix24/b24icons-vue/': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7/',

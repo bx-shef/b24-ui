@@ -2,6 +2,7 @@ import './main.css'
 import type { App } from 'vue'
 import { defineComponent, h } from 'vue'
 import basePlugin from '@bxshefby/b24ui-nuxt/vue-plugin'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import { addCollection } from '@iconify/vue'
 import { icons as bx24 } from '@bxshefby/icons-json'
 
@@ -38,6 +39,10 @@ export function install(app: App) {
     addCollection(bx24)
     iconsReady = true
   }
+  app.use(createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/:pathMatch(.*)*', component: { render: () => null } }]
+  }))
   app.component('NuxtLink', NuxtLink)
   app.use(basePlugin)
   for (const [name, component] of Object.entries(components)) {
@@ -48,3 +53,8 @@ export function install(app: App) {
 export default { install }
 
 export * from '../../../src/runtime/composables'
+
+export { useRoute, useRouter } from 'vue-router'
+export * from '../../../src/runtime/utils/ai'
+export * from '../../../src/runtime/utils/editor'
+export * from '../../../src/runtime/locale'
