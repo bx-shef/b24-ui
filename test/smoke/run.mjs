@@ -310,7 +310,7 @@ try {
     }).catch(error => ({ error: error.message }))
     for (const mode of ['light', 'dark', 'edge-light', 'edge-dark']) {
       const surface = page.locator(`[data-contrast="${mode}"]`)
-      const selectors = ['button:has-text("Success")', 'button:has-text("Alert")']
+      const selectors = ['button:has-text("Primary")', 'button:has-text("Success")', 'button:has-text("Alert")']
       if (!mode.startsWith('edge-')) selectors.push('p', '[data-slot="headCell"]', '[data-slot="cellWeek"]')
       for (const selector of selectors) {
         const ratio = await surface.locator(selector).first().evaluate((element) => {
