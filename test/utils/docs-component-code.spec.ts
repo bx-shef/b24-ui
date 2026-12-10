@@ -135,3 +135,9 @@ describe('docs: примеры в контенте и ComponentCode', () => {
     expect(body).not.toMatch(/\{ \.\.\.value \}/)
   })
 })
+
+it('preserves nested fences and indentation in concatenated Markdown', () => {
+  const code = ['````md', '```vue', '<template>', '    <p>one  two</p>', '</template>', '```', '````']
+  const text = ['Before  example', ...code, '# Next  page'].join('\n')
+  expect(clearMD(text)).toBe(['Before example', ...code, '# Next page'].join('\n'))
+})
