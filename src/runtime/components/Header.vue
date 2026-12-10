@@ -64,10 +64,10 @@ export interface HeaderSlots {
 </script>
 
 <script setup lang="ts" generic="T extends HeaderMode">
-import { computed, watch, toRef } from 'vue'
+import { computed, watch, toRef, shallowRef, mergeProps } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
-import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
+import { createReusableTemplate, useResizeObserver } from '@vueuse/core'
 import { useAppConfig, useRoute } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -110,10 +110,12 @@ const ariaLabel = computed(() => {
   return (slotText || props.title || 'Nuxt UI').trim()
 })
 
-// The menu and its toggle are hidden at the theme's lg breakpoint.
-const desktop = useMediaQuery('(min-width: 64rem)')
-watch(desktop, (matches) => {
-  if (matches) open.value = false
+// Observe the menu itself: its theme can hide it at a custom breakpoint.
+const menuElement = shallowRef<HTMLElement>()
+useResizeObserver(menuElement, () => {
+  if (open.value && menuElement.value && getComputedStyle(menuElement.value).display === 'none') {
+    open.value = false
+  }
 })
 
 watch(() => route.fullPath, () => {
@@ -160,6 +162,14 @@ const menuProps = toRef(() => {
       class: [modeSettings?.b24ui?.content, props.b24ui?.content]
     })
   }
+  result.content = mergeProps(result.content || {}, {
+    onVnodeMounted(vnode: VNode) {
+      menuElement.value = vnode.el instanceof HTMLElement ? vnode.el : undefined
+    },
+    onVnodeUnmounted(vnode: VNode) {
+      if (menuElement.value === vnode.el) menuElement.value = undefined
+    }
+  })
   return result
 })
 
