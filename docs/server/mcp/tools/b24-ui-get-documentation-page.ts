@@ -35,9 +35,9 @@ export default defineMcpTool({
     try {
       content = await $fetch<string>(`/raw${fixPath}.md`)
     } catch {
-      throw createError({ status: 404, message: `Documentation page not found at path: ${path.slice(0, 100)}` })
+      throw createError({ status: 404, message: `Documentation page not found at path: ${path.slice(0, 100)}. Use b24-ui-search-documentation to find the path.` })
     }
-    // /raw отдаёт на несуществующий путь заглушку с кодом 200 — для агента это ошибка, а не страница (#300)
+    // Older cached /raw responses can still contain the Markdown stub with HTTP 200.
     if (isNotFoundMarkdown(content)) {
       throw createError({ status: 404, message: `Documentation page not found at path: ${path.slice(0, 100)}. Use b24-ui-search-documentation to find the path.` })
     }
