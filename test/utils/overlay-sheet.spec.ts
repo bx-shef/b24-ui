@@ -77,7 +77,9 @@ describe('overlay sheet below 768px (#298)', () => {
 
   it('Slideover footer clears the home indicator, and the body clears the taller footer', () => {
     expect(s().footer()).toContain('env(safe-area-inset-bottom)')
-    expect(s({ useFooter: true }).body()).toMatch(/max-md:mb-\[calc\(64px_\+_max\(0px,env\(safe-area-inset-bottom\)_-_13px\)\)\]!/)
+    expect(s({ useFooter: true }).footer()).toContain('shrink-0')
+    expect(s({ useFooter: true }).footer()).not.toMatch(/(?:^|\s|:)absolute\b/)
+    expect(s({ useFooter: true }).body()).not.toMatch(/(?:^|\s|:)mb-/)
     expect(s({ useFooter: false }).body()).toContain('max-md:pb-[max(0.625rem,env(safe-area-inset-bottom))]')
   })
 
