@@ -15,6 +15,7 @@ export default defineEventHandler(async (event) => {
 
   const slug = getRouterParams(event)['slug.md']
   if (!slug?.endsWith('.md')) {
+    setResponseStatus(event, 404)
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
     return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe requested page does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
@@ -35,6 +36,7 @@ export default defineEventHandler(async (event) => {
   }
 
   if (!page) {
+    setResponseStatus(event, 404)
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
     return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe page \`${config.public.baseUrl}${path}\` does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
