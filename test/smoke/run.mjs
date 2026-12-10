@@ -310,7 +310,15 @@ try {
     }).catch(error => ({ error: error.message }))
     for (const mode of ['light', 'dark', 'edge-light', 'edge-dark']) {
       const surface = page.locator(`[data-contrast="${mode}"]`)
-      const selectors = ['button:has-text("Primary")', 'button:has-text("Success")', 'button:has-text("Alert")']
+      const expectedBlue = mode === 'light' ? 'rgb(31, 134, 255)' : 'rgb(27, 121, 230)'
+      for (const button of [surface.getByRole('button', { name: 'Primary', exact: true }), surface.getByTestId('send')]) {
+        const colors = await button.evaluate((element) => {
+          const icon = element.querySelector('[data-slot="leadingIcon"]')
+          return [getComputedStyle(element).backgroundColor, getComputedStyle(icon || element).color]
+        })
+        check(`${mode} product primary colors`, colors[0] === expectedBlue && colors[1] === 'rgb(255, 255, 255)', colors.join(' / '))
+      }
+      const selectors = ['button:has-text("Success")', 'button:has-text("Alert")']
       if (!mode.startsWith('edge-')) selectors.push('p', '[data-slot="headCell"]', '[data-slot="cellWeek"]')
       for (const selector of selectors) {
         const ratio = await surface.locator(selector).first().evaluate((element) => {

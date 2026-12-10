@@ -43,6 +43,7 @@
       <div class="bg-default" :data-contrast="mode">
         <p class="text-description">Secondary text</p>
         <B24Button color="air-primary" label="Primary" />
+        <B24ChatPromptSubmit data-testid="send" />
         <B24Button color="air-primary-success" label="Success" />
         <B24Button color="air-primary-alert" label="Alert" />
         <B24Calendar v-if="!mode.startsWith('edge-')" week-numbers />
