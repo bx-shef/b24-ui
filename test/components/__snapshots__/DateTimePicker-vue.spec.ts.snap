@@ -62,13 +62,13 @@ exports[`DateTimePicker > renders open correctly 1`] = `
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">M</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">W</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">F</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">M</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">W</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">F</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
                 </tr>
               </thead>
               <tbody data-slot="gridBody" class="grid">
@@ -289,13 +289,13 @@ exports[`DateTimePicker > renders open with value correctly 1`] = `
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">M</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">W</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">F</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">M</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">W</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">F</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
                 </tr>
               </thead>
               <tbody data-slot="gridBody" class="grid">
@@ -516,13 +516,13 @@ exports[`DateTimePicker > renders open without presets correctly 1`] = `
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">M</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">W</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">F</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">M</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">W</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">F</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
                 </tr>
               </thead>
               <tbody data-slot="gridBody" class="grid">
@@ -797,13 +797,13 @@ exports[`DateTimePicker > renders with preset slot correctly 1`] = `
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">M</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">W</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">F</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">M</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">W</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">F</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
                 </tr>
               </thead>
               <tbody data-slot="gridBody" class="grid">
@@ -1024,13 +1024,13 @@ exports[`DateTimePicker > renders with presets slot correctly 1`] = `
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">M</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">W</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">T</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">F</th>
-                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">M</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">W</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">T</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">F</th>
+                  <th data-slot="headCell" class="font-(--ui-font-weight-normal) text-description text-(length:--ui-font-size-xs)">S</th>
                 </tr>
               </thead>
               <tbody data-slot="gridBody" class="grid">

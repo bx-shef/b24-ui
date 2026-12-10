@@ -70,6 +70,14 @@ describe('docs: код примера для Markdown (generateComponentCode)', 
 })
 
 describe('docs: Markdown для MCP / /raw', () => {
+  it('converts prose tables and preserves HTML tables inside Vue examples', () => {
+    const table = '<table>\n  <tr><th>Name</th></tr>\n</table>'
+    const sample = ['```vue [Example.vue]', '<template>', table, '</template>', '```'].join('\n')
+    expect(clearMD([table, sample, table].join('\n\n'))).toBe(
+      ['| Name |\n| --- |', sample, '| Name |\n| --- |'].join('\n\n')
+    )
+  })
+
   it('clearMD не трогает `::` внутри блока кода, снаружи — убирает', () => {
     const md = '::note\nТекст\n::\n\n```mdc\n::callout\nТекст\n::\n```\n'
     const out = clearMD(md)

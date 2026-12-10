@@ -21,7 +21,7 @@ const { contentNavigationByCategory } = useNavigation(navigation!)
     <B24Separator type="dashed" class="mt-4 mb-6" />
 
     <div class="flex flex-col gap-2 mb-5.5">
-      <FrameworkTabs />
+      <FrameworkTabs block />
     </div>
 
     <div class="flex flex-col gap-2 mb-5.5">

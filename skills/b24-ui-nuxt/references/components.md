@@ -83,9 +83,9 @@
 
 | Компонент | Назначение | Документация |
 |---|---|---|
-| `B24Modal` | Диалог по центру — подтверждения, формы | [modal.md](https://b24-ui.bx-shef.by/raw/docs/components/modal.md) |
-| `B24Slideover` | Боковая панель — подробности, редактирование | [slideover.md](https://b24-ui.bx-shef.by/raw/docs/components/slideover.md) |
-| `B24Drawer` | Нижняя шторка — действия на мобильных | [drawer.md](https://b24-ui.bx-shef.by/raw/docs/components/drawer.md) |
+| `B24Modal` | Подтверждения и формы. До 768 CSS px — нижняя шторка | [modal.md](https://b24-ui.bx-shef.by/raw/docs/components/modal.md) |
+| `B24Slideover` | Подробности и редактирование. До 768 CSS px — расширенная нижняя шторка | [slideover.md](https://b24-ui.bx-shef.by/raw/docs/components/slideover.md) |
+| `B24Drawer` | Шторка с жестом перетаскивания на любой ширине | [drawer.md](https://b24-ui.bx-shef.by/raw/docs/components/drawer.md) |
 | `B24Popover` | Контекстное всплывающее окно, привязанное к триггеру | [popover.md](https://b24-ui.bx-shef.by/raw/docs/components/popover.md) |
 | `B24Tooltip` | Подсказка при наведении или фокусе (неинтерактивная) | [tooltip.md](https://b24-ui.bx-shef.by/raw/docs/components/tooltip.md) |
 | `B24ContextMenu` | Меню по правому клику | [context-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/context-menu.md) |
