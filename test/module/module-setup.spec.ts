@@ -31,8 +31,8 @@ import { name as packageName, version as packageVersion } from '../../package.js
  */
 const cwd = fileURLToPath(new URL('./fixture', import.meta.url))
 
-async function loadFixture(overrides: Record<string, unknown> = {}) {
-  const nuxt = await loadNuxt({ cwd, dev: false, overrides })
+async function loadFixture(overrides: Record<string, unknown> = {}, root = cwd) {
+  const nuxt = await loadNuxt({ cwd: root, dev: false, overrides })
   try {
     return { appConfig: nuxt.options.appConfig, version: nuxt.options.appConfig.version, b24ui: nuxt.options.appConfig.b24ui, icon: (nuxt.options as any).icon }
   } finally {
@@ -78,6 +78,14 @@ describe('module setup()', () => {
     expect(appConfig.colorModeInitialValue).toBe('auto')
     expect(appConfig.colorModeTypeLight).toBe('edge-light')
     expect(appConfig.colorModeStorageKey).toBeNull()
+  })
+
+  it('keeps an explicit null from the b24ui section and the module tuple', { timeout: 60_000 }, async () => {
+    const { appConfig: section } = await loadFixture({ b24ui: { colorModeStorageKey: null } })
+    expect(section.colorModeStorageKey).toBeNull()
+
+    const { appConfig: tuple } = await loadFixture({}, fileURLToPath(new URL('./fixture-color-key', import.meta.url)))
+    expect(tuple.colorModeStorageKey).toBeNull()
   })
 
   it('threads `theme.prefix` into the app config', { timeout: 60_000 }, async () => {

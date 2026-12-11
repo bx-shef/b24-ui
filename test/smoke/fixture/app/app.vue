@@ -49,6 +49,9 @@
         <B24Calendar v-if="!mode.startsWith('edge-')" week-numbers />
       </div>
     </section>
+    <button data-testid="dark-mode" :data-storage-key="String(storageKey)" @click="colorMode.preference = 'dark'">
+      Dark mode
+    </button>
     <B24Link to="/">
       Home
     </B24Link>
@@ -60,6 +63,10 @@
 // tsconfig, so the repo-root `vue-tsc` that sweeps `test/` cannot see Nuxt's
 // ambient `ref`.
 import { ref } from 'vue'
+import { useAppConfig } from 'nuxt/app'
+import { useColorMode } from '@bxshefby/b24ui-nuxt/composables'
 
 const count = ref(0)
+const colorMode = useColorMode()
+const storageKey = useAppConfig().colorModeStorageKey
 </script>

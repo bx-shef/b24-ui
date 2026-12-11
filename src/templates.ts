@@ -371,6 +371,8 @@ type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfig
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {
+    /** Local storage key for the color scheme. A null key disables persistence. */
+    colorModeStorageKey?: string | null
     /**
      * Bitrix24 UI theme configuration
      * @see https://bitrix24.github.io/b24ui/docs/getting-started/theme/components/
@@ -378,6 +380,7 @@ declare module '@nuxt/schema' {
     b24ui?: AppConfigUI
   }
   interface CustomAppConfig {
+    colorModeStorageKey: string | null
     b24ui: AppConfigRuntimeUI
   }
 }

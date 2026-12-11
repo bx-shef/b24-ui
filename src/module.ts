@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { join } from 'pathe'
-import type { HookResult, ModuleDependencies } from '@nuxt/schema'
+import type { HookResult, ModuleDependencies, Nuxt } from '@nuxt/schema'
 import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
 import { defu } from 'defu'
 import { icons as bx24 } from '@bxshefby/icons-json'
-import { createResolver, defineNuxtModule, addComponentsDir, addImports, addImportsDir, addPlugin, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL, getLayerDirectories } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, useNuxt, addComponentsDir, addImports, addImportsDir, addPlugin, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL, getLayerDirectories } from '@nuxt/kit'
 import type { Bitrix24UIESLintOptions } from './utils/eslint'
 import { registersESLintConfig } from './utils/eslint'
 import { addTemplates } from './templates'
@@ -161,7 +161,9 @@ declare module '#app' {
   }
 }
 
-export default defineNuxtModule<ModuleOptions>({
+const disabledStorage = new WeakSet<Nuxt>()
+
+const nuxtModule = defineNuxtModule<ModuleOptions>({
   meta: {
     name,
     version,
@@ -248,6 +250,7 @@ export default defineNuxtModule<ModuleOptions>({
     options.theme = options.theme || {}
     // options.theme.colors = resolveColors(options.theme.colors)
 
+    if (disabledStorage.has(nuxt)) options.colorModeStorageKey = null
     nuxt.options.b24ui = options
 
     nuxt.options.alias['#b24ui'] = resolve('./runtime')
@@ -257,11 +260,13 @@ export default defineNuxtModule<ModuleOptions>({
     // `appConfig.version` typed as `string` rather than `string | undefined`.
     nuxt.options.appConfig.version = options.version ?? version
     const appConfig = nuxt.options.appConfig
-    appConfig.colorMode ??= options.colorMode
-    appConfig.colorModeInitialValue ??= options.colorModeInitialValue
-    appConfig.colorModeTypeLight ??= options.colorModeTypeLight
+    appConfig.colorMode ??= options.colorMode ?? defaultOptions.colorMode
+    appConfig.colorModeInitialValue ??= options.colorModeInitialValue ?? defaultOptions.colorModeInitialValue
+    appConfig.colorModeTypeLight ??= options.colorModeTypeLight ?? defaultOptions.colorModeTypeLight
     // null intentionally disables persistence.
-    if (appConfig.colorModeStorageKey === undefined) appConfig.colorModeStorageKey = options.colorModeStorageKey
+    if (appConfig.colorModeStorageKey === undefined) {
+      appConfig.colorModeStorageKey = options.colorModeStorageKey === undefined ? defaultOptions.colorModeStorageKey : options.colorModeStorageKey
+    }
     nuxt.options.appConfig.b24ui = defu(nuxt.options.appConfig.b24ui || {}, getDefaultConfig(options.theme)) as typeof nuxt.options.appConfig.b24ui
 
     // Transpiling `reka-ui` serves its ~600 modules unbundled in dev, so only do it when the app or a layer resolves another copy
@@ -295,6 +300,23 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt.options.postcss.plugins['@tailwindcss/postcss'] = {}
     }
 
+    // Nuxt merges app.config files with defu, which skips null. Restore an
+    // explicitly disabled key from the highest-priority file in this Nuxt app.
+    addPluginTemplate({
+      filename: 'b24ui-color-mode-config.mjs',
+      getContents: ({ app }) => `
+import { defineNuxtPlugin, useAppConfig } from '#app'
+${app.configs.map((id, i) => `import layer${i} from ${JSON.stringify(id)}`).join('\n')}
+export default defineNuxtPlugin({
+  name: 'b24ui-color-mode-config',
+  enforce: 'pre',
+  setup() {
+    const config = [${app.configs.map((_, i) => `layer${i}`).join(', ')}].find(layer => layer.colorModeStorageKey !== undefined)
+    if (config?.colorModeStorageKey === null) useAppConfig().colorModeStorageKey = null
+  }
+})
+`
+    })
     addPlugin({ src: resolve('./runtime/plugins/colors') })
     addPlugin({ src: resolve('./runtime/plugins/ui-version') })
     addPlugin({ src: resolve('./runtime/plugins/platform') })
@@ -396,3 +418,12 @@ export default defineNuxtModule<ModuleOptions>({
     addTemplates(options, nuxt, resolve)
   }
 })
+
+// Nuxt Kit resolves module options with defu before setup; capture an explicit
+// null from either public form before it can fall through to the default key.
+export default Object.assign((inline: ModuleOptions = {}, nuxt = useNuxt()) => {
+  const configured = nuxt.options.b24ui || {}
+  const key = inline.colorModeStorageKey !== undefined ? inline.colorModeStorageKey : configured.colorModeStorageKey
+  if (key === null) disabledStorage.add(nuxt)
+  return nuxtModule(inline, nuxt)
+}, nuxtModule)

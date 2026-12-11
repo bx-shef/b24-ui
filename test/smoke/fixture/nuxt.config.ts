@@ -23,5 +23,6 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
   experimental: { normalizeComponentNames: true },
-  compatibilityDate: '2024-07-09'
+  compatibilityDate: '2024-07-09',
+  b24ui: { colorModeStorageKey: 'smoke-color-scheme' }
 })
