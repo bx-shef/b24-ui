@@ -34,7 +34,7 @@ const cwd = fileURLToPath(new URL('./fixture', import.meta.url))
 async function loadFixture(overrides: Record<string, unknown> = {}) {
   const nuxt = await loadNuxt({ cwd, dev: false, overrides })
   try {
-    return { version: nuxt.options.appConfig.version, b24ui: nuxt.options.appConfig.b24ui, icon: (nuxt.options as any).icon }
+    return { appConfig: nuxt.options.appConfig, version: nuxt.options.appConfig.version, b24ui: nuxt.options.appConfig.b24ui, icon: (nuxt.options as any).icon }
   } finally {
     await nuxt.close()
   }
@@ -67,6 +67,17 @@ describe('module setup()', () => {
     // does not have to touch this file — and so the fallback is asserted to be
     // *that* value rather than merely "some string".
     expect(version).toBe(packageVersion)
+  })
+
+  it('passes module color mode options to the runtime composable', { timeout: 60_000 }, async () => {
+    const { appConfig } = await loadFixture({
+      b24ui: { colorModeInitialValue: 'auto', colorModeTypeLight: 'edge-light' },
+      appConfig: { colorModeStorageKey: null }
+    })
+    expect(appConfig.colorMode).toBe(true)
+    expect(appConfig.colorModeInitialValue).toBe('auto')
+    expect(appConfig.colorModeTypeLight).toBe('edge-light')
+    expect(appConfig.colorModeStorageKey).toBeNull()
   })
 
   it('threads `theme.prefix` into the app config', { timeout: 60_000 }, async () => {

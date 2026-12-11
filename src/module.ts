@@ -256,6 +256,12 @@ export default defineNuxtModule<ModuleOptions>({
     // but `ModuleOptions.version` is optional, so the fallback is what keeps
     // `appConfig.version` typed as `string` rather than `string | undefined`.
     nuxt.options.appConfig.version = options.version ?? version
+    const appConfig = nuxt.options.appConfig
+    appConfig.colorMode ??= options.colorMode
+    appConfig.colorModeInitialValue ??= options.colorModeInitialValue
+    appConfig.colorModeTypeLight ??= options.colorModeTypeLight
+    // null intentionally disables persistence.
+    if (appConfig.colorModeStorageKey === undefined) appConfig.colorModeStorageKey = options.colorModeStorageKey
     nuxt.options.appConfig.b24ui = defu(nuxt.options.appConfig.b24ui || {}, getDefaultConfig(options.theme)) as typeof nuxt.options.appConfig.b24ui
 
     // Transpiling `reka-ui` serves its ~600 modules unbundled in dev, so only do it when the app or a layer resolves another copy
