@@ -321,6 +321,9 @@ try {
       const selectors = ['button:has-text("Success")', 'button:has-text("Alert")']
       if (!mode.startsWith('edge-')) {
         await surface.locator('[data-slot="cellTrigger"]:not([data-outside-view]):not([data-disabled])').first().click()
+        // The selected fill transitions from transparent. Measure the settled state.
+        const selected = surface.locator('[data-slot="cellTrigger"][data-selected]').first()
+        await selected.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)))
         selectors.push('p', '[data-slot="headCell"]', '[data-slot="cellWeek"]', '[data-slot="cellTrigger"][data-selected]')
       }
       for (const selector of selectors) {
