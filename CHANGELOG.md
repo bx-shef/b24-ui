@@ -1,5 +1,35 @@
 # Changelog
 
+## [2.23.0](https://github.com/bx-shef/b24-ui/compare/v2.22.0...v2.23.0) (2026-12-11)
+
+
+### Новое
+
+* **ChatPrompt:** очередь сообщений от приложения; пачка 9 коммитов nuxt/ui до 170890b (nuxt/ui@170890b) ([#365](https://github.com/bx-shef/b24-ui/issues/365)) ([23108e8](https://github.com/bx-shef/b24-ui/commit/23108e8e0965badf1bfad73caf32aea0e7d7f8e8))
+
+
+### Исправления
+
+* **Button:** повысить контраст основной кнопки на фонах Bitrix24 Air ([#382](https://github.com/bx-shef/b24-ui/issues/382)) ([8be81b7](https://github.com/bx-shef/b24-ui/commit/8be81b7d1d761933c95911b8f6da86c8ad335cd6))
+* **Button:** применить продуктовые цвета кнопки отправки ([#386](https://github.com/bx-shef/b24-ui/issues/386)) ([8a71752](https://github.com/bx-shef/b24-ui/commit/8a717529122020a875e895126ec84b48d3fdc6df))
+* **ChatMessages:** запас под ответ по видимой высоте и у первого сообщения; цветовая схема на html; функции в app config; пачка 7 коммитов nuxt/ui до 4da4892 (nuxt/ui@4da4892) ([#364](https://github.com/bx-shef/b24-ui/issues/364)) ([da0a1da](https://github.com/bx-shef/b24-ui/commit/da0a1da6e1c4496d17203993d70b6be70065c202))
+* **components:** пустое состояние в CommandPalette, Listbox, SelectMenu, InputMenu; гидратация Table; nuxt 4.7.1 — 6 коммитов до f821ed8 (nuxt/ui@f821ed8) ([#361](https://github.com/bx-shef/b24-ui/issues/361)) ([8df02e8](https://github.com/bx-shef/b24-ui/commit/8df02e862f5ee42b8ba1c76b4b1f285dae02cc40))
+* **deps:** @bxshefby/icons-json 0.7.1 — MCP находит вставку строк и столбцов ([#359](https://github.com/bx-shef/b24-ui/issues/359)) ([b5f68ff](https://github.com/bx-shef/b24-ui/commit/b5f68ff1084ad8a7f9979fefd46e59a7e5aa8c4d))
+* **Drawer:** сохранить шапку и действия при прокрутке формы ([#376](https://github.com/bx-shef/b24-ui/issues/376)) ([3e9cf79](https://github.com/bx-shef/b24-ui/commit/3e9cf79038d81153bd2400c9445fd2ad2dc301c7))
+* **Header:** закрывать мобильное меню при переходе на desktop ([#383](https://github.com/bx-shef/b24-ui/issues/383)) ([b30eadf](https://github.com/bx-shef/b24-ui/commit/b30eadf1b888641f310b48e5bedbee05f6e41b69))
+* **NavigationMenu:** дать имена свёрнутым пунктам и действиям ([#397](https://github.com/bx-shef/b24-ui/issues/397)) ([8ab5d76](https://github.com/bx-shef/b24-ui/commit/8ab5d762816164650a7f5cedc5a60281326ef9e6))
+* **nuxt:** передать настройки цветовой схемы в приложение ([#394](https://github.com/bx-shef/b24-ui/issues/394)) ([36c6d8a](https://github.com/bx-shef/b24-ui/commit/36c6d8a81e8d7a18840e1fed5a9f2aa4624728f9))
+* **overlay:** убрать повторное затемнение вложенных окон ([#395](https://github.com/bx-shef/b24-ui/issues/395)) ([140c917](https://github.com/bx-shef/b24-ui/commit/140c91715206259f88f15012ebb2e1b0e3530576))
+* **ProsePre:** цвет текста из токена темы — код без подсветки читается ([#356](https://github.com/bx-shef/b24-ui/issues/356)) ([44cd81f](https://github.com/bx-shef/b24-ui/commit/44cd81f97fca5e4d8e5bc95775d49d00ecc25fb9)), closes [#303](https://github.com/bx-shef/b24-ui/issues/303)
+* **Slideover:** учитывать фактическую высоту подвала ([#367](https://github.com/bx-shef/b24-ui/issues/367)) ([1c88a4f](https://github.com/bx-shef/b24-ui/commit/1c88a4f6ef459d33c947bd33ec585fb8e7bb4609))
+* **theme:** повысить контраст кнопок, вторичного текста и календаря ([#369](https://github.com/bx-shef/b24-ui/issues/369)) ([5e17111](https://github.com/bx-shef/b24-ui/commit/5e17111bd17437e1594d0fa793860d8ad647839e))
+* **ui:** выровнять отступы оверлеев и сенсорные цели ([#391](https://github.com/bx-shef/b24-ui/issues/391)) ([535658e](https://github.com/bx-shef/b24-ui/commit/535658e690aa209519e464a372031a4daf24bb8c))
+
+
+### Документация
+
+* обновить карту приёмки и порядок работы с выпуском ([#392](https://github.com/bx-shef/b24-ui/issues/392)) ([25136cd](https://github.com/bx-shef/b24-ui/commit/25136cd7cda02cd4ce06835347323315dcadd538))
+
 ## [2.22.0](https://github.com/bx-shef/b24-ui/compare/v2.21.1...v2.22.0) (2026-12-09)
 
 

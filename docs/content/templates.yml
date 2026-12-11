@@ -182,7 +182,7 @@ items:
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: 0f18432ad21e47f106a5c17d5a486b9a03cab026
+    revision: 3effc0bc37f6debbb53cd59206566b6b6acf4774
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -195,7 +195,7 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/0f18432ad21e47f106a5c17d5a486b9a03cab026
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/3effc0bc37f6debbb53cd59206566b6b6acf4774
         target: _blank
   - title: 'Chat'
     id: chat-vue
