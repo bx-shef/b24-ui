@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'pathe'
-import type { HookResult, ModuleDependencies, Nuxt, NuxtConfig } from '@nuxt/schema'
+import type { HookResult, ModuleDependencies, Nuxt } from '@nuxt/schema'
 import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
 import { defu } from 'defu'
 import { icons as bx24 } from '@bxshefby/icons-json'
@@ -164,10 +164,10 @@ declare module '#app' {
 // c12 merges nullable settings before Kit installs modules. Read the same
 // sources in priority order so an explicit opt-out can override a layer key.
 function configuredStorageKey(nuxt: Nuxt, section: 'appConfig' | 'b24ui') {
-  const loadOptions = nuxt.options._loadOptions as { overrides?: NuxtConfig }
-  const sources = [loadOptions.overrides, ...nuxt.options._layers.map(layer => layer.config), nuxt.options]
-  for (const source of sources) {
-    const config = source?.[section]
+  type ColorConfig = { colorModeStorageKey?: string | null }
+  const loadOptions = nuxt.options._loadOptions as { overrides?: Partial<Record<typeof section, ColorConfig | false>> }
+  const configs = [loadOptions.overrides?.[section], ...nuxt.options._layers.map(layer => layer.config[section]), nuxt.options[section]]
+  for (const config of configs) {
     if (config && config.colorModeStorageKey !== undefined) return config.colorModeStorageKey
   }
 }
