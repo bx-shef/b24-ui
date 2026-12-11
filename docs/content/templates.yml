@@ -119,7 +119,7 @@ items:
     framework: nuxt
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
-    revision: 2fc4c91b555baf992065051d526f9a6660515a07
+    revision: 36a7eee6a05aded99fec21a3658ecbc41709ff49
     image: /assets/templates/business/docs.webp
     uiVersion: 2.20.0
     sources:
@@ -129,7 +129,7 @@ items:
         to: https://docs.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-docs/tree/2fc4c91b555baf992065051d526f9a6660515a07
+        to: https://github.com/bx-shef/b24-ui-template-docs/tree/36a7eee6a05aded99fec21a3658ecbc41709ff49
         target: _blank
   - title: 'Landing'
     id: landing
@@ -182,7 +182,7 @@ items:
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: 6e9c49eb98512f54f90566c7769064df1aaff258
+    revision: 0f18432ad21e47f106a5c17d5a486b9a03cab026
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -195,7 +195,7 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/6e9c49eb98512f54f90566c7769064df1aaff258
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/0f18432ad21e47f106a5c17d5a486b9a03cab026
         target: _blank
   - title: 'Chat'
     id: chat-vue
