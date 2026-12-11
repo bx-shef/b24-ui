@@ -293,6 +293,8 @@ const rootProps = useForwardProps(computed(() => ({
   unmountOnHide: props.unmountOnHide
 })), emits)
 const accordionProps = useForwardProps(props, ['collapsible', 'disabled', 'type', 'unmountOnHide'], emits)
+// Nested accordions keep their own state: `modelValue` only describes the top-level sections
+const childAccordionProps = useForwardProps(props, ['collapsible', 'disabled', 'type', 'unmountOnHide'])
 const contentProps = toRef(() => props.content)
 const viewportProps = toRef(() => props.viewport)
 const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : props.tooltip, { ...(props.orientation === 'vertical' && { delayDuration: 0, content: { side: 'right' } }) }) as TooltipProps)
@@ -769,7 +771,7 @@ function onLinkClick(e: Event) {
       >
         <AccordionRoot
           v-bind="({
-            ...accordionProps,
+            ...childAccordionProps,
             defaultValue: getAccordionDefaultValue(getChildren(item), level + 1, listIndex)
           } as AccordionRootProps)"
           as="ul"

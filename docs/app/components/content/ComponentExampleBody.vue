@@ -2,7 +2,7 @@
 // Оверлеи из превью — в контейнер с base-mode (bx-shef/b24-ui#57)
 providePreviewPortal()
 import { camelCase, upperFirst } from 'scule'
-import { useElementSize } from '@vueuse/core'
+import { useElementSize, useElementVisibility } from '@vueuse/core'
 import { get, set } from '#b24ui/utils'
 
 const props = withDefaults(defineProps<{
@@ -93,6 +93,19 @@ const componentContainer = ref<HTMLElement | null>(null)
 const { width } = useElementSize(el)
 const config = useRuntimeConfig()
 
+/*
+ * #293: an iframe example boots a whole Nuxt app. `loading="lazy"` alone still starts
+ * every iframe within Chromium's lazy-load distance (thousands of px) — six apps at once
+ * on dashboard-sidebar, ~2900 requests, ERR_INSUFFICIENT_RESOURCES, then a 500 on a
+ * failed chunk. The src is set only once the frame comes near the viewport, and stays.
+ */
+const iframeEl = useTemplateRef<HTMLIFrameElement>('iframeEl')
+const iframeVisible = useElementVisibility(iframeEl, { rootMargin: '200px' })
+const iframeSeen = ref(false)
+watch(iframeVisible, (visible) => {
+  if (visible) iframeSeen.value = true
+}, { immediate: true })
+
 const camelName = camelCase(props.name)
 
 const exampleModules = import.meta.glob('~/components/content/examples/**/*.vue')
@@ -157,7 +170,7 @@ const optionsValues = ref(props.options?.reduce((acc, option) => {
 const playgroundUrl = computed(() => {
   const rawCode = data.value?.code
   if (!rawCode) return null
-  return getPlaygroundUrl(addVueImports(rawCode), config.public)
+  return getExamplePlaygroundUrl(addVueImports(rawCode), config.public)
 })
 
 const urlSearchParams = computed(() => {
@@ -226,8 +239,10 @@ const urlSearchParams = computed(() => {
 
           <iframe
             v-if="iframe"
+            ref="iframeEl"
             v-bind="typeof iframe === 'object' ? iframe : {}"
-            :src="`${config.public.baseUrl}/examples/${name}/?${urlSearchParams}`"
+            loading="lazy"
+            :src="iframeSeen ? `${config.public.baseUrl}/examples/${name}/?${urlSearchParams}` : undefined"
             class="relative w-full"
             :class="[props.class, { 'dark:bg-gray-950/50 rounded-t-md': props.elevated }, !iframeMobile && 'max-w-[1300px]']"
           />
@@ -243,6 +258,7 @@ const urlSearchParams = computed(() => {
 
         <ClientOnly>
           <ComponentPlaygroundButton v-if="playgroundUrl" :to="playgroundUrl" :component="camelName" source="example" />
+          <span v-else hidden data-playground-unavailable />
 
           <LazyComponentThemeVisualizer
             :container="componentContainer"

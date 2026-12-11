@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import type { NavigationMenuItem, SidebarProps } from '@bxshefby/b24ui-nuxt'
 
-// В примере пропсы игнорируем
-defineProps<Pick<SidebarProps, 'variant' | 'collapsible' | 'side'>>()
+defineProps<{
+  variant?: SidebarProps['variant']
+  collapsible?: SidebarProps['collapsible']
+  side?: SidebarProps['side']
+}>()
 
 const open = ref(true)
 

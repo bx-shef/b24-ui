@@ -15,8 +15,8 @@ export default {
       'ring ring-(--ui-color-divider-default)'
     ].join(' '),
     handle: 'shrink-0 !bg-(--ui-color-divider-default) transition-opacity',
-    container: 'w-full flex flex-col gap-4 p-4 overflow-y-auto',
-    header: 'flex items-center gap-1.5 min-h-8',
+    container: 'w-full min-h-0 flex flex-col gap-4 p-4 sm:pb-6 overflow-y-auto',
+    header: 'shrink-0 flex items-center gap-1.5 min-h-8',
     wrapper: 'min-w-0 flex-1',
     title: [
       'font-[family-name:var(--ui-font-family-primary)]',
@@ -31,8 +31,9 @@ export default {
       'text-(length:--ui-font-size-sm)'
     ].join(' '),
     actions: 'flex items-center gap-1.5 shrink-0 ms-auto',
-    body: 'flex-1',
-    footer: 'flex flex-col gap-1.5',
+    // Let the container scroll as a fallback when the keyboard leaves too little room for the fixed zones.
+    body: 'min-h-11 empty:min-h-0 flex-1 overflow-y-auto',
+    footer: 'shrink-0 flex flex-col gap-1.5',
     close: ''
   },
   variants: {
@@ -79,6 +80,13 @@ export default {
     }
   },
   compoundVariants: [
+    {
+      direction: ['bottom', 'left', 'right'],
+      inset: false,
+      class: {
+        container: 'pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]'
+      }
+    },
     {
       direction: ['top', 'bottom'],
       class: {

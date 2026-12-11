@@ -5,6 +5,7 @@ import type { Collections, PageCollectionItemBase } from '@nuxt/content'
 import collections from '#content/manifest'
 import { transformMDC } from '../../utils/transformMDC'
 import { clearMD } from '../../utils/clearMD'
+import { NOT_FOUND_FRONTMATTER } from '../../utils/knowledge'
 
 // const DOMAIN = 'https://bitrix24.github.io/b24ui'
 
@@ -14,8 +15,9 @@ export default defineEventHandler(async (event) => {
 
   const slug = getRouterParams(event)['slug.md']
   if (!slug?.endsWith('.md')) {
+    setResponseStatus(event, 404)
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-    return `---\ntitle: Not Found\n---\n\n# Page Not Found\n\nThe requested page does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
+    return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe requested page does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
 
   let path = withLeadingSlash(slug.replace('.md', ''))
@@ -34,8 +36,9 @@ export default defineEventHandler(async (event) => {
   }
 
   if (!page) {
+    setResponseStatus(event, 404)
     setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-    return `---\ntitle: Not Found\n---\n\n# Page Not Found\n\nThe page \`${config.public.baseUrl}${path}\` does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
+    return `${NOT_FOUND_FRONTMATTER}\n# Page Not Found\n\nThe page \`${config.public.baseUrl}${path}\` does not exist. Browse the [sitemap](${config.public.baseUrl}/sitemap.md) to find available pages.\n`
   }
 
   const canonicalUrl = `${baseUrl}${page.path}`
@@ -51,7 +54,7 @@ export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
   setResponseHeader(event, 'Link', `<${canonicalUrl}>; rel="canonical", <${canonicalUrl}>; rel="alternate"; type="text/html"`)
 
-  // Страницы-коллекции YAML (/templates/, /vibecoding/, /showcase/) — без тела Markdown: раньше здесь
+  // Страницы-коллекции YAML (/templates/, /vibecoding/) — без тела Markdown: раньше здесь
   // падало с 500 на `page.body.value`. Отдаём заголовок, описание и ссылку на страницу
   if (!Array.isArray(page.body?.value) || !page.body.value.length) {
     // Каталог (/templates/) — список записей со ссылками: агенту не нужно разбирать HTML

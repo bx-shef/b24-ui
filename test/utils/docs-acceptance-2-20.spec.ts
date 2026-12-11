@@ -10,21 +10,22 @@ describe('переключатель Nuxt/Vue гидрируется без ра
   // cookie давала «Hydration completed but contains mismatches» на каждой странице с переключателем.
   const source = read('docs/app/components/FrameworkTabs.vue')
 
-  it('v-model — значение сервера из payload, cookie — после монтирования', () => {
+  it('Выбор получает значение сервера из payload, cookie — после монтирования', () => {
     expect(source).toMatch(/useState\(`framework-tabs-\$\{useId\(\)\}`, \(\) => framework\.value\)/)
-    expect(source).toMatch(/onMounted\(\(\) => \{\s*value\.value = framework\.value/)
-    expect(source).toContain('v-model="value"')
+    expect(source).toMatch(/onMounted\(\(\) => \{\s*local\.value = framework\.value/)
+    expect(source).toContain(':model-value="value"')
+    expect(source).toContain('props.modelValue ?? local.value')
     expect(source).not.toContain('v-model="framework"')
   })
 
-  it('пункт `active` считается от того же значения, что и v-model', () => {
+  it('пункт `active` считается от того же значения, что и выбранного фреймворка', () => {
     expect(source).toContain(':items="items"')
     expect(source).toMatch(/active: item\.value === value\.value/)
   })
 })
 
 describe('/raw/<страница>.md для страниц-коллекций YAML', () => {
-  // /templates/, /vibecoding/, /showcase/ — страницы без тела Markdown: transformMDC падал, сайт отдавал 500
+  // /templates/, /vibecoding/ — страницы без тела Markdown: transformMDC падал, сайт отдавал 500
   const source = read('docs/server/routes/raw/[...slug].md.get.ts')
 
   it('страница без тела отвечает Markdown до transformMDC', () => {

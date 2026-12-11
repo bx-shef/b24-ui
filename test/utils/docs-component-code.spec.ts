@@ -70,6 +70,14 @@ describe('docs: код примера для Markdown (generateComponentCode)', 
 })
 
 describe('docs: Markdown для MCP / /raw', () => {
+  it('converts prose tables and preserves HTML tables inside Vue examples', () => {
+    const table = '<table>\n  <tr><th>Name</th></tr>\n</table>'
+    const sample = ['```vue [Example.vue]', '<template>', table, '</template>', '```'].join('\n')
+    expect(clearMD([table, sample, table].join('\n\n'))).toBe(
+      ['| Name |\n| --- |', sample, '| Name |\n| --- |'].join('\n\n')
+    )
+  })
+
   it('clearMD не трогает `::` внутри блока кода, снаружи — убирает', () => {
     const md = '::note\nТекст\n::\n\n```mdc\n::callout\nТекст\n::\n```\n'
     const out = clearMD(md)
@@ -126,4 +134,16 @@ describe('docs: примеры в контенте и ComponentCode', () => {
     expect(body).not.toContain('convertIcon')
     expect(body).not.toMatch(/\{ \.\.\.value \}/)
   })
+})
+
+it('preserves nested fences and indentation in concatenated Markdown', () => {
+  const code = ['````md', '```vue', '<template>', '    <p>one  two</p>', '</template>', '```', '````']
+  const text = ['Before  example', ...code, '# Next  page'].join('\n')
+  expect(clearMD(text)).toBe(['Before example', ...code, '# Next page'].join('\n'))
+})
+
+it('ends an unclosed quoted fence with its blockquote', () => {
+  const quote = ['> ```mdc', '>   ::note'].join('\n')
+  const table = '<table><tr><th>A</th></tr><tr><td>B</td></tr></table>'
+  expect(clearMD(`${quote}\n\n${table}`)).toContain(`${quote}\n\n| A |`)
 })

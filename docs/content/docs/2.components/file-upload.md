@@ -244,6 +244,14 @@ props:
 ---
 ::
 
+::tip
+В раскладке `grid` имена и размеры файлов по умолчанию скрыты. Задайте `b24ui.fileWrapper` значение `flex`, чтобы показать и то и другое. Содержимое можно изменить слотами `#file-name` и `#file-size`.
+
+```vue
+<B24FileUpload layout="grid" multiple :b24ui="{ fileWrapper: 'flex' }" />
+```
+::
+
 ### Положение {#position}
 
 Пропс `position` меняет положение файлов в FileUpload. По умолчанию `outside`.

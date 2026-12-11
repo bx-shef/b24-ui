@@ -349,15 +349,15 @@ ${props.slots.default}`
 
       code += value ? ` ${name}` : ` :${name}="false"`
     } else if (typeof value === 'object') {
-      const parsedValue = !props.external?.includes(key) ? json5.stringify(value, null, 2).replace(/,([ |\t\n]+[}|\])])/g, '$1') : key
+      const parsedValue = !props.external?.includes(key) ? json5.stringify(value, { quote: '\'', space: 2 }).replace(/,([ |\t\n]+[}|\])])/g, '$1') : key
 
-      code += ` :${name}="${parsedValue}"`
+      code += ` :${name}="${parsedValue.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`
     } else {
       if (propDefault === value) {
         continue
       }
 
-      code += ` ${typeof value === 'number' ? ':' : ''}${name}="${value}"`
+      code += ` ${typeof value === 'number' ? ':' : ''}${name}="${String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`
     }
   }
 
@@ -418,7 +418,7 @@ const playgroundUrl = computed(() => {
   const rawMarkdown = buildCode()
   const vueMarkdown = addVueImports(rawMarkdown)
   const match = vueMarkdown.match(/```vue[^\n]*\n([\s\S]*?)\n```/)
-  return match?.[1] ? getPlaygroundUrl(match[1].trim(), runtimeConfig.public) : null
+  return match?.[1] ? getExamplePlaygroundUrl(match[1].trim(), runtimeConfig.public) : null
 })
 
 const wrapperContainer = ref<HTMLElement | null>(null)
@@ -492,6 +492,7 @@ const componentContainer = ref<HTMLElement | null>(null)
 
       <ClientOnly>
         <ComponentPlaygroundButton v-if="playgroundUrl" :to="playgroundUrl" :component="camelName" source="code" />
+        <span v-else hidden data-playground-unavailable />
 
         <LazyComponentThemeVisualizer
           :container="componentContainer"

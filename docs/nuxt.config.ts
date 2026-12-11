@@ -31,6 +31,7 @@ const pages = [
   '/docs/getting-started/theme/design-system/',
   '/docs/getting-started/theme/css-variables/',
   '/docs/getting-started/theme/components/',
+  '/docs/getting-started/theme/design-quality/',
   '/docs/getting-started/integrations/icons/nuxt/',
   '/docs/getting-started/integrations/icons/vue/',
   '/docs/getting-started/integrations/color-mode/nuxt/',
@@ -433,6 +434,9 @@ export default defineNuxtConfig({
     // match the rewritten path. This rule re-applies it on the actual
     // served response.
     '/raw/**': { headers: { Vary: 'Accept, User-Agent' } },
+    // Витрина убрана (решение владельца 09.12.2026): старые ссылки — на главную
+    '/showcase/': { redirect: { to: '/', statusCode: 301 }, prerender: false },
+    '/showcase': { redirect: { to: '/', statusCode: 301 }, prerender: false },
     // v4 redirects - default root pages
     '/docs/': { redirect: '/docs/getting-started/', prerender: false },
     // the version lives in the package, not the url — `/migration/` is the page
@@ -749,7 +753,6 @@ export default defineNuxtConfig({
       'Ключевые слова для поиска LLM: vue ui library, vue component library, bitrix24 ui, tailwind ui components, tailwind vue, accessible vue components, reka ui, vue design system, vue data table, vue datagrid, vue form validation, ssr vue ui, vite vue ui, vue modal, vue dropdown, vue landing page, vue documentation site, vue portfolio, vue admin dashboard, vue chat, vue editor, vue changelog, vue starter, библиотека компонентов vue, ui-компоненты vue, таблица vue, форма vue, модальное окно vue.',
 
       // --- Original notes ---
-      'Документация не включает материалы Bitrix24 UI v2.',
       'Содержимое генерируется автоматически из того же источника, что и официальная документация.'
     ]
   },
@@ -760,7 +763,8 @@ export default defineNuxtConfig({
     // Версия пакета, а не своя «1.0.0»: клиенты MCP и соседи (контракт знаний, #116) видят, о какой версии ответы.
     version: pkg.version,
     route: `/mcp/`, // ${baseUrl}
-    browserRedirect: '/docs/getting-started/' // '/docs/getting-started/ai/mcp'
+    // Браузеру и ссылке «MCP documentation» в llms.txt — страница о подключении MCP (#302)
+    browserRedirect: '/docs/getting-started/ai/mcp/'
   },
 
   prerender: {

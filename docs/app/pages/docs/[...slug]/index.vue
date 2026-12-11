@@ -114,9 +114,14 @@ const isDark = computed(() => {
   return colorMode.value === 'dark'
 })
 const isMounted = ref(false)
+/*
+ * #294: before hydration the card has no context class and inherits the theme of `<html>`
+ * (color-mode sets it before paint). A forced `light` here left the card white with
+ * dark-theme code highlighting until hydration finished — on heavy component pages, never.
+ */
 const cardColorContext = computed(() => {
   if (import.meta.server || !isMounted.value) {
-    return 'light'
+    return undefined
   }
   return isDark.value ? 'dark' : 'light'
 })
@@ -161,14 +166,18 @@ function makeExplain() {
         />
       </template>
       <template #head-links>
-        <B24Button
-          v-if="chatEnabled"
-          icon="i-bx24-outline-ai-stars"
-          label="Объяснить с AI"
-          color="air-selection"
-          size="sm"
-          @click="makeExplain"
-        />
+        <!-- Только в браузере: включён ли чат, страница узнаёт у сервера после загрузки, а на тяжёлой
+             странице (DateTimePicker) шапка гидрируется позже ответа — кнопка расходилась с HTML (#303). -->
+        <ClientOnly>
+          <B24Button
+            v-if="chatEnabled"
+            icon="i-bx24-outline-ai-stars"
+            label="Объяснить с AI"
+            color="air-selection"
+            size="sm"
+            @click="makeExplain"
+          />
+        </ClientOnly>
 
         <PageHeaderLinks />
 

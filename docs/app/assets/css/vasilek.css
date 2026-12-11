@@ -174,6 +174,7 @@
   .light,
   .edge-light {
     --ui-color-accent-main-primary: #4b3cd0;
+    --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
     --ui-color-accent-main-primary-alt: #3e30b8;
     --ui-color-accent-main-link: #4b3cd0;
     --ui-color-accent-main-link-underline: #4b3cd04d;
@@ -183,6 +184,7 @@
 
   .dark {
     --ui-color-accent-main-primary: #4b3cd0;
+    --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
     --ui-color-accent-main-primary-alt: #5a4be0;
     --ui-color-accent-main-link: #a9b4ff;
     --ui-color-accent-main-link-underline: #a9b4ff4d;
@@ -209,6 +211,10 @@
 
   ::selection {
     background: rgb(110 91 255 / 0.25);
+  }
+
+  .base-mode {
+    --b24ui-btn-filled-background: initial;
   }
 
   /*

@@ -24,6 +24,21 @@
     outline-offset: 0;
   }
 
+  /*
+   * Text colour of the page. Without it unstyled text keeps the browser's black and
+   * vanishes on the dark theme; the token follows light / dark / edge-* contexts.
+   * `color` inherits as a resolved value, so every context class recomputes it too:
+   * otherwise a light island on a dark page inherits the dark page's near-white text.
+   */
+  body,
+  .light,
+  .dark,
+  .edge-light,
+  .edge-dark,
+  .base-mode {
+    color: var(--ui-color-base-1);
+  }
+
   body,
   .air-custom-bg,
   /* @deprecate This rule (.sidebar-layout.--inner (not body !)) is deprecated and will be removed in version 3.0.0 */

@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "2af2eb873e25ace7943e93e6e2e93da945a35516",
+  "cursor": "170890b9d54a94c578913299b22baead8d15ede6",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4054,6 +4054,138 @@
       "b24ui_sha": "2b6880a3",
       "decision": "n/a",
       "summary": "docs: drop the `botid/nuxt` module — the fork's docs never used it"
+    },
+    "e10484b64679111ae0761345aacdeb220f04488b": {
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
+      "decision": "port",
+      "summary": "fix(module): transpile `reka-ui` only when a layer resolves another copy"
+    },
+    "8c67f0d1e87588342f6e5a627cc85fd51c6ede5a": {
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
+      "decision": "port",
+      "summary": "chore(deps): update nuxt framework to ^4.7.1 (@nuxt/kit, @nuxt/schema, nuxt, kit override)"
+    },
+    "80eb97d934fb23a7ecc60a40365f79c137cf16c9": {
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
+      "decision": "port",
+      "summary": "fix(Table): no hydration mismatch with an empty header or footer"
+    },
+    "7da2e1aa683dfd3648ab876f210b77810a548586": {
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
+      "decision": "port",
+      "summary": "fix(eslint): keep centering and block-axis utilities with a trailing `!` out of enforce-logical-properties"
+    },
+    "f43642d48d13b15b6494a76bee9672c6dbe423d8": {
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
+      "decision": "port",
+      "summary": "fix(CommandPalette/Listbox): empty and loading states render outside the listbox"
+    },
+    "f821ed865bdda280918de0ab679538f18d9c8e67": {
+      "pr": 361,
+      "b24ui_sha": "8df02e86",
+      "decision": "port",
+      "summary": "fix(SelectMenu/InputMenu): the empty option lives inside the controlled listbox"
+    },
+    "7f9a7f96a1ce3ecb9c9dda80223c3cccde7ba788": {
+      "pr": 364,
+      "b24ui_sha": "da0a1da6",
+      "decision": "port",
+      "summary": "test(NavigationMenu): dispatch the trailing click through test utils"
+    },
+    "bf5c18ada9ce3656e30424c4c3fa093745eea22e": {
+      "pr": 364,
+      "b24ui_sha": "da0a1da6",
+      "decision": "port",
+      "summary": "fix(ChatAttachment): reduce the gap between icon and text one step per size"
+    },
+    "d4f4fdcef7a64ac08807fbbc9798ef8c681882e8": {
+      "pr": 364,
+      "b24ui_sha": "da0a1da6",
+      "decision": "port",
+      "summary": "fix(theme): apply the color scheme to the document root instead of body"
+    },
+    "f677886a535fb878d576f20d8363abe17ec20b15": {
+      "pr": 364,
+      "b24ui_sha": "da0a1da6",
+      "decision": "port",
+      "summary": "fix(vite): keep function values in the app config (Icon customize part n/a)"
+    },
+    "2017e0a2220e5a1be6af40f747b013008c850562": {
+      "pr": 364,
+      "b24ui_sha": "da0a1da6",
+      "decision": "port",
+      "summary": "docs(file-upload): show file names in the grid layout"
+    },
+    "7f2f722879653b28549d64e0050dc961965f6454": {
+      "pr": 364,
+      "b24ui_sha": "da0a1da6",
+      "decision": "port",
+      "summary": "fix(ChatMessages): measure the room where the first message rests"
+    },
+    "4da48924cd9404da561d62170383df7a0474dd07": {
+      "pr": 364,
+      "b24ui_sha": "da0a1da6",
+      "decision": "port",
+      "summary": "fix(ChatMessages): measure the room against the visible height"
+    },
+    "37c05bccc199f6a7e5a14be63c194499512a45fe": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "port",
+      "summary": "feat(ChatPrompt): a queue kept by the app (queue without v-model: submit/send/remove emits, AI SDK messages); docs chat and playground refactor n/a"
+    },
+    "50ae642e55723f82b920407d689aa957da03bd74": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "n/a",
+      "summary": "docs(templates): update screenshots — upstream's own images; ours are a different set"
+    },
+    "644410798c9baeceafcc008323bc13916e97b972": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "n/a",
+      "summary": "docs: page header copy dropdown replaced by 'open as markdown' in toc — our docs header is our own and keeps its page links"
+    },
+    "47a797bfa7547d94b4c08b60dc154939ccde3d80": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "port",
+      "summary": "feat(Toaster): disableHoverPause and disableWindowBlurPause forwarded to ToastProvider"
+    },
+    "cfba70ce8b4f5b4dc4a42af826c48d8b9e80cebe": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "port",
+      "summary": "fix(Avatar): emoji kept whole in initials from alt"
+    },
+    "21fb7759ee0398764de96b5b5ce9866c71e3626b": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "port",
+      "summary": "fix(NavigationMenu): nested accordions no longer emit/read the top-level modelValue"
+    },
+    "21bd7f2d99a2a53873c93ed71f1896b7e7a731fb": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "port",
+      "summary": "fix(vue): useRuntimeHook is a no-op during SSR in the Vue stubs"
+    },
+    "d50772ba05ccfed48cc380d1b60afdb2da7d2c64": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "port",
+      "summary": "fix(vue): the head plugin creates a server unhead instance during SSR"
+    },
+    "170890b9d54a94c578913299b22baead8d15ede6": {
+      "pr": 365,
+      "b24ui_sha": "23108e8e",
+      "decision": "port",
+      "summary": "docs(skills): the skill no longer tells the agent to add the MCP server itself; points the user to the setup guide"
     }
   }
 }

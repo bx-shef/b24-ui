@@ -20,9 +20,15 @@ describe('MCP иконок: collectionVersion', () => {
     expect(getBx24Icon(name)!.collectionVersion).toBe(installed)
   })
 
-  it('версия — 0.4.2 или новее (#171: новые имена button-dots и др.)', () => {
+  it('версия — 0.7.1 или новее (#171: новые имена button-dots; #349: поиск вставки строк и столбцов)', () => {
     const [major, minor, patch] = installed.split('.').map(Number) as [number, number, number]
-    expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(4002)
+    expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(7001)
+  })
+
+  it('0.7.1: вставка строк и столбцов находится по-русски (#349)', () => {
+    const names = (query: string) => searchBx24Icons(query, { limit: 10 }).icons.flatMap(i => [i.name, ...i.variants.map(v => v.name)])
+    expect(names('вставить строку выше')).toContain('i-bx24-outline-insert-row-above')
+    expect(names('колонка справа')).toContain('i-bx24-outline-insert-column-right')
   })
 
   it('поиск по «dots» отдаёт новое имя i-bx24-button-dots, не алиас', () => {

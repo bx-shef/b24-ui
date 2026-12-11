@@ -21,6 +21,7 @@ const AUTO_IMPORTS: Record<string, string[]> = {
     'defineModel',
     'useId'
   ],
+  'vue-router': ['useRoute', 'useRouter'],
   '@vueuse/core': [
     // @memo we use auto import
     // 'useColorMode',
@@ -41,10 +42,10 @@ const AUTO_IMPORTS: Record<string, string[]> = {
  * Handles both Vue core APIs and VueUse composables.
  */
 export function addVueImports(code: string): string {
-  const scriptMatch = code.match(/<script\s+setup[^>]*>([\s\S]*?)<\/script>/)
+  const scriptMatch = code.match(/(<script\b(?=[^>]*\ssetup(?:\s|>))[^>]+>\n?)([\s\S]*?)<\/script\s*>/i)
   if (!scriptMatch) return code
 
-  const scriptContent = scriptMatch[1]!
+  const scriptContent = scriptMatch[2]!
 
   const existingImports = new Map<string, Set<string>>()
   const importRegex = /import\s+\{([^}]+)\}\s+from\s+['"]([^'"]+)['"]/g
@@ -90,7 +91,8 @@ export function addVueImports(code: string): string {
     const statements = newImports.map(({ source, names }) => `import { ${names.join(', ')} } from '${source}'`).join('\n')
     const hasExistingImports = /^\s*import\s/.test(scriptContent)
     const separator = hasExistingImports ? '\n' : '\n\n'
-    code = code.replace(/(<script\s+setup[^>]*>\n?)/, `$1${statements}${separator}`)
+    const start = scriptMatch.index! + scriptMatch[1]!.length
+    code = code.slice(0, start) + statements + separator + code.slice(start)
   }
 
   return code

@@ -1,12 +1,9 @@
-<script setup lang="ts">
-</script>
-
 <template>
   <div class="mb-4 flex flex-wrap items-center justify-start gap-4">
     <B24Advice
       :avatar="{
         src: '/b24ui/avatar/assistant.png',
-        loading: 'lazy' as const
+        loading: 'lazy'
       }"
     >
       <span>Как правило, инструкции по добавлению SAML-приложения и указанию ACS URL и SP Entity ID есть в технической документации Microsoft Azure. </span>
@@ -18,7 +15,7 @@
       angle="top"
       :avatar="{
         src: '/b24ui/avatar/employee.png',
-        loading: 'lazy' as const
+        loading: 'lazy'
       }"
     >
       <div class="flex flex-col items-start justify-between gap-1.5">

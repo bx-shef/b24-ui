@@ -152,6 +152,8 @@ async function onSubmit() {
 
 Директива `v-model:queue` ставит в очередь сообщения, отправленные, пока чат в статусе `submitted` или `streaming`, вместо того чтобы игнорировать их. Очередь показывается панелью над промптом: пользователь может отправить сообщение сразу, вернуть его в поле для правки или удалить. Событие `send` срабатывает, когда сообщение выбрано для немедленной отправки, после того как оно переместилось в начало очереди. Пока в поле есть сообщение для очереди, [ChatPromptSubmit](/docs/components/chat-prompt-submit) внутри него ставит сообщение в очередь, а не останавливает ответ.
 
+Если очередь хранит приложение, как в AI SDK, передайте её в проп `queue` без `v-model`. Тогда промпт её не трогает: он генерирует `submit`, пока чат занят, `send`, когда сообщение выбрано для немедленной отправки, и `remove`, когда сообщение удалено или возвращено в поле. Элементами могут быть сообщения AI SDK, промпт показывает их текст. Смотрите пример **С очередью AI SDK**. :badge{label="Soon" class="align-text-top"}
+
 ::component-example
 ---
 collapse: true
@@ -221,7 +223,7 @@ name: 'chat-prompt-speech-recognition-example'
 
 ### С очередью сообщений {#with-queued-messages} :badge{label="2.18+" class="align-text-top"}
 
-AI SDK не ставит сообщения в очередь: вызов `sendMessage` во время ответа запускает второй запрос рядом с текущим. С пропсом `status` `B24ChatPrompt` игнорирует отправку, пока чат в статусе `submitted` или `streaming`. Чтобы сохранить такие сообщения, привяжите `v-model:queue`: промпт покажет очередь панелью над собой, где пользователь может отправить сообщение сразу, изменить или удалить его, а следующее вы отправляете, когда чат снова станет `ready`.
+По умолчанию AI SDK не ставит сообщения в очередь: вызов `sendMessage` во время ответа запускает второй запрос рядом с текущим. С пропсом `status` `B24ChatPrompt` игнорирует отправку, пока чат в статусе `submitted` или `streaming`. Чтобы сохранить такие сообщения, привяжите `v-model:queue`: промпт покажет очередь панелью над собой, где пользователь может отправить сообщение сразу, изменить или удалить его, а следующее вы отправляете, когда чат снова станет `ready`.
 
 ```vue
 <script setup lang="ts">
@@ -280,6 +282,49 @@ function onSend() {
 ::note
 При подтверждении инструментов ответ, который ждёт решения пользователя, тоже имеет статус `ready`. Пропускайте `sendNext`, пока у последнего сообщения есть часть в состоянии `approval-requested`: новое сообщение оставит подтверждение без ответа.
 ::
+
+### С очередью AI SDK {#with-ai-sdk-queue} :badge{label="Soon" class="align-text-top"}
+
+Вместо собственной очереди включите экспериментальную опцию `experimental_queue` у `useChat` (добавлена в AI SDK 7.0.170): чат сам хранит сообщения, отправленные во время ответа, и отправляет их по одному. Передайте их в проп `queue`: промпт, как обычно, генерирует `submit`, а также `send`, когда сообщение выбрано для немедленной отправки, и `remove`, когда оно удалено или возвращено в поле.
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useChat } from '@ai-sdk/vue'
+
+const input = ref('')
+
+const {
+  status,
+  sendMessage,
+  regenerate,
+  stop,
+  experimental_queuedMessages,
+  experimental_removeQueuedMessage,
+  experimental_sendQueuedMessageNow
+} = useChat({ experimental_queue: true })
+
+function onSubmit() {
+  sendMessage({ text: input.value })
+  input.value = ''
+}
+</script>
+
+<template>
+  <B24ChatPrompt
+    v-model="input"
+    :queue="experimental_queuedMessages"
+    :status="status"
+    @submit="onSubmit"
+    @send="message => experimental_sendQueuedMessageNow(message.id)"
+    @remove="message => experimental_removeQueuedMessage(message.id)"
+  >
+    <B24ChatPromptSubmit :status="status" @stop="stop()" @reload="regenerate()" />
+  </B24ChatPrompt>
+</template>
+```
+
+Перед отправкой следующего сообщения чат ждёт ответа на подтверждение инструмента. Остановка ответа или ошибка ставят очередь на паузу, пока не отправят новое сообщение или не выберут одно для немедленной отправки. Повтор неудавшегося ответа, правка сообщения или перегенерация очищают очередь. Сообщение с файлами нельзя вернуть в поле: чат хранит их части-файлы, а не сами файлы.
 
 ## API
 

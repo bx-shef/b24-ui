@@ -770,8 +770,8 @@ function onSelect(e: Event, item: T) {
       </B24Input>
     </ListboxFilter>
 
-    <ListboxContent data-slot="content" :aria-label="t('commandPalette.results')" :class="b24ui.content({ class: props.b24ui?.content })">
-      <div v-if="filteredGroups?.length" role="presentation" data-slot="viewport" :class="b24ui.viewport({ class: props.b24ui?.viewport })">
+    <ListboxContent v-if="filteredGroups.length" data-slot="content" :aria-label="t('commandPalette.results')" :class="b24ui.content({ class: props.b24ui?.content })">
+      <div role="presentation" data-slot="viewport" :class="b24ui.viewport({ class: props.b24ui?.viewport })">
         <ListboxVirtualizer
           v-if="!!props.virtualize"
           v-slot="{ option: item, virtualItem }"
@@ -800,13 +800,15 @@ function onSelect(e: Event, item: T) {
           </ListboxGroup>
         </template>
       </div>
+    </ListboxContent>
 
-      <div v-else data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
+    <div v-else data-slot="content" :class="b24ui.content({ class: props.b24ui?.content })">
+      <div data-slot="empty" :class="b24ui.empty({ class: props.b24ui?.empty })">
         <slot name="empty" :search-term="searchTerm">
           {{ searchTerm ? t('commandPalette.noMatch', { searchTerm }) : t('commandPalette.noData') }}
         </slot>
       </div>
-    </ListboxContent>
+    </div>
 
     <div v-if="!!slots.footer" data-slot="footer" :class="b24ui.footer({ class: props.b24ui?.footer })">
       <slot name="footer" :b24ui="b24ui" />

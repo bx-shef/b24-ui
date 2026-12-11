@@ -381,9 +381,9 @@ name: 'drawer-open-example'
 Так триггер можно вынести за пределы Drawer или убрать совсем.
 ::
 
-### Адаптивный Drawer {#responsive-drawer}
+### Выбор адаптивного окна {#responsive-drawer}
 
-Например, на десктопе можно показывать компонент [Modal](/docs/components/modal/), а на мобильных устройствах — Drawer.
+Для формы используйте один [Modal](/docs/components/modal/#sheet). На ширине меньше 768 CSS px он открывается снизу, а при расширении окна сохраняет введённый адрес. [Slideover](/docs/components/slideover/#sheet) на телефоне занимает почти всю высоту. Выбирайте Drawer, когда пользователь должен управлять шторкой жестом перетаскивания.
 
 ::component-example
 ---

@@ -23,7 +23,7 @@ items:
     framework: nuxt
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
-    revision: 37f41638f63dee06f299c5013d00ebcd00abb501
+    revision: 37c7505777ba586dbc629f25453818c1e9d9bb12
     image: /assets/templates/business/starter.webp
     uiVersion: 2.20.0
     sources:
@@ -40,14 +40,14 @@ items:
         to: https://starter.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter/tree/37f41638f63dee06f299c5013d00ebcd00abb501
+        to: https://github.com/bx-shef/b24-ui-template-starter/tree/37c7505777ba586dbc629f25453818c1e9d9bb12
         target: _blank
   - title: 'Starter'
     id: starter-vue
     framework: vue
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
-    revision: 20323460bacbaec500ce6d4203df0e5ecfdf5592
+    revision: c3d70d83de9414d4132d1d956f3bd8fb87dae142
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -64,14 +64,14 @@ items:
         to: https://starter-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/20323460bacbaec500ce6d4203df0e5ecfdf5592
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/c3d70d83de9414d4132d1d956f3bd8fb87dae142
         target: _blank
   - title: 'Dashboard'
     id: dashboard
     framework: nuxt
     description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
-    revision: 277adc2637de965885d97a25e0fbe398470205ab
+    revision: 09c28dec26f36980feac23a7efc277d9beda6889
     image: /assets/templates/business/dashboard.webp
     uiVersion: 2.20.0
     sources:
@@ -88,7 +88,7 @@ items:
         to: https://dashboard.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/277adc2637de965885d97a25e0fbe398470205ab
+        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/09c28dec26f36980feac23a7efc277d9beda6889
         target: _blank
   - title: 'Dashboard'
     id: dashboard-vue
@@ -119,7 +119,7 @@ items:
     framework: nuxt
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
-    revision: 81254545340215dce236e11ae6939f639ac19902
+    revision: af2d8f63d294f27b79276e8ac62509a2d4fcc9fe
     image: /assets/templates/business/docs.webp
     uiVersion: 2.20.0
     sources:
@@ -129,24 +129,27 @@ items:
         to: https://docs.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-docs/tree/81254545340215dce236e11ae6939f639ac19902
+        to: https://github.com/bx-shef/b24-ui-template-docs/tree/af2d8f63d294f27b79276e8ac62509a2d4fcc9fe
         target: _blank
   - title: 'Landing'
     id: landing
     framework: nuxt
     description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
-    revision: 2bdb931dee4adde52dbf7bc5c6b6a0520022edb1
+    revision: e88210772613ee4683cce29854e6ab5576354a56
     agent_notes:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
       - 'Основное действие для проверки: перейти на /offers и отправить форму.'
     image: /assets/templates/business/landing.webp
-    uiVersion: 2.20.0
+    uiVersion: 2.22.0
     sources:
       - https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0
     links:
       - label: 'Демо: главная продукта'
         to: https://landing.templates.bx-shef.by/
+        target: _blank
+      - label: 'Демо: проект кухни'
+        to: https://landing.templates.bx-shef.by/project
         target: _blank
       - label: 'Демо: акция на монтаж'
         to: https://landing.templates.bx-shef.by/offers
@@ -155,7 +158,7 @@ items:
         to: https://landing.templates.bx-shef.by/renovation
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-landing/tree/2bdb931dee4adde52dbf7bc5c6b6a0520022edb1
+        to: https://github.com/bx-shef/b24-ui-template-landing/tree/e88210772613ee4683cce29854e6ab5576354a56
         target: _blank
   - title: 'SaaS'
     id: saas
@@ -177,9 +180,9 @@ items:
   - title: 'Chat'
     id: chat
     framework: nuxt
-    description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, провайдер — OpenAI, DeepSeek или совместимый.'
+    description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: a7ea14fd0434b00aed9b425bfd7708c0bed02950
+    revision: 6e9c49eb98512f54f90566c7769064df1aaff258
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -192,14 +195,14 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/a7ea14fd0434b00aed9b425bfd7708c0bed02950
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/6e9c49eb98512f54f90566c7769064df1aaff258
         target: _blank
   - title: 'Chat'
     id: chat-vue
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: 22c3017f1618e6f355c75898d751be90e114d388
+    revision: cb313c75acb16923db791b32616433445fb49706
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -212,7 +215,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/22c3017f1618e6f355c75898d751be90e114d388
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/cb313c75acb16923db791b32616433445fb49706
         target: _blank
   - title: 'Calendar'
     id: calendar
@@ -234,9 +237,9 @@ items:
   - title: 'Editor'
     id: editor
     framework: nuxt
-    description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания; совместная работа через PartyKit и подсказки серверного ИИ.'
+    description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. Для совместной работы нужен подключённый PartyKit, для подсказок — настроенный на сервере ИИ.'
     repository: bx-shef/b24-ui-template-editor
-    revision: b5740c8f92c2249110f560100799eb9babff78ec
+    revision: 895e9eeb2a0016e24f3e0fee3ad9db376640481e
     image: /assets/templates/business/editor.webp
     uiVersion: 2.20.0
     sources:
@@ -246,5 +249,5 @@ items:
         to: https://editor.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-editor/tree/b5740c8f92c2249110f560100799eb9babff78ec
+        to: https://github.com/bx-shef/b24-ui-template-editor/tree/895e9eeb2a0016e24f3e0fee3ad9db376640481e
         target: _blank

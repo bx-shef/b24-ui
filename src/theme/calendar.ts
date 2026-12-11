@@ -45,9 +45,9 @@ export default {
     gridBody: 'grid',
     headCell: [
       'font-(--ui-font-weight-normal)',
-      'text-(--ui-color-design-plain-na-content-secondary)' // text-base-500
+      'text-description'
     ].join(' '),
-    headCellWeek: 'text-(--ui-color-design-plain-na-content-secondary)',
+    headCellWeek: 'text-description',
     cell: 'relative text-center cursor-pointer aria-disabled:cursor-not-allowed',
     cellTrigger: [
       'm-0 sm:m-0.5 relative',
@@ -74,7 +74,7 @@ export default {
     cellWeek: [
       'relative',
       'text-center',
-      'text-(--ui-color-design-plain-na-content-secondary)'
+      'text-description'
     ].join(' ')
   },
   variants: {

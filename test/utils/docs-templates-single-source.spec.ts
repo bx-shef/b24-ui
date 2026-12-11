@@ -173,13 +173,15 @@ describe('шаблоны: сборка демо по манифесту ката
     expect(workflow.match(/- 'docs\/content\/templates\.yml'/g)?.length).toBe(2)
   })
 
-  it('PR только собирает и проверяет: вход в ghcr и push — лишь на push в ветку staging', () => {
+  it('PR только собирает и проверяет: вход в ghcr и push — лишь на push в ветку main', () => {
     const jobs = (parse(workflow) as { jobs: Record<string, { if?: string, steps?: { run?: string }[] }> }).jobs
+    expect(parse(workflow).on.push.branches).toEqual(['main'])
+    expect(parse(workflow).on.pull_request.branches).toEqual(['main'])
     expect(jobs.check?.if).toBe('github.event_name == \'pull_request\'')
     expect(JSON.stringify(jobs.check)).not.toMatch(/docker (login|push)|packages: write/)
     for (const name of ['build', 'promote']) {
       expect(jobs[name]?.if, name).toContain('github.event_name == \'push\'')
-      expect(jobs[name]?.if, name).toContain('refs/heads/staging/mock-first-templates-116')
+      expect(jobs[name]?.if, name).toContain('refs/heads/main')
     }
     expect(build).not.toMatch(/docker (login|push|tag)/)
   })

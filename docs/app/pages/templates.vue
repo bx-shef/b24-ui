@@ -52,7 +52,7 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
       </div>
 
       <div class="mt-2 flex flex-wrap items-start sm:items-center gap-4">
-        <FrameworkTabs size="md" class="w-48" />
+        <FrameworkTabs />
       </div>
     </B24Container>
 

@@ -21,6 +21,7 @@
 export default defineNuxtConfig({
   modules: ['@bxshefby/b24ui-nuxt'],
   devtools: { enabled: false },
+  css: ['~/assets/css/main.css'],
   experimental: { normalizeComponentNames: true },
   compatibilityDate: '2024-07-09'
 })

@@ -260,6 +260,18 @@ name: 'toast-example'
 :toaster-duration-example
 ::
 
+### Отключение паузы при взаимодействии {#disable-pause} :badge{label="Soon" class="align-text-top"}
+
+По умолчанию таймер уведомления ставится на паузу, пока над областью уведомлений наведён курсор или стоит фокус, а также пока окно не в фокусе. Значение `true` у `toaster.disableHoverPause` или `toaster.disableWindowBlurPause` в компоненте [App](/docs/components/app/#props) оставляет таймер идущим при наведении курсора или когда окно потеряло фокус. Фокус или нажатие на уведомление по-прежнему ставят таймер на паузу.
+
+```vue [app.vue]
+<template>
+  <B24App :toaster="{ disableHoverPause: true, disableWindowBlurPause: true }">
+    <NuxtPage />
+  </B24App>
+</template>
+```
+
 ### Глобальный максимум {#change-global-max}
 
 Пропс `toaster.max` компонента [App](/docs/components/app/#props) меняет максимальное число уведомлений, показываемых одновременно.
@@ -303,7 +315,7 @@ const toaster = { expand: false }
 ```
 
 ::tip
-При наведении на уведомления стопка разворачивается, а таймер уведомлений ставится на паузу.
+При наведении на уведомления стопка разворачивается, а таймеры по умолчанию встают на паузу; значение `true` у `toaster.disableHoverPause` оставляет их идущими.
 ::
 
 ::component-example
