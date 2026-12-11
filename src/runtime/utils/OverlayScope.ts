@@ -5,6 +5,7 @@ import { FieldGroupReset } from '../composables/useFieldGroup'
 const backdropKey: InjectionKey<ComputedRef<boolean>> = Symbol('bitrix24-ui.overlay-backdrop')
 const clearBackdrop = { background: 'transparent', WebkitBackdropFilter: 'none', backdropFilter: 'none' }
 
+/** Shares backdrop visibility with nested overlays across Teleport targets and resets the surrounding field group. */
 export default defineComponent({
   name: 'OverlayScope',
   props: { backdrop: Boolean },
