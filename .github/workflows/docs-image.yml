@@ -154,6 +154,7 @@ jobs:
           for call in \
             '{"name":"b24-ui-search-components","arguments":{"search":"button"}}|components' \
             '{"name":"b24-ui-get-component","arguments":{"componentName":"Modal","sections":["theme"]}}|slots' \
+            '{"name":"b24-ui-get-documentation-page","arguments":{"path":"/docs/components/modal/"}}|**Vue:**' \
             '{"name":"b24-ui-search-icons","arguments":{"search":"корзина"}}|i-bx24-' \
             '{"name":"b24-ui-search-icons","arguments":{"query":"trash"}}|i-bx24-' \
             '{"name":"b24-ui-get-documentation-page","arguments":{"path":"/docs/getting-started/"}}|Bitrix24 UI'; do

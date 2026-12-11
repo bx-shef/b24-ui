@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from urllib.parse import unquote, urljoin, urlsplit
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, build_opener
 from xml.etree import ElementTree
 
 server = sys.argv[1].rstrip("/")
@@ -14,11 +14,22 @@ site = sys.argv[2].rstrip("/")
 internal = {urlsplit(server).netloc, urlsplit(site).netloc, "b24-ui.bx-shef.by"}
 
 
+class LocalRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if (target.scheme, target.netloc) != (urlsplit(server).scheme, urlsplit(server).netloc):
+            raise ValueError(f"Redirect outside docs image: {req.full_url} → {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+opener = build_opener(LocalRedirects())
+
+
 def get(path):
     # Keep requests inside this image even when documents advertise production.
     if not path.startswith("/") or path.startswith("//"):
         raise ValueError(f"Expected site path, got {path}")
-    with urlopen(server + path, timeout=90) as response:
+    with opener.open(server + path, timeout=90) as response:
         return response.headers.get_content_type(), response.read()
 
 
@@ -28,9 +39,10 @@ class Headings(HTMLParser):
         self.sections = set()
         self.title = []
         self.in_title = False
+        self.first_title_done = False
 
     def handle_starttag(self, tag, attrs):
-        if tag == "h1":
+        if tag == "h1" and not self.first_title_done:
             self.in_title = True
         if tag in ("h2", "h3"):
             self.sections.add(dict(attrs).get("id"))
@@ -38,6 +50,7 @@ class Headings(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "h1":
             self.in_title = False
+            self.first_title_done = True
 
     def handle_data(self, data):
         if self.in_title:
@@ -69,12 +82,17 @@ def inspect(path):
         raise ValueError(f"{raw}: expected Markdown with frontmatter")
     if re.search(r"<(?:kbd\b|component-)|\bclassName=", text):
         raise ValueError(f"{raw}: contains rendered component markup")
+    if path == "/docs/components/modal/" and not re.search(r"\*\*Vue:\*\*.*?from ['\"]vue['\"]", text, re.S):
+        raise ValueError(f"{raw}: missing Vue example with imports")
+    if path == "/docs/components/table-wrapper/" and not re.search(r"^ +<table>", text, re.M):
+        raise ValueError(f"{raw}: missing HTML table in the code example")
     html = Headings()
     html.feed(get(path)[1].decode())
     prose = "\n".join(prose_lines(text))
     title = re.search(r"^# (.+)$", prose, re.M)
-    if not title or not "".join(html.title).strip():
-        raise ValueError(f"{path}: missing HTML or Markdown title")
+    html_title = "".join(html.title).strip()
+    if not title or not (html_title + " ").startswith(title[1] + " "):
+        raise ValueError(f"{path}: Markdown title {title and title[1]!r} differs from HTML {html_title!r}")
     anchors = set(re.findall(r'<a id="([^"]+)"></a>', prose))
     # These are the public component API sections. Examples inside live previews
     # may render additional headings of their own which are not article sections.
@@ -89,6 +107,10 @@ def inspect(path):
     return raw, anchors, links
 
 
+full = get("/llms-full.txt")[1].decode()
+table = re.search(r"^# TableWrapper$", full, re.M)
+if not table or not re.search(r"<template>\n  +<B24", full[table.end():]):
+    sys.exit("llms-full.txt: TableWrapper heading or indented Vue template missing")
 index = get("/llms.txt")[1].decode()
 indexed = set(re.findall(r"/raw/docs/[^)\s]+\.md", index))
 sitemap = ElementTree.fromstring(get("/sitemap.xml")[1])
