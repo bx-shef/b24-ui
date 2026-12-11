@@ -330,7 +330,7 @@ function emitItemHandler(event: any): string {
     })
     result += `   */\n`
   }
-  result += `  ${event.name}: (payload: ${payloadType}) => void;\n`
+  result += `  ${JSON.stringify(event.name)}: (payload: ${payloadType}) => void;\n`
   return result
 }
 
@@ -463,7 +463,7 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
 
   visitAndReplace(doc, 'component-props', (node) => {
     const attributes = node[1] as Record<string, string>
-    const mdcSpecificName = attributes?.name
+    const mdcSpecificName = attributes.slug ?? attributes.name
     const isProse = parseBoolean(attributes[':prose'])
 
     const finalComponentName = mdcSpecificName ? camelCase(mdcSpecificName) : componentName
@@ -475,7 +475,9 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
     const interfaceName = isProse ? `Prose${pascalCaseName}Props` : `${pascalCaseName}Props`
     const interfaceDescription = `Props for the ${isProse ? 'Prose' : ''}${pascalCaseName} component`
 
+    const ignore: string[] = attributes[':ignore'] ? json5.parse(attributes[':ignore']) : []
     const componentProps = compactProps(Object.values(componentMeta.props), getDefaultVariants(finalComponentName, isProse))
+      .filter(prop => !ignore.includes(prop.name))
 
     let interfaceCode: string
     if (pascalCaseName !== 'Link' && hasLinkPassthrough(componentProps)) {

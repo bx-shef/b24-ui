@@ -37,11 +37,14 @@ class Headings(HTMLParser):
     def __init__(self):
         super().__init__()
         self.sections = set()
+        self.props = set()
         self.title = []
         self.in_title = False
         self.first_title_done = False
 
     def handle_starttag(self, tag, attrs):
+        if tag == "tr" and "data-doc-prop" in dict(attrs):
+            self.props.add(dict(attrs)["data-doc-prop"])
         if tag == "h1" and not self.first_title_done:
             self.in_title = True
         if tag in ("h2", "h3"):
@@ -88,6 +91,16 @@ def inspect(path):
         raise ValueError(f"{raw}: missing HTML table in the code example")
     html = Headings()
     html.feed(get(path)[1].decode())
+    if path == "/docs/components/button/":
+        interface = re.search(r"^interface ButtonProps \{(.*?)^}", text, re.M | re.S)
+        props = set(re.findall(r"^  ([\w$]+)\??:", interface[1], re.M)) if interface else set()
+        if not {"href", "form", "color"} <= props or props != html.props:
+            raise ValueError(f"{path}: differing HTML and Markdown props: {html.props ^ props}")
+    if path == "/docs/components/modal/":
+        interface = re.search(r"^interface ModalEmits \{(.*?)^}", text, re.M | re.S)
+        events = {"after:leave", "after:enter", "close:prevent", "update:open"}
+        if not interface or not events <= set(re.findall(r'^  "([^"]+)":', interface[1], re.M)):
+            raise ValueError(f"{raw}: missing quoted Modal event keys")
     prose = "\n".join(prose_lines(text))
     title = re.search(r"^# (.+)$", prose, re.M)
     html_title = "".join(html.title).strip()

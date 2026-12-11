@@ -4,43 +4,16 @@ import { upperFirst, camelCase, kebabCase } from 'scule'
 import type { ComponentMeta } from 'vue-component-meta'
 import * as theme from '#build/b24ui'
 
-const props = withDefaults(defineProps<{
+const props = defineProps<{
+  name?: string
   slug?: string
   ignore?: string[]
   prose?: boolean
-}>(), {
-  ignore: () => [
-    'activeClass',
-    'inactiveClass',
-    'exactActiveClass',
-    'ariaCurrentValue',
-    'href',
-    'rel',
-    'noRel',
-    'prefetch',
-    'prefetchOn',
-    'noPrefetch',
-    'prefetchedClass',
-    'replace',
-    'exact',
-    'exactQuery',
-    'exactHash',
-    'external',
-    'onClick',
-    'viewTransition',
-    'enterKeyHint',
-    'form',
-    'formaction',
-    'formenctype',
-    'formmethod',
-    'formnovalidate',
-    'formtarget'
-  ]
-})
+}>()
 
 const route = useRoute()
 
-const camelName = camelCase(props.slug ?? route.path.split('/').filter(Boolean).pop() ?? '')
+const camelName = camelCase(props.slug ?? props.name ?? route.path.split('/').filter(Boolean).pop() ?? '')
 const componentName = props.prose ? `Prose${upperFirst(camelName)}` : `B24${upperFirst(camelName)}`
 
 const componentTheme = ((props.prose ? theme.prose : theme) as any)[camelName]
@@ -132,7 +105,7 @@ const metaProps: ComputedRef<ComponentMeta['props']> = computed(() => {
       </ProseTr>
     </ProseThead>
     <ProseTbody>
-      <ProseTr v-for="prop in metaProps" :key="prop.name">
+      <ProseTr v-for="prop in metaProps" :key="prop.name" :data-doc-prop="prop.name">
         <ProseTd>
           <ProseCode>
             {{ prop.name }}
