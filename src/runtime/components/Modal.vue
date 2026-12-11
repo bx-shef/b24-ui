@@ -164,7 +164,7 @@ const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate()
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {}) })({
   transition: props.transition,
   fullscreen: props.fullscreen,
-  overlayBlur: props.overlayBlur,
+  overlayBlur: props.overlay ? props.overlayBlur : 'off',
   overlay: props.overlay,
   scrollable: props.scrollable,
   sheet: props.sheet,

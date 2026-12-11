@@ -70,6 +70,23 @@ describe('Modal', () => {
     }
   })
 
+  it.each(['on', 'auto'] as const)('keeps scroll without parent blur when overlay is disabled (%s)', async (overlayBlur) => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { open: true, portal: false, scrollable: true, overlay: false, overlayBlur, title: 'Parent' },
+      slots: { body: () => h(Slideover, { open: true, portal: false, overlayBlur: 'on', title: 'Child' }) }
+    })
+
+    try {
+      const [parent, child] = wrapper.findAll('[data-slot="overlay"]')
+      expect(parent!.classes()).toContain('overflow-y-auto')
+      expect(parent!.classes().join(' ')).not.toContain('backdrop-blur')
+      expect(child!.classes()).toContain('backdrop-blur-sm')
+      expect(child!.element.getAttribute('style') || '').not.toContain('background: transparent')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Modal, {
       props: {
