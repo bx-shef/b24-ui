@@ -20,7 +20,7 @@ definePageMeta({
 const { enabled: chatEnabled, open: chatOpen, ask } = useChat()
 const { track } = useAnalytics()
 
-const { data: page } = await useAsyncData(kebabCase(pageUrl), () => queryCollection('docs').path(pageUrl).first())
+const { data: page } = await useAsyncData(kebabCase(pageUrl), () => queryCollection('docs').where('extension', '=', 'md').path(pageUrl).first())
 if (!page.value) {
   throw createError({ status: 404, statusText: 'Страница не найдена', fatal: true })
 }

@@ -221,7 +221,7 @@ name: 'chat-prompt-speech-recognition-example'
 ---
 ::
 
-### С очередью сообщений {#with-queued-messages} :badge{label="2.18+" class="align-text-top"}
+### С очередью сообщений :badge{label="2.18+" class="align-text-top"} {#with-queued-messages}
 
 По умолчанию AI SDK не ставит сообщения в очередь: вызов `sendMessage` во время ответа запускает второй запрос рядом с текущим. С пропсом `status` `B24ChatPrompt` игнорирует отправку, пока чат в статусе `submitted` или `streaming`. Чтобы сохранить такие сообщения, привяжите `v-model:queue`: промпт покажет очередь панелью над собой, где пользователь может отправить сообщение сразу, изменить или удалить его, а следующее вы отправляете, когда чат снова станет `ready`.
 

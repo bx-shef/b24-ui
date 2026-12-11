@@ -55,7 +55,7 @@ defineShortcuts({
            С xl, а не с lg: на 1024 px полная кнопка вместе с меню и переключателем выталкивала GitHub за край (контракт сайтов, #193) -->
       <B24ContentSearchButton class="hidden xl:flex" :collapsed="false" size="sm" />
       <B24Tooltip text="Поиск" :kbds="['meta', 'K']" ignore-non-keyboard-focus>
-        <B24ContentSearchButton class="xl:hidden" />
+        <B24ContentSearchButton class="xl:hidden pointer-coarse:min-h-11 pointer-coarse:min-w-11" />
       </B24Tooltip>
 
       <ClientOnly>
@@ -64,16 +64,18 @@ defineShortcuts({
             color="air-selection"
             icon="i-bx24-outline-ai-stars"
             aria-label="Спросить AI"
+            class="pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             @click="toggleChat"
           />
         </B24Tooltip>
       </ClientOnly>
 
-      <B24ColorModeButton />
+      <B24ColorModeButton class="pointer-coarse:min-h-11 pointer-coarse:min-w-11" />
 
       <div class="hidden sm:flex flex-nowrap flex-row items-center justify-end gap-3">
         <B24Button
           aria-label="Bitrix24 UI на GitHub"
+          class="pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           icon="i-bx24-social-github"
           :to="config.public.gitUrl"
           target="_blank"

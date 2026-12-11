@@ -127,6 +127,9 @@ jobs:
           check 200 localhost:3000/sitemap.xml
           check 200 localhost:3000/docs/getting-started/
           check 200 localhost:3000/raw/docs/getting-started.md
+          check 404 localhost:3000/raw/net-takoj-stranicy.md
+          check 404 localhost:3000/raw/docs/components/.navigation.md
+          check 404 localhost:3000/docs/components/.navigation/
           check 200 localhost:3000/__nuxt_content/docs/sql_dump.txt
           # песочница на /play/ (playgrounds/repl): страница, её сборка и ресурсы из index.html отдаются тем же сервером
           check 200 localhost:3000/play/
@@ -151,6 +154,7 @@ jobs:
           for call in \
             '{"name":"b24-ui-search-components","arguments":{"search":"button"}}|components' \
             '{"name":"b24-ui-get-component","arguments":{"componentName":"Modal","sections":["theme"]}}|slots' \
+            '{"name":"b24-ui-get-documentation-page","arguments":{"path":"/docs/components/modal/"}}|**Vue:**' \
             '{"name":"b24-ui-search-icons","arguments":{"search":"корзина"}}|i-bx24-' \
             '{"name":"b24-ui-search-icons","arguments":{"query":"trash"}}|i-bx24-' \
             '{"name":"b24-ui-get-documentation-page","arguments":{"path":"/docs/getting-started/"}}|Bitrix24 UI'; do
@@ -171,6 +175,9 @@ jobs:
           docker exec docs node -e "fetch('http://127.0.0.1:3000/llms.txt').then(r => process.exit(r.ok ? 0 : 1))"
           # работает не от root
           [ "$(docker exec docs id -un)" = node ]
+
+      - name: Паритет HTML и Markdown, ссылки и якоря
+        run: python3 test/smoke/docs-markdown.py http://127.0.0.1:3000 "$SITE_URL"
 
       - name: Закрытый предпросмотр шаблона
         shell: bash
