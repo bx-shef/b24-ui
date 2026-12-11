@@ -32,7 +32,7 @@ export default {
     root: [
       'font-[family-name:var(--ui-font-family-primary)]'
     ].join(' '),
-    header: 'flex items-center justify-between',
+    header: 'flex items-center justify-between pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&>button]:min-w-11',
     body: 'flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0',
     heading: [
       'flex-1 min-w-0',
@@ -79,7 +79,10 @@ export default {
   },
   variants: {
     color: {
-      'air-primary': { root: 'style-filled' },
+      'air-primary': {
+        root: 'style-filled',
+        cellTrigger: '[--b24ui-color:var(--b24ui-calendar-primary-content,var(--ui-color-base-black-fixed))]'
+      },
       'air-primary-success': { root: 'style-filled-success' },
       'air-primary-alert': { root: 'style-filled-alert' },
       'air-primary-copilot': { root: 'style-filled-copilot' },

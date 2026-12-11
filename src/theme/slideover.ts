@@ -17,29 +17,29 @@ export default {
     content: [
       'base-mode',
       'fixed',
-      'bg-(--ui-color-gray-05) dark:bg-(--ui-color-base-black-fixed)',
+      'bg-(--ui-color-gray-05) dark:bg-(--ui-color-bg-content-primary)',
       'sm:shadow-lg',
       'flex flex-col focus:outline-none',
       'h-full'
     ].join(' '),
     header: [
-      'py-5 px-5',
+      'shrink-0 py-4 px-4 sm:px-6',
       'flex items-center gap-x-3 gap-y-1.5'
       // 'overflow-hidden'
     ].join(' '),
     wrapper: '',
     body: [
       'w-full min-h-0',
-      'flex-1 overflow-y-auto pb-2.5 px-5'
+      'flex-1 overflow-y-auto px-4 sm:px-6'
     ].join(' '),
     footer: [
       'mt-auto shrink-0',
       'base-mode',
       'bg-(--ui-color-bg-content-primary)',
-      'flex items-center justify-center gap-2.5', //
+      'flex flex-wrap items-center justify-end gap-3', //
       'border-t border-t-1 border-t-(--ui-color-divider-less)',
       'shadow-top-md',
-      'py-[13px] px-[13px]' //  pr-(--scrollbar-width)
+      'p-4 sm:p-6' //  pr-(--scrollbar-width)
     ].join(' '),
     title: [
       'font-[family-name:var(--ui-font-family-primary)]',
@@ -53,12 +53,12 @@ export default {
       'text-description',
       'text-(length:--ui-font-size-sm)'
     ].join(' '),
-    close: 'absolute',
+    close: 'absolute pointer-coarse:min-h-11 pointer-coarse:min-w-11',
     safeList
   },
   variants: {
     useFooter: {
-      true: ''
+      false: { body: 'pb-4 sm:pb-6' }
     },
     overlayBlur: {
       auto: {
@@ -77,14 +77,14 @@ export default {
       },
       right: {
         content: '', // sm:rounded-t-none
-        header: 'py-1 min-h-(--b24ui-header-height)'
+        header: 'min-h-(--b24ui-header-height)'
       },
       bottom: {
         content: ''
       },
       left: {
         content: '', // sm:rounded-t-none
-        header: 'py-1 min-h-(--b24ui-header-height)'
+        header: 'min-h-(--b24ui-header-height)'
       }
     },
     inset: {
@@ -108,9 +108,7 @@ export default {
           'max-md:w-full! max-md:h-[calc(100dvh-2rem)]! max-md:max-h-full!',
           'max-md:rounded-t-[18px]! max-md:rounded-b-none!'
         ].join(' '),
-        // without `#footer` the body is the last zone and keeps clear of the home indicator
-        body: 'max-md:pb-[max(0.625rem,env(safe-area-inset-bottom))]',
-        footer: 'max-md:pb-[max(13px,env(safe-area-inset-bottom))]'
+        footer: 'max-md:flex-col max-md:items-stretch max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]'
       }
     }
   },
@@ -249,11 +247,11 @@ export default {
     // endregion ////
     // region sheet (#298) ////
     {
-      // The footer owns the safe area when present.
+      // Without a footer the body owns the bottom inset.
       sheet: true,
-      useFooter: true,
+      useFooter: false,
       class: {
-        body: 'max-md:pb-2.5!'
+        body: 'max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]'
       }
     },
     {
@@ -279,6 +277,7 @@ export default {
   defaultVariants: {
     side: 'bottom',
     overlayBlur: 'off',
-    sheet: true
+    sheet: true,
+    useFooter: false
   }
 }

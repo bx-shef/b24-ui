@@ -175,6 +175,7 @@
   .edge-light {
     --ui-color-accent-main-primary: #4b3cd0;
     --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
+    --b24ui-calendar-primary-content: var(--ui-color-base-white-fixed);
     --ui-color-accent-main-primary-alt: #3e30b8;
     --ui-color-accent-main-link: #4b3cd0;
     --ui-color-accent-main-link-underline: #4b3cd04d;
@@ -185,6 +186,7 @@
   .dark {
     --ui-color-accent-main-primary: #4b3cd0;
     --b24ui-btn-filled-background: var(--ui-color-accent-main-primary);
+    --b24ui-calendar-primary-content: var(--ui-color-base-white-fixed);
     --ui-color-accent-main-primary-alt: #5a4be0;
     --ui-color-accent-main-link: #a9b4ff;
     --ui-color-accent-main-link-underline: #a9b4ff4d;
@@ -215,6 +217,7 @@
 
   .base-mode {
     --b24ui-btn-filled-background: initial;
+    --b24ui-calendar-primary-content: initial;
   }
 
   /*
