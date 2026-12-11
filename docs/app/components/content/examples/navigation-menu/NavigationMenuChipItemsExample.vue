@@ -71,7 +71,7 @@ const isPopover = ref(false)
 <template>
   <div class="flex flex-col items-center gap-[4px]">
     <div class="flex flex-row flex-wrap items-center justify-center gap-[4px]">
-      <B24Select v-model="orientation" :items="['horizontal', 'vertical']" class="min-w-[175px]" />
+      <B24Select v-model="orientation" aria-label="Ориентация меню" :items="['horizontal', 'vertical']" class="min-w-[175px]" />
       <B24Switch v-model="isCollapsed" label="collapsed" />
       <B24Switch v-model="isPopover" label="popover" />
     </div>
