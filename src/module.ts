@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'pathe'
-import type { HookResult, ModuleDependencies, Nuxt } from '@nuxt/schema'
+import type { HookResult, ModuleDependencies, Nuxt, NuxtConfig } from '@nuxt/schema'
 import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
 import { defu } from 'defu'
 import { icons as bx24 } from '@bxshefby/icons-json'
-import { createResolver, defineNuxtModule, useNuxt, addComponentsDir, addImports, addImportsDir, addPlugin, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL, getLayerDirectories } from '@nuxt/kit'
+import { createResolver, defineNuxtModule, useNuxt, addComponentsDir, addImports, addImportsDir, addPlugin, addTemplate, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL, getLayerDirectories } from '@nuxt/kit'
 import type { Bitrix24UIESLintOptions } from './utils/eslint'
 import { registersESLintConfig } from './utils/eslint'
 import { addTemplates } from './templates'
@@ -161,6 +161,17 @@ declare module '#app' {
   }
 }
 
+// c12 merges nullable settings before Kit installs modules. Read the same
+// sources in priority order so an explicit opt-out can override a layer key.
+function configuredStorageKey(nuxt: Nuxt, section: 'appConfig' | 'b24ui') {
+  const loadOptions = nuxt.options._loadOptions as { overrides?: NuxtConfig }
+  const sources = [loadOptions.overrides, ...nuxt.options._layers.map(layer => layer.config), nuxt.options]
+  for (const source of sources) {
+    const config = source?.[section]
+    if (config && config.colorModeStorageKey !== undefined) return config.colorModeStorageKey
+  }
+}
+
 const disabledStorage = new WeakSet<Nuxt>()
 
 const nuxtModule = defineNuxtModule<ModuleOptions>({
@@ -264,6 +275,7 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
     appConfig.colorModeInitialValue ??= options.colorModeInitialValue ?? defaultOptions.colorModeInitialValue
     appConfig.colorModeTypeLight ??= options.colorModeTypeLight ?? defaultOptions.colorModeTypeLight
     // null intentionally disables persistence.
+    if (configuredStorageKey(nuxt, 'appConfig') === null) appConfig.colorModeStorageKey = null
     if (appConfig.colorModeStorageKey === undefined) {
       appConfig.colorModeStorageKey = options.colorModeStorageKey === undefined ? defaultOptions.colorModeStorageKey : options.colorModeStorageKey
     }
@@ -300,22 +312,32 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
       nuxt.options.postcss.plugins['@tailwindcss/postcss'] = {}
     }
 
-    // Nuxt merges app.config files with defu, which skips null. Restore an
-    // explicitly disabled key from the highest-priority file in this Nuxt app.
-    addPluginTemplate({
+    // Merge the file layers just as Nuxt does. A function override survives
+    // defuFn's final merge with inlineConfig and can deliberately return null.
+    const fileConfig = addTemplate({
       filename: 'b24ui-color-mode-config.mjs',
+      write: true,
       getContents: ({ app }) => `
-import { defineNuxtPlugin, useAppConfig } from '#app'
+import { defuFn } from ${JSON.stringify(fileURLToPath(import.meta.resolve('defu')))}
 ${app.configs.map((id, i) => `import layer${i} from ${JSON.stringify(id)}`).join('\n')}
-export default defineNuxtPlugin({
-  name: 'b24ui-color-mode-config',
-  enforce: 'pre',
-  setup() {
-    const config = [${app.configs.map((_, i) => `layer${i}`).join(', ')}].find(layer => layer.colorModeStorageKey !== undefined)
-    if (config?.colorModeStorageKey === null) useAppConfig().colorModeStorageKey = null
-  }
-})
+const layers = [${app.configs.map((_, i) => `layer${i}`).join(', ')}]
+const config = defuFn(...layers)
+if (layers.find(layer => layer.colorModeStorageKey !== undefined)?.colorModeStorageKey === null) {
+  config.colorModeStorageKey = () => null
+}
+export default config
 `
+    })
+    nuxt.hook('app:templates', (app) => {
+      if (!app.configs.length) return
+      app.templates = app.templates.map((template) => {
+        if (template.filename !== 'app.config.mjs' || !template.getContents) return template
+        const getContents = template.getContents
+        return {
+          ...template,
+          getContents: context => getContents({ ...context, app: { ...context.app, configs: [fileConfig.dst] } })
+        }
+      })
     })
     addPlugin({ src: resolve('./runtime/plugins/colors') })
     addPlugin({ src: resolve('./runtime/plugins/ui-version') })
@@ -422,8 +444,7 @@ export default defineNuxtPlugin({
 // Nuxt Kit resolves module options with defu before setup; capture an explicit
 // null from either public form before it can fall through to the default key.
 export default Object.assign((inline: ModuleOptions = {}, nuxt = useNuxt()) => {
-  const configured = nuxt.options.b24ui || {}
-  const key = inline.colorModeStorageKey !== undefined ? inline.colorModeStorageKey : configured.colorModeStorageKey
+  const key = inline.colorModeStorageKey !== undefined ? inline.colorModeStorageKey : configuredStorageKey(nuxt, 'b24ui')
   if (key === null) disabledStorage.add(nuxt)
   return nuxtModule(inline, nuxt)
 }, nuxtModule)

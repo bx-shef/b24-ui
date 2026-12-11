@@ -1,5 +1,5 @@
 import { useColorMode as useColorModeVueUse } from '@vueuse/core'
-import { useAppConfig } from '#imports'
+import appConfig from '#build/app.config'
 import { isColorModeApplied } from '../../utils/color-mode'
 
 /**
@@ -7,7 +7,6 @@ import { isColorModeApplied } from '../../utils/color-mode'
  * @memo We not use `@nuxtjs/color-mode`
  */
 export const useColorMode = () => {
-  const appConfig = useAppConfig()
   if (!appConfig.colorMode) {
     return {
       forced: true

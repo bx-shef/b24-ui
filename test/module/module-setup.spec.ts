@@ -88,6 +88,14 @@ describe('module setup()', () => {
     expect(tuple.colorModeStorageKey).toBeNull()
   })
 
+  it('honours storage opt-outs above an inherited key', { timeout: 60_000 }, async () => {
+    const layer = fileURLToPath(new URL('./fixture-color-layer', import.meta.url))
+    for (const section of ['b24ui', 'appConfig']) {
+      const { appConfig } = await loadFixture({ extends: [layer], [section]: { colorModeStorageKey: null } })
+      expect(appConfig.colorModeStorageKey).toBeNull()
+    }
+  })
+
   it('threads `theme.prefix` into the app config', { timeout: 60_000 }, async () => {
     // `appConfig.version` and `appConfig.b24ui` are written by adjacent lines
     // of the same `setup()`, so a version-only spec would pass against a
