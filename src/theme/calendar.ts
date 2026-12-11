@@ -50,7 +50,7 @@ export default {
     headCellWeek: 'text-description',
     cell: 'relative text-center cursor-pointer aria-disabled:cursor-not-allowed',
     cellTrigger: [
-      'm-0 sm:m-0.5 relative',
+      'm-0 sm:m-0.5 relative sm:pointer-coarse:min-h-11 sm:pointer-coarse:min-w-11',
       'flex items-center justify-center',
       'whitespace-nowrap',
       'focus-visible:ring-2 focus:outline-none',
