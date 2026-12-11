@@ -9,6 +9,7 @@
 #                so rotating the key with a plain rerun does not close or reset the demo.
 # --key-stdin    read the key from standard input instead of the terminal (tests and automation only).
 # --partykit-host  NUXT_PUBLIC_PARTYKIT_HOST for Editor (a host without scheme and path, with WSS).
+set +x
 set -Eeuo pipefail
 umask 077
 dir=${B24_TEMPLATES_DIR:-/home/bitrix/b24-ui-templates}
@@ -56,7 +57,7 @@ if [[ -n $key_stdin ]]; then read -r key || true; else read -rsp 'DeepSeek API k
 [[ $key =~ ^[A-Za-z0-9._-]{16,256}$ ]] || { echo 'The key does not look like an API key' >&2; exit 2; }
 
 # The key goes to curl through stdin config, not through the argument list.
-models=$(printf 'header = "Authorization: Bearer %s"\n' "$key" | curl -fsS --max-time 20 -K - "$base/models") ||
+models=$(printf 'header = "Authorization: Bearer %s"\n' "$key" | curl -q -fsS --max-time 20 -K - "$base/models") ||
   { echo 'DeepSeek rejected the key or the models list is unreachable (HTTP error above)' >&2; exit 1; }
 printf '%s' "$models" | jq -e --arg m "$model" '.data | map(.id) | index($m) != null' >/dev/null || {
   echo "Model $model is not in the account list. Available:" >&2
