@@ -31,7 +31,9 @@ export default defineEventHandler(async (event) => {
 
   let page: PageCollectionItemBase | null = null
   for (const collection of _collections) {
-    page = await queryCollection(event, collection as keyof Collections).path(path).first() as PageCollectionItemBase | null
+    const query = queryCollection(event, collection as keyof Collections).path(path)
+    if (collection === 'docs') query.where('extension', '=', 'md')
+    page = await query.first() as PageCollectionItemBase | null
     if (page) break
   }
 

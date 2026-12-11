@@ -86,7 +86,7 @@ props:
 
 - `label?: string`{lang="ts-type"}
 - [`type?: "label" | "separator" | "item"`{lang="ts-type"}](#with-items-type)
-- [`icon?: IconProp`{lang="ts-type"}](#with-icons-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icon-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`color?: SelectMenu['color']`{lang="ts-type"}](#with-colors-items)
 - [`chip?: ChipProps`{lang="ts-type"}](#with-chip-in-items)
