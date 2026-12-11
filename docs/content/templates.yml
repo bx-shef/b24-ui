@@ -23,7 +23,7 @@ items:
     framework: nuxt
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
-    revision: 37c7505777ba586dbc629f25453818c1e9d9bb12
+    revision: 16be53bafbe2d802b9c4b1ad0147c00522df42bf
     image: /assets/templates/business/starter.webp
     uiVersion: 2.20.0
     sources:
@@ -40,14 +40,14 @@ items:
         to: https://starter.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter/tree/37c7505777ba586dbc629f25453818c1e9d9bb12
+        to: https://github.com/bx-shef/b24-ui-template-starter/tree/16be53bafbe2d802b9c4b1ad0147c00522df42bf
         target: _blank
   - title: 'Starter'
     id: starter-vue
     framework: vue
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
-    revision: c3d70d83de9414d4132d1d956f3bd8fb87dae142
+    revision: 59d3fa3a2379c020cc3c348087cb3194e38e267c
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -64,7 +64,7 @@ items:
         to: https://starter-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/c3d70d83de9414d4132d1d956f3bd8fb87dae142
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/59d3fa3a2379c020cc3c348087cb3194e38e267c
         target: _blank
   - title: 'Dashboard'
     id: dashboard
@@ -119,7 +119,7 @@ items:
     framework: nuxt
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
-    revision: af2d8f63d294f27b79276e8ac62509a2d4fcc9fe
+    revision: 2fc4c91b555baf992065051d526f9a6660515a07
     image: /assets/templates/business/docs.webp
     uiVersion: 2.20.0
     sources:
@@ -129,7 +129,7 @@ items:
         to: https://docs.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-docs/tree/af2d8f63d294f27b79276e8ac62509a2d4fcc9fe
+        to: https://github.com/bx-shef/b24-ui-template-docs/tree/2fc4c91b555baf992065051d526f9a6660515a07
         target: _blank
   - title: 'Landing'
     id: landing

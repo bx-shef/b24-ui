@@ -13,6 +13,7 @@ image="ghcr.io/$source_repository:$GITHUB_SHA"
 target=nuxt
 case "$site" in
   chat|chat-vue|editor) target=chat ;;
+  starter-vue) target=starter-vue ;;
   *-vue) target=vue ;;
 esac
 
@@ -65,6 +66,12 @@ jq -e --arg sourceRepository "$source_repository" '
   and .sourceRepository == $sourceRepository and .sourceSha == env.SOURCE_SHA
   and .runId == env.GITHUB_RUN_ID
 ' "$context/served-build.json" >/dev/null || { echo 'template-build.json mismatch:' >&2; cat "$context/served-build.json" >&2; exit 1; }
+if [[ $site == starter-vue ]]; then
+  test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/audit-missing-page")" = 404
+  curl -fsS "$url/mock-first" | grep -qi '<html'
+  curl -fsSI "$url/llms.txt" | grep -qi '^content-type: text/plain; charset=utf-8'
+fi
+
 if [[ $site == landing ]]; then
   curl -fsSL "$url/offers?segment=existing" -o "$context/offers.html"
   grep -Fq 'Монтаж кухни со скидкой до 20%' "$context/offers.html"
