@@ -4,7 +4,7 @@ import { ref, computed, watchEffect } from 'vue'
 import { Repl, useStore, useVueImportMap } from '@vue/repl'
 import { useClipboard } from '@vueuse/core'
 import CodeMirror from '@vue/repl/codemirror-editor'
-import GraduationCapIcon from '@bitrix24/b24icons-vue/outline/GraduationCapIcon'
+import cornflowerUrl from '../../../docs/public/favicon.svg?url'
 import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import ShareIcon from '@bitrix24/b24icons-vue/outline/ShareIcon'
 import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
@@ -208,7 +208,7 @@ const previewOptions = {
     '<link rel="stylesheet" href="./bitrix24-b24ui.css">',
     '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>',
     '<style type="text/tailwindcss">@layer base { .light, :root { --air-theme-bg-color: #ffffff; } .dark { --air-theme-bg-color: #000000; } }</style>',
-    '<style>#app { isolation: isolate; }</style>'
+    '<style>#app { isolation: isolate; box-sizing: border-box; padding: clamp(12px, 2vw, 16px); }</style>'
   ].join(''),
   customCode: {
     importCode: `import b24Ui, { ${composables.join(', ')} } from '@bitrix24/b24ui-builtin'\nimport { h } from 'vue'\n${composables.map(name => `window.${name} = ${name}`).join('\n')}`,
@@ -220,9 +220,11 @@ const previewOptions = {
 <template>
   <B24App :locale="ru">
     <div class="h-dvh flex flex-col">
-      <B24Header title="Песочница Bitrix24 UI" :b24ui="{ container: 'max-w-full' }">
+      <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
         <template #left>
-          <Logo class="w-auto h-6 shrink-0" />
+          <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
+            <img :src="cornflowerUrl" alt="" width="32" height="32">
+          </a>
         </template>
 
         <template #right>
@@ -237,21 +239,13 @@ const previewOptions = {
             />
           </B24Tooltip>
 
-          <B24Button
-            aria-label="Документация Bitrix24 UI"
-            color="air-tertiary-no-accent"
-            to="../"
-            target="_blank"
-            :icon="GraduationCapIcon"
-            size="sm"
-          />
           <B24ColorModeButton />
 
           <B24Tooltip text="Открыть на GitHub">
             <B24Button
               aria-label="Bitrix24 UI на GitHub"
               color="air-tertiary-no-accent"
-              to="https://github.com/bitrix24/b24ui"
+              to="https://github.com/bx-shef/b24-ui"
               target="_blank"
               :icon="GitHubIcon"
               size="sm"
