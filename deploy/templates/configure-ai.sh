@@ -72,7 +72,7 @@ set_env() { # file KEY=value ...: replace the listed keys (and the old endpoint/
   for name in CHAT_BASE_URL CHAT_MODELS "${@%%=*}"; do pattern+="${pattern:+|}$name"; done
   tmp=$(mktemp "$file.XXXXXX")
   tmps+=("$tmp")
-  { grep -Ev "^[[:space:]]*(export[[:space:]]+)?(${pattern})=" "$file" || true; printf '%s\n' "$@"; } > "$tmp"
+  { grep -Ev "^[[:space:]]*(export[[:space:]]+)?(${pattern})[[:space:]]*([=:]|#|$)" "$file" || true; printf '%s\n' "$@"; } > "$tmp"
   chmod 600 "$tmp"
   mv "$tmp" "$file"
 }
@@ -100,8 +100,8 @@ if [[ $public == 1 ]]; then
   check editor /api/provider '.enabled == true and .requiresToken == false'
 else
   check chat /api/model '.configured == true and .requiresToken == true'
-  check chat-vue /api/provider '.configured == true and (.publicAccess // false) == false'
-  check editor /api/provider '.enabled == true and (.requiresToken // true) == true'
+  check chat-vue /api/provider '.configured == true and .publicAccess == false'
+  check editor /api/provider '.enabled == true and .requiresToken == true'
 fi
 ((failed == 0)) || { echo 'Some checks failed; env files are already updated, rerun after fixing.' >&2; exit 1; }
 echo 'Settings applied. Ask for a real answer in each demo to finish the check (the key is only in the env files).'

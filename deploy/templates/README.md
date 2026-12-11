@@ -44,7 +44,9 @@ Editor использует тот же серверный образ с соб�
 
    ```sh
    cd /home/bitrix/b24-ui-templates
-   curl -fsSLO https://raw.githubusercontent.com/bx-shef/b24-ui/main/deploy/templates/configure-ai.sh
+   read -r -p "SHA согласованной ревизии b24-ui: " revision
+   [[ $revision =~ ^[0-9a-f]{40}$ ]] || exit 1
+   curl -fsSLo configure-ai.sh "https://raw.githubusercontent.com/bx-shef/b24-ui/$revision/deploy/templates/configure-ai.sh" || exit 1
    bash configure-ai.sh --public
    ```
 

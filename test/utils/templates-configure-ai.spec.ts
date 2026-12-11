@@ -23,7 +23,7 @@ function sandbox(models = '{"data":[{"id":"deepseek-flash"},{"id":"deepseek-v4-p
   const log = join(root, 'stub.log')
   writeFileSync(join(dir, 'compose.yml'), '')
   for (const site of ['chat', 'chat-vue', 'editor']) {
-    writeFileSync(join(dir, `${site}.env`), 'CHAT_OPERATOR_TOKEN=keep&me\nCHAT_BASE_URL=https://old.example/v1\nexport CHAT_MODELS=a,b\nOTHER=a|b\\c')
+    writeFileSync(join(dir, `${site}.env`), 'CHAT_OPERATOR_TOKEN=keep&me\nCHAT_BASE_URL = https://old.example/v1\nCHAT_BASE_URL\nexport CHAT_MODELS=a,b\nOTHER=a|b\\c')
   }
   writeFileSync(join(bin, 'docker'), '#!/bin/sh\necho "docker $*" >> "$STUBLOG"\n')
   const json = (site: string, fallback: string) => JSON.stringify(answers[site] ?? fallback)
@@ -51,7 +51,13 @@ esac
     }
   })
   const env = (site: string) => readFileSync(join(dir, `${site}.env`), 'utf-8')
-  const stub = () => { try { return readFileSync(log, 'utf-8') } catch { return '' } }
+  const stub = () => {
+    try {
+      return readFileSync(log, 'utf-8')
+    } catch {
+      return ''
+    }
+  }
   return { run, env, stub, proxy, dir }
 }
 
@@ -113,6 +119,18 @@ describe('templates configure-ai.sh', () => {
     expect(res.stderr).toContain('FAIL chat-vue.templates.bx-shef.by/api/provider')
     expect(res.stdout).toContain('OK chat.templates.bx-shef.by/api/model')
     expect(res.stdout).toContain('OK editor.templates.bx-shef.by/api/provider')
+  })
+
+  it.skipIf(!hasTools)('requires explicit closed flags from all three demos in private mode', () => {
+    const responses = {
+      'chat': '{"configured":true,"requiresToken":true}',
+      'chat-vue': '{"configured":true,"publicAccess":false}',
+      'editor': '{"enabled":true,"requiresToken":true}'
+    }
+    expect(sandbox(undefined, responses).run(['--no-public']).status).toBe(0)
+    for (const editor of ['{"enabled":true,"requiresToken":false}', '{"enabled":true}']) {
+      expect(sandbox(undefined, { ...responses, editor }).run(['--no-public']).status).toBe(1)
+    }
   })
 
   it.skipIf(!hasTools)('refuses --public until the proxy overwrites X-Forwarded-For, before touching anything', () => {
