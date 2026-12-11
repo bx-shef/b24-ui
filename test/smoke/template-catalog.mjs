@@ -5,9 +5,17 @@ const { items } = parse(readFileSync('docs/content/templates.yml', 'utf8'))
 if (!items?.length) throw new Error('Empty templates catalog')
 
 async function get(url) {
-  const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000) })
-  if (response.status !== 200) throw new Error(`${url}: HTTP ${response.status}`)
-  return response
+  const origin = new URL(url).origin
+  for (let redirects = 0; redirects <= 5; redirects++) {
+    const response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000) })
+    if (response.status === 200) return response
+    await response.body?.cancel()
+    const location = response.headers.get('location')
+    if (![301, 302, 303, 307, 308].includes(response.status) || !location) throw new Error(`${url}: HTTP ${response.status}`)
+    url = new URL(location, url).href
+    if (new URL(url).origin !== origin) throw new Error(`Unexpected redirect: ${url}`)
+  }
+  throw new Error(`Too many redirects: ${url}`)
 }
 
 for (const item of items) {
