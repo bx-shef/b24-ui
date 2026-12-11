@@ -1,0 +1,121 @@
+"""Exercise Markdown as delivered by the built docs image (bx-shef/b24-ui#308)."""
+import re
+import sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from urllib.error import HTTPError
+from urllib.parse import unquote, urljoin, urlsplit
+from urllib.request import urlopen
+from xml.etree import ElementTree
+
+server = sys.argv[1].rstrip("/")
+site = sys.argv[2].rstrip("/")
+internal = {urlsplit(server).netloc, urlsplit(site).netloc, "b24-ui.bx-shef.by"}
+
+
+def get(path):
+    # Keep requests inside this image even when documents advertise production.
+    if not path.startswith("/") or path.startswith("//"):
+        raise ValueError(f"Expected site path, got {path}")
+    with urlopen(server + path, timeout=90) as response:
+        return response.headers.get_content_type(), response.read()
+
+
+class Headings(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.sections = set()
+        self.title = []
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            self.in_title = True
+        if tag in ("h2", "h3"):
+            self.sections.add(dict(attrs).get("id"))
+
+    def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title.append(data)
+
+
+def prose_lines(text):
+    fence = None
+    for line in text.splitlines():
+        stripped = re.sub(r"^(?: {0,3}> ?)+", "", line)
+        match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", stripped)
+        if match:
+            marker, rest = match.groups()
+            if fence is None:
+                fence = marker
+                continue
+            if marker.startswith(fence) and not rest.strip():
+                fence = None
+                continue
+        if fence is None:
+            yield line
+
+
+def inspect(path):
+    raw = f"/raw{path.rstrip('/')}.md"
+    content_type, body = get(raw)
+    text = body.decode()
+    if content_type != "text/markdown" or not text.startswith("---\n"):
+        raise ValueError(f"{raw}: expected Markdown with frontmatter")
+    if re.search(r"<(?:kbd\b|component-)|\bclassName=", text):
+        raise ValueError(f"{raw}: contains rendered component markup")
+    html = Headings()
+    html.feed(get(path)[1].decode())
+    prose = "\n".join(prose_lines(text))
+    title = re.search(r"^# (.+)$", prose, re.M)
+    if not title or not "".join(html.title).strip():
+        raise ValueError(f"{path}: missing HTML or Markdown title")
+    anchors = set(re.findall(r'<a id="([^"]+)"></a>', prose))
+    # These are the public component API sections. Examples inside live previews
+    # may render additional headings of their own which are not article sections.
+    api = html.sections & {"props", "slots", "emits", "api", "theme"}
+    if api - anchors:
+        raise ValueError(f"{raw}: HTML sections missing in Markdown: {api - anchors}")
+    links = set()
+    for href in re.findall(r"\]\(([^\s)]+)\)", prose):
+        target = urlsplit(urljoin(site + raw, href))
+        if target.netloc in internal and target.scheme in ("http", "https"):
+            links.add((target.path, unquote(target.fragment)))
+    return raw, anchors, links
+
+
+index = get("/llms.txt")[1].decode()
+indexed = set(re.findall(r"/raw/docs/[^)\s]+\.md", index))
+sitemap = ElementTree.fromstring(get("/sitemap.xml")[1])
+paths = {urlsplit(node.text).path for node in sitemap.findall(".//{*}loc") if node.text}
+paths = sorted(path for path in paths if path.startswith("/docs/"))
+expected = {f"/raw{path.rstrip('/')}.md" for path in paths}
+if not paths or indexed != expected:
+    sys.exit(f"sitemap and llms.txt differ: {sorted(indexed ^ expected)}")
+anchors = {}
+sources = defaultdict(set)
+with ThreadPoolExecutor(max_workers=3) as pool:
+    for raw, ids, links in pool.map(inspect, paths):
+        anchors[raw] = ids
+        for target in links:
+            sources[target].add(raw)
+
+checked = set(anchors)
+errors = []
+for (path, fragment), docs in sorted(sources.items()):
+    if path not in checked:
+        try:
+            get(path)
+        except HTTPError as error:
+            errors.append(f"{path}: HTTP {error.code}, linked from {sorted(docs)}")
+        checked.add(path)
+    if fragment and path in anchors and fragment not in anchors[path]:
+        errors.append(f"{path}#{fragment}: missing target, linked from {sorted(docs)}")
+if errors:
+    sys.exit("\n".join(errors))
+print(f"{len(paths)} HTML/Markdown pairs, {len(sources)} internal link targets with fragments")

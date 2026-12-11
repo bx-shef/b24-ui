@@ -32,6 +32,7 @@ export default defineMcpTool({
     const config = useRuntimeConfig()
 
     let query = queryCollection(event, 'docs')
+      .where('extension', '=', 'md')
       .select('title', 'description', 'path', 'keywords')
 
     if (section) {

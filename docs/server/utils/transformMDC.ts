@@ -168,7 +168,7 @@ function flattenMarkers(node: any): void {
   let i = 2
   while (i < node.length) {
     const child = node[i]
-    if (Array.isArray(child) && (child[0] === '__flatten' || child[0] === 'div')) {
+    if (Array.isArray(child) && (child[0] === '__flatten' || child[0] === 'div' || child[0] === 'span')) {
       const innerChildren = child.slice(2)
       node.splice(i, 1, ...innerChildren)
     } else {
@@ -540,22 +540,12 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
     }
   })
 
-  // visitAndReplace(doc, 'component-changelog', (node) => {
-  //   const prefix = (node[1] as Record<string, string>)?.prefix
-  //   const pascalName = componentName.charAt(0).toUpperCase() + componentName.slice(1)
-  //   const kebabName = kebabCase(componentName)
-  //   const componentPath = `src/runtime/components/${prefix ? `${prefix}/` : ''}${pascalName}.vue`
-  //   const themePath = `src/theme/${prefix ? `${prefix}/` : ''}${kebabName}.ts`
-  //
-  //   node[0] = 'p'
-  //   node[1] = {}
-  //   node[2] = 'See commit history for '
-  //   node[3] = ['a', { href: `https://github.com/nuxt/ui/commits/v4/${componentPath}` }, 'component']
-  //   node[4] = ' and '
-  //   node[5] = ['a', { href: `https://github.com/nuxt/ui/commits/v4/${themePath}` }, 'theme']
-  //   node[6] = '.'
-  //   node.length = 7
-  // })
+  visitAndReplace(doc, 'kbd', (node) => {
+    node[0] = 'code'
+    node[2] = node[1]?.value ?? node[2] ?? ''
+    node[1] = {}
+    node.length = 3
+  })
 
   // Transform callout components (tip, note, warning, caution, callout) to blockquotes
   const calloutTypes = ['tip', 'note', 'warning', 'caution', 'callout']
@@ -575,11 +565,10 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
 
       const blockquoteChildren: any[] = []
 
-      let firstLine = `[!${label}]`
+      blockquoteChildren.push(['p', {}, `[!${label}]`])
       if (attrs.to) {
-        firstLine += `\nSee: ${attrs.to}`
+        blockquoteChildren.push(['p', {}, ['a', { href: attrs.to }, attrs.to]])
       }
-      blockquoteChildren.push(['p', {}, firstLine])
 
       blockquoteChildren.push(...collectBlockChildren(content))
 
@@ -640,6 +629,17 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
       node.push(child)
     }
   })
+
+  // Keep the HTML heading target even when its explicit English ID differs
+  // from the slug a Markdown reader derives from a Russian title.
+  for (const level of ['h2', 'h3', 'h4', 'h5', 'h6']) {
+    visitAndReplace(doc, level, (node) => {
+      const id = node[1]?.id
+      if (typeof id === 'string' && /^[\p{L}\p{N}_-]+$/u.test(id)) {
+        node.push(`\n\n<a id="${id}"></a>`)
+      }
+    })
+  }
 
   // Transform badge to inline text
   visitAndReplace(doc, 'badge', (node) => {
@@ -778,42 +778,11 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
     })
   }
 
-  // Transform code-preview to extract the Vue code as a code block
+  // The named code slot contains the authored source (including indentation and
+  // nested fences). The default slot is the rendered preview with Shiki spans.
   visitAndReplace(doc, 'code-preview', (node) => {
-    const children = node.slice(2)
-
-    const extractVueCode = (nodes: any[]): string => {
-      return nodes.map((child: any) => {
-        if (typeof child === 'string') return child
-        if (Array.isArray(child)) {
-          const tag = child[0]
-          const attrs = child[1] || {}
-          const content = child.slice(2)
-          // Build the opening tag
-          let tagStr = `<${tag}`
-          for (const [key, val] of Object.entries(attrs)) {
-            if (key.startsWith(':') || key.startsWith('v-')) {
-              tagStr += ` ${key}=${val}`
-            } else if (typeof val === 'string') {
-              tagStr += ` ${key}=${val}`
-            }
-          }
-          const innerContent = extractVueCode(content)
-          if (innerContent.trim()) {
-            tagStr += `>\n${innerContent}</${tag}>`
-          } else {
-            tagStr += ' />'
-          }
-          return tagStr
-        }
-        return ''
-      }).join('\n')
-    }
-
-    const vueCode = extractVueCode(children).trim()
-    node[0] = 'pre'
-    node[1] = { language: 'vue', code: `<template>\n  ${vueCode.split('\n').join('\n  ')}\n</template>` }
-    node.length = 2
+    const slot = node.slice(2).find(child => Array.isArray(child) && child[0] === 'template' && 'v-slot:code' in child[1])
+    replaceWithChildren(node, slot ? slot.slice(2) : node.slice(2))
   })
 
   // Transform icons-theme and icons-theme-select to placeholder
@@ -888,7 +857,9 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
   if (Array.isArray(doc.body)) {
     flattenMarkers(doc.body)
   } else if (doc.body?.value && Array.isArray(doc.body.value)) {
-    flattenMarkers(doc.body.value)
+    const root = ['div', {}, ...doc.body.value]
+    flattenMarkers(root)
+    doc.body.value = root.slice(2)
   }
 
   return doc
