@@ -104,7 +104,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import OverlayScope from '../utils/OverlayScope'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
@@ -175,8 +175,8 @@ const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bo
     </DialogTrigger>
 
     <DialogPortal v-bind="portalProps" :force-mount="(portalProps.disabled && props.unmountOnHide === false) || undefined">
-      <FieldGroupReset>
-        <DialogOverlay v-if="props.overlay" data-slot="overlay" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
+      <OverlayScope v-slot="{ backdropStyle }" :backdrop="open && props.modal && props.overlay">
+        <DialogOverlay v-if="props.overlay" data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
         <DialogContent
           :data-side="props.side"
@@ -287,7 +287,7 @@ const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bo
             </div>
           </slot>
         </DialogContent>
-      </FieldGroupReset>
+      </OverlayScope>
     </DialogPortal>
   </DialogRoot>
 </template>
