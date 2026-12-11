@@ -140,3 +140,4 @@ jobs:
           for site in "${sites[@]}"; do
             docker push "ghcr.io/bx-shef/b24-ui-template-$site:staging"
           done
+          bash deploy/templates/check-live-chats.sh "$GITHUB_SHA"

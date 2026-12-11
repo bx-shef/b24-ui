@@ -202,7 +202,7 @@ items:
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: cb313c75acb16923db791b32616433445fb49706
+    revision: 2158c0ecf14e33f99dab9d07a0994682a53b1e3f
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -215,7 +215,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/cb313c75acb16923db791b32616433445fb49706
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/2158c0ecf14e33f99dab9d07a0994682a53b1e3f
         target: _blank
   - title: 'Calendar'
     id: calendar
