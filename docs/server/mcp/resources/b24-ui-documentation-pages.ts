@@ -11,7 +11,7 @@ export default defineMcpResource({
   async handler(uri: URL) {
     const event = useEvent()
 
-    const pages = await queryCollection(event, 'docs').all()
+    const pages = await queryCollection(event, 'docs').where('extension', '=', 'md').all()
     const config = useRuntimeConfig()
 
     const result = pages.map(page => ({

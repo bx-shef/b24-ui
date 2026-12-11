@@ -45,29 +45,45 @@ try {
   for (const [index, route] of routes.entries()) {
     if (index % shards !== shard) continue
     try {
-      await page.goto(new URL(`docs/components/${route}/`, site).href, { waitUntil: 'domcontentloaded' })
-      await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__)
-      const groups = page.locator('[class~="group/component"]')
-      const count = await groups.count()
-      for (let i = 0; i < count; i++) {
-        const group = groups.nth(i)
-        // Some examples live in inactive, still-mounted tabs. Open outer tabs first.
-        const tabs = await group.evaluate((element) => {
-          const ids = []
-          for (let p = element.parentElement; p; p = p.parentElement) {
-            const trigger = p.getAttribute('aria-labelledby')
-            if (p.getAttribute('role') === 'tabpanel' && trigger) ids.unshift(trigger)
+      const response = await page.goto(new URL(`docs/components/${route}/`, site).href, { waitUntil: 'domcontentloaded' })
+      if (!response?.ok()) throw new Error(`Component page HTTP ${response?.status()}`)
+      // A tab's lazy content can disappear and reappear during hydration. Use the
+      // server's inventory and index each group only within its own active panel.
+      const groupSelector = '[class~="group/component"]'
+      const plan = await page.evaluate(({ html, selector }) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html')
+        const counts = new Map()
+        const groups = Array.from(doc.querySelectorAll(selector), (group) => {
+          const tabs = []
+          for (let node = group.parentElement; node; node = node.parentElement) {
+            if (node.matches('[role="tabpanel"][aria-labelledby]')) tabs.unshift(node.getAttribute('aria-labelledby'))
           }
-          return ids
+          const key = JSON.stringify(tabs)
+          const offset = counts.get(key) || 0
+          counts.set(key, offset + 1)
+          return { tabs, offset, key }
         })
+        return groups.map(({ tabs, offset, key }) => ({ tabs, offset, count: counts.get(key) }))
+      }, { html: await response.text(), selector: groupSelector })
+      await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__)
+      for (const [i, { tabs, offset, count }] of plan.entries()) {
         for (const id of tabs) {
           const tab = page.locator(`[role="tab"][id=${JSON.stringify(id)}]`)
-          if (await tab.count() && await tab.getAttribute('aria-selected') !== 'true') await tab.click()
+          if (await tab.getAttribute('aria-selected') !== 'true') await tab.click()
         }
-        await group.scrollIntoViewIfNeeded()
-        const action = group.locator('a[href*="/play/#"], [data-playground-unavailable]').first()
-        await action.waitFor({ state: 'attached' })
-        const href = await action.getAttribute('href')
+        const panel = tabs.length ? `[role="tabpanel"][aria-labelledby=${JSON.stringify(tabs.at(-1))}]` : ''
+        const nested = `${panel} [role="tabpanel"] ${groupSelector}`.trim()
+        const selector = `${panel} ${groupSelector}:not(${nested})`.trim()
+        const result = await page.waitForFunction(({ selector, offset, count }) => {
+          const groups = document.querySelectorAll(selector)
+          const group = groups[offset]
+          if (groups.length !== count || !group?.getClientRects().length) return false
+          group.scrollIntoView({ block: 'nearest' })
+          const action = group.querySelector('a[href*="/play/#"], [data-playground-unavailable]')
+          return action && { href: action.getAttribute('href') }
+        }, { selector, offset, count })
+        const { href } = await result.jsonValue()
+        await result.dispose()
         if (!href) {
           skipped++
           continue

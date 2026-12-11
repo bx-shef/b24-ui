@@ -34,9 +34,9 @@ describe('overlay sheet below 768px (#298)', () => {
 
   it('Modal body without #footer gets the bottom padding and the safe area (#316)', () => {
     expect(m().body()).toContain('pb-4')
-    expect(m().body()).toContain('env(safe-area-inset-bottom)')
+    expect(m().body()).toContain('env(safe-area-inset-bottom,0px)')
     expect(m({ useFooter: true }).body()).not.toContain('pb-4')
-    expect(m({ useFooter: true }).footer()).toContain('env(safe-area-inset-bottom)')
+    expect(m({ useFooter: true }).footer()).toContain('env(safe-area-inset-bottom,0px)')
   })
 
   for (const side of ['top', 'right', 'bottom', 'left'] as const) {
@@ -76,11 +76,11 @@ describe('overlay sheet below 768px (#298)', () => {
   })
 
   it('Slideover footer clears the home indicator, and the body clears the taller footer', () => {
-    expect(s().footer()).toContain('env(safe-area-inset-bottom)')
+    expect(s().footer()).toContain('env(safe-area-inset-bottom,0px)')
     expect(s({ useFooter: true }).footer()).toContain('shrink-0')
     expect(s({ useFooter: true }).footer()).not.toMatch(/(?:^|\s|:)absolute\b/)
     expect(s({ useFooter: true }).body()).not.toMatch(/(?:^|\s|:)mb-/)
-    expect(s({ useFooter: false }).body()).toContain('max-md:pb-[max(0.625rem,env(safe-area-inset-bottom))]')
+    expect(s({ useFooter: false }).body()).toContain('sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]')
   })
 
   it('inset and top Slideovers still become a full-width bottom sheet', () => {
