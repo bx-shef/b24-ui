@@ -794,8 +794,7 @@
     "file": "components/__snapshots__/DashboardSearch.spec.ts.snap",
     "names": [
       "DashboardSearch > renders with groups correctly 1",
-      "DashboardSearch > renders with size md correctly 1",
-      "DashboardSearch > renders without colorMode correctly 1"
+      "DashboardSearch > renders with size md correctly 1"
     ]
   },
   {
@@ -2390,8 +2389,7 @@
     "file": "components/content/__snapshots__/ContentSearch.spec.ts.snap",
     "names": [
       "ContentSearch > renders with links correctly 1",
-      "ContentSearch > renders with size md correctly 1",
-      "ContentSearch > renders without colorMode correctly 1"
+      "ContentSearch > renders with size md correctly 1"
     ]
   },
   {
