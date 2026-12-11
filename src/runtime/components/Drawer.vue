@@ -99,7 +99,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
 import { useLocale } from '../composables/useLocale'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import OverlayScope from '../utils/OverlayScope'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
 import { tv } from '../utils/tv'
@@ -198,8 +198,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || 
     </DrawerTrigger>
 
     <DrawerPortal v-bind="portalProps">
-      <FieldGroupReset>
-        <DrawerOverlay v-if="props.overlay" data-slot="overlay" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
+      <OverlayScope v-slot="{ backdropStyle }" :backdrop="props.modal && props.overlay">
+        <DrawerOverlay v-if="props.overlay" data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
         <DrawerContent
           ref="contentRef"
@@ -278,7 +278,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || 
             </div>
           </slot>
         </DrawerContent>
-      </FieldGroupReset>
+      </OverlayScope>
     </DrawerPortal>
   </component>
 </template>

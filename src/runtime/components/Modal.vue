@@ -108,7 +108,7 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import OverlayScope from '../utils/OverlayScope'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
@@ -266,10 +266,11 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
     </DialogTrigger>
 
     <DialogPortal v-bind="portalProps" :force-mount="(portalProps.disabled && props.unmountOnHide === false) || undefined">
-      <FieldGroupReset>
+      <OverlayScope v-slot="{ backdropStyle }" :backdrop="open && props.modal && props.overlay">
         <template v-if="props.scrollable">
           <DialogOverlay
             data-slot="overlay"
+            :style="backdropStyle"
             :class="b24ui.overlay({ class: props.b24ui?.overlay })"
             @enter="emits('enter')"
             @after-enter="emits('after:enter')"
@@ -281,11 +282,11 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
         </template>
 
         <template v-else>
-          <DialogOverlay v-if="props.overlay" data-slot="overlay" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
+          <DialogOverlay v-if="props.overlay" data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
           <ReuseContentTemplate />
         </template>
-      </FieldGroupReset>
+      </OverlayScope>
     </DialogPortal>
   </DialogRoot>
 </template>

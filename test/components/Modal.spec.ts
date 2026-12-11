@@ -5,6 +5,7 @@ import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
 import Modal from '../../src/runtime/components/Modal.vue'
+import Slideover from '../../src/runtime/components/Slideover.vue'
 import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 
 describe('Modal', () => {
@@ -43,6 +44,31 @@ describe('Modal', () => {
     ['with body slot', { props, slots: { body: () => 'Body slot' } }],
     ['with footer slot', { props, slots: { footer: () => 'Footer slot' } }]
   ])
+
+  it('keeps a single backdrop when a Slideover opens a scrollable Modal', async () => {
+    const wrapper = await mountSuspended(Slideover, {
+      props: { open: true, portal: false, title: 'Parent' },
+      slots: { body: () => h(Modal, { open: true, portal: false, scrollable: true, title: 'Child' }) }
+    })
+
+    try {
+      const overlays = wrapper.findAll<HTMLElement>('[data-slot="overlay"]')
+      expect(overlays).toHaveLength(2)
+      const [parent, child] = overlays.map(node => node.element)
+      expect(parent!.style.background).toBe('')
+      expect(child!.style.background).toBe('transparent')
+      expect(child!.style.backdropFilter).toBe('none')
+      expect(child!.style.opacity).toBe('')
+      expect(child!.querySelector('[role="dialog"]')).toBeTruthy()
+
+      await wrapper.setProps({ overlay: false })
+      const remaining = wrapper.get<HTMLElement>('[data-slot="overlay"]').element
+      expect(remaining.style.background).toBe('')
+      expect(remaining.style.backdropFilter).toBe('')
+    } finally {
+      wrapper.unmount()
+    }
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Modal, {
