@@ -4,6 +4,8 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Drawer from '../../src/runtime/components/Drawer.vue'
+import Modal from '../../src/runtime/components/Modal.vue'
+import { DrawerRoot } from 'vaul-vue'
 import theme from '#build/b24ui/drawer'
 import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 
@@ -35,6 +37,27 @@ describe('Drawer', () => {
     ['with body slot', { props, slots: { body: () => 'Body slot' } }],
     ['with footer slot', { props, slots: { footer: () => 'Footer slot' } }]
   ])
+
+  it.each([true, false])('draws only the visible snap-point backdrop (controlled=%s)', async (controlled) => {
+    const wrapper = await mountSuspended(Drawer, {
+      props: { open: true, portal: false, snapPoints: [0.4, 0.8], activeSnapPoint: controlled ? 0.4 : undefined },
+      slots: { body: () => h(Modal, { open: true, portal: false, title: 'Child' }) }
+    })
+
+    try {
+      const child = () => wrapper.findAll<HTMLElement>('[data-slot="overlay"]')[1]!.element
+      expect(child().style.background).toBe('')
+      if (controlled) {
+        await wrapper.setProps({ activeSnapPoint: 0.8 })
+      } else {
+        wrapper.getComponent(DrawerRoot).vm.$emit('update:activeSnapPoint', 0.8)
+        await wrapper.vm.$nextTick()
+      }
+      expect(child().style.background).toBe('transparent')
+    } finally {
+      wrapper.unmount()
+    }
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Drawer, {

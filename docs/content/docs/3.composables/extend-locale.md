@@ -40,8 +40,8 @@ const locale = extendLocale(en, {
 - переопределить отдельные переводы, не описывая локаль целиком;
 - настроить подписи компонентов под своё приложение.
 
-::tip{to="/docs/getting-started/integrations/i18n/"}
-Подробнее об интернационализации — в документации по **интеграции i18n**.
+::tip
+Подробнее об интернационализации — в руководствах i18n для [Nuxt](/docs/getting-started/integrations/i18n/nuxt/) и [Vue](/docs/getting-started/integrations/i18n/vue/).
 ::
 
 ## API

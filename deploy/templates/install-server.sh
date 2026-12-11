@@ -126,6 +126,8 @@ server {
     proxy_pass http://\$backend;
     proxy_set_header Host \$host;
     proxy_set_header X-Forwarded-Proto \$scheme;
+    # Адрес посетителя для лимитов чатов и редактора: перезаписываем, чтобы клиент не подставил свой.
+    proxy_set_header X-Forwarded-For \$remote_addr;
     proxy_buffering off;
   }
 }

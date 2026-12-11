@@ -99,7 +99,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
 import { useLocale } from '../composables/useLocale'
-import { FieldGroupReset } from '../composables/useFieldGroup'
+import OverlayScope from '../utils/OverlayScope'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
 import { tv } from '../utils/tv'
@@ -128,6 +128,13 @@ const appConfig = useAppConfig() as Drawer['AppConfig']
 // `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
 // restore the bare `emits` argument when that is fixed upstream. See #159.
 const rootProps = useForwardProps(props, ['activeSnapPoint', 'closeThreshold', 'shouldScaleBackground', 'setBackgroundColorOnScale', 'scrollLockTimeout', 'fixed', 'dismissible', 'modal', 'open', 'defaultOpen', 'nested', 'direction', 'noBodyStyles', 'handleOnly', 'preventScrollRestoration', 'snapPoints'], useBlurOnOpen(() => props.open, emits))
+// Vaul fades its backdrop in at the last snap point. It emits the active point
+// for handle and drag changes even when the consumer leaves it uncontrolled.
+const internalSnapPoint = ref<DrawerProps['activeSnapPoint']>()
+const backdrop = computed(() => {
+  const active = props.activeSnapPoint === undefined ? internalSnapPoint.value : props.activeSnapPoint
+  return props.modal && props.overlay && (!props.snapPoints?.length || active === props.snapPoints.at(-1))
+})
 const portalProps = usePortal(toRef(() => props.portal))
 // reka-ui sets `pointer-events: none` on `<body>` for modal dialogs, so `noBodyStyles` must opt out of it too
 const contentProps = toRef(() => props.noBodyStyles ? { disableOutsidePointerEvents: false, ...props.content } : props.content)
@@ -192,14 +199,14 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || 
 </script>
 
 <template>
-  <component :is="props.nested ? DrawerRootNested : DrawerRoot" v-bind="rootProps" @animation-end="onAnimationEnd">
+  <component :is="props.nested ? DrawerRootNested : DrawerRoot" v-bind="rootProps" @update:active-snap-point="internalSnapPoint = $event" @animation-end="onAnimationEnd">
     <DrawerTrigger v-if="!!slots.default" as-child :class="props.class">
       <slot />
     </DrawerTrigger>
 
     <DrawerPortal v-bind="portalProps">
-      <FieldGroupReset>
-        <DrawerOverlay v-if="props.overlay" data-slot="overlay" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
+      <OverlayScope v-slot="{ backdropStyle }" :backdrop="backdrop">
+        <DrawerOverlay v-if="props.overlay" data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
         <DrawerContent
           ref="contentRef"
@@ -278,7 +285,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || 
             </div>
           </slot>
         </DrawerContent>
-      </FieldGroupReset>
+      </OverlayScope>
     </DrawerPortal>
   </component>
 </template>

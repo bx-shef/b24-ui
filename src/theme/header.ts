@@ -11,7 +11,7 @@ export default {
     center: 'hidden lg:flex',
     right: 'flex items-center justify-end lg:flex-1 gap-1.5',
     title: 'shrink-0 font-bold text-xl text-label flex items-end gap-1.5',
-    toggle: 'lg:hidden',
+    toggle: 'lg:hidden pointer-coarse:min-h-11 pointer-coarse:min-w-11',
     content: 'lg:hidden',
     overlay: 'lg:hidden',
     header: 'px-4 sm:px-6 h-(--b24ui-header-height) shrink-0 flex items-center justify-between gap-3',

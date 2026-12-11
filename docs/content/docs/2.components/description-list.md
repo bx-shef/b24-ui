@@ -18,7 +18,7 @@ links:
 
 - `label?: string`{lang="ts-type"}
 - `description?: string`{lang="ts-type"}
-- [`icon?: IconProp`{lang="ts-type"}](#with-icons-in-items)
+- [`icon?: IconProp`{lang="ts-type"}](#with-icon-in-items)
 - [`avatar?: AvatarProps`{lang="ts-type"}](#with-avatar-in-items)
 - [`actions?: ButtonProps[]`{lang="ts-type"}](#with-actions-in-items)
 - [`orientation?: "horizontal" | "vertical"`{lang="ts-type"}](#with-actions-in-items)
