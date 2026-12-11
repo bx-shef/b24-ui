@@ -3,7 +3,7 @@ import { computed, defineComponent, h, inject, provide } from 'vue'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 
 const backdropKey: InjectionKey<ComputedRef<boolean>> = Symbol('bitrix24-ui.overlay-backdrop')
-const clearBackdrop = { background: 'transparent', backdropFilter: 'none' }
+const clearBackdrop = { background: 'transparent', WebkitBackdropFilter: 'none', backdropFilter: 'none' }
 
 export default defineComponent({
   name: 'OverlayScope',
