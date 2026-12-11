@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: main
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - run: npm install --prefix test/smoke --no-save --no-package-lock --ignore-scripts yaml@2.9.0
       - name: Compare deployed manifests and catalog links
@@ -26,7 +26,7 @@ jobs:
         run: |
           # Watchtower picks up the images asynchronously after promotion.
           attempts=1
-          if [[ "$AFTER_BUILD" == true ]]; then attempts=6; fi
+          if [[ "$AFTER_BUILD" == true ]]; then attempts=12; fi
           for ((i=1; i<=attempts; i++)); do
             if node test/smoke/template-catalog.mjs; then exit 0; fi
             if ((i<attempts)); then sleep 60; fi
