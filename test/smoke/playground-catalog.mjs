@@ -53,7 +53,7 @@ try {
       const plan = await page.evaluate(({ html, selector }) => {
         const doc = new DOMParser().parseFromString(html, 'text/html')
         const counts = new Map()
-        return Array.from(doc.querySelectorAll(selector), (group) => {
+        const groups = Array.from(doc.querySelectorAll(selector), (group) => {
           const tabs = []
           for (let node = group.parentElement; node; node = node.parentElement) {
             if (node.matches('[role="tabpanel"][aria-labelledby]')) tabs.unshift(node.getAttribute('aria-labelledby'))
@@ -61,22 +61,29 @@ try {
           const key = JSON.stringify(tabs)
           const offset = counts.get(key) || 0
           counts.set(key, offset + 1)
-          return { tabs, offset }
+          return { tabs, offset, key }
         })
+        return groups.map(({ tabs, offset, key }) => ({ tabs, offset, count: counts.get(key) }))
       }, { html: await response.text(), selector: groupSelector })
       await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__)
-      for (const [i, { tabs, offset }] of plan.entries()) {
+      for (const [i, { tabs, offset, count }] of plan.entries()) {
         for (const id of tabs) {
           const tab = page.locator(`[role="tab"][id=${JSON.stringify(id)}]`)
           if (await tab.getAttribute('aria-selected') !== 'true') await tab.click()
         }
         const panel = tabs.length ? `[role="tabpanel"][aria-labelledby=${JSON.stringify(tabs.at(-1))}]` : ''
         const nested = `${panel} [role="tabpanel"] ${groupSelector}`.trim()
-        const group = page.locator(`${panel} ${groupSelector}:not(${nested})`.trim()).nth(offset)
-        await group.scrollIntoViewIfNeeded()
-        const action = group.locator('a[href*="/play/#"], [data-playground-unavailable]').first()
-        await action.waitFor({ state: 'attached' })
-        const href = await action.getAttribute('href')
+        const selector = `${panel} ${groupSelector}:not(${nested})`.trim()
+        const result = await page.waitForFunction(({ selector, offset, count }) => {
+          const groups = document.querySelectorAll(selector)
+          const group = groups[offset]
+          if (groups.length !== count || !group?.getClientRects().length) return false
+          group.scrollIntoView({ block: 'nearest' })
+          const action = group.querySelector('a[href*="/play/#"], [data-playground-unavailable]')
+          return action && { href: action.getAttribute('href') }
+        }, { selector, offset, count })
+        const { href } = await result.jsonValue()
+        await result.dispose()
         if (!href) {
           skipped++
           continue
