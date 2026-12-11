@@ -58,7 +58,7 @@ exports[`DateTimePicker > renders open correctly 1`] = `
               </div>
             </button>
           </div>
-          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -285,7 +285,7 @@ exports[`DateTimePicker > renders open with value correctly 1`] = `
               </div>
             </button>
           </div>
-          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -512,7 +512,7 @@ exports[`DateTimePicker > renders open without presets correctly 1`] = `
               </div>
             </button>
           </div>
-          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -793,7 +793,7 @@ exports[`DateTimePicker > renders with preset slot correctly 1`] = `
               </div>
             </button>
           </div>
-          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -1020,7 +1020,7 @@ exports[`DateTimePicker > renders with presets slot correctly 1`] = `
               </div>
             </button>
           </div>
-          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+          <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
             <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
               <thead aria-hidden="true">
                 <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">

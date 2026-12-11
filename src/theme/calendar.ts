@@ -33,7 +33,7 @@ export default {
       'font-[family-name:var(--ui-font-family-primary)]'
     ].join(' '),
     header: 'flex items-center justify-between pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&>button]:min-w-11',
-    body: 'flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0',
+    body: 'flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0',
     heading: [
       'flex-1 min-w-0',
       'text-center'

@@ -35,7 +35,7 @@ exports[`Calendar > renders with as correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -237,7 +237,7 @@ exports[`Calendar > renders with b24ui correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -439,7 +439,7 @@ exports[`Calendar > renders with class correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -641,7 +641,7 @@ exports[`Calendar > renders with color success correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -843,7 +843,7 @@ exports[`Calendar > renders with day slot correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -1045,7 +1045,7 @@ exports[`Calendar > renders with default value correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -1247,7 +1247,7 @@ exports[`Calendar > renders with disabled correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-disabled="true" data-disabled="" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -1443,7 +1443,7 @@ exports[`Calendar > renders with heading slot correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -1645,7 +1645,7 @@ exports[`Calendar > renders with isDateDisabled correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -1847,7 +1847,7 @@ exports[`Calendar > renders with isDateUnavailable correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -2049,7 +2049,7 @@ exports[`Calendar > renders with modelValue correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -2241,7 +2241,7 @@ exports[`Calendar > renders with month-cell slot correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-month-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -2334,7 +2334,7 @@ exports[`Calendar > renders with multiple correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -2536,7 +2536,7 @@ exports[`Calendar > renders with nextMonth correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -2738,7 +2738,7 @@ exports[`Calendar > renders with nextYear correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -2940,7 +2940,7 @@ exports[`Calendar > renders with numberOfMonths correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -3301,7 +3301,7 @@ exports[`Calendar > renders with prevMonth correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -3503,7 +3503,7 @@ exports[`Calendar > renders with prevYear correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -3708,7 +3708,7 @@ exports[`Calendar > renders with range and defaultValue correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -3910,7 +3910,7 @@ exports[`Calendar > renders with range and modelValue correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -4112,7 +4112,7 @@ exports[`Calendar > renders with range correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -4311,7 +4311,7 @@ exports[`Calendar > renders with readonly correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-readonly="true" data-readonly="" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -4513,7 +4513,7 @@ exports[`Calendar > renders with size lg correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -4715,7 +4715,7 @@ exports[`Calendar > renders with size md correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -4917,7 +4917,7 @@ exports[`Calendar > renders with size sm correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -5119,7 +5119,7 @@ exports[`Calendar > renders with size xs correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col sm:flex-row sm:space-x-4 sm:space-y-0 space-y-2 pt-2">
+  <div data-slot="body" class="flex flex-col sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0 space-y-2 pt-2">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -5311,7 +5311,7 @@ exports[`Calendar > renders with type month and isMonthDisabled correctly 1`] = 
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-month-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5394,7 +5394,7 @@ exports[`Calendar > renders with type month and isMonthUnavailable correctly 1`]
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-month-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5477,7 +5477,7 @@ exports[`Calendar > renders with type month and modelValue correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-month-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5563,7 +5563,7 @@ exports[`Calendar > renders with type month and range correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-month-range-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5643,7 +5643,7 @@ exports[`Calendar > renders with type month correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-month-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5720,7 +5720,7 @@ exports[`Calendar > renders with type year and isYearDisabled correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-year-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5797,7 +5797,7 @@ exports[`Calendar > renders with type year and isYearUnavailable correctly 1`] =
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-year-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5874,7 +5874,7 @@ exports[`Calendar > renders with type year and modelValue correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-year-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -5954,7 +5954,7 @@ exports[`Calendar > renders with type year and range correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-year-range-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -6028,7 +6028,7 @@ exports[`Calendar > renders with type year and yearsPerPage correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-year-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -6135,7 +6135,7 @@ exports[`Calendar > renders with type year correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-year-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -6228,7 +6228,7 @@ exports[`Calendar > renders with viewControl correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -6430,7 +6430,7 @@ exports[`Calendar > renders with week-day slot correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -6632,7 +6632,7 @@ exports[`Calendar > renders with weekNumbers correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-8 [&amp;>*:first-child]:col-start-2">
@@ -6834,7 +6834,7 @@ exports[`Calendar > renders with weekStartsOn correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -7036,7 +7036,7 @@ exports[`Calendar > renders with weekdayFormat correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -7222,7 +7222,7 @@ exports[`Calendar > renders with year-cell slot correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" aria-labelledby="reka-year-picker-heading-v-0" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <!--v-if-->
       <tbody data-slot="gridBody" class="grid">
@@ -7315,7 +7315,7 @@ exports[`Calendar > renders without fixedWeeks correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -7483,7 +7483,7 @@ exports[`Calendar > renders without monthControls correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -7679,7 +7679,7 @@ exports[`Calendar > renders without viewControl correctly 1`] = `
       </div>
     </button>
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
@@ -7871,7 +7871,7 @@ exports[`Calendar > renders without yearControls correctly 1`] = `
     </button>
     <!--v-if-->
   </div>
-  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
+  <div data-slot="body" class="flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0">
     <table tabindex="-1" role="application" data-slot="grid" class="w-full border-collapse select-none space-y-1 focus:outline-none">
       <thead aria-hidden="true">
         <tr data-slot="gridWeekDaysRow" class="mb-1 grid w-full grid-cols-7">
