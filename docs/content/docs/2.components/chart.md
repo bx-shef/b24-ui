@@ -867,4 +867,4 @@ name: 'chart-tooltip-slot-example'
 
 ## История изменений {#changelog}
 
-:component-changelog
+[История правок компонента](https://github.com/bx-shef/b24-ui/commits/main/src/runtime/components/Chart.vue)
