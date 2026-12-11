@@ -10,11 +10,13 @@ const items: NavigationMenuItem[][] = [
     },
     {
       label: 'Дизайн-система',
+      as: 'div',
       icon: 'i-bx24-outline-folder',
       active: true
     },
     {
       label: 'Путешествия',
+      as: 'div',
       icon: 'i-bx24-outline-folder'
     }
   ],
@@ -26,10 +28,12 @@ const items: NavigationMenuItem[][] = [
     },
     {
       label: 'Разработка',
+      as: 'div',
       icon: 'i-bx24-outline-folder'
     },
     {
       label: 'Маркетинг',
+      as: 'div',
       icon: 'i-bx24-outline-folder'
     }
   ]
@@ -54,15 +58,15 @@ const dropdownItems: DropdownMenuItem[][] = [
     class="w-48"
   >
     <template #personal-label-trailing>
-      <B24Button icon="i-bx24-outline-plus-l" color="air-tertiary" size="xs" />
+      <B24Button aria-label="Добавить личный проект" icon="i-bx24-outline-plus-l" color="air-tertiary" size="xs" />
     </template>
 
     <template #teams-label-trailing>
-      <B24Button icon="i-bx24-outline-plus-l" color="air-tertiary" size="xs" />
+      <B24Button aria-label="Добавить команду" icon="i-bx24-outline-plus-l" color="air-tertiary" size="xs" />
     </template>
 
-    <template #item-trailing>
-      <div class="flex -me-1.5 -my-0.5 translate-x-full rtl:-translate-x-full group-hover:translate-x-0 has-data-[state=open]:translate-x-0 transition-transform">
+    <template #item-trailing="{ item }">
+      <div class="flex -me-1.5 -my-0.5 translate-x-full rtl:-translate-x-full group-hover:translate-x-0 focus-within:translate-x-0 has-data-[state=open]:translate-x-0 transition-transform">
         <B24DropdownMenu
           :items="dropdownItems"
           :content="{ align: 'start' }"
@@ -70,7 +74,7 @@ const dropdownItems: DropdownMenuItem[][] = [
           size="xs"
         >
           <B24Button
-            as="div"
+            :aria-label="`Действия: ${item.label}`"
             icon="i-bx24-outline-more-m"
             color="air-tertiary"
             size="xs"

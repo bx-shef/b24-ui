@@ -245,7 +245,7 @@ export default {
       class: {
         childList: 'grid px-0 py-(--menu-popup-padding)',
         linkLeadingAvatar: 'shrink-0 mx-auto',
-        linkLabel: 'hidden',
+        linkLabel: 'sr-only',
         linkLabelExternalIcon: 'hidden',
         linkTrailing: 'hidden'
       }
