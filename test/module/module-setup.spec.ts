@@ -31,10 +31,10 @@ import { name as packageName, version as packageVersion } from '../../package.js
  */
 const cwd = fileURLToPath(new URL('./fixture', import.meta.url))
 
-async function loadFixture(overrides: Record<string, unknown> = {}) {
-  const nuxt = await loadNuxt({ cwd, dev: false, overrides })
+async function loadFixture(overrides: Record<string, unknown> = {}, root = cwd) {
+  const nuxt = await loadNuxt({ cwd: root, dev: false, overrides })
   try {
-    return { version: nuxt.options.appConfig.version, b24ui: nuxt.options.appConfig.b24ui, icon: (nuxt.options as any).icon }
+    return { appConfig: nuxt.options.appConfig, version: nuxt.options.appConfig.version, b24ui: nuxt.options.appConfig.b24ui, icon: (nuxt.options as any).icon }
   } finally {
     await nuxt.close()
   }
@@ -67,6 +67,33 @@ describe('module setup()', () => {
     // does not have to touch this file — and so the fallback is asserted to be
     // *that* value rather than merely "some string".
     expect(version).toBe(packageVersion)
+  })
+
+  it('passes module color mode options to the runtime composable', { timeout: 60_000 }, async () => {
+    const { appConfig } = await loadFixture({
+      b24ui: { colorModeInitialValue: 'auto', colorModeTypeLight: 'edge-light' },
+      appConfig: { colorModeStorageKey: null }
+    })
+    expect(appConfig.colorMode).toBe(true)
+    expect(appConfig.colorModeInitialValue).toBe('auto')
+    expect(appConfig.colorModeTypeLight).toBe('edge-light')
+    expect(appConfig.colorModeStorageKey).toBeNull()
+  })
+
+  it('keeps an explicit null from the b24ui section and the module tuple', { timeout: 60_000 }, async () => {
+    const { appConfig: section } = await loadFixture({ b24ui: { colorModeStorageKey: null } })
+    expect(section.colorModeStorageKey).toBeNull()
+
+    const { appConfig: tuple } = await loadFixture({}, fileURLToPath(new URL('./fixture-color-key', import.meta.url)))
+    expect(tuple.colorModeStorageKey).toBeNull()
+  })
+
+  it('honours storage opt-outs above an inherited key', { timeout: 60_000 }, async () => {
+    const layer = fileURLToPath(new URL('./fixture-color-layer', import.meta.url))
+    for (const section of ['b24ui', 'appConfig']) {
+      const { appConfig } = await loadFixture({ extends: [layer], [section]: { colorModeStorageKey: null } })
+      expect(appConfig.colorModeStorageKey).toBeNull()
+    }
   })
 
   it('threads `theme.prefix` into the app config', { timeout: 60_000 }, async () => {

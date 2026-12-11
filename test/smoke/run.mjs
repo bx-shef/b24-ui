@@ -349,6 +349,15 @@ try {
       }
     }
     await page.getByTestId('press').click()
+    // A file-based null must beat the module key in the actual Nuxt runtime.
+    const toggle = page.getByTestId('dark-mode')
+    if (await toggle.getAttribute('data-storage-key') !== 'null') throw new Error('Lost app.config storage opt-out')
+    await toggle.click()
+    await page.waitForFunction(() => document.documentElement.classList.contains('dark'))
+    if (await page.evaluate(() => localStorage.getItem('smoke-color-scheme') !== null || localStorage.getItem('vueuse-color-scheme') !== null)) {
+      throw new Error('Color mode persisted a preference despite null storage key')
+    }
+
     // Playwright's locator method, not the DOM property the rule is about.
     // eslint-disable-next-line unicorn/prefer-dom-node-text-content
     return (await page.getByTestId('counter').innerText()).trim()
