@@ -222,7 +222,7 @@ const previewOptions = {
     <div class="h-dvh flex flex-col">
       <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
         <template #left>
-          <a href="../" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
+          <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
             <img :src="cornflowerUrl" alt="" width="32" height="32">
           </a>
         </template>
