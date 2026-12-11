@@ -41,7 +41,14 @@ esac
   chmodSync(join(bin, 'docker'), 0o755)
   chmodSync(join(bin, 'curl'), 0o755)
   const proxy = join(root, 'proxy.conf')
-  writeFileSync(proxy, 'proxy_set_header X-Forwarded-For $remote_addr;\n')
+  const proxyServers = ['chat', 'chat-vue', 'editor'].map(site => `server {
+  listen 443 ssl;
+  server_name ${site}.templates.bx-shef.by;
+  location / {
+    proxy_set_header X-Forwarded-For $remote_addr;
+  }
+}`)
+  writeFileSync(proxy, proxyServers.join('\n'))
   const run = (args: string[], key = KEY) => spawnSync('bash', [path, '--key-stdin', ...args], {
     input: key + '\n',
     encoding: 'utf-8',
@@ -142,6 +149,15 @@ describe('templates configure-ai.sh', () => {
     expect(res.stderr).toContain('X-Forwarded-For')
     expect(box.env('chat')).toBe(before)
     expect(box.stub()).not.toContain('docker')
+  })
+
+  it.skipIf(!hasTools)('rejects a missing private token before rotating any key', () => {
+    const box = sandbox()
+    writeFileSync(join(box.dir, 'editor.env'), '')
+    const before = box.env('chat')
+    expect(box.run(['--no-public']).status).toBe(1)
+    expect(box.env('chat')).toBe(before)
+    expect(box.stub()).toBe('')
   })
 
   it.skipIf(!hasTools)('checks the model against the account list before writing anything', () => {

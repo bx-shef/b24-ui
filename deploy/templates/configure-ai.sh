@@ -47,10 +47,28 @@ echo "Model: $model; public access: $([[ $public == 1 ]] && echo on || echo off)
 
 # Лимит на посетителя считается по X-Forwarded-For: без перезаписи заголовка прокси клиент подставит любой адрес.
 if [[ $public == 1 ]]; then
-  grep -Fq 'proxy_set_header X-Forwarded-For $remote_addr;' "$proxy_conf" 2>/dev/null || {
-    echo "$proxy_conf does not overwrite X-Forwarded-For. Rerun install-server.sh (with the owner's go-ahead), then --public." >&2
-    exit 1
-  }
+  # install-server.sh writes one HTTPS server per demo in this format.
+  for site in chat chat-vue editor; do
+    awk -v host="$site.templates.bx-shef.by;" '
+      /^server \{/ { tls = target = location = header = 0 }
+      $1 == "listen" && $2 == "443" && $3 == "ssl;" { tls = 1 }
+      $1 == "server_name" && $2 == host { target = 1 }
+      /^  location \/ \{/ { location = 1 }
+      location && $1 == "proxy_set_header" && $2 == "X-Forwarded-For" && $3 == "$remote_addr;" { header = 1 }
+      /^  }/ { location = 0 }
+      /^}/ && tls && target && header { found++ }
+      END { exit found != 1 }
+    ' "$proxy_conf" || { echo "Check active X-Forwarded-For configuration for $site before opening the demo" >&2; exit 1; }
+  done
+else
+  for site in chat chat-vue editor; do
+    operator=$(get_env "$site.env" CHAT_OPERATOR_TOKEN)
+    [[ -n $operator && $operator != "''" && $operator != '""' ]] || {
+      echo "Set CHAT_OPERATOR_TOKEN for $site before selecting private mode" >&2
+      exit 1
+    }
+    unset operator
+  done
 fi
 
 if [[ -n $key_stdin ]]; then read -r key || true; else read -rsp 'DeepSeek API key (hidden): ' key </dev/tty; echo >&2; fi
