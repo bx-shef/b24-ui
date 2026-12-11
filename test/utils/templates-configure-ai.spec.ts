@@ -8,7 +8,8 @@ const path = resolve(process.cwd(), 'deploy/templates/configure-ai.sh')
 const script = readFileSync(path, 'utf-8')
 const code = script.split('\n').filter(line => !/^\s*#/.test(line)).join('\n')
 const KEY = 'sk-test-0123456789abcdef'
-const hasTools = ['flock', 'jq'].every(tool => spawnSync('which', [tool]).status === 0)
+const compose = spawnSync('which', ['docker'], { encoding: 'utf8' }).stdout?.trim()
+const hasTools = !!compose && spawnSync(compose, ['compose', 'version']).status === 0 && ['flock', 'jq'].every(tool => spawnSync('which', [tool]).status === 0)
 
 /**
  * Настройка DeepSeek на демо-стендах Chat, Chat Vue и Editor. Скрипт работает с секретом и правит прод-файлы,
@@ -21,11 +22,11 @@ function sandbox(models = '{"data":[{"id":"deepseek-flash"},{"id":"deepseek-v4-p
   mkdirSync(bin)
   mkdirSync(dir)
   const log = join(root, 'stub.log')
-  writeFileSync(join(dir, 'compose.yml'), '')
+  writeFileSync(join(dir, 'compose.yml'), 'services:\n' + ['chat', 'chat-vue', 'editor'].map(site => `  ${site}:\n    image: scratch\n    env_file: ${site}.env`).join('\n'))
   for (const site of ['chat', 'chat-vue', 'editor']) {
     writeFileSync(join(dir, `${site}.env`), 'CHAT_OPERATOR_TOKEN=keep&me\nCHAT_BASE_URL = https://old.example/v1\nCHAT_BASE_URL\nexport CHAT_MODELS=a,b\nOTHER=a|b\\c')
   }
-  writeFileSync(join(bin, 'docker'), '#!/bin/sh\necho "docker $*" >> "$STUBLOG"\n')
+  writeFileSync(join(bin, 'docker'), `#!/bin/sh\ncase " $* " in *" config "*) exec "${compose}" "$@";; esac\necho "docker $*" >> "$STUBLOG"\n`)
   const json = (site: string, fallback: string) => JSON.stringify(answers[site] ?? fallback)
   writeFileSync(join(bin, 'curl'), `#!/bin/sh
 cfg=
@@ -153,7 +154,7 @@ describe('templates configure-ai.sh', () => {
 
   it.skipIf(!hasTools)('rejects a missing private token before rotating any key', () => {
     const box = sandbox()
-    writeFileSync(join(box.dir, 'editor.env'), '')
+    writeFileSync(join(box.dir, 'editor.env'), 'CHAT_OPERATOR_TOKEN="" # placeholder\n')
     const before = box.env('chat')
     expect(box.run(['--no-public']).status).toBe(1)
     expect(box.env('chat')).toBe(before)

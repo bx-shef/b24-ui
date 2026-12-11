@@ -33,15 +33,23 @@ exec 9>.install.lock
 flock -n 9 || { echo 'Another template deployment is running' >&2; exit 1; }
 for site in chat chat-vue editor; do test -f "$site.env" || { echo "Missing $dir/$site.env: run install-server.sh first" >&2; exit 1; }; done
 
-get_env() { # file KEY: last value of KEY in an env file, empty when absent
-  { grep -E "^[[:space:]]*(export[[:space:]]+)?$2=" "$1" || true; } | tail -n 1 | sed -E 's/^[^=]*=//'
-}
+# Let Compose handle quoting, comments and interpolation for its own env_file format.
+# Only nonsecret settings and a boolean per service leave jq.
+settings=$(docker compose -p b24-ui-templates -f compose.yml config --format json 2>/dev/null | jq -ce '
+  .services | {
+    public: .chat.environment.CHAT_PUBLIC_ACCESS,
+    provider: .chat.environment.CHAT_PROVIDER,
+    model: .chat.environment.CHAT_MODEL,
+    privateReady: all(.chat, ."chat-vue", .editor;
+      ((.environment.CHAT_OPERATOR_TOKEN // "") | test("[^[:space:]]")))
+  }') || { echo 'Cannot read effective demo settings' >&2; exit 1; }
 if [[ -z $public ]]; then
-  [[ $(get_env chat.env CHAT_PUBLIC_ACCESS) =~ ^(1|true|yes)$ ]] && public=1 || public=0
+  [[ $(jq -r '.public' <<< "$settings") =~ ^(1|true|yes)$ ]] && public=1 || public=0
 fi
 if [[ -z $model ]]; then
   model=deepseek-flash
-  [[ $(get_env chat.env CHAT_PROVIDER) == deepseek && $(get_env chat.env CHAT_MODEL) =~ ^[A-Za-z0-9._-]+$ ]] && model=$(get_env chat.env CHAT_MODEL)
+  current_model=$(jq -r '.model // ""' <<< "$settings")
+  [[ $(jq -r '.provider' <<< "$settings") == deepseek && $current_model =~ ^[A-Za-z0-9._-]+$ ]] && model=$current_model
 fi
 echo "Model: $model; public access: $([[ $public == 1 ]] && echo on || echo off)" >&2
 
@@ -60,15 +68,9 @@ if [[ $public == 1 ]]; then
       END { exit found != 1 }
     ' "$proxy_conf" || { echo "Check active X-Forwarded-For configuration for $site before opening the demo" >&2; exit 1; }
   done
-else
-  for site in chat chat-vue editor; do
-    operator=$(get_env "$site.env" CHAT_OPERATOR_TOKEN)
-    [[ -n $operator && $operator != "''" && $operator != '""' ]] || {
-      echo "Set CHAT_OPERATOR_TOKEN for $site before selecting private mode" >&2
-      exit 1
-    }
-    unset operator
-  done
+elif ! jq -e '.privateReady' <<< "$settings" >/dev/null; then
+  echo 'Set CHAT_OPERATOR_TOKEN for each demo before selecting private mode' >&2
+  exit 1
 fi
 
 if [[ -n $key_stdin ]]; then read -r key || true; else read -rsp 'DeepSeek API key (hidden): ' key </dev/tty; echo >&2; fi
