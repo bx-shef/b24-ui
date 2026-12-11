@@ -86,8 +86,8 @@ describe('docs playground: сборка едет в образ сайта', () =
     expect(read('playgrounds/repl/vite.config.bundle.ts')).toContain('vueOverrides()')
   })
 
-  it('значок песочницы — относительный адрес', () => {
-    expect(read('playgrounds/repl/index.html')).toContain('href="./favicon.ico?v=2"')
+  it('песочница использует фирменный значок сайта по относительному адресу', () => {
+    expect(read('playgrounds/repl/index.html')).toContain('href="../../docs/public/favicon.svg"')
   })
 
   it('каталог docs/public/play не хранится в git', () => {
