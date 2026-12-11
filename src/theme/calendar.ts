@@ -32,8 +32,8 @@ export default {
     root: [
       'font-[family-name:var(--ui-font-family-primary)]'
     ].join(' '),
-    header: 'flex items-center justify-between',
-    body: 'flex flex-col space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0',
+    header: 'flex items-center justify-between pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&>button]:min-w-11',
+    body: 'flex flex-col space-y-4 pt-4 sm:pointer-fine:flex-row sm:pointer-fine:space-x-4 sm:pointer-fine:space-y-0',
     heading: [
       'flex-1 min-w-0',
       'text-center'
@@ -50,7 +50,7 @@ export default {
     headCellWeek: 'text-description',
     cell: 'relative text-center cursor-pointer aria-disabled:cursor-not-allowed',
     cellTrigger: [
-      'm-0 sm:m-0.5 relative',
+      'm-0 sm:m-0.5 relative sm:pointer-coarse:min-h-11 sm:pointer-coarse:min-w-11',
       'flex items-center justify-center',
       'whitespace-nowrap',
       'focus-visible:ring-2 focus:outline-none',
@@ -79,7 +79,10 @@ export default {
   },
   variants: {
     color: {
-      'air-primary': { root: 'style-filled' },
+      'air-primary': {
+        root: 'style-filled',
+        cellTrigger: '[--b24ui-color:var(--b24ui-calendar-primary-content,var(--ui-color-base-black-fixed))]'
+      },
       'air-primary-success': { root: 'style-filled-success' },
       'air-primary-alert': { root: 'style-filled-alert' },
       'air-primary-copilot': { root: 'style-filled-copilot' },

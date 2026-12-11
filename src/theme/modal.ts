@@ -28,7 +28,7 @@ export default {
     ].join(' '),
     footer: [
       'px-4 py-4 sm:px-6 sm:py-6',
-      'flex items-center justify-between gap-3'
+      'flex flex-wrap items-center justify-end gap-3'
       // 'border-t border-t-1 border-t-(--ui-color-divider-default)'
     ].join(' '),
     title: [
@@ -44,7 +44,7 @@ export default {
       'text-(length:--ui-font-size-sm)',
       'wrap-break-word'
     ].join(' '),
-    close: '[--ui-btn-height:24px]'
+    close: '[--ui-btn-height:24px] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
   },
   variants: {
     overlayBlur: {
@@ -119,7 +119,7 @@ export default {
           'max-md:w-full! max-md:max-w-full!',
           'max-md:rounded-b-none!'
         ].join(' '),
-        footer: 'max-md:pb-[max(1rem,env(safe-area-inset-bottom))]'
+        footer: 'max-md:flex-col max-md:items-stretch max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]'
       }
     },
     {
@@ -127,7 +127,7 @@ export default {
       fullscreen: false,
       useFooter: false,
       class: {
-        body: 'max-md:pb-[max(1rem,env(safe-area-inset-bottom))]'
+        body: 'max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]'
       }
     },
     {
