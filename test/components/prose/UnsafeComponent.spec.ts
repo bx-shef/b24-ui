@@ -11,6 +11,8 @@ import Select from '../../../src/runtime/components/Select.vue'
 import SelectMenu from '../../../src/runtime/components/SelectMenu.vue'
 import Theme from '../../../src/runtime/components/Theme.vue'
 import A from '../../../src/runtime/components/prose/A.vue'
+import Accordion from '../../../src/runtime/components/prose/Accordion.vue'
+import Tabs from '../../../src/runtime/components/prose/Tabs.vue'
 import Badge from '../../../src/runtime/components/prose/Badge.vue'
 import CodeGroup from '../../../src/runtime/components/prose/CodeGroup.vue'
 import Field from '../../../src/runtime/components/prose/Field.vue'
@@ -21,6 +23,17 @@ const payload = () => ({ template: '<b>{{ 7 * 191 }}</b>' })
 const vnode = () => ({ __v_isVNode: true, type: 'i', props: { innerHTML: '1337' }, shapeFlag: 1, children: null })
 
 describe('unsafe components from markdown', () => {
+  it.each([Accordion, Tabs])('keeps prose items slot-derived and forwards other attributes', async (component) => {
+    const wrapper = await mountSuspended(component, {
+      attrs: { 'data-example': 'prose', 'items': [{ label: 'Unexpected item' }] },
+      slots: { default: () => h('div', { label: 'Slot label' }, 'Slot content') }
+    })
+
+    expect(wrapper.attributes('data-example')).toBe('prose')
+    expect(wrapper.text()).toContain('Slot label')
+    expect(wrapper.text()).not.toContain('Unexpected item')
+  })
+
   it.each([
     ['Field `as`', Field, { props: { as: payload() } }],
     ['CodeGroup `as` fallthrough', CodeGroup, { attrs: { as: payload() } }],

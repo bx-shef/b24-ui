@@ -26,10 +26,6 @@ function generateColor(key: string, shade: number) {
 }
 */
 
-function removeTemporaryColorsStyle() {
-  document.querySelector('[data-bitrix24-ui-colors]')?.remove()
-}
-
 /**
  * Annotated rather than inferred: `nuxt-module-build`'s declaration emit cannot
  * name `ObjectPlugin` through pnpm's hashed `nuxt@x.y.z_<peers>` path, and fails
@@ -57,14 +53,19 @@ const plugin: ObjectPlugin = defineNuxtPlugin(() => {
 }`
   })
 
-  // Head
+  const meta = import.meta.client && !nuxtApp.payload.serverRendered
+    ? document.querySelector<HTMLMetaElement>('meta[property="csp-nonce"]')
+    : undefined
+  const nonce = meta?.nonce || meta?.getAttribute('nonce')
+
   // NOTE: unhead v3 renamed the input type; `Parameters<typeof useHead>[0]` keeps this
   // assignable across the v2 (`UseHeadInput<Deprecated>`) and v3 (`ReactiveHead`) shapes.
   const headData: Parameters<typeof useHead>[0] = {
     style: [{
-      innerHTML: root,
+      textContent: root,
       tagPriority: 'critical',
-      id: 'bitrix24-ui-colors'
+      id: 'bitrix24-ui-colors',
+      ...(nonce && { nonce })
     }]
   }
 
@@ -72,7 +73,8 @@ const plugin: ObjectPlugin = defineNuxtPlugin(() => {
   if (import.meta.client && nuxtApp.isHydrating && !nuxtApp.payload.serverRendered) {
     if (typeof document !== 'undefined') {
       const style = document.createElement('style')
-      style.innerHTML = root.value
+      if (nonce) style.setAttribute('nonce', nonce)
+      style.textContent = root.value
       style.setAttribute('data-bitrix24-ui-colors', '')
       document.head.appendChild(style)
 
@@ -80,7 +82,7 @@ const plugin: ObjectPlugin = defineNuxtPlugin(() => {
       // that exposes `hook` only, so self-unhook to keep the once semantics across both versions.
       const head = injectHead()
       const unhook = head.hooks?.hook('dom:rendered', () => {
-        removeTemporaryColorsStyle()
+        style.remove()
         unhook?.()
       })
     }
