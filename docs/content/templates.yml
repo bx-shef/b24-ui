@@ -119,7 +119,7 @@ items:
     framework: nuxt
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
-    revision: 2fc4c91b555baf992065051d526f9a6660515a07
+    revision: 36a7eee6a05aded99fec21a3658ecbc41709ff49
     image: /assets/templates/business/docs.webp
     uiVersion: 2.20.0
     sources:
@@ -129,7 +129,7 @@ items:
         to: https://docs.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-docs/tree/2fc4c91b555baf992065051d526f9a6660515a07
+        to: https://github.com/bx-shef/b24-ui-template-docs/tree/36a7eee6a05aded99fec21a3658ecbc41709ff49
         target: _blank
   - title: 'Landing'
     id: landing
@@ -182,7 +182,7 @@ items:
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: 6e9c49eb98512f54f90566c7769064df1aaff258
+    revision: 3effc0bc37f6debbb53cd59206566b6b6acf4774
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -195,14 +195,14 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/6e9c49eb98512f54f90566c7769064df1aaff258
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/3effc0bc37f6debbb53cd59206566b6b6acf4774
         target: _blank
   - title: 'Chat'
     id: chat-vue
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: cb313c75acb16923db791b32616433445fb49706
+    revision: 2158c0ecf14e33f99dab9d07a0994682a53b1e3f
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -215,7 +215,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/cb313c75acb16923db791b32616433445fb49706
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/2158c0ecf14e33f99dab9d07a0994682a53b1e3f
         target: _blank
   - title: 'Calendar'
     id: calendar
