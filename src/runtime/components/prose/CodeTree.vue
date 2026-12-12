@@ -55,7 +55,7 @@ import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import { isUnsafeContent } from '../../utils'
+import { isAppComponent } from '../../utils'
 import icons from '../../dictionary/components'
 import B24CodeIcon from './CodeIcon.vue'
 
@@ -100,9 +100,8 @@ const rerenderCount = ref(1)
 const flatItems = computed<TreeItem[]>(() => {
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   rerenderCount.value
-  // `items` can come from markdown (`:items='[…]'`): a `component` that would compile a `template`
-  // or has nothing to render with is dropped, as for Toast content (`isUnsafeContent`).
-  return props.items?.map(item => isUnsafeContent(item.component) ? { ...item, component: undefined } : item)
+  // Keep the file label even if Markdown supplied a non-renderable component.
+  return props.items?.map(item => isAppComponent(item.component) ? item : { ...item, component: undefined })
     || slots.default?.()?.flatMap(transformSlot).filter(Boolean)
     || []
 })

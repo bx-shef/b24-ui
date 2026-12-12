@@ -96,6 +96,27 @@ describe('colors plugin — SPA branch', () => {
     expect(document.querySelector('[data-bitrix24-ui-colors]')).toBeNull()
   })
 
+  it('applies the SPA nonce to both styles and preserves another instance', () => {
+    const meta = document.createElement('meta')
+    meta.setAttribute('property', 'csp-nonce')
+    meta.setAttribute('nonce', 'test-nonce')
+    const other = document.createElement('style')
+    other.setAttribute('data-bitrix24-ui-colors', '')
+    document.head.append(meta, other)
+    try {
+      runPlugin()
+      const style = document.querySelectorAll('[data-bitrix24-ui-colors]')[1]!
+      expect(style.getAttribute('nonce')).toBe('test-nonce')
+      expect(useHeadMock.mock.calls[0]![0].style[0]).toMatchObject({ nonce: 'test-nonce', textContent: expect.anything() })
+      head.hooks.callHook('dom:rendered')
+      expect(style.isConnected).toBe(false)
+      expect(other.isConnected).toBe(true)
+    } finally {
+      other.remove()
+      meta.remove()
+    }
+  })
+
   it('keeps once-semantics — the listener unregisters itself', () => {
     runPlugin()
 

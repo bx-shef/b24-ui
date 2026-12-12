@@ -23,9 +23,11 @@ export interface ProseAccordionSlots {
 import { computed, ref, onBeforeUpdate } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
-import { transformUI } from '../../utils'
+import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import B24Accordion from '../Accordion.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ProseAccordionProps>(), {
   type: 'multiple'
@@ -70,7 +72,14 @@ onBeforeUpdate(() => rerenderCount.value++)
 </script>
 
 <template>
-  <B24Accordion :type="props.type" :items="items" :unmount-on-hide="false" :class="props.class" :b24ui="transformUI(b24ui(), props.b24ui)">
+  <B24Accordion
+    :type="props.type"
+    :items="items"
+    :unmount-on-hide="false"
+    :class="props.class"
+    :b24ui="transformUI(b24ui(), props.b24ui)"
+    v-bind="omit($attrs, ['items'])"
+  >
     <template #content="{ item }">
       <component :is="item.component" />
     </template>

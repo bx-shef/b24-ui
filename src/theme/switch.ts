@@ -25,14 +25,13 @@ export default {
     ].join(' '),
     container: 'flex items-center',
     thumb: [
-      'group', 'pointer-events-none',
+      'group relative', 'pointer-events-none',
       'flex items-center justify-center',
       'rounded-(--ui-border-radius-pill)',
       'bg-(--ui-color-base-white-fixed)',
       'shadow-lg',
       'ring-0',
-      'transition-[transform,translate,scale,rotate,width] duration-200 motion-reduce:transition-none',
-      'data-[state=unchecked]:translate-x-0 data-[state=unchecked]:rtl:-translate-x-0'
+      'transition-[margin,width] duration-200 motion-reduce:transition-none'
     ].join(' '),
     icon: [
       'absolute shrink-0',
@@ -75,28 +74,28 @@ export default {
       xs: {
         base: 'w-[28px]',
         container: 'h-[16px]',
-        thumb: 'size-[12px] group-active/switch:w-[14px] data-[state=checked]:translate-x-3 data-[state=checked]:group-active/switch:translate-x-2.5 data-[state=checked]:rtl:-translate-x-3 data-[state=checked]:rtl:group-active/switch:-translate-x-2.5',
+        thumb: 'size-[12px] group-active/switch:w-[14px] data-[state=checked]:ms-3 data-[state=checked]:group-active/switch:ms-2.5',
         wrapper: 'text-(length:--ui-font-size-xs)',
         label: 'leading-[16px]'
       },
       sm: {
         base: 'w-[32px]',
         container: 'h-[16px]',
-        thumb: 'size-[14px] group-active/switch:w-[16px] data-[state=checked]:translate-x-3.5 data-[state=checked]:group-active/switch:translate-x-3 data-[state=checked]:rtl:-translate-x-3.5 data-[state=checked]:rtl:group-active/switch:-translate-x-3',
+        thumb: 'size-[14px] group-active/switch:w-[16px] data-[state=checked]:ms-3.5 data-[state=checked]:group-active/switch:ms-3',
         wrapper: 'text-(length:--ui-font-size-sm)',
         label: 'leading-[16px]'
       },
       md: {
         base: 'w-[36px]',
         container: 'h-[20px]',
-        thumb: 'size-[16px] group-active/switch:w-[20px] data-[state=checked]:translate-x-4 data-[state=checked]:group-active/switch:translate-x-3 data-[state=checked]:rtl:-translate-x-4 data-[state=checked]:rtl:group-active/switch:-translate-x-3',
+        thumb: 'size-[16px] group-active/switch:w-[20px] data-[state=checked]:ms-4 data-[state=checked]:group-active/switch:ms-3',
         wrapper: 'text-(length:--ui-font-size-md)',
         label: 'leading-[20px]'
       },
       lg: {
         base: 'w-[40px]',
         container: 'h-[20px]',
-        thumb: 'size-[20px] group-active/switch:w-[24px] data-[state=checked]:translate-x-4 data-[state=checked]:group-active/switch:translate-x-3 data-[state=checked]:rtl:-translate-x-4 data-[state=checked]:rtl:group-active/switch:-translate-x-3',
+        thumb: 'size-[20px] group-active/switch:w-[24px] data-[state=checked]:ms-4 data-[state=checked]:group-active/switch:ms-3',
         wrapper: 'text-(length:--ui-font-size-xl)',
         label: 'leading-[20px]'
       }

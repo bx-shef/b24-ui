@@ -180,6 +180,18 @@ describe('CodeTree', () => {
     expect(wrapper.html()).not.toContain('7 * 191')
   })
 
+  it('keeps a file label without resolving a component name from Markdown', async () => {
+    const wrapper = await mountSuspended(CodeTree, {
+      props: {
+        items: [{ label: 'app.vue', component: 'article' }],
+        defaultValue: 'app.vue'
+      }
+    })
+
+    expect(wrapper.text()).toContain('app.vue')
+    expect(wrapper.find('article').exists()).toBe(false)
+  })
+
   it('renders an `items` component built by the application', async () => {
     const wrapper = await mountSuspended(CodeTree, {
       props: {

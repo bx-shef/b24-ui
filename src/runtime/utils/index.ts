@@ -649,3 +649,14 @@ export function resolveAs<T extends { root: any }>(as: any, defaults: T): T {
 }
 
 export * from './content'
+
+/** Markdown data cannot supply a render function or a Vue built-in symbol. */
+export function isAppComponent(value: unknown): boolean {
+  if (typeof value === 'function') return true
+  if (!value || typeof value !== 'object') return false
+
+  const component = value as Record<string, unknown>
+  if (component.__v_isVNode) return typeof component.type === 'symbol' || isAppComponent(component.type)
+
+  return typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function'
+}
