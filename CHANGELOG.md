@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.23.1](https://github.com/bx-shef/b24-ui/compare/v2.23.0...v2.23.1) (2026-12-12)
+
+
+### Исправления
+
+* **deps:** обновить minimatch до 11.0.12 и выровнять tinyexec на 1.5.1 ([#278](https://github.com/bx-shef/b24-ui/issues/278)) ([b74a0db](https://github.com/bx-shef/b24-ui/commit/b74a0db47108f26b8ea037e064a19c5f1b1d9589))
+* **ui:** защитить элементы Markdown, учесть CSP и выровнять Switch (nuxt/ui@e60f9a0) ([#401](https://github.com/bx-shef/b24-ui/issues/401)) ([99be835](https://github.com/bx-shef/b24-ui/commit/99be835c82a8333ad1de3732ed0e88d10843a2cd))
+
 ## [2.23.0](https://github.com/bx-shef/b24-ui/compare/v2.22.0...v2.23.0) (2026-12-11)
 
 
