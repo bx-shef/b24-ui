@@ -192,6 +192,22 @@ describe('CodeTree', () => {
     expect(wrapper.find('article').exists()).toBe(false)
   })
 
+  it('renders native code as text and clears stale content on a rejected selection', async () => {
+    const wrapper = await mountSuspended(CodeTree, {
+      props: {
+        items: [
+          { label: 'a.vue', component: h('pre', '<b>plain text</b>') },
+          { label: 'b.vue', component: 'article' }
+        ],
+        modelValue: 'a.vue'
+      }
+    })
+
+    expect(wrapper.get('pre').text()).toBe('<b>plain text</b>')
+    await wrapper.setProps({ modelValue: 'b.vue' })
+    expect(wrapper.text()).not.toContain('plain text')
+  })
+
   it('renders an `items` component built by the application', async () => {
     const wrapper = await mountSuspended(CodeTree, {
       props: {

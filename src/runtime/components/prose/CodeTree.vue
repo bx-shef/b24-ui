@@ -49,7 +49,7 @@ export interface ProseCodeTreeSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, watch, onBeforeUpdate, onMounted, ref } from 'vue'
+import { computed, h, isVNode, watch, onBeforeUpdate, onMounted, ref } from 'vue'
 import { TreeRoot, TreeItem } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
@@ -97,11 +97,23 @@ watch(() => props.modelValue, (value) => {
 })
 const rerenderCount = ref(1)
 
+function normalizeFile(item: TreeItem): TreeItem {
+  const component = item.component
+  if (isAppComponent(component)) return item
+
+  // A JSON object can mimic a VNode. Rebuild plain code as text, never forwarding its props.
+  if (isVNode(component) && (component.type === 'pre' || component.type === 'code') && typeof component.children === 'string') {
+    return { ...item, component: h(component.type, component.children) }
+  }
+
+  return { ...item, component: undefined }
+}
+
 const flatItems = computed<TreeItem[]>(() => {
   // eslint-disable-next-line @typescript-eslint/no-unused-expressions
   rerenderCount.value
   // Keep the file label even if Markdown supplied a non-renderable component.
-  return props.items?.map(item => isAppComponent(item.component) ? item : { ...item, component: undefined })
+  return props.items?.map(normalizeFile)
     || slots.default?.()?.flatMap(transformSlot).filter(Boolean)
     || []
 })
@@ -203,7 +215,7 @@ onMounted(() => {
 let lastFile: TreeItem | undefined
 const currentFile = computed(() => {
   const item = flatItems.value.find(item => model.value?.path === item.label)
-  if (item?.component) {
+  if (item) {
     lastFile = item
   }
   return lastFile

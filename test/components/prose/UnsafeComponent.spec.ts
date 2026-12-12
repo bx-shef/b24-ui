@@ -25,10 +25,12 @@ const vnode = () => ({ __v_isVNode: true, type: 'i', props: { innerHTML: '1337' 
 describe('unsafe components from markdown', () => {
   it.each([Accordion, Tabs])('keeps prose items slot-derived and forwards other attributes', async (component) => {
     const wrapper = await mountSuspended(component, {
-      attrs: { 'data-example': 'prose', 'items': [{ label: 'Unexpected item' }] }
+      attrs: { 'data-example': 'prose', 'items': [{ label: 'Unexpected item' }] },
+      slots: { default: () => h('div', { label: 'Slot label' }, 'Slot content') }
     })
 
     expect(wrapper.attributes('data-example')).toBe('prose')
+    expect(wrapper.text()).toContain('Slot label')
     expect(wrapper.text()).not.toContain('Unexpected item')
   })
 
