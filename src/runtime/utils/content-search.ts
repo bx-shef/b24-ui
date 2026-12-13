@@ -350,8 +350,9 @@ interface Hit<R> {
  *
  * @param search The search function to wrap, e.g. `useSearchCollection().search`.
  * @param options Per-stem row limit, stop words, prefix function.
- * @remarks Queries over 200 characters use the index directly. Shorter queries
- * expand at most ten distinct words and three prefixes per word.
+ * @remarks Queries over 200 UTF-16 code units or ten search words use the
+ * index directly. Morphology searches up to three prefixes per word and
+ * can also look up the original spelling and the combined query.
  * Sanitize result snippets before rendering them as HTML.
  * @returns A search function with the same signature.
  */
@@ -363,13 +364,15 @@ export function withSearchMorphology<R extends MorphologySearchResult>(search: M
       return search(query, opts)
     }
 
-    const terms = searchTerms(query, options).slice(0, 10).map(term => ({
+    const searchWords = searchTerms(query, options)
+    if (!searchWords.length || searchWords.length > 10) {
+      return search(query, opts)
+    }
+
+    const terms = searchWords.map(term => ({
       ...term,
       prefixes: term.prefixes.slice(0, 3)
     }))
-    if (!terms.length) {
-      return search(query, opts)
-    }
     const limit = opts.limit ?? 20
     const tag = (opts.snippet?.tag ?? 'mark').replace(/[^a-z0-9]/gi, '') || 'mark'
 
@@ -400,7 +403,7 @@ export function withSearchMorphology<R extends MorphologySearchResult>(search: M
     }
     for (const hit of hits.values()) {
       // A section the one-query AND found keeps that rank unless every word's
-      // own lookup reached it too (a lookup stops at `termLimit` rows).
+      // own lookup reached it too (a lookup takes up to `Math.max(termLimit, limit)` rows).
       if (hit.exact && hit.rankByTerm.size < terms.length) continue
       hit.rank = [...hit.rankByTerm.values()].reduce((sum, rank) => sum + rank, 0)
       if (hit.exact) continue

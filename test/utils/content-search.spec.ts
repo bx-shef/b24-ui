@@ -248,27 +248,39 @@ describe('content search: results', () => {
   })
 
   it('uses one index lookup for a long query and keeps the search options', async () => {
-    const query = 'документация '.repeat(16)
+    const queryAtLimit = 'д'.repeat(200)
+    const query = `${queryAtLimit}о`
+    const seen: string[] = []
     const search = withSearchMorphology(async (value, opts) => {
-      expect(value).toBe(query)
-      expect(opts).toBe(OPTS)
+      seen.push(value)
+      if (value === query) expect(opts).toBe(OPTS)
       return [s('/a', 'A', 1, 'документация')]
-    })
+    }, { prefixes: word => [`${word}а`] })
+
+    await search(queryAtLimit, OPTS)
+    expect(seen).toEqual([`${queryAtLimit}а`, queryAtLimit])
+    seen.length = 0
     expect(await search(query, OPTS)).toHaveLength(1)
+    expect(seen).toEqual([query])
   })
 
-  it('limits the number of words and spelling variants sent to the index', async () => {
+  it('limits spelling variants and passes longer phrases through in full', async () => {
     const seen: string[] = []
     const search = withSearchMorphology(async (value) => {
       seen.push(value)
       return []
-    }, { prefixes: word => [word, ...['a', 'b', 'c'].map(suffix => word + suffix)] })
+    }, { prefixes: word => ['a', 'b', 'c', 'd'].map(suffix => word + suffix) })
 
-    await search(Array.from({ length: 12 }, (_, i) => `term${i}`).join(' '), OPTS)
-    expect(seen).toHaveLength(31)
-    expect(seen).toContain('term9b')
-    expect(seen).not.toContain('term9c')
-    expect(seen.some(value => value.includes('term10'))).toBe(false)
+    const query = Array.from({ length: 10 }, (_, i) => `term${i}`).join(' ')
+    await search(query, OPTS)
+    expect(seen).toHaveLength(41)
+    expect(seen).toContain('term9')
+    expect(seen).toContain('term9c')
+    expect(seen).not.toContain('term9d')
+
+    seen.length = 0
+    await search(`${query} term10`, OPTS)
+    expect(seen).toEqual([`${query} term10`])
   })
 })
 
