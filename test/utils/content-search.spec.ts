@@ -246,6 +246,30 @@ describe('content search: results', () => {
     })('  — ', OPTS)
     expect(seen).toEqual(['  — '])
   })
+
+  it('uses one index lookup for a long query and keeps the search options', async () => {
+    const query = 'документация '.repeat(16)
+    const search = withSearchMorphology(async (value, opts) => {
+      expect(value).toBe(query)
+      expect(opts).toBe(OPTS)
+      return [s('/a', 'A', 1, 'документация')]
+    })
+    expect(await search(query, OPTS)).toHaveLength(1)
+  })
+
+  it('limits the number of words and spelling variants sent to the index', async () => {
+    const seen: string[] = []
+    const search = withSearchMorphology(async (value) => {
+      seen.push(value)
+      return []
+    }, { prefixes: word => [word, ...['a', 'b', 'c'].map(suffix => word + suffix)] })
+
+    await search(Array.from({ length: 12 }, (_, i) => `term${i}`).join(' '), OPTS)
+    expect(seen).toHaveLength(31)
+    expect(seen).toContain('term9b')
+    expect(seen).not.toContain('term9c')
+    expect(seen.some(value => value.includes('term10'))).toBe(false)
+  })
 })
 
 describe('stemmer', () => {

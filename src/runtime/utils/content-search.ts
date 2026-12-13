@@ -350,13 +350,23 @@ interface Hit<R> {
  *
  * @param search The search function to wrap, e.g. `useSearchCollection().search`.
  * @param options Per-stem row limit, stop words, prefix function.
+ * @remarks Queries over 200 characters use the index directly. Shorter queries
+ * expand at most ten distinct words and three prefixes per word.
+ * Sanitize result snippets before rendering them as HTML.
  * @returns A search function with the same signature.
  */
 export function withSearchMorphology<R extends MorphologySearchResult>(search: MorphologySearchFn<R>, options: SearchMorphologyOptions = {}): MorphologySearchFn<R> {
   const termLimit = options.termLimit ?? 200
 
   return async (query, opts = {}) => {
-    const terms = searchTerms(query, options)
+    if (query.length > 200) {
+      return search(query, opts)
+    }
+
+    const terms = searchTerms(query, options).slice(0, 10).map(term => ({
+      ...term,
+      prefixes: term.prefixes.slice(0, 3)
+    }))
     if (!terms.length) {
       return search(query, opts)
     }
