@@ -12,6 +12,12 @@
 @custom-variant bitrix-desktop (&:where(html[data-platform="bitrix-desktop"] *));
 @custom-variant web (&:where(html[data-platform="web"] *));
 
+/* MDC selects .light for Shiki. Air uses .edge-light and keeps code blocks on
+ * their existing palette, so switch only inline code outside dark sections. */
+html.edge-light code.shiki:not(:where(pre *, .dark *, .edge-dark *)) span {
+  color: var(--shiki-light, var(--shiki-default, inherit));
+}
+
 @layer base {
   /*
    * From upstream. Browsers give a focused link's outline the default offset,
