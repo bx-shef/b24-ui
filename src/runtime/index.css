@@ -12,6 +12,12 @@
 @custom-variant bitrix-desktop (&:where(html[data-platform="bitrix-desktop"] *));
 @custom-variant web (&:where(html[data-platform="web"] *));
 
+/* Match MDC's unlayered rules for inline code with multiple Shiki themes.
+ * Sites can set --b24ui-shiki-inline-color to override the Air default. */
+html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .edge-dark, .edge-dark *)) {
+  color: var(--b24ui-shiki-inline-color, var(--shiki-light, var(--shiki-default, inherit)));
+}
+
 @layer base {
   /*
    * From upstream. Browsers give a focused link's outline the default offset,
