@@ -17,6 +17,41 @@ import { parse } from 'yaml'
 const root = process.cwd()
 const read = (path: string) => readFileSync(resolve(root, path), 'utf-8')
 
+describe('public template checks', () => {
+  it('rejects a demo URL on another host before deploy', async () => {
+    const { templatePublicChecks } = await import('../../deploy/templates/sources.mjs')
+    const catalog = read('docs/content/templates.yml')
+    const modified = catalog.replace('https://landing.templates.bx-shef.by/', 'https://wrong.example/')
+    expect(modified).not.toBe(catalog)
+    expect(() => templatePublicChecks(modified)).toThrow('неверный адрес демо')
+  })
+
+  it('follows a redirect on the same origin and stops at a different origin', async () => {
+    const { getPublicResponse } = await import('../../deploy/templates/public-response.mjs')
+    const origin = 'https://calendar.templates.bx-shef.by'
+    const seen: string[] = []
+    const request = async (input: URL) => {
+      seen.push(input.href)
+      if (input.pathname === '/') return new Response(null, { status: 302, headers: { location: '/today' } })
+      if (input.pathname === '/today') return new Response('<main>Calendar</main>')
+      return new Response(null, { status: 302, headers: { location: 'https://wrong.example/' } })
+    }
+    expect((await getPublicResponse(origin, origin, { request })).status).toBe(200)
+    await expect(getPublicResponse(`${origin}/elsewhere`, origin, { request })).rejects.toThrow('Unexpected origin')
+    expect(seen).toEqual([`${origin}/`, `${origin}/today`, `${origin}/elsewhere`])
+  })
+
+  it.each([[404, false], [429, true], [503, true]])('reports HTTP %s with a retry decision', async (status, retryable) => {
+    const { getPublicResponse } = await import('../../deploy/templates/public-response.mjs')
+    const origin = 'https://calendar.templates.bx-shef.by'
+    const request = async () => new Response(null, { status })
+    await expect(getPublicResponse(`${origin}/today`, origin, { request })).rejects.toMatchObject({
+      message: `${origin}/today: HTTP ${status}`,
+      retryable
+    })
+  })
+})
+
 interface Item { id: string, repository: string, revision?: string, uiVersion?: string, links: { label: string, to: string }[] }
 const items = (parse(read('docs/content/templates.yml')) as { items: Item[] }).items
 const ids = items.map(item => item.id)
