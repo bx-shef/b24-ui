@@ -95,7 +95,7 @@ items:
     framework: vue
     description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
     repository: bx-shef/b24-ui-template-dashboard-vue
-    revision: f862176227b488ad9dcc9d95db9c2fcb95c97608
+    revision: 41f0e79f3edde3ea027b092b14febe954ca21709
     image: /assets/templates/business/dashboard-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -112,7 +112,7 @@ items:
         to: https://dashboard-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/f862176227b488ad9dcc9d95db9c2fcb95c97608
+        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/41f0e79f3edde3ea027b092b14febe954ca21709
         target: _blank
   - title: 'Docs'
     id: docs
