@@ -71,7 +71,7 @@ items:
     framework: nuxt
     description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
-    revision: 0c240a3a72398c5068b91004afeee5f2320744a0
+    revision: 3051fb0e349a1b0659dcce6fb441d67dac6852e2
     image: /assets/templates/business/dashboard.webp
     uiVersion: 2.20.0
     sources:
@@ -88,7 +88,7 @@ items:
         to: https://dashboard.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/0c240a3a72398c5068b91004afeee5f2320744a0
+        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/3051fb0e349a1b0659dcce6fb441d67dac6852e2
         target: _blank
   - title: 'Dashboard'
     id: dashboard-vue
@@ -182,7 +182,7 @@ items:
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: 386711f4565fd9b7c334a21a803259f88cb8843b
+    revision: 9628730aeeb492eb0bc79c10fa03c975e0c1560f
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -195,7 +195,7 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/386711f4565fd9b7c334a21a803259f88cb8843b
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/9628730aeeb492eb0bc79c10fa03c975e0c1560f
         target: _blank
   - title: 'Chat'
     id: chat-vue
@@ -239,7 +239,7 @@ items:
     framework: nuxt
     description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. Для совместной работы нужен подключённый PartyKit, для подсказок — настроенный на сервере ИИ.'
     repository: bx-shef/b24-ui-template-editor
-    revision: 4cee62b35f39760fd0ef2ddcf09effb989c96ba9
+    revision: 222c94992f00759296bda0fea4a0aa1cba71ebd5
     image: /assets/templates/business/editor.webp
     uiVersion: 2.20.0
     sources:
@@ -249,5 +249,5 @@ items:
         to: https://editor.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-editor/tree/4cee62b35f39760fd0ef2ddcf09effb989c96ba9
+        to: https://github.com/bx-shef/b24-ui-template-editor/tree/222c94992f00759296bda0fea4a0aa1cba71ebd5
         target: _blank
