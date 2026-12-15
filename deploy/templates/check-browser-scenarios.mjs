@@ -51,7 +51,7 @@ async function checkDashboard(page) {
   const group = page.getByRole('combobox', { name: 'Группировка отчёта' })
   await group.click()
   await page.getByRole('option', { name: 'По неделям' }).click()
-  assert.match(await group.innerText(), /По неделям/iu)
+  assert.match((await group.textContent()) ?? '', /По неделям/iu)
 }
 
 async function checkChat(page) {
@@ -62,7 +62,7 @@ async function checkChat(page) {
 }
 
 const checks = {
-  starter: async (page) => {
+  'starter': async (page) => {
     await page.getByRole('button', { name: /Starter — шаблоны/ }).click()
     await page.getByRole('menuitem', { name: 'Dashboard', exact: true }).waitFor()
   },
@@ -70,35 +70,35 @@ const checks = {
     await page.getByRole('button', { name: 'Шаблоны Vue' }).click()
     await page.getByRole('menuitem', { name: 'Chat Vue' }).waitFor()
   },
-  dashboard: checkDashboard,
+  'dashboard': checkDashboard,
   'dashboard-vue': checkDashboard,
-  docs: async (page) => {
+  'docs': async (page) => {
     await page.getByRole('button', { name: /Поиск по статьям/ }).filter({ visible: true }).first().click()
     await page.getByPlaceholder('Найти в документации').fill('Проверка молока', { timeout: 20000 })
     await page.getByRole('option').filter({ hasText: 'Приёмка поставки' }).first().click()
     await page.getByRole('heading', { name: 'Приёмка поставки', exact: true }).first().waitFor()
   },
-  landing: async (page, origin) => {
+  'landing': async (page, origin) => {
     await visit(page, origin, '/offers')
     await page.locator('input[type=email]:visible').first().fill('scenario@example.test')
     await page.getByRole('button', { name: 'Отправить заявку', exact: true }).click()
     await page.getByRole('status').filter({ hasText: 'принята в браузере' }).waitFor()
   },
-  saas: async (page) => {
+  'saas': async (page) => {
     await page.getByRole('link', { name: 'Сравнить тарифы', exact: true }).first().click()
     await page.getByRole('tab', { name: 'Год', exact: true }).click()
     await page.getByRole('link', { name: 'Выбрать «Бригада»' }).click()
     await page.getByText('Тариф «Бригада» · 590 BYN за год').waitFor()
   },
-  chat: checkChat,
+  'chat': checkChat,
   'chat-vue': checkChat,
-  calendar: async (page) => {
+  'calendar': async (page) => {
     await page.getByRole('button', { name: 'Новое событие', exact: true }).first().click()
     const name = page.getByPlaceholder('Замер завтра в 15:00')
     await name.fill(sampleText)
     assert.equal(await name.inputValue(), sampleText)
   },
-  editor: async (page) => {
+  'editor': async (page) => {
     const editor = page.locator('.tiptap[contenteditable=true]')
     await editor.click()
     await page.keyboard.press('Control+End')
