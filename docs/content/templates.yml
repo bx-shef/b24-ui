@@ -21,11 +21,11 @@ items:
   - title: 'Starter'
     id: starter
     framework: nuxt
+    agent_notes:
+      - 'Основное действие для проверки: открыть меню «Starter — шаблоны» и убедиться, что в списке есть Dashboard.'
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
     revision: 16be53bafbe2d802b9c4b1ad0147c00522df42bf
-    agent_notes:
-      - 'Основное действие для проверки: открыть меню «Starter — шаблоны» и убедиться, что в списке есть Dashboard.'
     image: /assets/templates/business/starter.webp
     uiVersion: 2.20.0
     sources:
@@ -47,11 +47,11 @@ items:
   - title: 'Starter'
     id: starter-vue
     framework: vue
+    agent_notes:
+      - 'Основное действие для проверки: открыть меню «Шаблоны Vue» и убедиться, что в списке есть Chat Vue.'
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
     revision: 59d3fa3a2379c020cc3c348087cb3194e38e267c
-    agent_notes:
-      - 'Основное действие для проверки: открыть меню «Шаблоны Vue» и убедиться, что в списке есть Chat Vue.'
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -73,11 +73,11 @@ items:
   - title: 'Dashboard'
     id: dashboard
     framework: nuxt
+    agent_notes:
+      - 'Основное действие для проверки: в группировке отчёта выбрать «По неделям» и убедиться, что выбранный период показан в поле.'
     description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
     revision: 865e8a53310e339aa2c334fd4d1fb0854e5006e2
-    agent_notes:
-      - 'Основное действие для проверки: в группировке отчёта выбрать «По неделям» и убедиться, что выбранный период показан в поле.'
     image: /assets/templates/business/dashboard.webp
     uiVersion: 2.20.0
     sources:
@@ -99,11 +99,11 @@ items:
   - title: 'Dashboard'
     id: dashboard-vue
     framework: vue
-    description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
-    repository: bx-shef/b24-ui-template-dashboard-vue
-    revision: 52eeba0b4390eba9471b7aa86ae963ca2cb2b4f1
     agent_notes:
       - 'Основное действие для проверки: в группировке отчёта выбрать «По неделям» и убедиться, что выбранный период показан в поле.'
+    description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
+    repository: bx-shef/b24-ui-template-dashboard-vue
+    revision: f862176227b488ad9dcc9d95db9c2fcb95c97608
     image: /assets/templates/business/dashboard-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -120,16 +120,16 @@ items:
         to: https://dashboard-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/52eeba0b4390eba9471b7aa86ae963ca2cb2b4f1
+        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/f862176227b488ad9dcc9d95db9c2fcb95c97608
         target: _blank
   - title: 'Docs'
     id: docs
     framework: nuxt
+    agent_notes:
+      - 'Основное действие для проверки: найти «Производственная сборка» через поиск, открыть результат и убедиться, что открылась статья «Установка».'
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
     revision: 36a7eee6a05aded99fec21a3658ecbc41709ff49
-    agent_notes:
-      - 'Основное действие для проверки: найти «Производственная сборка» через поиск, открыть результат и убедиться, что открылась статья «Установка».'
     image: /assets/templates/business/docs.webp
     uiVersion: 2.20.0
     sources:
@@ -173,11 +173,11 @@ items:
   - title: 'SaaS'
     id: saas
     framework: nuxt
+    agent_notes:
+      - 'Основное действие для проверки: на странице тарифов выбрать «Год» и тариф «Бригада», затем проверить, что на форме указан тариф за год.'
     description: 'Сайт SaaS с тарифами, руководствами, формами входа, блогом и журналом обновлений.'
     repository: bx-shef/b24-ui-template-saas
     revision: aae342e2c591238651dd822eb365a3839011b038
-    agent_notes:
-      - 'Основное действие для проверки: на странице тарифов выбрать «Год» и тариф «Бригада», затем проверить, что на форме указан тариф за год.'
     image: /assets/templates/business/saas.webp
     uiVersion: 2.20.0
     sources:
@@ -214,7 +214,7 @@ items:
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: 2158c0ecf14e33f99dab9d07a0994682a53b1e3f
+    revision: f2417a59eee1c138fcb2d6d2bc5df1a78641c713
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -227,16 +227,16 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/2158c0ecf14e33f99dab9d07a0994682a53b1e3f
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/f2417a59eee1c138fcb2d6d2bc5df1a78641c713
         target: _blank
   - title: 'Calendar'
     id: calendar
     framework: nuxt
+    agent_notes:
+      - 'Основное действие для проверки: открыть форму «Новое событие» и убедиться, что видны поля события и кнопка «Готово».'
     description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
     revision: 7710f1031577a763321f096454cca4aff682367c
-    agent_notes:
-      - 'Основное действие для проверки: открыть форму «Новое событие» и убедиться, что видны поля события и кнопка «Готово».'
     image: /assets/templates/business/calendar.webp
     uiVersion: 2.20.0
     sources:
@@ -251,11 +251,11 @@ items:
   - title: 'Editor'
     id: editor
     framework: nuxt
+    agent_notes:
+      - 'Основное действие для проверки: ввести строку в документ и перезагрузить страницу. Строка должна остаться в черновике этого браузера.'
     description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. Для совместной работы нужен подключённый PartyKit, для подсказок — настроенный на сервере ИИ.'
     repository: bx-shef/b24-ui-template-editor
     revision: 96f3ae32aac3585cc4deee5fccf15c1a71fa6791
-    agent_notes:
-      - 'Основное действие для проверки: ввести строку в документ и перезагрузить страницу. Строка должна остаться в черновике этого браузера.'
     image: /assets/templates/business/editor.webp
     uiVersion: 2.20.0
     sources:

@@ -29,3 +29,6 @@ EXPOSE 3000
 
 FROM vue AS starter-vue
 RUN printf 'server { listen 3000; root /usr/share/nginx/html; location = /mock-first { try_files /index.html =404; } location = /mock-first/ { try_files /index.html =404; } location = /llms.txt { charset utf-8; charset_types text/plain; try_files $uri =404; } location / { try_files $uri $uri/ =404; } error_page 404 /index.html; }\n' > /etc/nginx/conf.d/default.conf
+
+FROM vue AS dashboard-vue
+COPY --from=build /src/deploy/nginx.conf /etc/nginx/conf.d/default.conf
