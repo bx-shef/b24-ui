@@ -97,6 +97,15 @@ export function templateDemoUrl(item: TemplateRecord): string | undefined {
   return item.links?.find(link => typeof link.to === 'string' && !link.to.startsWith('https://github.com/'))?.to
 }
 
+/** Проверяемое действие из карточки каталога. Остальные заметки адресованы агенту. */
+export function templateDemoCheck(item: TemplateRecord): string | undefined {
+  const prefix = 'Основное действие для проверки:'
+  const note = Array.isArray(item.agent_notes)
+    ? item.agent_notes.find((value): value is string => typeof value === 'string' && value.startsWith(prefix))
+    : undefined
+  return note?.slice(prefix.length).trim() || undefined
+}
+
 /** Короткая запись каталога для промпта: id, заголовок, фреймворк, описание, исходники на ревизии демо, README, оригинал, ссылки. */
 export function templateSummary(item: TemplateRecord) {
   const links = [...(item.links ?? []), ...(item.open_links ?? [])]

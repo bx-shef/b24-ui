@@ -73,7 +73,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.tab
     :row-hover="props.rowHover"
     :rounded="props.rounded"
     :bordered="props.bordered"
-    size="sm"
+    size="lg"
   >
     <table data-slot="base" :class="b24ui.base({ class: props.b24ui?.base })">
       <slot />

@@ -16,7 +16,8 @@ import yaml
 
 REPO_GATE = "github.repository == 'bx-shef/b24-ui' && vars.NPM_RELEASE == 'true'"
 RP_IF = REPO_GATE + " && github.ref == 'refs/heads/main'"
-CI_IF = REPO_GATE + " && needs.release-please.outputs.prs_created == 'true'"
+CI_IF = (REPO_GATE + " && vars.RELEASE_APP_CLIENT_ID == ''"
+         + " && needs.release-please.outputs.prs_created == 'true'")
 PUB_IF = REPO_GATE + " && needs.release-please.outputs.release_created == 'true'"
 # Reference `run` bodies, compared whole (after strip()), not by substrings.
 DISPATCH_RUN = r'''[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "::error::unexpected tag '$TAG'"; exit 1; }
@@ -47,6 +48,21 @@ def main(path):
     for k in ('release_created', 'tag_name', 'prs_created', 'pr_branch'):
         if k not in outs:
             errors.append(f'job `release-please` must expose output `{k}`')
+    steps = {step.get('id'): step for step in rp.get('steps', [])}
+    app = steps.get('app') or {}
+    if (app.get('uses') != 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+            or app.get('if') != "vars.RELEASE_APP_CLIENT_ID != ''"
+            or app.get('with') != {
+                'client-id': '${{ vars.RELEASE_APP_CLIENT_ID }}',
+                'private-key': '${{ secrets.RELEASE_APP_PRIVATE_KEY }}',
+                'repositories': 'b24-ui',
+                'permission-contents': 'write',
+                'permission-pull-requests': 'write',
+            }):
+        errors.append('release App token must be opt-in, scoped to b24-ui and have only release permissions')
+    release = steps.get('release') or {}
+    if (release.get('with') or {}).get('token') != '${{ steps.app.outputs.token || secrets.GITHUB_TOKEN }}':
+        errors.append('release-please must use the scoped App token with GITHUB_TOKEN fallback')
 
     def need_rp(job, name):
         need = job.get('needs')
