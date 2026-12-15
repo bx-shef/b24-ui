@@ -78,6 +78,12 @@
 
 В контрольном приложении Dinner сценарии создания, сохранения и отмены заказа прошли во всех десяти сочетаниях ширины и темы. Передачу настроек цветового режима Nuxt отслеживает #393. [Отчёт и снимки](https://github.com/bx-shef/ecosystem/pull/23) · [Отчёт аудитора](https://github.com/bx-shef/ecosystem/pull/26)
 
+## Контрольная точка 15.12.2026
+
+- Публичные демо возвращают HTTP 404 на неизвестный адрес. У всех трёх Vue-демо проверены русский экран и байты значка. Исправления русского экрана в пяти Nuxt-шаблонах слиты. Задача #355 остаётся открытой до проверки новой выкладки. [Vue-демо](https://github.com/bx-shef/b24-ui/pull/415) · [Nuxt-демо](https://github.com/bx-shef/b24-ui/pull/418)
+- В исходники Dashboard, Chat и Editor добавлен семейный ICO. В каталоге закреплены соответствующие ревизии. Готовность подтвердит проверка фактических байтов ответа `/favicon.ico` после выкладки. [Dashboard](https://github.com/bx-shef/b24-ui-template-dashboard/pull/20) · [Chat](https://github.com/bx-shef/b24-ui-template-chat/pull/21) · [Editor](https://github.com/bx-shef/b24-ui-template-editor/pull/18)
+- На опубликованной странице NavigationMenu повторены два правила axe на 390 и 1440 CSS px. Нарушений `aria-allowed-attr` и `button-name` не найдено. [Доступность #299](https://github.com/bx-shef/b24-ui/issues/299)
+
 ## Где мы (10.12.2026)
 
 | Что | Состояние |
