@@ -1,17 +1,9 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-
-beforeEach(() => {
-  vi.stubGlobal('defineCachedEventHandler', (handler: unknown) => handler)
-})
+import { afterEach, expect, it, vi } from 'vitest'
+import { readTemplateAiStatus } from '../../docs/server/utils/templateAiStatus'
 
 afterEach(() => {
   vi.unstubAllGlobals()
 })
-
-async function readStatus() {
-  const { default: handler } = await import('../../docs/server/api/template-ai-status.get')
-  return handler({} as Parameters<typeof handler>[0])
-}
 
 const urls = {
   'chat': 'https://chat.templates.bx-shef.by/api/model',
@@ -28,7 +20,7 @@ it('returns only the connection flags of the three demos', async () => {
   const fetchDemo = vi.fn(async (url: string) => replies.get(url))
   vi.stubGlobal('fetch', fetchDemo)
 
-  expect(await readStatus()).toEqual({ 'chat': true, 'chat-vue': false, 'editor': true })
+  expect(await readTemplateAiStatus()).toEqual({ 'chat': true, 'chat-vue': false, 'editor': true })
   expect(fetchDemo).toHaveBeenCalledTimes(3)
   for (const url of Object.values(urls)) {
     expect(fetchDemo).toHaveBeenCalledWith(url, expect.objectContaining({
@@ -45,5 +37,5 @@ it('keeps an unavailable demo distinct from a disconnected provider', async () =
     throw new Error('timeout')
   }))
 
-  expect(await readStatus()).toEqual({ 'chat': false, 'chat-vue': null, 'editor': null })
+  expect(await readTemplateAiStatus()).toEqual({ 'chat': false, 'chat-vue': null, 'editor': null })
 })
