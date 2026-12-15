@@ -53,8 +53,8 @@ const icon = computed(() => {
   return iconFromIconName(iconName)
 })
 
-const iconFromIconName = (iconName?: string) => {
-  if (!iconName) {
+const iconFromIconName = (iconName: unknown) => {
+  if (typeof iconName !== 'string' || !iconName) {
     return undefined
   }
 

@@ -84,4 +84,19 @@ describe('Prose code icon', () => {
     const wrapper = await mountSuspended(ProseCodeIcon, { props })
     await vi.waitFor(() => expect(wrapper.find('svg path').exists()).toBe(true))
   })
+
+  it('ignores non-string icon names from prose metadata', async () => {
+    const warn = console.warn
+    const propWarning = vi.spyOn(console, 'warn').mockImplementation((message, ...args) => {
+      if (!String(message).includes('Invalid prop: type check failed for prop "iconName"')) warn(message, ...args)
+    })
+    try {
+      const wrapper = await mountSuspended(ProseCodeIcon, {
+        props: { iconName: { name: 'TypescriptIcon' } as unknown as string }
+      })
+      expect(wrapper.find('svg').exists()).toBe(false)
+    } finally {
+      propWarning.mockRestore()
+    }
+  })
 })
