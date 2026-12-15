@@ -21,17 +21,24 @@ jobs:
         with:
           persist-credentials: false
       - run: npm install --prefix test/smoke --no-save --no-package-lock --ignore-scripts yaml@2.9.0
+        timeout-minutes: 3
       - name: Compare deployed manifests and catalog links
         id: compare
+        timeout-minutes: 20
         env:
           AFTER_BUILD: ${{ github.event_name == 'workflow_run' }}
         run: |
           # Watchtower picks up the images asynchronously after promotion.
           attempts=1
           if [[ "$AFTER_BUILD" == true ]]; then attempts=12; fi
+          deadline=$((SECONDS + 1020))
           for ((i=1; i<=attempts; i++)); do
-            if node test/smoke/template-catalog.mjs; then exit 0; fi
-            if ((i<attempts)); then sleep 60; fi
+            remaining=$((deadline - SECONDS))
+            if ((remaining <= 0)); then break; fi
+            if ((remaining > 90)); then remaining=90; fi
+            if timeout --kill-after=5s "${remaining}s" node test/smoke/template-catalog.mjs; then exit 0; fi
+            if ((i == attempts || SECONDS + 60 >= deadline)); then break; fi
+            sleep 60
           done
           printf '%s\n' 'catalog_failed=true' >> "$GITHUB_OUTPUT"
           exit 1
@@ -53,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           open=$(gh api --paginate 'repos/bx-shef/b24-ui/issues?state=open&per_page=100' \
-            --jq '.[] | select(.pull_request == null and ((.body // "") | contains("<!-- template-catalog-watchdog -->"))) | .number')
+            --jq '.[] | select(.pull_request == null and .user.login == "github-actions[bot]" and ((.body // "") | contains("<!-- template-catalog-watchdog -->"))) | .number')
           if [[ -n $open ]]; then exit 0; fi
 
           printf 'Ревизии или ссылки каталога не прошли проверку после всех попыток. [Журнал запуска](%s/%s/actions/runs/%s)\n\n<!-- template-catalog-watchdog -->\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" |
