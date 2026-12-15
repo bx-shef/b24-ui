@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { templateSourceUrl } from '../../shared/templates'
+import { templateDemoCheck, templateSourceUrl } from '../../shared/templates'
 
 const { data: page } = await useAsyncData('templates', () => queryCollection('templates').first())
 if (!page.value) {
@@ -118,6 +118,9 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
 
       <template #description>
         <MDC :value="template.description" unwrap="p" :cache-key="`pro-templates-${index}-description`" />
+        <p v-if="templateDemoCheck(template)" class="mt-3 mb-0 text-sm text-description">
+          <strong>Проверка демо.</strong> {{ templateDemoCheck(template) }}
+        </p>
         <p v-if="template.sources?.length" class="mt-3 mb-0 flex flex-wrap gap-x-2 text-sm text-description">
           <span>Основан на:</span>
           <B24Link

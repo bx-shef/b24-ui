@@ -87,17 +87,17 @@ export default {
       'bitrix-mobile:border-t-(--ui-color-divider-vibrant-default)',
       'bitrix-mobile:data-highlighted:bg-(--ui-color-bg-state-hover-default)'
     ].join(' '),
-    itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-5)',
+    itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-2)',
     itemLeadingAvatar: 'shrink-0 size-4 me-1',
     itemLeadingAvatarSize: '2xs', // @memo this wrong
     itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-1.5 items-center',
-    itemTrailingIcon: 'shrink-0 size-[25px] text-(--ui-color-base-5)',
+    itemTrailingIcon: 'shrink-0 size-[25px] text-(--ui-color-base-2)',
     itemTrailingKbds: 'shrink-0 hidden lg:inline-flex items-center gap-0.5',
     itemWrapper: 'flex-1 flex flex-col text-start min-w-0',
     itemTrailingKbdsSize: 'md',
     itemLabel: 'max-w-60 truncate -mt-px',
     itemDescription: 'max-w-60 truncate -mt-[6px] text-description text-(length:--ui-font-size-sm)',
-    itemLabelExternalIcon: 'inline-block size-[25px] text-(--ui-color-base-5)'
+    itemLabelExternalIcon: 'inline-block size-[25px] text-(--ui-color-base-2)'
   },
   variants: {
     color: {
