@@ -13,7 +13,7 @@ image="ghcr.io/$source_repository:$GITHUB_SHA"
 target=nuxt
 case "$site" in
   chat|chat-vue|editor) target=chat ;;
-  starter-vue) target=starter-vue ;;
+  starter-vue|dashboard-vue) target=$site ;;
   *-vue) target=vue ;;
 esac
 
@@ -66,10 +66,23 @@ jq -e --arg sourceRepository "$source_repository" '
   and .sourceRepository == $sourceRepository and .sourceSha == env.SOURCE_SHA
   and .runId == env.GITHUB_RUN_ID
 ' "$context/served-build.json" >/dev/null || { echo 'template-build.json mismatch:' >&2; cat "$context/served-build.json" >&2; exit 1; }
-if [[ $site == starter-vue ]]; then
+if [[ $site == starter-vue || $site == dashboard-vue || $site == chat-vue ]]; then
   test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/audit-missing-page")" = 404
+  curl -fsSI "$url/favicon.ico" | grep -qi '^content-type: image/'
+fi
+
+if [[ $site == starter-vue || $site == dashboard-vue ]]; then
   curl -fsS "$url/mock-first" | grep -qi '<html'
   curl -fsSI "$url/llms.txt" | grep -qi '^content-type: text/plain; charset=utf-8'
+fi
+
+if [[ $site == dashboard-vue ]]; then
+  test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/Inbox")" = 200
+  test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/settings/audit-missing-page")" = 404
+fi
+
+if [[ $site == chat-vue ]]; then
+  test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/CHAT/audit-dialog")" = 200
 fi
 
 if [[ $site == landing ]]; then

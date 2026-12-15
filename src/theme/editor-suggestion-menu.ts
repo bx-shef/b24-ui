@@ -58,13 +58,13 @@ export default {
       'data-[state=open]:bg-(--ui-color-base-black-fixed)/6 dark:data-[state=open]:bg-(--ui-color-base-black-fixed)',
       'transition-colors'
     ].join(' '),
-    itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-5)',
+    itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-2)',
     itemLeadingAvatar: 'shrink-0',
     itemLeadingAvatarSize: '',
     itemWrapper: 'ms-[4px] flex-1 flex flex-col text-start min-w-0',
     itemLabel: 'max-w-60 truncate -mt-px',
     itemDescription: 'max-w-60 truncate -mt-[6px] text-description text-(length:--ui-font-size-sm)',
-    itemLabelExternalIcon: 'inline-block size-[25px] text-(--ui-color-base-5)'
+    itemLabelExternalIcon: 'inline-block size-[25px] text-(--ui-color-base-2)'
   },
   variants: {
     size: {
