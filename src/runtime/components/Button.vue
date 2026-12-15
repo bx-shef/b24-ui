@@ -239,9 +239,30 @@ const b24ui = computed(() => tv({
         data-slot="baseLoading"
         :class="b24ui.baseLoading({ class: props.b24ui?.baseLoading, active })"
       >
-        <B24Icon v-if="props.useWait" :name="builtInIcons.loadingWait" mode="svg" data-slot="baseLoadingWaitIcon" :class="b24ui.baseLoadingWaitIcon({ class: props.b24ui?.baseLoadingWaitIcon })" aria-hidden="true" />
-        <B24Icon v-else-if="props.useClock" :name="builtInIcons.loadingClock" mode="svg" data-slot="baseLoadingClockIcon" :class="b24ui.baseLoadingClockIcon({ class: props.b24ui?.baseLoadingClockIcon })" aria-hidden="true" />
-        <B24Icon v-else :name="builtInIcons.spinner" mode="svg" data-slot="baseLoadingSpinnerIcon" :class="b24ui.baseLoadingSpinnerIcon({ class: props.b24ui?.baseLoadingSpinnerIcon })" aria-hidden="true" />
+        <B24Icon
+          v-if="props.useWait"
+          :name="builtInIcons.loadingWait"
+          mode="svg"
+          data-slot="baseLoadingWaitIcon"
+          :class="b24ui.baseLoadingWaitIcon({ class: props.b24ui?.baseLoadingWaitIcon })"
+          aria-hidden="true"
+        />
+        <B24Icon
+          v-else-if="props.useClock"
+          :name="builtInIcons.loadingClock"
+          mode="svg"
+          data-slot="baseLoadingClockIcon"
+          :class="b24ui.baseLoadingClockIcon({ class: props.b24ui?.baseLoadingClockIcon })"
+          aria-hidden="true"
+        />
+        <B24Icon
+          v-else
+          :name="builtInIcons.spinner"
+          mode="svg"
+          data-slot="baseLoadingSpinnerIcon"
+          :class="b24ui.baseLoadingSpinnerIcon({ class: props.b24ui?.baseLoadingSpinnerIcon })"
+          aria-hidden="true"
+        />
       </div>
       <div
         data-slot="baseLine"
