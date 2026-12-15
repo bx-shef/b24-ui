@@ -7,6 +7,11 @@ export class PublicResponseError extends Error {
   }
 }
 
+/**
+ * @param {string} input
+ * @param {string} origin
+ * @param {{ signal?: AbortSignal, request?: (url: URL, init: RequestInit) => Promise<Response> }} [options]
+ */
 export async function getPublicResponse(input, origin, { signal, request = fetch } = {}) {
   let url = new URL(input)
   for (let hops = 0; hops <= 5; hops++) {
