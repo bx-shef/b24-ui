@@ -72,7 +72,7 @@ function iconOf(name?: string) {
           v-if="chatEnabled"
           label="Спросить AI"
           icon="i-bx24-solid-robot"
-          color="air-primary-copilot"
+          color="air-secondary-accent-2"
           size="md"
           data-action="ask-ai"
           @click="chatOpen = true"
