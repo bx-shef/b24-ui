@@ -203,11 +203,14 @@ describe('compiled CSS', async () => {
 
   it('preserves layout utilities and maps the Nuxt UI color aliases to Air tokens', async () => {
     const rules = await compileLibrary(entry('components'), [
-      'max-w-none', 'max-h-none', 'text-dimmed', 'text-muted', 'text-inverted',
+      'max-w-none', 'max-h-none', 'p-0', 'm-0', 'gap-0', 'text-dimmed', 'text-muted', 'text-inverted',
       'border-accented', 'ring-accented', 'divide-accented'
     ])
     expect(rules).toMatch(/\.max-w-none\s*\{\s*max-width:\s*none;/)
     expect(rules).toMatch(/\.max-h-none\s*\{\s*max-height:\s*none;/)
+    expect(rules).toMatch(/\.p-0\s*\{\s*padding:\s*0px;/)
+    expect(rules).toMatch(/\.m-0\s*\{\s*margin:\s*0px;/)
+    expect(rules).toMatch(/\.gap-0\s*\{\s*gap:\s*0px;/)
     expect(rules).toContain('--spacing-none: 0px')
     expect(rules).toMatch(/\.text-dimmed\s*\{\s*color:\s*var\(--ui-color-base-3\);/)
     expect(rules).toMatch(/\.text-muted\s*\{\s*color:\s*var\(--ui-color-base-2\);/)
