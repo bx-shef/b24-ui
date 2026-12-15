@@ -20,6 +20,22 @@ them fails loudly. They are listed under
 
 ## The normal path
 
+### Release PRs opened by GitHub App
+
+The release workflow can use a GitHub App installed on this repository. Set
+`RELEASE_APP_CLIENT_ID` as an Actions variable and `RELEASE_APP_PRIVATE_KEY` as
+an Actions secret. Give the App **Contents: read and write** and **Pull
+requests: read and write** on `b24-ui`. Check that the repository's release tag
+rules allow this App to create release tags. Configure the repository access and
+secret before setting the client ID.
+
+A new release PR opened by the App uses the normal `pull_request` checks. The
+release still starts when the owner merges that PR. npm publication uses the
+existing tag-based dispatch. An existing PR opened by GitHub Actions can still
+require the approval described below. Without the client ID, the workflow uses
+the existing `GITHUB_TOKEN` path. To restore that path if the App fails, clear
+`RELEASE_APP_CLIENT_ID` and rerun the release-please workflow on `main`.
+
 1. **Merge work into `main`** with conventional-commit subjects (`feat:`, `fix:`,
    `docs:`, `ci:`, …). Nothing is published at this point.
 2. **release-please keeps one release PR open**, titled `chore(main): release
@@ -28,13 +44,13 @@ them fails loudly. They are listed under
    the commits since the last tag. Every push to `main` rewrites that same PR —
    fifteen merged fixes update it fifteen times, they do not cut fifteen
    releases.
-3. **Approve the held CI run, then merge — in that order.** Merging the release
+3. **Wait for green CI, then merge with the owner's approval.** For a run marked
+   `action_required`, see [Approving the release PR's CI](#approving-the-release-prs-ci).
+   Merging the release
    PR is the release: it tags the commit, publishes the GitHub Release with those
    notes, and (job `publish` of `release-please.yml`, the only one with
    `actions: write`) dispatches `npm-publish.yml` against the tag — nothing waits
-   for an approval after the merge. It will not be
-   mergeable until you approve its held `ci` run; see
-   [Approving the release PR's CI](#approving-the-release-prs-ci). Merge it the
+   for an approval after the merge. Merge it the
    way every other PR here is merged — squash. release-please keys off the merged
    PR's `merge_commit_sha` from the API, not off the shape of the commit graph,
    so squashing does not orphan anything.
@@ -73,8 +89,8 @@ publishes normally. Diagnose it before dropping the flag, because "npm refused
 to attest this publish" is exactly the condition it exists to report.
 
 So the only *decision* a human makes is **when to merge the release PR**. Its
-description is the changelog you are about to ship: read it, approve the held CI
-run, and merge.
+description is the changelog you are about to ship. Check the changelog and the
+CI result on the current commit before merging.
 
 **The commitment is two weeks.** An open release PR should not outlive it, and
 `release-watchdog.yml` reports one that does. The number lives in that workflow's

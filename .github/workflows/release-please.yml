@@ -44,14 +44,26 @@ jobs:
       prs_created: ${{ steps.release.outputs.prs_created }}
       pr_branch: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
     steps:
+      - name: Token of the release app
+        id: app
+        if: vars.RELEASE_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          repositories: b24-ui
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Prepare release PR / create release
         id: release
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
+          token: ${{ steps.app.outputs.token || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  # Gives the release PR a `ci` run that actually executes. Its own
+  # Fallback for repositories without a release App. The PR's own
   # pull_request run is created and then held at `action_required`, so
   # without this the PR carries no CI result at all.
   #
@@ -63,6 +75,7 @@ jobs:
     needs: release-please
     if: >-
       github.repository == 'bx-shef/b24-ui' && vars.NPM_RELEASE == 'true' &&
+      vars.RELEASE_APP_CLIENT_ID == '' &&
       needs.release-please.outputs.prs_created == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -86,8 +99,8 @@ jobs:
   #  - a called run inherits this run's github.sha (whatever push happened
   #    to trigger it), while `--ref <tag>` pins the publish to the exact
   #    tagged commit, even if the next PR is already merged into main.
-  # A release created with GITHUB_TOKEN does not start `release` workflows, but
-  # workflow_dispatch from that token does (the documented exception). This is a
+  # npm-publish.yml listens only for workflow_dispatch, so either release token
+  # leads to one publication path. This is a
   # job of its own so `actions: write` never reaches release-please-action. If
   # the dispatch fails, the release exists unpublished — recovery is rerunning
   # exactly this command by hand (releasing.md).
