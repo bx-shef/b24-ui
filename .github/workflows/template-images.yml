@@ -108,6 +108,8 @@ jobs:
 
   promote:
     needs: [sources, build]
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
@@ -118,6 +120,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Promote the tested image set to staging
+        id: publish
         env:
           SOURCES: ${{ needs.sources.outputs.matrix }}
           PUBLIC_CHECKS: ${{ needs.sources.outputs.checks }}
@@ -147,4 +150,25 @@ jobs:
           public_pid=$!
           bash deploy/templates/check-live-chats.sh "$GITHUB_SHA" || status=1
           wait "$public_pid" || status=1
+          if ((status == 0)); then echo 'published=true' >> "$GITHUB_OUTPUT"; fi
           exit "$status"
+
+  browser-scenarios:
+    needs: [sources, promote]
+    if: needs.promote.outputs.published == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the primary user action on each demo
+        env:
+          TEMPLATE_MATRIX: ${{ needs.sources.outputs.matrix }}
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^[[:space:]]+playwright-core:[[:space:]]*([0-9.]+).*/\1/p' pnpm-workspace.yaml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund --ignore-scripts "playwright-core@$version"
+          CHROME_PATH=$(command -v google-chrome) PLAYWRIGHT_CORE="$RUNNER_TEMP/pw/node_modules/playwright-core" \
+            node deploy/templates/check-browser-scenarios.mjs
