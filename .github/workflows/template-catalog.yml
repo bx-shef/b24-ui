@@ -14,12 +14,15 @@ jobs:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      catalog_failed: ${{ steps.compare.outputs.catalog_failed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - run: npm install --prefix test/smoke --no-save --no-package-lock --ignore-scripts yaml@2.9.0
       - name: Compare deployed manifests and catalog links
+        id: compare
         env:
           AFTER_BUILD: ${{ github.event_name == 'workflow_run' }}
         run: |
@@ -30,4 +33,28 @@ jobs:
             if node test/smoke/template-catalog.mjs; then exit 0; fi
             if ((i<attempts)); then sleep 60; fi
           done
+          printf '%s\n' 'catalog_failed=true' >> "$GITHUB_OUTPUT"
           exit 1
+
+  report:
+    needs: verify
+    if: >-
+      ${{ always() && needs.verify.result == 'failure' &&
+          needs.verify.outputs.catalog_failed == 'true' &&
+          github.repository == 'bx-shef/b24-ui' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    concurrency: published-template-catalog-report
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Open one issue for a failed catalog check
+        run: |
+          set -euo pipefail
+          open=$(gh api --paginate 'repos/bx-shef/b24-ui/issues?state=open&per_page=100' \
+            --jq '.[] | select(.pull_request == null and ((.body // "") | contains("<!-- template-catalog-watchdog -->"))) | .number')
+          if [[ -n $open ]]; then exit 0; fi
+
+          printf 'Ревизии или ссылки каталога не прошли проверку после всех попыток. [Журнал запуска](%s/%s/actions/runs/%s)\n\n<!-- template-catalog-watchdog -->\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" |
+            gh issue create --repo bx-shef/b24-ui --title 'Каталог шаблонов не прошёл проверку выкладки' --label P1 --body-file -
