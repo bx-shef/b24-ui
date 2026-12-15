@@ -45,6 +45,14 @@ export const TEMPLATE_LINKS = {
 /** Опубликованный пакет: версию агент проверяет, а не берёт по памяти. */
 export const UI_PACKAGE = '@bxshefby/b24ui-nuxt'
 
+export const TEMPLATE_AI_DEMO_IDS = ['chat', 'chat-vue', 'editor'] as const
+export type TemplateAiDemoId = typeof TEMPLATE_AI_DEMO_IDS[number]
+export type TemplateAiStatus = Record<TemplateAiDemoId, boolean | null>
+
+export function isTemplateAiDemoId(id: string | undefined): id is TemplateAiDemoId {
+  return id !== undefined && (TEMPLATE_AI_DEMO_IDS as readonly string[]).includes(id)
+}
+
 const norm = (value: unknown) => typeof value === 'string' ? value.trim().toLowerCase() : undefined
 const SHA = /^[0-9a-f]{40}$/
 

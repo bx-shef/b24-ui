@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { templateDemoCheck, templateSourceUrl } from '../../shared/templates'
+import { isTemplateAiDemoId, templateDemoCheck, templateSourceUrl } from '../../shared/templates'
+import type { TemplateAiDemoId, TemplateAiStatus } from '../../shared/templates'
 
 const { data: page } = await useAsyncData('templates', () => queryCollection('templates').first())
 if (!page.value) {
@@ -15,6 +16,19 @@ useSeoMeta({
 })
 
 useCanonical()
+
+const { data: templateAiStatus, status: aiStatusRequest } = useLazyFetch<TemplateAiStatus>('/api/template-ai-status', {
+  server: false,
+  timeout: 5000
+})
+
+function templateAiLabel(id: TemplateAiDemoId) {
+  if (aiStatusRequest.value === 'idle' || aiStatusRequest.value === 'pending') return 'Проверяем настройку ИИ…'
+  const configured = templateAiStatus.value?.[id]
+  if (configured === true) return 'Провайдер ИИ в демо настроен'
+  if (configured === false) return 'Провайдер ИИ в демо не настроен'
+  return 'Статус ИИ временно недоступен'
+}
 
 /** Превью шаблона: путь из каталога (`image`), для прежних записей — снимки по фреймворку и заголовку. */
 function previewOf(template: { image?: string, framework: string, title: string }) {
@@ -120,6 +134,9 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
         <MDC :value="template.description" unwrap="p" :cache-key="`pro-templates-${index}-description`" />
         <p v-if="templateDemoCheck(template)" class="mt-3 mb-0 text-sm text-description">
           <strong>Проверка демо.</strong> {{ templateDemoCheck(template) }}
+        </p>
+        <p v-if="isTemplateAiDemoId(template.id)" class="mt-2 mb-0 text-sm text-description" aria-live="polite">
+          {{ templateAiLabel(template.id) }}
         </p>
         <p v-if="template.sources?.length" class="mt-3 mb-0 flex flex-wrap gap-x-2 text-sm text-description">
           <span>Основан на:</span>
