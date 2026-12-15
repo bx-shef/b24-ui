@@ -71,7 +71,7 @@ items:
     framework: nuxt
     description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
-    revision: 09c28dec26f36980feac23a7efc277d9beda6889
+    revision: 865e8a53310e339aa2c334fd4d1fb0854e5006e2
     image: /assets/templates/business/dashboard.webp
     uiVersion: 2.20.0
     sources:
@@ -88,14 +88,14 @@ items:
         to: https://dashboard.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/09c28dec26f36980feac23a7efc277d9beda6889
+        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/865e8a53310e339aa2c334fd4d1fb0854e5006e2
         target: _blank
   - title: 'Dashboard'
     id: dashboard-vue
     framework: vue
     description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
     repository: bx-shef/b24-ui-template-dashboard-vue
-    revision: e33309d74f739fc4e65cd86b9a4eb4002c67c8b0
+    revision: 52eeba0b4390eba9471b7aa86ae963ca2cb2b4f1
     image: /assets/templates/business/dashboard-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -112,7 +112,7 @@ items:
         to: https://dashboard-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/e33309d74f739fc4e65cd86b9a4eb4002c67c8b0
+        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/52eeba0b4390eba9471b7aa86ae963ca2cb2b4f1
         target: _blank
   - title: 'Docs'
     id: docs
@@ -165,7 +165,7 @@ items:
     framework: nuxt
     description: 'Сайт SaaS с тарифами, руководствами, формами входа, блогом и журналом обновлений.'
     repository: bx-shef/b24-ui-template-saas
-    revision: cceaae8f2fed1cc77a9c8da06467a2b60f44f78e
+    revision: aae342e2c591238651dd822eb365a3839011b038
     image: /assets/templates/business/saas.webp
     uiVersion: 2.20.0
     sources:
@@ -175,7 +175,7 @@ items:
         to: https://saas.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-saas/tree/cceaae8f2fed1cc77a9c8da06467a2b60f44f78e
+        to: https://github.com/bx-shef/b24-ui-template-saas/tree/aae342e2c591238651dd822eb365a3839011b038
         target: _blank
   - title: 'Chat'
     id: chat
@@ -222,7 +222,7 @@ items:
     framework: nuxt
     description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
-    revision: 11ee6f223c5793ae50826532042a2c5e1c2b7b3f
+    revision: 7710f1031577a763321f096454cca4aff682367c
     image: /assets/templates/business/calendar.webp
     uiVersion: 2.20.0
     sources:
@@ -232,14 +232,14 @@ items:
         to: https://calendar.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/11ee6f223c5793ae50826532042a2c5e1c2b7b3f
+        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/7710f1031577a763321f096454cca4aff682367c
         target: _blank
   - title: 'Editor'
     id: editor
     framework: nuxt
     description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. Для совместной работы нужен подключённый PartyKit, для подсказок — настроенный на сервере ИИ.'
     repository: bx-shef/b24-ui-template-editor
-    revision: 895e9eeb2a0016e24f3e0fee3ad9db376640481e
+    revision: 96f3ae32aac3585cc4deee5fccf15c1a71fa6791
     image: /assets/templates/business/editor.webp
     uiVersion: 2.20.0
     sources:
@@ -249,5 +249,5 @@ items:
         to: https://editor.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-editor/tree/895e9eeb2a0016e24f3e0fee3ad9db376640481e
+        to: https://github.com/bx-shef/b24-ui-template-editor/tree/96f3ae32aac3585cc4deee5fccf15c1a71fa6791
         target: _blank
