@@ -421,6 +421,24 @@ function invokeComponent(target: any, thisArg: any, args: any[]) {
   return result
 }
 
+function warnUnknownVariants(
+  variants: Record<string, Record<string, unknown>>,
+  props: Record<string, unknown> | undefined,
+  warned: Set<string>
+) {
+  for (const field of ['color', 'variant'] as const) {
+    const choices = variants[field]
+    const value = props?.[field]
+    if (!choices || typeof value !== 'string' || value === '' || Object.hasOwn(choices, value)) continue
+
+    const key = `${field}:${value}`
+    if (warned.has(key) || warned.size >= 20) continue
+
+    warned.add(key)
+    console.warn(`[B24 UI] Unknown ${field} ${JSON.stringify(value)}. Available values: ${Object.keys(choices).join(', ')}.`)
+  }
+}
+
 /**
  * Invocations with identical simple variant props share one result, so every
  * instance rendering the same variants also shares its slot memo.
@@ -428,10 +446,12 @@ function invokeComponent(target: any, thisArg: any, args: any[]) {
 function createComponent(componentConfig?: any) {
   const component = baseTv(resolveReplacers(componentConfig))
   const results = new Map<string, unknown>()
+  const warned = import.meta.dev || import.meta.env?.DEV ? new Set<string>() : undefined
 
   return new Proxy(component, {
     apply(target, thisArg, args) {
       const variantProps = args[0]
+      if (warned && target.variants) warnUnknownVariants(target.variants, variantProps, warned)
       const key = args.length === 1 && variantProps && typeof variantProps === 'object' ? memoKey(variantProps) : undefined
       if (key === undefined) {
         return invokeComponent(target, thisArg, args)

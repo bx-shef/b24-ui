@@ -17,12 +17,9 @@ export default {
     thead: 'relative [&>tr]:[&>th]:h-[45px]',
     tbody: [
       'isolate',
-      '[&>tr]:data-[selectable=true]:hover:bg-(--ui-color-bg-content-secondary)',
-      'light:[&>tr]:data-[selectable=true]:hover:bg-[#f6f8f9]',
+      '[&>tr]:data-[selectable=true]:hover:bg-[var(--b24ui-table-row-hover,var(--ui-color-bg-content-secondary))]',
       '[&>tr]:data-[selectable=true]:focus-visible:outline-3 [&>tr]:data-[selectable=true]:-outline-offset-3',
       '[&>tr]:data-[selectable=true]:focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
-      '[&>tr]:data-[selected=true]:hover:bg-(--ui-color-bg-content-secondary)',
-      'light:[&>tr]:data-[selected=true]:hover:bg-(#eff7d7)',
       '[&>tr]:data-[selected=true]:focus-visible:outline-3 [&>tr]:data-[selected=true]:-outline-offset-3',
       '[&>tr]:data-[selected=true]:focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       '[&>tr]:last:[&>td]:border-b-0',
@@ -30,8 +27,8 @@ export default {
     ].join(' '),
     tfoot: 'relative [&>[data-slot=separator]]:z-2',
     tr: [
-      'data-[selected=true]:bg-(--ui-color-bg-content-tertiary)',
-      'light:data-[selected=true]:bg-[#f4fcde]'
+      'data-[selected=true]:bg-(--ui-color-design-selection-bg)',
+      'data-[selected=true]:[--b24ui-table-row-hover:var(--ui-color-design-selection-bg)]'
     ].join(' '),
     th: [
       'px-4 py-2',
