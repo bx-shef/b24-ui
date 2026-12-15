@@ -567,7 +567,8 @@
 
   /* region default button color */
   .ui-btn.--air.--style-filled {
-    --ui-btn-background: var(--b24ui-btn-filled-background, var(--ui-color-accent-main-primary-alt));
+    /* Keep the Air hue and reserve enough contrast for the white label in all four contexts. */
+    --ui-btn-background: var(--b24ui-btn-filled-background, color-mix(in srgb, var(--ui-color-accent-main-primary-alt) 80%, black));
     --ui-btn-border-color: var(--ui-btn-background);
     --ui-btn-border-width: var(--ui-design-filled-stroke-weight);
     --ui-btn-color: var(--ui-color-design-filled-content);
