@@ -236,7 +236,7 @@ items:
       - 'Основное действие для проверки: открыть «Новое событие», ввести текст в поле «Замер завтра в 15:00» и убедиться, что форма показывает введённый текст.'
     description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
-    revision: 803528e6257e1c6b9a195e02649f60e596528b30
+    revision: 568770f6dc2b3f52858ca10dff0721cf3956150d
     image: /assets/templates/business/calendar.webp
     uiVersion: 2.20.0
     sources:
@@ -246,7 +246,7 @@ items:
         to: https://calendar.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/803528e6257e1c6b9a195e02649f60e596528b30
+        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/568770f6dc2b3f52858ca10dff0721cf3956150d
         target: _blank
   - title: 'Editor'
     id: editor
