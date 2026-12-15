@@ -49,7 +49,16 @@ export function templateSources(text) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const file = process.argv[2] ?? 'docs/content/templates.yml'
-  const matrix = JSON.stringify(templateSources(readFileSync(file, 'utf-8')))
+  const text = readFileSync(file, 'utf-8')
+  const sources = templateSources(text)
+  const matrix = JSON.stringify(sources)
+  const checks = JSON.stringify(parse(text).items.map((item, index) => {
+    const { site, sha } = sources[index]
+    const origin = `https://${site}.templates.bx-shef.by/`
+    const links = [...(item.links ?? []), ...(item.open_links ?? [])]
+    const urls = [origin, ...links.map(link => link?.to).filter(to => typeof to === 'string' && to.startsWith(origin))]
+    return { site, sha, urls: [...new Set(urls)] }
+  }))
   console.log(matrix)
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\n`)
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nchecks=${checks}\n`)
 }
