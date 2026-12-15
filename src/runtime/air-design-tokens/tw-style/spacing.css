@@ -1,5 +1,11 @@
+@layer theme {
+  :root, :host {
+    /* Keep the CSS variable without overriding Tailwind's max-w/h-none. */
+    --spacing-none: 0px;
+  }
+}
+
 @theme {
-  --spacing-none: 0px;
   --spacing-3xs: 2px;
   --spacing-2xs: 4px;
   --spacing-2xs2: 6px;

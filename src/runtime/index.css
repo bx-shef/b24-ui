@@ -77,8 +77,9 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
 }
 
 @theme default inline {
-  --text-color-dimmed: var(--ui-color-base-6);
-  --text-color-muted: var(--ui-color-design-plain-na-content-secondary);
+  --text-color-dimmed: var(--ui-color-base-3);
+  --text-color-muted: var(--ui-color-base-2);
+  --text-color-inverted: var(--ui-color-base-black-fixed);
   --text-color-description: var(--b24ui-typography-description-color);
   --text-color-legend: var(--b24ui-typography-legend-color);
   --text-color-label: var(--b24ui-typography-label-color);
@@ -94,7 +95,7 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
 
   --border-color-default: var(--ui-color-divider-default);
   --border-color-muted: var(--ui-color-design-tinted-na-stroke);
-  --border-color-accented: var(--ui-color-accent-soft-element-blue);
+  --border-color-accented: var(--ui-color-divider-accent);
   --border-color-bg: var(--ui-color-bg-content-primary);
 
   --ring-color-default: var(--ui-color-divider-default);
