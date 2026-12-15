@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { globSync } from 'tinyglobby'
 import { parse } from 'yaml'
 
@@ -16,6 +16,64 @@ import { parse } from 'yaml'
 
 const root = process.cwd()
 const read = (path: string) => readFileSync(resolve(root, path), 'utf-8')
+
+describe('public template checks', () => {
+  it('rejects a demo URL on another host before deploy', async () => {
+    const { templatePublicChecks } = await import('../../deploy/templates/sources.mjs')
+    const catalog = read('docs/content/templates.yml')
+    const modified = catalog.replace('https://landing.templates.bx-shef.by/', 'https://wrong.example/')
+    expect(modified).not.toBe(catalog)
+    expect(() => templatePublicChecks(modified)).toThrow('неверный адрес демо')
+  })
+
+  it('follows a redirect on the same origin and stops at a different origin', async () => {
+    const { getPublicResponse } = await import('../../deploy/templates/public-response.mjs')
+    const origin = 'https://calendar.templates.bx-shef.by'
+    const seen: string[] = []
+    const request = async (input: URL) => {
+      seen.push(input.href)
+      if (input.pathname === '/') return new Response(null, { status: 302, headers: { location: '/today' } })
+      if (input.pathname === '/today') return new Response('<main>Calendar</main>')
+      return new Response(null, { status: 302, headers: { location: 'https://wrong.example/' } })
+    }
+    expect((await getPublicResponse(origin, origin, { request })).status).toBe(200)
+    await expect(getPublicResponse(`${origin}/elsewhere`, origin, { request })).rejects.toThrow('Unexpected origin')
+    expect(seen).toEqual([`${origin}/`, `${origin}/today`, `${origin}/elsewhere`])
+  })
+
+  it.each([[404, false], [429, true], [503, true]])('reports HTTP %s with a retry decision', async (status, retryable) => {
+    const { getPublicResponse } = await import('../../deploy/templates/public-response.mjs')
+    const origin = 'https://calendar.templates.bx-shef.by'
+    const request = async () => new Response(null, { status })
+    await expect(getPublicResponse(`${origin}/today`, origin, { request })).rejects.toMatchObject({
+      message: `${origin}/today: HTTP ${status}`,
+      retryable
+    })
+  })
+
+  it('requires HTTPS even when the requested origin matches', async () => {
+    const { getPublicResponse } = await import('../../deploy/templates/public-response.mjs')
+    const origin = 'http://calendar.example'
+    const request = async () => new Response('Unexpected request')
+    await expect(getPublicResponse(origin, origin, { request })).rejects.toThrow('Unexpected origin')
+  })
+
+  it('retries a failed manifest body and reports malformed JSON separately', async () => {
+    const { readPublicJson } = await import('../../deploy/templates/public-response.mjs')
+    const url = 'https://calendar.example/template-build.json'
+    const failed = new Response()
+    vi.spyOn(failed, 'text').mockRejectedValueOnce(new Error('connection closed'))
+    await expect(readPublicJson(failed, url)).rejects.toMatchObject({
+      message: `${url}: could not read response body: connection closed`,
+      retryable: true
+    })
+    await expect(readPublicJson(new Response('invalid'), url)).rejects.toMatchObject({
+      message: `${url}: invalid JSON`,
+      retryable: false
+    })
+    await expect(readPublicJson(Response.json({ sha: 'current' }), url)).resolves.toEqual({ sha: 'current' })
+  })
+})
 
 interface Item { id: string, repository: string, revision?: string, uiVersion?: string, links: { label: string, to: string }[] }
 const items = (parse(read('docs/content/templates.yml')) as { items: Item[] }).items

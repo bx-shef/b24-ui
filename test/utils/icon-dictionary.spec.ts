@@ -86,7 +86,7 @@ describe('icons reach components through the dictionary', () => {
     // Every assertion below is vacuous against an empty parse.
     expect(roles.size).toBe(dictionaryKeysWithNames)
     expect(sources.size).toBeGreaterThan(50)
-    expect(hardcoded.length).toBeGreaterThan(20)
+    expect(hardcoded.map(({ key }) => key)).toEqual(expect.arrayContaining(Object.keys(ALLOWED)))
   })
 
   it('renders no size variant of a glyph the dictionary already owns', () => {
