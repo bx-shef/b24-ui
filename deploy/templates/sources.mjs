@@ -56,7 +56,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const { site, sha } = sources[index]
     const origin = `https://${site}.templates.bx-shef.by/`
     const links = [...(item.links ?? []), ...(item.open_links ?? [])]
-    const urls = [origin, ...links.map(link => link?.to).filter(to => typeof to === 'string' && to.startsWith(origin))]
+    const urls = [origin]
+    for (const link of links) {
+      const to = link?.to
+      if (typeof to !== 'string' || !to.startsWith(origin)) continue
+      if (Array.from(to).some(char => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)) {
+        throw new Error(`${site}: управляющий символ в ссылке демо`)
+      }
+      const url = new URL(to)
+      if (url.origin !== new URL(origin).origin) throw new Error(`${site}: неверный адрес демо`)
+      urls.push(url.href)
+    }
     return { site, sha, urls: [...new Set(urls)] }
   }))
   console.log(matrix)

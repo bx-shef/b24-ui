@@ -12,7 +12,7 @@ check_site() {
     if curl -fsS --max-time 8 "https://$site.templates.bx-shef.by/template-build.json" |
       jq -e --arg sha "$revision" --arg site "$site" --arg source "$source"         '.sha == $sha and .template == $site and .sourceSha == $source' >/dev/null; then
       while IFS= read -r url; do
-        response=$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' "$url") || return 1
+        response=$(curl --globoff --proto "=https" -sS --max-time 12 -o /dev/null -w '%{http_code}' -- "$url") || return 1
         if [[ "$response" != 200 ]]; then
           echo "$site: $url returned HTTP $response" >&2
           return 1
