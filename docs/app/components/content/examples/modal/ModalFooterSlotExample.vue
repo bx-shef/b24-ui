@@ -7,6 +7,14 @@ const save = { label: 'Отправить', color: 'air-primary-success' as cons
 const cancel = { label: 'Отмена', color: 'air-tertiary-no-accent' as const, onClick: close }
 const actions = computed(() => narrow.value ? [save, cancel] : [cancel, save])
 
+// Vue can blur an active button when it moves the action to a new position.
+watch(narrow, async () => {
+  const active = document.activeElement
+  if (!(active instanceof HTMLElement) || !active.hasAttribute('data-example-footer-action')) return
+  await nextTick()
+  if (active.isConnected && document.activeElement === document.body) active.focus({ preventScroll: true })
+})
+
 function close() {
   open.value = false
 }
@@ -25,6 +33,7 @@ function close() {
         v-for="action in actions"
         :key="action.label"
         v-bind="action"
+        data-example-footer-action
         :size="narrow ? 'lg' : 'md'"
       />
     </template>
