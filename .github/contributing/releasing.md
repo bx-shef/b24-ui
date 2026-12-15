@@ -20,6 +20,21 @@ them fails loudly. They are listed under
 
 ## The normal path
 
+### Release PRs opened by GitHub App
+
+The release workflow can use a GitHub App installed on this repository. Set
+`RELEASE_APP_CLIENT_ID` as an Actions variable and `RELEASE_APP_PRIVATE_KEY` as
+an Actions secret. Give the App **Contents: read and write** and **Pull
+requests: read and write** on `b24-ui`. Check that the repository's release tag
+rules allow this App to create release tags. Configure the repository access and
+secret before setting the client ID.
+
+A new release PR opened by the App uses the normal `pull_request` checks. The
+release still starts when the owner merges that PR. npm publication uses the
+existing tag-based dispatch. An existing PR opened by GitHub Actions can still
+require the approval described below. Without the client ID, the workflow uses
+the existing `GITHUB_TOKEN` path.
+
 1. **Merge work into `main`** with conventional-commit subjects (`feat:`, `fix:`,
    `docs:`, `ci:`, …). Nothing is published at this point.
 2. **release-please keeps one release PR open**, titled `chore(main): release
