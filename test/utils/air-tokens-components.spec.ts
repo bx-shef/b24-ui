@@ -155,7 +155,7 @@ describe('`#build/b24ui-tokens.css`', () => {
  * подставляется содержимым шаблона, `#build/b24ui.css` — пустым (он одинаков
  * в обоих режимах).
  */
-async function compileLibrary(tokensImport: string) {
+async function compileLibrary(tokensImport: string, candidates: string[] = []) {
   const loadStylesheet = async (id: string, base: string) => {
     let path: string
     let content: string | undefined
@@ -176,7 +176,7 @@ async function compileLibrary(tokensImport: string) {
   }
   const index = readFileSync(join(runtimeDir, 'index.css'), 'utf8')
   const compiler = await compile(`@import "tailwindcss";\n${index}`, { base: runtimeDir, loadStylesheet })
-  return compiler.build([])
+  return compiler.build(candidates)
 }
 
 describe('compiled CSS', async () => {
@@ -199,5 +199,21 @@ describe('compiled CSS', async () => {
 
     expect(components.length).toBeLessThan(full.length * 0.8)
     expect(dangling).toEqual([])
+  })
+
+  it('preserves layout utilities and maps the Nuxt UI color aliases to Air tokens', async () => {
+    const rules = await compileLibrary(entry('components'), [
+      'max-w-none', 'max-h-none', 'text-dimmed', 'text-muted', 'text-inverted',
+      'border-accented', 'ring-accented', 'divide-accented'
+    ])
+    expect(rules).toMatch(/\.max-w-none\s*\{\s*max-width:\s*none;/)
+    expect(rules).toMatch(/\.max-h-none\s*\{\s*max-height:\s*none;/)
+    expect(rules).toContain('--spacing-none: 0px')
+    expect(rules).toMatch(/\.text-dimmed\s*\{\s*color:\s*var\(--ui-color-base-3\);/)
+    expect(rules).toMatch(/\.text-muted\s*\{\s*color:\s*var\(--ui-color-base-2\);/)
+    expect(rules).toMatch(/\.text-inverted\s*\{\s*color:\s*var\(--ui-color-base-black-fixed\);/)
+    expect(rules).toMatch(/\.border-accented\s*\{\s*border-color:\s*var\(--ui-color-divider-accent\);/)
+    expect(rules).toMatch(/\.ring-accented\s*\{\s*--tw-ring-color:\s*var\(--ui-color-divider-accent\);/)
+    expect(rules).toMatch(/\.divide-accented[^{}]*\{\s*border-color:\s*var\(--ui-color-divider-accent\);/)
   })
 })
