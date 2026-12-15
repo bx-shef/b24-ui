@@ -1,5 +1,16 @@
 <script setup lang="ts">
+import { useMediaQuery } from '@vueuse/core'
+
 const open = ref(false)
+const narrow = useMediaQuery('(width < 768px)', { ssrWidth: 768 })
+const save = { label: 'Сохранить', color: 'air-primary' as const, onClick: close }
+const cancel = { label: 'Отмена', color: 'air-tertiary-no-accent' as const, onClick: close }
+const details = { label: 'Полная версия', color: 'air-tertiary-no-accent' as const, class: 'md:me-auto' }
+const actions = computed(() => narrow.value ? [save, cancel, details] : [details, cancel, save])
+
+function close() {
+  open.value = false
+}
 </script>
 
 <template>
@@ -7,7 +18,6 @@ const open = ref(false)
     v-model:open="open"
     title="Боковая панель с подвалом"
     description="Пригодится, когда в боковой панели нужна форма."
-    :b24ui="{ footer: 'justify-between flex-wrap gap-y-2.5' }"
   >
     <B24Button label="Открыть" />
 
@@ -15,17 +25,13 @@ const open = ref(false)
       <Placeholder class="h-full" />
     </template>
 
-    <template #footer="{ close }">
-      <div class="hidden sm:flex w-1/5 items-center justify-start" />
-      <div class="w-full sm:w-auto sm:flex-1 flex flex-row items-center justify-center gap-2.5">
-        <B24ModalDialogClose>
-          <B24Button size="lg" color="air-primary" label="Сохранить" />
-        </B24ModalDialogClose>
-        <B24Button size="sm" color="air-tertiary" label="Отмена" :normal-case="false" @click="close" />
-      </div>
-      <div class="w-full sm:w-1/5 flex items-center justify-center sm:justify-end">
-        <B24Button label="Полная версия" size="sm" color="air-tertiary-no-accent" />
-      </div>
+    <template #footer>
+      <B24Button
+        v-for="action in actions"
+        :key="action.label"
+        v-bind="action"
+        :size="narrow ? 'lg' : 'md'"
+      />
     </template>
   </B24Slideover>
 </template>
