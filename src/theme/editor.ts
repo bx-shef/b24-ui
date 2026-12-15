@@ -49,7 +49,7 @@ export default {
       '[&_li]:my-1.5 [&_li]:ps-1.5',
       // TipTap TaskList and TaskItem. Keep the native control managed by TipTap.
       '[&_ul[data-type=taskList]]:ps-0',
-      '[&_ul[data-type=taskList]>li]:relative [&_ul[data-type=taskList]>li]:ps-9 [&_ul[data-type=taskList]>li]:marker:text-transparent',
+      '[&_ul[data-type=taskList]>li]:relative [&_ul[data-type=taskList]>li]:ps-9 [&_ul[data-type=taskList]>li::marker]:text-transparent',
       '[&_ul[data-type=taskList]>li>label]:absolute [&_ul[data-type=taskList]>li>label]:start-0 [&_ul[data-type=taskList]>li>label]:top-0 [&_ul[data-type=taskList]>li>label]:m-0 [&_ul[data-type=taskList]>li>label]:flex [&_ul[data-type=taskList]>li>label]:size-7 [&_ul[data-type=taskList]>li>label]:items-center [&_ul[data-type=taskList]>li>label]:justify-center',
       '[&_ul[data-type=taskList]>li>label>input[type=checkbox]]:size-4 [&_ul[data-type=taskList]>li>label>input[type=checkbox]]:accent-(--ui-color-accent-main-primary)',
       // TipTap TableKit.
