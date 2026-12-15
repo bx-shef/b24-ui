@@ -18,7 +18,7 @@ exports[`PageHeader > renders with as object correctly 1`] = `
   <!--v-if-->
   <div data-slot="container" class="">
     <div data-slot="wrapper" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <h2 data-slot="title" class="text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) text-pretty font-(--ui-font-weight-bold) text-label">Title</h2>
+      <h2 data-slot="title" class="text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-(--ui-font-weight-bold) text-label">Title</h2>
       <!--v-if-->
     </div>
     <!--v-if-->
@@ -155,7 +155,7 @@ exports[`PageHeader > renders with title correctly 1`] = `
   <!--v-if-->
   <div data-slot="container" class="">
     <div data-slot="wrapper" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <h1 data-slot="title" class="text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) text-pretty font-(--ui-font-weight-bold) text-label">Title</h1>
+      <h1 data-slot="title" class="text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-(--ui-font-weight-bold) text-label">Title</h1>
       <!--v-if-->
     </div>
     <!--v-if-->
@@ -168,7 +168,7 @@ exports[`PageHeader > renders with title slot correctly 1`] = `
   <!--v-if-->
   <div data-slot="container" class="">
     <div data-slot="wrapper" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <h1 data-slot="title" class="text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) text-pretty font-(--ui-font-weight-bold) text-label">Title slot</h1>
+      <h1 data-slot="title" class="text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-(--ui-font-weight-bold) text-label">Title slot</h1>
       <!--v-if-->
     </div>
     <!--v-if-->
