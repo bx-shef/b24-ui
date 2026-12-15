@@ -71,6 +71,12 @@
   --air-theme-bg-color: var(--vsk-bg-color);
 }
 
+.dark body.vsk-docs {
+  --air-theme-bg-image: none;
+  --air-theme-bg-image-blurred: none;
+  --air-theme-bg-color: var(--ui-color-base-black-fixed);
+}
+
 /*
  * Шрифт — на сайт; превью примеров (.bg-grid-example) остаются на системном шрифте библиотеки,
  * чтобы документация показывала компоненты такими, какими их получает потребитель пакета.
@@ -101,14 +107,14 @@
 }
 
 @utility vsk-hero-actions {
-  & > :last-child {
+  & > .vsk-hero-primary {
     background: var(--tai-iris-fill);
     color: #fff;
     border-color: transparent;
     box-shadow: var(--tai-sh-fill);
   }
 
-  & > :last-child:hover {
+  & > .vsk-hero-primary:hover {
     filter: brightness(1.08);
   }
 }
