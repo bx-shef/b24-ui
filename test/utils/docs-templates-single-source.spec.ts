@@ -50,6 +50,32 @@ describe('public template checks', () => {
       retryable
     })
   })
+
+  it('requires HTTPS even when the requested origin matches', async () => {
+    const { getPublicResponse } = await import('../../deploy/templates/public-response.mjs')
+    const origin = 'http://calendar.example'
+    const request = async () => new Response('Unexpected request')
+    await expect(getPublicResponse(origin, origin, { request })).rejects.toThrow('Unexpected origin')
+  })
+
+  it('retries a failed manifest body and reports malformed JSON separately', async () => {
+    const { readPublicJson } = await import('../../deploy/templates/public-response.mjs')
+    const url = 'https://calendar.example/template-build.json'
+    const failed = new Response(new ReadableStream({
+      start(stream) {
+        stream.error(new Error('connection closed'))
+      }
+    }))
+    await expect(readPublicJson(failed, url)).rejects.toMatchObject({
+      message: `${url}: could not read response body: connection closed`,
+      retryable: true
+    })
+    await expect(readPublicJson(new Response('invalid'), url)).rejects.toMatchObject({
+      message: `${url}: invalid JSON`,
+      retryable: false
+    })
+    await expect(readPublicJson(Response.json({ sha: 'current' }), url)).resolves.toEqual({ sha: 'current' })
+  })
 })
 
 interface Item { id: string, repository: string, revision?: string, uiVersion?: string, links: { label: string, to: string }[] }

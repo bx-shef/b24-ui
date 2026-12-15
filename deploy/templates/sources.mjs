@@ -61,7 +61,9 @@ export function templatePublicChecks(text, sources = templateSources(text)) {
         throw new Error(`${site}: управляющий символ в ссылке демо`)
       }
       const url = new URL(to)
-      if (url.origin !== origin || url.username || url.password) throw new Error(`${site}: неверный адрес демо`)
+      if (url.protocol !== 'https:' || url.origin !== origin || url.username || url.password) {
+        throw new Error(`${site}: неверный адрес демо`)
+      }
       urls.push(url.href)
     }
     return { site, sha, urls: [...new Set(urls)] }

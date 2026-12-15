@@ -1,5 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises'
-import { getPublicResponse, PublicResponseError } from './public-response.mjs'
+import { getPublicResponse, PublicResponseError, readPublicJson } from './public-response.mjs'
 
 const revision = process.argv[2]
 const checks = JSON.parse(process.env.PUBLIC_CHECKS ?? 'null')
@@ -12,14 +12,15 @@ async function checkSite({ site, sha, urls }) {
     throw new Error('Invalid template check')
   }
   const origin = `https://${site}.templates.bx-shef.by`
+  const manifestUrl = `${origin}/template-build.json`
   const signal = AbortSignal.timeout(540_000)
   let lastError
   while (!signal.aborted) {
     try {
-      const response = await getPublicResponse(`${origin}/template-build.json`, origin, { signal })
-      const manifest = await response.json()
-      if (manifest.sha !== revision || manifest.template !== site || manifest.sourceSha !== sha) {
-        throw new PublicResponseError(`waiting for build ${revision} and source ${sha} at /template-build.json`, true)
+      const response = await getPublicResponse(manifestUrl, origin, { signal })
+      const manifest = await readPublicJson(response, manifestUrl)
+      if (manifest?.sha !== revision || manifest.template !== site || manifest.sourceSha !== sha) {
+        throw new PublicResponseError(`${manifestUrl}: waiting for build ${revision} and source ${sha}`, true)
       }
       for (const url of urls) {
         const page = await getPublicResponse(url, origin, { signal })

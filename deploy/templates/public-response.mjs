@@ -15,7 +15,7 @@ export class PublicResponseError extends Error {
 export async function getPublicResponse(input, origin, { signal, request = fetch } = {}) {
   let url = new URL(input)
   for (let hops = 0; hops <= 5; hops++) {
-    if (url.origin !== origin || url.username || url.password) {
+    if (url.protocol !== 'https:' || url.origin !== origin || url.username || url.password) {
       throw new PublicResponseError(`Unexpected origin: ${url.origin}`)
     }
     let response
@@ -34,4 +34,20 @@ export async function getPublicResponse(input, origin, { signal, request = fetch
     url = new URL(location, url)
   }
   throw new PublicResponseError(`Too many redirects: ${input}`)
+}
+
+/** @param {Response} response @param {string} input */
+export async function readPublicJson(response, input) {
+  const url = response.url || input
+  let body
+  try {
+    body = await response.text()
+  } catch (error) {
+    throw new PublicResponseError(`${url}: could not read response body: ${error.message}`, true)
+  }
+  try {
+    return JSON.parse(body)
+  } catch {
+    throw new PublicResponseError(`${url}: invalid JSON`)
+  }
 }
