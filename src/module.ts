@@ -188,9 +188,6 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
   moduleDependencies(nuxt): ModuleDependencies {
     const userUiOptions = nuxt.options.b24ui || {}
     return {
-      '@bitrix24/b24icons-nuxt': {
-        defaults: {}
-      },
       // String icons (`icon="i-bx24-outline-check-l"`, `<B24Icon name>`) render through `@nuxt/icon`;
       // the Bitrix24 collection `bx24` comes registered (bx-shef/b24-ui#69). `defu` appends the
       // application's own `icon.customCollections` to it.
