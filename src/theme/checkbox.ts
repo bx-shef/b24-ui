@@ -61,6 +61,10 @@ export default {
       card: {
         // @memo style-outline-no-accent
         root: 'border border-(--ui-color-design-outline-na-stroke) bg-(--ui-color-design-outline-na-bg)'
+      },
+      // CheckboxGroup owns the row styling for table mode.
+      table: {
+        root: ''
       }
     },
     indicator: {

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { parse } from 'yaml'
-import { UI_PACKAGE } from '../../docs/shared/templates'
+import { templateDemoCheck, UI_PACKAGE } from '../../docs/shared/templates'
 import type { TemplateRecord } from '../../docs/shared/templates'
 import {
   CLARIFYING_QUESTIONS,
@@ -91,6 +91,13 @@ const BX_SHEF_SOURCES = [
 ]
 
 describe('«Начать с шаблона»: задача агенту из каталога', () => {
+  it.each(items)('даёт одну проверку демо для карточки и промпта $id', (item) => {
+    expect((item.agent_notes as string[] | undefined)?.filter(note => note.startsWith('Основное действие для проверки:'))).toHaveLength(1)
+    const check = templateDemoCheck(item)
+    expect(check).toBeTruthy()
+    expect(templateTask(item)).toContain(check!)
+  })
+
   it('адреса источников — те, что назвал владелец 03.12', () => {
     expect(START_SOURCES).toMatchObject({
       uiMcp: 'https://b24-ui.bx-shef.by/mcp/',

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { tv } from '../../src/runtime/utils/tv'
 
 // Cast to a permissive local signature: the strongly-typed `tv` is what
@@ -8,6 +8,29 @@ const tvt = tv as unknown as (config?: any) => (variants?: any) => {
   base: (props?: any) => string
   label: (props?: any) => string
 }
+
+describe('tv variant warnings', () => {
+  it('reports unknown values once without rejecting application overrides', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const theme = {
+        slots: { base: 'rounded' },
+        variants: { color: { primary: 'bg-primary' }, variant: { outline: 'border' } }
+      }
+      const ui = tvt({ extend: theme, variants: { color: { custom: 'bg-default' } } })
+      expect(ui({ color: 'custom', variant: 'outline' }).base()).toContain('bg-default')
+      expect(warn).not.toHaveBeenCalled()
+      expect(ui({ color: 'unknown', variant: 'subtle' }).base()).toContain('rounded')
+      ui({ color: 'unknown', variant: 'subtle', class: 'p-4' })
+      expect(warn.mock.calls.map(([message]) => message)).toEqual([
+        expect.stringContaining('Unknown color "unknown"'),
+        expect.stringContaining('Unknown variant "subtle"')
+      ])
+    } finally {
+      warn.mockRestore()
+    }
+  })
+})
 
 describe('tv class replace', () => {
   const theme = {

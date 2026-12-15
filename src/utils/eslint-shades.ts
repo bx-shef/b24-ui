@@ -8,28 +8,27 @@ export type Shades = Record<string, Record<number, string[]>>
 export const SHADE_TOKENS: Record<string, Record<'light' | 'dark', Shades>> = {
   text: {
     light: {
-      slate: { 100: ['dimmed'], 150: ['dimmed'], 200: ['muted'], 250: ['muted'], 300: ['muted'], 800: ['description', 'label'] },
-      gray: { 100: ['dimmed'], 150: ['dimmed'], 190: ['dimmed'], 200: ['dimmed'], 250: ['dimmed'], 300: ['dimmed'], 320: ['muted'], 330: ['muted'], 340: ['muted'], 350: ['muted'], 400: ['muted'], 850: ['description', 'label'], 900: ['description', 'label'] },
-      zinc: { 200: ['dimmed'], 300: ['muted'], 600: ['description', 'label'] },
-      stone: { 200: ['dimmed'], 300: ['muted'], 600: ['description', 'label'] },
-      neutral: { 200: ['dimmed'], 300: ['muted'], 600: ['description', 'label'] },
-      taupe: { 200: ['dimmed'], 300: ['muted'] },
-      mauve: { 200: ['dimmed'], 300: ['muted'], 600: ['description', 'label'] },
-      mist: { 200: ['dimmed'], 300: ['muted'], 600: ['description', 'label'] },
-      olive: { 200: ['dimmed'], 300: ['dimmed'], 600: ['description', 'label'] },
-      base: { 100: ['dimmed'], 150: ['dimmed'], 190: ['dimmed'], 200: ['dimmed'], 250: ['dimmed'], 300: ['dimmed'], 320: ['muted'], 330: ['muted'], 340: ['muted'], 350: ['muted'], 400: ['muted'], 850: ['description', 'label'], 900: ['description', 'label'] }
+      slate: { 800: ['muted', 'description', 'label'] },
+      gray: { 600: ['dimmed'], 650: ['dimmed'], 700: ['dimmed'], 750: ['dimmed'], 760: ['dimmed'], 850: ['muted', 'description', 'label'], 900: ['muted', 'description', 'label'] },
+      zinc: { 600: ['muted', 'description', 'label'] },
+      stone: { 600: ['muted', 'description', 'label'] },
+      neutral: { 600: ['muted', 'description', 'label'] },
+      mauve: { 600: ['muted', 'description', 'label'] },
+      mist: { 600: ['muted', 'description', 'label'] },
+      olive: { 600: ['muted', 'description', 'label'] },
+      base: { 600: ['dimmed'], 650: ['dimmed'], 700: ['dimmed'], 750: ['dimmed'], 760: ['dimmed'], 850: ['muted', 'description', 'label'], 900: ['muted', 'description', 'label'] }
     },
     dark: {
-      slate: { 150: ['label'], 200: ['label'], 250: ['label'], 300: ['label'], 400: ['description'], 500: ['description'], 700: ['muted'] },
-      gray: { 300: ['label'], 320: ['label'], 330: ['label'], 340: ['label'], 350: ['label'], 400: ['label'], 500: ['description'], 550: ['description'], 800: ['muted'], 850: ['muted'], 900: ['dimmed'] },
-      zinc: { 300: ['label'], 400: ['description'], 500: ['muted'], 600: ['dimmed'] },
-      stone: { 300: ['label'], 400: ['description'], 500: ['muted'], 600: ['dimmed'] },
-      neutral: { 300: ['label'], 400: ['description'], 500: ['muted'], 600: ['dimmed'] },
-      taupe: { 300: ['label'], 400: ['description'], 500: ['muted'], 600: ['dimmed'] },
-      mauve: { 300: ['label'], 400: ['description'], 500: ['muted'], 600: ['dimmed'] },
-      mist: { 300: ['label'], 400: ['description'], 600: ['dimmed'] },
-      olive: { 300: ['label'], 400: ['description'], 600: ['dimmed'] },
-      base: { 300: ['label'], 320: ['label'], 330: ['label'], 340: ['label'], 350: ['label'], 400: ['label'], 500: ['description'], 550: ['description'], 800: ['muted'], 850: ['muted'], 900: ['dimmed'] }
+      slate: { 150: ['muted', 'label'], 200: ['muted', 'label'], 250: ['muted', 'label'], 300: ['muted', 'label'], 400: ['dimmed', 'description'], 500: ['dimmed', 'description'] },
+      gray: { 300: ['muted', 'label'], 320: ['muted', 'label'], 330: ['muted', 'label'], 340: ['muted', 'label'], 350: ['muted', 'label'], 400: ['muted', 'label'], 500: ['dimmed', 'description'], 550: ['dimmed', 'description'] },
+      zinc: { 300: ['muted', 'label'], 400: ['dimmed', 'description'] },
+      stone: { 300: ['muted', 'label'], 400: ['dimmed', 'description'] },
+      neutral: { 300: ['muted', 'label'], 400: ['dimmed', 'description'] },
+      taupe: { 300: ['muted', 'label'], 400: ['dimmed', 'description'] },
+      mauve: { 300: ['muted', 'label'], 400: ['dimmed', 'description'] },
+      mist: { 300: ['muted', 'label'], 400: ['dimmed', 'description'] },
+      olive: { 300: ['muted', 'label'], 400: ['dimmed', 'description'] },
+      base: { 300: ['muted', 'label'], 320: ['muted', 'label'], 330: ['muted', 'label'], 340: ['muted', 'label'], 350: ['muted', 'label'], 400: ['muted', 'label'], 500: ['dimmed', 'description'], 550: ['dimmed', 'description'] }
     }
   },
   bg: {
