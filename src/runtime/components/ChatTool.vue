@@ -41,7 +41,7 @@ export interface ChatToolProps extends Pick<CollapsibleRootProps, 'defaultOpen' 
   useClock?: boolean
   /**
    * The icon displayed when loading. Overrides `useWait` / `useClock`.
-   * @defaultValue `specialized/SpinnerIcon`
+   * @defaultValue `i-bx24-specialized-spinner`
    * @IconifyIcon
    */
   loadingIcon?: IconProp
@@ -110,9 +110,8 @@ import { tv } from '../utils/tv'
 import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
-import LoaderWaitIcon from '@bitrix24/b24icons-vue/animated/LoaderWaitIcon'
-import LoaderClockIcon from '@bitrix24/b24icons-vue/animated/LoaderClockIcon'
-import SpinnerIcon from '@bitrix24/b24icons-vue/specialized/SpinnerIcon'
+import B24Icon from './Icon.vue'
+import { builtInIcons } from '../dictionary/built-in-icons'
 
 defineOptions({ inheritAttrs: false })
 
@@ -165,10 +164,10 @@ watch(() => !!props.actions?.length, (hasActions) => {
 
 const resolvedLoadingIcon = computed(() => {
   if (props.loadingIcon) return props.loadingIcon
-  if (props.useWait) return LoaderWaitIcon
-  if (props.useClock) return LoaderClockIcon
+  if (props.useWait) return builtInIcons.loadingWait
+  if (props.useClock) return builtInIcons.loadingClock
 
-  return SpinnerIcon
+  return builtInIcons.spinner
 })
 const resolvedIcon = computed(() => {
   if (props.loading) return resolvedLoadingIcon.value
@@ -197,9 +196,10 @@ const chevronIconName = computed(() => props.chevronIcon || icons.chevronDown)
         :class="b24ui.trigger({ class: props.b24ui?.trigger })"
       >
         <span v-if="resolvedIcon || (hasContent() && props.chevron === 'leading')" data-slot="leading" :class="b24ui.leading({ class: props.b24ui?.leading })">
-          <Component
-            :is="resolvedIcon"
+          <B24Icon
             v-if="resolvedIcon"
+            :name="resolvedIcon"
+            :mode="props.loading && !props.loadingIcon ? 'svg' : undefined"
             data-slot="leadingIcon"
             :class="b24ui.leadingIcon({ class: props.b24ui?.leadingIcon, alone: !(hasContent() && props.chevron === 'leading') })"
           />

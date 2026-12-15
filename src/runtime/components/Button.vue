@@ -108,13 +108,12 @@ import icons from '../dictionary/components'
 import B24Avatar from './Avatar.vue'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
+import B24Icon from './Icon.vue'
 // The three loading glyphs are picked by `useWait` / `useClock` / neither, so
 // they are a set of three rather than one overridable role. Recorded as a
 // deliberate exception in `.sync/PORTING.md` §2; do not route them through
 // the dictionary's `loading` role, which would collapse the choice to one.
-import LoaderWaitIcon from '@bitrix24/b24icons-vue/animated/LoaderWaitIcon'
-import LoaderClockIcon from '@bitrix24/b24icons-vue/animated/LoaderClockIcon'
-import SpinnerIcon from '@bitrix24/b24icons-vue/specialized/SpinnerIcon'
+import { builtInIcons } from '../dictionary/built-in-icons'
 
 const _props = withDefaults(defineProps<ButtonProps>(), {
   type: 'button',
@@ -240,9 +239,9 @@ const b24ui = computed(() => tv({
         data-slot="baseLoading"
         :class="b24ui.baseLoading({ class: props.b24ui?.baseLoading, active })"
       >
-        <LoaderWaitIcon v-if="props.useWait" data-slot="baseLoadingWaitIcon" :class="b24ui.baseLoadingWaitIcon({ class: props.b24ui?.baseLoadingWaitIcon })" aria-hidden="true" />
-        <LoaderClockIcon v-else-if="props.useClock" data-slot="baseLoadingClockIcon" :class="b24ui.baseLoadingClockIcon({ class: props.b24ui?.baseLoadingClockIcon })" aria-hidden="true" />
-        <SpinnerIcon v-else data-slot="baseLoadingSpinnerIcon" :class="b24ui.baseLoadingSpinnerIcon({ class: props.b24ui?.baseLoadingSpinnerIcon })" aria-hidden="true" />
+        <B24Icon v-if="props.useWait" :name="builtInIcons.loadingWait" mode="svg" data-slot="baseLoadingWaitIcon" :class="b24ui.baseLoadingWaitIcon({ class: props.b24ui?.baseLoadingWaitIcon })" aria-hidden="true" />
+        <B24Icon v-else-if="props.useClock" :name="builtInIcons.loadingClock" mode="svg" data-slot="baseLoadingClockIcon" :class="b24ui.baseLoadingClockIcon({ class: props.b24ui?.baseLoadingClockIcon })" aria-hidden="true" />
+        <B24Icon v-else :name="builtInIcons.spinner" mode="svg" data-slot="baseLoadingSpinnerIcon" :class="b24ui.baseLoadingSpinnerIcon({ class: props.b24ui?.baseLoadingSpinnerIcon })" aria-hidden="true" />
       </div>
       <div
         data-slot="baseLine"

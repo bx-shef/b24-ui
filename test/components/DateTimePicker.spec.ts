@@ -3,7 +3,10 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { CalendarDate, CalendarDateTime } from '@internationalized/date'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
 import DateTimePicker from '../../src/runtime/components/DateTimePicker.vue'
+
+registerBuiltInIcons()
 
 describe('DateTimePicker', () => {
   // Same clock `Calendar`, `InputDate` and `InputTime` pin. Without it the

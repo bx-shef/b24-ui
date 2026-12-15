@@ -4,11 +4,14 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
 import Button from '../../src/runtime/components/Button.vue'
 import theme from '#build/b24ui/button'
 import { B24Form } from '#components'
 import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
 import Shining2Icon from '@bitrix24/b24icons-vue/main/Shining2Icon'
+
+registerBuiltInIcons()
 
 describe('Button', () => {
   const sizes = Object.keys(theme.variants.size) as any
@@ -97,6 +100,14 @@ describe('Button', () => {
     expect(line.classes()).toContain('opacity-0')
     expect(line.text()).toBe('Сохранить')
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  test.each([
+    [{ useWait: true }, 'baseLoadingWaitIcon'],
+    [{ useClock: true }, 'baseLoadingClockIcon']
+  ])('renders animated loading icons as SVG', async (props, slot) => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Loading', loading: true, ...props } })
+    await vi.waitFor(() => expect(wrapper.find(`svg[data-slot="${slot}"] style`).exists()).toBe(true))
   })
 
   test('with loading-auto works', async () => {

@@ -1,4 +1,5 @@
 import icons from '../runtime/dictionary/icons'
+import { builtInIcons } from '../runtime/dictionary/built-in-icons'
 import { fileTypeIcons } from '../runtime/dictionary/file-type-icons'
 
 /**
@@ -19,5 +20,9 @@ export function getDictionaryIcons(dictionary: Record<string, unknown> = icons):
 }
 
 export function getBundledIcons(): string[] {
-  return [...new Set([...getDictionaryIcons(), ...getDictionaryIcons(fileTypeIcons)])].sort()
+  return [...new Set([
+    ...getDictionaryIcons(),
+    ...getDictionaryIcons(builtInIcons),
+    ...getDictionaryIcons(fileTypeIcons)
+  ])].sort()
 }

@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
 import SidebarLayout from '../../src/runtime/components/SidebarLayout.vue'
 import SidebarBody from '../../src/runtime/components/SidebarBody.vue'
 import SidebarFooter from '../../src/runtime/components/SidebarFooter.vue'
@@ -9,6 +10,8 @@ import SidebarHeader from '../../src/runtime/components/SidebarHeader.vue'
 import SidebarHeading from '../../src/runtime/components/SidebarHeading.vue'
 import SidebarSection from '../../src/runtime/components/SidebarSection.vue'
 import SidebarSpacer from '../../src/runtime/components/SidebarSpacer.vue'
+
+registerBuiltInIcons()
 
 /**
  * `SidebarLayout` calls `useRoute()` to close its mobile sidebar on navigation.

@@ -2,9 +2,9 @@ import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
-import { glob } from 'tinyglobby'
 import iconMap from '../../.sync/icon-map.json'
-import { dictionaryLegacy } from './dictionary-legacy'
+import { getBundledIcons } from '../../src/utils/dictionary-icons'
+import { dictionaryLegacy, legacyPath, searchGroups } from './dictionary-legacy'
 
 /**
  * Guards `.sync/icon-map.json`, the table a porter reads when an upstream diff
@@ -157,23 +157,10 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8
 /** Semantic key -> the `@bitrix24/b24icons-vue` component of the exact icon the dictionary resolves it to (`@bxshefby/icons-json` `legacy`). */
 const dictionaryRoles = dictionaryLegacy()
 
-/**
- * Every icon path any file under `src/` references — the dictionary's, plus the
- * ones components still import directly. Since #380 that second set is 46
- * glyphs with no semantic role (41 of them the file-type icons in
- * `prose/CodeIcon.vue`, the rest loading spinners) plus exactly three that do
- * have one and are recorded exceptions in `test/utils/icon-dictionary.spec.ts`.
- * The wider set is the honest authority for "an icon this library actually
- * uses": a value outside it would have a port introduce a glyph that appears
- * nowhere else in the codebase. Narrowing this to the dictionary would reject
- * correct entries — `i-lucide-terminal` is answered by `prose/CodeIcon.vue`.
- */
-const usedInSrc = new Set(
-  (await glob(['**/*.ts', '**/*.vue'], { cwd: resolve(process.cwd(), 'src'), absolute: true }))
-    .flatMap(file => [...readFileSync(file, 'utf-8').matchAll(/'(@bitrix24\/b24icons-vue\/[^']+)'/g)]
-      .map(match => match[1]!))
-    .concat([...dictionaryRoles.values()])
-)
+// The map uses legacy paths as references to exact variants. The runtime
+// bundles the same icons by collection name, including file types and loaders.
+const iconGroups = searchGroups()
+const usedInSrc = new Set(getBundledIcons().map(name => legacyPath(name.slice('bx24-'.length), iconGroups)))
 
 describe('icon-map', () => {
   it('parses a non-trivial map', () => {
