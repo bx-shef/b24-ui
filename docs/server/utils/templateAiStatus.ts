@@ -1,14 +1,7 @@
-import { TEMPLATE_AI_DEMO_IDS } from '../../shared/templates'
-import type { TemplateAiDemoId, TemplateAiStatus } from '../../shared/templates'
+import { TEMPLATE_AI_ENDPOINTS } from '../../shared/templateAiDemos'
+import type { TemplateAiStatus } from '../../shared/templateAiDemos'
 
-const endpoints = {
-  'chat': { url: 'https://chat.templates.bx-shef.by/api/model', flag: 'configured' },
-  'chat-vue': { url: 'https://chat-vue.templates.bx-shef.by/api/provider', flag: 'configured' },
-  'editor': { url: 'https://editor.templates.bx-shef.by/api/provider', flag: 'enabled' }
-} as const satisfies Record<TemplateAiDemoId, { url: string, flag: 'configured' | 'enabled' }>
-
-async function readStatus(id: TemplateAiDemoId) {
-  const { url, flag } = endpoints[id]
+async function readStatus({ url, flag }: typeof TEMPLATE_AI_ENDPOINTS[keyof typeof TEMPLATE_AI_ENDPOINTS]) {
   try {
     const response = await fetch(url, {
       headers: { accept: 'application/json' },
@@ -24,6 +17,6 @@ async function readStatus(id: TemplateAiDemoId) {
 }
 
 export async function readTemplateAiStatus(): Promise<TemplateAiStatus> {
-  const entries = await Promise.all(TEMPLATE_AI_DEMO_IDS.map(async id => [id, await readStatus(id)] as const))
+  const entries = await Promise.all(Object.entries(TEMPLATE_AI_ENDPOINTS).map(async ([id, endpoint]) => [id, await readStatus(endpoint)] as const))
   return Object.fromEntries(entries) as TemplateAiStatus
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { isTemplateAiDemoId, templateDemoCheck, templateSourceUrl } from '../../shared/templates'
-import type { TemplateAiDemoId, TemplateAiStatus } from '../../shared/templates'
+import { isTemplateAiDemoId } from '../../shared/templateAiDemos'
+import type { TemplateAiDemoId, TemplateAiStatus } from '../../shared/templateAiDemos'
+import { templateDemoCheck, templateSourceUrl } from '../../shared/templates'
 
 const { data: page } = await useAsyncData('templates', () => queryCollection('templates').first())
 if (!page.value) {
