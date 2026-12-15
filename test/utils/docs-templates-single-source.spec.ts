@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { globSync } from 'tinyglobby'
 import { parse } from 'yaml'
 
@@ -61,11 +61,8 @@ describe('public template checks', () => {
   it('retries a failed manifest body and reports malformed JSON separately', async () => {
     const { readPublicJson } = await import('../../deploy/templates/public-response.mjs')
     const url = 'https://calendar.example/template-build.json'
-    const failed = new Response(new ReadableStream({
-      start(stream) {
-        stream.error(new Error('connection closed'))
-      }
-    }))
+    const failed = new Response()
+    vi.spyOn(failed, 'text').mockRejectedValueOnce(new Error('connection closed'))
     await expect(readPublicJson(failed, url)).rejects.toMatchObject({
       message: `${url}: could not read response body: connection closed`,
       retryable: true
