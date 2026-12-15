@@ -24,6 +24,8 @@ items:
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
     revision: 16be53bafbe2d802b9c4b1ad0147c00522df42bf
+    agent_notes:
+      - 'Основное действие для проверки: открыть меню «Starter — шаблоны» и убедиться, что в списке есть Dashboard.'
     image: /assets/templates/business/starter.webp
     uiVersion: 2.20.0
     sources:
@@ -48,6 +50,8 @@ items:
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
     revision: 59d3fa3a2379c020cc3c348087cb3194e38e267c
+    agent_notes:
+      - 'Основное действие для проверки: открыть меню «Шаблоны Vue» и убедиться, что в списке есть Chat Vue.'
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -72,6 +76,8 @@ items:
     description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
     revision: 865e8a53310e339aa2c334fd4d1fb0854e5006e2
+    agent_notes:
+      - 'Основное действие для проверки: в группировке отчёта выбрать «По неделям» и убедиться, что выбранный период показан в поле.'
     image: /assets/templates/business/dashboard.webp
     uiVersion: 2.20.0
     sources:
@@ -96,6 +102,8 @@ items:
     description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
     repository: bx-shef/b24-ui-template-dashboard-vue
     revision: 52eeba0b4390eba9471b7aa86ae963ca2cb2b4f1
+    agent_notes:
+      - 'Основное действие для проверки: в группировке отчёта выбрать «По неделям» и убедиться, что выбранный период показан в поле.'
     image: /assets/templates/business/dashboard-vue.webp
     uiVersion: 2.20.0
     sources:
@@ -120,6 +128,8 @@ items:
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
     revision: 36a7eee6a05aded99fec21a3658ecbc41709ff49
+    agent_notes:
+      - 'Основное действие для проверки: найти «Производственная сборка» через поиск, открыть результат и убедиться, что открылась статья «Установка».'
     image: /assets/templates/business/docs.webp
     uiVersion: 2.20.0
     sources:
@@ -139,7 +149,7 @@ items:
     revision: e88210772613ee4683cce29854e6ab5576354a56
     agent_notes:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
-      - 'Основное действие для проверки: перейти на /offers и отправить форму.'
+      - 'Основное действие для проверки: перейти на /offers и отправить форму, затем убедиться, что появилось подтверждение.'
     image: /assets/templates/business/landing.webp
     uiVersion: 2.22.0
     sources:
@@ -166,6 +176,8 @@ items:
     description: 'Сайт SaaS с тарифами, руководствами, формами входа, блогом и журналом обновлений.'
     repository: bx-shef/b24-ui-template-saas
     revision: aae342e2c591238651dd822eb365a3839011b038
+    agent_notes:
+      - 'Основное действие для проверки: на странице тарифов выбрать «Год» и тариф «Бригада», затем проверить, что на форме указан тариф за год.'
     image: /assets/templates/business/saas.webp
     uiVersion: 2.20.0
     sources:
@@ -223,6 +235,8 @@ items:
     description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
     revision: 7710f1031577a763321f096454cca4aff682367c
+    agent_notes:
+      - 'Основное действие для проверки: открыть форму «Новое событие» и убедиться, что видны поля события и кнопка «Готово».'
     image: /assets/templates/business/calendar.webp
     uiVersion: 2.20.0
     sources:
@@ -240,6 +254,8 @@ items:
     description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. Для совместной работы нужен подключённый PartyKit, для подсказок — настроенный на сервере ИИ.'
     repository: bx-shef/b24-ui-template-editor
     revision: 96f3ae32aac3585cc4deee5fccf15c1a71fa6791
+    agent_notes:
+      - 'Основное действие для проверки: ввести строку в документ и перезагрузить страницу. Строка должна остаться в черновике этого браузера.'
     image: /assets/templates/business/editor.webp
     uiVersion: 2.20.0
     sources:
