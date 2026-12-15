@@ -75,7 +75,7 @@ describe('public template checks', () => {
   })
 })
 
-interface Item { id: string, repository: string, revision?: string, uiVersion?: string, links: { label: string, to: string }[] }
+interface Item { id: string, repository: string, revision?: string, uiVersion?: string, image?: string, links: { label: string, to: string }[] }
 const items = (parse(read('docs/content/templates.yml')) as { items: Item[] }).items
 const ids = items.map(item => item.id)
 const idSet = new Set(ids)
@@ -153,6 +153,16 @@ describe('шаблоны: один источник — docs/content/templates.y
 })
 
 describe('шаблоны: исходники и демо — одна ревизия', () => {
+  it('у снимков бизнес-шаблонов есть отдельная тёмная обложка', () => {
+    const covers = items.flatMap(({ image }) => image?.startsWith('/assets/templates/business/') && image.endsWith('.webp') ? [image] : [])
+    expect(covers.length).toBeGreaterThan(0)
+    for (const cover of covers) {
+      expect(existsSync(resolve(root, `docs/public${cover}`)), cover).toBe(true)
+      const dark = cover.replace(/\.webp$/, '-dark.webp')
+      expect(existsSync(resolve(root, `docs/public${dark}`)), dark).toBe(true)
+    }
+  })
+
   it.each(ids)('%s: «Исходный код» ведёт на ревизию демо, а не на голый main', (id) => {
     const item = items.find(entry => entry.id === id)!
     expect(item.revision).toMatch(/^[0-9a-f]{40}$/)
