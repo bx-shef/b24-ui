@@ -95,10 +95,11 @@ describe('каталог шаблонов', () => {
     expect(findTemplate(items, 'calendar')?.framework).toBe('nuxt')
   })
 
-  it('превью нет лишних: каждый файл business/ нужен каталогу', async () => {
+  it('в business/ есть ровно одна светлая и одна тёмная обложка каждого шаблона', async () => {
     const { glob } = await import('tinyglobby')
     const files = await glob('*', { cwd: resolve(root, 'docs/public/assets/templates/business') })
-    expect(files.sort()).toEqual(IDS.map(id => `${id}.webp`).sort())
+    const pairs = IDS.flatMap(id => [`${id}.webp`, `${id}-dark.webp`])
+    expect(files.sort()).toEqual(pairs.sort())
   })
 
   it('/vibecoding/ выбирает шаблон по коду и ведёт в его репозиторий и демо', () => {
