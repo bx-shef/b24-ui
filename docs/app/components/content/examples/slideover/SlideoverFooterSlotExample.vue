@@ -2,6 +2,7 @@
 import { useMediaQuery } from '@vueuse/core'
 
 const open = ref(false)
+const footerId = useId()
 const narrow = useMediaQuery('(width < 768px)', { ssrWidth: 768 })
 const save = { label: 'Сохранить', color: 'air-primary' as const, onClick: close }
 const cancel = { label: 'Отмена', color: 'air-tertiary-no-accent' as const, onClick: close }
@@ -11,9 +12,9 @@ const actions = computed(() => narrow.value ? [save, cancel, details] : [details
 // Vue can blur an active button when it moves the action to a new position.
 watch(narrow, async () => {
   const active = document.activeElement
-  if (!(active instanceof HTMLElement) || !active.hasAttribute('data-example-footer-action')) return
+  if (!open.value || !(active instanceof HTMLElement) || active.dataset.exampleFooterAction !== footerId) return
   await nextTick()
-  if (active.isConnected && document.activeElement === document.body) active.focus({ preventScroll: true })
+  if (open.value && active.isConnected && document.activeElement === document.body) active.focus({ preventScroll: true })
 })
 
 function close() {
@@ -38,7 +39,7 @@ function close() {
         v-for="action in actions"
         :key="action.label"
         v-bind="action"
-        data-example-footer-action
+        :data-example-footer-action="footerId"
         :size="narrow ? 'lg' : 'md'"
       />
     </template>
