@@ -8,7 +8,7 @@ export default {
     base: [
       'relative mb-2',
       'scroll-mt-[calc(32px+45px+24px+var(--topbar-height))] lg:scroll-mt-[calc(32px+22px+15px+var(--topbar-height))]',
-      'text-(length:--ui-font-size-2xl)',
+      'text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold)',
       '[&_code]:text-(length:--ui-font-size-xl)/6',
       '[&>a]:focus-visible:outline-(--ui-color-accent-main-primary)',
       'hover:[&>a>code]:text-(--ui-color-accent-main-primary-alt-2)',
