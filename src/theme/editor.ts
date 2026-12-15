@@ -47,6 +47,16 @@ export default {
       '[&_ul]:list-disc [&_ul]:marker:text-(--ui-color-accent-soft-element-blue)',
       '[&_ol]:list-decimal [&_ol]:marker:text-label',
       '[&_li]:my-1.5 [&_li]:ps-1.5',
+      // TipTap TaskList and TaskItem. Keep the native control managed by TipTap.
+      '[&_ul[data-type=taskList]]:ps-0',
+      '[&_ul[data-type=taskList]>li]:relative [&_ul[data-type=taskList]>li]:ps-9 [&_ul[data-type=taskList]>li::marker]:text-transparent',
+      '[&_ul[data-type=taskList]>li>label]:absolute [&_ul[data-type=taskList]>li>label]:start-0 [&_ul[data-type=taskList]>li>label]:top-0 [&_ul[data-type=taskList]>li>label]:m-0 [&_ul[data-type=taskList]>li>label]:flex [&_ul[data-type=taskList]>li>label]:size-7 [&_ul[data-type=taskList]>li>label]:items-center [&_ul[data-type=taskList]>li>label]:justify-center',
+      '[&_ul[data-type=taskList]>li>label>input[type=checkbox]]:size-4 [&_ul[data-type=taskList]>li>label>input[type=checkbox]]:accent-(--ui-color-accent-main-primary)',
+      // TipTap TableKit.
+      'has-[table:not(.tableWrapper_table)]:overflow-x-auto [&_.tableWrapper]:overflow-x-auto [&_table]:w-full [&_table]:border-collapse',
+      '[&_:is(td,th)]:border [&_:is(td,th)]:border-(--ui-color-divider-accent) [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:text-start [&_:is(td,th)]:align-top [&_:is(td,th)]:wrap-anywhere',
+      '[&_th]:bg-(--ui-color-bg-content-secondary) [&_th]:font-(--ui-font-weight-medium)',
+      '[&_:is(td,th).selectedCell]:bg-(--ui-color-design-selection-bg)',
       // Images
       '[&_img]:rounded-md [&_img]:block [&_img]:max-w-full [&_img.ProseMirror-selectednode]:outline-2 [&_img.ProseMirror-selectednode]:outline-(--ui-color-accent-main-primary)',
       // Selected nodes

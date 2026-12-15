@@ -22,7 +22,7 @@ export default {
       'appearance-none transition-colors duration-300 ease-linear',
       'text-(--ui-color-base-1)',
       'style-blurred-bg-input',
-      'placeholder:text-(--ui-color-design-plain-na-content-secondary)',
+      'placeholder:text-(--ui-color-base-2)',
       'hover:text-(--ui-color-base-1)',
       'focus:text-(--ui-color-base-1)',
       'active:text-(--ui-color-base-1)',

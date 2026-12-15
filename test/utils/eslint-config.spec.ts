@@ -55,12 +55,12 @@ const restricted = (messages: { ruleId: string | null, message: string }[]) => m
 describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
   describe('no-palette-colors', () => {
     it('suggests the token nearest to the shade, measured on the real palettes', async () => {
-      // The higher-contrast description is close to air gray-900. Air gray-700 has no close text token.
+      // Air gray-900 is close to the secondary text tokens; gray-700 is close to dimmed text.
       const messages = restricted(await lint(vue('<div class="text-gray-900 text-gray-700 bg-gray-50 bg-gray-100 border-gray-200 ring-zinc-200" />'), 'a.vue'))
 
       expect(messages).toEqual([
-        expect.stringContaining('Use `text-description` or `text-label` instead'),
-        expect.stringContaining('Use a semantic token instead: `text-dimmed`'),
+        expect.stringContaining('Use `text-muted` or `text-description` or `text-label` instead'),
+        expect.stringContaining('Use `text-dimmed` instead'),
         expect.stringContaining('Use `bg-muted` instead'),
         expect.stringContaining('Use `bg-muted` instead'),
         expect.stringContaining('Use `border-muted` instead'),
@@ -71,7 +71,7 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
     it('treats `neutral` as a Tailwind gray, there is no alias over it', async () => {
       const messages = restricted(await lint(vue('<div class="text-neutral-600" />'), 'a.vue'))
 
-      expect(messages).toEqual([expect.stringContaining('Use `text-description` or `text-label` instead')])
+      expect(messages).toEqual([expect.stringContaining('Use `text-muted` or `text-description` or `text-label` instead')])
     })
 
     it('catches the air `base` palette like `gray`, but not the `text-base` font size', async () => {
@@ -79,7 +79,7 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
 
       expect(messages).toEqual([
         expect.stringContaining('Use `bg-muted` instead'),
-        expect.stringContaining('Use `text-description` or `text-label` instead'),
+        expect.stringContaining('Use `text-muted` or `text-description` or `text-label` instead'),
         expect.stringContaining('Use a semantic token instead: `bg-default`')
       ])
     })
@@ -94,9 +94,9 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
       const messages = restricted(await lint(vue('<div class="dark:text-gray-300 edge-dark:text-gray-300 md:edge-dark:hover:text-gray-300" />'), 'a.vue'))
 
       expect(messages).toEqual([
-        expect.stringContaining('In dark mode it\'s `text-label`'),
-        expect.stringContaining('In dark mode it\'s `text-label`'),
-        expect.stringContaining('In dark mode it\'s `md:hover:text-label`')
+        expect.stringContaining('In dark mode it\'s `text-muted` or `text-label`'),
+        expect.stringContaining('In dark mode it\'s `text-muted` or `text-label`'),
+        expect.stringContaining('In dark mode it\'s `md:hover:text-muted` or `md:hover:text-label`')
       ])
     })
 
@@ -278,8 +278,8 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
 
     it('measures the air palettes, not Tailwind\'s', () => {
       // `gray-700` is #838c95 here and #374151 in Tailwind: a table built from Tailwind's hex advised `text-label`
-      expect(SHADE_TOKENS.text!.light.gray![700]).toBeUndefined()
-      expect(SHADE_TOKENS.text!.light.gray![900]).toEqual(['description', 'label'])
+      expect(SHADE_TOKENS.text!.light.gray![700]).toEqual(['dimmed'])
+      expect(SHADE_TOKENS.text!.light.gray![900]).toEqual(['muted', 'description', 'label'])
       expect(SHADE_TOKENS.bg!.light.gray![50]).toEqual(['muted'])
       // a mid gray is no token's neighbour in the dark context
       expect(SHADE_TOKENS.bg!.dark.gray![800]).toBeUndefined()
