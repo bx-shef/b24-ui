@@ -35,8 +35,8 @@ export interface PromoModalSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue'
-import { useMounted } from '@vueuse/core'
+import { computed, nextTick, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -57,11 +57,13 @@ const slots = defineSlots<PromoModalSlots>()
 const props = useComponentProps('promoModal', _props)
 const appConfig = useAppConfig() as PromoModal['AppConfig']
 const { screen, isBitrixMobile } = useDevice()
-// Hydrate the same trigger on the server and client before checking viewport width.
 const gradientId = useId()
-const mounted = useMounted()
-const mobile = computed(() => isBitrixMobile.value || (mounted.value && screen.value.isMobile))
-const Wrapper = computed(() => mobile.value ? B24Drawer : B24Modal)
+const mobile = computed(() => isBitrixMobile.value || screen.value.isMobile)
+// Start with the same trigger during SSR and hydration. Keep the active dialog
+// mounted across resizes so focus and state inside custom slots survive.
+const mounted = ref(false)
+const drawer = ref(isBitrixMobile.value)
+const Wrapper = computed(() => drawer.value ? B24Drawer : B24Modal)
 const internalOpen = ref(props.defaultOpen ?? false)
 const open = computed({
   get: () => props.open ?? internalOpen.value,
@@ -73,6 +75,36 @@ const open = computed({
   }
 })
 
+onMounted(() => {
+  drawer.value = mobile.value
+  mounted.value = true
+})
+
+const trigger = useTemplateRef('trigger')
+function updateWrapper() {
+  if (drawer.value === mobile.value) return
+  const focused = trigger.value?.$el === document.activeElement
+  drawer.value = mobile.value
+  if (focused) nextTick(() => trigger.value?.$el?.focus({ preventScroll: true }))
+}
+
+// Vaul can report a cancelled close long after reopening. The body leaves
+// the DOM only when the active dialog has actually finished closing.
+let leaving = false
+watch(open, (value) => {
+  leaving = !value
+})
+watch(mobile, () => {
+  if (mounted.value && !open.value && !leaving) updateWrapper()
+}, { flush: 'post' })
+
+function afterLeave() {
+  if (open.value || !leaving) return
+  leaving = false
+  emits('after:leave')
+  updateWrapper()
+}
+
 function close() {
   open.value = false
 }
@@ -81,32 +113,34 @@ const modalProps = useForwardProps(props, ['portal', 'dismissible', 'title', 'de
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal || {}) })({
-  mobile: mobile.value
+  mobile: drawer.value || mobile.value
 }))
 </script>
 
 <template>
   <component
     :is="Wrapper"
-    v-model:open="open"
+    :open="mounted && open"
     close
-    v-bind="modalProps"
+    v-bind="drawer ? modalProps : { ...modalProps, unmountOnHide: true }"
     :b24ui="{
       content: b24ui.content({ class: props.b24ui?.content }),
-      container: 'p-0 sm:p-0',
-      header: 'absolute top-2 end-2 min-h-0 p-0 sm:px-0 z-1',
-      wrapper: 'sr-only',
+      container: b24ui.container({ class: props.b24ui?.container }),
+      header: b24ui.header({ class: props.b24ui?.header }),
+      wrapper: b24ui.headerWrapper({ class: props.b24ui?.headerWrapper }),
       close: b24ui.close({ class: props.b24ui?.close }),
-      body: 'p-0 sm:px-0 sm:pb-0 max-sm:pb-0 sm:max-md:pb-0'
+      body: b24ui.panelBody({ class: props.b24ui?.panelBody })
     }"
-    @after:leave="emits('after:leave')"
+    @update:open="open = $event"
   >
     <template v-if="slots.default" #default>
-      <slot :open="open" />
+      <Primitive ref="trigger" as-child>
+        <slot :open="open" />
+      </Primitive>
     </template>
 
     <template #body>
-      <div data-slot="root" :class="b24ui.root({ class: props.b24ui?.root })">
+      <div data-slot="root" :class="b24ui.root({ class: props.b24ui?.root })" @vue:unmounted="afterLeave">
         <div aria-hidden="true" data-slot="character" :class="b24ui.character({ class: props.b24ui?.character })">
           <slot name="character">
             <svg

@@ -15,7 +15,7 @@ const action = ref('')
     >
       <B24Button label="Открыть окно" color="air-primary" />
     </B24PromoModal>
-    <B24PromoModal title="Сохранить черновик?" subtitle="Вы сможете вернуться к нему позже.">
+    <B24PromoModal title="Сохранить черновик?" subtitle="Вы сможете вернуться к нему позже." :dismissible="false">
       <B24Button label="Свои кнопки" />
       <template #actions="{ close }">
         <B24Button color="air-primary" label="Сохранить" @click="close()" />

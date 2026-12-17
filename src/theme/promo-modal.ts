@@ -1,6 +1,10 @@
 export default {
   slots: {
     content: 'bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--ui-color-accent-main-primary)_16%,transparent),transparent_75%)]',
+    container: 'p-0 sm:p-0',
+    header: 'absolute top-2 end-2 min-h-0 p-0 sm:px-0 z-1',
+    headerWrapper: 'sr-only',
+    panelBody: 'p-0 sm:px-0 sm:pb-0 max-sm:pb-0 sm:max-md:pb-0',
     root: 'flex items-center',
     wrapper: 'min-w-0 w-full wrap-anywhere text-start',
     title: 'text-label text-3xl font-bold leading-tight max-md:text-2xl',
