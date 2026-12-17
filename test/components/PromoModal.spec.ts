@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { h } from 'vue'
@@ -26,7 +26,7 @@ describe('PromoModal', () => {
 
   it.each(['primary', 'secondary'] as const)('emits %s and closes', async (action) => {
     const wrapper = await mountSuspended(PromoModal, { props, attachTo: document.body })
-    const buttons = wrapper.findAll('[data-slot="actions"] button')
+    const buttons = wrapper.findAll('[data-slot="root"] [data-slot="actions"] button')
     await buttons[action === 'primary' ? 0 : 1]!.trigger('click')
     expect(wrapper.emitted(action)).toHaveLength(1)
     expect(wrapper.emitted('update:open')).toEqual([[false]])
@@ -40,6 +40,50 @@ describe('PromoModal', () => {
     })
     await wrapper.get('button').trigger('click')
     expect(wrapper.get('[data-slot="character"]').classes().join(' ')).toContain('promo-float')
+  })
+
+  it.each(['actions', 'content'] as const)('replaces %s and exposes close', async (slot) => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props,
+      slots: {
+        [slot]: ({ close }: { close: () => void }) => h('button', { class: 'custom', onClick: close }, 'Done')
+      },
+      attachTo: document.body
+    })
+
+    expect(wrapper.find('[data-slot="character"]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="subtitle"]').exists()).toBe(slot === 'actions')
+    expect(wrapper.find('[data-slot="root"] [data-slot="actions"]').exists()).toBe(slot === 'actions')
+    expect(wrapper.findAll('button').map(button => button.text())).not.toContain(props.primaryLabel)
+    await wrapper.get('.custom').trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+    expect(wrapper.emitted('primary')).toBeUndefined()
+  })
+
+  it('uses the native close button and renders the phone scene', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props: { ...props, animation: 'phone' },
+      attachTo: document.body
+    })
+    expect(wrapper.get('[data-slot="phone"]').classes().join(' ')).toContain('promo-phone')
+    expect(wrapper.get('[data-slot="mouth"]').classes().join(' ')).toContain('promo-talk')
+    await wrapper.get('button[data-slot="close"]').trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it('uses a draggable drawer on narrow screens', async () => {
+    const matchMedia = window.matchMedia.bind(window)
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      matchMedia(query.includes('min-width') ? '(min-width: 9999px)' : query)
+    )
+    try {
+      const wrapper = await mountSuspended(PromoModal, { props, attachTo: document.body })
+      expect(wrapper.find('[data-slot="handle"]').exists()).toBe(true)
+      await wrapper.get('button[data-slot="close"]').trigger('click')
+      expect(wrapper.emitted('update:open')).toEqual([[false]])
+    } finally {
+      media.mockRestore()
+    }
   })
 
   it('passes accessibility tests', async () => {

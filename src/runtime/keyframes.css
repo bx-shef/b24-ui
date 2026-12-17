@@ -820,3 +820,17 @@
 @keyframes promo-float {
   50% { transform: translateY(-6%); }
 }
+
+/* The arm and the phone turn together around the shoulder, behind the torso. */
+@keyframes promo-phone {
+  0%, 100% { transform: translate(-48px, -28px) rotate(100deg) scale(.34); }
+  10%, 90% { transform: rotate(53deg) scale(.8); }
+  20%, 78% { transform: rotate(0); }
+  42%, 62% { transform: rotate(3deg); }
+}
+
+@keyframes promo-talk {
+  25% { transform: scale(.58, 1.45); }
+  55% { transform: scale(1, .35); }
+  80% { transform: scale(.85, 1.2); }
+}
