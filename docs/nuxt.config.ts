@@ -136,6 +136,7 @@ const pages = [
   '/docs/components/drawer/',
   '/docs/components/dropdown-menu/',
   '/docs/components/modal/',
+  '/docs/components/promo-modal/',
   '/docs/components/popover/',
   '/docs/components/slideover/',
   '/docs/components/toast/',
