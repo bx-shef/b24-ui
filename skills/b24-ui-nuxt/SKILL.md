@@ -55,7 +55,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 **Рецепты** — готовые решения типовых задач:
 - [data-tables](references/recipes/data-tables.md) — таблицы с фильтрами, пагинацией, сортировкой, выбором строк
 - [auth](references/recipes/auth.md) — вход, регистрация, восстановление пароля
-- [overlays](references/recipes/overlays.md) — модальные окна, боковые панели, Drawer, командная палитра, информационные поповеры
+- [overlays](references/recipes/overlays.md) — `B24PromoModal` и своя анимация, модальные окна, боковые панели, Drawer, командная палитра, информационные поповеры
 - [navigation](references/recipes/navigation.md) — шапки, боковые меню, хлебные крошки, вкладки
 - [card-pickers](references/recipes/card-pickers.md) — сетки карточек с иконкой и описанием для выбора варианта настройки или включения возможностей (`B24PageCardGroup`)
 - [settings](references/recipes/settings.md) — раскладки настроек: когда Switch, Radio, Checkbox или PageCardGroup, а также рецепт расширенного варианта `card` с картинкой предпросмотра, описанием и ссылкой «Подробнее»

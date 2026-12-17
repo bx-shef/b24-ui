@@ -811,3 +811,23 @@
     to { opacity: 0; }
   }
 }
+
+/* Keep rotation continuous through the two short pulses. */
+@keyframes promo-cornflower {
+  from { transform: rotate(-52deg); }
+  34% { transform: rotate(8deg); }
+  44% { transform: rotate(-12deg) scale(.9); }
+  78% { transform: rotate(354deg); }
+  86% { transform: rotate(367deg); }
+  91% { transform: rotate(357deg); }
+  96% { transform: rotate(361deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes promo-petal {
+  from { transform: rotate(-28deg) scale(.18); opacity: 0; }
+  12% { opacity: 1; }
+  20% { transform: rotate(3deg) scale(1.09); }
+  30%, 65%, to { transform: none; filter: none; }
+  78% { transform: scale(1.1); filter: brightness(1.45) saturate(1.2); }
+}
