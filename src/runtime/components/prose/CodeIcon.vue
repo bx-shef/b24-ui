@@ -64,5 +64,5 @@ const iconFromIconName = (iconName: unknown) => {
 </script>
 
 <template>
-  <B24Icon v-if="icon" :name="icon" mode="svg" />
+  <B24Icon v-if="icon" :name="icon" :mode="icon === props.icon ? undefined : 'svg'" />
 </template>

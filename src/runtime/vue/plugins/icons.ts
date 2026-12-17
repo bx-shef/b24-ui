@@ -4,8 +4,8 @@ import type { Plugin } from 'vue'
 import { addCollection } from '@iconify/vue'
 
 /**
- * Registers the `bx24` icons of the default dictionary (`dictionary/icons.ts`), only those, not the
- * whole collection (~1.2 MB). Other `bx24` icons are registered by the application with `addCollection`.
+ * Registers the default dictionary, component glyphs and file icons supplied by the Vite plugin.
+ * Applications can use `addCollection` to register additional `bx24` icons locally.
  */
 export default {
   install() {
