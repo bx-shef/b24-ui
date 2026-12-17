@@ -811,3 +811,12 @@
     to { opacity: 0; }
   }
 }
+
+@keyframes promo-wave {
+  20%, 60% { transform: rotate(18deg); }
+  40%, 80% { transform: rotate(-12deg); }
+}
+
+@keyframes promo-float {
+  50% { transform: translateY(-6%); }
+}

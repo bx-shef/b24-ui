@@ -84,6 +84,7 @@
 | Компонент | Назначение | Документация |
 |---|---|---|
 | `B24Modal` | Подтверждения и формы. До 768 CSS px — нижняя шторка | [modal.md](https://b24-ui.bx-shef.by/raw/docs/components/modal.md) |
+| `B24PromoModal` | Сообщение с анимированным персонажем и двумя действиями. На телефоне и в мобильном приложении — шторка | [promo-modal.md](https://b24-ui.bx-shef.by/raw/docs/components/promo-modal.md) |
 | `B24Slideover` | Подробности и редактирование. До 768 CSS px — расширенная нижняя шторка | [slideover.md](https://b24-ui.bx-shef.by/raw/docs/components/slideover.md) |
 | `B24Drawer` | Шторка с жестом перетаскивания на любой ширине | [drawer.md](https://b24-ui.bx-shef.by/raw/docs/components/drawer.md) |
 | `B24Popover` | Контекстное всплывающее окно, привязанное к триггеру | [popover.md](https://b24-ui.bx-shef.by/raw/docs/components/popover.md) |
