@@ -186,15 +186,11 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   were routed through the dictionary too, except for three deliberate
   exceptions. Do not re-hardcode one during a port — it reads as a tidy-up in a
   diff, which is how the original five got there. Enforced by
-  `test/utils/icon-dictionary.spec.ts`, whose `ALLOWED` table carries the
-  exceptions with their reasons and fails on a stale entry as well as a new
-  bypass. The exceptions are: `Button`/`ChatTool` importing
-  `animated/LoaderWaitIcon`, because the loading glyph is chosen from a set of
-  three by `useWait`/`useClock` and one role cannot express that; and
-  `PageCardGroup` importing `outline/CheckLIcon`, a decorative list tick rather
-  than a control state. Icons with no semantic role at all — the spinners and
-  the forty file-type glyphs in `prose/CodeIcon.vue` — are outside this rule and
-  need no entry. Also guarded from the documentation side by
+  `test/utils/icon-dictionary.spec.ts`. Built-in names in
+  `src/runtime/dictionary/built-in-icons.ts` preserve the two exceptions:
+  `Button` and `ChatTool` select from three loading glyphs, while
+  `PageCardGroup` uses its own selection badge. File-type glyphs are in
+  `src/runtime/dictionary/file-type-icons.ts`. Also guarded from the documentation side by
   `test/utils/icon-claims.spec.ts`, which fails if a component's jsDoc promises
   an `icons.<key>` that nothing it can reach uses; note that it reads *any*
   `icons.<key>` in a comment as a promise, so a comment explaining why a

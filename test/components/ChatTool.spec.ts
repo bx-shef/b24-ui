@@ -4,8 +4,11 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatTool from '../../src/runtime/components/ChatTool.vue'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
 import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
 import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
+
+registerBuiltInIcons()
 
 describe('ChatTool', () => {
   const props = {

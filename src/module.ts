@@ -14,7 +14,7 @@ import { publicComposables } from './imports'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { generateI18nPlugin, getLocaleTags } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
-import { getDictionaryIcons } from './utils/dictionary-icons'
+import { getBundledIcons } from './utils/dictionary-icons'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
@@ -188,9 +188,6 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
   moduleDependencies(nuxt): ModuleDependencies {
     const userUiOptions = nuxt.options.b24ui || {}
     return {
-      '@bitrix24/b24icons-nuxt': {
-        defaults: {}
-      },
       // String icons (`icon="i-bx24-outline-check-l"`, `<B24Icon name>`) render through `@nuxt/icon`;
       // the Bitrix24 collection `bx24` comes registered (bx-shef/b24-ui#69). `defu` appends the
       // application's own `icon.customCollections` to it.
@@ -294,11 +291,11 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
     nuxt.options.app.rootAttrs = nuxt.options.app.rootAttrs || {}
     nuxt.options.app.rootAttrs.class = [nuxt.options.app.rootAttrs.class, `${options.theme?.prefix ? options.theme.prefix + ':' : ''}isolate`].filter(Boolean).join(' ')
 
-    // The `bx24` icons of the default dictionary go into `@nuxt/icon`'s client bundle: its `scan` skips
+    // The default and file-type icons go into `@nuxt/icon`'s client bundle: its `scan` skips
     // `node_modules`, where our components live, and `includeCustomCollections: false` (see
     // `moduleDependencies`) keeps the rest of the collection out of it.
     nuxt.hook('icon:clientBundleIcons', (icons) => {
-      for (const name of getDictionaryIcons()) {
+      for (const name of getBundledIcons()) {
         icons.add(name.replace('bx24-', 'bx24:'))
       }
     })

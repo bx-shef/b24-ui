@@ -9,7 +9,7 @@ import type { UnpluginOptions } from 'unplugin'
 import { runtimeDir, runtimeUrl } from '../unplugin'
 import type { Bitrix24UIOptions } from '../unplugin'
 import { PACKAGE_NAMES } from '../utils/package-names'
-import { getDictionaryIcons } from '../utils/dictionary-icons'
+import { getBundledIcons } from '../utils/dictionary-icons'
 
 /**
  * This plugin provides the necessary transforms to allow loading the
@@ -58,8 +58,7 @@ export default function PluginsPlugin(options: Bitrix24UIOptions) {
     loadInclude: id => id === 'virtual:bitrix24-ui-plugins' || id === 'virtual:bitrix24-ui-icons',
     load(id) {
       if (id === 'virtual:bitrix24-ui-icons') {
-        // only the dictionary icons of `bx24`, as an Iconify collection
-        const names = getDictionaryIcons().map(name => name.slice('bx24-'.length))
+        const names = getBundledIcons().map(name => name.slice('bx24-'.length))
         return `export default ${JSON.stringify(getIcons(bx24, names))}`
       }
 

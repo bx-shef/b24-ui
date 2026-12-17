@@ -4,8 +4,9 @@ import { describe, it, expect } from 'vitest'
 import { icons as bx24 } from '@bxshefby/icons-json'
 import { getIcons } from '@iconify/utils'
 import dictionary from '../../src/runtime/dictionary/icons'
+import { fileTypeIcons } from '../../src/runtime/dictionary/file-type-icons'
 import { dictionaryLegacy, legacyPath, searchGroups } from './dictionary-legacy'
-import { getDictionaryIcons } from '../../src/utils/dictionary-icons'
+import { getBundledIcons, getDictionaryIcons } from '../../src/utils/dictionary-icons'
 import { isIconName } from '../../src/runtime/utils'
 
 /**
@@ -40,8 +41,11 @@ describe('icons dictionary names', () => {
     expect(missing).toEqual(['i-bx24-outline-no-such-icon'])
   })
 
-  it('the registered subset holds exactly the dictionary icons', () => {
-    const names = getDictionaryIcons().map(n => n.slice('bx24-'.length))
+  it('the registered subset includes the default and file-type icons', () => {
+    const names = getBundledIcons().map(n => n.slice('bx24-'.length))
+    const fileNames = Object.values(fileTypeIcons).map(name => name?.slice('i-bx24-'.length))
+    expect(fileNames).toContain('file-type-typescript')
+    expect(names).toEqual(expect.arrayContaining(fileNames))
     const subset = getIcons(bx24, names)
     expect(subset && Object.keys(subset.icons).sort()).toEqual([...names].sort())
     // a tiny part of the ~1.2 MB collection
@@ -53,7 +57,7 @@ describe('Nuxt client bundle', () => {
   it('the module adds the dictionary icons through `icon:clientBundleIcons`', () => {
     const source = readFileSync(resolve(process.cwd(), 'src/module.ts'), 'utf-8')
     expect(source).toMatch(/nuxt\.hook\('icon:clientBundleIcons'/)
-    expect(source).toContain('getDictionaryIcons()')
+    expect(source).toContain('getBundledIcons()')
   })
 })
 

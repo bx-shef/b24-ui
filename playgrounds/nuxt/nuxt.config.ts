@@ -3,10 +3,7 @@ import { readFileSync } from 'node:fs'
 const extraAllowedHosts = (process?.env.NUXT_ALLOWED_HOSTS?.split(',').map((s: string) => s.trim()).filter(Boolean)) ?? []
 
 export default defineNuxtConfig({
-  modules: [
-    '@bxshefby/b24ui-nuxt',
-    '@bitrix24/b24icons-nuxt'
-  ],
+  modules: ['@bxshefby/b24ui-nuxt'],
 
   devtools: {
     enabled: false

@@ -167,8 +167,6 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@bitrix24/b24icons-nuxt": "catalog:",
-    "@bitrix24/b24icons-vue": "catalog:",
     "@bxshefby/icons-json": "catalog:",
     "@floating-ui/dom": "catalog:",
     "@internationalized/date": "catalog:",
@@ -239,6 +237,7 @@
     "vue-component-type-helpers": "catalog:"
   },
   "devDependencies": {
+    "@bitrix24/b24icons-vue": "catalog:",
     "@conventional-commits/parser": "catalog:",
     "@nuxt/eslint-config": "catalog:",
     "@nuxt/image": "catalog:",

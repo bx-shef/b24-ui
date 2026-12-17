@@ -138,7 +138,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { get } from '../utils'
 import { tv } from '../utils/tv'
-import CheckLIcon from '@bitrix24/b24icons-vue/outline/CheckLIcon'
+import { builtInIcons } from '../dictionary/built-in-icons'
 import B24PageCard from './PageCard.vue'
 import B24Badge from './Badge.vue'
 
@@ -359,7 +359,7 @@ const groupedItems = computed<{ category?: string, items: PageCardGroupItem[] }[
                 <span data-slot="badge" :class="b24ui.badge({ class: props.b24ui?.badge })">
                   <slot name="badge" :item="item" :selected="true" :b24ui="b24ui">
                     <B24Badge
-                      :icon="CheckLIcon"
+                      :icon="builtInIcons.selectionBadge"
                       :color="effectiveBadgeColor"
                       :size="effectiveBadgeSize"
                       square

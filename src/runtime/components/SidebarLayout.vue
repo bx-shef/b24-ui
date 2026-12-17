@@ -76,10 +76,11 @@ import B24Sidebar from './Sidebar.vue'
 import B24ModalDialogClose from './ModalDialogClose.vue'
 import B24Navbar from './Navbar.vue'
 import icons from '../dictionary/components'
+import B24Icon from './Icon.vue'
 // `BtnSpinnerIcon` is the button-sized spinner and has no dictionary role —
 // `loading` is the standalone `animated/LoaderWaitIcon`. Recorded as a
 // deliberate exception in `.sync/PORTING.md` §2.
-import BtnSpinnerIcon from '@bitrix24/b24icons-vue/button-specialized/BtnSpinnerIcon'
+import { builtInIcons } from '../dictionary/built-in-icons'
 
 const _props = withDefaults(defineProps<SidebarLayoutProps>(), {
   as: 'div',
@@ -155,7 +156,9 @@ const handleNavigationClick = () => {
       >
         <template #content>
           <div data-slot="loadingWrapper" :class="b24ui.loadingWrapper({ class: props.b24ui?.loadingWrapper })">
-            <BtnSpinnerIcon
+            <B24Icon
+              :name="builtInIcons.buttonSpinner"
+              mode="svg"
               data-slot="loadingIcon"
               :class="b24ui.loadingIcon({ class: props.b24ui?.loadingIcon })"
               aria-hidden="true"
