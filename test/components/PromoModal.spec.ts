@@ -39,7 +39,7 @@ describe('PromoModal', () => {
       attachTo: document.body
     })
     await wrapper.get('button').trigger('click')
-    expect(wrapper.get('[data-slot="cornflower"]').attributes('src')).toContain('cornflower.svg')
+    expect(wrapper.findAll('[data-slot="cornflower"] path')).toHaveLength(7)
   })
 
   it.each(['actions', 'content'] as const)('replaces %s and exposes close', async (slot) => {
@@ -76,8 +76,9 @@ describe('PromoModal', () => {
       attachTo: document.body
     })
     const flower = wrapper.get('[data-slot="cornflower"]')
-    expect(flower.attributes('alt')).toBe('')
-    expect(flower.classes()).toContain('motion-safe:animate-[promo-cornflower_4.6s_ease-in-out]')
+    expect(flower.attributes('aria-hidden')).toBe('true')
+    expect(flower.get('path').classes()).toContain('motion-safe:animate-[promo-petal_2.6s_ease-in-out_backwards]')
+    expect(flower.classes()).toContain('motion-safe:animate-[promo-cornflower_3.6s_ease-in-out]')
     await wrapper.get('button[data-slot="close"]').trigger('click')
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
