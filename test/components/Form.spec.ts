@@ -1,4 +1,4 @@
-import { nextTick, reactive, watch } from 'vue'
+import { nextTick, reactive, ref, watch } from 'vue'
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { flushPromises } from '@vue/test-utils'
@@ -14,6 +14,70 @@ import type { FormProps } from '../../src/runtime/components/Form.vue'
 
 describe('Form', () => {
   const props = { state: {} }
+
+  it('drops errors for a field after it unmounts', async () => {
+    const show = ref(true)
+    const wrapper = await renderForm({
+      slotVars: { show },
+      slotTemplate: '<B24FormField v-if="show" name="email"><B24Input /></B24FormField>'
+    })
+    show.value = false
+    await nextTick()
+
+    wrapper.vm.setErrors([{ name: 'email', message: 'Removed field' }])
+    expect(wrapper.vm.errors).toEqual([])
+  })
+
+  it.each(['first', 'last'])('preserves the remaining radio group when the %s field with the same name unmounts', async (position) => {
+    const show = ref(true)
+    const removable = '<B24FormField v-if="show" name="mode"><B24RadioGroup :items="[\'a\', \'b\']" /></B24FormField>'
+    const remaining = '<B24FormField name="mode"><B24RadioGroup :items="[\'a\', \'b\']" /></B24FormField>'
+    const wrapper = await renderForm({
+      slotVars: { show },
+      slotTemplate: position === 'first' ? removable + remaining : remaining + removable
+    })
+    show.value = false
+    await nextTick()
+
+    wrapper.vm.setErrors([{ name: 'mode', message: 'Choose a mode' }])
+    expect(wrapper.vm.errors).toHaveLength(1)
+    await nextTick()
+    expect(wrapper.text()).toContain('Choose a mode')
+  })
+
+  it('resolves an error to the remaining input after the same-name input unmounts', async () => {
+    const show = ref(true)
+    const wrapper = await renderForm({
+      slotVars: { show },
+      slotTemplate: `
+        <B24FormField name="email"><B24Input /></B24FormField>
+        <B24FormField v-if="show" name="email"><B24Input /></B24FormField>
+      `
+    })
+    const ids = wrapper.findAll('input').map(input => input.attributes('id'))
+    expect(ids).toHaveLength(2)
+    expect(ids[0]).toBeTruthy()
+    expect(ids[1]).not.toBe(ids[0])
+
+    show.value = false
+    await nextTick()
+
+    wrapper.vm.setErrors([{ name: 'email', message: 'Current field' }])
+    expect(wrapper.vm.errors).toEqual([{ name: 'email', message: 'Current field', id: ids[0] }])
+  })
+
+  it('moves the registration when an existing field is renamed', async () => {
+    const name = ref('email')
+    const wrapper = await renderForm({
+      slotVars: { name },
+      slotTemplate: '<B24FormField :name="name"><B24Input /></B24FormField>'
+    })
+    name.value = 'address'
+    await nextTick()
+
+    wrapper.vm.setErrors([{ name: 'email', message: 'Removed field' }, { name: 'address', message: 'Current field' }])
+    expect(wrapper.vm.errors.map(error => error.name)).toEqual(['address'])
+  })
 
   renderEach(B24Form, [
     // Props

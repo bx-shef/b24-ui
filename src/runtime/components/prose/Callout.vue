@@ -31,7 +31,7 @@ import { computed, useId } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import { resolveIcon } from '../../utils'
+import { isUnsafeProseLink, omitUnsafeProseLinkAttrs, resolveIcon } from '../../utils'
 import icons from '../../dictionary/components'
 import B24Link from '../Link.vue'
 
@@ -45,14 +45,16 @@ const props = useComponentProps('prose.callout', _props)
 
 const appConfig = useAppConfig() as ProseCallout['AppConfig']
 
+const linkTo = computed(() => isUnsafeProseLink(props.to) ? undefined : props.to)
+
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.callout || {}) })({
   color: props.color,
-  to: !!props.to
+  to: !!linkTo.value
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const target = computed(() => props.target || (!!props.to && typeof props.to === 'string' && props.to.startsWith('http') ? '_blank' : undefined))
+const target = computed(() => props.target || (typeof linkTo.value === 'string' && linkTo.value.startsWith('http') ? '_blank' : undefined))
 
 const baseId = useId()
 
@@ -60,10 +62,10 @@ const iconFromIconName = computed(() => resolveIcon(props.iconName))
 </script>
 
 <template>
-  <div v-bind="!props.to ? $attrs : {}" :id="props.to ? baseId : undefined" data-slot="base" :class="b24ui.base({ class: props.class })">
+  <div v-bind="!linkTo ? $attrs : {}" :id="linkTo ? baseId : undefined" data-slot="base" :class="b24ui.base({ class: props.class })">
     <B24Link
-      v-if="props.to"
-      v-bind="{ 'to': props.to, target, 'aria-labelledby': $attrs['aria-label'] ? undefined : baseId, ...$attrs }"
+      v-if="linkTo"
+      v-bind="{ 'to': linkTo, target, 'aria-labelledby': $attrs['aria-label'] ? undefined : baseId, ...omitUnsafeProseLinkAttrs($attrs) }"
       class="focus:outline-none"
       raw
     >
@@ -84,7 +86,7 @@ const iconFromIconName = computed(() => resolveIcon(props.iconName))
     />
     <Component
       :is="icons.external"
-      v-if="!!props.to && target === '_blank'"
+      v-if="!!linkTo && target === '_blank'"
       data-slot="externalIcon"
       :class="b24ui.externalIcon({ class: props.b24ui?.externalIcon })"
     />

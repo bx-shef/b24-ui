@@ -5,9 +5,9 @@ import theme from '#build/b24ui/prose/pre'
 import type { IconProp } from '../../types/icons'
 import type { ComponentConfig } from '../../types/tv'
 import type { ButtonProps } from '../Button.vue'
-import type { LinkPropsKeys } from '../Link.vue'
 
 type ProsePre = ComponentConfig<typeof theme, AppConfig, 'pre', 'b24ui.prose'>
+type CopyProps = Pick<ButtonProps, typeof copyKeys[number]>
 
 export interface ProsePreProps {
   icon?: IconProp
@@ -22,7 +22,7 @@ export interface ProsePreProps {
    * `{ size: 'sm', color: 'air-secondary-no-accent' }`{lang="ts-type"}
    * @defaultValue true
    */
-  copy?: boolean | Omit<ButtonProps, LinkPropsKeys>
+  copy?: boolean | CopyProps
   class?: any
   style?: any
   b24ui?: ProsePre['slots']
@@ -41,9 +41,18 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
+import { omit } from '../../utils'
 import icons from '../../dictionary/components'
 import B24CodeIcon from './CodeIcon.vue'
 import B24Button from '../Button.vue'
+
+defineOptions({ inheritAttrs: false })
+
+const copyKeys = [
+  'label', 'color', 'activeColor', 'depth', 'activeDepth', 'size', 'rounded', 'block',
+  'icon', 'loading', 'loadingAuto', 'disabled', 'active', 'normalCase', 'useWait', 'useClock',
+  'useDropdown', 'class', 'b24ui'
+] as const satisfies readonly (keyof ButtonProps)[]
 
 const _props = withDefaults(defineProps<ProsePreProps>(), {
   copy: true
@@ -61,6 +70,13 @@ const baseRef = useTemplateRef('baseRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.pre || {}) })())
+
+// Markdown can configure the copy button's appearance and state.
+const copyProps = computed(() => {
+  const copy = props.copy
+  if (!copy || typeof copy !== 'object' || Array.isArray(copy)) return {}
+  return Object.fromEntries(copyKeys.filter(key => Object.hasOwn(copy, key)).map(key => [key, copy[key]]))
+})
 
 // Spoken by the live region below. It is emptied first so that a second copy
 // within `copiedDuring` is announced again: the text would not change otherwise.
@@ -80,7 +96,7 @@ async function copyCode() {
 </script>
 
 <template>
-  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root], filename: !!props.filename })">
+  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root], filename: !!props.filename })" v-bind="$attrs.role === 'tabpanel' ? $attrs : omit($attrs, ['tabindex'])">
     <div v-if="props.filename && !props.hideHeader" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
       <B24CodeIcon :icon="props.icon" :filename="props.filename" data-slot="icon" :class="b24ui.icon({ class: props.b24ui?.icon })" />
 
@@ -96,7 +112,7 @@ async function copyCode() {
       :class="b24ui.copy({ class: props.b24ui?.copy })"
       :icon="copied ? icons.copyCheck : icons.copy"
       :b24ui="{ leadingIcon: [copied ? 'text-(--ui-color-accent-main-success)' : 'text-(--ui-btn-color)'] }"
-      v-bind="(typeof props.copy === 'object' ? props.copy : {})"
+      v-bind="copyProps"
       @click="copyCode"
     />
 
@@ -104,6 +120,6 @@ async function copyCode() {
       {{ announcement }}
     </VisuallyHidden>
 
-    <pre ref="baseRef" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })" v-bind="$attrs"><slot /></pre>
+    <pre ref="baseRef" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })" v-bind="$attrs.role === 'tabpanel' ? {} : { tabindex: $attrs.tabindex }"><slot /></pre>
   </div>
 </template>
