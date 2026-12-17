@@ -3,6 +3,7 @@ import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h, nextTick, ref, onMounted } from 'vue'
 import Drawer from '../../src/runtime/components/Drawer.vue'
+import Modal from '../../src/runtime/components/Modal.vue'
 import PromoModal from '../../src/runtime/components/PromoModal.vue'
 import { renderEach } from '../component-render'
 
@@ -111,6 +112,7 @@ describe('PromoModal', () => {
       open.value = true
       await nextTick()
       expect(wrapper.find('[data-slot="handle"]').exists()).toBe(mobile)
+      if (!mobile) expect(wrapper.getComponent(Modal).props('unmountOnHide')).toBe(true)
       const dialog = wrapper.get('[role="dialog"]').element
       await wrapper.get('button[data-slot="close"]').trigger('click')
       await finishExit(dialog)

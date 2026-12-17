@@ -122,7 +122,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
     :is="Wrapper"
     :open="mounted && open"
     close
-    v-bind="modalProps"
+    v-bind="drawer ? modalProps : { ...modalProps, unmountOnHide: true }"
     :b24ui="{
       content: b24ui.content({ class: props.b24ui?.content }),
       container: b24ui.container({ class: props.b24ui?.container }),
