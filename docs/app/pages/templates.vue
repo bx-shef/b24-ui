@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { templateSourceUrl } from '../../shared/templates'
+import { isTemplateAiDemoId } from '../../shared/templateAiDemos'
+import type { TemplateAiDemoId, TemplateAiStatus } from '../../shared/templateAiDemos'
+import { templateDemoCheck, templateSourceUrl } from '../../shared/templates'
 
 const { data: page } = await useAsyncData('templates', () => queryCollection('templates').first())
 if (!page.value) {
@@ -16,14 +18,31 @@ useSeoMeta({
 
 useCanonical()
 
-/** Превью шаблона: путь из каталога (`image`), для прежних записей — снимки по фреймворку и заголовку. */
+const { data: templateAiStatus, status: aiStatusRequest } = useLazyFetch<TemplateAiStatus>('/api/template-ai-status', {
+  server: false,
+  timeout: 5000
+})
+
+function templateAiLabel(id: TemplateAiDemoId) {
+  if (aiStatusRequest.value === 'idle' || aiStatusRequest.value === 'pending') return 'Проверяем настройку ИИ…'
+  const configured = templateAiStatus.value?.[id]
+  if (configured === true) return 'Провайдер ИИ в демо настроен'
+  if (configured === false) return 'Провайдер ИИ в демо не настроен'
+  return 'Статус ИИ временно недоступен'
+}
+
+/** Снимки демо в business идут парами, с суффиксом -dark для тёмной темы. */
 function previewOf(template: { image?: string, framework: string, title: string }) {
-  return template.image
-    ? { light: template.image, dark: template.image }
-    : {
-        light: `/assets/templates/${template.framework}/${template.title.toLowerCase()}-light.png`,
-        dark: `/assets/templates/${template.framework}/${template.title.toLowerCase()}-dark.png`
-      }
+  const { image, framework, title } = template
+  if (image) {
+    return {
+      light: image,
+      dark: image.startsWith('/assets/templates/business/') ? image.replace(/\.webp$/, '-dark.webp') : image
+    }
+  }
+
+  const path = `/assets/templates/${framework}/${title.toLowerCase()}`
+  return { light: `${path}-light.png`, dark: `${path}-dark.png` }
 }
 
 /** Источник атрибуции коротко: «nuxt-ui-templates/landing» из адреса GitHub с ревизией. */
@@ -47,7 +66,7 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
         <MDC :value="page.hero.title" unwrap="p" cache-key="pro-templates-hero-title" />
       </h1>
 
-      <div class="sm:text-center sm:text-4xl mb-2 last:mb-0 text-pretty text-(length:--ui-font-size-xl) leading-(--ui-font-line-height-lg) text-label">
+      <div class="max-w-3xl sm:text-center sm:text-4xl mb-2 last:mb-0 text-pretty text-(length:--ui-font-size-xl) leading-(--ui-font-line-height-lg) text-label">
         <MDC :value="page.hero.description" unwrap="p" cache-key="pro-templates-hero-description" />
       </div>
 
@@ -118,6 +137,12 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
 
       <template #description>
         <MDC :value="template.description" unwrap="p" :cache-key="`pro-templates-${index}-description`" />
+        <p v-if="templateDemoCheck(template)" class="mt-3 mb-0 text-sm text-description">
+          <strong>Проверка демо.</strong> {{ templateDemoCheck(template) }}
+        </p>
+        <p v-if="isTemplateAiDemoId(template.id)" class="mt-2 mb-0 text-sm text-description" aria-live="polite">
+          {{ templateAiLabel(template.id) }}
+        </p>
         <p v-if="template.sources?.length" class="mt-3 mb-0 flex flex-wrap gap-x-2 text-sm text-description">
           <span>Основан на:</span>
           <B24Link

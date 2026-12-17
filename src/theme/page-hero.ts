@@ -12,7 +12,7 @@
 export default {
   slots: {
     root: 'relative isolate',
-    container: 'flex flex-col lg:grid py-24 sm:py-32 lg:py-40 gap-16 sm:gap-y-24',
+    container: 'flex flex-col lg:grid py-8 sm:py-12 lg:py-16 gap-8 sm:gap-16',
     wrapper: '',
     header: '',
     headline: 'mb-4',

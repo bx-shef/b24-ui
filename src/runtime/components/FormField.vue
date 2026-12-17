@@ -56,7 +56,7 @@ export interface FormFieldSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, inject, provide, useId, watch } from 'vue'
+import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
 import { Primitive, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -118,11 +118,34 @@ const describedBy = computed(() => {
 })
 
 const formInputs = inject(formInputsInjectionKey, undefined)
-watch(id, () => {
-  if (formInputs && props.name) {
-    formInputs.value[props.name] = { id: id.value, pattern: props.errorPattern }
+let registeredName: string | undefined
+let formInput: { id?: string, pattern?: RegExp } | undefined
+
+function unregisterFormInput() {
+  if (formInputs && registeredName && toRaw(formInputs.value[registeredName]) === formInput) {
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+    delete formInputs.value[registeredName]
   }
-}, { immediate: true })
+}
+
+function registerFormInput() {
+  if (registeredName !== props.name) unregisterFormInput()
+  registeredName = props.name
+
+  if (formInputs && props.name) {
+    formInput = { id: id.value, pattern: props.errorPattern }
+    formInputs.value[props.name] = formInput
+  }
+}
+
+watch([id, () => props.name, () => props.errorPattern], registerFormInput, { immediate: true })
+
+// Another mounted field can take over the registration when its namesake leaves.
+watch(() => props.name && formInputs?.value[props.name], (input) => {
+  if (!input) registerFormInput()
+})
+
+onBeforeUnmount(unregisterFormInput)
 
 provide(inputIdInjectionKey, id)
 

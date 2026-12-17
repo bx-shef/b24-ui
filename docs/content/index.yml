@@ -5,6 +5,11 @@ hero:
   description: '150+ компонентов Vue в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
   command: 'pnpm add @bxshefby/b24ui-nuxt tailwindcss'
   links:
+    - label: Создать приложение с AI
+      to: /vibecoding/
+      class: vsk-hero-primary
+      color: 'air-primary'
+      iconName: 'i-bx24-outline-ai-stars'
     - label: Начать
       to: /docs/getting-started/installation/nuxt/
       class: 'nuxt-only'
@@ -19,10 +24,6 @@ hero:
       to: /docs/components/
       color: 'air-secondary-accent-2'
       iconName: 'EncloseTextInCodeTagIcon'
-    - label: Создать приложение с AI
-      to: /vibecoding/
-      color: 'air-primary'
-      iconName: 'i-bx24-outline-ai-stars'
 reasons:
   - title: 150+ компонентов
     description: Кнопки, формы, таблицы, окна, меню, чат, календарь, дашборд и другие. У каждого компонента есть описание и живые примеры.

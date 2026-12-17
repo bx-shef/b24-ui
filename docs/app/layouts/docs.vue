@@ -7,6 +7,8 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 const route = useRoute()
 const { scoreItem } = useFilter()
 
+useHead({ bodyAttrs: { class: 'vsk-docs' } })
+
 // region Navigation ////
 const { contentNavigationByCategory } = useNavigation(navigation!)
 // Фильтр — по страницам внутри групп; пустые группы прячем (как у nuxt/ui)

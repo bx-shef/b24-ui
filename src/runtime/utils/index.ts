@@ -530,8 +530,9 @@ export function resolveBaseURL(path?: string, baseURL?: string): string | undefi
  * or a forged VNode, like one parsed from JSON in untrusted markdown (`:as='{"template":"..."}'`).
  * Components built by the app always carry a `render`, `ssrRender` or `setup` function.
  */
-export function isUnsafeComponent(value: unknown): boolean {
+export function isUnsafeComponent(value: unknown, depth = 0): boolean {
   if (!value || typeof value !== 'object') return false
+  if (depth > 8) return true
 
   const component = value as Record<string, any>
   if (typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function') return false
@@ -545,8 +546,8 @@ export function isUnsafeComponent(value: unknown): boolean {
   // Vue's full build also compiles an element-like `template` (`nodeType` + `innerHTML`)
   return typeof component.template === 'string'
     || (typeof component.template === 'object' && component.template !== null)
-    || isUnsafeComponent(component.extends)
-    || (Array.isArray(component.mixins) && component.mixins.some(isUnsafeComponent))
+    || isUnsafeComponent(component.extends, depth + 1)
+    || (Array.isArray(component.mixins) && component.mixins.some(mixin => isUnsafeComponent(mixin, depth + 1)))
 }
 
 // Elements that run or load code from their content or attributes (`srcdoc`, `data`, …)
@@ -650,13 +651,34 @@ export function resolveAs<T extends { root: any }>(as: any, defaults: T): T {
 
 export * from './content'
 
+/** Markdown links can use a URL or a Vue Router location. */
+export function isUnsafeProseLink(value: unknown): boolean {
+  if (Array.isArray(value)) return true
+  const url = value && typeof value === 'object' && 'path' in value ? value.path : value
+  if (url !== value && url != null && typeof url !== 'string') return true
+  if (typeof url !== 'string') return false
+
+  // eslint-disable-next-line no-control-regex
+  const normalized = url.replace(/[\u0000-\u0020\u007F]/g, '')
+  if (/^data:/i.test(normalized)) {
+    // Keep inert downloads and raster images. Other data URLs can carry documents.
+    return !/^data:(?:text\/csv|image\/(?:png|jpeg|gif|webp|avif|bmp))[;,]/i.test(normalized)
+  }
+  return /^(?:javascript|vbscript):/i.test(normalized)
+}
+
+/** Fallthrough attributes can also supply a URL, including HTML's case-insensitive href. */
+export function omitUnsafeProseLinkAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => !['href', 'to'].includes(key.toLowerCase()) || !isUnsafeProseLink(value)))
+}
+
 /** Markdown data cannot supply a render function or a Vue built-in symbol. */
-export function isAppComponent(value: unknown): boolean {
+export function isAppComponent(value: unknown, insideVNode = false): boolean {
   if (typeof value === 'function') return true
   if (!value || typeof value !== 'object') return false
 
   const component = value as Record<string, unknown>
-  if (component.__v_isVNode) return typeof component.type === 'symbol' || isAppComponent(component.type)
+  if (component.__v_isVNode) return !insideVNode && (typeof component.type === 'symbol' || isAppComponent(component.type, true))
 
   return typeof component.render === 'function' || typeof component.ssrRender === 'function' || typeof component.setup === 'function'
 }

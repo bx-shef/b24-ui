@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { inflateSync } from 'node:zlib'
+import { checkRenderedContrast } from './playground-contrast.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_CORE ? resolve(process.env.PLAYWRIGHT_CORE) : 'playwright-core')
@@ -42,6 +43,14 @@ async function checkPreview(url) {
 }
 
 try {
+  if (shard === 0) {
+    try {
+      await checkRenderedContrast(browser, site)
+    } catch (error) {
+      failures.push(`Rendered contrast: ${error.message}`)
+    }
+  }
+
   for (const [index, route] of routes.entries()) {
     if (index % shards !== shard) continue
     try {

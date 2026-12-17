@@ -1,0 +1,60 @@
+import { deflateSync } from 'node:zlib'
+
+export async function checkRenderedContrast(browser, site) {
+  for (const theme of ['light', 'dark']) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+    try {
+      const code = `<template>
+  <div id="contrast-surface" class="${theme} bg-(--ui-color-bg-content-primary)">
+    <B24Button id="success" color="air-primary-success">Сохранено</B24Button>
+    <B24Button id="alert" color="air-primary-alert">Ошибка</B24Button>
+    <p id="secondary" class="text-description">Вторичный текст</p>
+  </div>
+</template>`
+      const preview = new URL('play/', site)
+      // Vue REPL identifies compressed state by its level-9 zlib header.
+      preview.hash = deflateSync(JSON.stringify({ 'App.vue': code }), { level: 9 }).toString('base64')
+      const response = await page.goto(preview.href, { waitUntil: 'domcontentloaded', timeout: 20_000 })
+      if (!response?.ok()) throw new Error(`Playground HTTP ${response?.status()}`)
+
+      const surface = page.frameLocator('iframe').first().locator('#contrast-surface')
+      await surface.waitFor({ timeout: 20_000 })
+      const samples = await surface.evaluate((root) => {
+        const canvas = document.createElement('canvas')
+        canvas.width = canvas.height = 1
+        const context = canvas.getContext('2d', { willReadFrequently: true })
+        const surfaceColor = getComputedStyle(root).backgroundColor
+        const paint = (...layers) => {
+          context.clearRect(0, 0, 1, 1)
+          for (const layer of layers) {
+            context.fillStyle = layer
+            context.fillRect(0, 0, 1, 1)
+          }
+          return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+        }
+        const luma = rgb => rgb
+          .map(channel => channel / 255)
+          .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+          .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0)
+
+        const surfaceRgb = paint(surfaceColor)
+        return ['success', 'alert', 'secondary'].map((id) => {
+          const style = getComputedStyle(root.querySelector(`#${id}`))
+          const background = paint(surfaceColor, style.backgroundColor)
+          const hasFill = background.some((channel, index) => channel !== surfaceRgb[index])
+          const text = luma(paint(surfaceColor, style.backgroundColor, style.color))
+          const fill = luma(background)
+          return { id, hasFill, ratio: (Math.max(text, fill) + 0.05) / (Math.min(text, fill) + 0.05) }
+        })
+      })
+      for (const { id, hasFill, ratio } of samples) {
+        if ((id !== 'secondary' && !hasFill) || ratio < 4.5) {
+          throw new Error(`${theme}/${id}: expected visible text with at least 4.5:1 contrast, got ${ratio.toFixed(2)}:1`)
+        }
+        console.log(`Rendered contrast ${theme}/${id}: ${ratio.toFixed(2)}:1`)
+      }
+    } finally {
+      await page.close()
+    }
+  }
+}
