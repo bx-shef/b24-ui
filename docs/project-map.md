@@ -59,6 +59,7 @@ pnpm run docs
 
 ## Связи
 
-- Родительский `bitrix24/b24ui` и Nuxt UI v4 — источники переносов. Сверки и решения о переносе фиксируются в `.sync/`. [Bitrix24 UI](https://github.com/bitrix24/b24ui) · [Nuxt UI](https://github.com/nuxt/ui)
+- Синхронизация с Nuxt UI — ручной перенос из `nuxt/ui:v4` в B24 UI. Начинаем с первого коммита после `cursor`, проверяем изменения по порядку, записываем решение по каждому коммиту и сливаем PR после ревью и зелёного CI. [Правила переноса](../.sync/PORTING.md) · [Реестр и курсор](../.sync/nuxt-ui.json) · [Журнал решений](../.sync/log/)
+- Родительский `bitrix24/b24ui` — отдельный источник переносов. [Bitrix24 UI](https://github.com/bitrix24/b24ui)
 - SDK подключает REST API Битрикс24, Icons поставляет коллекцию `@bxshefby/icons-json`. Задачи между репозиториями ведутся через GitHub issues по правилам семейства. [SDK](https://github.com/bx-shef/b24-js-sdk) · [Icons](https://github.com/bx-shef/b24-icons) · [Правила координации](../AGENTS.md#coordination-with-sibling-repositories)
 - Шаблоны развиваются в 11 самостоятельных репозиториях. B24 UI закрепляет ревизии для сборки демо и показывает ссылки на исходники. [Репозитории и ревизии](content/templates.yml)

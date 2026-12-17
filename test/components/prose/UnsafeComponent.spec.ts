@@ -3,6 +3,7 @@ import { defineComponent, h, nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { useAppConfig } from '#imports'
 import Button from '../../../src/runtime/components/Button.vue'
+import Avatar from '../../../src/runtime/components/Avatar.vue'
 import Card from '../../../src/runtime/components/Card.vue'
 import ChatReasoning from '../../../src/runtime/components/ChatReasoning.vue'
 import ChatTool from '../../../src/runtime/components/ChatTool.vue'
@@ -14,8 +15,11 @@ import A from '../../../src/runtime/components/prose/A.vue'
 import Accordion from '../../../src/runtime/components/prose/Accordion.vue'
 import Tabs from '../../../src/runtime/components/prose/Tabs.vue'
 import Badge from '../../../src/runtime/components/prose/Badge.vue'
+import Callout from '../../../src/runtime/components/prose/Callout.vue'
+import ProseCard from '../../../src/runtime/components/prose/Card.vue'
 import CodeGroup from '../../../src/runtime/components/prose/CodeGroup.vue'
 import Field from '../../../src/runtime/components/prose/Field.vue'
+import Pre from '../../../src/runtime/components/prose/Pre.vue'
 
 // What a bound prop like `:as='{"template":"..."}'` in markdown is parsed into
 const payload = () => ({ template: '<b>{{ 7 * 191 }}</b>' })
@@ -23,6 +27,84 @@ const payload = () => ({ template: '<b>{{ 7 * 191 }}</b>' })
 const vnode = () => ({ __v_isVNode: true, type: 'i', props: { innerHTML: '1337' }, shapeFlag: 1, children: null })
 
 describe('unsafe components from markdown', () => {
+  it.each([
+    [A, 'href'],
+    [A, 'to'],
+    [Callout, 'to'],
+    [ProseCard, 'to']
+  ] as const)('keeps safe links and suppresses disallowed URL schemes on %s %s', async (component, prop) => {
+    const options = { slots: { default: () => 'Read more' } }
+    const safe = await mountSuspended(component, { ...options, attrs: { [prop]: 'https://example.com/guide' } })
+    const blocked = await mountSuspended(component, { ...options, attrs: { [prop]: 'data:text/html,example' } })
+
+    expect(safe.get('a').attributes('href')).toBe('https://example.com/guide')
+    expect(blocked.find('[href]').exists()).toBe(false)
+    expect(blocked.text()).toContain('Read more')
+  })
+
+  it('retains CSV downloads from prose links', async () => {
+    const href = 'data:text/csv,name%2Cvalue'
+    const wrapper = await mountSuspended(A, {
+      props: { href },
+      attrs: { download: 'example.csv' },
+      slots: { default: () => 'Download CSV' }
+    })
+    expect(wrapper.get('a').attributes('href')).toBe(href)
+    expect(wrapper.get('a').attributes('download')).toBe('example.csv')
+  })
+
+  it('drops SVG document URLs supplied as fallthrough attributes', async () => {
+    const wrapper = await mountSuspended(A, {
+      props: { href: 'https://example.com/guide' },
+      attrs: { HREF: 'data:image/svg+xml,example' },
+      slots: { default: () => 'Guide' }
+    })
+    expect(wrapper.get('a').attributes('href')).toBe('https://example.com/guide')
+  })
+
+  it('keeps panel attributes on the code block wrapper only', async () => {
+    const wrapper = await mountSuspended(Pre, {
+      attrs: { 'id': 'snippet', 'role': 'tabpanel', 'aria-labelledby': 'snippet-tab', 'tabindex': -1 },
+      slots: { default: () => 'const value = 1' }
+    })
+    expect(wrapper.attributes('id')).toBe('snippet')
+    expect(wrapper.attributes('role')).toBe('tabpanel')
+    expect(wrapper.attributes('aria-labelledby')).toBe('snippet-tab')
+    expect(wrapper.attributes('tabindex')).toBe('-1')
+    expect(wrapper.get('pre').attributes('id')).toBeUndefined()
+    expect(wrapper.get('pre').attributes('role')).toBeUndefined()
+    expect(wrapper.get('pre').attributes('aria-labelledby')).toBeUndefined()
+    expect(wrapper.get('pre').attributes('tabindex')).toBeUndefined()
+  })
+
+  it('keeps a standalone code block keyboard-focusable when requested', async () => {
+    const wrapper = await mountSuspended(Pre, { attrs: { tabindex: 0 } })
+    expect(wrapper.attributes('tabindex')).toBeUndefined()
+    expect(wrapper.get('pre').attributes('tabindex')).toBe('0')
+  })
+
+  it('keeps the copy button a button and forwards only its allowed options', async () => {
+    const wrapper = await mountSuspended(Pre, {
+      attrs: { copy: { label: 'Copy snippet', active: true, to: '/guide', id: 'nested-id' } }
+    })
+    const button = wrapper.get('button')
+    expect(button.text()).toContain('Copy snippet')
+    expect(button.attributes('id')).toBeUndefined()
+    expect(wrapper.getComponent(Button).props('active')).toBe(true)
+    expect(wrapper.find('a').exists()).toBe(false)
+  })
+
+  it('keeps avatar options without forwarding arbitrary attributes to it', async () => {
+    const wrapper = await mountSuspended(Badge, {
+      attrs: { 'avatar': { 'alt': 'Jane Doe', 'text': 'JD', 'data-avatar': 'unexpected' }, 'data-badge': 'example' }
+    })
+    const avatar = wrapper.getComponent(Avatar)
+    expect(avatar.props('alt')).toBe('Jane Doe')
+    expect(avatar.text()).toBe('JD')
+    expect(avatar.vm.$attrs['data-avatar']).toBeUndefined()
+    expect(wrapper.attributes('data-badge')).toBe('example')
+  })
+
   it.each([Accordion, Tabs])('keeps prose items slot-derived and forwards other attributes', async (component) => {
     const wrapper = await mountSuspended(component, {
       attrs: { 'data-example': 'prose', 'items': [{ label: 'Unexpected item' }] },

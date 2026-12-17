@@ -23,7 +23,10 @@ import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+import { isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
 import B24Link from '../Link.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseAProps>()
 
@@ -38,7 +41,14 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.a |
 </script>
 
 <template>
-  <B24Link :href="props.href" :target="props.target" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })" raw>
+  <B24Link
+    :href="isUnsafeProseLink(props.href) ? undefined : props.href"
+    :target="props.target"
+    data-slot="base"
+    :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"
+    raw
+    v-bind="omitUnsafeProseLinkAttrs($attrs)"
+  >
     <slot />
   </B24Link>
 </template>

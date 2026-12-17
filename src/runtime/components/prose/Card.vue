@@ -34,6 +34,7 @@ import { computed } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+import { isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
 import icons from '../../dictionary/components'
 import B24Link from '../Link.vue'
 
@@ -46,15 +47,17 @@ const props = useComponentProps('prose.card', _props)
 
 const appConfig = useAppConfig() as ProseCard['AppConfig']
 
+const linkTo = computed(() => isUnsafeProseLink(props.to) ? undefined : props.to)
+
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.card || {}) })({
   color: props.color,
-  to: !!props.to,
+  to: !!linkTo.value,
   title: !!props.title
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const target = computed(() => props.target || (!!props.to && typeof props.to === 'string' && props.to.startsWith('http') ? '_blank' : undefined))
+const target = computed(() => props.target || (typeof linkTo.value === 'string' && linkTo.value.startsWith('http') ? '_blank' : undefined))
 
 const ariaLabel = computed(() => (props.title || 'Card link').trim())
 
@@ -76,11 +79,11 @@ const iconFromIconName = computed(() => {
 </script>
 
 <template>
-  <div v-bind="!props.to ? $attrs : {}" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
+  <div v-bind="!linkTo ? $attrs : {}" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
     <B24Link
-      v-if="props.to"
+      v-if="linkTo"
       :aria-label="ariaLabel"
-      v-bind="{ to: props.to, target, ...$attrs }"
+      v-bind="{ to: linkTo, target, ...omitUnsafeProseLinkAttrs($attrs) }"
       class="focus:outline-none"
       raw
     >
@@ -101,7 +104,7 @@ const iconFromIconName = computed(() => {
     />
     <Component
       :is="icons.external"
-      v-if="!!props.to && target === '_blank'"
+      v-if="!!linkTo && target === '_blank'"
       data-slot="externalIcon"
       :class="b24ui.externalIcon({ class: props.b24ui?.externalIcon })"
     />
