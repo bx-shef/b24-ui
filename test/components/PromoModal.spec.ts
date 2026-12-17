@@ -1,9 +1,19 @@
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { h } from 'vue'
+import { defineComponent, h, nextTick, ref, onMounted } from 'vue'
+import Drawer from '../../src/runtime/components/Drawer.vue'
 import PromoModal from '../../src/runtime/components/PromoModal.vue'
 import { renderEach } from '../component-render'
+
+// happy-dom applies Vaul's exit styles but does not run CSS animations.
+async function finishExit(dialog: Element) {
+  await nextTick()
+  if (!dialog.isConnected) return
+  const animationName = getComputedStyle(dialog).animationName || 'none'
+  dialog.dispatchEvent(Object.assign(new Event('animationend'), { animationName }))
+  await nextTick()
+}
 
 describe('PromoModal', () => {
   const props = {
@@ -83,16 +93,89 @@ describe('PromoModal', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
-  it('uses a draggable drawer on narrow screens', async () => {
+  it.each([false, true])('closes a bound dialog once (mobile: %s)', async (mobile) => {
+    const matchMedia = window.matchMedia.bind(window)
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      matchMedia(mobile && query.includes('min-width') ? '(min-width: 9999px)' : query)
+    )
+    const open = ref(false)
+    const leave = vi.fn()
+    const Host = defineComponent(() => () => h(PromoModal, {
+      ...props,
+      'open': open.value,
+      'onUpdate:open': (value: boolean) => { open.value = value },
+      'onAfter:leave': leave
+    }))
+    try {
+      const wrapper = await mountSuspended(Host, { attachTo: document.body })
+      open.value = true
+      await nextTick()
+      expect(wrapper.find('[data-slot="handle"]').exists()).toBe(mobile)
+      const dialog = wrapper.get('[role="dialog"]').element
+      await wrapper.get('button[data-slot="close"]').trigger('click')
+      await finishExit(dialog)
+      expect(open.value).toBe(false)
+      await vi.waitFor(() => {
+        expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+        expect(leave).toHaveBeenCalledTimes(1)
+      })
+    } finally {
+      media.mockRestore()
+    }
+  })
+
+  it('keeps the same input when the open dialog crosses the mobile breakpoint', async () => {
+    const matchMedia = window.matchMedia.bind(window)
+    const desktop = matchMedia('(min-width: 1px)')
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      query.includes('min-width: 768px') ? desktop : matchMedia(query)
+    )
+    try {
+      const wrapper = await mountSuspended(PromoModal, {
+        props,
+        slots: { body: () => h('input') },
+        attachTo: document.body
+      })
+      const input = wrapper.get('input').element
+      expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-row-reverse')
+      desktop.dispatchEvent(Object.assign(new Event('change'), { matches: false }))
+      await nextTick()
+      expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-col')
+      expect(wrapper.get('input').element).toBe(input)
+    } finally {
+      media.mockRestore()
+    }
+  })
+
+  it('mounts mobile content once and ignores a late leave after reopening', async () => {
     const matchMedia = window.matchMedia.bind(window)
     const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
       matchMedia(query.includes('min-width') ? '(min-width: 9999px)' : query)
     )
+    const mounted = vi.fn()
+    const Body = defineComponent(() => {
+      onMounted(mounted)
+      return () => h('input')
+    })
     try {
-      const wrapper = await mountSuspended(PromoModal, { props, attachTo: document.body })
-      expect(wrapper.find('[data-slot="handle"]').exists()).toBe(true)
+      const wrapper = await mountSuspended(PromoModal, {
+        props: { ...props, dismissible: false },
+        slots: { body: () => h(Body) },
+        attachTo: document.body
+      })
+      const drawer = wrapper.getComponent(Drawer)
+      expect(drawer.props('dismissible')).toBe(false)
+      expect(mounted).toHaveBeenCalledTimes(1)
+      // Ignore a close request, then accept a close and interrupt it by reopening.
       await wrapper.get('button[data-slot="close"]').trigger('click')
       expect(wrapper.emitted('update:open')).toEqual([[false]])
+      await wrapper.setProps({ open: false })
+      await wrapper.setProps({ open: true })
+      const dialog = wrapper.get('[role="dialog"]').element
+      await wrapper.setProps({ open: false })
+      expect(wrapper.emitted('after:leave')).toBeUndefined()
+      await finishExit(dialog)
+      expect(wrapper.emitted('after:leave')).toHaveLength(1)
     } finally {
       media.mockRestore()
     }
