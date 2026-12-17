@@ -19,7 +19,7 @@ describe('PromoModal', () => {
   renderEach(PromoModal, [
     ['with character', { props }],
     ['with slots', {
-      props: { ...props, animation: 'none', b24ui: { title: 'custom-title' } },
+      props: { ...props, b24ui: { title: 'custom-title' } },
       slots: { character: () => 'Mascot', body: () => 'Custom text' }
     }]
   ])
@@ -34,12 +34,12 @@ describe('PromoModal', () => {
 
   it('opens from the trigger without a model', async () => {
     const wrapper = await mountSuspended(PromoModal, {
-      props: { ...props, open: undefined, animation: 'float' },
+      props: { ...props, open: undefined },
       slots: { default: () => h('button', 'Open') },
       attachTo: document.body
     })
     await wrapper.get('button').trigger('click')
-    expect(wrapper.get('[data-slot="character"]').classes().join(' ')).toContain('promo-float')
+    expect(wrapper.get('[data-slot="cornflower"]').attributes('src')).toContain('cornflower.svg')
   })
 
   it.each(['actions', 'content'] as const)('replaces %s and exposes close', async (slot) => {
@@ -60,13 +60,24 @@ describe('PromoModal', () => {
     expect(wrapper.emitted('primary')).toBeUndefined()
   })
 
-  it('uses the native close button and renders the phone scene', async () => {
+  it('replaces the complete illustration through the character slot', async () => {
     const wrapper = await mountSuspended(PromoModal, {
-      props: { ...props, animation: 'phone' },
+      props,
+      slots: { character: () => h('span', 'Mascot') },
       attachTo: document.body
     })
-    expect(wrapper.get('[data-slot="phone"]').classes().join(' ')).toContain('promo-phone')
-    expect(wrapper.get('[data-slot="mouth"]').classes().join(' ')).toContain('promo-talk')
+    expect(wrapper.get('[data-slot="character"]').text()).toBe('Mascot')
+    expect(wrapper.find('[data-slot="cornflower"]').exists()).toBe(false)
+  })
+
+  it('uses the native close button and respects reduced motion', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props,
+      attachTo: document.body
+    })
+    const flower = wrapper.get('[data-slot="cornflower"]')
+    expect(flower.attributes('alt')).toBe('')
+    expect(flower.classes()).toContain('motion-safe:animate-[promo-cornflower_4.6s_ease-in-out]')
     await wrapper.get('button[data-slot="close"]').trigger('click')
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })

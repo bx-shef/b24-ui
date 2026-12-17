@@ -7,10 +7,8 @@ export default {
     subtitle: 'mt-1 text-label text-lg font-medium leading-snug',
     body: 'mt-4 text-description text-base leading-relaxed',
     actions: 'mt-6 flex flex-wrap gap-3',
-    character: 'shrink-0 text-(--ui-color-accent-main-primary)',
-    phone: 'origin-[153px_144px]',
-    mouth: 'origin-[110px_107px]',
-    hand: 'origin-[177px_128px]',
+    character: 'shrink-0',
+    cornflower: 'block w-full h-auto aspect-10/9 object-contain motion-safe:animate-[promo-cornflower_4.6s_ease-in-out]',
     close: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11'
   },
   variants: {
@@ -26,18 +24,6 @@ export default {
         root: 'flex-row-reverse gap-6 p-10',
         character: 'w-64'
       }
-    },
-    animation: {
-      phone: {
-        phone: 'motion-safe:animate-[promo-phone_4.6s_ease-in-out_both]',
-        mouth: 'motion-safe:animate-[promo-talk_420ms_ease-in-out_1s_6]'
-      },
-      wave: { hand: 'motion-safe:animate-[promo-wave_1.6s_ease-in-out_250ms]' },
-      float: { character: 'motion-safe:animate-[promo-float_2.4s_ease-in-out_2]' },
-      none: {}
     }
-  },
-  defaultVariants: {
-    animation: 'wave'
   }
 }
