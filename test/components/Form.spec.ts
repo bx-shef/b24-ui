@@ -11,6 +11,7 @@ import { renderEach } from '../component-render'
 import { renderForm } from '../utils/form'
 import { B24Form } from '#components'
 import type { FormProps } from '../../src/runtime/components/Form.vue'
+import type { Form, FormSchema } from '../../src/runtime/types/form'
 
 describe('Form', () => {
   const props = { state: {} }
@@ -24,8 +25,9 @@ describe('Form', () => {
     show.value = false
     await nextTick()
 
-    wrapper.vm.setErrors([{ name: 'email', message: 'Removed field' }])
-    expect(wrapper.vm.errors).toEqual([])
+    const form = wrapper.vm as unknown as Form<FormSchema>
+    form.setErrors([{ name: 'email', message: 'Removed field' }])
+    expect(form.errors).toEqual([])
   })
 
   it.each(['first', 'last'])('preserves the remaining radio group when the %s field with the same name unmounts', async (position) => {
@@ -39,8 +41,9 @@ describe('Form', () => {
     show.value = false
     await nextTick()
 
-    wrapper.vm.setErrors([{ name: 'mode', message: 'Choose a mode' }])
-    expect(wrapper.vm.errors).toHaveLength(1)
+    const form = wrapper.vm as unknown as Form<FormSchema>
+    form.setErrors([{ name: 'mode', message: 'Choose a mode' }])
+    expect(form.errors).toHaveLength(1)
     await nextTick()
     expect(wrapper.text()).toContain('Choose a mode')
   })
@@ -62,8 +65,9 @@ describe('Form', () => {
     show.value = false
     await nextTick()
 
-    wrapper.vm.setErrors([{ name: 'email', message: 'Current field' }])
-    expect(wrapper.vm.errors).toEqual([{ name: 'email', message: 'Current field', id: ids[0] }])
+    const form = wrapper.vm as unknown as Form<FormSchema>
+    form.setErrors([{ name: 'email', message: 'Current field' }])
+    expect(form.errors).toEqual([{ name: 'email', message: 'Current field', id: ids[0] }])
   })
 
   it('moves the registration when an existing field is renamed', async () => {
@@ -75,8 +79,9 @@ describe('Form', () => {
     name.value = 'address'
     await nextTick()
 
-    wrapper.vm.setErrors([{ name: 'email', message: 'Removed field' }, { name: 'address', message: 'Current field' }])
-    expect(wrapper.vm.errors.map(error => error.name)).toEqual(['address'])
+    const form = wrapper.vm as unknown as Form<FormSchema>
+    form.setErrors([{ name: 'email', message: 'Removed field' }, { name: 'address', message: 'Current field' }])
+    expect(form.errors.map(error => error.name)).toEqual(['address'])
   })
 
   renderEach(B24Form, [

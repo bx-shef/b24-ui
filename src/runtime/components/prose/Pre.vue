@@ -7,6 +7,12 @@ import type { ComponentConfig } from '../../types/tv'
 import type { ButtonProps } from '../Button.vue'
 
 type ProsePre = ComponentConfig<typeof theme, AppConfig, 'pre', 'b24ui.prose'>
+const copyKeys = [
+  'label', 'color', 'activeColor', 'depth', 'activeDepth', 'size', 'rounded', 'block',
+  'icon', 'loading', 'loadingAuto', 'disabled', 'active', 'normalCase', 'useWait', 'useClock',
+  'useDropdown', 'class', 'b24ui'
+] as const satisfies readonly (keyof ButtonProps)[]
+
 type CopyProps = Pick<ButtonProps, typeof copyKeys[number]>
 
 export interface ProsePreProps {
@@ -48,12 +54,6 @@ import B24Button from '../Button.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const copyKeys = [
-  'label', 'color', 'activeColor', 'depth', 'activeDepth', 'size', 'rounded', 'block',
-  'icon', 'loading', 'loadingAuto', 'disabled', 'active', 'normalCase', 'useWait', 'useClock',
-  'useDropdown', 'class', 'b24ui'
-] as const satisfies readonly (keyof ButtonProps)[]
-
 const _props = withDefaults(defineProps<ProsePreProps>(), {
   copy: true
 })
@@ -77,6 +77,10 @@ const copyProps = computed(() => {
   if (!copy || typeof copy !== 'object' || Array.isArray(copy)) return {}
   return Object.fromEntries(copyKeys.filter(key => Object.hasOwn(copy, key)).map(key => [key, copy[key]]))
 })
+
+function codeTabindex({ role, tabindex }: Record<string, unknown>) {
+  if (role !== 'tabpanel' && (typeof tabindex === 'string' || typeof tabindex === 'number')) return tabindex
+}
 
 // Spoken by the live region below. It is emptied first so that a second copy
 // within `copiedDuring` is announced again: the text would not change otherwise.
@@ -120,6 +124,6 @@ async function copyCode() {
       {{ announcement }}
     </VisuallyHidden>
 
-    <pre ref="baseRef" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })" v-bind="$attrs.role === 'tabpanel' ? {} : { tabindex: $attrs.tabindex }"><slot /></pre>
+    <pre ref="baseRef" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })" :tabindex="codeTabindex($attrs)"><slot /></pre>
   </div>
 </template>
