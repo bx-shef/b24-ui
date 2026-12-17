@@ -43,6 +43,7 @@ useSeoMeta({
     />
     <!-- «Для AI» — сразу после первого экрана: с главной до сценария 1–2 действия (bx-shef/b24-ui#193) -->
     <HomeAi />
+    <HomePromoModal />
     <HomeShowcase />
     <HomeReasons :items="page.reasons" />
     <HomeTemplates />

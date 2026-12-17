@@ -20,13 +20,13 @@ describe('docs chat: ?ask= (bx-shef/b24-ui#139)', () => {
   it('HTML остаётся текстом — значение идёт в v-model поля, не в v-html', () => {
     expect(normalizeAsk('<img src=x onerror=alert(1)>')).toBe('<img src=x onerror=alert(1)>')
     const chat = read('docs/app/components/chat/Chat.vue')
-    expect(chat).toMatch(/input\.value = value/)
+    expect(chat).toMatch(/input\.value = value\.text\b/)
     expect(chat).not.toMatch(/v-html="[^"]*input/)
   })
 
   it('чат открывается с вопросом только когда включён, и вопрос не отправляется сам', () => {
     const composable = read('docs/app/composables/useChat.ts')
-    expect(composable).toMatch(/if \(asked && enabled\.value\) \{\s*draft\.value = asked\s*open\.value = true/)
+    expect(composable).toMatch(/if \(asked && enabled\.value\) \{\s*draft\.value = \{ text: asked \}\s*open\.value = true/)
     expect(composable).toMatch(/router\.replace\(\{ query, hash: route\.hash \}\)/)
     const draftBlock = composable.slice(composable.indexOf('if (asked && enabled.value)'), composable.indexOf('if (asked && enabled.value)') + 200)
     expect(draftBlock).not.toMatch(/ask\(/)
