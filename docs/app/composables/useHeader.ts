@@ -31,6 +31,13 @@ const _useHeader = () => {
       type: 'trigger',
       children: [
         {
+          label: 'Промомодалка',
+          description: 'Демо и промпты для создания персонажа',
+          icon: 'i-bx24-outline-ai-stars',
+          badge: 'New',
+          to: '/#promo-modal'
+        },
+        {
           label: 'Bitrix24 UI',
           description: 'Vue-компоненты для приложений Битрикс24',
           icon: 'i-bx24-outline-form',
@@ -109,6 +116,12 @@ const _useHeader = () => {
       label: 'Создать с AI',
       to: VIBECODING_PATH,
       icon: 'i-bx24-outline-ai-stars'
+    },
+    {
+      label: 'Промомодалка',
+      icon: 'i-bx24-outline-ai-stars',
+      badge: 'New',
+      to: '/#promo-modal'
     },
     {
       label: 'B24 JS SDK',

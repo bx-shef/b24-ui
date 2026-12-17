@@ -19,7 +19,7 @@ export const useChat = createSharedComposable(() => {
   const open = ref(false)
 
   // Текст для поля ввода из ссылки `?ask=` (#139): подставляется, но не отправляется
-  const draft = useState('chat-draft', () => '')
+  const draft = useState<{ text: string, append?: boolean } | null>('chat-draft', () => null)
 
   // Страница, с которой задан вопрос: сервер превращает её в маркер контекста
   const route = useRoute()
@@ -44,7 +44,7 @@ export const useChat = createSharedComposable(() => {
 
     nextTick(() => {
       if (asked && enabled.value) {
-        draft.value = asked
+        draft.value = { text: asked }
         open.value = true
         return
       }
