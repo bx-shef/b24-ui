@@ -15,12 +15,16 @@ const toast = useToast()
 const { track } = useAnalytics()
 const { open, messages, pending, currentPage, draft } = useChat()
 
-// Вопрос из ссылки `?ask=` — в поле ввода, без отправки (#139)
+// Вопрос из ссылки или промпт — в поле ввода, без отправки.
 watch(draft, (value) => {
-  if (value) {
-    input.value = value
-    draft.value = ''
+  if (!value) return
+
+  if (!value.append || !input.value.trim()) {
+    input.value = value.text
+  } else if (!input.value.includes(value.text)) {
+    input.value = `${input.value}\n\n${value.text}`
   }
+  draft.value = null
 }, { immediate: true })
 const { framework } = useFrameworks()
 

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useClipboard } from '@vueuse/core'
-
 const cornflower = `${useRuntimeConfig().app.baseURL.replace(/\/$/, '')}/favicon.svg`
 
 const variants = [
@@ -23,7 +21,6 @@ const variants = [
 
 const selected = ref<(typeof variants)[number]>(variants[0])
 const copyMessage = ref('')
-const { copy } = useClipboard({ legacy: true })
 const { enabled: chatEnabled, open: chatOpen, draft } = useChat()
 const prompt = computed(() => [
   'Создай BrandMark.vue для слота #character компонента B24PromoModal. Персонаж — дружелюбный василёк с простым силуэтом и выразительными глазами. Если я приложу эскиз, сохрани его пропорции и цвета.',
@@ -39,7 +36,7 @@ function selectVariant(variant: (typeof variants)[number]) {
 
 async function copyPrompt() {
   try {
-    await copy(prompt.value)
+    await navigator.clipboard.writeText(prompt.value)
     copyMessage.value = 'Промпт скопирован'
   } catch {
     copyMessage.value = 'Выделите текст промпта и скопируйте его вручную'
@@ -47,7 +44,7 @@ async function copyPrompt() {
 }
 
 function openChatDraft() {
-  draft.value = prompt.value
+  draft.value = { text: prompt.value, append: true }
   chatOpen.value = true
 }
 </script>
