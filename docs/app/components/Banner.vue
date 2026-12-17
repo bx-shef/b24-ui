@@ -2,7 +2,7 @@
   <B24Banner
     id="promo-modal-release"
     title="Новое в Bitrix24 UI · Промомодалка"
-    to="/#promo-modal"
+    :actions="[{ label: 'Попробовать', to: '/#promo-modal' }]"
     icon="i-bx24-outline-ai-stars"
     close
     color="air-primary-copilot"
