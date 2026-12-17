@@ -27,7 +27,7 @@ describe('Form', () => {
 
     const form = wrapper.vm as unknown as Form<FormSchema>
     form.setErrors([{ name: 'email', message: 'Removed field' }])
-    expect(form.errors).toEqual([])
+    expect(form.getErrors()).toEqual([])
   })
 
   it.each(['first', 'last'])('preserves the remaining radio group when the %s field with the same name unmounts', async (position) => {
@@ -43,7 +43,7 @@ describe('Form', () => {
 
     const form = wrapper.vm as unknown as Form<FormSchema>
     form.setErrors([{ name: 'mode', message: 'Choose a mode' }])
-    expect(form.errors).toHaveLength(1)
+    expect(form.getErrors()).toHaveLength(1)
     await nextTick()
     expect(wrapper.text()).toContain('Choose a mode')
   })
@@ -67,7 +67,7 @@ describe('Form', () => {
 
     const form = wrapper.vm as unknown as Form<FormSchema>
     form.setErrors([{ name: 'email', message: 'Current field' }])
-    expect(form.errors).toEqual([{ name: 'email', message: 'Current field', id: ids[0] }])
+    expect(form.getErrors()).toEqual([{ name: 'email', message: 'Current field', id: ids[0] }])
   })
 
   it('moves the registration when an existing field is renamed', async () => {
@@ -81,7 +81,7 @@ describe('Form', () => {
 
     const form = wrapper.vm as unknown as Form<FormSchema>
     form.setErrors([{ name: 'email', message: 'Removed field' }, { name: 'address', message: 'Current field' }])
-    expect(form.errors.map(error => error.name)).toEqual(['address'])
+    expect(form.getErrors().map(error => error.name)).toEqual(['address'])
   })
 
   renderEach(B24Form, [
