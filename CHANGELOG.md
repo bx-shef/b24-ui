@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.23.1](https://github.com/bx-shef/b24-ui/compare/v2.23.0...v2.23.1) (2026-12-17)
+
+
+### Исправления
+
+* **deps:** обновить minimatch до 11.0.12 и выровнять tinyexec на 1.5.1 ([#278](https://github.com/bx-shef/b24-ui/issues/278)) ([b74a0db](https://github.com/bx-shef/b24-ui/commit/b74a0db47108f26b8ea037e064a19c5f1b1d9589))
+* **editor:** оформить таблицы и список задач ([#409](https://github.com/bx-shef/b24-ui/issues/409)) ([580d6ba](https://github.com/bx-shef/b24-ui/commit/580d6ba20917dc9e94ba39ab01bee3968c5212df))
+* **prose:** выровнять иерархию заголовков и интервалы секций ([#413](https://github.com/bx-shef/b24-ui/issues/413)) ([191e231](https://github.com/bx-shef/b24-ui/commit/191e23128b74b9d398b48a0c7479180f91fd3004))
+* **prose:** применить светлую палитру Shiki для строчного кода ([#403](https://github.com/bx-shef/b24-ui/issues/403)) ([205ce7f](https://github.com/bx-shef/b24-ui/commit/205ce7f980af373e50cee4c4e792fc89e088449b))
+* **search:** ограничить число запросов морфологического поиска ([#405](https://github.com/bx-shef/b24-ui/issues/405)) ([961711f](https://github.com/bx-shef/b24-ui/commit/961711fe3b5507e6d3cb0c64d4346a803d24abe5))
+* **theme:** предупреждать о неизвестных вариантах оформления ([#410](https://github.com/bx-shef/b24-ui/issues/410)) ([3cb5cf4](https://github.com/bx-shef/b24-ui/commit/3cb5cf48395fd985ae8a3570f693d3ebab97d15a))
+* **theme:** согласовать утилиты Nuxt UI с токенами Air ([#406](https://github.com/bx-shef/b24-ui/issues/406)) ([8f32c24](https://github.com/bx-shef/b24-ui/commit/8f32c2429e67c06d0f0e6e6d5d5718a749636b57))
+* **ui:** защитить элементы Markdown, учесть CSP и выровнять Switch (nuxt/ui@e60f9a0) ([#401](https://github.com/bx-shef/b24-ui/issues/401)) ([99be835](https://github.com/bx-shef/b24-ui/commit/99be835c82a8333ad1de3732ed0e88d10843a2cd))
+* **ui:** усилить защиту Markdown и исправить регистрацию полей (nuxt/ui@8a06518) ([#434](https://github.com/bx-shef/b24-ui/issues/434)) ([c56edc8](https://github.com/bx-shef/b24-ui/commit/c56edc885cdbc6b9f523cab2d54058cdca9547d1))
+
+
+### Документация
+
+* обновить карту проекта и состояние задач ([#424](https://github.com/bx-shef/b24-ui/issues/424)) ([35e9d02](https://github.com/bx-shef/b24-ui/commit/35e9d0239f56c50861b6b73df5b27dd74f2e0930))
+
 ## [2.23.0](https://github.com/bx-shef/b24-ui/compare/v2.22.0...v2.23.0) (2026-12-11)
 
 
