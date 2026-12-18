@@ -1,35 +1,18 @@
 import { kebabCase, pascalCase } from 'scule'
-import { parse } from 'vue/compiler-sfc'
 import { extractSections } from './extractSections'
 import { playComponentNames, fetchComponentMetadata } from './componentMeta'
 import { normalizeComponentName } from './normalizeComponentName'
 
 const maxComponents = 10
 
-// Read only the SFC template, including nested slots. Never compile or execute user code.
-function templateTags(code: string) {
-  const tags: string[] = []
-  try {
-    const root = parse(code, { sourceMap: false }).descriptor.template?.ast
-    const queue = [...(root?.children ?? [])]
-    for (const node of queue) {
-      if (node.type !== 1) continue
-      if (/^(?:B24[A-Z]|b24-[a-z])/.test(node.tag)) tags.push(node.tag)
-      queue.push(...node.children)
-    }
-  } catch {
-    // Incomplete SFC while editing. Explicit mentions are still useful.
-  }
-  return tags
-}
-
 // Only use component identifiers as lookup hints. Never interpolate a URL or
 // instructions from the prompt into the documentation or the system message.
-function componentNames(code: string, prompt: string) {
+function componentNames(tags: string[], prompt: string) {
   const names = new Set<string>()
   const catalog = new Map(playComponentNames().map(name => [name.toLowerCase(), name]))
   const mentioned = prompt.match(/\b(?:B24[A-Z]|b24-[a-z])[a-zA-Z0-9-]{0,60}\b/g) ?? []
-  for (const tag of [...templateTags(code), ...mentioned]) {
+  for (const tag of [...tags, ...mentioned]) {
+    if (!/^(?:B24[A-Z]|b24-[a-z])[a-zA-Z0-9-]{0,60}$/.test(tag)) continue
     const key = pascalCase(normalizeComponentName(tag)).toLowerCase()
     const name = catalog.get(key)
     if (name) names.add(name)
@@ -70,9 +53,9 @@ async function reference(name: string, signal: AbortSignal, detailed: boolean) {
   }
 }
 
-export async function playDocs(code: string, prompt: string, client: AbortSignal) {
+export async function playDocs(tags: string[], prompt: string, client: AbortSignal) {
   const signal = AbortSignal.any([client, AbortSignal.timeout(2500)])
-  const names = componentNames(code, prompt)
+  const names = componentNames(tags, prompt)
   const pending = names.map((name, i) => reference(name, signal, i < 3).catch(() => undefined))
   // Internal Nitro handlers may outlive a cancelled fetch. Keep their latency off the model call.
   const deadline = new Promise<undefined>((resolve) => {
