@@ -48,9 +48,9 @@ function buildPromoPreview(value: unknown) {
   if (motion !== undefined && motion !== 'turn' && motion !== 'swing') return null
   const parsedShapes = shapes.map(parseShape).filter(shape => shape !== null)
   if (parsedShapes.length !== shapes.length) return null
-  const thumbnail = parsedShapes.filter(shape => shape.motion !== 'shine' && shape.motion !== 'ripple'
+  const hasVisibleArtwork = parsedShapes.some(shape => shape.motion !== 'shine' && shape.motion !== 'ripple'
     && shape.opacity > 0 && (shape.fill !== 'none' || (shape.stroke !== 'none' && shape.strokeWidth > 0)))
-  if (!thumbnail.length) return null
+  if (!hasVisibleArtwork) return null
 
   const source = `<template>
   <div class="p-4">
@@ -105,7 +105,7 @@ ${parsedShapes.map(shape => `            ${svgPath(shape)}`).join('\n')}
 @keyframes turn { 15% { rotate: 0deg; } 85% { rotate: 365deg; } to { rotate: 360deg; } }
 </style>`
 
-  return { source, title, description, shapes: thumbnail }
+  return { source, title, description }
 }
 
 // Tool calls can split a reply between the prose and the opening fence.
