@@ -5,6 +5,7 @@ import { addVueImports } from '../../docs/app/utils/vue-imports'
 import { inflateSync } from 'node:zlib'
 import { getPlaygroundBase, getPlaygroundUrl, isSameOriginPlaygroundLink } from '../../docs/app/utils/playground'
 import { getPromoPlaygroundAnswer } from '../../docs/app/utils/promo-playground'
+import { findPromoScenario, getPromoScenarioPrompt, promoScenarios } from '../../docs/app/utils/promo-scenarios'
 import { compileStyle, compileTemplate, parse } from 'vue/compiler-sfc'
 
 const root = process.cwd()
@@ -45,6 +46,29 @@ describe('chat promo playground', () => {
     expect(getPromoPlaygroundAnswer(answer({ ...svg, shapes: [{ d: 'MZ', fill: '#123456' }] }), {}).url).toBeNull()
     expect(getPromoPlaygroundAnswer(answer({ ...svg, shapes: [{ ...svg.shapes[0], opacity: 0 }] }), {}).url).toBeNull()
     expect(getPromoPlaygroundAnswer('[Открыть](https://example.com/play/)', {})).toMatchObject({ requested: false, url: null })
+  })
+
+  it.each(promoScenarios)('renders the built-in $id demo if AI omits or breaks the preview', (scenario) => {
+    expect(findPromoScenario(getPromoScenarioPrompt(scenario))).toBe(scenario)
+    expect(findPromoScenario(`${getPromoScenarioPrompt(scenario)} Сделай фон красным.`)).toBeUndefined()
+
+    for (const reply of ['Краткое описание.', 'Краткое описание.\n```json b24-promo-preview\n{', answer({ shapes: [] })]) {
+      const result = getPromoPlaygroundAnswer(reply, {}, scenario)
+      expect(result).toMatchObject({ fallback: true, card: { title: scenario.title } })
+      const { descriptor, errors } = parse(decode(result.url!))
+      expect(errors).toEqual([])
+      expect(descriptor.template?.content).toContain(scenario.title)
+      expect(compileTemplate({ source: descriptor.template!.content, filename: 'App.vue', id: 'promo' }).errors).toEqual([])
+    }
+
+    expect(getPromoPlaygroundAnswer(answer(svg), {}, scenario)).toMatchObject({ card: { title: svg.title } })
+    expect(getPromoPlaygroundAnswer(answer(svg), {}, scenario)).not.toHaveProperty('fallback')
+  })
+
+  it('uses the valid block when a model corrects a previous broken block', () => {
+    const corrected = 'Краткое описание.\n```json b24-promo-preview\n{\n\n' + answer(svg)
+    expect(getPromoPlaygroundAnswer(corrected, {}, promoScenarios[0]))
+      .toMatchObject({ text: 'Краткое описание.', card: { title: svg.title } })
   })
 
   it('blocks links from chat markdown to executable playground paths on the same site', () => {
