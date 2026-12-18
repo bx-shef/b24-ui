@@ -68,12 +68,14 @@ describe('поток: фильтр на text-delta по блокам', () => {
   ]
 
   it.each(['tool-call', 'tool-input-start'])('скрывает вводную только перед %s', async (type) => {
-    const intro = block("I'll look at the PromoModal documentation and its examples.")
+    const intro = block('I\'ll look at the PromoModal documentation and its examples.')
     const rest = [{ type, id: 'call' }, { type: 'finish-step' }, ...block('Пример для Vue')]
     const start = intro[0]
     const end = intro.at(-1)
     expect(await pipe([...intro, ...rest])).toEqual([start, end, ...rest])
     expect(await pipe([...intro.slice(0, -1), rest[0], end])).toEqual([start, rest[0], end])
+    const newline = { type: 'text-delta', id: 'a', text: '\n' }
+    expect(await pipe([...intro.slice(0, -1), newline, end, ...rest])).toEqual([start, end, ...rest])
     expect(await pipe(intro)).toEqual(intro)
     expect(await pipe([...intro, { type: 'finish-step' }])).toEqual([...intro, { type: 'finish-step' }])
   })

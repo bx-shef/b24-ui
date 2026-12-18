@@ -137,7 +137,7 @@ export function toolIntroTransform() {
           if (part.type === 'text-delta') {
             pending.push(part)
             text += part.text
-            if (text.length > 240 || pending.length > 256 || !/^\s*(?:[IL]|$)/.test(text) || /[а-яё`\n]/i.test(text)) send(controller)
+            if (text.length > 240 || pending.length > 256 || !/^\s*(?:[IL]|$)/.test(text) || /[\p{Script=Cyrillic}`]/u.test(text)) send(controller)
             return
           }
           if (part.type === 'text-end') {
@@ -146,7 +146,7 @@ export function toolIntroTransform() {
           }
         }
         if ((part.type === 'tool-input-start' || part.type === 'tool-call')
-          && /^\s*(?:I['’]ll|I will|I need to|Let me) (?:look|check|search|fetch|find|read|get|review|inspect|verify)\b[^.!?]*[.!]?\s*$/.test(text)) {
+          && /^(?:I['’]ll|I will|I need to|Let me) (?:look|check|search|fetch|find|read|get|review|inspect|verify)\b[^.!?\r\n]*[.!]?$/.test(text.trim())) {
           // DeepSeek может завершить блок текста после tool-input-start. Сохраняем парные границы.
           pending = pending.filter(chunk => chunk.type !== 'text-delta')
         }
