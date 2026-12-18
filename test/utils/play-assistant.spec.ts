@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { compileTemplate, parse } from 'vue/compiler-sfc'
 import { playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
+import { describeExample } from '../../playgrounds/repl/src/playExample'
 
 describe('Play', () => {
   const render = (items: unknown[]) => renderPlayAnswer(JSON.stringify({ message: 'Готово', items })).code!
+
+  it('summarizes the linked template using static attributes only', () => {
+    const example = describeExample(parse(`<template>
+      <!-- <B24Form /> -->
+      <B24PromoModal title="Звонок завершён"><B24Button label="Показать" /></B24PromoModal>
+    </template>`))
+    expect(example?.summary).toContain('В примере промоокно «Звонок завершён» и кнопка «Показать».')
+    expect(example?.ideas.length).toBeGreaterThan(1)
+    expect(describeExample(parse('<template><Modal /><b24-button :label="secret" /></template>'))?.summary).toBe('В примере кнопка.')
+    expect(describeExample(parse('<script setup>const a = 1</script>'))).toBeUndefined()
+  })
 
   it('compiles Vue and treats model output as literal text', () => {
     const label = '"><script>alert(1)</script>{{ fetch(1) }}'

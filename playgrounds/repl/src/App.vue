@@ -1,6 +1,7 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
 import PlayChat from './components/PlayChat.vue'
+import { describeExample } from './playExample'
 import PlayDevRequest from './components/PlayDevRequest.vue'
 import { ref, computed, nextTick, watch, watchEffect } from 'vue'
 import { Repl, useStore, useVueImportMap } from '@vue/repl'
@@ -206,6 +207,7 @@ useEventListener(window, 'keydown', (event) => {
   }
 })
 const code = computed(() => store.files[store.mainFile]?.code ?? '')
+const example = computed(() => open.value && code.value.length <= 20000 ? describeExample(store.compiler.parse(code.value)) : undefined)
 fetch('../api/ai/play').then(async (response) => {
   if (response.ok) chat.value = await response.json()
 }).catch(() => {}) // Static/offline Play still works.
@@ -313,6 +315,7 @@ const previewOptions = {
         id="play-chat"
         v-model:open="open"
         :code="code"
+        :example="example"
         :initial="!hasInitialHash && code === defaultCode"
         :vision="chat.vision"
         @apply="apply"
