@@ -2,7 +2,8 @@
 import { nextTick, ref, useTemplateRef } from 'vue'
 
 const props = defineProps<{ code: string, vision: boolean, initial: boolean }>()
-const emit = defineEmits<{ apply: [code: string], close: [] }>()
+const open = defineModel<boolean>('open')
+const emit = defineEmits<{ apply: [code: string] }>()
 const messages = ref<{ user: boolean, text: string }[]>([])
 const log = useTemplateRef('log')
 const picker = useTemplateRef('picker')
@@ -54,11 +55,28 @@ async function attach(file?: File) {
   }
 }
 
+function clear() {
+  messages.value = []
+  proposal.value = undefined
+  undo.value = undefined
+  prompt.value = ''
+  image.value = ''
+  error.value = ''
+}
+
 function paste(event: ClipboardEvent) {
   const file = event.clipboardData?.files[0]
   if (props.vision && file) {
     event.preventDefault()
     attach(file)
+  }
+}
+
+function submitImage(event: KeyboardEvent) {
+  if (event.key !== 'Enter' || event.isComposing || event.shiftKey || event.altKey) return
+  if (event.ctrlKey || event.metaKey || (image.value && !prompt.value.trim())) {
+    event.preventDefault()
+    send()
   }
 }
 
@@ -106,11 +124,40 @@ async function send() {
 </script>
 
 <template>
-  <aside aria-label="Помощник Play" class="absolute inset-0 z-10 flex flex-col gap-3 bg-default p-4 lg:static lg:w-88 lg:shrink-0 lg:border-l lg:border-default" @paste="paste">
-    <div class="flex items-center justify-between">
-      <strong>Спросить AI</strong>
-      <B24Button label="Закрыть" size="sm" color="air-tertiary-no-accent" @click="emit('close')" />
-    </div>
+  <B24Sidebar
+    v-model:open="open"
+    :inert="!open"
+    side="right"
+    title="Спросить AI"
+    rail
+    breakpoint="xl"
+    :style="{ '--sidebar-width': '26rem' }"
+    :b24ui="{ root: 'play-chat base-mode bg-(--ui-color-gray-02) dark:bg-(--ui-color-base-black-fixed)', body: 'overflow-hidden', actions: 'gap-0.5' }"
+  >
+    <template #actions>
+      <B24Tooltip v-if="messages.length || image || prompt" text="Очистить беседу">
+        <B24Button
+          icon="i-bx24-outline-trashcan"
+          size="sm"
+          color="air-tertiary"
+          aria-label="Очистить беседу"
+          :disabled="busy"
+          @click="clear"
+        />
+      </B24Tooltip>
+    </template>
+    <template #close>
+      <B24Tooltip text="Закрыть" :kbds="['meta', 'i']">
+        <B24Button
+          icon="i-bx24-outline-close-chat"
+          aria-label="Закрыть"
+          size="sm"
+          color="air-tertiary"
+          :b24ui="{ baseLine: '[--ui-btn-icon-size:26px]' }"
+          @click="open = false"
+        />
+      </B24Tooltip>
+    </template>
     <div ref="log" role="log" class="min-h-0 flex-1 space-y-3 overflow-y-auto text-sm wrap-anywhere">
       <p>Опишите интерфейс{{ vision ? ' или вставьте скриншот' : '' }}. Помощник заменит App.vue и покажет результат.</p>
       <B24Button
@@ -153,22 +200,37 @@ async function send() {
     <p class="text-xs text-description">
       Запрос, код App.vue{{ vision ? ' и приложенный снимок' : '' }} получит AI-сервис. Удалите секреты и личные данные.
     </p>
-    <B24Textarea
+    <B24ChatPrompt
       v-model="prompt"
+      :autofocus="open"
       :rows="3"
       :disabled="busy"
       maxlength="2000"
       aria-label="Запрос"
       placeholder="Что собрать или изменить?"
       class="w-full"
-      @keydown.ctrl.enter.prevent="send"
-    />
-    <div class="flex justify-between gap-2">
-      <template v-if="vision">
-        <input ref="picker" type="file" hidden accept="image/png,image/jpeg,image/webp" @change="attach(picker?.files?.[0]); picker!.value = ''">
-        <B24Button label="Скриншот" color="air-secondary-no-accent" :disabled="busy" @click="picker?.click()" />
+      size="sm"
+      variant="outline"
+      @paste="paste"
+      @keydown="submitImage"
+      @submit="send"
+    >
+      <template #footer>
+        <div class="flex w-full justify-between gap-2">
+          <template v-if="vision">
+            <input ref="picker" type="file" hidden accept="image/png,image/jpeg,image/webp" @change="attach(picker?.files?.[0]); picker!.value = ''">
+            <B24Button label="Скриншот" color="air-secondary-no-accent" :disabled="busy" @click="picker?.click()" />
+          </template>
+          <B24Button label="Отправить" :loading="busy" :disabled="!!proposal || busy || (!prompt.trim() && !image)" @click="send" />
+        </div>
       </template>
-      <B24Button label="Отправить" :loading="busy" :disabled="!!proposal || busy || (!prompt.trim() && !image)" @click="send" />
-    </div>
-  </aside>
+    </B24ChatPrompt>
+  </B24Sidebar>
 </template>
+
+<style>
+.play-chat {
+  border-inline-start: 2px solid;
+  border-image: linear-gradient(90deg, #6e5bff, #3fa9ff, #7cffe4) 1;
+}
+</style>
