@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useTimeoutFn } from '@vueuse/core'
 import PromoModalCharacterExample from '../content/examples/promo-modal/PromoModalCharacterExample.vue'
 
 const variants = [
@@ -27,7 +28,11 @@ const variants = [
 ] as const
 
 const selected = ref<(typeof variants)[number]>(variants[0])
-const copyMessage = ref('')
+const copyStatus = ref<'idle' | 'copied' | 'error'>('idle')
+let copyRequest = 0
+const { start: scheduleCopyReset, stop: cancelCopyReset } = useTimeoutFn(() => {
+  copyStatus.value = 'idle'
+}, 2000, { immediate: false })
 const { enabled: chatEnabled, open: chatOpen, draft } = useChat()
 const prompt = computed(() => [
   `Объект — ${selected.value.object}`,
@@ -39,15 +44,24 @@ const prompt = computed(() => [
 
 function selectVariant(variant: (typeof variants)[number]) {
   selected.value = variant
-  copyMessage.value = ''
+  copyRequest++
+  cancelCopyReset()
+  copyStatus.value = 'idle'
 }
 
 async function copyPrompt() {
+  const request = ++copyRequest
   try {
     await navigator.clipboard.writeText(prompt.value)
-    copyMessage.value = 'Промпт скопирован'
+    if (request !== copyRequest) return
+
+    copyStatus.value = 'copied'
+    scheduleCopyReset()
   } catch {
-    copyMessage.value = 'Выделите текст промпта и скопируйте его вручную'
+    if (request !== copyRequest) return
+
+    cancelCopyReset()
+    copyStatus.value = 'error'
   }
 }
 
@@ -78,7 +92,8 @@ function openChatDraft() {
               v-for="variant in variants"
               :key="variant.id"
               :label="variant.label"
-              :color="selected.id === variant.id ? 'air-selection' : 'air-secondary'"
+              size="sm"
+              :color="selected.id === variant.id ? 'air-primary' : 'air-secondary-accent'"
               :aria-pressed="selected.id === variant.id"
               @click="selectVariant(variant)"
             />
@@ -120,18 +135,29 @@ function openChatDraft() {
           </div>
         </div>
         <div class="flex min-w-0 flex-col gap-3 rounded-lg bg-(--ui-color-bg-content-secondary) p-4">
-          <div class="self-end rounded-lg bg-(--ui-color-accent-soft-blue-3) px-3 py-2 text-sm font-semibold text-label">
-            {{ selected.label }}
-          </div>
+          <h3 class="m-0 text-sm font-semibold text-label">
+            Промпт
+          </h3>
           <pre class="m-0 whitespace-pre-wrap wrap-break-word text-sm text-description">{{ prompt }}</pre>
           <div class="flex flex-wrap gap-2">
-            <B24Button label="Скопировать промпт" icon="i-bx24-outline-copy" color="air-secondary" @click="copyPrompt" />
+            <B24Button
+              label="Скопировать промпт"
+              size="sm"
+              color="air-secondary-accent"
+              :icon="copyStatus === 'copied' ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy'"
+              :b24ui="{
+                leadingIcon: copyStatus === 'copied'
+                  ? 'text-[color:color-mix(in_srgb,var(--ui-color-accent-main-success-alt-2),var(--ui-color-base-black-fixed)_15%)] dark:text-(--ui-color-accent-main-success)'
+                  : 'text-(--ui-btn-color)'
+              }"
+              @click="copyPrompt"
+            />
             <ClientOnly>
-              <B24Button v-if="chatEnabled" label="Открыть в чате" color="air-secondary" @click="openChatDraft" />
+              <B24Button v-if="chatEnabled" label="Открыть в чате" size="sm" color="air-secondary-accent" @click="openChatDraft" />
             </ClientOnly>
           </div>
-          <p class="m-0 text-sm text-description" role="status">
-            {{ copyMessage }}
+          <p :class="copyStatus === 'error' ? 'm-0 text-sm text-description' : 'sr-only'" role="status">
+            {{ copyStatus === 'copied' ? 'Промпт скопирован' : copyStatus === 'error' ? 'Выделите текст промпта и скопируйте его вручную' : '' }}
           </p>
         </div>
       </div>
