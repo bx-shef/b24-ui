@@ -184,7 +184,7 @@ describe('docs playground: сборка едет в образ сайта', () =
   })
 
   it('Nuxt пропускает статическую песочницу при обходе ссылок с ?view=preview', () => {
-    expect(read('docs/nuxt.config.ts')).toContain("ignore: ['/play/']")
+    expect(read('docs/nuxt.config.ts')).toContain('ignore: [\'/play/\']')
   })
 
   it('дымовая проверка CI смотрит /play/', () => {
