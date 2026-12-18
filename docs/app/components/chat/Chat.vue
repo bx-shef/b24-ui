@@ -8,6 +8,7 @@ import { getTextFromMessage, isPartStreaming, isToolStreaming } from '@bxshefby/
 import type { DocsChatMessage } from '~~/server/api/ai.post'
 import { devRequestFromPart } from '~~/shared/devRequest'
 import { isPromoPlaygroundAnswer } from '../../utils/promo-playground'
+import { findPromoScenario } from '../../utils/promo-scenarios'
 
 const input = ref('')
 
@@ -115,8 +116,12 @@ const { messages: chatMessages, status, sendMessage, regenerate, stop, clearErro
       duration: 0
     })
   },
-  onFinish: () => {
+  onFinish: ({ message, messages: history, isAbort, isError, finishReason }) => {
     _skipSync = true
+    if (!isAbort && !isError && finishReason !== 'interrupted' && !message.parts.some(isTextUIPart) && promoScenarioFor(message)) {
+      const reply: DocsChatMessage = { ...message, parts: [...message.parts, { type: 'text', text: '' }] }
+      chatMessages.value = [...history.filter(entry => entry.id !== reply.id), reply]
+    }
     messages.value = chatMessages.value
     nextTick(() => {
       _skipSync = false
@@ -298,6 +303,12 @@ const suggestions = [
   }
 ]
 
+function promoScenarioFor(message: DocsChatMessage) {
+  const index = chatMessages.value.findIndex(entry => entry.id === message.id)
+  const request = chatMessages.value.slice(0, index === -1 ? undefined : index).findLast(entry => entry.role === 'user')
+  return request && findPromoScenario(getTextFromMessage(request))
+}
+
 function clearMessages() {
   if (status.value === 'streaming' || status.value === 'submitted') {
     stop()
@@ -436,11 +447,12 @@ function clearMessages() {
           </B24ChatReasoning>
 
           <template v-else-if="isTextUIPart(part) && message.role === 'assistant'">
-            <template v-if="isPromoPlaygroundAnswer(getTextFromMessage(message))">
+            <template v-if="promoScenarioFor(message) || isPromoPlaygroundAnswer(getTextFromMessage(message))">
               <ChatAnswer
                 v-if="index === message.parts.findIndex(isTextUIPart)"
                 :value="getTextFromMessage(message)"
                 :streaming="streaming"
+                :scenario="promoScenarioFor(message)"
               />
             </template>
             <ChatMarkdown v-else-if="part.text" :value="part.text" :streaming="isPartStreaming(part, streaming)" />
