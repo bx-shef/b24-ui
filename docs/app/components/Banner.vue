@@ -16,7 +16,7 @@
           '[--ui-color-design-outline-bg:var(--ui-color-base-white-fixed)]',
           '[--ui-color-design-outline-stroke:var(--ui-color-base-white-fixed)]',
           '[--ui-color-design-outline-content:var(--ui-color-base-black-fixed)]',
-          '[--ui-color-design-outline-focused-stroke:var(--ui-color-base-white-fixed)]',
+          '[--tai-focus:var(--ui-color-base-white-fixed)]',
           'pointer-coarse:min-h-11'
         ]"
       />
