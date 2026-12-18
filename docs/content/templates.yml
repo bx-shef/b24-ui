@@ -207,7 +207,7 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/9628730aeeb492eb0bc79c10fa03c975e0c1560f
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/102ea95322a4d0a96af9cb039f38fbecc8b2d898
         target: _blank
   - title: 'Chat'
     id: chat-vue
@@ -227,7 +227,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/f2417a59eee1c138fcb2d6d2bc5df1a78641c713
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/327fcf0f699d500656303433e1977fee68f98d15
         target: _blank
   - title: 'Calendar'
     id: calendar
