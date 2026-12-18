@@ -7,6 +7,7 @@ import type { ChatPromptQueueItem, IconProp } from '@bxshefby/b24ui-nuxt'
 import { getTextFromMessage, isPartStreaming, isToolStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
 import type { DocsChatMessage } from '~~/server/api/ai.post'
 import { devRequestFromPart } from '~~/shared/devRequest'
+import { isPromoPlaygroundAnswer } from '../../utils/promo-playground'
 
 const input = ref('')
 
@@ -342,7 +343,7 @@ function clearMessages() {
           </div>
         </template>
 
-        <template #part="{ part, message, streaming }">
+        <template #part="{ part, index, message, streaming }">
           <B24ChatReasoning
             v-if="isReasoningUIPart(part)"
             :text="part.text"
@@ -356,11 +357,16 @@ function clearMessages() {
             />
           </B24ChatReasoning>
 
-          <ChatMarkdown
-            v-else-if="isTextUIPart(part) && part.text.length > 0 && message.role === 'assistant'"
-            :value="part.text"
-            :streaming="isPartStreaming(part, streaming)"
-          />
+          <template v-else-if="isTextUIPart(part) && message.role === 'assistant'">
+            <template v-if="isPromoPlaygroundAnswer(getTextFromMessage(message))">
+              <ChatAnswer
+                v-if="index === message.parts.findIndex(isTextUIPart)"
+                :value="getTextFromMessage(message)"
+                :streaming="streaming"
+              />
+            </template>
+            <ChatMarkdown v-else-if="part.text" :value="part.text" :streaming="isPartStreaming(part, streaming)" />
+          </template>
 
           <ChatDevRequest
             v-else-if="isToolUIPart(part) && devRequestOf(part)"

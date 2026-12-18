@@ -2,6 +2,7 @@ import { defineMarkdownComponent } from '@comark/vue'
 import { defineComarkPlugin } from '@comark/vue/parse'
 import shiki from '@comark/vue/plugins/shiki'
 import security from '@comark/vue/plugins/security'
+import { isSameOriginPlaygroundLink } from '../../utils/playground'
 
 // Ответ модели — недоверенный текст. Атрибут `style` убираем целиком: через него можно наложить на страницу
 // произвольное оформление (перекрыть интерфейс, подгрузить внешний ресурс через `url()`). Так же `srcset`
@@ -13,9 +14,13 @@ const stripStyle = defineComarkPlugin(() => ({
       if (!Array.isArray(node)) return
       if (typeof node[0] === 'string' && node[1] && typeof node[1] === 'object') {
         const attrs = node[1] as Record<string, unknown>
-        delete attrs.style
-        delete attrs.srcset
-        delete attrs.ping
+        node[1] = Object.fromEntries(Object.entries(attrs).filter(([name, value]) => {
+          const key = name.toLowerCase()
+          if (['style', 'srcset', 'ping', 'to', ':to', ':href', ':xlink:href', ':xlinkhref'].includes(key)) return false
+
+          // Только проверенный генератор чата может создать ссылку на исполняемый пример.
+          return !(['href', 'xlink:href', 'xlinkhref'].includes(key) && typeof value === 'string' && isSameOriginPlaygroundLink(value, location.href))
+        }))
       }
       for (const child of node.slice(2)) visit(child)
     }
@@ -29,7 +34,7 @@ export default defineMarkdownComponent({
     shiki(),
     stripStyle(),
     security({
-      blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base'],
+      blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base', 'svg'],
       allowedProtocols: ['http', 'https', 'mailto'],
       // Картинки — только со своего сайта (и относительные): внешняя картинка в ответе — канал утечки
       // (адрес с данными беседы в параметрах) и трекинг посетителя.
