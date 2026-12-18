@@ -11,7 +11,7 @@ export default {
     subtitle: 'mt-1 text-label text-lg font-medium leading-snug',
     body: 'mt-4 text-description text-base leading-relaxed',
     actions: 'mt-6 flex flex-wrap gap-3',
-    character: 'shrink-0',
+    character: 'shrink-0 overflow-clip',
     cornflower: 'block w-full h-auto aspect-10/9 motion-safe:animate-[promo-cornflower_3.6s_ease-in-out]',
     petal: 'origin-center motion-safe:animate-[promo-petal_2.6s_ease-in-out_backwards]',
     close: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11'

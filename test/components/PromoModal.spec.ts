@@ -62,7 +62,7 @@ describe('PromoModal', () => {
       attachTo: document.body
     })
 
-    expect(wrapper.find('[data-slot="character"]').exists()).toBe(true)
+    expect(wrapper.get('[data-slot="character"]').classes()).toContain('overflow-clip')
     expect(wrapper.find('[data-slot="subtitle"]').exists()).toBe(slot === 'actions')
     expect(wrapper.find('[data-slot="root"] [data-slot="actions"]').exists()).toBe(slot === 'actions')
     expect(wrapper.findAll('button').map(button => button.text())).not.toContain(props.primaryLabel)
