@@ -20,7 +20,7 @@ const stripStyle = defineComarkPlugin(() => ({
         // Только проверенный генератор чата может создать ссылку на исполняемый пример.
         for (const [name, value] of Object.entries(attrs)) {
           const key = name.toLowerCase()
-          if (key === 'to' || (['href', 'xlink:href', 'xlinkhref'].includes(key) && typeof value === 'string' && isSameOriginPlaygroundLink(value, location.href))) {
+          if (['to', ':to', ':href', ':xlink:href', ':xlinkhref'].includes(key) || (['href', 'xlink:href', 'xlinkhref'].includes(key) && typeof value === 'string' && isSameOriginPlaygroundLink(value, location.href))) {
             delete attrs[name]
           }
         }

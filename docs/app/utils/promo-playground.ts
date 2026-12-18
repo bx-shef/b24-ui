@@ -15,7 +15,7 @@ function escapeAttribute(value: string): string {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
-function svgPath(value: unknown): string | null {
+function parseShape(value: unknown) {
   if (!record(value)) return null
   const { d, fill = 'none', stroke = 'none', strokeWidth = 2, opacity = 1, motion, delay = 0 } = value
   if (typeof d !== 'string' || d.length > 2000 || !pathData.test(d) || !initialMove.test(d)) return null
@@ -26,23 +26,31 @@ function svgPath(value: unknown): string | null {
   if (typeof delay !== 'number' || !Number.isFinite(delay)) return null
   if (motion !== undefined && (typeof motion !== 'string' || !motions.includes(motion))) return null
 
-  const delaySeconds = Math.min(Math.max(delay, 0), 2.4)
-  const durationSeconds = (3.6 - delaySeconds).toFixed(2)
-  const animation = motion === undefined ? '' : ` class="motion-${motion}" style="--delay: ${delaySeconds}s; --duration: ${durationSeconds}s"`
+  return { d, fill, stroke, strokeWidth, opacity, motion, delay: Math.min(Math.max(delay, 0), 2.4) }
+}
+
+type PromoPlaygroundShape = NonNullable<ReturnType<typeof parseShape>>
+
+function svgPath({ d, fill, stroke, strokeWidth, opacity, motion, delay }: PromoPlaygroundShape) {
+  const durationSeconds = (3.6 - delay).toFixed(2)
+  const animation = motion === undefined ? '' : ` class="motion-${motion}" style="--delay: ${delay}s; --duration: ${durationSeconds}s"`
   return `<path d="${d}" fill="${fill === 'gradient' ? 'url(#promo-colors)' : fill}" stroke="${stroke}" stroke-width="${strokeWidth}" opacity="${opacity}" pathLength="1" stroke-linecap="round" stroke-linejoin="round"${animation} />`
 }
 
-function promoSource(value: unknown): string | null {
+function buildPromoPreview(value: unknown) {
   if (!record(value)) return null
   const { title, description, shapes, motion } = value
   if (typeof title !== 'string' || !title.trim() || title.length > 100) return null
   if (typeof description !== 'string' || description.length > 300) return null
   if (!Array.isArray(shapes) || !shapes.length || shapes.length > 24) return null
   if (motion !== undefined && motion !== 'turn' && motion !== 'swing') return null
-  const paths = shapes.map(svgPath)
-  if (paths.includes(null)) return null
+  const parsedShapes = shapes.map(parseShape).filter(shape => shape !== null)
+  if (parsedShapes.length !== shapes.length) return null
+  const thumbnail = parsedShapes.filter(shape => shape.motion !== 'shine' && shape.motion !== 'ripple'
+    && shape.opacity > 0 && (shape.fill !== 'none' || (shape.stroke !== 'none' && shape.strokeWidth > 0)))
+  if (!thumbnail.length) return null
 
-  return `<template>
+  const source = `<template>
   <div class="p-4">
     <B24PromoModal title="${escapeAttribute(title)}" description="${escapeAttribute(description)}" default-open :actions="[{ label: 'Закрыть', color: 'air-primary' }]">
       <B24Button label="Открыть промомодалку" color="air-primary" />
@@ -56,7 +64,7 @@ function promoSource(value: unknown): string | null {
             </linearGradient>
           </defs>
           <g${motion === undefined ? '' : ` class="promo-${motion}"`}>
-${paths.map(path => `            ${path}`).join('\n')}
+${parsedShapes.map(shape => `            ${svgPath(shape)}`).join('\n')}
           </g>
         </svg>
       </template>
@@ -94,6 +102,8 @@ ${paths.map(path => `            ${path}`).join('\n')}
 @keyframes ripple { from { opacity: 0; scale: .88; } 35% { opacity: .55; } to { opacity: 0; scale: 1.12; } }
 @keyframes turn { 15% { rotate: 0deg; } 85% { rotate: 365deg; } to { rotate: 360deg; } }
 </style>`
+
+  return { source, title, description, shapes: thumbnail }
 }
 
 // Tool calls can split a reply between the prose and the opening fence.
@@ -115,11 +125,14 @@ export function getPromoPlaygroundAnswer(value: string, site: PlaygroundSite) {
   const json = value.slice(start, start + end.index)
   if (json.length > 12_000) return { text, requested: true, url: null }
 
-  let source: string | null
+  let preview: ReturnType<typeof buildPromoPreview>
   try {
-    source = promoSource(JSON.parse(json))
+    preview = buildPromoPreview(JSON.parse(json))
   } catch {
-    source = null
+    preview = null
   }
-  return { text, requested: true, url: source ? getPlaygroundUrl(source, site, 'preview') : null }
+  if (!preview) return { text, requested: true, url: null }
+
+  const { source, ...card } = preview
+  return { text, requested: true, url: getPlaygroundUrl(source, site, 'preview'), card }
 }

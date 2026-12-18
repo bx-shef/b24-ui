@@ -25,6 +25,7 @@ describe('chat promo playground', () => {
     const parsedAnswer = getPromoPlaygroundAnswer(answer(svg), { baseUrl: '/ui' })
     expect(parsedAnswer.text).toBe('Готово.')
     expect(parsedAnswer.url).toMatch(/^\/ui\/play\/\?view=preview#/)
+    expect(parsedAnswer.card?.shapes[0]?.d).toBe(svg.shapes[0]?.d)
     const source = decode(parsedAnswer.url!)
     expect(source).toContain('default-open')
     expect(source).toContain(`:actions="[{ label: 'Закрыть', color: 'air-primary' }]"`)
@@ -42,6 +43,7 @@ describe('chat promo playground', () => {
     expect(getPromoPlaygroundAnswer('Готовлю.\n```json b24-promo-preview\n{', {})).toEqual({ text: 'Готовлю.', requested: true, url: null })
     expect(getPromoPlaygroundAnswer(answer({ ...svg, shapes: [{ d: svg.shapes[0]!.d, fill: 'url(https://example.com/x)' }] }), {}).url).toBeNull()
     expect(getPromoPlaygroundAnswer(answer({ ...svg, shapes: [{ d: 'MZ', fill: '#123456' }] }), {}).url).toBeNull()
+    expect(getPromoPlaygroundAnswer(answer({ ...svg, shapes: [{ ...svg.shapes[0], opacity: 0 }] }), {}).url).toBeNull()
     expect(getPromoPlaygroundAnswer('[Открыть](https://example.com/play/)', {})).toMatchObject({ requested: false, url: null })
   })
 
