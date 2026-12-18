@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest'
 import { addVueImports } from '../../docs/app/utils/vue-imports'
 import { inflateSync } from 'node:zlib'
 import { getPlaygroundBase, getPlaygroundUrl, isSameOriginPlaygroundLink } from '../../docs/app/utils/playground'
-import { getPromoPlaygroundAnswer } from '../../docs/app/utils/promo-playground'
+import { getPromoPlaygroundAnswer, getPromoScenarioPlayground } from '../../docs/app/utils/promo-playground'
 import { findPromoScenario, getPromoScenarioPrompt, promoScenarios } from '../../docs/app/utils/promo-scenarios'
 import { compileStyle, compileTemplate, parse } from 'vue/compiler-sfc'
 
@@ -69,6 +69,12 @@ describe('chat promo playground', () => {
     const corrected = 'Краткое описание.\n```json b24-promo-preview\n{\n\n' + answer(svg)
     expect(getPromoPlaygroundAnswer(corrected, {}, promoScenarios[0]))
       .toMatchObject({ text: 'Краткое описание.', card: { title: svg.title } })
+  })
+
+  it.each(promoScenarios)('opens $id directly in the playground using the configured base path', (scenario) => {
+    const preview = getPromoScenarioPlayground(scenario, { baseUrl: '/ui' })
+    expect(preview?.url).toMatch(/^\/ui\/play\/\?view=preview#/)
+    expect(decode(preview!.url)).toContain(scenario.title)
   })
 
   it('blocks links from chat markdown to executable playground paths on the same site', () => {

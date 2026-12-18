@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { useTimeoutFn } from '@vueuse/core'
+import { getPromoScenarioPlayground } from '../../utils/promo-playground'
 import { getPromoScenarioPrompt, promoScenarios as variants } from '../../utils/promo-scenarios'
 import PromoModalCharacterExample from '../content/examples/promo-modal/PromoModalCharacterExample.vue'
 
 const selected = ref<(typeof variants)[number]>(variants[0])
+const config = useRuntimeConfig()
+const preview = computed(() => getPromoScenarioPlayground(selected.value, config.public))
 const copyStatus = ref<'idle' | 'copied' | 'error'>('idle')
 let copyRequest = 0
 const { start: scheduleCopyReset, stop: cancelCopyReset } = useTimeoutFn(() => {
@@ -110,6 +113,16 @@ function openChatDraft() {
                 </svg>
               </template>
             </B24PromoModal>
+            <B24Button
+              v-if="preview"
+              :to="preview.url"
+              external
+              target="_blank"
+              rel="noopener noreferrer"
+              label="Открыть в песочнице"
+              icon="i-bx24-outline-play-l"
+              color="air-secondary-accent"
+            />
             <B24Button label="Документация" to="/docs/components/promo-modal/" color="air-tertiary" />
           </div>
         </div>

@@ -145,17 +145,22 @@ function parsePromoPlaygroundAnswer(value: string, site: PlaygroundSite) {
   return { text, requested: true, url: getPlaygroundUrl(source, site, 'preview'), card }
 }
 
-export function getPromoPlaygroundAnswer(value: string, site: PlaygroundSite, scenario?: PromoScenario) {
-  const answer = parsePromoPlaygroundAnswer(value, site)
-  if (answer.url || !scenario) return answer
-
+export function getPromoScenarioPlayground(scenario: PromoScenario, site: PlaygroundSite) {
   const preview = buildPromoPreview({
     title: scenario.title,
     description: scenario.description,
     ...promoScenarioArtwork[scenario.id]
   })
-  if (!preview) return answer
+  if (!preview) return null
 
   const { source, ...card } = preview
-  return { ...answer, requested: true, url: getPlaygroundUrl(source, site, 'preview'), card, fallback: true }
+  return { url: getPlaygroundUrl(source, site, 'preview'), card }
+}
+
+export function getPromoPlaygroundAnswer(value: string, site: PlaygroundSite, scenario?: PromoScenario) {
+  const answer = parsePromoPlaygroundAnswer(value, site)
+  if (answer.url || !scenario) return answer
+
+  const preview = getPromoScenarioPlayground(scenario, site)
+  return preview ? { ...answer, ...preview, requested: true, fallback: true } : answer
 }
