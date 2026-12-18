@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
   }
   res.on('close', cancel)
   try {
-    const { docs, sources } = await playDocs(input.code, input.prompt, controller.signal)
+    const { docs, sources } = await playDocs(input.tags, input.prompt, controller.signal)
     controller.signal.throwIfAborted()
     const instructions = [input.explain ? explainInstructions : playInstructions, referenceInstructions, JSON.stringify(docs)].join('\n')
     const response = await fetch(`${config.baseURL.replace(/\/$/, '')}/chat/completions`, {
