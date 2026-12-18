@@ -40,6 +40,14 @@ useSeoMeta({
       :command="page.hero.command"
       :links="page.hero.links"
     />
+    <B24Container class="flex justify-center">
+      <B24Button
+        label="Переход с @bitrix24 на @bxshefby"
+        to="/docs/getting-started/package/"
+        color="air-secondary-accent-2"
+        size="md"
+      />
+    </B24Container>
     <!-- «Для AI» — сразу после первого экрана: с главной до сценария 1–2 действия (bx-shef/b24-ui#193) -->
     <HomeAi />
     <HomePromoModal />
