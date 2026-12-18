@@ -1,4 +1,5 @@
 import { chatConfig, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
+import { playDocs, referenceInstructions } from '../../utils/playDocs'
 import { chatRateLimiter, clientAddress, readJsonLimited } from '../../utils/chatGuard'
 import { explainInstructions, playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
 
@@ -35,6 +36,9 @@ export default defineEventHandler(async (event) => {
   }
   res.on('close', cancel)
   try {
+    const { docs, sources } = await playDocs(input.code, input.prompt, controller.signal)
+    controller.signal.throwIfAborted()
+    const instructions = [input.explain ? explainInstructions : playInstructions, referenceInstructions, JSON.stringify(docs)].join('\n')
     const response = await fetch(`${config.baseURL.replace(/\/$/, '')}/chat/completions`, {
       method: 'POST',
       redirect: 'error',
@@ -42,14 +46,15 @@ export default defineEventHandler(async (event) => {
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.apiKey}` },
       body: JSON.stringify({
         model: config.model,
-        messages: [{ role: 'system', content: input.explain ? explainInstructions : playInstructions }, { role: 'user', content }],
+        messages: [{ role: 'system', content: instructions }, { role: 'user', content }],
         response_format: { type: 'json_object' },
         max_tokens: 4096
       })
     })
     if (!response.ok) throw new Error('Model unavailable')
     const result = await response.json()
-    return renderPlayAnswer(result.choices[0].message.content, input.explain)
+    const answer = renderPlayAnswer(result.choices[0].message.content, input.explain)
+    return sources.length ? { ...answer, sources } : answer
   } catch {
     throw createError({ statusCode: 502 })
   } finally {

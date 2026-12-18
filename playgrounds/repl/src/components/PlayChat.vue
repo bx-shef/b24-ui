@@ -7,7 +7,7 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<{ code: string, example?: { summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string] }>()
-const messages = ref<{ user: boolean, text: string }[]>([])
+const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
 const log = useTemplateRef('log')
 const picker = useTemplateRef('picker')
 const prompt = ref('')
@@ -178,7 +178,7 @@ async function send(question?: string) {
       if (props.initial || undo.value?.after === before) apply(revision)
       else proposal.value = revision
     }
-    messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message })
+    messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
     if (!explain) {
       prompt.value = ''
       if (result.code) image.value = ''
@@ -249,9 +249,22 @@ async function send(question?: string) {
           @click="send(idea)"
         />
       </div>
-      <p v-for="(entry, index) in messages" :key="index" class="whitespace-pre-line" :class="entry.user && 'rounded-lg bg-elevated p-3'">
-        {{ entry.text }}
-      </p>
+      <div v-for="(entry, index) in messages" :key="index">
+        <p class="whitespace-pre-line" :class="entry.user && 'rounded-lg bg-elevated p-3'">
+          {{ entry.text }}
+        </p>
+        <div v-if="entry.sources?.length" class="mt-2 flex flex-wrap gap-2 text-xs">
+          Документация
+          <a
+            v-for="source in entry.sources"
+            :key="source.slug"
+            :href="`../docs/components/${source.slug}/`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline"
+          >{{ source.name }}</a>
+        </div>
+      </div>
       <div v-if="proposal" class="space-y-2">
         <p>Новый макет заменит весь App.vue. Пользовательская логика и компоненты могут исчезнуть.</p>
         <details>

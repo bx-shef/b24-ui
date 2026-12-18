@@ -27,7 +27,7 @@ afterEach(() => {
 
 it('explains the current App.vue without sending the draft or applying a replacement', async () => {
   const code = '<template><B24Input /></template>'
-  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле ввода', code: '<template />' }))
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле ввода', code: '<template />', sources: [{ name: 'B24Input', slug: 'input' }] }))
   const chat = mountChat(code)
   try {
     const button = (label: string) => chat.findAll('button').find(b => b.text() === label)!
@@ -43,6 +43,7 @@ it('explains the current App.vue without sending the draft or applying a replace
     expect(body).not.toHaveProperty('image')
     expect(chat.get('textarea').element.value).toBe('Черновик')
     expect(chat.text()).toContain('Поле ввода')
+    expect(chat.get('a').attributes('href')).toBe('../docs/components/input/')
     expect(chat.emitted('apply')).toBeUndefined()
     expect(chat.find('details').exists()).toBe(false)
   } finally {
