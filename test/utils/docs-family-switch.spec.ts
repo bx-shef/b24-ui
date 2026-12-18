@@ -33,9 +33,9 @@ describe('переключатель UI / JS SDK / Icons (bx-shef/b24-ui#116)', 
     expect(vue).toContain('focus-visible:ring')
   })
 
-  it('шапка: на десктопе рядом с логотипом, на телефоне — вверху шторки', () => {
+  it('шапка: рядом с логотипом в полной версии, вверху шторки в компактной', () => {
     const header = read('docs/app/components/header/Header.vue')
-    expect(header).toMatch(/<LogoWithVersion no-padding \/>\s*<div class="hidden lg:block[^"]*">\s*<HeaderFamilySwitch \/>/)
+    expect(header).toMatch(/<LogoWithVersion no-padding \/>\s*<div v-if="!compact" class="hidden lg:block[^"]*">\s*<HeaderFamilySwitch \/>/)
 
     const body = read('docs/app/components/header/HeaderBody.vue')
     const switcher = body.indexOf('<HeaderFamilySwitch block')
