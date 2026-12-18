@@ -19,11 +19,13 @@ export function describeExample({ descriptor }: SFCParseResult) {
     components.set(name, text ? ` «${text.slice(0, 64)}»` : '')
   }
 
+  const componentsInTemplate = [...tags].slice(0, 64)
   const details = tags.size > 1 ? ` Компоненты: ${[...tags].slice(0, 5).join(', ')}.` : ''
   const button = components.get('button')
   const action = button === undefined ? '' : ` и кнопка${button}`
   for (const [key, title] of [['promomodal', 'промоокно'], ['modal', 'модальное окно'], ['slideover', 'выдвижная панель']] as const) {
     if (components.has(key)) return {
+      tags: componentsInTemplate,
       summary: `В примере ${title}${components.get(key)}${action}.${details}`,
       ideas: key === 'promomodal'
         ? ['Как сократить описание?', 'Какой заголовок выбрать?']
@@ -32,14 +34,17 @@ export function describeExample({ descriptor }: SFCParseResult) {
   }
   const field = components.get('formfield') || components.get('input') || ''
   if (components.has('form') || components.has('input')) return {
+    tags: componentsInTemplate,
     summary: `В примере ${components.has('form') ? 'форма' + (field ? ' с полем' : '') : 'поле ввода'}${field}${action}.${details}`,
     ideas: ['Как упростить ввод?', 'Как показать ошибки?']
   }
   if (button !== undefined) return {
+    tags: componentsInTemplate,
     summary: `В примере кнопка${button}.${details}`,
     ideas: ['Как анимировать кнопку?', 'Как открыть окно по нажатию?']
   }
   if (tags.size) return {
+    tags: componentsInTemplate,
     summary: `В шаблоне есть ${[...tags].slice(0, 4).join(', ')}.`,
     ideas: ['Как упростить макет?', 'Как выделить главное?']
   }
