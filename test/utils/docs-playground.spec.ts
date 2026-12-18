@@ -26,8 +26,8 @@ describe('chat promo playground', () => {
     const parsedAnswer = getPromoPlaygroundAnswer(answer(svg), { baseUrl: '/ui' })
     expect(parsedAnswer.text).toBe('Готово.')
     expect(parsedAnswer.url).toMatch(/^\/ui\/play\/\?view=preview#/)
-    expect(parsedAnswer.card?.shapes[0]?.d).toBe(svg.shapes[0]?.d)
     const source = decode(parsedAnswer.url!)
+    expect(source).toContain(`d="${svg.shapes[0]!.d}"`)
     expect(source).toContain('default-open')
     expect(source).toContain(`:actions="[{ label: 'Закрыть', color: 'air-primary' }]"`)
     const { descriptor, errors } = parse(source)
@@ -195,7 +195,7 @@ describe('docs playground: интерфейс по-русски', () => {
 
   it('страница песочницы: lang=ru, русский заголовок и описание, закрыта от поиска', () => {
     expect(html).toContain('<html lang="ru"')
-    expect(html).toContain('<title>Песочница — Bitrix24 UI</title>')
+    expect(html).toContain('<title>Песочница — bx-shef UI</title>')
     const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? ''
     expect(description).toMatch(/\p{Script=Cyrillic}/u)
     expect(html).toContain('<meta name="robots" content="noindex"')
