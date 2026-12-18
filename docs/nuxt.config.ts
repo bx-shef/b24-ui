@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
 import { withoutBase, withoutTrailingSlash } from 'ufo'
@@ -386,6 +387,9 @@ export default defineNuxtConfig({
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
     playAiEnabled: true,
+    playComponentNames: readdirSync(resolve('../src/runtime/components'))
+      .filter(file => /^[A-Z][a-zA-Z0-9]*\.vue$/.test(file))
+      .map(file => file.slice(0, -4)),
     playVisionApiKey: '',
     playVisionModel: '',
     playVisionBaseUrl: 'https://api.openai.com/v1',

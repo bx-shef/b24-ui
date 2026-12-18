@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { parse } from 'vue/compiler-sfc'
+import { describeExample } from '../../playgrounds/repl/src/playExample'
 import { resolve } from 'node:path'
 import { Readable } from 'node:stream'
 import ts from 'typescript'
@@ -11,6 +13,11 @@ import { beforeEach, describe, it, expect, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({ config: {} as Record<string, unknown>, provider: vi.fn(), responses: [] as unknown[] }))
 
+const metadata = vi.hoisted(() => vi.fn())
+vi.mock('../../docs/server/utils/componentMeta', () => ({
+  fetchComponentMetadata: metadata,
+  playComponentNames: () => ['App', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
+}))
 vi.mock('../../docs/server/utils/chatTools', () => ({ chatTools: {} }))
 vi.mock('../../docs/server/utils/chatSdkTools', () => ({ createSdkTools: () => ({}) }))
 vi.mock('../../docs/server/utils/chatModel', () => ({
@@ -76,6 +83,7 @@ async function status(event: unknown) {
 
 beforeEach(() => {
   state.config = { deepseekApiKey: 'sk-test-key', deepseekModel: '', deepseekBaseUrl: '', public: {} }
+  metadata.mockReset().mockResolvedValue(null)
   state.provider.mockClear()
   state.responses.length = 0
 })
@@ -292,6 +300,9 @@ describe('docs chat tools', () => {
 })
 
 describe('Play assistant', () => {
+  beforeEach(() => {
+    vi.stubGlobal('$fetch', vi.fn().mockRejectedValue(new Error('Page not found')))
+  })
   const play = async (body: unknown) => {
     const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
     return post(makeEvent(JSON.stringify(body), { 'content-type': 'application/json' }))
@@ -333,6 +344,64 @@ describe('Play assistant', () => {
       expect(messages[0].content).toContain('Объясни пример')
       expect(JSON.parse(messages[1].content)).not.toHaveProperty('history')
       expect(JSON.parse(messages[1].content).currentApp).toBe(code)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('checks linked Play components against local API and usage, without trusting model links', async () => {
+    const code = '<style>.a{content:"<B24Input>"}</style><template><!-- <B24Card /> --><b24-promo-modal primary-label="OK" @primary="go"><B24Button /></b24-promo-modal></template><custom><template><B24Modal/></template></custom>'
+    metadata.mockImplementation(async name => name === 'PromoModal'
+      ? { pascalName: 'B24PromoModal', props: [{ name: 'actions', type: 'ButtonProps[]' }], slots: [{ name: 'actions', type: '{ close: () => void }' }], emits: [{ name: 'update:open' }] }
+      : null)
+    const raw = vi.fn().mockResolvedValueOnce('## Использование\nКнопка открывает окно из основного слота.\n## Примеры\nЗадайте `onClick` у кнопки, чтобы выполнить действие перед закрытием окна.\n## Тема\nСкрытая тема')
+    raw.mockRejectedValue(new Error('Page not found'))
+    vi.stubGlobal('$fetch', raw)
+    const content = JSON.stringify({ message: 'Используйте actions', sources: [{ slug: 'https://example.com' }] })
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content } }] }))
+    try {
+      const result = await play({ prompt: 'Объясни B24PromoModal', code, tags: [...describeExample(parse(code))!.tags, 'B24Card/../fake'], explain: true })
+      expect(result.sources).toEqual([{ name: 'B24PromoModal', slug: 'promo-modal' }])
+      expect(metadata.mock.calls.map(args => args[0])).toEqual(['PromoModal', 'Button'])
+      expect(raw).toHaveBeenCalledWith('/raw/docs/components/promo-modal.md', expect.objectContaining({ retry: 0 }))
+      const { messages } = JSON.parse(String(provider.mock.calls[0]![1]!.body))
+      const reference = JSON.parse(messages[0].content.split('\n').at(-1))
+      expect(reference).toEqual([expect.objectContaining({
+        props: ['actions'], propTypes: 'actions: ButtonProps[]', slots: 'actions: { close: () => void }', events: 'update:open',
+        notes: expect.stringContaining('onClick'),
+        usage: expect.stringContaining('основного слота')
+      })])
+      expect(messages[0].content).toContain('Не придумывай API')
+      expect(messages[0].content).toContain('Vue fallthrough')
+      expect(messages[0].content).not.toContain('primary-label')
+      expect(messages[0].content).not.toContain('Скрытая тема')
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('bounds documentation lookups and keeps working without metadata', async () => {
+    metadata.mockRejectedValue(new Error('Unavailable'))
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content: '{"message":"Нет сведений"}' } }] }))
+    try {
+      const code = '<template><b24-page-cta title="a" title="b"/><B24App/><B24Button/><B24PromoModal/><B24Card/><B24Form/><B24Input/><B24Textarea/><B24Modal/><B24Badge/><B24Switch/><B24Checkbox/></template>'
+      await expect(play({ code, tags: describeExample(parse(code))?.tags, prompt: 'B24Button B24PromoModal B24Card B24Form B24Input B24Textarea B24Modal B24Badge B24Switch B24Checkbox', explain: true })).resolves.toEqual({ message: 'Нет сведений' })
+      expect(metadata).toHaveBeenCalledTimes(10)
+      expect(metadata.mock.calls.slice(0, 2).map(args => args[0])).toEqual(['PageCTA', 'App'])
+      expect(provider).toHaveBeenCalledTimes(1)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('keeps a documentation page when the generated API is missing', async () => {
+    vi.stubGlobal('$fetch', vi.fn().mockResolvedValue('## Использование\nОписание из документации'))
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content: '{"message":"Проверено"}' } }] }))
+    try {
+      const result = await play({ ...input, prompt: 'Объясни b24-page-cta' })
+      expect(result.sources).toEqual([{ name: 'B24PageCTA', slug: 'page-cta' }])
+      const { messages } = JSON.parse(String(provider.mock.calls[0]![1]!.body))
+      expect(messages[0].content).toContain('Описание из документации')
     } finally {
       provider.mockRestore()
     }
