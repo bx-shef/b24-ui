@@ -58,6 +58,12 @@ describe('chat promo playground', () => {
     expect(source).not.toContain('<template v-for')
     expect(parse(source).errors).toEqual([])
   })
+
+  it('keeps the preview when the model exceeds the animation delay by a fraction of a second', () => {
+    const payload = { ...svg, shapes: [{ ...svg.shapes[0], delay: 2.5 }] }
+    const source = decode(getPromoPlaygroundAnswer(answer(payload), {}).url!)
+    expect(source).toContain('--delay: 2.4s; --duration: 1.20s')
+  })
 })
 
 describe('docs playground: адрес — свой сайт', () => {

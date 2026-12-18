@@ -23,10 +23,12 @@ function svgPath(value: unknown): string | null {
   if (typeof stroke !== 'string' || !color.test(stroke)) return null
   if (typeof strokeWidth !== 'number' || !(strokeWidth >= 0 && strokeWidth <= 16)) return null
   if (typeof opacity !== 'number' || !(opacity >= 0 && opacity <= 1)) return null
-  if (typeof delay !== 'number' || !(delay >= 0 && delay <= 2.4)) return null
+  if (typeof delay !== 'number' || !Number.isFinite(delay)) return null
   if (motion !== undefined && (typeof motion !== 'string' || !motions.includes(motion))) return null
 
-  const animation = motion === undefined ? '' : ` class="motion-${motion}" style="--delay: ${delay}s; --duration: ${3.6 - delay}s"`
+  const delaySeconds = Math.min(Math.max(delay, 0), 2.4)
+  const durationSeconds = (3.6 - delaySeconds).toFixed(2)
+  const animation = motion === undefined ? '' : ` class="motion-${motion}" style="--delay: ${delaySeconds}s; --duration: ${durationSeconds}s"`
   return `<path d="${d}" fill="${fill === 'gradient' ? 'url(#promo-colors)' : fill}" stroke="${stroke}" stroke-width="${strokeWidth}" opacity="${opacity}" pathLength="1" stroke-linecap="round" stroke-linejoin="round"${animation} />`
 }
 
