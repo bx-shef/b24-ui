@@ -226,7 +226,7 @@ describe('PromoModal', () => {
     }
   })
 
-  it('keeps the same input when the open dialog crosses the mobile breakpoint', async () => {
+  it('preserves input on resize and applies the new panel options on reopening', async () => {
     const matchMedia = window.matchMedia.bind(window)
     const desktop = matchMedia('(min-width: 1px)')
     const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
@@ -234,16 +234,24 @@ describe('PromoModal', () => {
     )
     try {
       const wrapper = await mountSuspended(PromoModal, {
-        props,
+        props: { ...props, modal: { overlayBlur: 'off' }, drawer: { overlayBlur: 'on', handleOnly: true } },
         slots: { body: () => h('input') },
         attachTo: document.body
       })
       const input = wrapper.get('input').element
+      await wrapper.setProps({ modal: { overlayBlur: 'off', scrollable: true } })
+      expect(wrapper.getComponent(Modal).props('scrollable')).toBe(false)
       expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-row-reverse')
       desktop.dispatchEvent(Object.assign(new Event('change'), { matches: false }))
       await nextTick()
       expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-col')
       expect(wrapper.get('input').element).toBe(input)
+      expect(wrapper.getComponent(Modal).props('overlayBlur')).toBe('off')
+      const dialog = wrapper.get('[role="dialog"]').element
+      await wrapper.setProps({ open: false })
+      await finishExit(dialog)
+      await wrapper.setProps({ open: true })
+      expect(wrapper.getComponent(Drawer).props()).toMatchObject({ overlayBlur: 'on', handleOnly: true })
     } finally {
       media.mockRestore()
     }

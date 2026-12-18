@@ -99,10 +99,15 @@ function updateWrapper() {
   if (focused) nextTick(() => trigger.value?.$el?.focus({ preventScroll: true }))
 }
 
+// Modal changes the DOM parent of its content in scrollable mode. Keep
+// that choice for the whole opening so inputs retain their value and focus.
+const scrollable = ref(props.modal?.scrollable)
+
 // Vaul can report a cancelled close long after reopening. The body leaves
 // the DOM only when the active dialog has actually finished closing.
 let leaving = false
 watch(open, (value) => {
+  if (value && !leaving) scrollable.value = props.modal?.scrollable
   leaving = !value
 })
 watch(mobile, () => {
@@ -135,7 +140,7 @@ const panelProps = useForwardProps(computed(() => {
     ...pick(options ?? {}, ['overlay', 'scrollbarThin', 'closeIcon']),
     ...(isDrawer.value
       ? pick(props.drawer ?? {}, ['handle', 'handleOnly', 'closeThreshold'])
-      : { ...pick(props.modal ?? {}, ['transition', 'scrollable']), unmountOnHide: true })
+      : { transition: props.modal?.transition, scrollable: scrollable.value, unmountOnHide: true })
   }
 }))
 

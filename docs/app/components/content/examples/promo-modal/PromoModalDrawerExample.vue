@@ -8,7 +8,8 @@ const handleOnly = ref(true)
 
     <B24PromoModal
       title="Список обновлён"
-      description="Потяните вниз за текст или за ручку."
+      description="Потяните вниз за заголовок или за ручку."
+      :b24ui="{ title: 'touch-none' }"
       :drawer="{ handleOnly, overlayBlur: 'off' }"
       :actions="[{ label: 'Готово', color: 'air-primary' }]"
     >

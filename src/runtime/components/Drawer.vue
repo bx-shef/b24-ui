@@ -216,7 +216,13 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || 
           v-on="contentEvents"
           @open-auto-focus="focusContent"
         >
-          <DrawerHandle v-if="props.handle" data-slot="handle" :class="b24ui.handle({ class: props.b24ui?.handle })" />
+          <!-- Without snap points Vaul otherwise closes a non-dismissible drawer on a handle tap. -->
+          <DrawerHandle
+            v-if="props.handle"
+            data-slot="handle"
+            :prevent-cycle="!props.dismissible && !props.snapPoints?.length"
+            :class="b24ui.handle({ class: props.b24ui?.handle })"
+          />
 
           <VisuallyHidden v-if="(!props.title && !slots.title) || (!props.description && !slots.description) || !!slots.content">
             <DrawerTitle v-if="!props.title && !slots.title" />
