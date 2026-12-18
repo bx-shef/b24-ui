@@ -29,6 +29,7 @@ const variants = [
 
 const selected = ref<(typeof variants)[number]>(variants[0])
 const copyStatus = ref<'idle' | 'copied' | 'error'>('idle')
+let copyRequest = 0
 const { start: scheduleCopyReset, stop: cancelCopyReset } = useTimeoutFn(() => {
   copyStatus.value = 'idle'
 }, 2000, { immediate: false })
@@ -43,20 +44,21 @@ const prompt = computed(() => [
 
 function selectVariant(variant: (typeof variants)[number]) {
   selected.value = variant
+  copyRequest++
   cancelCopyReset()
   copyStatus.value = 'idle'
 }
 
 async function copyPrompt() {
-  const text = prompt.value
+  const request = ++copyRequest
   try {
-    await navigator.clipboard.writeText(text)
-    if (text !== prompt.value) return
+    await navigator.clipboard.writeText(prompt.value)
+    if (request !== copyRequest) return
 
     copyStatus.value = 'copied'
     scheduleCopyReset()
   } catch {
-    if (text !== prompt.value) return
+    if (request !== copyRequest) return
 
     cancelCopyReset()
     copyStatus.value = 'error'
@@ -142,7 +144,11 @@ function openChatDraft() {
               size="sm"
               color="air-secondary-accent"
               :icon="copyStatus === 'copied' ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy'"
-              :b24ui="{ leadingIcon: copyStatus === 'copied' ? 'text-(--ui-color-accent-main-success)' : 'text-(--ui-btn-color)' }"
+              :b24ui="{
+                leadingIcon: copyStatus === 'copied'
+                  ? 'text-(--ui-color-accent-main-success-alt-2) dark:text-(--ui-color-accent-main-success)'
+                  : 'text-(--ui-btn-color)'
+              }"
               @click="copyPrompt"
             />
             <ClientOnly>
