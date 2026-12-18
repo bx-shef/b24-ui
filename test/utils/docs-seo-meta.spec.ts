@@ -16,7 +16,7 @@ describe('docs SEO meta', () => {
   it('заголовок страниц документации без пробела в конце и двойных пробелов', () => {
     const page = read('docs/app/pages/docs/[...slug]/index.vue')
     expect(page).toContain('titleTemplate: `${prefix}%s — bx-shef UI${frameworkSuffix}`')
-    expect(page).toContain("const frameworkSuffix = page.value?.framework === 'vue' ? ' для Vue' : ''")
+    expect(page).toContain('const frameworkSuffix = page.value?.framework === \'vue\' ? \' для Vue\' : \'\'')
   })
 
   it('og:url совпадает с canonical', () => {
