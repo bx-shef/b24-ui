@@ -146,7 +146,7 @@ function openChatDraft() {
               :icon="copyStatus === 'copied' ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy'"
               :b24ui="{
                 leadingIcon: copyStatus === 'copied'
-                  ? 'text-(--ui-color-accent-main-success-alt-2) dark:text-(--ui-color-accent-main-success)'
+                  ? 'text-[color:color-mix(in_srgb,var(--ui-color-accent-main-success-alt-2),var(--ui-color-base-black-fixed)_15%)] dark:text-(--ui-color-accent-main-success)'
                   : 'text-(--ui-btn-color)'
               }"
               @click="copyPrompt"
