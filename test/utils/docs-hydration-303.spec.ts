@@ -34,6 +34,7 @@ describe('docs: разметка по флагу чата только в бра
       'components/header/Header.vue',
       'components/home/HomeAi.vue',
       'components/home/HomeHero.vue',
+      'components/home/HomePromoModal.vue',
       'pages/docs/[...slug]/index.vue',
       'pages/vibecoding.vue'
     ])

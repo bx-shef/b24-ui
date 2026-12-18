@@ -1,0 +1,190 @@
+import { describe, it, expect, vi } from 'vitest'
+import { axe } from 'vitest-axe'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { defineComponent, h, nextTick, ref, onMounted } from 'vue'
+import Drawer from '../../src/runtime/components/Drawer.vue'
+import Modal from '../../src/runtime/components/Modal.vue'
+import PromoModal from '../../src/runtime/components/PromoModal.vue'
+import { renderEach } from '../component-render'
+
+// happy-dom applies Vaul's exit styles but does not run CSS animations.
+async function finishExit(dialog: Element) {
+  await nextTick()
+  if (!dialog.isConnected) return
+  const animationName = getComputedStyle(dialog).animationName || 'none'
+  dialog.dispatchEvent(Object.assign(new Event('animationend'), { animationName }))
+  await nextTick()
+}
+
+describe('PromoModal', () => {
+  const props = {
+    open: true,
+    portal: false,
+    title: 'Meeting notes',
+    subtitle: 'Review your tasks',
+    description: 'Check the list before sharing.',
+    primaryLabel: 'Review',
+    secondaryLabel: 'Later'
+  }
+
+  renderEach(PromoModal, [
+    ['with character', { props }],
+    ['with slots', {
+      props: { ...props, b24ui: { title: 'custom-title' } },
+      slots: { character: () => 'Mascot', body: () => 'Custom text' }
+    }]
+  ])
+
+  it.each(['primary', 'secondary'] as const)('emits %s and closes', async (action) => {
+    const wrapper = await mountSuspended(PromoModal, { props, attachTo: document.body })
+    const buttons = wrapper.findAll('[data-slot="root"] [data-slot="actions"] button')
+    await buttons[action === 'primary' ? 0 : 1]!.trigger('click')
+    expect(wrapper.emitted(action)).toHaveLength(1)
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it('opens from the trigger without a model', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props: { ...props, open: undefined },
+      slots: { default: () => h('button', 'Open') },
+      attachTo: document.body
+    })
+    await wrapper.get('button').trigger('click')
+    expect(wrapper.findAll('[data-slot="cornflower"] path')).toHaveLength(7)
+  })
+
+  it.each(['actions', 'content'] as const)('replaces %s and exposes close', async (slot) => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props,
+      slots: {
+        [slot]: ({ close }: { close: () => void }) => h('button', { class: 'custom', onClick: close }, 'Done')
+      },
+      attachTo: document.body
+    })
+
+    expect(wrapper.find('[data-slot="character"]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="subtitle"]').exists()).toBe(slot === 'actions')
+    expect(wrapper.find('[data-slot="root"] [data-slot="actions"]').exists()).toBe(slot === 'actions')
+    expect(wrapper.findAll('button').map(button => button.text())).not.toContain(props.primaryLabel)
+    await wrapper.get('.custom').trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+    expect(wrapper.emitted('primary')).toBeUndefined()
+  })
+
+  it('replaces the complete illustration through the character slot', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props,
+      slots: { character: () => h('span', 'Mascot') },
+      attachTo: document.body
+    })
+    expect(wrapper.get('[data-slot="character"]').text()).toBe('Mascot')
+    expect(wrapper.find('[data-slot="cornflower"]').exists()).toBe(false)
+  })
+
+  it('uses the native close button and respects reduced motion', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props,
+      attachTo: document.body
+    })
+    const flower = wrapper.get('[data-slot="cornflower"]')
+    expect(flower.attributes('aria-hidden')).toBe('true')
+    expect(flower.get('path').classes()).toContain('motion-safe:animate-[promo-petal_2.6s_ease-in-out_backwards]')
+    expect(flower.classes()).toContain('motion-safe:animate-[promo-cornflower_3.6s_ease-in-out]')
+    await wrapper.get('button[data-slot="close"]').trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it.each([false, true])('closes a bound dialog once (mobile: %s)', async (mobile) => {
+    const matchMedia = window.matchMedia.bind(window)
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      matchMedia(mobile && query.includes('min-width') ? '(min-width: 9999px)' : query)
+    )
+    const open = ref(false)
+    const leave = vi.fn()
+    const Host = defineComponent(() => () => h(PromoModal, {
+      ...props,
+      'open': open.value,
+      'onUpdate:open': (value: boolean) => { open.value = value },
+      'onAfter:leave': leave
+    }))
+    try {
+      const wrapper = await mountSuspended(Host, { attachTo: document.body })
+      open.value = true
+      await nextTick()
+      expect(wrapper.find('[data-slot="handle"]').exists()).toBe(mobile)
+      if (!mobile) expect(wrapper.getComponent(Modal).props('unmountOnHide')).toBe(true)
+      const dialog = wrapper.get('[role="dialog"]').element
+      await wrapper.get('button[data-slot="close"]').trigger('click')
+      await finishExit(dialog)
+      expect(open.value).toBe(false)
+      await vi.waitFor(() => {
+        expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+        expect(leave).toHaveBeenCalledTimes(1)
+      })
+    } finally {
+      media.mockRestore()
+    }
+  })
+
+  it('keeps the same input when the open dialog crosses the mobile breakpoint', async () => {
+    const matchMedia = window.matchMedia.bind(window)
+    const desktop = matchMedia('(min-width: 1px)')
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      query.includes('min-width: 768px') ? desktop : matchMedia(query)
+    )
+    try {
+      const wrapper = await mountSuspended(PromoModal, {
+        props,
+        slots: { body: () => h('input') },
+        attachTo: document.body
+      })
+      const input = wrapper.get('input').element
+      expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-row-reverse')
+      desktop.dispatchEvent(Object.assign(new Event('change'), { matches: false }))
+      await nextTick()
+      expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-col')
+      expect(wrapper.get('input').element).toBe(input)
+    } finally {
+      media.mockRestore()
+    }
+  })
+
+  it('mounts mobile content once and ignores a late leave after reopening', async () => {
+    const matchMedia = window.matchMedia.bind(window)
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      matchMedia(query.includes('min-width') ? '(min-width: 9999px)' : query)
+    )
+    const mounted = vi.fn()
+    const Body = defineComponent(() => {
+      onMounted(mounted)
+      return () => h('input')
+    })
+    try {
+      const wrapper = await mountSuspended(PromoModal, {
+        props: { ...props, dismissible: false },
+        slots: { body: () => h(Body) },
+        attachTo: document.body
+      })
+      const drawer = wrapper.getComponent(Drawer)
+      expect(drawer.props('dismissible')).toBe(false)
+      expect(mounted).toHaveBeenCalledTimes(1)
+      // Ignore a close request, then accept a close and interrupt it by reopening.
+      await wrapper.get('button[data-slot="close"]').trigger('click')
+      expect(wrapper.emitted('update:open')).toEqual([[false]])
+      await wrapper.setProps({ open: false })
+      await wrapper.setProps({ open: true })
+      const dialog = wrapper.get('[role="dialog"]').element
+      await wrapper.setProps({ open: false })
+      expect(wrapper.emitted('after:leave')).toBeUndefined()
+      await finishExit(dialog)
+      expect(wrapper.emitted('after:leave')).toHaveLength(1)
+    } finally {
+      media.mockRestore()
+    }
+  })
+
+  it('passes accessibility tests', async () => {
+    const wrapper = await mountSuspended(PromoModal, { props, attachTo: document.body })
+    expect(await axe(wrapper.get('[role="dialog"]').element)).toHaveNoViolations()
+  })
+})

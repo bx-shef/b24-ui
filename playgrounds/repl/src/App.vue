@@ -29,9 +29,6 @@ const builtinImportMap = computed(() => ({
     '@bxshefby/b24ui-nuxt/utils/editor': './bitrix24-b24ui.js',
     '@bxshefby/b24ui-nuxt/locale': './bitrix24-b24ui.locale.js',
     '@bxshefby/b24ui-nuxt/composables': './bitrix24-b24ui.js',
-    // Links to previously shared examples may still contain these imports.
-    '@bitrix24/b24icons-vue': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7',
-    '@bitrix24/b24icons-vue/': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7/',
     '@tanstack/charts': 'https://esm.sh/@tanstack/charts@1.5.0',
     '@tanstack/charts/scales/linear': 'https://esm.sh/@tanstack/charts@1.5.0/scales/linear',
     '@tanstack/charts/scales/point': 'https://esm.sh/@tanstack/charts@1.5.0/scales/point',

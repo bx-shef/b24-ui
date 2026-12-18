@@ -1,12 +1,9 @@
-<script setup lang="ts">
-</script>
-
 <template>
   <B24Banner
-    id="chat-reasoning-banner"
-    title="AI: новые компоненты для общения 🧐"
-    to="/docs/components/chat-reasoning/"
-    icon="i-bx24-outline-mobile-selected"
+    id="promo-modal-release"
+    title="Новое в Bitrix24 UI · Промомодалка"
+    :actions="[{ label: 'Попробовать', to: '/#promo-modal' }]"
+    icon="i-bx24-outline-ai-stars"
     close
     color="air-primary-copilot"
   />

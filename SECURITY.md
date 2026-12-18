@@ -65,12 +65,12 @@ leaking anything, and advisories in dev-only dependencies that never ship.
 
 | Version | Supported |
 |---|---|
-| 2.x | ✅ |
+| 3.x | From the publication of 3.0.0 |
+| 2.x | Until 3.0.0 is published |
 | 1.x and 0.x | ❌ |
 
-Fixes go to the latest published `2.x` and are released from `main`. There is
-no long-term-support branch: if you are on an older `2.x`, upgrading within the
-major is the fix.
+Security fixes are released from `main` for the latest published version
+in the supported major. Update to that version to receive fixes.
 
 Node `^20.19.0 || >=22.12.0`, as `package.json` declares. A report against a
 Node version outside that range is still welcome, but the fix may be "upgrade

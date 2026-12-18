@@ -30,7 +30,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 | slot prop `{ ui }` | `{ b24ui }` |
 | `infer UI` / a `UI` type-var | `infer B24UI` / `B24UI` (rename the inferred type variable too) |
 | imports `#ui/...`, `@nuxt/ui` | b24ui equivalents under `src/runtime/...` |
-| iconify name `i-lucide-x` etc. | `b24-icons` component — see [`icon-map.json`](./icon-map.json) |
+| iconify name `i-lucide-x` etc. | canonical `i-bx24-…` name — see [`icon-map.json`](./icon-map.json) |
 | color token (`primary`, `neutral`, …) | `air-*` system — see [`color-map.json`](./color-map.json) |
 | theme object | corresponding `src/theme/<component>.ts` |
 | component `Slider` | `Range` — the one renamed component; see below |
@@ -129,7 +129,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > one: it cannot tell that upstream has since renamed a default, so re-verify
 > against `src/theme/icons.ts` whenever a port touches an icon key. Four upstream
 > keys have no row yet (`eye`, `eyeOff`, `folder`, `folderOpen`) — pick a
-> component during the port and add it in the same commit (§4). The map's own
+> matching `i-bx24-…` name during the port and add it in the same commit (§4). The map's own
 > `$schema-note` lists which rows are derived and which are judgement calls.
 
 ## 2. Invariants you MUST preserve
@@ -566,7 +566,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
     English strings or a prompt change, translate and keep the restriction.
   - **Components.** `B24Sidebar`, `B24ChatMessages` (`#part`, `#footer`),
     `B24ChatPrompt` (`v-model:queue`), `B24ChatTool`, `B24ChatReasoning`;
-    icons from `@bitrix24/b24icons-vue`; no `UTheme` icon packs.
+    icons use `i-bx24-…` names; no `UTheme` icon packs.
   - **Dependencies.** `ai` and `@ai-sdk/vue` in `docs/package.json` follow
     upstream (`.sync/dep-parity.json` records them); `@ai-sdk/deepseek` must
     move with `ai`: providers pin `@ai-sdk/provider`, and two majors of the
@@ -815,7 +815,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 +   /** Icon shown on the trailing side. @defaultValue undefined */
 +   b24ui?: Button['slots']
 + }>()
-+ import Cross20Icon from '@bitrix24/b24icons-vue/actions/Cross20Icon'
++ const trailingIcon = 'i-bx24-actions-cross-20'
 ```
 
 **Color token → air**:
@@ -840,7 +840,7 @@ If you hit an icon or color token **not** in the maps:
    in the PR "deviations" section for the reviewer.
 
 Map schema (flat, alphabetical):
-- `icon-map.json`: `{ "<iconify-name>": "@bitrix24/b24icons-vue/<group>/<Name>Icon" }`
+- `icon-map.json`: `{ "<iconify-name>": "i-bx24-<set>-<name>" }`
 - `color-map.json`: `{ "<upstream-token>": "<air-token>" }`
 
 History of the maps lives in git; no separate version field.

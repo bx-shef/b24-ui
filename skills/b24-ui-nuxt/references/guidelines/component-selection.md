@@ -7,6 +7,7 @@
 | Задача | Компонент | Документация | Почему |
 |---|---|---|---|
 | Диалог подтверждения, сфокусированная задача, форма | `B24Modal` | [modal.md](https://b24-ui.bx-shef.by/raw/docs/components/modal.md) | Удерживает фокус. От 768 CSS px по центру, на телефоне снизу |
+| Знакомство с функцией или результат с иллюстрацией и выбором действия | `B24PromoModal` | [promo-modal.md](https://b24-ui.bx-shef.by/raw/docs/components/promo-modal.md) | На телефоне и в мобильном приложении Bitrix24 сам открывает нижнюю шторку |
 | Панель сведений, настройки, второстепенное содержимое | `B24Slideover` | [slideover.md](https://b24-ui.bx-shef.by/raw/docs/components/slideover.md) | На телефоне открывается расширенной нижней шторкой |
 | Шторка с жестом перетаскивания | `B24Drawer` | [drawer.md](https://b24-ui.bx-shef.by/raw/docs/components/drawer.md) | Привычный на мобильных приём, закрывается свайпом |
 | Контекстная информация, привязанная к элементу-триггеру | `B24Popover` | [popover.md](https://b24-ui.bx-shef.by/raw/docs/components/popover.md) | Без затемнения, позиционируется относительно триггера |
