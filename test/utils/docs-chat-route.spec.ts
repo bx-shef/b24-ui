@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { parse } from 'vue/compiler-sfc'
+import { describeExample } from '../../playgrounds/repl/src/playExample'
 import { resolve } from 'node:path'
 import { Readable } from 'node:stream'
 import ts from 'typescript'
@@ -358,7 +360,7 @@ describe('Play assistant', () => {
     const content = JSON.stringify({ message: 'Используйте actions', sources: [{ slug: 'https://example.com' }] })
     const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content } }] }))
     try {
-      const result = await play({ prompt: 'Объясни B24PromoModal', code, explain: true })
+      const result = await play({ prompt: 'Объясни B24PromoModal', code, tags: [...describeExample(parse(code))!.tags, 'B24Card/../fake'], explain: true })
       expect(result.sources).toEqual([{ name: 'B24PromoModal', slug: 'promo-modal' }])
       expect(metadata.mock.calls.map(args => args[0])).toEqual(['PromoModal', 'Button'])
       expect(raw).toHaveBeenCalledWith('/raw/docs/components/promo-modal.md', expect.objectContaining({ retry: 0 }))
@@ -382,8 +384,8 @@ describe('Play assistant', () => {
     metadata.mockRejectedValue(new Error('Unavailable'))
     const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content: '{"message":"Нет сведений"}' } }] }))
     try {
-      const code = '<template><b24-page-cta/><B24App/><B24Button/><B24PromoModal/><B24Card/><B24Form/><B24Input/><B24Textarea/><B24Modal/><B24Badge/><B24Switch/><B24Checkbox/></template>'
-      await expect(play({ code, prompt: 'B24Button B24PromoModal B24Card B24Form B24Input B24Textarea B24Modal B24Badge B24Switch B24Checkbox', explain: true })).resolves.toEqual({ message: 'Нет сведений' })
+      const code = '<template><b24-page-cta title="a" title="b"/><B24App/><B24Button/><B24PromoModal/><B24Card/><B24Form/><B24Input/><B24Textarea/><B24Modal/><B24Badge/><B24Switch/><B24Checkbox/></template>'
+      await expect(play({ code, tags: describeExample(parse(code))?.tags, prompt: 'B24Button B24PromoModal B24Card B24Form B24Input B24Textarea B24Modal B24Badge B24Switch B24Checkbox', explain: true })).resolves.toEqual({ message: 'Нет сведений' })
       expect(metadata).toHaveBeenCalledTimes(10)
       expect(metadata.mock.calls.slice(0, 2).map(args => args[0])).toEqual(['PageCTA', 'App'])
       expect(provider).toHaveBeenCalledTimes(1)
