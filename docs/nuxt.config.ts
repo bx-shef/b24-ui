@@ -508,6 +508,8 @@ export default defineNuxtConfig({
       maxAge: 60 * 60 * 24
     }],
     prerender: {
+      // docs:play уже собрал /play/ в public. Ссылки с ?view=preview тоже ведут в эту сборку.
+      ignore: ['/play/'],
       autoSubfolderIndex: false
     },
     // Прокси на сервере не сжимает ответы: страница компонента уходила как
