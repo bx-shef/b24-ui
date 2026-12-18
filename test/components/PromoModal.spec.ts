@@ -199,6 +199,12 @@ describe('PromoModal', () => {
     await wrapper.setProps({ modal: undefined })
     expect(panel.props()).toMatchObject({ overlayBlur: 'on', dismissible: true, transition: true })
     expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('backdrop-blur-sm')
+    expect(panel.props('scrollable')).toBe(true)
+    const dialog = wrapper.get('[role="dialog"]').element
+    await wrapper.setProps({ open: false })
+    await finishExit(dialog)
+    await wrapper.setProps({ open: true })
+    expect(panel.props('scrollable')).toBe(false)
   })
 
   it('applies only drawer options on mobile and falls back to shared settings', async () => {

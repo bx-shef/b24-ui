@@ -157,6 +157,9 @@ function focusContent() {
   target.focus({ preventScroll: true })
 }
 
+// Without snap points Vaul otherwise closes a non-dismissible drawer on a handle tap.
+const preventHandleCycle = computed(() => !props.dismissible && !props.snapPoints?.length)
+
 const contentEvents = computed(() => {
   if (!props.dismissible) {
     const events = ['interactOutside', 'escapeKeyDown']
@@ -216,11 +219,10 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || 
           v-on="contentEvents"
           @open-auto-focus="focusContent"
         >
-          <!-- Without snap points Vaul otherwise closes a non-dismissible drawer on a handle tap. -->
           <DrawerHandle
             v-if="props.handle"
             data-slot="handle"
-            :prevent-cycle="!props.dismissible && !props.snapPoints?.length"
+            :prevent-cycle="preventHandleCycle"
             :class="b24ui.handle({ class: props.b24ui?.handle })"
           />
 
