@@ -88,6 +88,24 @@ describe('docs chat route', () => {
     expect(readFileSync(resolve(process.cwd(), 'docs/server/api/ai.post.ts'), 'utf-8')).toContain('@bxshefby/b24ui-nuxt')
   })
 
+  it.each(['nuxt', 'vue'])('grounds %s answers in the project and verified example names', async (framework) => {
+    vi.mocked(ToolLoopAgent).mockClear()
+    const body = JSON.stringify({ ...JSON.parse(ok), framework })
+    expect(await status(makeEvent(body))).toBe(200)
+    const { instructions } = vi.mocked(ToolLoopAgent).mock.calls[0]![0]
+    const vue = 'плагин Vite, Vue Router и vite.config.ts'
+    const nuxt = 'модули Nuxt, автоимпорт, app.config.ts'
+    expect(instructions).toContain(framework === 'vue' ? vue : nuxt)
+    expect(instructions).not.toContain(framework === 'vue' ? nuxt : vue)
+    expect(instructions).toContain('bx-shef/b24-ui')
+    expect(instructions).toContain('@bxshefby/b24ui-nuxt')
+    expect(instructions).toContain('с первого слова отвечай по-русски')
+    expect(instructions).toContain('b24-ui-list-examples')
+    expect(instructions).toContain('только подтверждённое имя')
+    expect(instructions).toContain('версию источника документации')
+    expect(instructions).toContain('#character')
+  })
+
   it('the last step has no tools, so a long tool run still ends with text (bx-shef/b24-ui#116)', async () => {
     vi.mocked(ToolLoopAgent).mockClear()
     expect(await status(makeEvent(ok))).toBe(200)

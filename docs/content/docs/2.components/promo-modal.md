@@ -40,7 +40,7 @@ name: 'promo-modal-example'
 
 ## Примеры {#examples}
 
-Перед использованием примеров проверьте, что установленная версия `@bxshefby/b24ui-nuxt` содержит `B24PromoModal`.
+У PromoModal стоит метка `Soon`. Проверьте, что ваша версия `@bxshefby/b24ui-nuxt` содержит `B24PromoModal`.
 
 ### Свои кнопки или весь блок {#custom-content}
 
@@ -66,9 +66,19 @@ name: 'promo-modal-cornflower-example'
 ---
 ::
 
+### Своя анимация в слоте character {#animated-character}
+
+В `PromoModalCharacterExample` слот `#character` заменяет василёк анимированной галочкой. При ограничении движения сразу виден результат.
+
+::component-example
+---
+name: 'promo-modal-character-example'
+---
+::
+
 ### Промпт для своей иллюстрации {#brand-prompt}
 
-Скопируйте промпт или откройте его в редакторе. Замените текст в квадратных скобках в полях «Объект» и «Сценарий анимации». При желании приложите изображение. Промпт задаёт длительность 3,6 секунды, как у встроенного василька. Сам слот `#character` длительность не ограничивает.
+Заполните «Объект» и «Сценарий анимации». Можно приложить изображение. Промпт задаёт 3,6 секунды, как у василька. Слот `#character` длительность не ограничивает.
 
 ::prompt
 ---
@@ -98,7 +108,7 @@ class: 'w-full my-0'
 
 ### Как заменить василёк {#custom-character}
 
-Передайте свою иллюстрацию в `#character`. Слот заменяет василёк вместе с его анимацией. PromoModal задаёт ширину и положение иллюстрации. Сохраните полученный компонент в `BrandMark.vue` рядом с файлом примера.
+Сохраните `BrandMark.vue` рядом с файлом примера. PromoModal задаёт ширину и положение знака.
 
 ```vue
 <script setup lang="ts">
@@ -106,23 +116,16 @@ import BrandMark from './BrandMark.vue'
 </script>
 
 <template>
-  <B24PromoModal
-    title="Первый проект создан"
-    primary-label="Открыть проект"
-    secondary-label="Позже"
-  >
-    <B24Button label="Показать сообщение" />
+  <B24PromoModal title="Проект создан" primary-label="Понятно">
+    <B24Button label="Показать" />
     <template #character>
       <BrandMark />
-    </template>
-    <template #body>
-      Пригласите коллег на вкладке <strong>Команда</strong>.
     </template>
   </B24PromoModal>
 </template>
 ```
 
-Для статичного знака замените `<BrandMark />` на `<img src="/brand-mark.svg" class="block h-auto w-full" alt="">` и положите файл в `public/`. Слот декоративный и скрыт от программ экранного доступа. Важную информацию передавайте через `description` или слот `body`.
+Для статичного SVG из `public/` подставьте `<img src="/brand-mark.svg" class="block h-auto w-full" alt="">`. Скринридеры пропускают знак. Важный текст передавайте через `description` или `body`.
 
 ## API
 
