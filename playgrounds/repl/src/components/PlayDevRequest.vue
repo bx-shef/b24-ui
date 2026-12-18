@@ -39,7 +39,7 @@ async function showForm() {
     const response = await fetch('../api/play/form')
     if (!response.ok) throw new Error('Form unavailable')
     const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-    const html = buildFormSrcdoc(await response.json(), theme)
+    const html = buildFormSrcdoc(await response.json(), theme, { isolated: true })
     if (!html) throw new Error('Invalid form')
     if (!consent.granted()) return
     srcdoc.value = html
