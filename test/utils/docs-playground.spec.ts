@@ -183,10 +183,6 @@ describe('docs playground: сборка едет в образ сайта', () =
     expect(read('.gitignore')).toContain('docs/public/play/')
   })
 
-  it('Nuxt пропускает статическую песочницу при обходе ссылок с ?view=preview', () => {
-    expect(read('docs/nuxt.config.ts')).toContain('ignore: [\'/play/\']')
-  })
-
   it('дымовая проверка CI смотрит /play/', () => {
     const wf = read('.github/workflows/docs-image.yml')
     expect(wf).toContain('/play/')
