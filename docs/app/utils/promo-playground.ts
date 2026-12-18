@@ -44,7 +44,7 @@ function promoSource(value: unknown): string | null {
 
   return `<template>
   <div class="p-4">
-    <B24PromoModal title="${escapeAttribute(title)}" description="${escapeAttribute(description)}" default-open primary-label="Закрыть">
+    <B24PromoModal title="${escapeAttribute(title)}" description="${escapeAttribute(description)}" default-open :actions="[{ label: 'Закрыть', color: 'air-primary' }]">
       <B24Button label="Открыть промомодалку" color="air-primary" />
       <template #character>
         <svg viewBox="0 0 240 216" class="block w-full" aria-hidden="true">

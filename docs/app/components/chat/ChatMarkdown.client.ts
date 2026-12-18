@@ -19,7 +19,8 @@ const stripStyle = defineComarkPlugin(() => ({
         delete attrs.ping
         // Только проверенный генератор чата может создать ссылку на исполняемый пример.
         for (const [name, value] of Object.entries(attrs)) {
-          if (['href', 'xlink:href', 'xlinkhref', 'to'].includes(name.toLowerCase()) && typeof value === 'string' && isSameOriginPlaygroundLink(value, location.href)) {
+          const key = name.toLowerCase()
+          if (key === 'to' || (['href', 'xlink:href', 'xlinkhref'].includes(key) && typeof value === 'string' && isSameOriginPlaygroundLink(value, location.href))) {
             delete attrs[name]
           }
         }
@@ -36,7 +37,7 @@ export default defineMarkdownComponent({
     shiki(),
     stripStyle(),
     security({
-      blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base'],
+      blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'link', 'meta', 'base', 'svg'],
       allowedProtocols: ['http', 'https', 'mailto'],
       // Картинки — только со своего сайта (и относительные): внешняя картинка в ответе — канал утечки
       // (адрес с данными беседы в параметрах) и трекинг посетителя.

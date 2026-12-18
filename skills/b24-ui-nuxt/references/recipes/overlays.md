@@ -13,16 +13,17 @@
   <B24PromoModal
     title="Отчёт готов"
     description="Посмотрите, как изменились продажи за неделю."
-    primary-label="Открыть отчёт"
-    secondary-label="Позже"
-    @primary="navigateTo('/report')"
+    :actions="[
+      { label: 'Открыть отчёт', color: 'air-primary', onClick: () => navigateTo('/report') },
+      { label: 'Позже', color: 'air-tertiary-no-accent' }
+    ]"
   >
     <B24Button label="Показать результат" />
   </B24PromoModal>
 </template>
 ```
 
-Стандартные кнопки закрывают окно и вызывают `primary` или `secondary`. Для своих кнопок используйте `#actions="{ close }"`, для всего текстового блока с кнопками — `#content="{ close }"`. В этих слотах вызовите `close()` сами. Сохраните `title` для доступного имени окна.
+Кнопка из `actions` вызывает `onClick` и закрывает окно. Для перехвата вызовите `event.preventDefault()` до первого `await` или задайте `closeOnClick: false`. При `:dismissible="false"` событие `@close:prevent` сообщает о попытке закрыть окно через Escape или снаружи. Для своих кнопок используйте `#actions="{ close }"`, для всего текстового блока с кнопками — `#content="{ close }"`. В этих слотах вызовите `close()` сами. Сохраните `title` для доступного имени окна.
 
 По умолчанию появляется василёк. Для другой иллюстрации возьмите промпт из раздела «Примеры» в [документации](https://b24-ui.bx-shef.by/raw/docs/components/promo-modal.md) или через MCP `b24-ui-get-component` с `{"componentName":"PromoModal","sections":["examples"]}`. Подставьте объект и сценарий пользователя. Подключите результат через `<template #character><BrandMark /></template>`. Слот декоративный, поэтому смысл сообщения передайте в тексте.
 

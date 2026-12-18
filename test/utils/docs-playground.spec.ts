@@ -27,6 +27,7 @@ describe('chat promo playground', () => {
     expect(parsedAnswer.url).toMatch(/^\/ui\/play\/\?view=preview#/)
     const source = decode(parsedAnswer.url!)
     expect(source).toContain('default-open')
+    expect(source).toContain(`:actions="[{ label: 'Закрыть', color: 'air-primary' }]"`)
     const { descriptor, errors } = parse(source)
     expect(errors).toEqual([])
     expect(descriptor.script || descriptor.scriptSetup).toBeNull()

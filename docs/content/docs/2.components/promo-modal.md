@@ -1,6 +1,6 @@
 ---
 title: PromoModal
-description: 'Адаптивное окно с анимированным знаком и двумя действиями для знакомства с функцией или сообщения о результате.'
+description: 'Адаптивное окно с анимированным знаком и кнопками для знакомства с функцией или сообщения о результате.'
 category: overlay
 navigation.badge: Soon
 keywords:
@@ -26,7 +26,7 @@ links:
 
 Проверьте, что ваша версия `@bxshefby/b24ui-nuxt` содержит `B24PromoModal`. Метка `Soon` означает, что пример на сайте опережает выпуск в npm.
 
-Поместите кнопку открытия в основной слот или управляйте окном через `v-model:open`. Передайте заголовок в `title`, подзаголовок в `subtitle`, текст в `description`. Подписи кнопок задают `primary-label` и `secondary-label`.
+Поместите кнопку открытия в основной слот или управляйте окном через `v-model:open`. Заголовок задаёт `title`, подзаголовок — `subtitle`, текст — `description`. В `actions` передайте массив свойств [Button](/docs/components/button/).
 
 ::component-example
 ---
@@ -34,25 +34,51 @@ name: 'promo-modal-example'
 ---
 ::
 
-Обе стандартные кнопки закрывают окно. Синяя кнопка вызывает событие `primary`, второстепенная — `secondary`. При закрытии крестиком или клавишей Escape эти события не возникают.
-
-На компьютере открывается [Modal](/docs/components/modal). На экранах уже 768 пикселей и в мобильном приложении Битрикс24 появляется нижняя шторка [Drawer](/docs/components/drawer). Потяните её вниз за ручку, чтобы закрыть. Чтобы запретить смахивание, укажите `:dismissible="false"`. Знак перемещается наверх, кнопки располагаются друг под другом. Градиент использует акцентный цвет текущей темы.
+На компьютере открывается [Modal](/docs/components/modal/). При ширине меньше 768 пикселей и в мобильном приложении Битрикс24 появляется [Drawer](/docs/components/drawer/). Иллюстрация перемещается наверх, кнопки встают друг под другом. Чтобы закрыть шторку, потяните за ручку вниз.
 
 ## Примеры {#examples}
 
-У PromoModal стоит метка `Soon`. Проверьте, что ваша версия `@bxshefby/b24ui-nuxt` содержит `B24PromoModal`.
+У PromoModal стоит метка `Soon`. Проверьте наличие `B24PromoModal` в установленной версии `@bxshefby/b24ui-nuxt`.
 
-### Свои кнопки или весь блок {#custom-content}
+### Обработка нажатий {#actions}
 
-Слот `actions` заменяет обе кнопки. Заголовок, подзаголовок и текст сохраняются. Передавать `primary-label` и `secondary-label` в этом случае не нужно.
-
-Слот `content` заменяет весь блок слева от знака, а в шторке — под ним. Внутри можно расположить заголовок, подзаголовок, текст и кнопки в любом порядке. Этот слот получает `title`, `subtitle`, `description` и заменяет в том числе слоты `body` и `actions`. Оставьте проп `title`, чтобы у окна было доступное имя.
-
-В обоих слотах обработчики кнопок задаёте вы. Вызовите `close()`, когда окно нужно закрыть, например после успешного сохранения.
+У каждой кнопки в `actions` свой обработчик `onClick`. Нажатие вызывает его и закрывает окно. Крестик и Escape обработчики кнопок не вызывают. Если порядок меняется, задайте каждой кнопке постоянный `key`.
 
 ::component-example
 ---
-name: 'promo-modal-slots-example'
+name: 'promo-modal-actions-example'
+---
+::
+
+### Перехват закрытия {#prevent-close}
+
+Нажмите «Отправить» до проверки. Чтобы оставить окно открытым, вызовите `event.preventDefault()` в `onClick` до первого `await`. Для кнопки «Проверить» это поведение задано постоянно через `closeOnClick: false`.
+
+При `:dismissible="false"` Escape и нажатие вне окна вызывают `@close:prevent`. Смахивание шторки отключено. Крестик остаётся доступным.
+
+::component-example
+---
+name: 'promo-modal-prevent-close-example'
+---
+::
+
+### Со слотом actions {#with-actions-slot}
+
+Слот `#actions` заменяет кнопки. Вызовите `close()` сами, например после успешного сохранения.
+
+::component-example
+---
+name: 'promo-modal-actions-slot-example'
+---
+::
+
+### Со слотом content {#custom-content}
+
+Слот `#content` заменяет весь блок с текстом и кнопками, включая `#body` и `#actions`. Передайте `title` для доступного имени окна.
+
+::component-example
+---
+name: 'promo-modal-content-slot-example'
 ---
 ::
 
@@ -116,7 +142,7 @@ import BrandMark from './BrandMark.vue'
 </script>
 
 <template>
-  <B24PromoModal title="Проект создан" primary-label="Понятно">
+  <B24PromoModal title="Проект создан" :actions="[{ label: 'Понятно', color: 'air-primary' }]">
     <B24Button label="Показать" />
     <template #character>
       <BrandMark />
