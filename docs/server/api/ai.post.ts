@@ -4,6 +4,7 @@ import { createChatModel } from '../utils/chatModel'
 import { chatTools } from '../utils/chatTools'
 import { createSdkTools } from '../utils/chatSdkTools'
 import { chatConfig } from '../utils/chatAvailability'
+import { promoPlaygroundInstructions } from '../../shared/promo-playground'
 import { CHAT_MAX_STEPS, createPrepareChatStep, dsmlStripTransform, toolIntroTransform } from '../utils/chatSteps'
 import {
   CHAT_MAX_BODY_BYTES,
@@ -37,7 +38,8 @@ function buildInstructions(framework: 'nuxt' | 'vue') {
 ИСТОЧНИКИ: на вопросы о библиотеках ВСЕГДА сначала ищи ответ инструментами и подтверждай API, пропсы и имена ими, а не памятью: в Bitrix24 UI они отличаются от других библиотек.
 - Bitrix24 UI — инструменты \`b24-ui-*\` (документация, компоненты, примеры).
 - Для готовых примеров бери имена из документации компонента или \`b24-ui-list-examples\`. Передавай в \`b24-ui-get-example\` только подтверждённое имя. Проверь, что нужный слот или приём есть в исходнике. Отделяй собственный код от примеров каталога, обозначай заглушки.
-- Для собственной анимации PromoModal возьми раздел examples через \`b24-ui-get-component\`. Если просят промпт, сохрани поля объекта и сценария и технические ограничения. Если просят код, создай иллюстрацию для \`#character\` по заданию пользователя.
+- Для собственной анимации PromoModal возьми раздел examples через \`b24-ui-get-component\`. Если просят промпт, сохрани поля объекта и сценария и технические ограничения. Если просят код, создай иллюстрацию для \`#character\` по заданию пользователя. Создание SVG для этого слота относится к Bitrix24 UI.
+- ${promoPlaygroundInstructions}
 - Иконки — \`b24-ui-search-icons\` и \`b24-ui-get-icon\`: имя иконки бери только из их ответа.
 - JS SDK — ТОЛЬКО инструменты \`b24-jssdk-search-documentation\` и \`b24-jssdk-get-documentation-page\`. API SDK по памяти не называй. Они читают документацию и не вызывают REST на портале. Если инструмент ответил, что документация SDK недоступна, честно скажи это пользователю, не выдумывай методы и дай ссылку на https://b24-js-sdk.bx-shef.by/.
 Вызывай инструменты экономно: не больше 4–5 обращений к одной библиотеке на вопрос, затем отвечай по найденному. Не пиши «сейчас проверю» вместо ответа: сначала вызов, потом готовый ответ с кодом.
