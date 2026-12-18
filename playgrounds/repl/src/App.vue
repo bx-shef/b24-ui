@@ -61,7 +61,7 @@ const store = useStore(
   {
     builtinImportMap,
     vueVersion,
-    showOutput: ref(false),
+    showOutput: ref(new URLSearchParams(location.search).get('view') === 'preview'),
     outputMode: ref('preview')
   },
   location.hash
