@@ -4,15 +4,20 @@ import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/promo-modal'
 import type { ComponentConfig } from '../types/tv'
 import type { ButtonProps } from './Button.vue'
+import type { DrawerProps } from './Drawer.vue'
 import type { ModalProps } from './Modal.vue'
 
 type PromoModal = ComponentConfig<typeof theme, AppConfig, 'promoModal'>
 
-export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen' | 'portal' | 'dismissible'> {
+export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen' | 'portal' | 'dismissible' | 'overlayBlur'> {
   /** Accessible dialog name, also used by the default heading. */
   title: string
   subtitle?: string
   description?: string
+  /** Options for the desktop Modal. Override shared settings only in this mode. */
+  modal?: Pick<ModalProps, 'overlay' | 'overlayBlur' | 'dismissible' | 'scrollbarThin' | 'closeIcon' | 'transition' | 'scrollable'>
+  /** Options for the bottom Drawer. Override shared settings only in this mode. */
+  drawer?: Pick<DrawerProps, 'overlay' | 'overlayBlur' | 'dismissible' | 'scrollbarThin' | 'closeIcon' | 'handle' | 'handleOnly' | 'closeThreshold'>
   /** Buttons displayed below the message. */
   actions?: (ButtonProps & {
     /** Stable identity when actions are reordered. */
@@ -45,6 +50,7 @@ import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
+import { pick } from '../utils'
 import { tv } from '../utils/tv'
 import { useDevice } from '../composables/useDevice'
 import { petals } from '../assets/cornflower'
@@ -67,8 +73,8 @@ const mobile = computed(() => isBitrixMobile.value || screen.value.isMobile)
 // Start with the same trigger during SSR and hydration. Keep the active dialog
 // mounted across resizes so focus and state inside custom slots survive.
 const mounted = ref(false)
-const drawer = ref(isBitrixMobile.value)
-const Wrapper = computed(() => drawer.value ? B24Drawer : B24Modal)
+const isDrawer = ref(isBitrixMobile.value)
+const Wrapper = computed(() => isDrawer.value ? B24Drawer : B24Modal)
 const internalOpen = ref(props.defaultOpen ?? false)
 const open = computed({
   get: () => props.open ?? internalOpen.value,
@@ -81,22 +87,27 @@ const open = computed({
 })
 
 onMounted(() => {
-  drawer.value = mobile.value
+  isDrawer.value = mobile.value
   mounted.value = true
 })
 
 const trigger = useTemplateRef('trigger')
 function updateWrapper() {
-  if (drawer.value === mobile.value) return
+  if (isDrawer.value === mobile.value) return
   const focused = trigger.value?.$el === document.activeElement
-  drawer.value = mobile.value
+  isDrawer.value = mobile.value
   if (focused) nextTick(() => trigger.value?.$el?.focus({ preventScroll: true }))
 }
+
+// Modal changes the DOM parent of its content in scrollable mode. Keep
+// that choice for the whole opening so inputs retain their value and focus.
+const scrollable = ref(props.modal?.scrollable)
 
 // Vaul can report a cancelled close long after reopening. The body leaves
 // the DOM only when the active dialog has actually finished closing.
 let leaving = false
 watch(open, (value) => {
+  if (value && !leaving) scrollable.value = props.modal?.scrollable
   leaving = !value
 })
 watch(mobile, () => {
@@ -114,11 +125,28 @@ function close() {
   open.value = false
 }
 
-const modalProps = useForwardProps(props, ['portal', 'dismissible', 'title', 'description', 'class'])
+// Only forward presentation and interaction settings. PromoModal owns open,
+// the accessible name, the close button and the lifetime of the active panel.
+const panelProps = useForwardProps(computed(() => {
+  const options = isDrawer.value ? props.drawer : props.modal
+
+  return {
+    portal: props.portal,
+    title: props.title,
+    description: props.description,
+    class: props.class,
+    dismissible: options?.dismissible ?? props.dismissible,
+    overlayBlur: options?.overlayBlur ?? props.overlayBlur,
+    ...pick(options ?? {}, ['overlay', 'scrollbarThin', 'closeIcon']),
+    ...(isDrawer.value
+      ? pick(props.drawer ?? {}, ['handle', 'handleOnly', 'closeThreshold'])
+      : { transition: props.modal?.transition, scrollable: scrollable.value, unmountOnHide: true })
+  }
+}))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal || {}) })({
-  mobile: drawer.value || mobile.value
+  mobile: isDrawer.value || mobile.value
 }))
 </script>
 
@@ -127,7 +155,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
     :is="Wrapper"
     :open="mounted && open"
     close
-    v-bind="drawer ? modalProps : { ...modalProps, unmountOnHide: true }"
+    v-bind="panelProps"
     :b24ui="{
       content: b24ui.content({ class: props.b24ui?.content }),
       container: b24ui.container({ class: props.b24ui?.container }),
