@@ -4,6 +4,7 @@ export const playInstructions = `Собери интерфейс Bitrix24 UI д�
 Верни только JSON {"message":"кратко по-русски","items":[...]} без Markdown. Для уточнения или вопроса вне темы верни только message. Верни весь новый интерфейс, включая неизменённые части.
 Узел: {"type":"button","label":"Создать","color":"primary"}. Типы:
 card, row, column, grid (2 колонки) — контейнеры с items; title, text, badge, button, input, textarea, checkbox, switch, separator — элементы с label (для поля это подсказка).
+promo — B24PromoModal с анимацией василька, кнопкой label, заголовком title, подзаголовком subtitle и описанием description.
 modal — кнопка label, открывающая окно с title и items в теле. Кнопка с close:true внутри закрывает окно. pulse:true на button включает анимацию. Цвета кнопок: primary, secondary, success, danger. До 80 узлов, 8 уровней. Не добавляй код или HTML в подписи.`
 
 // Canvas emits baseline JPEG. Read frame dimensions before forwarding untrusted uploads.
@@ -88,6 +89,9 @@ export function renderPlayAnswer(raw: string) {
           const animation = item.pulse === true ? ' class="motion-safe:animate-pulse"' : ''
           return `${pad}<B24Button label="${text}" color="${colors.get(item.color) ?? 'air-primary'}"${animation}${action} />`
         }
+        case 'promo': return `${pad}<B24PromoModal title="${label(item.title)}" subtitle="${label(item.subtitle ?? '')}" description="${label(item.description ?? '')}">
+${pad}  <B24Button label="${text}" color="air-primary" />
+${pad}</B24PromoModal>`
         case 'modal': {
           const name = `open${refs.length + 1}`
           refs.push(`const ${name} = ref(false)`)

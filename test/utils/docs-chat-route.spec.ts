@@ -310,8 +310,14 @@ describe('Play assistant', () => {
     const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
     for (let i = 0; i < 20; i++) expect(await status(makeEvent(ok, headers))).toBe(200)
     const event = makeEvent(JSON.stringify(input), headers)
-    await expect(post(event)).rejects.toMatchObject({ statusCode: 429 })
-    expect(event.responseHeaders['retry-after']).toBeGreaterThan(0)
+    const provider = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected model call'))
+    try {
+      await expect(post(event)).rejects.toMatchObject({ statusCode: 429 })
+      expect(event.responseHeaders['retry-after']).toBeGreaterThan(0)
+      expect(provider).not.toHaveBeenCalled()
+    } finally {
+      provider.mockRestore()
+    }
   })
 
   it('sends screenshots only to the configured vision provider and renders local Vue interactions', async () => {

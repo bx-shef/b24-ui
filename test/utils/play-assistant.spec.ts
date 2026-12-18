@@ -18,6 +18,13 @@ describe('Play', () => {
     expect(compiled.code).toContain('B24Button')
   })
 
+  it('uses the built-in cornflower animation for promotional dialogs', () => {
+    const code = render([{ type: 'promo', label: 'Посмотреть анимацию василька', title: 'Звонок завершён' }])
+    expect(code).toContain('<B24PromoModal title="Звонок завершён"')
+    expect(code).toContain('<B24Button label="Посмотреть анимацию василька"')
+    expect(code).not.toContain('<script')
+  })
+
   it('counts modal nodes independently of Vue slot indentation', () => {
     let item: unknown = { type: 'text', label: 'OK' }
     for (let i = 0; i < 7; i++) item = { type: 'modal', label: 'Open', items: [item] }
