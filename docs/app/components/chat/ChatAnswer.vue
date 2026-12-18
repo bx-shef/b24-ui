@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { getPromoPlaygroundAnswer } from '../../utils/promo-playground'
+import type { PromoScenario } from '../../utils/promo-scenarios'
 
-const props = defineProps<{ value: string, streaming: boolean }>()
+const props = defineProps<{ value: string, streaming: boolean, scenario?: PromoScenario }>()
 const config = useRuntimeConfig()
-const answer = computed(() => getPromoPlaygroundAnswer(props.value, config.public))
+const answer = computed(() => getPromoPlaygroundAnswer(props.value, config.public, props.streaming ? undefined : props.scenario))
 const gradientId = useId()
 </script>
 
@@ -42,6 +43,9 @@ const gradientId = useId()
         </p>
       </div>
     </div>
+    <p v-if="'fallback' in answer" class="m-0 text-xs text-description">
+      Готовый пример сценария. AI не смог собрать новый.
+    </p>
     <B24Button
       :to="answer.url"
       external

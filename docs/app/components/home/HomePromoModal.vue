@@ -1,33 +1,7 @@
 <script setup lang="ts">
 import { useTimeoutFn } from '@vueuse/core'
+import { getPromoScenarioPrompt, promoScenarios as variants } from '../../utils/promo-scenarios'
 import PromoModalCharacterExample from '../content/examples/promo-modal/PromoModalCharacterExample.vue'
-
-const variants = [
-  {
-    id: 'welcome',
-    label: 'Приветствие',
-    title: 'Добро пожаловать в команду!',
-    description: 'Начните с профиля. Добавьте фотографию и расскажите коллегам, чем вы занимаетесь.',
-    object: 'Василёк из семи лепестков с градиентом от фиолетового через синий к бирюзовому.',
-    motion: 'Лепестки раскрываются по очереди. Цветок делает оборот, по лепесткам проходит волна света. В конце цветок слегка покачивается.'
-  },
-  {
-    id: 'announcement',
-    label: 'Анонс функции',
-    title: 'Новые напоминания',
-    description: 'Выберите, за сколько минут до встречи получить уведомление.',
-    object: 'Синий колокольчик с золотистым язычком и двумя дугами по бокам.',
-    motion: 'Колокольчик раскачивается вокруг верхней точки. Дуги расходятся и затихают вместе с движением.'
-  },
-  {
-    id: 'success',
-    label: 'Успешный результат',
-    title: 'Проект создан',
-    description: 'Теперь можно пригласить коллег и распределить задачи.',
-    object: 'Белая галочка на зелёном круге с полупрозрачным ореолом.',
-    motion: 'Круг появляется с лёгким отскоком. Галочка прорисовывается слева направо. В конце круг один раз пульсирует.'
-  }
-] as const
 
 const selected = ref<(typeof variants)[number]>(variants[0])
 const copyStatus = ref<'idle' | 'copied' | 'error'>('idle')
@@ -74,13 +48,7 @@ const actions = [
 
 function openChatDraft() {
   draft.value = {
-    text: [
-      'Подготовь рабочее демо B24PromoModal для запуска в песочнице /play/. Верни блок json b24-promo-preview, чтобы я мог открыть окно и увидеть анимацию.',
-      `Заголовок окна — ${selected.value.title} Текст окна — ${selected.value.description}`,
-      `Объект — ${selected.value.object}`,
-      `Сценарий анимации — ${selected.value.motion}`,
-      'Сохрани заданное число деталей объекта.'
-    ].join('\n\n'),
+    text: getPromoScenarioPrompt(selected.value),
     append: true
   }
   chatOpen.value = true

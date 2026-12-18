@@ -1,6 +1,8 @@
 import { PROMO_PLAYGROUND_FENCE } from '../../shared/promo-playground'
 import { getPlaygroundUrl } from './playground'
 import type { PlaygroundSite } from './playground'
+import { promoScenarioArtwork } from './promo-scenarios'
+import type { PromoScenario } from './promo-scenarios'
 
 const motions = ['reveal', 'swing', 'pop', 'pulse', 'draw', 'shine', 'ripple']
 const pathData = /^[\s\d.,+\-mlhvcsqtaze]+$/i
@@ -113,26 +115,47 @@ export function isPromoPlaygroundAnswer(value: string) {
   return fenceStart.test(value)
 }
 
-export function getPromoPlaygroundAnswer(value: string, site: PlaygroundSite) {
-  const fence = fenceStart.exec(value)
-  if (!fence) return { text: value, requested: false, url: null }
+function parsePromoPlaygroundAnswer(value: string, site: PlaygroundSite) {
+  const fences = [...value.matchAll(new RegExp(fenceStart, 'g'))]
+  if (!fences.length) return { text: value, requested: false, url: null }
 
-  const start = fence.index + fence[0].length
-  const end = /^```[\t ]*\r?$/m.exec(value.slice(start))
-  if (!end) return { text: value.slice(0, fence.index).trim(), requested: true, url: null }
+  let text = ''
+  let cursor = 0
+  let preview: ReturnType<typeof buildPromoPreview> = null
+  for (const [index, fence] of fences.entries()) {
+    text += value.slice(cursor, fence.index)
+    const next = fences[index + 1]?.index ?? value.length
+    const start = fence.index + fence[0].length
+    const contents = value.slice(start, next)
+    const end = /^```[\t ]*\r?$/m.exec(contents)
+    cursor = end ? start + end.index + end[0].length : next
 
-  const text = `${value.slice(0, fence.index)}${value.slice(start + end.index + end[0].length)}`.trim()
-  const json = value.slice(start, start + end.index)
-  if (json.length > 12_000) return { text, requested: true, url: null }
-
-  let preview: ReturnType<typeof buildPromoPreview>
-  try {
-    preview = buildPromoPreview(JSON.parse(json))
-  } catch {
-    preview = null
+    if (!preview && end && end.index <= 12_000) {
+      try {
+        preview = buildPromoPreview(JSON.parse(contents.slice(0, end.index)))
+      } catch {
+        // Another block may contain a complete, valid preview.
+      }
+    }
   }
+  text = (text + value.slice(cursor)).trim()
   if (!preview) return { text, requested: true, url: null }
 
   const { source, ...card } = preview
   return { text, requested: true, url: getPlaygroundUrl(source, site, 'preview'), card }
+}
+
+export function getPromoPlaygroundAnswer(value: string, site: PlaygroundSite, scenario?: PromoScenario) {
+  const answer = parsePromoPlaygroundAnswer(value, site)
+  if (answer.url || !scenario) return answer
+
+  const preview = buildPromoPreview({
+    title: scenario.title,
+    description: scenario.description,
+    ...promoScenarioArtwork[scenario.id]
+  })
+  if (!preview) return answer
+
+  const { source, ...card } = preview
+  return { ...answer, requested: true, url: getPlaygroundUrl(source, site, 'preview'), card, fallback: true }
 }
