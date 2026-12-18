@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { useEventListener } from '@vueuse/core'
+import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{ code: string, example?: { summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
@@ -16,6 +18,57 @@ type Revision = { before: string, after: string }
 const undo = ref<Revision>()
 const proposal = ref<Revision>()
 
+const dictating = ref(false)
+const { isAvailable, isListening, start, stop, abort } = useSpeechRecognition({
+  lang: 'ru-RU',
+  continuous: false,
+  interimResults: false
+}, {
+  onResult({ text }) {
+    if (!open.value || !dictating.value) return
+    const combined = [prompt.value.trimEnd(), text.trim()].filter(Boolean).join(' ')
+    if (combined.length > 2000) {
+      error.value = 'Фраза не добавлена. Сократите запрос до 2000 знаков.'
+      return
+    }
+    prompt.value = combined
+  },
+  onError(reason) {
+    if (!dictating.value) return
+    cancelDictation()
+    if (reason === 'not-allowed' || reason === 'service-not-allowed') error.value = 'Разрешите браузеру доступ к микрофону.'
+    else if (reason === 'no-speech') error.value = 'Речь не слышна. Попробуйте ещё раз.'
+    else error.value = 'Диктовка недоступна. Повторите позже или введите текст.'
+  },
+  onEnd() {
+    dictating.value = false
+  }
+})
+
+async function dictate() {
+  if (dictating.value) {
+    if (isListening.value) await stop()
+    else cancelDictation()
+    return
+  }
+  error.value = ''
+  dictating.value = true
+  if (!await start()) dictating.value = false
+}
+
+function cancelDictation() {
+  if (!dictating.value) return
+  dictating.value = false
+  abort()
+}
+
+watch(open, (visible) => {
+  if (!visible) cancelDictation()
+})
+useEventListener(document, 'visibilitychange', () => {
+  if (document.hidden) cancelDictation()
+})
+
 const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
 const blocked = computed(() => !!proposal.value || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
 
@@ -30,7 +83,7 @@ function apply(revision: Revision) {
 }
 
 async function attach(file?: File) {
-  if (!props.vision || !file || busy.value) return
+  if (!props.vision || !file || busy.value || dictating.value) return
   error.value = ''
   image.value = ''
   if (!imageTypes.includes(file.type) || file.size > 10 * 1024 * 1024) {
@@ -96,7 +149,7 @@ function submitImage(event: KeyboardEvent) {
 
 async function send(question?: string) {
   const explain = !!question
-  if (explain ? proposal.value || busy.value : blocked.value) return
+  if (dictating.value || (explain ? proposal.value || busy.value : blocked.value)) return
   const before = props.code
   const text = question || prompt.value.trim() || 'Собери интерфейс по скриншоту'
   busy.value = true
@@ -159,7 +212,7 @@ async function send(question?: string) {
           size="sm"
           color="air-tertiary"
           aria-label="Очистить беседу"
-          :disabled="busy"
+          :disabled="busy || dictating"
           @click="clear"
         />
       </B24Tooltip>
@@ -182,7 +235,7 @@ async function send(question?: string) {
         label="Разобрать пример с AI"
         size="sm"
         color="air-secondary-no-accent"
-        :disabled="busy || !!proposal || !code.trim()"
+        :disabled="busy || dictating || !!proposal || !code.trim()"
         @click="send('Объясни текущий пример и предложи улучшения')"
       />
       <div v-if="example && !messages.length" class="flex flex-wrap gap-2">
@@ -192,7 +245,7 @@ async function send(question?: string) {
           :label="idea"
           size="sm"
           color="air-tertiary"
-          :disabled="busy"
+          :disabled="busy || dictating"
           @click="send(idea)"
         />
       </div>
@@ -215,7 +268,7 @@ async function send(question?: string) {
         label="Вернуть прежний код"
         size="sm"
         color="air-secondary-no-accent"
-        :disabled="busy"
+        :disabled="busy || dictating"
         @click="emit('apply', undo.before); undo = undefined"
       />
     </div>
@@ -224,16 +277,30 @@ async function send(question?: string) {
     </p>
     <div v-if="image" class="flex items-center justify-between">
       <img class="max-h-20 max-w-1/2" :src="image" alt="Скриншот для отправки">
-      <B24Button label="Убрать" size="sm" :disabled="busy" @click="image = ''" />
+      <B24Button label="Убрать" size="sm" :disabled="busy || dictating" @click="image = ''" />
     </div>
     <p class="text-xs text-description">
       Запрос, код App.vue{{ vision ? ' и приложенный снимок' : '' }} получит AI-сервис. Удалите секреты и личные данные. Используйте только доверенные примеры.
     </p>
+    <div v-if="isAvailable" class="flex items-center gap-2">
+      <B24Button
+        type="button"
+        size="sm"
+        :icon="dictating ? 'i-bx24-outline-stop-l' : 'i-bx24-outline-microphone-on'"
+        :label="dictating ? 'Стоп' : 'Диктовать'"
+        color="air-secondary-no-accent"
+        :disabled="busy || !!proposal"
+        @click="dictate"
+      />
+      <span role="status" class="text-xs text-description">
+        {{ dictating ? (isListening ? 'Говорите. Текст появится после паузы.' : 'Жду микрофон…') : 'Браузер может передать речь своему сервису распознавания.' }}
+      </span>
+    </div>
     <B24ChatPrompt
       v-model="prompt"
       :autofocus="open"
       :rows="3"
-      :disabled="busy"
+      :disabled="busy || dictating"
       maxlength="2000"
       aria-label="Запрос"
       placeholder="Что собрать или изменить?"
@@ -246,8 +313,8 @@ async function send(question?: string) {
     >
       <template #footer>
         <div class="flex w-full justify-between gap-2">
-          <B24Button label="Прикрепить скриншот" size="sm" color="air-secondary-no-accent" :disabled="busy || !vision" @click="picker?.click()" />
-          <B24Button label="Отправить" size="sm" :loading="busy" :disabled="blocked" @click="send()" />
+          <B24Button label="Прикрепить скриншот" size="sm" color="air-secondary-no-accent" :disabled="busy || dictating || !vision" @click="picker?.click()" />
+          <B24Button label="Отправить" size="sm" :loading="busy" :disabled="blocked || dictating" @click="send()" />
         </div>
       </template>
     </B24ChatPrompt>
@@ -255,7 +322,7 @@ async function send(question?: string) {
       PNG, JPEG или WebP до 10 МБ · Ctrl+V / ⌘V
     </p>
     <p v-else role="status" class="text-xs">
-      Распознавание отключено. Пока можно отправить только текст.
+      Распознавание скриншотов отключено.
     </p>
   </B24Sidebar>
   <input

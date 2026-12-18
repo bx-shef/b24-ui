@@ -105,6 +105,8 @@ export interface SpeechRecognitionControls {
   start: () => Promise<boolean>
   /** Stop recognition */
   stop: () => Promise<boolean>
+  /** Cancel pending or active recognition without returning a transcript */
+  abort: () => void
   /** Toggle recognition state */
   toggle: () => Promise<boolean>
   /** Set recognition language */
@@ -203,22 +205,43 @@ export function useSpeechRecognition(
   const setupEventHandlers = () => {
     if (!recognizer) return
 
+    const current = recognizer
     recognizer.onstart = () => {
+      // Permission can be granted after the component has already unmounted.
+      if (recognizer !== current) {
+        current.abort()
+        return
+      }
       state.value.isListening = true
       onStart?.()
     }
 
     recognizer.onerror = (event: SpeechRecognitionErrorEvent) => {
+      if (recognizer !== current) return
       state.value.isListening = false
       onError?.(event.error)
     }
 
     recognizer.onend = () => {
+      if (recognizer !== current) return
       state.value.isListening = false
       onEnd?.()
     }
 
     recognizer.onresult = (event: SpeechRecognitionEvent) => {
+      if (recognizer !== current) return
+      // In final-only mode resultIndex skips phrases already delivered in this session.
+      if (!interimResults) {
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const result = event.results[i]
+          const text = result?.[0]?.transcript
+          if (!result?.isFinal || !text) continue
+          state.value.lastRecognizedText += text
+          onResult?.({ text })
+        }
+        return
+      }
+
       const recognizedText = _getRecognizedText(event)
       const nextText = _getNewText(recognizedText)
 
@@ -273,6 +296,7 @@ export function useSpeechRecognition(
     }
 
     try {
+      if (!interimResults) state.value.lastRecognizedText = ''
       recognizer!.start()
       return true
     } catch (error) {
@@ -326,19 +350,25 @@ export function useSpeechRecognition(
     }
   }
 
+  // Detach before aborting. Browsers may report errors and results asynchronously.
+  const abort = () => {
+    const current = recognizer
+    if (!current) return
+    recognizer = undefined
+    state.value.isListening = false
+    try {
+      current.abort()
+    } catch (error) {
+      onError?.(error instanceof Error ? error.message : 'Failed to abort speech recognition')
+    }
+  }
+
   // Initialize on mount
   onMounted(() => {
     init()
   })
 
-  // Cleanup on unmount
-  onBeforeUnmount(() => {
-    if (state.value.isListening) {
-      stop()
-    }
-
-    recognizer = undefined
-  })
+  onBeforeUnmount(abort)
 
   return {
     // State (readonly)
@@ -351,6 +381,7 @@ export function useSpeechRecognition(
     // Controls
     start,
     stop,
+    abort,
     toggle,
     setLanguage,
 

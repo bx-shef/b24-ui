@@ -4,9 +4,10 @@ import vue from '@vitejs/plugin-vue'
 import { icons as bx24 } from '@bxshefby/icons-json'
 import bitrix24UIPluginVite from '@bxshefby/b24ui-nuxt/vite'
 import { vueOverrides } from './vue-overrides'
+import { isolatePreview } from './preview-isolation'
 
 const replIcons = Object.fromEntries([
-  'outline-share', 'outline-ai-stars', 'outline-close-chat', 'outline-trashcan', 'outline-complete-task-list'
+  'outline-microphone-on', 'outline-stop-l', 'outline-share', 'outline-ai-stars', 'outline-close-chat', 'outline-trashcan', 'outline-complete-task-list'
 ].map((name) => {
   const icon = bx24.icons[name]
   if (!icon) throw new Error(`The bx24 collection is missing ${name}`)
@@ -22,6 +23,7 @@ export default defineConfig({
   },
   plugins: [
     vueOverrides(),
+    isolatePreview(),
     vue(),
     bitrix24UIPluginVite({
       router: false,
