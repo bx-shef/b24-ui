@@ -194,7 +194,7 @@ items:
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: 102ea95322a4d0a96af9cb039f38fbecc8b2d898
+    revision: 72c2a97b98399919f800ebc01dba877062f59fdf
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -207,14 +207,14 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/102ea95322a4d0a96af9cb039f38fbecc8b2d898
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/72c2a97b98399919f800ebc01dba877062f59fdf
         target: _blank
   - title: 'Chat'
     id: chat-vue
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: 327fcf0f699d500656303433e1977fee68f98d15
+    revision: e64a561e461590ef6ec98674a3202121fd3a2b44
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -227,7 +227,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/327fcf0f699d500656303433e1977fee68f98d15
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/e64a561e461590ef6ec98674a3202121fd3a2b44
         target: _blank
   - title: 'Calendar'
     id: calendar
