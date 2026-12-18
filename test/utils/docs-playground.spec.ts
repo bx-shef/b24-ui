@@ -66,7 +66,7 @@ describe('chat promo playground', () => {
   })
 
   it('uses the valid block when a model corrects a previous broken block', () => {
-    const corrected = `Краткое описание.\n```json b24-promo-preview\n{\n\n${answer(svg)}`
+    const corrected = 'Краткое описание.\n```json b24-promo-preview\n{\n\n' + answer(svg)
     expect(getPromoPlaygroundAnswer(corrected, {}, promoScenarios[0]))
       .toMatchObject({ text: 'Краткое описание.', card: { title: svg.title } })
   })
