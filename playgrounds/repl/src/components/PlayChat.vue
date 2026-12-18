@@ -4,7 +4,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, example?: { summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
@@ -159,7 +159,7 @@ async function send(question?: string) {
     const response = await fetch('../api/ai/play', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ history, prompt: text, code: before, explain, image: explain ? undefined : image.value || undefined }),
+      body: JSON.stringify({ history, prompt: text, code: before, tags: props.example?.tags, explain, image: explain ? undefined : image.value || undefined }),
       signal: AbortSignal.timeout(95000)
     })
     if (!response.ok) {
