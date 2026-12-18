@@ -1,21 +1,28 @@
 <script setup lang="ts">
-const cornflower = `${useRuntimeConfig().app.baseURL.replace(/\/$/, '')}/favicon.svg`
+import PromoModalCharacterExample from '../content/examples/promo-modal/PromoModalCharacterExample.vue'
 
 const variants = [
   {
-    id: 'wave',
+    id: 'welcome',
     label: 'Приветствие',
-    motion: 'Персонаж моргает, слегка наклоняется и один раз машет зрителю.'
+    title: 'Добро пожаловать в команду!',
+    description: 'Начните с профиля. Добавьте фотографию и расскажите коллегам, чем вы занимаетесь.',
+    object: 'Василёк из семи лепестков с градиентом от фиолетового через синий к бирюзовому.',
+    motion: 'Лепестки раскрываются по очереди. Цветок делает оборот, по лепесткам проходит волна света. В конце цветок слегка покачивается.'
   },
   {
-    id: 'present',
+    id: 'announcement',
     label: 'Анонс функции',
-    motion: 'Персонаж плавно поднимается и жестом приглашает посмотреть новую функцию.'
+    title: 'Новые напоминания',
+    description: 'Выберите, за сколько минут до встречи получить уведомление.',
+    object: 'Синий колокольчик с золотистым язычком и двумя дугами по бокам.',
+    motion: 'Колокольчик раскачивается вокруг верхней точки. Дуги расходятся и затихают вместе с движением.'
   },
   {
-    id: 'celebrate',
+    id: 'success',
     label: 'Успешный результат',
-    motion: 'Персонаж легко подпрыгивает, улыбается и возвращается в исходную позу.'
+    object: 'Белая галочка на зелёном круге с полупрозрачным ореолом.',
+    motion: 'Круг появляется с лёгким отскоком. Галочка прорисовывается слева направо. В конце круг один раз пульсирует.'
   }
 ] as const
 
@@ -23,9 +30,10 @@ const selected = ref<(typeof variants)[number]>(variants[0])
 const copyMessage = ref('')
 const { enabled: chatEnabled, open: chatOpen, draft } = useChat()
 const prompt = computed(() => [
-  'Создай BrandMark.vue для слота #character компонента B24PromoModal. Персонаж — дружелюбный василёк с простым силуэтом и выразительными глазами. Если я приложу эскиз, сохрани его пропорции и цвета.',
-  selected.value.motion,
-  'Используй Vue 3, SVG и CSS. Прозрачный фон, viewBox="0 0 240 216", без текста и звука. Проиграй движение один раз за 3,6 секунды. При prefers-reduced-motion покажи статичный кадр. Проверь светлую и тёмную темы.',
+  `Объект — ${selected.value.object}`,
+  `Сценарий анимации — ${selected.value.motion}`,
+  'Создай BrandMark.vue для слота #character компонента B24PromoModal. Используй Vue 3, встроенный SVG и CSS @keyframes без зависимостей. Прозрачный фон, viewBox="0 0 240 216", ширина 100%, поля от 4%. Проверь обе темы при ширине 160 и 256 px.',
+  'Один запуск на 3,6 секунды без звука и текста. Задай aria-hidden="true". По умолчанию покажи финальный кадр, включай движение только при prefers-reduced-motion: no-preference.',
   'Верни код BrandMark.vue и короткий пример подключения через #character.'
 ].join('\n\n'))
 
@@ -58,7 +66,7 @@ function openChatDraft() {
             Промомодалка с характером
           </h2>
           <p class="mb-0 text-description">
-            Выберите сценарий, откройте демо и попробуйте создать свою анимацию в чате.
+            Откройте демо с васильком или выберите другой сценарий. Чтобы создать свою иллюстрацию, замените объект и движение в промпте.
           </p>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Сценарий промомодалки">
             <B24Button
@@ -71,17 +79,40 @@ function openChatDraft() {
             />
           </div>
           <div class="mt-2 flex flex-wrap gap-2">
-            <B24PromoModal
-              :title="selected.label"
-              subtitle="Анимация для промомодалки"
-              :description="selected.motion"
+            <PromoModalCharacterExample
+              v-if="selected.id === 'success'"
               primary-label="Скопировать промпт"
               secondary-label="Закрыть"
               @primary="copyPrompt"
             >
               <B24Button label="Открыть демо" color="air-primary" />
-              <template #character>
-                <img :src="cornflower" alt="" :class="`promo-preview-${selected.id}`" class="mx-auto block w-4/5">
+            </PromoModalCharacterExample>
+            <B24PromoModal
+              v-else
+              :title="selected.title"
+              :description="selected.description"
+              primary-label="Скопировать промпт"
+              secondary-label="Закрыть"
+              @primary="copyPrompt"
+            >
+              <B24Button label="Открыть демо" color="air-primary" />
+              <template v-if="selected.id === 'announcement'" #character>
+                <svg viewBox="0 0 240 216" class="block w-full" aria-hidden="true">
+                  <g data-part="bell">
+                    <circle cx="120" cy="44" r="16" fill="#2365ce" />
+                    <circle cx="120" cy="156" r="20" fill="#ffb434" />
+                    <path fill="#3289f9" d="M66 98a54 54 0 0 1 108 0c0 35 18 35 18 47a11 11 0 0 1-11 11H59a11 11 0 0 1-11-11c0-12 18-12 18-47Z" />
+                    <path d="M87 94q2-19 21-27" stroke="#99dcff" stroke-width="10" stroke-linecap="round" fill="none" />
+                  </g>
+                  <path
+                    data-part="ring-wave"
+                    d="M45 53Q25 75 25 105M195 53q20 22 20 52"
+                    fill="none"
+                    stroke="#449bff"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                  />
+                </svg>
               </template>
             </B24PromoModal>
             <B24Button label="Документация" to="/docs/components/promo-modal/" color="air-tertiary" />
@@ -109,23 +140,27 @@ function openChatDraft() {
 
 <style scoped>
 @media (prefers-reduced-motion: no-preference) {
-  .promo-preview-wave { animation: promo-wave 1.6s ease-in-out; }
-  .promo-preview-present { animation: promo-present 1.3s ease-out; }
-  .promo-preview-celebrate { animation: promo-celebrate 1s ease-in-out; }
+  [data-part="bell"] {
+    transform-origin: 120px 44px;
+    animation: swing 3.6s ease-in-out;
+  }
+  [data-part="ring-wave"] {
+    transform-origin: center;
+    animation: ripple 3.6s ease-out;
+  }
 }
 
-@keyframes promo-wave {
-  25% { transform: rotate(-12deg); }
-  50% { transform: rotate(10deg); }
-  75% { transform: rotate(-6deg); }
+@keyframes swing {
+  10% { transform: rotate(16deg); }
+  27% { transform: rotate(-14deg); }
+  44% { transform: rotate(11deg); }
+  61% { transform: rotate(-8deg); }
+  78% { transform: rotate(4deg); }
+  to { transform: rotate(0); }
 }
 
-@keyframes promo-present {
-  from { transform: translateY(16px) scale(.85); opacity: 0; }
-}
-
-@keyframes promo-celebrate {
-  35% { transform: translateY(-16px) scale(1.04); }
-  70% { transform: scale(.96); }
+@keyframes ripple {
+  from, 36%, 70% { opacity: 0; transform: scale(.84); }
+  14%, 50%, 90%, to { opacity: 1; transform: scale(1); }
 }
 </style>
