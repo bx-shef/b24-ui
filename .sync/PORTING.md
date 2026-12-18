@@ -127,10 +127,9 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > preference, and `test/utils/icon-map.spec.ts` re-checks each derived pair
 > against the dictionary. That guard catches a **wrong** row, not a **stale**
 > one: it cannot tell that upstream has since renamed a default, so re-verify
-> against `src/theme/icons.ts` whenever a port touches an icon key. Four upstream
-> keys have no row yet (`eye`, `eyeOff`, `folder`, `folderOpen`) — pick a
-> matching `i-bx24-…` name during the port and add it in the same commit (§4). The map's own
-> `$schema-note` lists which rows are derived and which are judgement calls.
+> against `src/theme/icons.ts` whenever a port touches an icon key. If an upstream
+> literal has no row, pick the matching `i-bx24-…` name and add it in the same
+> commit (§4). The map's `$schema-note` explains how the rows are chosen.
 
 ## 2. Invariants you MUST preserve
 
