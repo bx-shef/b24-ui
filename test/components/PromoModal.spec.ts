@@ -69,8 +69,8 @@ describe('PromoModal', () => {
     const pending = new Promise<void>((resolve) => {
       finish = resolve
     })
-    const save = { key: 'save', label: 'Save', loadingAuto: true, closeOnClick: false, onClick: () => pending }
-    const cancel = { key: 'cancel', label: 'Cancel', loadingAuto: true }
+    const save = { key: 1, label: 'Save', loadingAuto: true, closeOnClick: false, onClick: () => pending }
+    const cancel = { label: 'Cancel', loadingAuto: true }
     const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions: [save, cancel] }, attachTo: document.body })
     const buttons = () => wrapper.findAll('[data-slot="actions"] button')
     await buttons()[0]!.trigger('click')
@@ -107,7 +107,7 @@ describe('PromoModal', () => {
       attachTo: document.body
     })
 
-    expect(wrapper.get('[data-slot="character"]').classes()).toContain('overflow-clip')
+    expect(wrapper.get('[data-slot="cornflowerWrapper"]').classes()).toContain('overflow-clip')
     expect(wrapper.find('[data-slot="subtitle"]').exists()).toBe(slot === 'actions')
     expect(wrapper.find('[data-slot="root"] [data-slot="actions"]').exists()).toBe(slot === 'actions')
     expect(wrapper.findAll('button').map(button => button.text())).not.toContain(props.actions[0]!.label)
@@ -124,6 +124,16 @@ describe('PromoModal', () => {
     expect(wrapper.get('[data-slot="character"]').text()).toBe('Mascot')
     expect(wrapper.get('[data-slot="character"]').classes()).not.toContain('overflow-clip')
     expect(wrapper.find('[data-slot="cornflower"]').exists()).toBe(false)
+  })
+
+  it('clips the rotating fallback even when the character slot renders nothing', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props,
+      slots: { character: () => [] },
+      attachTo: document.body
+    })
+    const svg = wrapper.get('[data-slot="cornflower"]')
+    expect(svg.element.parentElement?.classList.contains('overflow-clip')).toBe(true)
   })
 
   it('uses the native close button and respects reduced motion', async () => {

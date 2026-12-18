@@ -147,39 +147,41 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
 
     <template #body>
       <div data-slot="root" :class="b24ui.root({ class: props.b24ui?.root })" @vue:unmounted="afterLeave">
-        <div aria-hidden="true" data-slot="character" :class="b24ui.character({ builtIn: !slots.character, class: props.b24ui?.character })">
+        <div aria-hidden="true" data-slot="character" :class="b24ui.character({ class: props.b24ui?.character })">
           <slot name="character">
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              width="240"
-              height="216"
-              data-slot="cornflower"
-              :class="b24ui.cornflower({ class: props.b24ui?.cornflower })"
-            >
-              <defs>
-                <linearGradient
-                  :id="gradientId"
-                  gradientUnits="userSpaceOnUse"
-                  x1="1.55"
-                  y1="1.3"
-                  x2="22.45"
-                  y2="21.7"
-                >
-                  <stop offset="0" stop-color="#6E5BFF" />
-                  <stop offset=".5" stop-color="#3FA9FF" />
-                  <stop offset="1" stop-color="#7CFFE4" />
-                </linearGradient>
-              </defs>
-              <path
-                v-for="(petal, index) in petals"
-                :key="index"
-                :d="petal"
-                :fill="`url(#${gradientId})`"
-                :style="{ animationDelay: `${index * 110}ms` }"
-                :class="b24ui.petal({ class: props.b24ui?.petal })"
-              />
-            </svg>
+            <div data-slot="cornflowerWrapper" :class="b24ui.cornflowerWrapper({ class: props.b24ui?.cornflowerWrapper })">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                width="240"
+                height="216"
+                data-slot="cornflower"
+                :class="b24ui.cornflower({ class: props.b24ui?.cornflower })"
+              >
+                <defs>
+                  <linearGradient
+                    :id="gradientId"
+                    gradientUnits="userSpaceOnUse"
+                    x1="1.55"
+                    y1="1.3"
+                    x2="22.45"
+                    y2="21.7"
+                  >
+                    <stop offset="0" stop-color="#6E5BFF" />
+                    <stop offset=".5" stop-color="#3FA9FF" />
+                    <stop offset="1" stop-color="#7CFFE4" />
+                  </linearGradient>
+                </defs>
+                <path
+                  v-for="(petal, index) in petals"
+                  :key="index"
+                  :d="petal"
+                  :fill="`url(#${gradientId})`"
+                  :style="{ animationDelay: `${index * 110}ms` }"
+                  :class="b24ui.petal({ class: props.b24ui?.petal })"
+                />
+              </svg>
+            </div>
           </slot>
         </div>
         <div data-slot="wrapper" :class="b24ui.wrapper({ class: props.b24ui?.wrapper })">
@@ -199,7 +201,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
               <slot name="actions" :close="close">
                 <B24Button
                   v-for="({ key, closeOnClick, ...action }, index) in props.actions"
-                  :key="key ?? index"
+                  :key="key === undefined ? index : `${typeof key}:${key}`"
                   v-bind="action"
                   @click="closeOnClick !== false && !$event.defaultPrevented && close()"
                 />
