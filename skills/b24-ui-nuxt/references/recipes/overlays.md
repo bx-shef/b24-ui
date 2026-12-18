@@ -12,6 +12,8 @@
 <template>
   <B24PromoModal
     title="Отчёт готов"
+    :modal="{ overlayBlur: 'on' }"
+    :drawer="{ overlayBlur: 'off', handleOnly: true }"
     description="Посмотрите, как изменились продажи за неделю."
     :actions="[
       { label: 'Открыть отчёт', color: 'air-primary', onClick: () => navigateTo('/report') },
@@ -22,6 +24,8 @@
   </B24PromoModal>
 </template>
 ```
+
+Для обоих режимов задайте `overlay-blur` и `dismissible` на `B24PromoModal`. Настройки в `modal` и `drawer` имеют приоритет для своего режима. Открытием управляет один `v-model:open`. Список доступных полей и примеры смотрите в [настройках окна](https://b24-ui.bx-shef.by/docs/components/promo-modal/#modal-options) и [шторки](https://b24-ui.bx-shef.by/docs/components/promo-modal/#drawer-options).
 
 Кнопка из `actions` вызывает `onClick` и закрывает окно. Для перехвата вызовите `event.preventDefault()` до первого `await` или задайте `closeOnClick: false`. При `:dismissible="false"` событие `@close:prevent` сообщает о попытке закрыть окно через Escape или снаружи. Для своих кнопок используйте `#actions="{ close }"`, для всего текстового блока с кнопками — `#content="{ close }"`. В этих слотах вызовите `close()` сами. Сохраните `title` для доступного имени окна.
 

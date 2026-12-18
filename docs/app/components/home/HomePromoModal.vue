@@ -22,6 +22,8 @@ const variants = [
   {
     id: 'success',
     label: 'Успешный результат',
+    title: 'Проект создан',
+    description: 'Теперь можно пригласить коллег и распределить задачи.',
     object: 'Белая галочка на зелёном круге с полупрозрачным ореолом.',
     motion: 'Круг появляется с лёгким отскоком. Галочка прорисовывается слева направо. В конце круг один раз пульсирует.'
   }
@@ -71,7 +73,16 @@ const actions = [
 ]
 
 function openChatDraft() {
-  draft.value = { text: prompt.value, append: true }
+  draft.value = {
+    text: [
+      'Подготовь рабочее демо B24PromoModal для запуска в песочнице /play/. Верни блок json b24-promo-preview, чтобы я мог открыть окно и увидеть анимацию.',
+      `Заголовок окна — ${selected.value.title} Текст окна — ${selected.value.description}`,
+      `Объект — ${selected.value.object}`,
+      `Сценарий анимации — ${selected.value.motion}`,
+      'Сохрани заданное число деталей объекта.'
+    ].join('\n\n'),
+    append: true
+  }
   chatOpen.value = true
 }
 </script>
@@ -153,7 +164,14 @@ function openChatDraft() {
               @click="copyPrompt"
             />
             <ClientOnly>
-              <B24Button v-if="chatEnabled" label="Открыть в чате" size="sm" color="air-secondary-accent" @click="openChatDraft" />
+              <B24Button
+                v-if="chatEnabled"
+                icon="i-bx24-outline-ai-stars"
+                label="Попробовать с AI"
+                color="air-selection"
+                size="sm"
+                @click="openChatDraft"
+              />
             </ClientOnly>
           </div>
           <p :class="copyStatus === 'error' ? 'm-0 text-sm text-description' : 'sr-only'" role="status">

@@ -59,6 +59,21 @@ describe('Drawer', () => {
     }
   })
 
+  it('keeps a non-dismissible drawer open when the handle is tapped', async () => {
+    const wrapper = await mountSuspended(Drawer, {
+      props: { ...props, title: 'Review', dismissible: false, handleOnly: true },
+      attachTo: document.body
+    })
+    vi.useFakeTimers()
+    try {
+      await wrapper.get('[data-slot="handle"]').trigger('click')
+      await vi.advanceTimersByTimeAsync(300)
+      expect(wrapper.emitted('update:open') ?? []).not.toContainEqual([false])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Drawer, {
       props: {
