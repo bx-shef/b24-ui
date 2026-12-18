@@ -413,6 +413,8 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    // The isolated preview imports only public Play assets without credentials.
+    '/play/**': { headers: { 'access-control-allow-origin': '*' } },
     '/templates/preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
     '/api/template-preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
     '/api/navigation.json': { prerender: true },

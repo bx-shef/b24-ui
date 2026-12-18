@@ -227,8 +227,26 @@ function share() {
 // these composables without importing them.
 const composables = Object.values(publicComposables).flat()
 
+// Sandboxed previews have no origin storage. Keep UI preferences in the iframe only.
+function initPreviewStorage() {
+  for (const key of ['localStorage', 'sessionStorage']) {
+    const values = new Map<string, string>()
+    Object.defineProperty(window, key, {
+      value: {
+        get length() { return values.size },
+        key: (index: number) => [...values.keys()][index] ?? null,
+        getItem: (name: string) => values.get(String(name)) ?? null,
+        setItem: (name: string, value: string) => { values.set(String(name), String(value)) },
+        removeItem: (name: string) => { values.delete(String(name)) },
+        clear: () => values.clear()
+      }
+    })
+  }
+}
+
 const previewOptions = {
   headHTML: [
+    `<script>(${initPreviewStorage.toString()})()<\/script>`,
     '<script>window.__VUE_PROD_DEVTOOLS__=false<\/script>',
     '<link rel="stylesheet" href="./bitrix24-b24ui.css">',
     '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>',
