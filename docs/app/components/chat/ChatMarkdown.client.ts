@@ -18,7 +18,11 @@ const stripStyle = defineComarkPlugin(() => ({
         delete attrs.srcset
         delete attrs.ping
         // Только проверенный генератор чата может создать ссылку на исполняемый пример.
-        if (typeof attrs.href === 'string' && isSameOriginPlaygroundLink(attrs.href, location.href)) delete attrs.href
+        for (const [name, value] of Object.entries(attrs)) {
+          if (['href', 'xlink:href', 'xlinkhref', 'to'].includes(name.toLowerCase()) && typeof value === 'string' && isSameOriginPlaygroundLink(value, location.href)) {
+            delete attrs[name]
+          }
+        }
       }
       for (const child of node.slice(2)) visit(child)
     }

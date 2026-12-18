@@ -96,7 +96,8 @@ ${paths.map(path => `            ${path}`).join('\n')}
 </style>`
 }
 
-const fenceStart = new RegExp(`^\\x60{3}${PROMO_PLAYGROUND_FENCE}[\\t ]*\\r?\\n`, 'm')
+// Tool calls can split a reply between the prose and the opening fence.
+const fenceStart = new RegExp(`\\x60{3}${PROMO_PLAYGROUND_FENCE}[\\t ]*\\r?\\n`)
 
 export function isPromoPlaygroundAnswer(value: string) {
   return fenceStart.test(value)

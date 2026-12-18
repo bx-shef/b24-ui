@@ -64,6 +64,11 @@ describe('chat promo playground', () => {
     const source = decode(getPromoPlaygroundAnswer(answer(payload), {}).url!)
     expect(source).toContain('--delay: 2.4s; --duration: 1.20s')
   })
+
+  it('finds the preview when a tool call separates the prose and the JSON fence without a newline', () => {
+    const joined = answer(svg).replace('Готово.\n\n', 'Готово.')
+    expect(getPromoPlaygroundAnswer(joined, {})).toMatchObject({ text: 'Готово.', url: expect.stringContaining('/play/?view=preview#') })
+  })
 })
 
 describe('docs playground: адрес — свой сайт', () => {
