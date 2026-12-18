@@ -1,6 +1,6 @@
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
-import { withoutTrailingSlash } from 'ufo'
+import { withoutBase, withoutTrailingSlash } from 'ufo'
 import remarkHeadingId from './utils/remark-heading-id'
 
 const { resolve } = createResolver(import.meta.url)
@@ -508,6 +508,8 @@ export default defineNuxtConfig({
       maxAge: 60 * 60 * 24
     }],
     prerender: {
+      // Песочницу собирает docs:play. Nuxt не должен пререндерить ссылки на её предпросмотр.
+      ignore: [route => withoutBase(route, baseUrl).startsWith('/play/')],
       autoSubfolderIndex: false
     },
     // Прокси на сервере не сжимает ответы: страница компонента уходила как
