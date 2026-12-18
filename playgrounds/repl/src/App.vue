@@ -1,5 +1,7 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
+import PlayChat from './components/PlayChat.vue'
+import { DEV_REQUEST_URL } from '../../../docs/shared/devRequest'
 import { ref, computed, watchEffect } from 'vue'
 import { Repl, useStore, useVueImportMap } from '@vue/repl'
 import { useClipboard } from '@vueuse/core'
@@ -189,6 +191,21 @@ watchEffect(() => {
 })
 
 const { copy, copied } = useClipboard()
+const { copy: copyCode, copied: codeCopied } = useClipboard()
+const chat = ref({ enabled: false, vision: false })
+const open = ref(false)
+const code = computed(() => store.files[store.mainFile]?.code ?? '')
+fetch('../api/ai/play').then(async (response) => {
+  if (response.ok) chat.value = await response.json()
+}).catch(() => {}) // Static/offline Play still works.
+
+function apply(code: string) {
+  store.setActive(store.mainFile)
+  store.activeFile.code = code
+  store.showOutput = true
+  if (window.matchMedia('(width < 64rem)').matches) open.value = false
+}
+
 function share() {
   copy(location.href)
 }
@@ -250,18 +267,47 @@ const previewOptions = {
         </template>
       </B24Header>
 
-      <Repl
-        :store="store"
-        :editor="CodeMirror"
-        :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
-        :split-pane-options="{ codeTogglerText: '< Код', outputTogglerText: 'Результат >' }"
-        :show-compile-output="false"
-        :show-ts-config="false"
-        :show-import-map="false"
-        :clear-console="false"
-        :preview-options="previewOptions"
-        class="flex-1"
-      />
+      <div class="relative flex flex-1 min-h-0">
+        <Repl
+          :store="store"
+          :editor="CodeMirror"
+          :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
+          :split-pane-options="{ codeTogglerText: '< Код', outputTogglerText: 'Результат >' }"
+          :show-compile-output="false"
+          :show-ts-config="false"
+          :show-import-map="false"
+          :clear-console="false"
+          :preview-options="previewOptions"
+          class="min-w-0 flex-1"
+        />
+        <PlayChat
+          v-if="chat.enabled"
+          v-show="open"
+          :code="code"
+          :vision="chat.vision"
+          @apply="apply"
+          @close="open = false"
+        />
+      </div>
+      <footer class="flex flex-wrap items-center gap-2 border-t border-default px-3 py-2">
+        <B24Button size="sm" color="air-secondary-no-accent" :label="codeCopied ? 'Скопировано' : 'Копировать код'" @click="copyCode(code)" />
+        <B24Button
+          v-if="chat.enabled"
+          size="sm"
+          color="air-primary-copilot"
+          label="Спросить AI"
+          :aria-expanded="open"
+          @click="open = !open"
+        />
+        <B24Button
+          class="ms-auto"
+          size="sm"
+          label="Заказать разработку"
+          :to="'..' + DEV_REQUEST_URL"
+          target="_blank"
+          rel="noopener"
+        />
+      </footer>
     </div>
   </B24App>
 </template>

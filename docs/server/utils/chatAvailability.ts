@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { visionConfig } from './playAssistant'
 import { resolveChatConfig } from './chatConfig'
 
 /**
@@ -8,4 +9,8 @@ import { resolveChatConfig } from './chatConfig'
  */
 export function chatConfig(event: H3Event) {
   return resolveChatConfig(useRuntimeConfig(event))
+}
+
+export function playVisionConfig(event: H3Event) {
+  return visionConfig(useRuntimeConfig(event))
 }

@@ -21,7 +21,8 @@ vi.mock('../../docs/server/utils/chatModel', () => ({
 }))
 vi.mock('../../docs/server/utils/chatAvailability', async () => {
   const { resolveChatConfig } = await import('../../docs/server/utils/chatConfig')
-  return { chatConfig: () => resolveChatConfig(state.config) }
+  const { visionConfig } = await import('../../docs/server/utils/playAssistant')
+  return { chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
 })
 vi.mock('ai', () => ({
   ToolLoopAgent: vi.fn(),
@@ -287,5 +288,36 @@ describe('docs chat tools', () => {
     const source = readFileSync(resolve(process.cwd(), 'docs/server/utils/chatTools.ts'), 'utf-8')
 
     expect(source).toMatch(/return truncateToolResult\(await def\.handler\(parsed\.data, \{\}\)\)/)
+  })
+})
+
+describe('Play assistant', () => {
+  const play = async (body: unknown) => {
+    const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+    return post(makeEvent(JSON.stringify(body), { 'content-type': 'application/json' }))
+  }
+  const input = { prompt: 'Окно', code: '<template />' }
+  const image = 'data:image/jpeg;base64,/9j/2Q=='
+
+  it('sends screenshots only to the configured vision provider and renders local Vue interactions', async () => {
+    const content = JSON.stringify({
+      message: 'Готово',
+      items: [{ type: 'modal', label: 'Открыть', items: [{ type: 'button', label: 'Закрыть', close: true }] }]
+    })
+    const provider = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ choices: [{ message: { content } }] }) })
+    vi.stubGlobal('fetch', provider)
+    try {
+      await expect(play({ ...input, image })).rejects.toMatchObject({ statusCode: 422 })
+      await expect(play({ ...input, image: 'https://example.com/file.jpg' })).rejects.toMatchObject({ statusCode: 400 })
+      expect(provider).not.toHaveBeenCalled()
+      state.config = { playVisionApiKey: 'test', playVisionModel: 'vision', playVisionBaseUrl: 'https://example.com/v1' }
+      const result = await play({ ...input, image })
+      expect(result.code).toContain('<B24Modal v-model:open="open1"')
+      expect(result.code).toContain('@click="open1 = false"')
+      expect(provider.mock.calls[0]![0]).toBe('https://example.com/v1/chat/completions')
+      expect(JSON.parse(provider.mock.calls[0]![1].body).messages[1].content[1].image_url.url).toBe(image)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

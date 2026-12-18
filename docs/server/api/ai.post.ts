@@ -7,7 +7,7 @@ import { chatConfig } from '../utils/chatAvailability'
 import { CHAT_MAX_STEPS, createPrepareChatStep, dsmlStripTransform, toolIntroTransform } from '../utils/chatSteps'
 import {
   CHAT_MAX_BODY_BYTES,
-  createRateLimiter,
+  chatRateLimiter,
   clientAddress,
   readJsonLimited,
   validateChatBody,
@@ -20,8 +20,6 @@ import {
  *
  * @docs https://ai-sdk.dev/providers/ai-sdk-providers/deepseek
  */
-
-const rateLimiter = createRateLimiter()
 
 export type DocsChatMessage = UIMessage<{ currentPage?: string }>
 
@@ -81,7 +79,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Not Found', message: 'Чат «Спросить AI» отключён.' })
   }
 
-  const limit = rateLimiter.hit(clientAddress(
+  const limit = chatRateLimiter.hit(clientAddress(
     getRequestHeader(event, 'x-forwarded-for'),
     event.node.req.socket?.remoteAddress
   ))
