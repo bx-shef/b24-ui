@@ -40,6 +40,55 @@ const panelOpen = computed({
   set: (value: boolean) => (open.value = value)
 })
 
+const minChatWidth = 25
+const maxChatWidth = 50
+const chatWidth = ref(34)
+const dragging = ref(false)
+let dragStart = { x: 0, width: 0 }
+
+function setChatWidth(width: number) {
+  chatWidth.value = Math.min(maxChatWidth, Math.max(minChatWidth, width))
+}
+
+function startResize(event: PointerEvent) {
+  if (!event.isPrimary || event.button !== 0) return
+
+  const handle = event.currentTarget as HTMLElement
+  handle.focus()
+  handle.setPointerCapture(event.pointerId)
+  dragStart = { x: event.clientX, width: chatWidth.value }
+  dragging.value = true
+}
+
+function resizeChat(event: PointerEvent) {
+  const handle = event.currentTarget as HTMLElement
+  if (!handle.hasPointerCapture(event.pointerId)) return
+
+  const direction = getComputedStyle(handle).direction === 'rtl' ? 1 : -1
+  setChatWidth(dragStart.width + direction * (event.clientX - dragStart.x) / window.innerWidth * 100)
+}
+
+function resizeChatWithKey(event: KeyboardEvent) {
+  const handle = event.currentTarget as HTMLElement
+  const rtl = getComputedStyle(handle).direction === 'rtl'
+  const step = event.shiftKey ? 5 : 1
+  const widths = {
+    ArrowLeft: chatWidth.value + (rtl ? -step : step),
+    ArrowRight: chatWidth.value + (rtl ? step : -step),
+    Home: minChatWidth,
+    End: maxChatWidth
+  }
+  const width = widths[event.key as keyof typeof widths]
+  if (typeof width !== 'number') return
+
+  event.preventDefault()
+  setChatWidth(width)
+}
+
+watch(panelOpen, (value) => {
+  if (!value) dragging.value = false
+})
+
 let _skipSync = false
 
 const { messages: chatMessages, status, sendMessage, regenerate, stop, clearError } = useAIChat<DocsChatMessage>({
@@ -262,14 +311,38 @@ function clearMessages() {
 
 <template>
   <B24Sidebar
+    id="docs-chat-sidebar"
     v-model:open="panelOpen"
     side="right"
     title="Спросить AI"
     rail
     breakpoint="xl"
-    :style="{ '--sidebar-width': '26rem' }"
+    :style="{ '--sidebar-width': `${chatWidth}vw` }"
+    :transition="!dragging"
     :b24ui="{ root: 'vsk-chat base-mode bg-(--ui-color-gray-02) dark:bg-(--ui-color-base-black-fixed)', header: '', body: 'scrollbar-thin scrollbar-transparent custom-scrollbar-transparent', actions: 'gap-0.5' }"
   >
+    <template #rail="{ state }">
+      <div
+        v-if="state === 'expanded'"
+        role="separator"
+        tabindex="0"
+        aria-label="Ширина бокового чата"
+        aria-controls="docs-chat-sidebar"
+        aria-orientation="vertical"
+        :aria-valuemin="minChatWidth"
+        :aria-valuemax="maxChatWidth"
+        :aria-valuenow="Math.round(chatWidth)"
+        :aria-valuetext="`${Math.round(chatWidth)}% ширины окна`"
+        class="absolute inset-y-0 start-0 z-20 flex w-4 -translate-x-1/2 touch-none cursor-col-resize select-none items-center justify-center outline-hidden hover:bg-(--ui-color-divider-default) focus-visible:bg-(--ui-color-divider-default) rtl:translate-x-1/2"
+        @pointerdown="startResize"
+        @pointermove="resizeChat"
+        @lostpointercapture="dragging = false"
+        @keydown="resizeChatWithKey"
+      >
+        <span aria-hidden="true" class="h-8 w-1 rounded-full bg-(--ui-color-divider-accent)" />
+      </div>
+    </template>
+
     <template #actions>
       <B24Tooltip v-if="canClear" text="Очистить беседу">
         <B24Button
