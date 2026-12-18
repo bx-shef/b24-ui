@@ -21,7 +21,8 @@ vi.mock('../../docs/server/utils/chatModel', () => ({
 }))
 vi.mock('../../docs/server/utils/chatAvailability', async () => {
   const { resolveChatConfig } = await import('../../docs/server/utils/chatConfig')
-  return { chatConfig: () => resolveChatConfig(state.config) }
+  const { visionConfig } = await import('../../docs/server/utils/playAssistant')
+  return { playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
 })
 vi.mock('ai', () => ({
   ToolLoopAgent: vi.fn(),
@@ -58,7 +59,7 @@ let counter = 0
 function makeEvent(body: string | AsyncIterable<Buffer>, headers: Record<string, string> = {}) {
   counter++
   const req = Object.assign(Readable.from(typeof body === 'string' ? [Buffer.from(body)] : body), { socket: { remoteAddress: `10.0.0.${counter}`, on: vi.fn() } })
-  const res = { on: vi.fn(), writableFinished: false }
+  const res = { on: vi.fn(), off: vi.fn(), writableFinished: false }
   return { headers, responseHeaders: {} as Record<string, unknown>, node: { req, res } } as any
 }
 
@@ -287,5 +288,57 @@ describe('docs chat tools', () => {
     const source = readFileSync(resolve(process.cwd(), 'docs/server/utils/chatTools.ts'), 'utf-8')
 
     expect(source).toMatch(/return truncateToolResult\(await def\.handler\(parsed\.data, \{\}\)\)/)
+  })
+})
+
+describe('Play assistant', () => {
+  const play = async (body: unknown) => {
+    const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+    return post(makeEvent(JSON.stringify(body), { 'content-type': 'application/json' }))
+  }
+  const input = { prompt: 'Окно', code: '<template />' }
+  const image = 'data:image/jpeg;base64,' + Buffer.from('ffd8ffc0000b080001000101011100ffda0008010100003f0000ffd9', 'hex').toString('base64')
+
+  it('can disable Play independently of documentation', async () => {
+    state.config.playAiEnabled = false
+    await expect(play(input)).rejects.toMatchObject({ statusCode: 404 })
+    expect(await status(makeEvent(ok))).toBe(200)
+  })
+
+  it('shares the documentation budget and stops before calling the model', async () => {
+    const headers = { 'x-forwarded-for': '203.0.113.65', 'content-type': 'application/json' }
+    const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+    for (let i = 0; i < 20; i++) expect(await status(makeEvent(ok, headers))).toBe(200)
+    const event = makeEvent(JSON.stringify(input), headers)
+    const provider = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected model call'))
+    try {
+      await expect(post(event)).rejects.toMatchObject({ statusCode: 429 })
+      expect(event.responseHeaders['retry-after']).toBeGreaterThan(0)
+      expect(provider).not.toHaveBeenCalled()
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('sends screenshots only to the configured vision provider and renders local Vue interactions', async () => {
+    const content = JSON.stringify({
+      message: 'Готово',
+      items: [{ type: 'modal', label: 'Открыть', items: [{ type: 'button', label: 'Закрыть', close: true }] }]
+    })
+    const provider = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ choices: [{ message: { content } }] }) })
+    vi.stubGlobal('fetch', provider)
+    try {
+      await expect(play({ ...input, image })).rejects.toMatchObject({ statusCode: 422 })
+      await expect(play({ ...input, image: 'https://example.com/file.jpg' })).rejects.toMatchObject({ statusCode: 400 })
+      expect(provider).not.toHaveBeenCalled()
+      state.config = { playVisionApiKey: 'test', playVisionModel: 'vision', playVisionBaseUrl: 'https://example.com/v1' }
+      const result = await play({ ...input, image })
+      expect(result.code).toContain('<B24Modal v-model:open="open1"')
+      expect(result.code).toContain('@click="open1 = false"')
+      expect(provider.mock.calls[0]![0]).toBe('https://example.com/v1/chat/completions')
+      expect(JSON.parse(provider.mock.calls[0]![1].body).messages[1].content[1].image_url.url).toBe(image)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

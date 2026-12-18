@@ -5,15 +5,20 @@ import { icons as bx24 } from '@bxshefby/icons-json'
 import bitrix24UIPluginVite from '@bxshefby/b24ui-nuxt/vite'
 import { vueOverrides } from './vue-overrides'
 
-const shareIcon = bx24.icons['outline-share']
-if (!shareIcon) throw new Error('The bx24 collection is missing outline-share')
+const replIcons = Object.fromEntries([
+  'outline-share', 'outline-ai-stars', 'outline-close-chat', 'outline-trashcan', 'outline-complete-task-list'
+].map((name) => {
+  const icon = bx24.icons[name]
+  if (!icon) throw new Error(`The bx24 collection is missing ${name}`)
+  return [name, { width: bx24.width, height: bx24.height, ...icon }]
+}))
 
 export default defineConfig({
   // Сборка лежит на /play/ сайта документации (deploy/docs/Dockerfile) под любым NUXT_PUBLIC_BASE_URL,
   // поэтому пути ресурсов относительные: путь сайта в сборку не вшивается.
   base: process.env.NODE_ENV === 'production' ? './' : '/',
   define: {
-    __REPL_SHARE_ICON__: JSON.stringify({ width: bx24.width, height: bx24.height, ...shareIcon })
+    __REPL_ICONS__: JSON.stringify(replIcons)
   },
   plugins: [
     vueOverrides(),

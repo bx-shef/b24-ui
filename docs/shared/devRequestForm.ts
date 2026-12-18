@@ -85,7 +85,7 @@ export const FORM_BACKGROUND = { light: '#ffffff', dark: '#1e2226' } as const
  * Документ для `srcdoc`: официальная вставка формы Битрикс24 (маркер с загрузчиком внутри),
  * плюс пересылка отправки родителю. `null`, если настройка не годится.
  */
-export function buildFormSrcdoc(config: B24FormConfig, theme: 'light' | 'dark'): string | null {
+export function buildFormSrcdoc(config: B24FormConfig, theme: 'light' | 'dark', options: { isolated?: boolean } = {}): string | null {
   if (!isFormConfigValid(config)) {
     return null
   }
@@ -97,6 +97,11 @@ export function buildFormSrcdoc(config: B24FormConfig, theme: 'light' | 'dark'):
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
     + `<style>*{box-sizing:border-box}body{margin:0;padding:0;background-color:${background}}</style>`
     + '<body>'
+    // In an opaque sandbox even checking window.localStorage throws. Let the
+    // official form take its storage-free path without granting origin access.
+    + (options.isolated
+      ? `<script>Object.defineProperties(window,{localStorage:{value:undefined},sessionStorage:{value:undefined}})${close}`
+      : '')
     + `<script data-b24-form="inline/${config.id}/${config.secret}" data-skip-moving="true">`
     + `(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'${config.scriptUrl}');`
     + close

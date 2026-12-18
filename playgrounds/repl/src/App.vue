@@ -1,8 +1,10 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
-import { ref, computed, watchEffect } from 'vue'
+import PlayChat from './components/PlayChat.vue'
+import PlayDevRequest from './components/PlayDevRequest.vue'
+import { ref, computed, nextTick, watch, watchEffect } from 'vue'
 import { Repl, useStore, useVueImportMap } from '@vue/repl'
-import { useClipboard } from '@vueuse/core'
+import { useClipboard, useEventListener } from '@vueuse/core'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import cornflowerUrl from '../../../docs/public/favicon.svg?url'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
@@ -189,6 +191,32 @@ watchEffect(() => {
 })
 
 const { copy, copied } = useClipboard()
+const { copy: copyCode, copied: codeCopied } = useClipboard()
+const chat = ref({ enabled: false, vision: false })
+const open = ref(false)
+watch(open, async (visible) => {
+  await nextTick()
+  if (!visible) document.getElementById('play-chat-toggle')?.focus()
+  else if (window.matchMedia('(width >= 80rem)').matches) document.querySelector<HTMLElement>('#play-chat textarea')?.focus()
+})
+useEventListener(window, 'keydown', (event) => {
+  if (chat.value.enabled && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'i') {
+    event.preventDefault()
+    open.value = !open.value
+  }
+})
+const code = computed(() => store.files[store.mainFile]?.code ?? '')
+fetch('../api/ai/play').then(async (response) => {
+  if (response.ok) chat.value = await response.json()
+}).catch(() => {}) // Static/offline Play still works.
+
+function apply(code: string) {
+  store.setActive(store.mainFile)
+  store.activeFile.code = code
+  store.showOutput = true
+  if (window.matchMedia('(width < 80rem)').matches) open.value = false
+}
+
 function share() {
   copy(location.href)
 }
@@ -214,53 +242,80 @@ const previewOptions = {
 
 <template>
   <B24App :locale="ru">
-    <div class="h-dvh flex flex-col">
-      <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
-        <template #left>
-          <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
-            <img :src="cornflowerUrl" alt="" width="32" height="32">
-          </a>
-        </template>
+    <div class="flex h-dvh">
+      <div class="min-w-0 flex flex-1 flex-col">
+        <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
+          <template #left>
+            <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
+              <img :src="cornflowerUrl" alt="" width="32" height="32">
+            </a>
+          </template>
 
-        <template #right>
-          <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
-            <B24Button
-              aria-label="Поделиться ссылкой"
-              color="air-tertiary-no-accent"
-              :icon="copied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-share'"
-              :disabled="!hasChanged"
-              size="sm"
-              @click="share"
-            />
-          </B24Tooltip>
+          <template #right>
+            <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
+              <B24Button
+                aria-label="Поделиться ссылкой"
+                color="air-tertiary-no-accent"
+                :icon="copied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-share'"
+                :disabled="!hasChanged"
+                size="sm"
+                @click="share"
+              />
+            </B24Tooltip>
 
-          <B24ColorModeButton />
+            <B24Tooltip v-if="chat.enabled" text="Спросить AI" :kbds="['meta', 'I']">
+              <B24Button
+                id="play-chat-toggle"
+                color="air-selection"
+                icon="i-bx24-outline-ai-stars"
+                aria-label="Спросить AI"
+                :aria-expanded="open"
+                @click="open = !open"
+              />
+            </B24Tooltip>
+            <B24ColorModeButton />
 
-          <B24Tooltip text="Открыть на GitHub">
-            <B24Button
-              aria-label="Bitrix24 UI на GitHub"
-              color="air-tertiary-no-accent"
-              to="https://github.com/bx-shef/b24-ui"
-              target="_blank"
-              icon="i-bx24-social-github"
-              size="sm"
-              :b24ui="{ baseLine: '[--ui-btn-icon-size:16px]' }"
-            />
-          </B24Tooltip>
-        </template>
-      </B24Header>
+            <B24Tooltip text="Открыть на GitHub">
+              <B24Button
+                aria-label="Bitrix24 UI на GitHub"
+                color="air-tertiary-no-accent"
+                to="https://github.com/bx-shef/b24-ui"
+                target="_blank"
+                icon="i-bx24-social-github"
+                size="sm"
+                :b24ui="{ baseLine: '[--ui-btn-icon-size:16px]' }"
+              />
+            </B24Tooltip>
+          </template>
+        </B24Header>
 
-      <Repl
-        :store="store"
-        :editor="CodeMirror"
-        :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
-        :split-pane-options="{ codeTogglerText: '< Код', outputTogglerText: 'Результат >' }"
-        :show-compile-output="false"
-        :show-ts-config="false"
-        :show-import-map="false"
-        :clear-console="false"
-        :preview-options="previewOptions"
-        class="flex-1"
+        <div class="relative flex flex-1 min-h-0">
+          <Repl
+            :store="store"
+            :editor="CodeMirror"
+            :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
+            :split-pane-options="{ codeTogglerText: '< Код', outputTogglerText: 'Результат >' }"
+            :show-compile-output="false"
+            :show-ts-config="false"
+            :show-import-map="false"
+            :clear-console="false"
+            :preview-options="previewOptions"
+            class="min-w-0 flex-1"
+          />
+        </div>
+        <footer class="flex flex-wrap items-center gap-2 border-t border-default px-3 py-2">
+          <B24Button size="sm" color="air-secondary-no-accent" :label="codeCopied ? 'Скопировано' : 'Копировать код'" @click="copyCode(code)" />
+          <PlayDevRequest />
+        </footer>
+      </div>
+      <PlayChat
+        v-if="chat.enabled"
+        id="play-chat"
+        v-model:open="open"
+        :code="code"
+        :initial="!hasInitialHash && code === defaultCode"
+        :vision="chat.vision"
+        @apply="apply"
       />
     </div>
   </B24App>

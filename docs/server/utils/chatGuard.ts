@@ -298,3 +298,6 @@ export function safePagePath(path: unknown): string | null {
     ? path
     : null
 }
+
+// Keep the public budget shared between documentation and Play.
+export const chatRateLimiter = createRateLimiter()

@@ -162,3 +162,33 @@ describe('docs dev-request form: проводка', () => {
     expect(page).toMatch(/robots: 'noindex'/)
   })
 })
+
+describe('Play: форма заявки', () => {
+  it('отключает хранилища до загрузки формы только в изолированном окне Play', () => {
+    const html = buildFormSrcdoc(OK, 'light', { isolated: true })!
+    expect(html).toContain('localStorage:{value:undefined}')
+    expect(html).toContain('sessionStorage:{value:undefined}')
+    expect(html.indexOf('Object.defineProperties')).toBeLessThan(html.indexOf('data-b24-form'))
+    expect(buildFormSrcdoc(OK, 'light')).not.toContain('Object.defineProperties')
+  })
+
+  it('использует общую проверку согласия и загрузчик формы внутри модального окна', () => {
+    const component = read('playgrounds/repl/src/components/PlayDevRequest.vue')
+    expect(component).toContain('<B24Modal')
+    expect(component).toContain('label="Запрос на разработку"')
+    expect(component).toContain('icon="i-bx24-outline-complete-task-list"')
+    expect(component).toContain('window.self !== window.top')
+    expect(component).toMatch(/formGate\([^)]+\) !== 'load'[\s\S]*?return[\s\S]*?buildFormSrcdoc\(await response.json\(\), theme, \{ isolated: true \}\)/)
+    expect(component).toContain('sandbox="allow-scripts allow-forms"')
+    expect(component).not.toContain('allow-same-origin')
+    expect(component).toContain('referrerpolicy="no-referrer"')
+    expect(component).toContain(':srcdoc="srcdoc"')
+  })
+
+  it('берёт только публичные поля формы и проверяет их перед выдачей', () => {
+    const route = read('docs/server/api/play/form.get.ts')
+    expect(route).toContain('useRuntimeConfig(event).public')
+    expect(route).toContain('if (!isFormConfigValid(form)) throw')
+    expect(route).toContain('return form')
+  })
+})

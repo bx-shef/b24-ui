@@ -5,9 +5,9 @@ import { createApp } from 'vue'
 import b24UiPlugin from '@bxshefby/b24ui-nuxt/vue-plugin'
 import App from './App.vue'
 
-declare const __REPL_SHARE_ICON__: Parameters<typeof addIcon>[1]
+declare const __REPL_ICONS__: Record<string, Parameters<typeof addIcon>[1]>
 
-addIcon('bx24:outline-share', __REPL_SHARE_ICON__)
+for (const [name, icon] of Object.entries(__REPL_ICONS__)) addIcon(`bx24:${name}`, icon)
 
 const app = createApp(App)
 
