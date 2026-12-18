@@ -9,7 +9,7 @@ const answer = computed(() => getPromoPlaygroundAnswer(props.value, config.publi
 
 <template>
   <ChatMarkdown v-if="answer.text" :value="answer.text" :streaming="streaming" />
-  <div v-if="!streaming && answer.url" class="vsk-chat-card my-2 flex flex-col gap-2">
+  <div v-if="!streaming && answer.url" class="my-2 flex flex-col gap-2">
     <p v-if="'fallback' in answer" class="m-0 text-xs text-description">
       Готовый пример сценария. AI не смог собрать новый.
     </p>
