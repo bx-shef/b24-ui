@@ -6,6 +6,8 @@ navigation.badge: Soon
 keywords:
   - промо
   - шторка
+  - размытие фона
+  - overlayBlur
   - василёк
   - логотип
   - onboarding
@@ -43,9 +45,40 @@ name: 'promo-modal-example'
 ---
 ::
 
-При ширине от 768 CSS-пикселей окно открывается по центру. На более узком экране и в мобильном приложении Битрикс24 оно открывается снизу. В шторке иллюстрация находится над текстом, а кнопки идут друг под другом. [Modal](/docs/components/modal/) · [Drawer](/docs/components/drawer/)
+При ширине от 768 CSS-пикселей окно открывается по центру. На более узком экране и в мобильном приложении Битрикс24 оно открывается снизу. В шторке иллюстрация находится над текстом, а кнопки идут друг под другом.
+
+Общие настройки задайте на `PromoModal`. Например, `overlay-blur="off"` отключит размытие в обоих режимах. В объектах `modal` и `drawer` можно переопределить `overlayBlur` и `dismissible` для каждого режима. Открытием управляет один `v-model:open`. Если изменить ширину при открытом окне, режим сменится при следующем открытии.
 
 ## Примеры {#examples}
+
+### Настройки модального окна {#modal-options}
+
+В `modal` передайте настройки [Modal](/docs/components/modal/). На широком экране откройте окно, закройте его, включите «Размыть фон» и откройте снова. В примере `transition: false` отключает анимацию появления окна. Василёк продолжает вращаться.
+
+[Размытие фона](/docs/components/modal/#overlay-blur) задаёт `overlayBlur`. Значение `auto` учитывает системное ограничение движения, `on` включает размытие, `off` выключает. Также доступны `overlay`, `dismissible`, `scrollable`, `scrollbarThin` и `closeIcon`.
+
+::component-example
+---
+name: 'promo-modal-overlay-example'
+---
+::
+
+### Настройки шторки {#drawer-options}
+
+В `drawer` передайте настройки [Drawer](/docs/components/drawer/). В мобильном примере попробуйте потянуть шторку вниз за текст, затем [за ручку](/docs/components/drawer/#handle-only). Выключите переключатель и откройте шторку снова, чтобы сравнить жесты.
+
+Параметр `handleOnly` разрешает тянуть шторку только за ручку, `handle` управляет её видимостью, `closeThreshold` задаёт порог закрытия. Также доступны `overlay`, `overlayBlur`, `dismissible`, `scrollbarThin` и `closeIcon`.
+
+::component-example
+---
+name: 'promo-modal-drawer-example'
+iframe:
+  title: 'Настройки шторки PromoModal'
+  height: 420
+  class: 'max-w-[390px]'
+iframeMobile: true
+---
+::
 
 ### Действия по кнопкам {#actions}
 
