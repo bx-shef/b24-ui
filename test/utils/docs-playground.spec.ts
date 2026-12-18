@@ -195,7 +195,7 @@ describe('docs playground: интерфейс по-русски', () => {
 
   it('страница песочницы: lang=ru, русский заголовок и описание, закрыта от поиска', () => {
     expect(html).toContain('<html lang="ru"')
-    expect(html).toContain('<title>Песочница — Bitrix24 UI</title>')
+    expect(html).toContain('<title>Песочница — bx-shef UI</title>')
     const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? ''
     expect(description).toMatch(/\p{Script=Cyrillic}/u)
     expect(html).toContain('<meta name="robots" content="noindex"')

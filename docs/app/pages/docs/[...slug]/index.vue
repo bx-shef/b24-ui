@@ -57,15 +57,14 @@ if (!import.meta.prerender) {
 
 const title = page.value?.seo?.title ? page.value.seo.title : page.value?.navigation?.title ? page.value.navigation.title : page.value?.title
 const prefix = page.value?.path.includes('components/') ? 'Компонент ' : page.value?.path.includes('composables/') ? 'Композабл ' : ''
-const suffix = ''
 const description = page.value?.seo?.description ? page.value.seo.description : page.value?.description
 
-const titleSuffix = `${suffix}- Bitrix24 UI${page.value?.framework === 'vue' ? ' для Vue' : ''}`
+const frameworkSuffix = page.value?.framework === 'vue' ? ' для Vue' : ''
 
 useSeoMeta({
-  titleTemplate: `${prefix}%s ${titleSuffix}`,
+  titleTemplate: `${prefix}%s — bx-shef UI${frameworkSuffix}`,
   title,
-  ogTitle: `${prefix}${title} ${titleSuffix}`,
+  ogTitle: `${prefix}${title} - Bitrix24 UI${frameworkSuffix}`,
   description,
   ogDescription: description
 })
@@ -78,7 +77,7 @@ if (import.meta.server) {
   useSchemaOrg([
     defineArticle({
       '@type': 'TechArticle',
-      'headline': `${prefix}${title} ${suffix}`.trim(),
+      'headline': `${prefix}${title}`.trim(),
       'description': description
     }),
     defineBreadcrumb({

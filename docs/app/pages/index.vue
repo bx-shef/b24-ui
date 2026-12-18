@@ -21,14 +21,13 @@ if (import.meta.server) {
 
 useCanonical(`/raw/index.md`)
 
-// Заголовок главной — само название, без «- Bitrix24 UI» (иначе «Bitrix24 UI - Bitrix24 UI»).
-const homeTitle = 'Bitrix24 UI — Vue-компоненты для приложений Битрикс24'
+const homeTitle = 'Vue-компоненты для приложений Битрикс24'
 
 useSeoMeta({
   titleTemplate: '%s',
-  title: homeTitle,
+  title: `bx-shef UI — ${homeTitle}`,
   description: page.value.description,
-  ogTitle: homeTitle,
+  ogTitle: `Bitrix24 UI — ${homeTitle}`,
   ogDescription: page.value.description
 })
 </script>

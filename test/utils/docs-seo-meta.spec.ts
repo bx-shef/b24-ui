@@ -10,14 +10,13 @@ describe('docs SEO meta', () => {
   it('главная не повторяет название в заголовке', () => {
     const home = read('docs/app/pages/index.vue')
     expect(home).toMatch(/titleTemplate: '%s'/)
-    expect(home).not.toMatch(/titleTemplate: '%s - Bitrix24 UI'/)
+    expect(home).toContain('title: `bx-shef UI — ${homeTitle}`')
   })
 
   it('заголовок страниц документации без пробела в конце и двойных пробелов', () => {
     const page = read('docs/app/pages/docs/[...slug]/index.vue')
-    const suffix = page.match(/const titleSuffix = `([^`]*)`/)![1]
-    expect(suffix).toBe('${suffix}- Bitrix24 UI${page.value?.framework === \'vue\' ? \' для Vue\' : \'\'}')
-    expect(page).not.toMatch(/Bitrix24 UI \$\{/)
+    expect(page).toContain('titleTemplate: `${prefix}%s — bx-shef UI${frameworkSuffix}`')
+    expect(page).toContain("const frameworkSuffix = page.value?.framework === 'vue' ? ' для Vue' : ''")
   })
 
   it('og:url совпадает с canonical', () => {
