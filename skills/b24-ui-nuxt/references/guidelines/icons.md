@@ -108,8 +108,9 @@ pnpm add @bxshefby/icons-json
 
 ## Переход со старых компонентов
 
-Проект, где иконки импортируются из `@bitrix24/b24icons-vue`, переводится на имена автоматически: `npx @bxshefby/icons-migrate src`
-(отчёт), затем `--write`. Пошаговый порядок и разбор `manual:`-замечаний — навык `bx24-icons-migration` из пакета
+Для перевода явных импортов из `@bitrix24/b24icons-vue` запустите `npx @bxshefby/icons-migrate app` в типовом Nuxt 4 или
+`npx @bxshefby/icons-migrate src` в типовом Vue/Vite. Если структура проекта отличается, подставьте реальный каталог исходников.
+Первый запуск показывает отчёт. После его проверки повторите команду с `--write`. Пошаговый порядок и разбор `manual:`-замечаний — навык `bx24-icons-migration` из пакета
 `@bxshefby/icons-migrate` (`node_modules/@bxshefby/icons-migrate/skills/bx24-icons-migration/SKILL.md`). Старое имя в новое
 переводит `npx @bxshefby/icons-migrate lookup outline/CheckLIcon`. Пропсы b24-ui принимают и компонент старой библиотеки, поэтому проект
 можно переводить по частям.

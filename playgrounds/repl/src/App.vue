@@ -5,9 +5,6 @@ import { Repl, useStore, useVueImportMap } from '@vue/repl'
 import { useClipboard } from '@vueuse/core'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import cornflowerUrl from '../../../docs/public/favicon.svg?url'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import ShareIcon from '@bitrix24/b24icons-vue/outline/ShareIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import { publicComposables } from '../../../src/imports'
 
@@ -32,8 +29,6 @@ const builtinImportMap = computed(() => ({
     '@bxshefby/b24ui-nuxt/utils/editor': './bitrix24-b24ui.js',
     '@bxshefby/b24ui-nuxt/locale': './bitrix24-b24ui.locale.js',
     '@bxshefby/b24ui-nuxt/composables': './bitrix24-b24ui.js',
-    '@bitrix24/b24icons-vue': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7',
-    '@bitrix24/b24icons-vue/': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7/',
     '@tanstack/charts': 'https://esm.sh/@tanstack/charts@1.5.0',
     '@tanstack/charts/scales/linear': 'https://esm.sh/@tanstack/charts@1.5.0/scales/linear',
     '@tanstack/charts/scales/point': 'https://esm.sh/@tanstack/charts@1.5.0/scales/point',
@@ -232,7 +227,7 @@ const previewOptions = {
             <B24Button
               aria-label="Поделиться ссылкой"
               color="air-tertiary-no-accent"
-              :icon="copied ? CircleCheckIcon : ShareIcon"
+              :icon="copied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-share'"
               :disabled="!hasChanged"
               size="sm"
               @click="share"
@@ -247,7 +242,7 @@ const previewOptions = {
               color="air-tertiary-no-accent"
               to="https://github.com/bx-shef/b24-ui"
               target="_blank"
-              :icon="GitHubIcon"
+              icon="i-bx24-social-github"
               size="sm"
               :b24ui="{ baseLine: '[--ui-btn-icon-size:16px]' }"
             />

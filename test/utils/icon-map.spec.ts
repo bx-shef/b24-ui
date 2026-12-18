@@ -1,29 +1,26 @@
-import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import iconMap from '../../.sync/icon-map.json'
 import { getBundledIcons } from '../../src/utils/dictionary-icons'
-import { dictionaryLegacy, legacyPath, searchGroups } from './dictionary-legacy'
+import dictionary from '../../src/runtime/dictionary/icons'
 
 /**
  * Guards `.sync/icon-map.json`, the table a porter reads when an upstream diff
  * hardcodes a literal `i-lucide-*` name.
  *
- * It exists because the table rots silently. Nothing imports it, nothing
- * renders it, and a wrong entry surfaces only as the wrong glyph in whatever
+ * It exists because the table rots silently. The runtime never reads it,
+ * and a wrong entry surfaces only as the wrong glyph in whatever
  * gets ported next — which is how it came to map `i-lucide-check` to
  * `main/CheckIcon` and `i-lucide-minus` to `actions/Minus20Icon`, where
- * `src/runtime/dictionary/icons.ts` maps those roles to `outline/CheckLIcon`
- * and `actions/Minus30Icon`.
+ * `src/runtime/dictionary/icons.ts` maps those roles to `i-bx24-outline-check-l`
+ * and `i-bx24-actions-minus-30`.
  *
  * What it does NOT guard: whether an entry is still what upstream means today.
  * The derivation below is a point-in-time read of upstream's `src/theme/icons.ts`;
  * if upstream renames a default, every assertion here still passes and the row
  * just goes stale. Re-verification happens when a port touches that key.
  */
-
-const require_ = createRequire(import.meta.url)
 
 const entries = Object.entries(iconMap).filter(([key]) => !key.startsWith('$'))
 
@@ -94,11 +91,11 @@ const DERIVED_FROM_KEY: Record<string, string> = {
  * closed set — a new entry belongs in the dictionary or in `src/`, not here.
  */
 const UNUSED_BY_SRC = new Set([
-  '@bitrix24/b24icons-vue/main/ActivityIcon',
-  '@bitrix24/b24icons-vue/actions/ArrowToTheTopIcon',
-  '@bitrix24/b24icons-vue/main/HomePageIcon',
-  '@bitrix24/b24icons-vue/main/SettingsIcon',
-  '@bitrix24/b24icons-vue/common-b24/UserIcon'
+  'i-bx24-main-activity',
+  'i-bx24-actions-arrow-to-the-top',
+  'i-bx24-main-home-page',
+  'i-bx24-main-settings',
+  'i-bx24-common-b24-user'
 ])
 
 /**
@@ -109,58 +106,55 @@ const UNUSED_BY_SRC = new Set([
  * A closed set too — a new docs literal adds its row here in the same commit.
  */
 const DOCS_EXAMPLES = new Set([
-  '@bitrix24/b24icons-vue/editor/FontSizeIcon',
-  '@bitrix24/b24icons-vue/main/DocumentIcon',
-  '@bitrix24/b24icons-vue/main/OpenBookIcon',
-  '@bitrix24/b24icons-vue/main/PlayCircleIcon',
-  '@bitrix24/b24icons-vue/main/RocketIcon',
-  '@bitrix24/b24icons-vue/main/SettingsIcon',
-  '@bitrix24/b24icons-vue/main/Video1Icon',
-  '@bitrix24/b24icons-vue/main/WindowIcon',
-  '@bitrix24/b24icons-vue/outline/AddPersonIcon',
-  '@bitrix24/b24icons-vue/outline/AlignCenterIcon',
-  '@bitrix24/b24icons-vue/outline/AlignLeftIcon',
-  '@bitrix24/b24icons-vue/outline/AlignRightIcon',
-  '@bitrix24/b24icons-vue/outline/BoldIcon',
-  '@bitrix24/b24icons-vue/outline/BoxIcon',
-  '@bitrix24/b24icons-vue/outline/CalendarIcon',
-  '@bitrix24/b24icons-vue/outline/CardIcon',
-  '@bitrix24/b24icons-vue/outline/CirclePlusIcon',
-  '@bitrix24/b24icons-vue/outline/ClockIcon',
-  '@bitrix24/b24icons-vue/outline/CloudDownloadIcon',
-  '@bitrix24/b24icons-vue/outline/CloudIcon',
-  '@bitrix24/b24icons-vue/outline/ContrastIcon',
-  '@bitrix24/b24icons-vue/outline/DatabaseIcon',
-  '@bitrix24/b24icons-vue/outline/DeliveryIcon',
-  '@bitrix24/b24icons-vue/outline/EditLIcon',
-  '@bitrix24/b24icons-vue/outline/HeadsetIcon',
-  '@bitrix24/b24icons-vue/outline/ItalicIcon',
-  '@bitrix24/b24icons-vue/outline/LinkIcon',
-  '@bitrix24/b24icons-vue/outline/LocationIcon',
-  '@bitrix24/b24icons-vue/outline/LockLIcon',
-  '@bitrix24/b24icons-vue/outline/LogOutIcon',
-  '@bitrix24/b24icons-vue/outline/MailIcon',
-  '@bitrix24/b24icons-vue/outline/MapIcon',
-  '@bitrix24/b24icons-vue/outline/MessageIcon',
-  '@bitrix24/b24icons-vue/outline/MusicIcon',
-  '@bitrix24/b24icons-vue/outline/PaletteIcon',
-  '@bitrix24/b24icons-vue/outline/QuestionIcon',
-  '@bitrix24/b24icons-vue/outline/ShareIcon',
-  '@bitrix24/b24icons-vue/outline/SmileIcon',
-  '@bitrix24/b24icons-vue/outline/ThreePersonsIcon',
-  '@bitrix24/b24icons-vue/outline/UnderlineIcon',
-  '@bitrix24/b24icons-vue/outline/UploadIcon'
+  'i-bx24-editor-font-size',
+  'i-bx24-main-document',
+  'i-bx24-main-open-book',
+  'i-bx24-main-play-circle',
+  'i-bx24-main-rocket',
+  'i-bx24-main-settings',
+  'i-bx24-main-video-1',
+  'i-bx24-main-window',
+  'i-bx24-outline-add-person',
+  'i-bx24-outline-align-center',
+  'i-bx24-outline-align-left',
+  'i-bx24-outline-align-right',
+  'i-bx24-outline-bold',
+  'i-bx24-outline-box',
+  'i-bx24-outline-calendar',
+  'i-bx24-outline-card',
+  'i-bx24-outline-circle-plus',
+  'i-bx24-outline-clock',
+  'i-bx24-outline-cloud-download',
+  'i-bx24-outline-cloud',
+  'i-bx24-outline-contrast',
+  'i-bx24-outline-database',
+  'i-bx24-outline-delivery',
+  'i-bx24-outline-edit-l',
+  'i-bx24-outline-headset',
+  'i-bx24-outline-italic',
+  'i-bx24-outline-link',
+  'i-bx24-outline-location',
+  'i-bx24-outline-lock-l',
+  'i-bx24-outline-log-out',
+  'i-bx24-outline-mail',
+  'i-bx24-outline-map',
+  'i-bx24-outline-message',
+  'i-bx24-outline-music',
+  'i-bx24-outline-palette',
+  'i-bx24-outline-question',
+  'i-bx24-outline-share',
+  'i-bx24-outline-smile',
+  'i-bx24-outline-three-persons',
+  'i-bx24-outline-underline',
+  'i-bx24-outline-upload'
 ])
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf-8')
 
-/** Semantic key -> the `@bitrix24/b24icons-vue` component of the exact icon the dictionary resolves it to (`@bxshefby/icons-json` `legacy`). */
-const dictionaryRoles = dictionaryLegacy()
-
-// The map uses legacy paths as references to exact variants. The runtime
-// bundles the same icons by collection name, including file types and loaders.
-const iconGroups = searchGroups()
-const usedInSrc = new Set(getBundledIcons().map(name => legacyPath(name.slice('bx24-'.length), iconGroups)))
+const dictionaryRoles = new Map(Object.entries(dictionary)
+  .filter(([, icon]) => typeof icon === 'string' && icon.startsWith('i-bx24-')))
+const usedInSrc = new Set(getBundledIcons().map(name => `i-${name}`))
+const collection = JSON.parse(read('node_modules/@bxshefby/icons-json/icons.json'))
 
 describe('icon-map', () => {
   it('parses a non-trivial map', () => {
@@ -191,11 +185,10 @@ describe('icon-map', () => {
     expect([...new Set(keys.filter((key, index) => keys.indexOf(key) !== index))]).toEqual([])
   })
 
-  it.each(entries)('%s resolves to a real icon', (_key, path) => {
-    // Catches an icons-package upgrade that renames or drops a component: the
-    // map would otherwise keep pointing at it until someone ported a commit
-    // that used it. `resolve` only locates the file; it does not load it.
-    expect(() => require_.resolve(path)).not.toThrow()
+  it.each(entries)('%s resolves to a bx24 icon', (_key, name) => {
+    expect(name).toMatch(/^i-bx24-[a-z0-9-]+$/)
+    const icon = name.slice('i-bx24-'.length)
+    expect(Object.hasOwn(collection.icons, icon) || Object.hasOwn(collection.aliases ?? {}, icon)).toBe(true)
   })
 
   it('gives every derived name the icon its semantic key resolves to', () => {
