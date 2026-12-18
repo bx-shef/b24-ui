@@ -2,6 +2,7 @@ import { defineMarkdownComponent } from '@comark/vue'
 import { defineComarkPlugin } from '@comark/vue/parse'
 import shiki from '@comark/vue/plugins/shiki'
 import security from '@comark/vue/plugins/security'
+import { isSameOriginPlaygroundLink } from '../../utils/playground'
 
 // Ответ модели — недоверенный текст. Атрибут `style` убираем целиком: через него можно наложить на страницу
 // произвольное оформление (перекрыть интерфейс, подгрузить внешний ресурс через `url()`). Так же `srcset`
@@ -16,6 +17,8 @@ const stripStyle = defineComarkPlugin(() => ({
         delete attrs.style
         delete attrs.srcset
         delete attrs.ping
+        // Только проверенный генератор чата может создать ссылку на исполняемый пример.
+        if (typeof attrs.href === 'string' && isSameOriginPlaygroundLink(attrs.href, location.href)) delete attrs.href
       }
       for (const child of node.slice(2)) visit(child)
     }

@@ -3,7 +3,9 @@ import { join, resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { addVueImports } from '../../docs/app/utils/vue-imports'
 import { inflateSync } from 'node:zlib'
-import { getPlaygroundBase, getPlaygroundUrl } from '../../docs/app/utils/playground'
+import { getPlaygroundBase, getPlaygroundUrl, isSameOriginPlaygroundLink } from '../../docs/app/utils/playground'
+import { getPromoPlaygroundAnswer } from '../../docs/app/utils/promo-playground'
+import { compileStyle, compileTemplate, parse } from 'vue/compiler-sfc'
 
 const root = process.cwd()
 const read = (path: string) => readFileSync(resolve(root, path), 'utf-8')
@@ -14,6 +16,49 @@ function decode(url: string): string {
   const files = JSON.parse(inflateSync(Buffer.from(hash, 'base64')).toString('utf-8'))
   return files['App.vue']
 }
+
+describe('chat promo playground', () => {
+  const svg = { title: 'Результат', description: 'Готово', shapes: [{ d: 'M 30 30 L 130 30 L 80 110 Z', fill: 'gradient', motion: 'reveal', delay: 0.4 }] }
+  const answer = (data: unknown) => `Готово.\n\n\`\`\`json b24-promo-preview\n${JSON.stringify(data)}\n\`\`\``
+
+  it('compiles an App.vue with an open promo modal and scoped animation', () => {
+    const parsedAnswer = getPromoPlaygroundAnswer(answer(svg), { baseUrl: '/ui' })
+    expect(parsedAnswer.text).toBe('Готово.')
+    expect(parsedAnswer.url).toMatch(/^\/ui\/play\/\?view=preview#/)
+    const source = decode(parsedAnswer.url!)
+    expect(source).toContain('default-open')
+    const { descriptor, errors } = parse(source)
+    expect(errors).toEqual([])
+    expect(descriptor.script || descriptor.scriptSetup).toBeNull()
+    expect(compileTemplate({ source: descriptor.template!.content, filename: 'App.vue', id: 'promo' }).errors).toEqual([])
+    const style = compileStyle({ source: descriptor.styles[0]!.content, filename: 'App.vue', id: 'promo', scoped: true })
+    expect(style.errors).toEqual([])
+    expect(style.code).toContain('animation-name: reveal-promo')
+    expect(style.code).toContain('@keyframes reveal-promo')
+  })
+
+  it('does not publish an incomplete or invalid preview or accept a model-provided URL', () => {
+    expect(getPromoPlaygroundAnswer('Готовлю.\n```json b24-promo-preview\n{', {})).toEqual({ text: 'Готовлю.', requested: true, url: null })
+    expect(getPromoPlaygroundAnswer(answer({ ...svg, shapes: [{ d: svg.shapes[0]!.d, fill: 'url(https://example.com/x)' }] }), {}).url).toBeNull()
+    expect(getPromoPlaygroundAnswer(answer({ ...svg, shapes: [{ d: 'MZ', fill: '#123456' }] }), {}).url).toBeNull()
+    expect(getPromoPlaygroundAnswer('[Открыть](https://example.com/play/)', {})).toMatchObject({ requested: false, url: null })
+  })
+
+  it('blocks links from chat markdown to executable playground paths on the same site', () => {
+    const page = 'https://docs.example.com/ui/docs/'
+    expect(isSameOriginPlaygroundLink('../play/#example', page)).toBe(true)
+    expect(isSameOriginPlaygroundLink('/ui/%70lay/index.html#example', page)).toBe(true)
+    expect(isSameOriginPlaygroundLink('/ui/docs/promo-modal/', page)).toBe(false)
+  })
+
+  it('treats dialogue labels as text and does not insert expressions or attributes', () => {
+    const payload = { ...svg, title: '"><template v-for="x in content">{{x}}</template>' }
+    const source = decode(getPromoPlaygroundAnswer(answer(payload), {}).url!)
+    expect(source).toContain('&quot;&gt;&lt;template')
+    expect(source).not.toContain('<template v-for')
+    expect(parse(source).errors).toEqual([])
+  })
+})
 
 describe('docs playground: адрес — свой сайт', () => {
   it('сайт в корне домена — путь без домена', () => {
