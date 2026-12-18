@@ -385,6 +385,7 @@ export default defineNuxtConfig({
     // Чат «Спросить AI» (docs/server/api/ai.post.ts). Ключ — только на сервере: NUXT_DEEPSEEK_API_KEY.
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
+    playAiEnabled: true,
     playVisionApiKey: '',
     playVisionModel: '',
     playVisionBaseUrl: 'https://api.openai.com/v1',

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, useTemplateRef } from 'vue'
 
-const props = defineProps<{ code: string, vision: boolean }>()
+const props = defineProps<{ code: string, vision: boolean, initial: boolean }>()
 const emit = defineEmits<{ apply: [code: string], close: [] }>()
 const messages = ref<{ user: boolean, text: string }[]>([])
 const log = useTemplateRef('log')
@@ -10,7 +10,19 @@ const prompt = ref('')
 const image = ref('')
 const busy = ref(false)
 const error = ref('')
-const undo = ref<{ before: string, after: string }>()
+type Revision = { before: string, after: string }
+const undo = ref<Revision>()
+const proposal = ref<Revision>()
+
+function apply(revision: Revision) {
+  if (revision.before !== props.code) {
+    error.value = 'Код изменился. Повторите запрос.'
+  } else {
+    undo.value = revision
+    emit('apply', revision.after)
+  }
+  proposal.value = undefined
+}
 
 async function attach(file?: File) {
   if (!file || busy.value) return
@@ -51,7 +63,7 @@ function paste(event: ClipboardEvent) {
 }
 
 async function send() {
-  if (busy.value || (!prompt.value.trim() && !image.value)) return
+  if (proposal.value || busy.value || (!prompt.value.trim() && !image.value)) return
   const before = props.code
   const text = prompt.value.trim() || 'Собери интерфейс по скриншоту'
   busy.value = true
@@ -76,12 +88,13 @@ async function send() {
       return
     }
     if (result.code) {
-      undo.value = { before, after: result.code }
-      emit('apply', result.code)
+      const revision = { before, after: result.code }
+      if (props.initial || undo.value?.after === before) apply(revision)
+      else proposal.value = revision
     }
     messages.value.push({ user: true, text: image.value ? `📎 ${text}` : text }, { user: false, text: result.message })
     prompt.value = ''
-    image.value = ''
+    if (result.code) image.value = ''
     await nextTick()
     log.value?.scrollTo(0, log.value.scrollHeight)
   } catch {
@@ -110,8 +123,19 @@ async function send() {
       <p v-for="(entry, index) in messages" :key="index" :class="entry.user && 'rounded-lg bg-elevated p-3'">
         {{ entry.text }}
       </p>
+      <div v-if="proposal" class="space-y-2">
+        <p>Новый макет заменит весь App.vue. Пользовательская логика и компоненты могут исчезнуть.</p>
+        <details>
+          <summary>Посмотреть код</summary>
+          <pre class="overflow-auto text-xs">{{ proposal.after }}</pre>
+        </details>
+        <div class="flex flex-wrap gap-2">
+          <B24Button label="Применить" size="sm" @click="apply(proposal)" />
+          <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="proposal = undefined" />
+        </div>
+      </div>
       <B24Button
-        v-if="undo && code === undo.after"
+        v-else-if="undo && code === undo.after"
         label="Вернуть прежний код"
         size="sm"
         color="air-secondary-no-accent"
@@ -144,7 +168,7 @@ async function send() {
         <input ref="picker" type="file" hidden accept="image/png,image/jpeg,image/webp" @change="attach(picker?.files?.[0]); picker!.value = ''">
         <B24Button label="Скриншот" color="air-secondary-no-accent" :disabled="busy" @click="picker?.click()" />
       </template>
-      <B24Button label="Отправить" :loading="busy" :disabled="busy || (!prompt.trim() && !image)" @click="send" />
+      <B24Button label="Отправить" :loading="busy" :disabled="!!proposal || busy || (!prompt.trim() && !image)" @click="send" />
     </div>
   </aside>
 </template>

@@ -14,3 +14,7 @@ export function chatConfig(event: H3Event) {
 export function playVisionConfig(event: H3Event) {
   return visionConfig(useRuntimeConfig(event))
 }
+
+export function playEnabled(event: H3Event) {
+  return String(useRuntimeConfig(event).playAiEnabled) === 'true'
+}

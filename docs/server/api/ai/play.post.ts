@@ -1,8 +1,9 @@
-import { chatConfig, playVisionConfig } from '../../utils/chatAvailability'
+import { chatConfig, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
 import { chatRateLimiter, clientAddress, readJsonLimited } from '../../utils/chatGuard'
 import { playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
 
 export default defineEventHandler(async (event) => {
+  if (!playEnabled(event)) throw createError({ statusCode: 404 })
   const chat = chatConfig(event)
   const vision = playVisionConfig(event)
   if (!chat.enabled && !vision.enabled) throw createError({ statusCode: 404 })
@@ -27,11 +28,17 @@ export default defineEventHandler(async (event) => {
   const content = input.image
     ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: input.image } }]
     : text
+  const controller = new AbortController()
+  const { res } = event.node
+  const cancel = () => {
+    if (!res.writableFinished) controller.abort()
+  }
+  res.on('close', cancel)
   try {
     const response = await fetch(`${config.baseURL.replace(/\/$/, '')}/chat/completions`, {
       method: 'POST',
       redirect: 'error',
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]),
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.apiKey}` },
       body: JSON.stringify({
         model: config.model,
@@ -45,5 +52,7 @@ export default defineEventHandler(async (event) => {
     return renderPlayAnswer(result.choices[0].message.content)
   } catch {
     throw createError({ statusCode: 502 })
+  } finally {
+    res.off('close', cancel)
   }
 })

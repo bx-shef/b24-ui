@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import PlayChat from './components/PlayChat.vue'
 import { DEV_REQUEST_URL } from '../../../docs/shared/devRequest'
-import { ref, computed, watchEffect } from 'vue'
+import { ref, computed, nextTick, watch, watchEffect } from 'vue'
 import { Repl, useStore, useVueImportMap } from '@vue/repl'
 import { useClipboard } from '@vueuse/core'
 import CodeMirror from '@vue/repl/codemirror-editor'
@@ -194,6 +194,10 @@ const { copy, copied } = useClipboard()
 const { copy: copyCode, copied: codeCopied } = useClipboard()
 const chat = ref({ enabled: false, vision: false })
 const open = ref(false)
+watch(open, async (visible) => {
+  await nextTick()
+  document.querySelector<HTMLElement>(visible ? '#play-chat textarea' : '#play-chat-toggle')?.focus()
+})
 const code = computed(() => store.files[store.mainFile]?.code ?? '')
 fetch('../api/ai/play').then(async (response) => {
   if (response.ok) chat.value = await response.json()
@@ -283,7 +287,9 @@ const previewOptions = {
         <PlayChat
           v-if="chat.enabled"
           v-show="open"
+          id="play-chat"
           :code="code"
+          :initial="!hasInitialHash && code === defaultCode"
           :vision="chat.vision"
           @apply="apply"
           @close="open = false"
@@ -293,6 +299,7 @@ const previewOptions = {
         <B24Button size="sm" color="air-secondary-no-accent" :label="codeCopied ? 'Скопировано' : 'Копировать код'" @click="copyCode(code)" />
         <B24Button
           v-if="chat.enabled"
+          id="play-chat-toggle"
           size="sm"
           color="air-primary-copilot"
           label="Спросить AI"

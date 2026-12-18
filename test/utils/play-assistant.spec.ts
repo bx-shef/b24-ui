@@ -18,6 +18,20 @@ describe('Play', () => {
     expect(compiled.code).toContain('B24Button')
   })
 
+  it('counts modal nodes independently of Vue slot indentation', () => {
+    let item: unknown = { type: 'text', label: 'OK' }
+    for (let i = 0; i < 7; i++) item = { type: 'modal', label: 'Open', items: [item] }
+    expect(render([item])).toContain('open7')
+    expect(() => render([{ type: 'card', items: [item] }])).toThrow()
+  })
+
+  it('checks screenshot dimensions before sending to the model', () => {
+    const jpeg = (width: string) => 'data:image/jpeg;base64,' + Buffer.from(`ffd8ffc0000b080001${width}01011100ffda0008010100003f0000ffd9`, 'hex').toString('base64')
+    const input = { code: '', prompt: 'test' }
+    expect(playRequest({ ...input, image: jpeg('0640') })).toBeDefined()
+    expect(playRequest({ ...input, image: jpeg('0641') })).toBeUndefined()
+  })
+
   it('rejects unexpected nodes, large trees, invalid attachments and oversized context', () => {
     expect(() => render([{ type: 'iframe' }])).toThrow()
     expect(() => render(Array.from({ length: 81 }, () => ({ type: 'button' })))).toThrow()

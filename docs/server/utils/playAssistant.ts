@@ -6,6 +6,28 @@ export const playInstructions = `Собери интерфейс Bitrix24 UI д�
 card, row, column, grid (2 колонки) — контейнеры с items; title, text, badge, button, input, textarea, checkbox, switch, separator — элементы с label (для поля это подсказка).
 modal — кнопка label, открывающая окно с title и items в теле. Кнопка с close:true внутри закрывает окно. pulse:true на button включает анимацию. Цвета кнопок: primary, secondary, success, danger. До 80 узлов, 8 уровней. Не добавляй код или HTML в подписи.`
 
+// Canvas emits baseline JPEG. Read frame dimensions before forwarding untrusted uploads.
+function smallJpeg(bytes: Buffer) {
+  if (bytes.at(-2) !== 0xFF || bytes.at(-1) !== 0xD9) return false
+  let framed = false
+  for (let i = 2; i + 4 < bytes.length;) {
+    if (bytes[i] !== 0xFF) return false
+    const marker = bytes[i + 1]!
+    const size = bytes.readUInt16BE(i + 2)
+    if (size < 2 || i + 2 + size > bytes.length - 2) return false
+    if (marker === 0xDA) return framed && size >= 8
+    if (marker === 0xC0) {
+      if (framed || size < 11 || bytes[i + 4] !== 8) return false
+      const height = bytes.readUInt16BE(i + 5)
+      const width = bytes.readUInt16BE(i + 7)
+      if (!width || !height || width > 1600 || height > 1600) return false
+      framed = true
+    } else if (marker !== 0xC4 && marker !== 0xDB && marker !== 0xDD && marker < 0xE0) return false
+    i += size + 2
+  }
+  return false
+}
+
 export function playRequest(body: unknown) {
   if (!body || typeof body !== 'object') return
   const { prompt, code, image, history = '' } = body as Record<string, unknown>
@@ -17,7 +39,7 @@ export function playRequest(body: unknown) {
     // Only inline JPEG from the resize step. Never ask the provider to fetch a URL.
     if (typeof image !== 'string' || image.length > 800000 || !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(image)) return
     const bytes = Buffer.from(image.slice(23), 'base64')
-    if (bytes.at(-2) !== 0xFF || bytes.at(-1) !== 0xD9) return
+    if (!smallJpeg(bytes)) return
   }
   return { prompt, code, image, history }
 }
@@ -41,13 +63,13 @@ export function renderPlayAnswer(raw: string) {
 
   let count = 0
   const refs: string[] = []
-  function group(items: unknown, depth: number, modal?: string): string {
+  function group(items: unknown, depth: number, modal?: string, indent = 2): string {
     if (!Array.isArray(items) || !items.length || depth > 8) throw new Error('Invalid group')
-    const pad = '  '.repeat(depth)
+    const pad = '  '.repeat(indent)
     return items.map((item) => {
       if (++count > 80) throw new Error('Too many nodes')
       const text = label(item.label ?? '')
-      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal)}\n${pad}</${tag}>`
+      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1)}\n${pad}</${tag}>`
       switch (item.type) {
         case 'row': return nested('div', ' class="flex flex-wrap items-center gap-3"')
         case 'column': return nested('div', ' class="flex flex-col gap-3"')
@@ -72,7 +94,7 @@ export function renderPlayAnswer(raw: string) {
           return `${pad}<B24Modal v-model:open="${name}" title="${label(item.title ?? item.label)}">
 ${pad}  <B24Button label="${text}" />
 ${pad}  <template #body>
-${group(item.items, depth + 2, name)}
+${group(item.items, depth + 1, name, indent + 2)}
 ${pad}  </template>
 ${pad}</B24Modal>`
         }
@@ -80,7 +102,7 @@ ${pad}</B24Modal>`
       }
     }).join('\n')
   }
-  const content = group(answer.items, 2)
+  const content = group(answer.items, 1)
   const script = refs.length ? `<script setup lang="ts">\nimport { ref } from 'vue'\n\n${refs.join('\n')}\n</script>\n\n` : ''
   const code = `${script}<template>\n  <div class="space-y-4 p-4">\n${content}\n  </div>\n</template>`
   if (code.length > 20000) throw new Error('Too much code')
@@ -91,5 +113,5 @@ export function visionConfig(config: Record<string, unknown>) {
   const apiKey = String(config.playVisionApiKey ?? '').trim()
   const model = String(config.playVisionModel ?? '').trim()
   const baseURL = String(config.playVisionBaseUrl ?? '').trim()
-  return { enabled: !!(apiKey && model && baseURL), apiKey, model, baseURL }
+  return { enabled: !!(apiKey && model && URL.canParse(baseURL) && new URL(baseURL).protocol === 'https:'), apiKey, model, baseURL }
 }
