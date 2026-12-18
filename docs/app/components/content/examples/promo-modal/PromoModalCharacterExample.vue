@@ -2,7 +2,7 @@
   <B24PromoModal
     title="Проект создан"
     description="Теперь можно пригласить коллег и распределить задачи."
-    primary-label="Понятно"
+    :actions="[{ label: 'Понятно', color: 'air-primary' }]"
   >
     <slot>
       <B24Button label="Показать свою анимацию" />

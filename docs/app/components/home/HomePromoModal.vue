@@ -51,6 +51,11 @@ async function copyPrompt() {
   }
 }
 
+const actions = [
+  { label: 'Скопировать промпт', color: 'air-primary' as const, onClick: copyPrompt },
+  { label: 'Закрыть', color: 'air-tertiary-no-accent' as const }
+]
+
 function openChatDraft() {
   draft.value = { text: prompt.value, append: true }
   chatOpen.value = true
@@ -81,9 +86,7 @@ function openChatDraft() {
           <div class="mt-2 flex flex-wrap gap-2">
             <PromoModalCharacterExample
               v-if="selected.id === 'success'"
-              primary-label="Скопировать промпт"
-              secondary-label="Закрыть"
-              @primary="copyPrompt"
+              :actions="actions"
             >
               <B24Button label="Открыть демо" color="air-primary" />
             </PromoModalCharacterExample>
@@ -91,9 +94,7 @@ function openChatDraft() {
               v-else
               :title="selected.title"
               :description="selected.description"
-              primary-label="Скопировать промпт"
-              secondary-label="Закрыть"
-              @primary="copyPrompt"
+              :actions="actions"
             >
               <B24Button label="Открыть демо" color="air-primary" />
               <template v-if="selected.id === 'announcement'" #character>

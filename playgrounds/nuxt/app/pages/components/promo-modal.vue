@@ -8,10 +8,10 @@ const action = ref('')
       title="Итоги встречи готовы"
       subtitle="Осталось проверить задачи"
       description="Помощник собрал договорённости и предложил ответственных. Проверьте список перед отправкой команде."
-      primary-label="Проверить задачи"
-      secondary-label="Позже"
-      @primary="action = 'primary'"
-      @secondary="action = 'secondary'"
+      :actions="[
+        { label: 'Проверить задачи', color: 'air-primary', onClick: () => action = 'Задачи' },
+        { label: 'Позже', color: 'air-tertiary-no-accent', onClick: () => action = 'Позже' }
+      ]"
     >
       <B24Button label="Открыть окно" color="air-primary" />
     </B24PromoModal>

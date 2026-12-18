@@ -3,6 +3,7 @@ import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/promo-modal'
 import type { ComponentConfig } from '../types/tv'
+import type { ButtonProps } from './Button.vue'
 import type { ModalProps } from './Modal.vue'
 
 type PromoModal = ComponentConfig<typeof theme, AppConfig, 'promoModal'>
@@ -12,16 +13,18 @@ export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen'
   title: string
   subtitle?: string
   description?: string
-  primaryLabel?: string
-  secondaryLabel?: string
+  /** Buttons displayed below the message. */
+  actions?: (ButtonProps & {
+    /** Close the dialog on click unless the event is prevented. Defaults to true. */
+    closeOnClick?: boolean
+  })[]
   class?: any
   b24ui?: PromoModal['slots']
 }
 
 export interface PromoModalEmits {
   'update:open': [open: boolean]
-  'primary': []
-  'secondary': []
+  'close:prevent': []
   'after:leave': []
 }
 
@@ -132,6 +135,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
       body: b24ui.panelBody({ class: props.b24ui?.panelBody })
     }"
     @update:open="open = $event"
+    @close:prevent="emits('close:prevent')"
   >
     <template v-if="slots.default" #default>
       <Primitive ref="trigger" as-child>
@@ -189,10 +193,14 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
                 <p aria-hidden="true">{{ props.description }}</p>
               </slot>
             </div>
-            <div v-if="slots.actions || props.primaryLabel || props.secondaryLabel" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
+            <div v-if="slots.actions || props.actions?.length" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
               <slot name="actions" :close="close">
-                <B24Button v-if="props.primaryLabel" :label="props.primaryLabel" color="air-primary" @click="emits('primary'); close()" />
-                <B24Button v-if="props.secondaryLabel" :label="props.secondaryLabel" color="air-tertiary-no-accent" @click="emits('secondary'); close()" />
+                <B24Button
+                  v-for="({ closeOnClick, ...action }, index) in props.actions"
+                  :key="index"
+                  v-bind="action"
+                  @click="closeOnClick !== false && !$event.defaultPrevented && close()"
+                />
               </slot>
             </div>
           </slot>

@@ -23,8 +23,10 @@ describe('PromoModal', () => {
     title: 'Meeting notes',
     subtitle: 'Review your tasks',
     description: 'Check the list before sharing.',
-    primaryLabel: 'Review',
-    secondaryLabel: 'Later'
+    actions: [
+      { label: 'Review', color: 'air-primary' as const },
+      { label: 'Later', color: 'air-tertiary-no-accent' as const }
+    ]
   }
 
   renderEach(PromoModal, [
@@ -35,12 +37,38 @@ describe('PromoModal', () => {
     }]
   ])
 
-  it.each(['primary', 'secondary'] as const)('emits %s and closes', async (action) => {
-    const wrapper = await mountSuspended(PromoModal, { props, attachTo: document.body })
+  it.each([0, 1])('calls only action %i and closes once', async (index) => {
+    const actions = props.actions.map(action => ({ ...action, onClick: vi.fn() }))
+    const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions }, attachTo: document.body })
     const buttons = wrapper.findAll('[data-slot="root"] [data-slot="actions"] button')
-    await buttons[action === 'primary' ? 0 : 1]!.trigger('click')
-    expect(wrapper.emitted(action)).toHaveLength(1)
+    await buttons[index]!.trigger('click')
+    expect(actions[index]!.onClick).toHaveBeenCalledOnce()
+    expect(actions[1 - index]!.onClick).not.toHaveBeenCalled()
     expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it('respects closeOnClick and preventDefault for individual actions', async () => {
+    const click = vi.fn()
+    const actions = [
+      { label: 'Preview', closeOnClick: false, onClick: click },
+      { label: 'Validate', onClick: [click, (event: MouseEvent) => event.preventDefault()] },
+      { label: 'Done' }
+    ]
+    const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions }, attachTo: document.body })
+    const buttons = wrapper.findAll('[data-slot="actions"] button')
+    await buttons[0]!.trigger('click')
+    await buttons[1]!.trigger('click')
+    expect(click).toHaveBeenCalledTimes(2)
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+    await buttons[2]!.trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it('forwards prevented dismissal from the modal', async () => {
+    const wrapper = await mountSuspended(PromoModal, { props: { ...props, dismissible: false }, attachTo: document.body })
+    wrapper.getComponent(Modal).vm.$emit('close:prevent')
+    expect(wrapper.emitted('close:prevent')).toHaveLength(1)
+    expect(wrapper.emitted('update:open')).toBeUndefined()
   })
 
   it('opens from the trigger without a model', async () => {
@@ -65,10 +93,9 @@ describe('PromoModal', () => {
     expect(wrapper.get('[data-slot="character"]').classes()).toContain('overflow-clip')
     expect(wrapper.find('[data-slot="subtitle"]').exists()).toBe(slot === 'actions')
     expect(wrapper.find('[data-slot="root"] [data-slot="actions"]').exists()).toBe(slot === 'actions')
-    expect(wrapper.findAll('button').map(button => button.text())).not.toContain(props.primaryLabel)
+    expect(wrapper.findAll('button').map(button => button.text())).not.toContain(props.actions[0]!.label)
     await wrapper.get('.custom').trigger('click')
     expect(wrapper.emitted('update:open')).toEqual([[false]])
-    expect(wrapper.emitted('primary')).toBeUndefined()
   })
 
   it('replaces the complete illustration through the character slot', async () => {
@@ -167,6 +194,8 @@ describe('PromoModal', () => {
       })
       const drawer = wrapper.getComponent(Drawer)
       expect(drawer.props('dismissible')).toBe(false)
+      drawer.vm.$emit('close:prevent')
+      expect(wrapper.emitted('close:prevent')).toHaveLength(1)
       expect(mounted).toHaveBeenCalledTimes(1)
       // Ignore a close request, then accept a close and interrupt it by reopening.
       await wrapper.get('button[data-slot="close"]').trigger('click')
