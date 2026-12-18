@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { NO_ANSWER_TEXT, createDsmlFilter, dsmlStripTransform } from '../../docs/server/utils/chatSteps'
+import { NO_ANSWER_TEXT, createDsmlFilter, dsmlStripTransform, toolIntroTransform } from '../../docs/server/utils/chatSteps'
 
 /** Вызов инструмента, записанный текстом (DeepSeek DSML, bx-shef/b24-ui#116): в ответ пользователю не попадает. */
 
@@ -51,7 +51,7 @@ describe('поток: фильтр на text-delta по блокам', () => {
     const stream = new ReadableStream({ start(c) {
       parts.forEach(p => c.enqueue(p))
       c.close()
-    } }).pipeThrough(dsmlStripTransform()())
+    } }).pipeThrough(dsmlStripTransform()()).pipeThrough(toolIntroTransform()())
     const reader = stream.getReader()
     for (;;) {
       const { done, value } = await reader.read()
@@ -60,6 +60,28 @@ describe('поток: фильтр на text-delta по блокам', () => {
     }
     return out
   }
+
+  const block = (text: string) => [
+    { type: 'text-start', id: 'a' },
+    ...chunked(text, 2).map(delta => ({ type: 'text-delta', id: 'a', text: delta })),
+    { type: 'text-end', id: 'a' }
+  ]
+
+  it.each(['tool-call', 'tool-input-start'])('скрывает вводную только перед %s', async (type) => {
+    const intro = block("I'll look at the PromoModal documentation and its examples.")
+    const rest = [{ type, id: 'call' }, { type: 'finish-step' }, ...block('Пример для Vue')]
+    const start = intro[0]
+    const end = intro.at(-1)
+    expect(await pipe([...intro, ...rest])).toEqual([start, end, ...rest])
+    expect(await pipe([...intro.slice(0, -1), rest[0], end])).toEqual([start, rest[0], end])
+    expect(await pipe(intro)).toEqual(intro)
+    expect(await pipe([...intro, { type: 'finish-step' }])).toEqual([...intro, { type: 'finish-step' }])
+  })
+
+  it.each(['Итоги поиска', 'Let me check. Here is the answer.', 'I will check `foo`', 'I will find ' + 'a'.repeat(250)])('сохраняет содержательный ответ %s', async (text) => {
+    const parts = [...block(text), { type: 'tool-call' }]
+    expect(await pipe(parts)).toEqual(parts)
+  })
 
   it('чужие части идут как есть, текст чистится, запасная фраза — перед text-end', async () => {
     const out = await pipe([

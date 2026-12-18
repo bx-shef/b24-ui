@@ -121,7 +121,7 @@ describe('docs chat route', () => {
     expect(last.instructions).toContain(options.instructions)
     expect(last.instructions).toContain(FINAL_STEP_NOTE)
     // в потоке — фильтр разметки вызовов перед сглаживанием
-    expect(state.responses.at(-1)).toMatchObject({ experimental_transform: [expect.any(Function), undefined] })
+    expect(state.responses.at(-1)).toMatchObject({ experimental_transform: [expect.any(Function), expect.any(Function), undefined] })
   })
 
   it.each(['', '   ', undefined])('is off without a key (%j): 404 and the provider is never built', async (key) => {
