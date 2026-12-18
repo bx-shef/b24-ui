@@ -20,6 +20,15 @@ links:
   - label: GitHub
     iconName: GitHubIcon
     to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/PromoModal.vue
+  - label: Modal
+    iconName: Bitrix24Icon
+    to: /docs/components/modal/
+  - label: Drawer
+    iconName: Bitrix24Icon
+    to: /docs/components/drawer/
+  - label: Button
+    iconName: Bitrix24Icon
+    to: /docs/components/button/
 ---
 
 ## Использование {#usage}
