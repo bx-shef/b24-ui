@@ -11,6 +11,7 @@ import { isPromoPlaygroundAnswer } from '../../utils/promo-playground'
 import { findPromoScenario } from '../../utils/promo-scenarios'
 
 const input = ref('')
+const maxPromptLength = 2000
 
 const config = useRuntimeConfig()
 const toast = useToast()
@@ -156,7 +157,7 @@ function sendNext() {
 
 function onSubmit() {
   const text = input.value.trim()
-  if (!text) {
+  if (!text || dictating.value) {
     return
   }
 
@@ -266,8 +267,10 @@ function devRequestOf(part: ToolPart) {
 }
 
 const busy = computed(() => status.value === 'submitted' || status.value === 'streaming')
+const { isAvailable: dictationAvailable, dictating, isStopping: dictationStopping, toggle: toggleDictation, message: dictationMessage } = useChatDictation(input, computed(() => panelOpen.value && !busy.value), maxPromptLength)
 
 function askQuestion(question: string) {
+  if (dictating.value) return
   input.value = question
   onSubmit()
 }
@@ -485,7 +488,8 @@ function clearMessages() {
             size="sm"
             autofocus
             :rows="2"
-            maxlength="2000"
+            :maxlength="maxPromptLength"
+            :disabled="dictating"
             :b24ui="{
               root: '',
               body: '*:p-0! *:rounded-none! *:text-base!'
@@ -494,14 +498,30 @@ function clearMessages() {
             @send="onSend"
           >
             <template #footer>
-              <p class="flex-1 text-xs text-dimmed">
-                Ответы формирует AI по документации и могут содержать ошибки.
+              <p role="status" class="flex-1 text-xs text-dimmed">
+                {{ dictationMessage || 'Ответы формирует AI по документации и могут содержать ошибки.' }}
               </p>
+
+              <B24Tooltip
+                v-if="dictationAvailable"
+                :text="dictating ? 'Остановить диктовку' : 'Диктовать. Браузер может передать речь своему сервису распознавания.'"
+              >
+                <B24Button
+                  type="button"
+                  size="sm"
+                  color="air-tertiary"
+                  :icon="dictating ? 'i-bx24-outline-stop-l' : 'i-bx24-outline-microphone-on'"
+                  :aria-label="dictating ? 'Остановить диктовку' : 'Диктовать'"
+                  :disabled="busy || dictationStopping"
+                  class="shrink-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+                  @click="toggleDictation"
+                />
+              </B24Tooltip>
 
               <B24ChatPromptSubmit
                 size="sm"
                 :status="status"
-                :disabled="!input.trim()"
+                :disabled="dictating || !input.trim()"
                 @stop="stop()"
                 @reload="regenerate()"
               />
