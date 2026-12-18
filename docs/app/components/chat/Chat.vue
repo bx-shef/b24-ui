@@ -3,7 +3,7 @@ import type { ToolUIPart, DynamicToolUIPart } from 'ai'
 import { DefaultChatTransport, isToolUIPart, isReasoningUIPart, isTextUIPart, getToolName } from 'ai'
 import { useChat as useAIChat } from '@ai-sdk/vue'
 import { useMemoize } from '@vueuse/core'
-import type { ChatPromptQueueItem, IconProp } from '@bxshefby/b24ui-nuxt'
+import type { IconProp } from '@bxshefby/b24ui-nuxt'
 import { getTextFromMessage, isPartStreaming, isToolStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
 import type { DocsChatMessage } from '~~/server/api/ai.post'
 import { devRequestFromPart } from '~~/shared/devRequest'
@@ -16,7 +16,7 @@ const maxPromptLength = 2000
 const config = useRuntimeConfig()
 const toast = useToast()
 const { track } = useAnalytics()
-const { open, messages, pending, currentPage, draft } = useChat()
+const { open, messages, queue, currentPage, draft } = useChat()
 
 // Вопрос из ссылки или промпт — в поле ввода, без отправки.
 watch(draft, (value) => {
@@ -132,15 +132,15 @@ const { messages: chatMessages, status, sendMessage, regenerate, stop, clearErro
 
 const canClear = computed(() => messages.value.length > 0)
 
-// Сообщения, отправленные во время ответа, ждут здесь: `B24ChatPrompt` ставит отправку в очередь, пока чат занят,
-// а AI SDK иначе начал бы второй запрос рядом с текущим. Вопрос в очереди помнит страницу, с которой его задали.
-const queue = ref<ChatPromptQueueItem[]>([])
+const busy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 
 watch(() => queue.value.length, () => {
   for (const item of queue.value) {
     item.currentPage ??= currentPage.value
   }
-})
+
+  if (!busy.value) sendNext()
+}, { immediate: true })
 
 function send(text: string, page: string) {
   track('AI Chat Message Sent')
@@ -151,7 +151,7 @@ function send(text: string, page: string) {
 function sendNext() {
   const next = queue.value.shift()
   if (next) {
-    send(next.text.trim(), next.currentPage)
+    send(next.text.trim(), next.currentPage ?? currentPage.value)
   }
 }
 
@@ -180,35 +180,10 @@ function onSend() {
   }
 }
 
-// Синхронизация внешних сообщений (поиск → чат, «Объяснить с AI») с экземпляром чата.
-// Если последнее — от пользователя, ответ запрашивается автоматически.
-// _skipSync не даёт циклу замкнуться, когда onFinish пишет обратно в общий ref.
+// Запись из другой вкладки обновляет историю, но не отправляет вопрос
+// и не подменяет сообщения, пока эта вкладка получает ответ.
 watch(messages, (newMessages) => {
-  if (_skipSync) return
-
-  // Вопрос из палитры поиска во время ответа ждёт в очереди: синхронизация перезапустила бы ответ на полуслове
-  const last = newMessages.at(-1)
-  if (last?.role === 'user' && (status.value === 'submitted' || status.value === 'streaming')) {
-    pending.value = false
-    queue.value.push({ text: getTextFromMessage(last), currentPage: last.metadata?.currentPage ?? currentPage.value })
-    return
-  }
-
-  chatMessages.value = newMessages
-  if (chatMessages.value.at(-1)?.role === 'user') {
-    pending.value = false
-    regenerate()
-  }
-})
-
-// Вопрос, заданный до создания панели (первое открытие из поиска или «Объяснить с AI»), уже лежит в
-// начальных сообщениях, и наблюдатель выше его прихода не видел. Только он: висящий вопрос пользователя
-// из прошлой сессии не должен уходить сам при каждой загрузке.
-onMounted(() => {
-  if (pending.value) {
-    pending.value = false
-    regenerate()
-  }
+  if (!_skipSync && !busy.value) chatMessages.value = newMessages
 })
 
 type ToolPart = ToolUIPart | DynamicToolUIPart
@@ -266,7 +241,6 @@ function devRequestOf(part: ToolPart) {
   return devRequestFromPart(getToolName(part), part)
 }
 
-const busy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 const { isAvailable: dictationAvailable, dictating, isStopping: dictationStopping, toggle: toggleDictation, message: dictationMessage } = useChatDictation(input, computed(() => panelOpen.value && !busy.value), maxPromptLength)
 
 function askQuestion(question: string) {
