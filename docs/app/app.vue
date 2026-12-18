@@ -2,6 +2,7 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { ToasterProps } from '@bxshefby/b24ui-nuxt'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
+import { useElementSize } from '@vueuse/core'
 import { consentScript } from './utils/yandex-metrika'
 
 const route = useRoute()
@@ -13,6 +14,7 @@ const base = runtimeConfig.app.baseURL.replace(/\/$/, '')
 const consent = consentScript(runtimeConfig.public.yandexMetrikaId, base)
 
 const { enabled: chatEnabled, open: chatOpen } = useChat()
+const { width: contentWidth } = useElementSize(useTemplateRef('site-content'))
 // Панель чата (AI SDK и её интерфейс) монтируется при первом открытии: обычный просмотр документации
 // не скачивает её код. Состояние «открыто» хранится, поэтому оставленная открытой панель монтируется при загрузке.
 const chatSeen = ref(false)
@@ -63,6 +65,7 @@ provide('navigation', rootNavigation)
 
     <div class="flex">
       <div
+        ref="site-content"
         class="flex-1 min-w-0"
         :class="[
           route.path.startsWith('/docs/') && 'root'
@@ -74,7 +77,7 @@ provide('navigation', rootNavigation)
       >
         <template v-if="!route.path.startsWith('/examples')">
           <Banner />
-          <Header />
+          <Header :available-width="contentWidth" />
         </template>
 
         <div id="main-content" tabindex="-1" class="vsk-main-target">
