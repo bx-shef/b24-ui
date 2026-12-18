@@ -34,7 +34,7 @@ const prompt = computed(() => [
   `Сценарий анимации — ${selected.value.motion}`,
   'Создай BrandMark.vue для слота #character компонента B24PromoModal. Используй Vue 3, встроенный SVG и CSS @keyframes без зависимостей. Прозрачный фон, viewBox="0 0 240 216", ширина 100%, поля от 4%. Проверь обе темы при ширине 160 и 256 px.',
   'Один запуск на 3,6 секунды без звука и текста. Задай aria-hidden="true". По умолчанию покажи финальный кадр, включай движение только при prefers-reduced-motion: no-preference.',
-  'Верни код BrandMark.vue и короткий пример подключения через #character.'
+  'Верни код BrandMark.vue и короткий пример подключения через #character. Напомни проверить наличие B24PromoModal в установленной версии @bxshefby/b24ui-nuxt.'
 ].join('\n\n'))
 
 function selectVariant(variant: (typeof variants)[number]) {

@@ -40,7 +40,7 @@ name: 'promo-modal-example'
 
 ## Примеры {#examples}
 
-Перед использованием примеров проверьте, что установленная версия `@bxshefby/b24ui-nuxt` содержит `B24PromoModal`.
+У PromoModal стоит метка `Soon`. Проверьте, что ваша версия `@bxshefby/b24ui-nuxt` содержит `B24PromoModal`.
 
 ### Свои кнопки или весь блок {#custom-content}
 

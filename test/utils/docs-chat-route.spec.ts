@@ -93,6 +93,10 @@ describe('docs chat route', () => {
     const body = JSON.stringify({ ...JSON.parse(ok), framework })
     expect(await status(makeEvent(body))).toBe(200)
     const { instructions } = vi.mocked(ToolLoopAgent).mock.calls[0]![0]
+    const vue = 'плагин Vite, Vue Router и vite.config.ts'
+    const nuxt = 'модули Nuxt, автоимпорт, app.config.ts'
+    expect(instructions).toContain(framework === 'vue' ? vue : nuxt)
+    expect(instructions).not.toContain(framework === 'vue' ? nuxt : vue)
     expect(instructions).toContain('bx-shef/b24-ui')
     expect(instructions).toContain('@bxshefby/b24ui-nuxt')
     expect(instructions).toContain('с первого слова отвечай по-русски')
