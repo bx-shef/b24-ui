@@ -6,6 +6,8 @@ const action = ref('')
   <div class="flex flex-wrap items-center gap-3 p-6">
     <B24PromoModal
       title="Итоги встречи готовы"
+      :modal="{ overlayBlur: 'off', transition: false }"
+      :drawer="{ overlayBlur: 'on', handleOnly: true }"
       subtitle="Осталось проверить задачи"
       description="Помощник собрал договорённости и предложил ответственных. Проверьте список перед отправкой команде."
       :actions="[
