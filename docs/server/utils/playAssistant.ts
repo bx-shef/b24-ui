@@ -34,8 +34,9 @@ function smallJpeg(bytes: Buffer) {
 
 export function playRequest(body: unknown) {
   if (!body || typeof body !== 'object') return
-  const { prompt, code, image, history = '', explain = false } = body as Record<string, unknown>
+  const { prompt, code, image, tags = [], history = '', explain = false } = body as Record<string, unknown>
   if (typeof explain !== 'boolean' || (explain && image !== undefined)
+    || !Array.isArray(tags) || tags.length > 64 || tags.some(tag => typeof tag !== 'string')
     || typeof history !== 'string' || history.length > 4000
     || typeof prompt !== 'string' || !prompt.trim() || prompt.length > CHAT_MAX_USER_TEXT
     || typeof code !== 'string' || code.length > 20000) return
@@ -46,7 +47,7 @@ export function playRequest(body: unknown) {
     const bytes = Buffer.from(image.slice(23), 'base64')
     if (!smallJpeg(bytes)) return
   }
-  return { prompt, code, image, history, explain }
+  return { prompt, code, image, history, explain, tags }
 }
 
 // The model never supplies Vue expressions, component names, CSS or event handlers.
