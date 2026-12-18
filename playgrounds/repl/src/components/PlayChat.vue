@@ -16,6 +16,7 @@ type Revision = { before: string, after: string }
 const undo = ref<Revision>()
 const proposal = ref<Revision>()
 
+const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
 const blocked = computed(() => !!proposal.value || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
 
 function apply(revision: Revision) {
@@ -29,28 +30,37 @@ function apply(revision: Revision) {
 }
 
 async function attach(file?: File) {
-  if (!file || busy.value) return
+  if (!props.vision || !file || busy.value) return
   error.value = ''
   image.value = ''
-  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+  if (!imageTypes.includes(file.type) || file.size > 10 * 1024 * 1024) {
     error.value = 'Выберите PNG, JPEG или WebP до 10 МБ.'
     return
   }
   busy.value = true
   try {
     const bitmap = await createImageBitmap(file)
-    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height))
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale))
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale))
-    const ctx = canvas.getContext('2d')!
-    ctx.fillStyle = 'white'
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-    bitmap.close()
-    const data = canvas.toDataURL('image/jpeg', 0.85)
-    if (data.length > 800000) error.value = 'Снимок слишком большой. Обрежьте его и попробуйте снова.'
-    else image.value = data
+    try {
+      const canvas = document.createElement('canvas')
+      const ctx = canvas.getContext('2d')!
+      // Dense screenshots can exceed the transport limit even after the first resize.
+      for (const maxSide of [1600, 1200, 960, 720]) {
+        const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+        ctx.fillStyle = 'white'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+        const data = canvas.toDataURL('image/jpeg', 0.85)
+        if (data.length <= 800000) {
+          image.value = data
+          return
+        }
+      }
+      error.value = 'Снимок слишком большой. Обрежьте его и попробуйте снова.'
+    } finally {
+      bitmap.close()
+    }
   } catch {
     error.value = 'Не удалось прочитать изображение.'
   } finally {
@@ -68,9 +78,10 @@ function clear() {
 }
 
 function paste(event: ClipboardEvent) {
-  const file = event.clipboardData?.files[0]
+  if (!props.vision || !event.clipboardData) return
+  const file = Array.from(event.clipboardData.files).find(item => imageTypes.includes(item.type))
   if (file) {
-    event.preventDefault()
+    if (!event.clipboardData.getData('text/plain')) event.preventDefault()
     attach(file)
   }
 }
@@ -83,14 +94,15 @@ function submitImage(event: KeyboardEvent) {
   }
 }
 
-async function send(explain = false) {
+async function send(question?: string) {
+  const explain = !!question
   if (explain ? proposal.value || busy.value : blocked.value) return
   const before = props.code
-  const text = explain ? 'Объясни текущий пример и предложи улучшения' : prompt.value.trim() || 'Собери интерфейс по скриншоту'
+  const text = question || prompt.value.trim() || 'Собери интерфейс по скриншоту'
   busy.value = true
   error.value = ''
   try {
-    const history = messages.value.slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-4000)
+    const history = explain ? '' : messages.value.slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-4000)
     const response = await fetch('../api/ai/play', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -171,17 +183,17 @@ async function send(explain = false) {
         size="sm"
         color="air-secondary-no-accent"
         :disabled="busy || !!proposal || !code.trim()"
-        @click="send(true)"
+        @click="send('Объясни текущий пример и предложи улучшения')"
       />
-      <div v-if="!messages.length" class="flex flex-wrap gap-2">
+      <div v-if="example && !messages.length" class="flex flex-wrap gap-2">
         <B24Button
-          v-for="idea in example?.ideas ?? ['Собери кнопку с модальным окном']"
+          v-for="idea in example.ideas"
           :key="idea"
           :label="idea"
           size="sm"
           color="air-tertiary"
           :disabled="busy"
-          @click="prompt = idea"
+          @click="send(idea)"
         />
       </div>
       <p v-for="(entry, index) in messages" :key="index" class="whitespace-pre-line" :class="entry.user && 'rounded-lg bg-elevated p-3'">
@@ -215,7 +227,7 @@ async function send(explain = false) {
       <B24Button label="Убрать" size="sm" :disabled="busy" @click="image = ''" />
     </div>
     <p class="text-xs text-description">
-      Запрос, код App.vue{{ vision ? ' и приложенный снимок' : '' }} получит AI-сервис. Удалите секреты и личные данные.
+      Запрос, код App.vue{{ vision ? ' и приложенный снимок' : '' }} получит AI-сервис. Удалите секреты и личные данные. Используйте только доверенные примеры.
     </p>
     <B24ChatPrompt
       v-model="prompt"
@@ -234,20 +246,26 @@ async function send(explain = false) {
     >
       <template #footer>
         <div class="flex w-full justify-between gap-2">
-          <B24Button label="Прикрепить скриншот" size="sm" color="air-secondary-no-accent" :disabled="busy" @click="picker?.click()" />
+          <B24Button label="Прикрепить скриншот" size="sm" color="air-secondary-no-accent" :disabled="busy || !vision" @click="picker?.click()" />
           <B24Button label="Отправить" size="sm" :loading="busy" :disabled="blocked" @click="send()" />
         </div>
       </template>
     </B24ChatPrompt>
-    <p class="text-xs text-description">
+    <p v-if="vision" class="text-xs text-description">
       PNG, JPEG или WebP до 10 МБ · Ctrl+V / ⌘V
     </p>
-    <p v-if="!vision" role="status" class="text-xs">
-      Распознавание отключено. Снимок останется на устройстве.
-      <span v-if="image">Уберите его, чтобы отправить текст.</span>
+    <p v-else role="status" class="text-xs">
+      Распознавание отключено. Пока можно отправить только текст.
     </p>
   </B24Sidebar>
-  <input ref="picker" type="file" hidden accept="image/png,image/jpeg,image/webp" @change="attach(picker?.files?.[0]); picker!.value = ''">
+  <input
+    v-if="vision"
+    ref="picker"
+    type="file"
+    hidden
+    :accept="imageTypes.join(',')"
+    @change="attach(picker?.files?.[0]); picker!.value = ''"
+  >
 </template>
 
 <style>

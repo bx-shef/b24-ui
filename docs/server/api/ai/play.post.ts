@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
   const config = input.image || !chat.enabled ? vision : chat
   if (!config.enabled) throw createError({ statusCode: 422 })
 
-  const text = JSON.stringify({ history: input.history, prompt: input.prompt, currentApp: input.code })
+  const text = JSON.stringify({ history: input.explain ? undefined : input.history, prompt: input.prompt, currentApp: input.code })
   const content = input.image
     ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: input.image } }]
     : text

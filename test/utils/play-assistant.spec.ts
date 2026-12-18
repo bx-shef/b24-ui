@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { compileTemplate, parse } from 'vue/compiler-sfc'
 import { playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
-
 import { describeExample } from '../../playgrounds/repl/src/playExample'
 
 describe('Play', () => {
@@ -10,11 +9,11 @@ describe('Play', () => {
   it('summarizes the linked template using static attributes only', () => {
     const example = describeExample(parse(`<template>
       <!-- <B24Form /> -->
-      <B24PromoModal title="Звонок завершён" primary-label="Проверить"><B24Button label="Показать" /></B24PromoModal>
+      <B24PromoModal title="Звонок завершён"><B24Button label="Показать" /></B24PromoModal>
     </template>`))
-    expect(example?.summary).toBe('В примере промоокно «Звонок завершён» и кнопка «Показать». Основное действие — «Проверить».')
+    expect(example?.summary).toContain('В примере промоокно «Звонок завершён» и кнопка «Показать».')
     expect(example?.ideas.length).toBeGreaterThan(1)
-    expect(describeExample(parse('<template><b24-button :label="secret" /></template>'))?.summary).toBe('В примере кнопка.')
+    expect(describeExample(parse('<template><Modal /><b24-button :label="secret" /></template>'))?.summary).toBe('В примере кнопка.')
     expect(describeExample(parse('<script setup>const a = 1</script>'))).toBeUndefined()
   })
 

@@ -328,9 +328,10 @@ describe('Play assistant', () => {
       await expect(play({ ...input, explain: true, image })).rejects.toMatchObject({ statusCode: 400 })
       await expect(play({ ...input, explain: 'true' })).rejects.toMatchObject({ statusCode: 400 })
       expect(provider).not.toHaveBeenCalled()
-      await expect(play({ ...input, code, explain: true })).resolves.toEqual({ message: 'Кнопка' })
+      await expect(play({ ...input, code, explain: true, history: 'previous image' })).resolves.toEqual({ message: 'Кнопка' })
       const { messages } = JSON.parse(String(provider.mock.calls[0]![1]!.body))
       expect(messages[0].content).toContain('Объясни пример')
+      expect(JSON.parse(messages[1].content)).not.toHaveProperty('history')
       expect(JSON.parse(messages[1].content).currentApp).toBe(code)
     } finally {
       provider.mockRestore()
