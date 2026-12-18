@@ -16,22 +16,33 @@ try {
   const first = await context.newPage()
   const second = await context.newPage()
   const requests = []
+  let storedWhileWaiting
+  let active = 0
+  let maxActive = 0
 
   await context.addInitScript(() => localStorage.setItem('chat-open', 'true'))
   await context.route('**/api/ai/status', route => route.fulfill({ json: { enabled: true } }))
   await context.route('**/api/ai', async (route) => {
     const origin = route.request().frame().page() === first ? 'first' : 'second'
-    requests.push(origin)
+    const question = route.request().postDataJSON().messages.at(-1).parts[0].text
+    const number = requests.push({ origin, question })
+    maxActive = Math.max(maxActive, ++active)
+    const answer = `Ответ QA ${origin} ${number}`
+
     // При регрессии вторая вкладка успевает ответить, пока первая ещё ждёт.
     if (origin === 'first') await setTimeout(1000)
+    if (origin === 'first' && number <= 2 && storedWhileWaiting === undefined) {
+      storedWhileWaiting = await second.evaluate(() => JSON.parse(localStorage.getItem('chat-messages') ?? '[]'))
+    }
 
     const events = [
-      { type: 'start', messageId: `reply-${origin}` },
+      { type: 'start', messageId: `reply-${number}` },
       { type: 'text-start', id: 'text' },
-      { type: 'text-delta', id: 'text', delta: `Ответ QA ${origin}` },
+      { type: 'text-delta', id: 'text', delta: answer },
       { type: 'text-end', id: 'text' },
       { type: 'finish', finishReason: 'stop' }
     ]
+    active--
     await route.fulfill({
       headers: { 'Content-Type': 'text/event-stream', 'x-vercel-ai-ui-message-stream': 'v1' },
       body: events.map(event => `data: ${JSON.stringify(event)}\n\n`).join('') + 'data: [DONE]\n\n'
@@ -48,15 +59,31 @@ try {
 
   for (const page of [first, second]) {
     const chat = page.locator('aside.vsk-chat')
-    await chat.getByText('Ответ QA first', { exact: true }).waitFor()
+    await chat.getByText(/^Ответ QA first \d+$/).first().waitFor()
   }
 
-  assert.deepEqual(requests, ['first'], 'Один вопрос должна отправить только первая вкладка')
+  assert.deepEqual(requests.map(request => request.origin), ['first'], 'Один вопрос должна отправить только первая вкладка')
+  assert.deepEqual(storedWhileWaiting, [], 'Незавершённый вопрос ещё не попадает в общую историю')
   for (const page of [first, second]) {
     const answers = page.locator('aside.vsk-chat [data-slot="content"]').filter({ hasText: 'Ответ QA' })
-    assert.deepEqual(await answers.allTextContents(), ['Ответ QA first'])
+    assert.deepEqual(await answers.allTextContents(), ['Ответ QA first 1'])
   }
-  console.log('Один запрос и один ответ в обеих вкладках')
+
+  const chat = first.locator('aside.vsk-chat')
+  const input = chat.getByPlaceholder('Спросите о Bitrix24 UI…')
+  await input.fill('Первый вопрос')
+  await input.press('Enter')
+
+  const queuedInput = chat.getByPlaceholder('Добавьте вопрос в очередь…')
+  for (const question of ['Второй вопрос', 'Третий вопрос']) {
+    await queuedInput.fill(question)
+    await queuedInput.press('Enter')
+  }
+
+  await chat.getByText('Ответ QA first 4', { exact: true }).waitFor()
+  assert.deepEqual(requests.slice(1).map(request => request.question), ['Первый вопрос', 'Второй вопрос', 'Третий вопрос'])
+  assert.equal(maxActive, 1, 'Чат отправляет следующий вопрос после завершения предыдущего запроса')
+  console.log('Один ответ в обеих вкладках. Вопросы из очереди отправлены последовательно.')
 } finally {
   await browser.close()
 }

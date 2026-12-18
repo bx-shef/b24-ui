@@ -95,7 +95,7 @@ watch(panelOpen, (value) => {
 let _skipSync = false
 
 const { messages: chatMessages, status, sendMessage, regenerate, stop, clearError } = useAIChat<DocsChatMessage>({
-  messages: messages.value,
+  messages: [...messages.value],
   transport: new DefaultChatTransport<DocsChatMessage>({
     api: `${config.public.baseUrl}/api/ai`,
     body: () => ({ framework: framework.value })
@@ -123,14 +123,14 @@ const { messages: chatMessages, status, sendMessage, regenerate, stop, clearErro
       const reply: DocsChatMessage = { ...message, parts: [...message.parts, { type: 'text', text: '' }] }
       chatMessages.value = [...history.filter(entry => entry.id !== reply.id), reply]
     }
-    messages.value = chatMessages.value
+    messages.value = [...chatMessages.value]
     nextTick(() => {
       _skipSync = false
     })
   }
 })
 
-const canClear = computed(() => messages.value.length > 0)
+const canClear = computed(() => chatMessages.value.length > 0)
 
 const busy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 
@@ -145,7 +145,8 @@ watch(() => queue.value.length, () => {
 function send(text: string, page: string) {
   track('AI Chat Message Sent')
 
-  sendMessage({ text, metadata: { currentPage: page } })
+  // Готовое текстовое сообщение переводит SDK в submitted без ожидания обработки файлов.
+  sendMessage({ role: 'user', parts: [{ type: 'text', text }], metadata: { currentPage: page } })
 }
 
 function sendNext() {
@@ -183,7 +184,7 @@ function onSend() {
 // Запись из другой вкладки обновляет историю, но не отправляет вопрос
 // и не подменяет сообщения, пока эта вкладка получает ответ.
 watch(messages, (newMessages) => {
-  if (!_skipSync && !busy.value) chatMessages.value = newMessages
+  if (!_skipSync && !busy.value) chatMessages.value = [...newMessages]
 })
 
 type ToolPart = ToolUIPart | DynamicToolUIPart
