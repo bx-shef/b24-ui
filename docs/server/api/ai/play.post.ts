@@ -1,6 +1,6 @@
 import { chatConfig, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
 import { chatRateLimiter, clientAddress, readJsonLimited } from '../../utils/chatGuard'
-import { playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
+import { explainInstructions, playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
 
 export default defineEventHandler(async (event) => {
   if (!playEnabled(event)) throw createError({ statusCode: 404 })
@@ -42,14 +42,14 @@ export default defineEventHandler(async (event) => {
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.apiKey}` },
       body: JSON.stringify({
         model: config.model,
-        messages: [{ role: 'system', content: playInstructions }, { role: 'user', content }],
+        messages: [{ role: 'system', content: input.explain ? explainInstructions : playInstructions }, { role: 'user', content }],
         response_format: { type: 'json_object' },
         max_tokens: 4096
       })
     })
     if (!response.ok) throw new Error('Model unavailable')
     const result = await response.json()
-    return renderPlayAnswer(result.choices[0].message.content)
+    return renderPlayAnswer(result.choices[0].message.content, input.explain)
   } catch {
     throw createError({ statusCode: 502 })
   } finally {

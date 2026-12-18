@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { nextTick, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useTemplateRef } from 'vue'
 
-const props = defineProps<{ code: string, vision: boolean, initial: boolean }>()
+defineOptions({ inheritAttrs: false })
+const props = defineProps<{ code: string, example?: { summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string] }>()
 const messages = ref<{ user: boolean, text: string }[]>([])
@@ -14,6 +15,8 @@ const error = ref('')
 type Revision = { before: string, after: string }
 const undo = ref<Revision>()
 const proposal = ref<Revision>()
+
+const blocked = computed(() => !!proposal.value || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
 
 function apply(revision: Revision) {
   if (revision.before !== props.code) {
@@ -66,7 +69,7 @@ function clear() {
 
 function paste(event: ClipboardEvent) {
   const file = event.clipboardData?.files[0]
-  if (props.vision && file) {
+  if (file) {
     event.preventDefault()
     attach(file)
   }
@@ -80,10 +83,10 @@ function submitImage(event: KeyboardEvent) {
   }
 }
 
-async function send() {
-  if (proposal.value || busy.value || (!prompt.value.trim() && !image.value)) return
+async function send(explain = false) {
+  if (explain ? proposal.value || busy.value : blocked.value) return
   const before = props.code
-  const text = prompt.value.trim() || 'Собери интерфейс по скриншоту'
+  const text = explain ? 'Объясни текущий пример и предложи улучшения' : prompt.value.trim() || 'Собери интерфейс по скриншоту'
   busy.value = true
   error.value = ''
   try {
@@ -91,7 +94,7 @@ async function send() {
     const response = await fetch('../api/ai/play', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ history, prompt: text, code: before, image: image.value || undefined }),
+      body: JSON.stringify({ history, prompt: text, code: before, explain, image: explain ? undefined : image.value || undefined }),
       signal: AbortSignal.timeout(95000)
     })
     if (!response.ok) {
@@ -105,14 +108,16 @@ async function send() {
       error.value = 'За время ответа код изменился. Отправьте запрос ещё раз.'
       return
     }
-    if (result.code) {
+    if (!explain && result.code) {
       const revision = { before, after: result.code }
       if (props.initial || undo.value?.after === before) apply(revision)
       else proposal.value = revision
     }
-    messages.value.push({ user: true, text: image.value ? `📎 ${text}` : text }, { user: false, text: result.message })
-    prompt.value = ''
-    if (result.code) image.value = ''
+    messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message })
+    if (!explain) {
+      prompt.value = ''
+      if (result.code) image.value = ''
+    }
     await nextTick()
     log.value?.scrollTo(0, log.value.scrollHeight)
   } catch {
@@ -125,6 +130,7 @@ async function send() {
 
 <template>
   <B24Sidebar
+    v-bind="$attrs"
     v-model:open="open"
     :inert="!open"
     side="right"
@@ -159,15 +165,26 @@ async function send() {
       </B24Tooltip>
     </template>
     <div ref="log" role="log" class="min-h-0 flex-1 space-y-3 overflow-y-auto text-sm wrap-anywhere">
-      <p>Опишите интерфейс{{ vision ? ' или вставьте скриншот' : '' }}. Помощник заменит App.vue и покажет результат.</p>
+      <p>{{ example?.summary || 'Могу разобрать текущий App.vue или собрать новый интерфейс.' }}</p>
       <B24Button
-        v-if="!messages.length"
-        label="Кнопка с модальным окном"
+        label="Разобрать пример с AI"
         size="sm"
         color="air-secondary-no-accent"
-        @click="prompt = 'Собери кнопку «Создать» с модальным окном и полем имени'"
+        :disabled="busy || !!proposal || !code.trim()"
+        @click="send(true)"
       />
-      <p v-for="(entry, index) in messages" :key="index" :class="entry.user && 'rounded-lg bg-elevated p-3'">
+      <div v-if="!messages.length" class="flex flex-wrap gap-2">
+        <B24Button
+          v-for="idea in example?.ideas ?? ['Собери кнопку с модальным окном']"
+          :key="idea"
+          :label="idea"
+          size="sm"
+          color="air-tertiary"
+          :disabled="busy"
+          @click="prompt = idea"
+        />
+      </div>
+      <p v-for="(entry, index) in messages" :key="index" class="whitespace-pre-line" :class="entry.user && 'rounded-lg bg-elevated p-3'">
         {{ entry.text }}
       </p>
       <div v-if="proposal" class="space-y-2">
@@ -213,19 +230,24 @@ async function send() {
       variant="outline"
       @paste="paste"
       @keydown="submitImage"
-      @submit="send"
+      @submit="send()"
     >
       <template #footer>
         <div class="flex w-full justify-between gap-2">
-          <template v-if="vision">
-            <input ref="picker" type="file" hidden accept="image/png,image/jpeg,image/webp" @change="attach(picker?.files?.[0]); picker!.value = ''">
-            <B24Button label="Скриншот" color="air-secondary-no-accent" :disabled="busy" @click="picker?.click()" />
-          </template>
-          <B24Button label="Отправить" :loading="busy" :disabled="!!proposal || busy || (!prompt.trim() && !image)" @click="send" />
+          <B24Button label="Прикрепить скриншот" size="sm" color="air-secondary-no-accent" :disabled="busy" @click="picker?.click()" />
+          <B24Button label="Отправить" size="sm" :loading="busy" :disabled="blocked" @click="send()" />
         </div>
       </template>
     </B24ChatPrompt>
+    <p class="text-xs text-description">
+      PNG, JPEG или WebP до 10 МБ · Ctrl+V / ⌘V
+    </p>
+    <p v-if="!vision" role="status" class="text-xs">
+      Распознавание отключено. Снимок останется на устройстве.
+      <span v-if="image">Уберите его, чтобы отправить текст.</span>
+    </p>
   </B24Sidebar>
+  <input ref="picker" type="file" hidden accept="image/png,image/jpeg,image/webp" @change="attach(picker?.files?.[0]); picker!.value = ''">
 </template>
 
 <style>
