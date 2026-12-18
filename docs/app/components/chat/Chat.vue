@@ -43,6 +43,7 @@ const panelOpen = computed({
 const minChatWidth = 25
 const maxChatWidth = 50
 const chatWidth = ref(34)
+const chatSurface = 'bg-(--ui-color-gray-02) dark:bg-(--ui-color-base-black-fixed)'
 const dragging = ref(false)
 let dragStart = { x: 0, width: 0 }
 
@@ -319,7 +320,11 @@ function clearMessages() {
     breakpoint="xl"
     :style="{ '--sidebar-width': `${chatWidth}vw` }"
     :transition="!dragging"
-    :b24ui="{ root: 'vsk-chat base-mode bg-(--ui-color-gray-02) dark:bg-(--ui-color-base-black-fixed)', header: '', body: 'scrollbar-thin scrollbar-transparent custom-scrollbar-transparent', actions: 'gap-0.5' }"
+    :b24ui="{
+      root: `vsk-chat base-mode ${chatSurface}`,
+      body: `p-0 scrollbar-thin scrollbar-transparent custom-scrollbar-transparent ${chatSurface}`,
+      actions: 'gap-0.5'
+    }"
   >
     <template #rail="{ state }">
       <div
@@ -392,10 +397,10 @@ function clearMessages() {
         :messages="chatMessages"
         :status="status"
         compact
-        class="px-0 gap-2"
+        class="px-4 pt-4 gap-2"
         :user="{ variant: 'message', b24ui: { container: 'max-w-full' } }"
         :assistant="{ variant: 'system', b24ui: { container: 'max-w-full' } }"
-        :b24ui="{ footer: 'py-4 before:absolute before:inset-x-0 before:bottom-0 before:h-4 before:bg-(--ui-color-gray-02) dark:before:bg-(--ui-color-base-black-fixed)' }"
+        :b24ui="{ footer: `-mx-4 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] ${chatSurface}` }"
       >
         <template v-if="!chatMessages.length" #default>
           <div class="flex flex-col gap-6">
