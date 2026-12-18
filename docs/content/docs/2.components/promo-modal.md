@@ -6,6 +6,8 @@ navigation.badge: Soon
 keywords:
   - промо
   - шторка
+  - размытие фона
+  - overlayBlur
   - василёк
   - логотип
   - onboarding
@@ -20,6 +22,15 @@ links:
   - label: GitHub
     iconName: GitHubIcon
     to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/PromoModal.vue
+  - label: Modal
+    iconName: Bitrix24Icon
+    to: /docs/components/modal/
+  - label: Drawer
+    iconName: Bitrix24Icon
+    to: /docs/components/drawer/
+  - label: Button
+    iconName: Bitrix24Icon
+    to: /docs/components/button/
 ---
 
 ## Использование {#usage}
@@ -34,7 +45,38 @@ name: 'promo-modal-example'
 ---
 ::
 
-При ширине от 768 CSS-пикселей окно открывается по центру. На более узком экране и в мобильном приложении Битрикс24 оно открывается снизу. В шторке иллюстрация находится над текстом, а кнопки идут друг под другом. [Modal](/docs/components/modal/) · [Drawer](/docs/components/drawer/)
+При ширине от 768 CSS-пикселей окно открывается по центру. На более узком экране и в мобильном приложении Битрикс24 оно открывается снизу. В шторке иллюстрация находится над текстом, а кнопки идут друг под другом.
+
+Чтобы отключить размытие в обоих режимах, задайте `overlay-blur="off"`. Значение `auto` учитывает системное ограничение движения, `on` включает размытие всегда.
+
+В объектах `modal` и `drawer` можно переопределить `overlayBlur` и `dismissible` для каждого режима. Оба объекта также принимают `overlay`, `scrollbarThin` и `closeIcon`. Только для окна доступны `transition` и `scrollable`, для шторки — `handle`, `handleOnly` и `closeThreshold`.
+
+При изменении ширины вёрстка подстраивается сразу. Смена компонента и его настроек при переходе через 768 пикселей, как и изменение `modal.scrollable`, применяются при следующем открытии.
+
+### Настройки модального окна {#modal-options}
+
+На широком экране сравните [размытие фона Modal](/docs/components/modal/#overlay-blur) с включённым и выключенным переключателем. Параметр `transition: false` отключает переход окна и не влияет на анимацию иллюстрации.
+
+::component-example
+---
+name: 'promo-modal-overlay-example'
+---
+::
+
+### Настройки шторки {#drawer-options}
+
+В этом примере [Drawer](/docs/components/drawer/#handle-only) открывается в мобильном режиме. При `handleOnly: true` тяните шторку вниз за ручку. Выключите переключатель, откройте её снова и потяните за заголовок. Класс `touch-none` на заголовке отдаёт жест шторке. Текст ниже можно прокручивать.
+
+::component-example
+---
+name: 'promo-modal-drawer-example'
+iframe:
+  title: 'Настройки шторки PromoModal'
+  height: 420
+  class: 'max-w-[390px]'
+iframeMobile: true
+---
+::
 
 ## Примеры {#examples}
 
@@ -92,12 +134,31 @@ name: 'promo-modal-cornflower-example'
 
 ### Своя анимация {#animated-character}
 
-Поместите свою иллюстрацию в `#character`. В этом примере вместо василька появляется галочка, которая прорисовывается при открытии окна.
+В этом примере слот `#character` заменяет василёк галочкой. Откройте окно, чтобы увидеть анимацию, или скопируйте запрос на вкладке «Промпт».
 
-::component-example
+::tabs{class="gap-0"}
+
+::component-example{label="Результат"}
 ---
 name: 'promo-modal-character-example'
+collapse: true
 ---
+::
+
+::div{label="Промпт"}
+
+```text [Галочка в зелёном круге]
+Создай иллюстрацию для слота #character в B24PromoModal. Верни код Vue 3 со встроенным SVG и CSS в <style scoped>, без зависимостей.
+
+Объект — белая галочка на зелёном круге. В SVG с viewBox="0 0 240 216" помести в точку (120, 108) круг радиусом 72 цвета #098c79. За ним нарисуй ореол радиусом 92 цвета #12b99a с непрозрачностью 14%. Для галочки используй путь M82 108l26 26 51-54, pathLength="1", обводку толщиной 14 без заливки и скруглённые концы и углы.
+
+Сценарий — один раз за 3,6 секунды с ease-in-out. Круг растёт из центра с 50% до 110% к 22% времени, к 35% возвращается к 100%. С 25% до 62% прорисуй галочку слева направо. С 68% до 80% увеличь круг до 108%, к концу верни к 100%. Ореол неподвижен.
+
+Сохрани прозрачный фон и пропорции при ширине 160 и 256 пикселей. Задай aria-hidden="true". Включай движение только при prefers-reduced-motion: no-preference. В остальных случаях сразу покажи финальный кадр.
+```
+
+::
+
 ::
 
 ### Промпт для своей иллюстрации {#brand-prompt}

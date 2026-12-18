@@ -181,7 +181,58 @@ describe('PromoModal', () => {
     }
   })
 
-  it('keeps the same input when the open dialog crosses the mobile breakpoint', async () => {
+  it('applies modal options without giving up control of the dialog', async () => {
+    const modal = {
+      overlayBlur: 'off' as const, transition: false, scrollable: true, dismissible: false, scrollbarThin: false,
+      open: false, close: false, title: 'Wrong title', unmountOnHide: false
+    }
+    const wrapper = await mountSuspended(PromoModal, {
+      props: { ...props, overlayBlur: 'on', modal, drawer: { handleOnly: true, overlay: false } },
+      attachTo: document.body
+    })
+    const panel = wrapper.getComponent(Modal)
+    expect(panel.props()).toMatchObject({
+      open: true, close: true, title: props.title, unmountOnHide: true, overlay: true,
+      overlayBlur: 'off', transition: false, scrollable: true, dismissible: false, scrollbarThin: false
+    })
+    expect(wrapper.get('[data-slot="overlay"]').classes()).not.toContain('backdrop-blur-sm')
+    await wrapper.setProps({ modal: undefined })
+    expect(panel.props()).toMatchObject({ overlayBlur: 'on', dismissible: true, transition: true })
+    expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('backdrop-blur-sm')
+    expect(panel.props('scrollable')).toBe(true)
+    const dialog = wrapper.get('[role="dialog"]').element
+    await wrapper.setProps({ open: false })
+    await finishExit(dialog)
+    await wrapper.setProps({ open: true })
+    expect(panel.props('scrollable')).toBe(false)
+  })
+
+  it('applies only drawer options on mobile and falls back to shared settings', async () => {
+    const matchMedia = window.matchMedia.bind(window)
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      matchMedia(query.includes('min-width') ? '(min-width: 9999px)' : query)
+    )
+    try {
+      const drawer = { overlayBlur: 'on' as const, handleOnly: true, closeThreshold: 0.6, dismissible: true, open: false, direction: 'left' }
+      const wrapper = await mountSuspended(PromoModal, {
+        props: { ...props, dismissible: false, overlayBlur: 'off', modal: { overlay: false }, drawer },
+        attachTo: document.body
+      })
+      const panel = wrapper.getComponent(Drawer)
+      expect(panel.props()).toMatchObject({
+        open: true, close: true, direction: 'bottom', overlay: true, overlayBlur: 'on',
+        handleOnly: true, handle: true, closeThreshold: 0.6, dismissible: true
+      })
+      expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('backdrop-blur-sm')
+      await wrapper.setProps({ drawer: { handle: false } })
+      expect(panel.props()).toMatchObject({ overlayBlur: 'off', dismissible: false })
+      expect(wrapper.find('[data-slot="handle"]').exists()).toBe(false)
+    } finally {
+      media.mockRestore()
+    }
+  })
+
+  it('preserves input on resize and applies the new panel options on reopening', async () => {
     const matchMedia = window.matchMedia.bind(window)
     const desktop = matchMedia('(min-width: 1px)')
     const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
@@ -189,16 +240,24 @@ describe('PromoModal', () => {
     )
     try {
       const wrapper = await mountSuspended(PromoModal, {
-        props,
+        props: { ...props, modal: { overlayBlur: 'off' }, drawer: { overlayBlur: 'on', handleOnly: true } },
         slots: { body: () => h('input') },
         attachTo: document.body
       })
       const input = wrapper.get('input').element
+      await wrapper.setProps({ modal: { overlayBlur: 'off', scrollable: true } })
+      expect(wrapper.getComponent(Modal).props('scrollable')).toBe(false)
       expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-row-reverse')
       desktop.dispatchEvent(Object.assign(new Event('change'), { matches: false }))
       await nextTick()
       expect(wrapper.get('[data-slot="root"]').classes()).toContain('flex-col')
       expect(wrapper.get('input').element).toBe(input)
+      expect(wrapper.getComponent(Modal).props('overlayBlur')).toBe('off')
+      const dialog = wrapper.get('[role="dialog"]').element
+      await wrapper.setProps({ open: false })
+      await finishExit(dialog)
+      await wrapper.setProps({ open: true })
+      expect(wrapper.getComponent(Drawer).props()).toMatchObject({ overlayBlur: 'on', handleOnly: true })
     } finally {
       media.mockRestore()
     }

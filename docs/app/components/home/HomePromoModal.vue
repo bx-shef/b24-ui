@@ -164,7 +164,14 @@ function openChatDraft() {
               @click="copyPrompt"
             />
             <ClientOnly>
-              <B24Button v-if="chatEnabled" label="Открыть в чате" size="sm" color="air-secondary-accent" @click="openChatDraft" />
+              <B24Button
+                v-if="chatEnabled"
+                icon="i-bx24-outline-ai-stars"
+                label="Попробовать с AI"
+                color="air-selection"
+                size="sm"
+                @click="openChatDraft"
+              />
             </ClientOnly>
           </div>
           <p :class="copyStatus === 'error' ? 'm-0 text-sm text-description' : 'sr-only'" role="status">
