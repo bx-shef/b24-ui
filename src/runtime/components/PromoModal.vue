@@ -15,6 +15,8 @@ export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen'
   description?: string
   /** Buttons displayed below the message. */
   actions?: (ButtonProps & {
+    /** Stable identity when actions are reordered. */
+    key?: string | number
     /** Close the dialog on click unless the event is prevented. Defaults to true. */
     closeOnClick?: boolean
   })[]
@@ -145,7 +147,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
 
     <template #body>
       <div data-slot="root" :class="b24ui.root({ class: props.b24ui?.root })" @vue:unmounted="afterLeave">
-        <div aria-hidden="true" data-slot="character" :class="b24ui.character({ class: props.b24ui?.character })">
+        <div aria-hidden="true" data-slot="character" :class="b24ui.character({ builtIn: !slots.character, class: props.b24ui?.character })">
           <slot name="character">
             <svg
               viewBox="0 0 24 24"
@@ -196,8 +198,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
             <div v-if="slots.actions || props.actions?.length" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
               <slot name="actions" :close="close">
                 <B24Button
-                  v-for="({ closeOnClick, ...action }, index) in props.actions"
-                  :key="index"
+                  v-for="({ key, closeOnClick, ...action }, index) in props.actions"
+                  :key="key ?? index"
                   v-bind="action"
                   @click="closeOnClick !== false && !$event.defaultPrevented && close()"
                 />

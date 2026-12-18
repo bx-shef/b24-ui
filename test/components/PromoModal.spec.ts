@@ -64,6 +64,23 @@ describe('PromoModal', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
+  it('keeps the pending action disabled when buttons change order', async () => {
+    let finish!: () => void
+    const pending = new Promise<void>((resolve) => {
+      finish = resolve
+    })
+    const save = { key: 'save', label: 'Save', loadingAuto: true, closeOnClick: false, onClick: () => pending }
+    const cancel = { key: 'cancel', label: 'Cancel', loadingAuto: true }
+    const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions: [save, cancel] }, attachTo: document.body })
+    const buttons = () => wrapper.findAll('[data-slot="actions"] button')
+    await buttons()[0]!.trigger('click')
+    await wrapper.setProps({ actions: [cancel, save] })
+    expect(buttons()[0]!.attributes('disabled')).toBeUndefined()
+    expect(buttons()[1]!.attributes('disabled')).toBeDefined()
+    finish()
+    await vi.waitFor(() => expect(buttons()[1]!.attributes('disabled')).toBeUndefined())
+  })
+
   it('forwards prevented dismissal from the modal', async () => {
     const wrapper = await mountSuspended(PromoModal, { props: { ...props, dismissible: false }, attachTo: document.body })
     wrapper.getComponent(Modal).vm.$emit('close:prevent')
@@ -105,6 +122,7 @@ describe('PromoModal', () => {
       attachTo: document.body
     })
     expect(wrapper.get('[data-slot="character"]').text()).toBe('Mascot')
+    expect(wrapper.get('[data-slot="character"]').classes()).not.toContain('overflow-clip')
     expect(wrapper.find('[data-slot="cornflower"]').exists()).toBe(false)
   })
 

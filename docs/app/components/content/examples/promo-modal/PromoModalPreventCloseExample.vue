@@ -34,7 +34,9 @@ function send(event: MouseEvent) {
   >
     <B24Button label="Проверить перед отправкой" />
     <template #body>
-      <p role="status">{{ message }}</p>
+      <p role="status">
+        {{ message }}
+      </p>
     </template>
   </B24PromoModal>
 </template>
