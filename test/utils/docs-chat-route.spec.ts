@@ -438,7 +438,7 @@ describe('Play assistant', () => {
   })
 
   it('offers only a trusted matching recipe for a fresh example', async () => {
-    const recipe = { id: 'sidepanel', keys: ['sidepanel'], components: [], code: '<template>Trusted example</template>', contract: 'Keep draft' }
+    const recipe = { id: 'sidepanel', title: 'Панель правил', keys: ['sidepanel'], components: [], code: '<template>Trusted example</template>', contract: 'Keep draft' }
     state.config.air = JSON.stringify({ patterns: [recipe] })
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const reply = () => Response.json({ choices: [{ message: { content: JSON.stringify({ message: 'OK', recipe: recipe.id }) } }] })
@@ -454,6 +454,24 @@ describe('Play assistant', () => {
       await expect(play({ ...request, explain: true })).resolves.toEqual({ message: 'OK' })
     } finally {
       warning.mockRestore()
+      provider.mockRestore()
+    }
+  })
+
+  it('serves a named Air starter locally and distinguishes an incomplete custom request', async () => {
+    const recipe = { id: 'sidepanel', title: 'Панель правил', keys: ['sidepanel'], components: [], code: '<template>Trusted</template>' }
+    state.config.air = JSON.stringify({ patterns: [recipe] })
+    const provider = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [{ message: { content: '{' } }] }))
+    try {
+      const start = { ...input, prompt: 'Собери пример Air SidePanel', initial: true }
+      await expect(play(start)).resolves.toMatchObject({ code: recipe.code })
+      expect(provider).not.toHaveBeenCalled()
+      const fallback = await play({ ...start, prompt: start.prompt + ' с сортировкой' })
+      expect(provider).toHaveBeenCalledTimes(2)
+      expect(fallback.confirm).toBe(true)
+      expect(fallback.code).toBe(recipe.code)
+      expect(fallback.message).toContain('без дополнительных правок')
+    } finally {
       provider.mockRestore()
     }
   })

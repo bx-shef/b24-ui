@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { DEV_REQUEST_URL } from '../../../../docs/shared/devRequest'
 import { buildFormSrcdoc, formGate, type ConsentApi } from '../../../../docs/shared/devRequestForm'
 
+defineProps<{ compact?: boolean }>()
 const open = ref(false)
 const loading = ref(false)
 const srcdoc = ref('')
@@ -55,8 +56,9 @@ async function showForm() {
 
 <template>
   <B24Button
-    class="ms-auto"
-    label="Запрос на разработку"
+    class="ms-auto max-sm:min-h-11"
+    aria-label="Запрос на разработку"
+    :label="compact ? 'Разработка' : 'Запрос на разработку'"
     icon="i-bx24-outline-complete-task-list"
     size="md"
     :loading="loading"
