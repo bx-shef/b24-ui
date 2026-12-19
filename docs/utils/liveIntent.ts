@@ -1,0 +1,70 @@
+import type { Key, Layout } from './liveForm'
+
+// Only whole clauses. Unknown wording goes to the model as one request.
+// Never take a recognised fragment out of a longer unsupported command.
+const fields: [Key, RegExp][] = [
+  ['name', /^названи(?:[еяю]|ем)(?: компании)?$/],
+  ['phone', /^телефон(?:а|ом|у)?$/],
+  ['mobile', /^мобильн(?:ый|ого|ым) телефон(?:а|ом)?$/],
+  ['email', /^(?:(?:рабочую|рабочая|рабочей|электронную|электронная|электронной) )?почт(?:[уаые]|ой)$|^e-?mail$/],
+  ['tax', /^инн$/],
+  ['site', /^сайт(?:а|ом)?$/],
+  ['contact', /^контактн(?:ое|ого|ым) лиц[оа]м?$/],
+  ['address', /^адрес(?:а|ом)?$/],
+  ['comment', /^комментари(?:[йяю]|ем)$/]
+]
+
+function field(text: string) {
+  return fields.find(([, pattern]) => pattern.test(text.replace(/^поле /, '')))?.[0]
+}
+
+function clause(text: string) {
+  const position = text.match(/^(?:(?:добавь|вставь|поставь|помести|перенеси|перемести) )?(.+?) (?:сразу )?(после|перед|под|над|выше|ниже) (.+)$/)
+  if (position) {
+    const target = field(position[1]!)
+    const anchor = field(position[3]!)
+    const action = ['после', 'под', 'ниже'].includes(position[2]!) ? 'after' : 'before'
+    if (target && anchor) return [action, target, anchor].join(' ')
+  }
+  const rules: [RegExp, string][] = [
+    [/^(?:добавь|вставь) (.+?)(?: в конец)?$/, 'add'],
+    [/^(?:сделай )?(.+?) (?:должно быть |сделай )?обязательн(?:ым|ой|ое)$/, 'require'],
+    [/^(?:сделай )?(.+?) (?:сделай )?необязательн(?:ым|ой|ое)$/, 'optional'],
+    [/^(?:убери|сними) обязательность (.+)$/, 'optional'],
+    [/^(?:перенеси |спрячь |убери )?(.+?) (?:спрячь |перенеси )?в дополнительные(?: поля)?$/, 'extra'],
+    [/^(?:верни|перенеси) (.+?) в основные(?: поля)?$/, 'main']
+  ]
+  for (const [pattern, action] of rules) {
+    const match = pattern.exec(text)
+    const id = match && field(match[1]!)
+    if (id) return action + ' ' + id
+  }
+  if (/^(?:включи|покажи|добавь) (?:фильтр|поиск)(?: по компаниям)?$/.test(text)) return 'on filter'
+  if (/^(?:отключи|выключи|скрой|спрячь) (?:только )?(?:поиск|фильтр)$/.test(text)) return 'off filter'
+  if (/^(?:покажи|добавь|открой) (?:список|таблицу)(?: компаний)?(?: с (?:поиском|фильтром))?$/.test(text)) return text.includes(' с ') ? 'on filter' : 'on list'
+  if (/^(?:спрячь|скрой|убери) (?:список|таблицу)(?: компаний)?$/.test(text)) return 'off list'
+  if (/^(?:расширь панель|сделай панель шире)$/.test(text)) return 'on wide'
+  if (/^(?:сузь панель|сделай панель уже)$/.test(text)) return 'off wide'
+  if (/^(?:после сохранения )?(?:покажи|показывай|включи|добавь) промо(?: после сохранения)?$/.test(text)) return 'on promo'
+  if (/^(?:отключи|выключи|убери) промо$/.test(text)) return 'off promo'
+}
+
+// undefined means free-form language, [] means no safe edit.
+export function liveIntent(layout: Layout, prompt: string): string[] | undefined {
+  const text = prompt.toLowerCase().replaceAll('ё', 'е').trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '')
+  if (/^(?:как |почему |зачем |что |не )|(?:^|[ ,])(?:удали|удалить|удаляй|не) /.test(text)) return []
+  const result: string[] = []
+  const known = new Set<string>(layout.fields.map(f => f.id))
+  for (const part of text.split(/, ?(?:и )?| и | затем | потом /)) {
+    if (known.has('phone') && known.has('mobile') && /телефон/.test(part) && !/мобильн/.test(part)) return []
+    const op = clause(part)
+    if (!op) return undefined
+    const [action, id, anchor] = op.split(' ')
+    if (anchor && (!known.has(anchor) || id === anchor)) return []
+    if (action === 'add' && known.has(id!)) return []
+    if (['require', 'optional', 'extra', 'main'].includes(action!) && !known.has(id!)) return []
+    if (action === 'add' || anchor) known.add(id!)
+    result.push(op)
+  }
+  return result.length > 12 ? [] : result
+}

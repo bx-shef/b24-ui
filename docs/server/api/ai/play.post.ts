@@ -1,3 +1,4 @@
+import { liveIntent } from '../../../utils/liveIntent'
 import { liveInstructions, parseLayout, revise } from '../../../utils/liveForm'
 import { airLibrary } from '../../utils/airLibrary'
 import { airFacts, airInstructions, namedStarter, searchAir } from '../../../utils/air'
@@ -36,6 +37,11 @@ export default defineEventHandler(async (event) => {
     } catch {
       throw createError({ statusCode: 400 })
     }
+    const exact = liveIntent(layout, body.prompt)
+    if (exact) {
+      if (exact.length) revise(layout, exact)
+      return { ops: exact, source: 'rules' }
+    }
     const controller = new AbortController()
     const response = event.node.res
     const cancel = () => controller.abort()
@@ -48,9 +54,9 @@ export default defineEventHandler(async (event) => {
       ], false, signal, () => {})
       if (typeof answer !== 'string' || answer.length > 1500) throw new Error('Invalid form response')
       const { ops } = JSON.parse(answer)
-      if (Array.isArray(ops) && !ops.length) return { ops: [] }
+      if (Array.isArray(ops) && !ops.length) return { ops: [], source: 'model' }
       revise(layout, ops)
-      return { ops }
+      return { ops, source: 'model' }
     } catch {
       throw createError({ statusCode: signal.aborted && !controller.signal.aborted ? 504 : 502 })
     } finally {

@@ -50,11 +50,14 @@ for (let round = 1; round <= 3; round++) {
       }
     } while (response.status === 429)
     let ok = false
+    let source
     if (response.ok) {
-      const { ops } = await response.json()
+      const result = await response.json()
+      const { ops } = result
+      source = result.source
       if (!expected.length) ok = Array.isArray(ops) && ops.length === 0
       else if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, expected))
     }
-    console.log(JSON.stringify({ round, index, ok, status: response.status, ms: Date.now() - start }))
+    console.log(JSON.stringify({ round, index, ok, source, status: response.status, ms: Date.now() - start }))
   }
 }
