@@ -203,7 +203,7 @@ it('accepts a pending replacement by text without another provider call', async 
 it('asks once for a real operation when a follow-up only promises a change', async () => {
   const chat = mountChat('<template />')
   const provider = vi.spyOn(globalThis, 'fetch')
-    .mockResolvedValueOnce(Response.json({ message: 'Могу заменить character на статический контур' }))
+    .mockResolvedValueOnce(Response.json({ message: 'Слот уже иконки. Могу заменить character на статический контур. Текст сохранится.' }))
     .mockResolvedValueOnce(Response.json({ message: 'Сейчас сделаю' }))
     .mockResolvedValueOnce(Response.json({ message: 'Уменьшить', code: '<template>80</template>' }))
   try {
@@ -234,7 +234,7 @@ it.each(['replacement', 'offer', 'reference'])('does not replay a rejected or mi
     }
     expect(chat.emitted('apply')).toBeUndefined()
     expect(provider).toHaveBeenCalledTimes(1)
-    expect(chat.text()).toContain('Нет актуального предложения')
+    expect(chat.text()).toContain('Уточните, какую правку применить')
   } finally {
     chat.unmount()
   }

@@ -119,6 +119,11 @@ function operate(compiler: Compiler, code: string, operation: Operation): string
         })
         if (existing.length > 1 || (prop?.type === 7 && !(prop.name === 'bind' && isLiteral(expr)) && !managed && !action)) throw new Error('Существующую привязку или событие нужно проверить вручную.')
         const pos = prop?.loc.start.offset ?? start.offset + node.tag.length + 1
+        if (operation.component === 'B24Icon' && name === 'size' && value === 'size=""') {
+          if (prop?.type === 6 && prop.name !== 'size') throw new Error('Неоднозначный атрибут размера.')
+          if (prop?.type === 7 && (prop.name !== 'bind' || prop.arg?.type !== 4 || prop.arg.content !== 'size' || !isLiteral(expr))) throw new Error('Сохраните привязку размера иконки.')
+          return { pos, end: prop?.loc.end.offset ?? pos, value: '' }
+        }
         return { pos, end: prop?.loc.end.offset ?? pos, value: prop ? value : ' ' + value }
       })
       for (const patch of patches.sort((a, b) => b.pos - a.pos)) code = replace(patch.pos, patch.end, patch.value)
@@ -217,6 +222,17 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
   if (code === before) throw new Error('В примере уже есть эти изменения.')
   template(compiler, code)
   return code
+}
+
+// Follow up on one offer in prose, never on quoted code or a choice of alternatives.
+export function playOffer(message: string) {
+  if (/`{4}|~{3}/.test(message)) return
+  const prose = message.split('```').filter((_, i) => i % 2 === 0).join('\n')
+  const offers = prose.split(/\r?\n|[.!?]\s+/)
+    .map(line => line.trim().replace(/^(?:[-•]|\d+\))\s+/, ''))
+    .filter(line => /^(?:предлагаю|могу) (?:добавить|исправить|заменить|увеличить|уменьшить|обновить|поменять|изменить|убрать|нарисовать|собрать|создать|перенести|настроить|сделать) /i.test(line))
+  if (offers.length !== 1 || /\s(?:или|либо)\s/i.test(offers[0]!) || offers[0]!.length > 1500) return
+  return offers[0]
 }
 
 export function difference(before: string, after: string) {

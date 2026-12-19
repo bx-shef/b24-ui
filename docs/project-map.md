@@ -68,4 +68,4 @@ pnpm run docs
 
 [Внутренний план, выводы и методика](air-design-system.md). Паспорта и примеры находятся в `skills/b24-ui-air`, сборка в `docs/utils/buildAir.ts`, проверки в `test/utils/play-air.spec.ts` и `tools/play-air.mjs`.
 
-Повторная проверка после выкладки Air описана в [рабочем отчёте](air-design-system.md#повтор-на-сайте-после-515).
+Проверка предложений Play и размеров иконки после выкладки Air описана в [рабочем отчёте](air-design-system.md#повтор-на-сайте-после-515).

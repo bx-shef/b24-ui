@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { difference, type Suggestion } from '../playEditor'
+import { difference, playOffer, type Suggestion } from '../playEditor'
 import { computed, onBeforeUnmount, shallowRef, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
@@ -213,7 +213,7 @@ async function send(question?: string) {
   const before = props.code
   const followUp = !explain && !image.value && approve.test(draft)
   if (followUp && (!suggestion.value || suggestion.value.code !== before)) {
-    error.value = 'Нет актуального предложения. Напишите, что изменить.'
+    error.value = 'Уточните, какую правку применить. Нужен один вариант для текущего кода.'
     return
   }
   const controller = new AbortController()
@@ -269,8 +269,7 @@ async function send(question?: string) {
         }
         status.value = 'Код не изменён'
       }
-      const offer = String(result.message).split('\n').map(line => line.trim()).find(line =>
-        /^(?:предлагаю|могу) (?:добавить|исправить|заменить|увеличить|уменьшить|обновить|поменять|изменить|убрать|нарисовать|собрать|создать|перенести|настроить|сделать) /i.test(line))
+      const offer = playOffer(result.message)
       suggestion.value = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
       if (status.value === 'Код не изменён' && followUp) status.value = 'Изменение не получено. Исходный код сохранён.'
       messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
