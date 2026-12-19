@@ -289,6 +289,7 @@ const previewOptions = {
           </template>
 
           <template #right>
+            <a href="?studio=company" target="_blank" rel="noopener" class="text-sm whitespace-nowrap font-medium" aria-label="Живая форма"><span class="hidden sm:inline">Живая </span>форма</a>
             <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
               <B24Button
                 aria-label="Поделиться ссылкой"

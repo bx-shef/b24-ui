@@ -1,3 +1,4 @@
+import { liveInstructions, parseLayout, revise } from '../../../utils/liveForm'
 import { airLibrary } from '../../utils/airLibrary'
 import { airFacts, airInstructions, namedStarter, searchAir } from '../../../utils/air'
 import { completePlay, sdkReference, toolInstructions } from '../../utils/playTools'
@@ -23,6 +24,30 @@ export default defineEventHandler(async (event) => {
   if (!read.ok) {
     if (read.status === 413) setResponseHeader(event, 'connection', 'close')
     throw createError({ statusCode: read.status })
+  }
+  if (read.body && typeof read.body === 'object' && 'liveForm' in read.body) {
+    if (!chat.enabled) throw createError({ statusCode: 422 })
+    const body = read.body
+    if (typeof body.liveForm !== 'string' || !('prompt' in body) || typeof body.prompt !== 'string'
+      || !body.prompt.trim() || body.prompt.length > 500) throw createError({ statusCode: 400 })
+    let layout
+    try {
+      layout = parseLayout(body.liveForm)
+    } catch {
+      throw createError({ statusCode: 400 })
+    }
+    try {
+      const answer = await completePlay(chat, [
+        { role: 'system', content: liveInstructions },
+        { role: 'user', content: JSON.stringify({ layout, prompt: body.prompt }) }
+      ], false, AbortSignal.timeout(30000), () => {})
+      const { ops } = JSON.parse(answer)
+      if (Array.isArray(ops) && !ops.length) return { ops: [] }
+      revise(layout, ops)
+      return { ops }
+    } catch {
+      throw createError({ statusCode: 502 })
+    }
   }
   const input = playRequest(read.body)
   if (!input) throw createError({ statusCode: 400 })

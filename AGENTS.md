@@ -6,6 +6,8 @@ This file provides guidance for AI coding agents working on the Bitrix24 UI repo
 
 Follow the [family working regulation](https://github.com/bx-shef/ecosystem/blob/main/WORKING-REGULATION.md) and the owner’s decision of 11 December 2026. Within an assigned task, finish routine checks, obtain the required independent review, and merge eligible PRs after CI on the final commit. Preserve branch protection and release holds. A release PR publishes to npm when merged. Product merges can also deploy the docs or template images, so check the workflow triggers and the scope of the owner’s deployment authorization first.
 
+For UI changes use [Air](skills/b24-ui-air/SKILL.md) and the nearest scenario. Identify the concrete UX problem, outline states and keyboard navigation, verify B24 APIs, then check the rendered result at narrow and wide sizes. Report untested cases separately.
+
 ## Project Overview
 
 Bitrix24 UI is a component library built on [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/), and [Tailwind Variants](https://www.tailwind-variants.org/). It provides accessible, themeable components for both Nuxt and Vue applications.

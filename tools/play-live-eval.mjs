@@ -1,0 +1,54 @@
+// node --use-env-proxy tools/play-live-eval.mjs
+// Reviewed synthetic prompts only. Do not pass expected operations to the AI.
+import { setTimeout as pause } from 'node:timers/promises'
+import { createJiti } from 'jiti'
+
+const { initialLayout, revise, serializeLayout } = createJiti(import.meta.url)('../docs/utils/liveForm.ts')
+const cases = [
+  ['Вставь рабочую почту под телефоном', ['after email phone']],
+  ['Поставь рабочую почту перед телефоном', ['before email phone'], ['add email']],
+  ['Название должно быть обязательным', ['require name']],
+  ['Убери обязательность названия', ['optional name'], ['require name']],
+  ['Перенеси комментарий в дополнительные поля', ['extra comment']],
+  ['Верни комментарий в основные поля', ['main comment'], ['extra comment']],
+  ['ИНН поставь после названия', ['after tax name']],
+  ['Добавь сайт в конец', ['add site']],
+  ['Покажи таблицу компаний', ['on list']],
+  ['Включи фильтр по компаниям', ['on filter']],
+  ['Выключи только фильтр', ['off filter'], ['on filter']],
+  ['Спрячь список компаний', ['off list'], ['on list']],
+  ['Сделай панель шире', ['on wide']],
+  ['Сузь панель', ['off wide'], ['on wide']],
+  ['После сохранения показывай промо', ['on promo']],
+  ['Отключи промо', ['off promo'], ['on promo']],
+  ['Поставь адрес перед названием', ['before address name']],
+  ['Вставь контактное лицо сразу после телефона', ['after contact phone']],
+  ['Добавь мобильный телефон в конец', ['add mobile']],
+  ['Добавь рабочую почту под телефоном, название сделай обязательным, комментарий спрячь в дополнительные поля', ['after email phone', 'require name', 'extra comment']]
+]
+for (let round = 1; round <= 3; round++) {
+  for (const [index, [prompt, expected, setup]] of cases.entries()) {
+    const layout = setup ? revise(initialLayout(), setup) : initialLayout()
+    const liveForm = serializeLayout(layout)
+    let response
+    let start
+    do {
+      start = Date.now()
+      response = await fetch('https://b24-ui.bx-shef.by/api/ai/play', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error',
+        body: JSON.stringify({ prompt, liveForm }), signal: AbortSignal.timeout(45000)
+      })
+      if (response.status === 429) {
+        const seconds = Number(response.headers.get('retry-after')) || 600
+        console.error('Retry after', seconds)
+        await pause((seconds + 1) * 1000)
+      }
+    } while (response.status === 429)
+    let ok = false
+    if (response.ok) {
+      const { ops } = await response.json()
+      if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, expected))
+    }
+    console.log(JSON.stringify({ round, index, ok, status: response.status, ms: Date.now() - start }))
+  }
+}
