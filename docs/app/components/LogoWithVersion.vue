@@ -19,20 +19,21 @@ const props = withDefaults(defineProps<LogoWithVersionProps>(), {
       props.noPadding ? 'ps-0 pe-xs rtl:ps-xs rtl:pe-0' : 'in-data-[dismissable-layer]:ps-[22px] lg:ps-[22px] pe-xs rtl:ps-xs rtl:lg:pe-[22px]'
     ]"
   >
-    <div class=" flex flex-row flex-nowrap items-center justify-start gap-[6px]">
+    <div class="flex flex-col items-start gap-0.5 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-[6px]">
       <NuxtLink
         to="/"
-        class="flex items-end gap-2 font-(--ui-font-weight-bold) text-xl min-w-0 shrink-0"
-        aria-label="Bitrix24 UI"
+        aria-label="bx-shef UI"
+        class="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-(--ui-font-weight-bold) text-label min-[400px]:gap-2 min-[400px]:text-base sm:text-lg"
       >
-        <Logo class="w-auto h-[24px] shrink-0 text-label" />
+        <Logo collapsed aria-hidden="true" class="size-[18px] shrink-0 min-[400px]:size-6" />
+        <span>bx-shef UI</span>
       </NuxtLink>
 
       <B24Badge
         :label="`v${config.version}`"
         color="air-primary-copilot"
         size="xs"
-        class="mb-4"
+        class="min-[400px]:mb-4"
       />
     </div>
   </div>
