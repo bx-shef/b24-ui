@@ -22,9 +22,10 @@ const props = withDefaults(defineProps<LogoWithVersionProps>(), {
     <div class="flex flex-col items-start gap-0.5 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-[6px]">
       <NuxtLink
         to="/"
+        aria-label="bx-shef UI"
         class="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-(--ui-font-weight-bold) text-label min-[400px]:gap-2 min-[400px]:text-base sm:text-lg"
       >
-        <Cornflower class="size-[18px] shrink-0 min-[400px]:size-6" />
+        <Logo collapsed aria-hidden="true" class="size-[18px] shrink-0 min-[400px]:size-6" />
         <span>bx-shef UI</span>
       </NuxtLink>
 
