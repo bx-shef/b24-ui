@@ -1,6 +1,6 @@
 ---
 name: b24-ui-nuxt
-description: Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.
+description: Создание интерфейсов на @bxshefby/b24ui-nuxt v3 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.
 ---
 
 # Bitrix24 UI
@@ -180,3 +180,7 @@ app.mount('#app')
 
 > Добавьте `class="isolate"` корневому `<div id="app">` в `index.html`.
 > Для Inertia укажите `bitrix24UIPluginVite({ router: 'inertia' })` в `vite.config.ts`.
+
+## Air
+
+Для составного экрана используйте навык b24-ui-air и b24-ui-search-design-patterns. Сверяйте API через b24-ui-validate-component-usage, проверяйте переходы и сохранность черновика по b24-ui-get-interaction-contract.

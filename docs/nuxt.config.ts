@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
 import { withoutBase, withoutTrailingSlash } from 'ufo'
+import { buildAir } from './utils/buildAir'
 import { playInventory } from './utils/playInventory'
 import remarkHeadingId from './utils/remark-heading-id'
 
@@ -390,11 +391,12 @@ export default defineNuxtConfig({
     deepseekApiKey: '',
     playAiEnabled: true,
     playSkills: {
+      air: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),
       nuxt: readFileSync(resolve('../skills/b24-ui-nuxt/SKILL.md'), 'utf8')
         .split('## Основные правила')[1]?.split('## ')[0]?.split('\n').filter(line => /^[245]\./.test(line)).join('\n') ?? '',
       review: readFileSync(resolve('../skills/b24-ui-design-review/references/checklist.md'), 'utf8')
-        .split(/^## /m).filter(section => /^(?:[13-8]|10)\. /.test(section))
-        .flatMap(section => section.split('\n').filter(line => line.startsWith('- [ ]') && line.length <= 120))
+        .split(/^## /m).filter(section => /^(?:0[аб]|[1-9]|10)\. /.test(section))
+        .flatMap(section => section.split(/^- \[ \] /m).slice(1).map(check => check.split('\n\n')[0]?.replace(/\s+/g, ' ').trim()))
         .join('\n')
     },
     playComponentNames: Object.keys(inventory).map(name => name.replace(/^B24/, '')),

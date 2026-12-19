@@ -36,7 +36,7 @@ vi.mock('../../docs/server/utils/chatModel', () => ({
 vi.mock('../../docs/server/utils/chatAvailability', async () => {
   const { resolveChatConfig } = await import('../../docs/server/utils/chatConfig')
   const { visionConfig } = await import('../../docs/server/utils/playAssistant')
-  return { playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review' }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
+  return { playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review', air: state.config.air }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
 })
 vi.mock('ai', () => ({
   asSchema: () => ({ jsonSchema: { type: 'object' }, validate: (args: { search: string }) => ({ success: typeof args.search === 'string', value: args }) }),
@@ -432,6 +432,42 @@ describe('Play assistant', () => {
       await expect(post(event)).rejects.toMatchObject({ statusCode: 429 })
       expect(event.responseHeaders['retry-after']).toBeGreaterThan(0)
       expect(provider).not.toHaveBeenCalled()
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('offers only a trusted matching recipe for a fresh example', async () => {
+    const recipe = { id: 'sidepanel', keys: ['sidepanel'], code: '<template>Trusted example</template>', contract: 'Keep draft' }
+    state.config.air = JSON.stringify({ patterns: [recipe] })
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const reply = () => Response.json({ choices: [{ message: { content: JSON.stringify({ message: 'OK', recipe: recipe.id }) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => reply())
+    try {
+      const request = { ...input, prompt: 'Собери SidePanel' }
+      await expect(play({ ...request, initial: true })).resolves.toEqual({ message: 'OK', code: recipe.code })
+      const instructions = JSON.parse(String(provider.mock.calls[0]![1]!.body)).messages[0].content
+      expect(instructions).toContain('Keep draft')
+      expect(instructions).not.toContain('Trusted example')
+      await expect(play(request)).rejects.toMatchObject({ statusCode: 502 })
+      expect(warning).toHaveBeenCalledWith('[play] response failed', 'validation', { timeout: false })
+      await expect(play({ ...request, explain: true })).resolves.toEqual({ message: 'OK' })
+    } finally {
+      warning.mockRestore()
+      provider.mockRestore()
+    }
+  })
+
+  it('recovers a broken review once and keeps a long correction read-only', async () => {
+    const message = 'Подробная проверка. '.repeat(80)
+    const reply = (content: string) => Response.json({ choices: [{ message: { content } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(reply('{'))
+      .mockResolvedValueOnce(reply(JSON.stringify({ message, recipe: 'sidepanel', items: [] })))
+    try {
+      await expect(play({ ...input, explain: true })).resolves.toEqual({ message })
+      expect(provider).toHaveBeenCalledTimes(2)
+      expect(JSON.parse(String(provider.mock.calls[1]![1]!.body))).not.toHaveProperty('tools')
     } finally {
       provider.mockRestore()
     }

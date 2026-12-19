@@ -100,3 +100,7 @@ MCP-сервер библиотеки нужен для причины, а не 
 ## Результат проверки
 
 Итог — отчёт по форме из [references/report-template.md](references/report-template.md): охват, замечания с номерами правил и доказательствами, список непроверенного. Интерфейс принят, когда выполнены условия раздела [«Когда интерфейс принят»](https://b24-ui.bx-shef.by/docs/getting-started/theme/design-quality/#done).
+
+## Air
+
+Для составного экрана используйте навык b24-ui-air и b24-ui-search-design-patterns. Сверяйте API через b24-ui-validate-component-usage, проверяйте переходы и сохранность черновика по b24-ui-get-interaction-contract.
