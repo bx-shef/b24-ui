@@ -130,11 +130,19 @@ function operate(compiler: Compiler, code: string, operation: Operation): string
       const replaceEditor = operation.component === 'B24Editor' && operation.op === 'slot' && operation.slot === 'default'
       if (operation.component === 'B24Editor' && (replaceEditor || content.includes(':editor="editor"'))) {
         const scoped = node.props.find(prop => prop.type === 7 && prop.name === 'slot')
-        const explicit = node.children.find(child => child.type === 1 && child.tag === 'template' && child.props.some(p =>
-          p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.content === 'default' && p.exp?.type === 4 && /^\{\s*editor\s*\}$/.test(p.exp.content)))
-        if (explicit?.type === 1 && !explicit.isSelfClosing) {
-          const at = explicit.loc.start.offset + explicit.loc.source.lastIndexOf('</')
-          const from = replaceEditor ? explicit.children[0]?.loc.start.offset ?? at : at
+        const hasEditor = (text: string) => /^\{\s*(?:handlers\s*,\s*)?editor(?:\s*,\s*handlers)?\s*(?:,\s*)?\}$/.test(text)
+        for (const child of node.children) {
+          if (child.type !== 1 || child.tag !== 'template') continue
+          const slot = child.props.find(p => p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.content === 'default')
+          if (slot?.type !== 7) continue
+          if (!slot.exp) {
+            const pos = slot.loc.end.offset
+            return operate(compiler, replace(pos, pos, '="{ editor }"'), operation)
+          }
+          if (slot.exp.type !== 4 || !hasEditor(slot.exp.content)) throw new Error('Проверьте область видимости editor.')
+          if (child.isSelfClosing) return replace(child.loc.end.offset - 2, child.loc.end.offset, '>\n' + content + '\n</template>')
+          const at = child.loc.start.offset + child.loc.source.lastIndexOf('</')
+          const from = replaceEditor ? child.children[0]?.loc.start.offset ?? at : at
           return replace(from, at, '\n' + content + '\n')
         }
         if (!scoped) {
@@ -142,7 +150,7 @@ function operate(compiler: Compiler, code: string, operation: Operation): string
           const updated = replace(position, position, ' v-slot="{ editor }"')
           return operate(compiler, updated, operation)
         }
-        if (scoped.type !== 7 || scoped.exp?.type !== 4 || !/^\{\s*editor\s*\}$/.test(scoped.exp.content)) throw new Error('Проверьте область видимости editor.')
+        if (scoped.type !== 7 || scoped.exp?.type !== 4 || !hasEditor(scoped.exp.content)) throw new Error('Проверьте область видимости editor.')
       }
       if (replaceEditor && !node.isSelfClosing) {
         const at = start.offset + source.lastIndexOf('</')

@@ -116,13 +116,13 @@ describe('Play component catalog', () => {
     const code = render({ items: [{ component: 'B24Editor', slots: { default: [{ type: 'row', items: [toolbar] }] } }] }).code!
     expect(code.match(/<B24Editor /g)).toHaveLength(1)
     compile(code)
-    for (const markup of ['<b24-editor/>', '<B24Editor><template #default="{ editor }">Текст</template></B24Editor>']) {
+    for (const markup of ['<b24-editor/>', '<B24Editor><template #default>Текст</template></B24Editor>', '<B24Editor v-slot="{ editor, handlers }">Текст</B24Editor>', '<B24Editor><template #default="{ editor }">Текст</template></B24Editor>']) {
       const after = apply('<template>' + markup + '</template>', { ops: [{ op: 'insert', component: 'B24Editor', items: [toolbar] }] })
       const replacement = apply(after, { ops: [{ op: 'slot', slot: 'default', component: 'B24Editor', items: [toolbar] }] })
       expect(replacement).not.toContain('Текст')
       expect(replacement.match(/<B24EditorToolbar/g)).toHaveLength(1)
       compile(replacement)
-      expect(after.match(/\{ editor \}/g)).toHaveLength(1)
+      expect(after.match(/\{ editor(?:, handlers)? \}/g)).toHaveLength(1)
       compile(after)
     }
     for (const name of ['B24Tabs', 'B24Accordion']) expect(inventory[name]!.emits).toContainEqual({ name: 'update:modelValue' })
