@@ -66,6 +66,7 @@ describe('Play editor', () => {
 it('selects a single concrete offer inside an explanation', () => {
   const text = 'Предлагаю заменить тег иконки на: <B24Icon class="size-20 md:size-32" />'
   expect(playOffer('Иконка не помещается. ' + text + '. Другой текст.')).toBe(text)
+  expect(playOffer('~~~\n' + text + '\n~~~')).toBeUndefined()
   expect(playOffer('Не предлагаю добавить кнопку.')).toBeUndefined()
   expect(playOffer('Предлагаю сделать знак красным или синим.')).toBeUndefined()
   expect(playOffer(text + '. Могу изменить цвет.')).toBeUndefined()

@@ -226,6 +226,7 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
 
 // Follow up on one offer in prose, never on quoted code or a choice of alternatives.
 export function playOffer(message: string) {
+  if (/`{4}|~{3}/.test(message)) return
   const prose = message.split('```').filter((_, i) => i % 2 === 0).join('\n')
   const offers = prose.split(/\r?\n|[.!?]\s+/)
     .map(line => line.trim().replace(/^(?:[-•]|\d+\))\s+/, ''))
