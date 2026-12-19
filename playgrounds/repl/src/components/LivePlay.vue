@@ -23,17 +23,18 @@ const showCode = ref(false)
 const proposal = shallowRef<{ before: Layout, next: Layout }>()
 const hits = ref('')
 useEventListener(window, 'hashchange', () => {
-  pending.value?.abort()
-  proposal.value = undefined
   try {
-    layout.value = location.hash ? parseLayout(location.hash.slice(1)) : initialLayout()
+    const incoming = location.hash ? parseLayout(location.hash.slice(1)) : initialLayout()
+    pending.value?.abort()
+    proposal.value = undefined
+    layout.value = incoming
     past.value = []
     audit.value = []
     hits.value = ''
     status.value = 'Схема из ссылки открыта.'
   } catch {
     history.replaceState(null, '', '#' + serializeLayout(layout.value))
-    status.value = 'Некорректная ссылка. Схема сохранена.'
+    if (!proposal.value) status.value = 'Некорректная ссылка. Схема сохранена.'
   }
 })
 watch(showCode, () => {
