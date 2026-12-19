@@ -93,6 +93,8 @@ export function availableTags() {
   return playComponentNames().map(playTag).filter(tag => !['B24ContextMenuContent', 'B24DropdownMenuContent', 'ProseScript'].includes(tag))
 }
 
+export class CatalogLimitError extends Error {}
+
 // Only load API documents for nodes actually returned by the model. Internal
 // components without a public page use explicitly declared members.
 export async function resolveCatalog(raw: string, signal: AbortSignal) {
@@ -104,7 +106,7 @@ export async function resolveCatalog(raw: string, signal: AbortSignal) {
     if (_key === 'component' && allowed.has(value)) names.add(value)
     return value
   })
-  if (names.size > 32) throw new Error('Не более 32 разных компонентов за запрос')
+  if (names.size > 32) throw new CatalogLimitError('Не более 32 разных компонентов за запрос')
   const catalog = new Map<string, Surface>()
   await Promise.all([...names].map(async (tag) => {
     const data = await fetchComponentMetadata(normalizeComponentName(tag), { signal }).catch(() => null)
