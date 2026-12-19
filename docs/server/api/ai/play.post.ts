@@ -55,11 +55,12 @@ export default defineEventHandler(async (event) => {
     const matches = sdk || input.image || simpleEdit ? [] : searchAir(airLibrary(skills.air ?? '').patterns, input.prompt, input.tags).slice(0, 2)
     const starter = create && namedStarter(matches, input.prompt)
     if (starter) return { message: 'Готовый пример Air «' + starter.title + '».', code: starter.code }
+    const artwork = !input.explain && !input.image && /svg|рису|нарис|иллюстрац|анимац|персонаж/i.test(input.prompt)
     const instructions = [
       input.explain ? explainInstructions : playInstructions + '\nКаталог: ' + availableTags().join(' '),
       skills.nuxt, review ? skills.review : '', airInstructions(matches, create), toolInstructions, referenceInstructions,
       sdk || input.image ? '' : airFacts(input.tags),
-      !input.explain && !input.image && /svg|рису|нарис|иллюстрац|анимац|персонаж/i.test(input.prompt) ? artworkInstructions : '',
+      artwork ? artworkInstructions : '',
       JSON.stringify(docs),
       ...(sdk
         ? [
@@ -81,7 +82,8 @@ export default defineEventHandler(async (event) => {
     const render = async (text: string) => {
       phase = 'validation'
       if (typeof text !== 'string' || text.length > 30000) throw new Error('Invalid response')
-      JSON.parse(text)
+      const payload = JSON.parse(text)
+      if (!input.explain && payload?.promoArtwork && (!artwork || !input.initial)) throw new Error('Для существующего примера используй только операцию slot для character')
       phase = 'catalog'
       const api = input.explain ? undefined : await resolveCatalog(text, signal)
       phase = 'validation'
@@ -100,10 +102,9 @@ export default defineEventHandler(async (event) => {
       const corrected = await completePlay(config, retry, false, signal, charge)
       return render(corrected).catch((failure) => {
         // Never mask cancellation, catalogue/provider failures or an edit to an existing file.
-        const named = matches.filter(pattern => input.prompt.toLowerCase().split(/[^a-z-]+/).includes(pattern.id))
-        if (!create || phase !== 'validation' || signal.aborted || named.length !== 1) throw failure
-        const pattern = named[0]!
-        return { message: 'Не удалось собрать все изменения. Предлагаю базовый пример Air «' + pattern.title + '» без дополнительных правок.', code: pattern.code }
+        const pattern = namedStarter(matches, input.prompt, true)
+        if (!create || phase !== 'validation' || signal.aborted || !pattern) throw failure
+        return { message: 'Не удалось собрать все изменения. Предлагаю базовый пример Air «' + pattern.title + '» без дополнительных правок.', confirm: true, code: pattern.code }
       })
     })
     return sources.length ? { ...answer, sources } : answer

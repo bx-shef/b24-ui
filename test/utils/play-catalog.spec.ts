@@ -165,11 +165,13 @@ it('shares validated PromoModal paths with Play, rejects markup and preserves ot
   expect(renderPlayAnswer(raw, true)).toEqual({ message })
   expect(() => renderPlayAnswer(raw.replace('M40', '<script>'))).toThrow()
   const before = '<template><B24PromoModal title="Итог"><B24Button label="Открыть" /><template #character>Старое</template></B24PromoModal></template>'
-  const api = new Map([['B24PromoModal', { slots: [{ name: 'character' }], props: [], emits: [] }]])
+  const api = new Map([['B24PromoModal', { slots: [{ name: 'character' }, { name: 'default' }], props: [], emits: [] }]])
   const op = { op: 'slot', component: 'B24PromoModal', slot: 'character', items: [{ type: 'artwork', shapes }] }
   const result = renderPlayAnswer(JSON.stringify({ message, ops: [op] }), false, api, before)
   const after = prepareChange(compiler, before, result)
   expect(after).toContain('<svg')
+  expect(after).not.toContain('promo-colors')
+  expect(() => renderPlayAnswer(JSON.stringify({ message, ops: [{ ...op, op: 'insert' }] }), false, api, before)).toThrow()
   expect(after).toContain('Открыть')
   expect(after).not.toContain('Старое')
   expect(() => renderPlayAnswer(JSON.stringify({ message, ops: [op] }).replace('#28AA70', 'url(https://example.org)'), false, api, before)).toThrow()

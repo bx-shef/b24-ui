@@ -468,6 +468,7 @@ describe('Play assistant', () => {
       expect(provider).not.toHaveBeenCalled()
       const fallback = await play({ ...start, prompt: start.prompt + ' с сортировкой' })
       expect(provider).toHaveBeenCalledTimes(2)
+      expect(fallback.confirm).toBe(true)
       expect(fallback.code).toBe(recipe.code)
       expect(fallback.message).toContain('без дополнительных правок')
     } finally {

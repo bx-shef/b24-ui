@@ -203,18 +203,38 @@ it('accepts a pending replacement by text without another provider call', async 
 it('asks once for a real operation when a follow-up only promises a change', async () => {
   const chat = mountChat('<template />')
   const provider = vi.spyOn(globalThis, 'fetch')
-    .mockResolvedValueOnce(Response.json({ message: 'Предлагаю уменьшить иконку' }))
+    .mockResolvedValueOnce(Response.json({ message: 'Могу заменить character на статический контур' }))
     .mockResolvedValueOnce(Response.json({ message: 'Сейчас сделаю' }))
     .mockResolvedValueOnce(Response.json({ message: 'Уменьшить', code: '<template>80</template>' }))
   try {
-    for (const text of ['Что улучшить?', 'Хочу - делай']) {
+    for (const text of ['Что улучшить в SVG?', 'Хочу - делай']) {
       await chat.get('textarea').setValue(text)
       await chat.get('form').trigger('submit')
       await flushPromises()
     }
     expect(provider).toHaveBeenCalledTimes(3)
+    expect(JSON.parse(String(provider.mock.calls[1]![1]!.body)).prompt).toContain('Контекст SVG. Могу заменить character')
     expect(chat.emitted('apply')).toEqual([['<template>80</template>']])
     expect(chat.text()).not.toContain('Сейчас сделаю')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each(['replacement', 'offer', 'reference'])('does not replay a rejected or missing suggestion (%s)', async (kind) => {
+  const chat = mountChat('<template />')
+  const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(kind === 'replacement'
+    ? { message: 'Предлагаю заменить код', code: '<template>Итог</template>', confirm: true }
+    : { message: kind === 'offer' ? 'Предлагаю заменить иконку SVG' : 'Справка о кнопке' }))
+  try {
+    for (const text of kind === 'reference' ? ['Как работает?', 'Да'] : ['Собери новый пример', 'Нет', 'Да']) {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(provider).toHaveBeenCalledTimes(1)
+    expect(chat.text()).toContain('Нет актуального предложения')
   } finally {
     chat.unmount()
   }

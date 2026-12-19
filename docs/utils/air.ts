@@ -30,15 +30,17 @@ export function searchAir(patterns: Pattern[], prompt: string, tags: string[] = 
 
 // A named starter is already reviewed. Don't regenerate it through the edit DSL.
 // With custom requirements only use it as an explicitly labelled fallback.
-export function namedStarter(patterns: Pattern[], prompt: string) {
+export function namedStarter(patterns: Pattern[], prompt: string, allowDetails = false) {
   const text = prompt.trim().toLowerCase().replace(/[.!]+$/, '').replace(/\s+/g, ' ')
     .replace(/^(?:собери|создай|сделай|покажи|build|create) (?:с нуля )?(?:пример )?(?:air )?/, '')
-  return patterns.find(({ id, title }) => text === id || text === title.toLowerCase())
+  const matches = patterns.filter(({ id, title }) => [id, title.toLowerCase()].some(name =>
+    text === name || (allowDetails && (text.startsWith(name + ' с ') || text.startsWith(name + ' with ')))))
+  return matches.length === 1 ? matches[0] : undefined
 }
 
 export function airFacts(tags: string[]) {
   return [
-    tags.includes('B24Slideover') && 'B24Slideover без side всегда снизу, включая desktop. Только явный side="right" даёт правую панель при ширине от 768px. #body работает без #content, триггер можно заменить внешним управлением open.',
+    tags.includes('B24Slideover') && 'B24Slideover имеет side="bottom" по умолчанию. При sheet=true ниже md (48rem) панель становится нижним листом. При sheet=false это переключение отключено. Для правого варианта задавай side="right". #body работает без #content, триггер можно заменить внешним управлением open.',
     tags.includes('B24Icon') && 'У B24Icon для имени bx24 size принимает число или строку, :size="256" допустим, шкалы xs…xl нет. Не путай API с местом в #character. Ширина слота PromoModal на телефоне 10rem, на десктопе 16rem. Предпочитай 80 или 96 для знака. Для адаптивной иконки без size задай class="block mx-auto size-20 md:size-32 text-(--ui-color-accent-main-alert)". text-danger не является токеном Air. Имена проверяй через b24-ui-search-icons.',
     tags.includes('B24Progress') && 'B24Progress без max использует шкалу до 100. modelValue=null означает неопределённый процесс, для отсутствующих данных покажи текст отдельно.'
   ].filter(Boolean).join('\n')

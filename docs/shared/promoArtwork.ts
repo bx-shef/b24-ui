@@ -47,13 +47,15 @@ export function buildPromoPreview(value: unknown) {
   if (!hasVisibleArtwork) return null
 
   const artwork = `<svg viewBox="0 0 240 216" class="block w-full" aria-hidden="true">
-          <defs>
+          ${parsedShapes.some(shape => shape.fill === 'gradient')
+            ? `<defs>
             <linearGradient id="promo-colors" x2="1" y2="1">
               <stop stop-color="#7556EF" />
               <stop offset=".5" stop-color="#338CFE" />
               <stop offset="1" stop-color="#24CCBD" />
             </linearGradient>
-          </defs>
+          </defs>`
+            : ''}
           <g${motion === undefined ? '' : ` class="promo-${motion}"`}>
 ${parsedShapes.map(shape => `            ${svgPath(shape)}`).join('\n')}
           </g>

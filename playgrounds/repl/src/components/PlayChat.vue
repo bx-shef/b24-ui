@@ -34,6 +34,7 @@ async function apply(revision: Revision, direction: 'undo' | 'redo' | 'edit' = '
     error.value = 'Код изменился. Повторите запрос.'
     return
   }
+  suggestion.value = undefined
   emit('apply', next)
   await nextTick()
   if (String(props.code) !== next) {
@@ -53,6 +54,13 @@ async function apply(revision: Revision, direction: 'undo' | 'redo' | 'edit' = '
   status.value = backwards ? 'Изменение отменено' : 'Изменения применены'
 }
 const proposal = ref<Revision>()
+const suggestion = ref<{ code: string, text: string, artwork: boolean }>()
+function rejectProposal() {
+  proposal.value = undefined
+  suggestion.value = undefined
+  status.value = 'Код сохранён без изменений'
+  messages.value.push({ user: true, text: 'Отклоняю предложенную замену.' })
+}
 
 const dictating = ref(false)
 const { isAvailable, isListening, start, stop, abort } = useSpeechRecognition({
@@ -152,6 +160,7 @@ async function attach(file?: File) {
 
 function clear() {
   messages.value = []
+  suggestion.value = undefined
   proposal.value = undefined
   past.value = []
   future.value = []
@@ -180,7 +189,7 @@ function submitImage(event: KeyboardEvent) {
 
 async function send(question?: string) {
   const draft = prompt.value.trim()
-  const command = /^(?:(?:можешь|можете|проверь и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте)) /i.test(draft)
+  const command = /^(?:(?:можешь|можете|(?:проанализируй|проверь|разбери) и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте)) /i.test(draft)
   const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|how|why|what)(?:[ ,?]|$)/i.test(draft)
   const explain = !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
   if (dictating.value || (question ? proposal.value || busy.value : blocked.value)) return
@@ -192,17 +201,26 @@ async function send(question?: string) {
     error.value = ''
     prompt.value = ''
     if (approve.test(draft)) await apply(proposal.value)
-    else {
-      proposal.value = undefined
-      status.value = 'Код сохранён без изменений'
-    }
+    else rejectProposal()
+    return
+  }
+  if (!image.value && !question && suggestion.value && decline.test(draft)) {
+    error.value = ''
+    prompt.value = ''
+    rejectProposal()
     return
   }
   const before = props.code
+  const followUp = !explain && !image.value && approve.test(draft)
+  if (followUp && (!suggestion.value || suggestion.value.code !== before)) {
+    error.value = 'Нет актуального предложения. Напишите, что изменить.'
+    return
+  }
   const controller = new AbortController()
   request.value = controller
   status.value = ''
-  const text = question || prompt.value.trim() || 'Собери интерфейс по скриншоту'
+  const text = question || draft || 'Собери интерфейс по скриншоту'
+  const task = followUp ? ('Выполни предложение по текущему коду. ' + (suggestion.value!.artwork ? 'Контекст SVG. ' : '') + suggestion.value!.text).slice(0, 1700) : text
   busy.value = true
   error.value = ''
   try {
@@ -212,7 +230,7 @@ async function send(question?: string) {
       const response = await fetch('../api/ai/play', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ history, prompt: attempt ? text.slice(0, 1740) + correction : text, code: before, tags: props.example?.tags, initial: props.initial, explain, image: explain ? undefined : image.value || undefined }),
+        body: JSON.stringify({ history, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: props.initial, explain, image: explain ? undefined : image.value || undefined }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
       })
       if (!response.ok) {
@@ -232,7 +250,7 @@ async function send(question?: string) {
           const revision = { before, after: await props.prepare(before, result) }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-          if ((result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
+          if (result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
           else await apply(revision)
           if (proposal.value) status.value = 'Изменение ожидает подтверждения'
         } catch (cause) {
@@ -245,15 +263,16 @@ async function send(question?: string) {
         }
       }
       if (!explain && !result.code && !result.changes && !result.append && !result.ops) {
-        if (!attempt && approve.test(draft) && messages.value.length && !image.value) {
+        if (!attempt && followUp) {
           correction = '\nОтвет не изменил App.vue. Выполни согласованную правку из последнего предложения через операцию. Если невозможно, назови причину.'
           continue
         }
         status.value = 'Код не изменён'
       }
-      if (status.value === 'Код не изменён' && approve.test(draft)) {
-        result.message = 'Правка не получена. Укажите, какой элемент и как изменить.'
-      }
+      const offer = String(result.message).split('\n').map(line => line.trim()).find(line =>
+        /^(?:предлагаю|могу) (?:добавить|исправить|заменить|увеличить|уменьшить|обновить|поменять|изменить|убрать|нарисовать|собрать|создать|перенести|настроить|сделать) /i.test(line))
+      suggestion.value = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
+      if (status.value === 'Код не изменён' && followUp) status.value = 'Изменение не получено. Исходный код сохранён.'
       messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
       break
     }
@@ -353,7 +372,7 @@ async function send(question?: string) {
         </details>
         <div class="flex flex-wrap gap-2">
           <B24Button label="Применить" size="sm" @click="apply(proposal)" />
-          <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="proposal = undefined; status = 'Код сохранён без изменений'" />
+          <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="rejectProposal" />
         </div>
       </div>
       <div v-else-if="(undo && code === undo.after) || (redo && code === redo.before)" class="flex flex-wrap items-center gap-2">

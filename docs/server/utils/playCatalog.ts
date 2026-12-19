@@ -184,7 +184,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     if (node.index !== undefined && (!Number.isInteger(node.index) || node.index < 0)) throw new Error('Неверный индекс')
     return { component: node.component, index: node.index, target: node.target }
   }
-  function operations(nodes: any[], group: (items: unknown, parent: string) => string): Operation[] {
+  function operations(nodes: any[], group: (items: unknown, parent: string, slotName?: string) => string): Operation[] {
     if (!Array.isArray(nodes) || !nodes.length || nodes.length > 16) throw new Error('Нужно от 1 до 16 операций')
     return nodes.map((node) => {
       const base = target(node)
@@ -196,7 +196,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
           slot(node.component, 'default')
           return { ...base, op: 'insert', content: group(node.items, node.component) }
         case 'slot': return { ...base, op: 'slot', slot: ['B24Tabs', 'B24Accordion'].includes(node.component) && /^[a-z][\w-]*$/i.test(node.slot) ? node.slot : slot(node.component, node.slot),
-          checkItem: ['B24Tabs', 'B24Accordion'].includes(node.component) && !surface(node.component).slots.some(s => s.name === node.slot), content: group(node.items, node.component) }
+          checkItem: ['B24Tabs', 'B24Accordion'].includes(node.component) && !surface(node.component).slots.some(s => s.name === node.slot), content: group(node.items, node.component, node.slot) }
         default: throw new Error('Неизвестная операция')
       }
     })
