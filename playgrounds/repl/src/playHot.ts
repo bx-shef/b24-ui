@@ -44,6 +44,7 @@ const refresh = `
 // for reading inputs or accepting a success signal from arbitrary preview code.
 export function hotPreview(store: Store) {
   let previous: { proxy: object, key: string, js: string } | undefined
+  let guarded: { proxy: object, code: string, key: string } | undefined
   let edit: { before: string, after: string } | undefined
   function compatible(before: string, after: string) {
     const key = shell(store.compiler, before)
@@ -59,19 +60,26 @@ export function hotPreview(store: Store) {
     const file = store.files[store.mainFile]!
     const last = scripts.length - 1
     const marker = 'AppComponent.name = \'Repl\''
+    // A second reactive evaluation of the same edit must not fall back to
+    // a full mount, including after an iframe-side runtime error.
+    const code = toRaw(file).code
+    // Standalone styles can follow the entry module.
+    const entry = modules.findIndex(mod => mod.startsWith('const __module__ = __modules__[' + JSON.stringify(store.mainFile) + ']'))
+    const key = JSON.stringify([store.mainFile, entry, modules.filter((_, i) => i !== entry), file.compiled.css])
     const stale = 'Код изменён, предпросмотр сохранён. Обновите страницу для перезапуска с потерей ввода.'
+    if (!edit && guarded?.proxy === proxy && guarded.code === code && guarded.key === key) {
+      if (!previous || previous.js !== file.compiled.js) throw new Error(stale)
+      scripts.splice(0, scripts.length, 'void 0')
+      return
+    }
+    guarded = edit?.after === code ? { proxy, code, key } : undefined
     if (ssr || !scripts[last]?.includes(marker)) {
       const armed = edit
       previous = edit = undefined
       if (armed) throw new Error(stale)
       return
     }
-    // Do not subscribe the preview watcher to the uncompiled editor buffer.
-    const code = toRaw(file).code
     const js = file.compiled.js
-    // Standalone styles can follow the entry module.
-    const entry = modules.findIndex(mod => mod.startsWith('const __module__ = __modules__[' + JSON.stringify(store.mainFile) + ']'))
-    const key = JSON.stringify([store.mainFile, entry, modules.filter((_, i) => i !== entry), file.compiled.css])
     const armed = edit?.after === code
     const hot = entry >= 0 && edit && armed && previous?.proxy === proxy && previous.key === key
       && previous.js === edit.before && js !== previous.js && js.includes('__sfc__.render = render')

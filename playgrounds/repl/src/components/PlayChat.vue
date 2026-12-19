@@ -61,7 +61,7 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
     past.value.push(revision)
     if (past.value.length > 20) past.value.shift()
   }
-  status.value = backwards ? 'Изменение отменено' : 'Изменения применены'
+  status.value = backwards ? 'Правка кода отменена' : 'Код обновлён в App.vue'
 }
 const proposal = ref<Revision & { direction?: Direction }>()
 function accept() {

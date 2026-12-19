@@ -27,5 +27,8 @@ it('requires a dev runtime and stops before unmount if preview identity changes'
   hot.arm(before, after)
   file.code = after
   file.compiled.js = '__sfc__.render = render'
-  expect(() => hot.prepareUpdate({}, mount(), modules, false)).toThrow('предпросмотр сохранён')
+  const replaced = {}
+  for (let i = 0; i < 2; i++) {
+    expect(() => hot.prepareUpdate(replaced, mount(), modules, false)).toThrow('предпросмотр сохранён')
+  }
 })
