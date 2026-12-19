@@ -20,7 +20,7 @@ export async function sdkReference(prompt: string, signal: AbortSignal) {
   const identifiers = ['callMethod', 'callBatch', 'B24Frame', 'B24Hook', 'installFinish', 'initializeB24Frame', 'auth', 'OAuth', 'batch', 'events']
   const query = identifiers.find(id => prompt.toLowerCase().includes(id.toLowerCase())) ?? 'B24Frame'
   const search = await callSdkTool(SDK_TOOLS.search, { query, limit: 3 }, { signal })
-  const text = 'data' in search ? search.data : ''
+  const text = typeof search === 'object' && search && 'data' in search && typeof search.data === 'string' ? search.data : ''
   const path = text.split('https://' + SDK_HOST)[1]?.match(/^\/docs\/[\w./-]+/)?.[0]
   if (!path || signal.aborted) return JSON.stringify(truncateToolResult(search, 1900))
   const page = await callSdkTool(SDK_TOOLS.get, { path }, { signal })
