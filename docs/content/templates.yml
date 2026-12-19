@@ -194,12 +194,12 @@ items:
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: fcef6d380322313e5d25577c5dc5156ef53d929c
+    revision: 6c68919d35ff5ba3dfd10a40f460c2d49fc1ad39
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat.webp
-    uiVersion: 3.0.0
+    uiVersion: 3.0.1
     sources:
       - https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32
     links:
@@ -207,19 +207,19 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/fcef6d380322313e5d25577c5dc5156ef53d929c
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/6c68919d35ff5ba3dfd10a40f460c2d49fc1ad39
         target: _blank
   - title: 'Chat'
     id: chat-vue
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: c077a21f8f631e42c04cfd28afeb3053869aef19
+    revision: 1a2c6126aec0f0a943d9102d45349ff48c5f89e5
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat-vue.webp
-    uiVersion: 3.0.0
+    uiVersion: 3.0.1
     sources:
       - https://github.com/nuxt-ui-templates/chat-vue/tree/ce4ef47b8dab1018ea6716750a3c6e53e3767967
     links:
@@ -227,7 +227,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/c077a21f8f631e42c04cfd28afeb3053869aef19
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/1a2c6126aec0f0a943d9102d45349ff48c5f89e5
         target: _blank
   - title: 'Calendar'
     id: calendar
