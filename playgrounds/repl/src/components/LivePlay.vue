@@ -3,7 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue
 import { useClipboard, useEventListener } from '@vueuse/core'
 import { useStore, File, compileFile } from '@vue/repl'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
-import { initialLayout, parseLayout, revise, samples, serializeLayout, type Layout } from '../../../../docs/utils/liveForm'
+import { initialLayout, labels, type Key, parseLayout, revise, samples, serializeLayout, type Layout } from '../../../../docs/utils/liveForm'
 import CompanyForm from './CompanyForm.vue'
 import source from './CompanyForm.vue?raw'
 
@@ -20,12 +20,58 @@ const last = ref('')
 const pending = shallowRef<AbortController>()
 const audit = ref<string[]>([])
 const showCode = ref(false)
-const proposal = shallowRef<{ before: Layout, next: Layout }>()
+type Step = { title: string, snapshot: Layout }
+const proposal = shallowRef<{ before: Layout, next: Layout, steps: Step[] }>()
+const preview = shallowRef<Layout>()
+const progress = shallowRef<string[]>([])
+const composer = ref<HTMLElement>()
+
+function mention(label: string) {
+  const text = (prompt.value.trimEnd() + ' ' + label + ' ').trimStart()
+  if (text.length > 500) {
+    status.value = 'Сократите команду до 500 символов.'
+    return
+  }
+  prompt.value = text
+  nextTick(() => {
+    const input = composer.value?.querySelector('textarea')
+    input?.focus()
+    input?.setSelectionRange(text.length, text.length)
+  })
+}
+
+// Only replay independent field edits after validating the whole command.
+// Never stage temporary view switches or multiple edits of the same field.
+function describe(before: Layout, ops: string[]): Step[] {
+  const actions: Record<string, string> = {
+    add: 'Добавить', require: 'Обязательное поле', optional: 'Необязательное поле',
+    main: 'В основные', extra: 'В дополнительные', before: 'Перед', after: 'После'
+  }
+  const seen = new Set<string>()
+  const steps: Step[] = []
+  let current = before
+  for (const op of ops) {
+    const [action, target, anchor] = op.split(' ') as [string, Key, Key?]
+    if (!actions[action] || seen.has(target)) return []
+    seen.add(target)
+    const snapshot = revise(current, [op])
+    if (serializeLayout(snapshot) !== serializeLayout(current)) {
+      const title = anchor
+        ? labels[target] + (action === 'before' ? ' перед ' : ' после ') + '«' + labels[anchor] + '»'
+        : actions[action] + ' · ' + labels[target]
+      steps.push({ title, snapshot })
+    }
+    current = snapshot
+  }
+  return steps
+}
 const hits = ref('')
 useEventListener(window, 'hashchange', () => {
   try {
     const incoming = location.hash ? parseLayout(location.hash.slice(1)) : initialLayout()
     pending.value?.abort()
+    preview.value = undefined
+    progress.value = []
     proposal.value = undefined
     layout.value = incoming
     past.value = []
@@ -97,12 +143,24 @@ function inspect() {
   return issues
 }
 
-async function commit(next: Layout, undo = false) {
+async function commit(next: Layout, undo = false, steps: Step[] = []) {
   const before = layout.value
   if (serializeLayout(next) === serializeLayout(before)) return 'Форма уже в этом состоянии.'
   const draft = { ...store, errors: [] }
   const errors = await compileFile(draft, new File('src/App.vue', generate(next)))
   if (errors.length || draft.errors.length || before !== layout.value || pending.value?.signal.aborted) throw new Error('Не удалось проверить код')
+  showCode.value = false
+  const animate = steps.length <= 5 && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  for (const step of steps) {
+    progress.value = [...progress.value, step.title]
+    if (animate && step !== steps.at(-1)) {
+      preview.value = step.snapshot
+      await new Promise(resolve => setTimeout(resolve, 550))
+      pending.value?.signal.throwIfAborted()
+      if (layout.value !== before || !board.value) throw new Error('Форма изменилась')
+    }
+  }
+  preview.value = undefined
   pending.value = undefined
   const scroll = board.value!.scrollTop
   layout.value = next
@@ -117,7 +175,7 @@ async function commit(next: Layout, undo = false) {
   if (!board.value || layout.value !== next) return 'Схема изменилась, проверьте текущую форму.'
   audit.value = inspect()
   const changes = next.fields.filter((f, i) => JSON.stringify(before.fields[i]) !== JSON.stringify(f)).map(f => f.label)
-  return (undo ? 'Отменил последнюю правку.' : 'Обновил ' + (changes.join(', ') || 'вид примера') + '.') + (audit.value.length ? ' Проверьте замечания.' : ' Порядок и обязательность видимых полей проверены.')
+  return (undo ? 'Отменил последнюю правку.' : steps.length ? 'Готово.' : 'Обновил ' + (changes.join(', ') || 'вид примера') + '.') + (audit.value.length ? ' Проверьте замечания.' : ' Порядок и обязательность видимых полей проверены.')
 }
 
 async function run(text: string) {
@@ -126,6 +184,7 @@ async function run(text: string) {
   const offered = proposal.value
   proposal.value = undefined
   hits.value = ''
+  progress.value = []
   busy.value = true
   prompt.value = ''
   if (last.value) log.value = [...log.value.slice(-7), { task: last.value, reply: status.value }]
@@ -137,7 +196,7 @@ async function run(text: string) {
   pending.value = controller
   try {
     if (offered && offered.before === before && /^(?:да|примени|делай|согласен)[.!]?$/i.test(task)) {
-      status.value = await commit(offered.next)
+      status.value = await commit(offered.next, false, offered.steps)
     } else if (offered && /^(?:нет|отмени|отмена)$/i.test(task)) {
       status.value = 'Предложение снято.'
     } else if (/^(?:отмени(?:ть)?|верни как было|назад)[.!]?$/i.test(task)) {
@@ -168,20 +227,23 @@ async function run(text: string) {
         return
       }
       const next = revise(before, ops)
+      const steps = describe(before, ops)
       const uncertain = /(?:^|\s)(?:не|без|или|кроме|удали|убери|и|а|затем|потом|после этого|также|ещё|еще)\s|[,;]|^(?:как|почему|что|зачем|можно ли) /i.test(task)
         || (task.endsWith('?') && !/^можешь /i.test(task))
         || (before.fields.some(f => f.id === 'mobile') && /телефон/i.test(task))
       if (!local && (ops.length > 1 || uncertain)) {
-        proposal.value = { before, next }
+        proposal.value = { before, next, steps }
         const fields = next.fields.map(f => f.label + (f.required ? ' *' : '') + (f.extra ? ' (доп.)' : ''))
         status.value = 'Предлагаю такой порядок (* — обязательное поле): ' + fields.join(', ')
           + '. Панель ' + (next.wide ? 'широкая' : 'обычная') + ', список ' + (next.list ? next.filter ? 'с поиском' : 'без поиска' : 'скрыт')
           + ', промо ' + (next.promo ? 'включено' : 'выключено') + '. Напишите «да» или уточните запрос.'
         return
       }
-      status.value = await commit(next)
+      status.value = await commit(next, false, steps)
     }
   } catch {
+    preview.value = undefined
+    progress.value = []
     status.value = controller.signal.aborted ? 'Запрос остановлен.' : 'Не удалось применить команду. Попробуйте пример ниже.'
   } finally {
     pending.value = undefined
@@ -196,9 +258,9 @@ async function run(text: string) {
       <header class="flex flex-wrap items-center gap-2 border-b border-default p-3">
         <a href="./" target="_blank" rel="noopener" class="font-semibold">B24 UI / Play</a>
         <span class="mr-auto text-sm text-description">Живая форма</span>
-        <B24Button size="sm" color="air-secondary-no-accent" :label="shared ? 'Ссылка скопирована' : 'Поделиться'" @click="shareCurrent()" />
-        <B24Button size="sm" color="air-secondary-no-accent" :label="showCode ? 'Форма' : 'Код'" @click="showCode = !showCode" />
-        <B24Button size="sm" :label="copied ? 'Скопировано' : 'Копировать код'" @click="copy(code)" />
+        <B24Button :disabled="busy" size="sm" color="air-secondary-no-accent" :label="shared ? 'Ссылка скопирована' : 'Поделиться'" @click="shareCurrent()" />
+        <B24Button :disabled="busy" size="sm" color="air-secondary-no-accent" :label="showCode ? 'Форма' : 'Код'" @click="showCode = !showCode" />
+        <B24Button :disabled="busy" size="sm" :label="copied ? 'Скопировано' : 'Копировать код'" @click="copy(code)" />
       </header>
       <main class="flex min-h-0 flex-1 flex-col lg:flex-row">
         <section ref="board" class="min-h-0 min-w-0 flex-1 overflow-auto p-3 sm:p-6" aria-label="Пример компании">
@@ -206,9 +268,21 @@ async function run(text: string) {
             <a v-if="editor" :href="editor" target="_blank" rel="noopener" class="underline">Открыть копию в редакторе без данных</a>
             <pre class="mt-3 overflow-auto text-sm">{{ code }}</pre>
           </div>
-          <CompanyForm :layout="layout" />
+          <CompanyForm :layout="preview ?? layout">
+            <template #action="{ label }">
+              <button
+                type="button"
+                class="min-h-6 px-2 text-xs hover:underline"
+                :aria-label="'В чат · ' + label"
+                :disabled="busy"
+                @click="mention(label)"
+              >
+                В чат
+              </button>
+            </template>
+          </CompanyForm>
         </section>
-        <aside class="flex h-[43dvh] shrink-0 flex-col overflow-y-auto lg:h-auto gap-3 border-t border-default p-3 lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l lg:p-5">
+        <aside ref="composer" class="flex h-[43dvh] shrink-0 flex-col overflow-y-auto lg:h-auto gap-3 border-t border-default p-3 lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l lg:p-5">
           <div class="flex items-center gap-2">
             <strong class="mr-auto">Помощник</strong>
             <B24Button label="Проверить" size="sm" :disabled="busy" color="air-secondary-no-accent" @click="run('Проверь')" />
@@ -216,6 +290,9 @@ async function run(text: string) {
           </div>
           <div ref="conversation" class="min-h-16 flex-auto overflow-y-auto text-sm wrap-anywhere">
             <p v-if="last" class="bubble mb-2 rounded-xl p-3">{{ last }}</p>
+            <ol v-if="progress.length" aria-label="Изменения формы" aria-live="polite" class="mb-2 space-y-1">
+              <li v-for="item in progress" :key="item"><span aria-hidden="true">✓ </span>{{ item }}</li>
+            </ol>
             <p role="status">{{ busy ? 'Проверяю команду…' : status }}</p>
             <p v-if="hits" class="mt-1 text-xs text-description">{{ hits }}</p>
             <B24Button v-if="proposal" label="Применить" size="sm" @click="run('Да')" />
@@ -252,7 +329,7 @@ async function run(text: string) {
           >
             <template #footer>
               <span class="mr-auto text-xs text-description">Команда и схема передаются AI-провайдеру. Ввод в полях остаётся здесь.</span>
-              <B24ChatPromptSubmit :status="busy ? 'submitted' : 'ready'" :disabled="!busy && !prompt.trim()" :aria-label="busy ? 'Остановить' : 'Отправить'" @stop="pending?.abort()" />
+              <B24ChatPromptSubmit v-if="!busy || pending" :status="busy ? 'submitted' : 'ready'" :disabled="!busy && !prompt.trim()" :aria-label="busy ? 'Остановить' : 'Отправить'" @stop="pending?.abort()" />
             </template>
           </B24ChatPrompt>
         </aside>

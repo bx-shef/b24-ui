@@ -109,6 +109,9 @@ watch(() => props.layout, async (layout, old) => {
               :data-error="attempted && errors[f.id] ? '' : undefined"
             >
               <B24FormField :label="f.label" :required="f.required" :error="attempted ? errors[f.id] : undefined">
+                <template v-if="$slots.action" #hint>
+                  <slot name="action" :label="f.label" />
+                </template>
                 <B24Input
                   v-model="values[f.id]"
                   :aria-label="f.label"
