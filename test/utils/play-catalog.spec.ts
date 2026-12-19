@@ -118,15 +118,22 @@ describe('Play component catalog', () => {
     compile(code)
     for (const markup of ['<b24-editor/>', '<B24Editor><template #default="{ editor }">Текст</template></B24Editor>']) {
       const after = apply('<template>' + markup + '</template>', { ops: [{ op: 'insert', component: 'B24Editor', items: [toolbar] }] })
+      const replacement = apply(after, { ops: [{ op: 'slot', slot: 'default', component: 'B24Editor', items: [toolbar] }] })
+      expect(replacement).not.toContain('Текст')
+      expect(replacement.match(/<B24EditorToolbar/g)).toHaveLength(1)
+      compile(replacement)
       expect(after.match(/\{ editor \}/g)).toHaveLength(1)
       compile(after)
     }
+    for (const name of ['B24Tabs', 'B24Accordion']) expect(inventory[name]!.emits).toContainEqual({ name: 'update:modelValue' })
     expect(inventory.B24Modal!.emits).toContainEqual({ name: 'update:open' })
   })
 
   it('checks tab slot edits against the current document and allows local action changes', () => {
     const tabs = render({ items: [{ component: 'B24Tabs', props: { items: [{ label: 'A', slot: 'details' }] } }] }).code!
     const setSlot = (slot: string) => apply(tabs, { ops: [{ op: 'slot', component: 'B24Tabs', slot, items: [{ type: 'text', label: 'Новое' }] }] })
+    const js = `<template><B24Tabs :items="[{slot: 'details'}]" /></template>`
+    compile(apply(js, { ops: [{ op: 'slot', component: 'B24Tabs', slot: 'details', items: [{ type: 'text', label: 'A' }] }] }))
     expect(setSlot('details')).toContain('#details')
     expect(() => setSlot('invented')).toThrow('слота')
     const button = render({ state: { rows: [], text: '', open: true }, items: [{ component: 'B24Button', events: { click: [{ state: 'rows', push: { name: 'text' } }, { state: 'open', value: false }] } }] }).code!

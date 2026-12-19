@@ -3,6 +3,16 @@ import { join } from 'node:path'
 import ts from 'typescript'
 import type { Surface } from '../server/utils/playCatalog'
 
+// Inherited models from the public Reka root declarations used by the library.
+const inherited = new Map<string, readonly string[]>([
+  ...['Dialog', 'Popover', 'Collapsible', 'ContextMenu', 'Toast', 'Tooltip'].map(name => [name + 'RootEmits', ['open']] as const),
+  ...['Accordion', 'Tabs', 'Checkbox', 'Rating', 'TagsInput', 'Switch', 'ToggleGroup'].map(name => [name + 'RootEmits', ['modelValue']] as const),
+  ['DropdownMenuRootEmits', ['open', 'searchTerm']],
+  ['DrawerRootEmits', ['open', 'activeSnapPoint']],
+  ['PaginationRootEmits', ['page']],
+  ['ProgressRootEmits', ['modelValue', 'max']]
+])
+
 // nuxt-component-meta doesn't publish pages for all primitives (e.g. ProseH1).
 // Keep their explicitly declared members as a fallback, never infer arbitrary attrs.
 export function playInventory(root: string) {
@@ -19,11 +29,15 @@ export function playInventory(root: string) {
     for (const declaration of ast.statements) {
       if (!ts.isInterfaceDeclaration(declaration)) continue
       const prefix = prose ? tag : name
-      // Reka's overlay roots expose open through inherited props and emits.
-      if (declaration.name.text === prefix + 'Emits' && declaration.heritageClauses?.some(clause =>
-        clause.types.some(type => ['DialogRootEmits', 'PopoverRootEmits', 'DrawerRootEmits'].includes(type.expression.getText(ast))))) {
-        surface.emits.push({ name: 'update:open' })
-        surface.props.push({ name: 'open', type: 'boolean' })
+      if (declaration.name.text === prefix + 'Emits') {
+        for (const clause of declaration.heritageClauses ?? []) {
+          for (const type of clause.types) {
+            for (const model of inherited.get(type.expression.getText(ast)) ?? []) {
+              surface.emits.push({ name: 'update:' + model })
+              surface.props.push({ name: model, type: model === 'open' ? 'boolean' : undefined })
+            }
+          }
+        }
       }
       for (const member of declaration.members) {
         if (!member.name || (!ts.isIdentifier(member.name) && !ts.isStringLiteral(member.name))) continue

@@ -109,7 +109,8 @@ function operate(compiler: Compiler, code: string, operation: Operation): string
         const prop = existing[0]
         const expr = prop?.type === 7 && prop.exp?.type === 4 ? prop.exp.content : ''
         const managed = /^play_[a-zA-Z]\w*$/.test(expr) && code.includes('const ' + expr + ' = playRef(')
-        const action = prop?.type === 7 && prop.name === 'on' && expr.split('; ').every((statement) => {
+        const action = prop?.type === 7 && prop.name === 'on' && compiler.babelParse(expr).program.body.every(({ start, end }) => {
+          const statement = expr.slice(start!, end!).replace(/;$/, '')
           const match = /^(play_[a-zA-Z]\w*)/.exec(statement)
           if (!match || !code.includes('const ' + match[1] + ' = playRef(')) return false
           const rest = statement.slice(match[0].length)
@@ -126,13 +127,15 @@ function operate(compiler: Compiler, code: string, operation: Operation): string
     case 'insert':
     case 'slot': {
       let content = operation.content!
-      if (operation.component === 'B24Editor' && content.includes(':editor="editor"')) {
+      const replaceEditor = operation.component === 'B24Editor' && operation.op === 'slot' && operation.slot === 'default'
+      if (operation.component === 'B24Editor' && (replaceEditor || content.includes(':editor="editor"'))) {
         const scoped = node.props.find(prop => prop.type === 7 && prop.name === 'slot')
         const explicit = node.children.find(child => child.type === 1 && child.tag === 'template' && child.props.some(p =>
           p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.content === 'default' && p.exp?.type === 4 && /^\{\s*editor\s*\}$/.test(p.exp.content)))
         if (explicit?.type === 1 && !explicit.isSelfClosing) {
           const at = explicit.loc.start.offset + explicit.loc.source.lastIndexOf('</')
-          return replace(at, at, '\n' + content + '\n')
+          const from = replaceEditor ? explicit.children[0]?.loc.start.offset ?? at : at
+          return replace(from, at, '\n' + content + '\n')
         }
         if (!scoped) {
           const position = start.offset + node.tag.length + 1
@@ -141,13 +144,21 @@ function operate(compiler: Compiler, code: string, operation: Operation): string
         }
         if (scoped.type !== 7 || scoped.exp?.type !== 4 || !/^\{\s*editor\s*\}$/.test(scoped.exp.content)) throw new Error('Проверьте область видимости editor.')
       }
-      if (operation.op === 'slot') {
+      if (replaceEditor && !node.isSelfClosing) {
+        const at = start.offset + source.lastIndexOf('</')
+        return replace(node.children[0]?.loc.start.offset ?? at, at, '\n' + content + '\n')
+      }
+      if (operation.op === 'slot' && !replaceEditor) {
         const child = node.children.find(c => c.type === 1 && c.tag === 'template' && c.props.some(p => p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.isStatic && p.arg.content === operation.slot))
         if (operation.checkItem && !child) {
           const items = node.props.find(p => p.type === 7 && p.name === 'bind' && p.arg?.type === 4 && p.arg.content === 'items')
           const raw = items?.type === 7 && items.exp?.type === 4 ? items.exp.content : ''
-          const list = isLiteral(raw) && JSON.parse(raw)
-          if (!Array.isArray(list) || !list.some(item => item?.slot === operation.slot)) throw new Error('В items нет такого слота.')
+          const statement = compiler.babelParse(raw).program.body[0]
+          const list = statement?.type === 'ExpressionStatement' && statement.expression
+          if (!list || list.type !== 'ArrayExpression' || !list.elements.some(item => item?.type === 'ObjectExpression'
+            && item.properties.some(p => p.type === 'ObjectProperty' && !p.computed
+              && ((p.key.type === 'Identifier' && p.key.name === 'slot') || (p.key.type === 'StringLiteral' && p.key.value === 'slot'))
+              && p.value.type === 'StringLiteral' && p.value.value === operation.slot))) throw new Error('В items нет такого слота.')
         }
         content = `<template #${operation.slot}>\n${content}\n</template>`
         if (child) return replace(child.loc.start.offset, child.loc.end.offset, content)
