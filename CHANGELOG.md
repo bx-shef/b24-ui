@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.2.0](https://github.com/bx-shef/b24-ui/compare/v3.1.0...v3.2.0) (2026-12-19)
+
+
+### Новое
+
+* **Play:** добавить сценарии Air и стабилизировать разбор примеров ([#515](https://github.com/bx-shef/b24-ui/issues/515)) ([99c48a8](https://github.com/bx-shef/b24-ui/commit/99c48a802f9d382c11c249c505cbf805cd1e25cd)), closes [#511](https://github.com/bx-shef/b24-ui/issues/511)
+* **Play:** менять форму компании без потери ввода и проверять результат ([#530](https://github.com/bx-shef/b24-ui/issues/530)) ([a23561e](https://github.com/bx-shef/b24-ui/commit/a23561e9174999c7c8836e032b09c276c349c6c0)), closes [#528](https://github.com/bx-shef/b24-ui/issues/528) [#529](https://github.com/bx-shef/b24-ui/issues/529)
+* **Play:** обновлять шаблон открытого примера и проверять команды вставки ([#536](https://github.com/bx-shef/b24-ui/issues/536)) ([3237a93](https://github.com/bx-shef/b24-ui/commit/3237a93cf366b08f5548a70d9c8c10ef9fcf9276)), closes [#535](https://github.com/bx-shef/b24-ui/issues/535) [#527](https://github.com/bx-shef/b24-ui/issues/527)
+* **Play:** показывать шаги правки и подставлять название поля в чат ([#534](https://github.com/bx-shef/b24-ui/issues/534)) ([9f6dfbc](https://github.com/bx-shef/b24-ui/commit/9f6dfbce14607b0b64c25da39e3637cdd2ca0f13)), closes [#533](https://github.com/bx-shef/b24-ui/issues/533)
+
+
+### Исправления
+
+* **Play:** разбирать точные команды формы до вызова модели ([#532](https://github.com/bx-shef/b24-ui/issues/532)) ([1e27603](https://github.com/bx-shef/b24-ui/commit/1e276031f90be848565cf6961d2ebc885735401a)), closes [#531](https://github.com/bx-shef/b24-ui/issues/531)
+
 ## [3.1.0](https://github.com/bx-shef/b24-ui/compare/v3.0.1...v3.1.0) (2026-12-19)
 
 
