@@ -1,6 +1,6 @@
 import { liveIntent } from '../../docs/utils/liveIntent'
 import { describe, expect, it } from 'vitest'
-import { initialLayout, parseLayout, revise, samples, serializeLayout } from '../../docs/utils/liveForm'
+import { initialLayout, parseLayout, parseLiveReply, revise, samples, serializeLayout } from '../../docs/utils/liveForm'
 
 describe('Play live company layout', () => {
   it('round trips every sample without mutating history', () => {
@@ -41,6 +41,11 @@ describe('complete Russian form instructions', () => {
     ['Поставь сайт сразу после телефона', ['after site phone']],
     ['Вставь поле ИНН после названия компании.', ['after tax name']],
     ['Адрес перед названием', ['before address name']],
+    ['В карточке сразу за названием мне нужен реквизит ИНН', ['after tax name']],
+    ['Хочется видеть адрес электронной почты прямо перед телефоном', ['before email phone']],
+    ['Хочу видеть сайт прямо перед адресом', []],
+    ['В карточке за названием мне нужен реквизит ИНН без проверки', undefined],
+    ['Хочу видеть почту прямо перед телефоном и удали название', []],
     ['Сайт поставь перед названием', ['before site name']],
     ['Добавь почту под телефоном, название сделай обязательным и комментарий спрячь в дополнительные поля', ['after email phone', 'require name', 'extra comment']],
     ['Добавь сайт и сделай сайт обязательным', ['add site', 'require site']],
@@ -70,4 +75,17 @@ describe('complete Russian form instructions', () => {
   it('never guesses between two phone fields', () => {
     expect(liveIntent(revise(initialLayout(), ['add mobile']), 'Сделай телефон обязательным')).toEqual([])
   })
+})
+
+it('validates the complete provider reply before applying any form edits', () => {
+  const layout = initialLayout()
+  expect(parseLiveReply(layout, '{"ops":["before email phone"]}')).toEqual({ ops: ['before email phone'] })
+  expect(parseLiveReply(layout, '{"ops":[]}')).toEqual({ ops: [] })
+  for (const raw of [null, 'x'.repeat(1501), '{', '{"ops":null}', '{"ops":[],"code":"x"}']) {
+    expect(parseLiveReply(layout, raw)).toEqual({ error: 'format' })
+  }
+  for (const ops of [['add tax after name'], ['after tax tax'], ['add site', 'before email mobile']]) {
+    expect(parseLiveReply(layout, JSON.stringify({ ops }))).toEqual({ error: 'operations' })
+  }
+  expect(layout).toEqual(initialLayout())
 })

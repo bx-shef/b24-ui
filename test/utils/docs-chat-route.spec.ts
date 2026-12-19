@@ -422,6 +422,31 @@ describe('Play assistant', () => {
     expect(await status(makeEvent(ok))).toBe(200)
   })
 
+  it.each([false, true])('charges a single retry for invalid live operations, exhausted=%s', async (exhausted) => {
+    const headers = { 'x-forwarded-for': exhausted ? '203.0.113.162' : '203.0.113.163', 'content-type': 'application/json' }
+    const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+    if (exhausted) {
+      for (let i = 0; i < 19; i++) expect(await status(makeEvent(ok, headers))).toBe(200)
+    }
+    const event = makeEvent(JSON.stringify({ liveForm: '0000-name00-phone00-comment00', prompt: 'Нужен ИНН вслед за названием' }), headers)
+    const reply = (op: string) => Response.json({ choices: [{ message: { content: JSON.stringify({ ops: [op] }) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(reply('add tax after name'))
+      .mockResolvedValueOnce(reply('after tax name'))
+    try {
+      if (exhausted) {
+        await expect(post(event)).rejects.toMatchObject({ statusCode: 429 })
+        expect(event.responseHeaders['retry-after']).toBeGreaterThan(0)
+        expect(provider).toHaveBeenCalledTimes(1)
+      } else {
+        await expect(post(event)).resolves.toEqual({ ops: ['after tax name'], source: 'model', retried: true })
+        expect(provider).toHaveBeenCalledTimes(2)
+      }
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('shares the documentation budget and stops before calling the model', async () => {
     const headers = { 'x-forwarded-for': '203.0.113.65', 'content-type': 'application/json' }
     const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')

@@ -5,7 +5,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, synchronized: () => boolean, prepare: (before: string, result: Suggestion) => Promise<string>, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion) => Promise<string>, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
@@ -16,7 +16,7 @@ const readOnly = ref(false)
 const image = ref('')
 const busy = ref(false)
 const error = ref('')
-type Revision = { before: string, after: string }
+type Revision = { before: string, after: string, restart?: boolean, targets?: string[] }
 const past = ref<Revision[]>([])
 const future = ref<Revision[]>([])
 const undo = computed(() => past.value.at(-1))
@@ -25,13 +25,23 @@ const request = shallowRef<AbortController>()
 const status = ref('')
 onBeforeUnmount(() => request.value?.abort())
 
-async function apply(revision: Revision, direction: 'undo' | 'redo' | 'edit' = 'edit') {
+type Direction = 'undo' | 'redo' | 'edit'
+async function apply(revision: Revision, direction: Direction = 'edit', confirmed = false) {
   const backwards = direction === 'undo'
   const expected = backwards ? revision.after : revision.before
   const next = backwards ? revision.before : revision.after
   proposal.value = undefined
   if (!props.synchronized() || expected !== props.code) {
+    open.value = true
     error.value = 'Код изменился. Повторите запрос.'
+    return
+  }
+  if (!confirmed && (revision.restart || props.compatible?.(expected, next) === false)) {
+    proposal.value = { ...revision, restart: true, direction }
+    open.value = true
+    status.value = 'Нужно подтвердить перезапуск'
+    await nextTick()
+    log.value?.scrollTo?.(0, log.value.scrollHeight)
     return
   }
   suggestion.value = undefined
@@ -51,9 +61,18 @@ async function apply(revision: Revision, direction: 'undo' | 'redo' | 'edit' = '
     past.value.push(revision)
     if (past.value.length > 20) past.value.shift()
   }
-  status.value = backwards ? 'Изменение отменено' : 'Изменения применены'
+  status.value = backwards ? 'Правка кода отменена' : 'Код обновлён в App.vue'
 }
-const proposal = ref<Revision>()
+const proposal = ref<Revision & { direction?: Direction }>()
+function accept() {
+  const pending = proposal.value
+  if (pending) return apply(pending, pending.direction, !!pending.restart)
+}
+const canUndo = computed(() => !busy.value && !dictating.value && !proposal.value && !!undo.value && props.code === undo.value.after)
+function undoLast() {
+  if (canUndo.value && undo.value) return apply(undo.value, 'undo')
+}
+defineExpose({ canUndo, undoLast })
 const suggestion = ref<{ code: string, text: string, artwork: boolean }>()
 function rejectProposal() {
   proposal.value = undefined
@@ -200,7 +219,7 @@ async function send(question?: string) {
   if (proposal.value && deciding.value && !readOnly.value) {
     error.value = ''
     prompt.value = ''
-    if (approve.test(draft)) await apply(proposal.value)
+    if (approve.test(draft)) await accept()
     else rejectProposal()
     return
   }
@@ -208,6 +227,12 @@ async function send(question?: string) {
     error.value = ''
     prompt.value = ''
     rejectProposal()
+    return
+  }
+  if (!question && !readOnly.value && !image.value && /^(?:отмени(?:ть)?|верни как было|назад)[.!]?$/i.test(draft)) {
+    prompt.value = ''
+    if (undo.value) await apply(undo.value, 'undo')
+    else status.value = 'Нет изменений для отмены'
     return
   }
   const before = props.code
@@ -247,10 +272,14 @@ async function send(question?: string) {
       }
       if (!explain && (result.code || result.changes || result.append || result.ops)) {
         try {
-          const revision = { before, after: await props.prepare(before, result) }
+          const after = await props.prepare(before, result)
+          const restart = props.compatible && !props.compatible(before, after)
+          const edits: Suggestion = result
+          const targets = [...new Set([...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component))]
+          const revision = { before, after, restart, targets }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-          if (result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
+          if (restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
           else await apply(revision)
           if (proposal.value) status.value = 'Изменение ожидает подтверждения'
         } catch (cause) {
@@ -364,13 +393,14 @@ async function send(question?: string) {
         </div>
       </div>
       <div v-if="proposal" class="space-y-2">
+        <p v-if="proposal.restart">Пример будет перезапущен. Введённые данные могут сброситься.</p>
         <p>Проверьте замену. Можно написать «Примени» или «Отмени».</p>
         <details>
           <summary>Что изменится</summary>
-          <pre class="max-h-48 overflow-auto text-xs">{{ difference(proposal.before, proposal.after) }}</pre>
+          <pre class="max-h-48 overflow-auto text-xs">{{ proposal.direction === 'undo' ? difference(proposal.after, proposal.before) : difference(proposal.before, proposal.after) }}</pre>
         </details>
         <div class="flex flex-wrap gap-2">
-          <B24Button label="Применить" size="sm" @click="apply(proposal)" />
+          <B24Button label="Применить" size="sm" @click="accept()" />
           <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="rejectProposal" />
         </div>
       </div>
@@ -391,6 +421,9 @@ async function send(question?: string) {
           :disabled="busy || dictating"
           @click="apply(redo, 'redo')"
         />
+        <p v-if="undo && code === undo.after && undo.targets?.length" class="w-full text-xs">
+          Обновлено в коде · {{ undo.targets.join(', ') }}
+        </p>
         <details v-if="undo && code === undo.after" class="w-full text-xs">
           <summary>Что изменилось</summary>
           <pre class="overflow-auto">{{ difference(undo.before, undo.after) }}</pre>

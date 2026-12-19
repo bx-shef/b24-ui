@@ -22,13 +22,15 @@ export function isolatePreview(): Plugin {
     configurePreviewServer: servePreviewAssets,
     transform(source, id) {
       if (!id.split('?')[0]!.endsWith('/@vue/repl/dist/vue-repl.js')) return
+      const evaluate = 'await proxy.eval(codeToEval);'
       const permission = '"allow-same-origin",'
       const syncOnLoad = 'switchPreviewTheme();'
-      if (source.split(permission).length !== 2 || source.split(syncOnLoad).length !== 2) {
+      if (source.split(evaluate).length !== 2 || source.split('AppComponent.name = \'Repl\'').length !== 3 || source.split(permission).length !== 2 || source.split(syncOnLoad).length !== 2) {
         throw new Error('Review @vue/repl sandbox and theme handling before upgrading.')
       }
       isolated = true
       return source.replace(permission, '').replace(syncOnLoad, '')
+        .replace(evaluate, 'previewOptions.value?.customCode?.prepareUpdate?.(proxy, codeToEval, modules, isSSR);' + evaluate)
     },
     generateBundle() {
       if (!isolated) throw new Error('Missing isolated @vue/repl preview in Play build.')

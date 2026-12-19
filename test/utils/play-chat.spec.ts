@@ -239,3 +239,45 @@ it.each(['replacement', 'offer', 'reference'])('does not replay a rejected or mi
     chat.unmount()
   }
 })
+
+it('warns before an operation which would restart the preview', async () => {
+  const chat = mountChat('<template>До</template>')
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле', append: '<B24Input />' }))
+  try {
+    await chat.setProps({ compatible: () => false, prepare: async () => '<template>После</template>' })
+    await chat.get('textarea').setValue('Добавь поле с новой переменной')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(chat.emitted('apply')).toBeUndefined()
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('retains undo and redo direction across restart confirmation', async () => {
+  const chat = mountChat('before')
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Изменение', code: 'after' }))
+  try {
+    await chat.setProps({ compatible: () => false, onApply: (code: string) => chat.setProps({ code }) } as any)
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('Замени пример')
+    await send('Примени')
+    await send('Верни как было')
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(chat.emitted('apply')).toEqual([['after']])
+    await send('Примени')
+    expect(chat.emitted('apply')).toEqual([['after'], ['before']])
+    await chat.findAll('button').find(b => b.text() === 'Повторить')!.trigger('click')
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(chat.emitted('apply')).toHaveLength(2)
+    await send('Примени')
+    expect(chat.emitted('apply')).toEqual([['after'], ['before'], ['after']])
+  } finally {
+    chat.unmount()
+  }
+})
