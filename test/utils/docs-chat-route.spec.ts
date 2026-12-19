@@ -345,6 +345,25 @@ describe('Play assistant', () => {
     }
   })
 
+  it('keeps the SDK version, migration snippet and link alongside a long page', async () => {
+    const sourceUrl = 'https://b24-js-sdk.bx-shef.by/docs/migration/v1#callbatch'
+    const hit = { results: [{ snippet: 'callBatch → batch.make' + 'x'.repeat(1400), sourceUrl }], version: '3.7.0' }
+    sdkSearch.mockResolvedValueOnce({ data: JSON.stringify(hit) })
+      .mockResolvedValueOnce({ data: '[callBatch](#callbatch)\n' + 'Начало'.repeat(800) + '\n### callBatch\ncallBatch: устарело' })
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content: '{"message":"OK"}' } }] }))
+    try {
+      await play({ ...input, prompt: 'Как использовать callBatch?', explain: true })
+      const system = JSON.parse(String(provider.mock.calls[0]![1]!.body)).messages[0].content
+      const reference = JSON.parse(system.split('\n').at(-1))
+      expect(reference.hit).toEqual({ sourceUrl, version: '3.7.0', snippet: expect.stringContaining('batch.make') })
+      expect(reference.hit.snippet).toHaveLength(650)
+      expect(reference.excerpt).toContain('callBatch: устарело')
+      expect(sdkSearch).toHaveBeenLastCalledWith('get', { path: '/docs/migration/v1' }, expect.anything())
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('rejects invalid tool arguments and charges follow-up completions', async () => {
     search.mockClear()
     const headers = { 'x-forwarded-for': '203.0.113.66', 'content-type': 'application/json' }
