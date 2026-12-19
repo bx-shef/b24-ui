@@ -129,7 +129,7 @@ items:
       - 'Основное действие для проверки: найти «Проверка молока» через поиск, открыть результат и убедиться, что открылась статья «Приёмка поставки».'
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
-    revision: 2eea39e03d4f338014b27605658bcc4eb50041ca
+    revision: 4638dff079b1f2ebb641e4b8f15819df99498b89
     image: /assets/templates/business/docs.webp
     uiVersion: 3.0.1
     sources:
@@ -139,14 +139,14 @@ items:
         to: https://docs.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-docs/tree/2eea39e03d4f338014b27605658bcc4eb50041ca
+        to: https://github.com/bx-shef/b24-ui-template-docs/tree/4638dff079b1f2ebb641e4b8f15819df99498b89
         target: _blank
   - title: 'Landing'
     id: landing
     framework: nuxt
     description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
-    revision: 3fca158ac0e605a6e1116ec7b9eae77babc2279c
+    revision: 8e6e786c84e6c99ff34e35abd793af1b8b9ad1a0
     agent_notes:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
       - 'Основное действие для проверки: перейти на /offers и отправить форму, затем убедиться, что появилось подтверждение.'
@@ -168,7 +168,7 @@ items:
         to: https://landing.templates.bx-shef.by/renovation
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-landing/tree/3fca158ac0e605a6e1116ec7b9eae77babc2279c
+        to: https://github.com/bx-shef/b24-ui-template-landing/tree/8e6e786c84e6c99ff34e35abd793af1b8b9ad1a0
         target: _blank
   - title: 'SaaS'
     id: saas
@@ -177,7 +177,7 @@ items:
       - 'Основное действие для проверки: на странице тарифов выбрать «Год» и тариф «Бригада», затем проверить, что на форме указан тариф за год.'
     description: 'Сайт SaaS с тарифами, руководствами, формами входа, блогом и журналом обновлений.'
     repository: bx-shef/b24-ui-template-saas
-    revision: 0f279230fdb358cb2420754e6286e48cd9d0f041
+    revision: dccc7763245c3b9a4b82d57da101504cd925970c
     image: /assets/templates/business/saas.webp
     uiVersion: 3.0.1
     sources:
@@ -187,7 +187,7 @@ items:
         to: https://saas.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-saas/tree/0f279230fdb358cb2420754e6286e48cd9d0f041
+        to: https://github.com/bx-shef/b24-ui-template-saas/tree/dccc7763245c3b9a4b82d57da101504cd925970c
         target: _blank
   - title: 'Chat'
     id: chat
@@ -236,7 +236,7 @@ items:
       - 'Основное действие для проверки: открыть «Новое событие», ввести текст в поле «Замер завтра в 15:00» и убедиться, что форма показывает введённый текст.'
     description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
-    revision: 9b5a9c7b0bba1d2b97171af5f02591d01d0a4dbd
+    revision: 598d8dad18428e9e3ed21877c8970c03e21721f2
     image: /assets/templates/business/calendar.webp
     uiVersion: 3.0.1
     sources:
@@ -246,7 +246,7 @@ items:
         to: https://calendar.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/9b5a9c7b0bba1d2b97171af5f02591d01d0a4dbd
+        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/598d8dad18428e9e3ed21877c8970c03e21721f2
         target: _blank
   - title: 'Editor'
     id: editor
