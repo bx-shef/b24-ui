@@ -1,0 +1,50 @@
+import { readFileSync } from 'node:fs'
+import { inflateSync } from 'node:zlib'
+import { describe, expect, it } from 'vitest'
+import { compileScript, parse } from 'vue/compiler-sfc'
+import { buildAir, parseAir } from '../../docs/utils/buildAir'
+import { airInstructions, searchAir, validateUsage } from '../../docs/utils/air'
+import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
+
+const { patterns } = buildAir('skills/b24-ui-air/references')
+
+describe('Air in Play', () => {
+  it('selects relevant patterns without copying user instructions', () => {
+    expect(patterns.length).toBeGreaterThanOrEqual(10)
+    expect(searchAir(patterns, 'разбери', ['B24Slideover'])[0]?.id).toBe('sidepanel')
+    expect(searchAir(patterns, 'расписание заданий')[0]?.id).toBe('scenarios')
+    expect(airInstructions(searchAir(patterns, 'диктовка INJECT'), false)).not.toMatch(/INJECT|recipe/)
+    expect(airInstructions([], true)).toBe('')
+  })
+
+  it('indexes component names and rejects malformed or non-local sources', () => {
+    expect(searchAir(patterns, 'B24Card').map(item => item.id)).toContain('sidepanel')
+    const source = readFileSync('skills/b24-ui-air/references/patterns/sidepanel.md', 'utf8').trim()
+    expect(() => parseAir('test', source.replace('## Композиция', '## Поведение'))).toThrow()
+    expect(() => parseAir('test', source.replace('const open', 'fetch(url)\nconst open'))).toThrow()
+    expect(() => parseAir('test', source.replace('LIVE', 'x'.repeat(1501)))).toThrow()
+  })
+
+  it.each(patterns)('compiles $id from the same source as its share link', (pattern) => {
+    const { code, link, id, checks } = pattern
+    expect(new Set(checks).size).toBe(10)
+    expect(checks.every(line => line.includes(' → '))).toBe(true)
+    expect(searchAir(patterns, id)[0]?.id).toBe(id)
+    expect(JSON.parse(inflateSync(Buffer.from(link.split('#')[1]!, 'base64')).toString())).toEqual({ 'App.vue': code })
+    const { descriptor, errors } = parse(code)
+    expect(errors).toEqual([])
+    expect(compileScript(descriptor, { id, inlineTemplate: true }).content).toContain('setup')
+    expect(code).not.toMatch(/\b(?:fetch|XMLHttpRequest|getUserMedia|useSpeechRecognition|WebSocket)\b/)
+    const raw = JSON.stringify({ message: 'Пример', recipe: id })
+    expect(renderPlayAnswer(raw, false, undefined, '', [pattern])).toEqual({ message: 'Пример', code })
+    expect(() => renderPlayAnswer(raw)).toThrow()
+    expect(() => renderPlayAnswer(JSON.stringify({ message: 'Пример', recipe: id, code: 'unsafe' }), false, undefined, '', [pattern])).toThrow()
+    expect(renderPlayAnswer(raw, true, undefined, '', [pattern])).toEqual({ message: 'Пример' })
+  })
+
+  it('requires both halves of a model and reports unconfirmed names', () => {
+    const surface = { props: [{ name: 'open' }, { name: 'title' }], emits: [{ name: 'update:open' }], slots: [{ name: 'footer' }] }
+    expect(validateUsage(surface, { props: ['open', 'bad'], events: ['primary'], slots: ['footer'], models: ['open', 'title'] }).unconfirmed)
+      .toEqual({ props: ['bad'], events: ['primary'], slots: [], models: ['title'] })
+  })
+})
