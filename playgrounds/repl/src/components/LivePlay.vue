@@ -25,10 +25,11 @@ const hits = ref('')
 useEventListener(window, 'hashchange', () => {
   pending.value?.abort()
   proposal.value = undefined
-  past.value = []
-  audit.value = []
   try {
     layout.value = location.hash ? parseLayout(location.hash.slice(1)) : initialLayout()
+    past.value = []
+    audit.value = []
+    hits.value = ''
     status.value = 'Схема из ссылки открыта.'
   } catch {
     history.replaceState(null, '', '#' + serializeLayout(layout.value))
@@ -166,7 +167,7 @@ async function run(text: string) {
         return
       }
       const next = revise(before, ops)
-      const uncertain = /(?:^|\s)(?:не|без|или|кроме|удали|убери|и|а)\s|[,;]|^(?:как|почему|что|зачем|можно ли) /i.test(task)
+      const uncertain = /(?:^|\s)(?:не|без|или|кроме|удали|убери|и|а|затем|потом|после этого|также|ещё|еще)\s|[,;]|^(?:как|почему|что|зачем|можно ли) /i.test(task)
         || (task.endsWith('?') && !/^можешь /i.test(task))
         || (before.fields.some(f => f.id === 'mobile') && /телефон/i.test(task))
       if (!local && (ops.length > 1 || uncertain)) {

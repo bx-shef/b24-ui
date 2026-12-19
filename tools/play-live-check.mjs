@@ -66,6 +66,13 @@ try {
     assert.equal(await page.getByLabel('Поиск компаний').inputValue(), 'Лён')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
     if (width === 1280) {
+      await page.evaluate(() => { location.hash = 'broken' })
+      await page.getByText(/Некорректная ссылка/).waitFor()
+      assert.equal(await page.getByRole('button', { name: 'Отменить' }).isEnabled(), true)
+      await page.locator('textarea').fill('Добавь адрес затем покажи список')
+      await click('Отправить')
+      await page.getByRole('button', { name: 'Применить' }).waitFor()
+      await click('Отменить')
       await page.locator('textarea').fill('Верни комментарий')
       await field('comment').focus()
       await page.getByRole('button', { name: 'Отправить' }).evaluate(button => button.click())
