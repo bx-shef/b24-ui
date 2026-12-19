@@ -1,5 +1,6 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
+import { hotPreview } from './playHot'
 import PlayChat from './components/PlayChat.vue'
 import { prepareChange, type Suggestion } from './playEditor'
 import { describeExample } from './playExample'
@@ -63,6 +64,7 @@ const builtinImportMap = computed(() => ({
 
 const store = useStore(
   {
+    sfcOptions: ref({ script: { inlineTemplate: false } }),
     builtinImportMap,
     vueVersion,
     showOutput: ref(new URLSearchParams(location.search).get('view') === 'preview'),
@@ -213,6 +215,7 @@ fetch('../api/ai/play').then(async (response) => {
   if (response.ok) chat.value = await response.json()
 }).catch(() => {}) // Static/offline Play still works.
 
+const assistant = useTemplateRef<InstanceType<typeof PlayChat>>('assistant')
 const compact = useMediaQuery('(max-width: 720px)')
 const repl = useTemplateRef<InstanceType<typeof Repl>>('repl')
 function synchronized() {
@@ -229,7 +232,9 @@ async function prepare(before: string, result: Suggestion) {
   return next
 }
 
+const hot = hotPreview(store)
 function apply(code: string) {
+  hot.arm(store.activeFile.code, code)
   store.setActive(store.mainFile)
   store.activeFile.code = code
   store.showOutput = true
@@ -271,6 +276,7 @@ const previewOptions = {
     '<style>#app { isolation: isolate; box-sizing: border-box; padding: clamp(12px, 2vw, 16px); }</style>'
   ].join(''),
   customCode: {
+    prepareUpdate: hot.prepareUpdate,
     importCode: `import b24Ui, { ${composables.join(', ')} } from '@bitrix24/b24ui-builtin'\nimport { h } from 'vue'\n${composables.map(name => `window.${name} = ${name}`).join('\n')}`,
     useCode: `app.use(b24Ui, { router: (event, context) => { if (context.external && context.href) { if (context.target === '_blank') window.open(context.href, '_blank'); else window.location.href = context.href; } else { console.log('Internal navigation disabled', context); } } })\napp.component('Placeholder', { template: '<div class="relative overflow-hidden rounded-sm border border-dashed border-accented opacity-75 px-4 flex items-center justify-center"><svg class="absolute inset-0 h-full w-full stroke-(--ui-color-divider-vibrant-accent-more)" fill="none"><defs><pattern id="placeholder-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-3 13 15-5M-5 5l18-18M-1 21 17 3" /></pattern></defs><rect stroke="none" fill="url(#placeholder-pattern)" width="100%" height="100%" /></svg><slot /></div>' })\nconst _Root = app._component\nconst _B24App = app.component('B24App')\nconst _origMount = app.mount\napp.mount = function(el) {\n  const wrapper = _createApp({ render() { return h(_B24App, null, { default: () => h(_Root) }) } })\n  Object.assign(wrapper._context.components, app._context.components)\n  Object.assign(wrapper._context.directives, app._context.directives)\n  Object.assign(wrapper._context.provides, app._context.provides)\n  wrapper.config.errorHandler = e => console.error(e)\n  wrapper.mount(el)\n  window.__app__ = wrapper\n}`
   }
@@ -359,16 +365,26 @@ const previewOptions = {
             :icon="compact ? codeCopied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy' : undefined"
             @click="copyCode(code)"
           />
+          <B24Button
+            v-if="!open && assistant?.canUndo"
+            class="min-h-11 xl:hidden"
+            size="sm"
+            label="Отменить"
+            color="air-secondary-no-accent"
+            @click="assistant.undoLast()"
+          />
           <PlayDevRequest :compact="compact" />
         </footer>
       </div>
       <PlayChat
         v-if="chat.enabled"
         id="play-chat"
+        ref="assistant"
         v-model:open="open"
         :code="code"
         :example="example"
         :prepare="prepare"
+        :compatible="hot.compatible"
         :synchronized="synchronized"
         :initial="!hasInitialHash && code === defaultCode"
         :vision="chat.vision"

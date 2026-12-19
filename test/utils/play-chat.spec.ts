@@ -239,3 +239,18 @@ it.each(['replacement', 'offer', 'reference'])('does not replay a rejected or mi
     chat.unmount()
   }
 })
+
+it('warns before an operation which would restart the preview', async () => {
+  const chat = mountChat('<template>До</template>')
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле', append: '<B24Input />' }))
+  try {
+    await chat.setProps({ compatible: () => false, prepare: async () => '<template>После</template>' })
+    await chat.get('textarea').setValue('Добавь поле с новой переменной')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(chat.emitted('apply')).toBeUndefined()
+  } finally {
+    chat.unmount()
+  }
+})

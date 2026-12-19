@@ -1,5 +1,5 @@
 import { liveIntent } from '../../../utils/liveIntent'
-import { liveInstructions, parseLayout, revise } from '../../../utils/liveForm'
+import { liveInstructions, parseLayout, parseLiveReply, revise } from '../../../utils/liveForm'
 import { airLibrary } from '../../utils/airLibrary'
 import { airFacts, airInstructions, namedStarter, searchAir } from '../../../utils/air'
 import { completePlay, sdkReference, toolInstructions } from '../../utils/playTools'
@@ -47,17 +47,36 @@ export default defineEventHandler(async (event) => {
     const cancel = () => controller.abort()
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(30000)])
     response.on('close', cancel)
+    let stage = 'provider'
+    let retryAfter = 0
     try {
-      const answer = await completePlay(chat, [
+      const messages = [
         { role: 'system', content: liveInstructions },
         { role: 'user', content: JSON.stringify({ layout, prompt: body.prompt }) }
-      ], false, signal, () => {})
-      if (typeof answer !== 'string' || answer.length > 1500) throw new Error('Invalid form response')
-      const { ops } = JSON.parse(answer)
-      if (Array.isArray(ops) && !ops.length) return { ops: [], source: 'model' }
-      revise(layout, ops)
-      return { ops, source: 'model' }
+      ]
+      for (let attempt = 0; attempt < 2; attempt++) {
+        stage = attempt ? 'retry-provider' : 'provider'
+        const raw = await completePlay(chat, messages, false, signal, () => {})
+        signal.throwIfAborted()
+        const parsed = parseLiveReply(layout, raw)
+        if (parsed.ops) return { ops: parsed.ops, source: 'model', retried: !!attempt }
+        stage = parsed.error
+        if (attempt) throw new Error('Invalid form response')
+        const next = chatRateLimiter.hit(address)
+        if (!next.ok) {
+          retryAfter = next.retryAfter
+          throw new Error('Rate limit')
+        }
+        messages.push({ role: 'user', content: parsed.error === 'format'
+          ? 'Повтори ответ только в формате JSON с одним массивом строк ops.'
+          : 'Операции недопустимы. Проверь существующие поля. Для позиции нужны три слова: before или after, id поля, id опоры. Если нельзя выполнить всё, верни {"ops":[]}.' })
+      }
     } catch {
+      if (retryAfter) {
+        setResponseHeader(event, 'retry-after', retryAfter)
+        throw createError({ statusCode: 429 })
+      }
+      if (!controller.signal.aborted) console.warn('[play] live form failed', stage, { timeout: signal.aborted })
       throw createError({ statusCode: signal.aborted && !controller.signal.aborted ? 504 : 502 })
     } finally {
       response.off('close', cancel)

@@ -6,7 +6,7 @@ const fields: [Key, RegExp][] = [
   ['name', /^названи(?:[еяю]|ем)(?: компании)?$/],
   ['phone', /^телефон(?:а|ом|у)?$/],
   ['mobile', /^мобильн(?:ый|ого|ым) телефон(?:а|ом)?$/],
-  ['email', /^(?:(?:рабочую|рабочая|рабочей|электронную|электронная|электронной) )?почт(?:[уаые]|ой)$|^e-?mail$/],
+  ['email', /^адрес электронной почты$|^(?:(?:рабочую|рабочая|рабочей|электронную|электронная|электронной) )?почт(?:[уаые]|ой)$|^e-?mail$/],
   ['tax', /^инн$/],
   ['site', /^сайт(?:а|ом)?$/],
   ['contact', /^контактн(?:ое|ого|ым) лиц[оа]м?$/],
@@ -15,11 +15,18 @@ const fields: [Key, RegExp][] = [
 ]
 
 function field(text: string) {
-  return fields.find(([, pattern]) => pattern.test(text.replace(/^поле /, '')))?.[0]
+  return fields.find(([, pattern]) => pattern.test(text.replace(/^(?:поле|реквизит) /, '')))?.[0]
 }
 
 function clause(text: string) {
-  const position = text.match(/^(?:(?:добавь|вставь|поставь|помести|перенеси|перемести) )?(.+?) (?:сразу )?(после|перед|под|над|выше|ниже) (.+)$/)
+  // Both anchor-first and field-first requests must match in full.
+  const anchorFirst = text.match(/^(?:в карточке )?(?:сразу )?(за|после|перед) (.+?) (?:мне )?нуж(?:ен|на|но) (.+)$/)
+  if (anchorFirst) {
+    const target = field(anchorFirst[3]!)
+    const anchor = field(anchorFirst[2]!)
+    if (target && anchor) return [anchorFirst[1] === 'перед' ? 'before' : 'after', target, anchor].join(' ')
+  }
+  const position = text.replace(/^(?:хочется|хочу) видеть /, '').match(/^(?:(?:добавь|вставь|поставь|помести|перенеси|перемести) )?(.+?) (?:(?:сразу|прямо) )?(после|перед|под|над|выше|ниже) (.+)$/)
   if (position) {
     const target = field(position[1]!)
     const anchor = field(position[3]!)
