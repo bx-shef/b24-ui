@@ -366,7 +366,7 @@ const previewOptions = {
             @click="copyCode(code)"
           />
           <B24Button
-            v-if="!open && assistant?.canUndo"
+            v-if="!open && assistant?.canUndo && store.activeFile.filename === store.mainFile"
             class="min-h-11 xl:hidden"
             size="sm"
             label="Отменить"

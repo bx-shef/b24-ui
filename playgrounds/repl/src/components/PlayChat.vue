@@ -25,13 +25,23 @@ const request = shallowRef<AbortController>()
 const status = ref('')
 onBeforeUnmount(() => request.value?.abort())
 
-async function apply(revision: Revision, direction: 'undo' | 'redo' | 'edit' = 'edit') {
+type Direction = 'undo' | 'redo' | 'edit'
+async function apply(revision: Revision, direction: Direction = 'edit', confirmed = false) {
   const backwards = direction === 'undo'
   const expected = backwards ? revision.after : revision.before
   const next = backwards ? revision.before : revision.after
   proposal.value = undefined
   if (!props.synchronized() || expected !== props.code) {
+    open.value = true
     error.value = 'Код изменился. Повторите запрос.'
+    return
+  }
+  if (!confirmed && (revision.restart || props.compatible?.(expected, next) === false)) {
+    proposal.value = { ...revision, restart: true, direction }
+    open.value = true
+    status.value = 'Нужно подтвердить перезапуск'
+    await nextTick()
+    log.value?.scrollTo?.(0, log.value.scrollHeight)
     return
   }
   suggestion.value = undefined
@@ -53,7 +63,11 @@ async function apply(revision: Revision, direction: 'undo' | 'redo' | 'edit' = '
   }
   status.value = backwards ? 'Изменение отменено' : 'Изменения применены'
 }
-const proposal = ref<Revision>()
+const proposal = ref<Revision & { direction?: Direction }>()
+function accept() {
+  const pending = proposal.value
+  if (pending) return apply(pending, pending.direction, !!pending.restart)
+}
 const canUndo = computed(() => !busy.value && !dictating.value && !proposal.value && !!undo.value && props.code === undo.value.after)
 function undoLast() {
   if (canUndo.value && undo.value) return apply(undo.value, 'undo')
@@ -205,7 +219,7 @@ async function send(question?: string) {
   if (proposal.value && deciding.value && !readOnly.value) {
     error.value = ''
     prompt.value = ''
-    if (approve.test(draft)) await apply(proposal.value)
+    if (approve.test(draft)) await accept()
     else rejectProposal()
     return
   }
@@ -383,10 +397,10 @@ async function send(question?: string) {
         <p>Проверьте замену. Можно написать «Примени» или «Отмени».</p>
         <details>
           <summary>Что изменится</summary>
-          <pre class="max-h-48 overflow-auto text-xs">{{ difference(proposal.before, proposal.after) }}</pre>
+          <pre class="max-h-48 overflow-auto text-xs">{{ proposal.direction === 'undo' ? difference(proposal.after, proposal.before) : difference(proposal.before, proposal.after) }}</pre>
         </details>
         <div class="flex flex-wrap gap-2">
-          <B24Button label="Применить" size="sm" @click="apply(proposal)" />
+          <B24Button label="Применить" size="sm" @click="accept()" />
           <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="rejectProposal" />
         </div>
       </div>

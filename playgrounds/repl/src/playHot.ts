@@ -47,7 +47,10 @@ export function hotPreview(store: Store) {
   let edit: { before: string, after: string } | undefined
   function compatible(before: string, after: string) {
     const key = shell(store.compiler, before)
+    const runtime = store.getImportMap().imports?.vue
     return !!key && key === shell(store.compiler, after)
+      && !!runtime && /\/vue(?:\.runtime)?\.esm-browser\.js$/.test(runtime)
+      && !!previous && previous.js === store.activeFile.compiled.js
   }
   function arm(before: string, after: string) {
     edit = compatible(before, after) ? { before: store.activeFile.compiled.js, after } : undefined
@@ -56,8 +59,11 @@ export function hotPreview(store: Store) {
     const file = store.files[store.mainFile]!
     const last = scripts.length - 1
     const marker = 'AppComponent.name = \'Repl\''
+    const stale = 'Код изменён, предпросмотр сохранён. Обновите страницу для перезапуска с потерей ввода.'
     if (ssr || !scripts[last]?.includes(marker)) {
+      const armed = edit
       previous = edit = undefined
+      if (armed) throw new Error(stale)
       return
     }
     // Do not subscribe the preview watcher to the uncompiled editor buffer.
@@ -66,21 +72,29 @@ export function hotPreview(store: Store) {
     // Standalone styles can follow the entry module.
     const entry = modules.findIndex(mod => mod.startsWith('const __module__ = __modules__[' + JSON.stringify(store.mainFile) + ']'))
     const key = JSON.stringify([store.mainFile, entry, modules.filter((_, i) => i !== entry), file.compiled.css])
-    const hot = entry >= 0 && edit && edit.after === code && previous?.proxy === proxy && previous.key === key
+    const armed = edit?.after === code
+    const hot = entry >= 0 && edit && armed && previous?.proxy === proxy && previous.key === key
       && previous.js === edit.before && js !== previous.js && js.includes('__sfc__.render = render')
-    previous = { proxy, key, js }
     edit = undefined
+    if (armed && !hot) {
+      previous = undefined
+      throw new Error(stale)
+    }
+    previous = { proxy, key, js }
     scripts[last] = scripts[last]!.replace(marker, marker + refresh)
     if (!hot) {
       scripts[0] = 'window.__playHot = false;' + scripts[0]
       return
     }
-    // Keep dependency modules and CSS in the iframe. With a production Vue
-    // runtime remount the root using the same dependencies instead of HMR.
-    const reset = 'window.__modules__ = {};window.__css__ = [];'
-    if (!scripts[0]?.startsWith(reset)) throw new Error('Unexpected REPL bootstrap')
-    const bootstrap = 'window.__playHot = !!window.__app__ && !!window.__VUE_HMR_RUNTIME__;'
-      + 'if (!window.__playHot) {' + scripts[0].slice(reset.length) + '} window.__css__ = [];'
+    // Never silently unmount on an optimistic update. An unexpected runtime
+    // failure leaves the mounted example intact until an explicit page reload.
+    const bootstrap = `
+      if (!window.__app__ || !window.__VUE_HMR_RUNTIME__?.rerender) {
+        throw new Error('Нет горячего обновления. Для перезапуска с потерей ввода обновите страницу.')
+      }
+      window.__playHot = true
+      window.__css__ = []
+    `
     scripts.splice(0, last, bootstrap, modules[entry]!)
   }
   return { compatible, arm, prepareUpdate }
