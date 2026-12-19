@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/bx-shef/b24-ui/compare/v3.0.0...v3.0.1) (2026-12-19)
+
+
+### Исправления
+
+* **ChatReasoning:** повысить контраст подписи и генерации ([#495](https://github.com/bx-shef/b24-ui/issues/495)) ([7b00b16](https://github.com/bx-shef/b24-ui/commit/7b00b1630aee93d8ab1542915f89ab59c06b71a1))
+
 ## [3.0.0](https://github.com/bx-shef/b24-ui/compare/v2.23.1...v3.0.0) (2026-12-19)
 
 
