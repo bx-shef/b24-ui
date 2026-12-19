@@ -6,7 +6,7 @@ import { describeExample } from './playExample'
 import PlayDevRequest from './components/PlayDevRequest.vue'
 import { ref, useTemplateRef, computed, nextTick, watch, watchEffect } from 'vue'
 import { File, compileFile, Repl, useStore, useVueImportMap } from '@vue/repl'
-import { useClipboard, useEventListener } from '@vueuse/core'
+import { useClipboard, useEventListener, useMediaQuery } from '@vueuse/core'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import cornflowerUrl from '../../../docs/public/favicon.svg?url'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
@@ -213,6 +213,7 @@ fetch('../api/ai/play').then(async (response) => {
   if (response.ok) chat.value = await response.json()
 }).catch(() => {}) // Static/offline Play still works.
 
+const compact = useMediaQuery('(max-width: 720px)')
 const repl = useTemplateRef<InstanceType<typeof Repl>>('repl')
 function synchronized() {
   const live = repl.value?.getEditorInstance<'codemirror'>()?.getValue()
@@ -340,9 +341,24 @@ const previewOptions = {
             class="min-w-0 flex-1"
           />
         </div>
-        <footer class="flex flex-wrap items-center gap-2 border-t border-default px-3 py-2">
-          <B24Button size="sm" color="air-secondary-no-accent" :label="codeCopied ? 'Скопировано' : 'Копировать код'" @click="copyCode(code)" />
-          <PlayDevRequest />
+        <footer class="flex flex-wrap items-center gap-2 border-t border-default px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
+          <B24Button
+            v-if="compact"
+            class="min-h-11"
+            size="sm"
+            :label="store.showOutput ? 'Код' : 'Результат'"
+            @click="store.showOutput = !store.showOutput"
+          />
+          <B24Button
+            size="sm"
+            color="air-secondary-no-accent"
+            class="max-sm:min-h-11 max-sm:min-w-11"
+            :aria-label="codeCopied ? 'Скопировано' : 'Копировать код'"
+            :label="compact ? undefined : codeCopied ? 'Скопировано' : 'Копировать код'"
+            :icon="compact ? codeCopied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy' : undefined"
+            @click="copyCode(code)"
+          />
+          <PlayDevRequest :compact="compact" />
         </footer>
       </div>
       <PlayChat
@@ -388,6 +404,7 @@ const previewOptions = {
     }
   }
 
+  & .split-pane .toggler,
   & .add,
   & .import-map-wrapper,
   & .tab-buttons {

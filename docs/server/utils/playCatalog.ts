@@ -94,7 +94,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       if (!prop && name !== 'class') throw new Error(`Нет свойства ${node.component}.${name}`)
       checkType(prop?.type, value)
       checkData(value, 0, name)
-      if (name === 'class' && (typeof value !== 'string' || !/^[\w :/.!-]+$/.test(value))) throw new Error('Нужны классы оформления')
+      if (name === 'class' && (typeof value !== 'string' || !/^[\w :/.!-]+$/.test(value.replaceAll('text-(--ui-color-accent-main-alert)', 'text-alert')))) throw new Error('Нужны классы оформления')
       if (['B24Icon', 'ProseIcon'].includes(node.component) && name === 'name' && !localIcon(value)) throw new Error('Нужна иконка bx24')
       attrs.set(name, typeof value === 'string'
         ? `${name}="${escape(value)}"`

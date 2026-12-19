@@ -106,7 +106,10 @@ useEventListener(document, 'visibilitychange', () => {
 })
 
 const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
-const blocked = computed(() => !!proposal.value || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
+const approve = /^(?:да|давай|делай|примени|принимаю|хочу[ ,—–-]+делай)[.!]?$/i
+const decline = /^(?:отмени|отмена|отклони|нет)[.!]?$/i
+const deciding = computed(() => !!proposal.value && (approve.test(prompt.value.trim()) || decline.test(prompt.value.trim())))
+const blocked = computed(() => (!!proposal.value && !deciding.value) || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
 
 async function attach(file?: File) {
   if (readOnly.value || !props.vision || !file || busy.value || dictating.value) return
@@ -185,6 +188,16 @@ async function send(question?: string) {
     error.value = 'Откройте App.vue и сохраните ручные изменения перед запросом.'
     return
   }
+  if (proposal.value && deciding.value && !readOnly.value) {
+    error.value = ''
+    prompt.value = ''
+    if (approve.test(draft)) await apply(proposal.value)
+    else {
+      proposal.value = undefined
+      status.value = 'Код сохранён без изменений'
+    }
+    return
+  }
   const before = props.code
   const controller = new AbortController()
   request.value = controller
@@ -231,7 +244,16 @@ async function send(question?: string) {
           return
         }
       }
-      if (!explain && !result.code && !result.changes && !result.append && !result.ops) status.value = 'Код не изменён'
+      if (!explain && !result.code && !result.changes && !result.append && !result.ops) {
+        if (!attempt && approve.test(draft) && messages.value.length && !image.value) {
+          correction = '\nОтвет не изменил App.vue. Выполни согласованную правку из последнего предложения через операцию. Если невозможно, назови причину.'
+          continue
+        }
+        status.value = 'Код не изменён'
+      }
+      if (status.value === 'Код не изменён' && approve.test(draft)) {
+        result.message = 'Правка не получена. Укажите, какой элемент и как изменить.'
+      }
       messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
       break
     }
@@ -324,10 +346,10 @@ async function send(question?: string) {
         </div>
       </div>
       <div v-if="proposal" class="space-y-2">
-        <p>Проверьте изменения перед применением. Часть кода или весь пример может быть заменён.</p>
+        <p>Проверьте замену. Можно написать «Примени» или «Отмени».</p>
         <details>
-          <summary>Посмотреть код</summary>
-          <pre class="overflow-auto text-xs">{{ proposal.after }}</pre>
+          <summary>Что изменится</summary>
+          <pre class="max-h-48 overflow-auto text-xs">{{ difference(proposal.before, proposal.after) }}</pre>
         </details>
         <div class="flex flex-wrap gap-2">
           <B24Button label="Применить" size="sm" @click="apply(proposal)" />
@@ -380,7 +402,7 @@ async function send(question?: string) {
       :disabled="busy || dictating"
       maxlength="2000"
       aria-label="Запрос"
-      :placeholder="readOnly ? 'Спросить без изменения кода' : 'Что собрать или изменить?'"
+      :placeholder="proposal ? 'Примени или отмени' : readOnly ? 'Спросить без изменения кода' : 'Что собрать или изменить?'"
       class="w-full"
       size="sm"
       variant="outline"
@@ -389,7 +411,7 @@ async function send(question?: string) {
       @submit="send()"
     >
       <template #footer>
-        <div class="flex w-full items-center gap-2">
+        <div class="flex w-full flex-wrap items-center gap-2">
           <B24Button
             v-if="vision && !readOnly"
             type="button"

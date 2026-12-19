@@ -178,3 +178,44 @@ it.each([
     chat.unmount()
   }
 })
+
+it('accepts a pending replacement by text without another provider call', async () => {
+  const before = '<template>Первый</template>'
+  const code = '<template>Второй</template>'
+  const chat = mountChat(before)
+  const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Предлагаю замену', code }))
+  try {
+    await chat.setProps({ initial: false })
+    await chat.get('textarea').setValue('Замени пример')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.emitted('apply')).toBeUndefined()
+    await chat.get('textarea').setValue('Примени')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.emitted('apply')).toEqual([[code]])
+    expect(provider.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).prompt)).toEqual(['Замени пример'])
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('asks once for a real operation when a follow-up only promises a change', async () => {
+  const chat = mountChat('<template />')
+  const provider = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Предлагаю уменьшить иконку' }))
+    .mockResolvedValueOnce(Response.json({ message: 'Сейчас сделаю' }))
+    .mockResolvedValueOnce(Response.json({ message: 'Уменьшить', code: '<template>80</template>' }))
+  try {
+    for (const text of ['Что улучшить?', 'Хочу - делай']) {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(provider).toHaveBeenCalledTimes(3)
+    expect(chat.emitted('apply')).toEqual([['<template>80</template>']])
+    expect(chat.text()).not.toContain('Сейчас сделаю')
+  } finally {
+    chat.unmount()
+  }
+})
