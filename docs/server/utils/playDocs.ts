@@ -1,7 +1,7 @@
 import type { Surface } from './playCatalog'
 import { kebabCase, pascalCase } from 'scule'
 import { extractSections } from './extractSections'
-import { playComponentNames, fetchComponentMetadata } from './componentMeta'
+import { fallbackSurface, playComponentNames, fetchComponentMetadata } from './componentMeta'
 import { normalizeComponentName } from './normalizeComponentName'
 
 const maxComponents = 10
@@ -32,14 +32,26 @@ function signatures(members: Member[]) {
 }
 
 async function reference(name: string, signal: AbortSignal, detailed: boolean) {
-  const slug = kebabCase(name)
+  const prose = name.startsWith('Prose')
+  const section = prose ? 'typography' : 'components'
+  const component = name.replace(/^Prose/, '')
+  const groups = {
+    'headers-and-text': ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'A', 'Strong', 'Em', 'Blockquote', 'Hr'],
+    'lists-and-tables': ['Table', 'Tr', 'Th', 'Td', 'Tbody', 'Thead', 'Ul', 'Ol', 'Li'],
+    'images-and-embeds': ['Img'],
+    'callout': ['Note', 'Caution', 'Warning', 'Tip'],
+    'accordion': ['AccordionItem'],
+    'tabs': ['TabsItem'],
+    'code': ['Pre']
+  }
+  const slug = (prose && Object.entries(groups).find(([, tags]) => tags.includes(component))?.[0]) || kebabCase(component)
   const [result, markdown] = await Promise.all([
     fetchComponentMetadata(name, { signal }).catch(() => null),
-    globalThis.$fetch<string>(`/raw/docs/components/${slug}.md`, { signal, retry: 0 }).catch(() => '')
+    globalThis.$fetch<string>(`/raw/docs/${section}/${slug}.md`, { signal, retry: 0 }).catch(() => '')
   ])
   const metadata = result?.pascalName === playTag(name) ? result : null
   if (!metadata && !markdown) return
-  const usage = markdown ? extractSections(markdown, ['usage']).slice(0, detailed ? 1400 : 400) : ''
+  const usage = markdown ? (extractSections(markdown, ['usage']) || (prose ? markdown : '')).slice(0, detailed ? 1400 : 400) : ''
   const notes = markdown.split('\n').filter(line => /нативные HTML-атрибуты|^\p{Lu}.*`(?:onClick|closeOnClick|#\w+)`/u.test(line)).join('\n').slice(0, 800)
   const props: Member[] | undefined = metadata?.props
   return {
@@ -95,11 +107,11 @@ export async function resolveCatalog(raw: string, signal: AbortSignal) {
   if (names.size > 32) throw new Error('Не более 32 разных компонентов за запрос')
   const catalog = new Map<string, Surface>()
   await Promise.all([...names].map(async (tag) => {
-    const data = await fetchComponentMetadata(normalizeComponentName(tag), { signal })
+    const data = await fetchComponentMetadata(normalizeComponentName(tag), { signal }).catch(() => null)
     if (data?.pascalName === tag) {
       catalog.set(tag, { props: data.props ?? [], slots: data.slots ?? [], emits: data.emits ?? [] })
     } else {
-      const fallback = (useRuntimeConfig().playInventory as Record<string, Surface>)[tag]
+      const fallback = fallbackSurface(tag)
       if (fallback) catalog.set(tag, fallback)
     }
   }))

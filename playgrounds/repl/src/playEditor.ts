@@ -1,6 +1,6 @@
 import type { Operation } from '../../../docs/server/utils/playCatalog'
 
-type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse'>
+type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>
 export type Change = { component: string, field: string, target?: string, from: string, value: string }
 export type Suggestion = { ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
 
@@ -74,7 +74,7 @@ function locate(root: ReturnType<typeof template>['root'], target: Pick<Operatio
   return node
 }
 
-function operate(compiler: Compiler, code: string, operation: Operation) {
+function operate(compiler: Compiler, code: string, operation: Operation): string {
   const { root } = template(compiler, code)
   const node = locate(root, operation)
   const { start, end, source } = node.loc
@@ -82,7 +82,15 @@ function operate(compiler: Compiler, code: string, operation: Operation) {
   switch (operation.op) {
     case 'remove': return replace(start.offset, end.offset, '')
     case 'move': {
-      const offset = locate(root, operation.to!).loc.start.offset
+      const destination = locate(root, operation.to!)
+      const containers = [root.children]
+      for (const children of containers) {
+        for (const child of children) {
+          if (child.type === 1) containers.push(child.children)
+        }
+      }
+      if (!containers.some(children => children.includes(node) && children.includes(destination))) throw new Error('Перенос возможен только внутри одного родителя.')
+      const offset = destination.loc.start.offset
       if (offset >= start.offset && offset < end.offset) throw new Error('Нельзя перенести внутрь себя.')
       const position = offset < start.offset ? offset : offset - source.length
       const rest = replace(start.offset, end.offset, '')
@@ -99,7 +107,16 @@ function operate(compiler: Compiler, code: string, operation: Operation) {
           return field.replaceAll('-', '').toLowerCase() === name.toLowerCase()
         })
         const prop = existing[0]
-        if (existing.length > 1 || (prop?.type === 7 && !(prop.name === 'bind' && prop.exp?.type === 4 && isLiteral(prop.exp.content)))) throw new Error('Существующую привязку или событие нужно проверить вручную.')
+        const expr = prop?.type === 7 && prop.exp?.type === 4 ? prop.exp.content : ''
+        const managed = /^play_[a-zA-Z]\w*$/.test(expr) && code.includes('const ' + expr + ' = playRef(')
+        const action = prop?.type === 7 && prop.name === 'on' && expr.split('; ').every((statement) => {
+          const match = /^(play_[a-zA-Z]\w*)/.exec(statement)
+          if (!match || !code.includes('const ' + match[1] + ' = playRef(')) return false
+          const rest = statement.slice(match[0].length)
+          if (rest.startsWith(' = ')) return rest === ' = !' + match[1] || isLiteral(rest.slice(3))
+          return rest.startsWith('.push({ ') && rest.endsWith(' })') && rest.slice(8, -3).split(', ').every(pair => /^[a-zA-Z]\w*: String\(play_[a-zA-Z]\w* \?\? ''\)$/.test(pair))
+        })
+        if (existing.length > 1 || (prop?.type === 7 && !(prop.name === 'bind' && isLiteral(expr)) && !managed && !action)) throw new Error('Существующую привязку или событие нужно проверить вручную.')
         const pos = prop?.loc.start.offset ?? start.offset + node.tag.length + 1
         return { pos, end: prop?.loc.end.offset ?? pos, value: prop ? value : ' ' + value }
       })
@@ -109,8 +126,29 @@ function operate(compiler: Compiler, code: string, operation: Operation) {
     case 'insert':
     case 'slot': {
       let content = operation.content!
+      if (operation.component === 'B24Editor' && content.includes(':editor="editor"')) {
+        const scoped = node.props.find(prop => prop.type === 7 && prop.name === 'slot')
+        const explicit = node.children.find(child => child.type === 1 && child.tag === 'template' && child.props.some(p =>
+          p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.content === 'default' && p.exp?.type === 4 && /^\{\s*editor\s*\}$/.test(p.exp.content)))
+        if (explicit?.type === 1 && !explicit.isSelfClosing) {
+          const at = explicit.loc.start.offset + explicit.loc.source.lastIndexOf('</')
+          return replace(at, at, '\n' + content + '\n')
+        }
+        if (!scoped) {
+          const position = start.offset + node.tag.length + 1
+          const updated = replace(position, position, ' v-slot="{ editor }"')
+          return operate(compiler, updated, operation)
+        }
+        if (scoped.type !== 7 || scoped.exp?.type !== 4 || !/^\{\s*editor\s*\}$/.test(scoped.exp.content)) throw new Error('Проверьте область видимости editor.')
+      }
       if (operation.op === 'slot') {
         const child = node.children.find(c => c.type === 1 && c.tag === 'template' && c.props.some(p => p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.isStatic && p.arg.content === operation.slot))
+        if (operation.checkItem && !child) {
+          const items = node.props.find(p => p.type === 7 && p.name === 'bind' && p.arg?.type === 4 && p.arg.content === 'items')
+          const raw = items?.type === 7 && items.exp?.type === 4 ? items.exp.content : ''
+          const list = isLiteral(raw) && JSON.parse(raw)
+          if (!Array.isArray(list) || !list.some(item => item?.slot === operation.slot)) throw new Error('В items нет такого слота.')
+        }
         content = `<template #${operation.slot}>\n${content}\n</template>`
         if (child) return replace(child.loc.start.offset, child.loc.end.offset, content)
       }
@@ -135,7 +173,10 @@ function addState(compiler: Compiler, code: string, declarations: string[]) {
   const block = descriptor.scriptSetup
   if (block?.src || block?.attrs.generic || (block && !['ts', 'js', undefined].includes(block.lang))) throw new Error('Нужен обычный script setup.')
   const prelude = 'import { ref as playRef } from \'vue\''
-  const state = [...(block?.content.includes(prelude) ? [] : [prelude]), ...declarations].join('\n')
+  const imported = block && compiler.babelParse(block.content, { sourceType: 'module', plugins: ['typescript'] }).program.body.some(statement =>
+    statement.type === 'ImportDeclaration' && statement.source.value === 'vue' && statement.importKind !== 'type'
+    && statement.specifiers.some(spec => spec.type === 'ImportSpecifier' && spec.importKind !== 'type' && spec.imported.type === 'Identifier' && spec.imported.name === 'ref' && spec.local.name === 'playRef'))
+  const state = [...(imported ? [] : [prelude]), ...declarations].join('\n')
   if (!block) return `<script setup${descriptor.script?.lang === 'ts' ? ' lang="ts"' : ''}>\n${state}\n</script>\n${code}`
   const offset = block.loc.start.offset
   return code.slice(0, offset) + '\n' + state + '\n' + code.slice(offset)

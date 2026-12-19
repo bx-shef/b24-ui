@@ -39,6 +39,8 @@ describe('Play component catalog', () => {
       { op: 'slot', component: 'B24Card', slot: 'footer', items: [{ type: 'text', label: 'Итого' }] }
     ] })
     expect(after).toContain('<script setup>const intact = 42</script><template><B24Button label="Новая" />')
+    expect(after).not.toContain('label="A"')
+    expect(after.match(/<B24Button/g)).toHaveLength(1)
     expect(after).toContain('<template #footer>')
     expect(after).toContain('<ProseH1 />')
     expect(after).toContain('<style>.a{}</style>')
@@ -58,10 +60,78 @@ describe('Play component catalog', () => {
         { component: 'B24Table', bind: { data: 'rows' }, models: { globalFilter: 'q' }, props: { columns: [{ accessorKey: 'name', header: 'Имя' }] }, cells: { name: 'name' } }
       ]
     })
-    expect(after).toContain('play_rows.push({ name: play_q })')
+    expect(after).toContain('play_rows.push({ name: String(play_q ?? \'\') })')
     expect(after).toContain('v-model:globalFilter="play_q"')
     expect(after).toContain('row.original.name')
     compile(after)
+  })
+
+  it('reuses imports regardless of quotes and checks identifiers on a valid model', () => {
+    api.set('B24Input', { props: [], slots: [], emits: [{ name: 'update:modelValue' }] })
+    const before = '<script setup>import {ref as playRef} from "vue"</script><template><div /></template>'
+    const after = apply(before, { state: { q: '' }, append: [{ component: 'B24Input', models: { modelValue: 'q' } }] })
+    expect(after.match(/as playRef/g)).toHaveLength(1)
+    compile(after)
+    expect(() => render({ items: [{ component: 'B24Input', models: { modelValue: 'q()' } }] })).toThrow('Недопустимое имя')
+    expect(() => render({ items: [{ component: 'B24Editor', props: { contentType: 'markdown', modelValue: '![image](/asset)' } }] })).toThrow('локального ввода')
+  })
+
+  it('keeps local scope and validates default and item slots', () => {
+    expect(() => apply('<template><B24Card v-for="row in rows"><B24Button :label="row.name" /></B24Card><B24Input /></template>', {
+      ops: [{ op: 'move', component: 'B24Button', to: { component: 'B24Input' } }]
+    })).toThrow('родителя')
+    expect(() => render({ ops: [{ op: 'insert', component: 'B24Table', items: [{ type: 'text', label: 'A' }] }] })).toThrow('слота')
+    const code = render({ items: [
+      { component: 'ProseNote', items: [{ type: 'text', label: 'Важно' }] },
+      { component: 'B24Tabs', props: { items: [{ label: 'A', slot: 'details' }] }, slots: { details: [{ type: 'text', label: 'Детали' }] } }
+    ] }).code!
+    expect(code).toContain('#details')
+    compile(code)
+    expect(inventory.B24Table!.emits).toContainEqual({ name: 'update:globalFilter' })
+    expect(inventory.B24Input!.emits).toContainEqual({ name: 'update:modelValue' })
+  })
+
+  it('uses the editor slot for toolbar children and keeps managed bindings editable', () => {
+    const code = render({ items: [{ component: 'B24Editor', items: [{ component: 'B24EditorToolbar' }] }] }).code!
+    expect(code.match(/<B24Editor /g)).toHaveLength(1)
+    compile(code)
+    const after = apply('<template><B24Editor /></template>', { ops: [{ op: 'insert', component: 'B24Editor', items: [{ component: 'B24EditorToolbar' }] }] })
+    expect(after).toContain('v-slot="{ editor }"')
+    compile(after)
+    const input = render({ state: { first: '', second: '' }, items: [{ component: 'B24Input', models: { modelValue: 'first' } }] }).code!
+    expect(apply(input, { ops: [{ op: 'set', component: 'B24Input', models: { modelValue: 'second' } }] })).toContain('v-model="play_second"')
+  })
+
+  it('rejects network-capable data and oversized partial edits', () => {
+    expect(() => render({ items: [{ component: 'B24Icon', props: { name: 'i-bx24-unknown-test' } }] })).toThrow('иконка')
+    expect(() => render({ items: [{ component: 'ProsePrompt', bind: { actions: 'list' } }] })).toThrow('копирование')
+    expect(() => render({ state: { rows: [], text: '' }, items: [{ component: 'B24Button', events: { click: { state: 'rows', push: { href: 'text' } } } }] })).toThrow('локальные данные')
+    expect(() => render({ append: Array.from({ length: 50 }, () => ({ type: 'text', label: 'A'.repeat(420) })) })).toThrow('Слишком много изменений')
+    api.set('B24EditorDragHandle', { props: [], slots: [], emits: [{ name: 'nodeChange' }] })
+    expect(render({ state: { changed: false }, items: [{ component: 'B24EditorDragHandle', events: { nodeChange: { state: 'changed', value: true } } }] }).code).toContain('@nodeChange=')
+  })
+
+  it('keeps editor context through layouts, explicit slots and kebab-case tags', () => {
+    const toolbar = { component: 'B24EditorToolbar' }
+    const code = render({ items: [{ component: 'B24Editor', slots: { default: [{ type: 'row', items: [toolbar] }] } }] }).code!
+    expect(code.match(/<B24Editor /g)).toHaveLength(1)
+    compile(code)
+    for (const markup of ['<b24-editor/>', '<B24Editor><template #default="{ editor }">Текст</template></B24Editor>']) {
+      const after = apply('<template>' + markup + '</template>', { ops: [{ op: 'insert', component: 'B24Editor', items: [toolbar] }] })
+      expect(after.match(/\{ editor \}/g)).toHaveLength(1)
+      compile(after)
+    }
+    expect(inventory.B24Modal!.emits).toContainEqual({ name: 'update:open' })
+  })
+
+  it('checks tab slot edits against the current document and allows local action changes', () => {
+    const tabs = render({ items: [{ component: 'B24Tabs', props: { items: [{ label: 'A', slot: 'details' }] } }] }).code!
+    const setSlot = (slot: string) => apply(tabs, { ops: [{ op: 'slot', component: 'B24Tabs', slot, items: [{ type: 'text', label: 'Новое' }] }] })
+    expect(setSlot('details')).toContain('#details')
+    expect(() => setSlot('invented')).toThrow('слота')
+    const button = render({ state: { rows: [], text: '', open: true }, items: [{ component: 'B24Button', events: { click: [{ state: 'rows', push: { name: 'text' } }, { state: 'open', value: false }] } }] }).code!
+    expect(apply(button, { ops: [{ op: 'set', component: 'B24Button', events: { click: { state: 'open', toggle: true } } }] })).toContain('play_open = !play_open')
+    expect(() => render({ state: { rows: [], text: '' }, items: [{ component: 'B24Button', events: { click: { state: 'rows', push: { labelHtml: 'text' } } } }] })).toThrow('локальные данные')
   })
 
   it('rejects invented APIs, unsafe nested props, expressions and ambiguous edits', () => {

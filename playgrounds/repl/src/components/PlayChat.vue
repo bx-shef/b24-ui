@@ -316,7 +316,7 @@ async function send(question?: string) {
           <a
             v-for="source in entry.sources"
             :key="source.slug"
-            :href="`../docs/components/${source.slug}/`"
+            :href="`../docs/${source.name.startsWith('Prose') ? 'typography' : 'components'}/${source.slug}/`"
             target="_blank"
             rel="noopener noreferrer"
             class="underline"

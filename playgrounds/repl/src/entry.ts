@@ -3,7 +3,7 @@ import type { App } from 'vue'
 import { defineComponent, h } from 'vue'
 import basePlugin from '@bxshefby/b24ui-nuxt/vue-plugin'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import { addCollection } from '@iconify/vue'
+import { addCollection, _api } from '@iconify/vue'
 import { icons as bx24 } from '@bxshefby/icons-json'
 
 const NuxtLink = defineComponent({
@@ -37,6 +37,8 @@ let iconsReady = false
 
 export function install(app: App) {
   if (!iconsReady) {
+    // Unknown icon names must never be forwarded to the public Iconify API.
+    _api.setFetch(async () => new Response(null, { status: 404 }))
     addCollection(bx24)
     iconsReady = true
   }

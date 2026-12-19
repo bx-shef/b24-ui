@@ -2,6 +2,10 @@ import { camelCase, upperFirst } from 'scule'
 import { linkKeys } from '../../../src/runtime/utils/link-keys'
 import * as theme from '../../.nuxt/b24ui'
 
+export function fallbackSurface(tag: string) {
+  return (useRuntimeConfig().playInventory as Record<string, import('./playCatalog').Surface>)[tag]
+}
+
 export function playComponentNames(): string[] {
   return useRuntimeConfig().playComponentNames
 }

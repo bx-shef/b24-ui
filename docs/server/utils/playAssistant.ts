@@ -15,7 +15,7 @@ promo — B24PromoModal с анимацией василька, кнопкой l
 modal — кнопка label, открывающая окно с title и items в теле. Кнопка с close:true внутри закрывает окно. pulse:true на button включает анимацию. Цвета кнопок: primary, secondary, success, danger. До 80 узлов, 8 уровней. Не добавляй код или HTML в подписи.
 4. Универсальный узел для ЛЮБОГО компонента каталога: {"component":"B24Select","props":{"items":["Все","Новые"],"placeholder":"Статус"},"models":{"modelValue":"status"}}. В корне ответа объяви "state":{"status":"","rows":[{"name":"Анна"}],"search":"","open":false,"sorting":[]}. В коде имена будут play_status и т.д. Уже объявленные не повторяй. props — camelCase, JSON, без JS, ссылок, as, src, style и HTML. class — классы Tailwind. Иконки только i-bx24-*. items — дочерние узлы default, slots — объект имя слота → массив узлов.
 Пример таблицы с поиском: {"message":"Таблица","state":{"q":"","rows":[{"name":"Ирина"}]},"items":[{"component":"B24Input","models":{"modelValue":"q"}},{"component":"B24Table","bind":{"data":"rows"},"models":{"globalFilter":"q"},"props":{"columns":[{"accessorKey":"name","header":"Имя"}]}}]}. Сортировка через models.sorting. Для вывода поля из строки в ячейке у B24Table есть cells: {"name":"name"}. События: {"component":"B24Button","props":{"label":"Сохранить"},"events":{"click":[{"state":"rows","push":{"name":"name"}},{"state":"open","value":false}]}}. Объяви все переменные. Для проверки обязательных полей у кнопки disabledWhenEmpty:["name"]. Для картинок не передавай src, light и dark, Play подставит локальную заглушку. Для закрытия внутри окна используй models.open и событие кнопки. Для переключения {"state":"open","toggle":true}.
-5. Точечные операции в корне ответа "ops":[{"op":"set","component":"B24Select","index":0,"props":{"disabled":true}}]. set меняет props, models, bind, events. remove удаляет компонент. insert добавляет items внутрь компонента. slot заменяет или добавляет именованный слот (slot — имя, items — узлы). move переносит перед to: {"component":"B24Card","index":0}. index с нуля среди одноимённых компонентов в текущей разметке, операции последовательные. Можно сочетать ops и append. Не используй items в корне для правок.`
+5. Точечные операции в корне ответа "ops":[{"op":"set","component":"B24Select","index":0,"props":{"disabled":true}}]. При указании номера кнопки всегда используй ops.set вместо changes. target — точная подпись. set меняет props, добавляет models, bind, events, может перепривязать переменные play_ и простые переключатели Play. Не перезаписывай пользовательские выражения. remove удаляет компонент. insert добавляет items внутрь компонента. slot заменяет или добавляет именованный слот (slot — имя, items — узлы). move переносит в пределах одного родителя перед to: {"component":"B24Card","index":0}. index с нуля среди одноимённых компонентов в текущей разметке, операции последовательные. Можно сочетать ops и append. Не используй items в корне для правок.`
 
 // Canvas emits baseline JPEG. Read frame dimensions before forwarding untrusted uploads.
 function smallJpeg(bytes: Buffer) {
@@ -70,6 +70,7 @@ const colors = new Map([
 ])
 
 export function renderPlayAnswer(raw: string, explain = false, api = new Map<string, Surface>(), current = '') {
+  if (raw.length > 30000) throw new Error('Слишком длинный ответ')
   const answer = JSON.parse(raw)
   if (typeof answer?.message !== 'string' || !answer.message.trim() || answer.message.length > 1000) throw new Error('Invalid answer')
   if (explain) return { message: answer.message }
@@ -82,14 +83,14 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
 
   let count = 0
   const refs: string[] = []
-  function group(items: unknown, depth: number, modal?: string, indent = 2): string {
+  function group(items: unknown, depth: number, modal?: string, indent = 2, parent?: string): string {
     if (!Array.isArray(items) || !items.length || depth > 8) throw new Error('Invalid group')
     const pad = '  '.repeat(indent)
     return items.map((item) => {
       if (++count > 80) throw new Error('Too many nodes')
-      if (item.component) return pad + catalog.render(item, children => group(children, depth + 1, modal, indent + 1))
+      if (item.component) return pad + catalog.render(item, children => group(children, depth + 1, modal, indent + 1, parent === 'B24Editor' ? parent : item.component), parent)
       const text = label(item.label ?? '')
-      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1)}\n${pad}</${tag}>`
+      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1, parent)}\n${pad}</${tag}>`
       switch (item.type) {
         case 'row': return nested('div', ' class="flex flex-wrap items-center gap-3"')
         case 'column': return nested('div', ' class="flex flex-col gap-3"')
@@ -133,10 +134,14 @@ ${pad}</B24Modal>`
       }
     }).join('\n')
   }
-  const ops = answer.ops === undefined ? undefined : catalog.operations(answer.ops, children => group(children, 1))
-  if (answer.items === undefined && answer.append === undefined) return { message: answer.message, changes, ops, declarations }
+  const ops = answer.ops === undefined ? undefined : catalog.operations(answer.ops, (children, parent) => group(children, 1, undefined, 2, parent))
+  function edits(append?: string) {
+    if (JSON.stringify({ changes, ops, declarations, append }).length > 20000) throw new Error('Слишком много изменений')
+    return { message: answer.message, changes, ops, declarations, append, code: undefined }
+  }
+  if (answer.items === undefined && answer.append === undefined) return edits()
   const content = group(partial ? answer.append : answer.items, 1)
-  if (partial) return { message: answer.message, changes, ops, declarations, append: content }
+  if (partial) return edits(content)
   const needsRef = refs.length > 0
   if (declarations) refs.unshift('import { ref as playRef } from \'vue\'', ...declarations)
   const script = refs.length ? `<script setup lang="ts">\n${needsRef ? 'import { ref } from \'vue\'\n' : ''}${refs.join('\n')}\n</script>\n\n` : ''

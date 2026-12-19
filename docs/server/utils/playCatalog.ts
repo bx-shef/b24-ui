@@ -1,7 +1,9 @@
+import { icons } from '@bxshefby/icons-json'
+
 type Member = { name: string, type?: string, required?: boolean }
 export type Surface = { props: Member[], slots: Member[], emits: Member[] }
 type Target = { component: string, index?: number, target?: string }
-export type Operation = Target & { op: 'set' | 'remove' | 'move' | 'insert' | 'slot', to?: Target, attributes?: Record<string, string>, content?: string, slot?: string }
+export type Operation = Target & { op: 'set' | 'remove' | 'move' | 'insert' | 'slot', to?: Target, attributes?: Record<string, string>, content?: string, slot?: string, checkItem?: boolean }
 
 // The only identifiers interpolated into Vue expressions are generated here.
 function key(value: unknown): string {
@@ -22,7 +24,11 @@ function escape(value: string) {
 // Nested items may themselves be forwarded to primitives, links, icons or DOM nodes.
 function safeField(name: string) {
   key(name)
-  if (/^(?:on|template$|light$|dark$|formaction|src|href|innerhtml|outerhtml|xmlns|xlink|ref$|is$|as$|to$|style$|action$|form$|url$|target$|component$|render$|html$|image$|poster$|dataurl$|editor$|extensions$|editorProps$|contenteditable$|dangerously|teleport$)/i.test(name)) throw new Error('Только локальные данные')
+  if (/html$/i.test(name) || /^(?:on|template$|light$|dark$|formaction|src|href|innerhtml|outerhtml|xmlns|xlink|ref$|is$|as$|to$|style$|action$|form$|url$|target$|component$|render$|html$|image$|poster$|dataurl$|editor$|extensions$|editorProps$|contenteditable$|dangerously|teleport$)/i.test(name)) throw new Error('Только локальные данные')
+}
+
+function localIcon(value: unknown) {
+  return typeof value === 'string' && /^(?:i-bx24-|bx24:)/.test(value) && Object.hasOwn(icons.icons, value.replace(/^(?:i-bx24-|bx24:)/, ''))
 }
 
 function checkData(value: unknown, depth = 0, name = '') {
@@ -36,7 +42,7 @@ function checkData(value: unknown, depth = 0, name = '') {
     }
   } else if (typeof value === 'string') {
     if (value.length > 1000 || /[<>]|(?:https?|javascript|data|file|blob):|\/\/|url\s*\(/i.test(value)) throw new Error('Нужен обычный текст без HTML и адресов')
-    if (/icon$/i.test(name) && !/^(?:i-bx24-|bx24:)[\w-]+$/.test(value)) throw new Error('Нужна локальная иконка bx24')
+    if (/icon$/i.test(name) && !localIcon(value)) throw new Error('Нужна локальная иконка bx24')
   } else if (value !== null && typeof value !== 'boolean' && !Number.isFinite(value)) throw new Error('Некорректное значение')
 }
 
@@ -57,6 +63,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
   const ref = (name: unknown) => 'play_' + key(name)
   for (const [name, value] of fields) {
     if (new RegExp('\\b' + ref(name) + '\\b').test(current)) throw new Error('Переменная уже есть. Используй её без повторного объявления.')
+    if (fields.size > 32) throw new Error('Слишком много переменных')
     declarations.push(`const ${ref(name)} = playRef(${literal(value)})`)
   }
   const variable = (name: unknown) => {
@@ -72,6 +79,15 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
   function attributes(node: any, creating: boolean) {
     const meta = surface(node.component)
     const attrs = new Map<string, string>()
+    if (node.component === 'ProsePrompt' && [node.props, node.bind, node.models].some(obj => obj?.actions !== undefined)) throw new Error('Доступно только копирование')
+    if (node.component === 'B24Editor') {
+      // Markdown and rich content can load resources even without an explicit URL.
+      const allowed = ['placeholder', 'editable', 'autofocus', 'class']
+      for (const field of [...Object.keys(node.props ?? {}), ...Object.keys(node.bind ?? {}), ...Object.keys(node.models ?? {})]) {
+        if (!allowed.includes(field)) throw new Error('Редактор доступен только для локального ввода текста')
+      }
+      if (creating) attrs.set('image', ':image="false"')
+    }
     for (const [name, value] of entries(node.props ?? {})) {
       safeField(name)
       const prop = meta.props.find(p => p.name === name)
@@ -79,7 +95,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       checkType(prop?.type, value)
       checkData(value, 0, name)
       if (name === 'class' && (typeof value !== 'string' || !/^[\w :/.!-]+$/.test(value))) throw new Error('Нужны классы оформления')
-      if (['B24Icon', 'ProseIcon'].includes(node.component) && name === 'name' && !/^(?:i-bx24-|bx24:)[\w-]+$/.test(String(value))) throw new Error('Нужна иконка bx24')
+      if (['B24Icon', 'ProseIcon'].includes(node.component) && name === 'name' && !localIcon(value)) throw new Error('Нужна иконка bx24')
       attrs.set(name, typeof value === 'string'
         ? `${name}="${escape(value)}"`
         : `:${name}="${escape(literal(value))}"`)
@@ -105,11 +121,16 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
         const id = variable(action.state)
         if (action.toggle === true) return `${id} = !${id}`
         if (action.push) {
-          const pairs = entries(action.push).map(([field, source]) => `${key(field)}: ${variable(source)}`)
+          const pairs = entries(action.push).map(([field, source]) => {
+            safeField(field)
+            if (!/^(?:name|firstName|lastName|email|phone|title|label|description|status|role|department|position|company|city|date|price|value|id|age|amount|text|team|job|salary|manager|address|notes|category)$/.test(field)) throw new Error('Добавляй только текстовые поля записи')
+            return `${field}: String(${variable(source)} ?? '')`
+          })
           return `${id}.push({ ${pairs.join(', ')} })`
         }
         return `${id} = ${literal(action.value)}`
       })
+      if (!actions.length || actions.length > 8) throw new Error('Нужно от 1 до 8 действий')
       attrs.set('@' + name, `@${name}="${escape(actions.join('; '))}"`)
     }
     if (creating) {
@@ -120,19 +141,25 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       }
       if (node.component === 'ProseImg') attrs.set('src', 'src="' + placeholder + '"')
       const missing = meta.props.find(p => p.required && !attrs.has(p.name))
-      if (missing) throw new Error(`Для ${node.component} нужно свойство ${missing.name}`)
+      if (missing && !(missing.name === 'editor' && node.component.startsWith('B24Editor'))) throw new Error(`Для ${node.component} нужно свойство ${missing.name}`)
     }
     return Object.fromEntries(attrs)
   }
-  function slot(component: string, name: string) {
-    if (!/^[a-z][\w-]*$/i.test(name) || !(surface(component).slots.some(s => s.name === name)
+  function slot(component: string, name: string, items?: unknown) {
+    const dynamic = ['B24Tabs', 'B24Accordion'].includes(component) && Array.isArray(items) && items.some(item => item?.slot === name)
+    if (!/^[a-z][\w-]*$/i.test(name) || !(dynamic || surface(component).slots.some(s => s.name === name)
       || (component === 'B24Table' && /-(?:cell|header|footer)$/.test(name)))) throw new Error('Нет слота ' + name)
     return name
   }
-  function render(node: any, group: (items: unknown) => string) {
+  function render(node: any, group: (items: unknown) => string, parent?: string) {
     const attrs = Object.values(attributes(node, true))
+    if (node.component === 'B24Editor') attrs.push('v-slot="{ editor }"')
     const start = [node.component, ...attrs].join(' ')
-    const children = entries(node.slots ?? {}).map(([name, children]) => `<template #${slot(node.component, name)}>\n${group(children)}\n</template>`)
+    if (Object.keys(node.cells ?? {}).length > 32) throw new Error('Слишком много ячеек')
+    const children = entries(node.slots ?? {}).map(([name, children]) => {
+      if (node.component === 'B24Editor' && name === 'default') return group(children)
+      return `<template #${slot(node.component, name, node.props?.items)}>\n${group(children)}\n</template>`
+    })
     if (node.cells) {
       if (node.component !== 'B24Table') throw new Error('Ячейки доступны только в таблице')
       for (const [column, field] of entries(node.cells)) {
@@ -144,7 +171,8 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       children.unshift(group(node.items))
     }
     if (/^B24Editor(?:Toolbar|EmojiMenu|MentionMenu|SuggestionMenu|DragHandle)$/.test(node.component)) {
-      return `<B24Editor v-slot="{ editor }"><${start} :editor="editor" /></B24Editor>`
+      const helper = `<${start} :editor="editor">${children.join('\n')}</${node.component}>`
+      return parent === 'B24Editor' ? helper : `<B24Editor v-slot="{ editor }" :image="false">${helper}</B24Editor>`
     }
     if (node.component === 'B24ModalDialogClose') {
       return `<B24Modal title="Диалог"><B24Button label="Открыть" /><template #body><${start}>${children.join('') || '<B24Button label="Закрыть" />'}</B24ModalDialogClose></template></B24Modal>`
@@ -156,7 +184,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     if (node.index !== undefined && (!Number.isInteger(node.index) || node.index < 0)) throw new Error('Неверный индекс')
     return { component: node.component, index: node.index, target: node.target }
   }
-  function operations(nodes: any[], group: (items: unknown) => string): Operation[] {
+  function operations(nodes: any[], group: (items: unknown, parent: string) => string): Operation[] {
     if (!Array.isArray(nodes) || !nodes.length || nodes.length > 16) throw new Error('Нужно от 1 до 16 операций')
     return nodes.map((node) => {
       const base = target(node)
@@ -164,8 +192,11 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
         case 'remove': return { ...base, op: 'remove' }
         case 'move': return { ...base, op: 'move', to: target(node.to) }
         case 'set': return { ...base, op: 'set', attributes: attributes(node, false) }
-        case 'insert': return { ...base, op: 'insert', content: group(node.items) }
-        case 'slot': return { ...base, op: 'slot', slot: slot(node.component, node.slot), content: group(node.items) }
+        case 'insert':
+          slot(node.component, 'default')
+          return { ...base, op: 'insert', content: group(node.items, node.component) }
+        case 'slot': return { ...base, op: 'slot', slot: ['B24Tabs', 'B24Accordion'].includes(node.component) && /^[a-z][\w-]*$/i.test(node.slot) ? node.slot : slot(node.component, node.slot),
+          checkItem: ['B24Tabs', 'B24Accordion'].includes(node.component) && !surface(node.component).slots.some(s => s.name === node.slot), content: group(node.items, node.component) }
         default: throw new Error('Неизвестная операция')
       }
     })
