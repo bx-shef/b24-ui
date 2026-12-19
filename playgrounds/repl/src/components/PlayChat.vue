@@ -176,8 +176,10 @@ function submitImage(event: KeyboardEvent) {
 }
 
 async function send(question?: string) {
-  const asking = /^(?:как|зачем|что|почему|где|какие?|какой|объясни|расскажи|проанализируй|проверь|how|why|what)(?:[ ,?]|$)/i.test(prompt.value.trim())
-  const explain = !!question || readOnly.value || (!image.value && (asking || prompt.value.trimEnd().endsWith('?')))
+  const draft = prompt.value.trim()
+  const command = /^(?:(?:можешь|можете|проверь и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте)) /i.test(draft)
+  const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|how|why|what)(?:[ ,?]|$)/i.test(draft)
+  const explain = !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
   if (dictating.value || (question ? proposal.value || busy.value : blocked.value)) return
   if (!props.synchronized()) {
     error.value = 'Откройте App.vue и сохраните ручные изменения перед запросом.'
