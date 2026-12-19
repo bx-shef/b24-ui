@@ -432,7 +432,7 @@ describe('Play assistant', () => {
     const reply = (op: string) => Response.json({ choices: [{ message: { content: JSON.stringify({ ops: [op] }) } }] })
     const provider = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(reply('add tax after name'))
-      .mockResolvedValueOnce(reply('after tax name'))
+      .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: '{"order":["name","tax","phone","comment"]}' } }] }))
     try {
       if (exhausted) {
         await expect(post(event)).rejects.toMatchObject({ statusCode: 429 })

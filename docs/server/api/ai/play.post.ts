@@ -52,7 +52,7 @@ export default defineEventHandler(async (event) => {
     try {
       const messages = [
         { role: 'system', content: liveInstructions },
-        { role: 'user', content: JSON.stringify({ layout, prompt: body.prompt }) }
+        { role: 'user', content: JSON.stringify({ mainOrder: layout.fields.filter(f => !f.extra).map(f => f.id), layout, prompt: body.prompt }) }
       ]
       for (let attempt = 0; attempt < 2; attempt++) {
         stage = attempt ? 'retry-provider' : 'provider'
@@ -68,8 +68,8 @@ export default defineEventHandler(async (event) => {
           throw new Error('Rate limit')
         }
         messages.push({ role: 'user', content: parsed.error === 'format'
-          ? 'Повтори ответ только в формате JSON с одним массивом строк ops.'
-          : 'Операции недопустимы. Проверь существующие поля. Для позиции нужны три слова: before или after, id поля, id опоры. Если нельзя выполнить всё, верни {"ops":[]}.' })
+          ? 'Верни один JSON с единственным ключом order для порядка основных полей или ops для остальных правок.'
+          : 'Проверь состав и порядок. Для одной вставки или перестановки верни order со всеми id из mainOrder в новом порядке. Сохрани все существующие поля. Если нельзя выполнить всё, верни {"ops":[]}.' })
       }
     } catch {
       if (retryAfter) {
