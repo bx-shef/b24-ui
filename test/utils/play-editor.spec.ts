@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
-import { difference, prepareChange } from '../../playgrounds/repl/src/playEditor'
+import { difference, playOffer, prepareChange } from '../../playgrounds/repl/src/playEditor'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 
 const original = `<script setup lang="ts">
@@ -61,4 +61,28 @@ describe('Play editor', () => {
     expect(() => prepareChange(compiler, original, { code: '<template>{{ a + }}</template>' })).toThrow()
     expect(() => renderPlayAnswer(JSON.stringify({ message: 'OK', append: [], items: [] }))).toThrow()
   })
+})
+
+it('selects a single concrete offer inside an explanation', () => {
+  const text = 'Предлагаю заменить тег иконки на: <B24Icon class="size-20 md:size-32" />'
+  expect(playOffer('Иконка не помещается. ' + text + '. Другой текст.')).toBe(text)
+  expect(playOffer('Не предлагаю добавить кнопку.')).toBeUndefined()
+  expect(playOffer('Предлагаю сделать знак красным или синим.')).toBeUndefined()
+  expect(playOffer(text + '. Могу изменить цвет.')).toBeUndefined()
+  expect(playOffer('```vue\n<template />\n```\n' + text)).toBe(text)
+  expect(playOffer('```\n' + text + '\n```')).toBeUndefined()
+})
+
+it('clears only a literal icon size when switching to responsive classes', () => {
+  const before = '<template><B24Icon :size="256" name="i-bx24-outline-circle-check" class="text-danger" /><B24Button size="sm" /></template>'
+  const api = new Map([['B24Icon', { props: [{ name: 'size', type: 'string | number' }], emits: [], slots: [] }]])
+  const props = { size: '', class: 'block mx-auto size-20 md:size-32 text-(--ui-color-accent-main-alert)' }
+  const response = renderPlayAnswer(JSON.stringify({ message: 'Уменьшить', ops: [{ op: 'set', component: 'B24Icon', props }] }), false, api, before)
+  const after = prepareChange(compiler, before, response)
+  expect(after).not.toContain('size=""')
+  expect(after).not.toContain(':size=')
+  expect(after).toContain('md:size-32')
+  expect(after).toContain('<B24Button size="sm" />')
+  expect(() => prepareChange(compiler, before.replace(':size', 'si-ze'), response)).toThrow()
+  expect(() => prepareChange(compiler, before.replace('256', 'settings.size'), response)).toThrow()
 })
