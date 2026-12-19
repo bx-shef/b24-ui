@@ -23,7 +23,7 @@ pnpm run docs
 | Библиотека | `src/module.ts`, `src/runtime/components`, `src/theme`, `src/runtime/air-design-tokens` |
 | Сайт и Markdown | `docs/`, `docs/app/`, `docs/server/`. Публичные форматы — HTML, `/raw/…md` и `llms.txt` |
 | MCP и навыки | `docs/server/mcp/`, `skills/`, `/.well-known/skills/`. Сайт, каталог и MCP берут данные шаблонов из одного манифеста |
-| Песочница | `playgrounds/repl/`, на сайте — `/play/`. [Помощник по описанию и скриншоту](../deploy/docs/README.md#помощник-в-песочнице-play), копирование кода и заказ разработки. Для разработки также есть `playgrounds/nuxt/` и `playgrounds/vue/` |
+| Песочница | `playgrounds/repl/`, на сайте — `/play/`. [Помощник по описанию и скриншоту](../deploy/docs/README.md#помощник-в-песочнице-play), [редактирование компонентов каталога](../deploy/docs/README.md#изменение-примера-в-play), копирование кода и заказ разработки. Для разработки также есть `playgrounds/nuxt/` и `playgrounds/vue/` |
 | Шаблоны | `docs/content/templates.yml`, `deploy/templates/`. В манифесте закреплены репозиторий, ревизия и версия UI каждого демо |
 | Разработка | `test/`, `scripts/`, `cli/`, `tools/review-tier.sh` |
 

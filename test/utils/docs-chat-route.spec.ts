@@ -16,6 +16,7 @@ const state = vi.hoisted(() => ({ config: {} as Record<string, unknown>, provide
 const metadata = vi.hoisted(() => vi.fn())
 vi.mock('../../docs/server/utils/componentMeta', () => ({
   fetchComponentMetadata: metadata,
+  fallbackSurface: (tag: string) => tag === 'B24Card' ? { props: [{ name: 'title', type: 'string', required: true }], slots: [], emits: [] } : undefined,
   playComponentNames: () => ['App', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
 }))
 const sdkSearch = vi.hoisted(() => vi.fn().mockResolvedValue({ data: 'SDK result' }))
@@ -316,6 +317,27 @@ describe('Play assistant', () => {
   }
   const input = { prompt: 'Окно', code: '<template />' }
   const image = 'data:image/jpeg;base64,' + Buffer.from('ffd8ffc0000b080001000101011100ffda0008010100003f0000ffd9', 'hex').toString('base64')
+
+  it('resolves only registered tags and repairs unsupported props using the real route', async () => {
+    const { resolveCatalog } = await loadRoute('../../docs/server/utils/playDocs')
+    const signal = new AbortController().signal
+    const reply = (title: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify({ message: 'OK', items: [{ component: 'B24Card', props: { title } }] }) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(reply(false)).mockResolvedValueOnce(reply('Карточка'))
+    try {
+      metadata.mockResolvedValue(null)
+      const api = await resolveCatalog(JSON.stringify({ items: [{ component: 'B24Card' }, { component: 'B24Unknown' }] }), signal)
+      expect([...api.keys()]).toEqual(['B24Card'])
+      expect(api.get('B24Card')?.props[0]?.required).toBe(true)
+      metadata.mockResolvedValue({ pascalName: 'B24Card', props: [{ name: 'title', type: 'string' }], slots: [{ name: 'footer' }], emits: [] })
+      const primary = await resolveCatalog(JSON.stringify({ items: [{ component: 'B24Card' }] }), signal)
+      expect(primary.get('B24Card')?.slots).toEqual([{ name: 'footer' }])
+      const result = await play(input)
+      expect(result.code).toContain('<B24Card title="Карточка"')
+      expect(provider).toHaveBeenCalledTimes(2)
+    } finally {
+      provider.mockRestore()
+    }
+  })
 
   it('limits tools, reuses results and keeps SDK conditional', async () => {
     const call = { type: 'function', function: { name: 'b24-ui-search-components', arguments: '{"search":"button"}' } }

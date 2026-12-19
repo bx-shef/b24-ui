@@ -9,6 +9,7 @@ export default defineConfig({
     vueOverrides(),
     vue(),
     bitrix24UIPluginVite({
+      ...{ content: true, prose: true },
       router: false,
       autoImport: false,
       components: false
