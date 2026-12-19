@@ -161,3 +161,20 @@ it('protects questions even if the model proposes changes', async () => {
     chat.unmount()
   }
 })
+
+it.each([
+  ['Подскажи, за что отвечает этот слот', true],
+  ['Можешь заменить подпись кнопки?', false],
+  ['Проверь и исправь цвет кнопки', false]
+] as const)('routes %s in edit mode', async (text, explain) => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'OK' }))
+  const chat = mountChat('before')
+  try {
+    await chat.get('textarea').setValue(text)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(JSON.parse(String(request.mock.calls[0]![1]!.body)).explain).toBe(explain)
+  } finally {
+    chat.unmount()
+  }
+})
