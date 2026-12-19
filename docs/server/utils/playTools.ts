@@ -15,16 +15,42 @@ type Call = { id: string, type: 'function', function: { name: string, arguments:
 // Reuse the documentation chat's MCP schemas, strict validators and SDK cache.
 // Never expose actions (including request_development) in the sandbox.
 // No model-controlled arguments ever leave the site for the SDK server.
+function sdkText(value: unknown) {
+  return typeof value === 'object' && value && 'data' in value && typeof value.data === 'string' ? value.data : ''
+}
+
 export async function sdkReference(prompt: string, signal: AbortSignal) {
   if (!/\b(?:b24jssdk|sdk|bx24|callMethod|callBatch|rest)\b/i.test(prompt)) return ''
   const identifiers = ['callMethod', 'callBatch', 'B24Frame', 'B24Hook', 'installFinish', 'initializeB24Frame', 'auth', 'OAuth', 'batch', 'events']
   const query = identifiers.find(id => prompt.toLowerCase().includes(id.toLowerCase())) ?? 'B24Frame'
   const search = await callSdkTool(SDK_TOOLS.search, { query, limit: 3 }, { signal })
-  const text = typeof search === 'object' && search && 'data' in search && typeof search.data === 'string' ? search.data : ''
-  const path = text.split('https://' + SDK_HOST)[1]?.match(/^\/docs\/[\w./-]+/)?.[0]
-  if (!path || signal.aborted) return JSON.stringify(truncateToolResult(search, 1900))
-  const page = await callSdkTool(SDK_TOOLS.get, { path }, { signal })
-  return JSON.stringify(truncateToolResult(page, 2400))
+  // Keep the search hit: a migration page often starts with unrelated sections.
+  const text = sdkText(search)
+  const fallback = JSON.stringify({ hit: truncateToolResult(text || search, 1250) })
+  let results
+  try {
+    results = JSON.parse(text)
+  } catch {
+    return fallback
+  }
+  const first = Array.isArray(results?.results) ? results.results[0] : null
+  const sourceUrl = first?.sourceUrl ?? first?.url
+  if (typeof sourceUrl !== 'string' || !sourceUrl.startsWith('https://' + SDK_HOST + '/docs/') || sourceUrl.length > 500) return fallback
+  const { pathname: path, hash } = new URL(sourceUrl)
+  const hit = {
+    sourceUrl,
+    version: typeof results.version === 'string' ? results.version.slice(0, 40) : undefined,
+    snippet: typeof first.snippet === 'string' ? first.snippet.slice(0, 650) : undefined
+  }
+  signal.throwIfAborted()
+  const page = sdkText(await callSdkTool(SDK_TOOLS.get, { path }, { signal }))
+  const headings = [...page.matchAll(/^#{1,6} .+$/gm)]
+  const anchor = hash.slice(1).toLowerCase()
+  const name = query.toLowerCase()
+  const heading = headings.find(m => anchor && m[0].toLowerCase().replace(/[^a-z0-9-]/g, '') === anchor)
+    ?? headings.find(m => m[0].toLowerCase().includes(name))
+  const start = heading?.index ?? Math.max(0, page.toLowerCase().indexOf(name) - 140)
+  return JSON.stringify({ hit, excerpt: page.slice(start, start + 1100) })
 }
 
 async function playTools() {
