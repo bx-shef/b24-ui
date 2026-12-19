@@ -1,3 +1,4 @@
+import { liveIntent } from '../../docs/utils/liveIntent'
 import { describe, expect, it } from 'vitest'
 import { initialLayout, parseLayout, revise, samples, serializeLayout } from '../../docs/utils/liveForm'
 
@@ -32,5 +33,41 @@ describe('Play live company layout', () => {
       expect(() => revise(before, ops)).toThrow()
       expect(before).toEqual(initialLayout())
     }
+  })
+})
+
+describe('complete Russian form instructions', () => {
+  it.each([
+    ['Поставь сайт сразу после телефона', ['after site phone']],
+    ['Вставь поле ИНН после названия компании.', ['after tax name']],
+    ['Адрес перед названием', ['before address name']],
+    ['Сайт поставь перед названием', ['before site name']],
+    ['Добавь почту под телефоном, название сделай обязательным и комментарий спрячь в дополнительные поля', ['after email phone', 'require name', 'extra comment']],
+    ['Добавь сайт и сделай сайт обязательным', ['add site', 'require site']],
+    ['Сделай панель шире', ['on wide']],
+    ['Покажи таблицу с поиском', ['on filter']],
+    ['Как добавить ИНН?', []],
+    ['Вставь ИНН перед адресом', []],
+    ['Добавь сайт и удали комментарий', []],
+    ['Вставь ИНН перед телефоном и покрась его', undefined],
+    ['Почту ниже телефона?', []],
+    ['Можно ли добавить ИНН?', []],
+    ['Перемести адрес перед названием', []],
+    ['Добавь телефон после названия', []],
+    ['Вставь рабочую почту под телефоном?', ['after email phone']],
+    ['Не могли бы вы добавить ИНН после названия?', ['after tax name']],
+    ['Добавь ИНН, затем покажи список', ['add tax', 'on list']]
+  ] as const)('understands %s', (text, expected) => {
+    const layout = initialLayout()
+    const ops = liveIntent(layout, text)
+    expect(ops).toEqual(expected)
+    if (ops?.length) expect(() => revise(layout, ops)).not.toThrow()
+  })
+  it('checks later clauses before falling back to AI', () => {
+    const layout = revise(initialLayout(), ['add mobile'])
+    expect(liveIntent(layout, 'Хочу кое-что поменять, перемести телефон перед названием')).toEqual([])
+  })
+  it('never guesses between two phone fields', () => {
+    expect(liveIntent(revise(initialLayout(), ['add mobile']), 'Сделай телефон обязательным')).toEqual([])
   })
 })

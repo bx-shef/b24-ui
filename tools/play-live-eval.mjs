@@ -31,8 +31,16 @@ const negative = [
   ['Сделай телефон обязательным', [], ['add mobile']],
   ['Добавь адрес и удали телефон', []]
 ]
+// Keep these outside the regression score. They must reach the provider.
+const freeForm = [
+  ['В карточке сразу за названием мне нужен реквизит ИНН', ['after tax name']],
+  ['Хочется видеть адрес электронной почты прямо перед телефоном', ['before email phone']],
+  ['При сохранении компании всегда требуй заполнения названия', ['require name']],
+  ['Комментарий редко нужен, пусть будет в сворачиваемой дополнительной группе', ['extra comment']],
+  ['Дай побольше места по ширине для панели', ['on wide']]
+]
 for (let round = 1; round <= 3; round++) {
-  for (const [index, [prompt, expected, setup]] of (round === 3 ? [...cases, ...negative] : cases).entries()) {
+  for (const [index, [prompt, expected, setup]] of (round === 3 ? [...cases, ...negative, ...freeForm] : cases).entries()) {
     const layout = setup ? revise(initialLayout(), setup) : initialLayout()
     const liveForm = serializeLayout(layout)
     let response
@@ -50,11 +58,16 @@ for (let round = 1; round <= 3; round++) {
       }
     } while (response.status === 429)
     let ok = false
+    let source
     if (response.ok) {
-      const { ops } = await response.json()
+      const result = await response.json()
+      const { ops } = result
+      source = result.source
       if (!expected.length) ok = Array.isArray(ops) && ops.length === 0
       else if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, expected))
     }
-    console.log(JSON.stringify({ round, index, ok, status: response.status, ms: Date.now() - start }))
+    const suite = index < cases.length ? 'edit' : index < cases.length + negative.length ? 'negative' : 'free'
+    if (suite === 'free' && source !== 'model') ok = false
+    console.log(JSON.stringify({ round, index, suite, ok, source, status: response.status, ms: Date.now() - start }))
   }
 }
