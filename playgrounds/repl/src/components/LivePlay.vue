@@ -97,9 +97,9 @@ try {
 // No user or provider code executes here. Export the exact reviewed component,
 // replacing its single input with static data from the allowlisted layout.
 function generate(value: Layout) {
-  const marker = 'defineProps<{ layout: Layout }>()'
+  const marker = 'defineProps<{ layout: Layout, preview?: Layout }>()'
   if (!source.includes(marker)) throw new Error('Не удалось подготовить копию')
-  return source.replace(marker, '{ layout: ' + JSON.stringify(value, null, 2) + ' as Layout }')
+  return source.replace(marker, '{ layout: ' + JSON.stringify(value, null, 2) + ' as Layout, preview: undefined as Layout | undefined }')
 }
 const code = computed(() => generate(layout.value))
 const editor = ref('')
@@ -169,6 +169,17 @@ async function commit(next: Layout, undo = false, steps: Step[] = []) {
   if (undo) past.value = past.value.slice(0, -1)
   else past.value = [...past.value.slice(-19), before]
   // Inspect settled geometry. A leaving field can still occupy the same spot.
+  // Vue installs CSS transitions on the second animation frame.
+  if (board.value?.querySelector('.crm-leave-active, .crm-enter-active')) {
+    await new Promise<void>((resolve) => {
+      const timer = setTimeout(resolve, 250)
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        clearTimeout(timer)
+        resolve()
+      }))
+    })
+  }
+  if (!board.value || layout.value !== next) return 'Схема изменилась, проверьте текущую форму.'
   await Promise.allSettled(board.value!.getAnimations({ subtree: true }).filter(animation =>
     Number(animation.effect?.getComputedTiming().endTime) <= 800
   ).map(animation => animation.finished))
@@ -268,7 +279,7 @@ async function run(text: string) {
             <a v-if="editor" :href="editor" target="_blank" rel="noopener" class="underline">Открыть копию в редакторе без данных</a>
             <pre class="mt-3 overflow-auto text-sm">{{ code }}</pre>
           </div>
-          <CompanyForm :layout="preview ?? layout">
+          <CompanyForm :layout="layout" :preview="preview">
             <template #action="{ label }">
               <button
                 type="button"
@@ -290,7 +301,7 @@ async function run(text: string) {
           </div>
           <div ref="conversation" class="min-h-16 flex-auto overflow-y-auto text-sm wrap-anywhere">
             <p v-if="last" class="bubble mb-2 rounded-xl p-3">{{ last }}</p>
-            <ol v-if="progress.length" aria-label="Изменения формы" aria-live="polite" class="mb-2 space-y-1">
+            <ol aria-label="Изменения формы" aria-live="polite" class="space-y-1" :class="{ 'mb-2': progress.length }">
               <li v-for="item in progress" :key="item"><span aria-hidden="true">✓ </span>{{ item }}</li>
             </ol>
             <p role="status">{{ busy ? 'Проверяю команду…' : status }}</p>
@@ -329,7 +340,7 @@ async function run(text: string) {
           >
             <template #footer>
               <span class="mr-auto text-xs text-description">Команда и схема передаются AI-провайдеру. Ввод в полях остаётся здесь.</span>
-              <B24ChatPromptSubmit v-if="!busy || pending" :status="busy ? 'submitted' : 'ready'" :disabled="!busy && !prompt.trim()" :aria-label="busy ? 'Остановить' : 'Отправить'" @stop="pending?.abort()" />
+              <B24ChatPromptSubmit :status="busy ? 'submitted' : 'ready'" :disabled="busy ? !pending : !prompt.trim()" :aria-label="busy ? pending ? 'Остановить' : 'Проверка формы' : 'Отправить'" @stop="pending?.abort()" />
             </template>
           </B24ChatPrompt>
         </aside>
