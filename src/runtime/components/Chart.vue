@@ -48,6 +48,11 @@ export interface ChartProps<T extends ChartData = ChartData> {
    * Defaults to the `--b24ui-chart-1` to `--b24ui-chart-6` CSS variables.
    */
   colors?: string[]
+  /**
+   * Opacity at the top of the gradient for the generated area chart (0 to 1).
+   * @defaultValue 0.4
+   */
+  areaFillOpacity?: number
   /** Stack the series on top of each other. Only applies to `area` and `bar`. */
   stacked?: boolean
   /**
@@ -164,6 +169,7 @@ const _props = withDefaults(defineProps<ChartProps<T>>(), {
   type: 'line',
   curve: 'linear',
   points: false,
+  areaFillOpacity: 0.4,
   grid: true,
   xAxis: true,
   yAxis: true,
@@ -305,6 +311,10 @@ const donutDefinition = computed(() => {
 })
 
 // The fill fades from the series color under the line to the baseline.
+const areaOpacity = computed(() => {
+  const value = props.areaFillOpacity
+  return typeof value === 'number' && Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.4
+})
 const areaGradients = computed(() => seriesKeys.value.map((_, i) => ({
   id: `area-${i + 1}`,
   x1: 0,
@@ -312,8 +322,8 @@ const areaGradients = computed(() => seriesKeys.value.map((_, i) => ({
   x2: 0,
   y2: 1,
   stops: [
-    { offset: 0, color: `var(--ts-chart-${i + 1})`, opacity: 0.4 },
-    { offset: 1, color: `var(--ts-chart-${i + 1})`, opacity: 0.05 }
+    { offset: 0, color: `var(--ts-chart-${i + 1})`, opacity: areaOpacity.value },
+    { offset: 1, color: `var(--ts-chart-${i + 1})`, opacity: areaOpacity.value / 8 }
   ]
 })))
 
