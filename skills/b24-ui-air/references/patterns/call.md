@@ -39,8 +39,13 @@ const follow = ref(false)
 const active = computed(() => Math.min(lines.length - 1, Math.floor(time.value / 5)))
 const body = ref<HTMLElement>()
 const transcript = ref<HTMLDetailsElement>()
+let position = 0
+function onScroll() {
+  if (body.value?.scrollTop !== position) follow.value = false
+}
 function scroll() {
-  if (follow.value && transcript.value?.open) body.value?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
+  if (follow.value && transcript.value?.open) body.value?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  position = body.value?.scrollTop ?? 0
 }
 watch(active, scroll, { flush: 'post' })
 const timer = setInterval(() => {
@@ -57,7 +62,7 @@ onUnmounted(() => clearInterval(timer))
       <B24Button label="Резюме" @click="follow = false; body?.scrollTo(0, 0)" />
       <B24Button label="Реплики" @click="transcript.open = true; transcript.scrollIntoView({ block: 'nearest' })" />
     </nav>
-    <div ref="body" class="overflow-auto space-y-3" tabindex="0" @wheel="follow = false" @touchmove="follow = false" @keydown="follow = false">
+    <div ref="body" class="overflow-auto space-y-3" tabindex="0" @scroll="onScroll" @wheel="follow = false" @touchmove="follow = false" @keydown="follow = false">
       <B24Card>Оценка {{ score ?? 'не выставлена' }}. Клиент уточнил сроки поставки.</B24Card>
       <details ref="transcript" open>
         <summary>Расшифровка</summary>

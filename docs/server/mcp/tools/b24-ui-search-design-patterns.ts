@@ -1,5 +1,6 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { z } from 'zod'
+import { uiMeta } from '~~/server/utils/knowledge'
 import { strictInput } from '~~/server/utils/mcpInput'
 import { searchAir } from '~~/utils/air'
 import { airLibrary } from '~~/server/utils/airLibrary'
@@ -21,6 +22,11 @@ export default defineMcpTool({
   ],
   async handler({ search }) {
     const { patterns } = airLibrary()
-    return (search ? searchAir(patterns, search) : patterns).map(({ id, title }) => ({ id, title }))
+    const results = (search ? searchAir(patterns, search) : patterns).map(({ id, title }) => ({
+      id,
+      title,
+      sourceUrl: 'https://github.com/bx-shef/b24-ui/blob/main/skills/b24-ui-air/references/patterns/' + id + '.md'
+    }))
+    return { ...uiMeta(), results }
   }
 })

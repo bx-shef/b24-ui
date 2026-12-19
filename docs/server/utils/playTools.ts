@@ -4,7 +4,7 @@ import { callSdkTool, SDK_TOOLS, SDK_HOST } from './sdkDocs'
 import { truncateToolResult } from './chatGuard'
 
 const allowed = new Set([
-  'search-design-patterns', 'get-design-pattern', 'get-design-tokens', 'get-composition-example', 'get-interaction-contract', 'review-interface', 'validate-component-usage',
+  'search-design-patterns', 'get-design-pattern', 'get-design-tokens', 'get-interaction-contract', 'validate-component-usage',
   'search-components', 'get-component', 'get-component-metadata', 'search-composables',
   'list-examples', 'get-example', 'search-icons', 'get-icon', 'search-documentation', 'get-documentation-page'
 ].map(name => 'b24-ui-' + name))

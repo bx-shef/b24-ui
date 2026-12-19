@@ -6,7 +6,7 @@ sidepanel slideover B24Slideover панел правил сортиров кар
 
 ## Композиция
 
-LIVE В портале при 768 px видна боковая полоса, при 767 исчезает. В 716 кнопки ещё слева, между 481 и 480 уходят наверх. Это измерения оболочки, не настройки библиотеки. REPO B24Slideover с v-model:open и sheet по умолчанию ниже 768 CSS px доступного viewport (в том числе iframe) становится нижним листом, side игнорируется, экземпляр тот же. Заголовок и #footer вне прокручиваемого #body. Карточки B24Card, B24Switch, подсказка B24Tooltip, выбор людей в B24Popover.
+LIVE В портале при 768 px видна боковая полоса, при 767 исчезает. В 716 кнопки ещё слева, между 481 и 480 уходят наверх. Это измерения оболочки, не настройки библиотеки. REPO B24Slideover по умолчанию открывается снизу. Для боковой панели явно задать side="right", управлять через v-model:open. При sheet=true (по умолчанию) ниже 768 CSS px доступного viewport (в том числе iframe) становится нижним листом, side игнорируется, экземпляр тот же. Заголовок и #footer вне прокручиваемого #body. Карточки B24Card, B24Switch, подсказка B24Tooltip, выбор людей в B24Popover.
 
 ## Поведение
 
@@ -52,7 +52,7 @@ function cancel() {
 </script>
 
 <template>
-  <B24Slideover :open="open" title="Правила заказа" @update:open="close">
+  <B24Slideover side="right" :open="open" title="Правила заказа" @update:open="close">
     <B24Button label="Открыть правила" />
     <template #body>
       <div class="space-y-3">

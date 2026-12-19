@@ -29,9 +29,16 @@ SCREEN Меню часов, расписание 800×660 со списком 29
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, nextTick } from 'vue'
 const preset = ref('Дайджест')
 const draft = ref('')
+const level = ref(0)
+const heading = ref<HTMLElement>()
+async function go(to: number) {
+  level.value = to
+  await nextTick()
+  if (matchMedia('(width < 768px)').matches) heading.value?.focus()
+}
 const groups = ['Новости', 'Работа']
 const group = ref('Новости')
 const templates = ref([
@@ -52,20 +59,22 @@ const schedule = ref('')
 <template>
   <div class="p-3 space-y-3">
     <select v-model="preset" aria-label="Шаблон">
-      <option>Дайджест</option><option>Отчёт</option><option>План</option>
+      <option v-for="t in templates" :key="t.name">{{ t.name }}</option>
     </select>
-    <B24Button label="Вставить" @click="draft += preset + ' '" />
+    <B24Button label="Вставить" @click="draft += templates.find(t => t.name === preset).text + ' '" />
     <B24Modal title="Сценарии">
       <B24Button label="Библиотека" />
       <template #body="{ close }">
+        <h3 ref="heading" tabindex="-1" class="md:sr-only">{{ ['Категории', 'Список', 'Инструкция'][level] }}</h3>
+        <B24Button v-if="level" class="md:hidden" label="Назад" @click="go(level - 1)" />
         <div class="grid gap-3 md:grid-cols-3">
-          <div class="flex flex-col gap-2">
-            <B24Button v-for="g in groups" :key="g" :label="g" :aria-pressed="g === group" @click="group = g; item = templates.find(t => t.group === g)" />
+          <div class="flex-col gap-2 md:flex" :class="level === 0 ? 'flex' : 'hidden'">
+            <B24Button v-for="g in groups" :key="g" :label="g" :aria-pressed="g === group" @click="group = g; item = templates.find(t => t.group === g); go(1)" />
           </div>
-          <div class="flex flex-col gap-2">
-            <B24Button v-for="t in templates.filter(t => t.group === group)" :key="t.name" :label="(t.star ? '★ ' : '') + t.name" :aria-pressed="item === t" @click="item = t" />
+          <div class="flex-col gap-2 md:flex" :class="level === 1 ? 'flex' : 'hidden'">
+            <B24Button v-for="t in templates.filter(t => t.group === group)" :key="t.name" :label="(t.star ? '★ ' : '') + t.name" :aria-pressed="item === t" @click="item = t; go(2)" />
           </div>
-          <div class="space-y-2">
+          <div class="space-y-2 md:block" :class="{ hidden: level !== 2 }">
             <p class="wrap-anywhere">{{ item.text }}</p>
             <B24Button label="Избранное" :aria-pressed="item.star" @click="item.star = !item.star" />
             <B24Modal title="Изменить инструкцию">

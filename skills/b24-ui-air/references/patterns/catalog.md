@@ -34,11 +34,18 @@ const query = ref('')
 const selected = ref('')
 const status = ref('ready')
 const search = ref<HTMLElement>()
+const heading = ref<HTMLElement>()
+async function choose(name: string) {
+  selected.value = name
+  await nextTick()
+  heading.value?.focus()
+}
 const results = computed(() => ['Календарь', 'Почта', 'Склад'].filter(name => name.toLowerCase().includes(query.value.trim().toLowerCase())))
 async function back() {
+  const index = results.value.indexOf(selected.value)
   selected.value = ''
   await nextTick()
-  search.value?.querySelector('input')?.focus()
+  search.value?.querySelectorAll<HTMLElement>('[data-result]')[index]?.focus()
 }
 </script>
 
@@ -49,7 +56,7 @@ async function back() {
       <div class="w-80 max-w-[90vw] max-h-[70dvh] overflow-auto p-3 space-y-3">
         <template v-if="selected">
           <B24Button label="Назад" @click="back" />
-          <h2>{{ selected }}</h2>
+          <h2 ref="heading" tabindex="-1">{{ selected }}</h2>
         </template>
         <div v-else ref="search" class="space-y-2">
           <B24Input v-model="query" aria-label="Поиск" placeholder="Поиск" />
@@ -62,7 +69,7 @@ async function back() {
           <B24Button v-else-if="status === 'error'" label="Сбой. Повторить" @click="status = 'ready'" />
           <B24Empty v-else-if="!results.length" title="Ничего не найдено" />
           <div v-else class="flex flex-col gap-2">
-            <B24Button v-for="name in results" :key="name" :label="name" @click="selected = name" />
+            <B24Button v-for="name in results" :key="name" :label="name" data-result @click="choose(name)" />
           </div>
         </div>
       </div>

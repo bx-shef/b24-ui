@@ -1,5 +1,6 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { z } from 'zod'
+import { uiMeta } from '~~/server/utils/knowledge'
 import { strictInput } from '~~/server/utils/mcpInput'
 import { airPattern } from '~~/server/utils/airLibrary'
 
@@ -20,6 +21,9 @@ export default defineMcpTool({
   ],
   async handler({ pattern }) {
     const { code, link } = airPattern(pattern)
-    return { code, link }
+    const { canonicalUrl, baseUrl } = useRuntimeConfig().public
+    const site = String(canonicalUrl || 'https://b24-ui.bx-shef.by').replace(/\/$/, '')
+    const base = String(baseUrl || '').replace(/^\/+|\/+$/g, '')
+    return { ...uiMeta(), code, link: site + (base ? '/' + base : '') + link }
   }
 })

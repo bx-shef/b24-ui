@@ -37,6 +37,7 @@ try {
   for (const { id } of patterns) {
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 800 })
+      if (id === 'voice' && width === 390) await page.clock.install()
       await page.goto('http://play.test/')
       await page.evaluate(async (name) => {
         window.process = { env: { NODE_ENV: 'production' } }
@@ -51,12 +52,17 @@ try {
       console.log(id, width)
       assert.deepEqual(errors, [])
       switch (id) {
-        case 'sidepanel':
+        case 'sidepanel': {
           await click('Открыть правила')
           await click('Изменить')
           await click('Поднять «Согласование»')
+          const panel = await page.getByRole('dialog').elementHandle()
           for (const w of [768, 767, width]) {
             await page.setViewportSize({ width: w, height: 800 })
+            await panel.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)))
+            const box = await panel.boundingBox()
+            assert.ok(box && Math.abs(box.x + box.width - w) < 2, JSON.stringify(box))
+            assert.ok(w < 768 ? box.x === 0 && box.y > 0 : box.x > 0 && box.y === 0, JSON.stringify(box))
             assert.equal(await page.getByRole('switch').first().getAttribute('aria-checked'), 'false')
           }
           await page.keyboard.press('Escape')
@@ -64,11 +70,14 @@ try {
           await click('Отменить')
           assert.equal(await page.getByRole('switch').first().getAttribute('aria-checked'), 'true')
           break
+        }
         case 'catalog':
           await click('Каталог')
           await page.getByPlaceholder('Поиск').fill('Поч')
           await click('Почта')
+          assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H2')
           await click('Назад')
+          assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Почта')
           assert.equal(await page.getByPlaceholder('Поиск').inputValue(), 'Поч')
           break
         case 'promo':
@@ -81,6 +90,10 @@ try {
           assert.equal(await page.locator('textarea').inputValue(), 'Переведи')
           break
         case 'limits':
+          await click('Лимиты · 74%')
+          await click('Неделя · 0%')
+          await page.getByRole('progressbar', { name: 'Остаток за период Неделя' }).waitFor()
+          await page.keyboard.press('Escape')
           await click('Уведомить')
           await page.getByText('Отчёт готов').first().waitFor()
           break
@@ -91,11 +104,24 @@ try {
           await click('Завершить ответ')
           await page.getByText(/Роль · Привет/).first().waitFor()
           break
-        case 'voice':
+        case 'voice': {
+          await click('Имитировать запись')
+          await page.clock.fastForward(2200)
+          await click('Пауза')
+          const paused = await page.locator('p').last().textContent()
+          assert.ok(Number.parseInt(paused, 10) >= 2)
+          await page.clock.fastForward(5000)
+          assert.equal(await page.locator('p').last().textContent(), paused)
+          await click('Продолжить')
+          await page.clock.fastForward(1200)
+          await click('Стоп')
+          assert.ok(Number.parseInt(await page.locator('p').last().textContent(), 10) > Number.parseInt(paused, 10))
+          await page.getByText('Проверка', { exact: true }).waitFor()
           await click('Вставить текст')
           await click('Отменить вставку')
           assert.equal(await page.locator('textarea').inputValue(), '')
           break
+        }
         case 'roles':
           await click('Добавить роль')
           await page.getByPlaceholder('Инструкция').fill('Проверяй')
@@ -107,12 +133,18 @@ try {
           await click('Библиотека')
           await click('Работа')
           await page.getByRole('button', { name: 'План', exact: true }).click()
+          if (width === 390) {
+            await click('Назад')
+            await page.getByRole('button', { name: 'План', exact: true }).click()
+          }
           await click('Изменить')
           await page.getByLabel('Текст', { exact: true }).fill('Новый план')
           await click('Сохранить')
           await click('Добавить')
           assert.equal(await page.getByLabel('Инструкция').inputValue(), 'Новый план ')
+          await page.getByLabel('Шаблон').selectOption('План')
           await click('Вставить')
+          assert.equal(await page.getByLabel('Инструкция').inputValue(), 'Новый план Новый план ')
           await click('Расписание')
           assert.ok(await page.getByRole('button', { name: 'Создать' }).isDisabled())
           break

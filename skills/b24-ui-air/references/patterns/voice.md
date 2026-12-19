@@ -35,7 +35,19 @@ const before = ref<string>()
 const field = ref<HTMLTextAreaElement>()
 const state = ref('Готово')
 const seconds = ref(0)
-const timer = setInterval(() => { if (state.value === 'Запись') seconds.value++ }, 1000)
+let accumulated = 0
+let start = 0
+function change(next: string) {
+  const now = performance.now()
+  if (state.value === 'Запись') accumulated += now - start
+  if (next === 'Запись') start = now
+  if (next === 'Готово' || next === 'Отправлено') accumulated = 0
+  seconds.value = Math.floor(accumulated / 1000)
+  state.value = next
+}
+const timer = setInterval(() => {
+  if (state.value === 'Запись') seconds.value = Math.floor((accumulated + performance.now() - start) / 1000)
+}, 200)
 onUnmounted(() => clearInterval(timer))
 function insert() {
   before.value = draft.value
@@ -56,11 +68,11 @@ function insert() {
     <p role="status">{{ state }}</p>
     <p>{{ seconds }} с</p>
     <div class="flex flex-wrap gap-2">
-      <B24Button v-if="state === 'Запись'" label="Пауза" @click="state = 'Пауза'" />
-      <B24Button v-else-if="state !== 'Проверка'" :label="state === 'Пауза' ? 'Продолжить' : 'Имитировать запись'" @click="state = 'Запись'" />
-      <B24Button v-if="['Запись','Пауза'].includes(state)" label="Стоп" @click="state = 'Проверка'" />
-      <B24Button v-if="state === 'Проверка'" label="Имитировать отправку" @click="seconds = 0; state = 'Отправлено'" />
-      <B24Button label="Удалить запись" @click="seconds = 0; state = 'Готово'" />
+      <B24Button v-if="state === 'Запись'" label="Пауза" @click="change('Пауза')" />
+      <B24Button v-else-if="state !== 'Проверка'" :label="state === 'Пауза' ? 'Продолжить' : 'Имитировать запись'" @click="change('Запись')" />
+      <B24Button v-if="['Запись','Пауза'].includes(state)" label="Стоп" @click="change('Проверка')" />
+      <B24Button v-if="state === 'Проверка'" label="Имитировать отправку" @click="change('Отправлено')" />
+      <B24Button label="Удалить запись" @click="change('Готово')" />
     </div>
   </div>
 </template>

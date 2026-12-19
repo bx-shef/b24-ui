@@ -438,13 +438,13 @@ describe('Play assistant', () => {
   })
 
   it('offers only a trusted matching recipe for a fresh example', async () => {
-    const recipe = { id: 'sidepanel', keys: ['sidepanel'], code: '<template>Trusted example</template>', contract: 'Keep draft' }
+    const recipe = { id: 'sidepanel', keys: ['sidepanel'], components: [], code: '<template>Trusted example</template>', contract: 'Keep draft' }
     state.config.air = JSON.stringify({ patterns: [recipe] })
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const reply = () => Response.json({ choices: [{ message: { content: JSON.stringify({ message: 'OK', recipe: recipe.id }) } }] })
     const provider = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => reply())
     try {
-      const request = { ...input, prompt: 'Собери SidePanel' }
+      const request = { ...input, prompt: 'Собери SidePanel с подписью кнопки Закрыть' }
       await expect(play({ ...request, initial: true })).resolves.toEqual({ message: 'OK', code: recipe.code })
       const instructions = JSON.parse(String(provider.mock.calls[0]![1]!.body)).messages[0].content
       expect(instructions).toContain('Keep draft')
@@ -467,7 +467,9 @@ describe('Play assistant', () => {
     try {
       await expect(play({ ...input, explain: true })).resolves.toEqual({ message })
       expect(provider).toHaveBeenCalledTimes(2)
-      expect(JSON.parse(String(provider.mock.calls[1]![1]!.body))).not.toHaveProperty('tools')
+      const retry = JSON.parse(String(provider.mock.calls[1]![1]!.body))
+      expect(retry).not.toHaveProperty('tools')
+      expect(JSON.stringify(retry.messages)).not.toContain('currentApp')
     } finally {
       provider.mockRestore()
     }

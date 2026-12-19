@@ -3,18 +3,32 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 import { join } from 'node:path'
 
+// Reviewed repository sources only. Catch accidental use of remote assets or
+// privileged APIs before publishing. This guard is not a sandbox for model code.
+export function parseAir(id: string, source: string): Pattern {
+  const [intro, ...sections] = source.split(/^## /m)
+  const [title, keys, sources] = intro!.trim().split('\n\n')
+  const [composition, contract, tests, example] = sections.map((section, i) => {
+    const heading = ['Композиция', 'Поведение', 'Приёмка', 'Play'][i]
+    if (!heading || !section.startsWith(heading + '\n')) throw new Error('Invalid Air section ' + id)
+    return section.slice(heading.length).trim()
+  })
+  const checks = tests?.split(/^- /m).slice(1).map(check => check.replace(/\s+/g, ' ').trim())
+  const code = example?.match(/^```vue\n([\s\S]+)\n```$/)?.[1]
+  if (!/^[a-z-]+$/.test(id) || !title || !keys || !sources || !composition || !contract
+    || composition.length + contract.length > 1500 || checks?.length !== 10 || checks.some(check => !check.includes(' → '))
+    || !code || code.length > 20000) throw new Error('Invalid Air pattern ' + id)
+  if (/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|getUserMedia|useSpeechRecognition|eval|Function|window|document|location|navigator|globalThis|postMessage|localStorage|sessionStorage|v-html|src|href|iframe)\b|https?:|\bimport\s*\(|\bfrom\s*['"](?!vue['"])/.test(code)) {
+    throw new Error('Non-local Air example ' + id)
+  }
+  const hash = deflateSync(JSON.stringify({ 'App.vue': code })).toString('base64')
+  const components = [...new Set((composition + ' ' + code).match(/B24[A-Z]\w+/g))]
+  return { id, title: title.slice(2), keys: keys.toLowerCase().split(/\s+/), components, sources, composition, contract, checks, code, link: '/play/#' + hash }
+}
+
 export function buildAir(root: string) {
   const read = (file: string) => readFileSync(join(root, file), 'utf8').replaceAll('\r\n', '\n').trim()
-  const patterns = readdirSync(join(root, 'patterns')).sort().map((file): Pattern => {
-    const id = file.replace(/\.md$/, '')
-    const [intro, composition, contract, tests, example] = read('patterns/' + file).split(/\n## (?:Композиция|Поведение|Приёмка|Play)\n/).map(section => section.trim())
-    const [title, keys, sources] = intro!.split('\n\n')
-    const checks = tests?.split('\n').filter(line => line.startsWith('- ')).map(line => line.slice(2))
-    const code = example?.match(/^```vue\n([\s\S]+)\n```$/)?.[1]
-    if (!/^[a-z-]+$/.test(id) || !title || !keys || !sources || !composition || !contract || checks?.length !== 10 || !code || code.length > 20000) throw new Error('Invalid Air pattern ' + id)
-    const hash = deflateSync(JSON.stringify({ 'App.vue': code })).toString('base64')
-    return { id, title: title.slice(2), keys: keys.toLowerCase().split(/\s+/), sources, composition, contract, checks, code, link: 'https://b24-ui.bx-shef.by/play/#' + hash }
-  })
+  const patterns = readdirSync(join(root, 'patterns')).sort().map(file => parseAir(file.replace(/\.md$/, ''), read('patterns/' + file)))
   return { patterns, tokens: read('foundations.md') }
 }
 

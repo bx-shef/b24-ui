@@ -1,8 +1,9 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { z } from 'zod'
+import { uiMeta } from '~~/server/utils/knowledge'
 import { strictInput } from '~~/server/utils/mcpInput'
 import { validateUsage } from '~~/utils/air'
-import { fetchComponentMetadata, playComponentNames } from '~~/server/utils/componentMeta'
+import { fallbackSurface, fetchComponentMetadata, playComponentNames } from '~~/server/utils/componentMeta'
 
 export default defineMcpTool({
   title: 'Validate Component Usage',
@@ -27,7 +28,12 @@ export default defineMcpTool({
     const name = tag.replace(/^B24/, '')
     if (!playComponentNames().includes(name)) return { error: 'Unknown component' }
     const surface = await fetchComponentMetadata(name, { signal: AbortSignal.timeout(3000) }).catch(() => null)
-    if (!surface || surface.pascalName !== tag) return { error: 'No verified metadata' }
-    return validateUsage({ props: surface.props ?? [], emits: surface.emits ?? [], slots: surface.slots ?? [] }, usage)
+    if (!surface || surface.pascalName !== tag) {
+      const declared = fallbackSurface(tag)
+      if (!declared) return { error: 'No verified metadata' }
+      return { ...uiMeta(), source: 'declared members only', ...validateUsage(declared, usage) }
+    }
+    const members = { props: surface.props ?? [], emits: surface.emits ?? [], slots: surface.slots ?? [] }
+    return { ...uiMeta(), source: 'component metadata', ...validateUsage(members, usage) }
   }
 })

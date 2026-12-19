@@ -43,7 +43,7 @@ export function playRequest(body: unknown) {
   if (!body || typeof body !== 'object') return
   const { prompt, code, image, initial = false, tags = [], history = '', explain = false } = body as Record<string, unknown>
   if (typeof initial !== 'boolean' || typeof explain !== 'boolean' || (explain && image !== undefined)
-    || !Array.isArray(tags) || tags.length > 64 || tags.some(tag => typeof tag !== 'string')
+    || !Array.isArray(tags) || tags.length > 64 || tags.some(tag => typeof tag !== 'string' || tag.length > 70)
     || typeof history !== 'string' || history.length > 4000
     || typeof prompt !== 'string' || !prompt.trim() || prompt.length > CHAT_MAX_USER_TEXT
     || typeof code !== 'string' || code.length > 20000) return

@@ -46,7 +46,9 @@ function notify() {
         <div class="w-64 max-w-[90vw] p-3 space-y-3">
           <details v-for="item in periods" :key="item.name">
             <summary>{{ item.name }} · {{ item.left === null ? 'неизвестно' : item.left + '%' }}</summary>
-            <B24Progress :model-value="item.left" :max="100" :aria-label="'Остаток за период ' + item.name" />
+            <div v-if="item.left !== null" role="progressbar" :aria-valuenow="item.left" :aria-label="'Остаток за период ' + item.name">
+              <B24Progress :model-value="item.left" :max="100" aria-hidden="true" />
+            </div>
             <p v-if="item.left === 0">Исчерпан</p>
           </details>
         </div>

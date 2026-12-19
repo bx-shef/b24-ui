@@ -4,6 +4,7 @@ export interface Pattern {
   id: string
   title: string
   keys: string[]
+  components: string[]
   sources: string
   composition: string
   contract: string
@@ -14,8 +15,15 @@ export interface Pattern {
 
 export function searchAir(patterns: Pattern[], prompt: string, tags: string[] = []) {
   const text = prompt.toLowerCase()
+  const hints = new Set(tags.filter(tag => tag.length <= 70).map(tag => tag.toLowerCase()))
+  const mentioned = new Set(text.match(/\bb24[a-z0-9]+\b/g))
   return patterns.map((pattern) => {
-    const score = pattern.keys.reduce((n, key) => n + (text.includes(key) ? 3 : tags.some(tag => tag.toLowerCase() === key) ? 1 : 0), 0)
+    const exact = pattern.id === text.trim()
+    const byTag = pattern.components.some(tag => hints.has(tag.toLowerCase()))
+    const byName = pattern.components.some(tag => mentioned.has(tag.toLowerCase()))
+    const words = pattern.keys.filter(key => !key.startsWith('b24') && text.includes(key))
+    const focus = pattern.keys.some(key => mentioned.has(key) || hints.has(key))
+    const score = exact ? 100 : words.length * 4 + (byName ? 3 : 0) + (byTag ? 1 : 0) + (focus ? 1 : 0)
     return { pattern, score }
   }).filter(item => item.score).sort((a, b) => b.score - a.score).map(item => item.pattern)
 }

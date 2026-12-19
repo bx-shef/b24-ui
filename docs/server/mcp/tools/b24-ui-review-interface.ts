@@ -1,5 +1,6 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { z } from 'zod'
+import { uiMeta } from '~~/server/utils/knowledge'
 import { strictInput } from '~~/server/utils/mcpInput'
 import { airPattern } from '~~/server/utils/airLibrary'
 
@@ -21,10 +22,11 @@ export default defineMcpTool({
     { pattern: 'sidepanel', failed: [1] }
   ],
   async handler({ pattern, passed, failed }) {
-    return airPattern(pattern).checks.map((check, i) => ({
+    const checks = airPattern(pattern).checks.map((check, i) => ({
       number: i + 1,
       check,
       status: failed?.includes(i + 1) ? 'failed' : passed?.includes(i + 1) ? 'passed' : 'untested'
     }))
+    return { ...uiMeta(), checks }
   }
 })

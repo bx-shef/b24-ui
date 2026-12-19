@@ -1,5 +1,6 @@
 import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { z } from 'zod'
+import { uiMeta } from '~~/server/utils/knowledge'
 import { strictInput } from '~~/server/utils/mcpInput'
 import { airLibrary } from '~~/server/utils/airLibrary'
 
@@ -19,6 +20,6 @@ export default defineMcpTool({
     { section: 'air' }
   ],
   async handler() {
-    return airLibrary().tokens
+    return { ...uiMeta(), tokens: airLibrary().tokens }
   }
 })

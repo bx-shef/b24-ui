@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { compileScript, parse } from 'vue/compiler-sfc'
-import { buildAir } from '../../docs/utils/buildAir'
+import { buildAir, parseAir } from '../../docs/utils/buildAir'
 import { airInstructions, searchAir, validateUsage } from '../../docs/utils/air'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 
@@ -14,6 +15,14 @@ describe('Air in Play', () => {
     expect(searchAir(patterns, 'расписание заданий')[0]?.id).toBe('scenarios')
     expect(airInstructions(searchAir(patterns, 'диктовка INJECT'), false)).not.toMatch(/INJECT|recipe/)
     expect(airInstructions([], true)).toBe('')
+  })
+
+  it('indexes component names and rejects malformed or non-local sources', () => {
+    expect(searchAir(patterns, 'B24Card').map(item => item.id)).toContain('sidepanel')
+    const source = readFileSync('skills/b24-ui-air/references/patterns/sidepanel.md', 'utf8').trim()
+    expect(() => parseAir('test', source.replace('## Композиция', '## Поведение'))).toThrow()
+    expect(() => parseAir('test', source.replace('const open', 'fetch(url)\nconst open'))).toThrow()
+    expect(() => parseAir('test', source.replace('LIVE', 'x'.repeat(1501)))).toThrow()
   })
 
   it.each(patterns)('compiles $id from the same source as its share link', (pattern) => {
