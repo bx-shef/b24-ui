@@ -35,6 +35,14 @@ describe('ChatReasoning', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('disables the native trigger when disabled', async () => {
+    const wrapper = await mountSuspended(ChatReasoning, {
+      props: { ...props, disabled: true }
+    })
+
+    expect(wrapper.get('button').attributes()).toHaveProperty('disabled')
+  })
+
   it('auto-opens when streaming starts and auto-closes when it ends', async () => {
     const wrapper = await mountSuspended(ChatReasoning, {
       props: { text: 'Thinking...', streaming: false }
