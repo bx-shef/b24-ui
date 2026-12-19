@@ -7,7 +7,7 @@ import { vueOverrides } from './vue-overrides'
 import { isolatePreview } from './preview-isolation'
 
 const replIcons = Object.fromEntries([
-  'outline-microphone-on', 'outline-stop-l', 'outline-share', 'outline-ai-stars', 'outline-close-chat', 'outline-trashcan', 'outline-complete-task-list'
+  'outline-copy', 'outline-circle-check', 'outline-microphone-on', 'outline-stop-l', 'outline-share', 'outline-ai-stars', 'outline-close-chat', 'outline-trashcan', 'outline-complete-task-list'
 ].map((name) => {
   const icon = bx24.icons[name]
   if (!icon) throw new Error(`The bx24 collection is missing ${name}`)

@@ -153,3 +153,26 @@ describe('Play component catalog', () => {
     expect(() => apply('<template><B24Button :label="name" /></template>', { ops: [{ op: 'set', component: 'B24Button', props: { label: 'B' } }] })).toThrow()
   })
 })
+
+it('shares validated PromoModal paths with Play, rejects markup and preserves other slots', () => {
+  const message = 'Нарисовать'
+  const shapes = [{ d: 'M40 110 L95 165 L200 45', stroke: '#28AA70', strokeWidth: 12 }]
+  const promoArtwork = { title: 'Готово', description: 'Отправлено', shapes }
+  const raw = JSON.stringify({ message, promoArtwork })
+  const example = renderPlayAnswer(raw)
+  expect(example.code).toContain('prefers-reduced-motion')
+  expect(compiler.parse(example.code!).errors).toEqual([])
+  expect(renderPlayAnswer(raw, true)).toEqual({ message })
+  expect(() => renderPlayAnswer(raw.replace('M40', '<script>'))).toThrow()
+  const before = '<template><B24PromoModal title="Итог"><B24Button label="Открыть" /><template #character>Старое</template></B24PromoModal></template>'
+  const api = new Map([['B24PromoModal', { slots: [{ name: 'character' }, { name: 'default' }], props: [], emits: [] }]])
+  const op = { op: 'slot', component: 'B24PromoModal', slot: 'character', items: [{ type: 'artwork', shapes }] }
+  const result = renderPlayAnswer(JSON.stringify({ message, ops: [op] }), false, api, before)
+  const after = prepareChange(compiler, before, result)
+  expect(after).toContain('<svg')
+  expect(after).not.toContain('promo-colors')
+  expect(() => renderPlayAnswer(JSON.stringify({ message, ops: [{ ...op, op: 'insert' }] }), false, api, before)).toThrow()
+  expect(after).toContain('Открыть')
+  expect(after).not.toContain('Старое')
+  expect(() => renderPlayAnswer(JSON.stringify({ message, ops: [op] }).replace('#28AA70', 'url(https://example.org)'), false, api, before)).toThrow()
+})

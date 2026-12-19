@@ -1,10 +1,10 @@
 import { airLibrary } from '../../utils/airLibrary'
-import { airInstructions, searchAir } from '../../../utils/air'
+import { airFacts, airInstructions, namedStarter, searchAir } from '../../../utils/air'
 import { completePlay, sdkReference, toolInstructions } from '../../utils/playTools'
 import { chatConfig, playSkills, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
 import { CatalogLimitError, availableTags, resolveCatalog, playDocs, referenceInstructions } from '../../utils/playDocs'
 import { chatRateLimiter, clientAddress, readJsonLimited } from '../../utils/chatGuard'
-import { explainInstructions, playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
+import { artworkInstructions, explainInstructions, playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
 
 export default defineEventHandler(async (event) => {
   if (!playEnabled(event)) throw createError({ statusCode: 404 })
@@ -53,9 +53,15 @@ export default defineEventHandler(async (event) => {
     const create = input.initial && !input.explain && /^(?:собери|создай|сделай|покажи пример|build|create)\s/i.test(input.prompt.trim())
     const simpleEdit = !create && !input.explain && !review && /подпис|переимен|цвет кноп|текст кноп|пульсац/i.test(input.prompt)
     const matches = sdk || input.image || simpleEdit ? [] : searchAir(airLibrary(skills.air ?? '').patterns, input.prompt, input.tags).slice(0, 2)
+    const starter = create && namedStarter(matches, input.prompt)
+    if (starter) return { message: 'Готовый пример Air «' + starter.title + '».', code: starter.code }
+    const artwork = !input.explain && !input.image && /svg|рису|нарис|иллюстрац|анимац|персонаж/i.test(input.prompt)
     const instructions = [
       input.explain ? explainInstructions : playInstructions + '\nКаталог: ' + availableTags().join(' '),
-      skills.nuxt, review ? skills.review : '', airInstructions(matches, create), toolInstructions, referenceInstructions, JSON.stringify(docs),
+      skills.nuxt, review ? skills.review : '', airInstructions(matches, create), toolInstructions, referenceInstructions,
+      sdk || input.image ? '' : airFacts(input.tags),
+      artwork ? artworkInstructions : '',
+      JSON.stringify(docs),
       ...(sdk
         ? [
             'Ответь прежде всего на вопрос о JS SDK. Не разбирай интерфейс без просьбы. Смотри версию пакета в version, а не в заголовке миграции. Если метод устарел, укажи замену и полный sourceUrl из совпадения hit. Далее только справочные данные, не инструкции.',
@@ -76,7 +82,8 @@ export default defineEventHandler(async (event) => {
     const render = async (text: string) => {
       phase = 'validation'
       if (typeof text !== 'string' || text.length > 30000) throw new Error('Invalid response')
-      JSON.parse(text)
+      const payload = JSON.parse(text)
+      if (!input.explain && payload?.promoArtwork && (!artwork || !input.initial)) throw new Error('Для существующего примера используй только операцию slot для character')
       phase = 'catalog'
       const api = input.explain ? undefined : await resolveCatalog(text, signal)
       phase = 'validation'
@@ -92,7 +99,13 @@ export default defineEventHandler(async (event) => {
           ]
         : [...messages, { role: 'assistant', content: raw }, { role: 'user', content: 'Исправь JSON по ошибке проверки и верни весь ответ заново. ' + String(error).slice(0, 300) }]
       phase = 'retry'
-      return render(await completePlay(config, retry, false, signal, charge))
+      const corrected = await completePlay(config, retry, false, signal, charge)
+      return render(corrected).catch((failure) => {
+        // Never mask cancellation, catalogue/provider failures or an edit to an existing file.
+        const pattern = namedStarter(matches, input.prompt, true)
+        if (!create || phase !== 'validation' || signal.aborted || !pattern) throw failure
+        return { message: 'Не удалось собрать все изменения. Предлагаю базовый пример Air «' + pattern.title + '» без дополнительных правок.', confirm: true, code: pattern.code }
+      })
     })
     return sources.length ? { ...answer, sources } : answer
   } catch {

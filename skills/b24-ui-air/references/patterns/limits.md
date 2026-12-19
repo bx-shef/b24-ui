@@ -6,7 +6,7 @@
 
 ## Композиция
 
-SCREEN Различать остаток за 5 часов, неделю и месяц. B24Chip с text на кнопке, B24Popover с деталями. REPO B24Progress линейный, modelValue и max, нет circular. Для кольца нужен SVG/CSS с role="progressbar", доступным именем и значением. B24App и useToast().add с avatar, description, actions и закрытием для отдельного уведомления.
+SCREEN Различать остаток за 5 часов, неделю и месяц. B24Chip с text на кнопке, B24Popover с деталями. REPO B24Progress линейный, modelValue и max (без max шкала до 100), нет circular. Для кольца нужен SVG/CSS с role="progressbar", доступным именем и значением. B24App и useToast().add с avatar, description, actions и закрытием для отдельного уведомления.
 
 ## Поведение
 
