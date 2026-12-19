@@ -82,7 +82,7 @@ export function getDefaultVariants(camelName: string, prose = false): Record<str
  */
 export async function fetchComponentMetadata(normalizedName: string, { full = false, signal }: { full?: boolean, signal?: AbortSignal } = {}) {
   const camelName = camelCase(normalizedName)
-  const componentMetaName: string = `B24${upperFirst(camelName)}`
+  const componentMetaName = normalizedName.startsWith('Prose') ? normalizedName : `B24${upperFirst(camelName)}`
 
   let metadata: Record<string, any>
   try {

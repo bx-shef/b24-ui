@@ -194,39 +194,47 @@ async function send(question?: string) {
   error.value = ''
   try {
     const history = explain ? '' : messages.value.slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-4000)
-    const response = await fetch('../api/ai/play', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ history, prompt: text, code: before, tags: props.example?.tags, initial: props.initial, explain, image: explain ? undefined : image.value || undefined }),
-      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
-    })
-    if (!response.ok) {
-      error.value = response.status === 429
-        ? 'Слишком много запросов. Попробуйте позже.'
-        : before.length > 20000 ? 'Сократите App.vue до 20 000 знаков.' : 'Не удалось собрать пример. Уточните запрос или повторите позже.'
-      return
-    }
-    const result = await response.json()
-    controller.signal.throwIfAborted()
-    if (!props.synchronized() || props.code !== before) {
-      error.value = 'За время ответа код изменился. Отправьте запрос ещё раз.'
-      return
-    }
-    if (!explain && (result.code || result.changes || result.append)) {
-      try {
-        const revision = { before, after: await props.prepare(before, result) }
-        if (controller.signal.aborted) return
-        if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-        if (result.code && !props.initial) proposal.value = revision
-        else await apply(revision)
-        if (proposal.value) status.value = 'Замена ожидает подтверждения'
-      } catch (cause) {
-        error.value = cause instanceof Error ? cause.message.slice(0, 180) : 'Проверьте код.'
+    let correction = ''
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await fetch('../api/ai/play', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ history, prompt: attempt ? text.slice(0, 1740) + correction : text, code: before, tags: props.example?.tags, initial: props.initial, explain, image: explain ? undefined : image.value || undefined }),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
+      })
+      if (!response.ok) {
+        error.value = response.status === 429
+          ? 'Слишком много запросов. Попробуйте позже.'
+          : before.length > 20000 ? 'Сократите App.vue до 20 000 знаков.' : 'Не удалось собрать пример. Уточните запрос или повторите позже.'
         return
       }
+      const result = await response.json()
+      controller.signal.throwIfAborted()
+      if (!props.synchronized() || props.code !== before) {
+        error.value = 'За время ответа код изменился. Отправьте запрос ещё раз.'
+        return
+      }
+      if (!explain && (result.code || result.changes || result.append || result.ops)) {
+        try {
+          const revision = { before, after: await props.prepare(before, result) }
+          if (controller.signal.aborted) return
+          if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
+          if ((result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
+          else await apply(revision)
+          if (proposal.value) status.value = 'Изменение ожидает подтверждения'
+        } catch (cause) {
+          if (!attempt && props.synchronized() && props.code === before && !controller.signal.aborted) {
+            correction = '\nПравка не прошла проверку. Исправь операцию и повтори. ' + (cause instanceof Error ? cause.message.slice(0, 160) : '')
+            continue
+          }
+          error.value = cause instanceof Error ? cause.message.slice(0, 180) : 'Проверьте код.'
+          return
+        }
+      }
+      if (!explain && !result.code && !result.changes && !result.append && !result.ops) status.value = 'Код не изменён'
+      messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
+      break
     }
-    if (!explain && !result.code && !result.changes && !result.append) status.value = 'Код не изменён'
-    messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
     if (!question) {
       prompt.value = ''
       image.value = ''
@@ -316,7 +324,7 @@ async function send(question?: string) {
         </div>
       </div>
       <div v-if="proposal" class="space-y-2">
-        <p>Новый макет заменит весь App.vue. Пользовательская логика и компоненты могут исчезнуть.</p>
+        <p>Проверьте изменения перед применением. Часть кода или весь пример может быть заменён.</p>
         <details>
           <summary>Посмотреть код</summary>
           <pre class="overflow-auto text-xs">{{ proposal.after }}</pre>

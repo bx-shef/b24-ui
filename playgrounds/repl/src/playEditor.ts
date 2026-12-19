@@ -1,6 +1,8 @@
+import type { Operation } from '../../../docs/server/utils/playCatalog'
+
 type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse'>
 export type Change = { component: string, field: string, target?: string, from: string, value: string }
-export type Suggestion = { changes?: Change[], append?: string, code?: string }
+export type Suggestion = { ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
 
 const colors = new Map([
   ['success', 'air-primary-success'], ['danger', 'air-primary-alert'],
@@ -54,9 +56,96 @@ function patch(compiler: Compiler, code: string, change: Change) {
   return edits[0]!
 }
 
+type ElementNode = Extract<ReturnType<typeof template>['root']['children'][number], { type: 1 }>
+
+function locate(root: ReturnType<typeof template>['root'], target: Pick<Operation, 'component' | 'index' | 'target'>) {
+  const queue = [...root.children]
+  const matches: ElementNode[] = []
+  for (const node of queue) {
+    if (node.type !== 1) continue
+    queue.push(...node.children)
+    if (node.tag.replaceAll('-', '').toLowerCase() !== target.component.toLowerCase()) continue
+    if (target.target && !node.props.some(p => p.type === 6 && p.name === 'label' && p.value?.content === target.target)) continue
+    matches.push(node)
+  }
+  matches.sort((a, b) => a.loc.start.offset - b.loc.start.offset)
+  const node = matches[target.index ?? 0]
+  if (!node || (target.index === undefined && matches.length !== 1)) throw new Error('Уточните номер компонента или подпись.')
+  return node
+}
+
+function operate(compiler: Compiler, code: string, operation: Operation) {
+  const { root } = template(compiler, code)
+  const node = locate(root, operation)
+  const { start, end, source } = node.loc
+  const replace = (a: number, b: number, value: string) => code.slice(0, a) + value + code.slice(b)
+  switch (operation.op) {
+    case 'remove': return replace(start.offset, end.offset, '')
+    case 'move': {
+      const offset = locate(root, operation.to!).loc.start.offset
+      if (offset >= start.offset && offset < end.offset) throw new Error('Нельзя перенести внутрь себя.')
+      const position = offset < start.offset ? offset : offset - source.length
+      const rest = replace(start.offset, end.offset, '')
+      return rest.slice(0, position) + source + '\n' + rest.slice(position)
+    }
+    case 'set': {
+      const patches = Object.entries(operation.attributes!).map(([name, value]) => {
+        const existing = node.props.filter((prop) => {
+          if (prop.type === 6) return prop.name.replaceAll('-', '').toLowerCase() === name.toLowerCase()
+          if (!['bind', 'on', 'model'].includes(prop.name)) return false
+          if (prop.name === 'model' && !prop.arg) return name === 'modelValue'
+          if (!prop.arg || prop.arg.type !== 4 || !prop.arg.isStatic) throw new Error('Динамические аргументы требуют ручной проверки.')
+          const field = (prop.name === 'on' ? '@' : '') + prop.arg.content
+          return field.replaceAll('-', '').toLowerCase() === name.toLowerCase()
+        })
+        const prop = existing[0]
+        if (existing.length > 1 || (prop?.type === 7 && !(prop.name === 'bind' && prop.exp?.type === 4 && isLiteral(prop.exp.content)))) throw new Error('Существующую привязку или событие нужно проверить вручную.')
+        const pos = prop?.loc.start.offset ?? start.offset + node.tag.length + 1
+        return { pos, end: prop?.loc.end.offset ?? pos, value: prop ? value : ' ' + value }
+      })
+      for (const patch of patches.sort((a, b) => b.pos - a.pos)) code = replace(patch.pos, patch.end, patch.value)
+      return code
+    }
+    case 'insert':
+    case 'slot': {
+      let content = operation.content!
+      if (operation.op === 'slot') {
+        const child = node.children.find(c => c.type === 1 && c.tag === 'template' && c.props.some(p => p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.isStatic && p.arg.content === operation.slot))
+        content = `<template #${operation.slot}>\n${content}\n</template>`
+        if (child) return replace(child.loc.start.offset, child.loc.end.offset, content)
+      }
+      if (node.isSelfClosing) return replace(end.offset - 2, end.offset, `>\n${content}\n</${node.tag}>`)
+      const pos = start.offset + source.lastIndexOf('</')
+      return replace(pos, pos, '\n' + content + '\n')
+    }
+  }
+}
+
+function isLiteral(text: string) {
+  try {
+    JSON.parse(text)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function addState(compiler: Compiler, code: string, declarations: string[]) {
+  const { descriptor } = template(compiler, code)
+  const block = descriptor.scriptSetup
+  if (block?.src || block?.attrs.generic || (block && !['ts', 'js', undefined].includes(block.lang))) throw new Error('Нужен обычный script setup.')
+  const prelude = 'import { ref as playRef } from \'vue\''
+  const state = [...(block?.content.includes(prelude) ? [] : [prelude]), ...declarations].join('\n')
+  if (!block) return `<script setup${descriptor.script?.lang === 'ts' ? ' lang="ts"' : ''}>\n${state}\n</script>\n${code}`
+  const offset = block.loc.start.offset
+  return code.slice(0, offset) + '\n' + state + '\n' + code.slice(offset)
+}
+
 export function prepareChange(compiler: Compiler, before: string, result: Suggestion) {
   let code = result.code ?? before
   for (const change of result.changes ?? []) code = patch(compiler, code, change)
+  for (const operation of result.ops ?? []) code = operate(compiler, code, operation)
+  if (result.declarations) code = addState(compiler, code, result.declarations)
   if (result.append) {
     const { block } = template(compiler, code)
     const end = block.loc.end.offset

@@ -1,6 +1,6 @@
 import { completePlay, sdkReference, toolInstructions } from '../../utils/playTools'
 import { chatConfig, playSkills, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
-import { playDocs, referenceInstructions } from '../../utils/playDocs'
+import { availableTags, resolveCatalog, playDocs, referenceInstructions } from '../../utils/playDocs'
 import { chatRateLimiter, clientAddress, readJsonLimited } from '../../utils/chatGuard'
 import { explainInstructions, playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
 
@@ -48,7 +48,7 @@ export default defineEventHandler(async (event) => {
     const skills = playSkills(event)
     const review = /проверь|улучш|дизайн|контраст|ревью|адаптив|review/i.test(input.prompt)
     const instructions = [
-      input.explain ? explainInstructions : playInstructions,
+      input.explain ? explainInstructions : playInstructions + '\nКаталог: ' + availableTags().join(' '),
       skills.nuxt, review ? skills.review : '', toolInstructions, referenceInstructions, JSON.stringify(docs),
       ...(sdk
         ? [
@@ -58,16 +58,22 @@ export default defineEventHandler(async (event) => {
         : [])
     ].join('\n')
     const simpleEdit = !input.explain && !review && /подпис|переимен|цвет кноп|текст кноп|пульсац/i.test(input.prompt)
-    const raw = await completePlay(config, [
-      { role: 'system', content: instructions }, { role: 'user', content }
-    ], config === chat && !simpleEdit && !sdk, signal, () => {
+    const charge = () => {
       const next = chatRateLimiter.hit(address)
       if (!next.ok) {
         retryAfter = next.retryAfter
         throw new Error('Rate limit')
       }
+    }
+    const messages: unknown[] = [{ role: 'system', content: instructions }, { role: 'user', content }]
+    const raw = await completePlay(config, messages, config === chat && !simpleEdit && !sdk, signal, charge)
+    const render = async (text: string) => renderPlayAnswer(text, input.explain, input.explain ? undefined : await resolveCatalog(text, signal), input.code)
+    const answer = await render(raw).catch(async (error) => {
+      if (input.explain || signal.aborted) throw error
+      charge()
+      messages.push({ role: 'assistant', content: raw }, { role: 'user', content: 'Исправь JSON по ошибке проверки и верни весь ответ заново. ' + String(error).slice(0, 300) })
+      return render(await completePlay(config, messages, false, signal, charge))
     })
-    const answer = renderPlayAnswer(raw, input.explain)
     return sources.length ? { ...answer, sources } : answer
   } catch {
     if (retryAfter) {

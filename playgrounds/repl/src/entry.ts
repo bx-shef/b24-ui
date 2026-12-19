@@ -23,11 +23,12 @@ const NuxtLink = defineComponent({
   }
 })
 
-const componentModules = import.meta.glob('../../../src/runtime/components/*.vue', { eager: true }) as Record<string, { default: any }>
+const componentModules = import.meta.glob('../../../src/runtime/components/**/*.vue', { eager: true }) as Record<string, { default: any }>
 
 const components: Record<string, any> = {}
 for (const [path, mod] of Object.entries(componentModules)) {
-  const name = `B24${path.match(/([^/]+)\.vue$/)?.[1]}`
+  const prefix = path.includes('/prose/') ? 'Prose' : 'B24'
+  const name = `${prefix}${path.match(/([^/]+)\.vue$/)?.[1]}`
   components[name] = mod.default
 }
 

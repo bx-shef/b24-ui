@@ -1,10 +1,12 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
 import { withoutBase, withoutTrailingSlash } from 'ufo'
+import { playInventory } from './utils/playInventory'
 import remarkHeadingId from './utils/remark-heading-id'
 
 const { resolve } = createResolver(import.meta.url)
+const inventory = playInventory(resolve('../src/runtime/components'))
 
 /**
  * Подсветка кода: светлая тема — github-light-high-contrast (контраст ≥ 4,5:1 на фоне блока и
@@ -395,9 +397,8 @@ export default defineNuxtConfig({
         .flatMap(section => section.split('\n').filter(line => line.startsWith('- [ ]') && line.length <= 120))
         .join('\n')
     },
-    playComponentNames: readdirSync(resolve('../src/runtime/components'))
-      .filter(file => /^[A-Z][a-zA-Z0-9]*\.vue$/.test(file))
-      .map(file => file.slice(0, -4)),
+    playComponentNames: Object.keys(inventory).map(name => name.replace(/^B24/, '')),
+    playInventory: inventory,
     playVisionApiKey: '',
     playVisionModel: '',
     playVisionBaseUrl: 'https://api.openai.com/v1',

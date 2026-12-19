@@ -10,7 +10,7 @@ export function describeExample({ descriptor }: SFCParseResult) {
   for (const node of queue) {
     if (node.type !== 1) continue // Element
     queue.push(...node.children)
-    if (/^b24/i.test(node.tag)) tags.add(node.tag)
+    if (/^(?:b24|prose)/i.test(node.tag)) tags.add(node.tag)
     else if (!['button', 'form', 'input'].includes(node.tag)) continue
     const name = node.tag.replace(/-/g, '').toLowerCase().replace(/^b24/, '')
     if (components.has(name)) continue
