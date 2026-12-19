@@ -25,7 +25,7 @@ items:
       - 'Основное действие для проверки: открыть меню «Starter — шаблоны» и убедиться, что в списке есть Dashboard.'
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
-    revision: ec77cd5e09bb73e375abacdaadd4a772b0525442
+    revision: a059d350c78c5b3784f754fffced1f8b6bc8de86
     image: /assets/templates/business/starter.webp
     uiVersion: 3.0.1
     sources:
@@ -42,7 +42,7 @@ items:
         to: https://starter.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter/tree/ec77cd5e09bb73e375abacdaadd4a772b0525442
+        to: https://github.com/bx-shef/b24-ui-template-starter/tree/a059d350c78c5b3784f754fffced1f8b6bc8de86
         target: _blank
   - title: 'Starter'
     id: starter-vue
@@ -51,7 +51,7 @@ items:
       - 'Основное действие для проверки: открыть меню «Шаблоны Vue» и убедиться, что в списке есть Chat Vue.'
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
-    revision: 1d45a2dbdd2207484268cee1d0e09f7790db2abc
+    revision: bc043a31d0018840390d2a8d71b955ae47c909c7
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 3.0.1
     sources:
@@ -68,7 +68,7 @@ items:
         to: https://starter-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/1d45a2dbdd2207484268cee1d0e09f7790db2abc
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/bc043a31d0018840390d2a8d71b955ae47c909c7
         target: _blank
   - title: 'Dashboard'
     id: dashboard
