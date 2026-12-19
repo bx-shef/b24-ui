@@ -34,8 +34,10 @@ describe('логотип сайта', () => {
     expect(header).toContain('<LogoWithVersion no-padding />')
     expect(withVersion).not.toMatch(B24_PRODUCT_MARK)
     expect(withVersion).not.toContain('<Cornflower')
+    expect(withVersion).toContain('<Logo collapsed aria-hidden="true"')
+    expect(withVersion).toContain('<span>bx-shef UI</span>')
     expect(withVersion.match(/<Logo\b/g)?.length).toBe(1)
-    expect(withVersion).toMatch(/<NuxtLink\s+to="\/"[^>]*aria-label="Bitrix24 UI"/)
+    expect(withVersion).toMatch(/<NuxtLink\s+to="\/"[^>]*aria-label="bx-shef UI"/)
     expect(withVersion).toContain(':label="`v${config.version}`"')
   })
 

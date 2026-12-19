@@ -1,7 +1,7 @@
 title: 'Bitrix24 UI'
 description: '150+ компонентов Vue в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
 hero:
-  title: 'Bitrix24 UI'
+  title: 'B24 UI'
   description: '150+ компонентов Vue в дизайне Битрикс24 для приложений Маркета и коробки. Nuxt и Vue, тёмная тема, 20 языков.'
   command: 'pnpm add @bxshefby/b24ui-nuxt tailwindcss'
   links:
