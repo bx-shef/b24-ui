@@ -18,8 +18,14 @@ vi.mock('../../docs/server/utils/componentMeta', () => ({
   fetchComponentMetadata: metadata,
   playComponentNames: () => ['App', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
 }))
-vi.mock('../../docs/server/utils/chatTools', () => ({ chatTools: {} }))
-vi.mock('../../docs/server/utils/chatSdkTools', () => ({ createSdkTools: () => ({}) }))
+const sdkSearch = vi.hoisted(() => vi.fn().mockResolvedValue({ data: 'SDK result' }))
+vi.mock('../../docs/server/utils/sdkDocs', () => ({ callSdkTool: sdkSearch, SDK_HOST: 'b24-js-sdk.bx-shef.by', SDK_TOOLS: { search: 'search', get: 'get' } }))
+const search = vi.hoisted(() => vi.fn().mockResolvedValue('B24Button'))
+vi.mock('../../docs/server/utils/chatTools', () => ({ chatTools: {
+  'b24-ui-search-components': { inputSchema: {}, execute: search },
+  'request_development': { inputSchema: {}, execute: vi.fn() }
+} }))
+vi.mock('../../docs/server/utils/chatSdkTools', () => ({ createSdkTools: () => ({ 'b24-jssdk-search-documentation': { inputSchema: {}, execute: vi.fn() } }) }))
 vi.mock('../../docs/server/utils/chatModel', () => ({
   createChatModel: (options: unknown) => {
     state.provider(options)
@@ -29,9 +35,10 @@ vi.mock('../../docs/server/utils/chatModel', () => ({
 vi.mock('../../docs/server/utils/chatAvailability', async () => {
   const { resolveChatConfig } = await import('../../docs/server/utils/chatConfig')
   const { visionConfig } = await import('../../docs/server/utils/playAssistant')
-  return { playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
+  return { playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review' }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
 })
 vi.mock('ai', () => ({
+  asSchema: () => ({ jsonSchema: { type: 'object' }, validate: (args: { search: string }) => ({ success: typeof args.search === 'string', value: args }) }),
   ToolLoopAgent: vi.fn(),
   createAgentUIStreamResponse: (options: unknown) => {
     state.responses.push(options)
@@ -309,6 +316,64 @@ describe('Play assistant', () => {
   }
   const input = { prompt: 'Окно', code: '<template />' }
   const image = 'data:image/jpeg;base64,' + Buffer.from('ffd8ffc0000b080001000101011100ffda0008010100003f0000ffd9', 'hex').toString('base64')
+
+  it('limits tools, reuses results and keeps SDK conditional', async () => {
+    const call = { type: 'function', function: { name: 'b24-ui-search-components', arguments: '{"search":"button"}' } }
+    const answer = { content: '{"message":"Подпись","changes":[{"component":"B24Button","field":"label","from":"A","value":"B"}]}' }
+    const completion = (message: unknown) => Response.json({ choices: [{ message }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(completion({ tool_calls: ['a', 'b', 'c', 'd'].map(id => ({ ...call, id })) }))
+      .mockResolvedValueOnce(completion(answer))
+      .mockResolvedValueOnce(completion(answer))
+    try {
+      const result = await play(input)
+      expect(result.changes[0].value).toBe('B')
+      const payload = (index: number) => JSON.parse(String(provider.mock.calls[index]![1]!.body))
+      expect(payload(0).tools.map((t: any) => t.function.name)).toEqual(['b24-ui-search-components'])
+      expect(payload(0).messages[0].content).toContain('Nuxt skill')
+      expect(payload(0).messages[0].content).not.toContain('Design review')
+      expect(payload(1).tools).toBeUndefined()
+      expect(payload(1).messages.filter((m: any) => m.role === 'tool')).toHaveLength(3)
+      expect(search).toHaveBeenCalledTimes(1)
+      await play({ ...input, prompt: 'Проверь интеграцию JS SDK' })
+      expect(payload(2).tools).toBeUndefined()
+      expect(sdkSearch).toHaveBeenCalledWith('search', { query: 'B24Frame', limit: 3 }, expect.anything())
+      expect(payload(2).messages[0].content).toContain('SDK result')
+      expect(payload(2).messages[0].content).toContain('Design review')
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('rejects invalid tool arguments and charges follow-up completions', async () => {
+    search.mockClear()
+    const headers = { 'x-forwarded-for': '203.0.113.66', 'content-type': 'application/json' }
+    for (let i = 0; i < 19; i++) expect(await status(makeEvent(ok, headers))).toBe(200)
+    const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+    const message = { tool_calls: [{ id: 'a', function: { name: 'b24-ui-search-components', arguments: '{}' } }] }
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message }] }))
+    try {
+      await expect(post(makeEvent(JSON.stringify(input), headers))).rejects.toMatchObject({ statusCode: 429 })
+      expect(search).not.toHaveBeenCalled()
+      expect(provider).toHaveBeenCalledTimes(1)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('stops the model loop when the browser disconnects during a tool call', async () => {
+    const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+    const event = makeEvent(JSON.stringify(input), { 'content-type': 'application/json' })
+    const message = { tool_calls: [{ id: 'a', function: { name: 'b24-ui-search-components', arguments: '{"search":"abc"}' } }] }
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message }] }))
+    try {
+      search.mockImplementationOnce(() => event.node.res.on.mock.calls[0][1]())
+      await expect(post(event)).rejects.toMatchObject({ statusCode: 502 })
+      expect(provider).toHaveBeenCalledTimes(1)
+    } finally {
+      provider.mockRestore()
+    }
+  })
 
   it('can disable Play independently of documentation', async () => {
     state.config.playAiEnabled = false

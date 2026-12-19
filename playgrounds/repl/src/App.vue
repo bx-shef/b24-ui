@@ -1,10 +1,11 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
 import PlayChat from './components/PlayChat.vue'
+import { prepareChange, type Suggestion } from './playEditor'
 import { describeExample } from './playExample'
 import PlayDevRequest from './components/PlayDevRequest.vue'
-import { ref, computed, nextTick, watch, watchEffect } from 'vue'
-import { Repl, useStore, useVueImportMap } from '@vue/repl'
+import { ref, useTemplateRef, computed, nextTick, watch, watchEffect } from 'vue'
+import { File, compileFile, Repl, useStore, useVueImportMap } from '@vue/repl'
 import { useClipboard, useEventListener } from '@vueuse/core'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import cornflowerUrl from '../../../docs/public/favicon.svg?url'
@@ -212,6 +213,21 @@ fetch('../api/ai/play').then(async (response) => {
   if (response.ok) chat.value = await response.json()
 }).catch(() => {}) // Static/offline Play still works.
 
+const repl = useTemplateRef<InstanceType<typeof Repl>>('repl')
+function synchronized() {
+  const live = repl.value?.getEditorInstance<'codemirror'>()?.getValue()
+  return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
+}
+
+async function prepare(before: string, result: Suggestion) {
+  const next = prepareChange(store.compiler, before, result)
+  // Compile with the same virtual files, script options and styles as the editor.
+  const draft = { ...store, errors: [] }
+  const errors = await compileFile(draft, new File(store.mainFile, next))
+  if (errors.length || draft.errors.length) throw new Error('Не удалось скомпилировать пример. Исходный код сохранён.')
+  return next
+}
+
 function apply(code: string) {
   store.setActive(store.mainFile)
   store.activeFile.code = code
@@ -311,6 +327,7 @@ const previewOptions = {
 
         <div class="relative flex flex-1 min-h-0">
           <Repl
+            ref="repl"
             :store="store"
             :editor="CodeMirror"
             :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
@@ -334,6 +351,8 @@ const previewOptions = {
         v-model:open="open"
         :code="code"
         :example="example"
+        :prepare="prepare"
+        :synchronized="synchronized"
         :initial="!hasInitialHash && code === defaultCode"
         :vision="chat.vision"
         @apply="apply"

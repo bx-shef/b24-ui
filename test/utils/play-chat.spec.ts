@@ -4,14 +4,15 @@ import PlayChat from '../../playgrounds/repl/src/components/PlayChat.vue'
 
 function mountChat(code: string) {
   const chat = mount(PlayChat, {
-    props: { code, initial: true, vision: false, open: true },
+    props: { code, synchronized: () => true, prepare: async (_: string, result: { code?: string }) => result.code ?? '', initial: true, vision: false, open: true },
     global: {
       stubs: {
         Sidebar: { template: '<aside><slot /></aside>' },
         ChatPrompt: {
           props: ['modelValue'],
-          template: `<div><textarea :value="modelValue" @input="$emit('update:modelValue', $event.target.value)" /><slot name="footer" /></div>`
+          template: `<form @submit.prevent="$emit('submit')"><textarea :value="modelValue" @input="$emit('update:modelValue', $event.target.value)" /><slot name="footer" /></form>`
         },
+        ChatPromptSubmit: { props: ['disabled', 'status'], template: `<button v-if="status === 'submitted'" type="button" @click="$emit('stop')">Стоп</button><button v-else :disabled="disabled">Отправить</button>` },
         Button: { props: ['label', 'disabled'], template: '<button :disabled="disabled">{{ label }}</button>' },
         Tooltip: true
       }
@@ -30,8 +31,8 @@ it('explains the current App.vue without sending the draft or applying a replace
   const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле ввода', code: '<template />', sources: [{ name: 'B24Input', slug: 'input' }] }))
   const chat = mountChat(code)
   try {
-    const button = (label: string) => chat.findAll('button').find(b => b.text() === label)!
-    expect(button('Прикрепить скриншот').element.disabled).toBe(true)
+    const button = (label: string) => chat.findAll('button').find(b => (b.text() || b.attributes('aria-label')) === label)!
+    expect(button('Прикрепить скриншот')).toBeUndefined()
     expect(chat.find('input[type=file]').exists()).toBe(false)
     await chat.get('textarea').setValue('Черновик')
     expect(request).not.toHaveBeenCalled()
@@ -70,7 +71,7 @@ it('adds only final speech to the draft, never submits and ignores late results 
   const chat = mountChat('<template />')
   try {
     await chat.get('textarea').setValue('Собери')
-    const button = (label: string) => chat.findAll('button').find(b => b.text() === label)!
+    const button = (label: string) => chat.findAll('button').find(b => (b.text() || b.attributes('aria-label')) === label)!
     expect(recognizer.start).not.toHaveBeenCalled()
     await button('Диктовать').trigger('click')
     expect(recognizer).toMatchObject({ lang: 'ru-RU', continuous: false, interimResults: false })
@@ -117,7 +118,63 @@ it('cancels a pending microphone request on unmount', async () => {
   }))
   const chat = mountChat('<template />')
   await flushPromises()
-  await chat.findAll('button').find(b => b.text() === 'Диктовать')!.trigger('click')
+  await chat.findAll('button').find(b => b.attributes('aria-label') === 'Диктовать')!.trigger('click')
   chat.unmount()
   expect(abort).toHaveBeenCalledTimes(1)
+})
+
+it.each(['stop', 'manual', 'unsaved'])('keeps drafts and rejects late responses after %s', async (action) => {
+  let finish!: (response: Response) => void
+  const request = vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise((resolve) => {
+    finish = resolve
+  }))
+  const chat = mountChat('before')
+  try {
+    await chat.get('textarea').setValue('Измени')
+    await chat.get('form').trigger('submit')
+    if (action === 'stop') {
+      await chat.get('button[aria-label="Остановить"]').trigger('click')
+      expect(request.mock.calls[0]![1]!.signal?.aborted).toBe(true)
+    } else if (action === 'manual') await chat.setProps({ code: 'new' })
+    else await chat.setProps({ synchronized: () => false })
+    finish(Response.json({ message: 'OK', code: 'obsolete' }))
+    await flushPromises()
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(chat.get('textarea').element.value).toBe('Измени')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('protects questions even if the model proposes changes', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'OK', changes: [{}] }))
+  const chat = mountChat('before')
+  try {
+    await chat.findAll('button').find(b => b.text() === 'Изменить')!.trigger('click')
+    await chat.get('textarea').setValue('Как работает?')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(JSON.parse(String(request.mock.calls[0]![1]!.body)).explain).toBe(true)
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(chat.get('textarea').element.value).toBe('')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each([
+  ['Подскажи, за что отвечает этот слот', true],
+  ['Можешь заменить подпись кнопки?', false],
+  ['Проверь и исправь цвет кнопки', false]
+] as const)('routes %s in edit mode', async (text, explain) => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'OK' }))
+  const chat = mountChat('before')
+  try {
+    await chat.get('textarea').setValue(text)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(JSON.parse(String(request.mock.calls[0]![1]!.body)).explain).toBe(explain)
+  } finally {
+    chat.unmount()
+  }
 })

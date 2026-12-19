@@ -1,21 +1,57 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { difference, type Suggestion } from '../playEditor'
+import { computed, onBeforeUnmount, shallowRef, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, synchronized: () => boolean, prepare: (before: string, result: Suggestion) => Promise<string>, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
 const log = useTemplateRef('log')
 const picker = useTemplateRef('picker')
 const prompt = ref('')
+const readOnly = ref(false)
 const image = ref('')
 const busy = ref(false)
 const error = ref('')
 type Revision = { before: string, after: string }
-const undo = ref<Revision>()
+const past = ref<Revision[]>([])
+const future = ref<Revision[]>([])
+const undo = computed(() => past.value.at(-1))
+const redo = computed(() => future.value.at(-1))
+const request = shallowRef<AbortController>()
+const status = ref('')
+onBeforeUnmount(() => request.value?.abort())
+
+async function apply(revision: Revision, direction: 'undo' | 'redo' | 'edit' = 'edit') {
+  const backwards = direction === 'undo'
+  const expected = backwards ? revision.after : revision.before
+  const next = backwards ? revision.before : revision.after
+  proposal.value = undefined
+  if (!props.synchronized() || expected !== props.code) {
+    error.value = 'Код изменился. Повторите запрос.'
+    return
+  }
+  emit('apply', next)
+  await nextTick()
+  if (String(props.code) !== next) {
+    error.value = 'Редактор не подтвердил изменение.'
+    return
+  }
+  if (backwards) {
+    past.value.pop()
+    future.value.push(revision)
+  } else {
+    if (direction === 'redo') future.value.pop()
+    else future.value = []
+    if (undo.value?.after !== expected) past.value = []
+    past.value.push(revision)
+    if (past.value.length > 20) past.value.shift()
+  }
+  status.value = backwards ? 'Изменение отменено' : 'Изменения применены'
+}
 const proposal = ref<Revision>()
 
 const dictating = ref(false)
@@ -72,18 +108,8 @@ useEventListener(document, 'visibilitychange', () => {
 const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
 const blocked = computed(() => !!proposal.value || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
 
-function apply(revision: Revision) {
-  if (revision.before !== props.code) {
-    error.value = 'Код изменился. Повторите запрос.'
-  } else {
-    undo.value = revision
-    emit('apply', revision.after)
-  }
-  proposal.value = undefined
-}
-
 async function attach(file?: File) {
-  if (!props.vision || !file || busy.value || dictating.value) return
+  if (readOnly.value || !props.vision || !file || busy.value || dictating.value) return
   error.value = ''
   image.value = ''
   if (!imageTypes.includes(file.type) || file.size > 10 * 1024 * 1024) {
@@ -124,14 +150,16 @@ async function attach(file?: File) {
 function clear() {
   messages.value = []
   proposal.value = undefined
-  undo.value = undefined
+  past.value = []
+  future.value = []
+  status.value = ''
   prompt.value = ''
   image.value = ''
   error.value = ''
 }
 
 function paste(event: ClipboardEvent) {
-  if (!props.vision || !event.clipboardData) return
+  if (readOnly.value || !props.vision || !event.clipboardData) return
   const file = Array.from(event.clipboardData.files).find(item => imageTypes.includes(item.type))
   if (file) {
     if (!event.clipboardData.getData('text/plain')) event.preventDefault()
@@ -148,9 +176,19 @@ function submitImage(event: KeyboardEvent) {
 }
 
 async function send(question?: string) {
-  const explain = !!question
-  if (dictating.value || (explain ? proposal.value || busy.value : blocked.value)) return
+  const draft = prompt.value.trim()
+  const command = /^(?:(?:можешь|можете|проверь и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте)) /i.test(draft)
+  const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|how|why|what)(?:[ ,?]|$)/i.test(draft)
+  const explain = !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
+  if (dictating.value || (question ? proposal.value || busy.value : blocked.value)) return
+  if (!props.synchronized()) {
+    error.value = 'Откройте App.vue и сохраните ручные изменения перед запросом.'
+    return
+  }
   const before = props.code
+  const controller = new AbortController()
+  request.value = controller
+  status.value = ''
   const text = question || prompt.value.trim() || 'Собери интерфейс по скриншоту'
   busy.value = true
   error.value = ''
@@ -159,8 +197,8 @@ async function send(question?: string) {
     const response = await fetch('../api/ai/play', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ history, prompt: text, code: before, tags: props.example?.tags, explain, image: explain ? undefined : image.value || undefined }),
-      signal: AbortSignal.timeout(95000)
+      body: JSON.stringify({ history, prompt: text, code: before, tags: props.example?.tags, initial: props.initial, explain, image: explain ? undefined : image.value || undefined }),
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
     })
     if (!response.ok) {
       error.value = response.status === 429
@@ -169,25 +207,37 @@ async function send(question?: string) {
       return
     }
     const result = await response.json()
-    if (props.code !== before) {
+    controller.signal.throwIfAborted()
+    if (!props.synchronized() || props.code !== before) {
       error.value = 'За время ответа код изменился. Отправьте запрос ещё раз.'
       return
     }
-    if (!explain && result.code) {
-      const revision = { before, after: result.code }
-      if (props.initial || undo.value?.after === before) apply(revision)
-      else proposal.value = revision
+    if (!explain && (result.code || result.changes || result.append)) {
+      try {
+        const revision = { before, after: await props.prepare(before, result) }
+        if (controller.signal.aborted) return
+        if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
+        if (result.code && !props.initial) proposal.value = revision
+        else await apply(revision)
+        if (proposal.value) status.value = 'Замена ожидает подтверждения'
+      } catch (cause) {
+        error.value = cause instanceof Error ? cause.message.slice(0, 180) : 'Проверьте код.'
+        return
+      }
     }
+    if (!explain && !result.code && !result.changes && !result.append) status.value = 'Код не изменён'
     messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
-    if (!explain) {
+    if (!question) {
       prompt.value = ''
-      if (result.code) image.value = ''
+      image.value = ''
     }
     await nextTick()
-    log.value?.scrollTo(0, log.value.scrollHeight)
+    log.value?.scrollTo?.(0, log.value.scrollHeight)
   } catch {
-    error.value = 'Нет ответа от помощника. Повторите запрос позже.'
+    if (!controller.signal.aborted) error.value = 'Нет ответа от помощника. Повторите запрос позже.'
   } finally {
+    if (controller.signal.aborted) status.value = 'Генерация остановлена'
+    request.value = undefined
     busy.value = false
   }
 }
@@ -273,18 +323,35 @@ async function send(question?: string) {
         </details>
         <div class="flex flex-wrap gap-2">
           <B24Button label="Применить" size="sm" @click="apply(proposal)" />
-          <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="proposal = undefined" />
+          <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="proposal = undefined; status = 'Код сохранён без изменений'" />
         </div>
       </div>
-      <B24Button
-        v-else-if="undo && code === undo.after"
-        label="Вернуть прежний код"
-        size="sm"
-        color="air-secondary-no-accent"
-        :disabled="busy || dictating"
-        @click="emit('apply', undo.before); undo = undefined"
-      />
+      <div v-else-if="(undo && code === undo.after) || (redo && code === redo.before)" class="flex flex-wrap items-center gap-2">
+        <B24Button
+          v-if="undo && code === undo.after"
+          label="Отменить"
+          size="sm"
+          color="air-secondary-no-accent"
+          :disabled="busy || dictating"
+          @click="apply(undo, 'undo')"
+        />
+        <B24Button
+          v-if="redo && code === redo.before"
+          label="Повторить"
+          size="sm"
+          color="air-secondary-no-accent"
+          :disabled="busy || dictating"
+          @click="apply(redo, 'redo')"
+        />
+        <details v-if="undo && code === undo.after" class="w-full text-xs">
+          <summary>Что изменилось</summary>
+          <pre class="overflow-auto">{{ difference(undo.before, undo.after) }}</pre>
+        </details>
+      </div>
     </div>
+    <p v-if="request || (status && status !== messages.at(-1)?.text)" role="status" class="text-xs text-description">
+      {{ request ? 'Готовлю ответ…' : status }}
+    </p>
     <p v-if="error" role="alert" class="text-sm text-error">
       {{ error }}
     </p>
@@ -292,31 +359,20 @@ async function send(question?: string) {
       <img class="max-h-20 max-w-1/2" :src="image" alt="Скриншот для отправки">
       <B24Button label="Убрать" size="sm" :disabled="busy || dictating" @click="image = ''" />
     </div>
-    <p class="text-xs text-description">
-      Запрос, код App.vue{{ vision ? ' и приложенный снимок' : '' }} получит AI-сервис. Удалите секреты и личные данные. Используйте только доверенные примеры.
+    <p v-if="dictating" role="status" class="text-xs text-description">
+      {{ isListening ? 'Говорите. Текст появится после паузы.' : 'Жду микрофон…' }}
     </p>
-    <div v-if="isAvailable" class="flex items-center gap-2">
-      <B24Button
-        type="button"
-        size="sm"
-        :icon="dictating ? 'i-bx24-outline-stop-l' : 'i-bx24-outline-microphone-on'"
-        :label="dictating ? 'Стоп' : 'Диктовать'"
-        color="air-secondary-no-accent"
-        :disabled="busy || !!proposal"
-        @click="dictate"
-      />
-      <span role="status" class="text-xs text-description">
-        {{ dictating ? (isListening ? 'Говорите. Текст появится после паузы.' : 'Жду микрофон…') : 'Браузер может передать речь своему сервису распознавания.' }}
-      </span>
-    </div>
     <B24ChatPrompt
       v-model="prompt"
       :autofocus="open"
-      :rows="3"
+      :rows="2"
+      autoresize
+      :maxrows="6"
+      :status="request ? 'submitted' : 'ready'"
       :disabled="busy || dictating"
       maxlength="2000"
       aria-label="Запрос"
-      placeholder="Что собрать или изменить?"
+      :placeholder="readOnly ? 'Спросить без изменения кода' : 'Что собрать или изменить?'"
       class="w-full"
       size="sm"
       variant="outline"
@@ -325,17 +381,64 @@ async function send(question?: string) {
       @submit="send()"
     >
       <template #footer>
-        <div class="flex w-full justify-between gap-2">
-          <B24Button label="Прикрепить скриншот" size="sm" color="air-secondary-no-accent" :disabled="busy || dictating || !vision" @click="picker?.click()" />
-          <B24Button label="Отправить" size="sm" :loading="busy" :disabled="blocked || dictating" @click="send()" />
+        <div class="flex w-full items-center gap-2">
+          <B24Button
+            v-if="vision && !readOnly"
+            type="button"
+            size="sm"
+            color="air-tertiary"
+            icon="i-bx24-actions-plus-30"
+            aria-label="Прикрепить скриншот"
+            title="PNG, JPEG или WebP до 10 МБ · Ctrl+V / ⌘V"
+            :disabled="busy || dictating"
+            @click="picker?.click()"
+          />
+          <B24Button
+            type="button"
+            size="sm"
+            color="air-secondary-no-accent"
+            class="me-auto max-sm:min-h-11"
+            :disabled="busy || dictating || !!image || !!proposal"
+            :aria-pressed="readOnly"
+            :label="readOnly ? 'Спросить' : 'Изменить'"
+            :title="readOnly ? 'Только ответ. Перейти к редактированию' : 'Правки применяются автоматически. Перейти к вопросам'"
+            @click="readOnly = !readOnly"
+          />
+          <span v-if="prompt.length > 1500" class="text-xs text-description">{{ prompt.length }}/2000</span>
+          <B24Button
+            v-if="isAvailable"
+            type="button"
+            class="max-sm:min-h-11 max-sm:min-w-11"
+            size="sm"
+            :icon="dictating ? 'i-bx24-outline-stop-l' : 'i-bx24-outline-microphone-on'"
+            :aria-label="dictating ? 'Стоп' : 'Диктовать'"
+            :title="dictating ? 'Остановить диктовку' : 'Диктовать через сервис браузера'"
+            :color="dictating ? 'air-secondary-alert' : 'air-tertiary'"
+            :disabled="busy || !!proposal"
+            @click="dictate"
+          />
+          <B24Button
+            v-if="image && !prompt.trim() && !request"
+            type="button"
+            aria-label="Отправить снимок"
+            icon="i-bx24-main-send"
+            :disabled="blocked || dictating"
+            @click="send()"
+          />
+          <B24ChatPromptSubmit
+            v-else
+            size="sm"
+            class="max-sm:min-h-11 max-sm:min-w-11"
+            :aria-label="request ? 'Остановить' : 'Отправить'"
+            :status="request ? 'submitted' : 'ready'"
+            :disabled="blocked || dictating"
+            @stop="request?.abort()"
+          />
         </div>
       </template>
     </B24ChatPrompt>
-    <p v-if="vision" class="text-xs text-description">
-      PNG, JPEG или WebP до 10 МБ · Ctrl+V / ⌘V
-    </p>
-    <p v-else role="status" class="text-xs">
-      Распознавание скриншотов отключено.
+    <p class="text-xs text-description">
+      AI получит запрос, App.vue{{ image ? ' и снимок' : '' }}. Удалите секреты и личные данные.{{ isAvailable ? ' Диктовку обрабатывает браузер или его сервис.' : '' }}
     </p>
   </B24Sidebar>
   <input
