@@ -440,6 +440,7 @@ describe('Play assistant', () => {
         expect(provider).toHaveBeenCalledTimes(1)
       } else {
         await expect(post(event)).resolves.toEqual({ ops: ['after tax name'], source: 'model', retried: true })
+        expect(JSON.parse(String(provider.mock.calls[1]![1]!.body)).messages.at(-1).content).toContain('плюс id нового поля при вставке')
         expect(provider).toHaveBeenCalledTimes(2)
       }
     } finally {
