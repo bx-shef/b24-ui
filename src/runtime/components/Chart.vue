@@ -311,9 +311,10 @@ const donutDefinition = computed(() => {
 })
 
 // The fill fades from the series color under the line to the baseline.
-const areaOpacity = computed(() => Number.isFinite(props.areaFillOpacity)
-  ? Math.min(1, Math.max(0, props.areaFillOpacity))
-  : 0.4)
+const areaOpacity = computed(() => {
+  const value = props.areaFillOpacity
+  return typeof value === 'number' && Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.4
+})
 const areaGradients = computed(() => seriesKeys.value.map((_, i) => ({
   id: `area-${i + 1}`,
   x1: 0,
