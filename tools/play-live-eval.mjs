@@ -26,8 +26,13 @@ const cases = [
   ['Добавь мобильный телефон в конец', ['add mobile']],
   ['Добавь рабочую почту под телефоном, название сделай обязательным, комментарий спрячь в дополнительные поля', ['after email phone', 'require name', 'extra comment']]
 ]
+const negative = [
+  ['Как добавить почту?', []],
+  ['Сделай телефон обязательным', [], ['add mobile']],
+  ['Добавь адрес и удали телефон', []]
+]
 for (let round = 1; round <= 3; round++) {
-  for (const [index, [prompt, expected, setup]] of cases.entries()) {
+  for (const [index, [prompt, expected, setup]] of (round === 3 ? [...cases, ...negative] : cases).entries()) {
     const layout = setup ? revise(initialLayout(), setup) : initialLayout()
     const liveForm = serializeLayout(layout)
     let response
@@ -47,7 +52,8 @@ for (let round = 1; round <= 3; round++) {
     let ok = false
     if (response.ok) {
       const { ops } = await response.json()
-      if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, expected))
+      if (!expected.length) ok = Array.isArray(ops) && ops.length === 0
+      else if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, expected))
     }
     console.log(JSON.stringify({ round, index, ok, status: response.status, ms: Date.now() - start }))
   }

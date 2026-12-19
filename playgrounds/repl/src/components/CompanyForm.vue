@@ -6,12 +6,12 @@ type Layout = { fields: Field[], list: boolean, filter: boolean, wide: boolean, 
 const props = defineProps<{ layout: Layout }>()
 
 const rows = ref([
-  { name: 'Ромашка', city: 'Минск' },
-  { name: 'Лён', city: 'Брест' },
-  { name: 'Василёк', city: 'Гомель' }
+  { id: 'c0', name: 'Ромашка', city: 'Минск' },
+  { id: 'c1', name: 'Лён', city: 'Брест' },
+  { id: 'c2', name: 'Василёк', city: 'Гомель' }
 ])
 const query = ref('')
-const results = computed(() => rows.value.filter(row => row.name.toLowerCase().includes(query.value.toLowerCase())))
+const results = computed(() => rows.value.filter(row => !props.layout.filter || row.name.toLowerCase().includes(query.value.toLowerCase())))
 const drafts = reactive<Record<string, Record<string, string>>>({ new: {} })
 const active = ref('new')
 const values = computed(() => drafts[active.value]!)
@@ -36,7 +36,7 @@ const errors = computed(() => {
   return messages
 })
 function select(id: string) {
-  drafts[id] ??= { name: id }
+  drafts[id] ??= { name: rows.value.find(row => row.id === id)?.name ?? '' }
   active.value = id
   attempted.value = saved.value = false
   form.value?.querySelector('input')?.focus()
@@ -67,8 +67,9 @@ watch(() => props.layout, async (layout, old) => {
     }
   }
   if (target && id) {
-    if (target.isConnected) target.focus({ preventScroll: true })
-    else form.value?.querySelector<HTMLElement>('[data-extra]')?.focus()
+    const replacement = form.value?.querySelector<HTMLElement>('[data-field="' + id + '"]:not(.crm-leave-active) input')
+    const fallback = form.value?.querySelector<HTMLElement>('[data-extra]') ?? form.value?.querySelector('input')
+    ;(replacement ?? fallback)?.focus({ preventScroll: true })
   }
 })
 </script>
@@ -80,14 +81,14 @@ watch(() => props.layout, async (layout, old) => {
       <B24Input v-if="props.layout.filter" v-model="query" aria-label="Поиск компаний" placeholder="Найти компанию" class="mb-2 w-full" />
       <B24Table v-if="results.length" :data="results" :columns="[{ accessorKey: 'name', header: 'Компания' }, { accessorKey: 'city', header: 'Город' }]">
         <template #name-cell="{ row }">
-          <B24Button size="sm" color="air-secondary-no-accent" :label="row.original.name" @click="select(row.original.name)" />
+          <B24Button size="sm" color="air-secondary-no-accent" :label="row.original.name" @click="select(row.original.id)" />
         </template>
       </B24Table>
       <p v-else role="status">Нет совпадений</p>
       <B24Button label="Новая компания" class="mt-3" @click="select('new')" />
     </B24Card>
     <B24Card class="w-full min-w-0 flex-1 basis-80" :class="props.layout.wide ? 'max-w-3xl' : 'max-w-md'">
-      <h2 class="mb-5 text-xl font-semibold">{{ active === 'new' ? 'Новая компания' : active }}</h2>
+      <h2 class="mb-5 text-xl font-semibold">{{ active === 'new' ? 'Новая компания' : rows.find(row => row.id === active)?.name }}</h2>
       <form ref="form" novalidate @input="saved = false" @submit.prevent="save">
         <template v-for="group in [false, true]" :key="String(group)">
           <B24Button

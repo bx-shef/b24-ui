@@ -35,25 +35,30 @@ const rows = [{ id: 1, name: 'Ромашка' }, { id: 2, name: 'Василёк'
 const results = computed(() => rows.filter(row => row.name.toLowerCase().includes(query.value.toLowerCase())))
 const current = ref<number>()
 let trigger: HTMLElement | null = null
-function select(id: number, event: MouseEvent) {
+const title = ref<HTMLElement>()
+const list = ref<HTMLElement>()
+async function select(id: number, event: MouseEvent) {
   trigger = event.currentTarget as HTMLElement
   current.value = id
+  await nextTick()
+  title.value?.focus()
 }
 async function back() {
   current.value = undefined
   await nextTick()
-  trigger?.focus()
+  if (trigger?.isConnected) trigger.focus()
+  else list.value?.querySelector('input')?.focus()
 }
 </script>
 
 <template>
-  <div v-show="current === undefined" class="space-y-3">
+  <div ref="list" v-show="current === undefined" class="space-y-3">
     <B24Input v-model="query" aria-label="Поиск компаний" />
     <B24Button v-for="row in results" :key="row.id" :label="row.name" @click="select(row.id, $event)" />
     <B24Button v-if="!results.length" label="Нет совпадений. Сбросить поиск" @click="query = ''" />
   </div>
   <div v-if="current">
-    <h2>{{ rows.find(row => row.id === current)?.name }}</h2>
+    <h2 ref="title" tabindex="-1">{{ rows.find(row => row.id === current)?.name }}</h2>
     <B24Button label="Назад" @click="back" />
   </div>
 </template>

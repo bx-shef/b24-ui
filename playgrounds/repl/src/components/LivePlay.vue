@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
-import { useClipboard } from '@vueuse/core'
+import { useClipboard, useEventListener } from '@vueuse/core'
 import { useStore, File, compileFile } from '@vue/repl'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import { initialLayout, parseLayout, revise, samples, serializeLayout, type Layout } from '../../../../docs/utils/liveForm'
@@ -20,6 +20,21 @@ const last = ref('')
 const pending = shallowRef<AbortController>()
 const audit = ref<string[]>([])
 const showCode = ref(false)
+const proposal = shallowRef<{ before: Layout, next: Layout }>()
+const hits = ref('')
+useEventListener(window, 'hashchange', () => {
+  pending.value?.abort()
+  proposal.value = undefined
+  past.value = []
+  audit.value = []
+  try {
+    layout.value = location.hash ? parseLayout(location.hash.slice(1)) : initialLayout()
+    status.value = 'Схема из ссылки открыта.'
+  } catch {
+    history.replaceState(null, '', '#' + serializeLayout(layout.value))
+    status.value = 'Некорректная ссылка. Схема сохранена.'
+  }
+})
 watch(showCode, () => {
   if (board.value) board.value.scrollTop = 0
 })
@@ -49,7 +64,9 @@ watch(layout, async (value) => {
 onBeforeUnmount(() => pending.value?.abort())
 
 function shareCurrent() {
-  share(window.location.href)
+  const url = new URL(window.location.href)
+  url.hash = serializeLayout(layout.value)
+  share(url.href)
 }
 function inspect() {
   const root = board.value!
@@ -59,24 +76,31 @@ function inspect() {
   const issues: string[] = []
   if (expected.length !== fields.length || fields.some((el, i) => el.dataset.field !== expected[i]?.id || el.querySelector('input')?.required !== expected[i]?.required)) issues.push('Проверьте порядок и обязательность полей.')
   if (root.scrollWidth > root.clientWidth + 1) issues.push('Содержимое выходит за границы панели.')
-  for (const input of root.querySelectorAll('input')) {
+  const inputs = root.querySelectorAll('input')
+  let checked = 0
+  for (const input of inputs) {
     const rect = input.getBoundingClientRect()
     const x = rect.left + rect.width / 2
     const y = rect.top + rect.height / 2
     const bounds = root.getBoundingClientRect()
-    if (y >= bounds.top && y < bounds.bottom && document.elementFromPoint(x, y) !== input) {
+    if (x < Math.max(0, bounds.left) || x >= Math.min(innerWidth, bounds.right)
+      || y < Math.max(0, bounds.top) || y >= Math.min(innerHeight, bounds.bottom)) continue
+    checked++
+    if (document.elementFromPoint(x, y) !== input) {
       issues.push('Поле «' + input.getAttribute('aria-label') + '» перекрыто. Освободите место над полем.')
       break
     }
   }
+  hits.value = 'Проверено центров полей в видимой области: ' + checked + ' из ' + inputs.length + '.'
   return issues
 }
 
 async function commit(next: Layout, undo = false) {
   const before = layout.value
   if (serializeLayout(next) === serializeLayout(before)) return 'Форма уже в этом состоянии.'
-  const errors = await compileFile({ ...store, errors: [] }, new File('src/App.vue', generate(next)))
-  if (errors.length || before !== layout.value || pending.value?.signal.aborted) throw new Error('Не удалось проверить код')
+  const draft = { ...store, errors: [] }
+  const errors = await compileFile(draft, new File('src/App.vue', generate(next)))
+  if (errors.length || draft.errors.length || before !== layout.value || pending.value?.signal.aborted) throw new Error('Не удалось проверить код')
   pending.value = undefined
   const scroll = board.value!.scrollTop
   layout.value = next
@@ -88,7 +112,7 @@ async function commit(next: Layout, undo = false) {
   await Promise.allSettled(board.value!.getAnimations({ subtree: true }).filter(animation =>
     Number(animation.effect?.getComputedTiming().endTime) <= 800
   ).map(animation => animation.finished))
-  if (!board.value) return 'Форма обновлена.'
+  if (!board.value || layout.value !== next) return 'Схема изменилась, проверьте текущую форму.'
   audit.value = inspect()
   const changes = next.fields.filter((f, i) => JSON.stringify(before.fields[i]) !== JSON.stringify(f)).map(f => f.label)
   return (undo ? 'Отменил последнюю правку.' : 'Обновил ' + (changes.join(', ') || 'вид примера') + '.') + (audit.value.length ? ' Проверьте замечания.' : ' Порядок и обязательность видимых полей проверены.')
@@ -97,6 +121,9 @@ async function commit(next: Layout, undo = false) {
 async function run(text: string) {
   const task = text.trim()
   if (!task || busy.value) return
+  const offered = proposal.value
+  proposal.value = undefined
+  hits.value = ''
   busy.value = true
   prompt.value = ''
   if (last.value) log.value = [...log.value.slice(-7), { task: last.value, reply: status.value }]
@@ -107,13 +134,18 @@ async function run(text: string) {
   const controller = new AbortController()
   pending.value = controller
   try {
-    if (/^(?:отмени(?:ть)?|верни как было|назад)[.!]?$/i.test(task)) {
+    if (offered && offered.before === before && /^(?:да|примени|делай|согласен)[.!]?$/i.test(task)) {
+      status.value = await commit(offered.next)
+    } else if (offered && /^(?:нет|отмени|отмена)$/i.test(task)) {
+      status.value = 'Предложение снято.'
+    } else if (/^(?:отмени(?:ть)?|верни как было|назад)[.!]?$/i.test(task)) {
       status.value = past.value.length ? await commit(past.value.at(-1)!, true) : 'Нет правок для отмены.'
-    } else if (/^(?:проверь|аудит|что улучшить|покажи ошибки)|\?$/i.test(task)) {
+    } else if (/^(?:проверь(?: форму)?|аудит|что улучшить|покажи ошибки)[.!?]?$/i.test(task)) {
       audit.value = inspect()
-      status.value = audit.value.length ? 'Результат проверки' : 'Видимые поля на месте. Проверены порядок, обязательность, ширина и перекрытие центра полей. Ввод и клавиатуру проверьте отдельно.'
+      status.value = audit.value.length ? 'Результат проверки' : 'Видимые поля на месте. Проверены порядок, обязательность, ширина. Ввод и клавиатуру проверьте отдельно.'
     } else {
       let ops = samples.find(s => s.text.toLowerCase() === task.toLowerCase())?.ops
+      const local = !!ops
       if (!ops) {
         const response = await fetch('../api/ai/play', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -129,7 +161,23 @@ async function run(text: string) {
       }
       controller.signal.throwIfAborted()
       if (before !== layout.value) throw new Error('Контекст изменился')
-      status.value = ops?.length ? await commit(revise(before, ops)) : 'Уточните поле и действие. Удаление и произвольный код доступны в копии.'
+      if (!ops?.length) {
+        status.value = 'Уточните поле и действие. Удаление и произвольный код доступны в копии.'
+        return
+      }
+      const next = revise(before, ops)
+      const uncertain = /(?:^|\s)(?:не|без|или|кроме|удали|убери|и|а)\s|[,;]|^(?:как|почему|что|зачем|можно ли) /i.test(task)
+        || (task.endsWith('?') && !/^можешь /i.test(task))
+        || (before.fields.some(f => f.id === 'mobile') && /телефон/i.test(task))
+      if (!local && (ops.length > 1 || uncertain)) {
+        proposal.value = { before, next }
+        const fields = next.fields.map(f => f.label + (f.required ? ' *' : '') + (f.extra ? ' (доп.)' : ''))
+        status.value = 'Предлагаю такой порядок (* — обязательное поле): ' + fields.join(', ')
+          + '. Панель ' + (next.wide ? 'широкая' : 'обычная') + ', список ' + (next.list ? next.filter ? 'с поиском' : 'без поиска' : 'скрыт')
+          + ', промо ' + (next.promo ? 'включено' : 'выключено') + '. Напишите «да» или уточните запрос.'
+        return
+      }
+      status.value = await commit(next)
     }
   } catch {
     status.value = controller.signal.aborted ? 'Запрос остановлен.' : 'Не удалось применить команду. Попробуйте пример ниже.'
@@ -162,11 +210,13 @@ async function run(text: string) {
           <div class="flex items-center gap-2">
             <strong class="mr-auto">Помощник</strong>
             <B24Button label="Проверить" size="sm" :disabled="busy" color="air-secondary-no-accent" @click="run('Проверь')" />
-            <B24Button label="Отменить" size="sm" :disabled="busy || !past.length" color="air-secondary-no-accent" @click="run('Отмени')" />
+            <B24Button label="Отменить" size="sm" :disabled="busy || (!past.length && !proposal)" color="air-secondary-no-accent" @click="run('Отмени')" />
           </div>
           <div ref="conversation" class="min-h-16 flex-auto overflow-y-auto text-sm wrap-anywhere">
             <p v-if="last" class="bubble mb-2 rounded-xl p-3">{{ last }}</p>
             <p role="status">{{ busy ? 'Проверяю команду…' : status }}</p>
+            <p v-if="hits" class="mt-1 text-xs text-description">{{ hits }}</p>
+            <B24Button v-if="proposal" label="Применить" size="sm" @click="run('Да')" />
             <p v-for="message in audit" :key="message">{{ message }}</p>
             <details v-if="log.length" class="mt-3">
               <summary>Предыдущие команды</summary>
@@ -199,7 +249,7 @@ async function run(text: string) {
             @submit="run(prompt)"
           >
             <template #footer>
-              <span class="mr-auto text-xs text-description">Только учебные данные</span>
+              <span class="mr-auto text-xs text-description">Команда и схема передаются AI-провайдеру. Ввод в полях остаётся здесь.</span>
               <B24ChatPromptSubmit :status="busy ? 'submitted' : 'ready'" :disabled="!busy && !prompt.trim()" :aria-label="busy ? 'Остановить' : 'Отправить'" @stop="pending?.abort()" />
             </template>
           </B24ChatPrompt>

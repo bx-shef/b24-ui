@@ -16,7 +16,8 @@ try {
     if (url.host !== 'example.test') return route.abort()
     if (url.pathname === '/api/ai/play') {
       request = route.request().postDataJSON()
-      return route.fulfill({ json: { ops: ['after tax name'] } })
+      const ops = request.prompt === 'Отключи фильтр' ? ['off filter'] : request.prompt === 'Верни комментарий' ? ['main comment'] : ['after tax name']
+      return route.fulfill({ json: { ops } })
     }
     if (!url.pathname.startsWith('/play/')) return route.abort()
     return route.fulfill({ body: readFileSync('playgrounds/repl/dist/' + (url.pathname.slice(6) || 'index.html')), contentType: url.pathname.endsWith('.js') ? 'application/javascript' : url.pathname.endsWith('.css') ? 'text/css' : 'text/html' })
@@ -54,11 +55,38 @@ try {
     assert.doesNotMatch(JSON.stringify(request), /private-test|memo-test|name-test|local@test/)
     await click(/Покажи список/)
     await page.getByLabel('Поиск компаний').fill('Лён')
+    await page.locator('textarea').fill('Отключи фильтр')
+    await click('Отправить')
+    await page.getByRole('button', { name: 'Ромашка' }).waitFor()
+    await click(/Покажи список/)
+    assert.equal(await page.getByLabel('Поиск компаний').inputValue(), 'Лён')
     await click('Лён')
     await click('Новая компания')
     assert.equal(await field('name').inputValue(), 'name-test')
     assert.equal(await page.getByLabel('Поиск компаний').inputValue(), 'Лён')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+    if (width === 1280) {
+      await page.locator('textarea').fill('Верни комментарий')
+      await field('comment').focus()
+      await page.getByRole('button', { name: 'Отправить' }).evaluate(button => button.click())
+      await page.locator('[data-extra]').waitFor({ state: 'detached' })
+      await page.locator('.crm-leave-active').waitFor({ state: 'detached' })
+      assert.equal(await field('comment').evaluate(el => el === document.activeElement), true)
+      await page.locator('aside').getByText('Проверяю команду…').waitFor({ state: 'hidden' })
+      await page.locator('section[aria-label="Пример компании"]').evaluate(el => el.scrollTop = 0)
+      await field('name').evaluate((input) => {
+        const cover = document.createElement('div')
+        cover.id = 'cover'
+        const rect = input.getBoundingClientRect()
+        Object.assign(cover.style, { position: 'fixed', inset: rect.top + 'px auto auto ' + rect.left + 'px', width: rect.width + 'px', height: rect.height + 'px', zIndex: '1000' })
+        document.body.append(cover)
+      })
+      await click('Проверить')
+      await page.getByText(/Поле «Название» перекрыто/).waitFor()
+      await page.locator('#cover').evaluate(el => el.remove())
+      await click('Проверить')
+      assert.equal(await page.getByText(/Поле «Название» перекрыто/).count(), 0)
+    }
     await click(/^Код$/)
     const link = await page.getByText('Открыть копию', { exact: false }).getAttribute('href')
     const app = JSON.parse(inflateSync(Buffer.from(link.split('#')[1], 'base64')))['App.vue']

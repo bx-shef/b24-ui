@@ -29,14 +29,20 @@ OWNER Одна фраза меняет структуру. Идентичнос�
 
 ```vue
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
+import { ref, reactive, nextTick } from 'vue'
 const fields = ref(['Название', 'Телефон'])
 const draft = reactive<Record<string, string>>({})
 const attempted = ref(false)
+const form = ref<HTMLFormElement>()
+async function validate() {
+  attempted.value = true
+  await nextTick()
+  if (!draft['Название']?.trim()) form.value?.querySelector('input[required]')?.focus()
+}
 </script>
 
 <template>
-  <form class="space-y-3" novalidate @submit.prevent="attempted = true">
+  <form ref="form" class="space-y-3" novalidate @submit.prevent="validate">
     <B24FormField v-for="field in fields" :key="field" :label="field" :required="field === 'Название'" :error="attempted && field === 'Название' && !draft[field]?.trim() ? 'Введите название' : undefined">
       <B24Input v-model="draft[field]" :required="field === 'Название'" />
     </B24FormField>
