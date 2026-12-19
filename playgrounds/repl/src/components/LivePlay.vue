@@ -26,6 +26,11 @@ const preview = shallowRef<Layout>()
 const progress = shallowRef<string[]>([])
 const composer = ref<HTMLElement>()
 
+let restoreComposer = false
+function trackSubmitFocus() {
+  if (composer.value?.querySelector('[data-command-submit]:focus')) restoreComposer = true
+}
+
 function mention(label: string) {
   const text = (prompt.value.trimEnd() + ' ' + label + ' ').trimStart()
   if (text.length > 500) {
@@ -161,6 +166,7 @@ async function commit(next: Layout, undo = false, steps: Step[] = []) {
     }
   }
   preview.value = undefined
+  trackSubmitFocus()
   pending.value = undefined
   const scroll = board.value!.scrollTop
   layout.value = next
@@ -257,8 +263,12 @@ async function run(text: string) {
     progress.value = []
     status.value = controller.signal.aborted ? 'Запрос остановлен.' : 'Не удалось применить команду. Попробуйте пример ниже.'
   } finally {
+    trackSubmitFocus()
     pending.value = undefined
     busy.value = false
+    await nextTick()
+    if (restoreComposer && document.activeElement === document.body) composer.value?.querySelector('textarea')?.focus()
+    restoreComposer = false
   }
 }
 </script>
@@ -340,7 +350,7 @@ async function run(text: string) {
           >
             <template #footer>
               <span class="mr-auto text-xs text-description">Команда и схема передаются AI-провайдеру. Ввод в полях остаётся здесь.</span>
-              <B24ChatPromptSubmit :status="busy ? 'submitted' : 'ready'" :disabled="busy ? !pending : !prompt.trim()" :aria-label="busy ? pending ? 'Остановить' : 'Проверка формы' : 'Отправить'" @stop="pending?.abort()" />
+              <B24ChatPromptSubmit data-command-submit :status="busy && pending ? 'submitted' : 'ready'" :disabled="busy ? !pending : !prompt.trim()" :aria-label="busy ? pending ? 'Остановить' : 'Проверка формы' : 'Отправить'" @stop="pending?.abort()" />
             </template>
           </B24ChatPrompt>
         </aside>

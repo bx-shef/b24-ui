@@ -62,9 +62,12 @@ watch(() => props.layout, (layout, old) => {
   if (layout.fields.some(f => f.extra && !old.fields.find(v => v.id === f.id)?.extra)) expanded.value = false
   if (!layout.promo) promo.value = false
 })
+let displaced: { id: string, fallback: HTMLElement } | undefined
 watch(displayed, async (layout, old) => {
   const target = form.value?.querySelector<HTMLElement>('input:focus')
-  const id = target?.closest<HTMLElement>('[data-field]')?.dataset.field
+  const restore = displaced && displaced.fallback === document.activeElement ? displaced.id : undefined
+  const id = target?.closest<HTMLElement>('[data-field]')?.dataset.field ?? restore
+  displaced = undefined
   await nextTick()
   for (const el of form.value?.querySelectorAll<HTMLElement>('[data-field]') ?? []) {
     const prev = old.fields.find(f => f.id === el.dataset.field)
@@ -73,9 +76,10 @@ watch(displayed, async (layout, old) => {
       el.animate([{ backgroundColor: 'color-mix(in srgb, var(--ui-color-accent-main-primary) 15%, transparent)' }, { backgroundColor: 'transparent' }], 600)
     }
   }
-  if (target && id) {
+  if (id) {
     const replacement = form.value?.querySelector<HTMLElement>('[data-field="' + id + '"]:not(.crm-leave-active) input')
     const fallback = form.value?.querySelector<HTMLElement>('[data-extra]') ?? form.value?.querySelector('input')
+    if (!replacement && fallback && props.preview) displaced = { id, fallback }
     ;(replacement ?? fallback)?.focus({ preventScroll: true })
   }
 })
