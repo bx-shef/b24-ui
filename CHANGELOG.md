@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.0.0](https://github.com/bx-shef/b24-ui/compare/v2.23.1...v3.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **icons:** B24 UI больше не устанавливает @bitrix24/b24icons-nuxt и @bitrix24/b24icons-vue. Приложения с прямыми импортами старых иконок должны объявить собственные зависимости или перейти на B24Icon и имена коллекции bx24.
+
+### Новое
+
+* **Play:** добавить браузерную диктовку с проверкой текста перед отправкой ([#483](https://github.com/bx-shef/b24-ui/issues/483)) ([2d9ae8e](https://github.com/bx-shef/b24-ui/commit/2d9ae8ecbc2f54954d128caf9c930f91219c2068)), closes [#481](https://github.com/bx-shef/b24-ui/issues/481)
+* **PromoModal:** добавить адаптивное промоокно с анимированным васильком ([#437](https://github.com/bx-shef/b24-ui/issues/437)) ([8205a34](https://github.com/bx-shef/b24-ui/commit/8205a34dd9eb2b08203684af63540b8112f7883f))
+* **PromoModal:** добавить отдельные настройки окна и шторки ([#454](https://github.com/bx-shef/b24-ui/issues/454)) ([44a4b24](https://github.com/bx-shef/b24-ui/commit/44a4b2431dbe6a13e120507664c5a9f9cb6411f7))
+* **PromoModal:** унифицировать действия и убрать полосы прокрутки при вращении ([#444](https://github.com/bx-shef/b24-ui/issues/444)) ([b488596](https://github.com/bx-shef/b24-ui/commit/b48859622bb8d1a12fe443fa64f4bbbb4abc044f))
+
+
+### Исправления
+
+* **icons:** удалить из поставки старые пакеты иконок ([#414](https://github.com/bx-shef/b24-ui/issues/414)) ([d0e5f58](https://github.com/bx-shef/b24-ui/commit/d0e5f58cb555474aa4e0575e6d5a8985211bfca5)), closes [#281](https://github.com/bx-shef/b24-ui/issues/281)
+
+
+### Документация
+
+* **security:** описать переход поддержки на 3.x ([#440](https://github.com/bx-shef/b24-ui/issues/440)) ([4eaeb40](https://github.com/bx-shef/b24-ui/commit/4eaeb409e48b889699ead5818e3c8daa3d143e41))
+
 ## [2.23.1](https://github.com/bx-shef/b24-ui/compare/v2.23.0...v2.23.1) (2026-12-17)
 
 
