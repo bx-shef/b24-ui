@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.0](https://github.com/bx-shef/b24-ui/compare/v3.0.1...v3.1.0) (2026-12-19)
+
+
+### Новое
+
+* **chart:** настраивать прозрачность заливки области ([#510](https://github.com/bx-shef/b24-ui/issues/510)) ([53f2c01](https://github.com/bx-shef/b24-ui/commit/53f2c01edb852a70692ab25f31c0d9a5a910691e))
+* **Play:** подключить каталог компонентов к AI-редактору ([#505](https://github.com/bx-shef/b24-ui/issues/505)) ([35b656e](https://github.com/bx-shef/b24-ui/commit/35b656e40ba432a6fcbe51435f8478bae97187d4)), closes [#504](https://github.com/bx-shef/b24-ui/issues/504)
+
 ## [3.0.1](https://github.com/bx-shef/b24-ui/compare/v3.0.0...v3.0.1) (2026-12-19)
 
 
