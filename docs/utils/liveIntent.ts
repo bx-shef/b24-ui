@@ -51,20 +51,31 @@ function clause(text: string) {
 
 // undefined means free-form language, [] means no safe edit.
 export function liveIntent(layout: Layout, prompt: string): string[] | undefined {
-  const text = prompt.toLowerCase().replaceAll('ё', 'е').trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '')
-  if (/^(?:как |почему |зачем |что |не )|(?:^|[ ,])(?:удали|удалить|удаляй|не) /.test(text)) return []
+  const raw = prompt.toLowerCase().replaceAll('ё', 'е').trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '')
+  const text = raw
+    .replace(/^(?:не могли бы вы|можешь|можете) (?:пожалуйста )?добавить /, 'добавь ')
+    .replace(/^(?:не могли бы вы|можешь|можете) перенести /, 'перенеси ')
+    .replace(/^(добавь|вставь|поставь|помести|перенеси|перемести) (.+)\?$/, '$1 $2')
+  if (text.includes('?') || /^(?:как |почему |зачем |что |не )|(?:^|[ ,])(?:удали|удалить|удаляй|не) /.test(text)) return []
   const result: string[] = []
   const known = new Set<string>(layout.fields.map(f => f.id))
-  for (const part of text.split(/, ?(?:и )?| и | затем | потом /)) {
+  let freeForm = false
+  for (const part of text.split(/, ?(?:(?:и|затем|потом) )?| и | затем | потом /)) {
     if (known.has('phone') && known.has('mobile') && /телефон/.test(part) && !/мобильн/.test(part)) return []
-    const op = clause(part)
-    if (!op) return undefined
+    const normalized = part.replace(/^(.+?) (поставь|помести|перенеси|перемести|добавь|вставь) ((?:сразу )?(?:после|перед|под|над|выше|ниже) .+)$/, '$2 $1 $3')
+    const op = clause(normalized)
+    if (!op) {
+      freeForm = true
+      continue
+    }
     const [action, id, anchor] = op.split(' ')
     if (anchor && (!known.has(anchor) || id === anchor)) return []
-    if (action === 'add' && known.has(id!)) return []
+    if (anchor && /^(?:перенеси|перемести) /.test(normalized) && !known.has(id!)) return []
+    if ((action === 'add' || (anchor && /^(?:добавь|вставь) /.test(normalized))) && known.has(id!)) return []
     if (['require', 'optional', 'extra', 'main'].includes(action!) && !known.has(id!)) return []
     if (action === 'add' || anchor) known.add(id!)
     result.push(op)
   }
+  if (freeForm) return undefined
   return result.length > 12 ? [] : result
 }
