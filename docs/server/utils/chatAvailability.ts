@@ -18,3 +18,7 @@ export function playVisionConfig(event: H3Event) {
 export function playEnabled(event: H3Event) {
   return String(useRuntimeConfig(event).playAiEnabled) === 'true'
 }
+
+export function playSkills(event: H3Event) {
+  return useRuntimeConfig(event).playSkills
+}
