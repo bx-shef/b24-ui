@@ -89,3 +89,23 @@ it('validates the complete provider reply before applying any form edits', () =>
   }
   expect(layout).toEqual(initialLayout())
 })
+
+it('converts the requested order to one verified edit without dropping hidden or required fields', () => {
+  const layout = revise(initialLayout(), ['extra comment', 'require name'])
+  const order = (...ids: string[]) => parseLiveReply(layout, JSON.stringify({ order: ids }))
+  for (const ids of [['name', 'tax', 'phone'], ['site', 'name', 'phone'], ['phone', 'name'], ['name', 'phone', 'email']]) {
+    const parsed = order(...ids)
+    expect(parsed.ops).toHaveLength(1)
+    const next = revise(layout, parsed.ops)
+    expect(next.fields.filter(f => !f.extra).map(f => f.id)).toEqual(ids)
+    expect(next.fields.find(f => f.id === 'name')?.required).toBe(true)
+    expect(next.fields.find(f => f.id === 'comment')?.extra).toBe(true)
+  }
+  expect(order('name', 'phone')).toEqual({ ops: [] })
+  for (const ids of [['phone'], ['phone', 'tax', 'name'], ['name', 'name'], ['name', 'phone', 'comment'],
+    ['name', 'site', 'phone', 'tax'], ['name', 'phone', 'unknown'], ['name', 'phone', '__proto__']]) {
+    expect(order(...ids)).toEqual({ error: 'operations' })
+  }
+  expect(parseLiveReply(initialLayout(), '{"order":["comment","phone","name"]}')).toEqual({ error: 'operations' })
+  expect(parseLiveReply(initialLayout(), '{"order":[],"ops":[]}')).toEqual({ error: 'format' })
+})

@@ -62,7 +62,7 @@ function describe(before: Layout, ops: string[]): Step[] {
     const snapshot = revise(current, [op])
     if (serializeLayout(snapshot) !== serializeLayout(current)) {
       const title = anchor
-        ? labels[target] + (action === 'before' ? ' перед ' : ' после ') + '«' + labels[anchor] + '»'
+        ? 'Порядок · ' + (action === 'before' ? [labels[target], labels[anchor]] : [labels[anchor], labels[target]]).join(' → ')
         : actions[action] + ' · ' + labels[target]
       steps.push({ title, snapshot })
     }
