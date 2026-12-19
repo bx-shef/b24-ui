@@ -37,7 +37,7 @@ const heading = ref<HTMLElement>()
 async function go(to: number) {
   level.value = to
   await nextTick()
-  if (matchMedia('(width < 768px)').matches) heading.value?.focus()
+  if (matchMedia('(width < 48rem)').matches) heading.value?.focus()
 }
 const groups = ['Новости', 'Работа']
 const group = ref('Новости')

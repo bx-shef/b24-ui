@@ -37,7 +37,6 @@ try {
   for (const { id } of patterns) {
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 800 })
-      if (id === 'voice' && width === 390) await page.clock.install()
       await page.goto('http://play.test/')
       await page.evaluate(async (name) => {
         window.process = { env: { NODE_ENV: 'production' } }
@@ -105,17 +104,21 @@ try {
           await page.getByText(/Роль · Привет/).first().waitFor()
           break
         case 'voice': {
+          const at = time => page.evaluate((ms) => {
+            performance.now = () => ms
+          }, time)
+          await at(0)
           await click('Имитировать запись')
-          await page.clock.fastForward(2200)
+          await at(2200)
           await click('Пауза')
-          const paused = await page.locator('p').last().textContent()
-          assert.ok(Number.parseInt(paused, 10) >= 2)
-          await page.clock.fastForward(5000)
-          assert.equal(await page.locator('p').last().textContent(), paused)
+          const elapsed = page.getByText(/^\d+ с$/)
+          assert.equal(await elapsed.textContent(), '2 с')
+          await at(7200)
+          assert.equal(await elapsed.textContent(), '2 с')
           await click('Продолжить')
-          await page.clock.fastForward(1200)
+          await at(8400)
           await click('Стоп')
-          assert.ok(Number.parseInt(await page.locator('p').last().textContent(), 10) > Number.parseInt(paused, 10))
+          assert.equal(await elapsed.textContent(), '3 с')
           await page.getByText('Проверка', { exact: true }).waitFor()
           await click('Вставить текст')
           await click('Отменить вставку')
