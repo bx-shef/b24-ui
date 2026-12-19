@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
 import { withoutBase, withoutTrailingSlash } from 'ufo'
@@ -387,6 +387,14 @@ export default defineNuxtConfig({
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
     playAiEnabled: true,
+    playSkills: {
+      nuxt: readFileSync(resolve('../skills/b24-ui-nuxt/SKILL.md'), 'utf8')
+        .split('## Основные правила')[1]?.split('## ')[0]?.split('\n').filter(line => /^[245]\./.test(line)).join('\n') ?? '',
+      review: readFileSync(resolve('../skills/b24-ui-design-review/references/checklist.md'), 'utf8')
+        .split(/^## /m).filter(section => /^(?:[13-8]|10)\. /.test(section))
+        .flatMap(section => section.split('\n').filter(line => line.startsWith('- [ ]') && line.length <= 120))
+        .join('\n')
+    },
     playComponentNames: readdirSync(resolve('../src/runtime/components'))
       .filter(file => /^[A-Z][a-zA-Z0-9]*\.vue$/.test(file))
       .map(file => file.slice(0, -4)),
