@@ -1,6 +1,7 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
 import { hotPreview } from './playHot'
+import PlayNotice from './components/PlayNotice.vue'
 import PlayChat from './components/PlayChat.vue'
 import { prepareChange, type Suggestion } from './playEditor'
 import { describeExample } from './playExample'
@@ -287,6 +288,7 @@ const previewOptions = {
   <B24App :locale="ru">
     <div class="flex h-dvh">
       <div class="min-w-0 flex flex-1 flex-col">
+        <PlayNotice v-if="chat.enabled" />
         <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
           <template #left>
             <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
@@ -295,7 +297,6 @@ const previewOptions = {
           </template>
 
           <template #right>
-            <a href="?studio=company" target="_blank" rel="noopener" class="text-sm whitespace-nowrap font-medium" aria-label="Живая форма"><span class="hidden sm:inline">Живая </span>форма</a>
             <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
               <B24Button
                 aria-label="Поделиться ссылкой"

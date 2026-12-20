@@ -4,6 +4,7 @@ import { useClipboard, useEventListener } from '@vueuse/core'
 import { useStore, File, compileFile } from '@vue/repl'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import { initialLayout, labels, type Key, parseLayout, revise, samples, serializeLayout, type Layout } from '../../../../docs/utils/liveForm'
+import PlayNotice from './PlayNotice.vue'
 import CompanyForm from './CompanyForm.vue'
 import source from './CompanyForm.vue?raw'
 
@@ -276,6 +277,7 @@ async function run(text: string) {
 <template>
   <B24App :locale="ru">
     <div class="studio flex h-dvh flex-col">
+      <PlayNotice />
       <header class="flex flex-wrap items-center gap-2 border-b border-default p-3">
         <a href="./" target="_blank" rel="noopener" class="font-semibold">B24 UI / Play</a>
         <span class="mr-auto text-sm text-description">Живая форма</span>
