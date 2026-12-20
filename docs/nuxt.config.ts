@@ -390,6 +390,7 @@ export default defineNuxtConfig({
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
     playAiEnabled: true,
+    playModel: '',
     playSkills: {
       air: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),
       nuxt: readFileSync(resolve('../skills/b24-ui-nuxt/SKILL.md'), 'utf8')

@@ -83,7 +83,7 @@ async function playTools() {
   return { definitions, run }
 }
 
-export async function completePlay(config: { model: string, apiKey: string, baseURL: string }, messages: unknown[], withTools: boolean, signal: AbortSignal, charge: () => void) {
+export async function completePlay(config: { model: string, apiKey: string, baseURL: string, thinking?: { type: 'disabled' }, onModel?: (model: unknown) => void }, messages: unknown[], withTools: boolean, signal: AbortSignal, charge: () => void) {
   const tools = withTools ? await playTools() : undefined
   let remaining = 3
   for (let step = 0; step <= 2; step++) {
@@ -97,11 +97,13 @@ export async function completePlay(config: { model: string, apiKey: string, base
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${config.apiKey}` },
       body: JSON.stringify({
         model: config.model, messages, tools: enabled ? tools.definitions : undefined,
-        response_format: { type: 'json_object' }, max_tokens: 4096
+        response_format: { type: 'json_object' }, max_tokens: 4096,
+        thinking: config.thinking
       })
     })
     if (!response.ok) throw new Error('Model unavailable')
     const result = await response.json()
+    config.onModel?.(result.model)
     const message = result.choices[0].message
     if (!message.tool_calls?.length) return message.content as string
     if (!enabled || !Array.isArray(message.tool_calls)) break

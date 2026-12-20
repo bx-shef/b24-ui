@@ -3,14 +3,20 @@ import { liveCorrection, liveInstructions, parseLayout, parseLiveReply, revise }
 import { airLibrary } from '../../utils/airLibrary'
 import { airFacts, airInstructions, namedStarter, searchAir } from '../../../utils/air'
 import { completePlay, sdkReference, toolInstructions } from '../../utils/playTools'
-import { chatConfig, playSkills, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
+import { playChatConfig, playSkills, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
 import { CatalogLimitError, availableTags, resolveCatalog, playDocs, referenceInstructions } from '../../utils/playDocs'
 import { chatRateLimiter, clientAddress, readJsonLimited } from '../../utils/chatGuard'
-import { artworkInstructions, explainInstructions, playInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
+import { artworkInstructions, explainInstructions, playInstructions, playTaskInstructions, playRequest, renderPlayAnswer } from '../../utils/playAssistant'
 
 export default defineEventHandler(async (event) => {
   if (!playEnabled(event)) throw createError({ statusCode: 404 })
-  const chat = chatConfig(event)
+  const chat = {
+    ...playChatConfig(event),
+    thinking: { type: 'disabled' as const },
+    onModel(model: unknown) {
+      if (model === 'deepseek-v4-pro' || model === 'deepseek-flash') setResponseHeader(event, 'x-play-model', model)
+    }
+  }
   const vision = playVisionConfig(event)
   if (!chat.enabled && !vision.enabled) throw createError({ statusCode: 404 })
   if (getRequestHeader(event, 'content-type')?.split(';')[0] !== 'application/json') throw createError({ statusCode: 415 })
@@ -114,6 +120,7 @@ export default defineEventHandler(async (event) => {
     const artwork = !input.explain && !input.image && /svg|рису|нарис|иллюстрац|анимац|персонаж/i.test(input.prompt)
     const instructions = [
       input.explain ? explainInstructions : playInstructions + '\nКаталог: ' + availableTags().join(' '),
+      playTaskInstructions(create, review, input.explain),
       skills.nuxt, review ? skills.review : '', airInstructions(matches, create), toolInstructions, referenceInstructions,
       sdk || input.image ? '' : airFacts(input.tags),
       artwork ? artworkInstructions : '',
