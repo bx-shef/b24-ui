@@ -342,7 +342,7 @@ async function send(question?: string) {
   }
   const text = question || draft || 'Собери интерфейс по скриншоту'
   const baseTask = followUp ? ('Выполни предложение по текущему коду. ' + (suggestion.value!.artwork ? 'Контекст SVG. ' : '') + suggestion.value!.text).slice(0, 1700) : text
-  const task = focus ? ('Выбран ' + focus.component + ', index ' + focus.index + ' с нуля среди всех ' + focus.component + (explain ? '. ' : '. Правь только его через одну ops.set, adapt или convert с этим index. ') + baseTask) : baseTask
+  const task = focus ? ('Выбран ' + focus.component + ', index ' + focus.index + ' с нуля среди всех ' + focus.component + (explain ? '. ' : '. Правь только его через одну ops.set, adapt, promoActions или convert с этим index. ') + baseTask) : baseTask
   if (task.length > 2000) {
     error.value = 'Сократите запрос с учётом выбранного компонента.'
     return
@@ -413,7 +413,7 @@ async function send(question?: string) {
           const revision = { before, after, restart, targets, task: text }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot', 'convert'].includes(op.op))) proposal.value = revision
+          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
           else {
             request.value = undefined
             await apply(revision)
