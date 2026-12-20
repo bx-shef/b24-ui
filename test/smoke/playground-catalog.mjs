@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
-import { inflateSync } from 'node:zlib'
+import { deflateSync, inflateSync } from 'node:zlib'
 import { checkRenderedContrast } from './playground-contrast.mjs'
 
 const require = createRequire(import.meta.url)
@@ -19,7 +19,7 @@ const seen = new Set()
 const failures = []
 let skipped = 0
 
-async function checkPreview(url) {
+async function checkPreview(url, expected) {
   const preview = await context.newPage()
   try {
     const files = JSON.parse(inflateSync(Buffer.from(url.hash.slice(1), 'base64')))
@@ -35,6 +35,7 @@ async function checkPreview(url) {
     // Vue reports some setup/async errors after mount.
     await preview.waitForTimeout(350)
     if (await error.isVisible()) throw new Error(await error.textContent())
+    if (expected) await frame.getByText(expected, { exact: true }).waitFor({ state: 'visible' })
     const loaded = await preview.locator('.CodeMirror').first().evaluate(element => element.CodeMirror.getValue())
     if (loaded.trim() !== code.trim()) throw new Error('Editor did not load the linked example')
   } finally {
@@ -48,6 +49,25 @@ try {
       await checkRenderedContrast(browser, site)
     } catch (error) {
       failures.push(`Rendered contrast: ${error.message}`)
+    }
+    // #558: @vue/repl compiles these two sections independently. Both use
+    // optional chaining and nullish coalescing, then share one module scope.
+    try {
+      const code = `<script setup lang="ts">
+class Sample {
+  constructor(public n: number) {}
+  value = this.n + 1
+}
+const sample = new Sample(4)
+const item: { name?: string } = {}
+const prefix = item?.name ?? 'Form'
+</script>
+<template><p>{{ prefix }} {{ item?.name ?? 'ready' }} {{ sample.value }}</p></template>`
+      const url = new URL('play/', site)
+      url.hash = deflateSync(JSON.stringify({ 'App.vue': code }), { level: 9 }).toString('base64')
+      await checkPreview(url, 'Form ready 5')
+    } catch (error) {
+      failures.push(`Native expressions: ${error.message}`)
     }
   }
 
