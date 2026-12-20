@@ -5,6 +5,7 @@ import { icons as bx24 } from '@bxshefby/icons-json'
 import bitrix24UIPluginVite from '@bxshefby/b24ui-nuxt/vite'
 import { vueOverrides } from './vue-overrides'
 import { isolatePreview } from './preview-isolation'
+import { nativeExpressions } from './native-expressions'
 
 const replIcons = Object.fromEntries([
   'outline-copy', 'outline-circle-check', 'outline-microphone-on', 'outline-stop-l', 'outline-share', 'outline-ai-stars', 'outline-close-chat', 'outline-trashcan', 'outline-complete-task-list'
@@ -24,6 +25,7 @@ export default defineConfig({
   plugins: [
     vueOverrides(),
     isolatePreview(),
+    nativeExpressions(),
     vue(),
     bitrix24UIPluginVite({
       router: false,
