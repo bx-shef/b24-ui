@@ -4,15 +4,20 @@ import { deflateSync, inflateSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
+import { createJiti } from 'jiti'
+
+const { buildAir } = createJiti(import.meta.url)('../docs/utils/buildAir.ts')
+const { patterns } = buildAir('skills/b24-ui-air/references')
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
 try {
-  for (const width of [1440, 390]) {
-    const mobile = width === 390
+  for (const width of [390, 767, 768, 1440]) {
+    const mobile = width < 1280
     const p = await b.newPage({ viewport: { width, height: 840 }, reducedMotion: mobile ? 'reduce' : 'no-preference' })
     const errors = []
     p.on('pageerror', e => errors.push(e.message))
     p.setDefaultTimeout(10000)
     let calls = 0
+    let reply
     await p.route('**/*', async (route) => {
       const req = route.request()
       const u = new URL(req.url())
@@ -24,7 +29,7 @@ try {
         if (req.method() === 'GET') return route.fulfill({ json: { enabled: true, vision: false } })
         calls++
         assert.doesNotMatch(req.postData(), /local-271/)
-        return route.fulfill({ json: { message: 'Подсказка', changes: [{ component: 'B24Input', field: 'placeholder', from: 'Имя', value: 'Новое имя' }] } })
+        return route.fulfill({ json: { message: 'Подсказка', ...reply || { changes: [{ component: 'B24Input', field: 'placeholder', from: 'Имя', value: 'Новое имя' }] } } })
       }
       if (!u.pathname.startsWith('/play/')) return route.abort()
       const body = readFileSync('playgrounds/repl/dist/' + (u.pathname.slice(6) || 'index.html'))
@@ -62,6 +67,107 @@ const text = ref('')
     assert.equal(await handle.evaluate(el => el.isConnected && el.value), 'local-271')
     assert.equal(app(), code)
     assert.equal(calls, 1)
+    const toggle = p.locator('#play-chat-toggle')
+    const open = async () => {
+      if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
+      await p.locator('textarea[aria-label="Запрос"]:visible').first().waitFor()
+    }
+    const button = name => p.getByRole('button', { name, exact: true }).first()
+    const fixture = async (link) => {
+      await p.goto('about:blank')
+      await p.goto('https://example.test' + link.replace('/play/', '/play/?view=preview'), { waitUntil: 'domcontentloaded' })
+    }
+    const buttons = '<template><B24Button label="OK" /><B24Button label="OK" /></template>'
+    await fixture('/play/#' + deflateSync(JSON.stringify({ 'App.vue': buttons }), { level: 9 }).toString('base64'))
+    const second = frame.getByText('OK', { exact: true }).nth(1)
+    await second.waitFor()
+    await open()
+    const pick = button('Указать в примере')
+    await pick.click()
+    await p.getByText('Выберите компонент в примере').waitFor()
+    await p.keyboard.press('Escape')
+    await pick.click()
+    await p.getByText('Выберите компонент в примере').waitFor()
+    await second.click()
+    await p.getByText(/B24Button №2/).filter({ visible: true }).first().waitFor()
+    reply = { ops: [{ op: 'set', component: 'B24Button', index: 1, attributes: { label: 'label="Да"' } }] }
+    await send('Измени подпись')
+    await frame.getByText('Да', { exact: true }).waitFor()
+    assert.equal(app(), buttons.replace('OK" /></template>', 'Да" /></template>'))
+    await open()
+    await button('Отменить').click()
+    await second.waitFor()
+    assert.equal(app(), buttons)
+    await open()
+    const select = p.getByRole('combobox', { name: 'Компонент для правки' }).filter({ visible: true }).first()
+    await select.focus()
+    await p.keyboard.press('Enter')
+    await p.getByRole('option').first().and(p.locator('[data-highlighted]')).waitFor()
+    await p.keyboard.press('End')
+    await p.getByRole('option').last().and(p.locator('[data-highlighted]')).waitFor()
+    await p.keyboard.press('Enter')
+    await p.getByText(/B24Button №2/).filter({ visible: true }).first().waitFor()
+    await p.getByRole('listbox').waitFor({ state: 'hidden' })
+    await select.filter({ hasText: '№2' }).waitFor()
+    assert.match(await select.textContent(), /№2/)
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    console.log('picker', width)
+    for (const id of ['directory', 'sidepanel']) {
+      const directory = id === 'directory'
+      await fixture(patterns.find(pattern => pattern.id === id).link)
+      const text = name => frame.getByText(name, { exact: true }).first()
+      const from = directory ? 'Изменить порядок' : 'Правила заказа'
+      const value = 'Новая подпись'
+      const node = directory ? frame.getByRole('textbox') : frame.getByRole('switch').first()
+      if (directory) {
+        await node.fill('а')
+        await text(from).click()
+        await text('Василёк').click()
+        await text('Назад').click()
+      } else {
+        await text('Открыть правила').click()
+        await text('Изменить').click()
+        await text('Поднять «Согласование»').click()
+      }
+      const handle = await node.elementHandle()
+      await handle.evaluate(el => el.focus())
+      // Constrain a real scrolling container even on a tall viewport.
+      const scroll = await handle.evaluateHandle((el) => {
+        const container = el.closest('[role="dialog"]') || el.parentElement.parentElement.parentElement
+        container.style.height = '52px'
+        container.style.overflow = 'auto'
+        container.scrollTop = 13
+        return container
+      })
+      const position = await scroll.evaluate(el => el.scrollTop)
+      assert.ok(position > 0)
+      const check = async () => {
+        await handle.evaluate(el => el.ownerDocument.defaultView.focus())
+        assert.equal(await scroll.evaluate(el => el.scrollTop), position)
+        assert.ok(await handle.evaluate(el => el.isConnected && el.ownerDocument.activeElement === el))
+        if (directory) {
+          assert.equal(await node.inputValue(), 'а')
+          assert.equal(await frame.locator('tbody button').first().getAttribute('aria-pressed'), 'true')
+          assert.equal((await frame.locator('tbody button').first().textContent()).trim(), 'Василёк')
+        } else {
+          assert.equal(await node.getAttribute('aria-checked'), 'false')
+          assert.ok(await frame.getByRole('dialog').isVisible())
+        }
+      }
+      await check()
+      await open()
+      reply = { changes: [{ component: directory ? 'B24Button' : 'B24Slideover', field: directory ? 'label' : 'title', from, value }] }
+      await send('Смени подпись')
+      for (const [caption, action] of [[value], [from, 'Отменить'], [value, 'Повторить']]) {
+        if (action) {
+          await open()
+          await button(action).click()
+        }
+        await text(caption).waitFor()
+        await check()
+      }
+      console.log(id, width)
+    }
     assert.deepEqual(errors, [])
     await p.close()
     console.log('OK', width)

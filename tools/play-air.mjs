@@ -70,6 +70,29 @@ try {
           assert.equal(await page.getByRole('switch').first().getAttribute('aria-checked'), 'true')
           break
         }
+        case 'company': {
+          const phone = page.locator('form input:not([required])')
+          await phone.fill('local-271')
+          await click('Поменять порядок')
+          assert.equal(await page.locator('form input').first().inputValue(), 'local-271')
+          await click('Проверить')
+          await page.getByText('Введите название').first().waitFor()
+          assert.ok(await page.locator('input[required]').evaluate(el => el === document.activeElement))
+          break
+        }
+        case 'directory': {
+          const filter = page.getByRole('textbox')
+          await filter.fill('а')
+          await click('Изменить порядок')
+          await click('Василёк')
+          await click('Назад')
+          assert.equal(await page.locator('tbody button').first().getAttribute('aria-pressed'), 'true')
+          assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Василёк')
+          await filter.fill('нет такой компании')
+          await click('Нет совпадений. Сбросить поиск')
+          assert.equal(await filter.inputValue(), '')
+          break
+        }
         case 'catalog':
           await click('Каталог')
           await page.getByPlaceholder('Поиск').fill('Поч')

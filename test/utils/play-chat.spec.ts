@@ -14,6 +14,7 @@ function mountChat(code: string) {
         },
         ChatPromptSubmit: { props: ['disabled', 'status'], template: `<button v-if="status === 'submitted'" type="button" @click="$emit('stop')">Стоп</button><button v-else :disabled="disabled">Отправить</button>` },
         Button: { props: ['label', 'disabled'], template: '<button :disabled="disabled">{{ label }}</button>' },
+        Select: { template: '<button @click="$emit(\'update:modelValue\', \'10\')">Цель</button>' },
         Tooltip: true
       }
     }
@@ -277,6 +278,22 @@ it('retains undo and redo direction across restart confirmation', async () => {
     expect(chat.emitted('apply')).toHaveLength(2)
     await send('Примени')
     expect(chat.emitted('apply')).toEqual([['after'], ['before'], ['after']])
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('blocks stale selection even when the edit does not shift the offset', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'))
+  const chat = mountChat('<template><B24Button label="OK" /></template>')
+  try {
+    await chat.setProps({ choices: [{ component: 'B24Button', offset: 10, index: 0, label: 'OK', repeated: false }] })
+    await chat.findAll('button').find(b => b.text() === 'Цель')!.trigger('click')
+    await chat.setProps({ code: '<template><B24Button label="Да" /></template>' })
+    expect(chat.text()).toContain('Выберите компонент заново')
+    await chat.get('textarea').setValue('Измени подпись')
+    await chat.get('form').trigger('submit')
+    expect(request).not.toHaveBeenCalled()
   } finally {
     chat.unmount()
   }

@@ -4,6 +4,7 @@ import { useClipboard, useEventListener } from '@vueuse/core'
 import { useStore, File, compileFile } from '@vue/repl'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import { initialLayout, labels, type Key, parseLayout, revise, samples, serializeLayout, type Layout } from '../../../../docs/utils/liveForm'
+import { needsOrderReview } from '../../../../docs/utils/liveIntent'
 import PlayNotice from './PlayNotice.vue'
 import CompanyForm from './CompanyForm.vue'
 import source from './CompanyForm.vue?raw'
@@ -249,9 +250,9 @@ async function run(text: string) {
       const uncertain = /(?:^|\s)(?:не|без|или|кроме|удали|убери|и|а|затем|потом|после этого|также|ещё|еще)\s|[,;]|^(?:как|почему|что|зачем|можно ли) /i.test(task)
         || (task.endsWith('?') && !/^можешь /i.test(task))
         || (before.fields.some(f => f.id === 'mobile') && /телефон/i.test(task))
-      if (!local && (ops.length > 1 || uncertain)) {
+      if (!local && (ops.length > 1 || uncertain || needsOrderReview(before, task, ops))) {
         proposal.value = { before, next, steps }
-        const fields = next.fields.map(f => f.label + (f.required ? ' *' : '') + (f.extra ? ' (доп.)' : ''))
+        const fields = [...next.fields].sort((a, b) => Number(a.extra) - Number(b.extra)).map(f => f.label + (f.required ? ' *' : '') + (f.extra ? ' (доп.)' : ''))
         status.value = 'Предлагаю такой порядок (* — обязательное поле): ' + fields.join(', ')
           + '. Панель ' + (next.wide ? 'широкая' : 'обычная') + ', список ' + (next.list ? next.filter ? 'с поиском' : 'без поиска' : 'скрыт')
           + ', промо ' + (next.promo ? 'включено' : 'выключено') + '. Напишите «да» или уточните запрос.'

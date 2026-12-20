@@ -126,3 +126,9 @@ export function parseLiveReply(layout: Layout, raw: unknown) {
     return { error: 'operations' } as const
   }
 }
+
+export function liveCorrection(error: 'format' | 'operations') {
+  return error === 'format'
+    ? 'Верни один JSON с единственным ключом order для порядка основных полей или ops для остальных правок.'
+    : 'Проверь состав и порядок. Для одной вставки или перестановки верни order со всеми id из mainOrder в новом порядке плюс id нового поля при вставке. Сохрани все существующие поля. Если нельзя выполнить всё, верни {"ops":[]}.'
+}

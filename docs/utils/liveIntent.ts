@@ -4,7 +4,7 @@ import type { Key, Layout } from './liveForm'
 // Never take a recognised fragment out of a longer unsupported command.
 const fields: [Key, RegExp][] = [
   ['name', /^названи(?:[еяю]|ем)(?: компании)?$/],
-  ['phone', /^телефон(?:а|ом|у)?$/],
+  ['phone', /^(?:контактн(?:ый|ого|ым) )?телефон(?:а|ом|у)?$/],
   ['mobile', /^мобильн(?:ый|ого|ым) телефон(?:а|ом)?$/],
   ['email', /^адрес электронной почты$|^(?:(?:рабочую|рабочая|рабочей|электронную|электронная|электронной) )?почт(?:[уаые]|ой)$|^e-?mail$/],
   ['tax', /^инн$/],
@@ -16,6 +16,22 @@ const fields: [Key, RegExp][] = [
 
 function field(text: string) {
   return fields.find(([, pattern]) => pattern.test(text.replace(/^(?:поле|реквизит) /, '')))?.[0]
+}
+
+// In “A follows a new B” the existing A is the anchor. Reversing
+// the operation lets us insert B without inventing a missing anchor.
+function relation(text: string, known: Set<string>) {
+  const match = text.match(/^(?:пусть )?(.+?) (?:(?:идет|стоит|следует) )?(?:(?:сразу|непосредственно) )?(за|перед) (.+)$/)
+  if (!match) return
+  const left = field(match[1]!)
+  const right = field(match[3]!.replace(/^нов(?:ой|ым) /, ''))
+  if (!left || !right) return
+  const after = match[2] === 'за'
+  if (/^нов(?:ой|ым) /.test(match[3]!)) {
+    if (!known.has(left) || known.has(right)) return ''
+    return [after ? 'before' : 'after', right, left].join(' ')
+  }
+  return [after ? 'after' : 'before', left, right].join(' ')
 }
 
 function clause(text: string) {
@@ -70,7 +86,8 @@ export function liveIntent(layout: Layout, prompt: string): string[] | undefined
   for (const part of text.split(/, ?(?:(?:и|затем|потом) )?| и | затем | потом /)) {
     if (known.has('phone') && known.has('mobile') && /телефон/.test(part) && !/мобильн/.test(part)) return []
     const normalized = part.replace(/^(.+?) (поставь|помести|перенеси|перемести|добавь|вставь) ((?:сразу )?(?:после|перед|под|над|выше|ниже) .+)$/, '$2 $1 $3')
-    const op = clause(normalized)
+    const op = relation(normalized, known) ?? clause(normalized)
+    if (op === '') return []
     if (!op) {
       freeForm = true
       continue
@@ -85,4 +102,13 @@ export function liveIntent(layout: Layout, prompt: string): string[] | undefined
   }
   if (freeForm) return undefined
   return result.length > 12 ? [] : result
+}
+
+// Also verify at the point of application. A valid provider operation can
+// have the opposite meaning. Unknown positions require a visible proposal.
+export function needsOrderReview(layout: Layout, prompt: string, ops: string[]) {
+  const expected = liveIntent(layout, prompt)
+  if (expected !== undefined) return JSON.stringify(expected) !== JSON.stringify(ops)
+  return ops.some(op => /^(?:before|after|add) /.test(op))
+    || /(?:^|\s)(?:за|перед|после|между|выше|ниже|под|над)(?:\s|$)/i.test(prompt)
 }

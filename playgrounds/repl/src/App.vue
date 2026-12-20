@@ -1,5 +1,6 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
+import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
 import PlayNotice from './components/PlayNotice.vue'
 import PlayChat from './components/PlayChat.vue'
@@ -65,7 +66,7 @@ const builtinImportMap = computed(() => ({
 
 const store = useStore(
   {
-    sfcOptions: ref({ script: { inlineTemplate: false } }),
+    sfcOptions: ref({ script: { inlineTemplate: false }, template: { compilerOptions: { nodeTransforms: [markTarget] } } }),
     builtinImportMap,
     vueVersion,
     showOutput: ref(new URLSearchParams(location.search).get('view') === 'preview'),
@@ -211,6 +212,8 @@ useEventListener(window, 'keydown', (event) => {
   }
 })
 const code = computed(() => store.files[store.mainFile]?.code ?? '')
+const picking = ref(false)
+const choices = computed(() => code.value.length <= 20000 ? targets(store.compiler.parse(code.value)) : [])
 const example = computed(() => open.value && code.value.length <= 20000 ? describeExample(store.compiler.parse(code.value)) : undefined)
 fetch('../api/ai/play').then(async (response) => {
   if (response.ok) chat.value = await response.json()
@@ -224,8 +227,8 @@ function synchronized() {
   return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
 }
 
-async function prepare(before: string, result: Suggestion) {
-  const next = prepareChange(store.compiler, before, result)
+async function prepare(before: string, result: Suggestion, selected?: Target) {
+  const next = prepareChange(store.compiler, before, result, selected)
   // Compile with the same virtual files, script options and styles as the editor.
   const draft = { ...store, errors: [] }
   const errors = await compileFile(draft, new File(store.mainFile, next))
@@ -269,6 +272,7 @@ function initPreviewStorage() {
 
 const previewOptions = {
   headHTML: [
+    `<script>(${installPicker.toString()})()<\/script>`,
     `<script>(${initPreviewStorage.toString()})()<\/script>`,
     '<script>window.__VUE_PROD_DEVTOOLS__=false<\/script>',
     '<link rel="stylesheet" href="./bitrix24-b24ui.css">',
@@ -288,7 +292,11 @@ const previewOptions = {
   <B24App :locale="ru">
     <div class="flex h-dvh">
       <div class="min-w-0 flex flex-1 flex-col">
-        <PlayNotice v-if="chat.enabled" />
+        <div v-if="picking" role="status" class="flex items-center justify-center gap-2 p-2 text-sm">
+          Выберите компонент в примере
+          <B24Button size="sm" label="Отмена" @click="picking = false" />
+        </div>
+        <PlayNotice v-else-if="chat.enabled" />
         <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
           <template #left>
             <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
@@ -382,6 +390,8 @@ const previewOptions = {
         id="play-chat"
         ref="assistant"
         v-model:open="open"
+        v-model:picking="picking"
+        :choices="choices"
         :code="code"
         :example="example"
         :prepare="prepare"
@@ -389,6 +399,7 @@ const previewOptions = {
         :synchronized="synchronized"
         :initial="!hasInitialHash && code === defaultCode"
         :vision="chat.vision"
+        @preview="store.showOutput = true"
         @apply="apply"
       />
     </div>

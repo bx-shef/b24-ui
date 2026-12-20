@@ -27,10 +27,12 @@ describe('Air in Play', () => {
 
   it.each(patterns)('compiles $id from the same source as its share link', (pattern) => {
     const { code, link, id, checks } = pattern
+    const bytes = Buffer.from(link.split('#')[1]!, 'base64')
+    expect(bytes.readUInt16BE(0)).toBe(0x78DA)
     expect(new Set(checks).size).toBe(10)
     expect(checks.every(line => line.includes(' → '))).toBe(true)
     expect(searchAir(patterns, id)[0]?.id).toBe(id)
-    expect(JSON.parse(inflateSync(Buffer.from(link.split('#')[1]!, 'base64')).toString())).toEqual({ 'App.vue': code })
+    expect(JSON.parse(inflateSync(bytes).toString())).toEqual({ 'App.vue': code })
     const { descriptor, errors } = parse(code)
     expect(errors).toEqual([])
     expect(compileScript(descriptor, { id, inlineTemplate: true }).content).toContain('setup')

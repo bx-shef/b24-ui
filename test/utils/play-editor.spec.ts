@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { targets } from '../../playgrounds/repl/src/playTarget'
 import * as compiler from 'vue/compiler-sfc'
 import { difference, playOffer, prepareChange } from '../../playgrounds/repl/src/playEditor'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
@@ -86,4 +87,23 @@ it('clears only a literal icon size when switching to responsive classes', () =>
   expect(after).toContain('<B24Button size="sm" />')
   expect(() => prepareChange(compiler, before.replace(':size', 'si-ze'), response)).toThrow()
   expect(() => prepareChange(compiler, before.replace('256', 'settings.size'), response)).toThrow()
+})
+
+describe('Play selection', () => {
+  const code = '<template><B24Button label="OK" /><div><B24Button label="OK" /></div></template>'
+  const second = targets(compiler.parse(code))[1]!
+  const op = { op: 'set' as const, component: 'B24Button', attributes: { label: 'label="Да"' } }
+  it('scopes a single edit to a source node, including duplicate labels', () => {
+    expect(second.index).toBe(1)
+    const expected = code.replace('"OK" /></div>', '"Да" /></div>')
+    expect(prepareChange(compiler, code, { ops: [op] }, second)).toBe(expected)
+    expect(prepareChange(compiler, code, { changes: [{ ...rename, from: 'OK', value: 'Да' }] }, second)).toBe(expected)
+    expect(targets(compiler.parse('<template><div v-for="x in xs"><B24Button /></div></template>'))[0]?.repeated).toBe(true)
+  })
+  it('rejects stale offsets, contradictory targets, extra edits and replacement', () => {
+    expect(() => prepareChange(compiler, ' ' + code, { ops: [op] }, second)).toThrow()
+    for (const result of [{ ops: [{ ...op, index: 0 }] }, { ops: [{ ...op, target: 'Отмена' }] }, { ops: [op, op] }, { code }]) {
+      expect(() => prepareChange(compiler, code, result, second)).toThrow()
+    }
+  })
 })

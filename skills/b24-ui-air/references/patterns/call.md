@@ -59,7 +59,7 @@ onUnmounted(() => clearInterval(timer))
 <template>
   <section class="flex flex-col max-h-[90dvh] gap-2 p-2">
     <nav class="flex flex-wrap gap-2">
-      <B24Button label="Резюме" @click="follow = false; body?.scrollTo(0, 0)" />
+      <B24Button label="Резюме" @click="follow = false; body && body.scrollTo(0, 0)" />
       <B24Button label="Реплики" @click="transcript.open = true; transcript.scrollIntoView({ block: 'nearest' })" />
     </nav>
     <div ref="body" class="overflow-auto space-y-3" tabindex="0" @scroll="onScroll" @wheel="follow = false" @touchmove="follow = false" @keydown="follow = false">
