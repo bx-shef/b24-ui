@@ -1,5 +1,5 @@
 import { auditFrame } from '../../../utils/frameIntent'
-import { frameInstructions, fromFrame, readFrame } from '../../utils/playFrame'
+import { checkFrameWindows, frameBuildInstructions, frameInstructions, fromFrame, readFrame } from '../../utils/playFrame'
 import { checkReview, renderScreen, screenFor, screenInstructions, verifyInstructions } from '../../utils/playWorkflow'
 import { liveIntent } from '../../../utils/liveIntent'
 import { liveCorrection, liveInstructions, parseLayout, parseLiveReply, revise } from '../../../utils/liveForm'
@@ -158,8 +158,8 @@ export default defineEventHandler(async (event) => {
               ]
             : [])
         ].join('\n')
-    const frameBuild = create && input.image && !screen && /^(?:собери|создай|повтори|воссоздай|build|create)\s/i.test(input.prompt.trim())
-    const buildHint = frameBuild ? 'Обязательны message и items. Сначала собери главное окно, затем доступные детали. Используй короткие формы, если не уверен в API. Фон портала вторичен. Укажи упрощения.' : ''
+    const frameBuild = !!(create && input.image && !screen)
+    const buildHint = frameBuild ? frameBuildInstructions : ''
     const messages: unknown[] = [{ role: 'system', content: [buildHint, instructions].filter(Boolean).join('\n') }, { role: 'user', content }]
     phase = 'provider'
     const raw = await completePlay(chat, messages, !screen && !input.verify && !simpleEdit && !sdk, signal, charge)
@@ -168,6 +168,7 @@ export default defineEventHandler(async (event) => {
       if (typeof text !== 'string' || text.length > 30000) throw new Error('Invalid response')
       if (screen) return renderScreen(screen, skills.screens, text)
       const payload = JSON.parse(text)
+      if (frameBuild) checkFrameWindows(payload?.items)
       if (frameAudit) return renderPlayAnswer(text, true)
       if (input.verify) {
         checkReview(payload)
@@ -177,7 +178,7 @@ export default defineEventHandler(async (event) => {
       phase = 'catalog'
       const api = input.explain ? undefined : await resolveCatalog(text, signal)
       phase = 'validation'
-      const result = renderPlayAnswer(text, input.explain, api, input.code, create ? matches : [])
+      const result = renderPlayAnswer(text, input.explain, api, input.code, create ? matches : [], frameBuild)
       if (frameBuild && !result.code) {
         throw new Error('Нужен макет. Верни message и items из коротких форм, без произвольного кода')
       }

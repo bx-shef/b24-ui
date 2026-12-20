@@ -2,7 +2,7 @@ import { auditFrame } from '../../docs/utils/frameIntent'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
-import { readFrame } from '../../docs/server/utils/playFrame'
+import { checkFrameWindows, readFrame } from '../../docs/server/utils/playFrame'
 import { renderScreen, screenFor, checkReview } from '../../docs/server/utils/playWorkflow'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 import { prepareChange } from '../../playgrounds/repl/src/playEditor'
@@ -50,6 +50,42 @@ describe('Play draft', () => {
     expect(code).toContain('Склад')
     expect(code).toContain('>Проекты<')
     expect(compiler.compileScript(compiler.parse(code).descriptor, { id: 'air', inlineTemplate: true }).content).toContain('Проекты')
+  })
+
+  it('keeps only usable regions and rejects a field used as a dialog trigger', () => {
+    const good = { role: 'окно', box: [0, 0, 1000, 1000] }
+    const raw = JSON.stringify({ regions: [good, { ...good, text: ['bad'] }] })
+    expect(readFrame('```json\n' + raw + '\n```').missing).toBe(1)
+    const body = [{ type: 'text', label: 'Тело' }]
+    const button = { type: 'button', label: 'Показать' }
+    for (const bad of [{ component: 'B24Input' }, { ...button, component: 'B24Input' }, { component: 'B24Button', props: { label: 'Показать', disabled: true } }]) {
+      expect(() => checkFrameWindows([{ component: 'B24Modal', items: [bad], slots: { body } }])).toThrow()
+    }
+    expect(() => checkFrameWindows([{ component: 'B24Modal', items: [button], slots: { body, default: [button] } }])).toThrow()
+    expect(() => checkFrameWindows([{ type: 'card', items: [{ component: 'B24Slideover' }] }])).toThrow()
+    checkFrameWindows([{ component: 'B24Modal', items: [{ type: 'button', label: 'Показать' }], slots: { body: [{ type: 'text', label: 'Тело' }] } }])
+  })
+
+  it('compiles a panel with a trigger, selected rows and closing actions', () => {
+    const panel = { type: 'panel', label: 'Открыть', title: 'Список клиентов', width: 55,
+      items: [{ type: 'switch', label: 'Автообновление', checked: true }, { type: 'checkbox', label: 'В работе', checked: true }],
+      actions: [{ label: 'Сохранить' }, { label: 'Отмена', color: 'secondary' }] }
+    const render = (fields = {}) => renderPlayAnswer(JSON.stringify({ message: 'Панель', items: [{ ...panel, ...fields }] })).code!
+    const raw = JSON.stringify({ message: 'Окна', items: [{ type: 'modal', label: 'Открыть', items: [{ type: 'text', label: 'Текст' }] }, panel] })
+    expect(renderPlayAnswer(raw).code).not.toContain('ref(true)')
+    const preview = renderPlayAnswer(raw, false, undefined, '', [], true).code
+    expect(preview).toContain('open1 = ref(true)')
+    expect(preview).toContain('open2 = ref(false)')
+    const nested = JSON.stringify({ message: 'Вложенное окно', items: [{ type: 'card', items: [JSON.parse(raw).items[0]] }, panel] })
+    expect(renderPlayAnswer(nested, false, undefined, '', [], true).code).toContain('open2 = ref(true)')
+    const code = render()
+    expect(code).toContain('<B24Slideover')
+    expect(code).toContain('#footer')
+    expect(code.match(/@click="open1 = false"/g)).toHaveLength(2)
+    expect(code.match(/:default-value="true"/g)).toHaveLength(2)
+    expect(compiler.compileScript(compiler.parse(code).descriptor, { id: 'air', inlineTemplate: true }).content).toContain('Список клиентов')
+    expect(() => render({ actions: [] })).toThrow()
+    expect(render({ width: 'bad', actions: [{ label: '" @click="bad' }] })).not.toContain('@click="bad')
   })
 
   it('keeps data out of markup, JS and executable operations', () => {

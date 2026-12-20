@@ -643,6 +643,21 @@ describe('Play assistant', () => {
     }
   })
 
+  it('repairs an unreachable dialog in a screenshot build', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ kind: 'other', regions: [{ role: 'Окно', box: [0, 0, 900, 800] }] }))
+      .mockResolvedValueOnce(result({ message: 'Окно', items: [{ component: 'B24Modal', items: [{ component: 'B24Input' }] }] }))
+      .mockResolvedValueOnce(result({ message: 'Окно', items: [{ type: 'modal', label: 'Открыть', items: [{ type: 'text', label: 'Данные' }] }] }))
+    try {
+      const result = await play({ ...input, prompt: 'Сделай экран', initial: true, image })
+      expect(result.code).toContain('open1 = ref(true)')
+      expect(provider).toHaveBeenCalledTimes(3)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it.each(['Какие здесь ошибки?', 'Пожалуйста, проверь UX', 'Проведи UX-аудит', 'Объясни экран'])('does not generate a table for %s', async (prompt) => {
     const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
     const provider = vi.spyOn(globalThis, 'fetch')
