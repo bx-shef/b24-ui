@@ -2,9 +2,9 @@
 import { ref } from 'vue'
 const created = ref(false)
 const benefits = [
-  ['home', 'Офисы компании на карте', 'В карточке офиса — адрес, часы работы и фото'],
-  ['person-checks', 'Кто из коллег сейчас на месте', 'Видно, кто закреплён за офисом и кто уже сделал чекин'],
-  ['user-profile', 'Офис в профиле коллеги', 'Его офис можно сразу открыть на карте']
+  ['i-bx24-outline-home', 'Офисы компании на карте', 'В карточке офиса — адрес, часы работы и фото'],
+  ['i-bx24-outline-person-checks', 'Кто из коллег сейчас на месте', 'Видно, кто закреплён за офисом и кто уже сделал чекин'],
+  ['i-bx24-outline-user-profile', 'Офис в профиле коллеги', 'Его офис можно сразу открыть на карте']
 ]
 </script>
 
@@ -15,7 +15,7 @@ const benefits = [
       <template #body>
         <ul class="benefits">
           <li v-for="[icon, title, description] in benefits" :key="icon">
-            <span><B24Icon :name="'i-bx24-outline-' + icon" :size="21" /></span>
+            <span><B24Icon :name="icon" :size="21" /></span>
             <div><strong>{{ title }}</strong><p>{{ description }}</p></div>
           </li>
         </ul>
