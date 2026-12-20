@@ -156,7 +156,7 @@ ${pad}  <B24Button label="${text}" color="air-primary" />
 ${pad}</B24PromoModal>`
         case 'panel': {
           if (partial || depth !== 1 || !text.trim() || !label(item.title).trim()
-            || !Array.isArray(item.actions) || !item.actions.length || item.actions.length > 4) throw new Error('Проверь заголовок, кнопку открытия и действия панели')
+            || !Array.isArray(item.actions) || item.actions.length > 4) throw new Error('Проверь заголовок, кнопку открытия и действия панели')
           const width = Number.isInteger(item.width) ? Math.min(90, Math.max(30, item.width)) : 55
           const actions = item.actions.map((action: { label: string, color?: string }) => {
             if (!label(action.label).trim()) throw new Error('Нужна подпись кнопки')
@@ -170,9 +170,11 @@ ${pad}    <div class="flex flex-col gap-3">
 ${group(item.items, depth + 1, name, indent + 3)}
 ${pad}    </div>
 ${pad}  </template>
-${pad}  <template #footer>
+${actions.length
+  ? `${pad}  <template #footer>
 ${group(actions, depth + 1, name, indent + 2)}
-${pad}  </template>
+${pad}  </template>`
+  : ''}
 ${pad}</B24Slideover>`
         }
         case 'modal': {

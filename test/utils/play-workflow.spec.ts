@@ -2,7 +2,7 @@ import { auditFrame } from '../../docs/utils/frameIntent'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
-import { checkFrameWindows, readFrame } from '../../docs/server/utils/playFrame'
+import { checkFrameWindows, panelDraft, readFrame } from '../../docs/server/utils/playFrame'
 import { renderScreen, screenFor, checkReview } from '../../docs/server/utils/playWorkflow'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 import { prepareChange } from '../../playgrounds/repl/src/playEditor'
@@ -47,6 +47,12 @@ describe('Play draft', () => {
     expect(() => table([['1']])).toThrow()
     expect(() => table([['1', '</script>']])).toThrow()
     const code = table([['1', 'Склад'], ['2', '']])
+    const proof = ['Проекты Код Проект', '21 Склад', '−25', '1,5']
+    expect(() => renderScreen('table', screens, JSON.stringify({ ...input, rows: [['1', 'Пример']] }), proof)).toThrow()
+    expect(renderScreen('table', screens, JSON.stringify({ ...input, rows: [['1', 'Склад']] }), proof).code).toContain('Склад')
+    expect(() => renderScreen('table', screens, JSON.stringify({ ...input, rows: [['1', 'Склад']] }), [])).toThrow()
+    expect(renderScreen('table', screens, JSON.stringify({ ...input, rows: [['1', 'Склад']] }), proof).code).toContain('[["","Склад"]]')
+    expect(renderScreen('table', screens, JSON.stringify({ ...input, rows: [['25', 'Склад']] }), proof).code).toContain('[["","Склад"]]')
     expect(code).toContain('Склад')
     expect(code).toContain('>Проекты<')
     expect(compiler.compileScript(compiler.parse(code).descriptor, { id: 'air', inlineTemplate: true }).content).toContain('Проекты')
@@ -84,7 +90,8 @@ describe('Play draft', () => {
     expect(code.match(/@click="open1 = false"/g)).toHaveLength(2)
     expect(code.match(/:default-value="true"/g)).toHaveLength(2)
     expect(compiler.compileScript(compiler.parse(code).descriptor, { id: 'air', inlineTemplate: true }).content).toContain('Список клиентов')
-    expect(() => render({ actions: [] })).toThrow()
+    expect(render({ actions: [] })).not.toContain('#footer')
+    expect(() => panelDraft(JSON.stringify({ ...panel, items: [{ component: 'B24Modal' }] }), 55)).toThrow()
     expect(render({ width: 'bad', actions: [{ label: '" @click="bad' }] })).not.toContain('@click="bad')
   })
 
