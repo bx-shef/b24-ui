@@ -87,7 +87,7 @@ const colors = new Map([
   ['danger', 'air-primary-alert']
 ])
 
-export function renderPlayAnswer(raw: string, explain = false, api = new Map<string, Surface>(), current = '', recipes: { id: string, code: string }[] = []) {
+export function renderPlayAnswer(raw: string, explain = false, api = new Map<string, Surface>(), current = '', recipes: { id: string, code: string }[] = [], frameBuild = false) {
   if (raw.length > 30000) throw new Error('Слишком длинный ответ')
   const answer = JSON.parse(raw)
   if (typeof answer?.message !== 'string' || !answer.message.trim() || answer.message.length > (explain ? 6000 : 1000)) throw new Error('Invalid answer')
@@ -111,6 +111,14 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
 
   let count = 0
   const refs: string[] = []
+  let opened = false
+  function windowState(depth: number) {
+    const name = `open${refs.length + 1}`
+    const visible = frameBuild && depth === 1 && !opened
+    if (visible) opened = true
+    refs.push(`const ${name} = ref(${visible})`)
+    return name
+  }
   function group(items: unknown, depth: number, modal?: string, indent = 2, parent?: string, slotName?: string): string {
     if (!Array.isArray(items) || !items.length || depth > 8) throw new Error('Invalid group')
     const pad = '  '.repeat(indent)
@@ -128,8 +136,8 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
         case 'text': return `${pad}<p>${text}</p>`
         case 'separator': return `${pad}<B24Separator />`
         case 'badge': return `${pad}<B24Badge label="${text}" />`
-        case 'checkbox': return `${pad}<B24Checkbox label="${text}" />`
-        case 'switch': return `${pad}<B24Switch label="${text}" />`
+        case 'checkbox': return `${pad}<B24Checkbox label="${text}"${item.checked === true ? ' :default-value="true"' : ''} />`
+        case 'switch': return `${pad}<B24Switch label="${text}"${item.checked === true ? ' :default-value="true"' : ''} />`
         case 'input': return `${pad}<B24Input placeholder="${text}" aria-label="${text}" class="w-full" />`
         case 'textarea': return `${pad}<B24Textarea placeholder="${text}" aria-label="${text}" class="w-full" />`
         case 'button': {
@@ -146,17 +154,37 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
         case 'promo': return `${pad}<B24PromoModal title="${label(item.title)}" subtitle="${label(item.subtitle ?? '')}" description="${label(item.description ?? '')}">
 ${pad}  <B24Button label="${text}" color="air-primary" />
 ${pad}</B24PromoModal>`
+        case 'panel': {
+          if (partial || depth !== 1 || !text.trim() || !label(item.title).trim()
+            || !Array.isArray(item.actions) || !item.actions.length || item.actions.length > 4) throw new Error('Проверь заголовок, кнопку открытия и действия панели')
+          const width = Number.isInteger(item.width) ? Math.min(90, Math.max(30, item.width)) : 55
+          const actions = item.actions.map((action: { label: string, color?: string }) => {
+            if (!label(action.label).trim()) throw new Error('Нужна подпись кнопки')
+            return { type: 'button', label: action.label, color: action.color, close: true }
+          })
+          const name = windowState(depth)
+          return `${pad}<B24Slideover v-model:open="${name}" side="right" inset title="${label(item.title)}" :b24ui="{ content: 'md:w-[${width}vw]! bg-[#eef2f4]! text-[#333]! dark:bg-[#20252c]! dark:text-white!', body: 'p-4', header: 'px-5 py-4', footer: 'flex flex-wrap gap-2 justify-center p-4' }">
+${pad}  <B24Button label="${text}" />
+${pad}  <template #body>
+${pad}    <div class="flex flex-col gap-3">
+${group(item.items, depth + 1, name, indent + 3)}
+${pad}    </div>
+${pad}  </template>
+${pad}  <template #footer>
+${group(actions, depth + 1, name, indent + 2)}
+${pad}  </template>
+${pad}</B24Slideover>`
+        }
         case 'modal': {
-          const name = `open${refs.length + 1}`
           if (partial) {
             return `${pad}<B24Modal title="${label(item.title ?? item.label)}">
 ${pad}  <B24Button label="${text}" />
 ${pad}  <template #body="{ close }">
-${group(item.items, depth + 1, name, indent + 2)}
+${group(item.items, depth + 1, 'close', indent + 2)}
 ${pad}  </template>
 ${pad}</B24Modal>`
           }
-          refs.push(`const ${name} = ref(false)`)
+          const name = windowState(depth)
           return `${pad}<B24Modal v-model:open="${name}" title="${label(item.title ?? item.label)}">
 ${pad}  <B24Button label="${text}" />
 ${pad}  <template #body>
