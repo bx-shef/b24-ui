@@ -21,12 +21,16 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   console.log(event.data)
 }
 
-async function onError(event: FormErrorEvent) {
-  if (event?.errors?.[0]?.id) {
-    const element = document.getElementById(event.errors[0].id)
-    element?.focus()
+function onError(event: FormErrorEvent) {
+  const id = event.errors[0]?.id
+  if (!id) return
+
+  // Дождёмся разблокировки полей после завершения отправки формы.
+  requestAnimationFrame(() => {
+    const element = document.getElementById(id)
+    element?.focus({ preventScroll: true })
     element?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }
+  })
 }
 </script>
 
