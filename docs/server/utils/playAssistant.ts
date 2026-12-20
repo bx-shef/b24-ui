@@ -20,24 +20,25 @@ modal — кнопка label, открывающая окно с title и items 
 4. Универсальный узел для ЛЮБОГО компонента каталога: {"component":"B24Select","props":{"items":["Все","Новые"],"placeholder":"Статус"},"models":{"modelValue":"status"}}. В корне ответа объяви "state":{"status":"","rows":[{"name":"Анна"}],"search":"","open":false,"sorting":[]}. В коде имена будут play_status и т.д. Уже объявленные не повторяй. props — camelCase, JSON, без JS, ссылок, as, src, style и HTML. class — классы Tailwind. Иконки только i-bx24-*. items — дочерние узлы default, slots — объект имя слота → массив узлов.
 Пример таблицы с поиском: {"message":"Таблица","state":{"q":"","rows":[{"name":"Ирина"}]},"items":[{"component":"B24Input","models":{"modelValue":"q"}},{"component":"B24Table","bind":{"data":"rows"},"models":{"globalFilter":"q"},"props":{"columns":[{"accessorKey":"name","header":"Имя"}]}}]}. Сортировка через models.sorting. Для вывода поля из строки в ячейке у B24Table есть cells: {"name":"name"}. События: {"component":"B24Button","props":{"label":"Сохранить"},"events":{"click":[{"state":"rows","push":{"name":"name"}},{"state":"open","value":false}]}}. Объяви все переменные. Для проверки обязательных полей у кнопки disabledWhenEmpty:["name"]. Для картинок не передавай src, light и dark, Play подставит локальную заглушку. Для закрытия внутри окна используй models.open и событие кнопки. Для переключения {"state":"open","toggle":true}.
 5. Для изменения B24Icon используй ops set. Пример уменьшения и смены цвета знака: {"message":"Уменьшить знак","ops":[{"op":"set","component":"B24Icon","props":{"size":80,"class":"block mx-auto text-(--ui-color-accent-main-alert)"}}]}. Сохрани остальные классы и имя. Для адаптивного размера передай size пустой строкой вместе с классами размера, например size-20 md:size-32. Не используй null и style.
-6. Точечные операции в корне ответа "ops":[{"op":"set","component":"B24Select","index":0,"props":{"disabled":true}}]. При указании номера кнопки всегда используй ops.set вместо changes. target — точная подпись. set меняет props, добавляет models, bind, events, может перепривязать переменные play_ и простые переключатели Play. Не перезаписывай пользовательские выражения. remove удаляет компонент. insert добавляет items внутрь компонента. slot заменяет или добавляет именованный слот (slot — имя, items — узлы). move переносит в пределах одного родителя перед to: {"component":"B24Card","index":0}. index с нуля среди одноимённых компонентов в текущей разметке, операции последовательные. Можно сочетать ops и append. Не используй items в корне для правок.`
+6. Точечные операции в корне ответа "ops":[{"op":"set","component":"B24Select","index":0,"props":{"disabled":true}}]. При указании номера кнопки всегда используй ops.set вместо changes. target — точная подпись. set меняет props, добавляет models, bind, events, может перепривязать переменные play_ и простые переключатели Play. Не перезаписывай пользовательские выражения. remove удаляет компонент. insert добавляет items внутрь компонента. slot заменяет или добавляет именованный слот (slot — имя, items — узлы). move переносит в пределах одного родителя перед to: {"component":"B24Card","index":0}. index с нуля среди одноимённых компонентов в текущей разметке, операции последовательные. Можно сочетать ops и append. Не используй items в корне для правок.
+7. Адаптировать B24Icon для телефона с сохранением имени и цвета — {"op":"adapt","component":"B24Icon","index":0} (80px, с md 128px). adapt для B24Button растягивает кнопку только на узком экране. Для многострочного ввода {"op":"convert","component":"B24Input","index":0,"to":{"component":"B24Textarea"}}. Обратная замена также поддерживается. convert выполняй отдельным ответом без других правок. Только одиночные теги с совместимыми атрибутами, сохраняй v-model. Для порядка действий используй move. У B24Button, B24Input и B24Textarea можно добавить props.aria-label. Не меняй ничего за пределами задания.`
 
 // Canvas emits baseline JPEG. Read frame dimensions before forwarding untrusted uploads.
 function smallJpeg(bytes: Buffer) {
   if (bytes.at(-2) !== 0xFF || bytes.at(-1) !== 0xD9) return false
-  let framed = false
+  let framed: { width: number, height: number } | undefined
   for (let i = 2; i + 4 < bytes.length;) {
     if (bytes[i] !== 0xFF) return false
     const marker = bytes[i + 1]!
     const size = bytes.readUInt16BE(i + 2)
     if (size < 2 || i + 2 + size > bytes.length - 2) return false
-    if (marker === 0xDA) return framed && size >= 8
+    if (marker === 0xDA) return size >= 8 && framed
     if (marker === 0xC0) {
       if (framed || size < 11 || bytes[i + 4] !== 8) return false
       const height = bytes.readUInt16BE(i + 5)
       const width = bytes.readUInt16BE(i + 7)
       if (!width || !height || width > 1600 || height > 1600) return false
-      framed = true
+      framed = { width, height }
     } else if (marker !== 0xC4 && marker !== 0xDB && marker !== 0xDD && marker < 0xE0) return false
     i += size + 2
   }
@@ -54,13 +55,23 @@ export function playRequest(body: unknown) {
     || typeof prompt !== 'string' || !prompt.trim() || prompt.length > CHAT_MAX_USER_TEXT
     || typeof code !== 'string' || code.length > 20000) return
 
+  const sample = 'sample' in body ? body.sample : undefined
+  if (sample !== undefined) {
+    if (!sample || typeof sample !== 'object' || Object.keys(sample).some(k => !['width', 'height', 'rows', 'overflow'].includes(k))
+      || !('width' in sample && 'height' in sample && 'rows' in sample && 'overflow' in sample)
+      || typeof sample.overflow !== 'boolean' || ![sample.width, sample.height].every(n => typeof n === 'number' && Number.isInteger(n) && n > 0 && n <= 20000)
+      || !Array.isArray(sample.rows) || sample.rows.length > 8
+      || sample.rows.some(row => typeof row !== 'string' || !/^B24[A-Z]\w{0,60}#\d{1,5} (?:overflow|covered|checkName|focus)(?:,(?:overflow|covered|checkName|focus)){0,3}$/.test(row))) return
+  }
+  let dimensions
   if (image !== undefined) {
     // Only inline JPEG from the resize step. Never ask the provider to fetch a URL.
     if (typeof image !== 'string' || image.length > 800000 || !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(image)) return
     const bytes = Buffer.from(image.slice(23), 'base64')
-    if (!smallJpeg(bytes)) return
+    dimensions = smallJpeg(bytes)
+    if (!dimensions) return
   }
-  return { prompt, code, image, history, explain, tags, initial, verify }
+  return { prompt, code, image, history, explain, tags, initial, verify, dimensions, sample }
 }
 
 // Short forms only interpolate escaped labels and predefined styles.
@@ -173,10 +184,11 @@ ${pad}</B24Modal>`
 }
 
 export function visionConfig(config: Record<string, unknown>) {
-  const apiKey = String(config.playVisionApiKey ?? '').trim()
-  const model = String(config.playVisionModel ?? '').trim()
-  const baseURL = String(config.playVisionBaseUrl ?? '').trim()
-  return { enabled: !!(apiKey && model && URL.canParse(baseURL) && new URL(baseURL).protocol === 'https:'), apiKey, model, baseURL }
+  const apiKey = String(config.deepseekApiKey ?? '').trim()
+  const baseURL = 'https://api.deepseek.com'
+  const enabled = !!apiKey && String(config.playVisionEnabled ?? true) === 'true'
+    && (String(config.deepseekBaseUrl ?? '').trim().replace(/\/$/, '') || baseURL) === baseURL
+  return { apiKey, model: 'deepseek-flash', baseURL, enabled, thinking: { type: 'disabled' as const } }
 }
 
 export function playTaskInstructions(create: boolean, review: boolean, explain: boolean) {

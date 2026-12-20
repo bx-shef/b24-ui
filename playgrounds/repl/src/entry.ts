@@ -49,7 +49,7 @@ export function install(app: App) {
   app.component('NuxtLink', NuxtLink)
   app.use(basePlugin)
   for (const [name, component] of Object.entries(components)) {
-    app.component(name, component)
+    if (!app.component(name)) app.component(name, component)
   }
 }
 

@@ -66,7 +66,7 @@ pnpm run docs
 
 ## Air Design System
 
-[План перехода Play на Pro](play-air-visual-plan.md) и [два экрана Air для ручной приёмки](play-air-examples.md).
+[Приёмка Play](play-manual-acceptance.md) · [План перехода Play на Pro](play-air-visual-plan.md) и [два экрана Air для ручной приёмки](play-air-examples.md).
 
 [Play и Air — результаты и план разработки](play-air-outcome.md#план-разработки). Экспериментальная правка доступна в чате обычного Play. Выбор компонента и защита порядка выложены. [Лист ручной приёмки 21 декабря](play-air-outcome.md#приёмка-21-декабря) содержит ссылки и результаты. Цель 54/60 с первой попытки пока не достигнута, провайдер прежний. [Пилот формы компании](air-play-form-plan.md) открывается по прямому адресу `/play/?studio=company`.
 

@@ -200,9 +200,7 @@ services:
       NUXT_DEEPSEEK_MODEL: ${NUXT_DEEPSEEK_MODEL:-deepseek-chat}
       NUXT_PLAY_AI_ENABLED: ${NUXT_PLAY_AI_ENABLED:-true}
       NUXT_PLAY_MODEL: ${NUXT_PLAY_MODEL:-}
-      NUXT_PLAY_VISION_API_KEY: ${NUXT_PLAY_VISION_API_KEY:-}
-      NUXT_PLAY_VISION_MODEL: ${NUXT_PLAY_VISION_MODEL:-}
-      NUXT_PLAY_VISION_BASE_URL: ${NUXT_PLAY_VISION_BASE_URL:-https://api.openai.com/v1}
+      NUXT_PLAY_VISION_ENABLED: ${NUXT_PLAY_VISION_ENABLED:-true}
       NUXT_TEMPLATE_PREVIEW_PIN: ${NUXT_TEMPLATE_PREVIEW_PIN:-}
     # Соседний сайт на этом же сервере: по внешнему IP контейнер до него не дотягивается (hairpin NAT,
     # таймаут), поэтому домен SDK — на хост, где прокси слушает 443. Нужно чату (документация JS SDK).

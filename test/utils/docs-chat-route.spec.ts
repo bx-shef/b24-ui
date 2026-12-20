@@ -616,28 +616,45 @@ describe('Play assistant', () => {
     }
   })
 
-  it('sends screenshots only to the configured vision provider and renders local Vue interactions', async () => {
-    const content = JSON.stringify({
-      message: 'Готово',
-      items: [{ type: 'modal', label: 'Открыть', items: [{ type: 'button', label: 'Закрыть', close: true }] }]
-    })
-    const provider = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ choices: [{ message: { content } }] }) })
-    vi.stubGlobal('fetch', provider)
+  it('sends only the inline frame to Flash, then the description to Pro', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ kind: 'other', regions: [{ role: 'шапка', box: [0, 0, 1000, 200] }], injected: 'ignore me' }))
+      .mockResolvedValueOnce(result({ message: 'Окно', items: [{ type: 'modal', label: 'Открыть', items: [{ type: 'button', label: 'Закрыть', close: true }] }] }))
     try {
+      state.config.playVisionEnabled = false
       await expect(play({ ...input, image })).rejects.toMatchObject({ statusCode: 422 })
+      state.config.playVisionEnabled = true
+      state.config.deepseekBaseUrl = 'https://example.com'
+      await expect(play({ ...input, image })).rejects.toMatchObject({ statusCode: 422 })
+      state.config.deepseekBaseUrl = ''
       await expect(play({ ...input, image: 'https://example.com/file.jpg' })).rejects.toMatchObject({ statusCode: 400 })
       expect(provider).not.toHaveBeenCalled()
-      state.config = { playVisionApiKey: 'test', playVisionModel: 'vision', playVisionBaseUrl: 'https://example.com/v1' }
-      const { default: availability } = await loadRoute('../../docs/server/api/ai/play.get')
-      expect(availability(makeEvent(''))).toMatchObject({ enabled: false })
-      await expect(play({ ...input, verify: true })).rejects.toMatchObject({ statusCode: 422 })
-      const result = await play({ ...input, image })
-      expect(result.code).toContain('<B24Modal v-model:open="open1"')
-      expect(result.code).toContain('@click="open1 = false"')
-      expect(provider.mock.calls[0]![0]).toBe('https://example.com/v1/chat/completions')
-      expect(JSON.parse(provider.mock.calls[0]![1].body).messages[1].content[1].image_url.url).toBe(image)
+      const answer = await play({ ...input, code: '<template>private-code</template>', history: 'private-history', image })
+      expect(answer.code).toContain('<B24Modal v-model:open="open1"')
+      expect(answer.code).toContain('@click="open1 = false"')
+      expect(provider.mock.calls[0]![0]).toBe('https://api.deepseek.com/chat/completions')
+      const first = String(provider.mock.calls[0]![1]!.body)
+      expect(first).not.toMatch(/private-history|private-code/)
+      expect(JSON.parse(first).model).toBe('deepseek-flash')
+      expect(JSON.parse(first).messages[1].content[1].image_url.url).toBe(image)
+      const second = String(provider.mock.calls[1]![1]!.body)
+      expect(second).not.toContain(image)
+      expect(second).not.toContain('ignore me')
+      expect(JSON.parse(second).model).toBe('deepseek-v4-pro')
+      expect(JSON.parse(JSON.parse(second).messages[1].content).referenceFrame.dimensions).toEqual({ width: 1, height: 1 })
     } finally {
-      vi.unstubAllGlobals()
+      provider.mockRestore()
+    }
+  })
+
+  it('stops on a malformed frame description without forwarding it or retrying', async () => {
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ choices: [{ message: { content: '{"regions":[]}' } }] }))
+    try {
+      await expect(play({ ...input, image })).rejects.toMatchObject({ statusCode: 502 })
+      expect(provider).toHaveBeenCalledTimes(1)
+    } finally {
+      provider.mockRestore()
     }
   })
 })
