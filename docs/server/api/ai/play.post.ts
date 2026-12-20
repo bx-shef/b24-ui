@@ -1,5 +1,5 @@
 import { liveIntent } from '../../../utils/liveIntent'
-import { liveInstructions, parseLayout, parseLiveReply, revise } from '../../../utils/liveForm'
+import { liveCorrection, liveInstructions, parseLayout, parseLiveReply, revise } from '../../../utils/liveForm'
 import { airLibrary } from '../../utils/airLibrary'
 import { airFacts, airInstructions, namedStarter, searchAir } from '../../../utils/air'
 import { completePlay, sdkReference, toolInstructions } from '../../utils/playTools'
@@ -67,9 +67,7 @@ export default defineEventHandler(async (event) => {
           retryAfter = next.retryAfter
           throw new Error('Rate limit')
         }
-        messages.push({ role: 'user', content: parsed.error === 'format'
-          ? 'Верни один JSON с единственным ключом order для порядка основных полей или ops для остальных правок.'
-          : 'Проверь состав и порядок. Для одной вставки или перестановки верни order со всеми id из mainOrder в новом порядке плюс id нового поля при вставке. Сохрани все существующие поля. Если нельзя выполнить всё, верни {"ops":[]}.' })
+        messages.push({ role: 'user', content: liveCorrection(parsed.error) })
       }
     } catch {
       if (retryAfter) {

@@ -1,4 +1,4 @@
-import { liveIntent } from '../../docs/utils/liveIntent'
+import { liveIntent, needsOrderReview } from '../../docs/utils/liveIntent'
 import { describe, expect, it } from 'vitest'
 import { initialLayout, parseLayout, parseLiveReply, revise, samples, serializeLayout } from '../../docs/utils/liveForm'
 
@@ -108,4 +108,28 @@ it('converts the requested order to one verified edit without dropping hidden or
   }
   expect(parseLiveReply(initialLayout(), '{"order":["comment","phone","name"]}')).toEqual({ error: 'operations' })
   expect(parseLiveReply(initialLayout(), '{"order":[],"ops":[]}')).toEqual({ error: 'format' })
+})
+
+it('guards the direction of field edits independently of a valid operation', () => {
+  const base = initialLayout()
+  const text = 'Пусть контактный телефон идёт непосредственно за новой рабочей почтой'
+  for (const prompt of [text, 'Почту перед телефоном', 'Телефон за новой почтой']) {
+    expect(liveIntent(base, prompt)).toEqual(['before email phone'])
+    expect(needsOrderReview(base, prompt, ['after email phone'])).toBe(true)
+    expect(needsOrderReview(base, prompt, ['before email phone'])).toBe(false)
+  }
+  expect(liveIntent(base, 'Телефон перед новой почтой')).toEqual(['after email phone'])
+  expect(liveIntent(base, 'Название за новым сайтом')).toEqual(['before site name'])
+  expect(liveIntent(base, 'Адрес за новым сайтом')).toEqual([])
+  expect(liveIntent(base, 'Телефон за почтой')).toEqual([])
+  expect(liveIntent(base, 'Не ставь телефон за почтой')).toEqual([])
+  expect(liveIntent(base, 'Телефон за телефоном')).toEqual([])
+  const existing = revise(base, ['after email phone'])
+  expect(liveIntent(existing, 'Телефон за новой почтой')).toEqual([])
+  for (const prompt of ['Телефон за почтой', 'Почту перед телефоном']) {
+    const ops = liveIntent(existing, prompt)
+    expect(revise(existing, ops).fields.map(f => f.id)).toEqual(['name', 'email', 'phone', 'comment'])
+  }
+  expect(needsOrderReview(base, 'Нужна строка между названием и телефоном', ['after tax phone'])).toBe(true)
+  expect(needsOrderReview(base, 'Сначала строка для почты', ['add email'])).toBe(true)
 })

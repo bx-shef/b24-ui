@@ -1,13 +1,14 @@
 <script setup lang="ts">
+import type { Target } from '../playTarget'
 import { difference, playOffer, type Suggestion } from '../playEditor'
 import { computed, onBeforeUnmount, shallowRef, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion) => Promise<string>, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target) => Promise<string>, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
-const emit = defineEmits<{ apply: [code: string] }>()
+const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
 const log = useTemplateRef('log')
 const picker = useTemplateRef('picker')
@@ -21,6 +22,96 @@ const past = ref<Revision[]>([])
 const future = ref<Revision[]>([])
 const undo = computed(() => past.value.at(-1))
 const redo = computed(() => future.value.at(-1))
+const returning = ref(false)
+const picking = defineModel<boolean>('picking')
+const selected = ref<Target>()
+// An untrusted example can use its port too. Only a parent-side action
+// promotes the suggested identifier to an actual editing target.
+const candidate = ref<Target>()
+const expired = ref(false)
+const targetOptions = computed(() => [{ label: 'Весь пример', value: 'all' }, ...(props.choices ?? []).map(t => ({ label: t.label, value: String(t.offset) }))])
+function choose(value: string) {
+  candidate.value = undefined
+  expired.value = false
+  selected.value = props.choices?.find(t => String(t.offset) === value)
+  suggestion.value = undefined
+  error.value = ''
+}
+let port: MessagePort | undefined
+let timer: ReturnType<typeof setTimeout> | undefined
+function endPick() {
+  clearTimeout(timer)
+  port?.postMessage('stop')
+  port?.close()
+  port = undefined
+}
+onBeforeUnmount(endPick)
+watch(picking, (active) => {
+  if (active) return
+  endPick()
+  returning.value = true
+  open.value = true
+  focusPicker()
+})
+async function resolveCandidate(accept: boolean) {
+  if (accept && candidate.value) choose(String(candidate.value.offset))
+  else candidate.value = undefined
+  await focusPicker()
+}
+async function focusPicker() {
+  await nextTick()
+  requestAnimationFrame(() => {
+    if (!open.value || picking.value) return
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-play-pick]')
+    Array.from(buttons).find(el => el.getClientRects().length)?.focus({ preventScroll: true })
+  })
+}
+watch(open, (visible) => {
+  if (!visible) returning.value = false
+  if (visible && picking.value) picking.value = false
+})
+watch(() => props.code, () => {
+  if (candidate.value || selected.value || picking.value) expired.value = true
+  candidate.value = undefined
+  selected.value = undefined
+  if (picking.value) picking.value = false
+})
+useEventListener(window, 'keydown', (event) => {
+  if (event.key === 'Escape' && picking.value) picking.value = false
+})
+async function pick() {
+  if (!props.synchronized()) {
+    error.value = 'Сначала сохраните изменения App.vue.'
+    return
+  }
+  error.value = ''
+  const version = props.code
+  emit('preview')
+  await nextTick()
+  const frame = document.querySelector<HTMLIFrameElement>('.vue-repl .iframe-container iframe')
+  if (!frame?.contentWindow || version !== props.code) {
+    error.value = 'Выберите компонент из списка.'
+    return
+  }
+  const channel = new MessageChannel()
+  port = channel.port1
+  picking.value = true
+  open.value = false
+  timer = setTimeout(() => {
+    picking.value = false
+  }, 45000)
+  port.onmessage = ({ data }) => {
+    if (channel.port1 !== port || !picking.value || version !== props.code) return
+    picking.value = false
+    if (data === -1) return
+    if (!props.synchronized() || typeof data !== 'string' || !props.choices?.some(t => t.id === data)) {
+      error.value = 'Не удалось определить компонент. Выберите его из списка.'
+      return
+    }
+    candidate.value = props.choices.find(t => t.id === data)
+  }
+  frame.contentWindow.postMessage('play:pick', '*', [channel.port2])
+}
 const request = shallowRef<AbortController>()
 const status = ref('')
 onBeforeUnmount(() => request.value?.abort())
@@ -45,6 +136,8 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
     return
   }
   suggestion.value = undefined
+  selected.value = undefined
+  expired.value = false
   emit('apply', next)
   await nextTick()
   if (String(props.code) !== next) {
@@ -136,7 +229,7 @@ const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
 const approve = /^(?:да|давай|делай|примени|принимаю|хочу[ ,—–-]+делай)[.!]?$/i
 const decline = /^(?:отмени|отмена|отклони|нет)[.!]?$/i
 const deciding = computed(() => !!proposal.value && (approve.test(prompt.value.trim()) || decline.test(prompt.value.trim())))
-const blocked = computed(() => (!!proposal.value && !deciding.value) || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
+const blocked = computed(() => !!candidate.value || expired.value || (!!proposal.value && !deciding.value) || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
 
 async function attach(file?: File) {
   if (readOnly.value || !props.vision || !file || busy.value || dictating.value) return
@@ -178,6 +271,7 @@ async function attach(file?: File) {
 }
 
 function clear() {
+  choose('all')
   messages.value = []
   suggestion.value = undefined
   proposal.value = undefined
@@ -235,17 +329,24 @@ async function send(question?: string) {
     else status.value = 'Нет изменений для отмены'
     return
   }
+  if (expired.value || candidate.value) return
+  const focus = selected.value
   const before = props.code
   const followUp = !explain && !image.value && approve.test(draft)
   if (followUp && (!suggestion.value || suggestion.value.code !== before)) {
     error.value = 'Уточните, какую правку применить. Нужен один вариант для текущего кода.'
     return
   }
+  const text = question || draft || 'Собери интерфейс по скриншоту'
+  const baseTask = followUp ? ('Выполни предложение по текущему коду. ' + (suggestion.value!.artwork ? 'Контекст SVG. ' : '') + suggestion.value!.text).slice(0, 1700) : text
+  const task = focus ? ('Выбран ' + focus.component + ', index ' + focus.index + ' с нуля среди всех ' + focus.component + (explain ? '. ' : '. Правь только его через одну ops.set с этим index. ') + baseTask) : baseTask
+  if (task.length > 2000) {
+    error.value = 'Сократите запрос с учётом выбранного компонента.'
+    return
+  }
   const controller = new AbortController()
   request.value = controller
   status.value = ''
-  const text = question || draft || 'Собери интерфейс по скриншоту'
-  const task = followUp ? ('Выполни предложение по текущему коду. ' + (suggestion.value!.artwork ? 'Контекст SVG. ' : '') + suggestion.value!.text).slice(0, 1700) : text
   busy.value = true
   error.value = ''
   try {
@@ -255,7 +356,7 @@ async function send(question?: string) {
       const response = await fetch('../api/ai/play', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ history, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: props.initial, explain, image: explain ? undefined : image.value || undefined }),
+        body: JSON.stringify({ history, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: props.initial && !focus, explain, image: explain ? undefined : image.value || undefined }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
       })
       if (!response.ok) {
@@ -272,14 +373,14 @@ async function send(question?: string) {
       }
       if (!explain && (result.code || result.changes || result.append || result.ops)) {
         try {
-          const after = await props.prepare(before, result)
+          const after = await props.prepare(before, result, focus)
           const restart = props.compatible && !props.compatible(before, after)
           const edits: Suggestion = result
           const targets = [...new Set([...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component))]
           const revision = { before, after, restart, targets }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-          if (restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
+          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
           else await apply(revision)
           if (proposal.value) status.value = 'Изменение ожидает подтверждения'
         } catch (cause) {
@@ -443,9 +544,43 @@ async function send(question?: string) {
     <p v-if="dictating" role="status" class="text-xs text-description">
       {{ isListening ? 'Говорите. Текст появится после паузы.' : 'Жду микрофон…' }}
     </p>
+    <div v-if="candidate" class="flex flex-wrap items-center gap-1 text-xs">
+      <span class="w-full wrap-anywhere">{{ candidate.label }}</span>
+      <B24Button size="sm" data-play-pick label="Отмена" @click="resolveCandidate(false)" />
+      <B24Button size="sm" label="Выбрать компонент" @click="resolveCandidate(true)" />
+    </div>
+    <div v-else-if="choices?.length && !proposal" class="flex min-w-0 items-center gap-1">
+      <B24Select
+        class="min-w-0 flex-1"
+        size="sm"
+        aria-label="Компонент для правки"
+        :portal="false"
+        :items="targetOptions"
+        :model-value="String(selected?.offset ?? 'all')"
+        :disabled="busy || dictating"
+        @update:model-value="choose(String($event))"
+      />
+      <B24Button
+        size="sm"
+        data-play-pick
+        label="Указать в примере"
+        color="air-secondary-no-accent"
+        :disabled="busy || dictating"
+        @click="pick"
+      />
+    </div>
+    <p v-if="selected?.repeated" role="status" class="text-xs">
+      Правка затронет все экземпляры в цикле или слоте.
+    </p>
+    <p v-if="expired" class="text-xs" role="alert">
+      Код изменился. Выберите компонент заново или
+      <button type="button" class="underline" @click="choose('all')">
+        снимите выбор
+      </button>.
+    </p>
     <B24ChatPrompt
       v-model="prompt"
-      :autofocus="open"
+      :autofocus="open && !returning"
       :rows="2"
       autoresize
       :maxrows="6"

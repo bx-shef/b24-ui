@@ -1,3 +1,4 @@
+import type { Target } from './playTarget'
 import type { Operation } from '../../../docs/server/utils/playCatalog'
 
 type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>
@@ -17,17 +18,19 @@ function template(compiler: Compiler, code: string) {
 }
 
 // Patch only unambiguous static attributes. Dynamic bindings and script blocks stay intact.
-function patch(compiler: Compiler, code: string, change: Change) {
+function patch(compiler: Compiler, code: string, change: Change, selected?: Target) {
   const { root } = template(compiler, code)
   const { component, field, from, value } = change
   if (!/^B24[A-Z]\w+$/.test(component) || !['label', 'title', 'subtitle', 'description', 'placeholder', 'color', 'pulse'].includes(field)
     || typeof from !== 'string' || typeof value !== 'string' || value.length > 500) throw new Error('Недоступная правка.')
+  const selectedNode = selected ? locate(root, selected) : undefined
   const attr = field === 'pulse' ? 'class' : field
   const queue = [...root.children]
   const edits: string[] = []
   for (const node of queue) {
     if (node.type !== 1) continue
     queue.push(...node.children)
+    if (selectedNode && node !== selectedNode) continue
     if (node.tag.replaceAll('-', '').toLowerCase() !== component.toLowerCase()) continue
     if (node.props.some(p => p.type === 7 && p.name === 'bind' && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || p.arg.content === attr))) continue
     const prop = node.props.find(p => p.type === 6 && p.name === attr)
@@ -206,9 +209,22 @@ function addState(compiler: Compiler, code: string, declarations: string[]) {
   return code.slice(0, offset) + '\n' + state + '\n' + code.slice(offset)
 }
 
-export function prepareChange(compiler: Compiler, before: string, result: Suggestion) {
+export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target) {
+  if (selected) {
+    const { root } = template(compiler, before)
+    const node = locate(root, selected)
+    const op = result.ops?.[0]
+    if (node.loc.start.offset !== selected.offset || result.append || result.code || result.declarations?.length
+      || (result.ops?.length ?? 0) + (result.changes?.length ?? 0) !== 1
+      || (op && (op.op !== 'set' || op.component !== selected.component
+        || (op.target && !node.props.some(p => p.type === 6 && p.name === 'label' && p.value?.content === op.target))
+        || (op.index !== undefined && op.index !== selected.index)))) {
+      throw new Error('Нужна одна точечная правка выбранного компонента.')
+    }
+    if (op) result = { ops: [{ ...op, index: selected.index, target: undefined }] }
+  }
   let code = result.code ?? before
-  for (const change of result.changes ?? []) code = patch(compiler, code, change)
+  for (const change of result.changes ?? []) code = patch(compiler, code, change, selected)
   for (const operation of result.ops ?? []) code = operate(compiler, code, operation)
   if (result.declarations) code = addState(compiler, code, result.declarations)
   if (result.append) {

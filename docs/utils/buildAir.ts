@@ -21,7 +21,8 @@ export function parseAir(id: string, source: string): Pattern {
   if (/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|getUserMedia|useSpeechRecognition|eval|Function|window|document|location|navigator|globalThis|postMessage|localStorage|sessionStorage|v-html|src|href|iframe)\b|https?:|\bimport\s*\(|\bfrom\s*['"](?!vue['"])/.test(code)) {
     throw new Error('Non-local Air example ' + id)
   }
-  const hash = deflateSync(JSON.stringify({ 'App.vue': code })).toString('base64')
+  // @vue/repl detects a compressed link only by the 0x78da zlib header.
+  const hash = deflateSync(JSON.stringify({ 'App.vue': code }), { level: 9 }).toString('base64')
   const components = [...new Set((composition + ' ' + code).match(/B24[A-Z]\w+/g))]
   return { id, title: title.slice(2), keys: keys.toLowerCase().split(/\s+/), components, sources, composition, contract, checks, code, link: '/play/#' + hash }
 }
