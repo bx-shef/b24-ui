@@ -38,6 +38,9 @@ describe('Play draft', () => {
     const regions = [{ role: 'окно', text: 'Вайбкод Создать приложение', box: [10, 20, 300, 500] }]
     expect(readFrame(JSON.stringify({ kind: 'other', regions })).kind).toBe('catalog')
     expect(readFrame(JSON.stringify({ kind: 'table', regions })).kind).toBe('table')
+    const partial = readFrame(JSON.stringify({ regions: [...regions, null, { role: 'ошибка', box: [850, 0, 900, 400], text: 'bad' }] }))
+    expect(partial.regions).toEqual([{ ...regions[0], appearance: '' }])
+    expect(partial.missing).toBe(2)
     checkReview({ message: 'ОК', ops: [] })
     const input = { title: 'Проекты', headers: ['Код', 'Проект'], message: 'Список', placeholder: 'Найти' }
     const table = (rows: string[][]) => renderScreen('table', screens, JSON.stringify({ ...input, rows })).code
