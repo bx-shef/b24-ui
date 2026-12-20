@@ -394,6 +394,7 @@ export default defineNuxtConfig({
     playSkills: {
       screens: {
         office: readFileSync(resolve('server/play/office.vue.txt'), 'utf8'),
+        table: readFileSync(resolve('server/play/table.vue.txt'), 'utf8'),
         catalog: readFileSync(resolve('server/play/catalog.vue.txt'), 'utf8')
       },
       air: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),

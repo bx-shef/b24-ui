@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+const headers = ['ID', 'Название']
+const cells = [['1', 'Пример']]
+const columns = [{ id: 'select', header: '' }, ...headers.map((header, n) => ({ header, accessorKey: 'field' + n }))]
+const rows = cells.map((row, id) => ({ id, ...Object.fromEntries(row.map((value, n) => ['field' + n, value])) }))
+const query = ref('')
+const selected = ref<number[]>([])
+const page = ref(1)
+const limit = ref(10)
+const filtered = computed(() => rows.filter(row => cells[row.id].some(cell => cell.toLowerCase().includes(query.value.trim().toLowerCase()))))
+const count = computed(() => Math.max(1, Math.ceil(filtered.value.length / limit.value)))
+const visible = computed(() => filtered.value.slice((page.value - 1) * limit.value, page.value * limit.value))
+watch([query, limit], () => { page.value = 1 })
+function toggle(id: number) {
+  selected.value = selected.value.includes(id) ? selected.value.filter(item => item !== id) : [...selected.value, id]
+}
+</script>
+
+<template>
+  <main class="air-list">
+    <section>
+      <header>
+        <h1>Список</h1>
+        <B24Input v-model="query" placeholder="Поиск" aria-label="Поиск по таблице" class="w-full sm:w-61" />
+      </header>
+      <div class="air-data">
+        <div class="overflow-x-auto">
+          <B24Table :columns="columns" :data="visible" empty="Ничего не найдено">
+            <template #select-cell="{ row }">
+              <B24Checkbox :model-value="selected.includes(row.original.id)" :aria-label="'Строка ' + (row.original.id + 1)" @update:model-value="toggle(row.original.id)" />
+            </template>
+          </B24Table>
+        </div>
+        <footer>
+          <span>Отмечено {{ selected.length }} / {{ rows.length }}</span>
+          <span aria-live="polite">Всего {{ filtered.length }}</span>
+          <span>Страница {{ page }} / {{ count }}</span>
+          <B24Button label="Предыдущая" size="sm" :disabled="page <= 1" @click="page--" />
+          <B24Button label="Следующая" size="sm" :disabled="page >= count" @click="page++" />
+          <B24Select v-model="limit" aria-label="На странице" :items="[5, 10, 20]" class="ms-auto" />
+        </footer>
+      </div>
+    </section>
+  </main>
+</template>
+
+<style scoped>
+.air-list { margin: -16px; min-height: 100dvh; padding: 16px 6vw 0 16.66vw; background: linear-gradient(115deg,#132259,#2f496a) }
+.air-list section { min-height: calc(100dvh - 16px); padding: 0 20px 20px; background: #eef2f4; color: #333; border-radius: 18px 18px 0 0 }
+.air-list header, .air-list footer { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 0 }
+.air-list h1 { font-size: 25px; overflow-wrap: anywhere }
+.air-data { background: white; border-radius: 12px; overflow: hidden }
+.air-list footer { font-size: 11px; text-transform: uppercase; padding: 10px 16px; gap: 16px }
+@media (max-width: 720px) {
+  .air-list { padding: 0; margin: -12px }
+  .air-list section { padding: 0 10px 10px; min-height: 100dvh; border-radius: 0 }
+}
+.air-list footer :deep([role="combobox"]) { margin-inline-start: auto }
+.air-list :deep(th), .air-list :deep(td) { height: 46px; padding-block: 5px; border-color: #e8eaec }
+.air-list :deep(tr) { border-color: #e8eaec }
+.air-list header :deep(input) { background: white; border: 1px solid #e8eaec; border-radius: 8px; padding-inline: 14px }
+</style>
