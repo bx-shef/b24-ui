@@ -46,18 +46,26 @@ function endPick() {
   port = undefined
 }
 onBeforeUnmount(endPick)
-watch(picking, async (active) => {
+watch(picking, (active) => {
   if (active) return
   endPick()
   returning.value = true
   open.value = true
+  focusPicker()
+})
+async function resolveCandidate(accept: boolean) {
+  if (accept && candidate.value) choose(String(candidate.value.offset))
+  else candidate.value = undefined
+  await focusPicker()
+}
+async function focusPicker() {
   await nextTick()
   requestAnimationFrame(() => {
     if (!open.value || picking.value) return
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-play-pick]')
     Array.from(buttons).find(el => el.getClientRects().length)?.focus({ preventScroll: true })
   })
-})
+}
 watch(open, (visible) => {
   if (!visible) returning.value = false
   if (visible && picking.value) picking.value = false
@@ -538,8 +546,8 @@ async function send(question?: string) {
     </p>
     <div v-if="candidate" class="flex flex-wrap items-center gap-1 text-xs">
       <span class="w-full wrap-anywhere">{{ candidate.label }}</span>
-      <B24Button size="sm" data-play-pick label="Отмена" @click="candidate = undefined" />
-      <B24Button size="sm" label="Выбрать компонент" @click="choose(String(candidate.offset))" />
+      <B24Button size="sm" data-play-pick label="Отмена" @click="resolveCandidate(false)" />
+      <B24Button size="sm" label="Выбрать компонент" @click="resolveCandidate(true)" />
     </div>
     <div v-else-if="choices?.length && !proposal" class="flex min-w-0 items-center gap-1">
       <B24Select

@@ -103,6 +103,7 @@ const text = ref('')
     await p.getByText(/B24Button №2/).filter({ visible: true }).first().waitFor()
     assert.equal(calls, 1)
     await button('Выбрать компонент').click()
+    await p.locator('[data-play-pick]:focus').waitFor()
     reply = { ops: [{ op: 'set', component: 'B24Button', index: 1, attributes: { label: 'label="Да"' } }] }
     await send('Измени подпись')
     await frame.getByText('Да', { exact: true }).waitFor()

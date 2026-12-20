@@ -102,6 +102,8 @@ describe('Play selection', () => {
   })
   it('versions equal offsets and recognizes repeated slot content and kebab case', () => {
     expect(targets(compiler.parse(code.replaceAll('OK', 'Да')))[1]!.id).not.toBe(second.id)
+    const implicit = '<template><DoubleRender><B24Input /></DoubleRender></template>'
+    expect(targets(compiler.parse(implicit))[0]?.repeated).toBe(true)
     const slot = '<template><B24Table><template #name-cell><b24-button /></template></B24Table></template>'
     expect(targets(compiler.parse(slot))[1]).toMatchObject({ repeated: true, component: 'B24Button' })
   })

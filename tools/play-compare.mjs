@@ -64,6 +64,7 @@ for (let round = 1; mode !== 'check' && round <= 3; round++) {
         }
         const raw = await response.json()
         ms += Date.now() - start
+        start = undefined
         if (site && raw.source !== 'model') throw new Error('Unexpected rule')
         const { ops, error } = site ? raw : parseLiveReply(layout, raw.choices[0].message.content)
         retried = site ? !!raw.retried : !!attempt
@@ -79,7 +80,7 @@ for (let round = 1; mode !== 'check' && round <= 3; round++) {
     } catch (error) {
       if (error.message === 'Unexpected rule') throw error
       failure = error.name
-      ms += Date.now() - start
+      if (start !== undefined) ms += Date.now() - start
       status = 0
     }
     console.log(JSON.stringify({ mode, round, index, ok, valid, retried, status, ms, failure }))

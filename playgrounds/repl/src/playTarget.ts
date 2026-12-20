@@ -41,7 +41,9 @@ export function targets({ descriptor, errors }: SFCParseResult) {
     const { node, loop } = queue.shift()!
     if (node.type !== 1) continue
     const repeated = loop || node.props.some(p => p.type === 7 && ['for', 'slot'].includes(p.name))
-    queue.unshift(...node.children.map(child => ({ node: child, loop: repeated })))
+    // Even an implicit default slot can be rendered multiple times.
+    const slot = node.tagType === 1
+    queue.unshift(...node.children.map(child => ({ node: child, loop: repeated || slot })))
     const key = node.tag.replaceAll('-', '').toLowerCase()
     const index = counts.get(key) ?? 0
     counts.set(key, index + 1)
