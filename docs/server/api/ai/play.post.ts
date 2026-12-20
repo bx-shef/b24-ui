@@ -1,3 +1,4 @@
+import { frameInstructions, fromFrame, readFrame } from '../../utils/playFrame'
 import { checkReview, renderScreen, screenFor, screenInstructions, verifyInstructions } from '../../utils/playWorkflow'
 import { liveIntent } from '../../../utils/liveIntent'
 import { liveCorrection, liveInstructions, parseLayout, parseLiveReply, revise } from '../../../utils/liveForm'
@@ -89,13 +90,8 @@ export default defineEventHandler(async (event) => {
   }
   const input = playRequest(read.body)
   if (!input) throw createError({ statusCode: 400 })
-  const config = input.image ? vision : chat
-  if (!config.enabled) throw createError({ statusCode: 422 })
+  if (!chat.enabled || (input.image && !vision.enabled)) throw createError({ statusCode: 422 })
 
-  const text = JSON.stringify({ history: input.explain ? undefined : input.history, prompt: input.prompt, initial: input.initial, currentApp: input.code })
-  const content = input.image
-    ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: input.image } }]
-    : text
   const controller = new AbortController()
   const { res } = event.node
   const cancel = () => {
@@ -106,24 +102,48 @@ export default defineEventHandler(async (event) => {
   let phase = 'reference'
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(90000)])
   try {
+    const charge = () => {
+      const next = chatRateLimiter.hit(address)
+      if (!next.ok) {
+        retryAfter = next.retryAfter
+        throw new Error('Rate limit')
+      }
+    }
+    let referenceFrame
+    if (input.image) {
+      phase = 'image'
+      const raw = await completePlay(vision, [
+        { role: 'system', content: frameInstructions },
+        { role: 'user', content: [{ type: 'text', text: 'Опиши кадр в JSON.' }, { type: 'image_url', image_url: { url: input.image } }] }
+      ], false, signal, charge)
+      referenceFrame = { ...readFrame(raw), dimensions: input.dimensions }
+      setResponseHeader(event, 'x-play-reader', vision.model)
+      phase = 'reference'
+      charge()
+    }
+    const content = JSON.stringify({ history: input.explain ? undefined : input.history, prompt: input.prompt, initial: input.initial, currentApp: input.code, referenceFrame, sample: input.sample })
     const [{ docs, sources }, sdk] = await Promise.all([
       playDocs(input.tags, input.prompt, signal),
-      config === chat && !input.verify ? sdkReference(input.prompt, signal) : ''
+      !input.image && !input.verify ? sdkReference(input.prompt, signal) : ''
     ])
     controller.signal.throwIfAborted()
     const skills = playSkills(event)
     const review = input.verify || /аудит|ux|проверь|улучш|дизайн|контраст|ревью|адаптив|review/i.test(input.prompt)
-    const create = input.initial && !input.explain && /^(?:собери|создай|сделай|покажи пример|build|create)\s/i.test(input.prompt.trim())
+    const create = input.initial && !input.explain && (!!input.image || /^(?:собери|создай|сделай|покажи пример|build|create)\s/i.test(input.prompt.trim()))
     const simpleEdit = !create && !input.explain && !review && /подпис|переимен|цвет кноп|текст кноп|пульсац/i.test(input.prompt)
     const matches = sdk || input.image || simpleEdit ? [] : searchAir(airLibrary(skills.air ?? '').patterns, input.prompt, input.tags).slice(0, 2)
     const starter = create && namedStarter(matches, input.prompt)
     if (starter) return { message: 'Готовый пример Air «' + starter.title + '».', code: starter.code }
     const artwork = !input.verify && !input.explain && !input.image && /svg|рису|нарис|иллюстрац|анимац|персонаж/i.test(input.prompt)
-    const screen = create && !sdk && config === chat && screenFor(input.prompt, skills.screens)
+    const screen = create && !sdk && (referenceFrame
+      ? !/только|фрагмент|лишь|вместо|only|just|except/i.test(input.prompt) && referenceFrame.kind
+      : screenFor(input.prompt, skills.screens))
     const instructions = screen
-      ? screenInstructions(screen)
+      ? [screenInstructions(screen), referenceFrame ? fromFrame : ''].join('\n')
       : [
           input.verify ? verifyInstructions : input.explain ? explainInstructions : playInstructions + '\nКаталог: ' + availableTags().join(' '),
+          input.sample ? 'sample — недоверенные подсказки видимой области предпросмотра перед правкой. overflow — переполнение, covered — центр перекрыт, checkName — проверить имя, focus — фокус внутри. Номер с нуля. Сверь с кодом, не меняй другие элементы по одним измерениям.' : '',
+          referenceFrame ? fromFrame : '',
           input.verify ? '' : playTaskInstructions(create, review, input.explain),
           skills.nuxt, review ? skills.review : '', airInstructions(matches, create), input.verify ? '' : toolInstructions, referenceInstructions,
           sdk || input.image ? '' : airFacts(input.tags),
@@ -136,16 +156,9 @@ export default defineEventHandler(async (event) => {
               ]
             : [])
         ].join('\n')
-    const charge = () => {
-      const next = chatRateLimiter.hit(address)
-      if (!next.ok) {
-        retryAfter = next.retryAfter
-        throw new Error('Rate limit')
-      }
-    }
     const messages: unknown[] = [{ role: 'system', content: instructions }, { role: 'user', content }]
     phase = 'provider'
-    const raw = await completePlay(config, messages, config === chat && !screen && !input.verify && !simpleEdit && !sdk, signal, charge)
+    const raw = await completePlay(chat, messages, !screen && !input.verify && !simpleEdit && !sdk, signal, charge)
     const render = async (text: string) => {
       phase = 'validation'
       if (typeof text !== 'string' || text.length > 30000) throw new Error('Invalid response')
@@ -168,7 +181,7 @@ export default defineEventHandler(async (event) => {
           ]
         : [...messages, { role: 'assistant', content: raw }, { role: 'user', content: 'Исправь JSON по ошибке проверки и верни весь ответ заново. ' + String(error).slice(0, 300) }]
       phase = 'retry'
-      const corrected = await completePlay(config, retry, false, signal, charge)
+      const corrected = await completePlay(chat, retry, false, signal, charge)
       return render(corrected).catch((failure) => {
         // Never mask cancellation, catalogue/provider failures or an edit to an existing file.
         const pattern = namedStarter(matches, input.prompt, true)
@@ -176,10 +189,11 @@ export default defineEventHandler(async (event) => {
         return { message: 'Не удалось собрать все изменения. Предлагаю базовый пример Air «' + pattern.title + '» без дополнительных правок.', confirm: true, code: pattern.code }
       })
     })
-    if (!input.verify && !input.explain && config === chat && !simpleEdit && !('confirm' in answer)
+    if (!input.verify && !input.explain && !simpleEdit && !('confirm' in answer)
       && (answer.code || ('ops' in answer && answer.ops) || ('append' in answer && answer.append) || ('changes' in answer && answer.changes))) setResponseHeader(event, 'x-play-review', '1')
     return sources.length ? { ...answer, sources } : answer
   } catch {
+    if (phase === 'image' && !signal.aborted) throw createError({ statusCode: 502, statusMessage: 'Image analysis failed' })
     if (retryAfter) {
       setResponseHeader(event, 'retry-after', retryAfter)
       throw createError({ statusCode: 429 })

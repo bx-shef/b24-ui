@@ -83,6 +83,29 @@ function operate(compiler: Compiler, code: string, operation: Operation, reviewB
   const { start, end, source } = node.loc
   const replace = (a: number, b: number, value: string) => code.slice(0, a) + value + code.slice(b)
   switch (operation.op) {
+    case 'convert': {
+      const name = operation.to?.component
+      if (!((operation.component === 'B24Input' && name === 'B24Textarea') || (operation.component === 'B24Textarea' && name === 'B24Input'))
+        || !node.isSelfClosing || node.props.some((prop) => {
+        if (prop.type === 7 && prop.name === 'model') return !!prop.arg || !!prop.modifiers.length
+        if (prop.type === 7 && prop.name === 'on' && prop.arg?.type === 4 && prop.arg.isStatic) return !['focus', 'blur', 'update:modelValue'].includes(prop.arg.content)
+        const key = prop.type === 6 ? prop.name : prop.name === 'bind' && prop.arg?.type === 4 && prop.arg.isStatic ? prop.arg.content : ''
+        return !['class', 'id', 'name', 'placeholder', 'disabled', 'required', 'aria-label', 'modelValue', 'model-value'].includes(key)
+      })) throw new Error('Нужен одиночный Input или Textarea с совместимыми атрибутами и v-model без модификаторов.')
+      return replace(start.offset + 1, start.offset + 1 + node.tag.length, name)
+    }
+    case 'adapt': {
+      const icon = operation.component === 'B24Icon'
+      if (!icon && operation.component !== 'B24Button') throw new Error('Неподдерживаемый компонент.')
+      if (node.props.some(prop => prop.type === 7 && prop.name === 'bind' && (prop.arg?.type !== 4 || !prop.arg.isStatic || prop.arg.content === 'class'))) throw new Error('Сохраните динамические классы.')
+      const attr = node.props.find(prop => prop.type === 6 && prop.name === 'class')
+      const tokens = attr?.type === 6 ? attr.value?.content.split(/\s+/) ?? [] : []
+      const extra = icon ? ['size-20', 'md:size-32', 'max-w-full'] : ['w-full', 'sm:w-auto', 'max-w-full']
+      const keep = tokens.filter(t => t && !(icon ? /^(?:(?:sm|md|lg|xl|2xl):)?(?:size|w|h|max-w)-/ : /^(?:(?:sm|md|lg|xl|2xl):)?(?:w|max-w)-/).test(t))
+      const attributes: Record<string, string> = { class: 'class="' + [...keep, ...extra].join(' ').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '"' }
+      if (icon) attributes.size = 'size=""'
+      return operate(compiler, code, { ...operation, op: 'set', attributes })
+    }
     case 'remove': return replace(start.offset, end.offset, '')
     case 'move': {
       const destination = locate(root, operation.to!)
@@ -217,13 +240,14 @@ function addState(compiler: Compiler, code: string, declarations: string[]) {
 }
 
 export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
+  if (result.ops?.some(op => op.op === 'convert') && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Замена поля выполняется отдельной операцией.')
   if (selected) {
     const { root } = template(compiler, before)
     const node = locate(root, selected)
     const op = result.ops?.[0]
     if (node.loc.start.offset !== selected.offset || result.append || result.code || result.declarations?.length
       || (result.ops?.length ?? 0) + (result.changes?.length ?? 0) !== 1
-      || (op && (op.op !== 'set' || op.component !== selected.component
+      || (op && (!['set', 'convert', 'adapt'].includes(op.op) || op.component !== selected.component
         || (op.target && !node.props.some(p => p.type === 6 && p.name === 'label' && p.value?.content === op.target))
         || (op.index !== undefined && op.index !== selected.index)))) {
       throw new Error('Нужна одна точечная правка выбранного компонента.')

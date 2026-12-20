@@ -1,5 +1,6 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
+import { installMeasure } from './playMeasure'
 import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
 import PlayNotice from './components/PlayNotice.vue'
@@ -272,6 +273,7 @@ function initPreviewStorage() {
 
 const previewOptions = {
   headHTML: [
+    `<script>(${installMeasure.toString()})()<\/script>`,
     `<script>(${installPicker.toString()})()<\/script>`,
     `<script>(${initPreviewStorage.toString()})()<\/script>`,
     '<script>window.__VUE_PROD_DEVTOOLS__=false<\/script>',

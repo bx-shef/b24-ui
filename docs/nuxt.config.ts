@@ -406,9 +406,7 @@ export default defineNuxtConfig({
     },
     playComponentNames: Object.keys(inventory).map(name => name.replace(/^B24/, '')),
     playInventory: inventory,
-    playVisionApiKey: '',
-    playVisionModel: '',
-    playVisionBaseUrl: 'https://api.openai.com/v1',
+    playVisionEnabled: true,
     deepseekModel: 'deepseek-chat', // NUXT_DEEPSEEK_MODEL
     deepseekBaseUrl: 'https://api.deepseek.com', // NUXT_DEEPSEEK_BASE_URL, нужен только для проверок на заглушке
     public: {

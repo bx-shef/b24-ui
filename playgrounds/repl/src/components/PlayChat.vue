@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { measurePreview } from '../playMeasure'
 import { reviewDraft } from '../playReview'
 import type { Target } from '../playTarget'
 import { difference, playOffer, type Suggestion } from '../playEditor'
@@ -18,7 +19,7 @@ const readOnly = ref(false)
 const image = ref('')
 const busy = ref(false)
 const error = ref('')
-type Revision = { before: string, after: string, restart?: boolean, targets?: string[] }
+type Revision = { task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
 const past = ref<Revision[]>([])
 const future = ref<Revision[]>([])
 const undo = computed(() => past.value.at(-1))
@@ -341,7 +342,7 @@ async function send(question?: string) {
   }
   const text = question || draft || 'Собери интерфейс по скриншоту'
   const baseTask = followUp ? ('Выполни предложение по текущему коду. ' + (suggestion.value!.artwork ? 'Контекст SVG. ' : '') + suggestion.value!.text).slice(0, 1700) : text
-  const task = focus ? ('Выбран ' + focus.component + ', index ' + focus.index + ' с нуля среди всех ' + focus.component + (explain ? '. ' : '. Правь только его через одну ops.set с этим index. ') + baseTask) : baseTask
+  const task = focus ? ('Выбран ' + focus.component + ', index ' + focus.index + ' с нуля среди всех ' + focus.component + (explain ? '. ' : '. Правь только его через одну ops.set, adapt или convert с этим index. ') + baseTask) : baseTask
   if (task.length > 2000) {
     error.value = 'Сократите запрос с учётом выбранного компонента.'
     return
@@ -352,16 +353,33 @@ async function send(question?: string) {
   busy.value = true
   error.value = ''
   try {
-    const history = explain ? '' : messages.value.slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-4000)
+    const audit = !image.value && /ux|аудит|перекр|обрез|проверь|адаптив|улучш|разбери/i.test(text)
+    const sample = audit ? await measurePreview(props.choices ?? []) : undefined
+    controller.signal.throwIfAborted()
+    if (!props.synchronized() || props.code !== before) {
+      error.value = 'Код изменился. Повторите запрос.'
+      return
+    }
+    const decisions = undo.value?.after === before ? past.value.slice(-4).map(item => item.task?.slice(0, 160)).filter(Boolean) : []
+    const history = explain
+      ? ''
+      : [
+          decisions.length ? 'Применённые задачи: ' + decisions.join(' · ') : '',
+          messages.value.slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-3100)
+        ].join('\n').trim()
     let correction = ''
     for (let attempt = 0; attempt < 2; attempt++) {
       const response = await fetch('../api/ai/play', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ history, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: props.initial && !focus, explain, image: explain ? undefined : image.value || undefined }),
+        body: JSON.stringify({ history, sample, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: !focus && (props.initial || (!!image.value && /^(?:создай|собери|замени весь пример|build|create)\s/i.test(text))), explain, image: explain ? undefined : image.value || undefined }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
       })
       if (!response.ok) {
+        if (image.value && response.status === 502 && !response.headers.get('x-play-reader')) {
+          error.value = 'Не удалось разобрать скриншот. Попробуйте обрезать его до одного экрана.'
+          return
+        }
         error.value = response.status === 429
           ? 'Слишком много запросов. Попробуйте позже.'
           : before.length > 20000 ? 'Сократите App.vue до 20 000 знаков.' : 'Не удалось собрать пример. Уточните запрос или повторите позже.'
@@ -377,9 +395,10 @@ async function send(question?: string) {
         try {
           let after = await props.prepare(before, result, focus)
           const reviewed: string[] = []
-          if (!image.value && response.headers.get('x-play-review') === '1' && !result.confirm) {
+          if (response.headers.get('x-play-review') === '1' && !result.confirm) {
             reviewing.value = true
-            const review = await reviewDraft(after, task, controller.signal,
+            const reviewTask = image.value ? 'Проверь только UX и API кода. Изображение для сравнения недоступно. ' + task.slice(0, 1850) : task
+            const review = await reviewDraft(after, reviewTask, controller.signal,
               () => props.synchronized() && props.code === before,
               (code, change) => props.prepare(code, change, focus, before), props.draftTags)
             reviewing.value = false
@@ -391,14 +410,28 @@ async function send(question?: string) {
           const restart = props.compatible && !props.compatible(before, after)
           const edits: Suggestion = result
           const targets = [...new Set([...reviewed, ...[...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component)])]
-          const revision = { before, after, restart, targets }
+          const revision = { before, after, restart, targets, task: text }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot'].includes(op.op))) proposal.value = revision
-          else await apply(revision)
+          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot', 'convert'].includes(op.op))) proposal.value = revision
+          else {
+            request.value = undefined
+            await apply(revision)
+          }
           if (proposal.value) status.value = 'Изменение ожидает подтверждения'
+          else if (props.choices?.length && props.code === after && (audit || image.value || response.headers.get('x-play-review'))) {
+            await new Promise(resolve => setTimeout(resolve, 450))
+            const measured = await measurePreview(props.choices ?? [])
+            if (measured && props.code === after) {
+              const issues = measured.rows.filter(row => /overflow|covered/.test(row))
+              const note = measured.overflow || issues.length
+                ? 'Возможна обрезка или перекрытие. ' + issues.join(' · ')
+                : 'В проверенных элементах не обнаружено горизонтального выхода или закрытого центра кнопки.'
+              result.message += '\nПредпросмотр ' + measured.width + '×' + measured.height + '. ' + note
+            }
+          }
         } catch (cause) {
-          if (!attempt && props.synchronized() && props.code === before && !controller.signal.aborted) {
+          if (!attempt && !image.value && props.synchronized() && props.code === before && !controller.signal.aborted) {
             correction = '\nПравка не прошла проверку. Исправь операцию и повтори. ' + (cause instanceof Error ? cause.message.slice(0, 160) : '')
             continue
           }
@@ -552,6 +585,9 @@ async function send(question?: string) {
     <p v-if="error" role="alert" class="text-sm text-error">
       {{ error }}
     </p>
+    <p v-if="image" class="text-xs text-description">
+      При отправке снимок получит DeepSeek Flash. Скройте личные данные и ключи.
+    </p>
     <div v-if="image" class="flex items-center justify-between">
       <img class="max-h-20 max-w-1/2" :src="image" alt="Скриншот для отправки">
       <B24Button label="Убрать" size="sm" :disabled="busy || dictating" @click="image = ''" />
@@ -619,6 +655,7 @@ async function send(question?: string) {
             size="sm"
             color="air-tertiary"
             icon="i-bx24-actions-plus-30"
+            label="Скриншот"
             aria-label="Прикрепить скриншот"
             title="PNG, JPEG или WebP до 10 МБ · Ctrl+V / ⌘V"
             :disabled="busy || dictating"

@@ -17,6 +17,7 @@ try {
     p.on('pageerror', e => errors.push(e.message))
     p.setDefaultTimeout(10000)
     let calls = 0
+    let sample
     let reply
     await p.route('**/*', async (route) => {
       const req = route.request()
@@ -28,6 +29,7 @@ try {
       if (u.pathname === '/api/ai/play') {
         if (req.method() === 'GET') return route.fulfill({ json: { enabled: true, vision: false } })
         calls++
+        sample = req.postDataJSON().sample
         assert.doesNotMatch(req.postData(), /local-271/)
         return route.fulfill({ json: { message: 'Подсказка', ...reply || { changes: [{ component: 'B24Input', field: 'placeholder', from: 'Имя', value: 'Новое имя' }] } } })
       }
@@ -56,7 +58,8 @@ const text = ref('')
       await p.locator('textarea[aria-label="Запрос"]:visible').first().fill(text)
       await p.getByRole('button', { name: 'Отправить', exact: true }).first().click()
     }
-    await send('Поменяй подсказку')
+    await send('Проверь UX и исправь подсказку')
+    await p.locator('#play-chat [role=status]').filter({ hasText: 'Готовлю ответ' }).waitFor({ state: 'hidden' })
     await frame.getByPlaceholder('Новое имя').waitFor()
     assert.equal(await handle.evaluate(el => el.isConnected && el.value), 'local-271')
     const app = () => JSON.parse(inflateSync(Buffer.from(p.url().split('#')[1], 'base64')))['App.vue']
@@ -67,6 +70,7 @@ const text = ref('')
     assert.equal(await handle.evaluate(el => el.isConnected && el.value), 'local-271')
     assert.equal(app(), code)
     assert.equal(calls, 1)
+    if (!mobile) assert.ok(sample?.width && sample.height, 'missing preview measurements')
     const toggle = p.locator('#play-chat-toggle')
     const open = async () => {
       if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
@@ -150,6 +154,8 @@ const text = ref('')
       const scroll = await handle.evaluateHandle((el) => {
         const container = el.closest('[role="dialog"]') || el.parentElement.parentElement.parentElement
         container.style.height = '52px'
+        container.style.setProperty('min-height', '0', 'important')
+        container.style.setProperty('max-height', '52px', 'important')
         container.style.overflow = 'auto'
         container.scrollTop = 13
         return container
