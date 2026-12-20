@@ -180,7 +180,7 @@ ${pad}</B24Slideover>`
             return `${pad}<B24Modal title="${label(item.title ?? item.label)}">
 ${pad}  <B24Button label="${text}" />
 ${pad}  <template #body="{ close }">
-${group(item.items, depth + 1, name, indent + 2)}
+${group(item.items, depth + 1, 'close', indent + 2)}
 ${pad}  </template>
 ${pad}</B24Modal>`
           }
