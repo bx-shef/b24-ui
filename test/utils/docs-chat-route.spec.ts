@@ -643,6 +643,45 @@ describe('Play assistant', () => {
     }
   })
 
+  it.each([true, false])('uses the measured panel width and requires confirmation on text recovery, valid=%s', async (valid) => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ kind: 'panel', regions: [{ role: 'Панель', box: [400, 10, 580, 940], text: 'Настройки <script> {{ a }}' }] }))
+      .mockResolvedValueOnce(result(valid ? { message: 'Настройки', title: 'Настройки', items: [{ type: 'switch', label: 'Режим' }], actions: [{ label: 'Сохранить' }] } : {}))
+      .mockResolvedValueOnce(result({}))
+    try {
+      const answer = await play({ ...input, prompt: 'Пожалуйста, собери экран', initial: true, image })
+      if (valid) {
+        expect(answer.code).toContain('md:w-[58vw]')
+        expect(answer.code).toContain('B24Slideover')
+        expect(provider).toHaveBeenCalledTimes(2)
+      } else {
+        expect(answer.confirm).toBe(true)
+        expect(answer.code).toContain('Настройки &lt;script&gt;')
+        expect(answer.code).not.toContain('{{')
+        expect(provider).toHaveBeenCalledTimes(3)
+      }
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('does not recover unrelated text when only a fragment was requested', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ kind: 'other', regions: [{ role: 'Фон', box: [0, 0, 900, 800], text: 'Приватная подпись' }] }))
+      .mockResolvedValueOnce(result({}))
+      .mockResolvedValueOnce(result({}))
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      await expect(play({ ...input, prompt: 'Собери только панель', initial: true, image })).rejects.toMatchObject({ statusCode: 502 })
+      expect(warning).toHaveBeenCalledWith('[play] response failed', 'validation', { timeout: false })
+    } finally {
+      warning.mockRestore()
+      provider.mockRestore()
+    }
+  })
+
   it('repairs an unreachable dialog in a screenshot build', async () => {
     const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
     const provider = vi.spyOn(globalThis, 'fetch')
