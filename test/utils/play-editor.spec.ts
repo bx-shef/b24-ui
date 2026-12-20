@@ -100,6 +100,11 @@ describe('Play selection', () => {
     expect(prepareChange(compiler, code, { changes: [{ ...rename, from: 'OK', value: 'Да' }] }, second)).toBe(expected)
     expect(targets(compiler.parse('<template><div v-for="x in xs"><B24Button /></div></template>'))[0]?.repeated).toBe(true)
   })
+  it('versions equal offsets and recognizes repeated slot content and kebab case', () => {
+    expect(targets(compiler.parse(code.replaceAll('OK', 'Да')))[1]!.id).not.toBe(second.id)
+    const slot = '<template><B24Table><template #name-cell><b24-button /></template></B24Table></template>'
+    expect(targets(compiler.parse(slot))[1]).toMatchObject({ repeated: true, component: 'B24Button' })
+  })
   it('rejects stale offsets, contradictory targets, extra edits and replacement', () => {
     expect(() => prepareChange(compiler, ' ' + code, { ops: [op] }, second)).toThrow()
     for (const result of [{ ops: [{ ...op, index: 0 }] }, { ops: [{ ...op, target: 'Отмена' }] }, { ops: [op, op] }, { code }]) {

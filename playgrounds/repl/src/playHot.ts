@@ -24,6 +24,7 @@ const refresh = `
       update()
       const seen = new Set()
       for (const record of changes.takeRecords()) {
+        if (record.attributeName === 'data-play-node') continue
         const node = record.addedNodes[0] || record.target
         const el = node instanceof Element ? node : node.parentElement
         if (!el || el === document.body || !el.isConnected || seen.has(el)) continue

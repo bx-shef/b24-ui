@@ -287,7 +287,7 @@ it('blocks stale selection even when the edit does not shift the offset', async 
   const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'))
   const chat = mountChat('<template><B24Button label="OK" /></template>')
   try {
-    await chat.setProps({ choices: [{ component: 'B24Button', offset: 10, index: 0, label: 'OK', repeated: false }] })
+    await chat.setProps({ choices: [{ component: 'B24Button', id: '1:10', offset: 10, index: 0, label: 'OK', repeated: false }] })
     await chat.findAll('button').find(b => b.text() === 'Цель')!.trigger('click')
     await chat.setProps({ code: '<template><B24Button label="Да" /></template>' })
     expect(chat.text()).toContain('Выберите компонент заново')

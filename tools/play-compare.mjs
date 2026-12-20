@@ -45,31 +45,43 @@ for (let round = 1; mode !== 'check' && round <= 3; round++) {
           response_format: { type: 'json_object' }, max_tokens: 4096
         }
     let ok = false, retried = false, valid = false, status = 0, ms = 0
-    for (let attempt = 0; attempt < 2; attempt++) {
-      let response, start
-      for (let wait = 0; wait < 5; wait++) {
-        start = Date.now()
-        response = await fetch(site ? 'https://b24-ui.bx-shef.by/api/ai/play' : 'http://127.0.0.1:8789/v1/chat/completions', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.timeout(90000)
-        })
-        if (response.status !== 429) break
-        await pause((Number(response.headers.get('retry-after')) || 600) * 1000 + 1000)
+    let failure, start
+    try {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        let response
+        for (let wait = 0; wait < 5; wait++) {
+          start = Date.now()
+          response = await fetch(site ? 'https://b24-ui.bx-shef.by/api/ai/play' : 'http://127.0.0.1:8789/v1/chat/completions', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.timeout(Math.max(1, 30000 - ms))
+          })
+          if (response.status !== 429 || wait === 4) break
+          await pause((Number(response.headers.get('retry-after')) || 600) * 1000 + 1000)
+        }
+        status = response.status
+        if (!response.ok) {
+          ms += Date.now() - start
+          break
+        }
+        const raw = await response.json()
+        ms += Date.now() - start
+        if (site && raw.source !== 'model') throw new Error('Unexpected rule')
+        const { ops, error } = site ? raw : parseLiveReply(layout, raw.choices[0].message.content)
+        retried = site ? !!raw.retried : !!attempt
+        if (!site && !attempt && error) {
+          retried = true
+          body.messages.push({ role: 'user', content: liveCorrection(error) })
+          continue
+        }
+        valid = Array.isArray(ops)
+        if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, [expected]))
+        break
       }
-      status = response.status
+    } catch (error) {
+      if (error.message === 'Unexpected rule') throw error
+      failure = error.name
       ms += Date.now() - start
-      if (!response.ok) break
-      const raw = await response.json()
-      if (site && raw.source !== 'model') throw new Error('Unexpected rule')
-      const { ops, error } = site ? raw : parseLiveReply(layout, raw.choices[0].message.content)
-      retried = site ? !!raw.retried : !!attempt
-      if (!site && !attempt && error) {
-        body.messages.push({ role: 'user', content: liveCorrection(error) })
-        continue
-      }
-      valid = Array.isArray(ops)
-      if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, [expected]))
-      break
+      status = 0
     }
-    console.log(JSON.stringify({ mode, round, index, ok, valid, retried, status, ms }))
+    console.log(JSON.stringify({ mode, round, index, ok, valid, retried, status, ms, failure }))
   }
 }
