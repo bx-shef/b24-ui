@@ -63,7 +63,7 @@ onUnmounted(() => clearInterval(timer))
       <B24Button label="Реплики" @click="transcript.open = true; transcript.scrollIntoView({ block: 'nearest' })" />
     </nav>
     <div ref="body" class="overflow-auto space-y-3" tabindex="0" @scroll="onScroll" @wheel="follow = false" @touchmove="follow = false" @keydown="follow = false">
-      <B24Card>Оценка {{ score ?? 'не выставлена' }}. Клиент уточнил сроки поставки.</B24Card>
+      <B24Card>Оценка {{ score == null ? 'не выставлена' : score }}. Клиент уточнил сроки поставки.</B24Card>
       <details ref="transcript" open>
         <summary>Расшифровка</summary>
         <p v-for="(line, i) in lines" :key="i" :aria-current="active === i" class="py-2 aria-[current=true]:font-bold">

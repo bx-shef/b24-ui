@@ -183,6 +183,16 @@ const text = ref('')
       }
       console.log(id, width)
     }
+    // The REPL transforms setup and template separately. An inline-only
+    // compile test misses collisions between generated TS helpers.
+    if (!mobile) {
+      for (const { id, link } of patterns) {
+        await fixture(link)
+        await frame.locator('#app').waitFor()
+        await frame.locator('[data-play-node]').first().waitFor({ state: 'attached' })
+        console.log('Air', id)
+      }
+    }
     assert.deepEqual(errors, [])
     await p.close()
     console.log('OK', width)
