@@ -31,6 +31,7 @@ try {
     await page.setViewportSize({ width, height: 760 })
     await page.emulateMedia({ reducedMotion: width === 390 ? 'reduce' : 'no-preference', colorScheme: width === 767 ? 'dark' : 'light' })
     await page.goto('https://example.test/play/?studio=company')
+    await page.getByRole('note').filter({ hasText: 'экспериментальная функция' }).waitFor()
     await field('phone').fill('private-test')
     await field('comment').fill('memo-test')
     await click('В чат · Телефон')
