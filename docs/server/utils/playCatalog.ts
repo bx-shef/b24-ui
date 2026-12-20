@@ -3,7 +3,7 @@ import { icons } from '@bxshefby/icons-json'
 type Member = { name: string, type?: string, required?: boolean }
 export type Surface = { props: Member[], slots: Member[], emits: Member[] }
 type Target = { component: string, index?: number, target?: string }
-export type Operation = Target & { op: 'convert' | 'adapt' | 'set' | 'remove' | 'move' | 'insert' | 'slot', to?: Target, attributes?: Record<string, string>, content?: string, slot?: string, checkItem?: boolean }
+export type Operation = Target & { op: 'promoActions' | 'convert' | 'adapt' | 'set' | 'remove' | 'move' | 'insert' | 'slot', to?: Target, attributes?: Record<string, string>, content?: string, slot?: string, checkItem?: boolean }
 
 // The only identifiers interpolated into Vue expressions are generated here.
 function key(value: unknown): string {
@@ -195,13 +195,17 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     return nodes.map((node) => {
       const base = target(node)
       switch (node.op) {
+        case 'promoActions':
+          if (node.component !== 'B24PromoModal') throw new Error('Нужен B24PromoModal')
+          slot(node.component, 'actions')
+          return { ...base, op: 'promoActions' }
         case 'convert': {
           const next = node.component === 'B24Input' ? 'B24Textarea' : 'B24Input'
           if (!['B24Input', 'B24Textarea'].includes(node.component) || node.to?.component !== next) throw new Error('Можно заменить Input на Textarea и обратно')
           return { ...base, op: 'convert', to: target(node.to) }
         }
         case 'adapt':
-          if (!['B24Icon', 'B24Button'].includes(node.component)) throw new Error('Адаптация только для иконки или кнопки')
+          if (!['B24Icon', 'B24Button', 'B24PromoModal'].includes(node.component)) throw new Error('Адаптация для иконки, промо или кнопки')
           return { ...base, op: 'adapt' }
         case 'remove': return { ...base, op: 'remove' }
         case 'move': return { ...base, op: 'move', to: target(node.to) }

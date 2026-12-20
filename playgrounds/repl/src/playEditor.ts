@@ -77,12 +77,68 @@ function locate(root: ReturnType<typeof template>['root'], target: Pick<Operatio
   return node
 }
 
+// Migrate only the two legacy labels on a single unambiguous opening tag.
+// The model never supplies a handler. Rebuild a literal local toast or decline.
+function promoActions(compiler: Compiler, code: string, node: ElementNode, root: ReturnType<typeof template>['root']) {
+  const invalid = () => new Error('Для переноса нужны две статические подписи, без готовых действий. Поддерживается только локальный тост с текстовым заголовком.')
+  if (node.isSelfClosing || node.children.some(child => child.type === 1 && child.tag === 'template')) throw invalid()
+  const edits: typeof node.props = []
+  let primary = ''
+  let secondary = ''
+  let toast = ''
+  const safe = (value: string) => {
+    if (!value.trim() || /[<>{}"'&\\\n\r]/.test(value)) throw invalid()
+    return value
+  }
+  for (const prop of node.props) {
+    if (prop.type === 6) {
+      if (prop.name === 'primary-label') primary = safe(prop.value?.content ?? '')
+      else if (prop.name === 'secondary-label') secondary = safe(prop.value?.content ?? '')
+      else if (/^(?:actions|onPrimary|onSecondary|primaryLabel|secondaryLabel|v-slot)$/i.test(prop.name)) throw invalid()
+      else continue
+    } else {
+      if (prop.name === 'model' && prop.arg?.type === 4 && prop.arg.isStatic && prop.arg.content === 'open') continue
+      if (prop.name === 'bind' && prop.arg?.type === 4 && prop.arg.isStatic && prop.arg.content === 'b24ui' && !prop.modifiers.length) continue
+      if (prop.name !== 'on' || prop.arg?.type !== 4 || !prop.arg.isStatic || prop.arg.content !== 'primary'
+        || prop.modifiers.length || prop.exp?.type !== 4 || toast) throw invalid()
+      const title = /^toast\.add\(\s*\{\s*title\s*:\s*(['"])([^'"]+)\1\s*\}\s*\)\s*;?$/.exec(prop.exp.content.trim())?.[2]
+      const { descriptor } = template(compiler, code)
+      const block = descriptor.scriptSetup
+      if (!title || !block || descriptor.script || !root.children.includes(node)) throw invalid()
+      const statements = compiler.babelParse(block.content, { sourceType: 'module', plugins: ['typescript'] }).program.body
+      const declared = statements.some(s => s.type === 'VariableDeclaration' && s.kind === 'const'
+        && s.declarations.some(d => d.id.type === 'Identifier' && d.id.name === 'toast'
+          && d.init?.type === 'CallExpression' && d.init.callee.type === 'Identifier'
+          && d.init.callee.name === 'useToast' && !d.init.arguments.length))
+      if (!declared) throw invalid()
+      toast = 'toast.add({ title: \'' + safe(title) + '\' }); '
+    }
+    edits.push(prop)
+  }
+  if (!primary || !secondary) throw invalid()
+  const closeTag = node.loc.source.lastIndexOf('</')
+  if (closeTag < 0) throw invalid()
+  const position = node.loc.start.offset + closeTag
+  const slot = [
+    '<template #actions="{ close }">',
+    '      <B24Button label="' + primary + '" @click="' + toast + 'close()" />',
+    '      <B24Button label="' + secondary + '" color="air-secondary-no-accent" @click="close()" />',
+    '    </template>'
+  ].join('\n')
+  let next = code.slice(0, position) + '  ' + slot + '\n  ' + code.slice(position)
+  for (const prop of edits.reverse()) next = next.slice(0, prop.loc.start.offset).trimEnd() + next.slice(prop.loc.end.offset)
+  return next
+}
+
 function operate(compiler: Compiler, code: string, operation: Operation, reviewBase?: string): string {
   const { root } = template(compiler, code)
   const node = locate(root, operation)
   const { start, end, source } = node.loc
   const replace = (a: number, b: number, value: string) => code.slice(0, a) + value + code.slice(b)
   switch (operation.op) {
+    case 'promoActions':
+      if (operation.component !== 'B24PromoModal') throw new Error('Нужен B24PromoModal.')
+      return promoActions(compiler, code, node, root)
     case 'convert': {
       const name = operation.to?.component
       if (!((operation.component === 'B24Input' && name === 'B24Textarea') || (operation.component === 'B24Textarea' && name === 'B24Input'))
@@ -95,6 +151,14 @@ function operate(compiler: Compiler, code: string, operation: Operation, reviewB
       return replace(start.offset + 1, start.offset + 1 + node.tag.length, name)
     }
     case 'adapt': {
+      if (operation.component === 'B24PromoModal') {
+        const custom = (el: ElementNode) => el.props.some(p => p.type === 7 && p.name === 'slot'
+          && (p.arg?.type !== 4 || !p.arg.isStatic || p.arg.content === 'character'))
+        if (custom(node) || node.children.some(c => c.type === 1 && custom(c))) throw new Error('Измените размер иллюстрации внутри слота character.')
+        if (node.props.some(p => p.type === 6 ? p.name === 'b24ui' : p.name === 'bind' && (p.arg?.type !== 4 || !p.arg.isStatic || p.arg.content === 'b24ui'))) throw new Error('У окна уже настроены стили. Сохраните их при ручной правке.')
+        const pos = start.offset + 1 + node.tag.length
+        return replace(pos, pos, ' :b24ui="{ character: \'w-24 md:w-64\' }"')
+      }
       const icon = operation.component === 'B24Icon'
       if (!icon && operation.component !== 'B24Button') throw new Error('Неподдерживаемый компонент.')
       if (node.props.some(prop => prop.type === 7 && prop.name === 'bind' && (prop.arg?.type !== 4 || !prop.arg.isStatic || prop.arg.content === 'class'))) throw new Error('Сохраните динамические классы.')
@@ -240,14 +304,14 @@ function addState(compiler: Compiler, code: string, declarations: string[]) {
 }
 
 export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
-  if (result.ops?.some(op => op.op === 'convert') && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Замена поля выполняется отдельной операцией.')
+  if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions') && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Замена поля или действий выполняется отдельной операцией.')
   if (selected) {
     const { root } = template(compiler, before)
     const node = locate(root, selected)
     const op = result.ops?.[0]
     if (node.loc.start.offset !== selected.offset || result.append || result.code || result.declarations?.length
       || (result.ops?.length ?? 0) + (result.changes?.length ?? 0) !== 1
-      || (op && (!['set', 'convert', 'adapt'].includes(op.op) || op.component !== selected.component
+      || (op && (!['set', 'convert', 'adapt', 'promoActions'].includes(op.op) || op.component !== selected.component
         || (op.target && !node.props.some(p => p.type === 6 && p.name === 'label' && p.value?.content === op.target))
         || (op.index !== undefined && op.index !== selected.index)))) {
       throw new Error('Нужна одна точечная правка выбранного компонента.')
