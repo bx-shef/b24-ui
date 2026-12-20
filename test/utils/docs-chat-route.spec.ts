@@ -17,7 +17,7 @@ const metadata = vi.hoisted(() => vi.fn())
 vi.mock('../../docs/server/utils/componentMeta', () => ({
   fetchComponentMetadata: metadata,
   fallbackSurface: (tag: string) => tag === 'B24Card' ? { props: [{ name: 'title', type: 'string', required: true }], slots: [], emits: [] } : undefined,
-  playComponentNames: () => ['App', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
+  playComponentNames: () => ['App', 'Chip', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
 }))
 const sdkSearch = vi.hoisted(() => vi.fn().mockResolvedValue({ data: 'SDK result' }))
 vi.mock('../../docs/server/utils/sdkDocs', () => ({ callSdkTool: sdkSearch, SDK_HOST: 'b24-js-sdk.bx-shef.by', SDK_TOOLS: { search: 'search', get: 'get' } }))
@@ -34,9 +34,9 @@ vi.mock('../../docs/server/utils/chatModel', () => ({
   }
 }))
 vi.mock('../../docs/server/utils/chatAvailability', async () => {
-  const { resolveChatConfig } = await import('../../docs/server/utils/chatConfig')
+  const { resolveChatConfig, resolvePlayConfig } = await import('../../docs/server/utils/chatConfig')
   const { visionConfig } = await import('../../docs/server/utils/playAssistant')
-  return { playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review', air: state.config.air }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
+  return { playChatConfig: () => resolvePlayConfig(state.config), playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review', air: state.config.air }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
 })
 vi.mock('ai', () => ({
   asSchema: () => ({ jsonSchema: { type: 'object' }, validate: (args: { search: string }) => ({ success: typeof args.search === 'string', value: args }) }),
@@ -537,6 +537,27 @@ describe('Play assistant', () => {
     }
   })
 
+  it.each(['Chip', 'B24Chip', 'b24-chip'])('prioritizes %s.text over unrelated tags and ignores client model overrides', async (name) => {
+    metadata.mockImplementation(async tag => tag === 'Chip'
+      ? { pascalName: 'B24Chip', props: [{ name: 'text', type: 'string | number' }], slots: [], emits: [] }
+      : null)
+    state.config.deepseekModel = 'docs-only'
+    const provider = vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+      Response.json({ model: 'deepseek-v4-pro', choices: [{ message: { content: '{"message":"OK"}' } }] }))
+    try {
+      const body = { ...input, tags: ['B24App', 'B24Button', 'B24Input', 'B24Card'], prompt: name + '.text?', explain: true, model: 'override' }
+      await play(body)
+      const request = JSON.parse(String(provider.mock.calls[0]![1]!.body))
+      expect(request.model).toBe('deepseek-v4-pro')
+      expect(JSON.parse(request.messages[0].content.split('\n').at(-1))[0]).toMatchObject({ name: 'B24Chip', props: ['text'], propTypes: 'text: string | number' })
+      state.config.playModel = 'deepseek-flash'
+      await play(body)
+      expect(JSON.parse(String(provider.mock.calls[1]![1]!.body)).model).toBe('deepseek-flash')
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('checks linked Play components against local API and usage, without trusting model links', async () => {
     const code = '<style>.a{content:"<B24Input>"}</style><template><!-- <B24Card /> --><b24-promo-modal primary-label="OK" @primary="go"><B24Button /></b24-promo-modal></template><custom><template><B24Modal/></template></custom>'
     metadata.mockImplementation(async name => name === 'PromoModal'
@@ -575,7 +596,7 @@ describe('Play assistant', () => {
       const code = '<template><b24-page-cta title="a" title="b"/><B24App/><B24Button/><B24PromoModal/><B24Card/><B24Form/><B24Input/><B24Textarea/><B24Modal/><B24Badge/><B24Switch/><B24Checkbox/></template>'
       await expect(play({ code, tags: describeExample(parse(code))?.tags, prompt: 'B24Button B24PromoModal B24Card B24Form B24Input B24Textarea B24Modal B24Badge B24Switch B24Checkbox', explain: true })).resolves.toEqual({ message: 'Нет сведений' })
       expect(metadata).toHaveBeenCalledTimes(10)
-      expect(metadata.mock.calls.slice(0, 2).map(args => args[0])).toEqual(['PageCTA', 'App'])
+      expect(metadata.mock.calls.slice(0, 2).map(args => args[0])).toEqual(['Button', 'PromoModal'])
       expect(provider).toHaveBeenCalledTimes(1)
     } finally {
       provider.mockRestore()
@@ -607,6 +628,9 @@ describe('Play assistant', () => {
       await expect(play({ ...input, image: 'https://example.com/file.jpg' })).rejects.toMatchObject({ statusCode: 400 })
       expect(provider).not.toHaveBeenCalled()
       state.config = { playVisionApiKey: 'test', playVisionModel: 'vision', playVisionBaseUrl: 'https://example.com/v1' }
+      const { default: availability } = await loadRoute('../../docs/server/api/ai/play.get')
+      expect(availability(makeEvent(''))).toMatchObject({ enabled: false })
+      await expect(play({ ...input, verify: true })).rejects.toMatchObject({ statusCode: 422 })
       const result = await play({ ...input, image })
       expect(result.code).toContain('<B24Modal v-model:open="open1"')
       expect(result.code).toContain('@click="open1 = false"')

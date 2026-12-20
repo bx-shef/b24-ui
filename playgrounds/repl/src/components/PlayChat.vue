@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { reviewDraft } from '../playReview'
 import type { Target } from '../playTarget'
 import { difference, playOffer, type Suggestion } from '../playEditor'
 import { computed, onBeforeUnmount, shallowRef, nextTick, ref, useTemplateRef, watch } from 'vue'
@@ -6,7 +7,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target) => Promise<string>, example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
@@ -112,6 +113,7 @@ async function pick() {
   }
   frame.contentWindow.postMessage('play:pick', '*', [channel.port2])
 }
+const reviewing = ref(false)
 const request = shallowRef<AbortController>()
 const status = ref('')
 onBeforeUnmount(() => request.value?.abort())
@@ -302,8 +304,8 @@ function submitImage(event: KeyboardEvent) {
 
 async function send(question?: string) {
   const draft = prompt.value.trim()
-  const command = /^(?:(?:можешь|можете|(?:проанализируй|проверь|разбери) и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте)) /i.test(draft)
-  const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|how|why|what)(?:[ ,?]|$)/i.test(draft)
+  const command = /^(?:(?:можешь|можете|(?:проанализируй|проверь|разбери)(?: ux| интерфейс| пример)? и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте))(?:[\s.!?]|$)/i.test(draft)
+  const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|разбери|ux[- ]аудит|аудит|how|why|what)(?:[ ,.!?]|$)/i.test(draft)
   const explain = !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
   if (dictating.value || (question ? proposal.value || busy.value : blocked.value)) return
   if (!props.synchronized()) {
@@ -373,10 +375,22 @@ async function send(question?: string) {
       }
       if (!explain && (result.code || result.changes || result.append || result.ops)) {
         try {
-          const after = await props.prepare(before, result, focus)
+          let after = await props.prepare(before, result, focus)
+          const reviewed: string[] = []
+          if (!image.value && response.headers.get('x-play-review') === '1' && !result.confirm) {
+            reviewing.value = true
+            const review = await reviewDraft(after, task, controller.signal,
+              () => props.synchronized() && props.code === before,
+              (code, change) => props.prepare(code, change, focus, before), props.draftTags)
+            reviewing.value = false
+            after = review.code
+            reviewed.push(...review.targets)
+            if (review.notes.length) result.message += '\n\nПроверка UX по коду\n' + review.notes.join('\n')
+          }
+          if (before === after) throw new Error('Черновик совпадает с исходным кодом.')
           const restart = props.compatible && !props.compatible(before, after)
           const edits: Suggestion = result
-          const targets = [...new Set([...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component))]
+          const targets = [...new Set([...reviewed, ...[...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component)])]
           const revision = { before, after, restart, targets }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
@@ -415,6 +429,7 @@ async function send(question?: string) {
     if (!controller.signal.aborted) error.value = 'Нет ответа от помощника. Повторите запрос позже.'
   } finally {
     if (controller.signal.aborted) status.value = 'Генерация остановлена'
+    reviewing.value = false
     request.value = undefined
     busy.value = false
   }
@@ -532,7 +547,7 @@ async function send(question?: string) {
       </div>
     </div>
     <p v-if="request || (status && status !== messages.at(-1)?.text)" role="status" class="text-xs text-description">
-      {{ request ? 'Готовлю ответ…' : status }}
+      {{ reviewing ? 'Проверяю UX и код…' : request ? 'Готовлю ответ…' : status }}
     </p>
     <p v-if="error" role="alert" class="text-sm text-error">
       {{ error }}

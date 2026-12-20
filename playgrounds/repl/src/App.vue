@@ -227,8 +227,8 @@ function synchronized() {
   return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
 }
 
-async function prepare(before: string, result: Suggestion, selected?: Target) {
-  const next = prepareChange(store.compiler, before, result, selected)
+async function prepare(before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
+  const next = prepareChange(store.compiler, before, result, selected, reviewBase)
   // Compile with the same virtual files, script options and styles as the editor.
   const draft = { ...store, errors: [] }
   const errors = await compileFile(draft, new File(store.mainFile, next))
@@ -395,6 +395,7 @@ const previewOptions = {
         :code="code"
         :example="example"
         :prepare="prepare"
+        :draft-tags="source => describeExample(store.compiler.parse(source))?.tags ?? []"
         :compatible="hot.compatible"
         :synchronized="synchronized"
         :initial="!hasInitialHash && code === defaultCode"

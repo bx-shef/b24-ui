@@ -46,7 +46,8 @@ function smallJpeg(bytes: Buffer) {
 
 export function playRequest(body: unknown) {
   if (!body || typeof body !== 'object') return
-  const { prompt, code, image, initial = false, tags = [], history = '', explain = false } = body as Record<string, unknown>
+  const { prompt, code, image, initial = false, tags = [], history = '', explain = false, verify = false } = body as Record<string, unknown>
+  if (typeof verify !== 'boolean' || (verify && (initial || explain || image !== undefined))) return
   if (typeof initial !== 'boolean' || typeof explain !== 'boolean' || (explain && image !== undefined)
     || !Array.isArray(tags) || tags.length > 64 || tags.some(tag => typeof tag !== 'string' || tag.length > 70)
     || typeof history !== 'string' || history.length > 4000
@@ -59,7 +60,7 @@ export function playRequest(body: unknown) {
     const bytes = Buffer.from(image.slice(23), 'base64')
     if (!smallJpeg(bytes)) return
   }
-  return { prompt, code, image, history, explain, tags, initial }
+  return { prompt, code, image, history, explain, tags, initial, verify }
 }
 
 // Short forms only interpolate escaped labels and predefined styles.
@@ -176,4 +177,17 @@ export function visionConfig(config: Record<string, unknown>) {
   const model = String(config.playVisionModel ?? '').trim()
   const baseURL = String(config.playVisionBaseUrl ?? '').trim()
   return { enabled: !!(apiKey && model && URL.canParse(baseURL) && new URL(baseURL).protocol === 'https:'), apiKey, model, baseURL }
+}
+
+export function playTaskInstructions(create: boolean, review: boolean, explain: boolean) {
+  const mode = create
+    ? 'Сборка. Выбери основной компонент и минимальную структуру. Сохрани заданные размеры, порядок, тексты и главное действие. Проверь путь от открытия до результата и возврата, пустую выдачу и узкий экран.'
+    : explain
+      ? 'Разбор. Начни с фактического поведения currentApp. Отделяй то, чего нет в этом примере, от того, чего нет в API компонента.'
+      : 'Правка. Меняй только запрошенные узлы. Сохрани обработчики, состояние, слоты и соседние действия. Сверь исходный текст и индекс с currentApp, даже если история устарела.'
+  return [
+    mode,
+    review ? 'UX-аудит. Укажи конкретный элемент, последствие для пользователя и приоритетную правку. Проверь доступность закрытия, возврат фокуса, переполнение и повторные клики. Не сообщай о визуальной проверке без измерений.' : '',
+    'Не обещай реализацию недоступной части сценария. Назови конкретное ограничение в message. Внутренние проверки не перечисляй.'
+  ].join('\n')
 }

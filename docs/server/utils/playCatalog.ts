@@ -89,6 +89,12 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       if (creating) attrs.set('image', ':image="false"')
     }
     for (const [name, value] of entries(node.props ?? {})) {
+      if (name === 'aria-label' && ['B24Button', 'B24Input', 'B24Textarea'].includes(node.component)) {
+        if (typeof value !== 'string' || !value.trim()) throw new Error('Нужно доступное имя')
+        checkData(value)
+        attrs.set(name, `aria-label="${escape(value)}"`)
+        continue
+      }
       safeField(name)
       const prop = meta.props.find(p => p.name === name)
       if (!prop && name !== 'class') throw new Error(`Нет свойства ${node.component}.${name}`)

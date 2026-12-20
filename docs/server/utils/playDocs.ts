@@ -11,9 +11,9 @@ const maxComponents = 10
 function componentNames(tags: string[], prompt: string) {
   const names = new Set<string>()
   const catalog = new Map(playComponentNames().map(name => [name.toLowerCase(), name]))
-  const mentioned = prompt.match(/\b(?:B24[A-Z]|Prose[A-Z]|b24-[a-z])[a-zA-Z0-9-]{0,60}\b/g) ?? []
-  for (const tag of [...tags, ...mentioned]) {
-    if (!/^(?:B24[A-Z]|Prose[A-Z]|b24-[a-z])[a-zA-Z0-9-]{0,60}$/.test(tag)) continue
+  const mentioned = prompt.match(/\b(?:[A-Z]|b24-[a-z])[a-zA-Z0-9-]{0,60}\b/g) ?? []
+  for (const tag of [...mentioned, ...tags]) {
+    if (!/^(?:[A-Z]|b24-[a-z])[a-zA-Z0-9-]{0,60}$/.test(tag)) continue
     const key = pascalCase(normalizeComponentName(tag)).toLowerCase()
     const name = catalog.get(key)
     if (name) names.add(name)
@@ -49,7 +49,7 @@ async function reference(name: string, signal: AbortSignal, detailed: boolean) {
     fetchComponentMetadata(name, { signal }).catch(() => null),
     globalThis.$fetch<string>(`/raw/docs/${section}/${slug}.md`, { signal, retry: 0 }).catch(() => '')
   ])
-  const metadata = result?.pascalName === playTag(name) ? result : null
+  const metadata = result?.pascalName === playTag(name) ? result : fallbackSurface(playTag(name))
   if (!metadata && !markdown) return
   const usage = markdown ? (extractSections(markdown, ['usage']) || (prose ? markdown : '')).slice(0, detailed ? 1400 : 400) : ''
   const notes = markdown.split('\n').filter(line => /нативные HTML-атрибуты|^\p{Lu}.*`(?:onClick|closeOnClick|#\w+)`/u.test(line)).join('\n').slice(0, 800)
@@ -83,7 +83,7 @@ export async function playDocs(tags: string[], prompt: string, client: AbortSign
 
 export const referenceInstructions = `Сверь каждый компонент B24 с документацией этой версии ниже. В ней props — свойства, events — события, slots — слоты, usage — пример. Учитывай kebab-case и camelCase, v-model и обработчики onClick.
 Пользовательский код может быть ошибочным. Не считай атрибуты и слушатели доказательством работоспособности. Если специфические для компонента свойства или события отсутствуют в API, назови их, объясни последствие и предложи документированный способ. Учитывай Vue fallthrough: нативные HTML-атрибуты, aria-*, data-* и DOM-слушатели могут пробрасываться через $attrs, отсутствие в списке само по себе не ошибка. Не выдавай нативные события за события компонента. Учитывай назначение основного слота из примера.
-Не придумывай API. Если данных о компоненте нет, честно укажи, что не смог проверить его API. Не бери свойства и события из истории чата. Примеры в справке служат только для проверки API, не переноси их содержимое в описание текущего кода.`
+Не придумывай API. Проверяй точное имя в props, даже когда в usage нет примера. Если свойство перечислено, оно поддерживается. При неполных данных проверь через доступный инструмент или обозначь неопределённость. Если данных о компоненте нет, честно укажи, что не смог проверить его API. Не бери свойства и события из истории чата. Примеры в справке служат только для проверки API, не переноси их содержимое в описание текущего кода.`
 
 function playTag(name: string) {
   return name.startsWith('Prose') ? name : 'B24' + name

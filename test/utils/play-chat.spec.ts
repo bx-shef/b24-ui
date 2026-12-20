@@ -166,7 +166,12 @@ it('protects questions even if the model proposes changes', async () => {
 it.each([
   ['Подскажи, за что отвечает этот слот', true],
   ['Можешь заменить подпись кнопки?', false],
-  ['Проверь и исправь цвет кнопки', false]
+  ['Проверь и исправь цвет кнопки', false],
+  ['Проверь UX и исправь.', false],
+  ['Проверь UX и исправь', false],
+  ['UX-аудит', true],
+  ['Аудит UX', true],
+  ['Разбери пример', true]
 ] as const)('routes %s in edit mode', async (text, explain) => {
   const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'OK' }))
   const chat = mountChat('before')
@@ -294,6 +299,32 @@ it('blocks stale selection even when the edit does not shift the offset', async 
     await chat.get('textarea').setValue('Измени подпись')
     await chat.get('form').trigger('submit')
     expect(request).not.toHaveBeenCalled()
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('shows only the final draft and undoes generation and correction in one step', async () => {
+  const chat = mountChat('original')
+  const request = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Черновик', code: 'draft' }, { headers: { 'x-play-review': '1' } }))
+    .mockResolvedValueOnce(Response.json({ message: 'Нет имени', ops: [{ component: 'B24Button', op: 'set' }] }))
+    .mockResolvedValueOnce(Response.json({ message: 'Проверено' }))
+  try {
+    await chat.setProps({
+      prepare: async (_: string, result: { code?: string }) => result.code ?? 'corrected',
+      onApply: (code: string) => { void chat.setProps({ code }) }
+    })
+    await chat.get('textarea').setValue('Собери диалог')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(request.mock.calls.map(call => JSON.parse(String(call[1]?.body)).code)).toEqual(['original', 'draft', 'corrected'])
+    expect(chat.emitted('apply')).toEqual([['corrected']])
+    await chat.get('textarea').setValue('Верни как было')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.emitted('apply')).toEqual([['corrected'], ['original']])
+    expect(request).toHaveBeenCalledTimes(3)
   } finally {
     chat.unmount()
   }

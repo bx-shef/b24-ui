@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 import { visionConfig } from './playAssistant'
-import { resolveChatConfig } from './chatConfig'
+import { resolveChatConfig, resolvePlayConfig } from './chatConfig'
 
 /**
  * Чат сайта включён, только если на сервере задан ключ DeepSeek (`NUXT_DEEPSEEK_API_KEY`).
@@ -21,4 +21,8 @@ export function playEnabled(event: H3Event) {
 
 export function playSkills(event: H3Event) {
   return useRuntimeConfig(event).playSkills
+}
+
+export function playChatConfig(event: H3Event) {
+  return resolvePlayConfig(useRuntimeConfig(event))
 }

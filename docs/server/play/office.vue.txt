@@ -1,0 +1,70 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+const created = ref(false)
+const benefits = [
+  ['i-bx24-outline-home', 'Офисы компании на карте', 'В карточке офиса — адрес, часы работы и фото'],
+  ['i-bx24-outline-person-checks', 'Кто из коллег сейчас на месте', 'Видно, кто закреплён за офисом и кто уже сделал чекин'],
+  ['i-bx24-outline-user-profile', 'Офис в профиле коллеги', 'Его офис можно сразу открыть на карте']
+]
+</script>
+
+<template>
+  <main style="padding:20px">
+    <B24PromoModal title="Офисы" :b24ui="{ content: 'office-window', root: 'office-layout', character: 'office-art', wrapper: 'office-copy', title: 'office-title', close: 'office-x' }">
+      <B24Button label="Открыть" />
+      <template #body>
+        <ul class="benefits">
+          <li v-for="[icon, title, description] in benefits" :key="icon">
+            <span><B24Icon :name="icon" :size="21" /></span>
+            <div><strong>{{ title }}</strong><p>{{ description }}</p></div>
+          </li>
+        </ul>
+      </template>
+      <template #actions="{ close }">
+        <B24Button class="office-create" label="Создать офис" color="air-boost" size="lg" @click="created = true; close()" />
+      </template>
+      <template #character>
+        <svg viewBox="0 0 440 380" width="100%" aria-hidden="true">
+          <rect x="66" y="53" width="367" height="230" rx="20" fill="#0a2059" stroke="#859ff8" stroke-width="2"/>
+          <path d="M95 72h73m12 0h42M112 94h84m30 0h132" stroke="#475caa" stroke-width="8" stroke-linecap="round"/>
+          <g v-for="i in 4" :key="i" :transform="'translate(' + (97 + 83*(i-1)) + ',124)'">
+            <rect width="76" height="7" rx="3" :fill="['#5ea2ff','#63d7fc','#9793ff','#49dbc0'][i-1]"/>
+            <rect y="15" width="76" height="52" rx="6" fill="#b5caeb" opacity=".72"/>
+            <rect y="76" width="76" height="35" rx="6" fill="#a5ade3" opacity=".55"/>
+          </g>
+          <g transform="rotate(-16 114 42)">
+            <rect x="84" y="12" width="60" height="60" rx="17" fill="#62b4f5"/>
+            <path d="M114 63Q83 26 114 22Q145 26 114 63" fill="white"/>
+            <circle cx="114" cy="37" r="7" fill="#65acf0"/>
+          </g>
+          <path d="M44 218L123 190L211 222L282 194V316L211 349L123 317L44 346Z" fill="#e4f6ff" stroke="#82cbff" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M123 190V317L211 349V222Z" fill="#b3d8fb"/>
+          <path d="M53 303L120 249L206 299L273 246" stroke="#599ae3" stroke-width="9" fill="none"/>
+          <path d="M164 276C153 260 94 213 112 176C137 125 202 136 218 178C231 217 178 262 164 276" fill="#ffaa99" stroke="#ffccbe" stroke-width="7"/>
+          <circle cx="165" cy="195" r="26" fill="#fff0e7"/>
+          <g transform="rotate(14 345 295)">
+            <rect x="310" y="260" width="70" height="70" rx="19" fill="#4acaaf"/>
+            <path d="M328 295l13 12 22-27" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </template>
+    </B24PromoModal>
+    <p role="status">{{ created ? 'Офис создан в примере' : '' }}</p>
+  </main>
+</template>
+
+<style>
+.office-create{padding:0 24px!important;display:inline-flex!important;height:44px!important;align-items:center;border:0!important;border-radius:28px!important;background:linear-gradient(105deg,#02c8d3,#2771ff 60%,#974cf7)!important;color:#fff!important;font-weight:600!important}.office-x{border:0!important;border-radius:50%!important;background:#ffffff17!important;color:white!important;padding:8px!important}
+.office-window {background:radial-gradient(ellipse at 100% 0%,#8a50b2,transparent 61%),linear-gradient(135deg,#393e9e,#344db5 54%,#55459d)!important;border:4px solid #5674ce!important;max-width:904px!important;border-radius:32px!important;color:white}
+.office-layout {display:flex;align-items:center;padding:44px!important;gap:0!important}
+.office-copy {flex:1;min-width:0}
+.office-title,.office-x {color:white!important}
+.office-title {font-size:24px!important}
+.benefits {padding:0;list-style:none;color:white;display:grid;gap:29px;margin:30px 0 54px;font-size:14px;line-height:1.4}
+.benefits li {display:flex;gap:12px}
+.benefits span {background:#ffffff25;border-radius:10px;display:grid;place-items:center;width:36px;height:36px;flex:none}
+.benefits strong {display:block;font-size:16px;margin:5px 0 7px}
+.office-art {width:47%!important}
+@media(min-width:768px){.office-layout{min-height:min(517px,calc(100dvh - 48px))}.office-window{max-height:calc(100dvh - 24px)!important}}
+@media(max-width:767px){.office-layout{flex-direction:column;padding:20px!important}.office-art{width:min(38vw,155px)!important}.benefits{gap:14px;margin:16px 0}.office-window{border-radius:24px 24px 0 0!important}}
+</style>
