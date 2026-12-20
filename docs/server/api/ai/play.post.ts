@@ -110,7 +110,7 @@ export default defineEventHandler(async (event) => {
         throw new Error('Rate limit')
       }
     }
-    let referenceFrame
+    let referenceFrame: (ReturnType<typeof readFrame> & { dimensions: typeof input.dimensions }) | undefined
     if (input.image) {
       phase = 'image'
       const raw = await completePlay(vision, [
