@@ -77,7 +77,7 @@ function locate(root: ReturnType<typeof template>['root'], target: Pick<Operatio
   return node
 }
 
-function operate(compiler: Compiler, code: string, operation: Operation): string {
+function operate(compiler: Compiler, code: string, operation: Operation, reviewBase?: string): string {
   const { root } = template(compiler, code)
   const node = locate(root, operation)
   const { start, end, source } = node.loc
@@ -100,15 +100,22 @@ function operate(compiler: Compiler, code: string, operation: Operation): string
       return rest.slice(0, position) + source + '\n' + rest.slice(position)
     }
     case 'set': {
+      if (reviewBase !== undefined) {
+        // Never patch the opening tag of an untouched neighbour, including
+        // when the first edit shifted the indices by inserting another node.
+        const last = node.props.at(-1)?.loc.end.offset ?? start.offset + node.tag.length + 1
+        if (reviewBase.includes(code.slice(start.offset, last))) throw new Error('Элемент вне области правки.')
+      }
       const patches = Object.entries(operation.attributes!).map(([name, value]) => {
         const existing = node.props.filter((prop) => {
-          if (prop.type === 6) return prop.name.replaceAll('-', '').toLowerCase() === name.toLowerCase()
+          if (prop.type === 6) return prop.name.replaceAll('-', '').toLowerCase() === name.replaceAll('-', '').toLowerCase()
           if (!['bind', 'on', 'model'].includes(prop.name)) return false
           if (prop.name === 'model' && !prop.arg) return name === 'modelValue'
           if (!prop.arg || prop.arg.type !== 4 || !prop.arg.isStatic) throw new Error('Динамические аргументы требуют ручной проверки.')
           const field = (prop.name === 'on' ? '@' : '') + prop.arg.content
-          return field.replaceAll('-', '').toLowerCase() === name.toLowerCase()
+          return field.replaceAll('-', '').toLowerCase() === name.replaceAll('-', '').toLowerCase()
         })
+        if (reviewBase !== undefined && existing.length) throw new Error('Самопроверка не заменяет существующие атрибуты.')
         const prop = existing[0]
         const expr = prop?.type === 7 && prop.exp?.type === 4 ? prop.exp.content : ''
         const managed = /^play_[a-zA-Z]\w*$/.test(expr) && code.includes('const ' + expr + ' = playRef(')
@@ -209,7 +216,7 @@ function addState(compiler: Compiler, code: string, declarations: string[]) {
   return code.slice(0, offset) + '\n' + state + '\n' + code.slice(offset)
 }
 
-export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target) {
+export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
   if (selected) {
     const { root } = template(compiler, before)
     const node = locate(root, selected)
@@ -225,7 +232,7 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
   }
   let code = result.code ?? before
   for (const change of result.changes ?? []) code = patch(compiler, code, change, selected)
-  for (const operation of result.ops ?? []) code = operate(compiler, code, operation)
+  for (const operation of result.ops ?? []) code = operate(compiler, code, operation, reviewBase)
   if (result.declarations) code = addState(compiler, code, result.declarations)
   if (result.append) {
     const { block } = template(compiler, code)

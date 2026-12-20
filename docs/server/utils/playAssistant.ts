@@ -46,7 +46,8 @@ function smallJpeg(bytes: Buffer) {
 
 export function playRequest(body: unknown) {
   if (!body || typeof body !== 'object') return
-  const { prompt, code, image, initial = false, tags = [], history = '', explain = false } = body as Record<string, unknown>
+  const { prompt, code, image, initial = false, tags = [], history = '', explain = false, verify = false } = body as Record<string, unknown>
+  if (typeof verify !== 'boolean' || (verify && (initial || explain || image !== undefined))) return
   if (typeof initial !== 'boolean' || typeof explain !== 'boolean' || (explain && image !== undefined)
     || !Array.isArray(tags) || tags.length > 64 || tags.some(tag => typeof tag !== 'string' || tag.length > 70)
     || typeof history !== 'string' || history.length > 4000
@@ -59,7 +60,7 @@ export function playRequest(body: unknown) {
     const bytes = Buffer.from(image.slice(23), 'base64')
     if (!smallJpeg(bytes)) return
   }
-  return { prompt, code, image, history, explain, tags, initial }
+  return { prompt, code, image, history, explain, tags, initial, verify }
 }
 
 // Short forms only interpolate escaped labels and predefined styles.

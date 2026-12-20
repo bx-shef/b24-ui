@@ -392,6 +392,10 @@ export default defineNuxtConfig({
     playAiEnabled: true,
     playModel: '',
     playSkills: {
+      screens: {
+        office: readFileSync(resolve('server/play/office.vue.txt'), 'utf8'),
+        catalog: readFileSync(resolve('server/play/catalog.vue.txt'), 'utf8')
+      },
       air: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),
       nuxt: readFileSync(resolve('../skills/b24-ui-nuxt/SKILL.md'), 'utf8')
         .split('## Основные правила')[1]?.split('## ')[0]?.split('\n').filter(line => /^[245]\./.test(line)).join('\n') ?? '',

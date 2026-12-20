@@ -628,6 +628,9 @@ describe('Play assistant', () => {
       await expect(play({ ...input, image: 'https://example.com/file.jpg' })).rejects.toMatchObject({ statusCode: 400 })
       expect(provider).not.toHaveBeenCalled()
       state.config = { playVisionApiKey: 'test', playVisionModel: 'vision', playVisionBaseUrl: 'https://example.com/v1' }
+      const { default: availability } = await loadRoute('../../docs/server/api/ai/play.get')
+      expect(availability(makeEvent(''))).toMatchObject({ enabled: false })
+      await expect(play({ ...input, verify: true })).rejects.toMatchObject({ statusCode: 422 })
       const result = await play({ ...input, image })
       expect(result.code).toContain('<B24Modal v-model:open="open1"')
       expect(result.code).toContain('@click="open1 = false"')
