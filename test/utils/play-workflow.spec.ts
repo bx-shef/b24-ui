@@ -1,13 +1,15 @@
+import { auditFrame } from '../../docs/utils/frameIntent'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
+import { readFrame } from '../../docs/server/utils/playFrame'
 import { renderScreen, screenFor, checkReview } from '../../docs/server/utils/playWorkflow'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 import { prepareChange } from '../../playgrounds/repl/src/playEditor'
 import { reviewDraft } from '../../playgrounds/repl/src/playReview'
 
 const read = (name: string) => readFileSync('docs/server/play/' + name + '.vue.txt', 'utf8')
-const screens = { office: read('office'), catalog: read('catalog') }
+const screens = { office: read('office'), catalog: read('catalog'), table: read('table') }
 const office = { message: 'Промо', title: 'Карта', action: 'Добавить офис', benefits: [['Город', 'Минск'], ['Команда', 'Чекин'], ['Профиль', 'Перейти']] }
 const catalog = { message: 'Список', title: 'Мои приложения', placeholder: 'Найти', empty: 'Попросите доступ', apps: ['Календарь', 'Почта'] }
 
@@ -29,6 +31,25 @@ describe('Play draft', () => {
     const { descriptor, errors } = compiler.parse(code)
     expect(errors).toEqual([])
     expect(compiler.compileScript(descriptor, { id: 'air', inlineTemplate: true }).content).toContain(input.title)
+  })
+
+  it('recognizes a catalog on top of the portal and validates table cells', () => {
+    expect(auditFrame('Проведи UX-аудит и исправь')).toBe(false)
+    const regions = [{ role: 'окно', text: 'Вайбкод Создать приложение', box: [10, 20, 300, 500] }]
+    expect(readFrame(JSON.stringify({ kind: 'other', regions })).kind).toBe('catalog')
+    expect(readFrame(JSON.stringify({ kind: 'table', regions })).kind).toBe('table')
+    const partial = readFrame(JSON.stringify({ regions: [...regions, null, { role: 'ошибка', box: [850, 0, 900, 400], text: 'bad' }] }))
+    expect(partial.regions).toEqual([{ ...regions[0], appearance: '' }])
+    expect(partial.missing).toBe(2)
+    checkReview({ message: 'ОК', ops: [] })
+    const input = { title: 'Проекты', headers: ['Код', 'Проект'], message: 'Список', placeholder: 'Найти' }
+    const table = (rows: string[][]) => renderScreen('table', screens, JSON.stringify({ ...input, rows })).code
+    expect(() => table([['1']])).toThrow()
+    expect(() => table([['1', '</script>']])).toThrow()
+    const code = table([['1', 'Склад'], ['2', '']])
+    expect(code).toContain('Склад')
+    expect(code).toContain('>Проекты<')
+    expect(compiler.compileScript(compiler.parse(code).descriptor, { id: 'air', inlineTemplate: true }).content).toContain('Проекты')
   })
 
   it('keeps data out of markup, JS and executable operations', () => {

@@ -329,3 +329,29 @@ it('shows only the final draft and undoes generation and correction in one step'
     chat.unmount()
   }
 })
+
+it('keeps a screenshot audit read-only even for a selected button', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Аудит', ops: [{ op: 'set', component: 'B24Button', props: { label: 'Новое' } }] }))
+  const chat = mountChat('<template><B24Button label="OK" /></template>')
+  try {
+    vi.stubGlobal('createImageBitmap', async () => ({ width: 50, height: 50, close: vi.fn() }))
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ fillRect: vi.fn(), drawImage: vi.fn() } as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/jpeg;base64,test')
+    const prepare = vi.fn()
+    await chat.setProps({ prepare, vision: true, choices: [{ component: 'B24Button', id: '1:10', offset: 10, index: 0, label: 'OK', repeated: false }] })
+    await chat.findAll('button').find(b => b.text() === 'Цель')!.trigger('click')
+    const file = chat.get('input[type=file]')
+    Object.defineProperty(file.element, 'files', { value: [new File(['frame'], 'a.png', { type: 'image/png' })] })
+    await file.trigger('change')
+    await flushPromises()
+    await chat.get('textarea').setValue('Проверь UX')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    const body = JSON.parse(String(request.mock.calls[0]![1]!.body))
+    expect(body).toMatchObject({ frameAudit: true, image: 'data:image/jpeg;base64,test' })
+    expect(body.prompt).toContain('Выбран B24Button')
+    expect(prepare).not.toHaveBeenCalled()
+  } finally {
+    chat.unmount()
+  }
+})

@@ -616,6 +616,48 @@ describe('Play assistant', () => {
     }
   })
 
+  it('retries missing frame code once, keeps audit read-only and recovers invalid review JSON', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const frame = { kind: 'other', regions: [{ role: 'Окно', box: [0, 0, 500, 400] }] }
+    const button = { message: 'Кнопка', items: [{ type: 'button', label: 'Далее' }] }
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result(frame))
+      .mockResolvedValueOnce(result({ message: 'Собрал' }))
+      .mockResolvedValueOnce(result(button))
+      .mockResolvedValueOnce(result(frame))
+      .mockResolvedValueOnce(result(button))
+      .mockResolvedValueOnce(result({ message: 'Проверка', ops: [{ op: 'remove' }] }))
+      .mockResolvedValueOnce(result({ message: 'Проверить подпись' }))
+      .mockResolvedValueOnce(result({ message: 'Без замечаний', ops: [] }))
+    try {
+      const request = { ...input, initial: true, image }
+      expect((await play({ ...request, prompt: 'Собери экран' })).code).toContain('Далее')
+      const audit = await play({ ...request, prompt: 'Проверь UX' })
+      expect(audit.message).toBe('Кнопка')
+      expect(audit.code).toBeUndefined()
+      expect(await play({ ...input, verify: true })).toMatchObject({ message: 'Проверить подпись' })
+      expect(await play({ ...input, verify: true })).toMatchObject({ message: 'Без замечаний' })
+      expect(provider).toHaveBeenCalledTimes(8)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it.each(['Какие здесь ошибки?', 'Пожалуйста, проверь UX', 'Проведи UX-аудит', 'Объясни экран'])('does not generate a table for %s', async (prompt) => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ kind: 'table', regions: [{ role: 'Список', box: [0, 0, 900, 800] }] }))
+      .mockResolvedValueOnce(result({ message: 'Замечания', ops: [{ op: 'remove' }] }))
+    try {
+      const audit = await play({ ...input, prompt, initial: true, image })
+      expect(audit.message).toBe('Замечания')
+      expect(audit.ops).toBeUndefined()
+      expect(audit.code).toBeUndefined()
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('sends only the inline frame to Flash, then the description to Pro', async () => {
     const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
     const provider = vi.spyOn(globalThis, 'fetch')

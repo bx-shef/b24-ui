@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { auditFrame } from '../../../../docs/utils/frameIntent'
 import { measurePreview } from '../playMeasure'
 import { reviewDraft } from '../playReview'
 import type { Target } from '../playTarget'
@@ -307,7 +308,8 @@ async function send(question?: string) {
   const draft = prompt.value.trim()
   const command = /^(?:(?:можешь|можете|(?:проанализируй|проверь|разбери)(?: ux| интерфейс| пример)? и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте))(?:[\s.!?]|$)/i.test(draft)
   const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|разбери|ux[- ]аудит|аудит|how|why|what)(?:[ ,.!?]|$)/i.test(draft)
-  const explain = !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
+  const frameAudit = !question && !!image.value && auditFrame(draft)
+  const explain = frameAudit || !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
   if (dictating.value || (question ? proposal.value || busy.value : blocked.value)) return
   if (!props.synchronized()) {
     error.value = 'Откройте App.vue и сохраните ручные изменения перед запросом.'
@@ -372,7 +374,7 @@ async function send(question?: string) {
       const response = await fetch('../api/ai/play', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ history, sample, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: !focus && (props.initial || (!!image.value && /^(?:создай|собери|замени весь пример|build|create)\s/i.test(text))), explain, image: explain ? undefined : image.value || undefined }),
+        body: JSON.stringify({ history, sample, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: !focus && (props.initial || (!!image.value && /^(?:создай|собери|замени весь пример|build|create)\s/i.test(text))), explain: explain && !frameAudit, frameAudit: frameAudit || undefined, image: explain && !frameAudit ? undefined : image.value || undefined }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
       })
       if (!response.ok) {
@@ -449,7 +451,7 @@ async function send(question?: string) {
       const offer = playOffer(result.message)
       suggestion.value = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
       if (status.value === 'Код не изменён' && followUp) status.value = 'Изменение не получено. Исходный код сохранён.'
-      messages.value.push({ user: true, text: !explain && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
+      messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
       break
     }
     if (!question) {
