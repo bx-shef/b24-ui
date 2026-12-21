@@ -11,13 +11,26 @@ export function installMeasure() {
     for (const node of Array.from((dialog ?? document).querySelectorAll('[data-play-node]')).slice(0, 64)) {
       const r = node.getBoundingClientRect()
       if (!r.width || !r.height || r.bottom < 0 || r.top >= innerHeight) continue
-      const x = r.left + r.width / 2
-      const y = r.top + r.height / 2
-      const top = document.elementFromPoint(x, y)
+      // A partially visible control can have its centre outside the viewport.
+      // Probe the centre of the visible intersection instead of sampling outside the frame.
+      const visibleX = (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2
+      const visibleY = (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2
+      const top = document.elementFromPoint(visibleX, visibleY)
+      let clipped = false
+      for (let ancestor = node.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        if (!['hidden', 'clip'].includes(getComputedStyle(ancestor).overflowX)) continue
+        const bounds = ancestor.getBoundingClientRect()
+        const scale = ancestor.offsetWidth ? bounds.width / ancestor.offsetWidth : 1
+        const left = bounds.left + ancestor.clientLeft * scale
+        if (r.left < left - 1 || r.right > left + ancestor.clientWidth * scale + 1) {
+          clipped = true
+          break
+        }
+      }
       const control = node.matches('button,input,textarea,[role=button]')
       nodes.push([
         node.getAttribute('data-play-node'),
-        Number(r.left < -1 || r.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 1),
+        Number(clipped || r.left < -1 || r.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 1),
         Number(control && !!top && !node.contains(top)),
         Number(control && !node.hasAttribute('aria-label') && !node.hasAttribute('aria-labelledby')
           && !node.textContent?.trim() && !node.closest('label') && !node.querySelector('img[alt]')),
@@ -73,4 +86,13 @@ export function measurePreview(choices: Target[]) {
       finish()
     }
   })
+}
+
+export function describeMeasurement(sample: ReturnType<typeof observations>) {
+  if (!sample) return 'Размеры элементов получить не удалось. Откройте нужное состояние и проверьте вручную.'
+  const issues = sample.rows.filter(row => /overflow|covered/.test(row))
+  const note = sample.overflow || issues.length
+    ? 'Возможна обрезка или перекрытие.' + (issues.length ? ' ' + issues.join(' · ') : '')
+    : 'В видимых проверенных элементах нет горизонтального выхода или перекрытия в проверенной точке кнопки.'
+  return `Предпросмотр ${sample.width}×${sample.height}. ${note} Закрытые окна и панели требуют отдельной проверки.`
 }

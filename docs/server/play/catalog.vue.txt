@@ -24,8 +24,8 @@ async function show(name: string) {
 
 <template>
   <main class="launcher">
-    <B24Popover v-model:open="open" :content="{ align: 'start', sideOffset: 8, collisionPadding: 10 }" :b24ui="{ content: 'market-shell' }">
-      <B24Button label="Каталог" />
+    <B24Popover v-model:open="open" :content="{ align: 'start', sideOffset: 6, collisionPadding: 10 }" :b24ui="{ content: 'market-shell' }">
+      <B24Button label="Каталог" color="air-secondary" />
       <template #content>
         <section ref="container" class="market">
           <header>
@@ -47,7 +47,7 @@ async function show(name: string) {
         </section>
         <footer class="market-foot">
           <span>Битрикс24.Маркетплейс</span>
-          <B24Button v-if="!populated" label="Создать приложение" @click="populated = true; find()" />
+          <B24Button v-if="!populated" label="Создать приложение" icon="i-bx24-outline-plus-l" @click="populated = true; find()" />
           <B24Button v-else label="Сбросить пример" @click="populated = searching = false; selection = query = ''" />
         </footer>
       </template>
@@ -56,14 +56,15 @@ async function show(name: string) {
 </template>
 
 <style>
-.market-foot button{height:38px!important;display:inline-flex;align-items:center;padding:0 18px!important;border:0!important;border-radius:18px!important;background:#0075f7!important;color:white!important;font-size:14px!important}.market header button{border:0!important;background:#eff2f7!important;border-radius:12px!important;padding:7px!important}
-.launcher{margin:-14px;padding:55px 0 0 min(23vw,331px);min-height:100dvh;background:linear-gradient(120deg,#243777,#8799bd 32%,#7b92b6)}
-.market-shell{width:min(560px,calc(100vw - 20px));height:min(700px,calc(100dvh - 110px));padding:11px;display:flex;flex-direction:column;gap:8px;border-radius:32px!important;box-sizing:border-box;background:linear-gradient(130deg,#bcc6f6,#edf2ff 40%,#e5edff)!important;box-shadow:0 15px 45px #17245244}
+.market-foot button{height:38px!important;display:inline-flex;align-items:center;padding:0 18px!important;border:0!important;border-radius:12px!important;background:#006fe8!important;color:white!important;font-size:14px!important}.market header button{border:0!important;background:#eff2f7!important;border-radius:12px!important;padding:7px!important}
+.launcher{margin:-14px;padding:44px 0 0 min(22.5vw,325px);min-height:100dvh;background:linear-gradient(120deg,#243777,#8799bd 32%,#7b92b6)}
+.market-shell{width:min(580px,calc(100vw - 20px));height:min(718px,calc(100dvh - 100px));padding:11px;display:flex;flex-direction:column;gap:8px;border-radius:32px!important;box-sizing:border-box;background:linear-gradient(130deg,#bcc6f6,#edf2ff 40%,#e5edff)!important;box-shadow:0 15px 45px #17245244}
 .market{display:flex;flex-direction:column;min-height:0;flex:1;background:radial-gradient(ellipse at right bottom,#eafaf7,transparent 68%),linear-gradient(180deg,#fff,#f0f5fc);border-radius:23px;color:#20252b;box-shadow:0 4px 16px #36469226}
 .market header,.market-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .market header{padding:14px 17px 0 22px;font-size:19px}
+.market header strong{margin-right:auto}
 .market header strong span{color:#138671}
-.results{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;align-items:center;flex:1;padding:12px 8%;font-size:15px;text-align:center}
+.results{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;align-items:center;flex:1;padding:12px 7%;font-size:15px;text-align:center}
 .results>*:first-child{margin-top:auto}
 .results>*:last-child{margin-bottom:auto}
 .market-foot{min-height:42px;padding-left:16px;font-size:13px;color:#424b65}
