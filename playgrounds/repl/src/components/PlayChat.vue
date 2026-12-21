@@ -535,7 +535,7 @@ async function send(question?: string) {
           Документация
           <a
             v-for="source in entry.sources"
-            :key="source.slug"
+            :key="source.name"
             :href="`../docs/${source.name.startsWith('Prose') ? 'typography' : 'components'}/${source.slug}/`"
             target="_blank"
             rel="noopener noreferrer"
