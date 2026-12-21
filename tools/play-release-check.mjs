@@ -63,6 +63,21 @@ async function meeting(width, height) {
   }
   await page.keyboard.press('Escape')
   await title.waitFor({ state: 'hidden' })
+  const toggle = page.locator('#play-chat-toggle')
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  // The mobile drawer renders its input in a portal, outside the desktop sidebar.
+  const field = page.locator('textarea[aria-label="Запрос"]:visible').first()
+  await field.waitFor()
+  await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Запрос')
+  await field.fill('Черновик для проверки')
+  if (width < 720) await page.keyboard.press('Escape')
+  else await page.locator('#play-chat button[aria-label="Закрыть"]').click()
+  await page.waitForFunction(() => document.activeElement?.id === 'play-chat-toggle' && document.activeElement.getAttribute('aria-expanded') === 'false')
+  if (width < 720) await field.waitFor({ state: 'hidden' })
+  await page.keyboard.press('Control+i')
+  await field.waitFor()
+  assert.equal(await field.inputValue(), 'Черновик для проверки')
   await page.context().close()
   console.log('meeting OK', width)
 }
