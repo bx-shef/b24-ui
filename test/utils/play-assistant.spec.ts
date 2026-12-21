@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { compileTemplate, parse } from 'vue/compiler-sfc'
-import { playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
+import { playInstructions, playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 import { describeExample } from '../../playgrounds/repl/src/playExample'
 
 describe('Play', () => {
@@ -35,6 +35,18 @@ describe('Play', () => {
     expect(code).toContain('<B24PromoModal title="Звонок завершён"')
     expect(code).toContain('<B24Button label="Посмотреть анимацию василька"')
     expect(code).not.toContain('<script')
+  })
+
+  it.each([true, false])('renders the confirmation prompt example with working close bindings, frame=%s', (frame) => {
+    const example = playInstructions.split('\n').find(line => line.startsWith('{"message":') && line.includes('"type":"modal"'))!
+    const code = renderPlayAnswer(example, false, new Map(), '', [], frame, true).code!
+    expect(code).toContain('const open1 = ref(' + frame + ')')
+    expect(code).toContain('>Документы</h2>')
+    expect(code).toContain('<B24Modal v-model:open="open1" title="Архивировать?">')
+    expect(code).toContain('<B24Button label="Показать" />')
+    expect(code.match(/@click="open1 = false"/g)).toHaveLength(2)
+    const { descriptor } = parse(code)
+    expect(compileTemplate({ source: descriptor.template!.content, filename: 'App.vue', id: 'check' }).errors).toEqual([])
   })
 
   it('counts modal nodes independently of Vue slot indentation', () => {

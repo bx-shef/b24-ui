@@ -4,7 +4,7 @@ import { describeMeasurement, observations } from '../../playgrounds/repl/src/pl
 import { targets } from '../../playgrounds/repl/src/playTarget'
 import { prepareChange } from '../../playgrounds/repl/src/playEditor'
 import { playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
-import { readFrame } from '../../docs/server/utils/playFrame'
+import { lostForeground, readFrame } from '../../docs/server/utils/playFrame'
 
 const meta = { props: [], emits: [], slots: [] }
 const api = new Map(['B24Input', 'B24Textarea', 'B24Button', 'B24Icon'].map(key => [key, meta]))
@@ -101,4 +101,16 @@ it('limits visual feedback to measured elements and explicitly reports unavailab
   expect(describeMeasurement(sample)).toContain('B24Button#2 covered')
   expect(describeMeasurement(sample)).not.toContain('B24Input')
   expect(describeMeasurement({ ...sample, rows: [] })).toContain('отдельной проверки')
+})
+
+it('keeps intact textless frames and usable labels after partial recognition', () => {
+  const region = { role: 'Карточка', box: [0, 0, 200, 200] }
+  const frame = (regions: unknown[]) => readFrame(JSON.stringify({ regions }))
+  for (const role of ['Фоновая область', 'Задний фон', 'Фон—страницы', 'Background']) {
+    expect(lostForeground(frame([{ ...region, role, text: 'Портал' }, null]))).toBe(true)
+  }
+  expect(lostForeground(frame([region]))).toBe(false)
+  expect(lostForeground(frame([region, null]))).toBe(true)
+  expect(lostForeground(frame([{ ...region, role: 'График', appearance: 'Шесть синих столбцов' }, null]))).toBe(false)
+  expect(lostForeground(frame([{ ...region, text: 'Компания' }, null]))).toBe(false)
 })

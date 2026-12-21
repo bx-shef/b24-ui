@@ -1,5 +1,5 @@
 import { auditFrame } from '../../../utils/frameIntent'
-import { checkFrameWindows, frameBuildInstructions, frameInstructions, frameLabels, fromFrame, panelDraft, panelInstructions, readFrame } from '../../utils/playFrame'
+import { checkFrameWindows, frameBuildInstructions, frameInstructions, frameLabels, fromFrame, lostForeground, panelDraft, panelInstructions, readFrame } from '../../utils/playFrame'
 import { checkReview, officeDraft, renderScreen, screenFor, screenInstructions, verifyInstructions } from '../../utils/playWorkflow'
 import { liveIntent } from '../../../utils/liveIntent'
 import { liveCorrection, liveInstructions, parseLayout, parseLiveReply, revise } from '../../../utils/liveForm'
@@ -110,6 +110,7 @@ export default defineEventHandler(async (event) => {
         throw new Error('Rate limit')
       }
     }
+    const frameAudit = input.image && (input.frameAudit || auditFrame(input.prompt))
     let referenceFrame: (ReturnType<typeof readFrame> & { dimensions: typeof input.dimensions }) | undefined
     if (input.image) {
       phase = 'image'
@@ -119,6 +120,9 @@ export default defineEventHandler(async (event) => {
       ], false, signal, charge)
       referenceFrame = { ...readFrame(raw), dimensions: input.dimensions }
       setResponseHeader(event, 'x-play-reader', vision.model)
+      if (!frameAudit && lostForeground(referenceFrame)) {
+        return { message: 'Не удалось разобрать основную часть интерфейса. Обрежьте скриншот до нужной области и отправьте снова. Код сохранён.' }
+      }
       phase = 'reference'
       charge()
     }
@@ -130,7 +134,6 @@ export default defineEventHandler(async (event) => {
     controller.signal.throwIfAborted()
     const skills = playSkills(event)
     const review = input.verify || /аудит|ux|проверь|улучш|дизайн|контраст|ревью|адаптив|review/i.test(input.prompt)
-    const frameAudit = input.image && (input.frameAudit || auditFrame(input.prompt))
     const create = !frameAudit && input.initial && !input.explain && (!!input.image || /^(?:собери|создай|сделай|покажи пример|build|create)\s/i.test(input.prompt.trim()))
     const simpleEdit = !create && !input.explain && !review && /подпис|переимен|цвет кноп|текст кноп|пульсац/i.test(input.prompt)
     const matches = sdk || input.image || simpleEdit ? [] : searchAir(airLibrary(skills.air ?? '').patterns, input.prompt, input.tags).slice(0, 2)
@@ -170,7 +173,7 @@ export default defineEventHandler(async (event) => {
     const render = async (text: string) => {
       phase = 'validation'
       if (typeof text !== 'string' || text.length > 30000) throw new Error('Invalid response')
-      if (screen) return renderScreen(screen, skills.screens, text, referenceFrame ? frameLabels(referenceFrame) : undefined, input.prompt)
+      if (screen) return renderScreen(screen, skills.screens, text, referenceFrame ? frameLabels(referenceFrame) : undefined, input.prompt, referenceFrame?.standaloneTable)
       if (panel) text = panelDraft(text, panel)
       const payload = JSON.parse(text)
       if (input.explain && typeof payload?.message === 'string' && /^(?:краткий ответ на русском до 800 символов|кратко, до 1800 символов)[.!]?$/i.test(payload.message.trim())) throw new Error('Empty explanation')
