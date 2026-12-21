@@ -539,6 +539,7 @@ describe('Play assistant', () => {
       expect(refs[0].defaults).toEqual({ show: 'true', hideZero: false })
       expect(refs[1].defaults).toEqual({ type: '\'button\'' })
       expect(refs[2].check).toContain('closeOnClick=false')
+      expect(refs[2].check).toContain('onClick необязателен')
       const retry = JSON.parse(String(provider.mock.calls[1]![1]!.body))
       const context = JSON.parse(retry.messages[1].content)
       expect(context.listeners).toEqual([['click', 'addToCalendar']])
@@ -591,6 +592,7 @@ describe('Play assistant', () => {
     const code = '<script setup>const toast = useToast()</script><template><B24Button @click="toast.add({ title: label })" /></template>'
     const { docs } = await playDocs(['B24Button'], 'Что делает кнопка?', new AbortController().signal, code)
     expect(docs[0]).toMatchObject({ name: 'B24Toast', slug: 'toast', check: expect.stringContaining('update(id') })
+    expect(docs[0]?.check).toContain('const { id } = toast.add')
     expect(docs[1]?.name).toBe('B24Button')
     const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content: '{"message":"OK"}' } }] }))
     try {

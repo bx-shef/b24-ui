@@ -53,14 +53,14 @@ export function interactionHint(tag: string) {
     case 'B24Button': return 'По умолчанию type="button" даже в форме. Для отправки нужен type="submit". onClick является свойством.'
     case 'B24Table': return 'Сверь data с accessorKey. Слоты вида #имя-cell зависят от id столбца и могут отсутствовать в списке. Различай загрузку и пустую выдачу.'
     case 'B24Chip': return 'text задаёт содержимое метки, v-model:show управляет видимостью. По умолчанию show=true даже без text.'
-    case 'B24Toast': return 'Проверь, есть ли вызов useToast в коде. Если есть, проследи путь от кнопки до add, update(id, данные) или remove(id). Тег B24Toast для этого не нужен.'
+    case 'B24Toast': return 'Проверь, есть ли вызов useToast в коде. toast.add(данные) синхронно возвращает объект Toast с id. Допустимо const { id } = toast.add(данные), затем toast.update(id, данные) или toast.remove(id). Тег B24Toast для этого не нужен.'
     case 'B24Alert':
     case 'B24CommandPalette': return 'update:open сообщает о запросе закрытия. Используй v-if и @update:open. Не предлагай v-model:open, входного open нет.'
     case 'B24Calendar': return 'Для выбранной даты используй modelValue. update:startValue и update:validModelValue сообщают о диапазоне, у них нет одноимённых входных свойств.'
     case 'B24ContentNavigation': return 'update:modelValue без входного modelValue не подтверждает двустороннюю привязку.'
     case 'B24SelectMenu':
     case 'B24InputMenu': return 'Сверь valueKey с типом значения, одиночный и множественный выбор. Поисковый запрос и выбранное значение хранятся отдельно.'
-    case 'B24PromoModal': return 'Не считай неизвестные подписи и события кнопками. Проверь фактическое наличие actions или #actions. Штатная кнопка массива actions запрашивает закрытие даже без onClick, кроме closeOnClick=false или синхронного preventDefault(). Для своей кнопки в #actions используй close(). При управляемом open родитель должен принять update:open.'
+    case 'B24PromoModal': return 'Проверь значение title в открывающем теге, не путай required с отсутствующим значением. Произвольные подписи и слушатели не создают кнопки. Для двух статических подписей и локального toast.add заверши аудит одной строкой «Предлагаю перенести обе кнопки в #actions и сохранить уведомление». Проверь фактическое наличие actions или #actions. В массиве actions onClick необязателен. Кнопка запрашивает закрытие и с обработчиком, и без него, кроме closeOnClick=false или синхронного preventDefault(). Для своей кнопки в #actions используй close(). При управляемом open родитель должен принять update:open.'
     case 'B24Modal':
     case 'B24Slideover':
     case 'B24Drawer': return 'Проверь триггер или внешнее управление open, доступное имя, закрытие и возврат фокуса. Не дублируй #content и его части.'

@@ -83,6 +83,7 @@ useEventListener(window, 'keydown', (event) => {
   if (event.key === 'Escape' && picking.value) picking.value = false
 })
 async function pick() {
+  if (busy.value) return
   if (!props.synchronized()) {
     error.value = 'Сначала сохраните изменения App.vue.'
     return
@@ -170,7 +171,8 @@ function undoLast() {
   if (canUndo.value && undo.value) return apply(undo.value, 'undo')
 }
 defineExpose({ canUndo, undoLast })
-const suggestion = ref<{ code: string, text: string, artwork: boolean }>()
+type Offer = { code: string, text: string, artwork: boolean, prepared?: string }
+const suggestion = ref<Offer>()
 function rejectProposal() {
   proposal.value = undefined
   suggestion.value = undefined
@@ -337,8 +339,9 @@ async function send(question?: string) {
   if (expired.value || candidate.value) return
   const focus = selected.value
   const before = props.code
-  const followUp = !explain && !image.value && approve.test(draft)
-  if (followUp && (!suggestion.value || suggestion.value.code !== before)) {
+  const repair = /^(?:исправь|исправь это|почини|внеси правку)[.!]?$/i.test(draft)
+  const followUp = !explain && !image.value && (approve.test(draft) || repair)
+  if (followUp && (!suggestion.value || suggestion.value.code !== before || (suggestion.value.prepared && focus))) {
     error.value = 'Уточните, какую правку применить. Нужен один вариант для текущего кода.'
     return
   }
@@ -355,7 +358,22 @@ async function send(question?: string) {
   busy.value = true
   error.value = ''
   try {
-    const audit = !image.value && /ux|аудит|перекр|обрез|проверь|адаптив|улучш|разбери/i.test(text)
+    // A local fix was already compiled for the exact source shown in this audit.
+    const prepared = followUp && suggestion.value?.prepared
+    if (!followUp) suggestion.value = undefined
+    if (prepared) {
+      const revision = { before, after: prepared, task: text, targets: ['B24PromoModal'] }
+      await apply(revision)
+      if (error.value) return
+      prompt.value = ''
+      messages.value.push({ user: true, text }, { user: false, text: proposal.value
+        ? 'Для переноса кнопок нужно перезапустить пример.'
+        : 'В #actions добавлены обе кнопки. Проверьте их в открытом окне.' })
+      await nextTick()
+      log.value?.scrollTo?.(0, log.value.scrollHeight)
+      return
+    }
+    const audit = !image.value && /ux|аудит|проанализируй|перекр|обрез|проверь|адаптив|улучш|разбери/i.test(text)
     const sample = audit ? await measurePreview(props.choices ?? []) : undefined
     controller.signal.throwIfAborted()
     if (!props.synchronized() || props.code !== before) {
@@ -415,10 +433,11 @@ async function send(question?: string) {
           const revision = { before, after, restart, targets, task: text }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
+          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || edits.ops?.some(op => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
           else {
             request.value = undefined
             await apply(revision)
+            if (error.value) return
           }
           if (proposal.value) status.value = 'Изменение ожидает подтверждения'
           else if (props.choices?.length && props.code === after && (audit || image.value || response.headers.get('x-play-review'))) {
@@ -446,11 +465,32 @@ async function send(question?: string) {
           correction = '\nОтвет не изменил App.vue. Выполни согласованную правку из последнего предложения через операцию. Если невозможно, назови причину.'
           continue
         }
+        if (followUp) {
+          error.value = 'Помощник не вернул правку за две попытки. Код сохранён. Уточните, что изменить.'
+          return
+        }
         status.value = 'Код не изменён'
       }
       const offer = playOffer(result.message)
-      suggestion.value = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
-      if (status.value === 'Код не изменён' && followUp) status.value = 'Изменение не получено. Исходный код сохранён.'
+      let nextOffer: Offer | undefined = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
+      const promos = props.choices?.filter(t => t.component === 'B24PromoModal')
+      if (explain && audit && !image.value && !readOnly.value && !focus && promos?.length === 1 && !promos[0]?.repeated
+        && offer && /primary-label|secondary-label|@primary/i.test(result.message)
+        && /actions/i.test(offer) && !/только|кроме|оставить одну|не перенос/i.test(offer)
+        && (/(?:обе|две|2) кнопки/i.test(offer) || (/primary-label/i.test(offer) && /secondary-label/i.test(offer)))) {
+        const prepared = await props.prepare(before, { ops: [{ op: 'promoActions', component: 'B24PromoModal' }] }).catch(() => undefined)
+        controller.signal.throwIfAborted()
+        if (!props.synchronized() || props.code !== before || selected.value || candidate.value || picking.value) {
+          error.value = 'Код или цель изменились. Повторите разбор.'
+          return
+        }
+        if (prepared && prepared !== before) {
+          const fix = 'Перенести обе подписи в кнопки #actions и сохранить локальные действия'
+          nextOffer = { code: before, text: fix, artwork: false, prepared }
+          result.message += '\n\nДоступная правка по команде «Исправь» — перенести обе кнопки в #actions с закрытием окна. Правка проверена компилятором.'
+        }
+      }
+      suggestion.value = nextOffer
       messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
       break
     }

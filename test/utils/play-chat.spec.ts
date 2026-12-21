@@ -355,3 +355,95 @@ it('keeps a screenshot audit read-only even for a selected button', async () => 
     chat.unmount()
   }
 })
+
+it.each(['apply', 'approve', 'reject', 'stale', 'no operation', 'not acknowledged', 'restart'] as const)('binds repair to one audit and the current editor (%s)', async (mode) => {
+  const before = '<template><B24PromoModal primary-label="Да" secondary-label="Нет">Открыть</B24PromoModal></template>'
+  const chat = mountChat(before)
+  const provider = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: (mode === 'no operation' ? '' : 'primary-label. ') + 'Нет кнопок. Предлагаю исправить обе кнопки через #actions.' }))
+    .mockImplementation(async () => Response.json(mode === 'no operation'
+      ? { message: 'Уже сделано' }
+      : { message: 'Перенос действий', ops: [{ op: 'promoActions', component: 'B24PromoModal', index: 0 }] }))
+  const send = async (text: string) => {
+    await chat.get('textarea').setValue(text)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+  }
+  try {
+    const { prepareChange } = await import('../../playgrounds/repl/src/playEditor')
+    const { targets } = await import('../../playgrounds/repl/src/playTarget')
+    const compiler = await import('vue/compiler-sfc')
+    await chat.setProps({
+      initial: false,
+      choices: targets(compiler.parse(before)),
+      compatible: () => mode !== 'restart',
+      prepare: async (code: string, result: Parameters<typeof prepareChange>[2]) => prepareChange(compiler, code, result),
+      onApply: (code: string) => mode !== 'not acknowledged' && chat.setProps({ code })
+    } as any)
+    await send('Проанализируй интерфейс')
+    expect(chat.emitted('apply')).toBeUndefined()
+    if (mode === 'reject') await send('Нет')
+    if (mode === 'stale') await chat.setProps({ code: before + '<!-- вручную -->' })
+    await send(mode === 'approve' ? 'Да' : 'Исправь')
+    if (mode === 'apply' || mode === 'approve') {
+      expect(chat.props('code')).toContain('#actions')
+      expect(chat.props('code')).not.toContain('primary-label')
+      await send('Верни как было')
+      expect(chat.props('code')).toBe(before)
+    } else {
+      expect(chat.props('code')).toContain('primary-label')
+      if (mode === 'restart') {
+        expect(chat.text()).toContain('подтвердить перезапуск')
+        await send('Нет')
+      }
+      if (mode === 'reject' || mode === 'stale') expect(chat.text()).toContain('Уточните')
+      if (mode === 'no operation') {
+        expect(chat.text()).not.toContain('Уже сделано')
+        expect(chat.text()).toContain('две попытки')
+      }
+      if (mode === 'not acknowledged') expect(chat.text()).toContain('Редактор не подтвердил')
+      else expect(chat.emitted('apply')).toBeUndefined()
+    }
+    expect(provider).toHaveBeenCalledTimes(mode === 'no operation' ? 3 : 1)
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each(['stop', 'conflict', 'one', 'second audit'])('never applies a hidden or superseded proposal after %s', async (mode) => {
+  const chat = mountChat('before')
+  const message = mode === 'conflict'
+    ? 'primary-label, #actions. Предлагаю исправить фокус.'
+    : mode === 'one' ? 'primary-label. Предлагаю перенести в #actions только основную кнопку.' : 'primary-label. Предлагаю перенести обе кнопки в #actions.'
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message }))
+    .mockResolvedValueOnce(new Response(null, { status: 502 }))
+  const pending = Promise.withResolvers<string>()
+  const prepare = vi.fn(async () => mode === 'stop' ? pending.promise : 'next')
+  const send = async (text: string) => {
+    await chat.get('textarea').setValue(text)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+  }
+  try {
+    await chat.setProps({ prepare, choices: [{ component: 'B24PromoModal', index: 0, id: '1', offset: 10, label: 'Окно', repeated: false }] })
+    await send('Проверь UX')
+    if (mode === 'stop') {
+      expect(prepare).toHaveBeenCalledOnce()
+      await chat.get('button[aria-label="Остановить"]').trigger('click')
+      pending.resolve('next')
+      await flushPromises()
+    }
+    if (mode === 'second audit') await send('Проверь UX снова')
+    await send('Исправь')
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(request).toHaveBeenCalledTimes(mode === 'stop' ? 1 : 2)
+    if (mode === 'conflict' || mode === 'one') {
+      expect(prepare).not.toHaveBeenCalled()
+      request.mockResolvedValueOnce(new Response(null, { status: 429 }))
+      await send('Исправь')
+      expect(request).toHaveBeenCalledTimes(3)
+    } else expect(chat.text()).toContain('Уточните')
+  } finally {
+    chat.unmount()
+  }
+})
