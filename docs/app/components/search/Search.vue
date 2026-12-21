@@ -10,7 +10,7 @@ defineProps<{
 
 const { status, search: searchIndex, init } = useSearchCollection('docs', {
   immediate: false,
-  ignoredTags: ['style']
+  ignoredTags: ['style', 'pre']
 })
 // The index matches every word as a prefix of the exact typed form, so Russian
 // queries of several words found nothing (#271): stems, `ё`, partial matches.
@@ -35,6 +35,14 @@ const fuse = {
     useTokenSearch: false,
     threshold: 0
   }
+}
+
+const searchMatch = '[&>mark]:bg-(--ui-color-accent-soft-blue-1) [&>mark]:text-(--b24ui-typography-label-color)'
+const searchUi = {
+  modal: 'shadow-xl',
+  itemLabelBase: searchMatch,
+  itemLabelSuffix: searchMatch,
+  itemDescription: `mt-0.5 leading-snug ${searchMatch}`
 }
 
 // The index is the SQLite wasm and the whole docs dump, about 850 KB: it
@@ -67,6 +75,7 @@ watchDebounced(searchTerm, (term) => {
     :search-status="status"
     :color-mode="false"
     :fuse="fuse"
+    :b24ui="searchUi"
     :transition="false"
     :unmount-on-hide="!opened"
   >
