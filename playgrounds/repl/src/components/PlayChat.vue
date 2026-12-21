@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { wantsEditorAction } from '../playProject'
 import { auditFrame } from '../../../../docs/utils/frameIntent'
 import { describeMeasurement, measurePreview } from '../playMeasure'
 import { reviewDraft } from '../playReview'
@@ -9,7 +10,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
@@ -20,7 +21,7 @@ const readOnly = ref(false)
 const image = ref('')
 const busy = ref(false)
 const error = ref('')
-type Revision = { measure?: boolean, task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
+type Revision = { keep?: Target, siblings?: string, measure?: boolean, task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
 const past = ref<Revision[]>([])
 const future = ref<Revision[]>([])
 const undo = computed(() => past.value.at(-1))
@@ -143,11 +144,31 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
   suggestion.value = undefined
   selected.value = undefined
   expired.value = false
-  emit('apply', next)
+  if (revision.siblings !== undefined) {
+    if (!props.commitAction) return
+    const wasBusy = busy.value
+    busy.value = true
+    try {
+      await props.commitAction(expected, next, revision.siblings, backwards)
+    } catch (cause) {
+      open.value = true
+      error.value = cause instanceof Error ? cause.message : 'Не удалось изменить проект.'
+      return
+    } finally {
+      busy.value = wasBusy
+    }
+  } else {
+    emit('apply', next)
+  }
   await nextTick()
   if (String(props.code) !== next) {
     error.value = 'Редактор не подтвердил изменение.'
     return
+  }
+  const keep = revision.keep
+  if (keep && direction === 'edit') {
+    selected.value = props.choices?.find(t => !t.repeated && t.component === keep.component && t.index === keep.index)
+    expired.value = !selected.value
   }
   if (backwards) {
     past.value.pop()
@@ -370,6 +391,11 @@ async function send(question?: string) {
     return
   }
   const text = question || draft || 'Собери интерфейс по скриншоту'
+  const localAction = !question && wantsEditorAction(text)
+  if (localAction && (focus || image.value || explain || !props.planAction || !props.commitAction)) {
+    error.value = 'Для локального действия выберите «Весь пример» и «Изменить» без скриншота. Запрос не отправлен.'
+    return
+  }
   const baseTask = followUp ? ('Выполни предложение по текущему коду. ' + (suggestion.value!.artwork ? 'Контекст SVG. ' : '') + suggestion.value!.text).slice(0, 1700) : text
   const task = focus ? ('Выбран ' + focus.component + ', index ' + focus.index + ' с нуля среди всех ' + focus.component + (explain ? '. ' : '. Правь только его через одну ops.set, adapt, promoActions или convert с этим index. ') + baseTask) : baseTask
   if (task.length > 2000) {
@@ -383,6 +409,19 @@ async function send(question?: string) {
   error.value = ''
   try {
     // A local fix was already compiled for the exact source shown in this audit.
+    if (localAction && props.planAction && props.commitAction) {
+      try {
+        const { siblings, after } = props.planAction(before, props.initial)
+        request.value = undefined
+        await apply({ before, after, siblings, restart: true, targets: ['B24EditorToolbar'], task: text })
+        if (error.value) return
+        prompt.value = ''
+        messages.value.push({ user: true, text }, { user: false, text: 'Подготовил панель ShortenSelection.vue и обработчик ai-actions.ts. После применения выделите несколько слов в одном абзаце и нажмите «Сократи выделенное». Это локальный пример без вызова AI.' })
+      } catch (cause) {
+        error.value = cause instanceof Error ? cause.message : 'Не удалось добавить действие.'
+      }
+      return
+    }
     const prepared = followUp && suggestion.value?.prepared
     if (!followUp) suggestion.value = undefined
     if (prepared) {
@@ -455,7 +494,11 @@ async function send(question?: string) {
           const restart = props.compatible && !props.compatible(before, after)
           const edits: Suggestion = result
           const targets = [...new Set([...reviewed, ...[...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component)])]
-          const revision = { before, after, restart, targets, task: text, measure: !!(audit || followUp || image.value || response.headers.get('x-play-review')) }
+          const keep = focus && !focus.repeated && !reviewed.length && !restart
+            && (edits.changes?.length === 1 || (edits.ops?.length === 1 && ['set', 'adapt'].includes(edits.ops[0]!.op)))
+            ? focus
+            : undefined
+          const revision = { before, after, keep, restart, targets, task: text, measure: !!(audit || followUp || image.value || response.headers.get('x-play-review')) }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
           if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || edits.ops?.some(op => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
@@ -602,6 +645,7 @@ async function send(question?: string) {
         </div>
       </div>
       <div v-if="proposal" class="space-y-2">
+        <p v-if="proposal.siblings !== undefined">{{ proposal.direction === 'undo' ? 'Удалить' : 'Добавить' }} ShortenSelection.vue и ai-actions.ts, изменить App.vue.</p>
         <p v-if="proposal.restart">Пример будет перезапущен. Введённые данные могут сброситься.</p>
         <p>Проверьте замену. Можно написать «Примени» или «Отмени».</p>
         <details>

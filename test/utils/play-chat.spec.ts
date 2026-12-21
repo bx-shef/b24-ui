@@ -467,3 +467,70 @@ it('reports missing measurements after the user accepts a reviewed replacement',
     chat.unmount()
   }
 })
+
+it.each(['ops', 'changes'])('keeps the same static target across consecutive %s edits', async (key) => {
+  const chat = mountChat('before')
+  const request = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({
+    message: 'OK', [key]: [{ op: 'set', component: 'B24Button', index: 0, prop: 'label', value: 'OK' }]
+  }))
+  try {
+    await chat.setProps({
+      choices: [{ component: 'B24Button', id: '1:10', offset: 10, index: 0, label: 'OK', repeated: false }],
+      prepare: async (code: string) => code + '!',
+      onApply: (code: string) => chat.setProps({ code })
+    } as any)
+    await chat.findAll('button').find(b => b.text() === 'Цель')!.trigger('click')
+    for (const label of ['Да', 'Нет']) {
+      await chat.get('textarea').setValue('Измени подпись на ' + label)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(chat.emitted('apply')).toEqual([['before!'], ['before!!']])
+    expect(JSON.parse(String(request.mock.calls[1]![1]!.body)).prompt).toContain('Выбран B24Button, index 0')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('asks before restarting the editor and reports a conflicted undo in the reopened chat', async () => {
+  const chat = mountChat('editor')
+  const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'))
+  const commitAction = vi.fn(async (_expected: string, code: string, _siblings: string, undo: boolean) => {
+    if (undo) throw new Error('Файл занят или изменён вручную')
+    await chat.setProps({ code })
+  })
+  try {
+    await chat.setProps({ planAction: () => ({ after: 'new', siblings: '[]' }), commitAction })
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('Добавь кнопку «Сократи выделенное» без обращения к API')
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(commitAction).not.toHaveBeenCalled()
+    await send('Примени')
+    expect(commitAction).toHaveBeenCalledOnce()
+    await send('Верни как было')
+    await send('Примени')
+    expect(chat.text()).toContain('Файл занят или изменён вручную')
+    expect(request).not.toHaveBeenCalled()
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('does not send a local editor command to the model with a selected target', async () => {
+  const chat = mountChat('editor')
+  const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'))
+  try {
+    await chat.setProps({ choices: [{ component: 'B24Editor', id: '1:10', offset: 10, index: 0, label: 'Editor', repeated: false }] })
+    await chat.findAll('button').find(b => b.text() === 'Цель')!.trigger('click')
+    await chat.get('textarea').setValue('Добавь кнопку «Сократи выделенное» без обращения к API')
+    await chat.get('form').trigger('submit')
+    expect(request).not.toHaveBeenCalled()
+    expect(chat.text()).toContain('Запрос не отправлен')
+  } finally {
+    chat.unmount()
+  }
+})

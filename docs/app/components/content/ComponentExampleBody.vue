@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { linkedExample } from '../../utils/play-projects'
 // Оверлеи из превью — в контейнер с base-mode (bx-shef/b24-ui#57)
 providePreviewPortal()
 import { camelCase, upperFirst } from 'scule'
@@ -170,7 +171,7 @@ const optionsValues = ref(props.options?.reduce((acc, option) => {
 const playgroundUrl = computed(() => {
   const rawCode = data.value?.code
   if (!rawCode) return null
-  return getExamplePlaygroundUrl(addVueImports(rawCode), config.public)
+  return getExamplePlaygroundUrl(addVueImports(rawCode), config.public) ?? linkedExample(props.name, rawCode, config.public)
 })
 
 const urlSearchParams = computed(() => {
