@@ -17,7 +17,7 @@ const metadata = vi.hoisted(() => vi.fn())
 vi.mock('../../docs/server/utils/componentMeta', () => ({
   fetchComponentMetadata: metadata,
   fallbackSurface: (tag: string) => tag === 'B24Card' ? { props: [{ name: 'title', type: 'string', required: true }], slots: [], emits: [] } : undefined,
-  playComponentNames: () => ['App', 'Chip', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
+  playComponentNames: () => ['App', 'Toast', 'ProseH1', 'ProseH2', 'SidebarBody', 'Chip', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
 }))
 const sdkSearch = vi.hoisted(() => vi.fn().mockResolvedValue({ data: 'SDK result' }))
 vi.mock('../../docs/server/utils/sdkDocs', () => ({ callSdkTool: sdkSearch, SDK_HOST: 'b24-js-sdk.bx-shef.by', SDK_TOOLS: { search: 'search', get: 'get' } }))
@@ -537,7 +537,41 @@ describe('Play assistant', () => {
     }
   })
 
-  it.each(['Chip', 'B24Chip', 'b24-chip'])('prioritizes %s.text over unrelated tags and ignores client model overrides', async (name) => {
+  it('distinguishes partial API from grouped documentation and keeps late event names', async () => {
+    const { playDocs } = await loadRoute('../../docs/server/utils/playDocs')
+    const raw = vi.fn().mockResolvedValue('## Использование\nСодержание')
+    vi.stubGlobal('$fetch', raw)
+    metadata.mockImplementation(async tag => tag === 'Form'
+      ? { pascalName: 'B24Form', props: [], slots: [], emits: Array.from({ length: 15 }, (_, i) => ({ name: 'event' + i, type: 'T'.repeat(140) })) }
+      : null)
+    const result = await playDocs(['B24Card', 'B24SidebarBody'], 'b24form prose-h1 ProseH2', new AbortController().signal)
+    expect(result.docs[0]).toMatchObject({ api: 'metadata', events: expect.stringContaining('event14'), check: expect.stringContaining('loadingAuto') })
+    expect(result.docs[3]).toMatchObject({ api: 'partial', name: 'B24Card', required: ['title'] })
+    expect(result.docs[4]).toMatchObject({ api: 'page', slug: 'sidebar-layout', check: expect.stringContaining('DashboardSidebar') })
+    expect(result.sources.filter(entry => entry.slug === 'headers-and-text').map(entry => entry.name)).toEqual(['ProseH1', 'ProseH2'])
+    expect(raw).toHaveBeenCalledWith('/raw/docs/typography/headers-and-text.md', expect.anything())
+  })
+
+  it('looks up Toast for an imperative example with only a button in the template', async () => {
+    const { playDocs } = await loadRoute('../../docs/server/utils/playDocs')
+    metadata.mockResolvedValue(null)
+    vi.stubGlobal('$fetch', vi.fn().mockResolvedValue('## Использование\nУведомления'))
+    const code = '<script setup>const toast = useToast()</script><template><B24Button @click="toast.add({ title: label })" /></template>'
+    const { docs } = await playDocs(['B24Button'], 'Что делает кнопка?', new AbortController().signal, code)
+    expect(docs[0]).toMatchObject({ name: 'B24Toast', slug: 'toast', check: expect.stringContaining('update(id') })
+    expect(docs[1]?.name).toBe('B24Button')
+  })
+
+  it('only proposes models that have both a prop and an update event', async () => {
+    const { playDocs } = await loadRoute('../../docs/server/utils/playDocs')
+    metadata.mockResolvedValue({
+      pascalName: 'B24Chip', props: [{ name: 'show' }], slots: [], emits: [{ name: 'update:show' }, { name: 'update:open' }]
+    })
+    const result = await playDocs(['B24Chip'], '', new AbortController().signal)
+    expect(result.docs[0]?.models).toEqual(['show'])
+  })
+
+  it.each(['Chip', 'B24Chip', 'b24-chip', 'b24chip'])('prioritizes %s.text over unrelated tags and ignores client model overrides', async (name) => {
     metadata.mockImplementation(async tag => tag === 'Chip'
       ? { pascalName: 'B24Chip', props: [{ name: 'text', type: 'string | number' }], slots: [], emits: [] }
       : null)

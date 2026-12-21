@@ -112,7 +112,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     }
     for (const [name, id] of entries(node.models ?? {})) {
       safeField(name)
-      if (attrs.has(name) || !meta.emits.some(e => e.name === 'update:' + name)) throw new Error('Нет такой модели ' + name)
+      if (attrs.has(name) || !meta.props.some(p => p.name === name) || !meta.emits.some(e => e.name === 'update:' + name)) throw new Error('Нет такой модели ' + name)
       attrs.set(name, `v-model${name === 'modelValue' ? '' : ':' + name}="${variable(id)}"`)
     }
     for (const [name, id] of entries(node.bind ?? {})) {

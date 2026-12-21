@@ -1,0 +1,52 @@
+// Only canonical names from the inventory reach this resolver.
+import { kebabCase } from 'scule'
+
+const typography: Record<string, string[]> = {
+  'headers-and-text': ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'A', 'Strong', 'Em', 'Blockquote', 'Hr'],
+  'lists-and-tables': ['Table', 'Tr', 'Th', 'Td', 'Tbody', 'Thead', 'Ul', 'Ol', 'Li'],
+  'images-and-embeds': ['Img'],
+  'callout': ['Note', 'Caution', 'Warning', 'Tip'],
+  'accordion': ['AccordionItem'],
+  'tabs': ['TabsItem'],
+  'code': ['Pre', 'CodeIcon']
+}
+
+const legacy = /^B24(?:Navbar(?:Divider|Section|Spacer)?|Sidebar(?:Layout|Body|Footer|Header|Heading|Section|Spacer))$/
+
+export function componentPage(tag: string) {
+  if (tag.startsWith('Prose')) {
+    if (tag === 'ProseScript') return
+    const name = tag.slice(5)
+    const slug = Object.entries(typography).find(([, names]) => names.includes(name))?.[0] ?? kebabCase(name)
+    return { section: 'typography', slug }
+  }
+  if (legacy.test(tag)) return { section: 'components', slug: 'sidebar-layout' }
+  if (['B24ContextMenuContent', 'B24DropdownMenuContent', 'B24Icon', 'B24LinkBase', 'B24ModalDialogClose', 'B24OverlayProvider', 'B24Toaster'].includes(tag)) return
+  return { section: 'components', slug: kebabCase(tag.slice(3)) }
+}
+
+// Evidence for the model, never additional permissions for the patch renderer.
+export function interactionHint(tag: string) {
+  if (legacy.test(tag)) return 'Устаревшая раскладка. Для нового экрана используй DashboardGroup, DashboardSidebar и DashboardPanel. Не называй версию удаления. При точечной правке не мигрируй весь экран.'
+  if (tag.startsWith('Prose')) return 'Типографика. Учитывай семантику и вложенность Markdown. Не переноси API одноимённого B24-компонента.'
+  switch (tag) {
+    case 'B24Form': return 'Свяжи state, имя поля и значение. Проверь ошибку, исправление и повторную отправку. При loadingAuto событие error приходит до снятия блокировки, фокус ставь после обновления DOM.'
+    case 'B24FormField': return 'Сверь name с путём в state и ошибкой валидации. Подсказка не заменяет подпись.'
+    case 'B24AuthForm': return 'submit задаёт вид кнопки, @submit обрабатывает отправку. Не смешивай их.'
+    case 'B24Button': return 'Для отправки формы проверь type="submit", для отдельного действия type="button". onClick является свойством.'
+    case 'B24Table': return 'Сверь data с accessorKey. Слоты вида #имя-cell зависят от id столбца и могут отсутствовать в списке. Различай загрузку и пустую выдачу.'
+    case 'B24Chip': return 'text задаёт содержимое метки, v-model:show управляет видимостью.'
+    case 'B24Toast': return 'Проверь, есть ли вызов useToast в коде. Если есть, проследи путь от кнопки до add, update(id, данные) или remove(id). Тег B24Toast для этого не нужен.'
+    case 'B24Alert':
+    case 'B24CommandPalette': return 'update:open сообщает о запросе закрытия. Показывай компонент по внешнему условию, у него нет входного open.'
+    case 'B24Calendar': return 'Для выбранной даты используй modelValue. update:startValue и update:validModelValue сообщают о диапазоне, у них нет одноимённых входных свойств.'
+    case 'B24ContentNavigation': return 'update:modelValue без входного modelValue не подтверждает двустороннюю привязку.'
+    case 'B24SelectMenu':
+    case 'B24InputMenu': return 'Сверь valueKey с типом значения, одиночный и множественный выбор. Поисковый запрос и выбранное значение хранятся отдельно.'
+    case 'B24Modal':
+    case 'B24Slideover':
+    case 'B24Drawer': return 'Проверь триггер или внешнее управление open, доступное имя, закрытие и возврат фокуса. Не дублируй #content и его части.'
+    case 'B24Tabs': return 'После смены вкладки проверь соответствие панели выбранному значению и сохранение введённых данных при размонтировании.'
+    case 'B24Sidebar': return 'open сворачивает меню на десктопе и управляет его видимостью на телефоне.'
+  }
+}

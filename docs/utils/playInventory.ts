@@ -13,6 +13,11 @@ const inherited = new Map<string, readonly string[]>([
   ['ProgressRootEmits', ['modelValue', 'max']]
 ])
 
+const inheritedModels = new Map([
+  ['ChatTool', 'open'], ['ChatReasoning', 'open'], ['PromoModal', 'open'],
+  ['Toggle', 'modelValue'], ['Calendar', 'placeholder']
+])
+
 // nuxt-component-meta doesn't publish pages for all primitives (e.g. ProseH1).
 // Keep their explicitly declared members as a fallback, never infer arbitrary attrs.
 export function playInventory(root: string) {
@@ -34,6 +39,8 @@ export function playInventory(root: string) {
           for (const type of clause.types) {
             for (const model of inherited.get(type.expression.getText(ast)) ?? []) {
               surface.emits.push({ name: 'update:' + model })
+              // ContentNavigation forwards Accordion events but controls its own value.
+              if (name === 'ContentNavigation' && model === 'modelValue') continue
               surface.props.push({ name: model, type: model === 'open' ? 'boolean' : undefined })
             }
           }
@@ -48,6 +55,11 @@ export function playInventory(root: string) {
         if (declaration.name.text === prefix + 'Emits') surface.emits.push({ name: field })
         if (declaration.name.text === prefix + 'Slots') surface.slots.push({ name: field })
       }
+    }
+    // Models inherited through Pick/Omit on Props, verified against public metadata.
+    const inheritedProp = inheritedModels.get(name)
+    if (!prose && inheritedProp && surface.emits.some(event => event.name === 'update:' + inheritedProp) && !surface.props.some(prop => prop.name === inheritedProp)) {
+      surface.props.push({ name: inheritedProp, type: inheritedProp === 'placeholder' ? undefined : 'boolean' })
     }
     const setup = source.match(/<script setup[^\n]*>\n([\s\S]*?)<\/script>/)?.[1] ?? ''
     const body = ts.createSourceFile(name + '.ts', setup, ts.ScriptTarget.Latest, true)

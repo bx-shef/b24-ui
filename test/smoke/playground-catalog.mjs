@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { deflateSync, inflateSync } from 'node:zlib'
@@ -16,6 +17,7 @@ const browser = await chromium.launch({ chromiumSandbox: true, executablePath: p
 const context = await browser.newContext()
 const page = await context.newPage()
 const seen = new Set()
+const coverage = {}
 const failures = []
 let skipped = 0
 
@@ -73,6 +75,7 @@ const prefix = item?.name ?? 'Form'
 
   for (const [index, route] of routes.entries()) {
     if (index % shards !== shard) continue
+    const counts = coverage[route] = { linked: 0, unavailable: 0 }
     try {
       const response = await page.goto(new URL(`docs/components/${route}/`, site).href, { waitUntil: 'domcontentloaded' })
       if (!response?.ok()) throw new Error(`Component page HTTP ${response?.status()}`)
@@ -114,9 +117,11 @@ const prefix = item?.name ?? 'Form'
         const { href } = await result.jsonValue()
         await result.dispose()
         if (!href) {
+          counts.unavailable++
           skipped++
           continue
         }
+        counts.linked++
         if (seen.has(href)) continue
         seen.add(href)
         const url = new URL(href, site)
@@ -138,4 +143,6 @@ console.log(`Checked ${seen.size} distinct previews. ${skipped} unavailable in t
 if (!seen.size || failures.length) {
   console.error(failures.join('\n'))
   process.exitCode = 1
+} else if (process.env.PLAYGROUND_REPORT && shards === 1) {
+  writeFileSync(process.env.PLAYGROUND_REPORT, JSON.stringify({ distinct: seen.size, coverage }, null, 2))
 }

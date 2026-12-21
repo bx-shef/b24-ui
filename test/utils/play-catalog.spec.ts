@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+import { componentPage } from '../../docs/utils/playGuide'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
@@ -17,6 +19,24 @@ const compile = (code: string) => {
 }
 
 describe('Play component catalog', () => {
+  it('links the inventory to actual component and typography pages', () => {
+    for (const [section, dir] of [['components', '2.components'], ['typography', '4.typography']] as const) {
+      const pages = readdirSync(resolve('docs/content/docs', dir)).filter(file => file.endsWith('.md') && !file.endsWith('.index.md') && file !== 'chat.md').map(file => file.replace(/^\d+\./, '').replace(/\.md$/, ''))
+      const slugs = [...api.keys()].map(componentPage).filter(page => page?.section === section).map(page => page!.slug)
+      expect([...new Set(slugs)].sort()).toEqual(pages.sort())
+    }
+    expect(inventory.B24ContentNavigation!.emits).toContainEqual({ name: 'update:modelValue' })
+    expect(inventory.B24ContentNavigation!.props.map(p => p.name)).not.toContain('modelValue')
+  })
+
+  it('requires both sides of a model on creation and edits', () => {
+    const state = { visible: true }
+    const models = { open: 'visible' }
+    expect(() => render({ state, items: [{ component: 'B24Alert', models }] })).toThrow('Нет такой модели')
+    expect(() => apply('<template><B24Alert /></template>', { state, ops: [{ op: 'set', component: 'B24Alert', models }] })).toThrow('Нет такой модели')
+    expect(render({ state, items: [{ component: 'B24PromoModal', props: { title: 'Окно' }, models }] }).code).toContain('v-model:open')
+  })
+
   it('creates and edits each registered tag, including nested directories', () => {
     expect(api.size).toBeGreaterThanOrEqual(209)
     for (const component of api.keys()) {
@@ -49,8 +69,7 @@ describe('Play component catalog', () => {
 
   it('compiles local data, actions, validation, table and scoped slots', () => {
     const members = (...names: string[]) => names.map(name => ({ name }))
-    api.set('B24Table', { props: members('data', 'columns'), slots: [], emits: members('update:globalFilter') })
-    api.set('B24Input', { props: [], slots: [], emits: members('update:modelValue') })
+    api.set('B24Table', { props: members('data', 'columns', 'globalFilter'), slots: [], emits: members('update:globalFilter') })
     api.set('B24Button', { props: members('onClick', 'label', 'disabled'), slots: [], emits: [] })
     const after = apply('<script setup>const intact = 42</script><template><div /></template>', {
       state: { q: '', rows: [{ name: 'Юлия' }] },
@@ -67,7 +86,6 @@ describe('Play component catalog', () => {
   })
 
   it('reuses imports regardless of quotes and checks identifiers on a valid model', () => {
-    api.set('B24Input', { props: [], slots: [], emits: [{ name: 'update:modelValue' }] })
     const before = '<script setup>import {ref as playRef} from "vue"</script><template><div /></template>'
     const after = apply(before, { state: { q: '' }, append: [{ component: 'B24Input', models: { modelValue: 'q' } }] })
     expect(after.match(/as playRef/g)).toHaveLength(1)
