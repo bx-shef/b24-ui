@@ -204,6 +204,41 @@ it('shares validated PromoModal paths with Play, rejects markup and preserves ot
 describe('observable local actions', () => {
   const generate = (answer: object) => renderPlayAnswer(JSON.stringify({ message: 'OK', ...answer }), false, api, '', [], false, true)
 
+  it('shows plain description list values while preserving explicit keys, slots and heterogeneous data', () => {
+    const items = [{ label: 'Ответственный', value: 'Ирина' }, { label: 'Дата', value: 'Вчера' }]
+    const component = 'B24DescriptionList'
+    const code = (props: object, extra = {}) => generate({ items: [{ component, props, ...extra }] }).code!
+    const visible = code({ items })
+    expect(visible).toContain('descriptionKey="value"')
+    compile(visible)
+    expect(generate({ state: { rows: items }, items: [{ component, bind: { items: 'rows' } }] }).code).not.toContain('descriptionKey="value"')
+    expect(code({ items, descriptionKey: 'label' })).not.toContain('descriptionKey="value"')
+    expect(code({ items: [...items, { label: 'Срок', description: 'Завтра' }] })).not.toContain('descriptionKey=')
+    expect(code({ items }, { slots: { description: [{ type: 'text', label: 'Скрыто' }] } })).not.toContain('descriptionKey=')
+    expect(() => code({ items: [{ label: 'Имя', value: '<script>' }] })).toThrow()
+  })
+
+  it('requires a way to open an initially closed window without a trigger', () => {
+    for (const component of ['B24Modal', 'B24Slideover']) {
+      const body = [{ type: 'text', label: 'Данные' }]
+      const panel = { component, models: { open: 'visible' }, slots: { body } }
+      const button = { component: 'B24Button', props: { label: 'Показать' } }
+      const state = { visible: false }
+      expect(() => generate({ state, items: [button, panel] })).toThrow('кнопки открытия')
+      expect(() => generate({ state, items: [panel, { ...button, events: { click: { state: 'visible', value: false } } }] })).toThrow('кнопки открытия')
+      const opener = { ...button, events: { click: { state: 'visible', toggle: true } } }
+      expect(() => generate({ state, items: [{ ...panel, slots: { body: [opener] } }] })).toThrow('кнопки открытия')
+      expect(() => generate({ state, items: [{ component, bind: { open: 'visible' }, slots: { body } }] })).toThrow('кнопки открытия')
+      expect(() => generate({ state, items: [{ ...panel, items: [{ ...button, props: { disabled: true } }] }] })).toThrow('кнопки открытия')
+      expect(() => generate({ state, items: [panel, { component, props: { open: false }, slots: { body: [opener] } }] })).toThrow('кнопки открытия')
+      compile(generate({ state, items: [{ ...panel, items: [{ type: 'row', items: [button] }] }] }).code!)
+      compile(generate({ state, items: [panel, { ...panel, items: [button] }] }).code!)
+      compile(generate({ state, items: [{ ...panel, items: [button] }] }).code!)
+      compile(generate({ state, items: [panel, { ...button, events: { click: { state: 'visible', value: true } } }] }).code!)
+      compile(generate({ state: { visible: true }, items: [panel] }).code!)
+    }
+  })
+
   it('rejects a title-only form with lost fields and unused state', () => {
     expect(() => generate({ state: { name: '', saved: '' }, items: [{ component: 'B24Card', props: { title: 'Новая сделка' } }] })).toThrow('Объявлены данные')
     expect(() => generate({ items: [{ component: 'B24Card', children: [{ type: 'input', label: 'Имя' }] }] })).toThrow('items')
