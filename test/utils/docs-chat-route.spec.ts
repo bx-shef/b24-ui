@@ -520,6 +520,35 @@ describe('Play assistant', () => {
     }
   })
 
+  it('retains verified defaults and simple listener names without replaying the file', async () => {
+    metadata.mockImplementation(async tag => ({
+      pascalName: 'B24' + tag,
+      props: tag === 'Chip'
+        ? [{ name: 'show', default: 'true' }, { name: 'hideZero', default: false }]
+        : [{ name: 'type', default: '\'button\'' }, { name: 'loading', default: '() => dangerous()' }],
+      slots: [],
+      emits: []
+    }))
+    const reply = (content: string) => Response.json({ choices: [{ message: { content } }] })
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(reply('')).mockResolvedValueOnce(reply('{"message":"OK"}'))
+    try {
+      const code = '<template><B24Chip><B24Button @click="addToCalendar" @focus="log(privateValue)" /></B24Chip></template>'
+      await play({ ...input, code, tags: ['B24Chip', 'B24Button', 'B24PromoModal'], explain: true })
+      const request = JSON.parse(String(provider.mock.calls[0]![1]!.body))
+      const refs = JSON.parse(request.messages[0].content.split('\n').at(-1))
+      expect(refs[0].defaults).toEqual({ show: 'true', hideZero: false })
+      expect(refs[1].defaults).toEqual({ type: '\'button\'' })
+      expect(refs[2].check).toContain('closeOnClick=false')
+      const retry = JSON.parse(String(provider.mock.calls[1]![1]!.body))
+      const context = JSON.parse(retry.messages[1].content)
+      expect(context.listeners).toEqual([['click', 'addToCalendar']])
+      expect(context.api[0].defaults).toEqual(refs[0].defaults)
+      expect(retry.messages[1].content).not.toMatch(/privateValue|dangerous|currentApp/)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('explains the current file without returning replacement code', async () => {
     const code = '<template><B24Button label="Создать" /></template>'
     const content = JSON.stringify({ message: 'Кнопка', items: [{ type: 'button', label: 'Удалить' }] })
