@@ -30,7 +30,7 @@ function attribute(value: unknown, limit: number) {
 
 // Only data enters the reviewed components. Interpolate JS strings only through
 // JSON.stringify (literal angle brackets are rejected above). Never re-scan inserted data.
-export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw: string, evidence?: string[], prompt = '') {
+export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw: string, evidence?: string[], prompt = '', standaloneTable = false) {
   const data = JSON.parse(raw)
   let message = 'Сборка по схеме Air. ' + text(data.message, 700)
   let code = screens[kind]
@@ -53,6 +53,10 @@ export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw:
         }
         if (!row.some(Boolean)) throw new Error('Используй только подтверждённые строки')
       }
+    }
+    const controls = /(?:^|\s)(?:добавь|добавить|сделай|покажи|оставь|включи|нужн[аыо]?|нужен|можно было|можно|с поиском,|с|add|with|show|enable)\s+(?:пагинац|постранич|разби\p{L}* на страниц|выбор\p{L}* строк|выбир\p{L}* строк|выдел\p{L}* строк|чекбокс|pagination|paging|row selection|checkbox)/iu
+    if (standaloneTable && !controls.test(prompt.replace(/(?:^|\s)(?:не (?:добав\p{L}*|показывай|нуж\p{L}*|включай)|not (?:show|enable|add))/giu, ''))) {
+      code = code.replace('const standalone = false', 'const standalone = true')
     }
     code = code.replace(/const headers = \[.*\]|const cells = \[.*\]|>Список<|placeholder="Поиск"/g, (match) => {
       if (match.startsWith('const headers')) return 'const headers = ' + JSON.stringify(headers)

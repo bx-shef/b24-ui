@@ -705,6 +705,41 @@ describe('Play assistant', () => {
     }
   })
 
+  it.each([true, false])('preserves the example on a damaged frame with only background, initial=%s', async (initial) => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const broken = { role: 'Карточка', text: 'Компания', box: [500, 0, 600, 400] }
+    const frame = { regions: [{ role: 'Фон страницы', text: 'Портал', box: [0, 0, 1000, 1000] }, broken] }
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result(frame))
+      .mockResolvedValueOnce(result(frame))
+      .mockResolvedValueOnce(result({ message: 'Аудит' }))
+    try {
+      const request = { ...input, initial, image, prompt: initial ? 'Собери интерфейс по кадру' : 'Измени по кадру' }
+      await expect(play(request)).resolves.toEqual({ message: expect.stringContaining('Обрежьте') })
+      expect(provider).toHaveBeenCalledOnce()
+      await expect(play({ ...request, prompt: 'Проверь UX' })).resolves.toMatchObject({ message: 'Аудит' })
+      expect(provider).toHaveBeenCalledTimes(3)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('passes the recognized standalone table layout through to the renderer', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    state.config.screens = { table: readFileSync('docs/server/play/table.vue.txt', 'utf8') }
+    const region = { role: 'Список', text: 'Клиенты Имя Город Север Минск', box: [0, 0, 900, 800] }
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ kind: 'table', standaloneTable: true, regions: [region] }))
+      .mockResolvedValueOnce(result({ message: 'Список', title: 'Клиенты', placeholder: 'Поиск', headers: ['Имя', 'Город'], rows: [['Север', 'Минск']] }))
+    try {
+      const response = await play({ ...input, initial: true, image, prompt: 'Собери таблицу' })
+      expect(response.code).toContain('const standalone = true')
+      expect(provider).toHaveBeenCalledTimes(2)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('routes recognized frame labels to interactive Air screens without a text fallback', async () => {
     const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
     const frame = (text: string) => result({ kind: 'other', regions: [{ role: 'Окно', text, box: [0, 0, 600, 500] }] })

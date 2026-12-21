@@ -100,6 +100,32 @@ describe('Play draft', () => {
     expect(compiler.compileScript(compiler.parse(code).descriptor, { id: 'air', inlineTemplate: true }).content).toContain('Проекты')
   })
 
+  it('uses the standalone layout only on an explicit complete table frame', () => {
+    const region = { role: 'Таблица', box: [0, 0, 900, 700], text: 'Компании Название Город Север Минск' }
+    const frame = (standaloneTable: unknown, regions: unknown[] = [region], kind = 'table') =>
+      readFrame(JSON.stringify({ kind, standaloneTable, regions }))
+    expect(frame(true, [region, { ...region, role: 'Пагинация' }]).standaloneTable).toBe(false)
+    expect(frame(true, [region, { ...region, role: 'панель', box: [998, 0, 2, 900] }]).standaloneTable).toBe(false)
+    expect(frame('true').standaloneTable).toBe(false)
+    expect(frame(true, [region, null]).standaloneTable).toBe(false)
+    expect(frame(true, [region], 'other').standaloneTable).toBe(false)
+    expect(frame(true, [region, { ...region, role: 'панель', box: [300, 0, 700, 900] }]).standaloneTable).toBe(false)
+    const raw = JSON.stringify({ title: 'Компании', message: 'Список', headers: ['Название', 'Город'], rows: [['Север', 'Минск']], placeholder: 'Поиск', standaloneTable: true })
+    expect(renderScreen('table', screens, raw).code).toContain('const standalone = false')
+    const code = renderScreen('table', screens, raw, [region.text], '', frame(true).standaloneTable).code
+    for (const prompt of ['Добавь пагинацию', 'Нужен выбор строк', 'Чтобы можно было выбирать строки', 'С поиском, пагинацией и выбором строк']) {
+      expect(renderScreen('table', screens, raw, [region.text], prompt, true).code).toContain('const standalone = false')
+    }
+    for (const prompt of ['Без выбора строк и пагинации', 'Без постраничной навигации', 'Не нужна пагинация', 'Do not show pagination']) {
+      expect(renderScreen('table', screens, raw, [region.text], prompt, true).code).toContain('const standalone = true')
+    }
+    expect(code).toContain('const standalone = true')
+    expect(code).toContain('const columns = standalone ? fields :')
+    expect(code).toContain('<footer v-if="!standalone">')
+    expect(code).toContain(':data="standalone ? filtered : visible"')
+    expect(compiler.compileScript(compiler.parse(code).descriptor, { id: 'list', inlineTemplate: true }).content).toContain('Компании')
+  })
+
   it('keeps only usable regions and rejects a field used as a dialog trigger', () => {
     const good = { role: 'окно', box: [0, 0, 1000, 1000] }
     const raw = JSON.stringify({ regions: [good, { ...good, text: ['bad'] }] })
