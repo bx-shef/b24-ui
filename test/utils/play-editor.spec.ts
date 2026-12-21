@@ -131,3 +131,18 @@ it('edits only one plain native heading from an explicit request', () => {
   expect(() => renameHeading(compiler, source.replace('</div>', '<B24Card title="Отчёты" /></div>'), request)).toThrow()
   expect(() => renameHeading(compiler, source, request.replace(' & <итоги>', ''))).toThrow()
 })
+
+it('limits an audited button name to one static target without a name override', () => {
+  const before = '<template><B24Button label="Удалить" /></template>'
+  const buttonName = { label: 'Удалить', value: 'Удалить "A" & <B>' }
+  expect(prepareChange(compiler, before, { buttonName })).toContain('aria-label="Удалить &quot;A&quot; &amp; &lt;B&gt;"')
+  for (const attr of ['v-model:label="text"', 'v-model:aria-label="name"', 'v-model:aria-labelledby="id"', 'aria-labelledby="id"', 'aria-label="Другое"', ':aria-label="name"', 'v-for="i in items"', 'v-bind="attrs"']) {
+    expect(() => prepareChange(compiler, before.replace('label=', attr + ' label='), { buttonName })).toThrow()
+  }
+  for (const source of [
+    '<template><div v-pre><B24Button label="Удалить" /></div></template>',
+    '<template><B24Table><template #actions-cell="{ row }"><B24Button label="Удалить" /></template></B24Table></template>'
+  ]) expect(() => prepareChange(compiler, source, { buttonName })).toThrow()
+  expect(() => prepareChange(compiler, before, { buttonName, code: before })).toThrow()
+  expect(() => prepareChange(compiler, before, { buttonName: { ...buttonName, value: 'Открыть' } })).toThrow()
+})

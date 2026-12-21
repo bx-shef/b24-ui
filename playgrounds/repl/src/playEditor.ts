@@ -3,7 +3,7 @@ import type { Operation } from '../../../docs/server/utils/playCatalog'
 
 type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>
 export type Change = { component: string, field: string, target?: string, from: string, value: string }
-export type Suggestion = { hideEmptyBadge?: boolean, ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
+export type Suggestion = { buttonName?: { label: string, value: string }, hideEmptyBadge?: boolean, ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
 
 const colors = new Map([
   ['success', 'air-primary-success'], ['danger', 'air-primary-alert'],
@@ -400,6 +400,30 @@ function hideEmptyBadge(compiler: Compiler, code: string) {
   return code.slice(0, offset) + ` v-if="${name} !== ''"` + code.slice(offset)
 }
 
+// Bind the accepted accessible name to the visible label, never to a guessed index.
+function nameButton(compiler: Compiler, before: string, label: string, value: string) {
+  const invalid = () => new Error('Проверьте подпись кнопки и её доступное имя.')
+  if (!label.trim() || !value.trim().toLowerCase().includes(label.trim().toLowerCase())
+    || value.length > 200 || /[{}\p{Cc}]/u.test(value)) throw invalid()
+  const { root } = template(compiler, before)
+  const button = locate(root, { component: 'B24Button', target: label })
+  if (button.tagType !== 1) throw invalid()
+  const queue = [...root.children]
+  for (const node of queue) {
+    if (node.type !== 1 || node.loc.start.offset > button.loc.start.offset || node.loc.end.offset < button.loc.end.offset) continue
+    if (node.props.some(p => p.type === 7 && (p.name === 'for' || (p.name === 'slot'
+      && (p.arg?.type !== 4 || !p.arg.isStatic || !['body', 'footer', 'actions'].includes(p.arg.content)))))) throw invalid()
+    if (node !== button && node.tagType === 1 && !/^(?:B24|b24-)(?:Modal|Slideover|PromoModal|promo-modal|Card|Container)$/i.test(node.tag)) throw invalid()
+    queue.push(...node.children)
+  }
+  if (button.children.length || button.props.some(p => p.type === 6
+    ? /^aria-?label(?:ledby)?$/i.test(p.name)
+    : (p.name === 'bind' || (p.name === 'model' && p.arg)) && (p.arg?.type !== 4 || !p.arg.isStatic || /^(?:label|aria-?label(?:ledby)?)$/i.test(p.arg.content)))) throw invalid()
+  const pos = button.loc.start.offset + 1 + button.tag.length
+  const escaped = value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  return before.slice(0, pos) + ' aria-label="' + escaped + '"' + before.slice(pos)
+}
+
 export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
   if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions' || op.attributes?.['aria-live']) && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Эту правку нужно выполнить отдельной операцией.')
   if (selected) {
@@ -414,6 +438,12 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
       throw new Error('Нужна одна точечная правка выбранного компонента.')
     }
     if (op) result = { ops: [{ ...op, index: selected.index, target: undefined }] }
+  }
+  if (result.buttonName) {
+    if (selected || reviewBase || Object.keys(result).length !== 1) throw new Error('Доступное имя добавляется отдельной правкой.')
+    const next = nameButton(compiler, before, result.buttonName.label, result.buttonName.value)
+    template(compiler, next)
+    return next
   }
   if (result.hideEmptyBadge && (selected || reviewBase || Object.keys(result).length !== 1)) throw new Error('Скрытие метки применяется отдельно.')
   let code = result.hideEmptyBadge ? hideEmptyBadge(compiler, before) : result.code ?? before

@@ -648,3 +648,57 @@ it('renames a generated heading locally without discarding a manual note', async
     request.mockRestore()
   }
 })
+
+it.each([false, true])('uses the audited button label instead of an inferred index, duplicate=%s', async (duplicate) => {
+  const { prepareChange } = await import('../../playgrounds/repl/src/playEditor')
+  const compiler = await import('vue/compiler-sfc')
+  const before = '<template><B24Modal><B24Button label="Открыть" /><template #body><B24Button label="Удалить" color="air-primary" @click="finish" /><B24Button label="' + (duplicate ? 'Удалить' : 'Отмена') + '" /></template></B24Modal></template><!-- вручную -->'
+  const chat = mountChat(before)
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Предлагаю добавить aria-label="Удалить сделку Маяк" кнопке «Удалить», чтобы её доступное имя однозначно называло действие и объект, сохранив onclick и цвет.' }))
+  try {
+    await chat.setProps({
+      initial: false,
+      prepare: async (code: string, result: Parameters<typeof prepareChange>[2]) => prepareChange(compiler, code, result),
+      onApply: (code: string) => chat.setProps({ code })
+    } as any)
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('Проверь UX')
+    expect(chat.props('code')).toBe(before)
+    await send('Исправь')
+    if (duplicate) {
+      expect(chat.text()).toContain('для ручной правки')
+      expect(chat.emitted('apply')).toBeUndefined()
+    } else {
+      expect(chat.props('code')).toBe(before.replace('label="Удалить"', 'aria-label="Удалить сделку Маяк" label="Удалить"'))
+      await send('Верни как было')
+    }
+    expect(chat.props('code')).toBe(before)
+    expect(request).toHaveBeenCalledOnce()
+  } finally {
+    chat.unmount()
+    request.mockRestore()
+  }
+})
+
+it.each(['полю B24Input, чтобы отличать его от кнопки поиска', 'кнопке с иконкой лупы'])('keeps the general edit path for an accessible name offered to %s', async (target) => {
+  const chat = mountChat('<template><B24Input /><B24Button /></template>')
+  const request = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Предлагаю добавить aria-label="Поиск" ' + target + '.' }))
+    .mockRejectedValue(new Error('Stop after follow-up'))
+  try {
+    for (const text of ['Проверь UX', 'Исправь']) {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(request).toHaveBeenCalledTimes(2)
+    expect(chat.emitted('apply')).toBeUndefined()
+  } finally {
+    chat.unmount()
+    request.mockRestore()
+  }
+})
