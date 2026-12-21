@@ -3,7 +3,7 @@ import type { Operation } from '../../../docs/server/utils/playCatalog'
 
 type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>
 export type Change = { component: string, field: string, target?: string, from: string, value: string }
-export type Suggestion = { ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
+export type Suggestion = { hideEmptyBadge?: boolean, ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
 
 const colors = new Map([
   ['success', 'air-primary-success'], ['danger', 'air-primary-alert'],
@@ -303,6 +303,45 @@ function addState(compiler: Compiler, code: string, declarations: string[]) {
   return code.slice(0, offset) + '\n' + state + '\n' + code.slice(offset)
 }
 
+// This local edit never accepts a model-supplied expression or a target index.
+function hideEmptyBadge(compiler: Compiler, code: string) {
+  const { root, descriptor } = template(compiler, code)
+  const block = descriptor.scriptSetup
+  const invalid = () => new Error('Нужна одна метка с пустым текстовым состоянием Play.')
+  if (!block || block.src || block.attrs.generic || block.lang !== 'ts') throw invalid()
+  const statements = compiler.babelParse(block.content, { sourceType: 'module', plugins: ['typescript'] }).program.body
+  const imported = statements.some(statement => statement.type === 'ImportDeclaration' && statement.source.value === 'vue'
+    && statement.importKind !== 'type' && statement.specifiers.some(spec => spec.type === 'ImportSpecifier' && spec.importKind !== 'type'
+      && spec.imported.type === 'Identifier' && spec.imported.name === 'ref' && spec.local.name === 'playRef'))
+  if (!imported) throw invalid()
+  const matches: { offset: number, name: string }[] = []
+  const queue = [...root.children]
+  for (const node of queue) {
+    if (node.type !== 1 || node.props.some(prop => prop.type === 7 && ['slot', 'for', 'if', 'else', 'else-if'].includes(prop.name))) continue
+    // Do not hide an as-child trigger or the only content of a control.
+    if (['main', 'div', 'section', 'article', 'B24Card'].includes(node.tag)
+      && node.props.every(prop => prop.type === 6 && !/^(?:on|role|tabindex)/i.test(prop.name))) queue.push(...node.children)
+    if (node.tag !== 'B24Badge' || !node.isSelfClosing || node.props.some(prop =>
+      prop.type === 6
+        ? !['class', 'color', 'size', 'variant'].includes(prop.name)
+        : prop.name !== 'bind' || prop.arg?.type !== 4 || !prop.arg.isStatic || prop.arg.content !== 'label' || prop.modifiers.length
+    )) continue
+    const binding = node.props.find(prop => prop.type === 7)
+    if (!binding || binding.type !== 7 || binding.exp?.type !== 4) continue
+    const name = binding.exp.content
+    if (!/^play_[a-zA-Z]\w{0,48}$/.test(name)) continue
+    if (statements.some(statement => statement.type === 'VariableDeclaration' && statement.kind === 'const'
+      && statement.declarations.some(({ id, init }) => id.type === 'Identifier' && id.name === name && init?.type === 'CallExpression'
+        && init.callee.type === 'Identifier' && init.callee.name === 'playRef' && init.arguments.length === 1
+        && init.arguments[0]?.type === 'StringLiteral' && init.arguments[0].value === ''))) {
+      matches.push({ offset: node.loc.start.offset + '<B24Badge'.length, name })
+    }
+  }
+  if (matches.length !== 1) throw invalid()
+  const { offset, name } = matches[0]!
+  return code.slice(0, offset) + ` v-if="${name} !== ''"` + code.slice(offset)
+}
+
 export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
   if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions') && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Замена поля или действий выполняется отдельной операцией.')
   if (selected) {
@@ -318,7 +357,8 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
     }
     if (op) result = { ops: [{ ...op, index: selected.index, target: undefined }] }
   }
-  let code = result.code ?? before
+  if (result.hideEmptyBadge && (selected || reviewBase || Object.keys(result).length !== 1)) throw new Error('Скрытие метки применяется отдельно.')
+  let code = result.hideEmptyBadge ? hideEmptyBadge(compiler, before) : result.code ?? before
   for (const change of result.changes ?? []) code = patch(compiler, code, change, selected)
   for (const operation of result.ops ?? []) code = operate(compiler, code, operation, reviewBase)
   if (result.declarations) code = addState(compiler, code, result.declarations)

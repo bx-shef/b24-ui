@@ -216,7 +216,7 @@ function undoLast() {
   if (canUndo.value && undo.value) return apply(undo.value, 'undo')
 }
 defineExpose({ canUndo, undoLast })
-type Offer = { code: string, text: string, artwork: boolean, prepared?: string }
+type Offer = { code: string, text: string, artwork: boolean, prepared?: string, badge?: boolean }
 const suggestion = ref<Offer>()
 function rejectProposal() {
   proposal.value = undefined
@@ -425,13 +425,16 @@ async function send(question?: string) {
     const prepared = followUp && suggestion.value?.prepared
     if (!followUp) suggestion.value = undefined
     if (prepared) {
-      const revision = { before, after: prepared, task: text, targets: ['B24PromoModal'], measure: true }
+      const badge = suggestion.value?.badge
+      const revision = { before, after: prepared, task: text, targets: [badge ? 'B24Badge' : 'B24PromoModal'], measure: true }
       await apply(revision)
       if (error.value) return
       prompt.value = ''
       messages.value.push({ user: true, text }, { user: false, text: proposal.value
-        ? 'Для переноса кнопок нужно перезапустить пример.'
-        : 'В #actions добавлены обе кнопки. Проверьте их в открытом окне.' })
+        ? (badge ? 'Чтобы скрыть метку, нужно перезапустить пример.' : 'Для переноса кнопок нужно перезапустить пример.')
+        : badge
+          ? 'Пустая метка скрыта. Проверьте её появление после действия.'
+          : 'В #actions добавлены обе кнопки. Проверьте их в открытом окне.' })
       if (!proposal.value) void reportRevision(revision)
       await nextTick()
       log.value?.scrollTo?.(0, log.value.scrollHeight)
@@ -549,6 +552,22 @@ async function send(question?: string) {
           const fix = 'Перенести обе подписи в кнопки #actions и сохранить локальные действия'
           nextOffer = { code: before, text: fix, artwork: false, prepared }
           result.message += '\n\nДоступная правка по команде «Исправь» — перенести обе кнопки в #actions с закрытием окна. Правка проверена компилятором.'
+        }
+      }
+      if (explain && audit && !image.value && !readOnly.value && !focus && !proposal.value
+        && offer && /^Предлагаю убрать пустую метку B24Badge до появления результата\.?$/i.test(offer)) {
+        const prepared = await props.prepare(before, { hideEmptyBadge: true }).catch(() => undefined)
+        controller.signal.throwIfAborted()
+        if (!props.synchronized() || props.code !== before || selected.value || candidate.value || picking.value) {
+          error.value = 'Код или цель изменились. Повторите разбор.'
+          return
+        }
+        if (prepared && prepared !== before) {
+          nextOffer = { code: before, text: offer, artwork: false, prepared, badge: true }
+          result.message += '\n\nПо команде «Исправь» скрою пустую метку. Правка проверена компилятором.'
+        } else {
+          nextOffer = undefined
+          result.message += '\n\nЭто рекомендация для ручной правки. Не удалось подготовить локальную правку.'
         }
       }
       suggestion.value = nextOffer
