@@ -23,9 +23,11 @@ items:
     framework: nuxt
     agent_notes:
       - 'Основное действие для проверки: открыть меню «Starter — шаблоны» и убедиться, что в списке есть Dashboard.'
+      - 'При адаптации начните с project.config.json: задайте проектные данные, SEO и ссылки; отключите демонстрационные меню при необходимости. PWA и пример деплоя опциональны, аналитика подключается только после настройки и согласия.'
+      - 'Начните с AGENTS.md и AI-промпта на главной странице. Выберите размещение по задаче: Битрикс24 Вайбкод по официальной документации, собственный Docker или существующий регламент проекта (docs/DEPLOY.md). Проверьте копирование AI-промпта.'
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
-    revision: 9a2860bfc636d31978519f6e0cf42adaa3d497d7
+    revision: 774ef46d87a8cd56e21bd154f74c65a3ab0cc693
     image: /assets/templates/business/starter.webp
     uiVersion: 3.1.0
     sources:
@@ -42,16 +44,18 @@ items:
         to: https://starter.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter/tree/9a2860bfc636d31978519f6e0cf42adaa3d497d7
+        to: https://github.com/bx-shef/b24-ui-template-starter/tree/774ef46d87a8cd56e21bd154f74c65a3ab0cc693
         target: _blank
   - title: 'Starter'
     id: starter-vue
     framework: vue
     agent_notes:
       - 'Основное действие для проверки: открыть меню «Шаблоны Vue» и убедиться, что в списке есть Chat Vue.'
+      - 'При адаптации начните с project.config.json: задайте проектные данные, SEO и ссылки; отключите демонстрационные меню при необходимости. PWA и пример деплоя опциональны, аналитика подключается только после настройки и согласия.'
+      - 'Начните с AGENTS.md и AI-промпта на главной странице. Выберите размещение по задаче: Битрикс24 Вайбкод по официальной документации, собственный Docker или существующий регламент проекта (docs/DEPLOY.md). Проверьте копирование AI-промпта.'
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
-    revision: bb36651eb703566bfd6dcc200ba804ce70f34183
+    revision: 1a7ffb0bcf8818e93d76651cf9ee3f51e6e4b4e4
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 3.1.0
     sources:
@@ -68,7 +72,7 @@ items:
         to: https://starter-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/bb36651eb703566bfd6dcc200ba804ce70f34183
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/1a7ffb0bcf8818e93d76651cf9ee3f51e6e4b4e4
         target: _blank
   - title: 'Dashboard'
     id: dashboard
@@ -194,7 +198,7 @@ items:
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: 4b8b1892bcbeadf28aea93d12aa7da952b70031a
+    revision: 30dbbd3ea5b8753abeec4ac79d6566333f9533e5
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -207,14 +211,14 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/4b8b1892bcbeadf28aea93d12aa7da952b70031a
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/30dbbd3ea5b8753abeec4ac79d6566333f9533e5
         target: _blank
   - title: 'Chat'
     id: chat-vue
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: f048464efbd0cc0e65231091e5e8cce07d1901af
+    revision: dd2d5a66d2cabe516abd4ecd975c4573e68cc64e
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -227,7 +231,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/f048464efbd0cc0e65231091e5e8cce07d1901af
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/dd2d5a66d2cabe516abd4ecd975c4573e68cc64e
         target: _blank
   - title: 'Calendar'
     id: calendar
@@ -255,7 +259,7 @@ items:
       - 'Основное действие для проверки: ввести строку в документ и перезагрузить страницу. Строка должна остаться в черновике этого браузера.'
     description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. Для совместной работы нужен подключённый PartyKit, для подсказок — настроенный на сервере ИИ.'
     repository: bx-shef/b24-ui-template-editor
-    revision: 077fb345462f6b3aee5a15e7e7f3e3c99925cd58
+    revision: 6baaf38d227512457145f16d312be6bc81d88c9f
     image: /assets/templates/business/editor.webp
     uiVersion: 3.1.0
     sources:
@@ -265,5 +269,5 @@ items:
         to: https://editor.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-editor/tree/077fb345462f6b3aee5a15e7e7f3e3c99925cd58
+        to: https://github.com/bx-shef/b24-ui-template-editor/tree/6baaf38d227512457145f16d312be6bc81d88c9f
         target: _blank
