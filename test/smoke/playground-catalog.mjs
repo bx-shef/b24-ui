@@ -15,6 +15,9 @@ const response = await fetch(new URL('llms.txt', site))
 if (!response.ok) throw new Error(`llms.txt HTTP ${response.status}`)
 const routes = [...new Set(Array.from((await response.text()).matchAll(/\/raw\/docs\/components\/([\w-]+)\.md\)/g), match => match[1]))].sort()
 if (!routes.length) throw new Error('No component pages in llms.txt')
+for (const [slug] of exceptions) {
+  if (!routes.includes(slug)) throw new Error(`Missing component page in llms.txt: ${slug}`)
+}
 const reporting = process.env.PLAYGROUND_REPORT && shards === 1
 async function buildId() {
   const response = await fetch(new URL('_nuxt/builds/latest.json', site))
