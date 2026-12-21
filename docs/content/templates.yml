@@ -23,9 +23,10 @@ items:
     framework: nuxt
     agent_notes:
       - 'Основное действие для проверки: открыть меню «Starter — шаблоны» и убедиться, что в списке есть Dashboard.'
+      - 'При адаптации начните с project.config.json: задайте проектные данные, SEO и ссылки; отключите демонстрационные меню при необходимости. PWA и пример деплоя опциональны, аналитика подключается только после настройки и согласия.'
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
-    revision: 9a2860bfc636d31978519f6e0cf42adaa3d497d7
+    revision: 1fe19b5b4757c561c53dc632a8c90ae1d8079dd0
     image: /assets/templates/business/starter.webp
     uiVersion: 3.1.0
     sources:
@@ -42,16 +43,17 @@ items:
         to: https://starter.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter/tree/9a2860bfc636d31978519f6e0cf42adaa3d497d7
+        to: https://github.com/bx-shef/b24-ui-template-starter/tree/1fe19b5b4757c561c53dc632a8c90ae1d8079dd0
         target: _blank
   - title: 'Starter'
     id: starter-vue
     framework: vue
     agent_notes:
       - 'Основное действие для проверки: открыть меню «Шаблоны Vue» и убедиться, что в списке есть Chat Vue.'
+      - 'При адаптации начните с project.config.json: задайте проектные данные, SEO и ссылки; отключите демонстрационные меню при необходимости. PWA и пример деплоя опциональны, аналитика подключается только после настройки и согласия.'
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
-    revision: bb36651eb703566bfd6dcc200ba804ce70f34183
+    revision: e9ad8a487bfbdd8d711fbdab670375ec748d3bda
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 3.1.0
     sources:
@@ -68,7 +70,7 @@ items:
         to: https://starter-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/bb36651eb703566bfd6dcc200ba804ce70f34183
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/e9ad8a487bfbdd8d711fbdab670375ec748d3bda
         target: _blank
   - title: 'Dashboard'
     id: dashboard
