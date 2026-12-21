@@ -149,6 +149,11 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       if (creating) attrs.set('image', ':image="false"')
     }
     for (const [name, value] of entries(node.props ?? {})) {
+      if (name === 'aria-live' && node.component === 'B24Badge' && node.op === 'set' && !creating) {
+        if (value !== 'polite') throw new Error('Для объявления статуса доступно только aria-live="polite".')
+        attrs.set(name, 'aria-live="polite"')
+        continue
+      }
       if (name === 'aria-label' && ['B24Button', 'B24Input', 'B24Textarea'].includes(node.component)) {
         if (typeof value !== 'string' || !value.trim()) throw new Error('Нужно доступное имя')
         checkData(value)

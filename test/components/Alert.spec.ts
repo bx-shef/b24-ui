@@ -35,6 +35,14 @@ describe('Alert', () => {
     ['with close slot', { props: { ...props, close: true }, slots: { close: () => 'Close slot' } }]
   ])
 
+  it('requests closing without hiding the alert itself', async () => {
+    const wrapper = await mountSuspended(Alert, { props: { title: 'Alert', close: true } })
+    await wrapper.get('[data-slot="close"]').trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+    expect(wrapper.text()).toContain('Alert')
+    expect(wrapper.isVisible()).toBe(true)
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Alert, {
       props: {

@@ -287,3 +287,22 @@ describe('observable local actions', () => {
     for (const field of ['missing', 'rows', 'saved', 'name.trim()']) expect(() => draft(field)).toThrow()
   })
 })
+
+it('adds only a polite live attribute to an existing status without replacing its binding', () => {
+  const code = '<template><B24Badge :label="status" /><B24Button label="Готово" @click="finish" /></template>'
+  const op = { op: 'set', component: 'B24Badge', props: { 'aria-live': 'polite' } }
+  expect(apply(code, { ops: [op] })).toBe(code.replace('B24Badge', 'B24Badge aria-live="polite"'))
+  expect(() => apply(code, { ops: [{ ...op, component: 'B24Button' }] })).toThrow()
+  expect(() => apply(code, { ops: [{ ...op, props: { 'aria-live': 'assertive' } }] })).toThrow()
+  expect(() => render({ items: [op] })).toThrow()
+  expect(() => apply(code.replace('<B24Badge', '<B24Badge label="Другая" /><B24Badge'), { ops: [op] })).toThrow()
+  expect(() => apply(code.replace('<template>', '<template><output>').replace('</template>', '</output>'), { ops: [op] })).toThrow()
+  for (const attr of ['v-if="status"', ':key="status"', 'v-model:role="role"', 'v-model:aria-live="setting"', 'aria-live="off"', 'aria-live="assertive"', ':aria-live="setting"', 'v-bind="attrs"', 'role="status"', ':role="role"']) {
+    expect(() => apply(code.replace('<B24Badge', '<B24Badge ' + attr), { ops: [op] })).toThrow()
+    expect(() => apply(code.replace('<template>', '<template><div ' + attr + '>').replace('</template>', '</div></template>'), { ops: [op] })).toThrow()
+  }
+  expect(() => apply(code.replace(':label="status"', ''), { ops: [op] })).toThrow()
+  expect(() => apply(code, { ops: [{ ...op, props: { ...op.props, label: 'Замена' } }] })).toThrow()
+  expect(() => apply(code, { ops: [op, { op: 'remove', component: 'B24Button' }] })).toThrow()
+  expect(apply(code.replace('<template>', '<template><div role="alert" />'), { ops: [op] })).toContain('aria-live="polite"')
+})
