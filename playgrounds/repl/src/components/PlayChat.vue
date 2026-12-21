@@ -10,7 +10,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
@@ -509,6 +509,9 @@ async function send(question?: string) {
       }
       if (!explain && (result.code || result.changes || result.append || result.ops)) {
         try {
+          if (followUp && (result as Suggestion).ops?.some(op => op.op === 'remove' && op.component === 'B24Badge')) {
+            throw new Error('Для удаления метки нужен прямой запрос. Сохраните отображение результата.')
+          }
           let after = await props.prepare(before, result, focus)
           const reviewed: string[] = []
           if (response.headers.get('x-play-review') === '1' && !result.confirm) {
@@ -522,6 +525,7 @@ async function send(question?: string) {
             reviewed.push(...review.targets)
             if (review.notes.length) result.message += '\n\nПроверка UX по коду\n' + review.notes.join('\n')
           }
+          if (followUp) props.preserveResults?.(before, after)
           if (before === after) throw new Error('Черновик совпадает с исходным кодом.')
           const restart = props.compatible && !props.compatible(before, after)
           const edits: Suggestion = result
@@ -583,12 +587,13 @@ async function send(question?: string) {
           result.message += '\n\nДоступная правка по команде «Исправь» — перенести обе кнопки в #actions с закрытием окна. Правка проверена компилятором.'
         }
       }
-      const hideBadge = offer && /^Предлагаю убрать пустую метку B24Badge до появления результата\.?$/i.test(offer)
+      const badgeAdvice = offer && /^Предлагаю убрать пустую метку B24Badge до появления результата/iu.test(offer)
+      const hideBadge = offer && /^Предлагаю убрать пустую метку B24Badge до появления результата(?:, отображая её только когда (play_\w{1,49}) непусто)?\.?$/i.exec(offer)
       const match = offer && /^Предлагаю добавить `?aria-label="([^"\n]{1,200})"`? кнопке «([^«»\n]+)»(?:, (?:чтобы|сохранив) .+)?\.?$/i.exec(offer)
       const buttonOffer = !!match
-      if (explain && audit && !image.value && !readOnly.value && !focus && !proposal.value && offer && (hideBadge || buttonOffer)) {
+      if (explain && audit && !image.value && !readOnly.value && !focus && !proposal.value && offer && (badgeAdvice || buttonOffer)) {
         const edit: Suggestion | undefined = hideBadge
-          ? { hideEmptyBadge: true }
+          ? { hideEmptyBadge: hideBadge[1] || true }
           : match ? { buttonName: { label: match[2]!, value: match[1]! } } : undefined
         const prepared = edit && await props.prepare(before, edit).catch(() => undefined)
         controller.signal.throwIfAborted()

@@ -6,7 +6,7 @@ import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
 import PlayNotice from './components/PlayNotice.vue'
 import PlayChat from './components/PlayChat.vue'
-import { prepareChange, renameHeading, type Suggestion } from './playEditor'
+import { prepareChange, preserveBadgeResults, renameHeading, type Suggestion } from './playEditor'
 import { describeExample } from './playExample'
 import PlayDevRequest from './components/PlayDevRequest.vue'
 import { ref, useTemplateRef, computed, nextTick, watch, watchEffect } from 'vue'
@@ -451,6 +451,7 @@ const previewOptions = {
         :code="code"
         :example="example"
         :prepare="prepare"
+        :preserve-results="(before, after) => preserveBadgeResults(store.compiler, before, after)"
         :rename-heading="(code, request) => renameHeading(store.compiler, code, request)"
         :plan-action="planAction"
         :commit-action="commitAction"

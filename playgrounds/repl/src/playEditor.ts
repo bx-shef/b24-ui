@@ -3,7 +3,7 @@ import type { Operation } from '../../../docs/server/utils/playCatalog'
 
 type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>
 export type Change = { component: string, field: string, target?: string, from: string, value: string }
-export type Suggestion = { buttonName?: { label: string, value: string }, hideEmptyBadge?: boolean, ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
+export type Suggestion = { buttonName?: { label: string, value: string }, hideEmptyBadge?: true | string, ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
 
 const colors = new Map([
   ['success', 'air-primary-success'], ['danger', 'air-primary-alert'],
@@ -361,8 +361,34 @@ function addState(compiler: Compiler, code: string, declarations: string[]) {
   return code.slice(0, offset) + '\n' + state + '\n' + code.slice(offset)
 }
 
+// Verify the final draft, including review edits and parent replacement.
+export function preserveBadgeResults(compiler: Compiler, before: string, after: string) {
+  if (!before.includes('play_')) return
+  function bindings(code: string) {
+    const queue = [...template(compiler, code).root.children]
+    const counts = new Map<string, number>()
+    for (const node of queue) {
+      if (node.type !== 1) continue
+      queue.push(...node.children)
+      if (node.tagType !== 1 || !/^b24-?badge$/i.test(node.tag)) continue
+      for (const p of node.props) {
+        if (p.type !== 7 || p.name !== 'bind' || p.arg?.type !== 4 || !p.arg.isStatic || p.arg.content !== 'label' || p.exp?.type !== 4) continue
+        const name = p.exp.content.trim()
+        if (/^play_\w+$/.test(name)) counts.set(name, (counts.get(name) ?? 0) + 1)
+      }
+    }
+    return counts
+  }
+  const expected = bindings(before)
+  if (!expected.size) return
+  const actual = bindings(after)
+  for (const [name, count] of expected) {
+    if ((actual.get(name) ?? 0) < count) throw new Error('Сохраните привязку результата B24Badge. Для удаления нужен прямой запрос.')
+  }
+}
+
 // This local edit never accepts a model-supplied expression or a target index.
-function hideEmptyBadge(compiler: Compiler, code: string) {
+function hideEmptyBadge(compiler: Compiler, code: string, expected: true | string) {
   const { root, descriptor } = template(compiler, code)
   const block = descriptor.scriptSetup
   const invalid = () => new Error('Нужна одна метка с пустым текстовым состоянием Play.')
@@ -397,6 +423,7 @@ function hideEmptyBadge(compiler: Compiler, code: string) {
   }
   if (matches.length !== 1) throw invalid()
   const { offset, name } = matches[0]!
+  if (expected !== true && expected !== name) throw invalid()
   return code.slice(0, offset) + ` v-if="${name} !== ''"` + code.slice(offset)
 }
 
@@ -446,7 +473,7 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
     return next
   }
   if (result.hideEmptyBadge && (selected || reviewBase || Object.keys(result).length !== 1)) throw new Error('Скрытие метки применяется отдельно.')
-  let code = result.hideEmptyBadge ? hideEmptyBadge(compiler, before) : result.code ?? before
+  let code = result.hideEmptyBadge ? hideEmptyBadge(compiler, before, result.hideEmptyBadge) : result.code ?? before
   for (const change of result.changes ?? []) code = patch(compiler, code, change, selected)
   for (const operation of result.ops ?? []) code = operate(compiler, code, operation, reviewBase)
   if (result.declarations) code = addState(compiler, code, result.declarations)
