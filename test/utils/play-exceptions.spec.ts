@@ -1,3 +1,4 @@
+import { linkedExample } from '../../docs/app/utils/play-projects'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
@@ -22,7 +23,7 @@ it('accounts for each visible component-example missing a Play link, including r
       const file = sources.get(name.replaceAll('-', '').toLowerCase())
       if (!file) throw new Error(`${page}: missing example ${name}`)
       const code = addVueImports(readFileSync(join(root, file), 'utf8'))
-      if (getExamplePlaygroundUrl(code)) continue
+      if (getExamplePlaygroundUrl(code) || linkedExample(name, readFileSync(join(root, file), 'utf8'))) continue
       const dependencies = [
         ...Array.from(code.matchAll(/\b(useAppConfig|useRuntimeConfig|use(?:Lazy)?(?:AsyncData|Fetch)|useNuxtApp|queryCollection)\s*[(<]/g), m => m[1]),
         ...Array.from(code.matchAll(/\bfrom\s*['"]((?:\.{1,2}\/|~\/|@\/|#)[^'"]*)/g), m => m[1])

@@ -1,5 +1,6 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
+import { actionFiles, checkImportMap, checkProject, companionState, withEditorAction } from './playProject'
 import { installMeasure } from './playMeasure'
 import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
@@ -183,9 +184,10 @@ if (!hasInitialHash) {
 
 const hasChanged = ref(hasInitialHash)
 
+const singleFile = computed(() => Object.keys(store.getFiles()).every(name => ['App.vue', 'tsconfig.json', 'import-map.json'].includes(name)))
 watchEffect(() => {
   const serialized = store.serialize()
-  const isDefault = !hasInitialHash && store.getFiles()['App.vue']?.trimEnd() === defaultCode.trimEnd()
+  const isDefault = !hasInitialHash && singleFile.value && store.getFiles()['App.vue']?.trimEnd() === defaultCode.trimEnd()
 
   hasChanged.value = !isDefault
   if (isDefault) {
@@ -198,6 +200,9 @@ watchEffect(() => {
 })
 
 const { copy, copied } = useClipboard()
+const { copy: copyProject, copied: projectCopied } = useClipboard()
+const projectFiles = computed(() => Object.fromEntries(Object.entries(store.getFiles()).filter(([name]) => /\.(?:vue|ts)$/.test(name))))
+const linked = computed(() => Object.keys(projectFiles.value).length > 1)
 const { copy: copyCode, copied: codeCopied } = useClipboard()
 const chat = ref({ enabled: false, vision: false })
 const open = ref(false)
@@ -235,6 +240,42 @@ async function prepare(before: string, result: Suggestion, selected?: Target, re
   const errors = await compileFile(draft, new File(store.mainFile, next))
   if (errors.length || draft.errors.length) throw new Error('Не удалось скомпилировать пример. Исходный код сохранён.')
   return next
+}
+
+function planAction(before: string, initial: boolean) {
+  const siblings = companionState(store.getFiles(), false)
+  const after = withEditorAction(source => store.compiler.parse(source), before, initial)
+  return { siblings, after }
+}
+
+async function commitAction(expected: string, next: string, siblings: string, undo: boolean) {
+  const snapshot = undo ? companionState(store.getFiles(), true) : siblings
+  function check() {
+    checkImportMap(store.getImportMap(), builtinImportMap.value.imports)
+    if (!synchronized() || code.value !== expected || companionState(store.getFiles(), undo) !== snapshot) {
+      throw new Error('Проект изменился. Файлы сохранены без изменений.')
+    }
+  }
+  check()
+  const files = { ...store.files }
+  for (const [name, source] of Object.entries(actionFiles)) {
+    const path = 'src/' + name
+    if (undo) Reflect.deleteProperty(files, path)
+    else files[path] = new File(path, source)
+  }
+  files[store.mainFile] = new File(store.mainFile, next)
+  checkProject(store.compiler, Object.fromEntries(Object.entries(files).filter(([path]) => path.startsWith('src/')).map(([path, file]) => [path.slice(4), file.code])))
+  const draft = { ...store, files, errors: [] }
+  for (const [name, file] of Object.entries(files)) {
+    if (!name.startsWith('src/')) continue
+    const target = name === store.mainFile || Object.hasOwn(actionFiles, name.slice(4)) ? file : new File(name, file.code)
+    const errors = await compileFile(draft, target)
+    if (errors.length || draft.errors.length) throw new Error('Ошибка компиляции ' + name + '. Проект не изменён.')
+  }
+  check()
+  store.files = files
+  store.showOutput = true
+  if (window.matchMedia('(width < 80rem)').matches) open.value = false
 }
 
 const hot = hotPreview(store)
@@ -359,7 +400,7 @@ const previewOptions = {
             class="min-w-0 flex-1"
           />
         </div>
-        <footer class="flex flex-wrap items-center gap-2 border-t border-default px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
+        <footer class="flex shrink-0 items-center overflow-x-auto *:shrink-0 gap-1 border-t border-default px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
           <B24Button
             v-if="compact"
             class="min-h-11"
@@ -371,20 +412,33 @@ const previewOptions = {
             size="sm"
             color="air-secondary-no-accent"
             class="max-sm:min-h-11 max-sm:min-w-11"
-            :aria-label="codeCopied ? 'Скопировано' : 'Копировать код'"
+            :aria-label="codeCopied ? 'Скопировано' : store.activeFile.filename === store.mainFile ? 'Копировать код' : 'Копировать ' + store.activeFile.filename"
             :label="compact ? undefined : codeCopied ? 'Скопировано' : 'Копировать код'"
             :icon="compact ? codeCopied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy' : undefined"
-            @click="copyCode(code)"
+            @click="copyCode(store.activeFile.code)"
+          />
+          <B24Button
+            v-if="linked"
+            size="sm"
+            class="max-sm:min-h-11"
+            color="air-secondary-no-accent"
+            :label="compact ? undefined : projectCopied ? 'Скопировано' : 'Копировать проект'"
+            :icon="compact ? projectCopied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-folder' : undefined"
+            title="Копировать все файлы .vue и .ts как JSON"
+            aria-label="Копировать все файлы .vue и .ts как JSON"
+            @click="copyProject(JSON.stringify(projectFiles, null, 2))"
           />
           <B24Button
             v-if="!open && assistant?.canUndo && store.activeFile.filename === store.mainFile"
             class="min-h-11 xl:hidden"
             size="sm"
-            label="Отменить"
+            :label="compact ? undefined : 'Отменить'"
+            :icon="compact ? 'i-bx24-outline-undo' : undefined"
+            aria-label="Отменить"
             color="air-secondary-no-accent"
             @click="assistant.undoLast()"
           />
-          <PlayDevRequest :compact="compact" />
+          <PlayDevRequest :compact="compact" :icon-only="compact && (linked || !!assistant?.canUndo)" />
         </footer>
       </div>
       <PlayChat
@@ -397,10 +451,12 @@ const previewOptions = {
         :code="code"
         :example="example"
         :prepare="prepare"
+        :plan-action="planAction"
+        :commit-action="commitAction"
         :draft-tags="source => describeExample(store.compiler.parse(source))?.tags ?? []"
         :compatible="hot.compatible"
         :synchronized="synchronized"
-        :initial="!hasInitialHash && code === defaultCode"
+        :initial="!hasInitialHash && singleFile && code === defaultCode"
         :vision="chat.vision"
         @preview="store.showOutput = true"
         @apply="apply"

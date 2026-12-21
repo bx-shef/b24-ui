@@ -1,0 +1,45 @@
+<script setup lang="ts">
+import { shallowRef } from 'vue'
+import type { Editor } from '@tiptap/vue-3'
+import { shorten } from './ai-actions.ts'
+
+const props = defineProps<{ editor: Editor }>()
+const preview = shallowRef<{ from: number, to: number, doc: Editor['state']['doc'], text: string }>()
+
+function propose() {
+  const { doc, selection } = props.editor.state
+  const { from, to, empty, $from, $to } = selection
+  if (empty || !$from.sameParent($to) || !$from.parent.isTextblock) return
+  const text = shorten(doc.textBetween(from, to, ' '))
+  preview.value = { from, to, doc, text }
+}
+
+function replace() {
+  const draft = preview.value
+  if (!draft?.text || !props.editor.isEditable || draft.doc !== props.editor.state.doc) return
+  props.editor.chain().focus().insertContentAt({ from: draft.from, to: draft.to }, { type: 'text', text: draft.text }).run()
+  preview.value = undefined
+}
+</script>
+
+<template>
+  <B24EditorToolbar :editor="editor" :items="[[{ slot: 'shorten' }]]">
+    <template #shorten>
+      <B24Button
+        label="Сократи выделенное"
+        icon="i-bx24-outline-ai-stars"
+        :disabled="!editor.isEditable || editor.state.selection.empty || !editor.state.selection.$from.sameParent(editor.state.selection.$to)"
+        @mousedown.prevent
+        @click="propose"
+      />
+    </template>
+  </B24EditorToolbar>
+  <section v-if="preview" aria-live="polite" class="p-3">
+    <p>Локальный пример без отправки данных</p>
+    <p v-if="preview.doc !== editor.state.doc">Текст изменился. Выделите заново.</p>
+    <p v-else-if="!preview.text">Выделите несколько слов в одном абзаце.</p>
+    <p v-else class="break-words">{{ preview.text }}</p>
+    <B24Button label="Заменить" :disabled="!preview.text || preview.doc !== editor.state.doc" @click="replace" />
+    <B24Button label="Отмена" color="air-secondary" @click="preview = undefined" />
+  </section>
+</template>

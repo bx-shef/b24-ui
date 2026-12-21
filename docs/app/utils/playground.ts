@@ -22,7 +22,11 @@ export function getPlaygroundBase(site: PlaygroundSite = {}): string {
  * Uses the same encoding format as @vue/repl (fflate zlib + base64).
  */
 export function getPlaygroundUrl(code: string, site: PlaygroundSite = {}, view?: 'preview'): string {
-  const files = JSON.stringify({ 'App.vue': code })
+  return encodeProject({ 'App.vue': code }, site, view)
+}
+
+export function encodeProject(project: Record<string, string>, site: PlaygroundSite, view?: 'preview') {
+  const files = JSON.stringify(project)
   const buffer = strToU8(files)
   const zipped = zlibSync(buffer, { level: 9 })
   const binary = strFromU8(zipped, true)
@@ -42,7 +46,11 @@ export function isSameOriginPlaygroundLink(href: string, pageUrl: string): boole
 
 /** A single-file Vue preview cannot load the host app's server APIs or sibling files. */
 export function getExamplePlaygroundUrl(code: string, site: PlaygroundSite = {}): string | null {
-  if (/\b(?:useAppConfig|useRuntimeConfig|use(?:Lazy)?(?:AsyncData|Fetch)|useNuxtApp|queryCollection)\s*[(<]/.test(code)) return null
-  if (/\bfrom\s*['"](?:\.{1,2}\/|~\/|@\/|#)/.test(code)) return null
-  return getPlaygroundUrl(code, site)
+  return isStandalone(code) ? getPlaygroundUrl(code, site) : null
+}
+
+export function isStandalone(code: string) {
+  if (/\b(?:useAppConfig|useRuntimeConfig|use(?:Lazy)?(?:AsyncData|Fetch)|useNuxtApp|queryCollection)\s*[(<]/.test(code)) return false
+  if (/\bfrom\s*['"](?:\.{1,2}\/|~\/|@\/|#)/.test(code)) return false
+  return true
 }

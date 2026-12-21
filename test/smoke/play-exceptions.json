@@ -10,7 +10,6 @@
   ["drawer", "drawer-command-palette-example", "useLazyFetch"],
   ["dropdown-menu", "dropdown-menu-ignore-filter-example", "useLazyFetch"],
   ["editor-mention-menu", "editor-mention-menu-ignore-filter-example", "useLazyFetch"],
-  ["editor-toolbar", "editor-toolbar-custom-slot-example", "./EditorLinkPopover.vue"],
   ["editor", "editor-example", "./EditorImageUploadExtension, ./EditorLinkPopover.vue"],
   ["editor", "editor-image-upload-example", "./EditorImageUploadExtension"],
   ["input-menu", "input-menu-content-width-example", "useLazyFetch"],
@@ -37,7 +36,5 @@
   ["select", "select-infinite-scroll-example", "useLazyFetch"],
   ["sidebar", "sidebar-example", "useAppConfig"],
   ["slideover", "slideover-programmatic-example", "#components"],
-  ["table", "table-fetch-example", "useLazyFetch"],
-  ["table", "table-infinite-scroll-example", "useLazyFetch"],
-  ["theme", "theme-deep-example", "./MyButton.vue"]
+  ["table", "table-infinite-scroll-example", "useLazyFetch"]
 ]
