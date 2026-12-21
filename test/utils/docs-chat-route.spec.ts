@@ -670,6 +670,7 @@ describe('Play assistant', () => {
       })])
       expect(messages[0].content).toContain('Не придумывай API')
       expect(messages[0].content).toContain('Vue fallthrough')
+      expect(messages[0].content).toContain('перенести обе кнопки в слот #actions')
       expect(messages[0].content).not.toContain('primary-label')
       expect(messages[0].content).not.toContain('Скрытая тема')
     } finally {
@@ -722,6 +723,26 @@ describe('Play assistant', () => {
       expect(catalog.code).toContain('populated = true; find()')
       expect(catalog.code).toContain('const apps = ["Почта","Календарь"]')
       expect(provider).toHaveBeenCalledTimes(4)
+    } finally {
+      delete state.config.screens
+      provider.mockRestore()
+    }
+  })
+
+  it('rescues the complete office promo after two invalid structures only', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const regions = ['Офисы', 'Офисы на карте; Адрес', 'Кто на месте; Люди', 'Офис в профиле; Карта', 'Создать офис']
+      .map(text => ({ role: 'текст', box: [0, 0, 300, 100], text }))
+    state.config.screens = { office: readFileSync('docs/server/play/office.vue.txt', 'utf8') }
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ kind: 'other', regions }))
+      .mockResolvedValueOnce(result({ message: 'Неполное промо' }))
+      .mockResolvedValueOnce(result({ message: 'Без структуры' }))
+    try {
+      const draft = await play({ ...input, initial: true, image, prompt: 'Собери интерфейс по кадру' })
+      expect(draft.code).toContain('created = true; close()')
+      expect(draft.confirm).toBe(true)
+      expect(provider).toHaveBeenCalledTimes(3)
     } finally {
       delete state.config.screens
       provider.mockRestore()
