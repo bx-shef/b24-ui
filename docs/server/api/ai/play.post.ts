@@ -184,7 +184,7 @@ export default defineEventHandler(async (event) => {
       phase = 'catalog'
       const api = input.explain ? undefined : await resolveCatalog(text, signal)
       phase = 'validation'
-      const result = renderPlayAnswer(text, input.explain, api, input.code, create ? matches : [], frameBuild)
+      const result = renderPlayAnswer(text, input.explain, api, input.code, create ? matches : [], frameBuild, create)
       if (frameBuild && !result.code) {
         throw new Error('Нужен макет. Верни message и items из коротких форм, без произвольного кода')
       }
@@ -203,8 +203,9 @@ export default defineEventHandler(async (event) => {
               api: docs.slice(0, 3).map(({ name, props, events, models, defaults, check, api }) => ({ name, props, events, models, defaults, check, api }))
             }) }
           ]
-        : [...messages, { role: 'assistant', content: raw }, { role: 'user', content: 'Исправь JSON по ошибке проверки и верни весь ответ заново. ' + String(error).slice(0, 300) + (frameBuild && !panel ? ' Верни только message и items. Упрости до коротких форм с type и label, сохрани иерархию и подписи.' : '') }]
+        : [...messages, { role: 'assistant', content: raw }, { role: 'user', content: 'Исправь JSON по ошибке проверки и верни весь ответ заново. ' + String(error).slice(0, 300) + (frameBuild && !panel ? ' Верни message, items и нужный state. Упрости оформление, сохрани иерархию, подписи и рабочие действия.' : '') }]
       phase = 'retry'
+      setResponseHeader(event, 'x-play-retry', '1')
       const corrected = await completePlay(chat, retry, false, signal, charge)
       return render(corrected).catch((failure) => {
         // Never mask cancellation, catalogue/provider failures or an edit to an existing file.
@@ -224,6 +225,7 @@ export default defineEventHandler(async (event) => {
       && (answer.code || ('ops' in answer && answer.ops) || ('append' in answer && answer.append) || ('changes' in answer && answer.changes))) setResponseHeader(event, 'x-play-review', '1')
     return sources.length ? { ...answer, sources } : answer
   } catch {
+    setResponseHeader(event, 'x-play-failure', signal.aborted ? 'timeout' : phase)
     if (phase === 'image' && !signal.aborted) throw createError({ statusCode: 502, statusMessage: 'Image analysis failed' })
     if (retryAfter) {
       setResponseHeader(event, 'retry-after', retryAfter)

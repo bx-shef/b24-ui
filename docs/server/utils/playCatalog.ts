@@ -71,6 +71,19 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     if (!fields.has(String(name)) && !current.includes('const ' + id + ' = playRef(')) throw new Error('Нет локальной переменной ' + id)
     return id
   }
+  const written = new Set<string>()
+  const displayed = new Set<string>()
+  function read(name: unknown) {
+    const id = variable(name)
+    displayed.add(id)
+    return id
+  }
+  function checkEffects() {
+    if (fields.size && !displayed.size && !written.size) throw new Error('Объявлены данные, но ни один элемент не связан с ними. Проверь вложенность items, поля, models и действия кнопок.')
+    for (const id of written) {
+      if (!displayed.has(id)) throw new Error('Действие меняет ' + id + ', но экран не использует результат. Добавь bind или models на видимом компоненте. Для текстовой метки B24Badge используй bind.label вместо props.label.')
+    }
+  }
   const surface = (name: string) => {
     const meta = api.get(name)
     if (!meta || !/^(?:B24|Prose)[A-Z]\w*$/.test(name)) throw new Error('Нет компонента в каталоге Play')
@@ -114,18 +127,26 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     for (const [name, id] of entries(node.models ?? {})) {
       safeField(name)
       if (attrs.has(name) || !meta.props.some(p => p.name === name) || !meta.emits.some(e => e.name === 'update:' + name)) throw new Error('Нет такой модели ' + name)
-      attrs.set(name, `v-model${name === 'modelValue' ? '' : ':' + name}="${variable(id)}"`)
+      attrs.set(name, `v-model${name === 'modelValue' ? '' : ':' + name}="${read(id)}"`)
     }
     for (const [name, id] of entries(node.bind ?? {})) {
       safeField(name)
       if (/icon$/i.test(name) || (name === 'name' && node.component.endsWith('Icon')) || name === 'class') throw new Error('Нужно статическое значение')
       if (attrs.has(name) || !meta.props.some(p => p.name === name)) throw new Error('Проверь привязку ' + name)
-      attrs.set(name, `:${name}="${variable(id)}"`)
+      attrs.set(name, `:${name}="${read(id)}"`)
     }
     for (const [name, spec] of entries(node.events ?? {})) {
       if (!/^[a-z][\w:-]*$/.test(name) || !(meta.emits.some(e => e.name === name) || meta.props.some(p => p.name === 'on' + name[0]!.toUpperCase() + name.slice(1)))) throw new Error('Нет события ' + name)
       const actions = (Array.isArray(spec) ? spec : [spec]).map((action) => {
         const id = variable(action.state)
+        if (name === 'click') written.add(id)
+        if (action.from !== undefined) {
+          if (Object.keys(action).some(key => !['state', 'from'].includes(key))
+            || typeof fields.get(action.state) !== 'string' || typeof fields.get(action.from) !== 'string' || action.state === action.from) {
+            throw new Error('Для копии нужны разные текстовые поля state и from текущего макета')
+          }
+          return `${id} = String(${variable(action.from)} ?? '')`
+        }
         if (action.toggle === true) return `${id} = !${id}`
         if (action.push) {
           const pairs = entries(action.push).map(([field, source]) => {
@@ -158,14 +179,14 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       || (component === 'B24Table' && /-(?:cell|header|footer)$/.test(name)))) throw new Error('Нет слота ' + name)
     return name
   }
-  function render(node: any, group: (items: unknown) => string, parent?: string) {
+  function render(node: any, group: (items: unknown, slotName?: string) => string, parent?: string) {
     const attrs = Object.values(attributes(node, true))
     if (node.component === 'B24Editor') attrs.push('v-slot="{ editor }"')
     const start = [node.component, ...attrs].join(' ')
     if (Object.keys(node.cells ?? {}).length > 32) throw new Error('Слишком много ячеек')
     const children = entries(node.slots ?? {}).map(([name, children]) => {
       if (node.component === 'B24Editor' && name === 'default') return group(children)
-      return `<template #${slot(node.component, name, node.props?.items)}>\n${group(children)}\n</template>`
+      return `<template #${slot(node.component, name, node.props?.items)}>\n${group(children, name)}\n</template>`
     })
     if (node.cells) {
       if (node.component !== 'B24Table') throw new Error('Ячейки доступны только в таблице')
@@ -220,5 +241,5 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       }
     })
   }
-  return { declarations, render, operations }
+  return { declarations, render, operations, checkEffects }
 }

@@ -19,6 +19,7 @@ promo — B24PromoModal с анимацией василька, кнопкой l
 modal — кнопка label, открывающая окно с title и items в теле. Кнопка с close:true внутри закрывает окно. pulse:true на button включает анимацию. Цвета кнопок: primary, secondary, success, danger. До 80 узлов, 8 уровней. Не добавляй код или HTML в подписи.
 4. Универсальный узел для ЛЮБОГО компонента каталога: {"component":"B24Select","props":{"items":["Все","Новые"],"placeholder":"Статус"},"models":{"modelValue":"status"}}. В корне ответа объяви "state":{"status":"","rows":[{"name":"Анна"}],"search":"","open":false,"sorting":[]}. В коде имена будут play_status и т.д. Уже объявленные не повторяй. props — camelCase, JSON, без JS, ссылок, as, src, style и HTML. class — классы Tailwind. Иконки только i-bx24-*. items — дочерние узлы default, slots — объект имя слота → массив узлов.
 Пример таблицы с поиском: {"message":"Таблица","state":{"q":"","rows":[{"name":"Ирина"}]},"items":[{"component":"B24Input","models":{"modelValue":"q"}},{"component":"B24Table","bind":{"data":"rows"},"models":{"globalFilter":"q"},"props":{"columns":[{"accessorKey":"name","header":"Имя"}]}}]}. Сортировка через models.sorting. Для вывода поля из строки в ячейке у B24Table есть cells: {"name":"name"}. События: {"component":"B24Button","props":{"label":"Сохранить"},"events":{"click":[{"state":"rows","push":{"name":"name"}},{"state":"open","value":false}]}}. Объяви все переменные. Для проверки обязательных полей у кнопки disabledWhenEmpty:["name"]. Для картинок не передавай src, light и dark, Play подставит локальную заглушку. Для закрытия внутри окна используй models.open и событие кнопки. Для переключения {"state":"open","toggle":true}.
+Связывай видимые результаты с состоянием. Например, для смены статуса объяви "state":{"status":"В работе"}, покажи {"component":"B24Badge","bind":{"label":"status"}} и задай кнопке "events":{"click":{"state":"status","value":"Готово"}}. Никогда не оставляй вместо bind статическую метку. Для формы с локальным сохранением объяви "state":{"name":"","saved":""}. Поле B24Input получает models.modelValue="name". Для B24Button задай "disabledWhenEmpty":["name"],"events":{"click":{"state":"saved","from":"name"}}. Покажи результат через B24Badge с bind.label="saved". from копирует строку между двумя объявленными текстовыми полями при создании нового макета. Не используй JS или выражения. Отсутствующий обработчик означает, что кнопка ничего не делает.
 5. Для изменения B24Icon используй ops set. Пример уменьшения и смены цвета знака: {"message":"Уменьшить знак","ops":[{"op":"set","component":"B24Icon","props":{"size":80,"class":"block mx-auto text-(--ui-color-accent-main-alert)"}}]}. Сохрани остальные классы и имя. Для адаптивного размера передай size пустой строкой вместе с классами размера, например size-20 md:size-32. Не используй null и style.
 6. Точечные операции в корне ответа "ops":[{"op":"set","component":"B24Select","index":0,"props":{"disabled":true}}]. При указании номера кнопки всегда используй ops.set вместо changes. target — точная подпись. set меняет props, добавляет models, bind, events, может перепривязать переменные play_ и простые переключатели Play. Не перезаписывай пользовательские выражения. remove удаляет компонент. insert добавляет items внутрь компонента. slot заменяет или добавляет именованный слот (slot — имя, items — узлы). move переносит в пределах одного родителя перед to: {"component":"B24Card","index":0}. index с нуля среди одноимённых компонентов в текущей разметке, операции последовательные. Можно сочетать ops и append. Не используй items в корне для правок.
 7. Адаптировать B24Icon для телефона с сохранением имени и цвета — {"op":"adapt","component":"B24Icon","index":0} (80px, с md 128px). adapt для B24Button растягивает кнопку только на узком экране. Для многострочного ввода {"op":"convert","component":"B24Input","index":0,"to":{"component":"B24Textarea"}}. Обратная замена также поддерживается. convert выполняй отдельным ответом без других правок. Только одиночные теги с совместимыми атрибутами, сохраняй v-model. Для порядка действий используй move. Для уменьшения стандартной иллюстрации B24PromoModal на телефоне используй {"op":"adapt","component":"B24PromoModal","index":0}, если b24ui ещё не задан. Для переноса пары статических primary-label и secondary-label у B24PromoModal в #actions используй единственную операцию {"op":"promoActions","component":"B24PromoModal","index":0}. Локальный @primary с toast.add и строковым title редактор перенесёт сам. Не передавай код обработчика. У B24Button, B24Input и B24Textarea можно добавить props.aria-label. Не меняй ничего за пределами задания.`
@@ -87,7 +88,7 @@ const colors = new Map([
   ['danger', 'air-primary-alert']
 ])
 
-export function renderPlayAnswer(raw: string, explain = false, api = new Map<string, Surface>(), current = '', recipes: { id: string, code: string }[] = [], frameBuild = false) {
+export function renderPlayAnswer(raw: string, explain = false, api = new Map<string, Surface>(), current = '', recipes: { id: string, code: string }[] = [], frameBuild = false, validateActions = false) {
   if (raw.length > 30000) throw new Error('Слишком длинный ответ')
   const answer = JSON.parse(raw)
   if (typeof answer?.message !== 'string' || !answer.message.trim() || answer.message.length > (explain ? 6000 : 1000)) throw new Error('Invalid answer')
@@ -124,14 +125,25 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
     const pad = '  '.repeat(indent)
     return items.map((item) => {
       if (++count > 80) throw new Error('Too many nodes')
-      if (item.component) return pad + catalog.render(item, children => group(children, depth + 1, modal, indent + 1, parent === 'B24Editor' ? parent : item.component), parent)
+      if (validateActions && (item.children !== undefined || item.body !== undefined)) throw new Error('Вложенные компоненты перечисляй в items или slots.body, без children и body на верхнем уровне узла')
+      if (validateActions && !partial && (item.type === 'button' || item.component === 'B24Button')
+        && !(modal && !item.component && item.close === true) && !(item.component && item.events?.click) && item.props?.type !== 'submit'
+        && !(parent && ['B24Modal', 'B24PromoModal', 'B24Slideover', 'B24Popover', 'B24DropdownMenu', 'B24Drawer', 'B24Collapsible'].includes(parent) && (!slotName || slotName === 'default'))) {
+        const name = String(item.props?.label ?? item.label ?? '').trim()
+        const claims = /нажат|по клику|локально|сохраняет|закрывает|меняет|очищает|завершает/i.test(answer.message)
+        if (claims && !/без (?:действ|обработ|логик)|не (?:работает|реализован)|статич/i.test(answer.message)
+          && (/^(?:сохранить|добавить|создать|отправить|завершить|удалить|закрыть)/i.test(name) || (name && answer.message.includes(name)))) {
+          throw new Error('У кнопки нет обработчика. Реализуй действие через component B24Button с events.click и привязкой результата. Не описывай неработающие действия.')
+        }
+      }
+      if (item.component) return pad + catalog.render(item, (children, slot) => group(children, depth + 1, modal, indent + 1, parent === 'B24Editor' ? parent : item.component, slot), parent)
       const text = label(item.label ?? '')
-      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1, parent)}\n${pad}</${tag}>`
+      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1, parent, slotName)}\n${pad}</${tag}>`
       switch (item.type) {
         case 'row': return nested('div', ' class="flex flex-wrap items-center gap-3"')
         case 'column': return nested('div', ' class="flex flex-col gap-3"')
         case 'grid': return nested('div', ' class="grid gap-3 sm:grid-cols-2"')
-        case 'card': return nested('B24Card')
+        case 'card': return nested('B24Card', item.title ? ' title="' + label(item.title) + '"' : '')
         case 'title': return `${pad}<h2 class="text-xl font-semibold">${text}</h2>`
         case 'text': return `${pad}<p>${text}</p>`
         case 'separator': return `${pad}<B24Separator />`
@@ -206,6 +218,7 @@ ${pad}</B24Modal>`
   if (answer.items === undefined && answer.append === undefined) return edits()
   const content = group(partial ? answer.append : answer.items, 1)
   if (partial) return edits(content)
+  if (validateActions) catalog.checkEffects()
   const needsRef = refs.length > 0
   if (declarations) refs.unshift('import { ref as playRef } from \'vue\'', ...declarations)
   const script = refs.length ? `<script setup lang="ts">\n${needsRef ? 'import { ref } from \'vue\'\n' : ''}${refs.join('\n')}\n</script>\n\n` : ''
