@@ -17,6 +17,39 @@ function template(compiler: Compiler, code: string) {
   return { descriptor, block: descriptor.template, root: descriptor.template.ast }
 }
 
+// A generated screen may use a native heading instead of a component prop.
+// Leave unrelated commands and component titles to the existing editor.
+export function renameHeading(compiler: Compiler, before: string, request: string) {
+  const match = /^(?:измени|поменяй|замени) (?:только )?заголовок «([^«»\r\n]{1,500})» на «([^«»\r\n]{1,500})»[.!]?$/i.exec(request)
+  if (!match || !/<h[1-6][\s>]/i.test(before)) return
+  const { root } = template(compiler, before)
+  const normalize = (text: string) => text.trim().replace(/\s+/g, ' ')
+  const from = normalize(match[1]!)
+  const value = match[2]!
+  const nodes = [...root.children].map(node => ({ node, scoped: false }))
+  const matches: { start: number, end: number }[] = []
+  let ambiguous = false
+  for (const { node, scoped } of nodes) {
+    if (node.type !== 1) continue
+    const unsafe = scoped || node.props.some(p => p.type === 7 && ['slot', 'for', 'if', 'else-if', 'else', 'pre'].includes(p.name))
+    nodes.push(...node.children.map(child => ({ node: child, scoped: unsafe })))
+    if (node.tagType === 1 && node.props.some(p => p.type === 6 && p.name === 'title' && p.value && normalize(p.value.content) === from)) ambiguous = true
+    if (node.tagType !== 0 || !/^h[1-6]$/.test(node.tag)) continue
+    const child = node.children[0]
+    if (node.children.length !== 1 || child?.type !== 2 || normalize(child.content) !== from) continue
+    if (unsafe || node.props.some(p => p.type === 7)) ambiguous = true
+    const { source, start } = child.loc
+    matches.push({ start: start.offset + source.length - source.trimStart().length, end: start.offset + source.trimEnd().length })
+  }
+  if (!matches.length) return
+  if (ambiguous || matches.length > 1) throw new Error('Нужен один статический заголовок вне повторов и условий.')
+  if (normalize(value) === from) throw new Error('Заголовок уже содержит этот текст.')
+  if (!from || !value.trim() || /[{}]/.test(value)) throw new Error('Укажите обычный текст заголовка.')
+  const { start, end } = matches[0]!
+  const escaped = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  return before.slice(0, start) + escaped + before.slice(end)
+}
+
 // Patch only unambiguous static attributes. Dynamic bindings and script blocks stay intact.
 function patch(compiler: Compiler, code: string, change: Change, selected?: Target) {
   const { root } = template(compiler, code)

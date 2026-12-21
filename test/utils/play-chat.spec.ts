@@ -576,10 +576,10 @@ it('hides only an unambiguous generated empty result, never a supplied expressio
   ]) expect(() => change(bad)).toThrow()
 })
 
-it.each([true, false])('handles local badge audit preparation (%s) without a second provider request', async (valid) => {
+it.each([true, false, 'stale'])('handles local badge audit preparation (%s) without a second provider request', async (valid) => {
   const { prepareChange } = await import('../../playgrounds/repl/src/playEditor')
   const compiler = await import('vue/compiler-sfc')
-  const before = valid ? emptyBadge : emptyBadge.replace('label="Клиент"', ':label="play_saved"')
+  const before = valid === 'stale' ? emptyBadge.replace('<template>', '<template><h1>Компании</h1>') : valid ? emptyBadge : emptyBadge.replace('label="Клиент"', ':label="play_saved"')
   const chat = mountChat(before)
   const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Пустой результат.\nПредлагаю убрать пустую метку B24Badge до появления результата.' }))
   try {
@@ -595,8 +595,17 @@ it.each([true, false])('handles local badge audit preparation (%s) without a sec
     }
     await send('Проверь UX')
     expect(chat.props('code')).toBe(before)
+    if (valid === 'stale') {
+      const { renameHeading } = await import('../../playgrounds/repl/src/playEditor')
+      await chat.setProps({ renameHeading: (code: string, command: string) => renameHeading(compiler, code, command) } as any)
+      expect(chat.text()).toContain('компилятор')
+      await send('Измени заголовок «Компании» на «Компании».')
+      expect(chat.text()).toContain('уже содержит')
+    }
     await send('Исправь')
-    if (valid) {
+    if (valid === 'stale') {
+      expect(chat.text()).toContain('Уточните')
+    } else if (valid) {
       expect(chat.props('code')).toContain('v-if="play_saved')
       expect(chat.text()).not.toContain('В #actions добавлены')
       await send('Верни как было')
@@ -605,6 +614,35 @@ it.each([true, false])('handles local badge audit preparation (%s) without a sec
     }
     expect(chat.props('code')).toBe(before)
     expect(request).toHaveBeenCalledTimes(1)
+  } finally {
+    chat.unmount()
+    request.mockRestore()
+  }
+})
+
+it('renames a generated heading locally without discarding a manual note', async () => {
+  const { renameHeading, prepareChange } = await import('../../playgrounds/repl/src/playEditor')
+  const compiler = await import('vue/compiler-sfc')
+  const before = '<template><h1>Компании</h1><B24Table /></template><!-- пометка -->'
+  const chat = mountChat(before)
+  const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('No provider'))
+  try {
+    await chat.setProps({
+      initial: false,
+      renameHeading: (code: string, command: string) => renameHeading(compiler, code, command),
+      prepare: async (code: string, result: Parameters<typeof prepareChange>[2]) => prepareChange(compiler, code, result),
+      onApply: (code: string) => chat.setProps({ code })
+    } as any)
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('Измени только заголовок «Компании» на «Компании · Демо».')
+    expect(chat.props('code')).toBe(before.replace('Компании', 'Компании · Демо'))
+    await send('Верни как было')
+    expect(chat.props('code')).toBe(before)
+    expect(request).not.toHaveBeenCalled()
   } finally {
     chat.unmount()
     request.mockRestore()

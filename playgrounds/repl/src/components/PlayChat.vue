@@ -10,7 +10,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ code: string, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
@@ -408,6 +408,31 @@ async function send(question?: string) {
   busy.value = true
   error.value = ''
   try {
+    if (!followUp) suggestion.value = undefined
+    if (!question && !explain && !focus && !image.value && !followUp && props.renameHeading) {
+      try {
+        const code = props.renameHeading(before, text)
+        if (code !== undefined) {
+          const after = await props.prepare(before, { code })
+          controller.signal.throwIfAborted()
+          if (props.code !== before || !props.synchronized() || selected.value || candidate.value || picking.value) {
+            error.value = 'Код или цель изменились. Повторите запрос.'
+            return
+          }
+          request.value = undefined
+          await apply({ before, after, task: text, targets: ['Заголовок'] })
+          if (error.value) return
+          prompt.value = ''
+          messages.value.push({ user: true, text }, { user: false, text: proposal.value
+            ? 'Для смены заголовка нужно перезапустить пример.'
+            : 'Заголовок изменён локально.' })
+          return
+        }
+      } catch (cause) {
+        if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : 'Проверьте заголовок.'
+        return
+      }
+    }
     // A local fix was already compiled for the exact source shown in this audit.
     if (localAction && props.planAction && props.commitAction) {
       try {
@@ -423,7 +448,6 @@ async function send(question?: string) {
       return
     }
     const prepared = followUp && suggestion.value?.prepared
-    if (!followUp) suggestion.value = undefined
     if (prepared) {
       const badge = suggestion.value?.badge
       const revision = { before, after: prepared, task: text, targets: [badge ? 'B24Badge' : 'B24PromoModal'], measure: true }
