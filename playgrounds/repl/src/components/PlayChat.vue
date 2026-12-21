@@ -216,7 +216,7 @@ function undoLast() {
   if (canUndo.value && undo.value) return apply(undo.value, 'undo')
 }
 defineExpose({ canUndo, undoLast })
-type Offer = { code: string, text: string, artwork: boolean, prepared?: string, badge?: boolean }
+type Offer = { code: string, text: string, artwork: boolean, prepared?: string, badge?: boolean, button?: boolean }
 const suggestion = ref<Offer>()
 function rejectProposal() {
   proposal.value = undefined
@@ -450,15 +450,20 @@ async function send(question?: string) {
     const prepared = followUp && suggestion.value?.prepared
     if (prepared) {
       const badge = suggestion.value?.badge
-      const revision = { before, after: prepared, task: text, targets: [badge ? 'B24Badge' : 'B24PromoModal'], measure: true }
+      const button = suggestion.value?.button
+      const revision = { before, after: prepared, task: text, targets: [button ? 'B24Button' : badge ? 'B24Badge' : 'B24PromoModal'], measure: true }
       await apply(revision)
       if (error.value) return
       prompt.value = ''
-      messages.value.push({ user: true, text }, { user: false, text: proposal.value
-        ? (badge ? 'Чтобы скрыть метку, нужно перезапустить пример.' : 'Для переноса кнопок нужно перезапустить пример.')
+      const done = button
+        ? 'Доступное имя добавлено. Проверьте подпись и действие кнопки.'
         : badge
           ? 'Пустая метка скрыта. Проверьте её появление после действия.'
-          : 'В #actions добавлены обе кнопки. Проверьте их в открытом окне.' })
+          : 'В #actions добавлены обе кнопки. Проверьте их в открытом окне.'
+      const restart = button
+        ? 'Для добавления доступного имени нужно перезапустить пример.'
+        : badge ? 'Чтобы скрыть метку, нужно перезапустить пример.' : 'Для переноса кнопок нужно перезапустить пример.'
+      messages.value.push({ user: true, text }, { user: false, text: proposal.value ? restart : done })
       if (!proposal.value) void reportRevision(revision)
       await nextTick()
       log.value?.scrollTo?.(0, log.value.scrollHeight)
@@ -578,17 +583,24 @@ async function send(question?: string) {
           result.message += '\n\nДоступная правка по команде «Исправь» — перенести обе кнопки в #actions с закрытием окна. Правка проверена компилятором.'
         }
       }
-      if (explain && audit && !image.value && !readOnly.value && !focus && !proposal.value
-        && offer && /^Предлагаю убрать пустую метку B24Badge до появления результата\.?$/i.test(offer)) {
-        const prepared = await props.prepare(before, { hideEmptyBadge: true }).catch(() => undefined)
+      const hideBadge = offer && /^Предлагаю убрать пустую метку B24Badge до появления результата\.?$/i.test(offer)
+      const match = offer && /^Предлагаю добавить `?aria-label="([^"\n]{1,200})"`? кнопке «([^«»\n]+)»(?:, (?:чтобы|сохранив) .+)?\.?$/i.exec(offer)
+      const buttonOffer = !!match
+      if (explain && audit && !image.value && !readOnly.value && !focus && !proposal.value && offer && (hideBadge || buttonOffer)) {
+        const edit: Suggestion | undefined = hideBadge
+          ? { hideEmptyBadge: true }
+          : match ? { buttonName: { label: match[2]!, value: match[1]! } } : undefined
+        const prepared = edit && await props.prepare(before, edit).catch(() => undefined)
         controller.signal.throwIfAborted()
         if (!props.synchronized() || props.code !== before || selected.value || candidate.value || picking.value) {
           error.value = 'Код или цель изменились. Повторите разбор.'
           return
         }
         if (prepared && prepared !== before) {
-          nextOffer = { code: before, text: offer, artwork: false, prepared, badge: true }
-          result.message += '\n\nПо команде «Исправь» скрою пустую метку. Правка проверена компилятором.'
+          nextOffer = { code: before, text: offer, artwork: false, prepared, badge: !!hideBadge, button: !!buttonOffer }
+          result.message += buttonOffer
+            ? '\n\nПо команде «Исправь» добавлю только доступное имя кнопки. Правка проверена компилятором.'
+            : '\n\nПо команде «Исправь» скрою пустую метку. Правка проверена компилятором.'
         } else {
           nextOffer = undefined
           result.message += '\n\nЭто рекомендация для ручной правки. Не удалось подготовить локальную правку.'
