@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { targets } from '../../playgrounds/repl/src/playTarget'
 import * as compiler from 'vue/compiler-sfc'
-import { difference, playOffer, prepareChange } from '../../playgrounds/repl/src/playEditor'
+import { difference, playOffer, prepareChange, renameHeading } from '../../playgrounds/repl/src/playEditor'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 
 const original = `<script setup lang="ts">
@@ -113,4 +113,21 @@ describe('Play selection', () => {
       expect(() => prepareChange(compiler, code, result, second)).toThrow()
     }
   })
+})
+
+it('edits only one plain native heading from an explicit request', () => {
+  const request = 'Измени только заголовок «Отчёты» на «Отчёты & <итоги>».'
+  const source = '<template><div><h1 class="title">Отчёты</h1><p>Отчёты</p></div></template><!-- вручную -->'
+  const updated = renameHeading(compiler, source, request)
+  expect(updated).toBe(source.replace('Отчёты', 'Отчёты &amp; &lt;итоги&gt;'))
+  expect(renameHeading(compiler, source, 'Как изменить заголовок?')).toBeUndefined()
+  expect(renameHeading(compiler, source.replace('Отчёты', '{{ title }}'), request)).toBeUndefined()
+  expect(() => renameHeading(compiler, source.replace('<div>', '<div v-for="x in items">'), request)).toThrow()
+  expect(() => renameHeading(compiler, source.replace('<p>Отчёты</p>', '<h2>Отчёты</h2>'), request)).toThrow()
+  expect(() => renameHeading(compiler, source, request.replace('<итоги>', '{{ fn() }}'))).toThrow()
+  const multiline = source.replace('Отчёты', '\n  Отчёты\n').replace('<p>', '<p title="Отчёты">')
+  expect(renameHeading(compiler, multiline, request)).toBe(multiline.replace('Отчёты', 'Отчёты &amp; &lt;итоги&gt;'))
+  expect(() => renameHeading(compiler, multiline.replace('</div>', '<h2>Отчёты</h2></div>'), request)).toThrow()
+  expect(() => renameHeading(compiler, source.replace('</div>', '<B24Card title="Отчёты" /></div>'), request)).toThrow()
+  expect(() => renameHeading(compiler, source, request.replace(' & <итоги>', ''))).toThrow()
 })
