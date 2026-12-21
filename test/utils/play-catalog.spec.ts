@@ -200,3 +200,55 @@ it('shares validated PromoModal paths with Play, rejects markup and preserves ot
   expect(after).not.toContain('Старое')
   expect(() => renderPlayAnswer(JSON.stringify({ message, ops: [op] }).replace('#28AA70', 'url(https://example.org)'), false, api, before)).toThrow()
 })
+
+describe('observable local actions', () => {
+  const generate = (answer: object) => renderPlayAnswer(JSON.stringify({ message: 'OK', ...answer }), false, api, '', [], false, true)
+
+  it('rejects a title-only form with lost fields and unused state', () => {
+    expect(() => generate({ state: { name: '', saved: '' }, items: [{ component: 'B24Card', props: { title: 'Новая сделка' } }] })).toThrow('Объявлены данные')
+    expect(() => generate({ items: [{ component: 'B24Card', children: [{ type: 'input', label: 'Имя' }] }] })).toThrow('items')
+  })
+
+  it('rejects a promise to save on an inert control', () => {
+    expect(() => generate({ message: 'Кнопка сохраняет данные', items: [{ type: 'button', label: 'Сохранить' }] })).toThrow('нет обработчика')
+  })
+
+  it('rejects a static status after a write and accepts a live binding', () => {
+    const finish = { component: 'B24Button', props: { label: 'Завершить' }, events: { click: { state: 'status', value: 'Выполнено' } } }
+    const state = { status: 'В работе' }
+    expect(() => generate({ state, items: [finish, { component: 'B24Badge', props: { label: state.status } }] })).toThrow('не использует результат')
+    const code = generate({ state, items: [finish, { component: 'B24Badge', bind: { label: 'status' } }] }).code!
+    expect(code).toContain(':label="play_status"')
+    compile(code)
+  })
+
+  it('does not confuse a secondary click with the primary action', () => {
+    expect(() => generate({ message: 'Кнопка сохраняет данные', state: { name: 'Пример' }, items: [
+      { component: 'B24Input', models: { modelValue: 'name' } },
+      { component: 'B24Button', props: { label: 'Сбросить' }, events: { click: { state: 'name', value: '' } } },
+      { component: 'B24Button', props: { label: 'Сохранить' } }
+    ] })).toThrow('нет обработчика')
+  })
+
+  it('distinguishes a modal trigger from a button in its body', () => {
+    expect(() => generate({ message: 'Кнопка сохраняет данные', items: [
+      { component: 'B24Modal', items: [{ type: 'button', label: 'Открыть' }], slots: { body: [{ type: 'button', label: 'Сохранить' }] } }
+    ] })).toThrow('нет обработчика')
+  })
+
+  it('copies a local text value and keeps the card title safely escaped', () => {
+    const draft = (from: string) => generate({
+      state: { name: '', saved: '', rows: [] },
+      items: [{ type: 'card', title: 'Компания "А"', items: [
+        { component: 'B24Input', models: { modelValue: 'name' } },
+        { component: 'B24Button', props: { label: 'Сохранить' }, disabledWhenEmpty: ['name'], events: { click: { state: 'saved', from } } },
+        { component: 'B24Badge', bind: { label: 'saved' } }
+      ] }]
+    })
+    const code = draft('name').code!
+    expect(code).toContain('title="Компания &quot;А&quot;"')
+    expect(code).toContain('play_saved = String(play_name')
+    compile(code)
+    for (const field of ['missing', 'rows', 'saved', 'name.trim()']) expect(() => draft(field)).toThrow()
+  })
+})
