@@ -447,3 +447,23 @@ it.each(['stop', 'conflict', 'one', 'second audit'])('never applies a hidden or 
     chat.unmount()
   }
 })
+
+it('reports missing measurements after the user accepts a reviewed replacement', async () => {
+  const chat = mountChat('before')
+  vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Замена', code: 'after', confirm: true }))
+  try {
+    await chat.setProps({ initial: false, onApply: (code: string) => chat.setProps({ code }) })
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('Проверь UX и исправь')
+    expect(chat.text()).not.toContain('проверьте вручную')
+    await send('Примени')
+    expect(chat.props('code')).toBe('after')
+    expect(chat.text()).toContain('проверьте вручную')
+  } finally {
+    chat.unmount()
+  }
+})

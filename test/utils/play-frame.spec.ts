@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
-import { observations } from '../../playgrounds/repl/src/playMeasure'
+import { describeMeasurement, observations } from '../../playgrounds/repl/src/playMeasure'
 import { targets } from '../../playgrounds/repl/src/playTarget'
 import { prepareChange } from '../../playgrounds/repl/src/playEditor'
 import { playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
@@ -92,4 +92,13 @@ it('moves literal promo actions into their slot, preserving the trigger and toas
   expect(() => fix(code.replace('Проверка', 'X&#39;); foo()'))).toThrow()
   expect(() => fix(code.replace('title="План"', ':actions="actions"'))).toThrow()
   expect(() => prepareChange(compiler, adapted, operation('adapt'))).toThrow()
+})
+
+it('limits visual feedback to measured elements and explicitly reports unavailable geometry', () => {
+  expect(describeMeasurement(undefined)).toContain('проверьте вручную')
+  const sample = { width: 320, height: 700, overflow: false, rows: ['B24Button#2 covered', 'B24Input#1 focus'] }
+  expect(describeMeasurement(sample)).toContain('320×700')
+  expect(describeMeasurement(sample)).toContain('B24Button#2 covered')
+  expect(describeMeasurement(sample)).not.toContain('B24Input')
+  expect(describeMeasurement({ ...sample, rows: [] })).toContain('отдельной проверки')
 })

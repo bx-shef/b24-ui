@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { auditFrame } from '../../../../docs/utils/frameIntent'
-import { measurePreview } from '../playMeasure'
+import { describeMeasurement, measurePreview } from '../playMeasure'
 import { reviewDraft } from '../playReview'
 import type { Target } from '../playTarget'
 import { difference, playOffer, type Suggestion } from '../playEditor'
@@ -20,7 +20,7 @@ const readOnly = ref(false)
 const image = ref('')
 const busy = ref(false)
 const error = ref('')
-type Revision = { task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
+type Revision = { measure?: boolean, task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
 const past = ref<Revision[]>([])
 const future = ref<Revision[]>([])
 const undo = computed(() => past.value.at(-1))
@@ -162,9 +162,33 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
   status.value = backwards ? 'Правка кода отменена' : 'Код обновлён в App.vue'
 }
 const proposal = ref<Revision & { direction?: Direction }>()
-function accept() {
+async function measureRevision(revision: Revision) {
+  if (props.code !== revision.after || !props.synchronized()) return
+  if (!props.choices?.length) return describeMeasurement(undefined)
+  // Each target id includes the source revision. observations rejects a
+  // previous render even when the component offsets did not change.
+  const choices = props.choices
+  for (const delay of [120, 350, 700]) {
+    await new Promise(resolve => setTimeout(resolve, delay))
+    if (props.code !== revision.after || !props.synchronized()) return
+    const measured = await measurePreview(choices)
+    if (props.code !== revision.after || !props.synchronized()) return
+    if (measured) return describeMeasurement(measured)
+  }
+  return describeMeasurement(undefined)
+}
+async function reportRevision(revision: Revision) {
+  const entry = messages.value.at(-1)
+  const note = await measureRevision(revision)
+  if (note && entry && !entry.user && entry === messages.value.at(-1)) entry.text += '\n' + note
+}
+async function accept() {
   const pending = proposal.value
-  if (pending) return apply(pending, pending.direction, !!pending.restart)
+  if (!pending) return
+  error.value = ''
+  await apply(pending, pending.direction, !!pending.restart)
+  if (!pending.measure || pending.direction === 'undo' || pending.direction === 'redo' || error.value || proposal.value) return
+  await reportRevision(pending)
 }
 const canUndo = computed(() => !busy.value && !dictating.value && !proposal.value && !!undo.value && props.code === undo.value.after)
 function undoLast() {
@@ -362,19 +386,20 @@ async function send(question?: string) {
     const prepared = followUp && suggestion.value?.prepared
     if (!followUp) suggestion.value = undefined
     if (prepared) {
-      const revision = { before, after: prepared, task: text, targets: ['B24PromoModal'] }
+      const revision = { before, after: prepared, task: text, targets: ['B24PromoModal'], measure: true }
       await apply(revision)
       if (error.value) return
       prompt.value = ''
       messages.value.push({ user: true, text }, { user: false, text: proposal.value
         ? 'Для переноса кнопок нужно перезапустить пример.'
         : 'В #actions добавлены обе кнопки. Проверьте их в открытом окне.' })
+      if (!proposal.value) void reportRevision(revision)
       await nextTick()
       log.value?.scrollTo?.(0, log.value.scrollHeight)
       return
     }
     const audit = !image.value && /ux|аудит|проанализируй|перекр|обрез|проверь|адаптив|улучш|разбери/i.test(text)
-    const sample = audit ? await measurePreview(props.choices ?? []) : undefined
+    const sample = audit && !followUp ? await measurePreview(props.choices ?? []) : undefined
     controller.signal.throwIfAborted()
     if (!props.synchronized() || props.code !== before) {
       error.value = 'Код изменился. Повторите запрос.'
@@ -430,7 +455,7 @@ async function send(question?: string) {
           const restart = props.compatible && !props.compatible(before, after)
           const edits: Suggestion = result
           const targets = [...new Set([...reviewed, ...[...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component)])]
-          const revision = { before, after, restart, targets, task: text }
+          const revision = { before, after, restart, targets, task: text, measure: !!(audit || followUp || image.value || response.headers.get('x-play-review')) }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
           if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || edits.ops?.some(op => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
@@ -440,16 +465,9 @@ async function send(question?: string) {
             if (error.value) return
           }
           if (proposal.value) status.value = 'Изменение ожидает подтверждения'
-          else if (props.choices?.length && props.code === after && (audit || image.value || response.headers.get('x-play-review'))) {
-            await new Promise(resolve => setTimeout(resolve, 450))
-            const measured = await measurePreview(props.choices ?? [])
-            if (measured && props.code === after) {
-              const issues = measured.rows.filter(row => /overflow|covered/.test(row))
-              const note = measured.overflow || issues.length
-                ? 'Возможна обрезка или перекрытие. ' + issues.join(' · ')
-                : 'В проверенных элементах не обнаружено горизонтального выхода или закрытого центра кнопки.'
-              result.message += '\nПредпросмотр ' + measured.width + '×' + measured.height + '. ' + note
-            }
+          else if (revision.measure) {
+            const note = await measureRevision(revision)
+            if (note) result.message += '\n' + note
           }
         } catch (cause) {
           if (!attempt && !image.value && props.synchronized() && props.code === before && !controller.signal.aborted) {
