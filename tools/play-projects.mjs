@@ -47,28 +47,42 @@ import { rows } from './rows.ts'
   },
   {
     name: 'single',
-    files: { 'App.vue': '<template><B24Button label="Сохранить" /></template>' },
+    // First Button link in the public documentation before project support.
+    hash: 'eNqrVnIsKNArK01VslKyKUnNLchJLEm1i8lTULBxMjJxKi0pyc+zuzDrwt4L+y7sv7DrwgYbfYR4TJ6NPlyPUi0AcMgekg==',
+    files: { 'App.vue': '<template>\n  <B24Button>Кнопка</B24Button>\n</template>' },
     async check(frame) {
-      await frame.getByRole('button', { name: 'Сохранить' }).waitFor()
+      await frame.getByRole('button', { name: 'Кнопка' }).waitFor()
     }
   }
 ]
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
+const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
 try {
   for (const project of projects) {
     const url = new URL(process.env.PLAY_URL || 'http://localhost:4173/play/')
-    url.hash = deflateSync(JSON.stringify(project.files), { level: 9 }).toString('base64')
+    url.hash = project.hash || deflateSync(JSON.stringify(project.files), { level: 9 }).toString('base64')
     const lengths = [url.href.length]
     for (let pass = 0; pass < 2; pass++) {
       const page = await browser.newPage()
       page.setDefaultTimeout(20000)
       try {
         await page.goto(url.href, { waitUntil: 'domcontentloaded' })
-        await project.check(page.frameLocator('iframe').first())
+        const frame = page.frameLocator('iframe').first()
+        await project.check(frame)
+        const editor = page.locator('.CodeMirror').first()
+        deepStrictEqual((await editor.evaluate(el => el.CodeMirror.getValue())).trim(), project.files['App.vue'])
+        if (pass === 0) {
+          const previous = new URL(page.url()).hash
+          project.files['App.vue'] = project.files['App.vue'].replace('</template>', '<p>Проверка ссылки</p></template>')
+          await editor.evaluate((el, value) => el.CodeMirror.setValue(value), project.files['App.vue'])
+          await page.waitForFunction(hash => location.hash !== hash, previous)
+        }
+        await frame.getByText('Проверка ссылки', { exact: true }).waitFor()
         ok(!await page.locator('.msg.err').first().isVisible())
         url.hash = new URL(page.url()).hash
-        const actual = JSON.parse(inflateSync(Buffer.from(url.hash.slice(1), 'base64')).toString())
+        const actual = JSON.parse(inflateSync(Buffer.from(url.hash.slice(1), 'base64'), { maxOutputLength: 64 * 1024 }).toString())
+        const sources = Object.keys(actual).filter(key => !['tsconfig.json', 'import-map.json', '_version', '_tsVersion'].includes(key))
+        deepStrictEqual(sources.sort(), Object.keys(project.files).sort())
         for (const [file, code] of Object.entries(project.files)) deepStrictEqual(actual[file]?.trim(), code.trim())
         lengths.push(url.href.length)
       } finally {

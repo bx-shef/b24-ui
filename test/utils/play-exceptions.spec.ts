@@ -14,8 +14,10 @@ it('accounts for each visible component-example missing a Play link, including r
   const exceptions: string[] = []
   for (const page of readdirSync(pages).filter(file => file.endsWith('.md'))) {
     const content = readFileSync(join(pages, page), 'utf8')
-    for (const match of content.matchAll(/^:{2,}component-example[ \t]*\r?\n---\r?\n([\s\S]*?)^---[ \t]*\r?$/gm)) {
-      const { name, preview } = parse(match[1]!)
+    const blocks = content.matchAll(/^[ \t]*:+component-example\b([^\r\n]*)(?:\r?\n[ \t]*---\r?\n([\s\S]*?)^[ \t]*---[ \t]*\r?$)?/gm)
+    for (const match of blocks) {
+      const { name, preview } = match[2] ? parse(match[2]) : { name: match[1]?.match(/\bname=["']([^"']+)["']/)?.[1] }
+      if (!name) throw new Error(`${page}: unrecognised component-example`)
       if (preview === false) continue
       const file = sources.get(name.replaceAll('-', '').toLowerCase())
       if (!file) throw new Error(`${page}: missing example ${name}`)
@@ -26,52 +28,9 @@ it('accounts for each visible component-example missing a Play link, including r
         ...Array.from(code.matchAll(/\bfrom\s*['"]((?:\.{1,2}\/|~\/|@\/|#)[^'"]*)/g), m => m[1])
       ]
       expect(dependencies.length, file).toBeGreaterThan(0)
-      exceptions.push(`${page} / ${name} / ${dependencies.join(', ')}`)
+      exceptions.push(`${page.slice(0, -3)} / ${name} / ${dependencies.join(', ')}`)
     }
   }
-  expect(exceptions.sort()).toMatchInlineSnapshot(`
-    [
-      "command-palette.md / command-palette-fetch-example / useLazyFetch",
-      "command-palette.md / command-palette-fuse-example / useLazyFetch",
-      "command-palette.md / command-palette-ignore-filter-example / useLazyFetch",
-      "command-palette.md / drawer-command-palette-example / useLazyFetch",
-      "command-palette.md / modal-command-palette-example / useLazyFetch",
-      "content-search.md / content-search-example / useLazyAsyncData",
-      "content-surround.md / content-surround-example / useAsyncData",
-      "content-toc.md / content-toc-example / useAsyncData, queryCollection",
-      "drawer.md / drawer-command-palette-example / useLazyFetch",
-      "dropdown-menu.md / dropdown-menu-ignore-filter-example / useLazyFetch",
-      "editor-mention-menu.md / editor-mention-menu-ignore-filter-example / useLazyFetch",
-      "editor-toolbar.md / editor-toolbar-custom-slot-example / ./EditorLinkPopover.vue",
-      "editor.md / editor-example / ./EditorImageUploadExtension, ./EditorLinkPopover.vue",
-      "editor.md / editor-image-upload-example / ./EditorImageUploadExtension",
-      "input-menu.md / input-menu-content-width-example / useLazyFetch",
-      "input-menu.md / input-menu-countries-example / useLazyFetch",
-      "input-menu.md / input-menu-fetch-example / useLazyFetch",
-      "input-menu.md / input-menu-filter-fields-example / useLazyFetch",
-      "input-menu.md / input-menu-ignore-filter-example / useLazyFetch",
-      "input-menu.md / input-menu-infinite-scroll-example / useLazyFetch",
-      "input.md / input-phone-number-example / useLazyFetch",
-      "listbox.md / listbox-filter-fields-example / useLazyFetch",
-      "listbox.md / listbox-ignore-filter-example / useLazyFetch",
-      "modal.md / modal-command-palette-example / useLazyFetch",
-      "modal.md / modal-programmatic-example / #components",
-      "scroll-area.md / scroll-area-external-scroll-example / useLazyFetch",
-      "scroll-area.md / scroll-area-infinite-scroll-example / useLazyFetch, ~/utils/sleep",
-      "select-menu.md / select-menu-content-width-example / useLazyFetch",
-      "select-menu.md / select-menu-countries-example / useLazyFetch",
-      "select-menu.md / select-menu-fetch-example / useLazyFetch",
-      "select-menu.md / select-menu-filter-fields-example / useLazyFetch",
-      "select-menu.md / select-menu-ignore-filter-example / useLazyFetch",
-      "select-menu.md / select-menu-infinite-scroll-example / useLazyFetch",
-      "select.md / select-content-width-example / useLazyFetch",
-      "select.md / select-fetch-example / useLazyFetch",
-      "select.md / select-infinite-scroll-example / useLazyFetch",
-      "sidebar.md / sidebar-example / useAppConfig",
-      "slideover.md / slideover-programmatic-example / #components",
-      "table.md / table-fetch-example / useLazyFetch",
-      "table.md / table-infinite-scroll-example / useLazyFetch",
-      "theme.md / theme-deep-example / ./MyButton.vue",
-    ]
-  `)
+  const expected: string[][] = JSON.parse(readFileSync('test/smoke/play-exceptions.json', 'utf8'))
+  expect(exceptions.sort()).toEqual(expected.map(entry => entry.join(' / ')).sort())
 })

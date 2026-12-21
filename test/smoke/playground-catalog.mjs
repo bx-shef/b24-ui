@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { deflateSync, inflateSync } from 'node:zlib'
@@ -8,6 +8,7 @@ import { checkRenderedContrast } from './playground-contrast.mjs'
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_CORE ? resolve(process.env.PLAYWRIGHT_CORE) : 'playwright-core')
 const site = new URL(process.env.PLAYGROUND_SITE || 'https://b24-ui.bx-shef.by/')
+const exceptions = JSON.parse(readFileSync(new URL('./play-exceptions.json', import.meta.url), 'utf8'))
 const shard = Number(process.env.SHARD || 0)
 const shards = Number(process.env.SHARDS || 1)
 const response = await fetch(new URL('llms.txt', site))
@@ -95,6 +96,7 @@ const prefix = item?.name ?? 'Form'
   for (const [index, route] of routes.entries()) {
     if (index % shards !== shard) continue
     const counts = { linked: 0, unavailable: 0, interaction: false }
+    const missing = []
     coverage[route] = counts
     try {
       const response = await page.goto(new URL(`docs/components/${route}/`, site).href, { waitUntil: 'domcontentloaded' })
@@ -133,11 +135,12 @@ const prefix = item?.name ?? 'Form'
           if (groups.length !== count || !group?.getClientRects().length) return false
           group.scrollIntoView({ block: 'nearest' })
           const action = group.querySelector('a[href*="/play/#"], [data-playground-unavailable]')
-          return action && { href: action.getAttribute('href') }
+          return action && { href: action.getAttribute('href'), unavailable: action.getAttribute('data-playground-unavailable') }
         }, { selector, offset, count })
-        const { href } = await result.jsonValue()
+        const { href, unavailable } = await result.jsonValue()
         await result.dispose()
         if (!href) {
+          missing.push(unavailable)
           counts.unavailable++
           skipped++
           continue
@@ -154,6 +157,10 @@ const prefix = item?.name ?? 'Form'
         } catch (error) {
           failures.push(`${route} example ${i + 1}: ${error.message}`)
         }
+      }
+      const expected = exceptions.filter(([slug]) => slug === route).map(([, name]) => name).sort()
+      if (JSON.stringify(missing.sort()) !== JSON.stringify(expected)) {
+        throw new Error(`Expected unavailable: ${expected.join(', ')}. Found: ${missing.join(', ')}`)
       }
     } catch (error) {
       failures.push(`${route}: ${error.message}`)

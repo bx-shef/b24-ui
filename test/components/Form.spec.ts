@@ -441,14 +441,15 @@ describe('Form', () => {
     it.each([
       ['focus', ['touchedFields']],
       ['change', ['dirtyFields', 'touchedFields']],
-      ['blur', ['blurredFields']]
+      ['blur', ['blurredFields', 'touchedFields']]
     ] as const)('tracks only the email field on %s', async (event, fields) => {
-      for (const field of fields) expect(form[field].size).toBe(0)
+      const tracked = ['touchedFields', 'dirtyFields', 'blurredFields']
+      for (const field of tracked) expect(form[field].size).toBe(0)
 
       await wrapper.find('#email').trigger(event)
 
       await vi.waitFor(() => {
-        for (const field of fields) expect([...form[field]]).toEqual(['email'])
+        for (const field of tracked) expect([...form[field]]).toEqual(new Set<string>(fields).has(field) ? ['email'] : [])
       })
     })
 
