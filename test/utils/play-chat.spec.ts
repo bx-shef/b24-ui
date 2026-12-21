@@ -534,3 +534,79 @@ it('does not send a local editor command to the model with a selected target', a
     chat.unmount()
   }
 })
+
+const emptyBadge = `<script setup lang="ts">
+import { ref as playRef } from 'vue'
+const play_saved = playRef("")
+</script>
+<template><B24Card><B24Button label="Сохранить" @click="play_saved = 'Готово'" /><B24Badge label="Клиент" /><B24Badge :label="play_saved" /></B24Card></template>`
+
+it('hides only an unambiguous generated empty result, never a supplied expression', async () => {
+  const { prepareChange } = await import('../../playgrounds/repl/src/playEditor')
+  const compiler = await import('vue/compiler-sfc')
+  const change = (code: string) => prepareChange(compiler, code, { hideEmptyBadge: true })
+  const after = change(emptyBadge)
+  expect(after).toBe(emptyBadge.replace(':label=', 'v-if="play_saved !== \'\'" :label='))
+  const { descriptor } = compiler.parse(after)
+  expect(compiler.compileScript(descriptor, { id: 'badge', inlineTemplate: true }).content).toContain('play_saved')
+  const { ref } = await import('vue')
+  const example = mount({
+    template: descriptor.template!.content,
+    setup: () => ({ play_saved: ref('') }),
+    components: {
+      B24Card: { template: '<div><slot /></div>' },
+      B24Button: { template: '<button />' },
+      B24Badge: { props: ['label'], template: '<span>{{ label }}</span>' }
+    }
+  })
+  try {
+    expect(example.findAll('span')).toHaveLength(1)
+    expect(example.text()).toBe('Клиент')
+    await example.get('button').trigger('click')
+    expect(example.findAll('span').map(span => span.text())).toEqual(['Клиент', 'Готово'])
+  } finally {
+    example.unmount()
+  }
+  for (const bad of [
+    after, emptyBadge.replaceAll('B24Card', 'B24Popover'), emptyBadge.replace('playRef("")', 'playRef("Да")'),
+    emptyBadge.replace(':label=', 'v-show="visible" :label='),
+    emptyBadge.replace('play_saved" />', 'play_saved()" />'),
+    emptyBadge.replace('label="Клиент"', ':label="play_saved"'),
+    emptyBadge.replace('<B24Card>', '<B24Card v-for="play_saved in rows">')
+  ]) expect(() => change(bad)).toThrow()
+})
+
+it.each([true, false])('handles local badge audit preparation (%s) without a second provider request', async (valid) => {
+  const { prepareChange } = await import('../../playgrounds/repl/src/playEditor')
+  const compiler = await import('vue/compiler-sfc')
+  const before = valid ? emptyBadge : emptyBadge.replace('label="Клиент"', ':label="play_saved"')
+  const chat = mountChat(before)
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Пустой результат.\nПредлагаю убрать пустую метку B24Badge до появления результата.' }))
+  try {
+    await chat.setProps({
+      initial: false,
+      prepare: async (code: string, result: Parameters<typeof prepareChange>[2]) => prepareChange(compiler, code, result),
+      onApply: (code: string) => chat.setProps({ code })
+    } as any)
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('Проверь UX')
+    expect(chat.props('code')).toBe(before)
+    await send('Исправь')
+    if (valid) {
+      expect(chat.props('code')).toContain('v-if="play_saved')
+      expect(chat.text()).not.toContain('В #actions добавлены')
+      await send('Верни как было')
+    } else {
+      expect(chat.text()).toContain('для ручной правки')
+    }
+    expect(chat.props('code')).toBe(before)
+    expect(request).toHaveBeenCalledTimes(1)
+  } finally {
+    chat.unmount()
+    request.mockRestore()
+  }
+})
