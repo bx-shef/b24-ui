@@ -1,6 +1,8 @@
+import { writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
-import { inflateSync } from 'node:zlib'
+import { deflateSync, inflateSync } from 'node:zlib'
+import { checkInteraction } from './playground-interactions.mjs'
 import { checkRenderedContrast } from './playground-contrast.mjs'
 
 const require = createRequire(import.meta.url)
@@ -12,14 +14,23 @@ const response = await fetch(new URL('llms.txt', site))
 if (!response.ok) throw new Error(`llms.txt HTTP ${response.status}`)
 const routes = [...new Set(Array.from((await response.text()).matchAll(/\/raw\/docs\/components\/([\w-]+)\.md\)/g), match => match[1]))].sort()
 if (!routes.length) throw new Error('No component pages in llms.txt')
+const reporting = process.env.PLAYGROUND_REPORT && shards === 1
+async function buildId() {
+  const response = await fetch(new URL('_nuxt/builds/latest.json', site))
+  if (!response.ok) throw new Error('Cannot identify the docs build')
+  return (await response.json()).id
+}
+const build = reporting && await buildId()
+const emptyPages = new Set(['app', 'chat', 'dashboard-group', 'dashboard-resize-handle', 'dashboard-search', 'main', 'page', 'page-aside', 'page-body', 'sidebar-layout'])
 const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROME_PATH || undefined })
 const context = await browser.newContext()
 const page = await context.newPage()
 const seen = new Set()
+const coverage = {}
 const failures = []
 let skipped = 0
 
-async function checkPreview(url) {
+async function checkPreview(url, expected, interaction) {
   const preview = await context.newPage()
   try {
     const files = JSON.parse(inflateSync(Buffer.from(url.hash.slice(1), 'base64')))
@@ -35,8 +46,19 @@ async function checkPreview(url) {
     // Vue reports some setup/async errors after mount.
     await preview.waitForTimeout(350)
     if (await error.isVisible()) throw new Error(await error.textContent())
+    if (expected) await frame.getByText(expected, { exact: true }).waitFor({ state: 'visible' })
     const loaded = await preview.locator('.CodeMirror').first().evaluate(element => element.CodeMirror.getValue())
     if (loaded.trim() !== code.trim()) throw new Error('Editor did not load the linked example')
+    if (interaction) {
+      // Opening an example can mount lazy remote avatars. Keep probes local.
+      await preview.route('**/*', (route) => {
+        const request = route.request()
+        return request.method() === 'GET' && new URL(request.url()).origin === site.origin ? route.continue() : route.abort()
+      })
+      const checked = await checkInteraction(interaction, frame, preview)
+      if (await error.isVisible()) throw new Error(await error.textContent())
+      return checked
+    }
   } finally {
     await preview.close()
   }
@@ -49,10 +71,31 @@ try {
     } catch (error) {
       failures.push(`Rendered contrast: ${error.message}`)
     }
+    // #558: @vue/repl compiles these two sections independently. Both use
+    // optional chaining and nullish coalescing, then share one module scope.
+    try {
+      const code = `<script setup lang="ts">
+class Sample {
+  constructor(public n: number) {}
+  value = this.n + 1
+}
+const sample = new Sample(4)
+const item: { name?: string } = {}
+const prefix = item?.name ?? 'Form'
+</script>
+<template><p>{{ prefix }} {{ item?.name ?? 'ready' }} {{ sample.value }}</p></template>`
+      const url = new URL('play/', site)
+      url.hash = deflateSync(JSON.stringify({ 'App.vue': code }), { level: 9 }).toString('base64')
+      await checkPreview(url, 'Form ready 5')
+    } catch (error) {
+      failures.push(`Native expressions: ${error.message}`)
+    }
   }
 
   for (const [index, route] of routes.entries()) {
     if (index % shards !== shard) continue
+    const counts = { linked: 0, unavailable: 0, interaction: false }
+    coverage[route] = counts
     try {
       const response = await page.goto(new URL(`docs/components/${route}/`, site).href, { waitUntil: 'domcontentloaded' })
       if (!response?.ok()) throw new Error(`Component page HTTP ${response?.status()}`)
@@ -74,6 +117,7 @@ try {
         })
         return groups.map(({ tabs, offset, key }) => ({ tabs, offset, count: counts.get(key) }))
       }, { html: await response.text(), selector: groupSelector })
+      if (!plan.length && !emptyPages.has(route)) throw new Error('No example blocks found')
       await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__)
       for (const [i, { tabs, offset, count }] of plan.entries()) {
         for (const id of tabs) {
@@ -94,15 +138,19 @@ try {
         const { href } = await result.jsonValue()
         await result.dispose()
         if (!href) {
+          counts.unavailable++
           skipped++
           continue
         }
-        if (seen.has(href)) continue
+        counts.linked++
+        const probe = process.env.PLAYGROUND_INTERACTIONS === '1' && counts.linked === 1
+        if (!probe && seen.has(href)) continue
         seen.add(href)
         const url = new URL(href, site)
         if (url.origin !== site.origin || !url.pathname.endsWith('/play/')) throw new Error('Unexpected playground URL')
         try {
-          await checkPreview(url)
+          const checked = await checkPreview(url, undefined, probe && route)
+          if (checked) counts.interaction = true
         } catch (error) {
           failures.push(`${route} example ${i + 1}: ${error.message}`)
         }
@@ -118,4 +166,7 @@ console.log(`Checked ${seen.size} distinct previews. ${skipped} unavailable in t
 if (!seen.size || failures.length) {
   console.error(failures.join('\n'))
   process.exitCode = 1
+} else if (reporting) {
+  if (!build || build !== await buildId()) throw new Error('Docs changed during the run')
+  writeFileSync(process.env.PLAYGROUND_REPORT, JSON.stringify({ site: site.origin, build, distinct: seen.size, coverage }, null, 2))
 }

@@ -1,6 +1,6 @@
 ---
 name: b24-ui-nuxt
-description: Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.
+description: Создание интерфейсов на @bxshefby/b24ui-nuxt v3 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.
 ---
 
 # Bitrix24 UI
@@ -55,7 +55,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 **Рецепты** — готовые решения типовых задач:
 - [data-tables](references/recipes/data-tables.md) — таблицы с фильтрами, пагинацией, сортировкой, выбором строк
 - [auth](references/recipes/auth.md) — вход, регистрация, восстановление пароля
-- [overlays](references/recipes/overlays.md) — модальные окна, боковые панели, Drawer, командная палитра, информационные поповеры
+- [overlays](references/recipes/overlays.md) — `B24PromoModal` и своя анимация, модальные окна, боковые панели, Drawer, командная палитра, информационные поповеры
 - [navigation](references/recipes/navigation.md) — шапки, боковые меню, хлебные крошки, вкладки
 - [card-pickers](references/recipes/card-pickers.md) — сетки карточек с иконкой и описанием для выбора варианта настройки или включения возможностей (`B24PageCardGroup`)
 - [settings](references/recipes/settings.md) — раскладки настроек: когда Switch, Radio, Checkbox или PageCardGroup, а также рецепт расширенного варианта `card` с картинкой предпросмотра, описанием и ссылкой «Подробнее»
@@ -180,3 +180,7 @@ app.mount('#app')
 
 > Добавьте `class="isolate"` корневому `<div id="app">` в `index.html`.
 > Для Inertia укажите `bitrix24UIPluginVite({ router: 'inertia' })` в `vite.config.ts`.
+
+## Air
+
+Для составного экрана используйте навык b24-ui-air и b24-ui-search-design-patterns. Сверяйте API через b24-ui-validate-component-usage, проверяйте переходы и сохранность черновика по b24-ui-get-interaction-contract.

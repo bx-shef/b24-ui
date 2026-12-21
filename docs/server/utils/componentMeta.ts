@@ -2,6 +2,14 @@ import { camelCase, upperFirst } from 'scule'
 import { linkKeys } from '../../../src/runtime/utils/link-keys'
 import * as theme from '../../.nuxt/b24ui'
 
+export function fallbackSurface(tag: string) {
+  return (useRuntimeConfig().playInventory as Record<string, import('./playCatalog').Surface>)[tag]
+}
+
+export function playComponentNames(): string[] {
+  return useRuntimeConfig().playComponentNames
+}
+
 export interface ComponentMetaTag {
   name: string
   text?: string
@@ -76,13 +84,13 @@ export function getDefaultVariants(camelName: string, prose = false): Record<str
  * `b24-ui-get-component-metadata` tool and the `b24-ui-implement-component-with-props`
  * prompt. Returns `null` when no meta exists for the component.
  */
-export async function fetchComponentMetadata(normalizedName: string, { full = false }: { full?: boolean } = {}) {
+export async function fetchComponentMetadata(normalizedName: string, { full = false, signal }: { full?: boolean, signal?: AbortSignal } = {}) {
   const camelName = camelCase(normalizedName)
-  const componentMetaName: string = `B24${upperFirst(camelName)}`
+  const componentMetaName = normalizedName.startsWith('Prose') ? normalizedName : `B24${upperFirst(camelName)}`
 
   let metadata: Record<string, any>
   try {
-    metadata = await $fetch<Record<string, any>>(`/api/component-meta/${componentMetaName}.json`)
+    metadata = await $fetch<Record<string, any>>(`/api/component-meta/${componentMetaName}.json`, { signal })
   } catch {
     return null
   }

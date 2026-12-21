@@ -1,5 +1,64 @@
 # Changelog
 
+## [3.1.0](https://github.com/bx-shef/b24-ui/compare/v3.0.1...v3.1.0) (2026-12-19)
+
+
+### Новое
+
+* **chart:** настраивать прозрачность заливки области ([#510](https://github.com/bx-shef/b24-ui/issues/510)) ([53f2c01](https://github.com/bx-shef/b24-ui/commit/53f2c01edb852a70692ab25f31c0d9a5a910691e))
+* **Play:** подключить каталог компонентов к AI-редактору ([#505](https://github.com/bx-shef/b24-ui/issues/505)) ([35b656e](https://github.com/bx-shef/b24-ui/commit/35b656e40ba432a6fcbe51435f8478bae97187d4)), closes [#504](https://github.com/bx-shef/b24-ui/issues/504)
+
+## [3.0.1](https://github.com/bx-shef/b24-ui/compare/v3.0.0...v3.0.1) (2026-12-19)
+
+
+### Исправления
+
+* **ChatReasoning:** повысить контраст подписи и генерации ([#495](https://github.com/bx-shef/b24-ui/issues/495)) ([7b00b16](https://github.com/bx-shef/b24-ui/commit/7b00b1630aee93d8ab1542915f89ab59c06b71a1))
+
+## [3.0.0](https://github.com/bx-shef/b24-ui/compare/v2.23.1...v3.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **icons:** B24 UI больше не устанавливает @bitrix24/b24icons-nuxt и @bitrix24/b24icons-vue. Приложения с прямыми импортами старых иконок должны объявить собственные зависимости или перейти на B24Icon и имена коллекции bx24.
+
+### Новое
+
+* **Play:** добавить браузерную диктовку с проверкой текста перед отправкой ([#483](https://github.com/bx-shef/b24-ui/issues/483)) ([2d9ae8e](https://github.com/bx-shef/b24-ui/commit/2d9ae8ecbc2f54954d128caf9c930f91219c2068)), closes [#481](https://github.com/bx-shef/b24-ui/issues/481)
+* **PromoModal:** добавить адаптивное промоокно с анимированным васильком ([#437](https://github.com/bx-shef/b24-ui/issues/437)) ([8205a34](https://github.com/bx-shef/b24-ui/commit/8205a34dd9eb2b08203684af63540b8112f7883f))
+* **PromoModal:** добавить отдельные настройки окна и шторки ([#454](https://github.com/bx-shef/b24-ui/issues/454)) ([44a4b24](https://github.com/bx-shef/b24-ui/commit/44a4b2431dbe6a13e120507664c5a9f9cb6411f7))
+* **PromoModal:** унифицировать действия и убрать полосы прокрутки при вращении ([#444](https://github.com/bx-shef/b24-ui/issues/444)) ([b488596](https://github.com/bx-shef/b24-ui/commit/b48859622bb8d1a12fe443fa64f4bbbb4abc044f))
+
+
+### Исправления
+
+* **icons:** удалить из поставки старые пакеты иконок ([#414](https://github.com/bx-shef/b24-ui/issues/414)) ([d0e5f58](https://github.com/bx-shef/b24-ui/commit/d0e5f58cb555474aa4e0575e6d5a8985211bfca5)), closes [#281](https://github.com/bx-shef/b24-ui/issues/281)
+
+
+### Документация
+
+* **security:** описать переход поддержки на 3.x ([#440](https://github.com/bx-shef/b24-ui/issues/440)) ([4eaeb40](https://github.com/bx-shef/b24-ui/commit/4eaeb409e48b889699ead5818e3c8daa3d143e41))
+
+## [2.23.1](https://github.com/bx-shef/b24-ui/compare/v2.23.0...v2.23.1) (2026-12-17)
+
+
+### Исправления
+
+* **deps:** обновить minimatch до 11.0.12 и выровнять tinyexec на 1.5.1 ([#278](https://github.com/bx-shef/b24-ui/issues/278)) ([b74a0db](https://github.com/bx-shef/b24-ui/commit/b74a0db47108f26b8ea037e064a19c5f1b1d9589))
+* **editor:** оформить таблицы и список задач ([#409](https://github.com/bx-shef/b24-ui/issues/409)) ([580d6ba](https://github.com/bx-shef/b24-ui/commit/580d6ba20917dc9e94ba39ab01bee3968c5212df))
+* **prose:** выровнять иерархию заголовков и интервалы секций ([#413](https://github.com/bx-shef/b24-ui/issues/413)) ([191e231](https://github.com/bx-shef/b24-ui/commit/191e23128b74b9d398b48a0c7479180f91fd3004))
+* **prose:** применить светлую палитру Shiki для строчного кода ([#403](https://github.com/bx-shef/b24-ui/issues/403)) ([205ce7f](https://github.com/bx-shef/b24-ui/commit/205ce7f980af373e50cee4c4e792fc89e088449b))
+* **search:** ограничить число запросов морфологического поиска ([#405](https://github.com/bx-shef/b24-ui/issues/405)) ([961711f](https://github.com/bx-shef/b24-ui/commit/961711fe3b5507e6d3cb0c64d4346a803d24abe5))
+* **theme:** предупреждать о неизвестных вариантах оформления ([#410](https://github.com/bx-shef/b24-ui/issues/410)) ([3cb5cf4](https://github.com/bx-shef/b24-ui/commit/3cb5cf48395fd985ae8a3570f693d3ebab97d15a))
+* **theme:** согласовать утилиты Nuxt UI с токенами Air ([#406](https://github.com/bx-shef/b24-ui/issues/406)) ([8f32c24](https://github.com/bx-shef/b24-ui/commit/8f32c2429e67c06d0f0e6e6d5d5718a749636b57))
+* **ui:** защитить элементы Markdown, учесть CSP и выровнять Switch (nuxt/ui@e60f9a0) ([#401](https://github.com/bx-shef/b24-ui/issues/401)) ([99be835](https://github.com/bx-shef/b24-ui/commit/99be835c82a8333ad1de3732ed0e88d10843a2cd))
+* **ui:** усилить защиту Markdown и исправить регистрацию полей (nuxt/ui@8a06518) ([#434](https://github.com/bx-shef/b24-ui/issues/434)) ([c56edc8](https://github.com/bx-shef/b24-ui/commit/c56edc885cdbc6b9f523cab2d54058cdca9547d1))
+
+
+### Документация
+
+* обновить карту проекта и состояние задач ([#424](https://github.com/bx-shef/b24-ui/issues/424)) ([35e9d02](https://github.com/bx-shef/b24-ui/commit/35e9d0239f56c50861b6b73df5b27dd74f2e0930))
+
 ## [2.23.0](https://github.com/bx-shef/b24-ui/compare/v2.22.0...v2.23.0) (2026-12-11)
 
 

@@ -109,6 +109,10 @@ describe('MCP component search', () => {
     expect(ranked(query)[0]).toBe(expected)
   })
 
+  it.each(['PromoModal', 'промоокно', 'анимированная иллюстрация', 'генерация анимации', 'animation prompt', 'feature announcement'])('finds PromoModal for %s', (query) => {
+    expect(ranked(query)[0]).toBe('promo-modal')
+  })
+
   it('keeps a name search ahead of the keywords that mention it', () => {
     // The ranking has to stay usable for the ordinary case; keyword weight
     // above a name match would be a regression nothing else here would catch.

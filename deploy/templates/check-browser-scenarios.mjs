@@ -80,6 +80,10 @@ const checks = {
   },
   'landing': async (page, origin) => {
     await visit(page, origin, '/offers')
+    await page.waitForFunction(() => {
+      const app = document.querySelector('#__nuxt')?.__vue_app__
+      return app && !app.config.globalProperties.$nuxt?.isHydrating
+    })
     await page.locator('input[type=email]:visible').first().fill('scenario@example.test')
     await page.getByRole('button', { name: 'Отправить заявку', exact: true }).click()
     await page.getByRole('status').filter({ hasText: 'принята в браузере' }).waitFor()

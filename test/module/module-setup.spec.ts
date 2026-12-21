@@ -48,6 +48,24 @@ describe('module setup()', () => {
     expect(icon.cssLayer).toBe('components')
   })
 
+  it('bundles built-in and file icons without registering the legacy Nuxt icon module', { timeout: 60_000 }, async () => {
+    const nuxt = await loadNuxt({ cwd, dev: false })
+    try {
+      const icons = new Set<string>()
+      await nuxt.callHook('icon:clientBundleIcons', icons)
+      expect([...icons]).toEqual(expect.arrayContaining([
+        'bx24:outline-check-l',
+        'bx24:animated-loader-clock',
+        'bx24:file-type-typescript'
+      ]))
+      expect(nuxt.options._installedModules.some(module =>
+        [module.meta?.name, module.entryPath].some(value => value?.includes('b24icons-nuxt'))
+      )).toBe(false)
+    } finally {
+      await nuxt.close()
+    }
+  })
+
   // The first `loadNuxt` in the process pays for resolving the whole config;
   // later ones are an order of magnitude faster. Well under the ceiling, but
   // far over vitest's 5s default.

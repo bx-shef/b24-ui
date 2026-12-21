@@ -1,13 +1,18 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
-import { ref, computed, watchEffect } from 'vue'
-import { Repl, useStore, useVueImportMap } from '@vue/repl'
-import { useClipboard } from '@vueuse/core'
+import { installMeasure } from './playMeasure'
+import { installPicker, markTarget, targets, type Target } from './playTarget'
+import { hotPreview } from './playHot'
+import PlayNotice from './components/PlayNotice.vue'
+import PlayChat from './components/PlayChat.vue'
+import { prepareChange, type Suggestion } from './playEditor'
+import { describeExample } from './playExample'
+import PlayDevRequest from './components/PlayDevRequest.vue'
+import { ref, useTemplateRef, computed, nextTick, watch, watchEffect } from 'vue'
+import { File, compileFile, Repl, useStore, useVueImportMap } from '@vue/repl'
+import { useClipboard, useEventListener, useMediaQuery } from '@vueuse/core'
 import CodeMirror from '@vue/repl/codemirror-editor'
 import cornflowerUrl from '../../../docs/public/favicon.svg?url'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import ShareIcon from '@bitrix24/b24icons-vue/outline/ShareIcon'
-import CircleCheckIcon from '@bitrix24/b24icons-vue/outline/CircleCheckIcon'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import { publicComposables } from '../../../src/imports'
 
@@ -32,8 +37,6 @@ const builtinImportMap = computed(() => ({
     '@bxshefby/b24ui-nuxt/utils/editor': './bitrix24-b24ui.js',
     '@bxshefby/b24ui-nuxt/locale': './bitrix24-b24ui.locale.js',
     '@bxshefby/b24ui-nuxt/composables': './bitrix24-b24ui.js',
-    '@bitrix24/b24icons-vue': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7',
-    '@bitrix24/b24icons-vue/': 'https://esm.sh/@bitrix24/b24icons-vue@2.0.7/',
     '@tanstack/charts': 'https://esm.sh/@tanstack/charts@1.5.0',
     '@tanstack/charts/scales/linear': 'https://esm.sh/@tanstack/charts@1.5.0/scales/linear',
     '@tanstack/charts/scales/point': 'https://esm.sh/@tanstack/charts@1.5.0/scales/point',
@@ -64,9 +67,10 @@ const builtinImportMap = computed(() => ({
 
 const store = useStore(
   {
+    sfcOptions: ref({ script: { inlineTemplate: false }, template: { compilerOptions: { nodeTransforms: [markTarget] } } }),
     builtinImportMap,
     vueVersion,
-    showOutput: ref(false),
+    showOutput: ref(new URLSearchParams(location.search).get('view') === 'preview'),
     outputMode: ref('preview')
   },
   location.hash
@@ -194,6 +198,54 @@ watchEffect(() => {
 })
 
 const { copy, copied } = useClipboard()
+const { copy: copyCode, copied: codeCopied } = useClipboard()
+const chat = ref({ enabled: false, vision: false })
+const open = ref(false)
+watch(open, async (visible) => {
+  await nextTick()
+  if (!visible) document.getElementById('play-chat-toggle')?.focus()
+  else if (window.matchMedia('(width >= 80rem)').matches) document.querySelector<HTMLElement>('#play-chat textarea')?.focus()
+})
+useEventListener(window, 'keydown', (event) => {
+  if (chat.value.enabled && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'i') {
+    event.preventDefault()
+    open.value = !open.value
+  }
+})
+const code = computed(() => store.files[store.mainFile]?.code ?? '')
+const picking = ref(false)
+const choices = computed(() => code.value.length <= 20000 ? targets(store.compiler.parse(code.value)) : [])
+const example = computed(() => open.value && code.value.length <= 20000 ? describeExample(store.compiler.parse(code.value)) : undefined)
+fetch('../api/ai/play').then(async (response) => {
+  if (response.ok) chat.value = await response.json()
+}).catch(() => {}) // Static/offline Play still works.
+
+const assistant = useTemplateRef<InstanceType<typeof PlayChat>>('assistant')
+const compact = useMediaQuery('(max-width: 720px)')
+const repl = useTemplateRef<InstanceType<typeof Repl>>('repl')
+function synchronized() {
+  const live = repl.value?.getEditorInstance<'codemirror'>()?.getValue()
+  return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
+}
+
+async function prepare(before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
+  const next = prepareChange(store.compiler, before, result, selected, reviewBase)
+  // Compile with the same virtual files, script options and styles as the editor.
+  const draft = { ...store, errors: [] }
+  const errors = await compileFile(draft, new File(store.mainFile, next))
+  if (errors.length || draft.errors.length) throw new Error('Не удалось скомпилировать пример. Исходный код сохранён.')
+  return next
+}
+
+const hot = hotPreview(store)
+function apply(code: string) {
+  hot.arm(store.activeFile.code, code)
+  store.setActive(store.mainFile)
+  store.activeFile.code = code
+  store.showOutput = true
+  if (window.matchMedia('(width < 80rem)').matches) open.value = false
+}
+
 function share() {
   copy(location.href)
 }
@@ -202,8 +254,28 @@ function share() {
 // these composables without importing them.
 const composables = Object.values(publicComposables).flat()
 
+// Sandboxed previews have no origin storage. Keep UI preferences in the iframe only.
+function initPreviewStorage() {
+  for (const key of ['localStorage', 'sessionStorage']) {
+    const values = new Map<string, string>()
+    Object.defineProperty(window, key, {
+      value: {
+        get length() { return values.size },
+        key: (index: number) => [...values.keys()][index] ?? null,
+        getItem: (name: string) => values.get(String(name)) ?? null,
+        setItem: (name: string, value: string) => { values.set(String(name), String(value)) },
+        removeItem: (name: string) => { values.delete(String(name)) },
+        clear: () => values.clear()
+      }
+    })
+  }
+}
+
 const previewOptions = {
   headHTML: [
+    `<script>(${installMeasure.toString()})()<\/script>`,
+    `<script>(${installPicker.toString()})()<\/script>`,
+    `<script>(${initPreviewStorage.toString()})()<\/script>`,
     '<script>window.__VUE_PROD_DEVTOOLS__=false<\/script>',
     '<link rel="stylesheet" href="./bitrix24-b24ui.css">',
     '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>',
@@ -211,6 +283,7 @@ const previewOptions = {
     '<style>#app { isolation: isolate; box-sizing: border-box; padding: clamp(12px, 2vw, 16px); }</style>'
   ].join(''),
   customCode: {
+    prepareUpdate: hot.prepareUpdate,
     importCode: `import b24Ui, { ${composables.join(', ')} } from '@bitrix24/b24ui-builtin'\nimport { h } from 'vue'\n${composables.map(name => `window.${name} = ${name}`).join('\n')}`,
     useCode: `app.use(b24Ui, { router: (event, context) => { if (context.external && context.href) { if (context.target === '_blank') window.open(context.href, '_blank'); else window.location.href = context.href; } else { console.log('Internal navigation disabled', context); } } })\napp.component('Placeholder', { template: '<div class="relative overflow-hidden rounded-sm border border-dashed border-accented opacity-75 px-4 flex items-center justify-center"><svg class="absolute inset-0 h-full w-full stroke-(--ui-color-divider-vibrant-accent-more)" fill="none"><defs><pattern id="placeholder-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-3 13 15-5M-5 5l18-18M-1 21 17 3" /></pattern></defs><rect stroke="none" fill="url(#placeholder-pattern)" width="100%" height="100%" /></svg><slot /></div>' })\nconst _Root = app._component\nconst _B24App = app.component('B24App')\nconst _origMount = app.mount\napp.mount = function(el) {\n  const wrapper = _createApp({ render() { return h(_B24App, null, { default: () => h(_Root) }) } })\n  Object.assign(wrapper._context.components, app._context.components)\n  Object.assign(wrapper._context.directives, app._context.directives)\n  Object.assign(wrapper._context.provides, app._context.provides)\n  wrapper.config.errorHandler = e => console.error(e)\n  wrapper.mount(el)\n  window.__app__ = wrapper\n}`
   }
@@ -219,53 +292,118 @@ const previewOptions = {
 
 <template>
   <B24App :locale="ru">
-    <div class="h-dvh flex flex-col">
-      <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
-        <template #left>
-          <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
-            <img :src="cornflowerUrl" alt="" width="32" height="32">
-          </a>
-        </template>
+    <div class="flex h-dvh">
+      <div class="min-w-0 flex flex-1 flex-col">
+        <div v-if="picking" role="status" class="flex items-center justify-center gap-2 p-2 text-sm">
+          Выберите компонент в примере
+          <B24Button size="sm" label="Отмена" @click="picking = false" />
+        </div>
+        <PlayNotice v-else-if="chat.enabled" />
+        <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
+          <template #left>
+            <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">
+              <img :src="cornflowerUrl" alt="" width="32" height="32">
+            </a>
+          </template>
 
-        <template #right>
-          <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
-            <B24Button
-              aria-label="Поделиться ссылкой"
-              color="air-tertiary-no-accent"
-              :icon="copied ? CircleCheckIcon : ShareIcon"
-              :disabled="!hasChanged"
-              size="sm"
-              @click="share"
-            />
-          </B24Tooltip>
+          <template #right>
+            <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
+              <B24Button
+                aria-label="Поделиться ссылкой"
+                color="air-tertiary-no-accent"
+                :icon="copied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-share'"
+                :disabled="!hasChanged"
+                size="sm"
+                @click="share"
+              />
+            </B24Tooltip>
 
-          <B24ColorModeButton />
+            <B24Tooltip v-if="chat.enabled" text="Спросить AI" :kbds="['meta', 'I']">
+              <B24Button
+                id="play-chat-toggle"
+                color="air-selection"
+                icon="i-bx24-outline-ai-stars"
+                aria-label="Спросить AI"
+                :aria-expanded="open"
+                @click="open = !open"
+              />
+            </B24Tooltip>
+            <B24ColorModeButton />
 
-          <B24Tooltip text="Открыть на GitHub">
-            <B24Button
-              aria-label="Bitrix24 UI на GitHub"
-              color="air-tertiary-no-accent"
-              to="https://github.com/bx-shef/b24-ui"
-              target="_blank"
-              :icon="GitHubIcon"
-              size="sm"
-              :b24ui="{ baseLine: '[--ui-btn-icon-size:16px]' }"
-            />
-          </B24Tooltip>
-        </template>
-      </B24Header>
+            <B24Tooltip text="Открыть на GitHub">
+              <B24Button
+                aria-label="Bitrix24 UI на GitHub"
+                color="air-tertiary-no-accent"
+                to="https://github.com/bx-shef/b24-ui"
+                target="_blank"
+                icon="i-bx24-social-github"
+                size="sm"
+                :b24ui="{ baseLine: '[--ui-btn-icon-size:16px]' }"
+              />
+            </B24Tooltip>
+          </template>
+        </B24Header>
 
-      <Repl
-        :store="store"
-        :editor="CodeMirror"
-        :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
-        :split-pane-options="{ codeTogglerText: '< Код', outputTogglerText: 'Результат >' }"
-        :show-compile-output="false"
-        :show-ts-config="false"
-        :show-import-map="false"
-        :clear-console="false"
-        :preview-options="previewOptions"
-        class="flex-1"
+        <div class="relative flex flex-1 min-h-0">
+          <Repl
+            ref="repl"
+            :store="store"
+            :editor="CodeMirror"
+            :editor-options="{ showErrorText: 'Показать ошибку', autoSaveText: 'Автосохранение' }"
+            :split-pane-options="{ codeTogglerText: '< Код', outputTogglerText: 'Результат >' }"
+            :show-compile-output="false"
+            :show-ts-config="false"
+            :show-import-map="false"
+            :clear-console="false"
+            :preview-options="previewOptions"
+            class="min-w-0 flex-1"
+          />
+        </div>
+        <footer class="flex flex-wrap items-center gap-2 border-t border-default px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
+          <B24Button
+            v-if="compact"
+            class="min-h-11"
+            size="sm"
+            :label="store.showOutput ? 'Код' : 'Результат'"
+            @click="store.showOutput = !store.showOutput"
+          />
+          <B24Button
+            size="sm"
+            color="air-secondary-no-accent"
+            class="max-sm:min-h-11 max-sm:min-w-11"
+            :aria-label="codeCopied ? 'Скопировано' : 'Копировать код'"
+            :label="compact ? undefined : codeCopied ? 'Скопировано' : 'Копировать код'"
+            :icon="compact ? codeCopied ? 'i-bx24-outline-circle-check' : 'i-bx24-outline-copy' : undefined"
+            @click="copyCode(code)"
+          />
+          <B24Button
+            v-if="!open && assistant?.canUndo && store.activeFile.filename === store.mainFile"
+            class="min-h-11 xl:hidden"
+            size="sm"
+            label="Отменить"
+            color="air-secondary-no-accent"
+            @click="assistant.undoLast()"
+          />
+          <PlayDevRequest :compact="compact" />
+        </footer>
+      </div>
+      <PlayChat
+        v-if="chat.enabled"
+        id="play-chat"
+        ref="assistant"
+        v-model:open="open"
+        v-model:picking="picking"
+        :choices="choices"
+        :code="code"
+        :example="example"
+        :prepare="prepare"
+        :draft-tags="source => describeExample(store.compiler.parse(source))?.tags ?? []"
+        :compatible="hot.compatible"
+        :synchronized="synchronized"
+        :initial="!hasInitialHash && code === defaultCode"
+        :vision="chat.vision"
+        @preview="store.showOutput = true"
+        @apply="apply"
       />
     </div>
   </B24App>
@@ -298,6 +436,7 @@ const previewOptions = {
     }
   }
 
+  & .split-pane .toggler,
   & .add,
   & .import-map-wrapper,
   & .tab-buttons {

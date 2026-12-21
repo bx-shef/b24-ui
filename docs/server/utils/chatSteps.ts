@@ -111,3 +111,49 @@ export function dsmlStripTransform() {
     })
   }
 }
+
+/**
+ * Иногда перед поиском DeepSeek выдаёт отдельную английскую реплику.
+ * Пропускаем её только перед реальным вызовом. Обычный ответ идёт сразу,
+ * даже если он начинается с имени компонента или с фрагмента кода.
+ */
+export function toolIntroTransform() {
+  return () => {
+    let pending: any[] = []
+    let text = ''
+    const send = (controller: TransformStreamDefaultController) => {
+      for (const part of pending) controller.enqueue(part)
+      pending = []
+      text = ''
+    }
+    return new TransformStream<any, any>({
+      transform(part, controller) {
+        if (part.type === 'text-start') {
+          send(controller)
+          pending.push(part)
+          return
+        }
+        if (pending.length && part.id === pending[0].id) {
+          if (part.type === 'text-delta') {
+            pending.push(part)
+            text += part.text
+            if (text.length > 240 || pending.length > 256 || !/^\s*(?:[IL]|$)/.test(text) || /[\p{Script=Cyrillic}`]/u.test(text)) send(controller)
+            return
+          }
+          if (part.type === 'text-end') {
+            pending.push(part)
+            return
+          }
+        }
+        if ((part.type === 'tool-input-start' || part.type === 'tool-call')
+          && /^(?:I['’]ll|I will|I need to|Let me) (?:look|check|search|fetch|find|read|get|review|inspect|verify)\b[^.!?\r\n]*[.!]?$/.test(text.trim())) {
+          // DeepSeek может завершить блок текста после tool-input-start. Сохраняем парные границы.
+          pending = pending.filter(chunk => chunk.type !== 'text-delta')
+        }
+        send(controller)
+        controller.enqueue(part)
+      },
+      flush: send
+    })
+  }
+}

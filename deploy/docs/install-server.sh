@@ -198,6 +198,9 @@ services:
     environment:
       NUXT_DEEPSEEK_API_KEY: ${NUXT_DEEPSEEK_API_KEY:-}
       NUXT_DEEPSEEK_MODEL: ${NUXT_DEEPSEEK_MODEL:-deepseek-chat}
+      NUXT_PLAY_AI_ENABLED: ${NUXT_PLAY_AI_ENABLED:-true}
+      NUXT_PLAY_MODEL: ${NUXT_PLAY_MODEL:-}
+      NUXT_PLAY_VISION_ENABLED: ${NUXT_PLAY_VISION_ENABLED:-true}
       NUXT_TEMPLATE_PREVIEW_PIN: ${NUXT_TEMPLATE_PREVIEW_PIN:-}
     # Соседний сайт на этом же сервере: по внешнему IP контейнер до него не дотягивается (hairpin NAT,
     # таймаут), поэтому домен SDK — на хост, где прокси слушает 443. Нужно чату (документация JS SDK).

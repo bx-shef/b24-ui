@@ -132,6 +132,7 @@ export interface ThemeDefaults {
   barList?: Partial<ComponentTypes.BarListProps>
   progress?: Partial<ComponentTypes.ProgressProps>
   progressGroup?: Partial<ComponentTypes.ProgressGroupProps>
+  promoModal?: Partial<ComponentTypes.PromoModalProps>
   /**
    * Prose components that expose overridable props, under a `prose` namespace
    * (mirrors `app.config.b24ui.prose` and `useComponentProps('prose.<tag>', …)`).

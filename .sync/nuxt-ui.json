@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "e60f9a066a297b16790b2682d44feb94decb4dcf",
+  "cursor": "8a06518b124bf74fd9c6580aaf60ca469e55cfc8",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4188,34 +4188,52 @@
       "summary": "docs(skills): the skill no longer tells the agent to add the MCP server itself; points the user to the setup guide"
     },
     "da0b4f9dd8cb5e1ba4ec5a1acbd0d91ec64136e9": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 401,
+      "b24ui_sha": "99be835c82a8333ad1de3732ed0e88d10843a2cd",
       "decision": "n/a",
       "summary": "The Nuxt UI showcase listing belongs to its own gallery. BX-SHEF uses a separate template catalogue."
     },
     "ea8a1cea001231acfc9d4aedd161b6ba8f44ce15": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 401,
+      "b24ui_sha": "99be835c82a8333ad1de3732ed0e88d10843a2cd",
       "decision": "port",
       "summary": "Keep Accordion and Tabs items slot-derived. CodeTree accepts application components and retains labels for rejected Markdown data."
     },
     "ec0485cffdd99664b1de74b03fde5277486a5f19": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 401,
+      "b24ui_sha": "99be835c82a8333ad1de3732ed0e88d10843a2cd",
       "decision": "no-op",
       "summary": "Button, Input and PinInput use Air design tokens and carry none of the redundant dark disabled background classes removed upstream."
     },
     "df2612e46945d65506b07721d36f841af78ab5d1": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 401,
+      "b24ui_sha": "99be835c82a8333ad1de3732ed0e88d10843a2cd",
       "decision": "port",
       "summary": "Switch uses logical start margins for the checked thumb. Width and margin now animate together in LTR and RTL at all four Air sizes."
     },
     "e60f9a066a297b16790b2682d44feb94decb4dcf": {
+      "pr": 401,
+      "b24ui_sha": "99be835c82a8333ad1de3732ed0e88d10843a2cd",
+      "decision": "port",
+      "summary": "Use textContent for colors, pass the SPA nonce to both style elements and remove only the temporary style created by this plugin instance."
+    },
+    "61eb015375c77904be461d13c70c4953d81d2f76": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "Use textContent for colors, pass the SPA nonce to both style elements and remove only the temporary style created by this plugin instance."
+      "summary": "Bind code block panel attributes on the outer element only."
+    },
+    "5ae19904d6bc81ff0eb1edbc516cdd8e161c1074": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "Filter Markdown link destinations and nested copy and avatar options, and bound component traversal."
+    },
+    "8a06518b124bf74fd9c6580aaf60ca469e55cfc8": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "Unregister removed FormField instances and keep other mounted fields with the same name registered."
     }
   }
 }

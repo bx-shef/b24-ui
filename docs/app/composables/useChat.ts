@@ -1,4 +1,5 @@
 import { createSharedComposable, useLocalStorage } from '@vueuse/core'
+import type { ChatPromptQueueItem } from '@bxshefby/b24ui-nuxt'
 import type { DocsChatMessage } from '~~/server/api/ai.post'
 import { ASK_PARAM, normalizeAsk } from '~~/shared/chatAsk'
 
@@ -19,7 +20,7 @@ export const useChat = createSharedComposable(() => {
   const open = ref(false)
 
   // Текст для поля ввода из ссылки `?ask=` (#139): подставляется, но не отправляется
-  const draft = useState('chat-draft', () => '')
+  const draft = useState<{ text: string, append?: boolean } | null>('chat-draft', () => null)
 
   // Страница, с которой задан вопрос: сервер превращает её в маркер контекста
   const route = useRoute()
@@ -44,7 +45,7 @@ export const useChat = createSharedComposable(() => {
 
     nextTick(() => {
       if (asked && enabled.value) {
-        draft.value = asked
+        draft.value = { text: asked }
         open.value = true
         return
       }
@@ -56,22 +57,15 @@ export const useChat = createSharedComposable(() => {
     storageOpen.value = value
   })
 
-  // Выставляют сценарии, которые передают панели вопрос до её создания (палитра поиска, «Объяснить с AI»):
-  // панель монтируется при первом открытии, и её собственный наблюдатель ещё не может его отправить.
-  const pending = ref(false)
+  // Очередь принадлежит вкладке и доступна даже до первого открытия панели.
+  const queue = ref<ChatPromptQueueItem[]>([])
 
   function ask(text: string) {
     if (!enabled.value) {
       return
     }
 
-    messages.value = [...messages.value, {
-      id: String(Date.now()),
-      role: 'user',
-      parts: [{ type: 'text', text }],
-      metadata: { currentPage: currentPage.value }
-    }]
-    pending.value = true
+    queue.value.push({ text, currentPage: currentPage.value })
     open.value = true
   }
 
@@ -79,7 +73,7 @@ export const useChat = createSharedComposable(() => {
     enabled,
     open,
     messages,
-    pending,
+    queue,
     currentPage,
     draft,
     ask

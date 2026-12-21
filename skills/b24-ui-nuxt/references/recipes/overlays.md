@@ -2,6 +2,37 @@
 
 Приёмы для модальных окон, боковых панелей, Drawer и командных палитр.
 
+## Знакомство с функцией или результат действия
+
+Сначала проверьте наличие `B24PromoModal` в установленном пакете `@bxshefby/b24ui-nuxt`. Пока компонент отмечен `Soon`, его можно посмотреть на сайте документации до публикации в npm.
+
+Для короткого сообщения с иллюстрацией используйте `B24PromoModal`. На ширине меньше 768 CSS px и в мобильном приложении Bitrix24 он сам открывает шторку с жестом закрытия.
+
+```vue
+<template>
+  <B24PromoModal
+    title="Отчёт готов"
+    :modal="{ overlayBlur: 'on' }"
+    :drawer="{ overlayBlur: 'off', handleOnly: true }"
+    description="Посмотрите, как изменились продажи за неделю."
+    :actions="[
+      { label: 'Открыть отчёт', color: 'air-primary', onClick: () => navigateTo('/report') },
+      { label: 'Позже', color: 'air-tertiary-no-accent' }
+    ]"
+  >
+    <B24Button label="Показать результат" />
+  </B24PromoModal>
+</template>
+```
+
+Для обоих режимов задайте `overlay-blur` и `dismissible` на `B24PromoModal`. Настройки в `modal` и `drawer` имеют приоритет для своего режима. Открытием управляет один `v-model:open`. Список доступных полей и примеры смотрите в [настройках окна](https://b24-ui.bx-shef.by/docs/components/promo-modal/#modal-options) и [шторки](https://b24-ui.bx-shef.by/docs/components/promo-modal/#drawer-options).
+
+Кнопка из `actions` вызывает `onClick` и закрывает окно. Для перехвата вызовите `event.preventDefault()` до первого `await` или задайте `closeOnClick: false`. При `:dismissible="false"` событие `@close:prevent` сообщает о попытке закрыть окно через Escape или снаружи. Для своих кнопок используйте `#actions="{ close }"`, для всего текстового блока с кнопками — `#content="{ close }"`. В этих слотах вызовите `close()` сами. Сохраните `title` для доступного имени окна.
+
+По умолчанию появляется василёк. Для другой иллюстрации возьмите промпт из раздела «Примеры» в [документации](https://b24-ui.bx-shef.by/raw/docs/components/promo-modal.md) или через MCP `b24-ui-get-component` с `{"componentName":"PromoModal","sections":["examples"]}`. Подставьте объект и сценарий пользователя. Подключите результат через `<template #character><BrandMark /></template>`. Слот декоративный, поэтому смысл сообщения передайте в тексте.
+
+Для генерации используйте Vue 3, встроенный SVG 240 × 216 и CSS без зависимостей. Ширину задаёт слот (256 или 160 px). Сохраните пропорции 10:9, прозрачный фон и поля от 4%. Анимация длится 3,6 с и проигрывается один раз. При ограничении движения сразу покажите финальный кадр.
+
 ## Диалог подтверждения
 
 ```vue

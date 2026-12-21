@@ -11,18 +11,18 @@ export default {
       'group',
       'w-full min-w-0',
       'flex items-center gap-1.5',
-      'text-muted',
+      'text-label',
       'text-sm',
       'disabled:cursor-default',
-      'disabled:hover:text-muted',
-      'hover:text-label',
+      'disabled:text-muted',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       'transition-colors'
     ].join(' '),
     leading: 'relative size-5 shrink-0',
     leadingIcon: 'size-5 shrink-0',
     chevronIcon: 'size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 motion-reduce:transition-none',
-    label: 'truncate',
+    // Keep the shimmer's resting color readable on the message surface.
+    label: 'truncate motion-reduce:text-label motion-reduce:group-disabled:text-muted [--ui-color-design-plain-na-content-secondary:color-mix(in_srgb,var(--b24ui-typography-label-color)_90%,transparent)]',
     trailingIcon: 'size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 motion-reduce:transition-none',
     content: 'motion-safe:data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] overflow-hidden',
     body: 'max-h-[200px] pt-2 overflow-y-auto text-sm text-dimmed whitespace-pre-wrap'

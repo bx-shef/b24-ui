@@ -1,7 +1,12 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { addCollection } from '@iconify/vue'
+import { getIcons } from '@iconify/utils'
+import { icons as bx24 } from '@bxshefby/icons-json'
+import ProseCodeIcon from '../../src/runtime/components/prose/CodeIcon.vue'
 import ProsePre from '../../src/runtime/components/prose/Pre.vue'
+import { getBundledIcons } from '../../src/utils/dictionary-icons'
 
 // bx-shef/b24-ui#100: after a copy the button changed only its icon, so a screen
 // reader heard nothing, and `tabindex="-1"` kept keyboard users away from it.
@@ -69,5 +74,29 @@ describe('ProsePre copy button', () => {
   it('passes accessibility tests', async () => {
     const wrapper = await mountPre()
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})
+
+describe('Prose code icon', () => {
+  addCollection(getIcons(bx24, getBundledIcons().map(name => name.slice('bx24-'.length)))!)
+
+  it.each([{ filename: 'src/index.ts' }, { iconName: 'TypescriptIcon' }])('renders a bundled file icon for %j', async (props) => {
+    const wrapper = await mountSuspended(ProseCodeIcon, { props })
+    await vi.waitFor(() => expect(wrapper.find('svg path').exists()).toBe(true))
+  })
+
+  it('ignores non-string icon names from prose metadata', async () => {
+    const warn = console.warn
+    const propWarning = vi.spyOn(console, 'warn').mockImplementation((message, ...args) => {
+      if (!String(message).includes('Invalid prop: type check failed for prop "iconName"')) warn(message, ...args)
+    })
+    try {
+      const wrapper = await mountSuspended(ProseCodeIcon, {
+        props: { iconName: { name: 'TypescriptIcon' } as unknown as string }
+      })
+      expect(wrapper.find('svg').exists()).toBe(false)
+    } finally {
+      propWarning.mockRestore()
+    }
   })
 })

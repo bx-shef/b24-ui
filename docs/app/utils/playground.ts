@@ -21,12 +21,23 @@ export function getPlaygroundBase(site: PlaygroundSite = {}): string {
  * Serializes Vue SFC code into a URL of the site's own playground (`<site>/play/#…`).
  * Uses the same encoding format as @vue/repl (fflate zlib + base64).
  */
-export function getPlaygroundUrl(code: string, site: PlaygroundSite = {}): string {
+export function getPlaygroundUrl(code: string, site: PlaygroundSite = {}, view?: 'preview'): string {
   const files = JSON.stringify({ 'App.vue': code })
   const buffer = strToU8(files)
   const zipped = zlibSync(buffer, { level: 9 })
   const binary = strFromU8(zipped, true)
-  return `${getPlaygroundBase(site)}#${btoa(binary)}`
+  const query = view === 'preview' ? '?view=preview' : ''
+  return `${getPlaygroundBase(site)}${query}#${btoa(binary)}`
+}
+
+export function isSameOriginPlaygroundLink(href: string, pageUrl: string): boolean {
+  try {
+    const page = new URL(pageUrl)
+    const target = new URL(href, page)
+    return target.origin === page.origin && /(?:^|\/)play(?:\/|$)/.test(decodeURIComponent(target.pathname))
+  } catch {
+    return false
+  }
 }
 
 /** A single-file Vue preview cannot load the host app's server APIs or sibling files. */

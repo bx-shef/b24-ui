@@ -30,7 +30,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 | slot prop `{ ui }` | `{ b24ui }` |
 | `infer UI` / a `UI` type-var | `infer B24UI` / `B24UI` (rename the inferred type variable too) |
 | imports `#ui/...`, `@nuxt/ui` | b24ui equivalents under `src/runtime/...` |
-| iconify name `i-lucide-x` etc. | `b24-icons` component — see [`icon-map.json`](./icon-map.json) |
+| iconify name `i-lucide-x` etc. | canonical `i-bx24-…` name — see [`icon-map.json`](./icon-map.json) |
 | color token (`primary`, `neutral`, …) | `air-*` system — see [`color-map.json`](./color-map.json) |
 | theme object | corresponding `src/theme/<component>.ts` |
 | component `Slider` | `Range` — the one renamed component; see below |
@@ -127,10 +127,9 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > preference, and `test/utils/icon-map.spec.ts` re-checks each derived pair
 > against the dictionary. That guard catches a **wrong** row, not a **stale**
 > one: it cannot tell that upstream has since renamed a default, so re-verify
-> against `src/theme/icons.ts` whenever a port touches an icon key. Four upstream
-> keys have no row yet (`eye`, `eyeOff`, `folder`, `folderOpen`) — pick a
-> component during the port and add it in the same commit (§4). The map's own
-> `$schema-note` lists which rows are derived and which are judgement calls.
+> against `src/theme/icons.ts` whenever a port touches an icon key. If an upstream
+> literal has no row, pick the matching `i-bx24-…` name and add it in the same
+> commit (§4). The map's `$schema-note` explains how the rows are chosen.
 
 ## 2. Invariants you MUST preserve
 
@@ -186,15 +185,11 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   were routed through the dictionary too, except for three deliberate
   exceptions. Do not re-hardcode one during a port — it reads as a tidy-up in a
   diff, which is how the original five got there. Enforced by
-  `test/utils/icon-dictionary.spec.ts`, whose `ALLOWED` table carries the
-  exceptions with their reasons and fails on a stale entry as well as a new
-  bypass. The exceptions are: `Button`/`ChatTool` importing
-  `animated/LoaderWaitIcon`, because the loading glyph is chosen from a set of
-  three by `useWait`/`useClock` and one role cannot express that; and
-  `PageCardGroup` importing `outline/CheckLIcon`, a decorative list tick rather
-  than a control state. Icons with no semantic role at all — the spinners and
-  the forty file-type glyphs in `prose/CodeIcon.vue` — are outside this rule and
-  need no entry. Also guarded from the documentation side by
+  `test/utils/icon-dictionary.spec.ts`. Built-in names in
+  `src/runtime/dictionary/built-in-icons.ts` preserve the two exceptions:
+  `Button` and `ChatTool` select from three loading glyphs, while
+  `PageCardGroup` uses its own selection badge. File-type glyphs are in
+  `src/runtime/dictionary/file-type-icons.ts`. Also guarded from the documentation side by
   `test/utils/icon-claims.spec.ts`, which fails if a component's jsDoc promises
   an `icons.<key>` that nothing it can reach uses; note that it reads *any*
   `icons.<key>` in a comment as a promise, so a comment explaining why a
@@ -570,7 +565,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
     English strings or a prompt change, translate and keep the restriction.
   - **Components.** `B24Sidebar`, `B24ChatMessages` (`#part`, `#footer`),
     `B24ChatPrompt` (`v-model:queue`), `B24ChatTool`, `B24ChatReasoning`;
-    icons from `@bitrix24/b24icons-vue`; no `UTheme` icon packs.
+    icons use `i-bx24-…` names; no `UTheme` icon packs.
   - **Dependencies.** `ai` and `@ai-sdk/vue` in `docs/package.json` follow
     upstream (`.sync/dep-parity.json` records them); `@ai-sdk/deepseek` must
     move with `ai`: providers pin `@ai-sdk/provider`, and two majors of the
@@ -819,7 +814,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 +   /** Icon shown on the trailing side. @defaultValue undefined */
 +   b24ui?: Button['slots']
 + }>()
-+ import Cross20Icon from '@bitrix24/b24icons-vue/actions/Cross20Icon'
++ const trailingIcon = 'i-bx24-actions-cross-20'
 ```
 
 **Color token → air**:
@@ -844,7 +839,7 @@ If you hit an icon or color token **not** in the maps:
    in the PR "deviations" section for the reviewer.
 
 Map schema (flat, alphabetical):
-- `icon-map.json`: `{ "<iconify-name>": "@bitrix24/b24icons-vue/<group>/<Name>Icon" }`
+- `icon-map.json`: `{ "<iconify-name>": "i-bx24-<set>-<name>" }`
 - `color-map.json`: `{ "<upstream-token>": "<air-token>" }`
 
 History of the maps lives in git; no separate version field.

@@ -1,0 +1,729 @@
+<script setup lang="ts">
+import { auditFrame } from '../../../../docs/utils/frameIntent'
+import { measurePreview } from '../playMeasure'
+import { reviewDraft } from '../playReview'
+import type { Target } from '../playTarget'
+import { difference, playOffer, type Suggestion } from '../playEditor'
+import { computed, onBeforeUnmount, shallowRef, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { useEventListener } from '@vueuse/core'
+import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
+
+defineOptions({ inheritAttrs: false })
+const props = defineProps<{ code: string, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const open = defineModel<boolean>('open')
+const emit = defineEmits<{ apply: [code: string], preview: [] }>()
+const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
+const log = useTemplateRef('log')
+const picker = useTemplateRef('picker')
+const prompt = ref('')
+const readOnly = ref(false)
+const image = ref('')
+const busy = ref(false)
+const error = ref('')
+type Revision = { task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
+const past = ref<Revision[]>([])
+const future = ref<Revision[]>([])
+const undo = computed(() => past.value.at(-1))
+const redo = computed(() => future.value.at(-1))
+const returning = ref(false)
+const picking = defineModel<boolean>('picking')
+const selected = ref<Target>()
+// An untrusted example can use its port too. Only a parent-side action
+// promotes the suggested identifier to an actual editing target.
+const candidate = ref<Target>()
+const expired = ref(false)
+const targetOptions = computed(() => [{ label: 'Весь пример', value: 'all' }, ...(props.choices ?? []).map(t => ({ label: t.label, value: String(t.offset) }))])
+function choose(value: string) {
+  candidate.value = undefined
+  expired.value = false
+  selected.value = props.choices?.find(t => String(t.offset) === value)
+  suggestion.value = undefined
+  error.value = ''
+}
+let port: MessagePort | undefined
+let timer: ReturnType<typeof setTimeout> | undefined
+function endPick() {
+  clearTimeout(timer)
+  port?.postMessage('stop')
+  port?.close()
+  port = undefined
+}
+onBeforeUnmount(endPick)
+watch(picking, (active) => {
+  if (active) return
+  endPick()
+  returning.value = true
+  open.value = true
+  focusPicker()
+})
+async function resolveCandidate(accept: boolean) {
+  if (accept && candidate.value) choose(String(candidate.value.offset))
+  else candidate.value = undefined
+  await focusPicker()
+}
+async function focusPicker() {
+  await nextTick()
+  requestAnimationFrame(() => {
+    if (!open.value || picking.value) return
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-play-pick]')
+    Array.from(buttons).find(el => el.getClientRects().length)?.focus({ preventScroll: true })
+  })
+}
+watch(open, (visible) => {
+  if (!visible) returning.value = false
+  if (visible && picking.value) picking.value = false
+})
+watch(() => props.code, () => {
+  if (candidate.value || selected.value || picking.value) expired.value = true
+  candidate.value = undefined
+  selected.value = undefined
+  if (picking.value) picking.value = false
+})
+useEventListener(window, 'keydown', (event) => {
+  if (event.key === 'Escape' && picking.value) picking.value = false
+})
+async function pick() {
+  if (!props.synchronized()) {
+    error.value = 'Сначала сохраните изменения App.vue.'
+    return
+  }
+  error.value = ''
+  const version = props.code
+  emit('preview')
+  await nextTick()
+  const frame = document.querySelector<HTMLIFrameElement>('.vue-repl .iframe-container iframe')
+  if (!frame?.contentWindow || version !== props.code) {
+    error.value = 'Выберите компонент из списка.'
+    return
+  }
+  const channel = new MessageChannel()
+  port = channel.port1
+  picking.value = true
+  open.value = false
+  timer = setTimeout(() => {
+    picking.value = false
+  }, 45000)
+  port.onmessage = ({ data }) => {
+    if (channel.port1 !== port || !picking.value || version !== props.code) return
+    picking.value = false
+    if (data === -1) return
+    if (!props.synchronized() || typeof data !== 'string' || !props.choices?.some(t => t.id === data)) {
+      error.value = 'Не удалось определить компонент. Выберите его из списка.'
+      return
+    }
+    candidate.value = props.choices.find(t => t.id === data)
+  }
+  frame.contentWindow.postMessage('play:pick', '*', [channel.port2])
+}
+const reviewing = ref(false)
+const request = shallowRef<AbortController>()
+const status = ref('')
+onBeforeUnmount(() => request.value?.abort())
+
+type Direction = 'undo' | 'redo' | 'edit'
+async function apply(revision: Revision, direction: Direction = 'edit', confirmed = false) {
+  const backwards = direction === 'undo'
+  const expected = backwards ? revision.after : revision.before
+  const next = backwards ? revision.before : revision.after
+  proposal.value = undefined
+  if (!props.synchronized() || expected !== props.code) {
+    open.value = true
+    error.value = 'Код изменился. Повторите запрос.'
+    return
+  }
+  if (!confirmed && (revision.restart || props.compatible?.(expected, next) === false)) {
+    proposal.value = { ...revision, restart: true, direction }
+    open.value = true
+    status.value = 'Нужно подтвердить перезапуск'
+    await nextTick()
+    log.value?.scrollTo?.(0, log.value.scrollHeight)
+    return
+  }
+  suggestion.value = undefined
+  selected.value = undefined
+  expired.value = false
+  emit('apply', next)
+  await nextTick()
+  if (String(props.code) !== next) {
+    error.value = 'Редактор не подтвердил изменение.'
+    return
+  }
+  if (backwards) {
+    past.value.pop()
+    future.value.push(revision)
+  } else {
+    if (direction === 'redo') future.value.pop()
+    else future.value = []
+    if (undo.value?.after !== expected) past.value = []
+    past.value.push(revision)
+    if (past.value.length > 20) past.value.shift()
+  }
+  status.value = backwards ? 'Правка кода отменена' : 'Код обновлён в App.vue'
+}
+const proposal = ref<Revision & { direction?: Direction }>()
+function accept() {
+  const pending = proposal.value
+  if (pending) return apply(pending, pending.direction, !!pending.restart)
+}
+const canUndo = computed(() => !busy.value && !dictating.value && !proposal.value && !!undo.value && props.code === undo.value.after)
+function undoLast() {
+  if (canUndo.value && undo.value) return apply(undo.value, 'undo')
+}
+defineExpose({ canUndo, undoLast })
+const suggestion = ref<{ code: string, text: string, artwork: boolean }>()
+function rejectProposal() {
+  proposal.value = undefined
+  suggestion.value = undefined
+  status.value = 'Код сохранён без изменений'
+  messages.value.push({ user: true, text: 'Отклоняю предложенную замену.' })
+}
+
+const dictating = ref(false)
+const { isAvailable, isListening, start, stop, abort } = useSpeechRecognition({
+  lang: 'ru-RU',
+  continuous: false,
+  interimResults: false
+}, {
+  onResult({ text }) {
+    if (!open.value || !dictating.value) return
+    const combined = [prompt.value.trimEnd(), text.trim()].filter(Boolean).join(' ')
+    if (combined.length > 2000) {
+      error.value = 'Фраза не добавлена. Сократите запрос до 2000 знаков.'
+      return
+    }
+    prompt.value = combined
+  },
+  onError(reason) {
+    if (!dictating.value) return
+    cancelDictation()
+    if (reason === 'not-allowed' || reason === 'service-not-allowed') error.value = 'Разрешите браузеру доступ к микрофону.'
+    else if (reason === 'no-speech') error.value = 'Речь не слышна. Попробуйте ещё раз.'
+    else error.value = 'Диктовка недоступна. Повторите позже или введите текст.'
+  },
+  onEnd() {
+    dictating.value = false
+  }
+})
+
+async function dictate() {
+  if (dictating.value) {
+    if (isListening.value) await stop()
+    else cancelDictation()
+    return
+  }
+  error.value = ''
+  dictating.value = true
+  if (!await start()) dictating.value = false
+}
+
+function cancelDictation() {
+  if (!dictating.value) return
+  dictating.value = false
+  abort()
+}
+
+watch(open, (visible) => {
+  if (!visible) cancelDictation()
+})
+useEventListener(document, 'visibilitychange', () => {
+  if (document.hidden) cancelDictation()
+})
+
+const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
+const approve = /^(?:да|давай|делай|примени|принимаю|хочу[ ,—–-]+делай)[.!]?$/i
+const decline = /^(?:отмени|отмена|отклони|нет)[.!]?$/i
+const deciding = computed(() => !!proposal.value && (approve.test(prompt.value.trim()) || decline.test(prompt.value.trim())))
+const blocked = computed(() => !!candidate.value || expired.value || (!!proposal.value && !deciding.value) || busy.value || (image.value ? !props.vision : !prompt.value.trim()))
+
+async function attach(file?: File) {
+  if (readOnly.value || !props.vision || !file || busy.value || dictating.value) return
+  error.value = ''
+  image.value = ''
+  if (!imageTypes.includes(file.type) || file.size > 10 * 1024 * 1024) {
+    error.value = 'Выберите PNG, JPEG или WebP до 10 МБ.'
+    return
+  }
+  busy.value = true
+  try {
+    const bitmap = await createImageBitmap(file)
+    try {
+      const canvas = document.createElement('canvas')
+      const ctx = canvas.getContext('2d')!
+      // Dense screenshots can exceed the transport limit even after the first resize.
+      for (const maxSide of [1600, 1200, 960, 720]) {
+        const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+        ctx.fillStyle = 'white'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+        const data = canvas.toDataURL('image/jpeg', 0.85)
+        if (data.length <= 800000) {
+          image.value = data
+          return
+        }
+      }
+      error.value = 'Снимок слишком большой. Обрежьте его и попробуйте снова.'
+    } finally {
+      bitmap.close()
+    }
+  } catch {
+    error.value = 'Не удалось прочитать изображение.'
+  } finally {
+    busy.value = false
+  }
+}
+
+function clear() {
+  choose('all')
+  messages.value = []
+  suggestion.value = undefined
+  proposal.value = undefined
+  past.value = []
+  future.value = []
+  status.value = ''
+  prompt.value = ''
+  image.value = ''
+  error.value = ''
+}
+
+function paste(event: ClipboardEvent) {
+  if (readOnly.value || !props.vision || !event.clipboardData) return
+  const file = Array.from(event.clipboardData.files).find(item => imageTypes.includes(item.type))
+  if (file) {
+    if (!event.clipboardData.getData('text/plain')) event.preventDefault()
+    attach(file)
+  }
+}
+
+function submitImage(event: KeyboardEvent) {
+  if (event.key !== 'Enter' || event.isComposing || event.shiftKey || event.altKey) return
+  if (event.ctrlKey || event.metaKey || (image.value && !prompt.value.trim())) {
+    event.preventDefault()
+    send()
+  }
+}
+
+async function send(question?: string) {
+  const draft = prompt.value.trim()
+  const command = /^(?:(?:можешь|можете|(?:проанализируй|проверь|разбери)(?: ux| интерфейс| пример)? и) )?(?:замени(?:ть)?|измени(?:ть)?|добав(?:ь|ить)|исправ(?:ь|ить)|сдела(?:й|ть)|соб(?:ери|рать)|переимену(?:й|йте))(?:[\s.!?]|$)/i.test(draft)
+  const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|разбери|ux[- ]аудит|аудит|how|why|what)(?:[ ,.!?]|$)/i.test(draft)
+  const frameAudit = !question && !!image.value && auditFrame(draft)
+  const explain = frameAudit || !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
+  if (dictating.value || (question ? proposal.value || busy.value : blocked.value)) return
+  if (!props.synchronized()) {
+    error.value = 'Откройте App.vue и сохраните ручные изменения перед запросом.'
+    return
+  }
+  if (proposal.value && deciding.value && !readOnly.value) {
+    error.value = ''
+    prompt.value = ''
+    if (approve.test(draft)) await accept()
+    else rejectProposal()
+    return
+  }
+  if (!image.value && !question && suggestion.value && decline.test(draft)) {
+    error.value = ''
+    prompt.value = ''
+    rejectProposal()
+    return
+  }
+  if (!question && !readOnly.value && !image.value && /^(?:отмени(?:ть)?|верни как было|назад)[.!]?$/i.test(draft)) {
+    prompt.value = ''
+    if (undo.value) await apply(undo.value, 'undo')
+    else status.value = 'Нет изменений для отмены'
+    return
+  }
+  if (expired.value || candidate.value) return
+  const focus = selected.value
+  const before = props.code
+  const followUp = !explain && !image.value && approve.test(draft)
+  if (followUp && (!suggestion.value || suggestion.value.code !== before)) {
+    error.value = 'Уточните, какую правку применить. Нужен один вариант для текущего кода.'
+    return
+  }
+  const text = question || draft || 'Собери интерфейс по скриншоту'
+  const baseTask = followUp ? ('Выполни предложение по текущему коду. ' + (suggestion.value!.artwork ? 'Контекст SVG. ' : '') + suggestion.value!.text).slice(0, 1700) : text
+  const task = focus ? ('Выбран ' + focus.component + ', index ' + focus.index + ' с нуля среди всех ' + focus.component + (explain ? '. ' : '. Правь только его через одну ops.set, adapt, promoActions или convert с этим index. ') + baseTask) : baseTask
+  if (task.length > 2000) {
+    error.value = 'Сократите запрос с учётом выбранного компонента.'
+    return
+  }
+  const controller = new AbortController()
+  request.value = controller
+  status.value = ''
+  busy.value = true
+  error.value = ''
+  try {
+    const audit = !image.value && /ux|аудит|перекр|обрез|проверь|адаптив|улучш|разбери/i.test(text)
+    const sample = audit ? await measurePreview(props.choices ?? []) : undefined
+    controller.signal.throwIfAborted()
+    if (!props.synchronized() || props.code !== before) {
+      error.value = 'Код изменился. Повторите запрос.'
+      return
+    }
+    const decisions = undo.value?.after === before ? past.value.slice(-4).map(item => item.task?.slice(0, 160)).filter(Boolean) : []
+    const history = explain
+      ? ''
+      : [
+          decisions.length ? 'Применённые задачи: ' + decisions.join(' · ') : '',
+          messages.value.slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-3100)
+        ].join('\n').trim()
+    let correction = ''
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await fetch('../api/ai/play', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ history, sample, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: !focus && (props.initial || (!!image.value && /^(?:создай|собери|замени весь пример|build|create)\s/i.test(text))), explain: explain && !frameAudit, frameAudit: frameAudit || undefined, image: explain && !frameAudit ? undefined : image.value || undefined }),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
+      })
+      if (!response.ok) {
+        if (image.value && response.status === 502 && !response.headers.get('x-play-reader')) {
+          error.value = 'Не удалось разобрать скриншот. Попробуйте обрезать его до одного экрана.'
+          return
+        }
+        error.value = response.status === 429
+          ? 'Слишком много запросов. Попробуйте позже.'
+          : before.length > 20000 ? 'Сократите App.vue до 20 000 знаков.' : 'Не удалось собрать пример. Уточните запрос или повторите позже.'
+        return
+      }
+      const result = await response.json()
+      controller.signal.throwIfAborted()
+      if (!props.synchronized() || props.code !== before) {
+        error.value = 'За время ответа код изменился. Отправьте запрос ещё раз.'
+        return
+      }
+      if (!explain && (result.code || result.changes || result.append || result.ops)) {
+        try {
+          let after = await props.prepare(before, result, focus)
+          const reviewed: string[] = []
+          if (response.headers.get('x-play-review') === '1' && !result.confirm) {
+            reviewing.value = true
+            const reviewTask = image.value ? 'Проверь только UX и API кода. Изображение для сравнения недоступно. ' + task.slice(0, 1850) : task
+            const review = await reviewDraft(after, reviewTask, controller.signal,
+              () => props.synchronized() && props.code === before,
+              (code, change) => props.prepare(code, change, focus, before), props.draftTags)
+            reviewing.value = false
+            after = review.code
+            reviewed.push(...review.targets)
+            if (review.notes.length) result.message += '\n\nПроверка UX по коду\n' + review.notes.join('\n')
+          }
+          if (before === after) throw new Error('Черновик совпадает с исходным кодом.')
+          const restart = props.compatible && !props.compatible(before, after)
+          const edits: Suggestion = result
+          const targets = [...new Set([...reviewed, ...[...(edits.changes ?? []), ...(edits.ops ?? [])].map(op => op.component)])]
+          const revision = { before, after, restart, targets, task: text }
+          if (controller.signal.aborted) return
+          if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
+          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || result.ops?.some((op: { op: string }) => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
+          else {
+            request.value = undefined
+            await apply(revision)
+          }
+          if (proposal.value) status.value = 'Изменение ожидает подтверждения'
+          else if (props.choices?.length && props.code === after && (audit || image.value || response.headers.get('x-play-review'))) {
+            await new Promise(resolve => setTimeout(resolve, 450))
+            const measured = await measurePreview(props.choices ?? [])
+            if (measured && props.code === after) {
+              const issues = measured.rows.filter(row => /overflow|covered/.test(row))
+              const note = measured.overflow || issues.length
+                ? 'Возможна обрезка или перекрытие. ' + issues.join(' · ')
+                : 'В проверенных элементах не обнаружено горизонтального выхода или закрытого центра кнопки.'
+              result.message += '\nПредпросмотр ' + measured.width + '×' + measured.height + '. ' + note
+            }
+          }
+        } catch (cause) {
+          if (!attempt && !image.value && props.synchronized() && props.code === before && !controller.signal.aborted) {
+            correction = '\nПравка не прошла проверку. Исправь операцию и повтори. ' + (cause instanceof Error ? cause.message.slice(0, 160) : '')
+            continue
+          }
+          error.value = cause instanceof Error ? cause.message.slice(0, 180) : 'Проверьте код.'
+          return
+        }
+      }
+      if (!explain && !result.code && !result.changes && !result.append && !result.ops) {
+        if (!attempt && followUp) {
+          correction = '\nОтвет не изменил App.vue. Выполни согласованную правку из последнего предложения через операцию. Если невозможно, назови причину.'
+          continue
+        }
+        status.value = 'Код не изменён'
+      }
+      const offer = playOffer(result.message)
+      suggestion.value = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
+      if (status.value === 'Код не изменён' && followUp) status.value = 'Изменение не получено. Исходный код сохранён.'
+      messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
+      break
+    }
+    if (!question) {
+      prompt.value = ''
+      image.value = ''
+    }
+    await nextTick()
+    log.value?.scrollTo?.(0, log.value.scrollHeight)
+  } catch {
+    if (!controller.signal.aborted) error.value = 'Нет ответа от помощника. Повторите запрос позже.'
+  } finally {
+    if (controller.signal.aborted) status.value = 'Генерация остановлена'
+    reviewing.value = false
+    request.value = undefined
+    busy.value = false
+  }
+}
+</script>
+
+<template>
+  <B24Sidebar
+    v-bind="$attrs"
+    v-model:open="open"
+    :inert="!open"
+    side="right"
+    title="Спросить AI"
+    rail
+    breakpoint="xl"
+    :style="{ '--sidebar-width': '26rem' }"
+    :b24ui="{ root: 'play-chat base-mode bg-(--ui-color-gray-02) dark:bg-(--ui-color-base-black-fixed)', body: 'overflow-hidden', actions: 'gap-0.5' }"
+  >
+    <template #actions>
+      <B24Tooltip v-if="messages.length || image || prompt" text="Очистить беседу">
+        <B24Button
+          icon="i-bx24-outline-trashcan"
+          size="sm"
+          color="air-tertiary"
+          aria-label="Очистить беседу"
+          :disabled="busy || dictating"
+          @click="clear"
+        />
+      </B24Tooltip>
+    </template>
+    <template #close>
+      <B24Tooltip text="Закрыть" :kbds="['meta', 'i']">
+        <B24Button
+          icon="i-bx24-outline-close-chat"
+          aria-label="Закрыть"
+          size="sm"
+          color="air-tertiary"
+          :b24ui="{ baseLine: '[--ui-btn-icon-size:26px]' }"
+          @click="open = false"
+        />
+      </B24Tooltip>
+    </template>
+    <div ref="log" role="log" class="min-h-0 flex-1 space-y-3 overflow-y-auto text-sm wrap-anywhere">
+      <p>{{ example?.summary || 'Могу разобрать текущий App.vue или собрать новый интерфейс.' }}</p>
+      <B24Button
+        label="Разобрать пример с AI"
+        size="sm"
+        color="air-secondary-no-accent"
+        :disabled="busy || dictating || !!proposal || !code.trim()"
+        @click="send('Объясни текущий пример и предложи улучшения')"
+      />
+      <div v-if="example && !messages.length" class="flex flex-wrap gap-2">
+        <B24Button
+          v-for="idea in example.ideas"
+          :key="idea"
+          :label="idea"
+          size="sm"
+          color="air-tertiary"
+          :disabled="busy || dictating"
+          @click="send(idea)"
+        />
+      </div>
+      <div v-for="(entry, index) in messages" :key="index">
+        <p class="whitespace-pre-line" :class="entry.user && 'rounded-lg bg-elevated p-3'">
+          {{ entry.text }}
+        </p>
+        <div v-if="entry.sources?.length" class="mt-2 flex flex-wrap gap-2 text-xs">
+          Документация
+          <a
+            v-for="source in entry.sources"
+            :key="source.name"
+            :href="`../docs/${source.name.startsWith('Prose') ? 'typography' : 'components'}/${source.slug}/`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline"
+          >{{ source.name }}</a>
+        </div>
+      </div>
+      <div v-if="proposal" class="space-y-2">
+        <p v-if="proposal.restart">Пример будет перезапущен. Введённые данные могут сброситься.</p>
+        <p>Проверьте замену. Можно написать «Примени» или «Отмени».</p>
+        <details>
+          <summary>Что изменится</summary>
+          <pre class="max-h-48 overflow-auto text-xs">{{ proposal.direction === 'undo' ? difference(proposal.after, proposal.before) : difference(proposal.before, proposal.after) }}</pre>
+        </details>
+        <div class="flex flex-wrap gap-2">
+          <B24Button label="Применить" size="sm" @click="accept()" />
+          <B24Button label="Оставить свой код" size="sm" color="air-secondary-no-accent" @click="rejectProposal" />
+        </div>
+      </div>
+      <div v-else-if="(undo && code === undo.after) || (redo && code === redo.before)" class="flex flex-wrap items-center gap-2">
+        <B24Button
+          v-if="undo && code === undo.after"
+          label="Отменить"
+          size="sm"
+          color="air-secondary-no-accent"
+          :disabled="busy || dictating"
+          @click="apply(undo, 'undo')"
+        />
+        <B24Button
+          v-if="redo && code === redo.before"
+          label="Повторить"
+          size="sm"
+          color="air-secondary-no-accent"
+          :disabled="busy || dictating"
+          @click="apply(redo, 'redo')"
+        />
+        <p v-if="undo && code === undo.after && undo.targets?.length" class="w-full text-xs">
+          Обновлено в коде · {{ undo.targets.join(', ') }}
+        </p>
+        <details v-if="undo && code === undo.after" class="w-full text-xs">
+          <summary>Что изменилось</summary>
+          <pre class="overflow-auto">{{ difference(undo.before, undo.after) }}</pre>
+        </details>
+      </div>
+    </div>
+    <p v-if="request || (status && status !== messages.at(-1)?.text)" role="status" class="text-xs text-description">
+      {{ reviewing ? 'Проверяю UX и код…' : request ? 'Готовлю ответ…' : status }}
+    </p>
+    <p v-if="error" role="alert" class="text-sm text-error">
+      {{ error }}
+    </p>
+    <p v-if="image" class="text-xs text-description">
+      При отправке снимок получит DeepSeek Flash. Скройте личные данные и ключи.
+    </p>
+    <div v-if="image" class="flex items-center justify-between">
+      <img class="max-h-20 max-w-1/2" :src="image" alt="Скриншот для отправки">
+      <B24Button label="Убрать" size="sm" :disabled="busy || dictating" @click="image = ''" />
+    </div>
+    <p v-if="dictating" role="status" class="text-xs text-description">
+      {{ isListening ? 'Говорите. Текст появится после паузы.' : 'Жду микрофон…' }}
+    </p>
+    <div v-if="candidate" class="flex flex-wrap items-center gap-1 text-xs">
+      <span class="w-full wrap-anywhere">{{ candidate.label }}</span>
+      <B24Button size="sm" data-play-pick label="Отмена" @click="resolveCandidate(false)" />
+      <B24Button size="sm" label="Выбрать компонент" @click="resolveCandidate(true)" />
+    </div>
+    <div v-else-if="choices?.length && !proposal" class="flex min-w-0 items-center gap-1">
+      <B24Select
+        class="min-w-0 flex-1"
+        size="sm"
+        aria-label="Компонент для правки"
+        :portal="false"
+        :items="targetOptions"
+        :model-value="String(selected?.offset ?? 'all')"
+        :disabled="busy || dictating"
+        @update:model-value="choose(String($event))"
+      />
+      <B24Button
+        size="sm"
+        data-play-pick
+        label="Указать в примере"
+        color="air-secondary-no-accent"
+        :disabled="busy || dictating"
+        @click="pick"
+      />
+    </div>
+    <p v-if="selected?.repeated" role="status" class="text-xs">
+      Правка затронет все экземпляры в цикле или слоте.
+    </p>
+    <p v-if="expired" class="text-xs" role="alert">
+      Код изменился. Выберите компонент заново или
+      <button type="button" class="underline" @click="choose('all')">
+        снимите выбор
+      </button>.
+    </p>
+    <B24ChatPrompt
+      v-model="prompt"
+      :autofocus="open && !returning"
+      :rows="2"
+      autoresize
+      :maxrows="6"
+      :status="request ? 'submitted' : 'ready'"
+      :disabled="busy || dictating"
+      maxlength="2000"
+      aria-label="Запрос"
+      :placeholder="proposal ? 'Примени или отмени' : readOnly ? 'Спросить без изменения кода' : 'Что собрать или изменить?'"
+      class="w-full"
+      size="sm"
+      variant="outline"
+      @paste="paste"
+      @keydown="submitImage"
+      @submit="send()"
+    >
+      <template #footer>
+        <div class="flex w-full flex-wrap items-center gap-2">
+          <B24Button
+            v-if="vision && !readOnly"
+            type="button"
+            size="sm"
+            color="air-tertiary"
+            icon="i-bx24-actions-plus-30"
+            label="Скриншот"
+            aria-label="Прикрепить скриншот"
+            title="PNG, JPEG или WebP до 10 МБ · Ctrl+V / ⌘V"
+            :disabled="busy || dictating"
+            @click="picker?.click()"
+          />
+          <B24Button
+            type="button"
+            size="sm"
+            color="air-secondary-no-accent"
+            class="me-auto max-sm:min-h-11"
+            :disabled="busy || dictating || !!image || !!proposal"
+            :aria-pressed="readOnly"
+            :label="readOnly ? 'Спросить' : 'Изменить'"
+            :title="readOnly ? 'Только ответ. Перейти к редактированию' : 'Правки применяются автоматически. Перейти к вопросам'"
+            @click="readOnly = !readOnly"
+          />
+          <span v-if="prompt.length > 1500" class="text-xs text-description">{{ prompt.length }}/2000</span>
+          <B24Button
+            v-if="isAvailable"
+            type="button"
+            class="max-sm:min-h-11 max-sm:min-w-11"
+            size="sm"
+            :icon="dictating ? 'i-bx24-outline-stop-l' : 'i-bx24-outline-microphone-on'"
+            :aria-label="dictating ? 'Стоп' : 'Диктовать'"
+            :title="dictating ? 'Остановить диктовку' : 'Диктовать через сервис браузера'"
+            :color="dictating ? 'air-secondary-alert' : 'air-tertiary'"
+            :disabled="busy || !!proposal"
+            @click="dictate"
+          />
+          <B24Button
+            v-if="image && !prompt.trim() && !request"
+            type="button"
+            aria-label="Отправить снимок"
+            icon="i-bx24-main-send"
+            :disabled="blocked || dictating"
+            @click="send()"
+          />
+          <B24ChatPromptSubmit
+            v-else
+            size="sm"
+            class="max-sm:min-h-11 max-sm:min-w-11"
+            :aria-label="request ? 'Остановить' : 'Отправить'"
+            :status="request ? 'submitted' : 'ready'"
+            :disabled="blocked || dictating"
+            @stop="request?.abort()"
+          />
+        </div>
+      </template>
+    </B24ChatPrompt>
+    <p class="text-xs text-description">
+      AI получит запрос, App.vue{{ image ? ' и снимок' : '' }}. Удалите секреты и личные данные.{{ isAvailable ? ' Диктовку обрабатывает браузер или его сервис.' : '' }}
+    </p>
+  </B24Sidebar>
+  <input
+    v-if="vision"
+    ref="picker"
+    type="file"
+    hidden
+    :accept="imageTypes.join(',')"
+    @change="attach(picker?.files?.[0]); picker!.value = ''"
+  >
+</template>
+
+<style>
+.play-chat {
+  border-inline-start: 2px solid;
+  border-image: linear-gradient(90deg, #6e5bff, #3fa9ff, #7cffe4) 1;
+}
+</style>

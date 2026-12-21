@@ -1,4 +1,6 @@
 import icons from '../runtime/dictionary/icons'
+import { builtInIcons } from '../runtime/dictionary/built-in-icons'
+import { fileTypeIcons } from '../runtime/dictionary/file-type-icons'
 
 /**
  * Names (without the `i-` prefix) of the `bx24` icons the default dictionary uses, e.g.
@@ -15,4 +17,12 @@ export function getDictionaryIcons(dictionary: Record<string, unknown> = icons):
     }
   }
   return [...names].sort()
+}
+
+export function getBundledIcons(): string[] {
+  return [...new Set([
+    ...getDictionaryIcons(),
+    ...getDictionaryIcons(builtInIcons),
+    ...getDictionaryIcons(fileTypeIcons)
+  ])].sort()
 }

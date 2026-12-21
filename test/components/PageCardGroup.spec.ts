@@ -2,8 +2,11 @@ import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
 import PageCardGroup from '../../src/runtime/components/PageCardGroup.vue'
 import theme from '#build/b24ui/page-card-group'
+
+registerBuiltInIcons()
 
 describe('PageCardGroup', () => {
   // The default value of each renders exactly what `with items` renders, so a

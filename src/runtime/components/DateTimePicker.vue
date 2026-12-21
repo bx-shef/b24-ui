@@ -84,13 +84,13 @@ export interface DateTimePickerProps {
   disabled?: boolean
   /**
    * Leading icon on the default trigger.
-   * @defaultValue Calendar1Icon
+   * @defaultValue `i-bx24-main-calendar-1`
    * @IconComponent
    */
   icon?: IconProp
   /**
    * Icon beside the time hint under the calendar.
-   * @defaultValue ClockIcon
+   * @defaultValue `i-bx24-outline-clock`
    * @IconComponent
    */
   timeIcon?: IconProp
@@ -151,8 +151,8 @@ export interface DateTimePickerSlots {
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 import { CalendarDate, CalendarDateTime, ZonedDateTime, today, getLocalTimeZone, getDayOfWeek, endOfMonth } from '@internationalized/date'
-import Calendar1Icon from '@bitrix24/b24icons-vue/main/Calendar1Icon'
-import ClockIcon from '@bitrix24/b24icons-vue/outline/ClockIcon'
+import { builtInIcons } from '../dictionary/built-in-icons'
+import B24Icon from './Icon.vue'
 import icons from '../dictionary/components'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -454,7 +454,7 @@ defineExpose({ open: isOpen, step })
         :model-value="formattedValue"
         :placeholder="props.placeholder"
         :disabled="props.disabled"
-        :icon="props.icon || Calendar1Icon"
+        :icon="props.icon || builtInIcons.calendar"
         :size="props.size"
         :aria-label="props.placeholder || t('dateTimePicker.openPicker')"
         readonly
@@ -483,7 +483,7 @@ defineExpose({ open: isOpen, step })
               :class="b24ui.footer({ class: props.b24ui?.footer })"
               @click="goToTime"
             >
-              <Component :is="props.timeIcon || ClockIcon" :class="b24ui.footerIcon({ class: props.b24ui?.footerIcon })" />
+              <B24Icon :name="props.timeIcon || builtInIcons.clock" :class="b24ui.footerIcon({ class: props.b24ui?.footerIcon })" />
               <span :class="b24ui.footerValue({ class: props.b24ui?.footerValue })">
                 {{ timeLabel || '00:00' }}
               </span>

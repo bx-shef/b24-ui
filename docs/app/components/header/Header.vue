@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const props = defineProps<{ availableWidth: number }>()
+
 const route = useRoute()
 const { desktopLinks } = useHeader()
 const config = useRuntimeConfig()
@@ -6,6 +8,8 @@ const config = useRuntimeConfig()
 // Кнопка есть, только если на сервере включён чат (задан ключ DeepSeek)
 const { enabled: chatEnabled, open: chatOpen } = useChat()
 const { track } = useAnalytics()
+const compact = computed(() => chatOpen.value && props.availableWidth > 0 && props.availableWidth < 1024)
+const compactSearch = computed(() => chatOpen.value && props.availableWidth > 0 && props.availableWidth < 1280)
 
 function toggleChat() {
   if (!chatOpen.value) {
@@ -36,11 +40,18 @@ defineShortcuts({
   <B24Header
     mode="drawer"
     class="bg-(--ui-color-accent-soft-element-violet)/40 dark:bg-(--ui-color-copilot-bg-content-3)/40 backdrop-blur-md"
-    :b24ui="{ container: 'lg:ps-10.5 h-auto', right: 'gap-1 sm:gap-3' }"
+    :b24ui="{
+      container: compact ? 'h-auto' : 'lg:ps-10.5 h-auto',
+      right: 'gap-1 sm:gap-3',
+      center: compact ? 'lg:hidden' : undefined,
+      toggle: compact ? 'lg:inline-flex' : undefined,
+      content: compact ? 'lg:flex' : undefined,
+      overlay: compact ? 'lg:block' : undefined
+    }"
   >
     <template #left>
       <LogoWithVersion no-padding />
-      <div class="hidden lg:block ms-1">
+      <div v-if="!compact" class="hidden lg:block ms-1">
         <HeaderFamilySwitch />
       </div>
     </template>
@@ -53,9 +64,9 @@ defineShortcuts({
     <template #right>
       <!-- На широком экране — «Поиск» и сочетание клавиш (Ctrl K или ⌘K: B24Kbd показывает нужное по платформе без расхождения при гидрации), на узком — значок.
            С xl, а не с lg: на 1024 px полная кнопка вместе с меню и переключателем выталкивала GitHub за край (контракт сайтов, #193) -->
-      <B24ContentSearchButton class="hidden xl:flex" :collapsed="false" size="sm" />
+      <B24ContentSearchButton v-if="!compactSearch" class="hidden xl:flex" :collapsed="false" size="sm" />
       <B24Tooltip text="Поиск" :kbds="['meta', 'K']" ignore-non-keyboard-focus>
-        <B24ContentSearchButton class="xl:hidden pointer-coarse:min-h-11 pointer-coarse:min-w-11" />
+        <B24ContentSearchButton :class="[!compactSearch && 'xl:hidden', 'pointer-coarse:min-h-11 pointer-coarse:min-w-11']" />
       </B24Tooltip>
 
       <ClientOnly>

@@ -30,15 +30,15 @@ const slots = defineSlots<PageHeaderSlots>()
     >
       <div class="flex flex-col items-start justify-between gap-1.5">
         <div class="flex flex-row flex-wrap items-center justify-between gap-2 w-full pb-2">
-          <div class="w-full md:flex-1 min-w-0">
-            <ProseH1 v-if="props.title || !!slots.title" class="mb-0 truncate text-label leading-(--ui-font-line-height-xs) font-(--ui-font-weight-light)">
+          <div class="min-w-0 grow basis-48">
+            <ProseH1 v-if="props.title || !!slots.title" class="mb-0 wrap-anywhere text-label leading-(--ui-font-line-height-xs) font-(--ui-font-weight-light)">
               <slot name="title">
                 {{ props.title }}
               </slot>
             </ProseH1>
           </div>
           <!-- На узком экране кнопки переносятся: с shrink-0 ряд шёл по ширине содержимого и на 360 px выходил за край (#193) -->
-          <div class="flex flex-row flex-wrap gap-2 min-w-0 max-w-full md:shrink-0">
+          <div class="flex flex-row flex-wrap gap-2 min-w-0 max-w-full">
             <slot name="head-links" />
           </div>
         </div>

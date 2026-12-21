@@ -1,0 +1,359 @@
+import type { Target } from './playTarget'
+import type { Operation } from '../../../docs/server/utils/playCatalog'
+
+type Compiler = Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>
+export type Change = { component: string, field: string, target?: string, from: string, value: string }
+export type Suggestion = { ops?: Operation[], declarations?: string[], changes?: Change[], append?: string, code?: string }
+
+const colors = new Map([
+  ['success', 'air-primary-success'], ['danger', 'air-primary-alert'],
+  ['primary', 'air-primary'], ['secondary', 'air-secondary-no-accent']
+])
+
+function template(compiler: Compiler, code: string) {
+  if (code.length > 20000) throw new Error('Сократите App.vue до 20 000 знаков.')
+  const { descriptor, errors } = compiler.parse(code)
+  if (errors.length || !descriptor.template?.ast || descriptor.template.src || descriptor.template.lang) throw new Error('Проверьте разметку App.vue.')
+  return { descriptor, block: descriptor.template, root: descriptor.template.ast }
+}
+
+// Patch only unambiguous static attributes. Dynamic bindings and script blocks stay intact.
+function patch(compiler: Compiler, code: string, change: Change, selected?: Target) {
+  const { root } = template(compiler, code)
+  const { component, field, from, value } = change
+  if (!/^B24[A-Z]\w+$/.test(component) || !['label', 'title', 'subtitle', 'description', 'placeholder', 'color', 'pulse'].includes(field)
+    || typeof from !== 'string' || typeof value !== 'string' || value.length > 500) throw new Error('Недоступная правка.')
+  const selectedNode = selected ? locate(root, selected) : undefined
+  const attr = field === 'pulse' ? 'class' : field
+  const queue = [...root.children]
+  const edits: string[] = []
+  for (const node of queue) {
+    if (node.type !== 1) continue
+    queue.push(...node.children)
+    if (selectedNode && node !== selectedNode) continue
+    if (node.tag.replaceAll('-', '').toLowerCase() !== component.toLowerCase()) continue
+    if (node.props.some(p => p.type === 7 && p.name === 'bind' && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || p.arg.content === attr))) continue
+    const prop = node.props.find(p => p.type === 6 && p.name === attr)
+    const current = prop?.type === 6 ? prop.value?.content ?? '' : ''
+    const target = node.props.find(p => p.type === 6 && p.name === 'label')
+    if (change.target && (target?.type !== 6 || target.value?.content !== change.target)) continue
+    if (field !== 'pulse' && current !== from) continue
+    let next = value
+    if (field === 'color' || field === 'pulse') {
+      if (component !== 'B24Button') throw new Error('Изменить можно только кнопку.')
+      if (field === 'color') next = colors.get(value) ?? ''
+      else {
+        const tokens = new Set(current.split(/\s+/).filter(Boolean))
+        if (value === 'on') tokens.add('motion-safe:animate-pulse')
+        else if (value === 'off') tokens.delete('motion-safe:animate-pulse')
+        else throw new Error('Неизвестная анимация.')
+        next = [...tokens].join(' ')
+      }
+    }
+    if ((!next && field !== 'pulse') || /[{}]/.test(next)) throw new Error('Укажите обычный текст.')
+    const escaped = next.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    const start = prop?.loc.start.offset ?? node.loc.start.offset + 1 + node.tag.length
+    edits.push(code.slice(0, start) + (prop ? '' : ' ') + attr + '="' + escaped + '"' + code.slice(prop?.loc.end.offset ?? start))
+  }
+  if (edits.length !== 1) throw new Error('Не удалось однозначно выбрать элемент. Уточните подпись или измените привязку в редакторе.')
+  return edits[0]!
+}
+
+type ElementNode = Extract<ReturnType<typeof template>['root']['children'][number], { type: 1 }>
+
+function locate(root: ReturnType<typeof template>['root'], target: Pick<Operation, 'component' | 'index' | 'target'>) {
+  const queue = [...root.children]
+  const matches: ElementNode[] = []
+  for (const node of queue) {
+    if (node.type !== 1) continue
+    queue.push(...node.children)
+    if (node.tag.replaceAll('-', '').toLowerCase() !== target.component.toLowerCase()) continue
+    if (target.target && !node.props.some(p => p.type === 6 && p.name === 'label' && p.value?.content === target.target)) continue
+    matches.push(node)
+  }
+  matches.sort((a, b) => a.loc.start.offset - b.loc.start.offset)
+  const node = matches[target.index ?? 0]
+  if (!node || (target.index === undefined && matches.length !== 1)) throw new Error('Уточните номер компонента или подпись.')
+  return node
+}
+
+// Migrate only the two legacy labels on a single unambiguous opening tag.
+// The model never supplies a handler. Rebuild a literal local toast or decline.
+function promoActions(compiler: Compiler, code: string, node: ElementNode, root: ReturnType<typeof template>['root']) {
+  const invalid = () => new Error('Для переноса нужны две статические подписи, без готовых действий. Поддерживается только локальный тост с текстовым заголовком.')
+  if (node.isSelfClosing || node.children.some(child => child.type === 1 && child.tag === 'template')) throw invalid()
+  const edits: typeof node.props = []
+  let primary = ''
+  let secondary = ''
+  let toast = ''
+  const safe = (value: string) => {
+    if (!value.trim() || /[<>{}"'&\\\n\r]/.test(value)) throw invalid()
+    return value
+  }
+  for (const prop of node.props) {
+    if (prop.type === 6) {
+      if (prop.name === 'primary-label') primary = safe(prop.value?.content ?? '')
+      else if (prop.name === 'secondary-label') secondary = safe(prop.value?.content ?? '')
+      else if (/^(?:actions|onPrimary|onSecondary|primaryLabel|secondaryLabel|v-slot)$/i.test(prop.name)) throw invalid()
+      else continue
+    } else {
+      if (prop.name === 'model' && prop.arg?.type === 4 && prop.arg.isStatic && prop.arg.content === 'open') continue
+      if (prop.name === 'bind' && prop.arg?.type === 4 && prop.arg.isStatic && prop.arg.content === 'b24ui' && !prop.modifiers.length) continue
+      if (prop.name !== 'on' || prop.arg?.type !== 4 || !prop.arg.isStatic || prop.arg.content !== 'primary'
+        || prop.modifiers.length || prop.exp?.type !== 4 || toast) throw invalid()
+      const title = /^toast\.add\(\s*\{\s*title\s*:\s*(['"])([^'"]+)\1\s*\}\s*\)\s*;?$/.exec(prop.exp.content.trim())?.[2]
+      const { descriptor } = template(compiler, code)
+      const block = descriptor.scriptSetup
+      if (!title || !block || descriptor.script || !root.children.includes(node)) throw invalid()
+      const statements = compiler.babelParse(block.content, { sourceType: 'module', plugins: ['typescript'] }).program.body
+      const declared = statements.some(s => s.type === 'VariableDeclaration' && s.kind === 'const'
+        && s.declarations.some(d => d.id.type === 'Identifier' && d.id.name === 'toast'
+          && d.init?.type === 'CallExpression' && d.init.callee.type === 'Identifier'
+          && d.init.callee.name === 'useToast' && !d.init.arguments.length))
+      if (!declared) throw invalid()
+      toast = 'toast.add({ title: \'' + safe(title) + '\' }); '
+    }
+    edits.push(prop)
+  }
+  if (!primary || !secondary) throw invalid()
+  const closeTag = node.loc.source.lastIndexOf('</')
+  if (closeTag < 0) throw invalid()
+  const position = node.loc.start.offset + closeTag
+  const slot = [
+    '<template #actions="{ close }">',
+    '      <B24Button label="' + primary + '" @click="' + toast + 'close()" />',
+    '      <B24Button label="' + secondary + '" color="air-secondary-no-accent" @click="close()" />',
+    '    </template>'
+  ].join('\n')
+  let next = code.slice(0, position) + '  ' + slot + '\n  ' + code.slice(position)
+  for (const prop of edits.reverse()) next = next.slice(0, prop.loc.start.offset).trimEnd() + next.slice(prop.loc.end.offset)
+  return next
+}
+
+function operate(compiler: Compiler, code: string, operation: Operation, reviewBase?: string): string {
+  const { root } = template(compiler, code)
+  const node = locate(root, operation)
+  const { start, end, source } = node.loc
+  const replace = (a: number, b: number, value: string) => code.slice(0, a) + value + code.slice(b)
+  switch (operation.op) {
+    case 'promoActions':
+      if (operation.component !== 'B24PromoModal') throw new Error('Нужен B24PromoModal.')
+      return promoActions(compiler, code, node, root)
+    case 'convert': {
+      const name = operation.to?.component
+      if (!((operation.component === 'B24Input' && name === 'B24Textarea') || (operation.component === 'B24Textarea' && name === 'B24Input'))
+        || !node.isSelfClosing || node.props.some((prop) => {
+        if (prop.type === 7 && prop.name === 'model') return !!prop.arg || !!prop.modifiers.length
+        if (prop.type === 7 && prop.name === 'on' && prop.arg?.type === 4 && prop.arg.isStatic) return !['focus', 'blur', 'update:modelValue'].includes(prop.arg.content)
+        const key = prop.type === 6 ? prop.name : prop.name === 'bind' && prop.arg?.type === 4 && prop.arg.isStatic ? prop.arg.content : ''
+        return !['class', 'id', 'name', 'placeholder', 'disabled', 'required', 'aria-label', 'modelValue', 'model-value'].includes(key)
+      })) throw new Error('Нужен одиночный Input или Textarea с совместимыми атрибутами и v-model без модификаторов.')
+      return replace(start.offset + 1, start.offset + 1 + node.tag.length, name)
+    }
+    case 'adapt': {
+      if (operation.component === 'B24PromoModal') {
+        const custom = (el: ElementNode) => el.props.some(p => p.type === 7 && p.name === 'slot'
+          && (p.arg?.type !== 4 || !p.arg.isStatic || p.arg.content === 'character'))
+        if (custom(node) || node.children.some(c => c.type === 1 && custom(c))) throw new Error('Измените размер иллюстрации внутри слота character.')
+        if (node.props.some(p => p.type === 6 ? p.name === 'b24ui' : p.name === 'bind' && (p.arg?.type !== 4 || !p.arg.isStatic || p.arg.content === 'b24ui'))) throw new Error('У окна уже настроены стили. Сохраните их при ручной правке.')
+        const pos = start.offset + 1 + node.tag.length
+        return replace(pos, pos, ' :b24ui="{ character: \'w-24 md:w-64\' }"')
+      }
+      const icon = operation.component === 'B24Icon'
+      if (!icon && operation.component !== 'B24Button') throw new Error('Неподдерживаемый компонент.')
+      if (node.props.some(prop => prop.type === 7 && prop.name === 'bind' && (prop.arg?.type !== 4 || !prop.arg.isStatic || prop.arg.content === 'class'))) throw new Error('Сохраните динамические классы.')
+      const attr = node.props.find(prop => prop.type === 6 && prop.name === 'class')
+      const tokens = attr?.type === 6 ? attr.value?.content.split(/\s+/) ?? [] : []
+      const extra = icon ? ['size-20', 'md:size-32', 'max-w-full'] : ['w-full', 'sm:w-auto', 'max-w-full']
+      const keep = tokens.filter(t => t && !(icon ? /^(?:(?:sm|md|lg|xl|2xl):)?(?:size|w|h|max-w)-/ : /^(?:(?:sm|md|lg|xl|2xl):)?(?:w|max-w)-/).test(t))
+      const attributes: Record<string, string> = { class: 'class="' + [...keep, ...extra].join(' ').replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '"' }
+      if (icon) attributes.size = 'size=""'
+      return operate(compiler, code, { ...operation, op: 'set', attributes })
+    }
+    case 'remove': return replace(start.offset, end.offset, '')
+    case 'move': {
+      const destination = locate(root, operation.to!)
+      const containers = [root.children]
+      for (const children of containers) {
+        for (const child of children) {
+          if (child.type === 1) containers.push(child.children)
+        }
+      }
+      if (!containers.some(children => children.includes(node) && children.includes(destination))) throw new Error('Перенос возможен только внутри одного родителя.')
+      const offset = destination.loc.start.offset
+      if (offset >= start.offset && offset < end.offset) throw new Error('Нельзя перенести внутрь себя.')
+      const position = offset < start.offset ? offset : offset - source.length
+      const rest = replace(start.offset, end.offset, '')
+      return rest.slice(0, position) + source + '\n' + rest.slice(position)
+    }
+    case 'set': {
+      if (reviewBase !== undefined) {
+        // Never patch the opening tag of an untouched neighbour, including
+        // when the first edit shifted the indices by inserting another node.
+        const last = node.props.at(-1)?.loc.end.offset ?? start.offset + node.tag.length + 1
+        if (reviewBase.includes(code.slice(start.offset, last))) throw new Error('Элемент вне области правки.')
+      }
+      const patches = Object.entries(operation.attributes!).map(([name, value]) => {
+        const existing = node.props.filter((prop) => {
+          if (prop.type === 6) return prop.name.replaceAll('-', '').toLowerCase() === name.replaceAll('-', '').toLowerCase()
+          if (!['bind', 'on', 'model'].includes(prop.name)) return false
+          if (prop.name === 'model' && !prop.arg) return name === 'modelValue'
+          if (!prop.arg || prop.arg.type !== 4 || !prop.arg.isStatic) throw new Error('Динамические аргументы требуют ручной проверки.')
+          const field = (prop.name === 'on' ? '@' : '') + prop.arg.content
+          return field.replaceAll('-', '').toLowerCase() === name.replaceAll('-', '').toLowerCase()
+        })
+        if (reviewBase !== undefined && existing.length) throw new Error('Самопроверка не заменяет существующие атрибуты.')
+        const prop = existing[0]
+        const expr = prop?.type === 7 && prop.exp?.type === 4 ? prop.exp.content : ''
+        const managed = /^play_[a-zA-Z]\w*$/.test(expr) && code.includes('const ' + expr + ' = playRef(')
+        const action = prop?.type === 7 && prop.name === 'on' && compiler.babelParse(expr).program.body.every(({ start, end }) => {
+          const statement = expr.slice(start!, end!).replace(/;$/, '')
+          const match = /^(play_[a-zA-Z]\w*)/.exec(statement)
+          if (!match || !code.includes('const ' + match[1] + ' = playRef(')) return false
+          const rest = statement.slice(match[0].length)
+          if (rest.startsWith(' = ')) return rest === ' = !' + match[1] || isLiteral(rest.slice(3))
+          return rest.startsWith('.push({ ') && rest.endsWith(' })') && rest.slice(8, -3).split(', ').every(pair => /^[a-zA-Z]\w*: String\(play_[a-zA-Z]\w* \?\? ''\)$/.test(pair))
+        })
+        if (existing.length > 1 || (prop?.type === 7 && !(prop.name === 'bind' && isLiteral(expr)) && !managed && !action)) throw new Error('Существующую привязку или событие нужно проверить вручную.')
+        const pos = prop?.loc.start.offset ?? start.offset + node.tag.length + 1
+        if (operation.component === 'B24Icon' && name === 'size' && value === 'size=""') {
+          if (prop?.type === 6 && prop.name !== 'size') throw new Error('Неоднозначный атрибут размера.')
+          if (prop?.type === 7 && (prop.name !== 'bind' || prop.arg?.type !== 4 || prop.arg.content !== 'size' || !isLiteral(expr))) throw new Error('Сохраните привязку размера иконки.')
+          return { pos, end: prop?.loc.end.offset ?? pos, value: '' }
+        }
+        return { pos, end: prop?.loc.end.offset ?? pos, value: prop ? value : ' ' + value }
+      })
+      for (const patch of patches.sort((a, b) => b.pos - a.pos)) code = replace(patch.pos, patch.end, patch.value)
+      return code
+    }
+    case 'insert':
+    case 'slot': {
+      let content = operation.content!
+      const replaceEditor = operation.component === 'B24Editor' && operation.op === 'slot' && operation.slot === 'default'
+      if (operation.component === 'B24Editor' && (replaceEditor || content.includes(':editor="editor"'))) {
+        const scoped = node.props.find(prop => prop.type === 7 && prop.name === 'slot')
+        const hasEditor = (text: string) => /^\{\s*(?:handlers\s*,\s*)?editor(?:\s*,\s*handlers)?\s*(?:,\s*)?\}$/.test(text)
+        for (const child of node.children) {
+          if (child.type !== 1 || child.tag !== 'template') continue
+          const slot = child.props.find(p => p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.content === 'default')
+          if (slot?.type !== 7) continue
+          if (!slot.exp) {
+            const pos = slot.loc.end.offset
+            return operate(compiler, replace(pos, pos, '="{ editor }"'), operation)
+          }
+          if (slot.exp.type !== 4 || !hasEditor(slot.exp.content)) throw new Error('Проверьте область видимости editor.')
+          if (child.isSelfClosing) return replace(child.loc.end.offset - 2, child.loc.end.offset, '>\n' + content + '\n</template>')
+          const at = child.loc.start.offset + child.loc.source.lastIndexOf('</')
+          const from = replaceEditor ? child.children[0]?.loc.start.offset ?? at : at
+          return replace(from, at, '\n' + content + '\n')
+        }
+        if (!scoped) {
+          const position = start.offset + node.tag.length + 1
+          const updated = replace(position, position, ' v-slot="{ editor }"')
+          return operate(compiler, updated, operation)
+        }
+        if (scoped.type !== 7 || scoped.exp?.type !== 4 || !hasEditor(scoped.exp.content)) throw new Error('Проверьте область видимости editor.')
+      }
+      if (replaceEditor && !node.isSelfClosing) {
+        const at = start.offset + source.lastIndexOf('</')
+        return replace(node.children[0]?.loc.start.offset ?? at, at, '\n' + content + '\n')
+      }
+      if (operation.op === 'slot' && !replaceEditor) {
+        const child = node.children.find(c => c.type === 1 && c.tag === 'template' && c.props.some(p => p.type === 7 && p.name === 'slot' && p.arg?.type === 4 && p.arg.isStatic && p.arg.content === operation.slot))
+        if (operation.checkItem && !child) {
+          const items = node.props.find(p => p.type === 7 && p.name === 'bind' && p.arg?.type === 4 && p.arg.content === 'items')
+          const raw = items?.type === 7 && items.exp?.type === 4 ? items.exp.content : ''
+          const statement = compiler.babelParse(raw).program.body[0]
+          const list = statement?.type === 'ExpressionStatement' && statement.expression
+          if (!list || list.type !== 'ArrayExpression' || !list.elements.some(item => item?.type === 'ObjectExpression'
+            && item.properties.some(p => p.type === 'ObjectProperty' && !p.computed
+              && ((p.key.type === 'Identifier' && p.key.name === 'slot') || (p.key.type === 'StringLiteral' && p.key.value === 'slot'))
+              && p.value.type === 'StringLiteral' && p.value.value === operation.slot))) throw new Error('В items нет такого слота.')
+        }
+        content = `<template #${operation.slot}>\n${content}\n</template>`
+        if (child) return replace(child.loc.start.offset, child.loc.end.offset, content)
+      }
+      if (node.isSelfClosing) return replace(end.offset - 2, end.offset, `>\n${content}\n</${node.tag}>`)
+      const pos = start.offset + source.lastIndexOf('</')
+      return replace(pos, pos, '\n' + content + '\n')
+    }
+  }
+}
+
+function isLiteral(text: string) {
+  try {
+    JSON.parse(text)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function addState(compiler: Compiler, code: string, declarations: string[]) {
+  const { descriptor } = template(compiler, code)
+  const block = descriptor.scriptSetup
+  if (block?.src || block?.attrs.generic || (block && !['ts', 'js', undefined].includes(block.lang))) throw new Error('Нужен обычный script setup.')
+  const prelude = 'import { ref as playRef } from \'vue\''
+  const imported = block && compiler.babelParse(block.content, { sourceType: 'module', plugins: ['typescript'] }).program.body.some(statement =>
+    statement.type === 'ImportDeclaration' && statement.source.value === 'vue' && statement.importKind !== 'type'
+    && statement.specifiers.some(spec => spec.type === 'ImportSpecifier' && spec.importKind !== 'type' && spec.imported.type === 'Identifier' && spec.imported.name === 'ref' && spec.local.name === 'playRef'))
+  const state = [...(imported ? [] : [prelude]), ...declarations].join('\n')
+  if (!block) return `<script setup${descriptor.script?.lang === 'ts' ? ' lang="ts"' : ''}>\n${state}\n</script>\n${code}`
+  const offset = block.loc.start.offset
+  return code.slice(0, offset) + '\n' + state + '\n' + code.slice(offset)
+}
+
+export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
+  if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions') && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Замена поля или действий выполняется отдельной операцией.')
+  if (selected) {
+    const { root } = template(compiler, before)
+    const node = locate(root, selected)
+    const op = result.ops?.[0]
+    if (node.loc.start.offset !== selected.offset || result.append || result.code || result.declarations?.length
+      || (result.ops?.length ?? 0) + (result.changes?.length ?? 0) !== 1
+      || (op && (!['set', 'convert', 'adapt', 'promoActions'].includes(op.op) || op.component !== selected.component
+        || (op.target && !node.props.some(p => p.type === 6 && p.name === 'label' && p.value?.content === op.target))
+        || (op.index !== undefined && op.index !== selected.index)))) {
+      throw new Error('Нужна одна точечная правка выбранного компонента.')
+    }
+    if (op) result = { ops: [{ ...op, index: selected.index, target: undefined }] }
+  }
+  let code = result.code ?? before
+  for (const change of result.changes ?? []) code = patch(compiler, code, change, selected)
+  for (const operation of result.ops ?? []) code = operate(compiler, code, operation, reviewBase)
+  if (result.declarations) code = addState(compiler, code, result.declarations)
+  if (result.append) {
+    const { block } = template(compiler, code)
+    const end = block.loc.end.offset
+    const prefix = code.slice(0, end)
+    code = block.content === '' && prefix.endsWith('/>')
+      ? prefix.slice(0, -2) + '>\n' + result.append + '\n</template>' + code.slice(end)
+      : prefix + '\n' + result.append + '\n' + code.slice(end)
+  }
+  if (code === before) throw new Error('В примере уже есть эти изменения.')
+  template(compiler, code)
+  return code
+}
+
+// Follow up on one offer in prose, never on quoted code or a choice of alternatives.
+export function playOffer(message: string) {
+  if (/`{4}|~{3}/.test(message)) return
+  const prose = message.split('```').filter((_, i) => i % 2 === 0).join('\n')
+  const offers = prose.split(/\r?\n|[.!?]\s+/)
+    .map(line => line.trim().replace(/^(?:[-•]|\d+\))\s+/, ''))
+    .filter(line => /^(?:предлагаю|могу) (?:добавить|исправить|заменить|увеличить|уменьшить|обновить|поменять|изменить|убрать|нарисовать|собрать|создать|перенести|настроить|сделать) /i.test(line))
+  if (offers.length !== 1 || /\s(?:или|либо)\s/i.test(offers[0]!) || offers[0]!.length > 1500) return
+  return offers[0]
+}
+
+export function difference(before: string, after: string) {
+  const a = before.split('\n')
+  const b = after.split('\n')
+  let start = 0
+  while (start < a.length && a[start] === b[start]) start++
+  while (a.length > start && b.length > start && a.at(-1) === b.at(-1)) {
+    a.pop()
+    b.pop()
+  }
+  return [...a.slice(start).map(line => '- ' + line), ...b.slice(start).map(line => '+ ' + line)].join('\n')
+}

@@ -1,9 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
-import { withoutTrailingSlash } from 'ufo'
+import { withoutBase, withoutTrailingSlash } from 'ufo'
+import { buildAir } from './utils/buildAir'
+import { playInventory } from './utils/playInventory'
 import remarkHeadingId from './utils/remark-heading-id'
 
 const { resolve } = createResolver(import.meta.url)
+const inventory = playInventory(resolve('../src/runtime/components'))
 
 /**
  * Подсветка кода: светлая тема — github-light-high-contrast (контраст ≥ 4,5:1 на фоне блока и
@@ -136,6 +140,7 @@ const pages = [
   '/docs/components/drawer/',
   '/docs/components/dropdown-menu/',
   '/docs/components/modal/',
+  '/docs/components/promo-modal/',
   '/docs/components/popover/',
   '/docs/components/slideover/',
   '/docs/components/toast/',
@@ -384,6 +389,25 @@ export default defineNuxtConfig({
     // Чат «Спросить AI» (docs/server/api/ai.post.ts). Ключ — только на сервере: NUXT_DEEPSEEK_API_KEY.
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
+    playAiEnabled: true,
+    playModel: '',
+    playSkills: {
+      screens: {
+        office: readFileSync(resolve('server/play/office.vue.txt'), 'utf8'),
+        table: readFileSync(resolve('server/play/table.vue.txt'), 'utf8'),
+        catalog: readFileSync(resolve('server/play/catalog.vue.txt'), 'utf8')
+      },
+      air: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),
+      nuxt: readFileSync(resolve('../skills/b24-ui-nuxt/SKILL.md'), 'utf8')
+        .split('## Основные правила')[1]?.split('## ')[0]?.split('\n').filter(line => /^[245]\./.test(line)).join('\n') ?? '',
+      review: readFileSync(resolve('../skills/b24-ui-design-review/references/checklist.md'), 'utf8')
+        .split(/^## /m).filter(section => /^(?:0[аб]|[1-9]|10)\. /.test(section))
+        .flatMap(section => section.split(/^- \[ \] /m).slice(1).map(check => check.split('\n\n')[0]?.replace(/\s+/g, ' ').trim()))
+        .join('\n')
+    },
+    playComponentNames: Object.keys(inventory).map(name => name.replace(/^B24/, '')),
+    playInventory: inventory,
+    playVisionEnabled: true,
     deepseekModel: 'deepseek-chat', // NUXT_DEEPSEEK_MODEL
     deepseekBaseUrl: 'https://api.deepseek.com', // NUXT_DEEPSEEK_BASE_URL, нужен только для проверок на заглушке
     public: {
@@ -408,6 +432,8 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    // The isolated preview imports only public Play assets without credentials.
+    '/play/**': { headers: { 'access-control-allow-origin': '*' } },
     '/templates/preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
     '/api/template-preview/**': { prerender: false, headers: { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } },
     '/api/navigation.json': { prerender: true },
@@ -503,6 +529,8 @@ export default defineNuxtConfig({
       maxAge: 60 * 60 * 24
     }],
     prerender: {
+      // Песочницу собирает docs:play. Nuxt не должен пререндерить ссылки на её предпросмотр.
+      ignore: [route => withoutBase(route, baseUrl).startsWith('/play/')],
       autoSubfolderIndex: false
     },
     // Прокси на сервере не сжимает ответы: страница компонента уходила как

@@ -3,24 +3,31 @@ import type { ToolUIPart, DynamicToolUIPart } from 'ai'
 import { DefaultChatTransport, isToolUIPart, isReasoningUIPart, isTextUIPart, getToolName } from 'ai'
 import { useChat as useAIChat } from '@ai-sdk/vue'
 import { useMemoize } from '@vueuse/core'
-import type { ChatPromptQueueItem, IconProp } from '@bxshefby/b24ui-nuxt'
+import type { IconProp } from '@bxshefby/b24ui-nuxt'
 import { getTextFromMessage, isPartStreaming, isToolStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
 import type { DocsChatMessage } from '~~/server/api/ai.post'
 import { devRequestFromPart } from '~~/shared/devRequest'
+import { isPromoPlaygroundAnswer } from '../../utils/promo-playground'
+import { findPromoScenario } from '../../utils/promo-scenarios'
 
 const input = ref('')
+const maxPromptLength = 2000
 
 const config = useRuntimeConfig()
 const toast = useToast()
 const { track } = useAnalytics()
-const { open, messages, pending, currentPage, draft } = useChat()
+const { open, messages, queue, currentPage, draft } = useChat()
 
-// Вопрос из ссылки `?ask=` — в поле ввода, без отправки (#139)
+// Вопрос из ссылки или промпт — в поле ввода, без отправки.
 watch(draft, (value) => {
-  if (value) {
-    input.value = value
-    draft.value = ''
+  if (!value) return
+
+  if (!value.append || !input.value.trim()) {
+    input.value = value.text
+  } else if (!input.value.includes(value.text)) {
+    input.value = `${input.value}\n\n${value.text}`
   }
+  draft.value = null
 }, { immediate: true })
 const { framework } = useFrameworks()
 
@@ -35,10 +42,60 @@ const panelOpen = computed({
   set: (value: boolean) => (open.value = value)
 })
 
+const minChatWidth = 25
+const maxChatWidth = 50
+const chatWidth = ref(34)
+const chatSurface = 'bg-(--ui-color-gray-02) dark:bg-(--ui-color-base-black-fixed)'
+const dragging = ref(false)
+let dragStart = { x: 0, width: 0 }
+
+function setChatWidth(width: number) {
+  chatWidth.value = Math.min(maxChatWidth, Math.max(minChatWidth, width))
+}
+
+function startResize(event: PointerEvent) {
+  if (!event.isPrimary || event.button !== 0) return
+
+  const handle = event.currentTarget as HTMLElement
+  handle.focus()
+  handle.setPointerCapture(event.pointerId)
+  dragStart = { x: event.clientX, width: chatWidth.value }
+  dragging.value = true
+}
+
+function resizeChat(event: PointerEvent) {
+  const handle = event.currentTarget as HTMLElement
+  if (!handle.hasPointerCapture(event.pointerId)) return
+
+  const direction = getComputedStyle(handle).direction === 'rtl' ? 1 : -1
+  setChatWidth(dragStart.width + direction * (event.clientX - dragStart.x) / window.innerWidth * 100)
+}
+
+function resizeChatWithKey(event: KeyboardEvent) {
+  const handle = event.currentTarget as HTMLElement
+  const rtl = getComputedStyle(handle).direction === 'rtl'
+  const step = event.shiftKey ? 5 : 1
+  const widths = {
+    ArrowLeft: chatWidth.value + (rtl ? -step : step),
+    ArrowRight: chatWidth.value + (rtl ? step : -step),
+    Home: minChatWidth,
+    End: maxChatWidth
+  }
+  const width = widths[event.key as keyof typeof widths]
+  if (typeof width !== 'number') return
+
+  event.preventDefault()
+  setChatWidth(width)
+}
+
+watch(panelOpen, (value) => {
+  if (!value) dragging.value = false
+})
+
 let _skipSync = false
 
 const { messages: chatMessages, status, sendMessage, regenerate, stop, clearError } = useAIChat<DocsChatMessage>({
-  messages: messages.value,
+  messages: [...messages.value],
   transport: new DefaultChatTransport<DocsChatMessage>({
     api: `${config.public.baseUrl}/api/ai`,
     body: () => ({ framework: framework.value })
@@ -60,43 +117,48 @@ const { messages: chatMessages, status, sendMessage, regenerate, stop, clearErro
       duration: 0
     })
   },
-  onFinish: () => {
+  onFinish: ({ message, messages: history, isAbort, isError, finishReason }) => {
     _skipSync = true
-    messages.value = chatMessages.value
+    if (!isAbort && !isError && finishReason !== 'interrupted' && !message.parts.some(isTextUIPart) && promoScenarioFor(message)) {
+      const reply: DocsChatMessage = { ...message, parts: [...message.parts, { type: 'text', text: '' }] }
+      chatMessages.value = [...history.filter(entry => entry.id !== reply.id), reply]
+    }
+    messages.value = [...chatMessages.value]
     nextTick(() => {
       _skipSync = false
     })
   }
 })
 
-const canClear = computed(() => messages.value.length > 0)
+const canClear = computed(() => chatMessages.value.length > 0)
 
-// Сообщения, отправленные во время ответа, ждут здесь: `B24ChatPrompt` ставит отправку в очередь, пока чат занят,
-// а AI SDK иначе начал бы второй запрос рядом с текущим. Вопрос в очереди помнит страницу, с которой его задали.
-const queue = ref<ChatPromptQueueItem[]>([])
+const busy = computed(() => status.value === 'submitted' || status.value === 'streaming')
 
 watch(() => queue.value.length, () => {
   for (const item of queue.value) {
     item.currentPage ??= currentPage.value
   }
-})
+
+  if (!busy.value) sendNext()
+}, { immediate: true })
 
 function send(text: string, page: string) {
   track('AI Chat Message Sent')
 
-  sendMessage({ text, metadata: { currentPage: page } })
+  // Готовое текстовое сообщение переводит SDK в submitted без ожидания обработки файлов.
+  sendMessage({ role: 'user', parts: [{ type: 'text', text }], metadata: { currentPage: page } })
 }
 
 function sendNext() {
   const next = queue.value.shift()
   if (next) {
-    send(next.text.trim(), next.currentPage)
+    send(next.text.trim(), next.currentPage ?? currentPage.value)
   }
 }
 
 function onSubmit() {
   const text = input.value.trim()
-  if (!text) {
+  if (!text || dictating.value) {
     return
   }
 
@@ -119,35 +181,10 @@ function onSend() {
   }
 }
 
-// Синхронизация внешних сообщений (поиск → чат, «Объяснить с AI») с экземпляром чата.
-// Если последнее — от пользователя, ответ запрашивается автоматически.
-// _skipSync не даёт циклу замкнуться, когда onFinish пишет обратно в общий ref.
+// Запись из другой вкладки обновляет историю, но не отправляет вопрос
+// и не подменяет сообщения, пока эта вкладка получает ответ.
 watch(messages, (newMessages) => {
-  if (_skipSync) return
-
-  // Вопрос из палитры поиска во время ответа ждёт в очереди: синхронизация перезапустила бы ответ на полуслове
-  const last = newMessages.at(-1)
-  if (last?.role === 'user' && (status.value === 'submitted' || status.value === 'streaming')) {
-    pending.value = false
-    queue.value.push({ text: getTextFromMessage(last), currentPage: last.metadata?.currentPage ?? currentPage.value })
-    return
-  }
-
-  chatMessages.value = newMessages
-  if (chatMessages.value.at(-1)?.role === 'user') {
-    pending.value = false
-    regenerate()
-  }
-})
-
-// Вопрос, заданный до создания панели (первое открытие из поиска или «Объяснить с AI»), уже лежит в
-// начальных сообщениях, и наблюдатель выше его прихода не видел. Только он: висящий вопрос пользователя
-// из прошлой сессии не должен уходить сам при каждой загрузке.
-onMounted(() => {
-  if (pending.value) {
-    pending.value = false
-    regenerate()
-  }
+  if (!_skipSync && !busy.value) chatMessages.value = [...newMessages]
 })
 
 type ToolPart = ToolUIPart | DynamicToolUIPart
@@ -205,9 +242,10 @@ function devRequestOf(part: ToolPart) {
   return devRequestFromPart(getToolName(part), part)
 }
 
-const busy = computed(() => status.value === 'submitted' || status.value === 'streaming')
+const { isAvailable: dictationAvailable, dictating, isStopping: dictationStopping, toggle: toggleDictation, message: dictationMessage } = useChatDictation(input, computed(() => panelOpen.value && !busy.value), maxPromptLength)
 
 function askQuestion(question: string) {
+  if (dictating.value) return
   input.value = question
   onSubmit()
 }
@@ -243,6 +281,12 @@ const suggestions = [
   }
 ]
 
+function promoScenarioFor(message: DocsChatMessage) {
+  const index = chatMessages.value.findIndex(entry => entry.id === message.id)
+  const request = chatMessages.value.slice(0, index === -1 ? undefined : index).findLast(entry => entry.role === 'user')
+  return request && findPromoScenario(getTextFromMessage(request))
+}
+
 function clearMessages() {
   if (status.value === 'streaming' || status.value === 'submitted') {
     stop()
@@ -257,14 +301,42 @@ function clearMessages() {
 
 <template>
   <B24Sidebar
+    id="docs-chat-sidebar"
     v-model:open="panelOpen"
     side="right"
     title="Спросить AI"
     rail
     breakpoint="xl"
-    :style="{ '--sidebar-width': '26rem' }"
-    :b24ui="{ root: 'vsk-chat base-mode bg-(--ui-color-gray-02) dark:bg-(--ui-color-base-black-fixed)', header: '', body: 'scrollbar-thin scrollbar-transparent custom-scrollbar-transparent', actions: 'gap-0.5' }"
+    :style="{ '--sidebar-width': `${chatWidth}vw` }"
+    :transition="!dragging"
+    :b24ui="{
+      root: `vsk-chat base-mode ${chatSurface}`,
+      body: `p-0 scrollbar-thin scrollbar-transparent custom-scrollbar-transparent ${chatSurface}`,
+      actions: 'gap-0.5'
+    }"
   >
+    <template #rail="{ state }">
+      <div
+        v-if="state === 'expanded'"
+        role="separator"
+        tabindex="0"
+        aria-label="Ширина бокового чата"
+        aria-controls="docs-chat-sidebar"
+        aria-orientation="vertical"
+        :aria-valuemin="minChatWidth"
+        :aria-valuemax="maxChatWidth"
+        :aria-valuenow="Math.round(chatWidth)"
+        :aria-valuetext="`${Math.round(chatWidth)}% ширины окна`"
+        class="absolute inset-y-0 start-0 z-20 flex w-4 -translate-x-1/2 touch-none cursor-col-resize select-none items-center justify-center outline-hidden hover:bg-(--ui-color-divider-default) focus-visible:bg-(--ui-color-divider-default) rtl:translate-x-1/2"
+        @pointerdown="startResize"
+        @pointermove="resizeChat"
+        @lostpointercapture="dragging = false"
+        @keydown="resizeChatWithKey"
+      >
+        <span aria-hidden="true" class="h-8 w-1 rounded-full bg-(--ui-color-divider-accent)" />
+      </div>
+    </template>
+
     <template #actions>
       <B24Tooltip v-if="canClear" text="Очистить беседу">
         <B24Button
@@ -314,10 +386,10 @@ function clearMessages() {
         :messages="chatMessages"
         :status="status"
         compact
-        class="px-0 gap-2"
+        class="px-4 pt-4 gap-2"
         :user="{ variant: 'message', b24ui: { container: 'max-w-full' } }"
         :assistant="{ variant: 'system', b24ui: { container: 'max-w-full' } }"
-        :b24ui="{ footer: 'py-4 before:absolute before:inset-x-0 before:bottom-0 before:h-4 before:bg-(--ui-color-gray-02) dark:before:bg-(--ui-color-base-black-fixed)' }"
+        :b24ui="{ footer: `-mx-4 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] ${chatSurface}` }"
       >
         <template v-if="!chatMessages.length" #default>
           <div class="flex flex-col gap-6">
@@ -338,7 +410,7 @@ function clearMessages() {
           </div>
         </template>
 
-        <template #part="{ part, message, streaming }">
+        <template #part="{ part, index, message, streaming }">
           <B24ChatReasoning
             v-if="isReasoningUIPart(part)"
             :text="part.text"
@@ -352,11 +424,17 @@ function clearMessages() {
             />
           </B24ChatReasoning>
 
-          <ChatMarkdown
-            v-else-if="isTextUIPart(part) && part.text.length > 0 && message.role === 'assistant'"
-            :value="part.text"
-            :streaming="isPartStreaming(part, streaming)"
-          />
+          <template v-else-if="isTextUIPart(part) && message.role === 'assistant'">
+            <template v-if="promoScenarioFor(message) || isPromoPlaygroundAnswer(getTextFromMessage(message))">
+              <ChatAnswer
+                v-if="index === message.parts.findIndex(isTextUIPart)"
+                :value="getTextFromMessage(message)"
+                :streaming="streaming"
+                :scenario="promoScenarioFor(message)"
+              />
+            </template>
+            <ChatMarkdown v-else-if="part.text" :value="part.text" :streaming="isPartStreaming(part, streaming)" />
+          </template>
 
           <ChatDevRequest
             v-else-if="isToolUIPart(part) && devRequestOf(part)"
@@ -385,7 +463,8 @@ function clearMessages() {
             size="sm"
             autofocus
             :rows="2"
-            maxlength="2000"
+            :maxlength="maxPromptLength"
+            :disabled="dictating"
             :b24ui="{
               root: '',
               body: '*:p-0! *:rounded-none! *:text-base!'
@@ -394,14 +473,30 @@ function clearMessages() {
             @send="onSend"
           >
             <template #footer>
-              <p class="flex-1 text-xs text-dimmed">
-                Ответы формирует AI по документации и могут содержать ошибки.
+              <p role="status" class="flex-1 text-xs text-dimmed">
+                {{ dictationMessage || 'Ответы формирует AI по документации и могут содержать ошибки.' }}
               </p>
+
+              <B24Tooltip
+                v-if="dictationAvailable"
+                :text="dictating ? 'Остановить диктовку' : 'Диктовать. Браузер может передать речь своему сервису распознавания.'"
+              >
+                <B24Button
+                  type="button"
+                  size="sm"
+                  color="air-tertiary"
+                  :icon="dictating ? 'i-bx24-outline-stop-l' : 'i-bx24-outline-microphone-on'"
+                  :aria-label="dictating ? 'Остановить диктовку' : 'Диктовать'"
+                  :disabled="busy || dictationStopping"
+                  class="shrink-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+                  @click="toggleDictation"
+                />
+              </B24Tooltip>
 
               <B24ChatPromptSubmit
                 size="sm"
                 :status="status"
-                :disabled="!input.trim()"
+                :disabled="dictating || !input.trim()"
                 @stop="stop()"
                 @reload="regenerate()"
               />

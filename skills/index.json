@@ -1,6 +1,26 @@
 {
   "skills": [
     {
+      "name": "b24-ui-air",
+      "description": "Сборка и проверка интерфейсов Bitrix24 Air в Play и Vue. Используйте для панелей, каталогов, промо, чата, ролей, расписаний и аналитики звонков.",
+      "files": [
+        "SKILL.md",
+        "references/foundations.md",
+        "references/patterns/accents.md",
+        "references/patterns/call.md",
+        "references/patterns/catalog.md",
+        "references/patterns/company.md",
+        "references/patterns/composer.md",
+        "references/patterns/directory.md",
+        "references/patterns/limits.md",
+        "references/patterns/promo.md",
+        "references/patterns/roles.md",
+        "references/patterns/scenarios.md",
+        "references/patterns/sidepanel.md",
+        "references/patterns/voice.md"
+      ]
+    },
+    {
       "name": "b24-ui-design-review",
       "description": "Проверка интерфейса на @bxshefby/b24ui-nuxt по стандарту качества BX-SHEF — экраны приёмки, раскладка, контраст, цели нажатия, формы, оверлеи, темы. Используйте, когда нужно принять, отревьюить или исправить вёрстку сайта, шаблона или приложения Bitrix24.",
       "files": [
@@ -12,7 +32,7 @@
     },
     {
       "name": "b24-ui-nuxt",
-      "description": "Создание интерфейсов на @bxshefby/b24ui-nuxt v2 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.",
+      "description": "Создание интерфейсов на @bxshefby/b24ui-nuxt v3 — 150+ доступных компонентов Vue с темами на Tailwind CSS. Используйте при создании интерфейсов, форм и раскладок страниц для приложения Bitrix24.",
       "files": [
         "SKILL.md",
         "references/components.md",

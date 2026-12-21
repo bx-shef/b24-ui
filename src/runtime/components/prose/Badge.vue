@@ -22,6 +22,9 @@ import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Badge from '../Badge.vue'
+import type { AvatarProps } from '../Avatar.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseBadgeProps>()
 
@@ -33,10 +36,19 @@ const appConfig = useAppConfig() as ProseBadge['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.badge || {}) }))
+
+const avatarKeys = ['src', 'alt', 'icon', 'text', 'size', 'color', 'class', 'b24ui'] as const satisfies readonly (keyof AvatarProps)[]
+
+function badgeAttrs({ avatar, ...attrs }: Record<string, unknown>) {
+  if (!avatar || typeof avatar !== 'object' || Array.isArray(avatar)) return attrs
+
+  const values = avatar as AvatarProps
+  return { ...attrs, avatar: Object.fromEntries(avatarKeys.filter(key => Object.hasOwn(values, key)).map(key => [key, values[key]])) }
+}
 </script>
 
 <template>
-  <B24Badge color="air-primary" :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <B24Badge color="air-primary" v-bind="badgeAttrs($attrs)" :class="b24ui({ class: [props.b24ui?.base, props.class] })">
     <slot mdc-unwrap="p" />
   </B24Badge>
 </template>

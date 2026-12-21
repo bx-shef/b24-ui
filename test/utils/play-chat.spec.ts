@@ -1,0 +1,357 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
+import PlayChat from '../../playgrounds/repl/src/components/PlayChat.vue'
+
+function mountChat(code: string) {
+  const chat = mount(PlayChat, {
+    props: { code, synchronized: () => true, prepare: async (_: string, result: { code?: string }) => result.code ?? '', initial: true, vision: false, open: true },
+    global: {
+      stubs: {
+        Sidebar: { template: '<aside><slot /></aside>' },
+        ChatPrompt: {
+          props: ['modelValue'],
+          template: `<form @submit.prevent="$emit('submit')"><textarea :value="modelValue" @input="$emit('update:modelValue', $event.target.value)" /><slot name="footer" /></form>`
+        },
+        ChatPromptSubmit: { props: ['disabled', 'status'], template: `<button v-if="status === 'submitted'" type="button" @click="$emit('stop')">Стоп</button><button v-else :disabled="disabled">Отправить</button>` },
+        Button: { props: ['label', 'disabled'], template: '<button :disabled="disabled">{{ label }}</button>' },
+        Select: { template: '<button @click="$emit(\'update:modelValue\', \'10\')">Цель</button>' },
+        Tooltip: true
+      }
+    }
+  })
+  return chat
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+it('explains the current App.vue without sending the draft or applying a replacement', async () => {
+  const code = '<template><B24Input /></template>'
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле ввода', code: '<template />', sources: [{ name: 'B24Input', slug: 'input' }] }))
+  const chat = mountChat(code)
+  try {
+    const button = (label: string) => chat.findAll('button').find(b => (b.text() || b.attributes('aria-label')) === label)!
+    expect(button('Прикрепить скриншот')).toBeUndefined()
+    expect(chat.find('input[type=file]').exists()).toBe(false)
+    await chat.get('textarea').setValue('Черновик')
+    expect(request).not.toHaveBeenCalled()
+    await button('Разобрать пример с AI').trigger('click')
+    await flushPromises()
+    const body = JSON.parse(String(request.mock.calls[0]![1]!.body))
+    expect(body).toMatchObject({ code, explain: true })
+    expect(body.prompt).not.toContain('Черновик')
+    expect(body).not.toHaveProperty('image')
+    expect(chat.get('textarea').element.value).toBe('Черновик')
+    expect(chat.text()).toContain('Поле ввода')
+    expect(chat.get('a').attributes('href')).toBe('../docs/components/input/')
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(chat.find('details').exists()).toBe(false)
+  } finally {
+    chat.unmount()
+    request.mockRestore()
+  }
+})
+
+it('adds only final speech to the draft, never submits and ignores late results after closing', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'))
+  let recognizer = {
+    start: vi.fn(),
+    stop: vi.fn(),
+    abort: vi.fn(),
+    onstart: vi.fn(),
+    onresult: vi.fn(),
+    onend: vi.fn(),
+    onerror: vi.fn()
+  }
+  vi.stubGlobal('SpeechRecognition', vi.fn(function () {
+    recognizer = { ...recognizer }
+    return recognizer
+  }))
+  const chat = mountChat('<template />')
+  try {
+    await chat.get('textarea').setValue('Собери')
+    const button = (label: string) => chat.findAll('button').find(b => (b.text() || b.attributes('aria-label')) === label)!
+    expect(recognizer.start).not.toHaveBeenCalled()
+    await button('Диктовать').trigger('click')
+    expect(recognizer).toMatchObject({ lang: 'ru-RU', continuous: false, interimResults: false })
+    recognizer.onstart()
+    const phrase = { isFinal: true, 0: { transcript: 'кнопку' } }
+    recognizer.onresult({ resultIndex: 0, results: [{ ...phrase, isFinal: false }] })
+    await flushPromises()
+    expect(chat.get('textarea').element.value).toBe('Собери')
+    expect(button('Отправить').element.disabled).toBe(true)
+    await button('Стоп').trigger('click')
+    recognizer.onresult({ resultIndex: 0, results: [phrase] })
+    recognizer.onend()
+    await flushPromises()
+    expect(chat.get('textarea').element.value).toBe('Собери кнопку')
+    await button('Диктовать').trigger('click')
+    const previous = recognizer
+    recognizer.onerror({ error: 'not-allowed' })
+    await flushPromises()
+    expect(chat.text()).toContain('доступ к микрофону')
+    await button('Диктовать').trigger('click')
+    previous.onend()
+    await flushPromises()
+    expect(button('Отправить').element.disabled).toBe(true)
+    recognizer.abort.mockClear()
+    await chat.setProps({ open: false })
+    expect(recognizer.abort).toHaveBeenCalledTimes(1)
+    recognizer.onstart()
+    recognizer.onresult({ resultIndex: 0, results: [phrase] })
+    recognizer.onend()
+    await flushPromises()
+    expect(recognizer.stop).toHaveBeenCalledTimes(1)
+    expect(recognizer.abort).toHaveBeenCalled()
+    expect(chat.get('textarea').element.value).toBe('Собери кнопку')
+    expect(request).not.toHaveBeenCalled()
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('cancels a pending microphone request on unmount', async () => {
+  const abort = vi.fn()
+  vi.stubGlobal('SpeechRecognition', vi.fn(function () {
+    return { start: vi.fn(), abort }
+  }))
+  const chat = mountChat('<template />')
+  await flushPromises()
+  await chat.findAll('button').find(b => b.attributes('aria-label') === 'Диктовать')!.trigger('click')
+  chat.unmount()
+  expect(abort).toHaveBeenCalledTimes(1)
+})
+
+it.each(['stop', 'manual', 'unsaved'])('keeps drafts and rejects late responses after %s', async (action) => {
+  let finish!: (response: Response) => void
+  const request = vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise((resolve) => {
+    finish = resolve
+  }))
+  const chat = mountChat('before')
+  try {
+    await chat.get('textarea').setValue('Измени')
+    await chat.get('form').trigger('submit')
+    if (action === 'stop') {
+      await chat.get('button[aria-label="Остановить"]').trigger('click')
+      expect(request.mock.calls[0]![1]!.signal?.aborted).toBe(true)
+    } else if (action === 'manual') await chat.setProps({ code: 'new' })
+    else await chat.setProps({ synchronized: () => false })
+    finish(Response.json({ message: 'OK', code: 'obsolete' }))
+    await flushPromises()
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(chat.get('textarea').element.value).toBe('Измени')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('protects questions even if the model proposes changes', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'OK', changes: [{}] }))
+  const chat = mountChat('before')
+  try {
+    await chat.findAll('button').find(b => b.text() === 'Изменить')!.trigger('click')
+    await chat.get('textarea').setValue('Как работает?')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(JSON.parse(String(request.mock.calls[0]![1]!.body)).explain).toBe(true)
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(chat.get('textarea').element.value).toBe('')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each([
+  ['Подскажи, за что отвечает этот слот', true],
+  ['Можешь заменить подпись кнопки?', false],
+  ['Проверь и исправь цвет кнопки', false],
+  ['Проверь UX и исправь.', false],
+  ['Проверь UX и исправь', false],
+  ['UX-аудит', true],
+  ['Аудит UX', true],
+  ['Разбери пример', true]
+] as const)('routes %s in edit mode', async (text, explain) => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'OK' }))
+  const chat = mountChat('before')
+  try {
+    await chat.get('textarea').setValue(text)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(JSON.parse(String(request.mock.calls[0]![1]!.body)).explain).toBe(explain)
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('accepts a pending replacement by text without another provider call', async () => {
+  const before = '<template>Первый</template>'
+  const code = '<template>Второй</template>'
+  const chat = mountChat(before)
+  const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Предлагаю замену', code }))
+  try {
+    await chat.setProps({ initial: false })
+    await chat.get('textarea').setValue('Замени пример')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.emitted('apply')).toBeUndefined()
+    await chat.get('textarea').setValue('Примени')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.emitted('apply')).toEqual([[code]])
+    expect(provider.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).prompt)).toEqual(['Замени пример'])
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('asks once for a real operation when a follow-up only promises a change', async () => {
+  const chat = mountChat('<template />')
+  const provider = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Слот уже иконки. Могу заменить character на статический контур. Текст сохранится.' }))
+    .mockResolvedValueOnce(Response.json({ message: 'Сейчас сделаю' }))
+    .mockResolvedValueOnce(Response.json({ message: 'Уменьшить', code: '<template>80</template>' }))
+  try {
+    for (const text of ['Что улучшить в SVG?', 'Хочу - делай']) {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(provider).toHaveBeenCalledTimes(3)
+    expect(JSON.parse(String(provider.mock.calls[1]![1]!.body)).prompt).toContain('Контекст SVG. Могу заменить character')
+    expect(chat.emitted('apply')).toEqual([['<template>80</template>']])
+    expect(chat.text()).not.toContain('Сейчас сделаю')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each(['replacement', 'offer', 'reference'])('does not replay a rejected or missing suggestion (%s)', async (kind) => {
+  const chat = mountChat('<template />')
+  const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(kind === 'replacement'
+    ? { message: 'Предлагаю заменить код', code: '<template>Итог</template>', confirm: true }
+    : { message: kind === 'offer' ? 'Предлагаю заменить иконку SVG' : 'Справка о кнопке' }))
+  try {
+    for (const text of kind === 'reference' ? ['Как работает?', 'Да'] : ['Собери новый пример', 'Нет', 'Да']) {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(provider).toHaveBeenCalledTimes(1)
+    expect(chat.text()).toContain('Уточните, какую правку применить')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('warns before an operation which would restart the preview', async () => {
+  const chat = mountChat('<template>До</template>')
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле', append: '<B24Input />' }))
+  try {
+    await chat.setProps({ compatible: () => false, prepare: async () => '<template>После</template>' })
+    await chat.get('textarea').setValue('Добавь поле с новой переменной')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(chat.emitted('apply')).toBeUndefined()
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('retains undo and redo direction across restart confirmation', async () => {
+  const chat = mountChat('before')
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Изменение', code: 'after' }))
+  try {
+    await chat.setProps({ compatible: () => false, onApply: (code: string) => chat.setProps({ code }) } as any)
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('Замени пример')
+    await send('Примени')
+    await send('Верни как было')
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(chat.emitted('apply')).toEqual([['after']])
+    await send('Примени')
+    expect(chat.emitted('apply')).toEqual([['after'], ['before']])
+    await chat.findAll('button').find(b => b.text() === 'Повторить')!.trigger('click')
+    expect(chat.text()).toContain('Пример будет перезапущен')
+    expect(chat.emitted('apply')).toHaveLength(2)
+    await send('Примени')
+    expect(chat.emitted('apply')).toEqual([['after'], ['before'], ['after']])
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('blocks stale selection even when the edit does not shift the offset', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'))
+  const chat = mountChat('<template><B24Button label="OK" /></template>')
+  try {
+    await chat.setProps({ choices: [{ component: 'B24Button', id: '1:10', offset: 10, index: 0, label: 'OK', repeated: false }] })
+    await chat.findAll('button').find(b => b.text() === 'Цель')!.trigger('click')
+    await chat.setProps({ code: '<template><B24Button label="Да" /></template>' })
+    expect(chat.text()).toContain('Выберите компонент заново')
+    await chat.get('textarea').setValue('Измени подпись')
+    await chat.get('form').trigger('submit')
+    expect(request).not.toHaveBeenCalled()
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('shows only the final draft and undoes generation and correction in one step', async () => {
+  const chat = mountChat('original')
+  const request = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Черновик', code: 'draft' }, { headers: { 'x-play-review': '1' } }))
+    .mockResolvedValueOnce(Response.json({ message: 'Нет имени', ops: [{ component: 'B24Button', op: 'set' }] }))
+    .mockResolvedValueOnce(Response.json({ message: 'Проверено' }))
+  try {
+    await chat.setProps({
+      prepare: async (_: string, result: { code?: string }) => result.code ?? 'corrected',
+      onApply: (code: string) => { void chat.setProps({ code }) }
+    })
+    await chat.get('textarea').setValue('Собери диалог')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(request.mock.calls.map(call => JSON.parse(String(call[1]?.body)).code)).toEqual(['original', 'draft', 'corrected'])
+    expect(chat.emitted('apply')).toEqual([['corrected']])
+    await chat.get('textarea').setValue('Верни как было')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(chat.emitted('apply')).toEqual([['corrected'], ['original']])
+    expect(request).toHaveBeenCalledTimes(3)
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('keeps a screenshot audit read-only even for a selected button', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Аудит', ops: [{ op: 'set', component: 'B24Button', props: { label: 'Новое' } }] }))
+  const chat = mountChat('<template><B24Button label="OK" /></template>')
+  try {
+    vi.stubGlobal('createImageBitmap', async () => ({ width: 50, height: 50, close: vi.fn() }))
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ fillRect: vi.fn(), drawImage: vi.fn() } as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/jpeg;base64,test')
+    const prepare = vi.fn()
+    await chat.setProps({ prepare, vision: true, choices: [{ component: 'B24Button', id: '1:10', offset: 10, index: 0, label: 'OK', repeated: false }] })
+    await chat.findAll('button').find(b => b.text() === 'Цель')!.trigger('click')
+    const file = chat.get('input[type=file]')
+    Object.defineProperty(file.element, 'files', { value: [new File(['frame'], 'a.png', { type: 'image/png' })] })
+    await file.trigger('change')
+    await flushPromises()
+    await chat.get('textarea').setValue('Проверь UX')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    const body = JSON.parse(String(request.mock.calls[0]![1]!.body))
+    expect(body).toMatchObject({ frameAudit: true, image: 'data:image/jpeg;base64,test' })
+    expect(body.prompt).toContain('Выбран B24Button')
+    expect(prepare).not.toHaveBeenCalled()
+  } finally {
+    chat.unmount()
+  }
+})

@@ -213,7 +213,7 @@ watch(() => props.text, () => {
     v-bind="omitUnsafeAttrs($attrs)"
     @update:open="onUpdateOpen"
   >
-    <CollapsibleTrigger as-child :disabled="!hasContent">
+    <CollapsibleTrigger as-child :disabled="props.disabled || !hasContent">
       <button
         type="button"
         data-slot="trigger"

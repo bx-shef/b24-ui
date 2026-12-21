@@ -80,6 +80,14 @@ describe('Chart', () => {
     expect(wrapper.find('.ts-chart-tooltip').exists()).toBe(false)
   })
 
+  it('changes the area gradient opacity without changing the series stroke', async () => {
+    const wrapper = await mountSuspended(Chart, { props: { ...props, type: 'area', areaFillOpacity: 0.16 } })
+
+    const stops = wrapper.findAll('linearGradient stop').slice(0, 2)
+    expect(stops.map(stop => stop.attributes('stop-opacity'))).toEqual(['0.16', '0.02'])
+    expect(wrapper.find('.ts-chart__line path').attributes('stroke')).toBe('var(--ts-chart-1)')
+  })
+
   it('stacks negative values below the baseline and skips missing ones', async () => {
     const data = [
       { month: 'Jan', desktop: 100, mobile: -40 },
