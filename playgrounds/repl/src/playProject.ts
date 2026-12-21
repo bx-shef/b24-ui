@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import type { SFCParseResult } from 'vue/compiler-sfc'
 import toolbar from './projects/ShortenSelection.vue.txt?raw'
 import actions from './projects/ai-actions.ts?raw'
