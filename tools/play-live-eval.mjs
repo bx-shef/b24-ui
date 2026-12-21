@@ -43,6 +43,9 @@ const freeForm = [
   ['Комментарий редко нужен, пусть будет в сворачиваемой дополнительной группе', ['extra comment']],
   ['Дай побольше места по ширине для панели', ['on wide']]
 ]
+const limit = Number(process.env.PLAY_POST_LIMIT ?? 76)
+if (!Number.isInteger(limit) || limit < 1 || limit > 76) throw new Error('PLAY_POST_LIMIT must be 1..76')
+let posts = 0
 for (let round = 1; round <= 3; round++) {
   for (const [index, [prompt, expected, setup]] of (round === 3 ? [...cases, ...negative, ...positions, ...freeForm] : cases).entries()) {
     const layout = setup ? revise(initialLayout(), setup) : initialLayout()
@@ -50,13 +53,17 @@ for (let round = 1; round <= 3; round++) {
     let response
     let start
     do {
+      if (posts >= limit) throw new Error('Play POST budget exhausted')
+      posts++
       start = Date.now()
       response = await fetch('https://b24-ui.bx-shef.by/api/ai/play', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'error',
         body: JSON.stringify({ prompt, liveForm }), signal: AbortSignal.timeout(45000)
       })
       if (response.status === 429) {
-        const seconds = Number(response.headers.get('retry-after')) || 600
+        if (posts >= limit) throw new Error('Play POST budget exhausted')
+        const wait = Number(response.headers.get('retry-after'))
+        const seconds = Number.isSafeInteger(wait) && wait > 0 && wait <= 86400 ? wait : 600
         console.error('Retry after', seconds)
         await pause((seconds + 1) * 1000)
       }
@@ -72,7 +79,10 @@ for (let round = 1; round <= 3; round++) {
       else if (ops?.length) ok = serializeLayout(revise(layout, ops)) === serializeLayout(revise(layout, expected))
     }
     const suite = index < cases.length ? 'edit' : index < cases.length + negative.length ? 'negative' : index < cases.length + negative.length + positions.length ? 'position' : 'free'
-    if (suite === 'free' && source !== 'model') ok = false
-    console.log(JSON.stringify({ round, index, suite, ok, source, retried, status: response.status, ms: Date.now() - start }))
+    // Preserve the historical score while reporting a correct rules result separately.
+    const layoutOk = ok
+    const sourceOk = suite !== 'free' || source === 'model'
+    ok = layoutOk && sourceOk
+    console.log(JSON.stringify({ round, index, suite, posts, ok, layoutOk, sourceOk, source, retried, status: response.status, ms: Date.now() - start }))
   }
 }

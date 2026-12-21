@@ -56,7 +56,7 @@ try {
           await click('Изменить')
           await click('Поднять «Согласование»')
           const panel = await page.getByRole('dialog').elementHandle()
-          for (const w of [768, 767, width]) {
+          for (const w of [768, 767, 320, width]) {
             await page.setViewportSize({ width: w, height: 800 })
             await panel.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)))
             const box = await panel.boundingBox()
@@ -68,6 +68,19 @@ try {
           await click('Продолжить')
           await click('Отменить')
           assert.equal(await page.getByRole('switch').first().getAttribute('aria-checked'), 'true')
+          const trigger = page.getByRole('button', { name: 'Открыть правила' })
+          await page.keyboard.press('Escape')
+          await page.getByRole('dialog').waitFor({ state: 'hidden' })
+          await page.waitForFunction(el => document.activeElement === el, await trigger.elementHandle())
+          await page.keyboard.press('Enter')
+          await click('Изменить')
+          await page.getByRole('button', { name: 'Поднять «Согласование»' }).focus()
+          await page.keyboard.press('Enter')
+          await click('Сохранить')
+          await page.keyboard.press('Escape')
+          await page.getByRole('dialog').waitFor({ state: 'hidden' })
+          await trigger.click()
+          assert.equal(await page.getByRole('switch').first().getAttribute('aria-checked'), 'false')
           break
         }
         case 'company': {

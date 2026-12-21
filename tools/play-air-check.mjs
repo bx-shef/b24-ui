@@ -8,6 +8,8 @@ const url = new URL(process.env.PLAY_URL || 'http://localhost:4173/play/')
 const [id, mode = 'control'] = process.argv.slice(2)
 const cases = id ? journeys.filter(item => item.id === id) : journeys
 assert(cases.length && ['control', 'text', 'shot'].includes(mode))
+const negative = process.env.PLAY_NEGATIVE_CONTROL === '1'
+if (negative) assert(id === 'task' && mode === 'control', 'Use the task control for the deliberate failure')
 const paid = mode !== 'control'
 const limit = Number(process.env.PLAY_POST_LIMIT || 0)
 if (paid) {
@@ -48,7 +50,7 @@ async function open(hash = '') {
 
 async function inspect(page, item) {
   const frame = page.frameLocator('iframe').first()
-  await frame.locator('#app').waitFor()
+  await frame.locator('#app > *').first().waitFor({ state: 'attached' })
   // Give the sandbox its reference viewport, independent of editor/chat width.
   await page.addStyleTag({ content: '.vue-repl .iframe-container iframe{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:99999!important}' })
   await page.locator('iframe').first().evaluate((el) => {
@@ -79,6 +81,14 @@ async function inspect(page, item) {
 
 try {
   for (const item of cases) {
+    if (negative) {
+      const broken = item.code.replace('Выполнено', 'Не выполнено')
+      assert.notEqual(broken, item.code)
+      const regression = await open('?view=preview#' + deflateSync(JSON.stringify({ 'App.vue': broken }), { level: 9 }).toString('base64'))
+      await assert.rejects(inspect(regression, item), /Expected completion status/)
+      console.log('Incorrect task status detected')
+      await regression.close()
+    }
     const control = await open('?view=preview#' + deflateSync(JSON.stringify({ 'App.vue': item.code }), { level: 9 }).toString('base64'))
     const shot = await inspect(control, item)
     console.log(item.id, 'control OK')
