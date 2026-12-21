@@ -576,12 +576,17 @@ it('hides only an unambiguous generated empty result, never a supplied expressio
   ]) expect(() => change(bad)).toThrow()
 })
 
-it.each([true, false, 'stale'])('handles local badge audit preparation (%s) without a second provider request', async (valid) => {
+it.each([true, false, 'stale', 'extended', 'mismatch', 'other'])('handles local badge audit preparation (%s) without a second provider request', async (valid) => {
   const { prepareChange } = await import('../../playgrounds/repl/src/playEditor')
   const compiler = await import('vue/compiler-sfc')
   const before = valid === 'stale' ? emptyBadge.replace('<template>', '<template><h1>Компании</h1>') : valid ? emptyBadge : emptyBadge.replace('label="Клиент"', ':label="play_saved"')
   const chat = mountChat(before)
-  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Пустой результат.\nПредлагаю убрать пустую метку B24Badge до появления результата.' }))
+  const details = valid === 'extended'
+    ? ', отображая её только когда play_saved непусто'
+    : valid === 'mismatch'
+      ? ', отображая её только когда play_wrong непусто'
+      : valid === 'other' ? ', изменив и цвет' : ''
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Пустой результат.\nПредлагаю убрать пустую метку B24Badge до появления результата' + details + '.' }))
   try {
     await chat.setProps({
       initial: false,
@@ -605,7 +610,7 @@ it.each([true, false, 'stale'])('handles local badge audit preparation (%s) with
     await send('Исправь')
     if (valid === 'stale') {
       expect(chat.text()).toContain('Уточните')
-    } else if (valid) {
+    } else if (valid === true || valid === 'extended') {
       expect(chat.props('code')).toContain('v-if="play_saved')
       expect(chat.text()).not.toContain('В #actions добавлены')
       await send('Верни как было')
@@ -684,7 +689,7 @@ it.each([false, true])('uses the audited button label instead of an inferred ind
   }
 })
 
-it.each(['полю B24Input, чтобы отличать его от кнопки поиска', 'кнопке с иконкой лупы'])('keeps the general edit path for an accessible name offered to %s', async (target) => {
+it.each(['полю B24Input, чтобы заполнить до первого появления B24Badge', 'полю B24Input, чтобы отличать его от кнопки поиска', 'кнопке с иконкой лупы'])('keeps the general edit path for an accessible name offered to %s', async (target) => {
   const chat = mountChat('<template><B24Input /><B24Button /></template>')
   const request = vi.spyOn(globalThis, 'fetch')
     .mockResolvedValueOnce(Response.json({ message: 'Предлагаю добавить aria-label="Поиск" ' + target + '.' }))
@@ -697,6 +702,69 @@ it.each(['полю B24Input, чтобы отличать его от кнопк�
     }
     expect(request).toHaveBeenCalledTimes(2)
     expect(chat.emitted('apply')).toBeUndefined()
+  } finally {
+    chat.unmount()
+    request.mockRestore()
+  }
+})
+
+it('rejects deletion of the status badge in a follow-up even after retry', async () => {
+  const chat = mountChat(emptyBadge)
+  const request = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Предлагаю изменить показ результата после нажатия.' }))
+    .mockImplementation(async () => Response.json({ message: 'Удалено', ops: [{ op: 'remove', component: 'B24Badge', index: 1 }] }))
+  try {
+    for (const text of ['Проверь UX', 'Исправь']) {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(request).toHaveBeenCalledTimes(3)
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(chat.props('code')).toBe(emptyBadge)
+    expect(chat.text()).toContain('прямой запрос')
+  } finally {
+    chat.unmount()
+    request.mockRestore()
+  }
+})
+
+it('retains the generated result binding across parent and whole-file replacements', async () => {
+  const { preserveBadgeResults } = await import('../../playgrounds/repl/src/playEditor')
+  const compiler = await import('vue/compiler-sfc')
+  const check = (after: string) => preserveBadgeResults(compiler, emptyBadge, after)
+  expect(() => check('<template><B24Button /></template>')).toThrow()
+  expect(() => check(emptyBadge.replace(':label="play_saved"', 'label="Готово"'))).toThrow()
+  expect(() => check(emptyBadge.replace(':label="play_saved"', ':label="play_other"'))).toThrow()
+  expect(() => check(emptyBadge.replace('Клиент', 'Партнёр'))).not.toThrow()
+})
+
+it.each(['Исправь', 'Удали метку результата'])('checks the final binding only for consent (%s)', async (command) => {
+  const chat = mountChat(emptyBadge)
+  const next = '<template><B24Button /></template>'
+  const request = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Предлагаю изменить показ результата.' }))
+    .mockImplementation(async () => Response.json({ message: 'Удалено', code: next }))
+  const guard = vi.fn(() => {
+    throw new Error('Отказ замены')
+  })
+  try {
+    await chat.setProps({ initial: false, preserveResults: guard, prepare: async () => next } as any)
+    for (const text of ['Проверь UX', command]) {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    if (command === 'Исправь') {
+      expect(guard).toHaveBeenCalledWith(emptyBadge, next)
+      expect(chat.emitted('apply')).toBeUndefined()
+    } else {
+      expect(guard).not.toHaveBeenCalled()
+      expect(chat.emitted('apply')).toBeUndefined()
+      await chat.findAll('button').find(button => button.text() === 'Применить')!.trigger('click')
+      await flushPromises()
+      expect(chat.emitted('apply')).toEqual([[next]])
+    }
   } finally {
     chat.unmount()
     request.mockRestore()
