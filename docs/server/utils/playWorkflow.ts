@@ -13,8 +13,8 @@ export function screenInstructions(kind: keyof PlayScreens) {
   return [
     'Собери экран по схеме Air. Верни JSON без кода. Все поля обязательны. Текст без разметки. Сохрани дословные подписи из запроса.',
     kind === 'office'
-      ? 'Промо с картой, тремя преимуществами и закрытием по действию. Ровно три пары заголовок и описание. {"message":"...","title":"Офисы","action":"Создать офис","benefits":[["...","..."],["...","..."],["...","..."]]}'
-      : 'Каталог с поиском, пустым состоянием, переходом к карточке и возвратом. От 2 до 6 разных имён приложений. {"message":"...","title":"Вайбкод","placeholder":"Поиск приложений","empty":"...","apps":["Почта","Календарь"]}. Префикс Битрикс24 уже есть, в title не повторяй.',
+      ? 'Промо с картой, тремя преимуществами и закрытием по действию. Ровно три пары заголовок и описание. Длина заголовка до 48 символов, описания до 100. {"message":"...","title":"Офисы","action":"Создать офис","benefits":[["...","..."],["...","..."],["...","..."]]}'
+      : 'Каталог с поиском, пустым состоянием, переходом к карточке и возвратом. От 2 до 6 разных имён приложений. {"message":"...","title":"Вайбкод","placeholder":"Поиск приложений","empty":"...","apps":["Почта","Календарь"]}. Даже для пустого каталога передай две локальные демо-записи для поиска после нажатия «Создать приложение». Вначале список пуст. Префикс Битрикс24 уже есть, в title не повторяй.',
     'В message кратко назови ограничения схемы, если запрошены дополнительные действия. Данные локальные.'
   ].join('\n')
 }
@@ -30,9 +30,9 @@ function attribute(value: unknown, limit: number) {
 
 // Only data enters the reviewed components. Interpolate JS strings only through
 // JSON.stringify (literal angle brackets are rejected above). Never re-scan inserted data.
-export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw: string, evidence?: string[]) {
+export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw: string, evidence?: string[], prompt = '') {
   const data = JSON.parse(raw)
-  const message = 'Сборка по схеме Air. ' + text(data.message, 700)
+  let message = 'Сборка по схеме Air. ' + text(data.message, 700)
   let code = screens[kind]
   if (kind === 'table') {
     if (!Array.isArray(data.headers) || data.headers.length < 2 || data.headers.length > 10
@@ -44,7 +44,7 @@ export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw:
     })
     if (evidence) {
       const normalize = (s: string) => ' ' + (s.toLowerCase().replaceAll('−', '-').match(/[+-]?\p{N}+(?:[.,]\p{N}+)*|\p{L}+/gu) ?? []).join(' ') + ' '
-      const seen = evidence.map(normalize)
+      const seen = [...evidence, prompt].map(normalize)
       const supported = (value: string) => value === '' || (normalize(value).length > 2 && seen.some(source => source.includes(normalize(value))))
       if (![text(data.title, 80), ...headers].every(supported)) throw new Error('Сверь заголовки с referenceFrame и запросом')
       for (const row of cells) {
@@ -73,6 +73,10 @@ export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw:
       return 'const benefits = ' + JSON.stringify(rows)
     })
   } else {
+    if (evidence && Array.isArray(data.apps) && !data.apps.length && /приложений\s+коллег\s+пока\s+нет(?!\p{L})/iu.test(evidence.join(' '))) {
+      data.apps = ['Почта', 'Календарь']
+      message += ' После нажатия «Создать приложение» показаны две демонстрационные записи для поиска.'
+    }
     if (!Array.isArray(data.apps) || data.apps.length < 2 || data.apps.length > 6) throw new Error('Нужно 2–6 приложений')
     const apps = data.apps.map((name: unknown) => text(name, 40))
     if (new Set(apps).size !== apps.length) throw new Error('Повтор приложения')

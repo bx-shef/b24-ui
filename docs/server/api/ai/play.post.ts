@@ -170,7 +170,7 @@ export default defineEventHandler(async (event) => {
     const render = async (text: string) => {
       phase = 'validation'
       if (typeof text !== 'string' || text.length > 30000) throw new Error('Invalid response')
-      if (screen) return renderScreen(screen, skills.screens, text, referenceFrame ? [...frameLabels(referenceFrame), input.prompt] : undefined)
+      if (screen) return renderScreen(screen, skills.screens, text, referenceFrame ? frameLabels(referenceFrame) : undefined, input.prompt)
       if (panel) text = panelDraft(text, panel)
       const payload = JSON.parse(text)
       if (input.explain && typeof payload?.message === 'string' && /^(?:краткий ответ на русском до 800 символов|кратко, до 1800 символов)[.!]?$/i.test(payload.message.trim())) throw new Error('Empty explanation')

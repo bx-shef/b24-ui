@@ -36,7 +36,7 @@ vi.mock('../../docs/server/utils/chatModel', () => ({
 vi.mock('../../docs/server/utils/chatAvailability', async () => {
   const { resolveChatConfig, resolvePlayConfig } = await import('../../docs/server/utils/chatConfig')
   const { visionConfig } = await import('../../docs/server/utils/playAssistant')
-  return { playChatConfig: () => resolvePlayConfig(state.config), playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review', air: state.config.air }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
+  return { playChatConfig: () => resolvePlayConfig(state.config), playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review', air: state.config.air, screens: state.config.screens }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
 })
 vi.mock('ai', () => ({
   asSchema: () => ({ jsonSchema: { type: 'object' }, validate: (args: { search: string }) => ({ success: typeof args.search === 'string', value: args }) }),
@@ -700,6 +700,30 @@ describe('Play assistant', () => {
       const { messages } = JSON.parse(String(provider.mock.calls[0]![1]!.body))
       expect(messages[0].content).toContain('Описание из документации')
     } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('routes recognized frame labels to interactive Air screens without a text fallback', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const frame = (text: string) => result({ kind: 'other', regions: [{ role: 'Окно', text, box: [0, 0, 600, 500] }] })
+    state.config.screens = Object.fromEntries(['office', 'catalog'].map(name => [name, readFileSync('docs/server/play/' + name + '.vue.txt', 'utf8')]))
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(frame('Создать офис. Офисы на карте. Кто на месте. Офис в профиле'))
+      .mockResolvedValueOnce(result({ message: 'Промо', title: 'Офисы', action: 'Создать офис', benefits: [['Карта', 'Адрес'], ['Коллеги', 'На месте'], ['Профиль', 'Офис']] }))
+      .mockResolvedValueOnce(frame('Вайбкод. Приложений коллег пока нет. Создать приложение'))
+      .mockResolvedValueOnce(result({ message: 'Каталог', title: 'Вайбкод', empty: 'Приложений коллег пока нет', placeholder: 'Поиск', apps: [] }))
+    try {
+      const request = { ...input, initial: true, image, prompt: 'Собери интерфейс по кадру' }
+      const promo = await play(request)
+      expect(promo.code).toContain('#character')
+      expect(promo.code).toContain('created = true; close()')
+      const catalog = await play(request)
+      expect(catalog.code).toContain('populated = true; find()')
+      expect(catalog.code).toContain('const apps = ["Почта","Календарь"]')
+      expect(provider).toHaveBeenCalledTimes(4)
+    } finally {
+      delete state.config.screens
       provider.mockRestore()
     }
   })

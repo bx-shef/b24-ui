@@ -33,6 +33,34 @@ describe('Play draft', () => {
     expect(compiler.compileScript(descriptor, { id: 'air', inlineTemplate: true }).content).toContain(input.title)
   })
 
+  it('recovers the office promo from validated labels without replacing other screens', () => {
+    const labels = ['Создать офис', 'Офисы компании на карте', 'Кто из коллег сейчас на месте', 'Офис в профиле коллеги']
+    const read = (text: string[], kind = 'other') => readFrame(JSON.stringify({ kind, regions: text.map(label => ({ role: 'текст', text: label, box: [0, 0, 100, 50] })) })).kind
+    expect(read(labels)).toBe('office')
+    for (const omitted of labels) expect(read(labels.filter(label => label !== omitted))).toBeUndefined()
+    expect(read(labels, 'table')).toBe('table')
+    expect(read(labels, 'panel')).toBeUndefined()
+    const overlay = readFrame(JSON.stringify({ kind: 'other', regions: [
+      { role: 'фон', text: labels.join(' '), box: [0, 0, 400, 900] },
+      { role: 'панель', text: 'Контакты', box: [400, 0, 600, 1000] }
+    ] }))
+    expect(overlay.kind).toBeUndefined()
+    expect(overlay.panelWidth).toBe(60)
+    expect(read([...labels.slice(1), 'Создать офисы'])).toBeUndefined()
+  })
+
+  it('uses local demo data only after an empty catalog captured in the frame', () => {
+    const empty = 'Приложений коллег пока нет'
+    const render = (evidence?: string[], apps: string[] = [], prompt = '') => renderScreen('catalog', screens, JSON.stringify({ ...catalog, empty, apps }), evidence, prompt)
+    const result = render(['Приложений\nколлег', 'пока нет'])
+    expect(result.message).toContain('демонстрационные записи')
+    expect(result.code).toContain('const populated = ref(false)')
+    expect(result.code).toContain('const apps = ["Почта","Календарь"]')
+    expect(() => render()).toThrow()
+    expect(() => render(['Каталог'], [], empty)).toThrow()
+    expect(() => render([empty, 'Собери'], ['<script>'])).toThrow()
+  })
+
   it('recognizes a catalog on top of the portal and validates table cells', () => {
     expect(auditFrame('Проведи UX-аудит и исправь')).toBe(false)
     const regions = [{ role: 'окно', text: 'Вайбкод Создать приложение', box: [10, 20, 300, 500] }]

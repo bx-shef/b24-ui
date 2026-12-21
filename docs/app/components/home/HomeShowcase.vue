@@ -4,6 +4,8 @@ import type { TableColumn, ChatMessageProps } from '@bxshefby/b24ui-nuxt'
 // Оверлеи (окно, списки выбора) — в контейнер с base-mode, как в превью примеров (bx-shef/b24-ui#57)
 providePreviewPortal()
 
+const cardUi = { body: 'vsk-preview base-mode p-4 sm:p-4' }
+
 const timers = new Set<ReturnType<typeof setTimeout>>()
 function later(fn: () => void, ms: number) {
   const id = setTimeout(() => {
@@ -89,8 +91,8 @@ function onSubmit() {
       </p>
     </div>
 
-    <div class="vsk-preview base-mode rounded-(--ui-border-radius-md) p-3 sm:p-5 grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Кнопки и модальное окно">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <B24Card as="section" variant="outline-alt" class="min-w-0" :b24ui="cardUi" aria-label="Кнопки и модальное окно">
         <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Кнопки и окно
         </h3>
@@ -115,9 +117,9 @@ function onSubmit() {
             <B24Button label="Отмена" color="air-tertiary" @click="modalOpen = false" />
           </template>
         </B24Modal>
-      </section>
+      </B24Card>
 
-      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Поля и выбор">
+      <B24Card as="section" variant="outline-alt" class="min-w-0" :b24ui="cardUi" aria-label="Поля и выбор">
         <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Поля и выбор
         </h3>
@@ -126,9 +128,9 @@ function onSubmit() {
           <B24Select v-model="stage" :items="stages" aria-label="Стадия" class="w-full" />
           <B24SelectMenu v-model="manager" :items="managers" placeholder="Ответственный" aria-label="Ответственный" class="w-full" />
         </div>
-      </section>
+      </B24Card>
 
-      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Карточка как в CRM">
+      <B24Card as="section" variant="outline-alt" class="min-w-0" :b24ui="cardUi" aria-label="Карточка как в CRM">
         <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Карточка как в CRM
         </h3>
@@ -155,9 +157,9 @@ function onSubmit() {
             </div>
           </template>
         </B24Card>
-      </section>
+      </B24Card>
 
-      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent) md:col-span-2" aria-label="Таблица">
+      <B24Card as="section" variant="outline-alt" class="min-w-0 sm:col-span-2" :b24ui="cardUi" aria-label="Таблица">
         <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Таблица
         </h3>
@@ -169,9 +171,9 @@ function onSubmit() {
             {{ money.format(row.original.sum) }}
           </template>
         </B24Table>
-      </section>
+      </B24Card>
 
-      <section class="min-w-0 p-4 rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg-alt) border border-(--ui-color-divider-accent)" aria-label="Мини-чат">
+      <B24Card as="section" variant="outline-alt" class="min-w-0" :b24ui="cardUi" aria-label="Мини-чат">
         <h3 class="mb-3 mt-0 text-[13px] font-semibold tracking-wide uppercase text-description">
           Чат
         </h3>
@@ -187,7 +189,7 @@ function onSubmit() {
             <B24ChatPromptSubmit :status="chatStatus" icon="i-bx24-outline-send" />
           </B24ChatPrompt>
         </div>
-      </section>
+      </B24Card>
     </div>
   </B24Container>
 </template>
