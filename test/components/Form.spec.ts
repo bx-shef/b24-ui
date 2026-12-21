@@ -438,37 +438,19 @@ describe('Form', () => {
       ])
     })
 
-    it.skip('touchedFields works', async () => {
-      const email = wrapper.find('#email')
+    it.each([
+      ['focus', ['touchedFields']],
+      ['change', ['dirtyFields', 'touchedFields']],
+      ['blur', ['blurredFields', 'touchedFields']]
+    ] as const)('tracks only the email field on %s', async (event, fields) => {
+      const tracked = ['touchedFields', 'dirtyFields', 'blurredFields']
+      for (const field of tracked) expect(form[field].size).toBe(0)
 
-      email.trigger('focus')
-      await flushPromises()
+      await wrapper.find('#email').trigger(event)
 
-      expect(form.touchedFields.has('email')).toBe(true)
-      expect(form.touchedFields.has('password')).toBe(false)
-    })
-
-    it.skip('dirtyFields works', async () => {
-      const email = wrapper.find('#email')
-
-      await email.trigger('change')
-      await flushPromises()
-
-      expect(form.dirtyFields.has('email')).toBe(true)
-      expect(form.touchedFields.has('email')).toBe(true)
-
-      expect(form.dirtyFields.has('password')).toBe(false)
-      expect(form.touchedFields.has('password')).toBe(false)
-    })
-
-    it.skip('blurredFields works', async () => {
-      const email = wrapper.find('#email')
-
-      email.trigger('blur')
-      await flushPromises()
-
-      expect(form.blurredFields.has('email')).toBe(true)
-      expect(form.blurredFields.has('password')).toBe(false)
+      await vi.waitFor(() => {
+        for (const field of tracked) expect([...form[field]]).toEqual(new Set<string>(fields).has(field) ? ['email'] : [])
+      })
     })
 
     it('reactivity: touchedFields works on focus', async () => {
