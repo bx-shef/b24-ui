@@ -733,6 +733,27 @@ describe('Play assistant', () => {
     }
   })
 
+  it('retries a screenshot confirmation where the primary action only pulses', async () => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const draft = (close: boolean) => result({
+      message: 'Подтверждение', items: [{ type: 'modal', label: 'Открыть', title: 'Подтвердить?', items: [
+        { type: 'button', label: 'Да', pulse: true, close }, { type: 'button', label: 'Нет', close: true }
+      ] }]
+    })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result({ regions: [{ role: 'Окно', text: 'Подтвердить? Да Нет', box: [0, 0, 900, 800] }] }))
+      .mockResolvedValueOnce(draft(false))
+      .mockResolvedValueOnce(draft(true))
+    try {
+      const response = await play({ ...input, initial: true, image, prompt: 'Собери окно по кадру' })
+      expect(response.code.match(/@click="open1 = false"/g)).toHaveLength(2)
+      expect(provider).toHaveBeenCalledTimes(3)
+      expect(JSON.parse(String(provider.mock.calls[2]![1]!.body)).messages.at(-1).content).toContain('close:true')
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('passes the recognized standalone table layout through to the renderer', async () => {
     const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
     state.config.screens = { table: readFileSync('docs/server/play/table.vue.txt', 'utf8') }
