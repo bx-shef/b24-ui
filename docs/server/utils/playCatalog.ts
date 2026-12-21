@@ -78,7 +78,53 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     displayed.add(id)
     return id
   }
-  function checkEffects() {
+  function checkEffects(items: unknown) {
+    // An event in a closed window is reachable only after its opener.
+    // Revisit the bounded tree until no new window can become reachable.
+    const opened = new Set<string>()
+    const closed = new Set<string>()
+    function visit(nodes: unknown, depth = 1) {
+      if (!Array.isArray(nodes) || depth > 8) return
+      for (const node of nodes) {
+        if (!node || node.props?.disabled || node.props?.loading) continue
+        const window = ['B24Modal', 'B24Slideover'].includes(node.component)
+        if (window && node.props?.open === false) {
+          visit(node.items ?? node.slots?.default, depth + 1)
+          continue
+        }
+        const id = window && (node.models?.open ?? node.bind?.open)
+        if (id && fields.get(id) === false && !opened.has(id)) {
+          const triggers = node.items ?? node.slots?.default
+          const first = triggers?.[0]
+          // DialogTrigger delegates to its child. A wrapper can contain a focusable control.
+          if (node.models?.open && triggers?.length === 1 && first && first.type !== 'text'
+            && !first.props?.disabled && !first.props?.loading) opened.add(id)
+          else closed.add(id)
+          visit(triggers, depth + 1)
+          continue
+        }
+        for (const value of Object.values(node.events ?? {})) {
+          for (const action of Array.isArray(value) ? value : [value]) {
+            if (action?.toggle === true || action?.value === true) opened.add(action.state)
+          }
+        }
+        if (!window) {
+          for (const model of Object.values(node.models ?? {})) {
+            if (typeof model === 'string') opened.add(model)
+          }
+        }
+        visit(node.items, depth + 1)
+        for (const children of Object.values(node.slots ?? {})) visit(children, depth + 1)
+      }
+    }
+    let before: number
+    do {
+      before = opened.size
+      visit(items)
+    } while (opened.size > before)
+    for (const id of closed) {
+      if (!opened.has(id)) throw new Error('Закрытое окно без кнопки открытия. Перенеси B24Button в items окна либо используй type panel с actions или type modal с кнопкой close:true.')
+    }
     if (fields.size && !displayed.size && !written.size) throw new Error('Объявлены данные, но ни один элемент не связан с ними. Проверь вложенность items, поля, models и действия кнопок.')
     for (const id of written) {
       if (!displayed.has(id)) throw new Error('Действие меняет ' + id + ', но экран не использует результат. Добавь bind или models на видимом компоненте. Для текстовой метки B24Badge используй bind.label вместо props.label.')
@@ -119,6 +165,17 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       attrs.set(name, typeof value === 'string'
         ? `${name}="${escape(value)}"`
         : `:${name}="${escape(literal(value))}"`)
+    }
+    if (creating && node.component === 'B24DescriptionList' && !node.slots?.description
+      && !attrs.has('descriptionKey') && !attrs.has('labelKey')
+      && !node.bind?.descriptionKey && !node.bind?.labelKey && meta.props.some(prop => prop.name === 'descriptionKey')) {
+      // Only infer the key on a homogeneous, plain label/value list. Explicit
+      // slots, keys, non-text data and partial edits must keep their semantics.
+      const items: unknown = node.props?.items
+      if (Array.isArray(items) && items.length && items.every(item =>
+        item && typeof item.label === 'string' && typeof item.value === 'string'
+        && Object.keys(item).length === 2
+      )) attrs.set('descriptionKey', 'descriptionKey="value"')
     }
     if (node.disabledWhenEmpty) {
       if (!meta.props.some(p => p.name === 'disabled') || !Array.isArray(node.disabledWhenEmpty) || !node.disabledWhenEmpty.length) throw new Error('Нужны поля для проверки')
