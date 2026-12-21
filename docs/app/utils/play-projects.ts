@@ -1,5 +1,3 @@
-/// <reference types="vite/client" />
-
 import linkPopover from '../components/content/examples/editor/EditorLinkPopover.vue?raw'
 import myButton from '../components/content/examples/theme/MyButton.vue?raw'
 import { addVueImports } from './vue-imports'
