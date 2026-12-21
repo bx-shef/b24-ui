@@ -25,9 +25,26 @@ export function componentPage(tag: string) {
   return { section: 'components', slug: kebabCase(tag.slice(3)) }
 }
 
+export function typographyHeading(tag: string) {
+  if (/^ProseH[1-6]$/.test(tag)) return 'Заголовки'
+  if (/^Prose(?:P|Strong|Em)$/.test(tag)) return 'Форматирование текста'
+  if (/^Prose(?:Ul|Ol|Li)$/.test(tag)) return 'Списки'
+  if (/^Prose(?:Table|Tr|Th|Td|Tbody|Thead)$/.test(tag)) return 'Таблицы'
+  switch (tag) {
+    case 'ProseA': return 'Ссылки'
+    case 'ProseBlockquote': return 'Цитаты'
+    case 'ProseHr': return 'Горизонтальные линии'
+    case 'ProseImg': return 'Изображения'
+    case 'ProseCode': return 'Встроенный код'
+    case 'ProsePre':
+    case 'ProseCodeIcon': return 'Блоки кода'
+    default: return 'usage'
+  }
+}
+
 // Evidence for the model, never additional permissions for the patch renderer.
 export function interactionHint(tag: string) {
-  if (legacy.test(tag)) return 'Устаревшая раскладка. Для нового экрана используй DashboardGroup, DashboardSidebar и DashboardPanel. Не называй версию удаления. При точечной правке не мигрируй весь экран.'
+  if (legacy.test(tag)) return 'Устаревшая раскладка. Для SidebarLayout рассмотри DashboardGroup, DashboardSidebar и DashboardPanel. Для дочернего элемента сверь замену в его строке usage. Не называй версию удаления. При точечной правке не мигрируй весь экран.'
   if (tag.startsWith('Prose')) return 'Типографика. Учитывай семантику и вложенность Markdown. Не переноси API одноимённого B24-компонента.'
   switch (tag) {
     case 'B24Form': return 'Свяжи state, имя поля и значение. Проверь ошибку, исправление и повторную отправку. При loadingAuto событие error приходит до снятия блокировки, фокус ставь после обновления DOM.'

@@ -502,18 +502,19 @@ describe('Play assistant', () => {
     }
   })
 
-  it('recovers a broken review once and keeps a long correction read-only', async () => {
+  it.each(['{', '', '{"message":"Краткий ответ на русском до 800 символов."}'])('keeps read-only retry context for %s', async (broken) => {
     const message = 'Подробная проверка. '.repeat(80)
     const reply = (content: string) => Response.json({ choices: [{ message: { content } }] })
     const provider = vi.spyOn(globalThis, 'fetch')
-      .mockResolvedValueOnce(reply('{'))
+      .mockResolvedValueOnce(reply(broken))
       .mockResolvedValueOnce(reply(JSON.stringify({ message, recipe: 'sidepanel', items: [] })))
     try {
-      await expect(play({ ...input, explain: true })).resolves.toEqual({ message })
+      await expect(play({ ...input, tags: ['B24Card'], explain: true })).resolves.toEqual({ message })
       expect(provider).toHaveBeenCalledTimes(2)
       const retry = JSON.parse(String(provider.mock.calls[1]![1]!.body))
       expect(retry).not.toHaveProperty('tools')
       expect(JSON.stringify(retry.messages)).not.toContain('currentApp')
+      expect(JSON.parse(retry.messages[1].content)).toMatchObject({ prompt: input.prompt, draft: broken, api: [{ name: 'B24Card' }] })
     } finally {
       provider.mockRestore()
     }
@@ -539,13 +540,15 @@ describe('Play assistant', () => {
 
   it('distinguishes partial API from grouped documentation and keeps late event names', async () => {
     const { playDocs } = await loadRoute('../../docs/server/utils/playDocs')
-    const raw = vi.fn().mockResolvedValue('## Использование\nСодержание')
+    const raw = vi.fn().mockResolvedValue('# Раздел\n> Описание\n## Заголовки\nТекст примера\n## Устаревшие подкомпоненты\n| `B24SidebarBody` | слот #default у DashboardSidebar |')
     vi.stubGlobal('$fetch', raw)
     metadata.mockImplementation(async tag => tag === 'Form'
       ? { pascalName: 'B24Form', props: [], slots: [], emits: Array.from({ length: 15 }, (_, i) => ({ name: 'event' + i, type: 'T'.repeat(140) })) }
       : null)
-    const result = await playDocs(['B24Card', 'B24SidebarBody'], 'b24form prose-h1 ProseH2', new AbortController().signal)
+    const result = await playDocs(['B24Card', 'B24SidebarBody'], 'b24Form proseH1 ProseH2', new AbortController().signal)
     expect(result.docs[0]).toMatchObject({ api: 'metadata', events: expect.stringContaining('event14'), check: expect.stringContaining('loadingAuto') })
+    expect(result.docs[1]?.usage).toMatch(/^## Заголовки\nТекст примера/)
+    expect(result.docs[4]?.usage).toContain('слот #default')
     expect(result.docs[3]).toMatchObject({ api: 'partial', name: 'B24Card', required: ['title'] })
     expect(result.docs[4]).toMatchObject({ api: 'page', slug: 'sidebar-layout', check: expect.stringContaining('DashboardSidebar') })
     expect(result.sources.filter(entry => entry.slug === 'headers-and-text').map(entry => entry.name)).toEqual(['ProseH1', 'ProseH2'])
@@ -560,6 +563,26 @@ describe('Play assistant', () => {
     const { docs } = await playDocs(['B24Button'], 'Что делает кнопка?', new AbortController().signal, code)
     expect(docs[0]).toMatchObject({ name: 'B24Toast', slug: 'toast', check: expect.stringContaining('update(id') })
     expect(docs[1]?.name).toBe('B24Button')
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ choices: [{ message: { content: '{"message":"OK"}' } }] }))
+    try {
+      await play({ code, prompt: 'App Chip PromoModal Button PageCTA Card Form Input Textarea Modal Badge', explain: true })
+      const request = JSON.parse(String(provider.mock.calls[0]![1]!.body))
+      const refs = JSON.parse(request.messages[0].content.split('\n').at(-1))
+      expect(refs).toHaveLength(10)
+      expect(refs.at(-1).name).toBe('B24Toast')
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('keeps required types at the end of long property lists', async () => {
+    const { playDocs } = await loadRoute('../../docs/server/utils/playDocs')
+    const props = Array.from({ length: 20 }, (_, i) => ({ name: 'prop' + i, type: 'T'.repeat(120) }))
+    metadata.mockResolvedValue({ pascalName: 'B24Form', props: [...props, { name: 'state', type: 'object', required: true }], slots: [], emits: [] })
+    const { docs } = await playDocs(['B24Form'], '', new AbortController().signal)
+    expect(docs[0]?.propTypes).toContain('state: object')
+    expect(docs[0]?.propTypes?.length).toBeLessThanOrEqual(1200)
+    expect(docs[0]?.props).toHaveLength(21)
   })
 
   it('only proposes models that have both a prop and an update event', async () => {
@@ -571,7 +594,7 @@ describe('Play assistant', () => {
     expect(result.docs[0]?.models).toEqual(['show'])
   })
 
-  it.each(['Chip', 'B24Chip', 'b24-chip', 'b24chip'])('prioritizes %s.text over unrelated tags and ignores client model overrides', async (name) => {
+  it.each(['Chip', 'B24Chip', 'b24-chip', 'b24chip', 'b24Chip'])('prioritizes %s.text over unrelated tags and ignores client model overrides', async (name) => {
     metadata.mockImplementation(async tag => tag === 'Chip'
       ? { pascalName: 'B24Chip', props: [{ name: 'text', type: 'string | number' }], slots: [], emits: [] }
       : null)
@@ -672,6 +695,10 @@ describe('Play assistant', () => {
       expect(await play({ ...input, verify: true })).toMatchObject({ message: 'Проверить подпись' })
       expect(await play({ ...input, verify: true })).toMatchObject({ message: 'Без замечаний' })
       expect(provider).toHaveBeenCalledTimes(8)
+      const verifyRetry = JSON.parse(String(provider.mock.calls[6]![1]!.body))
+      expect(verifyRetry.messages[0].content).toContain('скомпилированный черновик')
+      expect(verifyRetry.messages[1].content).toContain('currentApp')
+      expect(verifyRetry.tools).toBeUndefined()
     } finally {
       provider.mockRestore()
     }

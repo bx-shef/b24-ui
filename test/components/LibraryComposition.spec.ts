@@ -1,4 +1,4 @@
-import type { Component } from 'vue'
+import type { Component, DefineComponent } from 'vue'
 import { h } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -11,12 +11,19 @@ import OverlayProvider from '../../src/runtime/components/OverlayProvider.vue'
 import Toaster from '../../src/runtime/components/Toaster.vue'
 import * as prose from '../../src/runtime/components/prose'
 import LinkBase from '../../src/runtime/components/LinkBase.vue'
+import SelectMenu from '../../src/runtime/components/SelectMenu.vue'
+import en from '../../src/runtime/locale/en'
 import ru from '../../src/runtime/locale/ru'
 import LocaleSelect from '../../src/runtime/components/locale/LocaleSelect.vue'
 import ColorModeAvatar from '../../src/runtime/components/color-mode/ColorModeAvatar.vue'
 import ColorModeSelect from '../../src/runtime/components/color-mode/ColorModeSelect.vue'
 import ColorModeSwitch from '../../src/runtime/components/color-mode/ColorModeSwitch.vue'
 import Avatar from '../../src/runtime/components/Avatar.vue'
+
+const mode = vi.hoisted(() => ({ preference: 'light', forced: false, get value() {
+  return this.preference
+} }))
+vi.mock('../../src/runtime/composables/color-mode/useColorMode', () => ({ useColorMode: () => mode }))
 
 const slots = { default: () => 'Пример' }
 
@@ -36,15 +43,17 @@ describe('Library composition', () => {
   })
 
   it.each([['emojiMenu', EditorEmojiMenu], ['mentionMenu', EditorMentionMenu]] as const)('%s registers and removes its editor plugin', async (key, component) => {
-    const editor = new Editor({ extensions: [StarterKit] })
-    const registered = () => editor.state.plugins.some(plugin => (plugin as any).key.startsWith(key))
-    try {
-      const wrapper = await mountSuspended(component as Component, { props: { editor } })
-      await vi.waitFor(() => expect(registered()).toBe(true))
-      wrapper.unmount()
-      expect(registered()).toBe(false)
-    } finally {
-      editor.destroy()
+    for (let i = 0; i < 2; i++) {
+      const editor = new Editor({ extensions: [StarterKit] })
+      const registered = () => editor.state.plugins.some(plugin => (plugin as any).key.startsWith(key))
+      try {
+        const wrapper = await mountSuspended(component as Component, { props: { editor } })
+        await vi.waitFor(() => expect(registered()).toBe(true))
+        wrapper.unmount()
+        expect(registered()).toBe(false)
+      } finally {
+        editor.destroy()
+      }
     }
   })
 
@@ -63,12 +72,30 @@ describe('Library composition', () => {
 
   it.each([['ColorModeSwitch', ColorModeSwitch, '[role="switch"]'], ['ColorModeSelect', ColorModeSelect, 'button[aria-expanded]']] as const)('%s exposes its control', async (_, component, selector) => {
     const wrapper = await mountSuspended(component as Component)
-    expect(wrapper.find(selector).exists()).toBe(true)
+    const before = mode.preference
+    try {
+      expect(wrapper.find(selector).exists()).toBe(true)
+      if (component === ColorModeSelect) {
+        const next = before === 'dark' ? 'light' : 'dark'
+        wrapper.getComponent(SelectMenu as unknown as DefineComponent).vm.$emit('update:modelValue', { value: next })
+        expect(mode.preference).toBe(next)
+      } else {
+        const dark = wrapper.get(selector).attributes('aria-checked') === 'true'
+        await wrapper.get(selector).trigger('click')
+        expect(mode.preference).toBe(dark ? 'light' : 'dark')
+      }
+    } finally {
+      mode.preference = before
+    }
   })
 
   it('LocaleSelect displays the name corresponding to the model code', async () => {
-    const wrapper = await mountSuspended(LocaleSelect, { props: { modelValue: 'ru', locales: [ru] } })
+    const wrapper = await mountSuspended(LocaleSelect, { props: { modelValue: 'ru', locales: [ru, en] } })
     expect(wrapper.text()).toContain('Русский')
+    wrapper.getComponent(SelectMenu as unknown as DefineComponent).vm.$emit('update:modelValue', 'en')
+    expect(wrapper.emitted('update:modelValue')).toContainEqual(['en'])
+    await wrapper.setProps({ modelValue: 'en' })
+    expect(wrapper.text()).toContain('English')
   })
 })
 

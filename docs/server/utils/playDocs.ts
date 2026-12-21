@@ -1,7 +1,7 @@
 import type { Surface } from './playCatalog'
-import { componentPage, interactionHint } from '../../utils/playGuide'
+import { componentPage, interactionHint, typographyHeading } from '../../utils/playGuide'
 import { pascalCase } from 'scule'
-import { extractSections } from './extractSections'
+import { extractSections, foundSections } from './extractSections'
 import { fallbackSurface, playComponentNames, fetchComponentMetadata } from './componentMeta'
 import { normalizeComponentName } from './normalizeComponentName'
 
@@ -9,15 +9,16 @@ const maxComponents = 10
 
 // Only use component identifiers as lookup hints. Never interpolate a URL or
 // instructions from the prompt into the documentation or the system message.
-function componentNames(tags: string[], prompt: string) {
+function componentNames(tags: string[], prompt: string, toast: boolean) {
   const names = new Set<string>()
   const catalog = new Map(playComponentNames().map(name => [name.toLowerCase(), name]))
-  const mentioned = prompt.match(/\b(?:[A-Z]|b24-?[a-z]|prose-[a-z])[a-zA-Z0-9-]{0,60}\b/g) ?? []
+  const mentioned = prompt.match(/\b(?:[A-Z]|b24-?[a-zA-Z]|prose-?[a-zA-Z])[a-zA-Z0-9-]{0,60}\b/g) ?? []
   for (const tag of [...mentioned, ...tags]) {
-    if (!/^(?:[A-Z]|b24-?[a-z]|prose-[a-z])[a-zA-Z0-9-]{0,60}$/.test(tag)) continue
+    if (!/^(?:[A-Z]|b24-?[a-zA-Z]|prose-?[a-zA-Z])[a-zA-Z0-9-]{0,60}$/.test(tag)) continue
     const key = pascalCase(normalizeComponentName(tag.replace(/^b24-?/, ''))).toLowerCase()
     const name = catalog.get(key)
     if (name) names.add(name)
+    if (names.size === maxComponents - 1 && toast && catalog.has('toast')) names.add(catalog.get('toast')!)
     if (names.size === maxComponents) break
   }
   return [...names]
@@ -25,15 +26,28 @@ function componentNames(tags: string[], prompt: string) {
 
 type Member = { name: string, type?: string, required?: boolean }
 
-function signatures(members: Member[]) {
+function signatures(members: Member[], priority?: Set<string>) {
   const typed = members.map(({ name, type }) => {
     if (!type || type.length > 180) return name
     return `${name}: ${type}`
   }).join('\n')
-  return typed.length <= 1200 ? typed : members.map(member => member.name).join('\n')
+  if (typed.length <= 1200) return typed
+  if (!priority) return members.map(member => member.name).join('\n')
+  // All property names are already listed separately. Keep whole signatures.
+  const lines: string[] = []
+  let remaining = 1200
+  const rank = (member: Member) => Number(!!member.required) * 2 + Number(priority.has(member.name))
+  for (const member of [...members].sort((a, b) => rank(b) - rank(a))) {
+    if (!member.type || member.type.length > 180) continue
+    const line = member.name + ': ' + member.type
+    if (line.length > remaining) continue
+    lines.push(line)
+    remaining -= line.length + 1
+  }
+  return lines.join('\n')
 }
 
-async function reference(name: string, signal: AbortSignal, detailed: boolean) {
+async function reference(name: string, signal: AbortSignal, detailed: boolean, mentioned: string[]) {
   const tag = playTag(name)
   const page = componentPage(tag)
   const [result, markdown] = await Promise.all([
@@ -43,7 +57,11 @@ async function reference(name: string, signal: AbortSignal, detailed: boolean) {
   const verified = result?.pascalName === tag
   const metadata = verified ? result : fallbackSurface(tag)
   if (!metadata && !markdown) return
-  const usage = markdown ? (extractSections(markdown, ['usage']) || (page?.section === 'typography' ? markdown : '')).slice(0, detailed ? 1400 : 400) : ''
+  const heading = page?.section === 'typography' ? typographyHeading(tag) : 'usage'
+  const legacyRow = page?.slug === 'sidebar-layout' && markdown.split('\n').find(line => line.startsWith('| `' + tag + '`'))
+  const excerpt = legacyRow || (markdown && foundSections(markdown, [heading]).length ? extractSections(markdown, [heading]) : markdown)
+  const start = page?.section === 'typography' ? excerpt.search(/^## /m) : -1
+  const usage = excerpt.slice(Math.max(0, start)).slice(0, detailed ? 1400 : 400)
   const notes = markdown.split('\n').filter(line => /нативные HTML-атрибуты|^\p{Lu}.*`(?:onClick|closeOnClick|#\w+)`/u.test(line)).join('\n').slice(0, 800)
   const props: Member[] | undefined = metadata?.props
   const required = props?.filter(prop => prop.required).map(prop => prop.name)
@@ -57,7 +75,7 @@ async function reference(name: string, signal: AbortSignal, detailed: boolean) {
     props: props?.map(prop => prop.name),
     required: required?.length ? required : undefined,
     models: updates?.length ? [...new Set(models)] : undefined,
-    propTypes: detailed && props ? signatures(props) : undefined,
+    propTypes: detailed && props ? signatures(props, new Set([...mentioned, ...models ?? []])) : undefined,
     events: metadata ? signatures(metadata.emits) : undefined,
     slots: metadata ? signatures(metadata.slots) : undefined,
     usage,
@@ -71,8 +89,9 @@ export async function playDocs(tags: string[], prompt: string, client: AbortSign
   // The Toast examples often render only a button. This is a lookup hint,
   // never evidence that the user's function is called or an alert is visible.
   const toast = /\buseToast\b/.test(prompt) || /\buseToast\s*\(/.test(code)
-  const names = componentNames(toast ? ['B24Toast', ...tags] : tags, prompt)
-  const pending = names.map((name, i) => reference(name, signal, i < 3).catch(() => undefined))
+  const names = componentNames(toast ? ['B24Toast', ...tags] : tags, prompt, toast)
+  const mentioned = prompt.match(/[a-z][a-z0-9]*/gi) ?? []
+  const pending = names.map((name, i) => reference(name, signal, i < 3, mentioned).catch(() => undefined))
   // Internal Nitro handlers may outlive a cancelled fetch. Keep their latency off the model call.
   const deadline = new Promise<undefined>((resolve) => {
     if (signal.aborted) resolve(undefined)

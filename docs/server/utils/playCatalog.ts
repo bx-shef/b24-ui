@@ -79,6 +79,7 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
   function attributes(node: any, creating: boolean) {
     const meta = surface(node.component)
     const attrs = new Map<string, string>()
+    if (node.component === 'B24Calendar' && [node.props, node.bind, node.models].some(obj => obj?.placeholder !== undefined)) throw new Error('Для Calendar.placeholder нужен DateValue, обычный JSON не подходит')
     if (node.component === 'ProsePrompt' && [node.props, node.bind, node.models].some(obj => obj?.actions !== undefined)) throw new Error('Доступно только копирование')
     if (node.component === 'B24Editor') {
       // Markdown and rich content can load resources even without an explicit URL.

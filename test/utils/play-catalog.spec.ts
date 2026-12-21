@@ -34,6 +34,12 @@ describe('Play component catalog', () => {
     const models = { open: 'visible' }
     expect(() => render({ state, items: [{ component: 'B24Alert', models }] })).toThrow('Нет такой модели')
     expect(() => apply('<template><B24Alert /></template>', { state, ops: [{ op: 'set', component: 'B24Alert', models }] })).toThrow('Нет такой модели')
+    const label = { label: 'visible' }
+    expect(() => render({ state, items: [{ component: 'B24Button', models: label }] })).toThrow('Нет такой модели')
+    expect(() => apply('<template><B24Button /></template>', { state, ops: [{ op: 'set', component: 'B24Button', models: label }] })).toThrow('Нет такой модели')
+    for (const field of ['props', 'bind', 'models']) {
+      expect(() => render({ state, items: [{ component: 'B24Calendar', [field]: { placeholder: 'visible' } }] })).toThrow('DateValue')
+    }
     expect(render({ state, items: [{ component: 'B24PromoModal', props: { title: 'Окно' }, models }] }).code).toContain('v-model:open')
   })
 
