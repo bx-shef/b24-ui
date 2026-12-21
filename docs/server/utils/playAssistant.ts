@@ -135,9 +135,12 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
     return items.map((item) => {
       if (++count > 80) throw new Error('Too many nodes')
       if (validateActions && (item.children !== undefined || item.body !== undefined)) throw new Error('Вложенные компоненты перечисляй в items или slots.body, без children и body на верхнем уровне узла')
+      const trigger = parent && ['B24Modal', 'B24PromoModal', 'B24Slideover', 'B24Popover', 'B24DropdownMenu', 'B24Drawer', 'B24Collapsible'].includes(parent) && (!slotName || slotName === 'default')
+      if (frameBuild && modal && !item.component && item.type === 'button' && item.close !== true && !(trigger && items.length === 1)) {
+        throw new Error('В окне по кадру короткой кнопке нужен close:true. Пульсация не выполняет действие. Для подтверждения обе кнопки закрывают окно без отправки данных.')
+      }
       if (validateActions && !partial && (item.type === 'button' || item.component === 'B24Button')
-        && !(modal && !item.component && item.close === true) && !(item.component && item.events?.click) && item.props?.type !== 'submit'
-        && !(parent && ['B24Modal', 'B24PromoModal', 'B24Slideover', 'B24Popover', 'B24DropdownMenu', 'B24Drawer', 'B24Collapsible'].includes(parent) && (!slotName || slotName === 'default'))) {
+        && !(modal && !item.component && item.close === true) && !(item.component && item.events?.click) && item.props?.type !== 'submit' && !trigger) {
         const name = String(item.props?.label ?? item.label ?? '').trim()
         const claims = /нажат|по клику|локально|сохраняет|закрывает|меняет|очищает|завершает/i.test(answer.message)
         if (claims && !/без (?:действ|обработ|логик)|не (?:работает|реализован)|статич/i.test(answer.message)

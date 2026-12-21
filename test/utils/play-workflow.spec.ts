@@ -140,6 +140,33 @@ describe('Play draft', () => {
     checkFrameWindows([{ component: 'B24Modal', items: [{ type: 'button', label: 'Показать' }], slots: { body: [{ type: 'text', label: 'Тело' }] } }])
   })
 
+  it('requires explicit local closure on short confirmation buttons in a frame', () => {
+    const render = (close: unknown, frame = true) => renderPlayAnswer(JSON.stringify({
+      message: 'Пульсация',
+      items: [{ type: 'modal', title: 'Удалить сделку?', label: 'Открыть', items: [
+        { type: 'text', label: 'Сделка Маяк' },
+        { type: 'row', items: [
+          { type: 'button', label: 'Удалить', pulse: true, close },
+          { type: 'button', label: 'Отмена', close: true }
+        ] }
+      ] }]
+    }), false, undefined, '', [], frame, true).code!
+    for (const invalid of [undefined, false, 'true']) expect(() => render(invalid)).toThrow('close:true')
+    expect(render(true).match(/@click="open1 = false"/g)).toHaveLength(2)
+    expect(render(false, false)).toContain('motion-safe:animate-pulse')
+  })
+
+  it('distinguishes a generic card from a popover trigger inside a screenshot window', () => {
+    const render = (component: string) => renderPlayAnswer(JSON.stringify({
+      message: 'Пульсация',
+      items: [{ type: 'modal', label: 'Открыть', items: [
+        { component, items: [{ type: 'button', label: 'Выбор', pulse: true }] }
+      ] }]
+    }), false, new Map([[component, { props: [], emits: [], slots: [{ name: 'default' }] }]]), '', [], true, true).code!
+    expect(() => render('B24Card')).toThrow('close:true')
+    expect(render('B24Popover')).toContain('label="Выбор"')
+  })
+
   it('compiles a panel with a trigger, selected rows and closing actions', () => {
     const panel = { type: 'panel', label: 'Открыть', title: 'Список клиентов', width: 55,
       items: [{ type: 'switch', label: 'Автообновление', checked: true }, { type: 'checkbox', label: 'В работе', checked: true }],
