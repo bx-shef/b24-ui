@@ -50,16 +50,17 @@ export function interactionHint(tag: string) {
     case 'B24Form': return 'Свяжи state, имя поля и значение. Проверь ошибку, исправление и повторную отправку. При loadingAuto событие error приходит до снятия блокировки, фокус ставь после обновления DOM.'
     case 'B24FormField': return 'Сверь name с путём в state и ошибкой валидации. Подсказка не заменяет подпись.'
     case 'B24AuthForm': return 'submit задаёт вид кнопки, @submit обрабатывает отправку. Не смешивай их.'
-    case 'B24Button': return 'Для отправки формы проверь type="submit", для отдельного действия type="button". onClick является свойством.'
+    case 'B24Button': return 'По умолчанию type="button" даже в форме. Для отправки нужен type="submit". onClick является свойством.'
     case 'B24Table': return 'Сверь data с accessorKey. Слоты вида #имя-cell зависят от id столбца и могут отсутствовать в списке. Различай загрузку и пустую выдачу.'
-    case 'B24Chip': return 'text задаёт содержимое метки, v-model:show управляет видимостью.'
+    case 'B24Chip': return 'text задаёт содержимое метки, v-model:show управляет видимостью. По умолчанию show=true даже без text.'
     case 'B24Toast': return 'Проверь, есть ли вызов useToast в коде. Если есть, проследи путь от кнопки до add, update(id, данные) или remove(id). Тег B24Toast для этого не нужен.'
     case 'B24Alert':
-    case 'B24CommandPalette': return 'update:open сообщает о запросе закрытия. Показывай компонент по внешнему условию, у него нет входного open.'
+    case 'B24CommandPalette': return 'update:open сообщает о запросе закрытия. Используй v-if и @update:open. Не предлагай v-model:open, входного open нет.'
     case 'B24Calendar': return 'Для выбранной даты используй modelValue. update:startValue и update:validModelValue сообщают о диапазоне, у них нет одноимённых входных свойств.'
     case 'B24ContentNavigation': return 'update:modelValue без входного modelValue не подтверждает двустороннюю привязку.'
     case 'B24SelectMenu':
     case 'B24InputMenu': return 'Сверь valueKey с типом значения, одиночный и множественный выбор. Поисковый запрос и выбранное значение хранятся отдельно.'
+    case 'B24PromoModal': return 'Не считай неизвестные подписи и события кнопками. Проверь фактическое наличие actions или #actions. Штатная кнопка массива actions запрашивает закрытие даже без onClick, кроме closeOnClick=false или синхронного preventDefault(). Для своей кнопки в #actions используй close(). При управляемом open родитель должен принять update:open.'
     case 'B24Modal':
     case 'B24Slideover':
     case 'B24Drawer': return 'Проверь триггер или внешнее управление open, доступное имя, закрытие и возврат фокуса. Не дублируй #content и его части.'

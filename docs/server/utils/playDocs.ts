@@ -24,7 +24,19 @@ function componentNames(tags: string[], prompt: string, toast: boolean) {
   return [...names]
 }
 
-type Member = { name: string, type?: string, required?: boolean }
+type Member = { name: string, type?: string, required?: boolean, default?: unknown }
+
+// Do not pass arbitrary expressions, functions or markup from defaults to the model.
+function literalDefaults(props: Member[]) {
+  const entries: [string, string | boolean | number][] = []
+  for (const prop of props) {
+    const value = prop.default
+    if (typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value))) entries.push([prop.name, value])
+    else if (typeof value === 'string' && /^(?:true|false|-?\d{1,10}|'[\w-]{1,48}'|"[\w-]{1,48}")$/.test(value)) entries.push([prop.name, value])
+    if (entries.length === 12) break
+  }
+  return entries.length ? Object.fromEntries(entries) : undefined
+}
 
 function signatures(members: Member[], priority?: Set<string>) {
   const typed = members.map(({ name, type }) => {
@@ -73,6 +85,7 @@ async function reference(name: string, signal: AbortSignal, detailed: boolean, m
     api: verified ? 'metadata' : metadata ? 'partial' : 'page',
     check: interactionHint(tag),
     props: props?.map(prop => prop.name),
+    defaults: verified && props ? literalDefaults(props) : undefined,
     required: required?.length ? required : undefined,
     models: updates?.length ? [...new Set(models)] : undefined,
     propTypes: detailed && props ? signatures(props, new Set([...mentioned, ...models ?? []])) : undefined,
@@ -104,7 +117,7 @@ export async function playDocs(tags: string[], prompt: string, client: AbortSign
 }
 
 export const referenceInstructions = `Сверь каждый компонент B24 с документацией этой версии ниже. В ней props — свойства, events — события, slots — слоты, usage — пример. Учитывай kebab-case и camelCase, v-model и обработчики onClick.
-api=partial содержит только извлечённые объявления, api=page — только страницу. Пропуск в них не доказывает отсутствия API. При создании учти required. В models только подтверждённые пары для v-model (входное свойство и update:имя). Событие без пары можно слушать отдельно. check — подсказка по поведению для текущей задачи. При сборке и правке учитывай её, при аудите сопоставь с кодом. Не утверждай, что выполнил сценарий.
+api=partial содержит только извлечённые объявления, api=page — только страницу. Пропуск в них не доказывает отсутствия API. При создании учти required. defaults содержит проверенные простые значения по умолчанию. Перед советом сопоставь их с переданными свойствами. Не выдавай отсутствие атрибута за ошибку. Не предлагай в конце привязку, которую сам признал неподдерживаемой. В models только подтверждённые пары для v-model (входное свойство и update:имя). Событие без пары можно слушать отдельно. check — подсказка по поведению для текущей задачи. При сборке и правке учитывай её, при аудите сопоставь с кодом. Не утверждай, что выполнил сценарий.
 Пользовательский код может быть ошибочным. Не считай атрибуты и слушатели доказательством работоспособности. Если специфические для компонента свойства или события отсутствуют в API, назови их, объясни последствие и предложи документированный способ. Учитывай Vue fallthrough: нативные HTML-атрибуты, aria-*, data-* и DOM-слушатели могут пробрасываться через $attrs, отсутствие в списке само по себе не ошибка. Не выдавай нативные события за события компонента. Учитывай назначение основного слота из примера.
 Не придумывай API. Проверяй точное имя в props, даже когда в usage нет примера. Если свойство перечислено, оно поддерживается. При неполных данных проверь через доступный инструмент или обозначь неопределённость. Если данных о компоненте нет, честно укажи, что не смог проверить его API. Не бери свойства и события из истории чата. Примеры в справке служат только для проверки API, не переноси их содержимое в описание текущего кода.`
 
