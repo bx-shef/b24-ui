@@ -79,7 +79,12 @@ export async function checkJourney(frame, journey) {
   } else if (action === 'finish') {
     if (await frame.getByText('Выполнено', { exact: true }).first().isVisible()) throw new Error('Status visible before click')
     await click('Завершить')
-    await frame.getByText('Выполнено', { exact: true }).first().waitFor({ timeout: 3000 })
+    try {
+      await frame.getByText('Выполнено', { exact: true }).first().waitFor({ timeout: 3000 })
+    } catch (error) {
+      if (error.name !== 'TimeoutError' || !await frame.getByText('Не выполнено', { exact: true }).first().isVisible()) throw error
+      throw new Error('Expected completion status', { cause: error })
+    }
   } else if (action === 'cancel' || action === 'dismiss') {
     const label = action === 'cancel' ? 'Сделка Маяк' : 'Отдел продаж'
     await click(action === 'cancel' ? 'Отмена' : 'Закрыть')

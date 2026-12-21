@@ -258,3 +258,21 @@ node scripts/library-quality.mjs /tmp/play-coverage.json /tmp/component-tests.js
 | [ProseTr](../src/runtime/components/prose/Tr.vue) | [LibraryComposition](../test/components/LibraryComposition.spec.ts) | 112 / 0 · Vue + Nuxt | [lists-and-tables](https://b24-ui.bx-shef.by/docs/typography/lists-and-tables/) | — | — | — |
 | [ProseUl](../src/runtime/components/prose/Ul.vue) | [LibraryComposition](../test/components/LibraryComposition.spec.ts) | 112 / 0 · Vue + Nuxt | [lists-and-tables](https://b24-ui.bx-shef.by/docs/typography/lists-and-tables/) | — | — | — |
 | [ProseWarning](../src/runtime/components/prose/callout/Warning.vue) | [LibraryComposition](../test/components/LibraryComposition.spec.ts) | 112 / 0 · Vue + Nuxt | [callout](https://b24-ui.bx-shef.by/docs/typography/callout/) | — | — | — |
+
+## Приёмка изменений Play
+
+[Состояние работ](play-roadmap.md) · [Инструкции по реальному AI](play-ai.md#проверка-сценариев-air) · [Порядок публикации](../deploy/docs/README.md)
+
+| Что проверяем | Где повторить | Граница проверки |
+|---|---|---|
+| API и черновик | [play-catalog](../test/utils/play-catalog.spec.ts), [маршрут](../test/utils/docs-chat-route.spec.ts) | Привязки, неиспользованные данные и форматы. Ответы провайдера в тестах подменены |
+| Запуск | [play-journeys](../test/utils/play-journeys.spec.ts) и [play-project](../test/utils/play-project.spec.ts) | Компиляция восьми контролей, доступность файлов и импорты. Входят в обычный Vitest на PR |
+| Действие | [Контрольный прогон](../tools/play-air-check.mjs) | Ввести данные, проверить изменение только после действия, закрыть и открыть окно, очистить фильтр |
+| Вид и навигация | [Проверка сайта](../tools/play-release-check.mjs) | На старой ссылке встречи при ширине 320 и 390 px проверить положение переключателя и горизонтальное переполнение. Доступность содержимого после прокрутки проверить вручную. Проверить Escape и при 1440 px. Сходство с Air оценить отдельно по кадрам |
+| Настоящий ответ | [Восемь сценариев](../tools/play-air-journeys.mjs) и [старая форма](../tools/play-live-eval.mjs) | Платный запуск вне CI. Результаты правил и модели считать раздельно |
+
+1. На PR дождаться CI и проверки образа, если она назначена. Для локального повтора выполнить `pnpm exec vitest run test/utils/play-*.spec.ts test/utils/docs-chat-route.spec.ts`. Успех этих тестов не подтверждает доступность модели.
+2. На локально собранном сайте выполнить `PLAY_URL=http://localhost:4173/play/ PLAY_NEGATIVE_CONTROL=1 node tools/play-air-check.mjs task`. Сначала проверка должна обнаружить заведомо неверный статус, затем пройти на правильном. Другой сбой, в том числе таймаут открытия, считается ошибкой. Повторить все восемь командой `node tools/play-air-check.mjs`. По умолчанию обращения к модели запрещены.
+3. Для изменения помощника до выпуска проверить один затронутый сценарий через имеющийся API с ограничением в пять POST. Платный скрипт обращается только к опубликованной версии. До выкладки это исходный замер. Серверные изменения в PR проверять на контролируемых ответах, на реальной модели повторять после публикации. Полную серию запускать отдельно с бюджетом из Play AI. При пропаже кода, ложном сообщении об успехе или неработающем основном действии оставить этап открытым.
+4. После публикации образа нужного коммита проверить смену Nuxt build id и наличие изменения из PR на сайте. Передать исходный URL встречи в PLAY_MEETING_URL и выполнить `node tools/play-release-check.mjs`. Скрипт сравнивает версию до и после. При повторном запуске PLAY_EXPECT_BUILD закрепляет ожидаемый id. Версия Nuxt сама по себе не доказывает соответствие коммиту. Записать SHA, идентификатор, итоги по ширинам и редактору. Ссылка содержит код, её не размещать в журнале. Отдельно проверить реальный ответ после выкладки.
+5. При подтверждённой регрессии остановить продвижение следующих PR. Зафиксировать версии и минимальный обезличенный пример в issue. При необходимости вернуть на сервере предыдущий проверенный образ по инструкции развёртывания через IMAGE_TAG и `make prod-up`. Убедиться в восстановлении поведения повторным прогоном. После устранения причины проверить исправленный образ до возврата на latest.
