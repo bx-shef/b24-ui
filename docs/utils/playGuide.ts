@@ -60,7 +60,7 @@ export function interactionHint(tag: string) {
     case 'B24ContentNavigation': return 'update:modelValue без входного modelValue не подтверждает двустороннюю привязку.'
     case 'B24SelectMenu':
     case 'B24InputMenu': return 'Сверь valueKey с типом значения, одиночный и множественный выбор. Поисковый запрос и выбранное значение хранятся отдельно.'
-    case 'B24PromoModal': return 'primary-label, secondary-label и @primary не создают кнопки. Проверь наличие actions или #actions. Штатная кнопка массива actions закрывает окно даже без onClick, кроме closeOnClick=false или синхронного preventDefault(). Для своей кнопки в #actions используй close().'
+    case 'B24PromoModal': return 'Не считай неизвестные подписи и события кнопками. Проверь фактическое наличие actions или #actions. Штатная кнопка массива actions запрашивает закрытие даже без onClick, кроме closeOnClick=false или синхронного preventDefault(). Для своей кнопки в #actions используй close(). При управляемом open родитель должен принять update:open.'
     case 'B24Modal':
     case 'B24Slideover':
     case 'B24Drawer': return 'Проверь триггер или внешнее управление open, доступное имя, закрытие и возврат фокуса. Не дублируй #content и его части.'
