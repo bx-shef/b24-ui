@@ -163,6 +163,26 @@ function promoActions(compiler: Compiler, code: string, node: ElementNode, root:
   return next
 }
 
+// A status announcement must not replace or nest an existing live region.
+// Only inspect explicit template ancestors, not unrelated siblings.
+function checkLiveStatus(root: ReturnType<typeof template>['root'], target: ElementNode) {
+  const invalid = () => new Error('Проверьте привязку статуса и существующие области оповещения вручную.')
+  if (!target.props.some(p => p.type === 7 && p.name === 'bind' && p.arg?.type === 4 && p.arg.isStatic
+    && p.arg.content === 'label' && p.exp?.type === 4 && /^[a-z_$][\w$]*$/i.test(p.exp.content))) throw invalid()
+  const queue = [...root.children]
+  for (const node of queue) {
+    if (node.type !== 1 || node.loc.start.offset > target.loc.start.offset || node.loc.end.offset < target.loc.end.offset) continue
+    if (node.tag === 'output') throw invalid()
+    for (const prop of node.props) {
+      if (prop.type === 6) {
+        if (/^aria-?live$/i.test(prop.name) || (prop.name.toLowerCase() === 'role' && /\b(?:alert|status|log|timer|marquee)\b/i.test(prop.value?.content ?? ''))) throw invalid()
+      } else if (['if', 'else-if', 'else', 'show', 'for'].includes(prop.name)) throw invalid()
+      else if ((prop.name === 'bind' || (prop.name === 'model' && prop.arg)) && (prop.arg?.type !== 4 || !prop.arg.isStatic || /^(?:key|role|aria-?live)$/i.test(prop.arg.content))) throw invalid()
+    }
+    queue.push(...node.children)
+  }
+}
+
 function operate(compiler: Compiler, code: string, operation: Operation, reviewBase?: string): string {
   const { root } = template(compiler, code)
   const node = locate(root, operation)
@@ -220,6 +240,11 @@ function operate(compiler: Compiler, code: string, operation: Operation, reviewB
       return rest.slice(0, position) + source + '\n' + rest.slice(position)
     }
     case 'set': {
+      if (operation.attributes?.['aria-live']) {
+        if (operation.component !== 'B24Badge' || Object.keys(operation.attributes).length !== 1
+          || operation.attributes['aria-live'] !== 'aria-live="polite"') throw new Error('Нужна отдельная правка объявления статуса.')
+        checkLiveStatus(root, node)
+      }
       if (reviewBase !== undefined) {
         // Never patch the opening tag of an untouched neighbour, including
         // when the first edit shifted the indices by inserting another node.
@@ -376,7 +401,7 @@ function hideEmptyBadge(compiler: Compiler, code: string) {
 }
 
 export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
-  if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions') && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Замена поля или действий выполняется отдельной операцией.')
+  if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions' || op.attributes?.['aria-live']) && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Эту правку нужно выполнить отдельной операцией.')
   if (selected) {
     const { root } = template(compiler, before)
     const node = locate(root, selected)

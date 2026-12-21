@@ -17,7 +17,7 @@ const metadata = vi.hoisted(() => vi.fn())
 vi.mock('../../docs/server/utils/componentMeta', () => ({
   fetchComponentMetadata: metadata,
   fallbackSurface: (tag: string) => tag === 'B24Card' ? { props: [{ name: 'title', type: 'string', required: true }], slots: [], emits: [] } : undefined,
-  playComponentNames: () => ['App', 'Toast', 'ProseH1', 'ProseH2', 'SidebarBody', 'Chip', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
+  playComponentNames: () => ['App', 'Toast', 'Alert', 'ProseH1', 'ProseH2', 'SidebarBody', 'Chip', 'PromoModal', 'Button', 'PageCTA', 'Card', 'Form', 'Input', 'Textarea', 'Modal', 'Badge', 'Switch', 'Checkbox']
 }))
 const sdkSearch = vi.hoisted(() => vi.fn().mockResolvedValue({ data: 'SDK result' }))
 vi.mock('../../docs/server/utils/sdkDocs', () => ({ callSdkTool: sdkSearch, SDK_HOST: 'b24-js-sdk.bx-shef.by', SDK_TOOLS: { search: 'search', get: 'get' } }))
@@ -583,6 +583,15 @@ describe('Play assistant', () => {
     expect(result.docs[4]).toMatchObject({ api: 'page', slug: 'sidebar-layout', check: expect.stringContaining('DashboardSidebar') })
     expect(result.sources.filter(entry => entry.slug === 'headers-and-text').map(entry => entry.name)).toEqual(['ProseH1', 'ProseH2'])
     expect(raw).toHaveBeenCalledWith('/raw/docs/typography/headers-and-text.md', expect.anything())
+  })
+
+  it('includes the actual built-in Alert close payload in follow-up context', async () => {
+    const { playDocs } = await loadRoute('../../docs/server/utils/playDocs')
+    metadata.mockResolvedValue(null)
+    vi.stubGlobal('$fetch', vi.fn().mockResolvedValue('## Использование'))
+    const { docs } = await playDocs(['B24Alert'], 'Какое значение придёт при закрытии?', new AbortController().signal)
+    expect(docs[0]?.check).toContain('update:open со значением false')
+    expect(docs[0]?.check).toContain('v-if="visible" close @update:open="visible = $event"')
   })
 
   it('looks up Toast for an imperative example with only a button in the template', async () => {

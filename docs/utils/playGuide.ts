@@ -54,7 +54,7 @@ export function interactionHint(tag: string) {
     case 'B24Table': return 'Сверь data с accessorKey. Слоты вида #имя-cell зависят от id столбца и могут отсутствовать в списке. Различай загрузку и пустую выдачу.'
     case 'B24Chip': return 'text задаёт содержимое метки, v-model:show управляет видимостью. По умолчанию show=true даже без text.'
     case 'B24Toast': return 'Проверь, есть ли вызов useToast в коде. toast.add(данные) синхронно возвращает объект Toast с id. Допустимо const { id } = toast.add(данные), затем toast.update(id, данные) или toast.remove(id). Тег B24Toast для этого не нужен.'
-    case 'B24Alert':
+    case 'B24Alert': return 'У B24Alert встроенная кнопка доступна при close (true или объект параметров кнопки) без замены слота #close. При нажатии она всегда отправляет update:open со значением false. Компонент сам не скрывается. Используй <B24Alert v-if="visible" close @update:open="visible = $event" /> с ref(true). У компонента нет входного open и v-model:open.'
     case 'B24CommandPalette': return 'update:open сообщает о запросе закрытия. Используй v-if и @update:open. Не предлагай v-model:open, входного open нет.'
     case 'B24Calendar': return 'Для выбранной даты используй modelValue. update:startValue и update:validModelValue сообщают о диапазоне, у них нет одноимённых входных свойств.'
     case 'B24ContentNavigation': return 'update:modelValue без входного modelValue не подтверждает двустороннюю привязку.'

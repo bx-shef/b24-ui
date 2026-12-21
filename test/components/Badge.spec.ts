@@ -7,6 +7,16 @@ import theme from '#build/b24ui/badge'
 import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
 
 describe('Badge', () => {
+  it('keeps the live region when the status label changes', async () => {
+    const wrapper = await mountSuspended(Badge, { props: { label: 'В работе' }, attrs: { 'aria-live': 'polite' } })
+    const root = wrapper.element
+    expect(root.getAttribute('aria-live')).toBe('polite')
+    await wrapper.setProps({ label: 'Выполнено' })
+    expect(wrapper.element).toBe(root)
+    expect(root.getAttribute('aria-live')).toBe('polite')
+    expect(wrapper.text()).toContain('Выполнено')
+  })
+
   const sizes = Object.keys(theme.variants.size) as any
 
   renderEach(Badge, [
