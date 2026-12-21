@@ -360,7 +360,7 @@ it.each(['apply', 'approve', 'reject', 'stale', 'no operation', 'not acknowledge
   const before = '<template><B24PromoModal primary-label="Да" secondary-label="Нет">Открыть</B24PromoModal></template>'
   const chat = mountChat(before)
   const provider = vi.spyOn(globalThis, 'fetch')
-    .mockResolvedValueOnce(Response.json({ message: (mode === 'no operation' ? '' : 'primary-label. ') + 'Нет кнопок. Предлагаю исправить обе кнопки через #actions.' }))
+    .mockResolvedValueOnce(Response.json({ message: (mode === 'no operation' ? '' : 'primary-label. ') + 'Нет кнопок. Предлагаю перенести обе кнопки в слот #actions и сохранить уведомление.' }))
     .mockImplementation(async () => Response.json(mode === 'no operation'
       ? { message: 'Уже сделано' }
       : { message: 'Перенос действий', ops: [{ op: 'promoActions', component: 'B24PromoModal', index: 0 }] }))

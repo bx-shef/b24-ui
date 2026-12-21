@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
 import { checkFrameWindows, panelDraft, readFrame } from '../../docs/server/utils/playFrame'
-import { renderScreen, screenFor, checkReview } from '../../docs/server/utils/playWorkflow'
+import { officeDraft, renderScreen, screenFor, checkReview } from '../../docs/server/utils/playWorkflow'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 import { prepareChange } from '../../playgrounds/repl/src/playEditor'
 import { reviewDraft } from '../../playgrounds/repl/src/playReview'
@@ -47,6 +47,20 @@ describe('Play draft', () => {
     expect(overlay.kind).toBeUndefined()
     expect(overlay.panelWidth).toBe(60)
     expect(read([...labels.slice(1), 'Создать офисы'])).toBeUndefined()
+  })
+
+  it('recovers only complete validated office rows with a confirmation', () => {
+    const labels = ['Офисы', 'Офисы на карте; Адрес', 'Кто на месте; Коллеги', 'Офис в профиле; Карта', 'Создать офис']
+    const draft = officeDraft(screens, ['Офисы', ...labels])
+    expect(draft?.confirm).toBe(true)
+    expect(draft?.code).toContain('created = true; close()')
+    expect(draft?.code).toContain('Офисы на карте')
+    expect(officeDraft(screens, ['Закрыть', ...labels.flatMap(row => row.split('; '))])?.code).toBe(draft?.code)
+    expect(officeDraft(screens, labels.map(row => row.replace('на месте', 'на\nместе').replace('Адрес', 'Адрес; фото')))?.code).toContain('Адрес; фото')
+    expect(officeDraft(screens, labels.slice(1))).toBeUndefined()
+    expect(officeDraft(screens, [...labels, 'Дополнительно'])).toBeUndefined()
+    expect(officeDraft(screens, labels.map(row => row.replace('Адрес', '<script>')))).toBeUndefined()
+    expect(officeDraft(screens, labels.map(row => row.replace('Адрес', '')))).toBeUndefined()
   })
 
   it('uses local demo data only after an empty catalog captured in the frame', () => {

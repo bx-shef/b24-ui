@@ -1,6 +1,6 @@
 import { auditFrame } from '../../../utils/frameIntent'
 import { checkFrameWindows, frameBuildInstructions, frameInstructions, frameLabels, fromFrame, panelDraft, panelInstructions, readFrame } from '../../utils/playFrame'
-import { checkReview, renderScreen, screenFor, screenInstructions, verifyInstructions } from '../../utils/playWorkflow'
+import { checkReview, officeDraft, renderScreen, screenFor, screenInstructions, verifyInstructions } from '../../utils/playWorkflow'
 import { liveIntent } from '../../../utils/liveIntent'
 import { liveCorrection, liveInstructions, parseLayout, parseLiveReply, revise } from '../../../utils/liveForm'
 import { airLibrary } from '../../utils/airLibrary'
@@ -210,7 +210,12 @@ export default defineEventHandler(async (event) => {
       return render(corrected).catch((failure) => {
         // Never mask cancellation, catalogue/provider failures or an edit to an existing file.
         if (create && referenceFrame && phase === 'validation' && !signal.aborted && !fragment) {
-          const items = frameLabels(referenceFrame).map(label => ({ type: 'text', label }))
+          const labels = frameLabels(referenceFrame)
+          if (screen === 'office' && !referenceFrame.missing && !referenceFrame.panelWidth) {
+            const draft = officeDraft(skills.screens, labels)
+            if (draft) return draft
+          }
+          const items = labels.map(label => ({ type: 'text', label }))
           if (items.length) {
             const message = 'Не удалось проверить структуру экрана. Доступен только текстовый черновик без действий. Проверьте подписи перед заменой.'
             return { ...renderPlayAnswer(JSON.stringify({ message, items })), confirm: true }

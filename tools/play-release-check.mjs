@@ -1,7 +1,8 @@
 // Run against a deployed build. The meeting hash is supplied separately, never logged.
 // No model requests. The editor action must run entirely in the Play client.
 import assert from 'node:assert/strict'
-import { inflateSync } from 'node:zlib'
+import { readFileSync } from 'node:fs'
+import { deflateSync, inflateSync } from 'node:zlib'
 import { chromium } from 'playwright-core'
 
 const site = 'https://b24-ui.bx-shef.by'
@@ -59,7 +60,7 @@ async function meeting(width, height) {
     const toggle = await page.locator('footer').getByRole('button', { name: 'Код', exact: true }).boundingBox()
     assert(frame && toggle && toggle.y >= frame.y + frame.height - 1, 'Code switch overlaps the preview')
     assert(await page.locator('footer').evaluate(el => el.scrollWidth <= el.clientWidth), 'Footer scrolls sideways')
-    assert(await title.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Meeting overflows')
+    assert(await title.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'Meeting overflows')
   }
   await page.keyboard.press('Escape')
   await title.waitFor({ state: 'hidden' })
@@ -80,6 +81,24 @@ async function meeting(width, height) {
   assert.equal(await field.inputValue(), 'Черновик для проверки')
   await page.context().close()
   console.log('meeting OK', width)
+}
+
+async function catalog() {
+  const page = await tab(511, 755)
+  const source = readFileSync('docs/server/play/catalog.vue.txt', 'utf8')
+  const hash = deflateSync(JSON.stringify({ 'App.vue': source }), { level: 9 }).toString('base64')
+  await page.goto(site + '/play/?view=preview#' + hash, { waitUntil: 'domcontentloaded' })
+  const frame = page.frameLocator('iframe').first()
+  const trigger = frame.getByRole('button', { name: 'Каталог', exact: true })
+  await trigger.waitFor()
+  assert.equal(await trigger.evaluate(() => innerWidth), 511)
+  const fits = () => trigger.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
+  assert(await fits(), 'Catalog background overflows')
+  await trigger.click()
+  await frame.getByRole('button', { name: 'Создать приложение' }).waitFor()
+  assert(await fits(), 'Catalog overflows')
+  await page.context().close()
+  console.log('catalog OK')
 }
 
 async function editor() {
@@ -139,6 +158,8 @@ async function checkAction(page, code) {
 let stage = 'meeting'
 try {
   for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) await meeting(width, height)
+  stage = 'catalog'
+  await catalog()
   stage = 'editor'
   await editor()
   stage = 'model isolation and build version'
