@@ -27,7 +27,7 @@ items:
       - 'Начните с AGENTS.md и AI-промпта на главной странице. Выберите размещение по задаче: Битрикс24 Вайбкод по официальной документации, собственный Docker или существующий регламент проекта (docs/DEPLOY.md). Проверьте копирование AI-промпта.'
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
-    revision: 774ef46d87a8cd56e21bd154f74c65a3ab0cc693
+    revision: 0f7a8728649faaa61dfaea3ef64cadc8426c79f3
     image: /assets/templates/business/starter.webp
     uiVersion: 3.1.0
     sources:
@@ -44,7 +44,7 @@ items:
         to: https://starter.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter/tree/774ef46d87a8cd56e21bd154f74c65a3ab0cc693
+        to: https://github.com/bx-shef/b24-ui-template-starter/tree/0f7a8728649faaa61dfaea3ef64cadc8426c79f3
         target: _blank
   - title: 'Starter'
     id: starter-vue
