@@ -410,11 +410,6 @@ describe('FormField', () => {
       })
     }
 
-    // `label` is not scenery. Without it the hint row is never drawn, and this
-    // spec used to pass anyway: it asked whether the control carries the
-    // attribute, never whether the id it names exists. That is how the
-    // dangling reference above stayed invisible for as long as it did — a test
-    // for an association that only checked one end of it.
     test('disables the control when disabled', async () => {
       const wrapper = await renderFormField({
         props: { label: 'Label', disabled: true },
@@ -429,6 +424,11 @@ describe('FormField', () => {
       }
     })
 
+    // `label` is not scenery. Without it the hint row is never drawn, and this
+    // spec used to pass anyway: it asked whether the control carries the
+    // attribute, never whether the id it names exists. That is how the
+    // dangling reference above stayed invisible for as long as it did — a test
+    // for an association that only checked one end of it.
     test('binds hints with aria-describedby', async () => {
       const wrapper = await renderFormField({
         props: { label: 'Label', hint: 'somehint' },
