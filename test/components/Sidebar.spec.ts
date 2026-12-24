@@ -26,6 +26,7 @@ describe('Sidebar', () => {
     ['with mode slideover', { props: { mode: 'slideover' as const, menu: { portal: false } } }],
     ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),
+    ['with autoClose disabled', { props: { autoClose: false } }],
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
     ['with class', { props: { class: 'bg-elevated' } }],
     ['with b24ui', { props: { b24ui: { body: 'py-0' } } }],
@@ -80,6 +81,35 @@ describe('Sidebar', () => {
     expect(wrapper.props('open')).toBe(false)
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
     wrapper.unmount()
+  })
+
+  it('closes the mobile menu when the route changes', async () => {
+    const mount = (autoClose?: boolean) => mountSuspended(Sidebar, {
+      props: { open: false, breakpoint: '2xl', menu: { portal: false }, autoClose },
+      slots: { default: () => 'Default slot' }
+    })
+
+    const wrapper = await mount()
+    await wrapper.setProps({ open: true })
+    await vi.dynamicImportSettled()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+
+    await wrapper.vm.$router.push('/?page=1')
+    await flushPromises()
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+
+    wrapper.unmount()
+
+    const kept = await mount(false)
+    await kept.setProps({ open: true })
+    await vi.dynamicImportSettled()
+
+    expect(kept.find('[role="dialog"]').exists()).toBe(true)
+    await kept.vm.$router.push('/?page=2')
+    await flushPromises()
+    expect(kept.find('[role="dialog"]').exists()).toBe(true)
+    kept.unmount()
   })
 
   it('passes accessibility tests', async () => {
