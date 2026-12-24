@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "a1c8e477e42228419691203932182b3d0055ccef",
+  "cursor": "8fb355bad5a0a09384c9e86817bbd5ee3b5ec5da",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4254,10 +4254,16 @@
       "summary": "No Theme Studio share links or AI applyTheme tool in B24 docs."
     },
     "a1c8e477e42228419691203932182b3d0055ccef": {
+      "pr": 684,
+      "b24ui_sha": "50ce643f",
+      "decision": "port",
+      "summary": "Close the mobile Sidebar on navigation unless autoClose is false."
+    },
+    "8fb355bad5a0a09384c9e86817bbd5ee3b5ec5da": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "Close the mobile Sidebar on navigation unless autoClose is false."
+      "summary": "Carry rounded file sizes to the next unit and reject invalid inputs."
     }
   }
 }
