@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "b6de27093c111135b033608978029c48cb240080",
+  "cursor": "dfc99bb37da64a6dac1660e3141416c32cd009b8",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4290,10 +4290,16 @@
       "summary": "Keep a hidden offcanvas Sidebar out of the tab order and name the mobile menu."
     },
     "b6de27093c111135b033608978029c48cb240080": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 690,
+      "b24ui_sha": "4dca0f76",
       "decision": "port",
       "summary": "Propagate FormField disabled to controls and expose it on the default slot."
+    },
+    "dfc99bb37da64a6dac1660e3141416c32cd009b8": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "Current docs already use Comark Vue and have no obsolete Nuxt package references."
     }
   }
 }
