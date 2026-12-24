@@ -102,3 +102,39 @@ export function checkImportMap(map: { imports?: Record<string, string>, scopes?:
     throw new Error('Для действия нужен проект со стандартной картой импортов.')
   }
 }
+
+export type CompanionEdit = { name: string, before: string, after: string, snapshot: string }
+
+// Never take a path from the model. Only the file explicitly named in the
+// user's command may leave the editor. Sibling snapshots stay local.
+export function companionRequest(text: string) {
+  return /^в ([a-z][\w-]{0,63}\.vue)[:,]?\s+\S/iu.exec(text.trim())?.[1]
+}
+
+export function projectSnapshot(files: Record<string, string>) {
+  const names = Object.keys(files).sort()
+  if (names.length > 8 || names.some(name => !/^[a-zA-Z][\w-]{0,63}\.(?:vue|ts)$/.test(name))) {
+    throw new Error('Поддерживаются только локальные файлы Vue и TypeScript.')
+  }
+  const snapshot = JSON.stringify(names.map(name => [name, files[name]]))
+  if (new TextEncoder().encode(snapshot).length > 32000) throw new Error('Сократите проект до 32 000 байт.')
+  return snapshot
+}
+
+export function companionSnapshot(files: Record<string, string>, name: string, previous?: string) {
+  if (name === 'App.vue' || !/^[a-zA-Z][\w-]{0,63}\.vue$/.test(name) || !Object.hasOwn(files, name)) {
+    throw new Error('Выберите существующий соседний файл Vue.')
+  }
+  const before = files[name]!
+  if (before.length > 20000) throw new Error('Сократите файл до 20 000 знаков.')
+  return { before, name, snapshot: projectSnapshot(previous === undefined ? files : { ...files, [name]: previous }) }
+}
+
+export function checkCompanion(files: Record<string, string>, edit: CompanionEdit, undo: boolean) {
+  const current = companionSnapshot(files, edit.name, undo ? edit.before : undefined)
+  // Bound the reverse operation too, before anything is written.
+  if (!undo) companionSnapshot({ ...files, [edit.name]: edit.after }, edit.name)
+  if (current.before !== (undo ? edit.after : edit.before) || current.snapshot !== edit.snapshot) {
+    throw new Error('Проект изменился. Ручные правки сохранены.')
+  }
+}

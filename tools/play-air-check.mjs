@@ -1,21 +1,33 @@
 // No AI requests by default. A paid pass handles one fixed synthetic case at a time.
 import { strict as assert } from 'node:assert'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { deflateSync } from 'node:zlib'
 import { chromium } from 'playwright-core'
+import { additional, heldOut } from './play-acceptance.mjs'
 import { journeys, checkJourney } from './play-air-journeys.mjs'
 
 const url = new URL(process.env.PLAY_URL || 'http://localhost:4173/play/')
 const [id, mode = 'control'] = process.argv.slice(2)
-const cases = id ? journeys.filter(item => item.id === id) : journeys
+const suite = process.env.PLAY_ACCEPTANCE === '1' ? [...journeys, ...additional, ...heldOut] : journeys
+const cases = id ? suite.filter(item => item.id === id) : suite
 assert(cases.length && ['control', 'text', 'shot'].includes(mode))
 const negative = process.env.PLAY_NEGATIVE_CONTROL === '1'
 if (negative) assert(['task', 'chat'].includes(id) && mode === 'control', 'Use the task or chat control for the deliberate failure')
+const chain = process.env.PLAY_CHAIN === '1'
 const paid = mode !== 'control'
 const limit = Number(process.env.PLAY_POST_LIMIT || 0)
 if (paid) {
   assert(id && Number.isInteger(limit) && limit > 0 && limit <= 10, 'Specify one case and PLAY_POST_LIMIT=1..10')
   assert.equal(url.href, 'https://b24-ui.bx-shef.by/play/')
 }
+const captures = process.env.PLAY_SAVE_FRAMES === '1' && paid && mode === 'shot'
+  ? mkdtempSync(join(tmpdir(), 'play-air-'))
+  : undefined
+if (captures) console.log('Synthetic test frames:', captures)
+const evidence = chain && paid && process.env.PLAY_SAVE_AUDIT === '1' ? mkdtempSync(join(tmpdir(), 'play-audit-')) : undefined
+if (evidence) console.log('Private synthetic audit:', evidence)
 const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
 let posts = 0
 let authorized
@@ -34,8 +46,10 @@ async function open(hash = '') {
     } catch {
       return route.abort()
     }
-    if (typeof body?.prompt !== 'string' || (!(body.verify && posts > 0 && body.prompt.endsWith(authorized.prompt))
-      && (!body.prompt.startsWith(authorized.prompt) || !!body.image !== (mode === 'shot')))) return route.abort()
+    if (typeof body?.prompt !== 'string') return route.abort()
+    if (body.verify !== undefined) {
+      if (body.verify !== true || 'image' in body || posts <= authorized.start || !body.prompt.endsWith(authorized.prompt)) return route.abort()
+    } else if (!body.prompt.startsWith(authorized.prompt) || !!body.image !== !!authorized.image) return route.abort()
     posts++
     const start = Date.now()
     const response = await route.fetch({ maxRedirects: 0, timeout: 100000 })
@@ -48,7 +62,7 @@ async function open(hash = '') {
   return page
 }
 
-async function inspect(page, item) {
+async function inspect(page, item, capture = true) {
   const frame = page.frameLocator('iframe').first()
   await frame.locator('#app > *').first().waitFor({ state: 'attached' })
   // Give the sandbox its reference viewport, independent of editor/chat width.
@@ -75,6 +89,7 @@ async function inspect(page, item) {
     await Promise.allSettled(document.getAnimations().filter(a => a.effect?.getComputedTiming().endTime < 1500).map(a => a.finished))
   })
   const shot = await page.locator('iframe').first().screenshot({ animations: 'disabled' })
+  if (captures && capture) writeFileSync(join(captures, posts ? 'result.png' : 'control.png'), shot, { flag: 'wx', mode: 0o600 })
   await checkJourney(frame, item, mode === 'shot' && posts > 0)
   return shot
 }
@@ -107,9 +122,9 @@ try {
       await page.locator('input[type=file]').last().setInputFiles({ name: 'example.png', mimeType: 'image/png', buffer: shot })
       await chat.locator('img[alt="Скриншот для отправки"]').waitFor()
     }
-    const prompt = mode === 'text' ? item.prompt : 'Собери интерфейс по кадру. Сохрани тексты, расположение и главное действие. Используй компоненты B24 UI и локальные данные.'
+    const prompt = mode === 'text' ? item.prompt : 'Собери интерфейс по кадру. Сохрани тексты, расположение и главное действие. Используй компоненты B24 UI и локальные данные.' + (item.hidden ? ' ' + item.hidden : '')
     await chat.locator('textarea').first().fill(prompt)
-    authorized = { page, prompt }
+    authorized = { page, start: posts, prompt, image: mode === 'shot' }
     const response = page.waitForResponse(r => r.request().method() === 'POST' && r.url() === url.origin + '/api/ai/play', { timeout: 105000 })
     await chat.locator('[aria-label="Отправить"]').click()
     assert((await response).ok(), 'Generation failed')
@@ -127,6 +142,82 @@ try {
       await inspect(reopen, item)
     } finally {
       await reopen.close()
+    }
+    if (chain) {
+      const send = async (text) => {
+        await chat.locator('textarea').first().fill(text)
+        authorized = { page, start: posts, prompt: text === 'Исправь' ? 'Выполни предложение по текущему коду. ' : text }
+        await chat.locator('[aria-label="Отправить"]').click()
+        await chat.locator('[aria-label="Остановить"]').waitFor({ state: 'hidden', timeout: 210000 })
+        authorized = undefined
+        if (await accept.isVisible()) await accept.click()
+        await page.waitForTimeout(1100)
+        assert(!denied, 'Rate limit')
+      }
+      const marker = '<!-- Ручная пометка -->'
+      const marked = generated + '\n' + marker
+      await editor.evaluate((el, text) => el.CodeMirror.setValue(text), marked)
+      await page.waitForTimeout(1400)
+      assert.equal(await code(), marked)
+      await send('Проверь UX. Предложи одну конкретную правку доступности без изменения данных, текстов и действий. Объясни причину и как проверить результат.')
+      assert.equal(await code(), marked)
+      const snapshot = async (name) => {
+        if (!evidence) return
+        const frame = page.frameLocator('iframe').first()
+        const report = { code: await code(), conversation: await chat.textContent(), tree: await frame.locator('body').ariaSnapshot() }
+        writeFileSync(join(evidence, name + '.json'), JSON.stringify(report), { flag: 'wx', mode: 0o600 })
+      }
+      await snapshot('before')
+      await send('Исправь')
+      await snapshot('after')
+      const corrected = await code()
+      assert(corrected.includes(marker), 'Lost manual edit')
+      console.log('Audit changed source', corrected !== marked)
+      const title = item.title + ' · Демо'
+      await send('Измени только заголовок «' + item.title + '» на «' + title + '».')
+      const renamed = await code()
+      assert(renamed.includes(title) && renamed.includes(marker), 'Heading edit failed')
+      const table = ['search', 'filter'].includes(item.action)
+      const label = table
+        ? (item.action === 'search' ? 'Найти компанию' : 'Найти сделку')
+        : ({ save: 'Сохранить', finish: 'Завершить', send: 'Отправить', dismiss: 'Закрыть', cancel: 'Отмена' })[item.action] ?? item.editLabel
+      const target = table ? 'placeholder поля поиска' : 'подпись кнопки'
+      const change = (from, to) => send('Измени только ' + target + ' «' + from + '» на «' + to + '».')
+      const temporary = label + ' сейчас'
+      const preview = page.frameLocator('iframe').first()
+      const assertLabel = async (name) => {
+        if (item.trigger && !await preview.getByRole('dialog').count()) {
+          const opener = preview.getByRole('button', { name: item.trigger, exact: true }).first()
+          if (await opener.isVisible()) await opener.click()
+        }
+        const target = table ? preview.getByPlaceholder(name, { exact: true }) : preview.getByRole('button').filter({ hasText: name })
+        await target.first().waitFor({ state: 'visible', timeout: 5000 })
+        if (!table) assert.equal((await target.first().textContent()).trim(), name)
+      }
+      await assertLabel(label)
+      await change(label, temporary)
+      await assertLabel(temporary)
+      const intermediate = await code()
+      assert(intermediate.includes(temporary) && intermediate.includes(title) && intermediate.includes(marker), 'Label edit failed')
+      await change(temporary, label)
+      await assertLabel(label)
+      const restored = await code()
+      assert.equal(restored, renamed, 'Unrelated changes')
+      await chat.getByRole('button', { name: 'Отменить', exact: true }).click()
+      if (await accept.isVisible()) await accept.click()
+      await page.waitForFunction(text => document.querySelector('.CodeMirror').CodeMirror.getValue() === text, intermediate)
+      await assertLabel(temporary)
+      await chat.getByRole('button', { name: 'Повторить', exact: true }).click()
+      if (await accept.isVisible()) await accept.click()
+      await page.waitForFunction(text => document.querySelector('.CodeMirror').CodeMirror.getValue() === text, restored)
+      await page.waitForTimeout(1100)
+      const fresh = await open('?view=preview' + new URL(page.url()).hash)
+      assert.equal(await fresh.locator('.CodeMirror').first().evaluate(el => el.CodeMirror.getValue()), restored)
+      await inspect(fresh, { ...item, title }, false)
+      await fresh.close()
+      console.log('Three edits, marker, undo, redo and reopened action OK')
+      assert.notEqual(corrected, marked, 'No audit fix')
+    } else {
       if (!await chat.isVisible()) await page.locator('#play-chat-toggle').click()
       await chat.getByRole('button', { name: 'Отменить', exact: true }).click()
       if (await accept.isVisible()) await accept.click()
@@ -134,7 +225,7 @@ try {
       assert.equal(await code(), original)
       console.log(item.id, mode, 'undo OK')
     }
-    console.log(item.id, mode, 'action, link and undo OK')
+    console.log(item.id, mode, chain ? 'Chain executed, review UX separately' : 'action, link and undo OK')
     await page.close()
   }
 } finally {

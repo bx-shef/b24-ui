@@ -1,3 +1,4 @@
+import * as measurement from '../../playgrounds/repl/src/playMeasure'
 import { afterEach, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import PlayChat from '../../playgrounds/repl/src/components/PlayChat.vue'
@@ -768,5 +769,107 @@ it.each(['Исправь', 'Удали метку результата'])('check
   } finally {
     chat.unmount()
     request.mockRestore()
+  }
+})
+
+it('scopes a companion edit to the named file and keeps it out of App.vue history', async () => {
+  const chat = mountChat('main')
+  const project = { 'App.vue': 'main', 'Box.vue': 'private source', 'other.ts': 'other private' }
+  const commitCompanion = vi.fn()
+  const api = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'ok', changes: [{ component: 'B24Button', field: 'label', from: 'X', value: 'Y' }] }))
+    .mockResolvedValueOnce(Response.json({ message: 'ok' }))
+  const send = async (text: string) => {
+    await chat.get('textarea').setValue(text)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+  }
+  try {
+    await chat.setProps({ project, commitCompanion, prepare: async () => 'next' })
+    await chat.setProps({ example: { summary: '', ideas: ['Уточнить'], tags: [] } })
+    await chat.get('textarea').setValue('В Box.vue измени подпись')
+    for (const name of ['Разобрать пример с AI', 'Уточнить']) {
+      const button = chat.findAll('button').find(b => b.text() === name)!
+      expect(button.element.disabled).toBe(true)
+      await button.trigger('click')
+    }
+    await send('В data.ts измени подпись')
+    await send('В ./Box.vue измени подпись')
+    expect(api).not.toHaveBeenCalled()
+    await send('Файлы проекта')
+    expect(chat.text()).toContain('Box.vue')
+    await send('В Missing.vue измени подпись')
+    expect(api).not.toHaveBeenCalled()
+    await send('В Box.vue измени подпись X на Y')
+    const body = JSON.parse(String(api.mock.calls[0]![1]!.body))
+    expect(body.code).toBe('private source')
+    expect(JSON.stringify(body)).not.toContain('other private')
+    expect(commitCompanion).not.toHaveBeenCalled()
+    await send('Примени')
+    expect(commitCompanion).toHaveBeenCalledWith(expect.objectContaining({ name: 'Box.vue', after: 'next' }), false)
+    expect(chat.emitted('apply')).toBeUndefined()
+    await send('Измени цвет кнопки')
+    expect(String(api.mock.calls[1]![1]!.body)).not.toContain('Box.vue')
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('prepares a typed accessibility offer without running the model again', async () => {
+  const before = '<template><B24Input v-model="query" /></template>'
+  const after = before.replace(' v-model', ' aria-label="Поиск" v-model')
+  const chat = mountChat(before)
+  const api = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({
+    message: 'У поля нет имени.', fix: { component: 'B24Input', index: 0, name: 'Поиск' }
+  }))
+  try {
+    await chat.setProps({ proposeName: () => after, onApply: (code: string) => chat.setProps({ code }) } as any)
+    for (const command of ['Проверь UX', 'Исправь']) {
+      await chat.get('textarea').setValue(command)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+      expect(chat.props('code')).toBe(command === 'Исправь' ? after : before)
+    }
+    expect(api).toHaveBeenCalledOnce()
+  } finally {
+    chat.unmount()
+  }
+})
+
+it('retains geometry through a screenshot, audit, local correction and second audit', async () => {
+  const code = '<template><B24Card><B24Input /></B24Card></template>'
+  const bounds = { kind: 'B24Card', box: [100, 50, 800, 500] }
+  const api = vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Экран', code, bounds }))
+    .mockResolvedValueOnce(Response.json({ message: 'Нет имени', fix: { component: 'B24Input', index: 0, name: 'Поиск' } }))
+    .mockResolvedValueOnce(Response.json({ message: 'Проверено' }))
+  vi.spyOn(measurement, 'measurePreview').mockResolvedValue({ width: 500, height: 500, overflow: false, rows: [], regions: [bounds] })
+  const chat = mountChat('original')
+  try {
+    vi.stubGlobal('createImageBitmap', async () => ({ width: 50, height: 50, close: vi.fn() }))
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({ fillRect: vi.fn(), drawImage: vi.fn() } as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/jpeg;base64,test')
+    const after = code.replace('Input', 'Input aria-label="Поиск"')
+    await chat.setProps({ vision: true, proposeName: () => after, onApply: (code: string) => chat.setProps({ code }) } as any)
+    const file = chat.get('input[type=file]')
+    Object.defineProperty(file.element, 'files', { value: [new File(['frame'], 'a.png', { type: 'image/png' })] })
+    await file.trigger('change')
+    await flushPromises()
+    for (const command of ['Собери экран', 'Проверь UX', 'Исправь', 'Проверь UX']) {
+      await chat.get('textarea').setValue(command)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    expect(chat.props('code')).toBe(after)
+    expect(chat.text()).toContain('История правок · 2')
+    expect(chat.get('ol').text()).toContain('Исправь')
+    expect(api).toHaveBeenCalledTimes(3)
+    for (const call of api.mock.calls.slice(1)) {
+      const body = JSON.parse(String(call[1]!.body))
+      expect(body.prompt).toContain('10% / 5% / 80% / 50%')
+      expect(body.image).toBeUndefined()
+    }
+  } finally {
+    chat.unmount()
   }
 })

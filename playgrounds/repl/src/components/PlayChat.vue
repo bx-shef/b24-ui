@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { wantsEditorAction } from '../playProject'
+import { type CompanionEdit, companionRequest, companionSnapshot, projectSnapshot, wantsEditorAction } from '../playProject'
 import { auditFrame } from '../../../../docs/utils/frameIntent'
-import { describeMeasurement, measurePreview } from '../playMeasure'
+import { compareReference, describeMeasurement, measurePreview } from '../playMeasure'
 import { reviewDraft } from '../playReview'
 import type { Target } from '../playTarget'
 import { difference, playOffer, type Suggestion } from '../playEditor'
@@ -10,18 +10,23 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
-const messages = ref<{ user: boolean, text: string, sources?: { name: string, slug: string }[] }[]>([])
+const messages = ref<{ user: boolean, text: string, local?: boolean, sources?: { name: string, slug: string }[] }[]>([])
 const log = useTemplateRef('log')
 const picker = useTemplateRef('picker')
 const prompt = ref('')
+const namedFile = computed(() => companionRequest(prompt.value))
+const filePrefix = computed(() => /^в\s+(?:\S*\.[a-z0-9]+(?:[,:?\s]|$)|\S*[/\\]|\S*\.vue|\S*\.ts)/i.test(prompt.value.trim()))
+const listFiles = computed(() => !image.value && !!props.project && /^(?:покажи |какие )?файлы проекта[?.!]?$/i.test(prompt.value.trim()))
+const scopedDraft = computed(() => !!namedFile.value || filePrefix.value || listFiles.value)
+const otherFiles = computed(() => Object.keys(props.project ?? {}).filter(name => name !== 'App.vue' && name.endsWith('.vue')))
 const readOnly = ref(false)
 const image = ref('')
 const busy = ref(false)
 const error = ref('')
-type Revision = { keep?: Target, siblings?: string, measure?: boolean, task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
+type Revision = { bounds?: unknown, companion?: CompanionEdit, keep?: Target, siblings?: string, measure?: boolean, task?: string, before: string, after: string, restart?: boolean, targets?: string[] }
 const past = ref<Revision[]>([])
 const future = ref<Revision[]>([])
 const undo = computed(() => past.value.at(-1))
@@ -144,12 +149,13 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
   suggestion.value = undefined
   selected.value = undefined
   expired.value = false
-  if (revision.siblings !== undefined) {
-    if (!props.commitAction) return
+  if (revision.siblings !== undefined || revision.companion) {
     const wasBusy = busy.value
     busy.value = true
     try {
-      await props.commitAction(expected, next, revision.siblings, backwards)
+      if (revision.companion && props.commitCompanion) await props.commitCompanion(revision.companion, backwards)
+      else if (revision.siblings !== undefined && props.commitAction) await props.commitAction(expected, next, revision.siblings, backwards)
+      else throw new Error('Действие проекта недоступно.')
     } catch (cause) {
       open.value = true
       error.value = cause instanceof Error ? cause.message : 'Не удалось изменить проект.'
@@ -180,7 +186,7 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
     past.value.push(revision)
     if (past.value.length > 20) past.value.shift()
   }
-  status.value = backwards ? 'Правка кода отменена' : 'Код обновлён в App.vue'
+  status.value = backwards ? 'Правка кода отменена' : 'Код обновлён в ' + (revision.companion?.name ?? 'App.vue')
 }
 const proposal = ref<Revision & { direction?: Direction }>()
 async function measureRevision(revision: Revision) {
@@ -194,7 +200,7 @@ async function measureRevision(revision: Revision) {
     if (props.code !== revision.after || !props.synchronized()) return
     const measured = await measurePreview(choices)
     if (props.code !== revision.after || !props.synchronized()) return
-    if (measured) return describeMeasurement(measured)
+    if (measured) return [describeMeasurement(measured), compareReference(revision.bounds, measured)].filter(Boolean).join('\n')
   }
   return describeMeasurement(undefined)
 }
@@ -216,7 +222,7 @@ function undoLast() {
   if (canUndo.value && undo.value) return apply(undo.value, 'undo')
 }
 defineExpose({ canUndo, undoLast })
-type Offer = { code: string, text: string, artwork: boolean, prepared?: string, badge?: boolean, button?: boolean }
+type Offer = { named?: string, code: string, text: string, artwork: boolean, prepared?: string, badge?: boolean, button?: boolean }
 const suggestion = ref<Offer>()
 function rejectProposal() {
   proposal.value = undefined
@@ -357,6 +363,7 @@ async function send(question?: string) {
   const asking = /^(?:как|зачем|что|почему|где|какие|какой|объясни|расскажи|подскажи|проанализируй|проверь|разбери|ux[- ]аудит|аудит|how|why|what)(?:[ ,.!?]|$)/i.test(draft)
   const frameAudit = !question && !!image.value && auditFrame(draft)
   const explain = frameAudit || !!question || readOnly.value || (!image.value && !command && (asking || draft.endsWith('?')))
+  if (question && scopedDraft.value) return
   if (dictating.value || (question ? proposal.value || busy.value : blocked.value)) return
   if (!props.synchronized()) {
     error.value = 'Откройте App.vue и сохраните ручные изменения перед запросом.'
@@ -409,6 +416,72 @@ async function send(question?: string) {
   error.value = ''
   try {
     if (!followUp) suggestion.value = undefined
+    if (!question && listFiles.value && props.project) {
+      const names = Object.keys(props.project).sort()
+      messages.value.push({ user: true, text, local: true }, { user: false, text: names.join(' · '), local: true })
+      status.value = 'Список файлов получен локально'
+      prompt.value = ''
+      return
+    }
+    if (filePrefix.value && !namedFile.value) {
+      error.value = 'Укажите существующий файл Vue без пути, например «В Card.vue измени подпись».'
+      return
+    }
+    const file = !question && namedFile.value
+    if (file && file !== 'App.vue') {
+      if (!props.project || !props.commitCompanion || image.value || focus || followUp) {
+        error.value = 'Для соседнего файла выберите «Весь пример» без вложения.'
+        return
+      }
+      if (!otherFiles.value.includes(file)) {
+        error.value = 'В проекте нет файла ' + file
+        return
+      }
+      let source: ReturnType<typeof companionSnapshot>
+      try {
+        source = companionSnapshot(props.project, file)
+      } catch {
+        error.value = 'Проверьте имена файлов и размер проекта.'
+        return
+      }
+      const query = text.replace(/^в \S+\s+/iu, '')
+      const reading = explain || !/^(?:измени|замени|переименуй|добавь|сделай|исправь|установи)\s/i.test(query)
+      const response = await fetch('../api/ai/play', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: text, code: source.before, tags: props.draftTags?.(source.before), explain: reading, initial: false }),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
+      })
+      if (!response.ok) throw new Error('Ответ недоступен')
+      const result = await response.json()
+      controller.signal.throwIfAborted()
+      if (!props.synchronized() || projectSnapshot(props.project) !== source.snapshot) {
+        error.value = 'Проект изменился. Повторите запрос.'
+        return
+      }
+      if (!reading && (result.ops || result.changes || result.code || result.append)) {
+        if (result.code || result.append || result.declarations || (result.ops && (!Array.isArray(result.ops) || result.ops.some((op: { op: string }) => op.op !== 'set')))) {
+          error.value = 'Для соседнего файла доступна точечная правка подписей и свойств.'
+          return
+        }
+        let after: string
+        try {
+          after = await props.prepare(source.before, { ops: result.ops, changes: result.changes })
+        } catch {
+          error.value = 'Правка не прошла проверку. Файл сохранён.'
+          return
+        }
+        controller.signal.throwIfAborted()
+        if (!props.synchronized() || projectSnapshot(props.project) !== source.snapshot) {
+          error.value = 'Файлы изменились. Повторите запрос.'
+          return
+        }
+        await apply({ before, after: before, companion: { ...source, after }, bounds: undo.value?.after === before ? undo.value.bounds : undefined, task: text, restart: true, targets: [file] })
+      } else status.value = 'Код не изменён'
+      prompt.value = ''
+      messages.value.push({ user: true, text, local: true }, { user: false, local: true, text: proposal.value ? 'Подготовлена правка ' + file : reading ? String(result.message || 'Код не изменён') : 'Не получена точечная правка. Файл сохранён.' })
+      return
+    }
     if (!question && !explain && !focus && !image.value && !followUp && props.renameHeading) {
       try {
         const code = props.renameHeading(before, text)
@@ -420,7 +493,7 @@ async function send(question?: string) {
             return
           }
           request.value = undefined
-          await apply({ before, after, task: text, targets: ['Заголовок'] })
+          await apply({ before, after, bounds: undo.value?.after === before ? undo.value.bounds : undefined, task: text, targets: ['Заголовок'] })
           if (error.value) return
           prompt.value = ''
           messages.value.push({ user: true, text }, { user: false, text: proposal.value
@@ -451,7 +524,8 @@ async function send(question?: string) {
     if (prepared) {
       const badge = suggestion.value?.badge
       const button = suggestion.value?.button
-      const revision = { before, after: prepared, task: text, targets: [button ? 'B24Button' : badge ? 'B24Badge' : 'B24PromoModal'], measure: true }
+      const named = suggestion.value?.named
+      const revision = { before, after: prepared, bounds: undo.value?.after === before ? undo.value.bounds : undefined, task: text, targets: [named ?? (button ? 'B24Button' : badge ? 'B24Badge' : 'B24PromoModal')], measure: true }
       await apply(revision)
       if (error.value) return
       prompt.value = ''
@@ -463,32 +537,35 @@ async function send(question?: string) {
       const restart = button
         ? 'Для добавления доступного имени нужно перезапустить пример.'
         : badge ? 'Чтобы скрыть метку, нужно перезапустить пример.' : 'Для переноса кнопок нужно перезапустить пример.'
-      messages.value.push({ user: true, text }, { user: false, text: proposal.value ? restart : done })
+      messages.value.push({ user: true, text }, { user: false, text: proposal.value ? (named ? 'Для изменения доступного имени нужен перезапуск.' : restart) : named ? 'Добавлено доступное имя. Проверьте его при фокусе и повторите действие.' : done })
       if (!proposal.value) void reportRevision(revision)
       await nextTick()
       log.value?.scrollTo?.(0, log.value.scrollHeight)
       return
     }
     const audit = !image.value && /ux|аудит|проанализируй|перекр|обрез|проверь|адаптив|улучш|разбери/i.test(text)
-    const sample = audit && !followUp ? await measurePreview(props.choices ?? []) : undefined
+    const measured = audit && !followUp ? await measurePreview(props.choices ?? []) : undefined
+    const comparison = measured && undo.value?.after === before ? compareReference(undo.value.bounds, measured) : ''
+    const contextualTask = comparison && task.length + comparison.length < 1999 ? task + '\n' + comparison : task
+    const sample = measured && { width: measured.width, height: measured.height, overflow: measured.overflow, rows: measured.rows }
     controller.signal.throwIfAborted()
     if (!props.synchronized() || props.code !== before) {
       error.value = 'Код изменился. Повторите запрос.'
       return
     }
-    const decisions = undo.value?.after === before ? past.value.slice(-4).map(item => item.task?.slice(0, 160)).filter(Boolean) : []
+    const decisions = undo.value?.after === before ? past.value.filter(item => !item.companion).slice(-4).map(item => item.task?.slice(0, 160)).filter(Boolean) : []
     const history = explain
       ? ''
       : [
           decisions.length ? 'Применённые задачи: ' + decisions.join(' · ') : '',
-          messages.value.slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-3100)
+          messages.value.filter(entry => !entry.local).slice(-6).map(entry => `${entry.user ? 'Пользователь' : 'AI'}: ${entry.text}`).join('\n').slice(-3100)
         ].join('\n').trim()
     let correction = ''
     for (let attempt = 0; attempt < 2; attempt++) {
       const response = await fetch('../api/ai/play', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ history, sample, prompt: attempt ? task.slice(0, 1740) + correction : task, code: before, tags: props.example?.tags, initial: !focus && (props.initial || (!!image.value && /^(?:создай|собери|замени весь пример|build|create)\s/i.test(text))), explain: explain && !frameAudit, frameAudit: frameAudit || undefined, image: explain && !frameAudit ? undefined : image.value || undefined }),
+        body: JSON.stringify({ history, sample, prompt: attempt ? contextualTask.slice(0, 1740) + correction : contextualTask, code: before, tags: props.example?.tags, initial: !focus && (props.initial || (!!image.value && /^(?:создай|собери|замени весь пример|build|create)\s/i.test(text))), explain: explain && !frameAudit, frameAudit: frameAudit || undefined, image: explain && !frameAudit ? undefined : image.value || undefined }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
       })
       if (!response.ok) {
@@ -534,7 +611,8 @@ async function send(question?: string) {
             && (edits.changes?.length === 1 || (edits.ops?.length === 1 && ['set', 'adapt'].includes(edits.ops[0]!.op)))
             ? focus
             : undefined
-          const revision = { before, after, keep, restart, targets, task: text, measure: !!(audit || followUp || image.value || response.headers.get('x-play-review')) }
+          const bounds = image.value ? result.bounds : undo.value?.after === before ? undo.value.bounds : undefined
+          const revision = { before, after, keep, restart, targets, task: text, bounds, measure: !!(bounds || audit || followUp || image.value || response.headers.get('x-play-review')) }
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
           if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || edits.ops?.some(op => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
@@ -611,6 +689,29 @@ async function send(question?: string) {
           result.message += '\n\nЭто рекомендация для ручной правки. Не удалось подготовить локальную правку.'
         }
       }
+      if (!nextOffer?.prepared && result.fix && props.proposeName && audit && explain && !focus && !readOnly.value && !image.value && !proposal.value) {
+        let prepared: string | undefined
+        try {
+          const candidate = props.proposeName(before, result.fix)
+          if (candidate && candidate !== before) prepared = await props.prepare(before, { code: candidate })
+        } catch {
+          // An invalid target leaves the explanation available.
+        }
+        controller.signal.throwIfAborted()
+        if (!props.synchronized() || props.code !== before || selected.value || candidate.value || picking.value) {
+          error.value = 'Код или цель изменились. Повторите разбор.'
+          return
+        }
+        if (prepared) {
+          const { component, index, name } = result.fix
+          const text = 'Добавить доступное имя «' + name + '» элементу ' + component + ' №' + (index + 1)
+          nextOffer = { code: before, text, artwork: false, prepared, named: component }
+          result.message += '\n\nПо команде «Исправь» выполню одну проверенную правку. ' + text + '.'
+        } else {
+          nextOffer = undefined
+          result.message += '\n\nПроверьте подпись вручную. Не удалось безопасно подготовить правку.'
+        }
+      }
       suggestion.value = nextOffer
       messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
       break
@@ -674,7 +775,7 @@ async function send(question?: string) {
         label="Разобрать пример с AI"
         size="sm"
         color="air-secondary-no-accent"
-        :disabled="busy || dictating || !!proposal || !code.trim()"
+        :disabled="scopedDraft || busy || dictating || !!proposal || !code.trim()"
         @click="send('Объясни текущий пример и предложи улучшения')"
       />
       <div v-if="example && !messages.length" class="flex flex-wrap gap-2">
@@ -684,7 +785,7 @@ async function send(question?: string) {
           :label="idea"
           size="sm"
           color="air-tertiary"
-          :disabled="busy || dictating"
+          :disabled="scopedDraft || busy || dictating"
           @click="send(idea)"
         />
       </div>
@@ -705,12 +806,13 @@ async function send(question?: string) {
         </div>
       </div>
       <div v-if="proposal" class="space-y-2">
+        <p v-if="proposal.companion">Файл {{ proposal.companion.name }}</p>
         <p v-if="proposal.siblings !== undefined">{{ proposal.direction === 'undo' ? 'Удалить' : 'Добавить' }} ShortenSelection.vue и ai-actions.ts, изменить App.vue.</p>
         <p v-if="proposal.restart">Пример будет перезапущен. Введённые данные могут сброситься.</p>
         <p>Проверьте замену. Можно написать «Примени» или «Отмени».</p>
         <details>
           <summary>Что изменится</summary>
-          <pre class="max-h-48 overflow-auto text-xs">{{ proposal.direction === 'undo' ? difference(proposal.after, proposal.before) : difference(proposal.before, proposal.after) }}</pre>
+          <pre class="max-h-48 overflow-auto text-xs">{{ proposal.direction === 'undo' ? difference((proposal.companion ?? proposal).after, (proposal.companion ?? proposal).before) : difference((proposal.companion ?? proposal).before, (proposal.companion ?? proposal).after) }}</pre>
         </details>
         <div class="flex flex-wrap gap-2">
           <B24Button label="Применить" size="sm" @click="accept()" />
@@ -737,9 +839,18 @@ async function send(question?: string) {
         <p v-if="undo && code === undo.after && undo.targets?.length" class="w-full text-xs">
           Обновлено в коде · {{ undo.targets.join(', ') }}
         </p>
-        <details v-if="undo && code === undo.after" class="w-full text-xs">
+        <details v-if="undo && code === undo.after" class="min-w-0 w-full text-xs">
           <summary>Что изменилось</summary>
-          <pre class="overflow-auto">{{ difference(undo.before, undo.after) }}</pre>
+          <pre class="max-h-32 overflow-auto">{{ difference((undo.companion ?? undo).before, (undo.companion ?? undo).after) }}</pre>
+        </details>
+        <details v-if="undo && code === undo.after && past.length > 1" class="min-w-0 w-full text-xs">
+          <summary>История правок · {{ past.length }}</summary>
+          <ol class="max-h-32 overflow-auto list-decimal list-inside">
+            <li v-for="(step, index) in past" :key="index" class="wrap-anywhere">
+              <strong>{{ step.companion?.name ?? (step.siblings !== undefined ? 'Проект' : 'App.vue') }}</strong>
+              {{ step.task?.slice(0, 160) }}
+            </li>
+          </ol>
         </details>
       </div>
     </div>
@@ -869,8 +980,15 @@ async function send(question?: string) {
         </div>
       </template>
     </B24ChatPrompt>
-    <p class="text-xs text-description">
-      AI получит запрос, App.vue{{ image ? ' и снимок' : '' }}. Удалите секреты и личные данные.{{ isAvailable ? ' Диктовку обрабатывает браузер или его сервис.' : '' }}
+    <p v-if="listFiles" class="text-xs text-description">
+      Список файлов останется в браузере.
+    </p>
+    <p v-else-if="filePrefix && !namedFile" class="text-xs text-description">
+      Укажите имя файла Vue без пути.
+    </p>
+    <p v-else class="text-xs text-description">
+      <span v-if="otherFiles.length">Для правки соседнего файла начните с «В {{ otherFiles[0] }} …». </span>
+      AI получит запрос, {{ namedFile ?? 'App.vue' }}{{ image ? ' и снимок' : '' }}. Удалите секреты и личные данные.{{ isAvailable ? ' Диктовку обрабатывает браузер или его сервис.' : '' }}
     </p>
   </B24Sidebar>
   <input

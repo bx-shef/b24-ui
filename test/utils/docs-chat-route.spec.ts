@@ -849,6 +849,19 @@ describe('Play assistant', () => {
     }
   })
 
+  it('returns a structured name only for UX questions and no frame geometry for text', async () => {
+    const fix = { component: 'B24Input', index: 0, name: 'Поиск' }
+    const answer = { message: 'Проверьте подпись', fix }
+    const provider = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [{ message: { content: JSON.stringify(answer) } }] }))
+    try {
+      const question = { ...input, code: '<template><B24Input /></template>', explain: true }
+      expect(await play({ ...question, prompt: 'Проверь UX' })).toEqual(answer)
+      expect(await play({ ...question, prompt: 'Что это?' })).toEqual({ message: answer.message })
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('retries missing frame code once, keeps audit read-only and recovers invalid review JSON', async () => {
     const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
     const frame = { kind: 'other', regions: [{ role: 'Окно', box: [0, 0, 500, 400] }] }
@@ -864,7 +877,9 @@ describe('Play assistant', () => {
       .mockResolvedValueOnce(result({ message: 'Без замечаний', ops: [] }))
     try {
       const request = { ...input, initial: true, image }
-      expect((await play({ ...request, prompt: 'Собери экран' })).code).toContain('Далее')
+      const built = await play({ ...request, prompt: 'Собери экран' })
+      expect(built.code).toContain('Далее')
+      expect(built).toMatchObject({ bounds: { kind: 'dialog', box: [0, 0, 500, 400] } })
       const audit = await play({ ...request, prompt: 'Проверь UX' })
       expect(audit.message).toBe('Кнопка')
       expect(audit.code).toBeUndefined()
@@ -893,6 +908,7 @@ describe('Play assistant', () => {
         expect(answer.code).toContain('B24Slideover')
         expect(provider).toHaveBeenCalledTimes(2)
       } else {
+        expect(answer).not.toHaveProperty('bounds')
         expect(answer.confirm).toBe(true)
         expect(answer.code).toContain('Настройки &lt;script&gt;')
         expect(answer.code).not.toContain('{{')
