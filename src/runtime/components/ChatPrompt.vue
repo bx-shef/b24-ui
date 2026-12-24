@@ -415,10 +415,6 @@ defineExpose({
     @submit.prevent="submit"
     @paste="onPaste"
   >
-    <div v-if="!!slots.header" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
-      <slot name="header" />
-    </div>
-
     <div v-if="queue?.length" ref="queueRef" data-slot="queue" :class="b24ui.queue({ class: props.b24ui?.queue })">
       <slot name="queue" :queue="queue" :send="sendQueued" :edit="editQueued" :remove="removeQueued">
         <button
@@ -477,6 +473,10 @@ defineExpose({
           </li>
         </ul>
       </slot>
+    </div>
+
+    <div v-if="!!slots.header" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
+      <slot name="header" />
     </div>
 
     <div v-if="files?.length" data-slot="files" :class="b24ui.files({ class: props.b24ui?.files })">
