@@ -1,4 +1,4 @@
-import { defineComponent } from 'vue'
+import { defineComponent, h } from 'vue'
 import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -46,9 +46,31 @@ const inputComponents = [
   B24FileUpload
 ]
 
+// The interactive element(s) of each control, used to assert they are actually disabled.
+const controlSelectors: Record<string, string> = {
+  Input: 'input',
+  RadioGroup: '[role="radio"]',
+  Textarea: 'textarea',
+  Checkbox: '[role="checkbox"]',
+  Select: '[role="combobox"]',
+  SelectMenu: 'button[data-slot="base"]',
+  InputMenu: 'input[role="combobox"]',
+  InputNumber: 'input[role="spinbutton"], button',
+  Switch: '[role="switch"]',
+  Range: '[role="slider"]',
+  PinInput: 'input[data-slot="base"]',
+  FileUpload: 'input[type="file"], [role="button"]'
+}
+
+// Props some controls need to render their interactive elements.
+const controlProps: Record<string, Record<string, unknown>> = {
+  RadioGroup: { items: ['A', 'B'] }
+}
+
 async function renderFormField(options: {
   props: Partial<FormFieldProps>
   inputComponent: typeof inputComponents[number]
+  inputProps?: Record<string, unknown>
   /** Named slots to render alongside the control, e.g. a custom `label`. */
   slots?: Record<string, (...args: any[]) => any>
 }) {
@@ -58,13 +80,13 @@ async function renderFormField(options: {
       ...options.slots,
       default: {
         // @ts-expect-error - Object literal may only specify known properties, and setup does not exist in type
-        setup: () => ({ inputComponent: options.inputComponent }),
+        setup: () => ({ inputComponent: options.inputComponent, inputProps: options.inputProps }),
         components: {
           B24FormField,
           ...inputComponents
         },
         template: `
-          <component :is="inputComponent" />
+          <component :is="inputComponent" v-bind="inputProps" />
         `
       }
     }
@@ -93,6 +115,8 @@ describe('FormField', () => {
     // Props
     ['with label and description', { props: { label: 'Username', description: 'Enter your username' } }],
     ['with required', { props: { label: 'Username', required: true } }],
+    ['with disabled', { props: { label: 'Username', description: 'Enter your username', hint: 'Optional', help: 'Username must be unique', disabled: true } }],
+    ['with disabled and error', { props: { label: 'Username', error: 'Username is already taken', disabled: true } }],
     ['with help', { props: { help: 'Username must be unique' } }],
     ['with error', { props: { error: 'Username is already taken' } }],
     // `label` is a precondition, not decoration: the hint renders inside the
@@ -126,6 +150,16 @@ describe('FormField', () => {
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('keeps custom controls in sync with field disabled state', async () => {
+    const wrapper = await mountSuspended(B24FormField, {
+      props: { disabled: true },
+      slots: { default: ({ disabled }) => h('input', { disabled }) }
+    })
+    expect(wrapper.get('input').element.disabled).toBe(true)
+    await wrapper.setProps({ disabled: false })
+    expect(wrapper.get('input').element.disabled).toBe(false)
   })
 
   describe.each(inputComponents.map(inputComponent => [(inputComponent as any).__name, inputComponent]))('%s integration', async (name: string, inputComponent: any) => {
@@ -381,6 +415,20 @@ describe('FormField', () => {
     // attribute, never whether the id it names exists. That is how the
     // dangling reference above stayed invisible for as long as it did — a test
     // for an association that only checked one end of it.
+    test('disables the control when disabled', async () => {
+      const wrapper = await renderFormField({
+        props: { label: 'Label', disabled: true },
+        inputComponent,
+        inputProps: controlProps[name]
+      })
+
+      const controls = wrapper.findAll(controlSelectors[name]!)
+      expect(controls.length).toBeGreaterThan(0)
+      for (const control of controls) {
+        expect(control.attributes('disabled') !== undefined || control.attributes('aria-disabled') === 'true').toBe(true)
+      }
+    })
+
     test('binds hints with aria-describedby', async () => {
       const wrapper = await renderFormField({
         props: { label: 'Label', hint: 'somehint' },
