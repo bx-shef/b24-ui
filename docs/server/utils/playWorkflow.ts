@@ -138,3 +138,16 @@ export function checkReview(data: Record<string, unknown>) {
         || typeof value !== 'string' || !value.trim() || value.length > 300)) throw new Error('Нужна точечная текстовая правка с индексом')
   }
 }
+
+// An audit can offer a single additive accessibility patch. This value is
+// separate from the executable response and cannot be applied by a question.
+export const auditInstructions = `Проверь UX текущего примера. Для формы проверь подписи, ошибку и доступность сохранения, для списка поиск и пустой результат, для диалога фокус и возврат, для редактора выделение и отмену. Свойства, слоты и события сверяй с API. Назови элемент, видимый дефект, последствия и проверку после исправления. Если B24Input, B24Textarea или B24Button действительно не имеет доступного имени, можешь предложить одну конкретную правку. Укажи её в message и дополнительном поле fix, например {"component":"B24Input","index":0,"name":"Поиск по названию"}. Индекс с нуля среди тегов того же компонента. Не добавляй имя, если у поля есть связанная подпись или кнопка уже подписана. Не включай fix для других советов. Ничего не применено.`
+
+export function auditFix(value: unknown) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).length !== 3) return
+  const { component, index, name } = value as Record<string, unknown>
+  if (typeof component !== 'string' || !['B24Input', 'B24Textarea', 'B24Button'].includes(component)
+    || typeof index !== 'number' || !Number.isInteger(index) || index < 0 || index > 79
+    || typeof name !== 'string' || !name.trim() || name.length > 120 || /[<>{}"'&\\\p{Cc}\p{Bidi_Control}]/u.test(name)) return
+  return { component, index, name: name.trim() }
+}

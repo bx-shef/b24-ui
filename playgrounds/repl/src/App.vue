@@ -1,12 +1,12 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
-import { actionFiles, checkImportMap, checkProject, companionState, withEditorAction } from './playProject'
+import { type CompanionEdit, checkCompanion, actionFiles, checkImportMap, checkProject, companionState, withEditorAction } from './playProject'
 import { installMeasure } from './playMeasure'
 import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
 import PlayNotice from './components/PlayNotice.vue'
 import PlayChat from './components/PlayChat.vue'
-import { prepareChange, preserveBadgeResults, renameHeading, type Suggestion } from './playEditor'
+import { prepareChange, preserveBadgeResults, proposeName, renameHeading, type Suggestion } from './playEditor'
 import { describeExample } from './playExample'
 import PlayDevRequest from './components/PlayDevRequest.vue'
 import { ref, useTemplateRef, computed, nextTick, watch, watchEffect } from 'vue'
@@ -264,15 +264,34 @@ async function commitAction(expected: string, next: string, siblings: string, un
     else files[path] = new File(path, source)
   }
   files[store.mainFile] = new File(store.mainFile, next)
+  await compileProject(files, check)
+}
+
+async function commitCompanion(edit: CompanionEdit, undo: boolean) {
+  function check() {
+    if (!synchronized()) throw new Error('Сохраните правки и откройте App.vue.')
+    checkImportMap(store.getImportMap(), builtinImportMap.value.imports)
+    checkCompanion(projectFiles.value, edit, undo)
+  }
+  check()
+  const path = 'src/' + edit.name
+  if (!Object.hasOwn(store.files, path)) throw new Error('Файл не найден.')
+  const files = { ...store.files, [path]: new File(path, undo ? edit.before : edit.after) }
+  await compileProject(files, check)
+}
+
+async function compileProject(files: typeof store.files, check: () => void) {
+  const original = JSON.stringify(store.getFiles())
   checkProject(store.compiler, Object.fromEntries(Object.entries(files).filter(([path]) => path.startsWith('src/')).map(([path, file]) => [path.slice(4), file.code])))
   const draft = { ...store, files, errors: [] }
   for (const [name, file] of Object.entries(files)) {
     if (!name.startsWith('src/')) continue
-    const target = name === store.mainFile || Object.hasOwn(actionFiles, name.slice(4)) ? file : new File(name, file.code)
+    const target = files[name] !== store.files[name] ? file : new File(name, file.code)
     const errors = await compileFile(draft, target)
     if (errors.length || draft.errors.length) throw new Error('Ошибка компиляции ' + name + '. Проект не изменён.')
   }
   check()
+  if (JSON.stringify(store.getFiles()) !== original) throw new Error('Состав проекта изменился. Правка отменена.')
   store.files = files
   store.showOutput = true
   if (window.matchMedia('(width < 80rem)').matches) open.value = false
@@ -451,10 +470,13 @@ const previewOptions = {
         :code="code"
         :example="example"
         :prepare="prepare"
+        :propose-name="(source, fix) => proposeName(store.compiler, source, fix)"
         :preserve-results="(before, after) => preserveBadgeResults(store.compiler, before, after)"
         :rename-heading="(code, request) => renameHeading(store.compiler, code, request)"
         :plan-action="planAction"
         :commit-action="commitAction"
+        :project="projectFiles"
+        :commit-companion="commitCompanion"
         :draft-tags="source => describeExample(store.compiler.parse(source))?.tags ?? []"
         :compatible="hot.compatible"
         :synchronized="synchronized"

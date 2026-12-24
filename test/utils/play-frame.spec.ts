@@ -1,10 +1,11 @@
 import { expect, it } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
-import { describeMeasurement, observations } from '../../playgrounds/repl/src/playMeasure'
+import { compareReference, describeMeasurement, observations } from '../../playgrounds/repl/src/playMeasure'
 import { targets } from '../../playgrounds/repl/src/playTarget'
-import { prepareChange } from '../../playgrounds/repl/src/playEditor'
+import { prepareChange, proposeName } from '../../playgrounds/repl/src/playEditor'
 import { playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
-import { lostForeground, readFrame } from '../../docs/server/utils/playFrame'
+import { auditFix } from '../../docs/server/utils/playWorkflow'
+import { lostForeground, readFrame, referenceBounds } from '../../docs/server/utils/playFrame'
 
 const meta = { props: [], emits: [], slots: [] }
 const api = new Map(['B24Input', 'B24Textarea', 'B24Button', 'B24Icon'].map(key => [key, meta]))
@@ -113,4 +114,36 @@ it('keeps intact textless frames and usable labels after partial recognition', (
   expect(lostForeground(frame([region, null]))).toBe(true)
   expect(lostForeground(frame([{ ...region, role: 'График', appearance: 'Шесть синих столбцов' }, null]))).toBe(false)
   expect(lostForeground(frame([{ ...region, text: 'Компания' }, null]))).toBe(false)
+})
+
+it('compares one matched region using only normalized geometry', () => {
+  const frame = readFrame(JSON.stringify({ regions: [{ role: 'карточка', text: 'private', box: [100, 100, 800, 500] }] }))
+  const bounds = referenceBounds(frame)
+  expect(bounds).toEqual({ kind: 'B24Card', box: [100, 100, 800, 500] })
+  expect(referenceBounds({ ...frame, missing: 1 })).toBeUndefined()
+  expect(referenceBounds({ ...frame, regions: [...frame.regions, ...frame.regions] })).toBeUndefined()
+  const choices = targets(compiler.parse('<template><B24Card /></template>'))
+  const id = choices[0]!.id
+  const measure = (regions: unknown[]) => observations([0, [[id, 0, 0, 0, 0]], regions], choices, 1100, 700)
+  const region = [id, 20, 100, 960, 500]
+  expect(compareReference(bounds, measure([region]))).toContain('2% / 10% / 96% / 50%')
+  expect(compareReference(bounds, measure([region, region]))).toContain('Не удалось')
+  for (const wrong of [['old', 0, 1, 12, 19], [id, 0, 1, 'private', 100], [id, 600, 0, 500, 100]]) {
+    expect(measure([wrong])).toMatchObject({ overflow: false })
+    expect(measure([wrong])?.regions).toBeUndefined()
+  }
+})
+
+it('only offers an additive name on one unlabelled control', () => {
+  const fix = { component: 'B24Input', index: 0, name: 'Поиск' }
+  expect(auditFix(fix)).toEqual(fix)
+  const code = '<template><B24Input v-model="query" @input="search" /></template>'
+  expect(proposeName(compiler, code, fix)).toBe(code.replace(' v-model', ' aria-label="Поиск" v-model'))
+  for (const other of [{ ...fix, component: 'B24Modal' }, { ...fix, index: -1 }, { ...fix, name: 'A\u202EB' }, { ...fix, name: '" @click="x' }]) {
+    expect(auditFix(other)).toBeUndefined()
+    expect(proposeName(compiler, code, other)).toBeUndefined()
+  }
+  for (const source of ['<B24Input aria-label="A"/>', '<B24FormField label="A"><B24Input /></B24FormField>', '<B24Input v-bind="attrs" />', '<b24-form-field label="A"><b24-input /></b24-form-field>', '<B24Table><template #cell><B24Input /></template></B24Table>']) {
+    expect(proposeName(compiler, '<template>' + source + '</template>', fix)).toBeUndefined()
+  }
 })

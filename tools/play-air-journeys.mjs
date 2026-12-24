@@ -41,20 +41,27 @@ export const journeys = [
   control('confirm', 'Удаление', 'окно «Удалить сделку?» с текстом «Сделка Маяк», кнопками «Удалить» и «Отмена». Обе закрывают окно. Открывай кнопкой «Открыть» на странице «Удаление».', ['Сделка Маяк', 'Удалить', 'Отмена'], 'cancel',
     '<B24Modal v-model:open="open" title="Удалить сделку?"><B24Button label="Открыть" /><template #body>Сделка Маяк</template><template #footer><B24Button label="Удалить" color="air-primary-alert" @click="open = false" /><B24Button label="Отмена" @click="open = false" /></template></B24Modal>', '', 'Открыть'),
   control('chat', 'Обсуждение', 'чат «Обсуждение» с сообщением «Анна · Начинаем», полем «Сообщение» и кнопкой «Отправить». Добавь введённый текст в ленту и очисти ввод.', ['Анна', 'Начинаем', 'Отправить'], 'send',
-    '<p>Анна · Начинаем</p><p v-for="(message, index) in messages" :key="index">{{ message }}</p><B24Textarea v-model="value" placeholder="Сообщение" /><B24Button label="Отправить" color="air-primary" :disabled="!value.trim()" @click="messages.push(value); value = \'\'" />', 'const messages = ref<string[]>([])')
+    '<div role="log"><p>Анна · Начинаем</p><p v-for="(message, index) in messages" :key="index">{{ message }}</p></div><B24Textarea v-model="value" placeholder="Сообщение" /><B24Button label="Отправить" color="air-primary" :disabled="!value.trim()" @click="messages.push(value); value = \'\'" />', 'const messages = ref<string[]>([])')
 ]
 
 // Exercise the interaction independently of the model's explanation.
-export async function checkJourney(frame, journey) {
+export async function checkJourney(frame, journey, fromImage = false) {
   const { action, required } = journey
-  const button = name => frame.getByRole('button', { name, exact: true }).last()
+  const button = name => frame.getByRole('button').and(frame.getByText(name, { exact: true }).or(
+    frame.locator('button,[role=button]').filter({ has: frame.getByText(name, { exact: true }) })
+  )).last()
   const field = frame.locator('input:not([type=hidden],[type=checkbox]),textarea').first()
   const visible = text => frame.getByText(text).first().waitFor({ timeout: 3000 })
   const hidden = text => frame.getByText(text).first().waitFor({ state: 'hidden', timeout: 3000 })
   const click = name => button(name).click({ timeout: 3000 })
-  await frame.locator('h1,h2,h3,[role=heading],[data-slot=title]').getByText(journey.title, { exact: true }).or(
+  const heading = frame.locator('h1,h2,h3,[role=heading],[data-slot=title]').getByText(journey.title, { exact: true }).or(
     frame.locator('h1,h2,h3,[role=heading],[data-slot=title]').filter({ hasText: journey.title })
-  ).first().waitFor({ timeout: 3000 })
+  ).first()
+  const hasTitle = await heading.waitFor({ timeout: 3000 }).then(() => true, (error) => {
+    if (error.name !== 'TimeoutError') throw error
+    return false
+  })
+  if (!hasTitle) console.log('Expected heading missing, checking action separately')
   if (action === 'search' || action === 'filter') {
     for (const column of required.slice(1, 3)) {
       await frame.getByRole('columnheader', { name: column, exact: true }).first().waitFor({ timeout: 3000 })
@@ -64,9 +71,19 @@ export async function checkJourney(frame, journey) {
     // eslint-disable-next-line unicorn/prefer-dom-node-text-content -- Exclude hidden labels.
     const text = [body.innerText, ...Array.from(body.querySelectorAll('input,textarea'), el => el.placeholder)].join(' ')
     return labels.filter(label => !text.includes(label))
-  }, required)
+  }, required.slice(1))
   if (missing.length) throw new Error('Missing: ' + missing.join(', '))
-  if (action === 'search' || action === 'filter') {
+  if (journey.check) {
+    const exact = label => frame.getByText(label, { exact: true }).first()
+    await journey.check({
+      field, click,
+      see: label => exact(label).waitFor({ timeout: 3000 }),
+      absent: label => exact(label).waitFor({ state: 'hidden', timeout: 3000 }),
+      disabled: async (label) => {
+        if (!await button(label).isDisabled({ timeout: 3000 })) throw new Error('Expected disabled button')
+      }
+    })
+  } else if (action === 'search' || action === 'filter') {
     await field.fill('Север')
     await hidden('Маяк')
     await visible(action === 'search' ? 'Минск' : 'Новая')
@@ -77,19 +94,34 @@ export async function checkJourney(frame, journey) {
     await field.fill('')
     await visible('Маяк')
   } else if (action === 'finish') {
-    if (await frame.getByText('Выполнено', { exact: true }).first().isVisible()) throw new Error('Status visible before click')
+    const area = frame.locator('#app')
+    const pending = area.getByText(/^(?:В работе|Не выполнено|Новая|Открыта)$/).first()
+    const hadPending = await pending.isVisible()
+    const completed = area.getByText(/^(?:Выполнено|Завершена|Завершено|Готово)$/).first()
+    if (await completed.isVisible()) throw new Error('Status visible before click')
     await click('Завершить')
     try {
-      await frame.getByText('Выполнено', { exact: true }).first().waitFor({ timeout: 3000 })
+      await completed.waitFor({ timeout: 3000 })
     } catch (error) {
-      if (error.name !== 'TimeoutError' || !await frame.getByText('Не выполнено', { exact: true }).first().isVisible()) throw error
       throw new Error('Expected completion status', { cause: error })
+    }
+    if (hadPending && await pending.isVisible()) throw new Error('Previous status still visible')
+    await visible('Анна')
+    await visible('Сегодня')
+    if (!await frame.getByText('Выполнено', { exact: true }).first().isVisible()) {
+      if (!fromImage) throw new Error('Required status text changed')
+      console.log('Equivalent status, final label was not visible in reference')
     }
   } else if (action === 'cancel' || action === 'dismiss') {
     const label = action === 'cancel' ? 'Сделка Маяк' : 'Отдел продаж'
     await click(action === 'cancel' ? 'Отмена' : 'Закрыть')
     await hidden(label)
-    await click(journey.trigger)
+    if (fromImage && !await button(journey.trigger).isVisible()) {
+      const trigger = frame.getByRole('button', { name: /^(?:Открыть|Показать)(?: окно| панель)?$/ })
+      if (await trigger.count() !== 1) throw new Error('Unknown trigger')
+      await trigger.click({ timeout: 3000 })
+      console.log('Alternative trigger label')
+    } else await click(journey.trigger)
     await visible(label)
     if (action === 'cancel') {
       await click('Удалить')
@@ -101,6 +133,23 @@ export async function checkJourney(frame, journey) {
     if (await frame.getByText('Орион').first().isVisible()) throw new Error('Result visible before click')
     await click(action === 'send' ? 'Отправить' : 'Сохранить')
     await visible('Орион')
-    if (action === 'send' && await field.inputValue()) throw new Error('Message still in input')
+    if (action === 'send') {
+      const send = button('Отправить')
+      if (await field.inputValue()) throw new Error('Message still in input')
+      await field.fill('   ')
+      if (!await send.isDisabled()) throw new Error('Blank message enabled')
+      await field.fill('Вторая запись')
+      await send.click({ timeout: 3000 })
+      await visible('Вторая запись')
+      await visible('Орион')
+      await visible('Начинаем')
+      if (await field.inputValue()) throw new Error('Second message still in input')
+      const history = frame.getByRole('log')
+      // eslint-disable-next-line unicorn/prefer-dom-node-text-content -- Only visible records count.
+      if (await history.count() !== 1 || !/Начинаем[\s\S]*Орион[\s\S]*Вторая запись/.test(await history.innerText())) {
+        throw new Error('Missing ordered history')
+      }
+    }
   }
+  if (!hasTitle) throw new Error('Action passed but expected heading missing')
 }

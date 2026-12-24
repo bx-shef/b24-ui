@@ -512,3 +512,26 @@ export function difference(before: string, after: string) {
   }
   return [...a.slice(start).map(line => '- ' + line), ...b.slice(start).map(line => '+ ' + line)].join('\n')
 }
+
+// Treat the model's target as a hint. Never insert a fragment returned
+// by the provider or replace an accessible name supplied by the author.
+export function proposeName(compiler: Compiler, code: string, fix: { component: string, index: number, name: string }) {
+  if (!['B24Input', 'B24Textarea', 'B24Button'].includes(fix.component) || !Number.isInteger(fix.index)
+    || fix.index < 0 || fix.index > 79 || typeof fix.name !== 'string' || !fix.name.trim() || fix.name.length > 120
+    || /[<>{}"'&\\\p{Cc}\p{Bidi_Control}]/u.test(fix.name)) return
+  const { root } = template(compiler, code)
+  const node = locate(root, fix)
+  const queue = [...root.children]
+  for (const el of queue) {
+    if (el.type !== 1) continue
+    if (el.tag === 'label' && el.props.some(p => p.type === 6 ? p.name === 'for' : p.name === 'bind')) return
+    if (el.loc.start.offset <= node.loc.start.offset && el.loc.end.offset >= node.loc.end.offset
+      && (['label', 'b24formfield'].includes(el.tag.replaceAll('-', '').toLowerCase()) || el.props.some(p => p.type === 7 && ['for', 'slot'].includes(p.name)))) return
+    queue.push(...el.children)
+  }
+  if (node.children.length || node.props.some(p => p.type === 6
+    ? /^(?:label|aria-label|aria-labelledby|title)$/i.test(p.name)
+    : p.name === 'bind' && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || /^(?:label|aria-?label(?:ledby)?|title)$/i.test(p.arg.content)))) return
+  const at = node.loc.start.offset + node.tag.length + 1
+  return code.slice(0, at) + ' aria-label="' + fix.name.trim() + '"' + code.slice(at)
+}

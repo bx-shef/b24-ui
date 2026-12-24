@@ -16,6 +16,24 @@ const catalog = { message: 'Список', title: 'Мои приложения',
 afterEach(() => vi.restoreAllMocks())
 
 describe('Play draft', () => {
+  it('compiles independent text feeds without evaluating message data', () => {
+    const feed = { type: 'feed', entries: ['Начало', '<img> {{ unsafe() }}'], label: 'Ваш текст', action: 'Добавить' }
+    const raw = JSON.stringify({ message: 'Ленты', items: [feed, { ...feed, entries: [] }] })
+    const { code } = renderPlayAnswer(raw, false, new Map(), '', [], false, true)
+    expect(code).toContain('entries1.push(draft1.trim())')
+    expect(code).toContain('entries2.push(draft2.trim())')
+    expect(code).toContain(':disabled="!draft1.trim()"')
+    expect(code).toContain('&lt;img&gt;')
+    const { descriptor, errors } = compiler.parse(code!)
+    expect(errors).toEqual([])
+    const result = compiler.compileScript(descriptor, { id: 'feed', inlineTemplate: true })
+    expect(result.content).not.toContain('_ctx.unsafe')
+    expect(() => renderPlayAnswer(JSON.stringify({ message: 'Нет', append: [feed] }))).toThrow()
+    for (const extra of [{ entries: Array.from({ length: 21 }, () => 'x') }, { entries: [null] }, { action: ' ' }, { events: {} }]) {
+      expect(() => renderPlayAnswer(JSON.stringify({ message: 'Нет', items: [{ ...feed, ...extra }] }))).toThrow()
+    }
+  })
+
   it('selects only matching creation scenarios', () => {
     expect(screenFor('Собери промо «Офисы» с картой', screens)).toBe('office')
     expect(screenFor('Собери каталог приложений с поиском у кнопки', screens)).toBe('catalog')
