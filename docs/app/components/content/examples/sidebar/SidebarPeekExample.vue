@@ -40,6 +40,7 @@ const items: NavigationMenuItem[] = [
       v-model:peek="peek"
       title="Навигация"
       collapsible="offcanvas"
+      resizable
       :b24ui="{
         container: 'h-full',
         header: 'lg:ps-14'
