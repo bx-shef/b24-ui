@@ -26,7 +26,6 @@ describe('Sidebar', () => {
     ['with mode slideover', { props: { mode: 'slideover' as const, menu: { portal: false } } }],
     ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],
     ...collapsibles.filter((c: string) => c !== 'none').map((collapsible: string) => [`with collapsed ${collapsible}`, { props: { open: false, collapsible } }]),
-    ['with autoClose disabled', { props: { autoClose: false } }],
     ['with rail', { props: { rail: true, collapsible: 'icon' as const } }],
     ['with class', { props: { class: 'bg-elevated' } }],
     ['with b24ui', { props: { b24ui: { body: 'py-0' } } }],
@@ -83,33 +82,24 @@ describe('Sidebar', () => {
     wrapper.unmount()
   })
 
-  it('closes the mobile menu when the route changes', async () => {
-    const mount = (autoClose?: boolean) => mountSuspended(Sidebar, {
-      props: { open: false, breakpoint: '2xl', menu: { portal: false }, autoClose },
+  // autoClose affects navigation, not the initial markup.
+  renderEach(Sidebar, [
+    ['by default', { props: {} }, true],
+    ['with autoClose disabled', { props: { autoClose: false } }, false]
+  ], 'handles mobile navigation %s', async (_, options, shouldClose) => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: { open: false, breakpoint: '2xl', menu: { portal: false }, ...options?.props },
       slots: { default: () => 'Default slot' }
     })
-
-    const wrapper = await mount()
     await wrapper.setProps({ open: true })
     await vi.dynamicImportSettled()
     expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
 
-    await wrapper.vm.$router.push('/?page=1')
+    await wrapper.vm.$router.push(shouldClose ? '/?page=1' : '/?page=2')
     await flushPromises()
-    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
-    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
-
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(!shouldClose)
+    expect(wrapper.emitted('update:open') ?? []).toEqual(shouldClose ? [[false]] : [])
     wrapper.unmount()
-
-    const kept = await mount(false)
-    await kept.setProps({ open: true })
-    await vi.dynamicImportSettled()
-
-    expect(kept.find('[role="dialog"]').exists()).toBe(true)
-    await kept.vm.$router.push('/?page=2')
-    await flushPromises()
-    expect(kept.find('[role="dialog"]').exists()).toBe(true)
-    kept.unmount()
   })
 
   it('passes accessibility tests', async () => {
