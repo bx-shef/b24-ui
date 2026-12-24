@@ -415,8 +415,11 @@ slots:
 
 ```vue
 <template>
-  <B24FormField v-slot="{ disabled }" label="Адрес почты" disabled>
-    <input type="email" :disabled="disabled">
+  <B24FormField v-slot="{ disabled }" disabled>
+    <label>
+      Адрес почты
+      <input type="email" :disabled="disabled">
+    </label>
   </B24FormField>
 </template>
 ```
