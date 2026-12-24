@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
+import { refDebounced, useMediaQuery } from '@vueuse/core'
 
 const open = ref(false)
 const peek = ref(false)
+const desktop = useMediaQuery('(min-width: 64rem)')
+const visiblePeek = refDebounced(peek, () => peek.value ? 0 : 100)
 
 const items: NavigationMenuItem[] = [
   {
@@ -27,11 +30,11 @@ const items: NavigationMenuItem[] = [
     <B24Button
       icon="i-bx24-outline-open-chat"
       color="air-tertiary"
-      :aria-expanded="open"
-      :aria-label="open ? 'Закрыть боковое меню' : 'Открыть боковое меню'"
+      :aria-expanded="open || (desktop && visiblePeek)"
+      :aria-label="open ? 'Закрыть боковое меню' : desktop && visiblePeek ? 'Закрепить боковое меню' : 'Открыть боковое меню'"
       class="fixed top-4 start-4 z-40"
       @click="open = !open"
-      @pointerenter="peek = true"
+      @pointerenter="peek = desktop && !open"
       @pointerleave="peek = false"
     />
 
