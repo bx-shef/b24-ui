@@ -283,6 +283,10 @@ describe('observable local actions', () => {
     const code = draft('name').code!
     expect(code).toContain('title="Компания &quot;А&quot;"')
     expect(code).toContain('play_saved = String(play_name')
+    expect(code).toContain('!play_name.trim()')
+    const next = apply(code, { append: [{ component: 'B24Button', props: { label: 'Далее' }, disabledWhenEmpty: ['name'] }] })
+    expect(next.match(/!play_name\.trim\(\)/g)).toHaveLength(2)
+    compile(next)
     compile(code)
     for (const field of ['missing', 'rows', 'saved', 'name.trim()']) expect(() => draft(field)).toThrow()
   })
@@ -305,4 +309,16 @@ it('adds only a polite live attribute to an existing status without replacing it
   expect(() => apply(code, { ops: [{ ...op, props: { ...op.props, label: 'Замена' } }] })).toThrow()
   expect(() => apply(code, { ops: [op, { op: 'remove', component: 'B24Button' }] })).toThrow()
   expect(apply(code.replace('<template>', '<template><div role="alert" />'), { ops: [op] })).toContain('aria-live="polite"')
+})
+
+it('localizes the empty result of a Russian filtered table without replacing explicit text', () => {
+  const table = (header: string, empty?: string) => renderPlayAnswer(JSON.stringify({
+    message: 'Список',
+    state: { query: '', rows: [] },
+    items: [{ component: 'B24Table', props: { columns: [{ accessorKey: 'title', header }], empty }, models: { globalFilter: 'query' }, bind: { data: 'rows' } }]
+  }), false, new Map(Object.entries(inventory))).code!
+  expect(table('Название')).toContain('empty="Ничего не найдено"')
+  expect(table('Название', 'Нет записей')).toContain('empty="Нет записей"')
+  expect(table('Name')).not.toContain('Ничего не найдено')
+  compile(table('Сделка'))
 })

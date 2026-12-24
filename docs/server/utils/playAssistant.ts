@@ -97,7 +97,7 @@ const colors = new Map([
   ['danger', 'air-primary-alert']
 ])
 
-export function renderPlayAnswer(raw: string, explain = false, api = new Map<string, Surface>(), current = '', recipes: { id: string, code: string }[] = [], frameBuild = false, validateActions = false) {
+export function renderPlayAnswer(raw: string, explain = false, api = new Map<string, Surface>(), current = '', recipes: { id: string, code: string }[] = [], frameBuild = false, validateActions = false, request = '') {
   if (raw.length > 30000) throw new Error('Слишком длинный ответ')
   const answer = JSON.parse(raw)
   if (typeof answer?.message !== 'string' || !answer.message.trim() || answer.message.length > (explain ? 6000 : 1000)) throw new Error('Invalid answer')
@@ -130,7 +130,7 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
     refs.push(`const ${name} = ref(${visible})`)
     return name
   }
-  function group(items: unknown, depth: number, modal?: string, indent = 2, parent?: string, slotName?: string): string {
+  function group(items: unknown, depth: number, modal?: string, indent = 2, parent?: string, slotName?: string, submit = false): string {
     if (!Array.isArray(items) || !items.length || depth > 8) throw new Error('Invalid group')
     const pad = '  '.repeat(indent)
     return items.map((item) => {
@@ -140,16 +140,42 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
       if (frameBuild && modal && !item.component && item.type === 'button' && item.close !== true && !(trigger && items.length === 1)) {
         throw new Error('В окне по кадру короткой кнопке нужен close:true. Пульсация не выполняет действие. Для подтверждения обе кнопки закрывают окно без отправки данных.')
       }
-      if (validateActions && !partial && (item.type === 'button' || item.component === 'B24Button')
-        && !(modal && !item.component && item.close === true) && !(item.component && item.events?.click) && item.props?.type !== 'submit' && !trigger) {
-        const name = String(item.props?.label ?? item.label ?? '').trim()
+      const button = item.component ? item.component === 'B24Button' : item.type === 'button'
+      const props = item.component ? item.props : undefined
+      const submits = props?.type === 'submit' && submit
+      const buttonLabel = String(item.component ? (props?.label ?? '') : (item.label ?? '')).trim()
+      // Validate the requested interaction independently of the model's summary.
+      if (validateActions && !partial && !trigger && !modal && button) {
+        const name = buttonLabel
+        const interactive = frameBuild || /нажат|по клику|клик по|при клике|рабоч(?:ая|ие|им) (?:действ|кноп)|локальн.{0,12}действ/i.test(request)
+        const completion = /^(?:завершить|выполнить|отметить выполненн(?:ой|ым|ыми)|закончить)(?:\s|$)/i.test(name)
+        const named = name && ['при нажатии на «', 'по клику на «', 'нажатие на «', 'при нажатии на кнопку «'].some(prefix => request.toLowerCase().includes(prefix + name.toLowerCase() + '»'))
+        const save = /^сохранить(?:\s|$)/i.test(name) && (frameBuild || /сохран[её]нн|после сохранения/i.test(request))
+        const staticOnly = /статич|без (?:действ|обработ|логик|интерактив)/i.test(request) && !/нажат|клик/i.test(request)
+        if (((interactive && completion) || named || save) && !props?.disabled && !props?.loading && !staticOnly) {
+          const event = item.component === 'B24Button' && item.events?.click
+          const actions = Array.isArray(event) ? event : event ? [event] : []
+          if (!actions.length && !submits) {
+            throw new Error('У кнопки нет обработчика. Используй B24Button с events.click и привязкой результата. Для статуса добавь отдельный B24Badge с bind.label.')
+          }
+          for (const action of actions) {
+            const initial = answer.state?.[action?.state]
+            if (completion && typeof initial === 'string' && /^(?:сегодня|завтра|вчера|\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?)(?:\s|$)/i.test(initial.trim())) {
+              throw new Error('Действие меняет дату вместо статуса. Сохрани срок отдельной меткой и создай новое состояние для статуса выполнения.')
+            }
+          }
+        }
+      }
+      if (validateActions && !partial && button
+        && !(modal && !item.component && item.close === true) && !(item.component && item.events?.click) && !submits && !trigger) {
+        const name = buttonLabel
         const claims = /нажат|по клику|локально|сохраняет|закрывает|меняет|очищает|завершает/i.test(answer.message)
         if (claims && !/без (?:действ|обработ|логик)|не (?:работает|реализован)|статич/i.test(answer.message)
           && (/^(?:сохранить|добавить|создать|отправить|завершить|удалить|закрыть)/i.test(name) || (name && answer.message.includes(name)))) {
           throw new Error('У кнопки нет обработчика. Реализуй действие через component B24Button с events.click и привязкой результата. Не описывай неработающие действия.')
         }
       }
-      if (item.component) return pad + catalog.render(item, (children, slot) => group(children, depth + 1, modal, indent + 1, parent === 'B24Editor' ? parent : item.component, slot), parent)
+      if (item.component) return pad + catalog.render(item, (children, slot) => group(children, depth + 1, modal, indent + 1, parent === 'B24Editor' ? parent : item.component, slot, item.component === 'B24Form' ? !!item.events?.submit : submit), parent)
       if (item.type === 'feed') {
         const valid = (value: unknown) => typeof value === 'string' && value.length <= 500 && value.trim().length > 0
         if (partial || !valid(item.label) || !valid(item.action) || !Array.isArray(item.entries) || !item.entries.every(valid)
@@ -158,7 +184,7 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
         }
       }
       const text = label(item.label ?? '')
-      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1, parent, slotName)}\n${pad}</${tag}>`
+      const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1, parent, slotName, submit)}\n${pad}</${tag}>`
       switch (item.type) {
         case 'row': return nested('div', ' class="flex flex-wrap items-center gap-3"')
         case 'column': return nested('div', ' class="flex flex-col gap-3"')

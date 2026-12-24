@@ -54,8 +54,9 @@ export async function checkJourney(frame, journey, fromImage = false) {
   const visible = text => frame.getByText(text).first().waitFor({ timeout: 3000 })
   const hidden = text => frame.getByText(text).first().waitFor({ state: 'hidden', timeout: 3000 })
   const click = name => button(name).click({ timeout: 3000 })
-  const heading = frame.locator('h1,h2,h3,[role=heading],[data-slot=title]').getByText(journey.title, { exact: true }).or(
-    frame.locator('h1,h2,h3,[role=heading],[data-slot=title]').filter({ hasText: journey.title })
+  const scope = journey.panelHeading ? frame.getByRole('dialog') : frame
+  const heading = scope.locator('h1,h2,h3,[role=heading],[data-slot=title]').getByText(journey.title, { exact: true }).or(
+    scope.locator('h1,h2,h3,[role=heading],[data-slot=title]').filter({ hasText: journey.title })
   ).first()
   const hasTitle = await heading.waitFor({ timeout: 3000 }).then(() => true, (error) => {
     if (error.name !== 'TimeoutError') throw error

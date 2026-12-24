@@ -1000,7 +1000,10 @@ describe('Play assistant', () => {
   it('stops on a malformed frame description without forwarding it or retrying', async () => {
     const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ choices: [{ message: { content: '{"regions":[]}' } }] }))
     try {
-      await expect(play({ ...input, image })).rejects.toMatchObject({ statusCode: 502 })
+      const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+      const event = makeEvent(JSON.stringify({ ...input, image }), { 'content-type': 'application/json' })
+      await expect(post(event)).rejects.toMatchObject({ statusCode: 502 })
+      expect(event.responseHeaders).toMatchObject({ 'x-play-failure': 'image', 'x-play-image-stage': 'regions' })
       expect(provider).toHaveBeenCalledTimes(1)
     } finally {
       provider.mockRestore()

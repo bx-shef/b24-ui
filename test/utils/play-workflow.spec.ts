@@ -253,3 +253,21 @@ describe('Play draft', () => {
     expect(prepare).not.toHaveBeenCalled()
   })
 })
+
+it('rejects inert completion and replacement of a due date even if the summary says nothing', () => {
+  const button = { type: 'button', label: 'Завершить' }
+  const generate = (item: unknown, prompt: string, frame = false, status = '') => renderPlayAnswer(
+    JSON.stringify({ message: 'Карточка', state: { status }, items: [item] }), false, new Map(), '', [], frame, true, prompt
+  )
+  expect(() => generate(button, 'При нажатии покажи статус')).toThrow('нет обработчика')
+  expect(() => generate(button, '', true)).toThrow('нет обработчика')
+  expect(() => generate({ ...button, props: { disabled: true, label: 'Нет' } }, 'Статичный заголовок, при нажатии покажи статус')).toThrow('нет обработчика')
+  expect(() => generate({ component: 'B24Button', props: { label: 'Завершить', type: 'submit' } }, '', true)).toThrow('нет обработчика')
+  expect(() => generate({ type: 'button', label: 'Сохранить' }, 'Покажи сохранённое имя')).toThrow('нет обработчика')
+  expect(() => generate({ type: 'button', label: 'Продолжить' }, 'По клику на «Продолжить» открой окно')).toThrow('нет обработчика')
+  for (const date of ['Сегодня', 'Завтра в 14:00', '21.06.2026']) {
+    const action = { component: 'B24Button', props: { label: 'Завершить' }, events: { click: { state: 'status', value: 'Готово' } } }
+    expect(() => generate(action, '', true, date)).toThrow('дату вместо статуса')
+  }
+  expect(renderPlayAnswer(JSON.stringify({ message: 'Макет', items: [button] }), false, new Map(), '', [], false, true, 'Статичный макет без действий').code).toContain('Завершить')
+})
