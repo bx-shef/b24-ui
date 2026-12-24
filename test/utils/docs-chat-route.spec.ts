@@ -733,6 +733,41 @@ describe('Play assistant', () => {
     }
   })
 
+  it('reports only bounded reason codes for rejected generations', async () => {
+    const reply = (content: string) => Response.json({ choices: [{ message: { content } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(reply('private broken JSON'))
+      .mockResolvedValueOnce(reply(JSON.stringify({ message: 'Ответ', items: [{ type: 'feed', label: 'private' }] })))
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+      const event = makeEvent(JSON.stringify({ ...input, initial: true, prompt: 'Собери чат' }), { 'content-type': 'application/json' })
+      await expect(post(event)).rejects.toMatchObject({ statusCode: 502 })
+      expect(event.responseHeaders).toMatchObject({ 'x-play-validation': 'json', 'x-play-validation-retry': 'feed' })
+      expect(JSON.stringify(event.responseHeaders)).not.toContain('private')
+    } finally {
+      warning.mockRestore()
+      provider.mockRestore()
+    }
+  })
+
+  it.each([true, false])('supports a local history with and without a reference frame (%s)', async (shot) => {
+    const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+    if (shot) provider.mockResolvedValueOnce(result({ regions: [{ role: 'форма', text: 'Сообщение Отправить', box: [0, 0, 900, 800] }] }))
+    provider.mockResolvedValueOnce(result({ message: 'История', items: [
+      { type: 'feed', entries: ['Первая запись'], label: 'Сообщение', action: 'Отправить' }
+    ] }))
+    try {
+      const response = await play({ ...input, initial: true, image: shot ? image : undefined, prompt: shot ? 'Собери по кадру' : 'Собери чат с локальной историей' })
+      expect(JSON.parse(String(provider.mock.calls.at(-1)![1]!.body)).messages[0].content).toContain('"type":"feed"')
+      expect(response.code).toContain('role="log"')
+      expect(response.code).toContain('Первая запись')
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('retries a screenshot confirmation where the primary action only pulses', async () => {
     const result = (value: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
     const draft = (close: boolean) => result({
