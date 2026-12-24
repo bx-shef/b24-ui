@@ -47,7 +47,9 @@ export const journeys = [
 // Exercise the interaction independently of the model's explanation.
 export async function checkJourney(frame, journey, fromImage = false) {
   const { action, required } = journey
-  const button = name => frame.getByRole('button', { name, exact: true }).last()
+  const button = name => frame.getByRole('button').and(frame.getByText(name, { exact: true }).or(
+    frame.locator('button,[role=button]').filter({ has: frame.getByText(name, { exact: true }) })
+  )).last()
   const field = frame.locator('input:not([type=hidden],[type=checkbox]),textarea').first()
   const visible = text => frame.getByText(text).first().waitFor({ timeout: 3000 })
   const hidden = text => frame.getByText(text).first().waitFor({ state: 'hidden', timeout: 3000 })
@@ -71,7 +73,17 @@ export async function checkJourney(frame, journey, fromImage = false) {
     return labels.filter(label => !text.includes(label))
   }, required.slice(1))
   if (missing.length) throw new Error('Missing: ' + missing.join(', '))
-  if (action === 'search' || action === 'filter') {
+  if (journey.check) {
+    const exact = label => frame.getByText(label, { exact: true }).first()
+    await journey.check({
+      field, click,
+      see: label => exact(label).waitFor({ timeout: 3000 }),
+      absent: label => exact(label).waitFor({ state: 'hidden', timeout: 3000 }),
+      disabled: async (label) => {
+        if (!await button(label).isDisabled({ timeout: 3000 })) throw new Error('Expected disabled button')
+      }
+    })
+  } else if (action === 'search' || action === 'filter') {
     await field.fill('Север')
     await hidden('Маяк')
     await visible(action === 'search' ? 'Минск' : 'Новая')

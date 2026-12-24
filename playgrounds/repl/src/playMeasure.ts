@@ -37,13 +37,21 @@ export function installMeasure() {
         Number(node.contains(document.activeElement))
       ])
     }
-    port.postMessage([Number(document.documentElement.scrollWidth > innerWidth + 1), nodes])
+    const regions = Array.from(dialog ? [dialog] : document.querySelectorAll('[data-play-node]')).slice(0, 64).flatMap((el) => {
+      const r = el.getBoundingClientRect()
+      if (Math.round(r.width * 1000 / innerWidth) < 1 || Math.round(r.height * 1000 / innerHeight) < 1
+        || getComputedStyle(el).visibility !== 'visible' || r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) return []
+      return [[el === dialog ? 'dialog' : el.getAttribute('data-play-node'),
+        Math.round(r.x * 1000 / innerWidth), Math.round(r.y * 1000 / innerHeight),
+        Math.round(r.width * 1000 / innerWidth), Math.round(r.height * 1000 / innerHeight)]]
+    })
+    port.postMessage([Number(document.documentElement.scrollWidth > innerWidth + 1), nodes, regions])
     port.close()
   })
 }
 
-export function observations(data: unknown, choices: Target[], width: number, height: number) {
-  if (!Array.isArray(data) || data.length !== 2 || ![0, 1].includes(data[0]) || !Array.isArray(data[1]) || data[1].length > 64) return
+export function observations(data: unknown, choices: Target[], width: number, height: number): { width: number, height: number, overflow: boolean, rows: string[], regions?: Bounds[] } | undefined {
+  if (!Array.isArray(data) || ![2, 3].includes(data.length) || ![0, 1].includes(data[0]) || !Array.isArray(data[1]) || data[1].length > 64) return
   const rows: string[] = []
   const warnings: string[] = []
   let matched = false
@@ -56,7 +64,18 @@ export function observations(data: unknown, choices: Target[], width: number, he
     if (flags.length) (row[1] || row[2] ? warnings : rows).push(target.component + '#' + target.index + ' ' + flags.join(','))
   }
   if (!matched) return
-  return { width, height, overflow: !!data[0], rows: [...warnings, ...rows].slice(0, 8) }
+  const sample = { width, height, overflow: !!data[0], rows: [...warnings, ...rows].slice(0, 8) }
+  if (data.length === 2) return sample
+  if (!Array.isArray(data[2]) || data[2].length > 64) return
+  const regions: Bounds[] = []
+  for (const row of data[2]) {
+    if (!Array.isArray(row) || row.length !== 5) return
+    const [id, ...box] = row
+    const kind = id === 'dialog' ? 'dialog' : choices.find(choice => choice.id === id)?.component
+    if (!kind || !validBox(box)) return sample
+    if (kind === 'dialog' || kind === 'B24Card' || kind === 'B24Table') regions.push({ kind, box })
+  }
+  return { ...sample, regions }
 }
 
 export function measurePreview(choices: Target[]) {
@@ -95,4 +114,24 @@ export function describeMeasurement(sample: ReturnType<typeof observations>) {
     ? 'Возможна обрезка или перекрытие.' + (issues.length ? ' ' + issues.join(' · ') : '')
     : 'В видимых проверенных элементах нет горизонтального выхода или перекрытия в проверенной точке кнопки.'
   return `Предпросмотр ${sample.width}×${sample.height}. ${note} Закрытые окна и панели требуют отдельной проверки.`
+}
+
+type Bounds = { kind: string, box: number[] }
+
+function validBox(box: unknown): box is number[] {
+  return Array.isArray(box) && box.length === 4 && box.every(n => Number.isInteger(n) && n >= 0 && n <= 1000)
+    && box[2] > 0 && box[3] > 0 && box[0] + box[2] <= 1001 && box[1] + box[3] <= 1001
+}
+
+export function compareReference(reference: unknown, sample: { regions?: Bounds[] } | undefined) {
+  if (!reference || typeof reference !== 'object' || !('kind' in reference) || !('box' in reference)
+    || typeof reference.kind !== 'string' || !['dialog', 'B24Card', 'B24Table'].includes(reference.kind)
+    || !validBox(reference.box)) return ''
+  const matches = sample?.regions?.filter(row => row.kind === reference.kind)
+  const measured = matches?.length === 1 ? matches[0] : undefined
+  if (!measured) return 'Не удалось однозначно сопоставить область с кадром.'
+  const percent = (box: number[]) => box.map(n => Math.round(n / 10) + '%').join(' / ')
+  const label = reference.kind === 'dialog' ? 'Окно' : reference.kind
+  return label + ', доли экрана (слева / сверху / ширина / высота). Оценка по кадру ' + percent(reference.box)
+    + '. Предпросмотр ' + percent(measured.box) + '. Учитывайте различие размеров экранов.'
 }

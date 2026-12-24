@@ -4,7 +4,7 @@ import { inflateSync } from 'node:zlib'
 import { expect, it } from 'vitest'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import { linkedExample } from '../../docs/app/utils/play-projects'
-import { actionFiles, checkImportMap, checkProject, companionState, wantsEditorAction, withEditorAction } from '../../playgrounds/repl/src/playProject'
+import { actionFiles, checkCompanion, checkImportMap, checkProject, companionRequest, companionSnapshot, companionState, wantsEditorAction, withEditorAction } from '../../playgrounds/repl/src/playProject'
 
 const app = '<script setup>const label = "Текст"</script><template><B24Editor v-slot="{ editor }"><B24EditorToolbar :editor="editor" /></B24Editor></template>'
 
@@ -60,4 +60,24 @@ it('rejects a custom import map or a scoped redirect', () => {
   checkImportMap({ imports, scopes: {} }, imports)
   expect(() => checkImportMap({ imports: { vue: 'https://example.test/' } }, imports)).toThrow()
   expect(() => checkImportMap({ imports, scopes: { '/': imports } }, imports)).toThrow()
+})
+
+it('limits file scope and rejects changes to the project before commit and undo', () => {
+  const files = { 'App.vue': app, 'Box.vue': 'before', 'data.ts': 'export const n = 1' }
+  expect(companionRequest('В Box.vue измени подпись')).toBe('Box.vue')
+  for (const file of ['../Box.vue', 'data.ts', '/Box.vue', 'Box.vue.js', 'Box.vue?']) {
+    expect(companionRequest('В ' + file + ' измени подпись')).toBeUndefined()
+    expect(() => companionSnapshot(files, file)).toThrow()
+  }
+  const edit = { ...companionSnapshot(files, 'Box.vue'), after: 'next' }
+  expect(() => checkCompanion(files, edit, false)).not.toThrow()
+  const max = { ...edit, after: 'a'.repeat(20000) }
+  expect(() => checkCompanion(files, max, false)).not.toThrow()
+  expect(() => checkCompanion({ ...files, 'Box.vue': max.after }, max, true)).not.toThrow()
+  expect(() => checkCompanion(files, { ...max, after: max.after + 'x' }, false)).toThrow()
+  expect(() => checkCompanion({ ...files, 'Box.vue': 'next' }, edit, true)).not.toThrow()
+  for (const name of Object.keys(files)) {
+    expect(() => checkCompanion({ ...files, [name]: 'edited' }, edit, false)).toThrow()
+    expect(() => checkCompanion({ ...files, 'Box.vue': 'next', [name]: 'edited' }, edit, true)).toThrow()
+  }
 })
