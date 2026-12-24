@@ -49,6 +49,18 @@ const items: NavigationMenuItem[] = [
           :aria-label="open ? 'Закрыть боковое меню' : 'Открыть боковое меню'"
           @click="open = !open"
         />
+        <label class="hidden lg:flex items-center gap-2">
+          Ширина меню
+          <input
+            type="range"
+            min="12"
+            max="24"
+            step="0.25"
+            :value="width ?? 15"
+            @input="width = ($event.target as HTMLInputElement).valueAsNumber"
+          >
+          {{ width ?? 15 }} rem
+        </label>
       </div>
 
       <div class="flex-1 p-4">
