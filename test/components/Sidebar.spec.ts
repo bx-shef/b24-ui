@@ -82,6 +82,26 @@ describe('Sidebar', () => {
     wrapper.unmount()
   })
 
+  // autoClose affects navigation, not the initial markup.
+  renderEach(Sidebar, [
+    ['by default', { props: {} }, true],
+    ['with autoClose disabled', { props: { autoClose: false } }, false]
+  ], 'handles mobile navigation %s', async (_, options, shouldClose) => {
+    const wrapper = await mountSuspended(Sidebar, {
+      props: { open: false, breakpoint: '2xl', menu: { portal: false }, ...options?.props },
+      slots: { default: () => 'Default slot' }
+    })
+    await wrapper.setProps({ open: true })
+    await vi.dynamicImportSettled()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+
+    await wrapper.vm.$router.push(shouldClose ? '/?page=1' : '/?page=2')
+    await flushPromises()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(!shouldClose)
+    expect(wrapper.emitted('update:open') ?? []).toEqual(shouldClose ? [[false]] : [])
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Sidebar, {
       props: {
