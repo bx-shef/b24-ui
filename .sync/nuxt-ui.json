@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "ac059424e1833e12d76f19c91a608b521508dcb1",
+  "cursor": "bd11e3b68aa0a1c7e80a0aa5d3a1a4b0ac96c854",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4266,10 +4266,16 @@
       "summary": "Carry rounded file sizes to the next unit and reject invalid inputs."
     },
     "ac059424e1833e12d76f19c91a608b521508dcb1": {
+      "pr": 686,
+      "b24ui_sha": "0e26aa3a",
+      "decision": "port",
+      "summary": "Update shared catalog versions and use the separate Comark Shiki plugin."
+    },
+    "bd11e3b68aa0a1c7e80a0aa5d3a1a4b0ac96c854": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "Update shared catalog versions and use the separate Comark Shiki plugin."
+      "summary": "Set the Tiptap catalog and local pm floor to 3.35.3."
     }
   }
 }

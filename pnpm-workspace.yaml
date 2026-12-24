@@ -60,25 +60,25 @@ catalog:
   '@tanstack/table-core': ^8.21.3
   '@tanstack/vue-table': ^8.21.3
   '@tanstack/vue-virtual': ^3.14.4
-  '@tiptap/core': ^3.35.2
-  '@tiptap/extension-bubble-menu': ^3.35.2
-  '@tiptap/extension-code': ^3.35.2
-  '@tiptap/extension-collaboration': ^3.35.2
-  '@tiptap/extension-drag-handle': ^3.35.2
-  '@tiptap/extension-drag-handle-vue-3': ^3.35.2
-  '@tiptap/extension-emoji': ^3.35.2
-  '@tiptap/extension-floating-menu': ^3.35.2
-  '@tiptap/extension-horizontal-rule': ^3.35.2
-  '@tiptap/extension-image': ^3.35.2
-  '@tiptap/extension-mention': ^3.35.2
-  '@tiptap/extension-node-range': ^3.35.2
-  '@tiptap/extension-placeholder': ^3.35.2
-  '@tiptap/extension-text-align': ^3.35.2
-  '@tiptap/markdown': ^3.35.2
-  '@tiptap/pm': ^3.35.2
-  '@tiptap/starter-kit': ^3.35.2
-  '@tiptap/suggestion': ^3.35.2
-  '@tiptap/vue-3': ^3.35.2
+  '@tiptap/core': ^3.35.3
+  '@tiptap/extension-bubble-menu': ^3.35.3
+  '@tiptap/extension-code': ^3.35.3
+  '@tiptap/extension-collaboration': ^3.35.3
+  '@tiptap/extension-drag-handle': ^3.35.3
+  '@tiptap/extension-drag-handle-vue-3': ^3.35.3
+  '@tiptap/extension-emoji': ^3.35.3
+  '@tiptap/extension-floating-menu': ^3.35.3
+  '@tiptap/extension-horizontal-rule': ^3.35.3
+  '@tiptap/extension-image': ^3.35.3
+  '@tiptap/extension-mention': ^3.35.3
+  '@tiptap/extension-node-range': ^3.35.3
+  '@tiptap/extension-placeholder': ^3.35.3
+  '@tiptap/extension-text-align': ^3.35.3
+  '@tiptap/markdown': ^3.35.3
+  '@tiptap/pm': ^3.35.3
+  '@tiptap/starter-kit': ^3.35.3
+  '@tiptap/suggestion': ^3.35.3
+  '@tiptap/vue-3': ^3.35.3
   '@types/canvas-confetti': ^1.9.0
   '@types/node': ^25.3.0
   '@types/sortablejs': ^1.15.9
@@ -196,7 +196,7 @@ overrides:
   # of pm versions, so without this pnpm can resolve a second copy and ProseMirror
   # state instances stop being `instanceof` across the boundary. Keep in step with
   # the @tiptap/* family version in package.json.
-  '@tiptap/pm': ^3.35.2
+  '@tiptap/pm': ^3.35.3
   # The same failure one level down, and the comment above predicted it. Pinning
   # `@tiptap/pm` keeps one *tiptap* wrapper, not one prosemirror-view: the
   # sibling prosemirror packages (dropcursor, gapcursor, history, state, tables)
