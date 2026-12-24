@@ -255,7 +255,7 @@ const menuProps = toRef(() => {
   const result = defu(
     props.menu,
     {
-      title: props.title,
+      title: props.title || t('dashboardSidebarToggle.open'),
       description: props.description,
       close: props.close,
       closeIcon: props.closeIcon
@@ -328,7 +328,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
   </DefineContentTemplate>
 
   <DefineInnerTemplate>
-    <div data-slot="inner" :class="b24ui.inner({ class: props.b24ui?.inner })">
+    <div data-slot="inner" :inert="state === 'collapsed' && props.collapsible === 'offcanvas'" :class="b24ui.inner({ class: props.b24ui?.inner })">
       <ReuseContentTemplate />
     </div>
   </DefineInnerTemplate>
