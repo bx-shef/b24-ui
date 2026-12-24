@@ -240,6 +240,25 @@ function onInteract() {
   }
 }
 
+// Restore focus before the offcanvas content becomes inert.
+let previousFocus: HTMLElement | undefined
+function onFocusIn(event: FocusEvent) {
+  const from = event.relatedTarget
+  if (peeking.value && from instanceof HTMLElement && !container.value?.contains(from)) {
+    previousFocus = from
+  }
+  onInteract()
+}
+
+watch(peeking, (active) => {
+  if (!active) {
+    if (!open.value && props.collapsible === 'offcanvas' && container.value?.contains(document.activeElement)) {
+      previousFocus?.focus({ preventScroll: true })
+    }
+    previousFocus = undefined
+  }
+})
+
 watch([open, isMobile], endPeek)
 useEventListener('click', onInteract)
 useEventListener('keydown', (event: KeyboardEvent) => event.key === 'Escape' && peeking.value && endPeek())
@@ -410,7 +429,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
         :class="b24ui.container({ class: props.b24ui?.container })"
         @pointerenter="peeking && (peek = true)"
         @pointerleave="onLeave"
-        @focusin="onInteract"
+        @focusin="onFocusIn"
       >
         <ReuseInnerTemplate />
 

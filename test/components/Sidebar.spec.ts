@@ -171,8 +171,18 @@ describe('Sidebar', () => {
     // Escape and the close button end it
     peek.value = true
     await expectPeek(true)
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-    await expectPeek(false)
+    const trigger = document.body.appendChild(document.createElement('button'))
+    try {
+      trigger.focus()
+      const menu = wrapper.get<HTMLButtonElement>('#menu').element
+      menu.focus()
+      expect(document.activeElement).toBe(menu)
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      await expectPeek(false)
+      expect(document.activeElement).toBe(collapsible === 'offcanvas' ? trigger : menu)
+    } finally {
+      trigger.remove()
+    }
     peek.value = true
     await expectPeek(true)
     await wrapper.find('[data-slot="close"]').trigger('click')
