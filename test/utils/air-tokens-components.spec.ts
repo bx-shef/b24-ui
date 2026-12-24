@@ -220,3 +220,13 @@ describe('compiled CSS', async () => {
     expect(rules).toMatch(/\.divide-accented[^{}]*\{\s*border-color:\s*var\(--ui-color-divider-accent\);/)
   })
 })
+
+describe('Air Button foreground', () => {
+  const css = readFileSync(join(runtimeDir, 'air-design-tokens/components/button.css'), 'utf8')
+
+  it.each(['alert', 'success'])('uses the semantic filled-%s content for text and icons', (variant) => {
+    const selector = `.ui-btn.--air.--style-filled-${variant}`
+    const rule = css.split(selector)[1]?.split('}')[0]
+    expect(rule).toContain(`--ui-btn-color: var(--ui-color-design-filled-${variant}-content)`)
+  })
+})
