@@ -197,6 +197,24 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 :placeholder{class="h-full"}
 ::
 
+### Предпросмотр при наведении :badge{label="Soon" class="align-text-top"} {#peek}
+
+С помощью `v-model:peek` можно временно раскрыть свёрнутое меню поверх страницы. В примере меню появляется при наведении на кнопку и остаётся видимым, пока указатель находится над ним. Нажмите кнопку, чтобы закрепить меню.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-peek-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Предпросмотр работает только на широких экранах. Меню использует `z-30`, поэтому разместите кнопку выше (в примере — `z-40`), чтобы она оставалась доступной. В режиме `offcanvas` меню плавно проявляется на месте.
+::
+
 ### Закрытие {#close}
 
 Пропс `close` показывает в шапке меню кнопку закрытия. Кнопка отрисовывается, только когда `collapsible` не равен `none`.
