@@ -4320,8 +4320,8 @@
       "summary": "REPL supports asynchronous chat examples"
     },
     "e44cb12dea772aed56485c5538cb8c8c6236c463": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 695,
+      "b24ui_sha": "ce91fe84",
       "decision": "n/a",
       "summary": "Nuxt UI customer showcase is upstream only"
     }
