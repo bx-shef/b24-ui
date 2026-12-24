@@ -184,7 +184,10 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
     }
     if (node.disabledWhenEmpty) {
       if (!meta.props.some(p => p.name === 'disabled') || !Array.isArray(node.disabledWhenEmpty) || !node.disabledWhenEmpty.length) throw new Error('Нужны поля для проверки')
-      attrs.set('disabled', `:disabled="${node.disabledWhenEmpty.map((id: unknown) => '!' + variable(id)).join(' || ')}"`)
+      attrs.set('disabled', `:disabled="${node.disabledWhenEmpty.map((id: unknown) => {
+        const expression = variable(id)
+        return `(!${expression} || (typeof ${expression} === 'string' && !${expression}.trim()))`
+      }).join(' || ')}"`)
     }
     for (const [name, id] of entries(node.models ?? {})) {
       safeField(name)
@@ -224,6 +227,13 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
       attrs.set('@' + name, `@${name}="${escape(actions.join('; '))}"`)
     }
     if (creating) {
+      // The sandbox locale may differ from the language of the generated table.
+      if (node.component === 'B24Table' && node.models?.globalFilter && !attrs.has('empty') && !node.slots?.empty
+        && meta.props.some(p => p.name === 'empty') && Array.isArray(node.props?.columns)
+        && node.props.columns.some((column: unknown) => column && typeof column === 'object' && 'header' in column
+          && typeof column.header === 'string' && /\p{Script=Cyrillic}/u.test(column.header))) {
+        attrs.set('empty', 'empty="Ничего не найдено"')
+      }
       // The model never chooses a remote image, including for required fields.
       const placeholder = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='
       if (['B24ColorModeImage', 'B24ColorModeAvatar'].includes(node.component)) {
