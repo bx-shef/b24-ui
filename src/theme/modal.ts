@@ -22,9 +22,9 @@ export default {
     header: 'px-4 py-4 sm:px-6 flex items-stretch justify-between gap-1.5 min-h-(--b24ui-header-height)',
     wrapper: 'min-h-full flex-1 flex flex-col items-start justify-center gap-0',
     body: [
-      'px-4 sm:px-6 flex-1 text-(length:--ui-font-size-md) leading-normal',
+      'px-4 sm:px-6 flex-1',
       'text-(--ui-color-base-2)',
-      'text-(length:--ui-font-size-md)'
+      'text-(length:--ui-font-size-md) leading-normal'
     ].join(' '),
     footer: [
       'px-4 py-4 sm:px-6 sm:py-6',

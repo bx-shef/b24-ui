@@ -193,7 +193,8 @@
   },
   "exceptions": {
     "docs/package.json": {
-      "nuxt-schema-org": "Held at ^6.2.1. Any bump drags nuxt-site-config 4.0.8 -> 4.2.3, which calls useModuleLogger and setupNitroRuntimeCompatibility; neither exists in @nuxt/kit@4.5.2, the newest published 4.x. Fails in dev:prepare, not at install. Upstream carries the same defect latently — their CI does not build the docs site. Revisit when @nuxt/kit exports both."
+      "nuxt-schema-org": "Held at ^6.2.1. Any bump drags nuxt-site-config 4.0.8 -> 4.2.3, which calls useModuleLogger and setupNitroRuntimeCompatibility; neither exists in @nuxt/kit@4.5.2, the newest published 4.x. Fails in dev:prepare, not at install. Upstream carries the same defect latently — their CI does not build the docs site. Revisit when @nuxt/kit exports both.",
+      "vue-component-meta": "Hold 3.3.14 for both docs and nuxt-component-meta. 3.4.4 exhausted the 8 GiB Node heap while generating B24 component metadata in Docs image run 51609526859. Recheck the full production docs build before lifting this pin."
     },
     "package.json": {
       "happy-dom": "Pinned to exactly 21.0.4, ahead of upstream's ^20.14.6: 21.0.4 fixes GHSA-834v-8h66-3h79, GHSA-c8p4-j97h-3vg8 and GHSA-5fpq-26gf-qwcr (bx-shef/b24-ui#88). From 20.12.1 on, getComputedStyle() returns a Proxy whose defineProperty trap refuses `__v_skip`, so `markRaw` in test/utils/patchComputedStyle.ts threw `TypeError: 'defineProperty' on proxy: trap returned falsish for property '__v_skip'` and turned ~1800 tests red; the old 20.12.0 pin dodged it. The helper now falls back to a frozen read-through view Vue will not wrap, and the full suite is green on 21.0.4. When porting a happy-dom bump from upstream, keep the version ≥ 21.0.4 and keep that fallback."
