@@ -55,7 +55,7 @@ items:
       - 'Начните с AGENTS.md и AI-промпта на главной странице. Выберите размещение по задаче: Битрикс24 Вайбкод по официальной документации, собственный Docker или существующий регламент проекта (docs/DEPLOY.md). Проверьте копирование AI-промпта.'
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
-    revision: 1a7ffb0bcf8818e93d76651cf9ee3f51e6e4b4e4
+    revision: a5320d898ae5c32723a2af2a39532df0aaaeeab5
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 3.1.0
     sources:
@@ -72,7 +72,7 @@ items:
         to: https://starter-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/1a7ffb0bcf8818e93d76651cf9ee3f51e6e4b4e4
+        to: https://github.com/bx-shef/b24-ui-template-starter-vue/tree/a5320d898ae5c32723a2af2a39532df0aaaeeab5
         target: _blank
   - title: 'Dashboard'
     id: dashboard
@@ -81,7 +81,7 @@ items:
       - 'Основное действие для проверки: в группировке отчёта выбрать «По неделям» и убедиться, что выбранный период показан в поле.'
     description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
-    revision: a3cc1942e107cafa6feb9df336d4daa1947a9d12
+    revision: c73b249e334a7baff8d3d32cbaf3fb4a2b0a040d
     image: /assets/templates/business/dashboard.webp
     uiVersion: 3.1.0
     sources:
@@ -98,7 +98,7 @@ items:
         to: https://dashboard.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/a3cc1942e107cafa6feb9df336d4daa1947a9d12
+        to: https://github.com/bx-shef/b24-ui-template-dashboard/tree/c73b249e334a7baff8d3d32cbaf3fb4a2b0a040d
         target: _blank
   - title: 'Dashboard'
     id: dashboard-vue
@@ -107,7 +107,7 @@ items:
       - 'Основное действие для проверки: в группировке отчёта выбрать «По неделям» и убедиться, что выбранный период показан в поле.'
     description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
     repository: bx-shef/b24-ui-template-dashboard-vue
-    revision: 1f49f2ae00c4f0a42f667f534257e0026cc717bd
+    revision: c320a8219fef0ec09d52fc708df5dd92e51d8a3b
     image: /assets/templates/business/dashboard-vue.webp
     uiVersion: 3.1.0
     sources:
@@ -124,7 +124,7 @@ items:
         to: https://dashboard-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/1f49f2ae00c4f0a42f667f534257e0026cc717bd
+        to: https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/c320a8219fef0ec09d52fc708df5dd92e51d8a3b
         target: _blank
   - title: 'Docs'
     id: docs
@@ -133,7 +133,7 @@ items:
       - 'Основное действие для проверки: найти «Проверка молока» через поиск, открыть результат и убедиться, что открылась статья «Приёмка поставки».'
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
-    revision: da58747cfd4c5e1332155525a2757da0f263deeb
+    revision: 348037e6199a01c32fad816608ac6fe1341a2334
     image: /assets/templates/business/docs.webp
     uiVersion: 3.1.0
     sources:
@@ -143,14 +143,14 @@ items:
         to: https://docs.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-docs/tree/da58747cfd4c5e1332155525a2757da0f263deeb
+        to: https://github.com/bx-shef/b24-ui-template-docs/tree/348037e6199a01c32fad816608ac6fe1341a2334
         target: _blank
   - title: 'Landing'
     id: landing
     framework: nuxt
     description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
-    revision: 9bc3935a6c5cdda358a95aec010cdc241625fff3
+    revision: 4ef2dee16621e68d4fbfebd1060a07ccb6048483
     agent_notes:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
       - 'Основное действие для проверки: перейти на /offers и отправить форму, затем убедиться, что появилось подтверждение.'
@@ -172,7 +172,7 @@ items:
         to: https://landing.templates.bx-shef.by/renovation
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-landing/tree/9bc3935a6c5cdda358a95aec010cdc241625fff3
+        to: https://github.com/bx-shef/b24-ui-template-landing/tree/4ef2dee16621e68d4fbfebd1060a07ccb6048483
         target: _blank
   - title: 'SaaS'
     id: saas
@@ -181,7 +181,7 @@ items:
       - 'Основное действие для проверки: на странице тарифов выбрать «Год» и тариф «Бригада», затем проверить, что на форме указан тариф за год.'
     description: 'Сайт SaaS с тарифами, руководствами, формами входа, блогом и журналом обновлений.'
     repository: bx-shef/b24-ui-template-saas
-    revision: e34834607b4b585fe3b59e88dbb7e3d468c7c0f0
+    revision: d9d2097c31219d4c24634013d1423500e5e8dedd
     image: /assets/templates/business/saas.webp
     uiVersion: 3.1.0
     sources:
@@ -191,14 +191,14 @@ items:
         to: https://saas.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-saas/tree/e34834607b4b585fe3b59e88dbb7e3d468c7c0f0
+        to: https://github.com/bx-shef/b24-ui-template-saas/tree/d9d2097c31219d4c24634013d1423500e5e8dedd
         target: _blank
   - title: 'Chat'
     id: chat
     framework: nuxt
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
-    revision: 30dbbd3ea5b8753abeec4ac79d6566333f9533e5
+    revision: 7c24eddc2e06764fb5ad1349e3a4686976b7fd24
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -211,14 +211,14 @@ items:
         to: https://chat.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat/tree/30dbbd3ea5b8753abeec4ac79d6566333f9533e5
+        to: https://github.com/bx-shef/b24-ui-template-chat/tree/7c24eddc2e06764fb5ad1349e3a4686976b7fd24
         target: _blank
   - title: 'Chat'
     id: chat-vue
     framework: vue
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
-    revision: dd2d5a66d2cabe516abd4ecd975c4573e68cc64e
+    revision: 759a7851081a1259cb6af41aeb549016d8a506fa
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
@@ -231,7 +231,7 @@ items:
         to: https://chat-vue.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/dd2d5a66d2cabe516abd4ecd975c4573e68cc64e
+        to: https://github.com/bx-shef/b24-ui-template-chat-vue/tree/759a7851081a1259cb6af41aeb549016d8a506fa
         target: _blank
   - title: 'Calendar'
     id: calendar
@@ -240,7 +240,7 @@ items:
       - 'Основное действие для проверки: открыть «Новое событие», ввести текст в поле «Замер завтра в 15:00» и убедиться, что форма показывает введённый текст.'
     description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
-    revision: ba6c127b89c0d2882607f3306390cf8432e36350
+    revision: 2914f66c92213be9b5f2596b9ed385e549e61a7a
     image: /assets/templates/business/calendar.webp
     uiVersion: 3.1.0
     sources:
@@ -250,7 +250,7 @@ items:
         to: https://calendar.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/ba6c127b89c0d2882607f3306390cf8432e36350
+        to: https://github.com/bx-shef/b24-ui-template-calendar/tree/2914f66c92213be9b5f2596b9ed385e549e61a7a
         target: _blank
   - title: 'Editor'
     id: editor
@@ -259,7 +259,7 @@ items:
       - 'Основное действие для проверки: ввести строку в документ и перезагрузить страницу. Строка должна остаться в черновике этого браузера.'
     description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. Для совместной работы нужен подключённый PartyKit, для подсказок — настроенный на сервере ИИ.'
     repository: bx-shef/b24-ui-template-editor
-    revision: 6baaf38d227512457145f16d312be6bc81d88c9f
+    revision: 23812bae2e737600b1c3f01652409585585457f8
     image: /assets/templates/business/editor.webp
     uiVersion: 3.1.0
     sources:
@@ -269,5 +269,5 @@ items:
         to: https://editor.templates.bx-shef.by/
         target: _blank
       - label: Исходный код
-        to: https://github.com/bx-shef/b24-ui-template-editor/tree/6baaf38d227512457145f16d312be6bc81d88c9f
+        to: https://github.com/bx-shef/b24-ui-template-editor/tree/23812bae2e737600b1c3f01652409585585457f8
         target: _blank
