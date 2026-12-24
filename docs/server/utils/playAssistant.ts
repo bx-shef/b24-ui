@@ -122,6 +122,7 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
   let count = 0
   const refs: string[] = []
   let opened = false
+  let feedCount = 0
   function windowState(depth: number) {
     const name = `open${refs.length + 1}`
     const visible = frameBuild && depth === 1 && !opened
@@ -149,6 +150,13 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
         }
       }
       if (item.component) return pad + catalog.render(item, (children, slot) => group(children, depth + 1, modal, indent + 1, parent === 'B24Editor' ? parent : item.component, slot), parent)
+      if (item.type === 'feed') {
+        const valid = (value: unknown) => typeof value === 'string' && value.length <= 500 && value.trim().length > 0
+        if (partial || !valid(item.label) || !valid(item.action) || !Array.isArray(item.entries) || !item.entries.every(valid)
+          || item.entries.length > 20 || Object.keys(item).some(key => !['type', 'label', 'action', 'entries'].includes(key))) {
+          throw new Error('Для feed нужны только label поля, action кнопки и entries — массив до 20 строк. Используй при создании.')
+        }
+      }
       const text = label(item.label ?? '')
       const nested = (tag: string, attrs = '') => `${pad}<${tag}${attrs}>\n${group(item.items, depth + 1, modal, indent + 1, parent, slotName)}\n${pad}</${tag}>`
       switch (item.type) {
@@ -164,6 +172,25 @@ export function renderPlayAnswer(raw: string, explain = false, api = new Map<str
         case 'switch': return `${pad}<B24Switch label="${text}"${item.checked === true ? ' :default-value="true"' : ''} />`
         case 'input': return `${pad}<B24Input placeholder="${text}" aria-label="${text}" class="w-full" />`
         case 'textarea': return `${pad}<B24Textarea placeholder="${text}" aria-label="${text}" class="w-full" />`
+        case 'feed': {
+          const id = ++feedCount
+          const draft = `draft${id}`
+          const list = `entries${id}`
+          const history = item.entries.map((entry: unknown) => {
+            return `${pad}    <p>${label(entry)}</p>`
+          })
+          refs.push(`const ${draft} = ref('')`, `const ${list} = ref<string[]>([])`)
+          return `${pad}<div class="space-y-2">
+${pad}  <div role="log" aria-label="${text}" class="space-y-2 wrap-anywhere whitespace-pre-wrap">
+${history.join('\n')}
+${pad}    <p v-for="(entry, index) in ${list}" :key="index">{{ entry }}</p>
+${pad}  </div>
+${pad}  <div class="flex flex-wrap items-end gap-2">
+${pad}    <B24Textarea v-model="${draft}" placeholder="${text}" aria-label="${text}" class="min-w-0 flex-auto" />
+${pad}    <B24Button label="${label(item.action)}" color="air-primary" :disabled="!${draft}.trim()" @click="${draft}.trim() && ${list}.push(${draft}.trim()); ${draft} = ''" />
+${pad}  </div>
+${pad}</div>`
+        }
         case 'button': {
           const action = modal && item.close === true ? (partial ? ' @click="close()"' : ` @click="${modal} = false"`) : ''
           const animation = item.pulse === true ? ' class="motion-safe:animate-pulse"' : ''

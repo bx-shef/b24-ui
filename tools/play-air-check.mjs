@@ -9,7 +9,7 @@ const [id, mode = 'control'] = process.argv.slice(2)
 const cases = id ? journeys.filter(item => item.id === id) : journeys
 assert(cases.length && ['control', 'text', 'shot'].includes(mode))
 const negative = process.env.PLAY_NEGATIVE_CONTROL === '1'
-if (negative) assert(id === 'task' && mode === 'control', 'Use the task control for the deliberate failure')
+if (negative) assert(['task', 'chat'].includes(id) && mode === 'control', 'Use the task or chat control for the deliberate failure')
 const paid = mode !== 'control'
 const limit = Number(process.env.PLAY_POST_LIMIT || 0)
 if (paid) {
@@ -41,7 +41,7 @@ async function open(hash = '') {
     const response = await route.fetch({ maxRedirects: 0, timeout: 100000 })
     if (response.status() === 429) denied = true
     const h = response.headers()
-    console.log(JSON.stringify({ id, mode, posts, status: response.status(), ms: Date.now() - start, model: h['x-play-model'], reader: h['x-play-reader'], retry: h['x-play-retry'], failure: h['x-play-failure'], wait: h['retry-after'] }))
+    console.log(JSON.stringify({ id, mode, posts, status: response.status(), ms: Date.now() - start, model: h['x-play-model'], reader: h['x-play-reader'], retry: h['x-play-retry'], failure: h['x-play-failure'], validation: h['x-play-validation'], validationRetry: h['x-play-validation-retry'], wait: h['retry-after'] }))
     await route.fulfill({ response })
   })
   await page.goto(url.href + hash, { waitUntil: 'domcontentloaded' })
@@ -75,18 +75,20 @@ async function inspect(page, item) {
     await Promise.allSettled(document.getAnimations().filter(a => a.effect?.getComputedTiming().endTime < 1500).map(a => a.finished))
   })
   const shot = await page.locator('iframe').first().screenshot({ animations: 'disabled' })
-  await checkJourney(frame, item)
+  await checkJourney(frame, item, mode === 'shot' && posts > 0)
   return shot
 }
 
 try {
   for (const item of cases) {
     if (negative) {
-      const broken = item.code.replace('Выполнено', 'Не выполнено')
+      const broken = id === 'chat'
+        ? item.code.replace('in messages"', 'in messages.slice(0, 1)"').replace('</div><B24Textarea', '</div><p role="alert">{{ messages[1] }}</p><B24Textarea')
+        : item.code.replace('Выполнено', 'Не выполнено')
       assert.notEqual(broken, item.code)
       const regression = await open('?view=preview#' + deflateSync(JSON.stringify({ 'App.vue': broken }), { level: 9 }).toString('base64'))
-      await assert.rejects(inspect(regression, item), /Expected completion status/)
-      console.log('Incorrect task status detected')
+      await assert.rejects(inspect(regression, item), id === 'chat' ? /Missing ordered history/ : /Expected completion status/)
+      console.log('Invalid behavior detected', id)
       await regression.close()
     }
     const control = await open('?view=preview#' + deflateSync(JSON.stringify({ 'App.vue': item.code }), { level: 9 }).toString('base64'))
