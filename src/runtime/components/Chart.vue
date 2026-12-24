@@ -327,6 +327,9 @@ const areaGradients = computed(() => seriesKeys.value.map((_, i) => ({
   ]
 })))
 
+// The inherited theme color meets text contrast at full opacity. TanStack defaults tick labels to 0.68.
+const tickLabels = { opacity: 1 }
+
 const generatedDefinition = computed(() => {
   if (props.type === 'donut') {
     return donutDefinition.value
@@ -379,7 +382,7 @@ const generatedDefinition = computed(() => {
           : () => scalePoint<string>().padding(0),
         // Axis sides stay physical in a right-to-left container, so the range and the y axis flip here.
         reverse: dir.value === 'rtl',
-        axis: props.xAxis ? { label: props.xLabel } : false
+        axis: props.xAxis ? { label: props.xLabel, tickLabels } : false
       },
       y: {
         scale: scaleLinear,
@@ -387,7 +390,7 @@ const generatedDefinition = computed(() => {
         grid: props.grid,
         side: dir.value === 'rtl' ? 'right' : 'left',
         // Ticks use the same formatting as the tooltip values, in the locale of the app.
-        axis: props.yAxis ? { label: props.yLabel, ticks: { format: formatValue } } : false
+        axis: props.yAxis ? { label: props.yLabel, ticks: { format: formatValue }, tickLabels } : false
       }
     },
     color: {
