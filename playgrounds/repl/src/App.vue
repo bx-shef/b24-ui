@@ -233,8 +233,8 @@ function synchronized() {
   return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
 }
 
-async function prepare(before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
-  const next = prepareChange(store.compiler, before, result, selected, reviewBase)
+async function prepare(before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit = false) {
+  const next = prepareChange(store.compiler, before, result, selected, reviewBase, audit)
   // Compile with the same virtual files, script options and styles as the editor.
   const draft = { ...store, errors: [] }
   const errors = await compileFile(draft, new File(store.mainFile, next))

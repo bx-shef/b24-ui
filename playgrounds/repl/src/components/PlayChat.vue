@@ -10,7 +10,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, local?: boolean, sources?: { name: string, slug: string }[] }[]>([])
@@ -398,6 +398,7 @@ async function send(question?: string) {
     return
   }
   const text = question || draft || 'Собери интерфейс по скриншоту'
+  const protectNames = (command: string) => followUp || !/^(?:измени|замени|переименуй|добавь|задай|установи|исправь|убери|удали|set|change|replace|remove)\s+(?:только\s+)?(?:aria-label|доступное имя|accessible name)(?:\s|$|[=:.])/i.test(command)
   const localAction = !question && wantsEditorAction(text)
   if (localAction && (focus || image.value || explain || !props.planAction || !props.commitAction)) {
     error.value = 'Для локального действия выберите «Весь пример» и «Изменить» без скриншота. Запрос не отправлен.'
@@ -445,7 +446,7 @@ async function send(question?: string) {
         return
       }
       const query = text.replace(/^в \S+\s+/iu, '')
-      const reading = explain || !/^(?:измени|замени|переименуй|добавь|сделай|исправь|установи)\s/i.test(query)
+      const reading = explain || (protectNames(query) && !/^(?:измени|замени|переименуй|добавь|сделай|исправь|установи)\s/i.test(query))
       const response = await fetch('../api/ai/play', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -466,7 +467,7 @@ async function send(question?: string) {
         }
         let after: string
         try {
-          after = await props.prepare(source.before, { ops: result.ops, changes: result.changes })
+          after = await props.prepare(source.before, { ops: result.ops, changes: result.changes }, undefined, undefined, protectNames(query))
         } catch {
           error.value = 'Правка не прошла проверку. Файл сохранён.'
           return
@@ -589,7 +590,7 @@ async function send(question?: string) {
           if (followUp && (result as Suggestion).ops?.some(op => op.op === 'remove' && op.component === 'B24Badge')) {
             throw new Error('Для удаления метки нужен прямой запрос. Сохраните отображение результата.')
           }
-          let after = await props.prepare(before, result, focus)
+          let after = await props.prepare(before, result, focus, undefined, protectNames(text))
           const reviewed: string[] = []
           if (response.headers.get('x-play-review') === '1' && !result.confirm) {
             reviewing.value = true
