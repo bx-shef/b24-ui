@@ -40,6 +40,21 @@ describe('Chart', () => {
     wrapper.unmount()
   })
 
+  it.each(['line', 'area', 'bar'] as const)('renders %s tick labels at full opacity on both axes', async (type) => {
+    const wrapper = await mountSuspended(Chart, { props: { ...props, type } })
+
+    for (const axis of ['x', 'y']) {
+      const labels = wrapper.findAll(`text[data-ts-key^="${axis}-tick-label:"]`)
+      expect(labels.length).toBeGreaterThan(0)
+      for (const label of labels) {
+        expect(Number(label.attributes('opacity') ?? 1)).toBe(1)
+        expect(Number(label.attributes('fill-opacity') ?? 1)).toBe(1)
+      }
+    }
+
+    wrapper.unmount()
+  })
+
   renderEach(Chart, [
     // Props
     ...types.map((type: string) => [`with type ${type}`, { props: { ...props, type } }]),
