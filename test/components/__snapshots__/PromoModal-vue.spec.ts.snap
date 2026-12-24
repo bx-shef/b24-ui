@@ -23,7 +23,7 @@ exports[`PromoModal > renders with character correctly 1`] = `
         </div>
       </button>
     </div>
-    <div data-slot="body" class="flex-1 leading-normal text-(--ui-color-base-2) text-(length:--ui-font-size-md) overflow-y-auto scrollbar-thin p-0 sm:px-0 sm:pb-0 max-sm:pb-0 sm:max-md:pb-0">
+    <div data-slot="body" class="flex-1 text-(--ui-color-base-2) text-(length:--ui-font-size-md) leading-normal overflow-y-auto scrollbar-thin p-0 sm:px-0 sm:pb-0 max-sm:pb-0 sm:max-md:pb-0">
       <div data-slot="root" class="flex items-center flex-row-reverse gap-6 p-10">
         <div aria-hidden="true" data-slot="character" class="shrink-0 w-64">
           <div data-slot="cornflowerWrapper" class="overflow-clip"><svg viewBox="0 0 24 24" aria-hidden="true" width="240" height="216" data-slot="cornflower" class="block w-full h-auto aspect-10/9 motion-safe:animate-[promo-cornflower_3.6s_ease-in-out]">
@@ -98,7 +98,7 @@ exports[`PromoModal > renders with slots correctly 1`] = `
         </div>
       </button>
     </div>
-    <div data-slot="body" class="flex-1 leading-normal text-(--ui-color-base-2) text-(length:--ui-font-size-md) overflow-y-auto scrollbar-thin p-0 sm:px-0 sm:pb-0 max-sm:pb-0 sm:max-md:pb-0">
+    <div data-slot="body" class="flex-1 text-(--ui-color-base-2) text-(length:--ui-font-size-md) leading-normal overflow-y-auto scrollbar-thin p-0 sm:px-0 sm:pb-0 max-sm:pb-0 sm:max-md:pb-0">
       <div data-slot="root" class="flex items-center flex-row-reverse gap-6 p-10">
         <div aria-hidden="true" data-slot="character" class="shrink-0 w-64">Mascot</div>
         <div data-slot="wrapper" class="min-w-0 w-full wrap-anywhere text-start">

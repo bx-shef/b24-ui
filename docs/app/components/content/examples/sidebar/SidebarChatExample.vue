@@ -2,7 +2,7 @@
 import type { ChatMessageProps } from '@bxshefby/b24ui-nuxt'
 import { isPartStreaming } from '@bxshefby/b24ui-nuxt/utils/ai'
 import { Markdown } from '@comark/vue'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 
 const open = ref(true)
 const input = ref('')

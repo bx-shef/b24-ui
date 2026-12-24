@@ -24,7 +24,11 @@ describe('docs: MDC highlights code in the browser', () => {
   it('MDC still reads that flag (an upgrade that drops it brings the 414 back)', () => {
     const runtimes = mdcRuntimes()
     expect(runtimes.length).toBeGreaterThan(0)
-    for (const code of runtimes) expect(code).toContain('window.sessionStorage.getItem("mdc-shiki-highlighter") === "browser"')
+    for (const code of runtimes) {
+      // MDC 0.23.7 extracted the same key into a constant.
+      const key = code.includes('const storageKey = "mdc-shiki-highlighter"') ? 'storageKey' : '"mdc-shiki-highlighter"'
+      expect(code).toContain(`window.sessionStorage.getItem(${key}) === "browser"`)
+    }
   })
 
   it('the server keeps its highlight route', () => {

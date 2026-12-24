@@ -62,7 +62,7 @@ export default defineNuxtConfig({
         'ai',
         '@ai-sdk/vue',
         '@comark/vue',
-        '@comark/vue/plugins/shiki',
+        '@comark/plugin-shiki',
         '@internationalized/date',
         '@tanstack/charts',
         '@tanstack/charts/crosshair',
