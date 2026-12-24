@@ -18,8 +18,11 @@ function validationReason(error: unknown) {
   if (!(error instanceof Error)) return 'schema'
   if (/^(?:Для feed|Пустая запись)/.test(error.message)) return 'feed'
   if (/^(?:Закрытое окно|Действие меняет|У кнопки|В окне по кадру)/.test(error.message)) return 'action'
-  if (/^(?:Нет компонента|Нет события|Проверь привязку|Нет свойства|Для B24)/.test(error.message)) return 'component'
+  if (/^(?:Нет компонента|Проверь привязку|Нет свойства|Для B24)/.test(error.message)) return 'component'
   if (/^(?:Нет локаль|Объявлены данные|Переменная|Для копии)/.test(error.message)) return 'state'
+  if (/^(?:Invalid group|Invalid component|Вложенные компоненты|Too many nodes)/.test(error.message)) return 'structure'
+  if (/^(?:Нет такой модели|Нет слота|Нет события|Значение должно|Нужно статическое)/.test(error.message)) return 'binding'
+  if (/^(?:Invalid label|Invalid answer|Нужна подпись|Нужен обычный текст)/.test(error.message)) return 'content'
   return 'schema'
 }
 
@@ -126,15 +129,18 @@ export default defineEventHandler(async (event) => {
     let referenceFrame: (ReturnType<typeof readFrame> & { dimensions: typeof input.dimensions }) | undefined
     if (input.image) {
       phase = 'image'
+      setResponseHeader(event, 'x-play-image-stage', 'reader')
       const raw = await completePlay(vision, [
         { role: 'system', content: frameInstructions },
         { role: 'user', content: [{ type: 'text', text: 'Опиши кадр в JSON.' }, { type: 'image_url', image_url: { url: input.image } }] }
       ], false, signal, charge)
+      setResponseHeader(event, 'x-play-image-stage', 'regions')
       referenceFrame = { ...readFrame(raw), dimensions: input.dimensions }
       setResponseHeader(event, 'x-play-reader', vision.model)
       if (!frameAudit && lostForeground(referenceFrame)) {
         return { message: 'Не удалось разобрать основную часть интерфейса. Обрежьте скриншот до нужной области и отправьте снова. Код сохранён.' }
       }
+      setResponseHeader(event, 'x-play-image-stage', 'parsed')
       phase = 'reference'
       charge()
     }
@@ -204,7 +210,7 @@ export default defineEventHandler(async (event) => {
       phase = 'catalog'
       const api = input.explain ? undefined : await resolveCatalog(text, signal)
       phase = 'validation'
-      const result = renderPlayAnswer(text, input.explain, api, input.code, create ? matches : [], frameBuild, create)
+      const result = renderPlayAnswer(text, input.explain, api, input.code, create ? matches : [], frameBuild, create, input.prompt)
       if (input.explain && review) {
         const fix = auditFix(payload?.fix)
         if (fix) return { ...result, fix }

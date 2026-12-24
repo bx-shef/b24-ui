@@ -11,7 +11,10 @@ import { journeys, checkJourney } from './play-air-journeys.mjs'
 const url = new URL(process.env.PLAY_URL || 'http://localhost:4173/play/')
 const [id, mode = 'control'] = process.argv.slice(2)
 const suite = process.env.PLAY_ACCEPTANCE === '1' ? [...journeys, ...additional, ...heldOut] : journeys
-const cases = id ? suite.filter(item => item.id === id) : suite
+// The open reference panel completely covers the page heading at 1100px.
+const cases = (id ? suite.filter(item => item.id === id) : suite).map(item =>
+  mode === 'shot' && item.id === 'panel' ? { ...item, title: 'Профиль', panelHeading: true } : item
+)
 assert(cases.length && ['control', 'text', 'shot'].includes(mode))
 const negative = process.env.PLAY_NEGATIVE_CONTROL === '1'
 if (negative) assert(['task', 'chat'].includes(id) && mode === 'control', 'Use the task or chat control for the deliberate failure')
@@ -55,11 +58,21 @@ async function open(hash = '') {
     const response = await route.fetch({ maxRedirects: 0, timeout: 100000 })
     if (response.status() === 429) denied = true
     const h = response.headers()
-    console.log(JSON.stringify({ id, mode, posts, status: response.status(), ms: Date.now() - start, model: h['x-play-model'], reader: h['x-play-reader'], retry: h['x-play-retry'], failure: h['x-play-failure'], validation: h['x-play-validation'], validationRetry: h['x-play-validation-retry'], wait: h['retry-after'] }))
+    console.log(JSON.stringify({ id, mode, posts, status: response.status(), ms: Date.now() - start, model: h['x-play-model'], reader: h['x-play-reader'], imageStage: h['x-play-image-stage'], retry: h['x-play-retry'], failure: h['x-play-failure'], validation: h['x-play-validation'], validationRetry: h['x-play-validation-retry'], wait: h['retry-after'] }))
     await route.fulfill({ response })
   })
   await page.goto(url.href + hash, { waitUntil: 'domcontentloaded' })
   return page
+}
+
+async function openDialog(frame, item) {
+  if (!item.trigger || await frame.getByRole('dialog').count()) return
+  const trigger = frame.getByRole('button', { name: item.trigger, exact: true }).first()
+  if (await trigger.isVisible()) return trigger.click()
+  if (mode === 'shot') {
+    const alternate = frame.getByRole('button', { name: /^(?:Открыть|Показать)(?: окно| панель)?$/i })
+    if (await alternate.count() === 1) await alternate.click()
+  }
 }
 
 async function inspect(page, item, capture = true) {
@@ -80,10 +93,7 @@ async function inspect(page, item, capture = true) {
     if (!getComputedStyle(body).getPropertyValue('--ui-font-family-primary')) throw new Error('Missing B24 UI styles')
     if (innerWidth !== 1100 || innerHeight !== 700) throw new Error('Unexpected viewport')
   })
-  if (item.trigger && !await frame.getByRole('dialog').count()) {
-    const trigger = frame.getByRole('button', { name: item.trigger, exact: true }).first()
-    if (await trigger.isVisible()) await trigger.click()
-  }
+  await openDialog(frame, item)
   await frame.locator('body').evaluate(async () => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     await Promise.allSettled(document.getAnimations().filter(a => a.effect?.getComputedTiming().endTime < 1500).map(a => a.finished))
@@ -186,10 +196,7 @@ try {
       const temporary = label + ' сейчас'
       const preview = page.frameLocator('iframe').first()
       const assertLabel = async (name) => {
-        if (item.trigger && !await preview.getByRole('dialog').count()) {
-          const opener = preview.getByRole('button', { name: item.trigger, exact: true }).first()
-          if (await opener.isVisible()) await opener.click()
-        }
+        await openDialog(preview, item)
         const target = table ? preview.getByPlaceholder(name, { exact: true }) : preview.getByRole('button').filter({ hasText: name })
         await target.first().waitFor({ state: 'visible', timeout: 5000 })
         if (!table) assert.equal((await target.first().textContent()).trim(), name)
