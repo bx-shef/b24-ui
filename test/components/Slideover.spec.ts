@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { createSSRApp, h } from 'vue'
@@ -42,6 +42,55 @@ describe('Slideover', () => {
     ...sides.map((side: string) => [`with ${side} side inset and footer slot`, { props: { ...props, side, inset: true, title: 'Title' }, slots: { footer: () => 'Footer slot' } }]),
     ['with bottom side and footer slot', { props: { ...props, side: 'bottom', title: 'Title' }, slots: { footer: () => 'Footer slot' } }]
   ])
+
+  it('keeps external actions in the dialog and separate from header actions', async () => {
+    const wrapper = await mountSuspended(Slideover, {
+      props: { ...props, title: 'Заказы', sheet: 'narrow' },
+      slots: {
+        'external-actions': ({ close }) => h('button', { type: 'button', onClick: close }, 'Готово'),
+        'actions': () => h('button', 'Настроить')
+      }
+    })
+
+    const group = wrapper.get('[role="dialog"] [data-slot="externalActions"]')
+    expect(group.get('[data-slot="close"]').attributes('aria-label')).toBeTruthy()
+    expect(group.text()).toBe('Готово')
+    expect(wrapper.get('[data-slot="header"]').text()).toContain('Настроить')
+    expect(await axe(wrapper.element)).toHaveNoViolations()
+    await group.get('button:last-child').trigger('click')
+    expect(wrapper.emitted('update:open')).toContainEqual([false])
+  })
+
+  it('allows independent actions with a custom body and no close button', async () => {
+    const wrapper = await mountSuspended(Slideover, {
+      props: { ...props, title: 'Заказы', close: false, sheet: false },
+      slots: {
+        'external-actions': () => h('button', 'Печать'),
+        'content': () => h('section', 'Список')
+      }
+    })
+
+    expect(wrapper.find('[data-slot="close"]').exists()).toBe(false)
+    await wrapper.get('[data-slot="externalActions"] button').trigger('click')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+    expect(wrapper.get('section').text()).toBe('Список')
+  })
+
+  it('reveals a partially clipped action on focus without scrolling the panel', async () => {
+    const wrapper = await mountSuspended(Slideover, {
+      props: { ...props, title: 'Заказы' },
+      slots: { 'external-actions': () => h('button', 'Печать') }
+    })
+
+    const group = wrapper.get('[data-slot="externalActions"]').element
+    const button = group.querySelector<HTMLButtonElement>('button:last-child')!
+    vi.spyOn(group, 'getBoundingClientRect').mockReturnValue(new DOMRect(18, 4, 284, 36))
+    vi.spyOn(button, 'getBoundingClientRect').mockReturnValue(new DOMRect(278, 4, 44, 36))
+    button.focus()
+    expect(group.scrollLeft).toBe(20)
+    expect(group.scrollTop).toBe(0)
+    expect(wrapper.get('[role="dialog"]').element.scrollLeft).toBe(0)
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Slideover, {

@@ -45,10 +45,10 @@ export interface SlideoverProps extends DialogRootProps {
   /**
    * Below 768 CSS px of available width (the viewport, or the frame in a Bitrix24 slider) the
    * slideover is shown as a bottom sheet of almost the full height, whatever the `side`. The same element is restyled, so form state, focus and
-   * nested dialogs survive a width change. Set `false` for a documented exception.
+   * nested dialogs survive a width change. Set `false` to opt out or `narrow` to switch at 480px and below.
    * @defaultValue true
    */
-  sheet?: boolean
+  sheet?: boolean | 'narrow'
   /**
    * Render the slideover in a portal.
    * @defaultValue true
@@ -85,21 +85,24 @@ export interface SlideoverEmits extends DialogRootEmits {
 }
 
 export interface SlideoverSlots {
-  default?(props: { open: boolean }): VNode[]
-  content?(props: { close: () => void }): VNode[]
-  header?(props: { close: () => void }): VNode[]
-  title?(props?: {}): VNode[]
-  description?(props?: {}): VNode[]
-  actions?(props?: {}): VNode[]
-  close?(props: { b24ui: Slideover['b24ui'] }): VNode[]
-  body?(props: { close: () => void }): VNode[]
-  footer?(props: { close: () => void }): VNode[]
+  'default'?(props: { open: boolean }): VNode[]
+  'content'?(props: { close: () => void }): VNode[]
+  'header'?(props: { close: () => void }): VNode[]
+  'title'?(props?: {}): VNode[]
+  'description'?(props?: {}): VNode[]
+  /** Icon buttons next to the external close button. */
+  'external-actions'?(props: { close: () => void }): VNode[]
+  'actions'?(props?: {}): VNode[]
+  'close'?(props: { b24ui: Slideover['b24ui'] }): VNode[]
+  'body'?(props: { close: () => void }): VNode[]
+  'footer'?(props: { close: () => void }): VNode[]
 }
 </script>
 
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { computed, toRef, useTemplateRef, watch, shallowRef } from 'vue'
 import { DialogRoot, DialogTrigger, DialogPortal, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose, VisuallyHidden } from 'reka-ui'
+import { useResizeObserver } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -161,10 +164,50 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.slideover 
   inset: props.inset,
   overlayBlur: props.overlayBlur,
   useFooter: !!slots.footer,
-  sheet: props.sheet
+  sheet: props.sheet === true,
+  narrowSheet: props.sheet === 'narrow'
 }))
 
-const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bottom'].includes(props?.side) && (props.close || !!slots.close)))
+const isBtnCloseExternal = computed(() => !props.inset && props.side !== 'top')
+
+// A browser may leave a partially visible tab stop clipped. Scroll only the
+// action group, both on Tab and when its orientation changes under focus.
+const actions = useTemplateRef<HTMLElement>('externalActions')
+function revealAction() {
+  const group = actions.value
+  const active = group?.ownerDocument.activeElement
+  if (!group || !active || !group.contains(active)) return
+
+  const bounds = group.getBoundingClientRect()
+  const item = active.getBoundingClientRect()
+  group.scrollLeft += Math.min(0, item.left - bounds.left) + Math.max(0, item.right - bounds.right)
+  group.scrollTop += Math.min(0, item.top - bounds.top) + Math.max(0, item.bottom - bounds.bottom)
+}
+useResizeObserver(actions, revealAction)
+
+// Mobile keyboards can resize only the visual viewport. Listen while mounted,
+// leaving pinch zoom and browsers without VisualViewport to CSS.
+const panel = useTemplateRef('panel')
+const viewportStyle = shallowRef<Record<string, string>>()
+watch(panel, (element, _, onCleanup) => {
+  const viewport = element && window.visualViewport
+  if (!viewport) return
+
+  const update = () => {
+    viewportStyle.value = viewport.scale === 1
+      ? { '--slideover-height': `${viewport.height}px`, '--slideover-offset': `${viewport.offsetTop}px` }
+      : undefined
+  }
+
+  update()
+  viewport.addEventListener('resize', update)
+  viewport.addEventListener('scroll', update)
+  onCleanup(() => {
+    viewportStyle.value = undefined
+    viewport.removeEventListener('resize', update)
+    viewport.removeEventListener('scroll', update)
+  })
+})
 </script>
 
 <!-- eslint-disable vue/no-template-shadow -->
@@ -179,6 +222,8 @@ const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bo
         <DialogOverlay v-if="props.overlay" data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
         <DialogContent
+          ref="panel"
+          :style="viewportStyle"
           :data-side="props.side"
           data-slot="content"
           :class="b24ui.content({ class: [!slots.default && props.class, props.b24ui?.content] })"
@@ -205,19 +250,26 @@ const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bo
             </DialogDescription>
           </VisuallyHidden>
 
-          <template v-if="isBtnCloseExternal && (props.close || !!slots.close)">
-            <DialogClose as-child>
+          <div
+            v-if="(isBtnCloseExternal && (props.close || !!slots.close)) || !!slots['external-actions']"
+            ref="externalActions"
+            data-slot="externalActions"
+            :class="b24ui.externalActions({ class: props.b24ui?.externalActions })"
+            @focusin="revealAction"
+          >
+            <DialogClose v-if="isBtnCloseExternal && (props.close || !!slots.close)" as-child>
               <slot name="close" :b24ui="b24ui">
                 <B24Button
                   v-if="props.close"
                   :icon="props.closeIcon || icons.close"
                   class="group"
+                  :title="t('slideover.close')"
                   color="air-primary"
                   :aria-label="t('slideover.close')"
                   size="lg"
                   :b24ui="{
                     baseLine: 'ps-1 pe-1',
-                    label: props.sheet ? 'hidden md:flex' : 'hidden sm:flex'
+                    label: 'truncate'
                   }"
                   v-bind="(typeof props.close === 'object' ? props.close : {})"
                   data-slot="close"
@@ -225,7 +277,8 @@ const isBtnCloseExternal = computed(() => (!props.inset && ['left', 'right', 'bo
                 />
               </slot>
             </DialogClose>
-          </template>
+            <slot name="external-actions" :close="close" />
+          </div>
 
           <slot name="content" :close="close">
             <div
