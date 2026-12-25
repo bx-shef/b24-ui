@@ -35,7 +35,7 @@
 
 ## Диалог подтверждения
 
-Для короткого решения используйте B24Modal с confirm. Синее действие слева, отмена справа, на шторке ниже 768 px основное сверху. warning добавляет градиент опасного действия. Не передавайте #footer или #content вместе с confirm. Для формы оставьте обычный подвал, для промо с иллюстрацией используйте B24PromoModal.
+Для короткого решения используйте B24Modal с confirm. Синее действие слева, отмена справа, на шторке ниже 768 px основное сверху. warning добавляет градиент фона окна, кнопка остаётся синей. Не передавайте #footer или #content вместе с confirm. Для формы оставьте обычный подвал, для промо с иллюстрацией используйте B24PromoModal.
 
 ```vue
 <script setup lang="ts">
@@ -84,18 +84,26 @@ const emit = defineEmits<{
 ```
 
 ```ts
-// Использование в любом месте
+import { ConfirmModal } from '#components'
 const overlay = useOverlay()
 const confirm = overlay.create(ConfirmModal)
 
-async function deleteItem(item) {
-  const instance = confirm.open({
-    title: 'Удалить элемент',
-    description: `Удалить «${item.name}»?`
-  })
+// Один экземпляр возвращает один результат всем ожидающим вызовам open.
+let busy = false
+async function deleteItem(item: { name: string }) {
+  if (busy) return
+  busy = true
+  try {
+    const instance = confirm.open({
+      title: 'Удалить элемент',
+      description: `Удалить «${item.name}»?`
+    })
 
-  if ((await instance.result) === true) {
-    // пользователь подтвердил
+    if ((await instance.result) === true) {
+      // Здесь дождитесь завершения операции для выбранного элемента.
+    }
+  } finally {
+    busy = false
   }
 }
 ```

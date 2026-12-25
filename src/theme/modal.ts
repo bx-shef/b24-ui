@@ -49,8 +49,7 @@ export default {
       'text-(--ui-color-base-white-fixed)!',
       'bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_78%,black)]!',
       'hover:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_70%,black)]!',
-      'active:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_62%,black)]!',
-      'only:col-start-2'
+      'active:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_62%,black)]!'
     ].join(' '),
     cancel: 'text-(--ui-color-base-2)!',
     close: '[--ui-btn-height:24px] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
@@ -140,14 +139,15 @@ export default {
   },
   compoundVariants: [
     {
-      compact: true, fullscreen: false,
+      compact: true,
+      fullscreen: false,
       class: { content: 'max-w-[26rem]' }
     },
     {
       compact: true,
       sheet: true,
       fullscreen: false,
-      class: { footer: 'max-md:grid-cols-1', confirm: 'max-md:only:col-start-1' }
+      class: { footer: 'max-md:grid-cols-1' }
     },
     // region sheet (#298) ////
     {

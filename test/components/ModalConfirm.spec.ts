@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { defineComponent, h, ref } from 'vue'
 import { axe } from 'vitest-axe'
+import ModalDialogClose from '../../src/runtime/components/ModalDialogClose.vue'
 import Modal from '../../src/runtime/components/Modal.vue'
 
 describe('Modal confirmation', () => {
@@ -49,6 +51,65 @@ describe('Modal confirmation', () => {
       await wrapper.setProps({ confirm })
       await button('confirm').trigger('click')
       expect(wrapper.emitted('confirm')).toHaveLength(1)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('does not allow custom dismissal while a confirmation is pending', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { ...props, modal: false, confirm: undefined },
+      slots: {
+        default: () => h('button', { id: 'toggle' }, 'Toggle'),
+        close: () => h('a', { href: '#close' }, 'Exit'),
+        body: ({ close }: { close: () => void }) => [
+          h('button', { id: 'exit', onClick: close }, 'Exit'),
+          h(ModalDialogClose, null, () => h('button', { id: 'helper' }, 'Exit'))
+        ]
+      }
+    })
+    try {
+      await wrapper.setProps({ confirm: { ...confirm, loading: true } })
+      expect(wrapper.find('a[href="#close"]').exists()).toBe(false)
+      await wrapper.get('#toggle').trigger('click')
+      await wrapper.get('#exit').trigger('click')
+      await wrapper.get('#helper').trigger('click')
+      expect(wrapper.emitted('update:open')).toBeUndefined()
+      expect(wrapper.emitted('confirm')).toBeUndefined()
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('supports a trigger without v-model even when initially loading', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { portal: false, title: 'Confirm', confirm: { ...confirm, loading: true } },
+      slots: { default: () => h('button', { id: 'open' }, 'Open') }
+    })
+    try {
+      await wrapper.get('#open').trigger('click')
+      expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+      await wrapper.setProps({ confirm })
+      await wrapper.get('[data-slot="cancel"]').trigger('click')
+      expect(wrapper.emitted('update:open')).toEqual([[true], [false]])
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('updates the layout when a conditional footer appears and disappears', async () => {
+    const custom = ref(false)
+    const wrapper = await mountSuspended(defineComponent({
+      setup: () => () => h(Modal, props, custom.value ? { footer: () => 'Custom' } : {})
+    }))
+    try {
+      expect(wrapper.find('[data-slot="confirm"]').exists()).toBe(true)
+      custom.value = true
+      await wrapper.vm.$nextTick()
+      expect(wrapper.get('[data-slot="footer"]').text()).toBe('Custom')
+      custom.value = false
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-slot="confirm"]').exists()).toBe(true)
     } finally {
       wrapper.unmount()
     }
