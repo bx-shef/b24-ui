@@ -44,9 +44,38 @@ export default {
       'text-(length:--ui-font-size-sm)',
       'wrap-break-word'
     ].join(' '),
+    confirm: [
+      '[--ui-btn-color:var(--ui-color-base-white-fixed)]',
+      'text-(--ui-color-base-white-fixed)!',
+      'bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_78%,black)]!',
+      'hover:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_70%,black)]!',
+      'active:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_62%,black)]!',
+      'only:col-start-2'
+    ].join(' '),
+    cancel: 'text-(--ui-color-base-2)!',
     close: '[--ui-btn-height:24px] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
   },
   variants: {
+    warning: {
+      true: {
+        content: 'bg-[linear-gradient(155deg,color-mix(in_srgb,var(--ui-color-accent-main-alert)_18%,transparent),transparent_48%)]'
+      }
+    },
+    compact: {
+      true: {
+        content: 'overflow-y-auto',
+        wrapper: 'min-w-0',
+        title: 'leading-snug wrap-anywhere',
+        body: 'wrap-anywhere',
+        footer: [
+          'grid grid-cols-2 items-stretch shrink-0',
+          '*:min-w-0 *:h-auto *:min-h-(--ui-btn-height) pointer-coarse:*:min-h-11',
+          '[&_[data-slot=baseLine]]:h-auto [&_[data-slot=label]]:h-auto',
+          '[&_[data-slot=labelInner]]:whitespace-normal [&_[data-slot=labelInner]]:wrap-anywhere',
+          '[&_[data-slot=labelInner]]:leading-snug [&_[data-slot=labelInner]]:py-1'
+        ].join(' ')
+      }
+    },
     overlayBlur: {
       auto: { overlay: 'motion-safe:backdrop-blur-sm' },
       on: { overlay: 'backdrop-blur-sm' },
@@ -110,6 +139,16 @@ export default {
     }
   },
   compoundVariants: [
+    {
+      compact: true, fullscreen: false,
+      class: { content: 'max-w-[26rem]' }
+    },
+    {
+      compact: true,
+      sheet: true,
+      fullscreen: false,
+      class: { footer: 'max-md:grid-cols-1', confirm: 'max-md:only:col-start-1' }
+    },
     // region sheet (#298) ////
     {
       sheet: true,
