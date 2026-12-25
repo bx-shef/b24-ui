@@ -91,7 +91,25 @@ slots:
 ---
 ::
 
-Пропс `use-dropdown` показывает иконку справа.
+### Иконка после текста :badge{label="Soon" class="align-text-top"} {#trailing-icon}
+
+Чтобы разместить стрелку после текста, задайте `trailing-icon` или передайте `icon` вместе с `trailing`. Для разных иконок по обе стороны используйте `leading-icon` и `trailing-icon`. Кнопка уменьшает отступ со стороны иконки и сохраняет полный отступ со стороны текста.
+
+::component-code
+---
+prettier: true
+ignore:
+  - trailingIcon
+props:
+  trailingIcon: i-bx24-outline-arrow-right-l
+  color: 'air-primary'
+  label: 'Начать разработку'
+---
+::
+
+В массиве `links` компонентов [PageCTA](/docs/components/page-cta/#links) и [PageHero](/docs/components/page-hero/#links) пишите `trailingIcon`. Класс `order-last` в `b24ui.leadingIcon` меняет визуальный порядок, но оставляет уменьшенный отступ перед текстом.
+
+Пропс `use-dropdown` показывает стандартный шеврон справа. Своя замыкающая иконка заменяет шеврон. При `:trailing="false"` кнопка игнорирует `trailing-icon`, а шеврон `use-dropdown` остаётся. Слот `#trailing` заменяет оба варианта.
 
 ::component-code
 ---

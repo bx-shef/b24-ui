@@ -9,7 +9,14 @@ import type { ComponentConfig } from '../types/tv'
 
 type Button = ComponentConfig<typeof theme, AppConfig, 'button'>
 
-export interface ButtonProps extends Omit<UseComponentIconsProps, 'trailing' | 'trailingIcon'>, Omit<LinkProps, 'raw' | 'custom' | 'isAction'> {
+export interface ButtonProps extends UseComponentIconsProps, Omit<LinkProps, 'raw' | 'custom' | 'isAction'> {
+  /** Display `icon` on the leading side even when `trailing` is set. */
+  leading?: boolean
+  /**
+   * Display a separate icon before the label.
+   * @IconComponent
+   */
+  leadingIcon?: UseComponentIconsProps['icon']
   label?: string
   /**
    * @defaultValue 'air-secondary-no-accent'
@@ -162,13 +169,18 @@ const isLoading = computed(() => {
 // every prop through the `useComponentProps` proxy and subscribe this computed
 // (and `b24ui`, which reads `isLeading`) to all of them, re-running the whole tv
 // pipeline on unrelated prop changes like `class`.
-const { isLeading, leadingIconName } = useComponentIcons(
+const { isLeading, isTrailing, leadingIconName, trailingIconName } = useComponentIcons(
   computed(() => ({
     icon: props.icon,
-    avatar: props.avatar,
+    trailing: props.trailing,
+    trailingIcon: props.trailingIcon,
     loading: false
   }))
 )
+
+// The avatar can stay on the left when `icon` moves to the right.
+const startIcon = computed(() => props.leadingIcon || ((isLeading.value || props.leading) && leadingIconName.value))
+const endIcon = computed(() => (isTrailing.value && trailingIconName.value) || (props.useDropdown && icons.chevronDown))
 
 const isLabel = computed(() => {
   let isUseSlot = false
@@ -208,7 +220,8 @@ const b24ui = computed(() => tv({
   useDropdown: Boolean(props.useDropdown),
   useWait: Boolean(props.useWait),
   useClock: Boolean(props.useClock),
-  leading: Boolean(isLeading.value),
+  leading: Boolean(startIcon.value || props.avatar),
+  trailing: Boolean(endIcon.value),
   fieldGroup: orientation.value,
   isAir: true
 }))
@@ -270,8 +283,8 @@ const b24ui = computed(() => tv({
       >
         <slot name="leading" :b24ui="b24ui">
           <Component
-            :is="leadingIconName"
-            v-if="isLeading && (typeof leadingIconName !== 'undefined')"
+            :is="startIcon"
+            v-if="startIcon"
             data-slot="leadingIcon"
             :class="b24ui.leadingIcon({ class: props.b24ui?.leadingIcon })"
           />
@@ -294,8 +307,8 @@ const b24ui = computed(() => tv({
 
         <slot name="trailing" :b24ui="b24ui">
           <Component
-            :is="icons.chevronDown"
-            v-if="props.useDropdown"
+            :is="endIcon"
+            v-if="endIcon"
             data-slot="trailingIcon"
             :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon })"
             aria-hidden="true"
