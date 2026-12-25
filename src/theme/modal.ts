@@ -51,6 +51,14 @@ export default {
       'hover:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_70%,black)]!',
       'active:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_62%,black)]!'
     ].join(' '),
+    risk: [
+      'mt-5 flex flex-col gap-3 rounded-2xl px-4 py-4 sm:px-5',
+      'border border-[color-mix(in_srgb,var(--ui-color-accent-main-alert)_36%,transparent)]',
+      'bg-[color-mix(in_srgb,var(--ui-color-bg-content-primary)_60%,transparent)]',
+      'text-(--ui-color-base-1) wrap-anywhere',
+      '[&_a]:underline [&_a]:underline-offset-2 [&_a]:font-medium'
+    ].join(' '),
+    error: 'mt-4 font-medium text-(--ui-color-base-1)',
     cancel: 'text-(--ui-color-base-2)!',
     close: '[--ui-btn-height:24px] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
   },
@@ -58,6 +66,17 @@ export default {
     warning: {
       true: {
         content: 'bg-[linear-gradient(155deg,color-mix(in_srgb,var(--ui-color-accent-main-alert)_18%,transparent),transparent_48%)]'
+      }
+    },
+    expanded: {
+      true: {
+        body: 'text-[15px] leading-relaxed',
+        title: 'text-xl'
+      }
+    },
+    decision: {
+      true: {
+        body: 'leading-relaxed'
       }
     },
     compact: {
@@ -141,7 +160,21 @@ export default {
     {
       compact: true,
       fullscreen: false,
+      expanded: false,
       class: { content: 'max-w-[26rem]' }
+    },
+    {
+      expanded: true,
+      fullscreen: false,
+      class: { content: 'max-w-3xl' }
+    },
+    {
+      decision: true,
+      class: {
+        contentWrapper: 'flex-none overflow-visible!',
+        body: 'flex-none overflow-visible!',
+        footer: 'flex justify-center items-stretch *:max-w-full *:shrink'
+      }
     },
     {
       compact: true,

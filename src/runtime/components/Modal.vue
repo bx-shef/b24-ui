@@ -11,11 +11,28 @@ import type { ComponentConfig } from '../types/tv'
 
 type Modal = ComponentConfig<typeof theme, AppConfig, 'modal'>
 
+interface DecisionAction {
+  /** The first action is highlighted. Only cancel dismisses the dialog. */
+  key: 'confirm' | 'alternative' | 'cancel'
+  label: string
+  disabled?: boolean
+}
+
+interface ModalDecision {
+  /** One to three distinct actions in display and keyboard order. */
+  actions: readonly DecisionAction[]
+  subtitle?: string
+  warning?: boolean
+  /** While pending, disable all actions and prevent dismissal. */
+  loading?: 'confirm' | 'alternative' | false
+  error?: string
+}
+
 export interface ModalProps extends DialogRootProps {
   title?: string
   description?: string
-  /** Compact confirmation. Handle the confirm event and close on success. Omit cancel for a single action. */
-  confirm?: {
+  /** Use a label for compact confirmation or ordered actions for a decision. Close on success. */
+  confirm?: ModalDecision | {
     label: string
     cancel?: string
     subtitle?: string
@@ -92,6 +109,7 @@ export interface ModalProps extends DialogRootProps {
 
 export interface ModalEmits extends DialogRootEmits {
   'confirm': []
+  'alternative': []
   'leave': []
   'after:leave': []
   'enter': []
@@ -108,6 +126,8 @@ export interface ModalSlots {
   actions?(props?: {}): VNode[]
   close?(props: { b24ui: Modal['b24ui'] }): VNode[]
   body?(props: { close: () => void }): VNode[]
+  /** Contextual warning, rendered after the introduction in a confirmation. */
+  risk?(): VNode[]
   footer?(props: { close: () => void }): VNode[]
 }
 </script>
@@ -156,11 +176,23 @@ const contentProps = toRef(() => props.content)
 // Slot presence is not reactive in production. Refresh it when a conditional slot changes.
 const customFooter = ref(!!slots.footer)
 const customContent = ref(!!slots.content)
+const hasRisk = ref(!!slots.risk)
 onBeforeUpdate(() => {
   customFooter.value = !!slots.footer
   customContent.value = !!slots.content
+  hasRisk.value = !!slots.risk
 })
 const confirmation = computed(() => customContent.value || customFooter.value ? undefined : props.confirm)
+
+const decision = computed(() => confirmation.value && 'actions' in confirmation.value ? confirmation.value : undefined)
+const actions = computed<readonly DecisionAction[]>(() => {
+  const value = confirmation.value
+  if (!value) return []
+  if ('actions' in value) return value.actions
+  const items: DecisionAction[] = [{ key: 'confirm', label: value.label, disabled: value.disabled }]
+  if (value.cancel) items.push({ key: 'cancel', label: value.cancel })
+  return items
+})
 
 // Reka decides whether a dialog is controlled at mount. Keep that choice stable
 // and guard all close paths, including ModalDialogClose inside a custom body.
@@ -175,9 +207,11 @@ function updateOpen(open: boolean) {
   emitRoot('update:open', open)
 }
 
-function submitConfirmation() {
-  if (!confirmation.value || confirmation.value.disabled || confirmation.value.loading) return
-  emits('confirm')
+function choose(action: DecisionAction, close: () => void) {
+  if (!confirmation.value || confirmation.value.loading || action.disabled) return
+  if (action.key === 'cancel') close()
+  else if (action.key === 'alternative') emits('alternative')
+  else if (action.key === 'confirm') emits('confirm')
 }
 
 // Disabling the focused button would otherwise move keyboard focus to the page.
@@ -195,7 +229,8 @@ function focusConfirmation(event: Event) {
   if (!confirmation.value || event.defaultPrevented) return
   event.preventDefault()
   const cancel = dialog.querySelector<HTMLElement>('[data-slot="cancel"]:not(:disabled)')
-  const target = cancel || dialog
+  // Keep the introduction visible and keyboard-scrollable when the actions start below the fold.
+  const target = cancel && cancel.getBoundingClientRect().bottom <= dialog.getBoundingClientRect().bottom ? cancel : dialog
   target.focus({ preventScroll: true })
 }
 
@@ -228,6 +263,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
   scrollable: props.scrollable,
   sheet: props.sheet,
   compact: !!confirmation.value,
+  decision: !!decision.value,
+  expanded: !!confirmation.value && (hasRisk.value || actions.value.length > 2),
   warning: !!confirmation.value?.warning,
   useFooter: customFooter.value || !!confirmation.value
 }))
@@ -332,6 +369,12 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
                 <slot v-else name="body" :close="close" />
               </DialogDescription>
               <slot v-if="props.description || slots.description" name="body" :close="close" />
+              <div v-if="slots.risk" data-slot="risk" :class="b24ui.risk({ class: props.b24ui?.risk })">
+                <slot name="risk" />
+              </div>
+              <p v-if="decision?.error" role="alert" data-slot="error" :class="b24ui.error({ class: props.b24ui?.error })">
+                {{ decision.error }}
+              </p>
             </div>
             <div v-else-if="!!slots.body" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body, scrollbarThin: Boolean(props.scrollbarThin) })">
               <slot name="body" :close="close" />
@@ -340,24 +383,17 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
 
           <div v-if="confirmation" data-slot="footer" :class="b24ui.footer({ class: props.b24ui?.footer })">
             <B24Button
-              data-slot="confirm"
+              v-for="(action, index) in actions"
+              :key="action.key"
+              :data-slot="action.key"
               type="button"
-              color="air-primary"
-              :label="confirmation.label"
-              :disabled="confirmation.disabled"
-              :loading="confirmation.loading"
-              :class="b24ui.confirm({ class: props.b24ui?.confirm })"
-              @click="submitConfirmation"
-            />
-            <B24Button
-              v-if="confirmation.cancel"
-              data-slot="cancel"
-              type="button"
-              color="air-secondary-no-accent"
-              :label="confirmation.cancel"
-              :disabled="confirmation.loading"
-              :class="b24ui.cancel({ class: props.b24ui?.cancel })"
-              @click="close()"
+              :size="decision ? 'xl' : 'md'"
+              :color="index === 0 ? 'air-primary' : index === 1 ? 'air-secondary-no-accent' : 'air-tertiary-no-accent'"
+              :label="action.label"
+              :disabled="action.disabled || !!confirmation.loading"
+              :loading="decision ? decision.loading === action.key : !!confirmation.loading && action.key === 'confirm'"
+              :class="index === 0 ? b24ui.confirm({ class: props.b24ui?.confirm }) : b24ui.cancel({ class: props.b24ui?.cancel })"
+              @click="choose(action, close)"
             />
           </div>
           <div v-else-if="!!slots.footer" data-slot="footer" :class="b24ui.footer({ class: props.b24ui?.footer })">
