@@ -21,6 +21,8 @@ const attrs = reactive({
   fullscreen: false
 })
 
+const confirmOpen = ref(false)
+const warning = ref(false)
 const open = ref(false)
 const count = ref(0)
 const overlay = useOverlay()
@@ -51,6 +53,17 @@ function openModal() {
       <B24Switch v-model="attrs.portal" label="Portal" size="xs" />
       <B24Switch v-model="attrs.fullscreen" label="Fullscreen" size="xs" />
     </template>
+
+    <B24Switch v-model="warning" label="Warning background" />
+    <B24Modal
+      v-model:open="confirmOpen"
+      title="Удалить интеграцию?"
+      description="Интеграция перестанет работать. Связанные с ней вебхуки будут удалены."
+      :confirm="{ label: 'Да, удалить', cancel: 'Отмена', warning }"
+      @confirm="confirmOpen = false"
+    >
+      <B24Button label="Компактное подтверждение" />
+    </B24Modal>
 
     <B24Modal title="First modal" v-bind="attrs">
       <B24Button label="Open with nested" />

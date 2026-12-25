@@ -35,27 +35,27 @@
 
 ## Диалог подтверждения
 
+Для короткого решения используйте B24Modal с confirm. Синее действие слева, отмена справа, на шторке ниже 768 px основное сверху. warning добавляет градиент фона окна, кнопка остаётся синей. Не передавайте #footer или #content вместе с confirm. Для формы оставьте обычный подвал, для промо с иллюстрацией используйте B24PromoModal.
+
 ```vue
 <script setup lang="ts">
 const isOpen = ref(false)
-
-function confirmDelete() {
-  // выполнить удаление
-  isOpen.value = false
-}
 </script>
 
 <template>
-  <B24Button label="Удалить" color="air-primary-alert" @click="isOpen = true" />
-
-  <B24Modal v-model:open="isOpen" title="Удалить элемент" description="Действие нельзя отменить. Продолжить?" :b24ui="{ footer: 'justify-end' }">
-    <template #footer="{ close }">
-      <B24Button label="Удалить" color="air-primary" @click="confirmDelete" />
-      <B24Button label="Отмена" color="air-tertiary" @click="close" />
-    </template>
+  <B24Modal
+    v-model:open="isOpen"
+    title="Удалить элемент?"
+    description="Восстановить его не получится."
+    :confirm="{ label: 'Да, удалить', cancel: 'Отмена', warning: true }"
+    @confirm="isOpen = false"
+  >
+    <B24Button label="Показать пример" />
   </B24Modal>
 </template>
 ```
+
+Для запроса защитите обработчик от повторного запуска, задайте confirm.loading до завершения, закройте окно при успехе. При ошибке оставьте возможность повтора и сообщение с role="alert" в #body. Короткий подзаголовок передайте через confirm.subtitle.
 
 ## Программное подтверждение (useOverlay)
 
@@ -74,28 +74,36 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <B24Modal :close="{ onClick: () => emit('close', false) }" :title="title" :description="description">
-    <template #footer>
-      <B24Button label="Подтвердить" color="air-primary" @click="emit('close', true)" />
-      <B24Button label="Отмена" color="air-tertiary" @click="emit('close', false)" />
-    </template>
-  </B24Modal>
+  <B24Modal
+    :title="title"
+    :description="description"
+    :confirm="{ label: 'Да, удалить', cancel: 'Отмена' }"
+    @confirm="emit('close', true)"
+  />
 </template>
 ```
 
 ```ts
-// Использование в любом месте
+import { ConfirmModal } from '#components'
 const overlay = useOverlay()
 const confirm = overlay.create(ConfirmModal)
 
-async function deleteItem(item) {
-  const instance = confirm.open({
-    title: 'Удалить элемент',
-    description: `Are you sure you want to delete "${item.name}"?`
-  })
+// Один экземпляр возвращает один результат всем ожидающим вызовам open.
+let busy = false
+async function deleteItem(item: { name: string }) {
+  if (busy) return
+  busy = true
+  try {
+    const instance = confirm.open({
+      title: 'Удалить элемент',
+      description: `Удалить «${item.name}»?`
+    })
 
-  if (await instance.result) {
-    // пользователь подтвердил
+    if ((await instance.result) === true) {
+      // Здесь дождитесь завершения операции для выбранного элемента.
+    }
+  } finally {
+    busy = false
   }
 }
 ```

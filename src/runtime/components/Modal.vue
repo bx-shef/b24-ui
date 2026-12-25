@@ -14,6 +14,17 @@ type Modal = ComponentConfig<typeof theme, AppConfig, 'modal'>
 export interface ModalProps extends DialogRootProps {
   title?: string
   description?: string
+  /** Compact confirmation. Handle the confirm event and close on success. Omit cancel for a single action. */
+  confirm?: {
+    label: string
+    cancel?: string
+    subtitle?: string
+    /** Tint the surface without changing the primary action. */
+    warning?: boolean
+    disabled?: boolean
+    /** Block submission and dismissal while the operation is pending. */
+    loading?: boolean
+  }
   /** The content of the modal. */
   content?: Omit<DialogContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<DialogContentEmits>>
   /**
@@ -80,6 +91,7 @@ export interface ModalProps extends DialogRootProps {
 }
 
 export interface ModalEmits extends DialogRootEmits {
+  'confirm': []
   'leave': []
   'after:leave': []
   'enter': []
@@ -101,7 +113,7 @@ export interface ModalSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, toRef } from 'vue'
+import { computed, onBeforeUpdate, ref, toRef, watch } from 'vue'
 import { DialogRoot, DialogTrigger, DialogPortal, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose, VisuallyHidden } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
@@ -137,11 +149,58 @@ const appConfig = useAppConfig() as Modal['AppConfig']
 
 // `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
 // restore the bare `emits` argument when that is fixed upstream. See #159.
-const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'unmountOnHide'], useBlurOnOpen(() => props.open, emits))
+const emitRoot = useBlurOnOpen(() => props.open, emits)
+const rootProps = useForwardProps(props, ['modal', 'unmountOnHide'])
 const portalProps = usePortal(toRef(() => props.portal))
 const contentProps = toRef(() => props.content)
+// Slot presence is not reactive in production. Refresh it when a conditional slot changes.
+const customFooter = ref(!!slots.footer)
+const customContent = ref(!!slots.content)
+onBeforeUpdate(() => {
+  customFooter.value = !!slots.footer
+  customContent.value = !!slots.content
+})
+const confirmation = computed(() => customContent.value || customFooter.value ? undefined : props.confirm)
+
+// Reka decides whether a dialog is controlled at mount. Keep that choice stable
+// and guard all close paths, including ModalDialogClose inside a custom body.
+const localOpen = ref(props.defaultOpen ?? false)
+
+function updateOpen(open: boolean) {
+  if (!open && confirmation.value?.loading) {
+    emits('close:prevent')
+    return
+  }
+  if (props.open === undefined) localOpen.value = open
+  emitRoot('update:open', open)
+}
+
+function submitConfirmation() {
+  if (!confirmation.value || confirmation.value.disabled || confirmation.value.loading) return
+  emits('confirm')
+}
+
+// Disabling the focused button would otherwise move keyboard focus to the page.
+let confirmationDialog: HTMLElement | undefined
+watch(() => confirmation.value?.loading, (pending) => {
+  if (pending && confirmationDialog?.contains(confirmationDialog.ownerDocument.activeElement)) {
+    confirmationDialog.focus({ preventScroll: true })
+  }
+})
+
+function focusConfirmation(event: Event) {
+  const dialog = event.target
+  if (!(dialog instanceof HTMLElement)) return
+  confirmationDialog = dialog
+  if (!confirmation.value || event.defaultPrevented) return
+  event.preventDefault()
+  const cancel = dialog.querySelector<HTMLElement>('[data-slot="cancel"]:not(:disabled)')
+  const target = cancel || dialog
+  target.focus({ preventScroll: true })
+}
+
 const contentEvents = computed(() => {
-  if (!props.dismissible) {
+  if (!props.dismissible || confirmation.value?.loading) {
     const events = ['interactOutside', 'escapeKeyDown']
 
     return events.reduce((acc, curr) => {
@@ -168,25 +227,29 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
   overlay: props.overlay,
   scrollable: props.scrollable,
   sheet: props.sheet,
-  useFooter: !!slots.footer
+  compact: !!confirmation.value,
+  warning: !!confirmation.value?.warning,
+  useFooter: customFooter.value || !!confirmation.value
 }))
 </script>
 
 <!-- eslint-disable vue/no-template-shadow -->
 <template>
-  <DialogRoot v-slot="{ open, close }" v-bind="rootProps">
+  <DialogRoot v-slot="{ open, close }" v-bind="rootProps" :open="props.open ?? localOpen" @update:open="updateOpen">
     <DefineContentTemplate>
       <DialogContent
         data-slot="content"
         :class="b24ui.content({ class: [!slots.default && props.class, props.b24ui?.content] })"
         v-bind="contentProps"
+        @open-auto-focus="focusConfirmation"
+        @close-auto-focus="confirmationDialog = undefined"
         @enter="!props.scrollable && emits('enter')"
         @after-enter="!props.scrollable && emits('after:enter')"
         @leave="!props.scrollable && emits('leave')"
         @after-leave="!props.scrollable && emits('after:leave')"
         v-on="contentEvents"
       >
-        <VisuallyHidden v-if="(!props.title && !slots.title) || (!props.description && !slots.description) || !!slots.content">
+        <VisuallyHidden v-if="(!props.title && !slots.title) || (!confirmation && !props.description && !slots.description) || !!slots.content">
           <DialogTitle v-if="!props.title && !slots.title" />
           <DialogTitle v-else-if="!!slots.content">
             <slot name="title">
@@ -194,7 +257,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
             </slot>
           </DialogTitle>
 
-          <DialogDescription v-if="!props.description && !slots.description" />
+          <DialogDescription v-if="!confirmation && !props.description && !slots.description" />
           <DialogDescription v-else-if="!!slots.content">
             <slot name="description">
               {{ props.description }}
@@ -222,7 +285,12 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
                     </slot>
                   </DialogTitle>
 
-                  <DialogDescription v-if="!props.description && !slots.description" />
+                  <template v-if="confirmation">
+                    <p v-if="confirmation.subtitle" data-slot="subtitle" :class="b24ui.description({ class: props.b24ui?.description })">
+                      {{ confirmation.subtitle }}
+                    </p>
+                  </template>
+                  <DialogDescription v-else-if="!props.description && !slots.description" />
                   <DialogDescription v-else data-slot="description" :class="b24ui.description({ class: props.b24ui?.description })">
                     <slot name="description">
                       {{ props.description }}
@@ -232,7 +300,16 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
 
                 <slot name="actions" />
 
-                <DialogClose v-if="props.close || !!slots.close" as-child>
+                <B24Button
+                  v-if="confirmation?.loading && (props.close || slots.close)"
+                  disabled
+                  :icon="props.closeIcon || icons.close"
+                  color="air-tertiary-no-accent"
+                  :aria-label="t('modal.close')"
+                  data-slot="close"
+                  :class="b24ui.close({ class: props.b24ui?.close })"
+                />
+                <DialogClose v-else-if="props.close || !!slots.close" as-child>
                   <slot name="close" :b24ui="b24ui">
                     <B24Button
                       v-if="props.close"
@@ -249,12 +326,41 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
               </slot>
             </div>
 
-            <div v-if="!!slots.body" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body, scrollbarThin: Boolean(props.scrollbarThin) })">
+            <div v-if="confirmation" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body })">
+              <DialogDescription as="div" data-slot="description">
+                <slot v-if="props.description || slots.description" name="description">{{ props.description }}</slot>
+                <slot v-else name="body" :close="close" />
+              </DialogDescription>
+              <slot v-if="props.description || slots.description" name="body" :close="close" />
+            </div>
+            <div v-else-if="!!slots.body" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body, scrollbarThin: Boolean(props.scrollbarThin) })">
               <slot name="body" :close="close" />
             </div>
           </div>
 
-          <div v-if="!!slots.footer" data-slot="footer" :class="b24ui.footer({ class: props.b24ui?.footer })">
+          <div v-if="confirmation" data-slot="footer" :class="b24ui.footer({ class: props.b24ui?.footer })">
+            <B24Button
+              data-slot="confirm"
+              type="button"
+              color="air-primary"
+              :label="confirmation.label"
+              :disabled="confirmation.disabled"
+              :loading="confirmation.loading"
+              :class="b24ui.confirm({ class: props.b24ui?.confirm })"
+              @click="submitConfirmation"
+            />
+            <B24Button
+              v-if="confirmation.cancel"
+              data-slot="cancel"
+              type="button"
+              color="air-secondary-no-accent"
+              :label="confirmation.cancel"
+              :disabled="confirmation.loading"
+              :class="b24ui.cancel({ class: props.b24ui?.cancel })"
+              @click="close()"
+            />
+          </div>
+          <div v-else-if="!!slots.footer" data-slot="footer" :class="b24ui.footer({ class: props.b24ui?.footer })">
             <slot name="footer" :close="close" />
           </div>
         </slot>
