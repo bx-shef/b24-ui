@@ -182,6 +182,13 @@ export default {
       fullscreen: false,
       class: { footer: 'max-md:grid-cols-1' }
     },
+    {
+      // Let the overlay grow its grid row instead of clipping the top of a tall decision.
+      decision: true,
+      scrollable: true,
+      fullscreen: false,
+      class: { content: 'overflow-visible' }
+    },
     // region sheet (#298) ////
     {
       sheet: true,

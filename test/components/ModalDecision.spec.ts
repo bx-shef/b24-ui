@@ -72,6 +72,18 @@ describe('Modal decisions', () => {
     }
   })
 
+  it('lets a scrollable overlay own the full height of a long decision', async () => {
+    const wrapper = await mountSuspended(Modal, { props: { ...props, scrollable: true, confirm: { actions } } })
+    try {
+      expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('overflow-y-auto')
+      const dialog = wrapper.get('[role="dialog"]')
+      expect(dialog.classes()).toContain('overflow-visible')
+      expect(dialog.classes()).not.toContain('overflow-y-auto')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('rejects duplicate action keys', async () => {
     const wrapper = await mountSuspended(Modal, { props: { ...props, confirm: { actions: [save, save] } } })
     try {
