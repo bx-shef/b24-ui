@@ -50,6 +50,37 @@ describe('Modal decisions', () => {
     }
   })
 
+  it('shows risk and error without a header and separates visual priority from operation', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: {
+        ...props, title: undefined, description: undefined, close: false,
+        confirm: { actions: [save, { ...cancel, variant: 'primary' }], error: 'Failed' }
+      },
+      slots: { risk: () => 'Keep a copy' }
+    })
+    try {
+      expect(wrapper.get('[data-slot="risk"]').text()).toBe('Keep a copy')
+      expect(wrapper.get('[role="alert"]').text()).toBe('Failed')
+      const buttons = wrapper.findAll('[data-slot="footer"] button')
+      expect(buttons[0]!.classes().join(' ')).not.toContain('--ui-color-accent-main-primary')
+      expect(buttons[1]!.classes().join(' ')).toContain('--ui-color-accent-main-primary')
+      await buttons[1]!.trigger('click')
+      expect(wrapper.emitted('confirm')).toBeUndefined()
+      expect(wrapper.emitted('update:open')).toEqual([[false]])
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('rejects duplicate action keys', async () => {
+    const wrapper = await mountSuspended(Modal, { props: { ...props, confirm: { actions: [save, save] } } })
+    try {
+      expect(wrapper.find('[data-slot="confirm"]').exists()).toBe(false)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('locks all actions during an alternative operation and supports retry after failure', async () => {
     const wrapper = await mountSuspended(Modal, { props: { ...props, confirm: { actions, loading: 'alternative' } } })
     try {
