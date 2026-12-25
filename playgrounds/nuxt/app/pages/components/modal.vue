@@ -23,6 +23,13 @@ const attrs = reactive({
 
 const confirmOpen = ref(false)
 const warning = ref(false)
+const decisionOpen = ref(false)
+const showRisk = ref(true)
+const decisionResult = ref('')
+function finishDecision(result: string) {
+  decisionResult.value = result
+  decisionOpen.value = false
+}
 const open = ref(false)
 const count = ref(0)
 const overlay = useOverlay()
@@ -64,6 +71,40 @@ function openModal() {
     >
       <B24Button label="Компактное подтверждение" />
     </B24Modal>
+
+    <B24Switch v-model="showRisk" label="Блок рисков и альтернативное действие" />
+    <B24Modal
+      v-model:open="decisionOpen"
+      title="Завершить сбор ответов?"
+      description="Новые ответы больше не будут приниматься."
+      :confirm="{
+        warning: true,
+        actions: showRisk
+          ? [
+            { key: 'confirm', label: 'Сохранить ответы и завершить' },
+            { key: 'alternative', label: 'Завершить без сохранения' },
+            { key: 'cancel', label: 'Отмена' }
+          ]
+          : [
+            { key: 'cancel', label: 'Отмена' },
+            { key: 'confirm', label: 'Завершить сбор' }
+          ]
+      }"
+      @confirm="finishDecision(showRisk ? 'Ответы сохранены' : 'Сбор завершён')"
+      @alternative="finishDecision('Ответы не сохранены')"
+    >
+      <B24Button label="Выбор действия" @click="decisionResult = ''" />
+
+      <template v-if="showRisk" #risk>
+        <h3 class="font-semibold">
+          Есть несохранённые ответы
+        </h3>
+        <p>Если завершить сбор без сохранения, последние ответы нельзя будет восстановить.</p>
+      </template>
+    </B24Modal>
+    <p role="status">
+      {{ decisionResult }}
+    </p>
 
     <B24Modal title="First modal" v-bind="attrs">
       <B24Button label="Open with nested" />
