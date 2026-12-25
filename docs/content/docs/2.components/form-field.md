@@ -409,6 +409,21 @@ slots:
 :b24-input{placeholder="Введите email" class="w-full"}
 ::
 
+### Отключение поля :badge{label="Soon" class="align-text-top"} {#disabled}
+
+Пропс `disabled` отключает вложенный элемент управления и приглушает подпись, описание, подсказку, справку и сообщение об ошибке. Для собственного элемента получите `disabled` из слота по умолчанию. Он учитывает и состояние родительской формы.
+
+```vue
+<template>
+  <B24FormField v-slot="{ disabled }" disabled>
+    <label>
+      Адрес почты
+      <input type="email" :disabled="disabled">
+    </label>
+  </B24FormField>
+</template>
+```
+
 ### Ориентация {#orientation}
 
 Пропс `orientation` меняет раскладку FormField. По умолчанию `vertical`.

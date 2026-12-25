@@ -192,6 +192,7 @@ defineExpose({
   <PinInputRoot
     v-bind="({ ...rootProps, ...ariaAttrs } as any)"
     :id="id"
+    :disabled="disabled"
     :name="name"
     :placeholder="props.placeholder"
     :model-value="(props.modelValue as PinInputValue<T>)"

@@ -17,7 +17,7 @@ links:
 
 ## Использование {#usage}
 
-Компонент DashboardSidebar показывает боковое меню. Его состояние (размер, свёрнутость и другое) сохраняется по пропсам `storage` и `storage-key` компонента [DashboardGroup](/docs/components/dashboard-group/#props).
+Компонент DashboardSidebar показывает боковое меню в составе DashboardGroup. Для самостоятельного меню используйте [Sidebar](/docs/components/sidebar/). Состояние DashboardSidebar (размер, свёрнутость и другое) сохраняется по пропсам `storage` и `storage-key` компонента [DashboardGroup](/docs/components/dashboard-group/#props).
 
 Используйте его в слоте по умолчанию компонента [DashboardGroup](/docs/components/dashboard-group/):
 

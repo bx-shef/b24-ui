@@ -7,7 +7,7 @@ export default {
   slots: {
     root: 'peer [--sidebar-width:15rem] [--sidebar-width-icon:4.5rem]',
     gap: 'relative w-(--sidebar-width) bg-transparent',
-    container: 'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width)',
+    container: 'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) data-peek:z-30',
     inner: 'flex size-full flex-col overflow-hidden divide-y divide-default',
     header: 'flex items-center gap-1.5 overflow-hidden px-4 min-h-(--b24ui-header-height)',
     wrapper: 'min-w-0 flex-1',
@@ -31,6 +31,11 @@ export default {
         gap: 'transition-[width] duration-200 ease-out motion-reduce:transition-none',
         container: 'transition-[inset-inline-start,inset-inline-end,width] duration-200 ease-out motion-reduce:transition-none',
         rail: 'transition-all ease-out'
+      }
+    },
+    peek: {
+      true: {
+        gap: 'transition-none'
       }
     },
     breakpoint: {
@@ -81,15 +86,22 @@ export default {
         root: 'h-full w-(--sidebar-width)'
       }
     },
+    resizable: {
+      true: {
+        rail: 'cursor-col-resize touch-none'
+      }
+    },
     variant: {
-      sidebar: {},
+      sidebar: {
+        container: 'data-peek:bg-default data-peek:shadow-lg'
+      },
       floating: {
-        container: 'p-4 border-transparent',
+        container: 'p-4 border-transparent data-peek:*:data-[slot=inner]:bg-default',
         inner: 'rounded-lg ring ring-default shadow-lg',
         rail: 'inset-y-4'
       },
       inset: {
-        container: 'py-4 border-transparent',
+        container: 'py-4 border-transparent data-peek:border-default data-peek:bg-default data-peek:shadow-lg',
         inner: 'divide-transparent',
         rail: 'inset-y-4'
       }
@@ -134,6 +146,7 @@ export default {
     {
       side: 'left',
       collapsible: ['offcanvas', 'icon'],
+      resizable: false,
       class: {
         rail: 'cursor-w-resize rtl:cursor-e-resize data-[state=collapsed]:cursor-e-resize data-[state=collapsed]:rtl:cursor-w-resize'
       }
@@ -141,6 +154,7 @@ export default {
     {
       side: 'right',
       collapsible: ['offcanvas', 'icon'],
+      resizable: false,
       class: {
         rail: 'cursor-e-resize rtl:cursor-w-resize data-[state=collapsed]:cursor-w-resize data-[state=collapsed]:rtl:cursor-e-resize'
       }
@@ -171,6 +185,15 @@ export default {
       collapsible: 'offcanvas',
       class: {
         container: 'data-[state=collapsed]:-end-(--sidebar-width)'
+      }
+    },
+    {
+      // Fades in place, only out of the way once it's gone
+      collapsible: 'offcanvas',
+      peek: true,
+      transition: true,
+      class: {
+        container: 'data-[state=collapsed]:opacity-0 transition-[opacity,inset] duration-100 ease-[ease-out,step-start] data-[state=collapsed]:ease-[ease-out,step-end]'
       }
     },
     {
