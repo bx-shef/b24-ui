@@ -122,7 +122,7 @@ export default {
           'bitrix-mobile:px-3',
           'bitrix-mobile:h-8.5 bitrix-mobile:min-h-8.5',
           'bitrix-mobile:text-(--ui-color-base-4) bitrix-mobile:border-(--ui-color-base-7)',
-          'bitrix-mobile:leading-6 bitrix-mobile:text-(length:--ui-font-size-md)',
+          'bitrix-mobile:text-(length:--ui-font-size-md) bitrix-mobile:leading-6',
           // @memo This is a temporary solution until we connect the required font.
           'bitrix-mobile:scale-x-[0.92]'
         ].join(' '),

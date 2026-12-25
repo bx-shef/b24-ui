@@ -104,7 +104,7 @@ exports[`Modal > renders with body slot correctly 1`] = `
         </div>
       </button>
     </div>
-    <div data-slot="body" class="px-4 sm:px-6 flex-1 leading-normal text-(--ui-color-base-2) text-(length:--ui-font-size-md) overflow-y-auto scrollbar-thin max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pb-4 sm:pb-6">Body slot</div>
+    <div data-slot="body" class="px-4 sm:px-6 flex-1 text-(--ui-color-base-2) text-(length:--ui-font-size-md) leading-normal overflow-y-auto scrollbar-thin max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:max-md:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pb-4 sm:pb-6">Body slot</div>
   </div>
   <!--v-if-->
 </div>

@@ -1,6 +1,6 @@
 import { defineMarkdownComponent } from '@comark/vue'
 import { defineComarkPlugin } from '@comark/vue/parse'
-import shiki from '@comark/vue/plugins/shiki'
+import shiki from '@comark/plugin-shiki'
 import security from '@comark/vue/plugins/security'
 import light from 'shiki/dist/themes/github-light-high-contrast.mjs'
 import dark from 'shiki/dist/themes/github-dark-high-contrast.mjs'

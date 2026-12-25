@@ -20,7 +20,7 @@ links:
 Sidebar — самостоятельное фиксированное боковое меню, которое сдвигает содержимое страницы. На десктопе оно отрисовывается в потоке и сворачивается, на мобильных открывается в компоненте [Modal](/docs/components/modal/), [Slideover](/docs/components/slideover/) или [Drawer](/docs/components/drawer/).
 
 ::tip{to="/docs/components/dashboard-sidebar/"}
-**Sidebar и DashboardSidebar.** Sidebar — простое самостоятельное боковое меню, которое можно поставить куда угодно (панель чата, настройки, навигация). Если нужны изменение размера перетаскиванием, сохранение состояния и интеграция с [DashboardGroup](/docs/components/dashboard-group/), используйте [DashboardSidebar](/docs/components/dashboard-sidebar/).
+**Sidebar и DashboardSidebar.** Sidebar — простое самостоятельное боковое меню, которое можно поставить куда угодно (панель чата, настройки, навигация). Если нужна интеграция с [DashboardGroup](/docs/components/dashboard-group/), используйте [DashboardSidebar](/docs/components/dashboard-sidebar/).
 ::
 
 Слоты `header`, `default` и `footer` настраивают содержимое меню. Директива `v-model:open` учитывает область просмотра: на десктопе она управляет состоянием «развёрнуто / свёрнуто», на мобильных — самим меню.
@@ -197,6 +197,62 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 :placeholder{class="h-full"}
 ::
 
+### Изменение ширины :badge{label="Soon" class="align-text-top"} {#resizable}
+
+Пропс `resizable` позволяет менять ширину меню перетаскиванием рейки. Щелчок по рейке по-прежнему переключает состояние меню. Если сузить меню до ширины меньше половины минимума, оно свернётся. При `collapsible="none"` перетаскивание недоступно.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+  - b24ui.container
+hide:
+  - b24ui
+  - class
+props:
+  resizable: true
+  collapsible: icon
+  title: Навигация
+  b24ui.container: h-full
+items:
+  resizable:
+    - true
+    - false
+slots:
+  default: |
+
+    <Placeholder class="h-full" />
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+
+:placeholder{class="h-full"}
+::
+
+::tip
+Рейка меняет ширину только при перетаскивании. Для управления с клавиатуры или одним нажатием добавьте отдельный регулятор, связанный с `v-model:width`, как в [примере сохранения ширины](#persist-width).
+
+Чтобы задать диапазон ширины в rem, передайте объект. По умолчанию используется `{ min: 12, max: 24 }`.
+::
+
+### Предпросмотр при наведении :badge{label="Soon" class="align-text-top"} {#peek}
+
+С помощью `v-model:peek` можно временно раскрыть свёрнутое меню поверх страницы. В примере меню появляется при наведении на кнопку и остаётся видимым, пока указатель находится над ним. Нажмите кнопку, чтобы закрепить меню. В этом примере включён и `resizable`. Если увеличить ширину меню при предпросмотре, оно останется открытым с выбранной шириной. Если сузить его до ширины меньше половины минимума, меню свернётся.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-peek-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Предпросмотр работает только на широких экранах. Меню использует `z-30`, поэтому разместите кнопку выше (в примере — `z-40`), чтобы она оставалась доступной. В режиме `offcanvas` меню плавно проявляется на месте.
+::
+
 ### Закрытие {#close}
 
 Пропс `close` показывает в шапке меню кнопку закрытия. Кнопка отрисовывается, только когда `collapsible` не равен `none`.
@@ -317,6 +373,16 @@ props:
 Пропс `menu` настраивает меню; оно подстраивается под выбранный режим.
 ::
 
+### Закрытие при переходе :badge{label="Soon" class="align-text-top"} {#auto-close}
+
+На мобильном экране меню закрывается при смене маршрута, включая изменение параметров запроса. Чтобы оставить меню открытым, передайте `:auto-close="false"`. На широком экране переходы не меняют состояние панели.
+
+```vue
+<template>
+  <B24Sidebar :auto-close="false" />
+</template>
+```
+
 ## Примеры {#examples}
 
 ### Управление открытием {#control-open-state}
@@ -355,6 +421,24 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 Единственное отличие от предыдущего примера — `ref(true)` заменён на `useLocalStorage('sidebar-open', true)`.
 ::
 
+### Сохранение ширины :badge{label="Soon" class="align-text-top"} {#persist-width}
+
+Привяжите `v-model:width` к сохранённому значению, чтобы меню с `resizable` восстанавливало ширину после перезагрузки страницы. Значение в rem задаёт переменную CSS `--sidebar-width`.
+
+::component-example
+---
+collapse: true
+prettier: true
+name: 'sidebar-resizable-example'
+overflowHidden: true
+class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
+---
+::
+
+::note
+Чтобы сервер сразу отрисовал меню с сохранённой шириной, используйте [`useCookie`](https://nuxt.com/docs/4.x/api/composables/use-cookie) вместо `useLocalStorage`.
+::
+
 ### С нестандартной шириной {#with-custom-width}
 
 Ширину меню задаёт CSS-переменная `--sidebar-width` (по умолчанию `16rem`), а ширину свёрнутого меню с иконками — `--sidebar-width-icon` (по умолчанию `4rem`).
@@ -389,7 +473,7 @@ class: '!p-0 !justify-start h-[500px] contain-[paint] transform-gpu'
 Переменная `--b24ui-header-height` по умолчанию равна `3.625rem` и используется в Header. Измените её, если у навигационной панели другая высота.
 ::
 
-### С AI-чатом {#with-ai-chat}
+### С чатом {#with-ai-chat}
 
 Разместите меню справа вместе с [ChatMessages](/docs/components/chat-messages/) и [ChatPrompt](/docs/components/chat-prompt/), чтобы получить панель AI-чата.
 

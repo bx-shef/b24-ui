@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v4",
-  "cursor": "86730fa7a8875e32d1a34a0491fdaae41a7f4b86",
+  "cursor": "e44cb12dea772aed56485c5538cb8c8c6236c463",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4236,10 +4236,94 @@
       "summary": "Unregister removed FormField instances and keep other mounted fields with the same name registered."
     },
     "86730fa7a8875e32d1a34a0491fdaae41a7f4b86": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 681,
+      "b24ui_sha": "d5d40ccc",
       "decision": "port",
       "summary": "Close the mobile Sidebar on desktop entry while restoring its desktop state."
+    },
+    "b7139d236f282e9970a593d162b57142e540078f": {
+      "pr": 682,
+      "b24ui_sha": "51695023",
+      "decision": "port",
+      "summary": "Raise the shared Tiptap catalog minimum to 3.35.2."
+    },
+    "8a007382b258f2870a5e7e619db9afc4c4924323": {
+      "pr": 683,
+      "b24ui_sha": "a21d1117",
+      "decision": "n/a",
+      "summary": "No Theme Studio share links or AI applyTheme tool in B24 docs."
+    },
+    "a1c8e477e42228419691203932182b3d0055ccef": {
+      "pr": 684,
+      "b24ui_sha": "50ce643f",
+      "decision": "port",
+      "summary": "Close the mobile Sidebar on navigation unless autoClose is false."
+    },
+    "8fb355bad5a0a09384c9e86817bbd5ee3b5ec5da": {
+      "pr": 685,
+      "b24ui_sha": "f8fcd9ce",
+      "decision": "port",
+      "summary": "Carry rounded file sizes to the next unit and reject invalid inputs."
+    },
+    "ac059424e1833e12d76f19c91a608b521508dcb1": {
+      "pr": 686,
+      "b24ui_sha": "0e26aa3a",
+      "decision": "port",
+      "summary": "Update shared catalog versions and use the separate Comark Shiki plugin."
+    },
+    "bd11e3b68aa0a1c7e80a0aa5d3a1a4b0ac96c854": {
+      "pr": 687,
+      "b24ui_sha": "4d1d45a6",
+      "decision": "port",
+      "summary": "Set the Tiptap catalog and local pm floor to 3.35.3."
+    },
+    "8c67bf2bd5a5a49c617e3b617730022efae90d14": {
+      "pr": 688,
+      "b24ui_sha": "8bd28932",
+      "decision": "port",
+      "summary": "Render the ChatPrompt queue before its header to match visual order."
+    },
+    "82c70f934f1fb1b0ef13e179618bc2801efb129c": {
+      "pr": 689,
+      "b24ui_sha": "50515e09",
+      "decision": "port",
+      "summary": "Keep a hidden offcanvas Sidebar out of the tab order and name the mobile menu."
+    },
+    "b6de27093c111135b033608978029c48cb240080": {
+      "pr": 690,
+      "b24ui_sha": "4dca0f76",
+      "decision": "port",
+      "summary": "Propagate FormField disabled to controls and expose it on the default slot."
+    },
+    "dfc99bb37da64a6dac1660e3141416c32cd009b8": {
+      "pr": 691,
+      "b24ui_sha": "1dda87a1",
+      "decision": "no-op",
+      "summary": "Current docs already use Comark Vue and have no obsolete Nuxt package references."
+    },
+    "657f8f26497416f3fdaa5819e0bfb93ef3d93c76": {
+      "pr": 692,
+      "b24ui_sha": "abb4cd7b",
+      "decision": "port",
+      "summary": "Sidebar peek model and desktop overlay"
+    },
+    "074c9daa885bc48244b87215f0e81f58e4aa0736": {
+      "pr": 693,
+      "b24ui_sha": "a24c4d05",
+      "decision": "port",
+      "summary": "Resizable Sidebar and width model in rem"
+    },
+    "b6cbcc6da41fbb6bbe44633622c4795a069e413a": {
+      "pr": 694,
+      "b24ui_sha": "7adf4679",
+      "decision": "port",
+      "summary": "REPL supports asynchronous chat examples"
+    },
+    "e44cb12dea772aed56485c5538cb8c8c6236c463": {
+      "pr": 695,
+      "b24ui_sha": "ce91fe84",
+      "decision": "n/a",
+      "summary": "Nuxt UI customer showcase is upstream only"
     }
   }
 }
