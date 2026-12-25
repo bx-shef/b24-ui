@@ -257,7 +257,11 @@ watch(panel, (element, _, onCleanup) => {
             :class="b24ui.externalActions({ class: props.b24ui?.externalActions })"
             @focusin="revealAction"
           >
-            <DialogClose v-if="isBtnCloseExternal && (props.close || !!slots.close)" as-child>
+            <DialogClose
+              v-if="isBtnCloseExternal && (props.close || !!slots.close)"
+              as-child
+              :class="slots.close ? b24ui.customClose({ class: props.b24ui?.customClose }) : undefined"
+            >
               <slot name="close" :b24ui="b24ui">
                 <B24Button
                   v-if="props.close"
@@ -269,7 +273,7 @@ watch(panel, (element, _, onCleanup) => {
                   size="lg"
                   :b24ui="{
                     baseLine: 'ps-1 pe-1',
-                    label: 'truncate'
+                    label: b24ui.closeLabel({ class: props.b24ui?.closeLabel })
                   }"
                   v-bind="(typeof props.close === 'object' ? props.close : {})"
                   data-slot="close"

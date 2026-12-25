@@ -60,6 +60,8 @@ export default {
       '[&>*>[data-slot=baseLine]]:h-full [&>*>[data-slot=baseLine]]:px-0'
     ].join(' '),
     close: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11',
+    closeLabel: 'truncate',
+    customClose: 'w-auto! min-w-[43px] h-[36px]!',
     safeList
   },
   variants: {
@@ -286,10 +288,12 @@ export default {
       side: ['right', 'bottom', 'left'],
       inset: false,
       class: {
+        closeLabel: 'max-md:hidden',
+        customClose: 'max-md:min-w-fit',
         externalActions: [
           'max-md:left-[max(18px,env(safe-area-inset-left,0px))]! max-md:right-[max(18px,env(safe-area-inset-right,0px))]! max-md:top-auto! max-md:bottom-full max-md:max-h-full! max-md:max-w-full!',
           'max-md:flex-row max-md:gap-[8px] max-md:*:w-[44px]! max-md:*:h-[36px]!',
-          'max-md:*:rounded-t-[22px]! max-md:*:rounded-b-none! max-md:[&_[data-slot=label]]:hidden'
+          'max-md:*:rounded-t-[22px]! max-md:*:rounded-b-none!'
         ].join(' ')
       }
     },
@@ -298,10 +302,12 @@ export default {
       side: ['right', 'bottom', 'left'],
       inset: false,
       class: {
+        closeLabel: 'max-[481px]:hidden',
+        customClose: 'max-[481px]:min-w-fit',
         externalActions: [
           'max-[481px]:left-[max(18px,env(safe-area-inset-left,0px))]! max-[481px]:right-[max(18px,env(safe-area-inset-right,0px))]! max-[481px]:top-auto! max-[481px]:bottom-full max-[481px]:max-h-full! max-[481px]:max-w-full!',
           'max-[481px]:flex-row max-[481px]:gap-[8px] max-[481px]:*:w-[44px]! max-[481px]:*:h-[36px]!',
-          'max-[481px]:*:rounded-t-[22px]! max-[481px]:*:rounded-b-none! max-[481px]:[&_[data-slot=label]]:hidden'
+          'max-[481px]:*:rounded-t-[22px]! max-[481px]:*:rounded-b-none!'
         ].join(' ')
       }
     }

@@ -4,6 +4,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { renderEach } from '../component-render'
+import Button from '../../src/runtime/components/Button.vue'
 import Slideover from '../../src/runtime/components/Slideover.vue'
 import theme from '#build/b24ui/slideover'
 import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
@@ -90,6 +91,22 @@ describe('Slideover', () => {
     expect(group.scrollLeft).toBe(20)
     expect(group.scrollTop).toBe(0)
     expect(wrapper.get('[role="dialog"]').element.scrollLeft).toBe(0)
+  })
+
+  it.each([true, 'narrow'] as const)('keeps a text-only custom close visible with sheet=%s', async (sheet) => {
+    const wrapper = await mountSuspended(Slideover, {
+      props: { ...props, title: 'Заказы', sheet, close: false },
+      slots: { close: () => h(Button, { label: 'Закрыть' }) }
+    })
+
+    const group = wrapper.get('[data-slot="externalActions"]')
+    const button = group.get('button')
+    expect(button.get('[data-slot="label"]').text()).toBe('Закрыть')
+    expect(group.classes().join(' ')).not.toContain('[data-slot=label]')
+    expect(button.classes()).toContain(sheet === true ? 'max-md:min-w-fit' : 'max-[481px]:min-w-fit')
+    expect(button.get('[data-slot="label"]').classes().join(' ')).not.toContain(':hidden')
+    await button.trigger('click')
+    expect(wrapper.emitted('update:open')).toContainEqual([false])
   })
 
   it('passes accessibility tests', async () => {
