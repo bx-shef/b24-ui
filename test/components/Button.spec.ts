@@ -11,7 +11,7 @@ import { B24Form } from '#components'
 import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
 import Shining2Icon from '@bitrix24/b24icons-vue/main/Shining2Icon'
 
-registerBuiltInIcons()
+registerBuiltInIcons('i-bx24-outline-arrow-right-l')
 
 describe('Button', () => {
   const sizes = Object.keys(theme.variants.size) as any

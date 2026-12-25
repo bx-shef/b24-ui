@@ -2,9 +2,12 @@ import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
 import type { ButtonProps } from '../../src/runtime/components/Button.vue'
 import PageCTA from '../../src/runtime/components/PageCTA.vue'
 import theme from '#build/b24ui/page-cta'
+
+registerBuiltInIcons('i-bx24-outline-arrow-right-l')
 
 describe('PageCTA', () => {
   const variants = Object.keys(theme.variants.variant) as any

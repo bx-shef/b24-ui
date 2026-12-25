@@ -2,8 +2,11 @@ import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
 import type { ButtonProps } from '../../src/runtime/components/Button.vue'
 import PageHero from '../../src/runtime/components/PageHero.vue'
+
+registerBuiltInIcons('i-bx24-outline-arrow-right-l')
 
 describe('PageHero', () => {
   renderEach(PageHero, [
