@@ -105,6 +105,8 @@ props:
 
 Пропс `links` показывает под пояснением список кнопок [Button](/docs/components/button/). Размер кнопок по умолчанию — `lg`.
 
+Для стрелки после текста задайте `trailingIcon` у нужной ссылки. Кнопка сама учтёт сторону иконки при расчёте [отступов](/docs/components/button/#trailing-icon).
+
 ::component-code{slug="page-CTA"}
 ---
 prettier: true
@@ -123,7 +125,7 @@ props:
     - label: 'Попробовать бесплатно'
       color: 'air-primary'
     - label: 'Узнать больше'
-      trailingIcon: 'i-bx24-actions-arrow-to-the-right'
+      trailingIcon: 'i-bx24-outline-arrow-right-l'
       color: 'air-tertiary'
 ---
 ::

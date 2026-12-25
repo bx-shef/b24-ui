@@ -21,51 +21,23 @@ exports[`Button > renders with as correctly 1`] = `
 `;
 
 exports[`Button > renders with avatar and leadingIcon correctly 1`] = `
-"<button type="button" data-slot="base" leadingicon="function render(_ctx, _cache) {
-  return (_openBlock(), _createElementBlock(&quot;svg&quot;, {
-    xmlns: &quot;http://www.w3.org/2000/svg&quot;,
-    fill: &quot;none&quot;,
-    viewBox: &quot;0 0 24 24&quot;,
-    &quot;aria-hidden&quot;: &quot;true&quot;,
-    &quot;data-slot&quot;: &quot;icon&quot;
-  }, [
-    _createElementVNode(&quot;path&quot;, {
-      fill: &quot;currentColor&quot;,
-      &quot;fill-rule&quot;: &quot;evenodd&quot;,
-      d: &quot;M14.05 15.886a6.37 6.37 0 1 1 1.836-1.837l3.311 3.311a1 1 0 0 1 0 1.414l-.422.423a1 1 0 0 1-1.414 0zm1.058-5.328a4.55 4.55 0 1 1-9.098 0 4.55 4.55 0 0 1 9.099 0&quot;,
-      &quot;clip-rule&quot;: &quot;evenodd&quot;
-    })
-  ]))
-}" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height)">
+"<button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
   <!--v-if-->
-  <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) h-(--ui-btn-height) ps-[4px] pe-[4px]"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-6 text-(length:--ui-font-size-3xs)/(--ui-font-line-height-reset) font-(--ui-font-weight-regular) shrink-0 me-0"><img src="https://github.com/bitrix24.png" width="24" height="24" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
-    <!--v-if-->
+  <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) pe-(--ui-btn-padding-right) h-(--ui-btn-height) ps-[calc(var(--ui-btn-padding-left)_-_var(--ui-btn-icon-compensation))]"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)">
+      <path fill="currentColor" fill-rule="evenodd" d="M14.05 15.886a6.37 6.37 0 1 1 1.836-1.837l3.311 3.311a1 1 0 0 1 0 1.414l-.422.423a1 1 0 0 1-1.414 0zm1.058-5.328a4.55 4.55 0 1 1-9.098 0 4.55 4.55 0 0 1 9.099 0" clip-rule="evenodd"></path>
+    </svg><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Profile</span></span>
     <!--v-if-->
   </div>
 </button>"
 `;
 
 exports[`Button > renders with avatar and trailingIcon correctly 1`] = `
-"<button type="button" data-slot="base" trailingicon="function render(_ctx, _cache) {
-  return (_openBlock(), _createElementBlock(&quot;svg&quot;, {
-    xmlns: &quot;http://www.w3.org/2000/svg&quot;,
-    fill: &quot;none&quot;,
-    viewBox: &quot;0 0 24 24&quot;,
-    &quot;aria-hidden&quot;: &quot;true&quot;,
-    &quot;data-slot&quot;: &quot;icon&quot;
-  }, [
-    _createElementVNode(&quot;path&quot;, {
-      fill: &quot;currentColor&quot;,
-      &quot;fill-rule&quot;: &quot;evenodd&quot;,
-      d: &quot;M10.084 3.22a.384.384 0 0 0-.723 0L7.737 7.764a.38.38 0 0 1-.233.232l-4.547 1.62a.384.384 0 0 0 0 .722l4.545 1.624a.38.38 0 0 1 .232.233l1.62 4.547c.12.34.6.34.722 0l1.624-4.545a.38.38 0 0 1 .233-.232l4.547-1.62a.384.384 0 0 0 0-.722L11.936 8a.38.38 0 0 1-.232-.233zm7.966 10.224a.222.222 0 0 0-.419 0l-.94 2.63a.22.22 0 0 1-.134.134l-2.631.937a.222.222 0 0 0 0 .418l2.63.94a.22.22 0 0 1 .134.135l.937 2.631c.07.197.348.197.418 0l.94-2.63a.22.22 0 0 1 .135-.134l2.631-.937a.222.222 0 0 0 0-.418l-2.63-.94a.22.22 0 0 1-.134-.135z&quot;,
-      &quot;clip-rule&quot;: &quot;evenodd&quot;
-    })
-  ]))
-}" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height)">
+"<button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
   <!--v-if-->
   <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) h-(--ui-btn-height) ps-[4px] pe-[4px]"><span data-slot="root" class="air-secondary-accent inline-flex items-center justify-center select-none rounded-full align-middle bg-(--b24ui-background) ring ring-(--b24ui-border-color) style-outline-no-accent size-6 text-(length:--ui-font-size-3xs)/(--ui-font-line-height-reset) font-(--ui-font-weight-regular) shrink-0 me-0"><img src="https://github.com/bitrix24.png" width="24" height="24" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
-    <!--v-if-->
-    <!--v-if-->
+    <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size) mt-(--ui-btn-title-compensation)">
+      <path fill="currentColor" fill-rule="evenodd" d="M10.084 3.22a.384.384 0 0 0-.723 0L7.737 7.764a.38.38 0 0 1-.233.232l-4.547 1.62a.384.384 0 0 0 0 .722l4.545 1.624a.38.38 0 0 1 .232.233l1.62 4.547c.12.34.6.34.722 0l1.624-4.545a.38.38 0 0 1 .233-.232l4.547-1.62a.384.384 0 0 0 0-.722L11.936 8a.38.38 0 0 1-.232-.233zm7.966 10.224a.222.222 0 0 0-.419 0l-.94 2.63a.22.22 0 0 1-.134.134l-2.631.937a.222.222 0 0 0 0 .418l2.63.94a.22.22 0 0 1 .134.135l.937 2.631c.07.197.348.197.418 0l.94-2.63a.22.22 0 0 1 .135-.134l2.631-.937a.222.222 0 0 0 0-.418l-2.63-.94a.22.22 0 0 1-.134-.135z" clip-rule="evenodd"></path>
+    </svg>
   </div>
 </button>"
 `;
@@ -413,13 +385,14 @@ exports[`Button > renders with label correctly 1`] = `
 `;
 
 exports[`Button > renders with leading and icon correctly 1`] = `
-"<button type="button" data-slot="base" leading="true" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height)">
+"<button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
   <!--v-if-->
   <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) h-(--ui-btn-height) ps-[4px] pe-[4px]"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)">
       <path fill="currentColor" fill-rule="evenodd" d="M10.084 3.22a.384.384 0 0 0-.723 0L7.737 7.764a.38.38 0 0 1-.233.232l-4.547 1.62a.384.384 0 0 0 0 .722l4.545 1.624a.38.38 0 0 1 .232.233l1.62 4.547c.12.34.6.34.722 0l1.624-4.545a.38.38 0 0 1 .233-.232l4.547-1.62a.384.384 0 0 0 0-.722L11.936 8a.38.38 0 0 1-.232-.233zm7.966 10.224a.222.222 0 0 0-.419 0l-.94 2.63a.22.22 0 0 1-.134.134l-2.631.937a.222.222 0 0 0 0 .418l2.63.94a.22.22 0 0 1 .134.135l.937 2.631c.07.197.348.197.418 0l.94-2.63a.22.22 0 0 1 .135-.134l2.631-.937a.222.222 0 0 0 0-.418l-2.63-.94a.22.22 0 0 1-.134-.135z" clip-rule="evenodd"></path>
     </svg>
-    <!--v-if-->
-    <!--v-if-->
+    <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size) mt-(--ui-btn-title-compensation)">
+      <path fill="currentColor" fill-rule="evenodd" d="M10.084 3.22a.384.384 0 0 0-.723 0L7.737 7.764a.38.38 0 0 1-.233.232l-4.547 1.62a.384.384 0 0 0 0 .722l4.545 1.624a.38.38 0 0 1 .232.233l1.62 4.547c.12.34.6.34.722 0l1.624-4.545a.38.38 0 0 1 .233-.232l4.547-1.62a.384.384 0 0 0 0-.722L11.936 8a.38.38 0 0 1-.232-.233zm7.966 10.224a.222.222 0 0 0-.419 0l-.94 2.63a.22.22 0 0 1-.134.134l-2.631.937a.222.222 0 0 0 0 .418l2.63.94a.22.22 0 0 1 .134.135l.937 2.631c.07.197.348.197.418 0l.94-2.63a.22.22 0 0 1 .135-.134l2.631-.937a.222.222 0 0 0 0-.418l-2.63-.94a.22.22 0 0 1-.134-.135z" clip-rule="evenodd"></path>
+    </svg>
   </div>
 </button>"
 `;
@@ -435,26 +408,11 @@ exports[`Button > renders with leading slot correctly 1`] = `
 `;
 
 exports[`Button > renders with leadingIcon correctly 1`] = `
-"<button type="button" data-slot="base" leadingicon="function render(_ctx, _cache) {
-  return (_openBlock(), _createElementBlock(&quot;svg&quot;, {
-    xmlns: &quot;http://www.w3.org/2000/svg&quot;,
-    fill: &quot;none&quot;,
-    viewBox: &quot;0 0 24 24&quot;,
-    &quot;aria-hidden&quot;: &quot;true&quot;,
-    &quot;data-slot&quot;: &quot;icon&quot;
-  }, [
-    _createElementVNode(&quot;path&quot;, {
-      fill: &quot;currentColor&quot;,
-      &quot;fill-rule&quot;: &quot;evenodd&quot;,
-      d: &quot;M10.084 3.22a.384.384 0 0 0-.723 0L7.737 7.764a.38.38 0 0 1-.233.232l-4.547 1.62a.384.384 0 0 0 0 .722l4.545 1.624a.38.38 0 0 1 .232.233l1.62 4.547c.12.34.6.34.722 0l1.624-4.545a.38.38 0 0 1 .233-.232l4.547-1.62a.384.384 0 0 0 0-.722L11.936 8a.38.38 0 0 1-.232-.233zm7.966 10.224a.222.222 0 0 0-.419 0l-.94 2.63a.22.22 0 0 1-.134.134l-2.631.937a.222.222 0 0 0 0 .418l2.63.94a.22.22 0 0 1 .134.135l.937 2.631c.07.197.348.197.418 0l.94-2.63a.22.22 0 0 1 .135-.134l2.631-.937a.222.222 0 0 0 0-.418l-2.63-.94a.22.22 0 0 1-.134-.135z&quot;,
-      &quot;clip-rule&quot;: &quot;evenodd&quot;
-    })
-  ]))
-}" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
+"<button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
   <!--v-if-->
-  <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) h-(--ui-btn-height) ps-[4px] pe-[4px]">
-    <!--v-if-->
-    <!--v-if-->
+  <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) pe-(--ui-btn-padding-right) h-(--ui-btn-height) ps-[calc(var(--ui-btn-padding-left)_-_var(--ui-btn-icon-compensation))]"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)">
+      <path fill="currentColor" fill-rule="evenodd" d="M10.084 3.22a.384.384 0 0 0-.723 0L7.737 7.764a.38.38 0 0 1-.233.232l-4.547 1.62a.384.384 0 0 0 0 .722l4.545 1.624a.38.38 0 0 1 .232.233l1.62 4.547c.12.34.6.34.722 0l1.624-4.545a.38.38 0 0 1 .233-.232l4.547-1.62a.384.384 0 0 0 0-.722L11.936 8a.38.38 0 0 1-.232-.233zm7.966 10.224a.222.222 0 0 0-.419 0l-.94 2.63a.22.22 0 0 1-.134.134l-2.631.937a.222.222 0 0 0 0 .418l2.63.94a.22.22 0 0 1 .134.135l.937 2.631c.07.197.348.197.418 0l.94-2.63a.22.22 0 0 1 .135-.134l2.631-.937a.222.222 0 0 0 0-.418l-2.63-.94a.22.22 0 0 1-.134-.135z" clip-rule="evenodd"></path>
+    </svg><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Start</span></span>
     <!--v-if-->
   </div>
 </button>"
@@ -1069,6 +1027,17 @@ exports[`Button > renders with size xss correctly 1`] = `
 </button>"
 `;
 
+exports[`Button > renders with trailing and icon correctly 1`] = `
+"<button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
+  <!--v-if-->
+  <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) h-(--ui-btn-height) pe-[calc(var(--ui-btn-padding-right)_-_var(--ui-btn-icon-compensation))]">
+    <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Next</span></span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size) mt-(--ui-btn-title-compensation)">
+      <path fill="currentColor" fill-rule="evenodd" d="M10.084 3.22a.384.384 0 0 0-.723 0L7.737 7.764a.38.38 0 0 1-.233.232l-4.547 1.62a.384.384 0 0 0 0 .722l4.545 1.624a.38.38 0 0 1 .232.233l1.62 4.547c.12.34.6.34.722 0l1.624-4.545a.38.38 0 0 1 .233-.232l4.547-1.62a.384.384 0 0 0 0-.722L11.936 8a.38.38 0 0 1-.232-.233zm7.966 10.224a.222.222 0 0 0-.419 0l-.94 2.63a.22.22 0 0 1-.134.134l-2.631.937a.222.222 0 0 0 0 .418l2.63.94a.22.22 0 0 1 .134.135l.937 2.631c.07.197.348.197.418 0l.94-2.63a.22.22 0 0 1 .135-.134l2.631-.937a.222.222 0 0 0 0-.418l-2.63-.94a.22.22 0 0 1-.134-.135z" clip-rule="evenodd"></path>
+    </svg>
+  </div>
+</button>"
+`;
+
 exports[`Button > renders with trailing slot correctly 1`] = `
 "<button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
   <!--v-if-->
@@ -1080,27 +1049,13 @@ exports[`Button > renders with trailing slot correctly 1`] = `
 `;
 
 exports[`Button > renders with trailingIcon correctly 1`] = `
-"<button type="button" data-slot="base" trailingicon="function render(_ctx, _cache) {
-  return (_openBlock(), _createElementBlock(&quot;svg&quot;, {
-    xmlns: &quot;http://www.w3.org/2000/svg&quot;,
-    fill: &quot;none&quot;,
-    viewBox: &quot;0 0 24 24&quot;,
-    &quot;aria-hidden&quot;: &quot;true&quot;,
-    &quot;data-slot&quot;: &quot;icon&quot;
-  }, [
-    _createElementVNode(&quot;path&quot;, {
-      fill: &quot;currentColor&quot;,
-      &quot;fill-rule&quot;: &quot;evenodd&quot;,
-      d: &quot;M14.05 15.886a6.37 6.37 0 1 1 1.836-1.837l3.311 3.311a1 1 0 0 1 0 1.414l-.422.423a1 1 0 0 1-1.414 0zm1.058-5.328a4.55 4.55 0 1 1-9.098 0 4.55 4.55 0 0 1 9.099 0&quot;,
-      &quot;clip-rule&quot;: &quot;evenodd&quot;
-    })
-  ]))
-}" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
+"<button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height)">
   <!--v-if-->
   <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) h-(--ui-btn-height) ps-[4px] pe-[4px]">
     <!--v-if-->
-    <!--v-if-->
-    <!--v-if-->
+    <!--v-if--><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size) mt-(--ui-btn-title-compensation)">
+      <path fill="currentColor" fill-rule="evenodd" d="M14.05 15.886a6.37 6.37 0 1 1 1.836-1.837l3.311 3.311a1 1 0 0 1 0 1.414l-.422.423a1 1 0 0 1-1.414 0zm1.058-5.328a4.55 4.55 0 1 1-9.098 0 4.55 4.55 0 0 1 9.099 0" clip-rule="evenodd"></path>
+    </svg>
   </div>
 </button>"
 `;

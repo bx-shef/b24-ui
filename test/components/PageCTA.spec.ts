@@ -2,8 +2,12 @@ import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
+import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
+import type { ButtonProps } from '../../src/runtime/components/Button.vue'
 import PageCTA from '../../src/runtime/components/PageCTA.vue'
 import theme from '#build/b24ui/page-cta'
+
+registerBuiltInIcons('i-bx24-outline-arrow-right-l')
 
 describe('PageCTA', () => {
   const variants = Object.keys(theme.variants.variant) as any
@@ -34,6 +38,14 @@ describe('PageCTA', () => {
     ['with default slot', { slots: { default: () => 'Default slot' } }],
     ['with bottom slot', { slots: { bottom: () => 'Bottom slot' } }]
   ])
+
+  it('renders a typed link with its arrow after the label', async () => {
+    const links = [{ label: 'Start', to: '/start', trailingIcon: 'i-bx24-outline-arrow-right-l' }] satisfies ButtonProps[]
+    const wrapper = await mountSuspended(PageCTA, { props: { links } })
+    const line = wrapper.get('[data-slot="links"] [data-slot="baseLine"]')
+    expect(line.get('[data-slot="label"] + [data-slot="trailingIcon"]').attributes('aria-hidden')).toBe('true')
+    expect(line.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(PageCTA, {
