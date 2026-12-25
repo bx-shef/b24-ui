@@ -42,7 +42,7 @@ describe('overlay sheet below 768px (#298)', () => {
   for (const side of ['top', 'right', 'bottom', 'left'] as const) {
     it(`Slideover side=${side} is a tall bottom sheet by default`, () => {
       const content = s({ side }).content()
-      for (const cls of ['max-md:bottom-0!', 'max-md:top-auto!', 'max-md:w-full!', 'max-md:h-[calc(100dvh-2rem)]!']) {
+      for (const cls of ['max-md:bottom-[var(--sheet-bottom)]!', 'max-md:top-auto!', 'max-md:w-full!', 'max-md:h-[var(--sheet-height)]!']) {
         expect(content).toContain(cls)
       }
       expect(content).not.toContain('max-h-none')
@@ -50,10 +50,21 @@ describe('overlay sheet below 768px (#298)', () => {
     })
   }
 
-  it('Slideover close button hanging outside the panel moves inside the sheet', () => {
-    expect(s({ side: 'right', inset: false }).close()).toContain('max-md:translate-x-0!')
-    expect(s({ side: 'right', inset: false }).close()).toContain('max-md:right-3!')
-    expect(s({ side: 'right', inset: false }).header()).toContain('max-md:pr-14')
+  it('moves the same action group from the side to the top of the sheet', () => {
+    for (const [sheet, prefix] of [[true, 'max-md'], ['narrow', 'max-[481px]']] as const) {
+      for (const side of ['left', 'bottom', 'right']) {
+        const panel = s({ side, inset: false, sheet: sheet === true, narrowSheet: sheet === 'narrow' })
+        expect(panel.externalActions()).toContain(side === 'left' ? 'left-full' : 'right-full')
+        expect(panel.externalActions()).toContain(`${prefix}:bottom-full`)
+        expect(panel.externalActions()).toContain(`${prefix}:flex-row`)
+        expect(panel.content()).toContain(`${prefix}:w-full!`)
+        expect(panel.content()).toContain('[--sheet-gap:40px]')
+        expect(panel.content()).toContain('env(safe-area-inset-top,0px)')
+        expect(panel.footer()).toContain('env(safe-area-inset-bottom,0px)')
+        expect(panel.body()).toContain('env(safe-area-inset-bottom,0px)')
+      }
+    }
+    expect(s({ inset: false, sheet: false }).externalActions()).not.toContain('bottom-full')
   })
 
   // review of #335
@@ -86,7 +97,7 @@ describe('overlay sheet below 768px (#298)', () => {
   it('inset and top Slideovers still become a full-width bottom sheet', () => {
     for (const v of [{ inset: true }, { side: 'top' }]) {
       const content = s(v).content()
-      for (const cls of ['max-md:inset-x-0!', 'max-md:bottom-0!', 'max-md:rounded-b-none!']) {
+      for (const cls of ['max-md:inset-x-0!', 'max-md:bottom-[var(--sheet-bottom)]!', 'max-md:rounded-b-none!']) {
         expect(content).toContain(cls)
       }
     }
