@@ -25,14 +25,15 @@ describe('Button', () => {
     ...colors.map((color: string) => [`with light color ${color}`, { props: { label: 'Button', color, depth: 'light' } }]),
     ...colors.map((color: string) => [`with dark color ${color}`, { props: { label: 'Button', color, depth: 'dark' } }]),
     ['with icon', { props: { icon: Search2Icon } }],
-    ['with leading and icon', { props: { leading: true, icon: Shining2Icon } }],
-    ['with leadingIcon', { props: { leadingIcon: Shining2Icon } }],
+    ['with leading and icon', { props: { leading: true, trailing: true, icon: Shining2Icon } }],
+    ['with leadingIcon', { props: { leadingIcon: Shining2Icon, label: 'Start' } }],
+    ['with trailing and icon', { props: { label: 'Next', trailing: true, icon: Shining2Icon } }],
     ['with trailingIcon', { props: { trailingIcon: Search2Icon } }],
     // The dropdown chevron comes from the dictionary's `chevronDown` role
     // (#380); nothing else in this file renders it.
     ['with useDropdown', { props: { label: 'Button', useDropdown: true } }],
     ['with avatar', { props: { avatar: { src: 'https://github.com/bitrix24.png' } } }],
-    ['with avatar and leadingIcon', { props: { avatar: { src: 'https://github.com/bitrix24.png' }, leadingIcon: Search2Icon } }],
+    ['with avatar and leadingIcon', { props: { avatar: { src: 'https://github.com/bitrix24.png' }, leadingIcon: Search2Icon, label: 'Profile' } }],
     ['with avatar and trailingIcon', { props: { avatar: { src: 'https://github.com/bitrix24.png' }, trailingIcon: Shining2Icon } }],
     ['with loading', { props: { loading: true } }],
     ['with loading and avatar', { props: { loading: true, avatar: { src: 'https://github.com/bitrix24.png' } } }],
@@ -203,6 +204,35 @@ describe('Button', () => {
     // expect(icon?.vm?.name).toBe('i-lucide-loader-circle')
 
     resolve?.(null)
+  })
+
+  it('moves the generic icon without duplicating it next to an avatar', async () => {
+    const wrapper = await mountSuspended(Button, { props: { trailing: true, icon: 'i-bx24-outline-arrow-right-l', avatar: { text: 'A' }, label: 'Start' } })
+    expect(wrapper.find('[data-slot="baseLine"] > [data-slot="root"]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(true)
+    await wrapper.setProps({ trailing: false, trailingIcon: Shining2Icon })
+    expect(wrapper.find('[data-slot="leadingIcon"]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(false)
+  })
+
+  it('compensates only the icon side and gives a custom trailing icon precedence', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Start', trailingIcon: 'i-bx24-outline-arrow-right-l' } })
+    const line = () => wrapper.get('[data-slot="baseLine"]').classes()
+    const start = 'ps-[calc(var(--ui-btn-padding-left)_-_var(--ui-btn-icon-compensation))]'
+    const end = 'pe-[calc(var(--ui-btn-padding-right)_-_var(--ui-btn-icon-compensation))]'
+    expect(line()).toContain(end)
+    expect(line()).not.toContain(start)
+    expect(wrapper.attributes('trailingicon')).toBeUndefined()
+    const icon = wrapper.get('[data-slot="trailingIcon"]').html()
+    await wrapper.setProps({ useDropdown: true, icon: Shining2Icon })
+    expect(line()).toEqual(expect.arrayContaining([start, end]))
+    expect(wrapper.findAll('[data-slot="trailingIcon"]')).toHaveLength(1)
+    expect(wrapper.get('[data-slot="trailingIcon"]').html()).toBe(icon)
+    await wrapper.setProps({ trailingIcon: 'img src=x', useDropdown: false })
+    expect(wrapper.find('[data-slot="trailingIcon"]').exists()).toBe(false)
+    expect(line()).toContain(start)
+    expect(line()).not.toContain(end)
   })
 
   /**

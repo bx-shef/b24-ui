@@ -6,7 +6,7 @@ import icons from '../dictionary/components'
 
 export interface UseComponentIconsProps {
   /**
-   * Display an icon on the left side.
+   * Display an icon before the label by default.
    * @IconComponent
    */
   icon?: IconProp
