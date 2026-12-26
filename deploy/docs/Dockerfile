@@ -63,6 +63,7 @@ COPY --from=build /repo/docs/.output ./.output
 # в рантайме через runtimeConfig; база — в каталоге, который принадлежит node, код образа остаётся
 # только для чтения. База пересоздаётся при каждом старте, хранить её не нужно.
 RUN mkdir /data && chown node:node /data
+RUN mkdir /feedback && chown node:node /feedback && chmod 700 /feedback
 ENV NUXT_CONTENT_DATABASE_FILENAME=/data/contents.sqlite
 EXPOSE 3000
 LABEL org.opencontainers.image.source=https://github.com/bx-shef/b24-ui \

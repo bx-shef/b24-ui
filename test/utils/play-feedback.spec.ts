@@ -3,6 +3,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, vi } from 'vitest'
+import { z } from 'zod'
+import { fields, reportFor } from '../../docs/server/feedback/report'
 import { claimFeedback, createPlayFeedback, observePlaySearch } from '../../docs/server/utils/playFeedback'
 
 const feedback = 'b24-ui-agent-feedback'
@@ -28,9 +30,11 @@ function server(mode: string, claim: ReturnType<typeof claimFeedback> = async ()
       }
       if (mode === 'constraint') Object.assign(names.expected, { not: { const: 'batch_search' } })
       const tools: any[] = [{ name: search, inputSchema: { properties: mode === 'supported' ? { queries: {} } : { search: { type: 'string' } } } }]
-      if (mode !== 'absent') tools.push({ name: feedback, inputSchema: {
-        type: 'object', properties: names, required: [...Object.keys(names), ...(mode === 'extra' ? ['comment'] : [])]
-      } })
+      if (mode !== 'absent') tools.push({ name: feedback, inputSchema: mode === 'catalogue'
+        ? z.toJSONSchema(z.strictObject(fields))
+        : {
+            type: 'object', properties: names, required: [...Object.keys(names), ...(mode === 'extra' ? ['comment'] : [])]
+          } })
       return ok({ tools })
     }
     if (mode === 'retry' && requests.length === 4) throw new Error('transport failed')
@@ -109,4 +113,12 @@ it('retains an unknown observation across workers and allocates a new UUID for a
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
+})
+
+it.each(['batch', 'failed'] as const)('matches the published MCP catalogue for %s', async (observation) => {
+  const { send, requests } = server('catalogue')
+  expect(await send(observation)).toBe('sent')
+  const input = requests.find(request => request.method === 'tools/call')?.params.arguments
+  expect(reportFor(input, [])?.data).toEqual(input)
+  expect(input.expected).toBe(observation === 'batch' ? 'batch_search' : 'search')
 })

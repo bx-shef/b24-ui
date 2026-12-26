@@ -11,6 +11,8 @@ function mcpToolsToAiTools() {
   const aiTools: Record<string, Tool> = {}
 
   for (const def of mcpToolDefinitions as any[]) {
+    // The site chat has no per-client MCP permissions and must never publish feedback.
+    if (def.enabled || def.annotations?.readOnlyHint === false) continue
     const filename = def._meta?.filename as string | undefined
     const name = def.name || (filename
       ? filename.replace(/\.(ts|js|mts|mjs)$/, '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[_\s]+/g, '-').toLowerCase()
