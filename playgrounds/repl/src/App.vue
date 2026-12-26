@@ -4,6 +4,8 @@ import { type CompanionEdit, checkCompanion, actionFiles, checkImportMap, checkP
 import { installMeasure } from './playMeasure'
 import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
+import PlayProjectFiles from './components/PlayProjectFiles.vue'
+import { exportDocument } from './projectDocument'
 import PlayNotice from './components/PlayNotice.vue'
 import PlayChat from './components/PlayChat.vue'
 import { prepareChange, preserveBadgeResults, proposeName, renameHeading, type Suggestion } from './playEditor'
@@ -307,6 +309,16 @@ function apply(code: string) {
   if (window.matchMedia('(width < 80rem)').matches) open.value = false
 }
 
+function serializeProject() {
+  const editor = repl.value?.getEditorInstance<'codemirror'>()?.getValue()
+  if (editor !== store.activeFile.code.replace(/\r\n/g, '\n')) return
+  checkImportMap(store.getImportMap(), builtinImportMap.value.imports)
+  const files = store.getFiles()
+  delete files['tsconfig.json']
+  delete files['import-map.json']
+  return exportDocument(store.compiler, files)
+}
+
 function share() {
   copy(location.href)
 }
@@ -368,6 +380,7 @@ const previewOptions = {
           </template>
 
           <template #right>
+            <PlayProjectFiles :files="projectFiles" :serialize="serializeProject" />
             <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
               <B24Button
                 aria-label="Поделиться ссылкой"

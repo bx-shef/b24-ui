@@ -7,7 +7,13 @@ export function installMeasure() {
     if (event.source !== parent || event.data !== 'play:measure' || !event.ports[0]) return
     const port = event.ports[0]
     const nodes: (string | number | null)[][] = []
-    const dialog = document.querySelector('[role="dialog"][data-state="open"]')
+    const dialogs = document.querySelectorAll('[role="dialog"][data-state="open"]')
+    if (dialogs.length > 1) {
+      port.postMessage(null)
+      port.close()
+      return
+    }
+    const dialog = dialogs[0]
     for (const node of Array.from((dialog ?? document).querySelectorAll('[data-play-node]')).slice(0, 64)) {
       const r = node.getBoundingClientRect()
       if (!r.width || !r.height || r.bottom < 0 || r.top >= innerHeight) continue
@@ -28,12 +34,21 @@ export function installMeasure() {
         }
       }
       const control = node.matches('button,input,textarea,[role=button]')
+      const labelled = (node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement || node instanceof HTMLButtonElement)
+        && Array.from(node.labels ?? []).some((label) => {
+          if (label.closest('[aria-hidden="true"]')) return false
+          const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT)
+          for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            if (text.textContent?.trim() && !text.parentElement?.closest('[aria-hidden="true"]')) return true
+          }
+          return false
+        })
       nodes.push([
         node.getAttribute('data-play-node'),
         Number(clipped || r.left < -1 || r.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 1),
         Number(control && !!top && !node.contains(top)),
-        Number(control && !node.hasAttribute('aria-label') && !node.hasAttribute('aria-labelledby')
-          && !node.textContent?.trim() && !node.closest('label') && !node.querySelector('img[alt]')),
+        Number(control && !labelled && !node.hasAttribute('aria-label') && !node.hasAttribute('aria-labelledby')
+          && !node.textContent?.trim() && !node.querySelector('img[alt]')),
         Number(node.contains(document.activeElement))
       ])
     }
@@ -123,7 +138,7 @@ function validBox(box: unknown): box is number[] {
     && box[2] > 0 && box[3] > 0 && box[0] + box[2] <= 1001 && box[1] + box[3] <= 1001
 }
 
-export function compareReference(reference: unknown, sample: { regions?: Bounds[] } | undefined) {
+export function compareReference(reference: unknown, sample: { regions?: Bounds[], width?: number, height?: number } | undefined) {
   if (!reference || typeof reference !== 'object' || !('kind' in reference) || !('box' in reference)
     || typeof reference.kind !== 'string' || !['dialog', 'B24Card', 'B24Table'].includes(reference.kind)
     || !validBox(reference.box)) return ''
@@ -132,6 +147,23 @@ export function compareReference(reference: unknown, sample: { regions?: Bounds[
   if (!measured) return 'Не удалось однозначно сопоставить область с кадром.'
   const percent = (box: number[]) => box.map(n => Math.round(n / 10) + '%').join(' / ')
   const label = reference.kind === 'dialog' ? 'Окно' : reference.kind
-  return label + ', доли экрана (слева / сверху / ширина / высота). Оценка по кадру ' + percent(reference.box)
-    + '. Предпросмотр ' + percent(measured.box) + '. Учитывайте различие размеров экранов.'
+  const summary = label + ', доли экрана (слева / сверху / ширина / высота). Оценка по кадру ' + percent(reference.box)
+    + '. Предпросмотр ' + percent(measured.box) + '.'
+  if (!('width' in reference && 'height' in reference)
+    || typeof reference.width !== 'number' || typeof reference.height !== 'number'
+    || ![reference.width, reference.height].every(n => Number.isInteger(n) && n > 0 && n <= 1600)) return summary
+  const size = reference.width + '×' + reference.height
+  if (reference.width !== sample?.width || reference.height !== sample?.height) {
+    return summary + ' Размер кадра ' + size + '. Для сравнения в пикселях откройте предпросмотр того же размера. Не подгоняйте адаптивную вёрстку по этим долям.'
+  }
+  const { width, height, box: original } = reference
+  // Compare before rounding. A small shift and a small resize can add up at the far edge.
+  const delta = measured.box.map((n, i) => (n - original[i]!) * (i % 2 ? height : width))
+  const changes = [...delta, delta[0]! + delta[2]!, delta[1]! + delta[3]!]
+  const directions = [['левее', 'правее'], ['выше', 'ниже'], ['уже', 'шире'], ['меньше по высоте', 'больше по высоте'],
+    ['правая граница левее', 'правая граница правее'], ['нижняя граница выше', 'нижняя граница ниже']] as const
+  const differences = changes.flatMap((n, i) => Math.abs(n) > 2000 ? [directions[i]![Number(n > 0)] + ' на ' + Math.round(Math.abs(n) / 100) / 10 + ' px'] : [])
+  return summary + (differences.length
+    ? ' Относительно оценки по кадру ' + size + ' область примерно ' + differences.join(', ') + '.'
+    : ' Расхождение с оценкой границ по кадру не превышает 2 px. Содержимое не сравнивалось.')
 }
