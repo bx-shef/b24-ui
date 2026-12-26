@@ -80,7 +80,11 @@ describe('Modal decisions', () => {
       expect(wrapper.find('[data-slot="finePrint"]').exists()).toBe(false)
       expect(wrapper.get('[role="dialog"]').classes()).toContain('max-w-[32rem]')
       expect(wrapper.get('[data-slot="contentWrapper"]').classes()).toContain('overflow-y-auto!')
-      await wrapper.setProps({ scrollable: true })
+      expect(wrapper.get('[data-slot="contentWrapper"]').classes()).toContain('scrollbar-thin')
+      await wrapper.setProps({ scrollbarThin: false })
+      expect(wrapper.get('[data-slot="contentWrapper"]').classes()).not.toContain('scrollbar-thin')
+      await wrapper.setProps({ scrollable: true, scrollbarThin: true })
+      expect(wrapper.get('[data-slot="contentWrapper"]').classes()).not.toContain('scrollbar-thin')
       expect(wrapper.get('[data-slot="contentWrapper"]').classes()).not.toContain('overflow-y-auto!')
       expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('overflow-y-auto')
     } finally {

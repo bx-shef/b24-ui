@@ -244,13 +244,10 @@ function choose(action: DecisionAction, close: () => void) {
 let confirmationDialog: HTMLElement | undefined
 const decisionError = ref<HTMLElement>()
 watch(() => decision.value?.error, (error) => {
-  if (error && illustrated.value) {
-    const message = decisionError.value
-    if (confirmationDialog && confirmationDialog.ownerDocument.activeElement === confirmationDialog) {
-      message?.focus({ preventScroll: true })
-    }
-    message?.scrollIntoView?.({ block: 'nearest' })
-  }
+  // Preserve the reading position when the user has tabbed to a link during loading.
+  if (!error || !illustrated.value || !confirmationDialog) return
+  if (confirmationDialog.ownerDocument.activeElement !== confirmationDialog) return
+  decisionError.value?.focus({ preventScroll: true })
 }, { flush: 'post' })
 watch(() => confirmation.value?.loading, (pending) => {
   if (pending && confirmationDialog?.contains(confirmationDialog.ownerDocument.activeElement)) {
@@ -360,7 +357,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
             v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.body || !!slots.actions || !!confirmation"
             data-slot="contentWrapper"
             :tabindex="illustrated ? -1 : undefined"
-            :class="b24ui.contentWrapper({ class: props.b24ui?.contentWrapper })"
+            :class="b24ui.contentWrapper({ class: props.b24ui?.contentWrapper, scrollbarThin: illustrated && !props.scrollable && Boolean(props.scrollbarThin) })"
           >
             <div v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions || (illustrated && !!slots.illustration)" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
               <slot name="header" :close="close">

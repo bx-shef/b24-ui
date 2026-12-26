@@ -149,6 +149,7 @@ export default {
     },
     scrollbarThin: {
       true: {
+        contentWrapper: 'scrollbar-thin',
         body: 'scrollbar-thin'
       }
     },
