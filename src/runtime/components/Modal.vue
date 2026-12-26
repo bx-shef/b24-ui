@@ -20,6 +20,8 @@ interface DecisionAction {
 }
 
 interface ModalDecision {
+  /** Center the heading and reserve space for optional artwork and a note. */
+  layout?: 'illustrated'
   /** One to three distinct actions in display and keyboard order. */
   actions: readonly DecisionAction[]
   subtitle?: string
@@ -129,6 +131,10 @@ export interface ModalSlots {
   body?(props: { close: () => void }): VNode[]
   /** Contextual warning, rendered after the introduction in a confirmation. */
   risk?(): VNode[]
+  /** Decorative artwork for an illustrated decision. */
+  illustration?(): VNode[]
+  /** Secondary information before the actions. */
+  finePrint?(): VNode[]
   footer?(props: { close: () => void }): VNode[]
 }
 </script>
@@ -186,6 +192,7 @@ onBeforeUpdate(() => {
 const confirmation = computed(() => customContent.value || customFooter.value ? undefined : props.confirm)
 
 const decision = computed(() => confirmation.value && 'actions' in confirmation.value ? confirmation.value : undefined)
+const illustrated = computed(() => decision.value?.layout === 'illustrated')
 const actionColors = {
   primary: 'air-primary',
   outline: 'air-secondary-no-accent',
@@ -235,6 +242,13 @@ function choose(action: DecisionAction, close: () => void) {
 
 // Disabling the focused button would otherwise move keyboard focus to the page.
 let confirmationDialog: HTMLElement | undefined
+const decisionError = ref<HTMLElement>()
+watch(() => decision.value?.error, (error) => {
+  // Preserve the reading position when the user has tabbed to a link during loading.
+  if (!error || !illustrated.value || !confirmationDialog) return
+  if (confirmationDialog.ownerDocument.activeElement !== confirmationDialog) return
+  decisionError.value?.focus({ preventScroll: true })
+}, { flush: 'post' })
 watch(() => confirmation.value?.loading, (pending) => {
   if (pending && confirmationDialog?.contains(confirmationDialog.ownerDocument.activeElement)) {
     confirmationDialog.focus({ preventScroll: true })
@@ -254,6 +268,12 @@ function focusConfirmation(event: Event) {
   confirmationDialog = dialog
   if (!confirmation.value || event.defaultPrevented) return
   event.preventDefault()
+  // The illustrated footer can be visible while the conditions are clipped.
+  const panel = illustrated.value && dialog.querySelector<HTMLElement>('[data-slot="contentWrapper"]')
+  if (panel && panel.scrollHeight > panel.clientHeight + 1) {
+    panel.focus({ preventScroll: true })
+    return
+  }
   const cancel = dialog.querySelector<HTMLElement>('[data-slot="cancel"]:not(:disabled)')
   // Keep the introduction visible and keyboard-scrollable when the actions start below the fold.
   const bounds = cancel?.getBoundingClientRect()
@@ -292,7 +312,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
   sheet: props.sheet,
   compact: !!confirmation.value,
   decision: !!decision.value,
-  expanded: !!confirmation.value && (hasRisk.value || actions.value.length > 2),
+  illustrated: illustrated.value,
+  expanded: !illustrated.value && !!confirmation.value && (hasRisk.value || actions.value.length > 2),
   warning: !!confirmation.value?.warning,
   useFooter: customFooter.value || !!confirmation.value
 }))
@@ -335,17 +356,21 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
           <div
             v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.body || !!slots.actions || !!confirmation"
             data-slot="contentWrapper"
-            :class="b24ui.contentWrapper({ class: props.b24ui?.contentWrapper })"
+            :tabindex="illustrated ? -1 : undefined"
+            :class="b24ui.contentWrapper({ class: props.b24ui?.contentWrapper, scrollbarThin: illustrated && !props.scrollable && Boolean(props.scrollbarThin) })"
           >
-            <div v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
+            <div v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions || (illustrated && !!slots.illustration)" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
               <slot name="header" :close="close">
                 <div
-                  v-if="props.title || !!slots.title || props.description || !!slots.description"
+                  v-if="props.title || !!slots.title || props.description || !!slots.description || (illustrated && !!slots.illustration)"
                   data-slot="wrapper"
                   :class="b24ui.wrapper({ class: props.b24ui?.wrapper })"
                 >
-                  <DialogTitle v-if="!props.title && !slots.title" />
-                  <DialogTitle v-else data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
+                  <div v-if="illustrated && slots.illustration" inert aria-hidden="true" data-slot="illustration" :class="b24ui.illustration({ class: props.b24ui?.illustration })">
+                    <slot name="illustration" />
+                  </div>
+                  <DialogTitle v-if="!illustrated && !props.title && !slots.title" />
+                  <DialogTitle v-else-if="props.title || slots.title" data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
                     <slot name="title">
                       {{ props.title }}
                     </slot>
@@ -401,7 +426,17 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
               <div v-if="slots.risk" data-slot="risk" :class="b24ui.risk({ class: props.b24ui?.risk })">
                 <slot name="risk" />
               </div>
-              <p v-if="decision?.error" role="alert" data-slot="error" :class="b24ui.error({ class: props.b24ui?.error })">
+              <div v-if="illustrated && slots.finePrint" data-slot="finePrint" :class="b24ui.finePrint({ class: props.b24ui?.finePrint })">
+                <slot name="finePrint" />
+              </div>
+              <p
+                v-if="decision?.error"
+                ref="decisionError"
+                role="alert"
+                :tabindex="illustrated ? -1 : undefined"
+                data-slot="error"
+                :class="b24ui.error({ class: props.b24ui?.error })"
+              >
                 {{ decision.error }}
               </p>
             </div>

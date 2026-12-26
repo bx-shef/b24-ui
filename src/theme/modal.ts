@@ -58,6 +58,8 @@ export default {
       'text-(--ui-color-base-1) wrap-anywhere',
       '[&_a]:underline [&_a]:underline-offset-2 [&_a]:font-medium'
     ].join(' '),
+    illustration: 'mb-4 flex justify-center w-full pointer-events-none [&>svg]:max-w-full',
+    finePrint: 'mt-5 text-center text-sm leading-normal text-(--ui-color-base-2)',
     error: 'mt-4 font-medium text-(--ui-color-base-1)',
     cancel: 'text-(--ui-color-base-2)!',
     close: '[--ui-btn-height:24px] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
@@ -66,6 +68,15 @@ export default {
     warning: {
       true: {
         content: 'bg-[linear-gradient(155deg,color-mix(in_srgb,var(--ui-color-accent-main-alert)_18%,transparent),transparent_48%)]'
+      }
+    },
+    illustrated: {
+      true: {
+        header: 'relative shrink-0 px-10 pt-7 pb-5 sm:px-12 pointer-coarse:px-14 sm:pointer-coarse:px-14',
+        wrapper: 'items-center text-center min-h-0 min-w-0',
+        close: 'absolute top-3 end-3',
+        title: 'w-full text-[22px] leading-tight text-balance',
+        body: 'mx-auto w-full max-w-[26rem] text-[15px] text-(--ui-color-base-1) leading-normal [&_a]:wrap-anywhere'
       }
     },
     expanded: {
@@ -138,6 +149,7 @@ export default {
     },
     scrollbarThin: {
       true: {
+        contentWrapper: 'scrollbar-thin',
         body: 'scrollbar-thin'
       }
     },
@@ -161,6 +173,7 @@ export default {
       compact: true,
       fullscreen: false,
       expanded: false,
+      illustrated: false,
       class: { content: 'max-w-[26rem]' }
     },
     {
@@ -169,10 +182,29 @@ export default {
       class: { content: 'max-w-3xl' }
     },
     {
+      illustrated: true,
+      fullscreen: false,
+      class: { content: 'max-w-[32rem]' }
+    },
+    {
+      illustrated: true,
+      scrollable: false,
+      class: {
+        contentWrapper: 'min-h-32 overflow-y-auto!',
+        body: 'flex-none overflow-visible!'
+      }
+    },
+    {
       decision: true,
+      illustrated: false,
       class: {
         contentWrapper: 'flex-none overflow-visible!',
-        body: 'flex-none overflow-visible!',
+        body: 'flex-none overflow-visible!'
+      }
+    },
+    {
+      decision: true,
+      class: {
         footer: 'flex justify-center items-stretch *:max-w-full *:shrink'
       }
     },
