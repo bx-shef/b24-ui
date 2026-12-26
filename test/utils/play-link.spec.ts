@@ -42,7 +42,7 @@ it('normalizes one legacy source root before checking duplicate file names', asy
 })
 
 it('keeps the full document at the limit on reload without generated metadata', async () => {
-  const entries = [['App.vue', 'x'.repeat(20000)], ['rows.ts', '']]
+  const entries = [['App.vue', '<template>' + 'x'.repeat(19979) + '</template>'], ['rows.ts', '']]
   const free = 32000 - JSON.stringify(['b24-play/1', entries]).length
   entries[1]![1] = 'y'.repeat(free)
   const project = Object.fromEntries(entries)
@@ -51,4 +51,38 @@ it('keeps the full document at the limit on reload without generated metadata', 
   expect(saved).toEqual(project)
   expect(writePlayLink(saved)).toBe(hash)
   expect(() => writePlayLink({ ...project, 'rows.ts': 'y'.repeat(free + 1) })).toThrow()
+})
+
+it.each([
+  'import "../missing.ts"', 'import "./Missing.vue"', 'export * from "https://example.invalid/lib"',
+  'import "constructor"', 'import "reka-ui"', 'import "vue/dist/vue.js"', 'import("./rows.ts")',
+  'import type { X } from "//example.invalid"', 'type T = import("external").T'
+])('checks even unused files on opening and sharing (%s)', async (source) => {
+  const map = { ...files, 'extra.ts': source }
+  await expect(readPlayLink(zipped(JSON.stringify(map)))).rejects.toThrow()
+  expect(() => writePlayLink(map)).toThrow()
+})
+
+it.each([
+  '<script src="external"></script>', '<template src="external" />',
+  '<template><button @click="import(denied)" /></template>', '<style>@import "x";</style>',
+  '<template>{{ import /* comment */ ("external") }}</template>',
+  '<template><img src="./missing.png" /></template>',
+  '<template><img srcset="/a.png 1x, ./b.png 2x" /></template>',
+  '<template><div /></template><style>.x { color: v-bind("import(external)") }</style>',
+  '<script setup>import "external"</script>'
+])('rejects external dependencies in SFC blocks (%s)', async (source) => {
+  const map = { ...files, 'Extra.vue': source }
+  await expect(readPlayLink(zipped(JSON.stringify(map)))).rejects.toThrow()
+  expect(() => writePlayLink(map)).toThrow()
+})
+
+it('allows documented packages, erased types and direct project files', async () => {
+  const map = { ...files, 'extra.ts': 'import type { X } from "reka-ui"\nimport "@internationalized/date"\nexport { default } from "./rows.ts"' }
+  expect(await readPlayLink(writePlayLink(map))).toBe('#' + Buffer.from(JSON.stringify(map)).toString('base64'))
+})
+
+it('keeps strings and properties containing the word import', async () => {
+  const map = { 'App.vue': `<template><div :title="ready ? 'import' : 'export'">{{ labels.import }} {{ 'import' }}</div></template>` }
+  expect(await readPlayLink(writePlayLink(map))).toBe('#' + Buffer.from(JSON.stringify(map)).toString('base64'))
 })

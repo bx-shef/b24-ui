@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 import type { SFCParseResult } from 'vue/compiler-sfc'
+import { knownDependency } from './playDependencies'
 import toolbar from './projects/ShortenSelection.vue.txt?raw'
 import actions from './projects/ai-actions.ts?raw'
 
@@ -67,6 +68,22 @@ export function companionState(files: Record<string, string>, installed: boolean
   return snapshot
 }
 
+// Vue and Babel expose different node shapes. Walk their children without
+// serializing source locations and comments on every keystroke.
+function visit(root: object, check: (node: any) => void) {
+  const pending = [root]
+  const visited = new Set<object>()
+  while (pending.length) {
+    const node = pending.pop()!
+    if (visited.has(node)) continue
+    visited.add(node)
+    check(node)
+    for (const [key, child] of Object.entries(node)) {
+      if (key !== 'loc' && child && typeof child === 'object') pending.push(child)
+    }
+  }
+}
+
 // Bound the dependency graph touched by this action. The REPL itself runs user code.
 export function checkProject(compiler: Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>, project: Record<string, string>) {
   const deny = () => {
@@ -77,20 +94,35 @@ export function checkProject(compiler: Pick<typeof import('vue/compiler-sfc'), '
     let scripts = [source]
     if (name.endsWith('.vue')) {
       const { descriptor: d, errors } = compiler.parse(source)
-      if (errors.length || d.customBlocks.length || [d.script, d.scriptSetup, d.template, ...d.styles].some(block => block?.src)
-        || d.styles.some(style => /@import/i.test(style.content))) deny()
+      if (errors.length || d.customBlocks.length || [d.script, d.scriptSetup, d.template, ...d.styles].some(block => block && Object.hasOwn(block.attrs, 'src'))
+        || d.styles.some(style => /@import/i.test(style.content))
+        || (d.template && ((d.template.lang && d.template.lang !== 'html') || !d.template.ast))) deny()
       scripts = [d.script, d.scriptSetup].flatMap(block => block ? [block.content] : [])
+      scripts.push(...d.cssVars.filter(expression => /\bimport\b/.test(expression)))
+      // Check decoded expressions, not prose or code samples in plain text.
+      if (d.template?.ast) {
+        visit(d.template.ast.children, (node) => {
+          // Vue can turn relative asset attributes into implicit ES imports.
+          if (node.type === 1 && ['img', 'source', 'video', 'image', 'use'].includes(node.tag)) {
+            for (const prop of node.props) {
+              if (prop.type !== 6 || !['src', 'poster', 'srcset', 'href', 'xlink:href'].includes(prop.name)) continue
+              if (/(?:^|,)\s*[.@~]/.test(prop.value?.content ?? '')) deny()
+            }
+          }
+          if (node?.type === 4 && !node.isStatic && /\bimport\b/.test(node.content)) scripts.push(node.content)
+        })
+      }
     }
     for (const script of scripts) {
       const ast = compiler.babelParse(script, { sourceType: 'module', plugins: ['typescript'] })
-      JSON.stringify(ast.program, (_key, node) => {
-        if (node?.type === 'Import' || node?.type === 'ImportExpression' || node?.type === 'TSImportEqualsDeclaration') deny()
+      visit(ast.program, (node) => {
+        if (node?.type === 'Import' || node?.type === 'ImportExpression' || node?.type === 'TSImportEqualsDeclaration' || node?.type === 'TSImportType') deny()
         if (['ImportDeclaration', 'ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node?.type) && node.source) {
           const path = node.source.value as string
-          if (!['vue', 'zod', '@tiptap/vue-3', '@bxshefby/b24ui-nuxt'].includes(path)
+          const typeOnly = node.importKind === 'type' || node.exportKind === 'type'
+          if (!knownDependency(path, typeOnly)
             && !(path.startsWith('./') && Object.hasOwn(project, path.slice(2)))) deny()
         }
-        return node
       })
     }
   }
