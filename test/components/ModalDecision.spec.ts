@@ -18,6 +18,8 @@ describe('Modal decisions', () => {
       props: { ...props, open: false, confirm },
       slots: {
         body: () => h('p', {
+          'data-slot': 'error',
+          'tabindex': -1,
           onVnodeMounted({ el }) {
             const panel = (el as HTMLElement).closest('[data-slot="contentWrapper"]')
             Object.defineProperty(panel, 'scrollHeight', { value: 900, configurable: true })

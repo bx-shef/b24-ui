@@ -242,9 +242,10 @@ function choose(action: DecisionAction, close: () => void) {
 
 // Disabling the focused button would otherwise move keyboard focus to the page.
 let confirmationDialog: HTMLElement | undefined
+const decisionError = ref<HTMLElement>()
 watch(() => decision.value?.error, (error) => {
   if (error && illustrated.value) {
-    const message = confirmationDialog?.querySelector<HTMLElement>('[data-slot="error"]')
+    const message = decisionError.value
     if (confirmationDialog && confirmationDialog.ownerDocument.activeElement === confirmationDialog) {
       message?.focus({ preventScroll: true })
     }
@@ -431,7 +432,14 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
               <div v-if="illustrated && slots.finePrint" data-slot="finePrint" :class="b24ui.finePrint({ class: props.b24ui?.finePrint })">
                 <slot name="finePrint" />
               </div>
-              <p v-if="decision?.error" role="alert" :tabindex="illustrated ? -1 : undefined" data-slot="error" :class="b24ui.error({ class: props.b24ui?.error })">
+              <p
+                v-if="decision?.error"
+                ref="decisionError"
+                role="alert"
+                :tabindex="illustrated ? -1 : undefined"
+                data-slot="error"
+                :class="b24ui.error({ class: props.b24ui?.error })"
+              >
                 {{ decision.error }}
               </p>
             </div>
