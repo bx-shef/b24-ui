@@ -125,8 +125,7 @@ export function referenceBounds(frame: Frame & { dimensions?: { width: number, h
 
 // Keep a narrow contract for a single action with an explicitly requested local result.
 // Never derive a command or a post-click message from screenshot text.
-export function cardFeedback(frame: Frame, prompt: string) {
-  if (frame.kind || frame.panelWidth || frame.missing || frame.uncertain || referenceBounds(frame)?.kind !== 'B24Card') return
+export function cardResult(prompt: string) {
   const match = /(?:^|[.!?]\s+)(?:после нажатия|по клику|при нажатии) (?:должно появиться|покажи|появляется|выведи) «([^«»\r\n]{1,160})»[.!]?$/iu.exec(prompt.trim())
   if (!match || !match[1]!.trim()) return
   const instructions = prompt.trim().slice(0, match.index).split(/[.!?]+/).map(part => part.trim()).filter(Boolean)
@@ -137,6 +136,15 @@ export function cardFeedback(frame: Frame, prompt: string) {
     const parts = instructions[1].slice(8).split(/,\s*| и /iu)
     if (parts.some(part => !/^(?:текст|подписи|положение|расположение|размеры|кнопку|заголовок|описание)$/iu.test(part))) return
   }
+  return match[1]
+}
+
+export const cardReaderHint = 'Сверяй только видимые части. Для простой карточки с одним действием используй kind other и роли строго по порядку: карточка (внешний контур без текста), заголовок, текст (по области на абзац), кнопка. Каждый прямоугольник содержимого внутри контура, координаты всего кадра. Не считай неизвестное поведение после нажатия неопределённостью видимого макета. Если есть другие элементы, перечисли их. При сомнениях в полноте видимого содержимого обязательно заполни uncertain.'
+
+export function cardFeedback(frame: Frame, prompt: string) {
+  if (frame.kind || frame.panelWidth || frame.missing || frame.uncertain || referenceBounds(frame)?.kind !== 'B24Card') return
+  const result = cardResult(prompt)
+  if (!result) return
   const outer = frame.regions.find(r => /^карточка$/i.test(r.role))!
   const parts = frame.regions.filter(r => !/^(?:карточка|фон)$/i.test(r.role))
   const title = parts.filter(r => /^заголовок$/i.test(r.role))
@@ -150,9 +158,9 @@ export function cardFeedback(frame: Frame, prompt: string) {
   const order = [...title, ...body, ...actions]
   if (order.some((r, index) => index && r.box[1]! < order[index - 1]!.box[1]! + order[index - 1]!.box[3]!)) return
   const texts = parts.map(r => r.text)
-  if (new Set(texts).size !== texts.length || texts.some(text => text.includes(match[1]!))) return
+  if (new Set(texts).size !== texts.length || texts.some(text => text.includes(result))) return
   const summary = outer.text
   const remaining = texts.reduce((text, part) => text.replace(part, ''), summary)
   if (/[\p{L}\p{N}]/u.test(remaining)) return
-  return { title: title[0]!.text, body: body.map(r => r.text), action: actions[0]!.text, result: match[1]! }
+  return { title: title[0]!.text, body: body.map(r => r.text), action: actions[0]!.text, result }
 }
