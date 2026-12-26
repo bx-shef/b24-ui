@@ -603,6 +603,14 @@ describe('Play assistant', () => {
       else expect(api[0].events).toContain('update:open')
       expect(api[tags.length].check).toContain('По умолчанию встроенной кнопки B24Alert нет')
       expect(api[tags.length].check).toContain('update:open со значением false')
+      const first = JSON.parse(String(provider.mock.calls[0]![1]!.body))
+      const docs = JSON.parse(first.messages[0].content.split('\n').at(-1))
+      const alert = docs.find((entry: { name: string }) => entry.name === 'B24Alert')
+      for (const hint of [alert.check, api[tags.length].check]) {
+        expect(hint).toContain('const visible = ref(true)')
+        expect(hint).toContain('<B24Alert v-if="visible" close @update:open="visible = $event" />')
+        expect(hint).toContain('Не связывай флаг с экземпляром')
+      }
     } finally {
       provider.mockRestore()
     }

@@ -9,6 +9,7 @@ import { exportDocument } from './projectDocument'
 import PlayNotice from './components/PlayNotice.vue'
 import PlayChat from './components/PlayChat.vue'
 import { prepareChange, preserveBadgeResults, proposeName, renameHeading, type Suggestion } from './playEditor'
+import { writePlayLink } from './playLink'
 import { describeExample } from './playExample'
 import PlayDevRequest from './components/PlayDevRequest.vue'
 import { ref, useTemplateRef, computed, nextTick, watch, watchEffect } from 'vue'
@@ -69,6 +70,7 @@ const builtinImportMap = computed(() => ({
   }
 }))
 
+const props = defineProps<{ initialState: string }>()
 const store = useStore(
   {
     sfcOptions: ref({ script: { inlineTemplate: false }, template: { compilerOptions: { nodeTransforms: [markTarget] } } }),
@@ -77,7 +79,7 @@ const store = useStore(
     showOutput: ref(new URLSearchParams(location.search).get('view') === 'preview'),
     outputMode: ref('preview')
   },
-  location.hash
+  props.initialState
 )
 
 const defaultCode = `<script setup lang="ts">
@@ -177,7 +179,7 @@ const state = reactive<Partial<Schema>>({
   </div>
 </template>`
 
-const hasInitialHash = !!location.hash
+const hasInitialHash = !!props.initialState
 
 if (!hasInitialHash) {
   store.setFiles({
@@ -188,21 +190,35 @@ if (!hasInitialHash) {
 const hasChanged = ref(hasInitialHash)
 
 const singleFile = computed(() => Object.keys(store.getFiles()).every(name => ['App.vue', 'tsconfig.json', 'import-map.json'].includes(name)))
+const currentHash = ref('')
+const shareError = ref(false)
+const copied = ref(false)
+let copiedTimer: ReturnType<typeof setTimeout>
 watchEffect(() => {
-  const serialized = store.serialize()
-  const isDefault = !hasInitialHash && singleFile.value && store.getFiles()['App.vue']?.trimEnd() === defaultCode.trimEnd()
-
-  hasChanged.value = !isDefault
+  const files = store.getFiles()
+  const isDefault = !hasInitialHash && singleFile.value && files['App.vue']?.trimEnd() === defaultCode.trimEnd()
+  copied.value = false
+  shareError.value = false
+  currentHash.value = ''
+  hasChanged.value = false
   if (isDefault) {
-    if (location.hash) {
-      history.replaceState({}, '', location.pathname)
-    }
+    if (location.hash) history.replaceState({}, '', location.pathname)
     return
   }
-  history.replaceState({}, '', serialized)
+  try {
+    checkImportMap(store.getImportMap(), builtinImportMap.value.imports)
+    delete files['tsconfig.json']
+    delete files['import-map.json']
+    const hash = writePlayLink(files)
+    if (location.hash !== hash) history.replaceState({}, '', hash)
+    currentHash.value = hash
+    hasChanged.value = true
+  } catch {
+    // Leave the last working address intact while the draft cannot be shared.
+    shareError.value = true
+  }
 })
 
-const { copy, copied } = useClipboard()
 const { copy: copyProject, copied: projectCopied } = useClipboard()
 const projectFiles = computed(() => Object.fromEntries(Object.entries(store.getFiles()).filter(([name]) => /\.(?:vue|ts)$/.test(name))))
 const linked = computed(() => Object.keys(projectFiles.value).length > 1)
@@ -319,8 +335,22 @@ function serializeProject() {
   return exportDocument(store.compiler, files)
 }
 
-function share() {
-  copy(location.href)
+async function share() {
+  try {
+    const hash = currentHash.value
+    if (!hash || location.hash !== hash) throw new Error('Адрес изменился.')
+    await navigator.clipboard.writeText(location.href)
+    if (hash !== currentHash.value) return
+    shareError.value = false
+    copied.value = true
+    clearTimeout(copiedTimer)
+    copiedTimer = setTimeout(() => {
+      copied.value = false
+    }, 1500)
+  } catch {
+    copied.value = false
+    shareError.value = true
+  }
 }
 
 // Mirror the auto-imports available in a real b24ui app so REPL code can call
@@ -372,6 +402,10 @@ const previewOptions = {
           <B24Button size="sm" label="Отмена" @click="picking = false" />
         </div>
         <PlayNotice v-else-if="chat.enabled" />
+        <div v-if="shareError" role="alert" class="flex items-center justify-center gap-2 p-2 text-sm">
+          {{ currentHash ? 'Не удалось скопировать ссылку. Проверьте доступ к буферу обмена.' : 'Адрес не отражает правки. До перезагрузки скопируйте каждый файл отдельно. Копия проекта включает только .vue и .ts.' }}
+          <B24Button size="sm" label="Закрыть" @click="shareError = false" />
+        </div>
         <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
           <template #left>
             <a href="../" target="_blank" rel="noopener" aria-label="Документация B24 UI" class="inline-flex size-11 items-center justify-center rounded-md">

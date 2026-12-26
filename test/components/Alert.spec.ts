@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { defineComponent, h, nextTick, ref } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import Alert from '../../src/runtime/components/Alert.vue'
@@ -38,6 +39,26 @@ describe('Alert', () => {
   it('does not render a built-in close button by default', async () => {
     const wrapper = await mountSuspended(Alert, { props })
     expect(wrapper.find('[data-slot="close"]').exists()).toBe(false)
+  })
+
+  it('lets the parent hide and reopen the alert with a boolean flag', async () => {
+    const visible = ref(true)
+    const parent = defineComponent(() => () => visible.value
+      ? h(Alert, {
+          'title': 'Alert',
+          'close': true,
+          'onUpdate:open': (value: boolean) => {
+            visible.value = value
+          }
+        })
+      : null)
+    const wrapper = await mountSuspended(parent)
+    await wrapper.get('[data-slot="close"]').trigger('click')
+    expect(visible.value).toBe(false)
+    expect(wrapper.findComponent(Alert).exists()).toBe(false)
+    visible.value = true
+    await nextTick()
+    expect(wrapper.getComponent(Alert).text()).toContain('Alert')
   })
 
   it('requests closing without hiding the alert itself', async () => {
