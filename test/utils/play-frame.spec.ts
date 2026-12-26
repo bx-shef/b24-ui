@@ -127,6 +127,16 @@ it('compares one matched region using only normalized geometry', () => {
   const measure = (regions: unknown[]) => observations([0, [[id, 0, 0, 0, 0]], regions], choices, 1100, 700)
   const region = [id, 20, 100, 960, 500]
   expect(compareReference(bounds, measure([region]))).toContain('2% / 10% / 96% / 50%')
+  const sized = referenceBounds({ ...frame, dimensions: { width: 1100, height: 700 } })
+  expect(compareReference(sized, measure([region]))).toContain('левее на 88 px, шире на 176 px')
+  expect(compareReference(sized, measure([[id, 100, 150, 800, 400]]))).toContain('ниже на 35 px, меньше по высоте на 70 px')
+  expect(compareReference(sized, measure([[id, 101, 100, 800, 500]]))).toContain('Содержимое не сравнивалось')
+  const shifted = measure([[id, 102, 100, 802, 500]])
+  expect(compareReference(sized, shifted)).toContain('правее на 2.2 px')
+  expect(compareReference(sized, shifted)).toContain('правая граница правее на 4.4 px')
+  expect(compareReference({ ...sized, width: 1000 }, { ...shifted, width: 1000 })).toContain('правая граница правее на 4 px')
+  expect(compareReference({ ...sized, width: 390 }, measure([region]))).toContain('того же размера')
+  expect(compareReference({ ...sized, width: 'private' }, measure([region]))).not.toMatch(/private|px/)
   expect(compareReference(bounds, measure([region, region]))).toContain('Не удалось')
   for (const wrong of [['old', 0, 1, 12, 19], [id, 0, 1, 'private', 100], [id, 600, 0, 500, 100]]) {
     expect(measure([wrong])).toMatchObject({ overflow: false })

@@ -680,13 +680,24 @@ async function send(question?: string) {
         }
         status.value = 'Код не изменён'
       }
-      const offer = playOffer(result.message)
+      // A read-only provider retry may have lost its draft. Keep the local
+      // template summary out of history and never turn it into instructions.
+      const missingContext = explain && !image.value && !focus && !!props.example?.tags.length
+        && /^(?:черновик пуст|не удалось разобрать пример|(?:пришлите|предоставьте) (?:исходный код|разметку))/i.test(result.message.trim())
+      if (missingContext) {
+        result.message = 'AI не удалось разобрать код. Проверка по шаблону в редакторе. ' + props.example!.summary
+        delete result.fix
+      }
+      const offer = missingContext ? undefined : playOffer(result.message)
       let nextOffer: Offer | undefined = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
       const promos = props.choices?.filter(t => t.component === 'B24PromoModal')
-      if (explain && audit && !image.value && !readOnly.value && !focus && promos?.length === 1 && !promos[0]?.repeated
-        && offer && /primary-label|secondary-label|@primary/i.test(result.message)
+      const proposed = offer && /primary-label|secondary-label|@primary/i.test(result.message)
         && /actions/i.test(offer) && !/только|кроме|оставить одну|не перенос/i.test(offer)
-        && (/(?:обе|две|2) кнопки/i.test(offer) || (/primary-label/i.test(offer) && /secondary-label/i.test(offer)))) {
+        && (/(?:обе|две|2) кнопки/i.test(offer) || (/primary-label/i.test(offer) && /secondary-label/i.test(offer)))
+      const checkActions = missingContext && /(?:обе|две|2)\s+кнопки|действия\s+(?:окна|модал|B24PromoModal)|primary-label.*secondary-label/i.test(text)
+        && !/только|кроме|не перенос|не меня|без правок/i.test(text)
+      if (explain && audit && !image.value && !readOnly.value && !focus && promos?.length === 1 && !promos[0]?.repeated
+        && (proposed || checkActions)) {
         const prepared = await props.prepare(before, { ops: [{ op: 'promoActions', component: 'B24PromoModal' }] }).catch(() => undefined)
         controller.signal.throwIfAborted()
         if (!props.synchronized() || props.code !== before || selected.value || candidate.value || picking.value) {
@@ -694,6 +705,10 @@ async function send(question?: string) {
           return
         }
         if (prepared && prepared !== before) {
+          if (checkActions) {
+            result.message += ' Атрибуты primary-label и secondary-label не создают кнопки B24PromoModal. Эти действия недоступны.'
+            if (prepared.split('@click="toast.add(').length > before.split('@click="toast.add(').length) result.message += ' Сейчас уведомление по этой кнопке не появится. При переносе сохранится локальный вызов toast.add.'
+          }
           const fix = 'Перенести обе подписи в кнопки #actions и сохранить локальные действия'
           nextOffer = { code: before, text: fix, artwork: false, prepared }
           result.message += '\n\nДоступная правка по команде «Исправь» — перенести обе кнопки в #actions с закрытием окна. Правка проверена компилятором.'
@@ -747,7 +762,7 @@ async function send(question?: string) {
         }
       }
       suggestion.value = nextOffer
-      messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources })
+      messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources, local: missingContext })
       break
     }
     if (!question) {

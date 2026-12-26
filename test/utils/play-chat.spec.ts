@@ -946,3 +946,47 @@ it.each(['invalid', 'unchanged', 'conflict', 'large', 'twice', 'limit', 'wide'])
     chat.unmount()
   }
 })
+
+it.each(['both', 'stale', 'negative', 'unrelated', 'unsupported', 'trigger'])('recovers from a missing audit draft using the current template (%s)', async (mode) => {
+  const { targets } = await import('../../playgrounds/repl/src/playTarget')
+  const before = `<script setup>const toast = useToast()</script>
+<template><B24Button @click="toast.add({ title: 'Другое' })" /><B24PromoModal title="Встреча" primary-label="Задачи" secondary-label="Позже" @primary="${mode === 'unsupported' ? 'save()' : 'toast.add({ title: \'Готово\' })'}"><B24Button label="Открыть" /></B24PromoModal></template>`
+  const chat = mountChat(before)
+  const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Не удалось разобрать пример: черновик пуст. Предоставьте разметку.' }))
+  const send = async (value: string) => {
+    await chat.get('textarea').setValue(value)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+  }
+  try {
+    await chat.setProps({
+      example: { summary: 'Локальный маркер 710', tags: ['B24PromoModal'], ideas: [] },
+      choices: targets(compiler.parse(before)),
+      prepare: async (code: string, edit: Parameters<typeof prepareChange>[2]) => prepareChange(compiler, code, edit),
+      onApply: (code: string) => chat.setProps({ code })
+    } as any)
+    await send(mode === 'trigger' ? 'Проверь контраст кнопки Открыть' : mode === 'unrelated' ? 'Проверь контраст' : mode === 'negative' ? 'Проверь обе кнопки без правок' : 'Проверь UX и API. Сработают ли обе кнопки и уведомление?')
+    expect(chat.text()).not.toContain('Предоставьте разметку')
+    expect(chat.text()).toContain('Проверка по шаблону')
+    expect(chat.emitted('apply')).toBeUndefined()
+    if (mode === 'stale') await chat.setProps({ code: before + '<!-- ручная правка -->' })
+    await send('Исправь')
+    if (mode === 'both') {
+      expect(chat.props('code')).toContain('#actions')
+      expect(chat.props('code')).toContain('toast.add({ title: \'Готово\' }); close()')
+      expect(chat.props('code')).toContain('label="Позже"')
+    } else expect(chat.emitted('apply')).toBeUndefined()
+    expect(provider).toHaveBeenCalledOnce()
+    if (mode === 'both') {
+      expect(chat.text()).toContain('сохранится локальный вызов toast.add')
+      provider.mockResolvedValueOnce(Response.json({ message: 'OK' }))
+      await send('Измени цвет кнопки')
+      expect(provider).toHaveBeenCalledTimes(2)
+      const { history } = JSON.parse(String(provider.mock.calls[1]![1]!.body))
+      expect(history).toContain('Исправь')
+      expect(history).not.toContain('Локальный маркер 710')
+    }
+  } finally {
+    chat.unmount()
+  }
+})

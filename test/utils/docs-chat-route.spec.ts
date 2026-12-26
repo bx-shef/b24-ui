@@ -879,6 +879,9 @@ describe('Play assistant', () => {
     try {
       const question = { ...input, code: '<template><B24Input /></template>', explain: true }
       expect(await play({ ...question, prompt: 'Проверь UX' })).toEqual(answer)
+      const audit = JSON.parse(String(provider.mock.calls[0]![1]!.body)).messages[0].content
+      expect(audit).toContain('B24Textarea Enter')
+      expect(audit).toContain('не дефект доступности')
       expect(await play({ ...question, prompt: 'Что это?' })).toEqual({ message: answer.message })
     } finally {
       provider.mockRestore()
