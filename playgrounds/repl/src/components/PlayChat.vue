@@ -10,7 +10,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean, filename?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ canStart?: (committed: () => boolean) => Promise<boolean>, proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean, filename?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, local?: boolean, sources?: { name: string, slug: string }[] }[]>([])
@@ -628,6 +628,7 @@ async function send(question?: string) {
             throw new Error('Для удаления метки нужен прямой запрос. Сохраните отображение результата.')
           }
           let after = await props.prepare(before, result, focus, undefined, protectNames(text))
+          let checked = true
           const reviewed: string[] = []
           if (response.headers.get('x-play-review') === '1' && !result.confirm) {
             reviewing.value = true
@@ -636,6 +637,7 @@ async function send(question?: string) {
               () => props.synchronized() && props.code === before,
               (code, change) => props.prepare(code, change, focus, before), props.draftTags)
             reviewing.value = false
+            checked = review.completed
             after = review.code
             reviewed.push(...review.targets)
             if (review.notes.length) result.message += '\n\nПроверка UX по коду\n' + review.notes.join('\n')
@@ -651,13 +653,19 @@ async function send(question?: string) {
             : undefined
           const bounds = image.value ? result.bounds : undo.value?.after === before ? undo.value.bounds : undefined
           const revision = { before, after, keep, restart, targets, task: text, bounds, measure: !!(bounds || audit || followUp || image.value || response.headers.get('x-play-review')) }
+          let committed = false
+          const firstBuild = restart && checked && result.code && !result.confirm && !focus && !followUp && props.initial
+            && !edits.ops && !edits.changes && !edits.append && /^(?:создай|собери|построй|build|create)\s/i.test(draft)
+            && !/(?:^|[^\p{L}])(?:не|пока|сначала|рядом|дополни|сохрани\s+(?:мою|текущую|старую|форму|код|пример)|черновик|подтвержд\p{L}*|без\s+(?:замен|прав|примен|измен)\p{L}*|draft|preview|only|before|beside|keep|not|don['’]t|without)(?!\p{L})|\?/iu.test(draft)
+            && await props.canStart?.(() => committed)
           if (controller.signal.aborted) return
           if (!props.synchronized() || props.code !== before) throw new Error('Код изменился. Повторите запрос.')
-          if (focus?.repeated || restart || result.confirm || (result.code && !props.initial) || edits.ops?.some(op => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
+          if (focus?.repeated || (restart && !firstBuild) || result.confirm || (result.code && !props.initial) || edits.ops?.some(op => ['remove', 'move', 'slot', 'convert', 'promoActions'].includes(op.op))) proposal.value = revision
           else {
             request.value = undefined
-            await apply(revision)
+            await apply(revision, 'edit', !!firstBuild)
             if (error.value) return
+            committed = !proposal.value && props.code === after
           }
           if (proposal.value) status.value = 'Изменение ожидает подтверждения'
           else if (revision.measure) {

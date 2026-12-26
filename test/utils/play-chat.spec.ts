@@ -249,6 +249,41 @@ it.each(['replacement', 'offer', 'reference'])('does not replay a rejected or mi
   }
 })
 
+it.each(['fresh', 'input', 'link', 'confirm', 'edit', 'defer', 'review failed', 'stale'])('limits first-build restart to an untouched starter (%s)', async (mode) => {
+  const chat = mountChat('before')
+  vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ message: 'Готово', code: 'after', confirm: mode === 'confirm' }, { headers: { 'x-play-review': '1' } }))
+    .mockResolvedValueOnce(mode === 'review failed' ? new Response('', { status: 502 }) : Response.json({ message: 'OK' }))
+  const canStart = vi.fn(async (_committed: () => boolean) => {
+    if (mode === 'stale') await chat.setProps({ code: 'manual' })
+    return mode !== 'input'
+  })
+  try {
+    await chat.setProps({
+      initial: mode !== 'link', compatible: () => false, canStart,
+      onApply: (code: string) => chat.setProps({ code })
+    } as any)
+    await chat.get('textarea').setValue(mode === 'edit' ? 'Измени заголовок' : mode === 'defer' ? 'Собери карточку, но пока не применяй' : 'Собери карточку')
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    if (mode === 'fresh') {
+      expect(chat.emitted('apply')).toEqual([['after']])
+      await chat.get('textarea').setValue('Верни как было')
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+      expect(chat.text()).toContain('Пример будет перезапущен')
+      expect(chat.emitted('apply')).toHaveLength(1)
+    } else {
+      expect(chat.emitted('apply')).toBeUndefined()
+      expect(chat.text()).toContain(mode === 'stale' ? 'Код изменился' : 'Пример будет перезапущен')
+    }
+    expect(canStart).toHaveBeenCalledTimes(['fresh', 'input', 'stale'].includes(mode) ? 1 : 0)
+    if (canStart.mock.calls.length) expect(canStart.mock.calls[0]![0]()).toBe(mode === 'fresh')
+  } finally {
+    chat.unmount()
+  }
+})
+
 it('warns before an operation which would restart the preview', async () => {
   const chat = mountChat('<template>До</template>')
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Поле', append: '<B24Input />' }))
