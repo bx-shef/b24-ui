@@ -454,6 +454,8 @@ function nameButton(compiler: Compiler, before: string, label: string, value: st
   return before.slice(0, pos) + ' aria-label="' + escaped + '"' + before.slice(pos)
 }
 
+export class UnchangedEdit extends Error {}
+
 export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit = false) {
   if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions' || op.attributes?.['aria-live']) && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Эту правку нужно выполнить отдельной операцией.')
   if (selected) {
@@ -488,7 +490,7 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
       ? prefix.slice(0, -2) + '>\n' + result.append + '\n</template>' + code.slice(end)
       : prefix + '\n' + result.append + '\n' + code.slice(end)
   }
-  if (code === before) throw new Error('В примере уже есть эти изменения.')
+  if (code === before) throw new UnchangedEdit('В примере уже есть эти изменения.')
   template(compiler, code)
   return code
 }
