@@ -25,7 +25,7 @@ items:
     repository: bx-shef/b24-ui-template-starter
     branch: main
     image: /assets/templates/business/starter.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/starter/tree/18e94548e88e95ad00f3d13c1450e3b7e22cd89d
       - https://github.com/bitrix24/starter-b24ui/tree/47045f3bc945dfb635df88b12446c8769bd5d925
@@ -53,7 +53,7 @@ items:
     repository: bx-shef/b24-ui-template-starter-vue
     branch: main
     image: /assets/templates/business/starter-vue.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643
       - https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a
@@ -79,7 +79,7 @@ items:
     repository: bx-shef/b24-ui-template-dashboard
     branch: main
     image: /assets/templates/business/dashboard.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/dashboard/tree/650397f9942e4fe37e9939a0991330d2f20c6e9f
       - https://github.com/bitrix24/templates-dashboard/tree/d28230dd16bfcefaa3796aa4baf56d606db7d896
@@ -105,7 +105,7 @@ items:
     repository: bx-shef/b24-ui-template-dashboard-vue
     branch: main
     image: /assets/templates/business/dashboard-vue.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/dashboard-vue/tree/abfe4e74024a8c539d82fd1b17bfe63048aa53ac
       - https://github.com/bitrix24/templates-dashboard-vue/tree/bf67397f0b9e33cfcba1d3670c0c9ba3f0e1f18b
@@ -131,7 +131,7 @@ items:
     repository: bx-shef/b24-ui-template-docs
     branch: main
     image: /assets/templates/business/docs.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/docs/tree/e77cb1f6b84dea880ea0d1d54b3b456f8e0920dc
     links:
@@ -151,7 +151,7 @@ items:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
       - 'Основное действие для проверки: перейти на /offers и отправить форму, затем убедиться, что появилось подтверждение.'
     image: /assets/templates/business/landing.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0
     links:
@@ -179,7 +179,7 @@ items:
     repository: bx-shef/b24-ui-template-saas
     branch: main
     image: /assets/templates/business/saas.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1
     links:
@@ -199,7 +199,7 @@ items:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/chat/tree/5ea0394a891e1f467e0664b2373187ae432a2a32
     links:
@@ -219,7 +219,7 @@ items:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: ввести свой вопрос и получить потоковый ответ на настроенном тестовом провайдере.'
     image: /assets/templates/business/chat-vue.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/chat-vue/tree/ce4ef47b8dab1018ea6716750a3c6e53e3767967
     links:
@@ -238,7 +238,7 @@ items:
     repository: bx-shef/b24-ui-template-calendar
     branch: main
     image: /assets/templates/business/calendar.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3
     links:
@@ -257,7 +257,7 @@ items:
     repository: bx-shef/b24-ui-template-editor
     branch: main
     image: /assets/templates/business/editor.webp
-    uiVersion: 3.1.0
+    uiVersion: 3.2.0
     sources:
       - https://github.com/nuxt-ui-templates/editor/tree/9289d6d8888cc2734b95875f5609f35eb4a389f2
     links:
