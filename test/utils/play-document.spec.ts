@@ -42,14 +42,14 @@ it('renders the selected file as literal text without replacing or serializing t
   const files = { 'App.vue': 'current' }
   const serialize = vi.fn(() => '')
   const panel = mount(PlayProjectFiles, {
-    props: { files, serialize },
+    props: { files, serialize, active: 'App.vue', editFile: () => true, commit: vi.fn() },
     global: { stubs: { Button: true, Badge: true, Modal: { template: '<section><slot name="body" /></section>' } } }
   })
   try {
     const source = '<button>Текст</button>'
     const bytes = encode([['App.vue', source]])
     const input = panel.get('input[type=file]')
-    Object.defineProperty(input.element, 'files', { value: [{ size: bytes.length, arrayBuffer: async () => bytes.buffer }] })
+    Object.defineProperty(input.element, 'files', { value: [{ name: 'play-project.json', size: bytes.length, arrayBuffer: async () => bytes.buffer }] })
     await input.trigger('change')
     await flushPromises()
     const pre = panel.get('pre').element
