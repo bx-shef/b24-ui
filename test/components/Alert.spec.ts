@@ -35,6 +35,11 @@ describe('Alert', () => {
     ['with close slot', { props: { ...props, close: true }, slots: { close: () => 'Close slot' } }]
   ])
 
+  it('does not render a built-in close button by default', async () => {
+    const wrapper = await mountSuspended(Alert, { props })
+    expect(wrapper.find('[data-slot="close"]').exists()).toBe(false)
+  })
+
   it('requests closing without hiding the alert itself', async () => {
     const wrapper = await mountSuspended(Alert, { props: { title: 'Alert', close: true } })
     await wrapper.get('[data-slot="close"]').trigger('click')
