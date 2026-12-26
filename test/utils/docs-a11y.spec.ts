@@ -70,7 +70,7 @@ describe('docs: доступность (#148)', () => {
     for (const label of ['Обязательные', 'Аналитические', 'Функциональные', 'Рекламные', 'Сохранить']) {
       expect(src).toContain(label)
     }
-    expect(src).toContain('var VERSION = \'1.4.0\'')
+    expect(src).toContain('var VERSION = \'1.4.1\'')
   })
 
   it('подсветка кода: светлая тема с достаточным контрастом, не material-theme-lighter', () => {
