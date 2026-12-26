@@ -951,6 +951,7 @@ it.each(['both', 'stale', 'negative', 'unrelated', 'unsupported', 'trigger'])('r
   const { targets } = await import('../../playgrounds/repl/src/playTarget')
   const before = `<script setup>const toast = useToast()</script>
 <template><B24Button @click="toast.add({ title: 'Другое' })" /><B24PromoModal title="Встреча" primary-label="Задачи" secondary-label="Позже" @primary="${mode === 'unsupported' ? 'save()' : 'toast.add({ title: \'Готово\' })'}"><B24Button label="Открыть" /></B24PromoModal></template>`
+  const measure = vi.spyOn(measurement, 'measurePreview').mockReturnValue(undefined)
   const chat = mountChat(before)
   const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Не удалось разобрать пример: черновик пуст. Предоставьте разметку.' }))
   const send = async (value: string) => {
@@ -970,6 +971,7 @@ it.each(['both', 'stale', 'negative', 'unrelated', 'unsupported', 'trigger'])('r
     expect(chat.text()).toContain('Проверка по шаблону')
     expect(chat.emitted('apply')).toBeUndefined()
     if (mode === 'stale') await chat.setProps({ code: before + '<!-- ручная правка -->' })
+    if (mode === 'both') vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     await send('Исправь')
     if (mode === 'both') {
       expect(chat.props('code')).toContain('#actions')
@@ -988,5 +990,14 @@ it.each(['both', 'stale', 'negative', 'unrelated', 'unsupported', 'trigger'])('r
     }
   } finally {
     chat.unmount()
+    if (mode === 'both') {
+      try {
+        measure.mockClear()
+        await vi.advanceTimersByTimeAsync(1200)
+        expect(measure).not.toHaveBeenCalled()
+      } finally {
+        vi.useRealTimers()
+      }
+    }
   }
 })

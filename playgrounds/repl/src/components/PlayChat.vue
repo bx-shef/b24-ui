@@ -125,7 +125,11 @@ async function pick() {
 const reviewing = ref(false)
 const request = shallowRef<AbortController>()
 const status = ref('')
-onBeforeUnmount(() => request.value?.abort())
+let disposed = false
+onBeforeUnmount(() => {
+  disposed = true
+  request.value?.abort()
+})
 
 type Direction = 'undo' | 'redo' | 'edit'
 async function apply(revision: Revision, direction: Direction = 'edit', confirmed = false) {
@@ -190,16 +194,16 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
 }
 const proposal = ref<Revision & { direction?: Direction }>()
 async function measureRevision(revision: Revision) {
-  if (props.code !== revision.after || !props.synchronized()) return
+  if (disposed || props.code !== revision.after || !props.synchronized()) return
   if (!props.choices?.length) return describeMeasurement(undefined)
   // Each target id includes the source revision. observations rejects a
   // previous render even when the component offsets did not change.
   const choices = props.choices
   for (const delay of [120, 350, 700]) {
     await new Promise(resolve => setTimeout(resolve, delay))
-    if (props.code !== revision.after || !props.synchronized()) return
+    if (disposed || props.code !== revision.after || !props.synchronized()) return
     const measured = await measurePreview(choices)
-    if (props.code !== revision.after || !props.synchronized()) return
+    if (disposed || props.code !== revision.after || !props.synchronized()) return
     if (measured) return [describeMeasurement(measured), compareReference(revision.bounds, measured)].filter(Boolean).join('\n')
   }
   return describeMeasurement(undefined)
