@@ -38,6 +38,7 @@ jq -n --arg sourceRepository "$source_repository" '{
   sourceRepository: $sourceRepository,
   sourceSha: env.SOURCE_SHA,
   runId: env.GITHUB_RUN_ID,
+  inputs: env.TEMPLATE_INPUTS,
   number: env.GITHUB_RUN_NUMBER,
   attempt: env.GITHUB_RUN_ATTEMPT,
   ga4: (env.TEMPLATES_GA4_ID // ""),

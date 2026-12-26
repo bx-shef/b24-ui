@@ -4,7 +4,9 @@ name: Template images
 # PR проверяет образы. Push в main публикует их с тегом сборки и тегом сервера :staging.
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '13,43 0-2,4-23 * * *'
+    - cron: '13 3 * * *'
+    - cron: '43 3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,6 +33,7 @@ jobs:
     outputs:
       matrix: ${{ steps.sources.outputs.matrix }}
       publish: ${{ steps.sources.outputs.publish }}
+      inputs: ${{ steps.sources.outputs.inputs }}
       checks: ${{ steps.sources.outputs.checks }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -40,6 +43,7 @@ jobs:
         id: sources
         env:
           GH_TOKEN: ${{ github.token }}
+          RECOVER_MISSING: ${{ github.event.schedule == '13 3 * * *' }}
         run: |
           set -euo pipefail
           npm install --no-save --no-package-lock --ignore-scripts --prefix deploy/templates yaml@2.9.0 >/dev/null
@@ -83,6 +87,7 @@ jobs:
         name: Build and smoke-test
         env:
           SITE: ${{ matrix.site }}
+          TEMPLATE_INPUTS: ${{ needs.sources.outputs.inputs }}
           SOURCE_REPOSITORY: ${{ matrix.repository }}
           SOURCE_SHA: ${{ matrix.sha }}
           TEMPLATES_GA4_ID: ${{ vars.TEMPLATES_GA4_ID }}

@@ -28,10 +28,17 @@ describe('public template checks', () => {
       return sha
     })
     expect(calls).toEqual(items.map(item => item.repository))
-    const live = async (site: string) => ({ template: site, sourceRepository: `bx-shef/b24-ui-template-${site}`, sourceSha: sha })
-    await expect(needsUpdate(rows, live)).resolves.toBe(false)
+    const live = async (site: string) => ({ template: site, sourceRepository: `bx-shef/b24-ui-template-${site}`, sourceSha: sha, runId: '1', inputs: 'current' })
+    await expect(needsUpdate(rows, 'current', live)).resolves.toBe(false)
+    await expect(needsUpdate(rows, 'changed', live)).resolves.toBe(true)
+    await expect(needsUpdate(rows, 'current', async (site: string) => ({
+      ...await live(site), runId: site === rows[0]!.site ? '2' : '1'
+    }))).resolves.toBe(true)
+    const unavailable = async (site: string) => site === rows[0]!.site ? null : live(site)
+    await expect(needsUpdate(rows, 'current', unavailable, false)).resolves.toBe(false)
+    await expect(needsUpdate(rows, 'current', unavailable, true)).resolves.toBe(true)
     rows[0]!.sha = 'b'.repeat(40)
-    await expect(needsUpdate(rows, live)).resolves.toBe(true)
+    await expect(needsUpdate(rows, 'current', live)).resolves.toBe(true)
   })
 
   it('rejects a demo URL on another host before deploy', async () => {

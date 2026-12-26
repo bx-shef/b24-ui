@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Каталог задаёт репозитории. Старт и сборка — только из main.
+import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { getPublicResponse, readPublicJson } from './public-response.mjs'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parse } from 'yaml'
+import { getPublicResponse, readPublicJson } from './public-response.mjs'
 
 const SHA = /^[0-9a-f]{40}$/
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -45,21 +46,29 @@ export function resolveTemplates(text, resolveHead = mainSha) {
   return templateSources(text).map(row => ({ ...row, sha: resolveHead(row.repository) }))
 }
 
-export async function needsUpdate(sources, read = async (site) => {
+function buildInputs() {
+  const tree = execFileSync('git', ['ls-tree', 'HEAD', '--', 'deploy/templates', 'docs/content/templates.yml', '.github/workflows/template-images.yml'])
+  return createHash('sha256').update(tree).digest('hex')
+}
+
+export async function needsUpdate(sources, inputs, read = async (site) => {
   const origin = `https://${site}.templates.bx-shef.by`
   const url = `${origin}/template-build.json`
   return readPublicJson(await getPublicResponse(url, origin), url)
-}) {
+}, recover = true) {
+  const runs = new Set()
   const results = await Promise.all(sources.map(async ({ site, repository, sha }) => {
     try {
       const build = await read(site)
-      return build.template !== site || build.sourceRepository !== repository || build.sourceSha !== sha
+      if (!build?.runId) throw new Error('Missing run ID')
+      runs.add(build.runId)
+      return build.inputs !== inputs || build.template !== site || build.sourceRepository !== repository || build.sourceSha !== sha
     } catch {
-      console.warn(`${site}: манифест недоступен, требуется повторная сборка`)
-      return true
+      process.stderr.write(`${site}: манифест недоступен\n`)
+      return recover
     }
   }))
-  return results.some(Boolean)
+  return runs.size > 1 || results.some(Boolean)
 }
 
 export function templatePublicChecks(text, sources) {
@@ -89,9 +98,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const file = process.argv[2] ?? 'docs/content/templates.yml'
   const text = readFileSync(file, 'utf-8')
   const sources = resolveTemplates(text)
-  const publish = process.env.GITHUB_EVENT_NAME !== 'schedule' || await needsUpdate(sources)
+  const inputs = buildInputs()
+  // A broken endpoint alone must not restart all services every half hour.
+  const recover = process.env.RECOVER_MISSING === 'true'
+  const publish = process.env.GITHUB_EVENT_NAME !== 'schedule' || await needsUpdate(sources, inputs, undefined, recover)
   const matrix = JSON.stringify(sources)
   const checks = JSON.stringify(templatePublicChecks(text, sources))
   console.log(matrix)
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nchecks=${checks}\npublish=${publish}\n`)
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nchecks=${checks}\npublish=${publish}\ninputs=${inputs}\n`)
 }
