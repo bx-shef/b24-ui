@@ -91,6 +91,29 @@ function label(value: unknown) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{', '&#123;').replaceAll('}', '&#125;')
 }
 
+export function renderFeedbackCard(card: { title: string, body: string[], action: string, result: string }) {
+  const code = `<script setup lang="ts">
+import { ref } from 'vue'
+const done = ref(false)
+</script>
+
+<template>
+  <div class="p-6">
+    <B24Card>
+      <template #header>
+        <h2 class="text-xl font-semibold">${label(card.title)}</h2>
+      </template>
+${card.body.map(text => `      <p class="mb-4">${label(text)}</p>`).join('\n')}
+      <B24Button label="${label(card.action)}" @click="done = true" />
+      <div role="status">
+        <p v-if="done" class="mt-3">${label(card.result)}</p>
+      </div>
+    </B24Card>
+  </div>
+</template>`
+  return { code, message: 'Собрана карточка с заголовком, описанием и кнопкой. После нажатия появится заданное сообщение. Действие локальное. Оформление приблизительное.' }
+}
+
 const colors = new Map([
   ['secondary', 'air-secondary-no-accent'],
   ['success', 'air-primary-success'],

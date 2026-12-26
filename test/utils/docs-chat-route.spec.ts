@@ -509,12 +509,14 @@ describe('Play assistant', () => {
       .mockResolvedValueOnce(reply(broken))
       .mockResolvedValueOnce(reply(JSON.stringify({ message, recipe: 'sidepanel', items: [] })))
     try {
-      await expect(play({ ...input, tags: ['B24Card'], explain: true })).resolves.toEqual({ message })
+      const sample = { width: 559, height: 755, rows: ['B24Button#0 covered'], overflow: false }
+      await expect(play({ ...input, tags: ['B24Card'], sample, explain: true })).resolves.toEqual({ message })
       expect(provider).toHaveBeenCalledTimes(2)
       const retry = JSON.parse(String(provider.mock.calls[1]![1]!.body))
       expect(retry).not.toHaveProperty('tools')
       expect(JSON.stringify(retry.messages)).not.toContain('currentApp')
-      expect(JSON.parse(retry.messages[1].content)).toMatchObject({ prompt: input.prompt, draft: broken, api: [{ name: 'B24Card' }] })
+      expect(retry.messages[0].content).toContain('не придумывай размеры')
+      expect(JSON.parse(retry.messages[1].content)).toMatchObject({ prompt: input.prompt, draft: broken, sample, api: [{ name: 'B24Card' }] })
     } finally {
       provider.mockRestore()
     }
@@ -891,6 +893,52 @@ describe('Play assistant', () => {
       expect(audit).toContain('B24Textarea Enter')
       expect(audit).toContain('не дефект доступности')
       expect(await play({ ...question, prompt: 'Что это?' })).toEqual({ message: answer.message })
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('keeps only numeric reference geometry and a surface kind on a frame audit retry', async () => {
+    const box = [10, 20, 750, 510]
+    const frame = { regions: [{ role: 'карточка', box, text: 'PrivateOCR' }] }
+    const reply = (content: string) => Response.json({ choices: [{ message: { content } }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(reply(JSON.stringify(frame)))
+      .mockResolvedValueOnce(reply('{'))
+      .mockResolvedValueOnce(reply('{"message":"OK"}'))
+    try {
+      await play({ ...input, initial: true, image, prompt: 'Проверь положение карточки' })
+      const retry = JSON.parse(String(provider.mock.calls[2]![1]!.body))
+      const content = retry.messages[1].content
+      expect(JSON.parse(content).referenceBox).toEqual({ kind: 'B24Card', box, width: 1, height: 1 })
+      expect(content).not.toMatch(/PrivateOCR|currentApp|data:image/)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it('lets the editor select a bounded card operation but keeps the action text outside the image', async () => {
+    const result = (data: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(data) } }] })
+    const frame = { regions: [
+      { role: 'карточка', box: [0, 0, 900, 800] },
+      { role: 'заголовок', text: 'Календарь', box: [20, 10, 500, 100] },
+      { role: 'текст', text: 'Начало в 10:00', box: [20, 200, 500, 100] },
+      { role: 'кнопка', text: 'Записаться', box: [20, 350, 300, 100] }
+    ] }
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(result(frame))
+      .mockResolvedValueOnce(result({ useFeedbackCard: true, extra: true }))
+      .mockResolvedValueOnce(result({ useFeedbackCard: true }))
+    try {
+      const built = await play({ ...input, initial: true, image, prompt: 'Собери экран. По клику покажи «Вы записаны».' })
+      expect(provider).toHaveBeenCalledTimes(3)
+      expect(JSON.parse(String(provider.mock.calls[2]![1]!.body)).messages.at(-1).content).toContain('useFeedbackCard')
+      expect(JSON.parse(String(provider.mock.calls[1]![1]!.body)).messages[0].content).toContain('useFeedbackCard')
+      expect(built.bounds.kind).toBe('B24Card')
+      expect(built.code).toContain('<B24Card>')
+      expect(built.code).toContain('Начало в 10:00')
+      expect(built.code).toContain('label="Записаться" @click="done = true"')
+      expect(built.code).toContain('v-if="done" class="mt-3">Вы записаны')
     } finally {
       provider.mockRestore()
     }
