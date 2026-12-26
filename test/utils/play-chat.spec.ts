@@ -1181,3 +1181,17 @@ it('keeps local extraction out of chat requests and waits for approval', async (
     chat.unmount()
   }
 })
+
+it.each(['Проверь отмену без отправки', 'Локально проверь отмену', 'Проверь локально отмену'])('does not send a private replay request as a general question %s', async (prompt) => {
+  const request = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected request'))
+  const chat = mountChat('<template><div /></template>')
+  try {
+    await chat.get('textarea').setValue(prompt)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(request).not.toHaveBeenCalled()
+    expect(chat.text()).toContain('Запрос не отправлен')
+  } finally {
+    chat.unmount()
+  }
+})

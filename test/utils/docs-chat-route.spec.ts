@@ -319,6 +319,20 @@ describe('Play assistant', () => {
   const input = { prompt: 'Окно', code: '<template />' }
   const image = 'data:image/jpeg;base64,' + Buffer.from('ffd8ffc0000b080001000101011100ffda0008010100003f0000ffd9', 'hex').toString('base64')
 
+  it('renders modal copy through the constrained illustrated route', async () => {
+    const content = JSON.stringify({ title: 'Удалить?', trigger: 'Открыть', label: 'Удалить', description: 'Необратимо', first: 'Раз', second: 'Два' })
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ choices: [{ message: { content } }] }))
+    try {
+      const response = await play({ ...input, initial: true, prompt: 'Собери иллюстрированное подтверждение удаления' })
+      expect(response.code).toContain('B24PageFeature')
+      expect(response.code).toContain('warning: true')
+      expect(response.code).not.toContain('B24PromoModal')
+      expect(response.confirm).toBe(true)
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('resolves only registered tags and repairs unsupported props using the real route', async () => {
     const { resolveCatalog } = await loadRoute('../../docs/server/utils/playDocs')
     const signal = new AbortController().signal
