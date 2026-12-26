@@ -1,6 +1,6 @@
 // No AI requests by default. A paid pass handles one fixed synthetic case at a time.
 import { strict as assert } from 'node:assert'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { deflateSync } from 'node:zlib'
@@ -15,7 +15,8 @@ const suite = process.env.PLAY_ACCEPTANCE === '1' ? [...journeys, ...additional,
 const cases = (id ? suite.filter(item => item.id === id) : suite).map(item =>
   mode === 'shot' && item.id === 'panel' ? { ...item, title: 'Профиль', panelHeading: true } : item
 )
-assert(cases.length && ['control', 'text', 'shot'].includes(mode))
+const screens = id === 'screens' && mode === 'control'
+assert(screens || (cases.length && ['control', 'text', 'shot'].includes(mode)))
 const negative = process.env.PLAY_NEGATIVE_CONTROL === '1'
 if (negative) assert(['task', 'chat'].includes(id) && mode === 'control', 'Use the task or chat control for the deliberate failure')
 const chain = process.env.PLAY_CHAIN === '1'
@@ -75,7 +76,7 @@ async function openDialog(frame, item) {
   }
 }
 
-async function inspect(page, item, capture = true) {
+async function previewFrame(page, width, height) {
   const frame = page.frameLocator('iframe').first()
   await frame.locator('#app > *').first().waitFor({ state: 'attached' })
   // Give the sandbox its reference viewport, independent of editor/chat width.
@@ -88,11 +89,16 @@ async function inspect(page, item, capture = true) {
       parent.style.zIndex = '999999'
     }
   })
-  await frame.locator('body').evaluate(async (body) => {
+  await frame.locator('body').evaluate(async (body, [w, h]) => {
     await body.ownerDocument.fonts.ready
     if (!getComputedStyle(body).getPropertyValue('--ui-font-family-primary')) throw new Error('Missing B24 UI styles')
-    if (innerWidth !== 1100 || innerHeight !== 700) throw new Error('Unexpected viewport')
-  })
+    if (innerWidth !== w || innerHeight !== h) throw new Error('Unexpected viewport')
+  }, [width, height])
+  return frame
+}
+
+async function inspect(page, item, capture = true) {
+  const frame = await previewFrame(page, 1100, 700)
   await openDialog(frame, item)
   await frame.locator('body').evaluate(async () => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
@@ -104,7 +110,71 @@ async function inspect(page, item, capture = true) {
   return shot
 }
 
+async function checkScreen(name, width, height) {
+  const code = readFileSync(new URL('../docs/server/play/' + name + '.vue.txt', import.meta.url), 'utf8')
+  const page = await open('?view=preview#' + deflateSync(JSON.stringify({ 'App.vue': code }), { level: 9 }).toString('base64'))
+  await page.setViewportSize({ width, height })
+  const frame = await previewFrame(page, width, height)
+  const office = name === 'office'
+  const button = label => frame.getByRole('button', { name: label, exact: true }).first()
+  const trigger = button(office ? 'Открыть' : 'Каталог')
+  await trigger.press('Enter')
+  const root = frame.locator(office ? '.office-window' : '.market-shell')
+  await root.waitFor()
+  const action = button(office ? 'Создать офис' : 'Создать приложение')
+  await action.waitFor()
+  await root.evaluate(async (el) => {
+    await el.ownerDocument.fonts.ready
+    await Promise.allSettled(el.getAnimations({ subtree: true }).filter(a => a.effect?.getComputedTiming().endTime < 1500).map(a => a.finished))
+  })
+  assert(await root.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1))
+  if (width === 996 || width === 1425) {
+    const rect = await root.boundingBox()
+    const cta = await action.boundingBox()
+    assert(Math.abs(rect.x - (office ? 12 : 318)) <= 4 && Math.abs(rect.y - (office ? 7 : 82)) <= 4, JSON.stringify(rect))
+    assert(Math.abs(cta.width - (office ? 148 : 184)) <= 8, JSON.stringify(cta))
+  }
+  if (office) {
+    await action.press('Enter')
+    await frame.getByText('Офис создан в примере').waitFor()
+  } else {
+    const search = button('Поиск')
+    const close = button('Закрыть')
+    assert(Math.abs((await search.boundingBox()).y - (await close.boundingBox()).y) < 2)
+    await action.press('Enter')
+    const input = root.locator('input').first()
+    await input.waitFor()
+    const field = await input.boundingBox()
+    const dismiss = await close.boundingBox()
+    assert(Math.abs(field.y + field.height / 2 - dismiss.y - dismiss.height / 2) < 3)
+    assert(field.x + field.width <= dismiss.x)
+    await input.fill('zzz')
+    await frame.getByText('Ничего не найдено').waitFor()
+    await button('Очистить поиск').press('Enter')
+    assert.equal(await input.inputValue(), '')
+    assert(await input.evaluate(el => el === el.ownerDocument.activeElement))
+    await button('Почта').waitFor()
+    await button('Календарь').waitFor()
+    await input.fill('Поч')
+    await button('Почта').press('Enter')
+    await button('Назад').press('Enter')
+    assert.equal(await input.inputValue(), 'Поч')
+    assert(await button('Почта').evaluate(el => el === el.ownerDocument.activeElement))
+    await close.press('Enter')
+  }
+  await root.waitFor({ state: 'hidden' })
+  await page.close()
+  console.log(name, width, 'layout and actions OK')
+}
+
 try {
+  if (screens) {
+    for (const name of ['office', 'catalog']) {
+      for (const [width, height] of [name === 'office' ? [996, 561] : [1425, 891], [320, 700], [390, 844], [1440, 900]]) {
+        await checkScreen(name, width, height)
+      }
+    }
+  }
   for (const item of cases) {
     if (negative) {
       const broken = id === 'chat'

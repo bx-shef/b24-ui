@@ -69,7 +69,7 @@ export function renderScreen(kind: keyof PlayScreens, screens: PlayScreens, raw:
     if (!Array.isArray(data.benefits) || data.benefits.length !== 3) throw new Error('Ожидаются три преимущества')
     const rows = data.benefits.map((row: unknown, i: number) => {
       if (!Array.isArray(row) || row.length !== 2) throw new Error('Нужна пара заголовок и описание')
-      return [['i-bx24-outline-home', 'i-bx24-outline-person-checks', 'i-bx24-outline-user-profile'][i], text(row[0], 48), text(row[1], 100)]
+      return [['i-bx24-outline-company', 'i-bx24-outline-person-checks', 'i-bx24-outline-user-profile'][i], text(row[0], 48), text(row[1], 100)]
     })
     code = code.replace(/const benefits = \[[\s\S]*?\n\]|title="Офисы"|label="Создать офис"/g, (match) => {
       if (match.startsWith('title')) return 'title="' + attribute(data.title, 40) + '"'
