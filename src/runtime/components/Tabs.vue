@@ -94,6 +94,7 @@ export type TabsSlots<T extends TabsItem = TabsItem> = {
 
 <script setup lang="ts" generic="T extends TabsItem">
 import { ref, computed } from 'vue'
+import { createReusableTemplate } from '@vueuse/core'
 import { TabsRoot, TabsList, TabsIndicator, TabsTrigger, TabsContent } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -127,6 +128,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.tabs || {}
   orientation: props.orientation
 }))
 
+const [DefineList, ReuseList] = createReusableTemplate()
+
 const triggersRef = ref<ComponentPublicInstance[]>([])
 
 function setTriggerRef(index: number, el: Element | ComponentPublicInstance | null) {
@@ -149,54 +152,59 @@ defineExpose({
     data-slot="root"
     :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
   >
-    <TabsList data-slot="list" :class="b24ui.list({ class: props.b24ui?.list })">
-      <TabsIndicator data-slot="indicator" :class="b24ui.indicator({ class: props.b24ui?.indicator })" />
+    <DefineList>
+      <TabsList data-slot="list" :class="b24ui.list({ class: props.b24ui?.list })">
+        <TabsIndicator data-slot="indicator" :class="b24ui.indicator({ class: props.b24ui?.indicator })" />
 
+        <TabsTrigger
+          v-for="(item, index) of props.items"
+          :key="get(item, props.valueKey as string) ?? index"
+          :ref="el => setTriggerRef(index, el)"
+          :value="get(item, props.valueKey as string) ?? String(index)"
+          :disabled="item.disabled"
+          data-slot="trigger"
+          :class="b24ui.trigger({ class: [props.b24ui?.trigger, item.b24ui?.trigger] })"
+        >
+          <slot name="leading" :item="item" :index="index" :b24ui="b24ui">
+            <Component
+              :is="safeIcon(item.icon)"
+              v-if="safeIcon(item.icon)"
+              data-slot="leadingIcon"
+              :class="b24ui.leadingIcon({ class: [props.b24ui?.leadingIcon, item.b24ui?.leadingIcon] })"
+            />
+            <B24Avatar
+              v-else-if="item.avatar"
+              :size="((item.b24ui?.leadingAvatarSize || props.b24ui?.leadingAvatarSize || b24ui.leadingAvatarSize()) as AvatarProps['size'])"
+              v-bind="item.avatar"
+              data-slot="leadingAvatar"
+              :class="b24ui.leadingAvatar({ class: [props.b24ui?.leadingAvatar, item.b24ui?.leadingAvatar] })"
+            />
+          </slot>
+
+          <span v-if="get(item, props.labelKey as string) || !!slots.default" data-slot="label" :class="b24ui.label({ class: [props.b24ui?.label, item.b24ui?.label] })">
+            <slot :item="item" :index="index">{{ get(item, props.labelKey as string) }}</slot>
+          </span>
+
+          <slot name="trailing" :item="item" :index="index" :b24ui="b24ui">
+            <B24Badge
+              v-if="item.badge || item.badge === 0"
+              color="air-primary"
+              :size="((item.b24ui?.trailingBadgeSize || props.b24ui?.trailingBadgeSize || b24ui.trailingBadgeSize()) as BadgeProps['size'])"
+              v-bind="(typeof item.badge === 'string' || typeof item.badge === 'number') ? { label: item.badge } : item.badge"
+              data-slot="trailingBadge"
+              :class="b24ui.trailingBadge({ class: [props.b24ui?.trailingBadge, item.b24ui?.trailingBadge] })"
+            />
+          </slot>
+        </TabsTrigger>
+      </TabsList>
+    </DefineList>
+
+    <div v-if="slots['list-leading'] || slots['list-trailing']" class="flex min-w-0 items-center gap-2" :class="props.orientation === 'vertical' ? 'flex-col' : 'w-full'">
       <slot name="list-leading" />
-
-      <TabsTrigger
-        v-for="(item, index) of props.items"
-        :key="get(item, props.valueKey as string) ?? index"
-        :ref="el => setTriggerRef(index, el)"
-        :value="get(item, props.valueKey as string) ?? String(index)"
-        :disabled="item.disabled"
-        data-slot="trigger"
-        :class="b24ui.trigger({ class: [props.b24ui?.trigger, item.b24ui?.trigger] })"
-      >
-        <slot name="leading" :item="item" :index="index" :b24ui="b24ui">
-          <Component
-            :is="safeIcon(item.icon)"
-            v-if="safeIcon(item.icon)"
-            data-slot="leadingIcon"
-            :class="b24ui.leadingIcon({ class: [props.b24ui?.leadingIcon, item.b24ui?.leadingIcon] })"
-          />
-          <B24Avatar
-            v-else-if="item.avatar"
-            :size="((item.b24ui?.leadingAvatarSize || props.b24ui?.leadingAvatarSize || b24ui.leadingAvatarSize()) as AvatarProps['size'])"
-            v-bind="item.avatar"
-            data-slot="leadingAvatar"
-            :class="b24ui.leadingAvatar({ class: [props.b24ui?.leadingAvatar, item.b24ui?.leadingAvatar] })"
-          />
-        </slot>
-
-        <span v-if="get(item, props.labelKey as string) || !!slots.default" data-slot="label" :class="b24ui.label({ class: [props.b24ui?.label, item.b24ui?.label] })">
-          <slot :item="item" :index="index">{{ get(item, props.labelKey as string) }}</slot>
-        </span>
-
-        <slot name="trailing" :item="item" :index="index" :b24ui="b24ui">
-          <B24Badge
-            v-if="item.badge || item.badge === 0"
-            color="air-primary"
-            :size="((item.b24ui?.trailingBadgeSize || props.b24ui?.trailingBadgeSize || b24ui.trailingBadgeSize()) as BadgeProps['size'])"
-            v-bind="(typeof item.badge === 'string' || typeof item.badge === 'number') ? { label: item.badge } : item.badge"
-            data-slot="trailingBadge"
-            :class="b24ui.trailingBadge({ class: [props.b24ui?.trailingBadge, item.b24ui?.trailingBadge] })"
-          />
-        </slot>
-      </TabsTrigger>
-
+      <ReuseList />
       <slot name="list-trailing" />
-    </TabsList>
+    </div>
+    <ReuseList v-else />
 
     <template v-if="!!props.content">
       <TabsContent

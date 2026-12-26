@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Ауыстыру'
     },
     selectMenu: {
+      clear: 'Таңдауды тазалау (Delete)',
       create: '"{label}" жасау',
       noData: 'Дерек жоқ',
       noMatch: 'Сәйкестіктер табылмады',

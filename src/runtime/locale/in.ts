@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'टॉगल करें'
     },
     selectMenu: {
+      clear: 'चयन हटाएँ (Delete)',
       create: '"{label}" बनाएँ',
       noData: 'कोई डेटा नहीं',
       noMatch: 'कोई मिलान नहीं मिला',

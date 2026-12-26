@@ -236,6 +236,8 @@ name: 'tabs-custom-slot-example'
 
 ### Слоты {#slots}
 
+Для кнопок рядом со вкладками используйте `#list-leading` и `#list-trailing`. Кнопки находятся за пределами `tablist`. К ним переходят клавишей Tab, между вкладками — стрелками.
+
 :component-slots
 
 ### События {#emits}

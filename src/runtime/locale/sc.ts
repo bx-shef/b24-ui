@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: '切换'
     },
     selectMenu: {
+      clear: '清除选择 (Delete)',
       create: '创建"{label}"',
       noData: '暂无数据',
       noMatch: '未找到匹配项',

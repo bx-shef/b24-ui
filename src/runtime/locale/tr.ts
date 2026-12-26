@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Aç/kapat'
     },
     selectMenu: {
+      clear: 'Seçimi temizle (Delete)',
       create: '"{label}" oluştur',
       noData: 'Veri yok',
       noMatch: 'Eşleşme bulunamadı',

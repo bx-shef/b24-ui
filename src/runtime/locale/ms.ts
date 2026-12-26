@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Togol'
     },
     selectMenu: {
+      clear: 'Kosongkan pilihan (Delete)',
       create: 'Cipta "{label}"',
       noData: 'Tiada data',
       noMatch: 'Tiada padanan ditemui',

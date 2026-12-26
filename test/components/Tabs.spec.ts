@@ -7,6 +7,19 @@ import theme from '#build/b24ui/tabs'
 import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
 
 describe('Tabs', () => {
+  it('keeps adjacent actions outside the tablist', async () => {
+    const wrapper = await mountSuspended(Tabs, {
+      attrs: { id: 'settings' },
+      props: { items: [{ label: 'One' }, { label: 'Two' }] },
+      slots: { 'list-leading': '<button>Before</button>', 'list-trailing': '<button>After</button>' }
+    })
+    expect(wrapper.get('[data-slot="root"]').attributes('id')).toBe('settings')
+    const list = wrapper.get('[role="tablist"]')
+    expect(list.findAll('button')).toHaveLength(2)
+    expect(list.element.previousElementSibling?.textContent).toBe('Before')
+    expect(list.element.nextElementSibling?.textContent).toBe('After')
+  })
+
   const variants = Object.keys(theme.variants.variant) as any
   const sizes = Object.keys(theme.variants.size) as any
 

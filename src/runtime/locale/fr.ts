@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Basculer'
     },
     selectMenu: {
+      clear: 'Effacer la sélection (Delete)',
       create: 'Créer "{label}"',
       noData: 'Aucune donnée',
       noMatch: 'Aucun résultat trouvé',

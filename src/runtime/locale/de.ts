@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Umschalten'
     },
     selectMenu: {
+      clear: 'Auswahl löschen (Delete)',
       create: '"{label}" erstellen',
       noData: 'Keine Daten',
       noMatch: 'Keine Übereinstimmungen gefunden',

@@ -305,7 +305,8 @@ const props = useComponentProps<SelectMenuProps<T, VK, M, Mod, C>>('selectMenu',
 
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
-const { t } = useLocale()
+const { t, locale } = useLocale()
+const clearHint = computed(() => locale.value.messages.selectMenu?.clear ?? 'Clear selection (Delete)')
 const appConfig = useAppConfig() as SelectMenu['AppConfig']
 const { filterGroups } = useFilter()
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'unmountOnHide', 'by'], emits)
@@ -454,6 +455,7 @@ const createItem = computed(() => {
 })
 const createItemPosition = computed(() => typeof props.createItem === 'object' ? props.createItem.position : 'bottom')
 
+const clearRef = useTemplateRef('clearRef')
 const triggerRef = useTemplateRef('triggerRef')
 
 function autoFocus() {
@@ -603,6 +605,25 @@ function isModelValueEmpty(modelValue: ApplyModifiers<GetModelValue<T, VK, M, Ex
     return modelValue.length === 0
   }
   return modelValue === undefined || modelValue === null || modelValue === ''
+}
+
+function canClear(value: unknown) {
+  return !!props.clear && !disabled.value && !isModelValueEmpty(value as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)
+}
+
+// Use the existing cancel control so Reka handles single and multiple values identically to a click.
+function onClearKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Delete' || event.defaultPrevented || event.isComposing || event.repeat
+    || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.target !== event.currentTarget || disabled.value) {
+    return
+  }
+
+  const cancel = clearRef.value?.$el as HTMLElement | undefined
+  if (cancel) {
+    event.preventDefault()
+    event.stopPropagation()
+    cancel.click()
+  }
 }
 
 function onClear() {
@@ -840,8 +861,11 @@ defineExpose({
           data-slot="base"
           :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"
           tabindex="0"
+          :aria-keyshortcuts="(!slots.trailing || clearRef) && canClear(modelValue) ? 'Delete' : undefined"
+          :aria-description="(!slots.trailing || clearRef) && canClear(modelValue) ? clearHint : undefined"
           v-bind="{ 'aria-label': undefined, ...omitUnsafeAttrs($attrs), ...ariaAttrs }"
           :aria-controls="listboxId"
+          @keydown="!open && canClear(modelValue) && onClearKeydown($event)"
           @keydown.down="onTriggerKeydown"
           @keydown.up="onTriggerKeydown"
         >
@@ -892,13 +916,15 @@ defineExpose({
 
           <span v-if="isTrailing || !!slots.trailing || !!props.clear" data-slot="trailing" :class="b24ui.trailing({ class: props.b24ui?.trailing })">
             <slot name="trailing" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('trailing', modelValue)" :open="open" :b24ui="b24ui">
-              <ComboboxCancel v-if="!!props.clear && !disabled && !isModelValueEmpty(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" as-child>
+              <ComboboxCancel v-if="canClear(modelValue)" as-child>
                 <B24Button
+                  ref="clearRef"
                   as="span"
                   :icon="props.clearIcon || icons.close"
                   :size="selectSize"
                   color="air-tertiary-no-accent"
                   tabindex="-1"
+                  :title="clearHint"
                   v-bind="clearProps"
                   data-slot="trailingClear"
                   :class="b24ui.trailingClear({ class: props.b24ui?.trailingClear })"
