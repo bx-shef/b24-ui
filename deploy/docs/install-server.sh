@@ -19,7 +19,7 @@
 # чужие правки файла остаются. Копия всего файла (.backup-default.conf.<время>) — страховка для ручного
 # восстановления, автоматически поверх файла не кладётся. nginx -t — перед каждым reload.
 #
-# Тома b24-ui_html и b24-ui_certs принадлежат прокси. У сайта свой проект compose (b24-ui-docs) без томов,
+# Тома b24-ui_html и b24-ui_certs принадлежат прокси. У сайта свой проект compose (b24-ui-docs) с отдельным томом отзывов,
 # поэтому его up/down их не задевает. НИКОГДА не запускайте `docker compose down -v` и `docker volume rm` для них.
 #
 # Запуск (от пользователя bitrix, с доступом к docker):
@@ -195,7 +195,12 @@ services:
     container_name: b24-ui-docs
     expose:
       - "3000"
+    volumes:
+      - feedback-state:/feedback
     environment:
+      FEEDBACK_GITHUB_REPOSITORY: ${FEEDBACK_GITHUB_REPOSITORY:-}
+      FEEDBACK_GITHUB_TOKEN: ${FEEDBACK_GITHUB_TOKEN:-}
+      FEEDBACK_ENABLED: ${FEEDBACK_ENABLED:-false}
       NUXT_DEEPSEEK_API_KEY: ${NUXT_DEEPSEEK_API_KEY:-}
       NUXT_DEEPSEEK_MODEL: ${NUXT_DEEPSEEK_MODEL:-deepseek-chat}
       NUXT_PLAY_AI_ENABLED: ${NUXT_PLAY_AI_ENABLED:-true}
@@ -230,6 +235,9 @@ services:
       - proxy-net
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
+
+volumes:
+  feedback-state:
 
 networks:
   proxy-net:

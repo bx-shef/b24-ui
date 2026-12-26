@@ -76,9 +76,11 @@ describe('docs install-server.sh', () => {
     expect(code).not.toMatch(/compose[^\n]* down( |$)/m)
     expect(code).not.toMatch(/volume (rm|prune)/)
     expect(code).not.toMatch(/--remove-orphans/)
-    // у сайта в compose нет своих томов: b24-ui_html / b24-ui_certs принадлежат прокси
+    // Only the isolated feedback ledger is mounted. The proxy volumes remain untouched.
     const compose = script.slice(script.indexOf('<<\'EOF\''), script.indexOf('\nEOF\n'))
-    expect(compose).not.toMatch(/^volumes:/m)
+    expect(compose).toContain('\nvolumes:\n  feedback-state:\n\nnetworks:')
+    expect(compose).toContain('      - feedback-state:/feedback')
+    expect(compose).not.toMatch(/b24-ui_(html|certs)/)
     expect(compose).not.toContain('VIRTUAL_HOST')
     expect(compose).toContain('com.centurylinklabs.watchtower.enable=true')
   })
