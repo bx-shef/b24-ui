@@ -5,6 +5,7 @@ import type { Suggestion } from './playEditor'
 // the last compilable draft, and no intermediate revision enters undo history.
 export async function reviewDraft(initial: string, task: string, signal: AbortSignal, current: () => boolean, prepare: (code: string, change: Suggestion) => Promise<string>, draftTags?: (code: string) => string[]) {
   let code = initial
+  let completed = false
   const notes: string[] = []
   const targets: string[] = []
   for (let step = 0; step < 2; step++) {
@@ -22,7 +23,10 @@ export async function reviewDraft(initial: string, task: string, signal: AbortSi
       if (signal.aborted || !current()) break
       if (typeof result.message !== 'string') throw new Error('Invalid review')
       notes.push(result.message)
-      if (!result.ops?.length) break
+      if (result.ops === undefined || (Array.isArray(result.ops) && !result.ops.length)) {
+        completed = true
+        break
+      }
       if (step) {
         notes.push('Остались замечания. Лимит автоматических исправлений исчерпан.')
         break
@@ -36,5 +40,5 @@ export async function reviewDraft(initial: string, task: string, signal: AbortSi
       break
     }
   }
-  return { code, targets, notes }
+  return { code, targets, notes, completed }
 }

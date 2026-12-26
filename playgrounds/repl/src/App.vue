@@ -1,6 +1,7 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
 import { type CompanionEdit, checkCompanion, actionFiles, checkImportMap, checkProject, companionState, withEditorAction } from './playProject'
+import { installStarter, untouchedStarter } from './playStarter'
 import { installMeasure } from './playMeasure'
 import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
@@ -181,10 +182,18 @@ const state = reactive<Partial<Schema>>({
 
 const hasInitialHash = !!props.initialState
 
+// Arm only after the REPL has replaced its welcome file and installed the import map.
+// Any later file change (including config edits and undo) permanently disarms it.
+const starter = ref(false)
+watch(() => starter.value && store.getFiles(), (_, previous) => {
+  if (previous) starter.value = false
+}, { flush: 'sync' })
 if (!hasInitialHash) {
   store.setFiles({
     'src/App.vue': defaultCode
-  }, 'src/App.vue')
+  }, 'src/App.vue').then(() => {
+    starter.value = true
+  })
 }
 
 const hasChanged = ref(hasInitialHash)
@@ -237,6 +246,9 @@ useEventListener(window, 'keydown', (event) => {
   }
 })
 const code = computed(() => store.files[store.mainFile]?.code ?? '')
+async function canStart(committed: () => boolean) {
+  return starter.value && await untouchedStarter(committed) && starter.value && synchronized() && code.value === defaultCode
+}
 const picking = ref(false)
 const choices = computed(() => code.value.length <= 20000 ? targets(store.compiler.parse(code.value)) : [])
 const example = computed(() => open.value && code.value.length <= 20000 ? describeExample(store.compiler.parse(code.value)) : undefined)
@@ -376,6 +388,7 @@ function initPreviewStorage() {
 
 const previewOptions = {
   headHTML: [
+    ...(!hasInitialHash ? [`<script>(${installStarter.toString()})()<\/script>`] : []),
     `<script>(${installMeasure.toString()})()<\/script>`,
     `<script>(${installPicker.toString()})()<\/script>`,
     `<script>(${initPreviewStorage.toString()})()<\/script>`,
@@ -527,6 +540,7 @@ const previewOptions = {
         :commit-companion="commitCompanion"
         :draft-tags="source => describeExample(store.compiler.parse(source))?.tags ?? []"
         :compatible="hot.compatible"
+        :can-start="canStart"
         :synchronized="synchronized"
         :initial="!hasInitialHash && singleFile && code === defaultCode"
         :vision="chat.vision"
