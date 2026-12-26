@@ -88,7 +88,9 @@ export function claimFeedback(directory: string) {
   }
 }
 
-async function connect(send: typeof fetch) {
+type Transport = (url: string, options: RequestInit) => Promise<Response>
+
+async function connect(send: Transport) {
   const headers: Record<string, string> = { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' }
   async function call(method: string, params: object, id?: number) {
     const response = await send(endpoint, {
@@ -129,7 +131,7 @@ async function connect(send: typeof fetch) {
   return { call, target, source }
 }
 
-export function createPlayFeedback(send: typeof fetch = (...args) => fetch(...args), claim = claimFeedback('/feedback')) {
+export function createPlayFeedback(send: Transport = (url, options) => fetch(url, options), claim = claimFeedback('/feedback')) {
   // A single outstanding job and at most one report per observation
   // in this server process. Never retry an unknown outcome with a new ID.
   const seen = new Set<Observation>()
