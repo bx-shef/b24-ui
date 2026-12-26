@@ -246,6 +246,14 @@ function synchronized() {
   return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
 }
 
+async function compileReplay(source: string) {
+  const file = new File('src/Replay.vue', source)
+  const draft = { ...store, errors: [], files: { [file.filename]: file } }
+  const errors = await compileFile(draft, file)
+  if (errors.length || draft.errors.length) throw new Error('Не удалось собрать копию для проверки.')
+  return file.compiled.js
+}
+
 async function prepare(before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit = false, filename?: string) {
   const next = prepareChange(store.compiler, before, result, selected, reviewBase, audit)
   // Compile with the same virtual files, script options and styles as the editor.
@@ -599,6 +607,7 @@ const previewOptions = {
         :code="code"
         :example="example"
         :prepare="prepare"
+        :compile-replay="compileReplay"
         :propose-name="(source, fix) => proposeName(store.compiler, source, fix)"
         :preserve-results="(before, after) => preserveBadgeResults(store.compiler, before, after)"
         :rename-heading="(code, request) => renameHeading(store.compiler, code, request)"

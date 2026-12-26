@@ -1,3 +1,4 @@
+import { confirmationCopy } from './confirmationEdit'
 import type { Target } from './playTarget'
 import type { Operation } from '../../../docs/server/utils/playCatalog'
 
@@ -515,6 +516,10 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
     code = block.content === '' && prefix.endsWith('/>')
       ? prefix.slice(0, -2) + '>\n' + result.append + '\n</template>' + code.slice(end)
       : prefix + '\n' + result.append + '\n' + code.slice(end)
+  }
+  const confirmation = confirmationCopy(before)
+  if (confirmation) {
+    if (confirmationCopy(code)?.shape !== confirmation.shape) throw new Error('Сохраните сценарий подтверждения, обработчики, состояние и слоты. Меняйте только текст title, description или label.')
   }
   if (code === before) throw new UnchangedEdit('В примере уже есть эти изменения.')
   template(compiler, code)

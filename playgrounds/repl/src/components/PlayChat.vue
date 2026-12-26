@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { changeConfirmation } from '../confirmationEdit'
+import { replay, replayKind, replayRequest } from '../actionReplay'
 import { PartRenderError, planTask, projectTask } from '../projectAgent'
 import { type Extraction, extractionRequest } from '../playExtract'
-import { type Batch, batchRequest, prepareBatch } from '../playBatch'
+import { type Batch, batchRequest, prepareBatch, privateRequest } from '../playBatch'
 import { type CompanionEdit, companionRequest, companionSnapshot, projectSnapshot, wantsEditorAction } from '../playProject'
 import { auditFrame } from '../../../../docs/utils/frameIntent'
 import { compareReference, describeMeasurement, measurePreview } from '../playMeasure'
@@ -13,20 +15,21 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ canStart?: (committed: () => boolean) => Promise<boolean>, proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, planExtraction?: (task: Extraction) => Batch, checkBatchSource?: () => void, commitBatch?: (batch: Batch, undo: boolean, preview?: boolean) => Promise<void>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean, filename?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { standalonePromo?: boolean, promo?: string, tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ compileReplay?: (source: string) => Promise<string>, canStart?: (committed: () => boolean) => Promise<boolean>, proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, planExtraction?: (task: Extraction) => Batch, checkBatchSource?: () => void, commitBatch?: (batch: Batch, undo: boolean, preview?: boolean) => Promise<void>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean, filename?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { standalonePromo?: boolean, promo?: string, tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, local?: boolean, sources?: { name: string, slug: string }[] }[]>([])
 const log = useTemplateRef('log')
 const picker = useTemplateRef('picker')
 const prompt = ref('')
+const scenario = computed(() => replayRequest(prompt.value.trim()))
 const operation = computed(() => projectTask(prompt.value))
 const extraction = computed(() => extractionRequest(prompt.value))
 const plan = computed(() => batchRequest(prompt.value))
 const namedFile = computed(() => companionRequest(prompt.value))
 const filePrefix = computed(() => /^в\s+(?:\S*\.[a-z0-9]+(?:[,:?\s]|$)|\S*[/\\]|\S*\.vue|\S*\.ts)/i.test(prompt.value.trim()))
 const listFiles = computed(() => !image.value && !!props.project && /^(?:покажи |какие )?файлы проекта[?.!]?$/i.test(prompt.value.trim()))
-const scopedDraft = computed(() => operation.value !== undefined || extraction.value !== undefined || !!plan.value || !!namedFile.value || filePrefix.value || listFiles.value)
+const scopedDraft = computed(() => !!scenario.value || operation.value !== undefined || extraction.value !== undefined || !!plan.value || !!namedFile.value || filePrefix.value || listFiles.value)
 const otherFiles = computed(() => Object.keys(props.project ?? {}).filter(name => name !== 'App.vue' && name.endsWith('.vue')))
 const readOnly = ref(false)
 const image = ref('')
@@ -464,9 +467,45 @@ async function send(question?: string) {
   error.value = ''
   try {
     if (!followUp) suggestion.value = undefined
+    if (!question && scenario.value) {
+      if (image.value || focus || !props.compileReplay) {
+        error.value = 'Выберите весь пример без изображения.'
+        return
+      }
+      const run = scenario.value
+      status.value = 'Проверяю действие на отдельной копии App.vue'
+      try {
+        const passed = await replay(before, run, props.compileReplay, controller.signal)
+        if (!props.synchronized() || props.code !== before || controller.signal.aborted) throw new Error('Проверку прервали или изменили код. Повторите проверку.')
+        const result = run.action === 'cancel' ? 'Окно закрылось без подтверждения.' : run.action === 'confirm' ? 'Окно закрылось после подтверждения.' : 'После нажатия появился ожидаемый текст.'
+        messages.value.push({ user: true, text, local: true }, { user: false, local: true, text: passed ? 'Проверил на отдельной копии. ' + result : 'Действие на копии не дало ожидаемого результата. Проверьте условие и обработчик.' })
+        prompt.value = ''
+      } catch (cause) {
+        if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : 'Не удалось проверить действие.'
+      } finally {
+        status.value = ''
+      }
+      return
+    }
+    if (!question && !focus && !image.value && !explain && !followUp) {
+      const replacement = changeConfirmation(before, text)
+      if (replacement) {
+        const after = await props.prepare(before, { code: replacement })
+        if (controller.signal.aborted) return
+        await apply({ before, after, task: text, restart: props.compatible?.(before, after) === false })
+        if (error.value) return
+        messages.value.push({ user: true, text, local: true }, { user: false, text: 'Изменение текста проверено. Обработчики и состояние в коде сохранены.', local: true })
+        prompt.value = ''
+        return
+      }
+    }
+    if (!question && /провер/iu.test(text) && privateRequest(text)) {
+      error.value = 'Запрос не отправлен. Напишите «Проверь отмену», «Проверь подтверждение» или «Проверь кнопку «Показать»: Весна».'
+      return
+    }
     if (!question && operation.value !== undefined && !localAction) {
       if (!operation.value || !props.project || !props.commitBatch || image.value || explain || focus || followUp) {
-        error.value = 'Укажите одну операцию в режиме «Изменить» для всего проекта. Например, «Создай Banner.vue: уведомление об успехе». Запрос не отправлен.'
+        error.value = 'Укажите одну операцию в режиме «Изменить» для всего проекта. Например, «Создай Banner.vue: уведомление об успехе» или «В data.ts замени «Весна» на «Лето»». Запрос не отправлен.'
         return
       }
       const snapshot = projectSnapshot(props.project)
@@ -491,7 +530,7 @@ async function send(question?: string) {
     }
     if (!question && listFiles.value && props.project) {
       const names = Object.keys(props.project).sort()
-      messages.value.push({ user: true, text, local: true }, { user: false, text: names.join(' · ') + '\n\nЧтобы разделить пример, напишите «Вынеси экран в Companies.vue и данные companies в data.ts». Замените companies именем константы из App.vue.', local: true })
+      messages.value.push({ user: true, text, local: true }, { user: false, text: names.join(' · ') + '\n\nЧтобы разделить пример, напишите «Вынеси экран в Companies.vue и данные companies в data.ts». Замените companies именем константы из App.vue. Для одного блока — «Вынеси section в List.vue». Для правки данных — «В data.ts замени «Весна» на «Лето»».', local: true })
       status.value = 'Список файлов получен локально'
       prompt.value = ''
       return
@@ -757,6 +796,27 @@ async function send(question?: string) {
             throw new Error('Для удаления метки нужен прямой запрос. Сохраните отображение результата.')
           }
           let after = await props.prepare(before, result, focus, undefined, protectNames(text))
+          if (result.checkConfirmation) {
+            if (!props.compileReplay || !result.code || !result.confirm || replayKind(after, { action: 'cancel' }) !== 'generated') {
+              error.value = 'Не удалось распознать сценарий подтверждения. Текущий пример сохранён.'
+              return
+            }
+            status.value = 'Проверяю отмену и подтверждение в отдельных копиях'
+            try {
+              const cancel = await replay(after, { action: 'cancel' }, props.compileReplay, controller.signal)
+              const confirm = cancel && await replay(after, { action: 'confirm' }, props.compileReplay, controller.signal)
+              if (!confirm) {
+                error.value = cancel ? 'Подтверждение не сработало. Пример сохранён.' : 'Отмена не прошла проверку. Пример сохранён.'
+                return
+              }
+              result.message += ' В отдельных копиях проверил отмену и подтверждение.'
+            } catch {
+              if (!controller.signal.aborted) error.value = 'Не удалось проверить действия. Текущий пример сохранён.'
+              return
+            } finally {
+              status.value = ''
+            }
+          }
           let checked = true
           const reviewed: string[] = []
           if (response.headers.get('x-play-review') === '1' && !result.confirm) {
@@ -1183,7 +1243,10 @@ async function send(question?: string) {
         </div>
       </template>
     </B24ChatPrompt>
-    <p v-if="operation !== undefined" class="text-xs text-description">
+    <p v-if="scenario" class="text-xs text-description">
+      Проверка на отдельной копии App.vue в браузере. Открытая форма останется как есть.
+    </p>
+    <p v-else-if="operation !== undefined" class="text-xs text-description">
       {{ operation && operation.kind === 'component' ? 'AI получит описание после двоеточия. Удалите секреты и личные данные. Компонент подключится в конце App.vue после подтверждения.' : 'Операция с файлами выполняется в браузере.' }}
     </p>
     <p v-else-if="listFiles" class="text-xs text-description">

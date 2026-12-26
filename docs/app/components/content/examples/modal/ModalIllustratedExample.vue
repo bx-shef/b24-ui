@@ -33,9 +33,9 @@ function removeCopy() {
     </template>
 
     <template #body>
-      <ul class="mt-4 list-disc ps-5">
-        <li>Текущие файлы останутся в проекте.</li>
-        <li>Ссылки на копию перестанут работать.</li>
+      <ul role="list" class="mt-4 grid gap-3">
+        <li><B24PageFeature title="Текущие файлы останутся в проекте." /></li>
+        <li><B24PageFeature title="Ссылки на копию перестанут работать." /></li>
       </ul>
     </template>
 

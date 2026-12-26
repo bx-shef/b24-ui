@@ -1,3 +1,4 @@
+import { refactor, refactorRequest } from './projectRefactor'
 import { parse, babelParse } from 'vue/compiler-sfc'
 import { type Batch, checkedSnapshot, possibleSecret, privateRequest } from './playBatch'
 import { checkProject } from './playProject'
@@ -5,9 +6,11 @@ import { fileChanges, type Operation, planFiles, requireFree } from './projectOp
 
 export class PartRenderError extends Error {}
 
-type Task = Operation | { kind: 'component', name: string, description: string }
+type Task = Exclude<ReturnType<typeof refactorRequest>, false | undefined> | Operation | { kind: 'component', name: string, description: string }
 export function projectTask(prompt: string): Task | false | undefined {
   const text = prompt.trim().replace(/^пожалуйста,?\s+/iu, '')
+  const edit = refactorRequest(text)
+  if (edit !== undefined) return edit
   if (!/^(?:создай|добавь|удали|переименуй)\s+(?:файл\s|(?:компонент\s+)?\S+\.(?:vue|ts)\b)/iu.test(text)) return
   const create = /^(?:создай|добавь)\s+(?:файл\s+|компонент\s+)?([a-z][\w-]{0,63}\.(?:vue|ts))(?:\s+и\s+подключи(?:\s+в\s+App\.vue)?)?(?:\s*[:—]\s*(\S.*))?$/iu.exec(text)
   if (create) {
@@ -50,7 +53,7 @@ export async function planTask(task: Task, files: Record<string, string>, signal
   }
   check()
   if (task.kind !== 'component') {
-    const batch = planFiles(files, task)
+    const batch = task.kind === 'block' || task.kind === 'data' ? refactor(files, task) : planFiles(files, task)
     await verify(batch)
     check()
     return batch
