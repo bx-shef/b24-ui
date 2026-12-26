@@ -1,5 +1,5 @@
 import * as compiler from 'vue/compiler-sfc'
-import { prepareChange } from '../../playgrounds/repl/src/playEditor'
+import { prepareChange, UnchangedEdit } from '../../playgrounds/repl/src/playEditor'
 import * as measurement from '../../playgrounds/repl/src/playMeasure'
 import { afterEach, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
@@ -946,6 +946,7 @@ it.each(['invalid', 'unchanged', 'conflict', 'large', 'twice', 'limit', 'wide'])
   const prepare = vi.fn(async () => {
     if (++attempts === 2 && mode !== 'twice') return 'corrected'
     if (mode === 'large') await chat.setProps({ project: { ...project, 'data.ts': 'x'.repeat(32001) } })
+    if (mode === 'unchanged') throw new UnchangedEdit()
     if (mode === 'conflict') await chat.setProps({ project: { ...project, 'data.ts': 'manual' } })
     if (mode === 'unchanged') return prepareChange(compiler, '<template><B24Button label="X" /></template>', { changes: [{ component: 'B24Button', field: 'label', from: 'X', value: 'X' }] })
     throw new Error('private diagnostic')
@@ -1054,5 +1055,129 @@ it.each(['both', 'incorrect', 'offline', 'external', 'nearby', 'mixed', 'named',
         vi.useRealTimers()
       }
     }
+  }
+})
+
+it.each(['success', 'conflict', 'failure', 'retry', 'secret', 'quoted', 'local', 'unchanged', 'utf8', 'js', 'stale batch', 'unknown', 'invalid', 'compile'])('keeps project edits together (%s)', async (mode) => {
+  const { batchFiles } = await import('../../playgrounds/repl/src/playBatch')
+  const chat = mountChat('main')
+  let project = { 'App.vue': 'main', 'Box.vue': mode === 'utf8' ? 'Я'.repeat(10001) : mode === 'secret' ? 'const token = "secret"' : mode === 'quoted' ? '{"token":"example"}' : 'box', 'data.ts': 'unrelated' }
+  const commitBatch = vi.fn(async (batch, undo, preview) => {
+    const next = batchFiles(project, batch, undo)
+    if (mode === 'compile') throw new Error('Ошибка компиляции')
+    if (preview) return
+    project = next as typeof project
+    await chat.setProps({ project, code: project['App.vue'] })
+  })
+  const api = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ changes: [{ component: 'B24Button', field: 'label', from: 'X', value: 'Y' }] }))
+  let attempts = 0
+  const prepare = vi.fn(async (source: string) => {
+    attempts++
+    if (mode === 'unchanged') throw new UnchangedEdit()
+    if (mode === 'conflict') await chat.setProps({ project: { ...project, 'data.ts': 'manual' } })
+    if ((mode === 'failure' || (mode === 'retry' && attempts === 2)) && source === 'box') throw new Error('private diagnostic')
+    return source + ' edited'
+  })
+  const send = async (value: string) => {
+    await chat.get('textarea').setValue(value)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+  }
+  try {
+    await chat.setProps({
+      project, commitBatch, prepare, draftTags: code => [code],
+      checkBatchSource: () => {
+        if (mode === 'js') throw new Error('helper.js')
+      }
+    })
+    const name = mode === 'invalid' ? '../Box.vue' : mode === 'unknown' ? 'Missing.vue' : 'Box.vue'
+    await send('В App.vue измени первую подпись\nВ ' + name + ' измени вторую подпись' + (mode === 'local' ? ' локально, не отправляй модели' : ''))
+    expect(chat.emitted('apply')).toBeUndefined()
+    expect(project['App.vue']).toBe('main')
+    if (['invalid', 'secret', 'quoted', 'local', 'utf8', 'js', 'unknown'].includes(mode)) {
+      expect(api).not.toHaveBeenCalled()
+      return
+    }
+    expect(api).toHaveBeenCalledTimes(['conflict', 'unchanged'].includes(mode) ? 1 : ['failure', 'retry'].includes(mode) ? 3 : 2)
+    for (const [i, call] of api.mock.calls.entries()) {
+      const body = String(call[1]!.body)
+      expect(body).not.toMatch(/private diagnostic|unrelated|data.ts|history/)
+      expect(body).not.toContain(i ? 'первую' : 'вторую')
+      expect(JSON.parse(body).code).toBe(i ? 'box' : 'main')
+      expect(JSON.parse(body).tags).toEqual([i ? 'box' : 'main'])
+    }
+    if (['failure', 'conflict', 'compile', 'unchanged'].includes(mode)) {
+      expect(commitBatch.mock.calls.every(call => call[2])).toBe(true)
+      expect(chat.text()).not.toContain('Проверьте замену')
+      return
+    }
+    expect(commitBatch).toHaveBeenCalledTimes(1)
+    expect(chat.text()).toContain('Box.vue')
+    if (mode === 'stale batch') {
+      project = { ...project, 'data.ts': 'manual' }
+      await chat.setProps({ project })
+      await send('Примени')
+      expect(chat.text()).toContain('Ручные правки сохранены')
+      expect(project).toEqual({ 'App.vue': 'main', 'Box.vue': 'box', 'data.ts': 'manual' })
+      return
+    }
+    await send('Примени')
+    expect(project).toEqual({ 'App.vue': 'main edited', 'Box.vue': 'box edited', 'data.ts': 'unrelated' })
+    for (const label of ['Отменить', 'Повторить']) {
+      await chat.findAll('button').find(button => button.text() === label)!.trigger('click')
+      await flushPromises()
+      await send('Примени')
+      expect(project['Box.vue']).toBe(label === 'Отменить' ? 'box' : 'box edited')
+      expect(project['App.vue']).toBe(label === 'Отменить' ? 'main' : 'main edited')
+    }
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each(['stop', 'exhausted'])('bounds all requests across the project (%s)', async (mode) => {
+  const { prepareBatch } = await import('../../playgrounds/repl/src/playBatch')
+  const files = { 'App.vue': 'main', 'Box.vue': 'box' }
+  const plan = Object.keys(files).map(name => ({ name, query: 'измени текст' }))
+  const controller = new AbortController()
+  const request = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+    if (mode === 'stop' && request.mock.calls.length === 2) controller.abort()
+    if (mode === 'exhausted' && request.mock.calls.length !== 2) return Response.json({ message: 'Нет изменений' })
+    return Response.json({ ops: [{ op: 'set' }] })
+  })
+  const prepare = vi.fn(async () => 'next')
+  await expect(prepareBatch(plan, files, controller.signal, () => true, prepare, vi.fn())).rejects.toThrow()
+  expect(prepare).toHaveBeenCalledOnce()
+  expect(request).toHaveBeenCalledTimes(mode === 'stop' ? 2 : 3)
+  expect(files).toEqual({ 'App.vue': 'main', 'Box.vue': 'box' })
+})
+
+it('keeps local extraction out of chat requests and waits for approval', async () => {
+  const { extractProject } = await import('../../playgrounds/repl/src/playExtract')
+  const source = '<script setup>const rows = [{ name: "Local" }]</script><template><span>{{ rows[0].name }}</span></template>'
+  const chat = mountChat(source)
+  const api = vi.spyOn(globalThis, 'fetch')
+  const commitBatch = vi.fn(async (batch, undo, preview) => {
+    if (!preview) await chat.setProps({ code: batch.edits[0].after })
+  })
+  const send = async (value: string) => {
+    await chat.get('textarea').setValue(value)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+  }
+  try {
+    await chat.setProps({ planExtraction: task => extractProject(compiler, { 'App.vue': source }, task), commitBatch })
+    await send('Вынеси экран и данные в отдельные файлы')
+    expect(commitBatch).not.toHaveBeenCalled()
+    await send('Вынеси экран в List.vue и данные rows в data.ts')
+    expect(commitBatch).toHaveBeenCalledTimes(1)
+    expect(commitBatch.mock.calls[0]![2]).toBe(true)
+    expect(chat.props('code')).toBe(source)
+    expect(chat.text()).toContain('Создать данные')
+    await send('Примени')
+    expect(chat.props('code')).toContain('./List.vue')
+    expect(api).not.toHaveBeenCalled()
+  } finally {
+    chat.unmount()
   }
 })

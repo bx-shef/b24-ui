@@ -1,6 +1,8 @@
 <!-- eslint-disable no-useless-escape -->
 <script setup lang="ts">
 import { type CompanionEdit, checkCompanion, actionFiles, checkImportMap, checkProject, companionState, withEditorAction } from './playProject'
+import { type Extraction, extractProject } from './playExtract'
+import { type Batch, batchFiles } from './playBatch'
 import { installStarter, untouchedStarter } from './playStarter'
 import { installMeasure } from './playMeasure'
 import { installPicker, markTarget, targets, type Target } from './playTarget'
@@ -311,7 +313,34 @@ async function commitCompanion(edit: CompanionEdit, undo: boolean) {
   await compileProject(files, check)
 }
 
-async function compileProject(files: typeof store.files, check: () => void) {
+function checkBatchSource() {
+  if (!serializeProject()) throw new Error('Сохраните ручные правки и откройте App.vue.')
+}
+
+function planExtraction(task: Extraction) {
+  checkBatchSource()
+  return extractProject(store.compiler, projectFiles.value, task)
+}
+
+async function commitBatch(batch: Batch, undo: boolean, preview = false) {
+  function check() {
+    if (!synchronized()) throw new Error('Сохраните правки и откройте App.vue.')
+    checkImportMap(store.getImportMap(), builtinImportMap.value.imports)
+    checkBatchSource()
+    return batchFiles(projectFiles.value, batch, undo)
+  }
+  const next = check()
+  const files = { ...store.files }
+  for (const edit of batch.edits) {
+    const path = 'src/' + edit.name
+    if (Object.hasOwn(files, path) !== (!edit.create || undo)) throw new Error('Состав проекта изменился.')
+    if (undo && edit.create) Reflect.deleteProperty(files, path)
+    else files[path] = new File(path, next[edit.name]!)
+  }
+  await compileProject(files, check, preview)
+}
+
+async function compileProject(files: typeof store.files, check: () => void, preview = false) {
   const original = JSON.stringify(store.getFiles())
   checkProject(store.compiler, Object.fromEntries(Object.entries(files).filter(([path]) => path.startsWith('src/')).map(([path, file]) => [path.slice(4), file.code])))
   const draft = { ...store, files, errors: [] }
@@ -323,6 +352,7 @@ async function compileProject(files: typeof store.files, check: () => void) {
   }
   check()
   if (JSON.stringify(store.getFiles()) !== original) throw new Error('Состав проекта изменился. Правка отменена.')
+  if (preview) return
   store.files = files
   store.showOutput = true
   if (window.matchMedia('(width < 80rem)').matches) open.value = false
@@ -538,6 +568,9 @@ const previewOptions = {
         :commit-action="commitAction"
         :project="projectFiles"
         :commit-companion="commitCompanion"
+        :commit-batch="commitBatch"
+        :plan-extraction="planExtraction"
+        :check-batch-source="checkBatchSource"
         :draft-tags="source => describeExample(store.compiler.parse(source))?.tags ?? []"
         :compatible="hot.compatible"
         :can-start="canStart"
