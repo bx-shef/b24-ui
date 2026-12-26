@@ -1,3 +1,4 @@
+import { sharedBlock } from './sharedBlock'
 import { babelParse, parse } from 'vue/compiler-sfc'
 import { fileChanges, requireFree } from './projectOperations'
 
@@ -77,7 +78,7 @@ function extractBlock(files: Files, task: Block) {
   const script = d.scriptSetup
   const name = task.name.slice(0, -4)
   const deny = (): never => {
-    throw new Error('Нужен самостоятельный блок без общего состояния, scoped-стилей и внешних переменных слота или цикла.')
+    throw new Error('Нужен блок без scoped-стилей и внешних переменных слота или цикла.')
   }
   if (errors.length || !tpl?.ast || d.script || d.styles.some(s => s.scoped || s.module) || d.cssVars.length
     || /&(?:#|[a-z]+;)|\\u/i.test(tpl.content) || /\bv[A-Z]/.test(script?.content ?? '')
@@ -126,19 +127,20 @@ function extractBlock(files: Files, task: Block) {
     const moved = dependencies(source)
     const outside = app.slice(tpl.loc.start.offset, start.offset) + app.slice(end.offset, tpl.loc.end.offset)
     const kept = dependencies([outside, ...units.filter(u => !moved.has(u) && !u.imported).map(u => u.code)].join('\n'))
-    if (units.some(u => !u.imported && moved.has(u) && kept.has(u))) return deny()
-    const changes: [number, number, string][] = [[start.offset, end.offset, '<' + name + ' />']]
+    const shared = units.some(u => !u.imported && moved.has(u) && kept.has(u)) ? sharedBlock(node, units) : undefined
+    const changes: [number, number, string][] = [[start.offset, end.offset, '<' + name + (shared?.bindings ?? '') + ' />']]
     const link = '\nimport ' + name + ' from \'./' + task.name + '\'\n'
     if (script) {
       let rest = setup
       for (const u of units.slice().reverse()) {
-        if (moved.has(u) && !kept.has(u)) rest = rest.slice(0, u.stmt.start!) + rest.slice(u.stmt.end!)
+        if (!shared && moved.has(u) && !kept.has(u)) rest = rest.slice(0, u.stmt.start!) + rest.slice(u.stmt.end!)
       }
       changes.push([script.loc.start.offset, script.loc.end.offset, link + rest])
     } else changes.push([0, 0, '<script setup>' + link + '</script>\n'])
     let parent = app
     for (const [a, b, insert] of changes.sort(([a], [b]) => b - a)) parent = parent.slice(0, a) + insert + parent.slice(b)
-    const child = '<script setup' + (script?.lang === 'ts' ? ' lang="ts"' : '') + '>\n' + units.filter(u => moved.has(u)).map(u => u.code).join('\n') + '\n</script>\n<template>\n  ' + source + '\n</template>\n'
+    const childSetup = shared?.setup ?? units.filter(u => moved.has(u)).map(u => u.code).join('\n')
+    const child = '<script setup' + (shared || script?.lang === 'ts' ? ' lang="ts"' : '') + '>\n' + childSetup + '\n</script>\n<template>\n  ' + (shared?.content ?? source) + '\n</template>\n'
     return fileChanges(files, { ...files, 'App.vue': parent, [task.name]: child })
   }
   throw new Error('Блок не найден. Укажите тег и номер, начиная с 1.')

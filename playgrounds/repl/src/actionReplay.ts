@@ -1,3 +1,4 @@
+import { replayFiles, compileReplayFiles } from './projectReplay'
 import { confirmationCopy } from './confirmationEdit'
 import compact from '../../../docs/app/components/content/examples/modal/ModalConfirmExample.vue?raw'
 import decision from '../../../docs/app/components/content/examples/modal/ModalDecisionExample.vue?raw'
@@ -47,7 +48,7 @@ async function exercise(kind: string, action: string, expected: string, port: Me
   const dialog = () => document.querySelector('[role="dialog"],[role="alertdialog"]')
   const status = () => document.querySelector('[role="status"]')?.textContent?.trim()
   const trigger = document.querySelector('button')
-  if (!trigger || dialog() || status()) return port.postMessage(0)
+  if (!trigger || trigger.disabled || dialog() || (kind !== 'project' && status())) return port.postMessage(0)
   const resultText = () => document.querySelector(kind === 'card' ? '[role="status"] p' : 'p')?.textContent?.trim()
   if (action === 'button' && resultText() === expected) return port.postMessage(0)
   trigger.click()
@@ -84,6 +85,17 @@ export async function replay(source: string, task: Request, compile: (source: st
     instrumented = instrumented.slice(0, start) + 'recordCall(); ' + call + instrumented.slice(end)
   }
   const js = await compile(task.action === 'button' ? source.trim() : instrumented.replace('import { ref } from \'vue\'', 'import { ref } from \'vue\'\nfunction recordCall() { Reflect.set(window, \'__calls\', Reflect.get(window, \'__calls\') + 1) }'))
+  return runFrame(js, kind, task, signal)
+}
+
+export async function replayProject(files: Record<string, string>, task: Request, compile: (source: string, name?: string) => Promise<string>, signal: AbortSignal) {
+  if (!task.label || task.action !== 'button') throw new Error('Укажите кнопку и ожидаемый результат.')
+  const snapshot = replayFiles(files, task.label)
+  const js = await compileReplayFiles(snapshot, compile)
+  return runFrame(js, 'project', task, signal)
+}
+
+async function runFrame(js: string, kind: string, task: Request, signal: AbortSignal) {
   signal.throwIfAborted()
   const frame = document.createElement('iframe')
   frame.setAttribute('sandbox', 'allow-scripts')
@@ -93,10 +105,11 @@ export async function replay(source: string, task: Request, compile: (source: st
   const { port1, port2 } = new MessageChannel()
   const module = 'data:text/javascript;charset=utf-8,' + encodeURIComponent(js)
   const imports = { vue: 'https://esm.sh/vue@3/dist/vue.esm-browser.js', ui: new URL('./bitrix24-b24ui.js', location.href).href }
-  frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' data: https://esm.sh ' + location.origin + '; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
-    + '<div id="app"></div><script type="importmap">' + JSON.stringify({ imports }) + '</script>'
-    + '<script>window.process={env:{NODE_ENV:"production"}};for(const k of ["localStorage","sessionStorage"])Object.defineProperty(window,k,{value:{getItem(){return null},setItem(){},removeItem(){}}})</script>'
-    + '<script type="module">window.__calls=0;async function run(e){if(e.source!==parent||!e.ports[0]||!Array.isArray(e.data)||e.data.length!==3)return;removeEventListener("message",run);await new Promise(r=>setTimeout(r,80));'
+  const nonce = crypto.randomUUID().replaceAll('-', '')
+  frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'nonce-' + nonce + '\' data: https://esm.sh ' + location.origin + '; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
+    + '<div id="app"></div><script nonce="' + nonce + '" type="importmap">' + JSON.stringify({ imports }) + '</script>'
+    + '<script nonce="' + nonce + '">window.process={env:{NODE_ENV:"production"}};for(const k of ["localStorage","sessionStorage"])Object.defineProperty(window,k,{value:{getItem(){return null},setItem(){},removeItem(){}}})</script>'
+    + '<script nonce="' + nonce + '" type="module">window.__calls=0;async function run(e){if(e.source!==parent||!e.ports[0]||!Array.isArray(e.data)||e.data.length!==3)return;removeEventListener("message",run);await new Promise(r=>setTimeout(r,80));'
     + 'const [{createApp,h},{default:ui},{default:Root}]=await Promise.all([import("vue"),import("ui"),import("' + module + '")]);'
     + 'const app=createApp({render:()=>h(app.component("B24App"),null,{default:()=>h(Root)})});app.use(ui);app.mount("#app");'
     + 'await new Promise(r=>setTimeout(r,120));await (' + exercise.toString() + ')(...e.data,e.ports[0])}addEventListener("message",run)</script>'
