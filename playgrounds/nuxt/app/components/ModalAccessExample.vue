@@ -122,6 +122,10 @@ async function connect() {
         </svg>
       </template>
 
+      <template #description>
+        <span class="sr-only">Перед подключением проверьте условия доступа к файлам.</span>
+      </template>
+
       <template #body>
         <ul class="flex flex-col gap-4">
           <B24PageFeature

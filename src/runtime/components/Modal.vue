@@ -372,8 +372,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {
                   <div v-if="illustrated && slots.illustration" inert aria-hidden="true" data-slot="illustration" :class="b24ui.illustration({ class: props.b24ui?.illustration })">
                     <slot name="illustration" />
                   </div>
-                  <DialogTitle v-if="!props.title && !slots.title" />
-                  <DialogTitle v-else data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
+                  <DialogTitle v-if="!illustrated && !props.title && !slots.title" />
+                  <DialogTitle v-else-if="props.title || slots.title" data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
                     <slot name="title">
                       {{ props.title }}
                     </slot>
