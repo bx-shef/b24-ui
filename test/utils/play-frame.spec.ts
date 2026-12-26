@@ -3,9 +3,9 @@ import * as compiler from 'vue/compiler-sfc'
 import { compareReference, describeMeasurement, observations } from '../../playgrounds/repl/src/playMeasure'
 import { targets } from '../../playgrounds/repl/src/playTarget'
 import { prepareChange, proposeName } from '../../playgrounds/repl/src/playEditor'
-import { playRequest, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
+import { playRequest, renderFeedbackCard, renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 import { auditFix } from '../../docs/server/utils/playWorkflow'
-import { lostForeground, readFrame, referenceBounds } from '../../docs/server/utils/playFrame'
+import { cardFeedback, lostForeground, readFrame, referenceBounds } from '../../docs/server/utils/playFrame'
 
 const meta = { props: [], emits: [], slots: [] }
 const api = new Map(['B24Input', 'B24Textarea', 'B24Button', 'B24Icon'].map(key => [key, meta]))
@@ -165,4 +165,31 @@ it('keeps the existing FormField name during follow-up and review, allowing expl
   expect(() => prepareChange(compiler, code, result, undefined, '')).toThrow('существующую подпись')
   expect(prepareChange(compiler, code, result)).toContain('aria-label="Фирма"')
   expect(prepareChange(compiler, '<template><B24Input /></template>', result, undefined, undefined, true)).toContain('aria-label="Фирма"')
+})
+
+it('only offers the action for one complete, ordered card with an explicit result', () => {
+  const prompt = 'Собери карточку. После нажатия должно появиться «Проверено».'
+  const regions = ['карточка', 'заголовок', 'текст', 'кнопка'].map((role, i) => ({
+    role, text: ['', 'Акт', 'Номер 123', 'Проверить'][i], box: i ? [20, i * 150, 450, 120] : [0, 0, 800, 700]
+  }))
+  const frame = readFrame(JSON.stringify({ regions }))
+  expect(cardFeedback(frame, prompt)).toEqual({ title: 'Акт', body: ['Номер 123'], action: 'Проверить', result: 'Проверено' })
+  expect(cardFeedback(frame, 'Собери экран')).toBeUndefined()
+  expect(cardFeedback(frame, 'Добавь ссылку на условия. По клику покажи «Готово».')).toBeUndefined()
+  expect(cardFeedback(frame, 'Собери экран. Сохрани кнопку и добавь поле. По клику покажи «Готово».')).toBeUndefined()
+  expect(cardFeedback(frame, 'Собери интерфейс по кадру через B24Card. Сохрани текст, положение, размеры и кнопку. По клику покажи «Готово».')?.result).toBe('Готово')
+  expect(cardFeedback({ ...frame, uncertain: 'Возможно, есть ещё ссылка' }, prompt)).toBeUndefined()
+  expect(cardFeedback({ ...frame, missing: 1 }, prompt)).toBeUndefined()
+  for (const extra of ['иконка', 'поле', 'кнопка', 'карточка']) {
+    expect(cardFeedback(readFrame(JSON.stringify({ regions: [...regions, { ...regions[3], role: extra }] })), prompt)).toBeUndefined()
+  }
+  expect(cardFeedback(readFrame(JSON.stringify({ regions: [...regions.slice(0, 3), { ...regions[3], box: [0, 900, 100, 50] }] })), prompt)).toBeUndefined()
+  const text = '<img src=x> {{example}} " :title="extra'
+  const { code } = renderFeedbackCard({ title: text, body: [text], action: text, result: text })
+  const { descriptor } = compiler.parse(code)
+  const template = compiler.compileTemplate({ id: 'check', source: descriptor.template!.content, filename: 'App.vue' })
+  expect(template.errors).toEqual([])
+  expect(template.code).not.toContain('_ctx.example')
+  expect(code).not.toContain('<img')
+  expect(code).not.toContain(':title="extra')
 })
