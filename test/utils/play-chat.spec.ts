@@ -982,13 +982,20 @@ it.each(['invalid', 'unchanged', 'conflict', 'large', 'twice', 'limit', 'wide'])
   }
 })
 
-it.each(['both', 'stale', 'negative', 'unrelated', 'unsupported', 'trigger'])('recovers from a missing audit draft using the current template (%s)', async (mode) => {
+it.each(['both', 'incorrect', 'offline', 'external', 'nearby', 'mixed', 'named', 'stale', 'negative', 'unrelated', 'unsupported', 'trigger'])('checks action availability against the current template (%s)', async (mode) => {
   const { targets } = await import('../../playgrounds/repl/src/playTarget')
+  const other = mode === 'incorrect' ? '' : `<B24Button @click="toast.add({ title: 'Другое' })" />`
   const before = `<script setup>const toast = useToast()</script>
-<template><B24Button @click="toast.add({ title: 'Другое' })" /><B24PromoModal title="Встреча" primary-label="Задачи" secondary-label="Позже" @primary="${mode === 'unsupported' ? 'save()' : 'toast.add({ title: \'Готово\' })'}"><B24Button label="Открыть" /></B24PromoModal></template>`
+<template>${other}<B24PromoModal title="Встреча" primary-label="Задачи" secondary-label="Позже" @primary="${mode === 'unsupported' ? 'save()' : 'toast.add({ title: \'Готово\' })'}"><B24Button label="Открыть" /></B24PromoModal></template>`
   const measure = vi.spyOn(measurement, 'measurePreview').mockReturnValue(undefined)
   const chat = mountChat(before)
-  const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ message: 'Не удалось разобрать пример: черновик пуст. Предоставьте разметку.' }))
+  const incorrect = mode === 'incorrect' || mode === 'offline'
+  const repairable = mode === 'both' || incorrect
+  const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(mode === 'offline'
+    ? new Response(null, { status: 502 })
+    : Response.json({
+        message: mode === 'named' ? 'primary-label. Предлагаю перенести обе кнопки в #actions.' : mode === 'external' ? 'В форме две кнопки.' : incorrect ? 'В #actions кнопка закрывает окно автоматически.' : 'Не удалось разобрать пример: черновик пуст. Предоставьте разметку.'
+      }))
   const send = async (value: string) => {
     await chat.get('textarea').setValue(value)
     await chat.get('form').trigger('submit')
@@ -996,36 +1003,49 @@ it.each(['both', 'stale', 'negative', 'unrelated', 'unsupported', 'trigger'])('r
   }
   try {
     await chat.setProps({
-      example: { summary: 'Локальный маркер 710', tags: ['B24PromoModal'], ideas: [] },
+      example: (await import('../../playgrounds/repl/src/playExample')).describeExample(compiler.parse(before)),
       choices: targets(compiler.parse(before)),
       prepare: async (code: string, edit: Parameters<typeof prepareChange>[2]) => prepareChange(compiler, code, edit),
       onApply: (code: string) => chat.setProps({ code })
     } as any)
-    await send(mode === 'trigger' ? 'Проверь контраст кнопки Открыть' : mode === 'unrelated' ? 'Проверь контраст' : mode === 'negative' ? 'Проверь обе кнопки без правок' : 'Проверь UX и API. Сработают ли обе кнопки и уведомление?')
+    const questions: Record<string, string> = {
+      incorrect: 'Проверь UX и API этого примера. Что увидит пользователь после открытия, сработают ли обе кнопки и уведомление? Предложи одну конкретную правку с сохранением подписей и обработчика.',
+      external: 'Проверь UX формы. Сработают ли обе кнопки?',
+      named: 'Проверь форму рядом с PromoModal. Работают ли «Сохранить» и «Отмена»?',
+      nearby: 'Проверь обе кнопки формы рядом с PromoModal. Работают ли они?',
+      mixed: 'Проверь обе кнопки окна. Сработают ли они и вернётся ли фокус по Escape?',
+      trigger: 'Проверь контраст кнопки Открыть',
+      unrelated: 'Проверь контраст',
+      negative: 'Проверь обе кнопки без правок'
+    }
+    await send(questions[mode] ?? 'Проверь UX и API. Сработают ли обе кнопки окна и уведомление?')
     expect(chat.text()).not.toContain('Предоставьте разметку')
-    expect(chat.text()).toContain('Проверка по шаблону')
+    expect(chat.text()).toContain(mode === 'named' ? 'primary-label.' : mode === 'external' ? 'В форме две кнопки.' : 'Проверка по шаблону')
+    if (mode === 'offline') expect(chat.text()).toContain('Модель не ответила')
     expect(chat.emitted('apply')).toBeUndefined()
     if (mode === 'stale') await chat.setProps({ code: before + '<!-- ручная правка -->' })
-    if (mode === 'both') vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    if (repairable) vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     await send('Исправь')
-    if (mode === 'both') {
+    if (repairable) {
       expect(chat.props('code')).toContain('#actions')
       expect(chat.props('code')).toContain('toast.add({ title: \'Готово\' }); close()')
       expect(chat.props('code')).toContain('label="Позже"')
     } else expect(chat.emitted('apply')).toBeUndefined()
     expect(provider).toHaveBeenCalledOnce()
-    if (mode === 'both') {
+    if (repairable) {
       expect(chat.text()).toContain('сохранится локальный вызов toast.add')
+      expect(chat.text()).not.toContain('закрывает окно автоматически')
+      expect(chat.text()).toContain('В окне «Встреча» нет кнопок «Задачи» и «Позже».')
       provider.mockResolvedValueOnce(Response.json({ message: 'OK' }))
       await send('Измени цвет кнопки')
       expect(provider).toHaveBeenCalledTimes(2)
       const { history } = JSON.parse(String(provider.mock.calls[1]![1]!.body))
       expect(history).toContain('Исправь')
-      expect(history).not.toContain('Локальный маркер 710')
+      expect(history).not.toContain('В окне «Встреча»')
     }
   } finally {
     chat.unmount()
-    if (mode === 'both') {
+    if (repairable) {
       try {
         measure.mockClear()
         await vi.advanceTimersByTimeAsync(1200)
