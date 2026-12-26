@@ -12,6 +12,8 @@ export interface TableWrapperProps {
    * @defaultValue 'div'
    */
   as?: any
+  /** Tab order of the wrapper. */
+  tabindex?: number | string
   /**
    * @defaultValue 'md'
    */
@@ -87,6 +89,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.tableWrapp
 <template>
   <Primitive
     :as="props.as"
+    :tabindex="props.tabindex"
     data-slot="base"
     :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"
   >

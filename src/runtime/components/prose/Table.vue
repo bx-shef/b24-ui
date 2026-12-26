@@ -12,6 +12,8 @@ export interface ProseTableProps {
    * @defaultValue 'div'
    */
   as?: any
+  /** Tab order of the wrapper. */
+  tabindex?: number | string
   /**
    * @defaultValue true
    */
@@ -38,7 +40,8 @@ export interface ProseTableSlots {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, useTemplateRef, watch } from 'vue'
+import { useResizeObserver } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
@@ -62,20 +65,36 @@ const appConfig = useAppConfig() as ProseTable['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.table || {}) })())
+const rootClass = computed(() => b24ui.value.root({ class: [props.b24ui?.root, props.class] }))
+
+const table = useTemplateRef<HTMLTableElement>('table')
+const wrapper = computed(() => table.value?.parentElement)
+const overflowing = ref(false)
+
+function updateOverflow() {
+  const el = wrapper.value
+  overflowing.value = !!el && el.clientWidth > 0 && el.scrollWidth > el.clientWidth
+    && ['auto', 'scroll'].includes(getComputedStyle(el).overflowX)
+}
+
+// Content and container resize independently. A class override can also disable scrolling.
+useResizeObserver([wrapper, table], updateOverflow)
+watch(rootClass, updateOverflow, { flush: 'post' })
 </script>
 
 <template>
   <B24TableWrapper
     :as="props.as"
+    :tabindex="props.tabindex ?? (overflowing ? 0 : undefined)"
     data-slot="root"
-    :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
+    :class="rootClass"
     :zebra="props.zebra"
     :row-hover="props.rowHover"
     :rounded="props.rounded"
     :bordered="props.bordered"
     size="lg"
   >
-    <table data-slot="base" :class="b24ui.base({ class: props.b24ui?.base })">
+    <table ref="table" data-slot="base" :class="b24ui.base({ class: props.b24ui?.base })">
       <slot />
     </table>
   </B24TableWrapper>
