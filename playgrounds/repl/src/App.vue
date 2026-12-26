@@ -2,8 +2,10 @@
 <script setup lang="ts">
 import { type CompanionEdit, checkCompanion, actionFiles, checkImportMap, checkProject, companionState, withEditorAction } from './playProject'
 import { type Extraction, extractProject } from './playExtract'
-import { type Batch, batchFiles } from './playBatch'
+import { type Batch, batchFiles, checkedSnapshot } from './playBatch'
 import { installStarter, untouchedStarter } from './playStarter'
+import { PartRenderError } from './projectAgent'
+import { installPartProbe, checkPart } from './partPreview'
 import { installMeasure } from './playMeasure'
 import { installPicker, markTarget, targets, type Target } from './playTarget'
 import { hotPreview } from './playHot'
@@ -171,15 +173,19 @@ if (!hasInitialHash) {
 const hasChanged = ref(hasInitialHash)
 
 const singleFile = computed(() => Object.keys(store.getFiles()).every(name => ['App.vue', 'tsconfig.json', 'import-map.json'].includes(name)))
+const checkingPart = ref(false)
 const currentHash = ref('')
 const shareError = ref(false)
+const unsavedTab = ref(false)
 const copied = ref(false)
 let copiedTimer: ReturnType<typeof setTimeout>
 watchEffect(() => {
+  if (checkingPart.value) return
   const files = store.getFiles()
   const isDefault = !hasInitialHash && singleFile.value && files['App.vue']?.trimEnd() === defaultCode.trimEnd()
   copied.value = false
   shareError.value = false
+  unsavedTab.value = false
   currentHash.value = ''
   hasChanged.value = false
   if (isDefault) {
@@ -231,6 +237,10 @@ fetch('../api/ai/play').then(async (response) => {
 const assistant = useTemplateRef<InstanceType<typeof PlayChat>>('assistant')
 const compact = useMediaQuery('(max-width: 720px)')
 const repl = useTemplateRef<InstanceType<typeof Repl>>('repl')
+function editorSaved() {
+  return repl.value?.getEditorInstance<'codemirror'>()?.getValue() === store.activeFile.code.replace(/\r\n/g, '\n')
+}
+
 function synchronized() {
   const live = repl.value?.getEditorInstance<'codemirror'>()?.getValue()
   return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
@@ -292,28 +302,54 @@ function planExtraction(task: Extraction) {
   return extractProject(store.compiler, projectFiles.value, task)
 }
 
-async function commitBatch(batch: Batch, undo: boolean, preview = false) {
+async function commitBatch(batch: Batch, undo: boolean, preview = false, manual = false) {
   function check() {
-    if (!synchronized()) throw new Error('Сохраните правки и откройте App.vue.')
+    if (checkingPart.value || !(manual ? editorSaved() : synchronized())) throw new Error('Дождитесь проверки и сохраните изменения в редакторе.')
     checkImportMap(store.getImportMap(), builtinImportMap.value.imports)
-    checkBatchSource()
     return batchFiles(projectFiles.value, batch, undo)
   }
   const next = check()
   const files = { ...store.files }
   for (const edit of batch.edits) {
     const path = 'src/' + edit.name
-    if (Object.hasOwn(files, path) !== (!edit.create || undo)) throw new Error('Состав проекта изменился.')
-    if (undo && edit.create) Reflect.deleteProperty(files, path)
+    if (Object.hasOwn(files, path) !== (undo ? !edit.remove : !edit.create)) throw new Error('Состав проекта изменился.')
+    if (undo ? edit.create : edit.remove) Reflect.deleteProperty(files, path)
     else files[path] = new File(path, next[edit.name]!)
   }
-  await compileProject(files, check, preview)
+  const marker = !undo && !preview && batch.marker
+  if (!marker) return compileProject(files, check, preview, manual)
+  // Keep the last working URL and stop editor switches while the isolated
+  // REPL renders. Restore the already compiled files without a second compile.
+  const previous = store.files
+  await compileProject(files, check, true)
+  check()
+  checkingPart.value = true
+  try {
+    store.files = files
+    store.showOutput = true
+    if (window.matchMedia('(width < 80rem)').matches) open.value = false
+    const visible = await checkPart(marker).catch(() => false)
+    if (batch.updated !== checkedSnapshot(projectFiles.value)) {
+      throw new Error('Проект изменился во время проверки. Сохранены текущие файлы.')
+    }
+    if (!visible) {
+      store.files = previous
+      throw new PartRenderError('Не удалось подтвердить отображение компонента. Вставка отменена.')
+    }
+  } finally {
+    checkingPart.value = false
+  }
 }
 
-async function compileProject(files: typeof store.files, check: () => void, preview = false) {
+async function compileProject(files: typeof store.files, check: () => void, preview = false, manual = false) {
   const original = JSON.stringify(store.getFiles())
   checkProject(store.compiler, Object.fromEntries(Object.entries(files).filter(([path]) => path.startsWith('src/')).map(([path, file]) => [path.slice(4), file.code])))
-  const draft = { ...store, files, errors: [] }
+  const fs = {
+    fileExists: (path: string) => Object.hasOwn(files, path.replace(/^\//, '')),
+    readFile: (path: string) => files[path.replace(/^\//, '')]?.code
+  }
+  const sfcOptions = { ...store.sfcOptions, script: { ...store.sfcOptions.script, fs } }
+  const draft = { ...store, files, sfcOptions, errors: [] }
   for (const [name, file] of Object.entries(files)) {
     if (!name.startsWith('src/')) continue
     const target = files[name] !== store.files[name] ? file : new File(name, file.code)
@@ -323,8 +359,9 @@ async function compileProject(files: typeof store.files, check: () => void, prev
   check()
   if (JSON.stringify(store.getFiles()) !== original) throw new Error('Состав проекта изменился. Правка отменена.')
   if (preview) return
+  if (!Object.hasOwn(files, store.activeFile.filename)) store.setActive(store.mainFile)
   store.files = files
-  store.showOutput = true
+  store.showOutput = !manual
   if (window.matchMedia('(width < 80rem)').matches) open.value = false
 }
 
@@ -337,9 +374,26 @@ function apply(code: string) {
   if (window.matchMedia('(width < 80rem)').matches) open.value = false
 }
 
+function guardTab(event: MouseEvent) {
+  if (event.target instanceof Element && event.target.closest('.file-selector .file') && !editorSaved()) {
+    event.stopPropagation()
+    unsavedTab.value = true
+  }
+}
+
+function guardRename(event: MouseEvent) {
+  if (event.target instanceof Element && event.target.closest('.file-selector')) event.stopPropagation()
+}
+
+function editFile(name: string) {
+  if (!editorSaved() || checkingPart.value || !Object.hasOwn(store.files, 'src/' + name)) return false
+  store.setActive('src/' + name)
+  store.showOutput = false
+  return true
+}
+
 function serializeProject() {
-  const editor = repl.value?.getEditorInstance<'codemirror'>()?.getValue()
-  if (editor !== store.activeFile.code.replace(/\r\n/g, '\n')) return
+  if (checkingPart.value || !editorSaved()) return
   checkImportMap(store.getImportMap(), builtinImportMap.value.imports)
   const files = store.getFiles()
   delete files['tsconfig.json']
@@ -389,6 +443,7 @@ function initPreviewStorage() {
 const previewOptions = {
   headHTML: [
     ...(!hasInitialHash ? [`<script>(${installStarter.toString()})()<\/script>`] : []),
+    `<script>(${installPartProbe.toString()})()<\/script>`,
     `<script>(${installMeasure.toString()})()<\/script>`,
     `<script>(${installPicker.toString()})()<\/script>`,
     `<script>(${initPreviewStorage.toString()})()<\/script>`,
@@ -401,7 +456,7 @@ const previewOptions = {
   customCode: {
     prepareUpdate: hot.prepareUpdate,
     importCode: `import b24Ui, { ${composables.join(', ')} } from '@bitrix24/b24ui-builtin'\nimport { h, Suspense } from 'vue'\n${composables.map(name => `window.${name} = ${name}`).join('\n')}`,
-    useCode: `app.use(b24Ui, { router: (event, context) => { if (context.external && context.href) { if (context.target === '_blank') window.open(context.href, '_blank'); else window.location.href = context.href; } else { console.log('Internal navigation disabled', context); } } })\napp.component('Placeholder', { template: '<div class="relative overflow-hidden rounded-sm border border-dashed border-accented opacity-75 px-4 flex items-center justify-center"><svg class="absolute inset-0 h-full w-full stroke-(--ui-color-divider-vibrant-accent-more)" fill="none"><defs><pattern id="placeholder-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-3 13 15-5M-5 5l18-18M-1 21 17 3" /></pattern></defs><rect stroke="none" fill="url(#placeholder-pattern)" width="100%" height="100%" /></svg><slot /></div>' })\nconst _Root = app._component\nconst _B24App = app.component('B24App')\nconst _origMount = app.mount\napp.mount = function(el) {\n  const wrapper = _createApp({ render() { return h(_B24App, null, { default: () => h(Suspense, null, { default: () => h(_Root) }) }) } })\n  Object.assign(wrapper._context.components, app._context.components)\n  Object.assign(wrapper._context.directives, app._context.directives)\n  Object.assign(wrapper._context.provides, app._context.provides)\n  wrapper.config.errorHandler = e => console.error(e)\n  wrapper.mount(el)\n  window.__app__ = wrapper\n}`
+    useCode: `app.use(b24Ui, { router: (event, context) => { if (context.external && context.href) { if (context.target === '_blank') window.open(context.href, '_blank'); else window.location.href = context.href; } else { console.log('Internal navigation disabled', context); } } })\napp.component('Placeholder', { template: '<div class="relative overflow-hidden rounded-sm border border-dashed border-accented opacity-75 px-4 flex items-center justify-center"><svg class="absolute inset-0 h-full w-full stroke-(--ui-color-divider-vibrant-accent-more)" fill="none"><defs><pattern id="placeholder-pattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-3 13 15-5M-5 5l18-18M-1 21 17 3" /></pattern></defs><rect stroke="none" fill="url(#placeholder-pattern)" width="100%" height="100%" /></svg><slot /></div>' })\nconst _Root = app._component\nconst _B24App = app.component('B24App')\nconst _origMount = app.mount\napp.mount = function(el) {\n  const wrapper = _createApp({ render() { return h(_B24App, null, { default: () => h(Suspense, null, { default: () => h(_Root) }) }) } })\n  Object.assign(wrapper._context.components, app._context.components)\n  Object.assign(wrapper._context.directives, app._context.directives)\n  Object.assign(wrapper._context.provides, app._context.provides)\n  document.documentElement.removeAttribute('data-play-error')\n  wrapper.config.errorHandler = e => { document.documentElement.setAttribute('data-play-error', ''); console.error(e) }\n  wrapper.mount(el)\n  window.__app__ = wrapper\n}`
   }
 }
 </script>
@@ -409,14 +464,21 @@ const previewOptions = {
 <template>
   <B24App :locale="ru">
     <div class="flex h-dvh">
-      <div class="min-w-0 flex flex-1 flex-col">
+      <div v-if="checkingPart" role="status" class="fixed inset-x-0 top-0 z-50 bg-default py-2 text-center text-sm">
+        Проверяю новый компонент. Редактор временно недоступен.
+      </div>
+      <div :inert="checkingPart" class="min-w-0 flex flex-1 flex-col">
         <div v-if="picking" role="status" class="flex items-center justify-center gap-2 p-2 text-sm">
           Выберите компонент в примере
           <B24Button size="sm" label="Отмена" @click="picking = false" />
         </div>
         <PlayNotice v-else-if="chat.enabled" />
-        <div v-if="shareError" role="alert" class="flex items-center justify-center gap-2 p-2 text-sm">
-          {{ currentHash ? 'Не удалось скопировать ссылку. Проверьте доступ к буферу обмена.' : 'Адрес не отражает правки. Проверьте синтаксис, размер и импорты во всех файлах. До перезагрузки скопируйте исходники.' }}
+        <div v-if="unsavedTab" role="alert" class="flex items-center justify-center gap-2 p-2 text-sm">
+          Сохраните изменения перед переходом к другому файлу.
+          <B24Button size="sm" label="Закрыть" @click="unsavedTab = false" />
+        </div>
+        <div v-else-if="shareError" role="alert" class="flex items-center justify-center gap-2 p-2 text-sm">
+          {{ currentHash ? 'Не удалось скопировать ссылку. Проверьте доступ к буферу обмена.' : 'Адрес не отражает правки. Проверьте синтаксис, размер и импорты во всех файлах. Скопируйте исходники. Для слишком длинной ссылки скачайте исправный проект в JSON.' }}
           <B24Button size="sm" label="Закрыть" @click="shareError = false" />
         </div>
         <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
@@ -427,7 +489,13 @@ const previewOptions = {
           </template>
 
           <template #right>
-            <PlayProjectFiles :files="projectFiles" :serialize="serializeProject" />
+            <PlayProjectFiles
+              :files="projectFiles"
+              :active="store.activeFile.filename.slice(4)"
+              :serialize="serializeProject"
+              :commit="(batch, undo) => commitBatch(batch, undo, false, true)"
+              :edit-file="editFile"
+            />
             <B24Tooltip :text="copied ? 'Ссылка скопирована' : 'Поделиться ссылкой'" :disabled="!hasChanged">
               <B24Button
                 aria-label="Поделиться ссылкой"
@@ -465,7 +533,7 @@ const previewOptions = {
           </template>
         </B24Header>
 
-        <div class="relative flex flex-1 min-h-0">
+        <div class="relative flex flex-1 min-h-0" @dblclick.capture="guardRename" @click.capture="guardTab">
           <Repl
             ref="repl"
             :store="store"
@@ -582,6 +650,7 @@ const previewOptions = {
   }
 
   & .split-pane .toggler,
+  & .file-selector .remove,
   & .add,
   & .import-map-wrapper,
   & .tab-buttons {

@@ -4,12 +4,16 @@ import { companionRequest, projectSnapshot } from './playProject'
 
 type Files = Record<string, string>
 type Step = { name: string, query: string }
-export type Batch = { edits: (Step & { before: string, after: string, create?: boolean })[], original: string, updated: string }
+export type Batch = { marker?: string, canRepair?: boolean, edits: (Step & { before: string, after: string, create?: boolean, remove?: boolean })[], original: string, updated: string }
+
+export function privateRequest(text: string) {
+  return /локально|не\s+(?:отправ|переда|показыва|посыла|высыла|рассыл|загружа)|без\s+(?:отправ|передач|модел|ai|ии)|offline|do not send/iu.test(text)
+}
 
 export function batchRequest(text: string) {
   const lines = text.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean)
   if (lines.length < 2 || !lines.some(line => /^в\s+\S+\.(?:vue|ts)/i.test(line))) return
-  if (lines.length > 3 || /локально|не\s+(?:отправ|переда|показыва|посыла|высыла)|без\s+(?:отправ|передач|модел|ai|ии)|offline|do not send/iu.test(text)) return []
+  if (lines.length > 3 || privateRequest(text)) return []
   const plan: Step[] = []
   for (const line of lines) {
     const name = companionRequest(line)
@@ -31,11 +35,15 @@ export function batchFiles(files: Files, batch: Batch, undo: boolean) {
   if (checkedSnapshot(files) !== (undo ? batch.updated : batch.original)) throw new Error('Проект изменился. Ручные правки сохранены.')
   const next = { ...files }
   for (const edit of batch.edits) {
-    if (undo && edit.create) Reflect.deleteProperty(next, edit.name)
+    if (undo ? edit.create : edit.remove) Reflect.deleteProperty(next, edit.name)
     else next[edit.name] = undo ? edit.before : edit.after
   }
   if (checkedSnapshot(next) !== (undo ? batch.original : batch.updated)) throw new Error('Проверьте состав проекта.')
   return next
+}
+
+export function possibleSecret(text: string) {
+  return /-----BEGIN [\w ]*PRIVATE KEY-----|\bBearer\s+[\w.-]+|(?:api[_-]?key|password|secret|token)['"]?\s*[:=]\s*['"]?[^\s'"]+|\b(?:sk-|ghp_|github_pat_|glpat-)[\w-]{12,}/i.test(text)
 }
 
 export async function prepareBatch(plan: Step[], files: Files, signal: AbortSignal, current: () => boolean,
@@ -50,7 +58,7 @@ export async function prepareBatch(plan: Step[], files: Files, signal: AbortSign
   // Preflight every target before sending even the first one.
   for (const { name, query } of plan) {
     if (!Object.hasOwn(files, name) || !files[name] || files[name]!.length > 20000) throw new Error('Проверьте наличие и размер файла ' + name)
-    if (/-----BEGIN [\w ]*PRIVATE KEY-----|\bBearer\s+[\w.-]+|(?:api[_-]?key|password|secret|token)['"]?\s*[:=]\s*['"]?[^\s'"]+|\b(?:sk-|ghp_|github_pat_|glpat-)[\w-]{12,}/i.test(query + '\n' + files[name])) {
+    if (possibleSecret(query + '\n' + files[name])) {
       throw new Error('Возможный секрет в запросе или ' + name + '. Запросы не отправлены.')
     }
   }

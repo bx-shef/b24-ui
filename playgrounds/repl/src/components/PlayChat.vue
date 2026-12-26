@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { PartRenderError, planTask, projectTask } from '../projectAgent'
 import { type Extraction, extractionRequest } from '../playExtract'
 import { type Batch, batchRequest, prepareBatch } from '../playBatch'
 import { type CompanionEdit, companionRequest, companionSnapshot, projectSnapshot, wantsEditorAction } from '../playProject'
@@ -19,12 +20,13 @@ const messages = ref<{ user: boolean, text: string, local?: boolean, sources?: {
 const log = useTemplateRef('log')
 const picker = useTemplateRef('picker')
 const prompt = ref('')
+const operation = computed(() => projectTask(prompt.value))
 const extraction = computed(() => extractionRequest(prompt.value))
 const plan = computed(() => batchRequest(prompt.value))
 const namedFile = computed(() => companionRequest(prompt.value))
 const filePrefix = computed(() => /^в\s+(?:\S*\.[a-z0-9]+(?:[,:?\s]|$)|\S*[/\\]|\S*\.vue|\S*\.ts)/i.test(prompt.value.trim()))
 const listFiles = computed(() => !image.value && !!props.project && /^(?:покажи |какие )?файлы проекта[?.!]?$/i.test(prompt.value.trim()))
-const scopedDraft = computed(() => extraction.value !== undefined || !!plan.value || !!namedFile.value || filePrefix.value || listFiles.value)
+const scopedDraft = computed(() => operation.value !== undefined || extraction.value !== undefined || !!plan.value || !!namedFile.value || filePrefix.value || listFiles.value)
 const otherFiles = computed(() => Object.keys(props.project ?? {}).filter(name => name !== 'App.vue' && name.endsWith('.vue')))
 const readOnly = ref(false)
 const image = ref('')
@@ -135,6 +137,30 @@ onBeforeUnmount(() => {
   request.value?.abort()
 })
 
+async function retryPart(text: string, original: string) {
+  const task = projectTask(text)
+  error.value = 'Вставка отменена. Не удалось подтвердить отображение.'
+  await nextTick()
+  const current = () => !disposed && !!props.project && props.synchronized() && projectSnapshot(props.project) === original
+  if (!task || task.kind !== 'component' || !props.project || !props.commitBatch || !current()) return
+  const controller = new AbortController()
+  request.value = controller
+  try {
+    const batch = await planTask(task, props.project, AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]), current,
+      draft => props.commitBatch!(draft, false, true), (message) => {
+        status.value = message
+      }, true)
+    const entry = batch.edits.find(edit => edit.name === 'App.vue')!
+    proposal.value = { batch, before: entry.before, after: entry.after, task: text, restart: true, targets: batch.edits.map(edit => edit.name) }
+    error.value = ''
+    status.value = 'Вставка отменена. Проверьте исправленный вариант.'
+  } catch {
+    status.value = ''
+  } finally {
+    request.value = undefined
+  }
+}
+
 type Direction = 'undo' | 'redo' | 'edit'
 async function apply(revision: Revision, direction: Direction = 'edit', confirmed = false) {
   const backwards = direction === 'undo'
@@ -161,12 +187,19 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
     const wasBusy = busy.value
     busy.value = true
     try {
-      if (revision.batch && props.commitBatch) await props.commitBatch(revision.batch, backwards)
-      else if (revision.companion && props.commitCompanion) await props.commitCompanion(revision.companion, backwards)
+      if (revision.batch && props.commitBatch) {
+        if (revision.batch.marker && !backwards) status.value = 'Проверяю отображение компонента'
+        await props.commitBatch(revision.batch, backwards)
+      } else if (revision.companion && props.commitCompanion) await props.commitCompanion(revision.companion, backwards)
       else if (revision.siblings !== undefined && props.commitAction) await props.commitAction(expected, next, revision.siblings, backwards)
       else throw new Error('Действие проекта недоступно.')
     } catch (cause) {
       open.value = true
+      status.value = ''
+      if (cause instanceof PartRenderError && revision.batch?.canRepair && direction === 'edit' && revision.task) {
+        await retryPart(revision.task, revision.batch.original)
+        return
+      }
       error.value = cause instanceof Error ? cause.message : 'Не удалось изменить проект.'
       return
     } finally {
@@ -194,6 +227,11 @@ async function apply(revision: Revision, direction: Direction = 'edit', confirme
     if (undo.value?.after !== expected) past.value = []
     past.value.push(revision)
     if (past.value.length > 20) past.value.shift()
+  }
+  if (!backwards && revision.batch?.marker) {
+    status.value = 'Компонент отображается в предпросмотре'
+    messages.value.push({ user: false, text: 'Новый компонент подключён и отображается. Действия внутри него проверьте в примере.', local: true })
+    return
   }
   status.value = backwards ? 'Правка кода отменена' : 'Код обновлён в ' + (revision.batch?.edits.map(edit => edit.name).join(', ') ?? revision.companion?.name ?? 'App.vue')
 }
@@ -408,7 +446,7 @@ async function send(question?: string) {
   }
   const text = question || draft || 'Собери интерфейс по скриншоту'
   const protectNames = (command: string) => followUp || !/^(?:измени|замени|переименуй|добавь|задай|установи|исправь|убери|удали|set|change|replace|remove)\s+(?:только\s+)?(?:aria-label|доступное имя|accessible name)(?:\s|$|[=:.])/i.test(command)
-  const localAction = !question && wantsEditorAction(text)
+  const localAction = !question && operation.value === undefined && wantsEditorAction(text)
   if (localAction && (focus || image.value || explain || !props.planAction || !props.commitAction)) {
     error.value = 'Для локального действия выберите «Весь пример» и «Изменить» без скриншота. Запрос не отправлен.'
     return
@@ -426,6 +464,31 @@ async function send(question?: string) {
   error.value = ''
   try {
     if (!followUp) suggestion.value = undefined
+    if (!question && operation.value !== undefined && !localAction) {
+      if (!operation.value || !props.project || !props.commitBatch || image.value || explain || focus || followUp) {
+        error.value = 'Укажите одну операцию в режиме «Изменить» для всего проекта. Например, «Создай Banner.vue: уведомление об успехе». Запрос не отправлен.'
+        return
+      }
+      const snapshot = projectSnapshot(props.project)
+      const current = () => !disposed && props.synchronized() && !!props.project && projectSnapshot(props.project) === snapshot
+      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(120000)])
+      try {
+        props.checkBatchSource?.()
+        const batch = await planTask(operation.value, props.project, signal, current,
+          draft => props.commitBatch!(draft, false, true), (message) => {
+            status.value = message
+          })
+        const targets = batch.edits.map(edit => edit.name)
+        const after = batch.edits.find(edit => edit.name === 'App.vue')?.after ?? before
+        await apply({ before, after, batch, task: text, restart: true, targets })
+        if (error.value) return
+        prompt.value = ''
+        messages.value.push({ user: true, text, local: true }, { user: false, local: true, text: 'Сборка проверена. ' + targets.join(', ') + '. Проверьте изменения перед применением.' })
+      } catch (cause) {
+        if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : 'Не удалось подготовить проект.'
+      }
+      return
+    }
     if (!question && listFiles.value && props.project) {
       const names = Object.keys(props.project).sort()
       messages.value.push({ user: true, text, local: true }, { user: false, text: names.join(' · ') + '\n\nЧтобы разделить пример, напишите «Вынеси экран в Companies.vue и данные companies в data.ts». Замените companies именем константы из App.vue.', local: true })
@@ -938,11 +1001,12 @@ async function send(question?: string) {
       </div>
       <div v-if="proposal" class="space-y-2">
         <details v-for="edit in proposal.batch?.edits" :key="edit.name">
-          <summary>{{ edit.name }} · {{ proposal.direction === 'undo' ? (edit.create ? 'Удалить файл' : 'Вернуть исходник') : edit.query }}</summary>
+          <summary>{{ edit.name }} · {{ proposal.direction === 'undo' ? (edit.create ? 'Удалить файл' : edit.remove ? 'Восстановить файл' : 'Вернуть исходник') : edit.query }}</summary>
           <pre class="max-h-48 overflow-auto text-xs">{{ proposal.direction === 'undo' ? difference(edit.after, edit.before) : difference(edit.before, edit.after) }}</pre>
         </details>
         <p v-if="proposal.companion">Файл {{ proposal.companion.name }}</p>
         <p v-if="proposal.siblings !== undefined">{{ proposal.direction === 'undo' ? 'Удалить' : 'Добавить' }} ShortenSelection.vue и ai-actions.ts, изменить App.vue.</p>
+        <p v-if="proposal.batch?.marker && proposal.direction !== 'undo'">Проверьте код компонента. Он выполнится вместе с примером и может обращаться к сети.</p>
         <p v-if="proposal.restart">Пример будет перезапущен. Введённые данные могут сброситься.</p>
         <p>Проверьте замену. Можно написать «Примени» или «Отмени».</p>
         <details v-if="!proposal.batch">
@@ -1119,8 +1183,11 @@ async function send(question?: string) {
         </div>
       </template>
     </B24ChatPrompt>
-    <p v-if="listFiles" class="text-xs text-description">
-      Список файлов останется в браузере.
+    <p v-if="operation !== undefined" class="text-xs text-description">
+      {{ operation && operation.kind === 'component' ? 'AI получит описание после двоеточия. Удалите секреты и личные данные. Компонент подключится в конце App.vue после подтверждения.' : 'Операция с файлами выполняется в браузере.' }}
+    </p>
+    <p v-else-if="listFiles" class="text-xs text-description">
+      Список файлов останется в браузере. Попробуйте «Создай Banner.vue: уведомление об успехе».
     </p>
     <p v-else-if="extraction !== undefined" class="text-xs text-description">
       Разделение проекта выполняется в браузере. Файлы не отправляются модели.

@@ -85,7 +85,7 @@ function visit(root: object, check: (node: any) => void) {
 }
 
 // Bound the dependency graph touched by this action. The REPL itself runs user code.
-export function checkProject(compiler: Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>, project: Record<string, string>) {
+export function checkProject(compiler: Pick<typeof import('vue/compiler-sfc'), 'parse' | 'babelParse'>, project: Record<string, string>, allowLocal = true) {
   const deny = () => {
     throw new Error('Проект содержит неподдерживаемый импорт или внешний блок.')
   }
@@ -121,7 +121,7 @@ export function checkProject(compiler: Pick<typeof import('vue/compiler-sfc'), '
           const path = node.source.value as string
           const typeOnly = node.importKind === 'type' || node.exportKind === 'type'
           if (!knownDependency(path, typeOnly)
-            && !(path.startsWith('./') && Object.hasOwn(project, path.slice(2)))) deny()
+            && !(allowLocal && path.startsWith('./') && Object.hasOwn(project, path.slice(2)))) deny()
         }
       })
     }
