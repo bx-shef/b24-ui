@@ -154,7 +154,7 @@ props:
 Пропс `close` показывает [кнопку](/docs/components/button/), которой закрывают Alert.
 
 ::tip
-По нажатию на кнопку закрытия возникает событие `update:open`.
+По умолчанию кнопки нет. При нажатии встроенная кнопка отправляет `update:open` со значением `false`. Видимостью управляет родитель. Для `const visible = ref(true)` используйте `<B24Alert v-if="visible" close @update:open="visible = $event" />`. У Alert нет входного свойства `open`.
 ::
 
 ::component-code

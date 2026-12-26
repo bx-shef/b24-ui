@@ -585,6 +585,29 @@ describe('Play assistant', () => {
     expect(raw).toHaveBeenCalledWith('/raw/docs/typography/headers-and-text.md', expect.anything())
   })
 
+  it.each([[], ['B24Card', 'B24Chip', 'B24Button']].map(tags => ({ tags })))('keeps the Alert event distinct from a visibility model on retry after $tags', async ({ tags }) => {
+    metadata.mockImplementation(async tag => ({ pascalName: 'B24' + tag, props: [{ name: 'close' }], emits: [{ name: 'update:open' }], slots: [] }))
+    const reply = (content: string) => Response.json({ choices: [{ message: { content } }] })
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(reply('{')).mockResolvedValueOnce(reply('{"message":"OK"}'))
+    try {
+      await play({ ...input, code: '<template><B24Alert /></template>', prompt: 'Скроется ли оповещение?', tags: [...tags, 'B24Alert'], explain: true })
+      expect(provider).toHaveBeenCalledTimes(2)
+      for (const [, request] of provider.mock.calls) {
+        const { messages } = JSON.parse(String(request!.body))
+        expect(messages[0].content).toContain('Не выводи предупреждение Vue')
+      }
+      const retry = JSON.parse(String(provider.mock.calls[1]![1]!.body))
+      const { api } = JSON.parse(retry.messages[1].content)
+      expect(api[tags.length]).toMatchObject({ name: 'B24Alert', models: [] })
+      if (tags.length) expect(api[tags.length]).not.toHaveProperty('props')
+      else expect(api[0].events).toContain('update:open')
+      expect(api[tags.length].check).toContain('По умолчанию встроенной кнопки B24Alert нет')
+      expect(api[tags.length].check).toContain('update:open со значением false')
+    } finally {
+      provider.mockRestore()
+    }
+  })
+
   it('includes the actual built-in Alert close payload in follow-up context', async () => {
     const { playDocs } = await loadRoute('../../docs/server/utils/playDocs')
     metadata.mockResolvedValue(null)
