@@ -198,6 +198,7 @@ services:
     environment:
       NUXT_DEEPSEEK_API_KEY: ${NUXT_DEEPSEEK_API_KEY:-}
       NUXT_DEEPSEEK_MODEL: ${NUXT_DEEPSEEK_MODEL:-deepseek-chat}
+      NUXT_PLAY_AGENT_FEEDBACK_ENABLED: ${NUXT_PLAY_AGENT_FEEDBACK_ENABLED:-false}
       NUXT_PLAY_AI_ENABLED: ${NUXT_PLAY_AI_ENABLED:-true}
       NUXT_PLAY_MODEL: ${NUXT_PLAY_MODEL:-}
       NUXT_PLAY_VISION_ENABLED: ${NUXT_PLAY_VISION_ENABLED:-true}
@@ -206,6 +207,9 @@ services:
     # таймаут), поэтому домен SDK — на хост, где прокси слушает 443. Нужно чату (документация JS SDK).
     extra_hosts:
       - "b24-js-sdk.bx-shef.by:host-gateway"
+      - "b24-ui.bx-shef.by:host-gateway"
+    volumes:
+      - play-feedback:/var/lib/b24-ui-feedback
     restart: unless-stopped
     mem_limit: 1g
     cpus: 1.0
@@ -230,6 +234,9 @@ services:
       - proxy-net
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
+
+volumes:
+  play-feedback:
 
 networks:
   proxy-net:

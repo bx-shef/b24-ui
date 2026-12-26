@@ -19,6 +19,10 @@ export function playEnabled(event: H3Event) {
   return String(useRuntimeConfig(event).playAiEnabled) === 'true'
 }
 
+export function playFeedbackEnabled(event: H3Event) {
+  return String(useRuntimeConfig(event).playAgentFeedbackEnabled) === 'true'
+}
+
 export function playSkills(event: H3Event) {
   return useRuntimeConfig(event).playSkills
 }

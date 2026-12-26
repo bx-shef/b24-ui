@@ -15,7 +15,8 @@ function mcpToolsToAiTools() {
     const name = def.name || (filename
       ? filename.replace(/\.(ts|js|mts|mjs)$/, '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[_\s]+/g, '-').toLowerCase()
       : null)
-    if (!name) continue
+    // Only the isolated Play observer may write feedback, never a model.
+    if (!name || name === 'b24-ui-agent-feedback') continue
 
     const input = def.inputSchema ? inputObject(def.inputSchema) : undefined
     const schema = input

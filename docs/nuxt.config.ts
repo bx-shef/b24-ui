@@ -390,6 +390,7 @@ export default defineNuxtConfig({
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
     playAiEnabled: true,
+    playAgentFeedbackEnabled: false,
     playModel: '',
     playSkills: {
       screens: {
