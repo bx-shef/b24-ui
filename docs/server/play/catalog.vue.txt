@@ -29,7 +29,7 @@ async function show(name: string) {
       <template #content>
         <section ref="container" class="market">
           <header>
-            <B24Button v-if="selection" label="Назад" color="air-tertiary" @click="show('')" />
+            <B24Button v-if="selection" class="market-back" label="Назад" color="air-tertiary" @click="show('')" />
             <B24Input v-else-if="searching" v-model="query" placeholder="Поиск приложений" aria-label="Поиск приложений" />
             <strong v-else>Битрикс24<sup>◷</sup> <span>Вайбкод</span></strong>
             <B24Button v-if="!selection && !searching" icon="i-bx24-outline-search" aria-label="Поиск" color="air-secondary-no-accent" @click="find" />
@@ -56,17 +56,24 @@ async function show(name: string) {
 </template>
 
 <style>
-.market-foot button{height:38px!important;display:inline-flex;align-items:center;padding:0 18px!important;border:0!important;border-radius:12px!important;background:#006fe8!important;color:white!important;font-size:14px!important}.market header button{border:0!important;background:#eff2f7!important;border-radius:12px!important;padding:7px!important}
-.launcher{margin:-14px -12px;padding:44px 0 0 min(22.5vw,325px);min-height:100dvh;background:linear-gradient(120deg,#243777,#8799bd 32%,#7b92b6)}
-.market-shell{width:min(580px,calc(100vw - 20px));height:min(718px,calc(100dvh - 100px));padding:11px;display:flex;flex-direction:column;gap:8px;border-radius:32px!important;box-sizing:border-box;background:linear-gradient(130deg,#bcc6f6,#edf2ff 40%,#e5edff)!important;box-shadow:0 15px 45px #17245244}
+.market-foot button{--ui-btn-padding-left:10px!important;--ui-btn-padding-right:10px!important;height:34px!important;display:inline-flex;align-items:center;padding:0!important;border:0!important;border-radius:10px!important;background:#006fe8!important;color:white!important;font-size:13px!important;font-weight:600!important}.market header button{border:0!important;background:#ffffffdb!important;box-shadow:0 1px 6px #24377716;border-radius:50%!important;padding:7px!important}
+.launcher{margin:clamp(-16px,-2vw,-12px);padding:42px 0 0 min(22.3vw,325px);min-height:100dvh;background:linear-gradient(90deg,#22376e 0 18%,#6780ad 18% 23%,transparent 23%),linear-gradient(#334d81 40px,#8091ad 40px,#829db9)}
+.launcher::before{content:"";position:absolute;pointer-events:none;inset:11% auto 18% 2%;width:14%;border-radius:12px;background:repeating-linear-gradient(transparent 0 28px,#ffffff20 28px 36px,transparent 36px 46px)}
+.launcher>button[aria-expanded=true]:not(:focus-visible){opacity:0;pointer-events:none}
+@media(min-width:1280px){
+  .launcher::after{content:"";position:absolute;left:68%;top:34%;width:14%;height:16%;pointer-events:none;opacity:.5;transform:rotate(4deg);border:9px solid #3d7098;border-radius:24px;background:linear-gradient(90deg,#3998b9 20%,transparent 20%),repeating-linear-gradient(#8cb8dd 0 16%,#6b9fca 16% 23%);box-shadow:44px -36px 0 -25px #32978c,-35px 32px 0 -17px #385faa}
+}
+.market-shell{width:min(578px,calc(100vw - 20px));height:min(719px,calc(100dvh - 100px));padding:12px;display:flex;flex-direction:column;gap:8px;border-radius:32px!important;box-sizing:border-box;background:linear-gradient(145deg,#9cafdf,#c9fdff 18%,#edf2ff 46%,#e5edff)!important;box-shadow:0 15px 45px #17245244}
 .market{display:flex;flex-direction:column;min-height:0;flex:1;background:radial-gradient(ellipse at right bottom,#eafaf7,transparent 68%),linear-gradient(180deg,#fff,#f0f5fc);border-radius:23px;color:#20252b;box-shadow:0 4px 16px #36469226}
 .market header,.market-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.market header{padding:14px 17px 0 22px;font-size:19px}
-.market header strong{margin-right:auto}
+.market header{padding:14px 17px 0 22px;font-size:18px}
+.market header strong{min-width:0;flex:1;overflow-wrap:anywhere}
+.market header>:has(input){min-width:0;flex:1}
+.market header button.market-back{border-radius:12px!important}
 .market header strong span{color:#138671}
-.results{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;align-items:center;flex:1;padding:12px 7%;font-size:15px;text-align:center}
+.results{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;align-items:center;flex:1;padding:12px 7% 22px;font-size:15px;text-align:center}
 .results>*:first-child{margin-top:auto}
 .results>*:last-child{margin-bottom:auto}
-.market-foot{min-height:42px;padding-left:16px;font-size:13px;color:#424b65}
-@media(max-width:430px){.launcher{padding-left:10px}.market-foot{justify-content:center;padding:0}.market header{padding:12px;font-size:16px}}
+.market-foot{min-height:44px;padding-left:16px;font-size:13px;color:#424b65}
+@media(max-width:430px){.launcher{padding-left:10px}.market-foot{justify-content:center;padding:0}.market header{gap:4px;padding:12px 8px;font-size:15px}}
 </style>

@@ -2,14 +2,14 @@
 import { ref } from 'vue'
 const created = ref(false)
 const benefits = [
-  ['i-bx24-outline-home', 'Офисы компании на карте', 'В карточке офиса — адрес, часы работы и фото'],
+  ['i-bx24-outline-company', 'Офисы компании на карте', 'В карточке офиса — адрес, часы работы и фото'],
   ['i-bx24-outline-person-checks', 'Кто из коллег сейчас на месте', 'Видно, кто закреплён за офисом и кто уже сделал чекин'],
   ['i-bx24-outline-user-profile', 'Офис в профиле коллеги', 'Его офис можно сразу открыть на карте']
 ]
 </script>
 
 <template>
-  <main style="padding:20px">
+  <main class="office-demo">
     <B24PromoModal title="Офисы" :b24ui="{ content: 'office-window', root: 'office-layout', character: 'office-art', wrapper: 'office-copy', title: 'office-title', close: 'office-x' }">
       <B24Button label="Открыть" />
       <template #body>
@@ -37,11 +37,19 @@ const benefits = [
             <path d="M114 63Q83 26 114 22Q145 26 114 63" fill="white"/>
             <circle cx="114" cy="37" r="7" fill="#65acf0"/>
           </g>
-          <path d="M44 218L123 190L211 222L282 194V316L211 349L123 317L44 346Z" fill="#e4f6ff" stroke="#82cbff" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M123 190V317L211 349V222Z" fill="#b3d8fb"/>
-          <path d="M53 303L120 249L206 299L273 246" stroke="#599ae3" stroke-width="9" fill="none"/>
-          <path d="M164 276C153 260 94 213 112 176C137 125 202 136 218 178C231 217 178 262 164 276" fill="#ffaa99" stroke="#ffccbe" stroke-width="7"/>
-          <circle cx="165" cy="195" r="26" fill="#fff0e7"/>
+          <g transform="translate(8 30) scale(.6)">
+            <path d="M10 300L72 270L148 292L212 260V366L146 396L72 374L10 408Z" fill="#a6ddff" stroke="#6398ef" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M27 371L78 313L126 346L188 305" stroke="#f8ffff" stroke-width="14" fill="none"/>
+          </g>
+          <g stroke-linecap="round">
+            <ellipse cx="198" cy="353" rx="97" ry="12" fill="#252668" opacity=".32"/>
+            <path d="M158 294l-13 50h-17m107-50 10 50h17" fill="none" stroke="#ef9d90" stroke-width="29"/>
+            <path d="M193 138C181 184 107 190 105 251a93 80 0 0 0 186 0c-2-59-68-69-98-113Z" fill="#ffb6a5" stroke="#eb9385" stroke-width="4"/>
+            <path d="M129 231q4-17 35-35" fill="none" stroke="#ffdfce" stroke-width="11"/>
+            <path d="M164 232v7m67-7v7m-46 8q11 12 23 0" fill="none" stroke="#352550" stroke-width="8"/>
+            <rect x="176" y="262" width="53" height="79" rx="10" fill="#142242" transform="rotate(10 202 301)"/>
+            <path d="M122 266q1 37 50 33m106-35q-2 32-49 39" fill="none" stroke="#ffccba" stroke-width="25"/>
+          </g>
           <g transform="rotate(14 345 295)">
             <rect x="310" y="260" width="70" height="70" rx="19" fill="#4acaaf"/>
             <path d="M328 295l13 12 22-27" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
@@ -54,19 +62,23 @@ const benefits = [
 </template>
 
 <style>
-.office-create{padding:0 24px!important;display:inline-flex!important;height:44px!important;align-items:center;border:0!important;border-radius:12px!important;background:linear-gradient(105deg,#0768bf,#763ca6 60%,#bc5059)!important;color:#fff!important;font-weight:600!important}.office-x{border:0!important;border-radius:50%!important;background:#ffffff17!important;color:white!important;padding:8px!important}
+.office-demo {padding:20px}
+.office-demo::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(110deg,#354480,#969abb 43%,#3b467c)}
+.office-demo button[aria-expanded=true]:not(:focus-visible) {opacity:0;pointer-events:none}
+.office-create{padding:0 4px!important;max-width:100%;display:inline-flex!important;height:46px!important;align-items:center;border:0!important;border-radius:12px!important;background:linear-gradient(105deg,#0768bf,#763ca6 60%,#bc5059)!important;color:#fff!important;font-weight:600!important}.office-x{border:0!important;border-radius:50%!important;background:#ffffff17!important;color:white!important;padding:8px!important}
 .office-window {background:radial-gradient(ellipse at 100% 0%,#8a50b2,transparent 61%),linear-gradient(135deg,#393e9e,#344db5 54%,#55459d)!important;border:3px solid #5674ce!important;max-width:904px!important;border-radius:32px!important;color:white}
 .office-layout {display:flex;align-items:center;padding:44px!important;gap:0!important}
 .office-copy {flex:1;min-width:0}
 .office-title,.office-x {color:white!important}
-.office-title {font-size:24px!important}
-.benefits {padding:0;list-style:none;color:white;display:grid;gap:29px;margin:30px 0 54px;font-size:14px;line-height:1.4}
+.office-title {font-size:24px!important;letter-spacing:-.025em}
+.benefits {padding:0;list-style:none;color:white;display:grid;gap:34px;margin:32px 0 68px;font-size:14px;line-height:1.4}
 .benefits li {display:flex;gap:12px}
 .benefits span {background:#ffffff25;border-radius:10px;display:grid;place-items:center;width:36px;height:36px;flex:none}
 .benefits strong {display:block;font-size:16px;margin:5px 0 7px}
 .office-art {width:47%!important}
 .office-art svg{display:block;height:auto}
-@media(min-width:960px){.office-art svg{width:112%;max-width:none;transform:translateX(-6%)}}
-@media(min-width:768px){.office-layout{min-height:min(519px,calc(100dvh - 46px))}.office-window{max-height:calc(100dvh - 24px)!important}}
+@media(min-width:960px){.office-art svg{width:110%;max-width:none;transform:translateY(4%)}}
+@media(min-width:768px){.office-layout{min-height:min(519px,calc(100dvh - 30px))}.office-window{max-height:calc(100dvh - 24px)!important}}
+@media(min-width:928px){.office-window{left:calc(50% - clamp(0px,50vw - 464px,34px))!important;top:calc(50% - clamp(0px,50dvh - 270px,11px))!important}}
 @media(max-width:767px){.office-layout{flex-direction:column;padding:20px!important}.office-art{width:min(38vw,155px)!important}.benefits{gap:14px;margin:16px 0}.office-window{border-radius:24px 24px 0 0!important}}
 </style>
