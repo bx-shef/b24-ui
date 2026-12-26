@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h, ref } from 'vue'
 import { axe } from 'vitest-axe'
@@ -10,6 +10,78 @@ describe('Modal decisions', () => {
   const discard = { key: 'alternative', label: 'Discard and end' } as const
   const cancel = { key: 'cancel', label: 'Cancel' } as const
   const actions = [save, discard, cancel]
+
+  it('focuses overflowing conditions and makes an error the starting point for retry', async () => {
+    const confirm = { layout: 'illustrated', actions: [save, cancel] } as const
+    const wrapper = await mountSuspended(Modal, {
+      attachTo: document.body,
+      props: { ...props, open: false, confirm },
+      slots: {
+        body: () => h('p', {
+          onVnodeMounted({ el }) {
+            const panel = (el as HTMLElement).closest('[data-slot="contentWrapper"]')
+            Object.defineProperty(panel, 'scrollHeight', { value: 900, configurable: true })
+          }
+        }, 'Conditions')
+      }
+    })
+    try {
+      await wrapper.setProps({ open: true })
+      await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.get('[data-slot="contentWrapper"]').element))
+      await wrapper.setProps({ confirm: { ...confirm, loading: 'confirm' } })
+      expect(document.activeElement).toBe(wrapper.get('[role="dialog"]').element)
+      await wrapper.setProps({ confirm: { ...confirm, error: 'Retry' } })
+      expect(document.activeElement).toBe(wrapper.get('[role="alert"]').element)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('keeps artwork decorative and exposes the illustrated decision and its inline link', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { ...props, confirm: { layout: 'illustrated', actions: [save, cancel] } },
+      slots: {
+        illustration: () => h('svg'),
+        body: () => h('a', { href: '/info' }, 'Details'),
+        finePrint: () => 'No external requests'
+      }
+    })
+    try {
+      const dialog = wrapper.get('[role="dialog"]')
+      expect(dialog.attributes('aria-labelledby')).toBe(wrapper.get('[data-slot="title"]').attributes('id'))
+      expect(dialog.attributes('aria-describedby')).toBe(wrapper.get('[data-slot="description"]').attributes('id'))
+      expect(wrapper.get('[data-slot="illustration"]').attributes('inert')).toBeDefined()
+      expect(wrapper.get('[data-slot="illustration"]').attributes('aria-hidden')).toBe('true')
+      expect(wrapper.get('[data-slot="finePrint"]').text()).toBe('No external requests')
+      expect(wrapper.get('[data-slot="body"] a').attributes('href')).toBe('/info')
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+      await wrapper.get('[data-slot="confirm"]').trigger('click')
+      expect(wrapper.emitted('confirm')).toHaveLength(1)
+      expect(wrapper.emitted('update:open')).toBeUndefined()
+      await wrapper.setProps({ confirm: { actions: [save, cancel] } })
+      expect(wrapper.find('[data-slot="illustration"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="finePrint"]').exists()).toBe(false)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('allows illustrated warnings without artwork or fine print and leaves overlay scrolling intact', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { ...props, confirm: { layout: 'illustrated', actions, warning: true } }
+    })
+    try {
+      expect(wrapper.find('[data-slot="illustration"]').exists()).toBe(false)
+      expect(wrapper.find('[data-slot="finePrint"]').exists()).toBe(false)
+      expect(wrapper.get('[role="dialog"]').classes()).toContain('max-w-[32rem]')
+      expect(wrapper.get('[data-slot="contentWrapper"]').classes()).toContain('overflow-y-auto!')
+      await wrapper.setProps({ scrollable: true })
+      expect(wrapper.get('[data-slot="contentWrapper"]').classes()).not.toContain('overflow-y-auto!')
+      expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('overflow-y-auto')
+    } finally {
+      wrapper.unmount()
+    }
+  })
 
   it('separates both operations and preserves rich context and its links', async () => {
     const wrapper = await mountSuspended(Modal, {

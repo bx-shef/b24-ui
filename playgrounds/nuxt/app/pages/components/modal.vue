@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
+import ModalAccessExample from '../../components/ModalAccessExample.vue'
 import MockContentLongString from '../../components/MockContentLongString.vue'
 import MockContentLongText from '../../components/MockContentLongText.vue'
 import MockContentUploadFile from '../../components/MockContentUploadFile.vue'
@@ -60,6 +61,14 @@ function openModal() {
       <B24Switch v-model="attrs.portal" label="Portal" size="xs" />
       <B24Switch v-model="attrs.fullscreen" label="Fullscreen" size="xs" />
     </template>
+
+    <ModalAccessExample standalone />
+    <B24Slideover title="Настройка сервиса" description="Демонстрация подключения для проекта">
+      <B24Button label="Подключение в слайдере" />
+      <template #body>
+        <ModalAccessExample />
+      </template>
+    </B24Slideover>
 
     <B24Switch v-model="warning" label="Warning background" />
     <B24Modal
