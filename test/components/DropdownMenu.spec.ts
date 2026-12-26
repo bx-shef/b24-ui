@@ -15,6 +15,16 @@ import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 type DropdownMenu = ComponentConfig<typeof theme, AppConfig, 'dropdownMenu'>
 
 describe('DropdownMenu', () => {
+  it.each([true, false])('preserves the item icon with externalIcon=%s', async (externalIcon) => {
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: { open: true, portal: false, externalIcon, items: [{ label: 'API', icon: SignIcon, target: '_blank', to: 'https://example.org' }] }
+    })
+    const item = wrapper.get('[data-slot="item"]')
+    expect(wrapper.findAllComponents(SignIcon)).toHaveLength(1)
+    expect(item.find('[data-slot="itemLabelExternalIcon"]').exists()).toBe(externalIcon)
+    expect(item.element.firstElementChild === wrapper.getComponent(SignIcon).element).toBe(externalIcon)
+  })
+
   const colors = Object.keys(theme.variants.color) as any
 
   const items: DropdownMenuItem[][] = [

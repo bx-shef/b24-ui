@@ -197,6 +197,7 @@ export type Messages = {
     toggle: string
   }
   selectMenu: {
+    clear?: string
     create: string
     noData: string
     noMatch: string

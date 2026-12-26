@@ -119,7 +119,7 @@ slots:
 Пропс `items` — массив объектов со свойствами:
 
 - `label?: string`{lang="ts-type"}
-- `icon?: IconProp`{lang="ts-type"}
+- `icon?: IconProp`{lang="ts-type"} — у ссылки с `target="_blank"` и включённым индикатором иконка отображается слева, индикатор справа. Аватар и слот `#item-leading` имеют приоритет. У обычных ссылок и при `:external-icon="false"` иконка остаётся справа.
 - `avatar?: AvatarProps`{lang="ts-type"}
 - `kbds?: string[] | KbdProps[]`{lang="ts-type"}
 - [`type?: "link" | "label" | "separator" | "checkbox"`{lang="ts-type"}](#with-checkbox-items)

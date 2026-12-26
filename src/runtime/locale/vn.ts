@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Mở/đóng'
     },
     selectMenu: {
+      clear: 'Xóa lựa chọn (Delete)',
       create: 'Tạo "{label}"',
       noData: 'Không có dữ liệu',
       noMatch: 'Không tìm thấy kết quả',

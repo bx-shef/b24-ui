@@ -184,6 +184,12 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
           data-slot="itemLeadingAvatar"
           :class="props.b24ui.itemLeadingAvatar({ class: [props.b24uiOverride?.itemLeadingAvatar, item.b24ui?.itemLeadingAvatar], active })"
         />
+        <Component
+          :is="safeIcon(item.icon)"
+          v-else-if="item.target === '_blank' && props.externalIcon !== false && !item.loading && !item.children?.length && safeIcon(item.icon)"
+          data-slot="itemLeadingIcon"
+          :class="props.b24ui.itemLeadingIcon({ class: [props.b24uiOverride?.itemLeadingIcon, item.b24ui?.itemLeadingIcon], color: item?.color, active })"
+        />
       </slot>
 
       <span
@@ -191,7 +197,7 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
         data-slot="itemWrapper"
         :class="props.b24ui.itemWrapper({ class: [props.b24uiOverride?.itemWrapper, item.b24ui?.itemWrapper] })"
       >
-        <span data-slot="itemLabel" :class="props.b24ui.itemLabel({ class: [props.b24uiOverride?.itemLabel, item.b24ui?.itemLabel], active })">
+        <span data-slot="itemLabel" :class="props.b24ui.itemLabel({ class: [item.type === 'label' && 'truncate whitespace-nowrap', props.b24uiOverride?.itemLabel, item.b24ui?.itemLabel], active })">
           <slot :name="((item.slot ? `${item.slot}-label`: 'item-label') as keyof DropdownMenuContentSlots<T>)" :item="(item as Extract<NestedItem<T>, { slot: string; }>)" :active="active" :index="index">
             {{ get(item, props.labelKey as string) }}
           </slot>

@@ -535,6 +535,24 @@ describe('SelectMenu', () => {
     const clearButton = (wrapper: { find: (s: string) => { exists: () => boolean } }) =>
       wrapper.find('[data-slot="trailingClear"]')
 
+    it.each([false, true])('clears once with Delete without opening (multiple=%s)', async (multiple) => {
+      const wrapper = mount(SelectMenu, {
+        attachTo: document.body,
+        props: { items: [{ label: 'Chat', id: 1 }], valueKey: 'id', multiple, clear: true, modelValue: multiple ? [1] : 1 } as any
+      })
+      const trigger = wrapper.get<HTMLButtonElement>('[data-slot="base"]')
+      trigger.element.focus()
+      expect(trigger.attributes('aria-keyshortcuts')).toBe('Delete')
+      await trigger.trigger('keydown', { key: 'Delete', ctrlKey: true })
+      expect(wrapper.emitted('clear')).toBeUndefined()
+      await trigger.trigger('keydown', { key: 'Delete' })
+      expect(wrapper.emitted('clear')).toHaveLength(1)
+      expect(wrapper.emitted('update:modelValue')).toEqual([[multiple ? [] : null]])
+      expect(wrapper.emitted('update:open')).toBeUndefined()
+      expect(document.activeElement).toBe(trigger.element)
+      wrapper.unmount()
+    })
+
     it('does not render the clear button when disabled', async () => {
       const wrapper = await mountSuspended(SelectMenu, { props: { items, modelValue: items[0], clear: true, disabled: true } as any })
 

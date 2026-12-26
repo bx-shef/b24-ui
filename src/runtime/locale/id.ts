@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Alihkan'
     },
     selectMenu: {
+      clear: 'Hapus pilihan (Delete)',
       create: 'Buat "{label}"',
       noData: 'Tidak ada data',
       noMatch: 'Tidak ditemukan hasil',

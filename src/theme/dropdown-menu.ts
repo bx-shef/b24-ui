@@ -13,6 +13,7 @@ export default {
       'base-mode',
       // single height cap on content: min(--max-height-popup-menu, popper available-height); viewport scrolls via flex-1
       'flex flex-col',
+      'min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width)',
       'max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))]',
       'bg-(--ui-color-bg-content-primary)',
       'shadow-(--popup-window-box-shadow)',
@@ -36,11 +37,11 @@ export default {
     ].join(' '),
     viewport: [
       'relative',
-      'w-full min-w-48 flex-1',
+      'w-full min-w-0 flex-1',
       'overflow-x-hidden overflow-y-auto scrollbar-thin'
     ].join(' '),
     arrow: 'fill-(--ui-color-bg-content-primary)',
-    group: 'grid',
+    group: 'grid grid-cols-1',
     label: [
       'w-full h-(--popup-window-delimiter-section-height)',
       'bitrix-mobile:h-[27px]',
@@ -62,8 +63,8 @@ export default {
     ].join(' '),
     item: [
       'group',
-      'w-full h-9',
-      'bitrix-mobile:h-10.5',
+      'w-full min-h-9',
+      'bitrix-mobile:min-h-10.5',
       'px-4.5 mt-(--menu-item-block-stack-space)',
       'bitrix-mobile:mt-0',
       'relative',
@@ -95,7 +96,7 @@ export default {
     itemTrailingKbds: 'shrink-0 hidden lg:inline-flex items-center gap-0.5',
     itemWrapper: 'flex-1 flex flex-col text-start min-w-0',
     itemTrailingKbdsSize: 'md',
-    itemLabel: 'max-w-60 truncate -mt-px',
+    itemLabel: 'max-w-60 whitespace-normal wrap-anywhere -mt-px',
     itemDescription: 'max-w-60 truncate -mt-[6px] text-description text-(length:--ui-font-size-sm)',
     itemLabelExternalIcon: 'inline-block size-[25px] text-(--ui-color-base-2)'
   },

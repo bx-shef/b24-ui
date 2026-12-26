@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'สลับ'
     },
     selectMenu: {
+      clear: 'ล้างการเลือก (Delete)',
       create: 'สร้าง"{label}"',
       noData: 'ไม่มีข้อมูล',
       noMatch: 'ไม่พบรายการที่ตรงกัน',

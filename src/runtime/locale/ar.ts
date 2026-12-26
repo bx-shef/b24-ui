@@ -195,6 +195,7 @@ export default defineLocale<Messages>({
       toggle: 'تبديل'
     },
     selectMenu: {
+      clear: 'مسح التحديد (Delete)',
       create: 'إنشاء "{label}"',
       noData: 'لا توجد بيانات',
       noMatch: 'لم يتم العثور على نتائج',

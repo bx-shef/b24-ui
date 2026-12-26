@@ -194,6 +194,7 @@ export default defineLocale<Messages>({
       toggle: 'Commuta'
     },
     selectMenu: {
+      clear: 'Cancella selezione (Delete)',
       create: 'Crea "{label}"',
       noData: 'Nessun dato',
       noMatch: 'Nessun risultato trovato',
