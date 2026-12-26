@@ -1,3 +1,5 @@
+import { parse, babelParse } from 'vue/compiler-sfc'
+import { checkProject } from './playProject'
 import { encodeProject } from '../../../docs/app/utils/playground'
 import { maxDocumentBytes, readDocument } from './projectDocument'
 
@@ -55,7 +57,9 @@ export async function readPlayLink(hash: string) {
 
 function canonical(entries: [string, string][]) {
   if (entries.length > 8 || entries.some(([name, value]) => name.length > 68 || value.length > 20000)) throw new Error(invalid)
-  return readDocument(new TextEncoder().encode(JSON.stringify(['b24-play/1', entries])))
+  const project = readDocument(new TextEncoder().encode(JSON.stringify(['b24-play/1', entries])))
+  checkProject({ parse, babelParse }, project)
+  return project
 }
 
 export function writePlayLink(files: Record<string, string>) {
