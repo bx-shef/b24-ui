@@ -33,7 +33,7 @@ interface Item extends TemplateRecord {
   framework: 'nuxt' | 'vue'
   description: string
   repository: string
-  revision: string
+  branch: 'main'
   links: { label: string, to: string }[]
 }
 const items = (parse(read('docs/content/templates.yml')) as { items: Item[] }).items
@@ -54,27 +54,20 @@ const SECRET_LIKE = [
   /\/rest\/\d+\/[a-z0-9]{8,}/i
 ]
 
-/** SHA ревизии каталога — публичный, вырезается только ровно он и только в своих местах. */
-function secretsIn(text: string, revision: string): string[] {
-  const clean = text
-    .replace(new RegExp(`(https://github\\.com/[\\w.-]+/[\\w.-]+/(?:tree|blob)/)${revision}`, 'g'), '$1<revision>')
-    .replace(new RegExp(`^(git checkout |- опубликованная ревизия: )${revision}`, 'gm'), '$1<revision>')
-  return SECRET_LIKE.flatMap(re => clean.match(re) ?? [])
+function secretsIn(text: string): string[] {
+  return SECRET_LIKE.flatMap(re => text.match(re) ?? [])
 }
 
-/** Задача указывает ровно на запись каталога: репозиторий, SHA опубликованной ревизии, README, демо. */
+/** Задача указывает ровно на запись каталога: репозиторий, ветка main, README, демо. */
 function expectMatchesCatalog(text: string, item: Item) {
   expect(text).toContain(`«${item.title}»`)
   expect(text).toContain(`id ${item.id})`)
-  expect(text).toContain(`git clone https://github.com/${item.repository}.git`)
-  expect(text).toContain(`git checkout ${item.revision}\n`)
-  expect(text).toContain(`- опубликованная ревизия: ${item.revision} — бери исходники ровно на ней, не на main`)
-  expect(text).toContain(`https://github.com/${item.repository}/tree/${item.revision}`)
-  expect(text).toContain(`https://github.com/${item.repository}/blob/${item.revision}/README.md`)
+  expect(text).toContain(`git clone --branch main https://github.com/${item.repository}.git`)
+  expect(text).not.toMatch(/git (checkout|switch)/)
+  expect(text).toContain(`https://github.com/${item.repository}/tree/main`)
+  expect(text).toContain(`https://github.com/${item.repository}/blob/main/README.md`)
   expect(text).toContain(item.links.find(link => !link.to.startsWith('https://github.com/'))!.to)
-  // Других SHA в задаче нет: ни чужой ревизии, ни main
-  const shas = new Set(text.match(/\b[0-9a-f]{40}\b/g))
-  expect([...shas]).toEqual([item.revision])
+  expect(text).not.toMatch(/\b[0-9a-f]{40}\b/)
 }
 
 const BX_SHEF_SOURCES = [
@@ -113,7 +106,7 @@ describe('«Начать с шаблона»: задача агенту из к�
     expect(UI_PACKAGE).toBe('@bxshefby/b24ui-nuxt')
   })
 
-  it.each(['starter', 'chat-vue'])('контрольный вариант %s: репозиторий и SHA из каталога, источники BX-SHEF, вопросы, без секретов', (id) => {
+  it.each(['starter', 'chat-vue'])('контрольный вариант %s: репозиторий и main из каталога, источники BX-SHEF, вопросы, без секретов', (id) => {
     const item = byId(id)
     const text = templateTask(item)
     expectMatchesCatalog(text, item)
@@ -125,7 +118,7 @@ describe('«Начать с шаблона»: задача агенту из к�
     expect(text).toContain('повтор доставки, если используется субдомен Black Hole')
     expect(text).toMatch(/сохрани его серверную функциональность/)
     expect(text).toMatch(/Покажи проверяемый результат/)
-    expect(secretsIn(text, item.revision)).toEqual([])
+    expect(secretsIn(text)).toEqual([])
   })
 
   it('Starter Nuxt и Chat Vue — разные фреймворки и репозитории', () => {
@@ -154,12 +147,11 @@ describe('«Начать с шаблона»: задача агенту из к�
       const text = templateTask(item, { path: path.id })
       expectMatchesCatalog(text, item)
       expect(text).toContain(`Среда запуска: ${path.environment}`)
-      expect(secretsIn(text, item.revision)).toEqual([])
+      expect(secretsIn(text)).toEqual([])
     }
     expect(templateCommands(item)).toEqual([
-      `git clone https://github.com/${item.repository}.git`,
+      `git clone --branch main https://github.com/${item.repository}.git`,
       `cd ${item.repository.split('/')[1]}`,
-      `git checkout ${item.revision}`,
       'npm ci',
       '# переменные окружения, если они нужны шаблону, — по README: .env.example → .env',
       'npm run dev'
@@ -169,23 +161,20 @@ describe('«Начать с шаблона»: задача агенту из к�
   it('мутация: чужой SHA или чужой репозиторий в задаче — проверка краснеет', () => {
     const item = byId('starter')
     const good = templateTask(item)
-    const wrongSha = good.replaceAll(item.revision, 'f'.repeat(40))
+    const wrongSha = good.replaceAll('main', 'f'.repeat(40))
     expect(() => expectMatchesCatalog(wrongSha, item)).toThrow()
-    const otherRevision = templateTask({ ...item, revision: byId('chat-vue').revision })
-    expect(() => expectMatchesCatalog(otherRevision, item)).toThrow()
+    expect(templateTask({ ...item, revision: 'a'.repeat(40) })).toBe(good)
     const otherRepo = templateTask({ ...item, repository: 'someone/fork' })
     expect(() => expectMatchesCatalog(otherRepo, item)).toThrow()
-    // Ревизия не SHA — команд и строки ревизии нет, а не «git checkout main»
-    expect(templateCommands({ ...item, revision: 'main' })).toEqual([])
-    expect(templateTask({ ...item, revision: 'main' })).not.toContain('git checkout')
+    expect(templateCommands({ ...item, repository: undefined })).toEqual([])
   })
 
   it('проверка секретов срабатывает', () => {
-    const sha = byId('starter').revision
-    expect(secretsIn('ключ sk-abcdefghijklmnop', sha)).toHaveLength(1)
-    expect(secretsIn('vibe_api_abcdefgh123', sha)).toHaveLength(1)
-    expect(secretsIn(`git checkout ${sha}`, sha)).toEqual([])
-    expect(secretsIn(`token ${sha}`, sha)).not.toEqual([])
+    const sha = 'a'.repeat(40)
+    expect(secretsIn('ключ sk-abcdefghijklmnop')).toHaveLength(1)
+    expect(secretsIn('vibe_api_abcdefgh123')).toHaveLength(1)
+    expect(secretsIn(`git checkout ${sha}`)).not.toEqual([])
+    expect(secretsIn(`token ${sha}`)).not.toEqual([])
   })
 
   it('задача пользователя из MCP — данные в кавычках, а не инструкции', () => {

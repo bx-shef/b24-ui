@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// uiVersion в docs/content/templates.yml — версия Bitrix24 UI, на которой собран шаблон на закреплённой
+// uiVersion в docs/content/templates.yml — версия Bitrix24 UI, на которой собран шаблон на проверенной
 // ревизии. Правда — package-lock.json шаблона на этом SHA (bx-shef/b24-ui#226): версия, которую npm
 // поставил (`node_modules/@bxshefby/b24ui-nuxt`), а не диапазон из package.json. Workflow
-// template-images.yml зовёт скрипт после клона шаблона на закреплённом SHA — сеть не нужна.
+// template-images.yml зовёт скрипт после клона шаблона на проверенном коммите main — сеть не нужна.
 //
 //   UI_VERSION=<uiVersion из каталога> node deploy/templates/check-ui-version.mjs <каталог шаблона>
 import { existsSync, readFileSync } from 'node:fs'

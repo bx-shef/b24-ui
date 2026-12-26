@@ -20,7 +20,7 @@ type Item = {
   framework: 'nuxt' | 'vue'
   description: string
   repository: string
-  revision: string
+  branch: 'main'
   image: string
   sources: string[]
   links: Link[]
@@ -50,9 +50,9 @@ describe('каталог шаблонов', () => {
 
     const demo = `https://${id}.templates.bx-shef.by/`
     expect(item.links[0]!.to).toBe(demo)
-    // Исходный код — на ревизии, из которой собрано демо, а не голый main
-    expect(item.revision).toMatch(/^[0-9a-f]{40}$/)
-    expect(item.links.map(link => link.to)).toContain(`https://github.com/bx-shef/b24-ui-template-${id}/tree/${item.revision}`)
+    // Исходный код — на ветке main
+    expect(item.branch).toBe('main')
+    expect(item.links.map(link => link.to)).toContain(`https://github.com/bx-shef/b24-ui-template-${id}/tree/main`)
     expect(item.links.map(link => link.to)).not.toContain(`https://github.com/bx-shef/b24-ui-template-${id}`)
     for (const link of item.links) {
       expect(link.label.trim()).not.toBe('')
@@ -106,9 +106,8 @@ describe('каталог шаблонов', () => {
     const list = vibeTemplates(items)
     expect(list.map(item => item.id)).toEqual(IDS)
     const landing = list.find(item => item.id === 'landing')!
-    const revision = items.find(item => item.id === 'landing')!.revision
-    expect(landing.repo).toBe(`https://github.com/bx-shef/b24-ui-template-landing/tree/${revision}`)
-    expect(landing.readme).toBe(`https://github.com/bx-shef/b24-ui-template-landing/blob/${revision}/README.md`)
+    expect(landing.repo).toBe(`https://github.com/bx-shef/b24-ui-template-landing/tree/main`)
+    expect(landing.readme).toBe(`https://github.com/bx-shef/b24-ui-template-landing/blob/main/README.md`)
     expect(landing.preview).toBe('https://landing.templates.bx-shef.by/')
     expect(list.filter(item => item.framework === 'vue')).toHaveLength(3)
   })

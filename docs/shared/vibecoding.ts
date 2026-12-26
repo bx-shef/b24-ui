@@ -4,7 +4,7 @@
  * test/utils/docs-vibecoding.spec.ts.
  */
 
-import { ADAPTATION_RULES, TEMPLATE_LINKS, UI_PACKAGE, templateDemoUrl, templateReadmeUrl, templateRevision, templateSourceUrl } from './templates'
+import { ADAPTATION_RULES, TEMPLATE_LINKS, UI_PACKAGE, templateDemoUrl, templateReadmeUrl, templateSourceUrl } from './templates'
 import type { TemplateRecord } from './templates'
 import { CLARIFYING_QUESTIONS, COMPONENT_RULE, SKILL_INSTALL, SKILL_RULE, sourceLines, templateTask, vibecodeLines } from './templateStart'
 
@@ -38,10 +38,9 @@ export interface VibeTemplate {
   title: string
   description: string
   framework: VibeFramework
-  /** Исходники на ревизии демо (`/tree/<revision>`), без ревизии — корень репозитория */
+  /** Исходники на main */
   repo?: string
   readme?: string
-  revision?: string
   preview?: string
   /** Запись каталога: из неё задачу строит общий генератор «Начать с шаблона» (#254) */
   record?: TemplateRecord
@@ -54,7 +53,7 @@ const FRAMEWORK_NAME: Record<VibeFramework, string> = {
 
 /**
  * Шаблоны каталога в виде для выбора. Ссылки строит docs/shared/templates.ts — тот же код, что у MCP:
- * исходники и README — на ревизии демо, демо — первая ссылка шаблона не на GitHub.
+ * исходники и README — на ветке main, демо — первая ссылка шаблона не на GitHub.
  */
 export function vibeTemplates(items: readonly TemplateItem[] | undefined): VibeTemplate[] {
   return (items ?? []).map(item => ({
@@ -64,7 +63,6 @@ export function vibeTemplates(items: readonly TemplateItem[] | undefined): VibeT
     framework: item.framework,
     repo: templateSourceUrl(item),
     readme: templateReadmeUrl(item),
-    revision: templateRevision(item),
     preview: templateDemoUrl(item),
     record: item
   }))
@@ -86,8 +84,8 @@ export function buildStartPrompt(framework: VibeFramework, template?: VibeTempla
 
   if (template) {
     lines.push(`Основа — шаблон «${template.title}» (${FRAMEWORK_NAME[template.framework]}, id ${template.id})${template.repo ? `: ${template.repo}` : ''}.`)
-    if (template.revision) {
-      lines.push(`Исходники — на ревизии, из которой собрано демо${template.preview ? ` ${template.preview}` : ''}${template.readme ? `; запуск — по README: ${template.readme}` : ''}.`)
+    if (template.repo) {
+      lines.push(`Исходники — на main, демо${template.preview ? ` ${template.preview}` : ''}${template.readme ? `; запуск — по README: ${template.readme}` : ''}.`)
     }
   } else {
     const install = framework === 'vue' ? AI_SOURCES.installVue : AI_SOURCES.installNuxt

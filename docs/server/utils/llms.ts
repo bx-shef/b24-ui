@@ -23,7 +23,7 @@ export function siteSection(site: string): LlmsSection {
   return {
     title: SITE_SECTION_TITLE,
     links: [
-      { title: 'Каталог шаблонов', description: 'Готовые приложения на Bitrix24 UI (Nuxt и Vue): демо, исходники на опубликованной ревизии и кнопка «Начать с шаблона» с задачей для агента.', href: `${site}/templates/` },
+      { title: 'Каталог шаблонов', description: 'Готовые приложения на Bitrix24 UI (Nuxt и Vue): демо, исходники на ветке main и кнопка «Начать с шаблона» с задачей для агента.', href: `${site}/templates/` },
       { title: 'Создать с AI', description: 'Сценарий вайбкодинга: подключить MCP и навыки, выбрать шаблон и скопировать стартовый промпт для агента.', href: `${site}/vibecoding/` }
     ]
   }

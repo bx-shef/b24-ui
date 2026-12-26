@@ -25,8 +25,7 @@ export interface TemplateRecord {
   description?: unknown
   /** owner/repo на GitHub (bx-shef/b24-ui-template-{id}) */
   repository?: string
-  /** Полный SHA коммита `repository`, из которого собрано опубликованное демо */
-  revision?: string
+  branch?: 'main'
   /** Оригинальные шаблоны (nuxt-ui-templates, bitrix24) на проверенной ревизии */
   sources?: string[]
   links?: TemplateLink[]
@@ -46,7 +45,6 @@ export const TEMPLATE_LINKS = {
 export const UI_PACKAGE = '@bxshefby/b24ui-nuxt'
 
 const norm = (value: unknown) => typeof value === 'string' ? value.trim().toLowerCase() : undefined
-const SHA = /^[0-9a-f]{40}$/
 
 /** Шаблоны одного фреймворка (без учёта регистра); без `framework` — все. */
 export function filterTemplates<T extends TemplateRecord>(items: T[], framework?: string): T[] {
@@ -66,30 +64,17 @@ export function findTemplate<T extends TemplateRecord>(items: T[], name: string,
     ?? pool.find(item => norm(item.title) === wanted)
 }
 
-/** Ревизия исходников демо, если она записана полным SHA. */
-export function templateRevision(item: TemplateRecord): string | undefined {
-  return typeof item.revision === 'string' && SHA.test(item.revision) ? item.revision : undefined
-}
-
-/**
- * Исходники шаблона: дерево репозитория на ревизии, из которой собрано демо (а не голый `main`,
- * который мог уйти вперёд). Без ревизии — корень репозитория; без `repository` — ссылка «GitHub».
- */
 export function templateSourceUrl(item: TemplateRecord): string | undefined {
   if (typeof item.repository === 'string' && item.repository) {
-    const revision = templateRevision(item)
-    return `https://github.com/${item.repository}${revision ? `/tree/${revision}` : ''}`
+    return `https://github.com/${item.repository}/tree/main`
   }
   return item.open_links?.find(link => link.label === 'GitHub')?.to
 }
 
-/** README той же ревизии, что и исходники. */
+/** README ветки main. */
 export function templateReadmeUrl(item: TemplateRecord): string | undefined {
   if (typeof item.repository !== 'string' || !item.repository) return undefined
-  const revision = templateRevision(item)
-  return revision
-    ? `https://github.com/${item.repository}/blob/${revision}/README.md`
-    : `https://github.com/${item.repository}#readme`
+  return `https://github.com/${item.repository}/blob/main/README.md`
 }
 
 /** Демо — первая ссылка шаблона не на GitHub. */
@@ -106,21 +91,19 @@ export function templateDemoCheck(item: TemplateRecord): string | undefined {
   return note?.slice(prefix.length).trim() || undefined
 }
 
-/** Короткая запись каталога для промпта: id, заголовок, фреймворк, описание, исходники на ревизии демо, README, оригинал, ссылки. */
+/** Короткая запись каталога для промпта: id, заголовок, фреймворк, описание, исходники на ветке main, README, оригинал, ссылки. */
 export function templateSummary(item: TemplateRecord) {
   const links = [...(item.links ?? []), ...(item.open_links ?? [])]
     .filter(link => typeof link?.to === 'string')
     .map(link => ({ label: link.label, to: link.to }))
   const repository = typeof item.repository === 'string' ? item.repository : undefined
-  const revision = templateRevision(item)
   const sources = Array.isArray(item.sources) ? item.sources.filter(source => typeof source === 'string') : []
   return {
     ...(item.id ? { id: item.id } : {}),
     title: item.title,
     framework: item.framework,
     description: item.description,
-    ...(repository ? { repository, source: templateSourceUrl(item), readme: templateReadmeUrl(item) } : {}),
-    ...(revision ? { revision } : {}),
+    ...(repository ? { repository, branch: 'main', source: templateSourceUrl(item), readme: templateReadmeUrl(item) } : {}),
     ...(sources.length ? { upstream: sources } : {}),
     links
   }
@@ -132,7 +115,7 @@ export function templateSummary(item: TemplateRecord) {
  */
 export const ADAPTATION_RULES = [
   'Возьми готовый шаблон из каталога целиком и адаптируй его под задачу: тексты, данные, экраны и навигацию. Шаблон — точный перенос оригинала nuxt-ui-templates на Bitrix24 UI, не переписывай его с нуля.',
-  `Перед правкой проверь актуальную версию пакета ${UI_PACKAGE} (npm view ${UI_PACKAGE} version), наличие нужных компонентов (MCP: b24-ui-search-components или resource://bitrix24-ui/components) и реальные исходники шаблона на закреплённой ревизии — не по памяти.`,
+  `Перед правкой проверь актуальную версию пакета ${UI_PACKAGE} (npm view ${UI_PACKAGE} version), наличие нужных компонентов (MCP: b24-ui-search-components или resource://bitrix24-ui/components) и реальные исходники шаблона на ветке main — не по памяти.`,
   'Серверные функции, авторизацию, базу данных и AI-провайдера сохраняй там, где они есть в шаблоне; не заменяй их заглушками и не удаляй.',
   `Тестовые данные — допустимый приём, а не обязательный этап: например, чтобы проверить экраны без портала (рецепт SDK «Тестовые данные, потом портал»: ${TEMPLATE_LINKS.sdkMockRecipe}).`
 ] as const
@@ -153,7 +136,7 @@ export function templatePrompt<T extends TemplateRecord>(projectType: string, it
   const json = (value: unknown) => JSON.stringify(value, null, 2)
   return [
     `Подбери шаблон для задачи «${projectType}»${fw ? ` на ${fw}` : ''} по опубликованному каталогу Bitrix24 UI.`,
-    'Укажи фреймворк, ссылку на демо, исходники на ревизии демо (`source`) и README. Если у шаблона несколько демо, назови то, что ближе к задаче.',
+    'Укажи фреймворк, ссылку на демо, исходники на ветке main (`source`) и README. Если у шаблона несколько демо, назови то, что ближе к задаче.',
     'Если точного совпадения нет (другой сценарий или шаблон есть только на другом фреймворке), объясни, что потребуется адаптировать.',
     'Не придумывай шаблоны и ссылки: бери только из каталога ниже.',
     '',

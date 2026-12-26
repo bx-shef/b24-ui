@@ -9,7 +9,7 @@ export async function loadTemplatePreview(event: H3Event, id: string | undefined
   const catalog = await queryCollection(event, 'templates').first()
   const item = catalog?.items.find(item => item.id === id)
   const pilot = id && Object.hasOwn(templatePreviewContent, id) ? templatePreviewContent[id] : undefined
-  if (!item || !pilot || !item.repository || !item.revision) {
+  if (!item || !pilot || !item.repository) {
     throw createError({ statusCode: 404 })
   }
 
@@ -19,13 +19,13 @@ export async function loadTemplatePreview(event: H3Event, id: string | undefined
       description: pilot.description,
       demo: templateDemoUrl(item),
       source: templateSourceUrl(item),
-      revision: item.revision,
+      branch: item.branch,
       uiVersion: item.uiVersion,
       upstream: item.sources ?? [],
-      screenshots: pilot.captureRevision === item.revision ? { desktop: pilot.desktop, mobile: pilot.mobile } : undefined,
+      screenshots: { desktop: pilot.desktop, mobile: pilot.mobile },
       scenario: { ...pilot.scenario, href: item.links?.find(link => link.to && new URL(link.to).pathname === pilot.scenario.path)?.to },
       examples: previewExamples(item, pilot.examples),
-      prompt: buildPreviewPrompt({ ...item, repository: item.repository, revision: item.revision })
+      prompt: buildPreviewPrompt({ ...item, repository: item.repository })
     }
   }
 }

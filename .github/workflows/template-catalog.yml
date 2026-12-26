@@ -26,6 +26,7 @@ jobs:
         id: compare
         timeout-minutes: 20
         env:
+          GH_TOKEN: ${{ github.token }}
           AFTER_BUILD: ${{ github.event_name == 'workflow_run' }}
         run: |
           # Watchtower picks up the images asynchronously after promotion.

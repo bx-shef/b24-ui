@@ -155,10 +155,10 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
             {{ sourceLabel(source) }}
           </B24Link>
         </p>
-        <p v-if="template.revision" class="mt-1 mb-0 text-sm text-description">
-          Демо собрано из
+        <p v-if="template.repository" class="mt-1 mb-0 text-sm text-description">
+          Исходники для старта в
           <B24Link :to="templateSourceUrl(template)" target="_blank" class="underline">
-            ревизии <code>{{ template.revision.slice(0, 7) }}</code>
+            ветке <code>main</code>
           </B24Link>
         </p>
       </template>

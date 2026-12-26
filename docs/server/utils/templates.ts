@@ -9,7 +9,6 @@ export {
   templateDemoUrl,
   templatePrompt,
   templateReadmeUrl,
-  templateRevision,
   templateSourceUrl,
   templateSummary
 } from '../../shared/templates'

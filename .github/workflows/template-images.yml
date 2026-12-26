@@ -1,8 +1,13 @@
 name: Template images
 # Демо шаблонов: 11 образов из самостоятельных репозиториев bx-shef/b24-ui-template-<id>
-# на ревизиях из ЕДИНСТВЕННОГО манифеста docs/content/templates.yml (поле revision).
+# В начале запуска каждый main преобразуется в SHA для CI, сборки и проверки выкладки.
 # PR проверяет образы. Push в main публикует их с тегом сборки и тегом сервера :staging.
 on:
+  schedule:
+    - cron: '13,43 0-2,4-23 * * *'
+    - cron: '13 3 * * *'
+    - cron: '43 3 * * *'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -27,6 +32,8 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.sources.outputs.matrix }}
+      publish: ${{ steps.sources.outputs.publish }}
+      inputs: ${{ steps.sources.outputs.inputs }}
       checks: ${{ steps.sources.outputs.checks }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -34,6 +41,9 @@ jobs:
           persist-credentials: false
       - name: Matrix from docs/content/templates.yml
         id: sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVER_MISSING: ${{ github.event.schedule == '13 3 * * *' }}
         run: |
           set -euo pipefail
           npm install --no-save --no-package-lock --ignore-scripts --prefix deploy/templates yaml@2.9.0 >/dev/null
@@ -54,7 +64,7 @@ jobs:
         with:
           persist-credentials: false
       - &template-ci
-        name: CI of the pinned template commit is green
+        name: CI of the resolved main commit is green
         env:
           REPOSITORY: ${{ matrix.repository }}
           SOURCE_SHA: ${{ matrix.sha }}
@@ -69,7 +79,7 @@ jobs:
           path: template-source
           persist-credentials: false
       - &ui-version
-        name: uiVersion matches package-lock.json of the pinned template commit
+        name: uiVersion matches package-lock.json of the resolved main commit
         env:
           UI_VERSION: ${{ matrix.uiVersion }}
         run: node deploy/templates/check-ui-version.mjs template-source
@@ -77,6 +87,7 @@ jobs:
         name: Build and smoke-test
         env:
           SITE: ${{ matrix.site }}
+          TEMPLATE_INPUTS: ${{ needs.sources.outputs.inputs }}
           SOURCE_REPOSITORY: ${{ matrix.repository }}
           SOURCE_SHA: ${{ matrix.sha }}
           TEMPLATES_GA4_ID: ${{ vars.TEMPLATES_GA4_ID }}
@@ -84,7 +95,7 @@ jobs:
         run: deploy/templates/build-image.sh template-source
 
   build:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.sources.outputs.publish == 'true'
     needs: sources
     runs-on: ubuntu-24.04
     permissions:
@@ -97,20 +108,20 @@ jobs:
       - *checkout-template
       - *ui-version
       - *check-image
-      - name: Publish tested image by build commit
+      - name: Publish tested image by workflow run
         env:
           SITE: ${{ matrix.site }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push "ghcr.io/bx-shef/b24-ui-template-$SITE:$GITHUB_SHA"
+          docker push "ghcr.io/bx-shef/b24-ui-template-$SITE:run-$GITHUB_RUN_ID"
 
   promote:
     needs: [sources, build]
     outputs:
       published: ${{ steps.publish.outputs.published }}
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.sources.outputs.publish == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -131,17 +142,26 @@ jobs:
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for site in "${sites[@]}"; do
             image="ghcr.io/bx-shef/b24-ui-template-$site"
-            docker pull "$image:$GITHUB_SHA"
+            docker pull "$image:run-$GITHUB_RUN_ID"
             source_sha=$(jq -r --arg site "$site" '.[] | select(.site == $site) | .sha' <<< "$SOURCES")
-            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.source"}}' "$image:$GITHUB_SHA") == "https://github.com/bx-shef/b24-ui-template-$site" ]]
-            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image:$GITHUB_SHA") == "$source_sha" ]]
-            docker tag "$image:$GITHUB_SHA" "$image:staging"
+            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.source"}}' "$image:run-$GITHUB_RUN_ID") == "https://github.com/bx-shef/b24-ui-template-$site" ]]
+            [[ $(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image:run-$GITHUB_RUN_ID") == "$source_sha" ]]
+            docker tag "$image:run-$GITHUB_RUN_ID" "$image:staging"
           done
           git fetch --depth=1 origin "$GITHUB_REF"
           if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- deploy/templates docs/content/templates.yml .github/workflows/template-images.yml; then
             echo 'Skipping promotion because the main build inputs changed'
             exit 0
           fi
+          for site in "${sites[@]}"; do
+            expected=$(jq -r --arg site "$site" '.[] | select(.site == $site) | .sha' <<< "$SOURCES")
+            current=$(gh api "repos/bx-shef/b24-ui-template-$site/git/ref/heads/main" --jq '.object.sha')
+            if [[ $current != "$expected" ]]; then
+              echo "Skipping promotion because $site main changed"
+              exit 0
+            fi
+            REPOSITORY="bx-shef/b24-ui-template-$site" SOURCE_SHA="$expected" deploy/templates/check-source-ci.sh
+          done
           for site in "${sites[@]}"; do
             docker push "ghcr.io/bx-shef/b24-ui-template-$site:staging"
           done

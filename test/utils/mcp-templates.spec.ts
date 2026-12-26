@@ -42,28 +42,27 @@ describe('MCP: шаблоны', () => {
 
   it('строка промпта — только id, заголовок, фреймворк, описание, репозиторий и ссылки', () => {
     expect(templateSummary(items[0]!)).toEqual({ title: 'Dashboard', framework: 'nuxt', description: 'n', links: [{ label: 'Демо', to: 'https://d/' }] })
-    expect(templateSummary(items[1]!)).toEqual({ id: 'dashboard-vue', title: 'Dashboard', framework: 'vue', description: 'v', repository: 'bx-shef/b24-ui-template-dashboard-vue', source: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue', readme: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue#readme', links: [{ label: 'GitHub', to: 'https://g/' }] })
+    expect(templateSummary(items[1]!)).toEqual({ id: 'dashboard-vue', title: 'Dashboard', framework: 'vue', description: 'v', repository: 'bx-shef/b24-ui-template-dashboard-vue', branch: 'main', source: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/main', readme: 'https://github.com/bx-shef/b24-ui-template-dashboard-vue/blob/main/README.md', links: [{ label: 'GitHub', to: 'https://g/' }] })
   })
 
-  it('с ревизией демо исходники и README — на этой ревизии, а не на main; оригинал — upstream', () => {
+  it('даже при старом SHA исходники и README берутся из main', () => {
     const sha = 'a'.repeat(40)
     const summary = templateSummary({ ...items[1]!, revision: sha, sources: ['https://github.com/nuxt-ui-templates/dashboard-vue/tree/' + 'b'.repeat(40)] })
-    expect(summary.source).toBe(`https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/${sha}`)
-    expect(summary.readme).toBe(`https://github.com/bx-shef/b24-ui-template-dashboard-vue/blob/${sha}/README.md`)
-    expect(summary.revision).toBe(sha)
+    expect(summary.source).toBe(`https://github.com/bx-shef/b24-ui-template-dashboard-vue/tree/main`)
+    expect(summary.readme).toBe(`https://github.com/bx-shef/b24-ui-template-dashboard-vue/blob/main/README.md`)
+    expect(summary.branch).toBe('main')
     expect(summary.upstream).toEqual(['https://github.com/nuxt-ui-templates/dashboard-vue/tree/' + 'b'.repeat(40)])
-    // Не SHA — не ревизия: ссылка не строится на мусор
-    expect(templateSummary({ ...items[1]!, revision: 'main' }).source).toBe('https://github.com/bx-shef/b24-ui-template-dashboard-vue')
+    expect(summary).not.toHaveProperty('revision')
   })
 
   it('промпт подбора — по-русски: задача, фреймворк, демо, репозиторий, README, адаптация', () => {
     const text = templatePrompt('акционная посадочная мебельной мастерской', items)
     expect(text.startsWith('Подбери шаблон для задачи «акционная посадочная мебельной мастерской» по опубликованному каталогу')).toBe(true)
-    expect(text).toContain('Укажи фреймворк, ссылку на демо, исходники на ревизии демо (`source`) и README.')
+    expect(text).toContain('Укажи фреймворк, ссылку на демо, исходники на ветке main (`source`) и README.')
     expect(text).toContain('Если точного совпадения нет')
     expect(text).toContain('объясни, что потребуется адаптировать')
     expect(text).not.toMatch(/Guide me|Pick the closest/)
-    expect(text).toContain('#readme')
+    expect(text).toContain('/blob/main/README.md')
     expect(text).not.toContain('другом фреймворке —')
     for (const rule of ADAPTATION_RULES) expect(text).toContain(rule)
   })
@@ -146,10 +145,10 @@ describe('MCP: план адаптации шаблона (решение вла
     { id: 'chat', title: 'Chat', framework: 'nuxt', description: 'c', repository: 'bx-shef/b24-ui-template-chat', revision: sha, links: [{ label: 'Открыть демо', to: 'https://chat.templates.bx-shef.by/' }] }
   ]
 
-  it('шаблон целиком, исходники на ревизии демо, проверка версии и компонентов, серверная часть сохраняется', () => {
+  it('шаблон целиком, исходники на ветке main, проверка версии и компонентов, серверная часть сохраняется', () => {
     const text = templateAdaptationPrompt('chat', 'чат поддержки интернет-магазина', catalog)
     expect(text).toContain('«Chat» (Nuxt)')
-    expect(text).toContain(`https://github.com/bx-shef/b24-ui-template-chat/tree/${sha}`)
+    expect(text).toContain(`https://github.com/bx-shef/b24-ui-template-chat/tree/main`)
     expect(text).toContain('Сценарий: "чат поддержки интернет-магазина"')
     expect(text).toContain('npm view @bxshefby/b24ui-nuxt version')
     expect(text).toContain('b24-ui-search-components')
