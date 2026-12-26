@@ -6,6 +6,8 @@ export function describeExample({ descriptor }: SFCParseResult) {
   if (!root) return
   const components = new Map<string, string>()
   const tags = new Set<string>()
+  let promo: string | undefined
+  let standalonePromo = false
   const queue = [...root.children]
   for (const node of queue) {
     if (node.type !== 1) continue // Element
@@ -14,6 +16,21 @@ export function describeExample({ descriptor }: SFCParseResult) {
     else if (!['button', 'form', 'input'].includes(node.tag)) continue
     const name = node.tag.replace(/-/g, '').toLowerCase().replace(/^b24/, '')
     if (components.has(name)) continue
+    if (name === 'promomodal') {
+      const labels = new Map<string, string>()
+      for (const prop of node.props) {
+        if (prop.type === 6 && prop.value) labels.set(prop.name, prop.value.content.slice(0, 80))
+      }
+      const headings = ['title', 'subtitle'].map(key => labels.get(key)).filter(Boolean)
+      const actions = ['primary-label', 'secondary-label'].map(key => labels.get(key))
+      if (actions.every(Boolean)) {
+        standalonePromo = root.children.filter(item => item.type === 1).length === 1 && root.children.includes(node)
+          && node.children.filter(item => item.type === 1).length <= 1
+          && node.children.every(item => item.type !== 1 || /^(?:b24-?button|button)$/i.test(item.tag))
+        promo = (headings.length ? 'В окне «' + headings.join('» — «') + '»' : 'В окне')
+          + ' нет кнопок «' + actions.join('» и «') + '».'
+      }
+    }
     const attr = node.props.find(prop => prop.type === 6 && ['title', 'label', 'placeholder'].includes(prop.name))
     const text = attr?.type === 6 ? attr.value?.content : undefined
     components.set(name, text ? ` «${text.slice(0, 64)}»` : '')
@@ -26,6 +43,7 @@ export function describeExample({ descriptor }: SFCParseResult) {
   for (const [key, title] of [['promomodal', 'промоокно'], ['modal', 'модальное окно'], ['slideover', 'выдвижная панель']] as const) {
     if (components.has(key)) return {
       tags: componentsInTemplate,
+      promo, standalonePromo,
       summary: `В примере ${title}${components.get(key)}${action}.${details}`,
       ideas: key === 'promomodal'
         ? ['Как сократить описание?', 'Какой заголовок выбрать?']

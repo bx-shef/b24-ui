@@ -541,11 +541,13 @@ describe('Play assistant', () => {
       expect(refs[0].defaults).toEqual({ show: 'true', hideZero: false })
       expect(refs[1].defaults).toEqual({ type: '\'button\'' })
       expect(refs[2].check).toContain('closeOnClick=false')
+      expect(refs[2].check).toContain('B24Button не закрывает окно автоматически')
       expect(refs[2].check).toContain('onClick необязателен')
       const retry = JSON.parse(String(provider.mock.calls[1]![1]!.body))
       const context = JSON.parse(retry.messages[1].content)
       expect(context.listeners).toEqual([['click', 'addToCalendar']])
       expect(context.api[0].defaults).toEqual(refs[0].defaults)
+      expect(context.api[2].check).toContain('B24Button не закрывает окно автоматически')
       expect(retry.messages[1].content).not.toMatch(/privateValue|dangerous|currentApp/)
     } finally {
       provider.mockRestore()

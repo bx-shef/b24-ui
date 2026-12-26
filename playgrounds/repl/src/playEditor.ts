@@ -143,7 +143,33 @@ function promoActions(compiler: Compiler, code: string, node: ElementNode, root:
         && s.declarations.some(d => d.id.type === 'Identifier' && d.id.name === 'toast'
           && d.init?.type === 'CallExpression' && d.init.callee.type === 'Identifier'
           && d.init.callee.name === 'useToast' && !d.init.arguments.length))
-      if (!declared) throw invalid()
+      // Do not activate a custom useToast implementation or a reassigned method.
+      const simpleSetup = statements.every((s) => {
+        if (s.type === 'ImportDeclaration') return s.source.value === 'vue'
+          && s.specifiers.every(spec => spec.type === 'ImportSpecifier' && spec.local.name === 'ref' && spec.imported.type === 'Identifier' && spec.imported.name === 'ref')
+        return s.type === 'VariableDeclaration' && s.kind === 'const'
+          && s.declarations.every(d => d.id.type === 'Identifier' && d.init?.type === 'CallExpression' && d.init.callee.type === 'Identifier'
+            && ((d.id.name === 'toast' && d.init.callee.name === 'useToast' && !d.init.arguments.length)
+              || (d.id.name === 'open' && d.init.callee.name === 'ref' && d.init.arguments.length === 1 && d.init.arguments[0]?.type === 'BooleanLiteral')))
+      })
+      if (!declared || !simpleSetup) throw invalid()
+      // A trigger or a sibling can replace toast.add before the modal opens.
+      const queue = [...root.children]
+      for (const child of queue) {
+        if (child.type === 5) throw invalid()
+        if (child.type !== 1) continue
+        queue.push(...child.children)
+        for (const binding of child.props) {
+          if (binding.type === 6 && /^on/i.test(binding.name)) throw invalid()
+          if (binding.type !== 7 || binding === prop) continue
+          if (binding.arg?.type !== 4 || !binding.arg.isStatic || binding.exp?.type !== 4 || binding.modifiers.length) throw invalid()
+          const value = binding.exp.content.trim()
+          if (binding.name === 'model' && binding.arg.content === 'open' && value === 'open') continue
+          if (binding.name === 'bind' && binding.arg.content === 'b24ui' && value === '{ character: \'w-24 md:w-64\' }') continue
+          if (binding.name !== 'on' || binding.arg.content !== 'click'
+            || !/^toast\.add\(\s*\{\s*title\s*:\s*(['"])[^'"\\]+\1\s*\}\s*\)\s*;?$/.test(value)) throw invalid()
+        }
+      }
       toast = 'toast.add({ title: \'' + safe(title) + '\' }); '
     }
     edits.push(prop)
