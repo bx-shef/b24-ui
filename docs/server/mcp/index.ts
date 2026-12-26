@@ -14,6 +14,11 @@ export default defineMcpHandler({
     const toolNames = (await listMcpTools({ event, orphansOnly: true })).map(tool => tool.name)
     const requestedToolNames = new Set(requestedTools.split(',').map(name => name.trim()).filter(Boolean))
 
+    // Clients may retain an earlier allowlist. The toolkit also checks this header after our handler.
+    if (!toolNames.includes('b24-ui-agent-feedback') && requestedToolNames.delete('b24-ui-agent-feedback')) {
+      event.node.req.headers['x-mcp-tools'] = [...requestedToolNames].join(',')
+    }
+
     const unknownNames = [...requestedToolNames].filter(name => !toolNames.includes(name))
     if (unknownNames.length) {
       throw createError({

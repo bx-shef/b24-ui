@@ -26,7 +26,12 @@ services:
     container_name: b24-ui-docs
     expose:
       - "3000"
+    volumes:
+      - feedback-state:/feedback
     environment:
+      FEEDBACK_GITHUB_REPOSITORY: ${FEEDBACK_GITHUB_REPOSITORY:-}
+      FEEDBACK_GITHUB_TOKEN: ${FEEDBACK_GITHUB_TOKEN:-}
+      FEEDBACK_ENABLED: ${FEEDBACK_ENABLED:-false}
       # nginx-proxy + acme-companion: по этим переменным прокси найдёт контейнер и выпустит TLS.
       # ⚠ DNS A-запись DOMAIN должна указывать на сервер ДО подъёма, иначе сертификат не выпустится.
       VIRTUAL_HOST: ${DOMAIN:?set DOMAIN в .env (домен сайта документации)}
@@ -68,6 +73,9 @@ services:
       - proxy-net
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
+
+volumes:
+  feedback-state:
 
 networks:
   proxy-net:
