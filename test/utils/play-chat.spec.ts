@@ -873,3 +873,25 @@ it('retains geometry through a screenshot, audit, local correction and second au
     chat.unmount()
   }
 })
+
+it.each([
+  ['Улучши доступность формы', true],
+  ['В Box.vue исправь доступность формы', true],
+  ['Замени aria-label у B24Input на «Имя»', false],
+  ['В Box.vue задай доступное имя поля «Имя»', false],
+  ['В Box.vue измени доступное имя поля на «Имя»', false]
+] as const)('protects associated labels unless explicitly asked to rename them in %s', async (prompt, protect) => {
+  const chat = mountChat('main')
+  const prepare = vi.fn(async () => 'next')
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ message: 'ok', ops: [{ op: 'set', component: 'B24Input', attributes: { 'aria-label': 'aria-label="Имя"' } }] }))
+  try {
+    await chat.setProps({ project: { 'App.vue': 'main', 'Box.vue': 'another' }, commitCompanion: vi.fn(), prepare })
+    await chat.get('textarea').setValue(prompt)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(prepare.mock.calls[0]).toHaveLength(5)
+    expect(prepare.mock.calls[0]?.at(-1)).toBe(protect)
+  } finally {
+    chat.unmount()
+  }
+})
