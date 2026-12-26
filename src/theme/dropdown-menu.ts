@@ -43,10 +43,10 @@ export default {
     arrow: 'fill-(--ui-color-bg-content-primary)',
     group: 'grid grid-cols-1',
     label: [
-      'w-full h-(--popup-window-delimiter-section-height)',
-      'bitrix-mobile:h-[27px]',
+      'w-full min-h-(--popup-window-delimiter-section-height)',
+      'bitrix-mobile:min-h-[27px]',
       'px-4.5 mt-(--menu-item-block-stack-space)',
-      'bitrix-mobile:pe-0 bitrix-mobile:mt-0 bitrix-mobile:-mb-[12px]',
+      'bitrix-mobile:pe-0 bitrix-mobile:mt-0',
       'flex flex-row rtl:flex-row-reverse items-center',
       'select-none outline-none whitespace-nowrap',
       'text-start',
