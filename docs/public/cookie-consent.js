@@ -1,7 +1,7 @@
 /*!
  * cookie-consent.js — баннер согласия на cookie для посадочных bx-shef (политика cookie: пп. 4.2, 4.4, 5.1).
- * Источник: bx-shef/Lp, public/cookie-consent.js. В другие репозитории — копия без правок;
- * при правке — поднять VERSION и разнести копии.
+ * Основа: bx-shef/Lp, public/cookie-consent.js. Версия сайта b24-ui.
+ * 1.4.1: обе ссылки на политику получают проверенный URL. Подписи заданы в статической разметке.
  * 1.4.0 (bx-shef/b24-ui#193): на телефоне (до 600px) баннер компактный — короткий текст в одну-две строки,
  * три кнопки в ряд («Отказаться», «Настроить», «Принять»); выбор тот же, окно «Настроить» — то же.
  *
@@ -14,7 +14,8 @@
  * Ссылка «Настроить cookie»: любой элемент с атрибутом data-cookie-settings — открывает окно настроек.
  * Внутри фрейма (приложение в портале Битрикс24) и на путях data-exclude баннера нет, аналитика не запускается,
  * BxConsent.open() ничего не делает, granted() всегда false.
- * data-policy — адрес политики (только http(s):// или путь от корня, иначе по умолчанию); в окне «Настроить» — ссылка «Политика cookie».
+ * data-policy — абсолютный HTTP(S) URL без логина и пароля или путь от корня текущего сайта.
+ * Пробелы кодируйте как %20. Пробельные символы и обратные слеши запрещены. При ошибке обе ссылки ведут на https://offer.bx-shef.by/privacy.
  * data-exclude — регулярное выражение пути, где баннера нет (служебные страницы).
  *
  * Выбор хранится в cookie `cookie_consent` (granted — аналитика включена, denied — только обязательные)
@@ -23,14 +24,13 @@
  */
 (function (w, d) {
   'use strict'
-  var VERSION = '1.4.0'
+  var VERSION = '1.4.1'
   if (w.BxConsent) return
 
   var NAME = 'cookie_consent'
   var YEAR = 365 * 24 * 3600
   var me = d.currentScript
-  var policyAttr = me && me.getAttribute('data-policy')
-  var policy = policyAttr && /^(https?:|\/(?!\/))/.test(policyAttr) ? policyAttr : 'https://offer.bx-shef.by/privacy'
+  var policy = policyUrl(me && me.getAttribute('data-policy'))
   var services = (me && me.getAttribute('data-services'))
     || 'Яндекс Метрику (статистика и запись действий на странице) и метки формы Битрикс24'
   var exclude = me && me.getAttribute('data-exclude')
@@ -40,6 +40,22 @@
   var lastFocus = null
   var styled = false
   var off = false
+
+  function policyUrl(value) {
+    var fallback = 'https://offer.bx-shef.by/privacy'
+    if (!value || /[\\\s]/.test(value)) return fallback
+    var local = /^\/(?!\/)/.test(value)
+    if (!local && !/^https?:\/\/[^/?#]/i.test(value)) return fallback
+    try {
+      // A root path belongs to this site, even when the page has a different <base>.
+      var url = local ? new URL(value, w.location.href) : new URL(value)
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return fallback
+      if (url.username || url.password || (local && url.origin !== w.location.origin)) return fallback
+      return url.href
+    } catch (e) {
+      return fallback
+    }
+  }
 
   function read() {
     var m = d.cookie.match(/(?:^|;\s*)cookie_consent=(granted|denied)/)
@@ -143,14 +159,13 @@
     box.innerHTML = '<p><span class="bxcc__long">Обязательные cookie нужны для работы сайта. С вашего согласия включим '
       + '<span class="bxcc__svc"></span>. Подробнее — </span>'
       + '<span class="bxcc__short">Обязательные cookie — для работы сайта, аналитика — с вашего согласия. </span>'
-      + '<a target="_blank" rel="noopener"></a><span class="bxcc__long">.</span></p>'
+      + '<a target="_blank" rel="noopener"><span class="bxcc__long">в политике cookie</span>'
+      + '<span class="bxcc__short">Подробнее</span></a><span class="bxcc__long">.</span></p>'
       + '<div class="bxcc__row"><button type="button" class="bxcc__no">Отказаться<span class="bxcc__more"> от всех</span></button>'
       + '<button type="button" class="bxcc__cfg">Настроить</button>'
       + '<button type="button" class="bxcc__yes">Принять<span class="bxcc__more"> все</span></button></div>'
     box.querySelector('.bxcc__svc').textContent = services
-    var a = box.querySelector('a')
-    a.href = policy
-    a.innerHTML = '<span class="bxcc__long">в политике cookie</span><span class="bxcc__short">Подробнее</span>'
+    box.querySelector('a').href = policy
     box.querySelector('.bxcc__yes').onclick = function () { choose('granted') }
     box.querySelector('.bxcc__no').onclick = function () { choose('denied') }
     box.querySelector('.bxcc__cfg').onclick = function () { settings() }
@@ -204,8 +219,7 @@
         + '<p><a target="_blank" rel="noopener">Политика cookie</a></p>'
         + '<button type="button" class="bxcs__save">Сохранить</button></div>'
       dlg.querySelector('.bxcs__svc').textContent = services.charAt(0).toUpperCase() + services.slice(1) + '.'
-      var a = dlg.querySelector('a')
-      a.href = policy
+      dlg.querySelector('a').href = policy
       dlg.querySelector('.bxcs__x').onclick = closeSettings
       dlg.querySelector('.bxcs__save').onclick = function () {
         var on = dlg.querySelector('.bxcs__an').checked
