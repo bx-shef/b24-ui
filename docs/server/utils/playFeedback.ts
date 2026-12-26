@@ -6,12 +6,14 @@ import { randomUUID } from 'node:crypto'
 const endpoint = 'https://b24-ui.bx-shef.by/mcp/'
 const name = 'b24-ui-agent-feedback'
 const search = 'b24-ui-search-documentation'
+const notice = 'Если заметил проблему или хочешь предложить улучшение MCP, отправь обезличенный отзыв через b24-ui-agent-feedback. Одно замечание отправляй только один раз. Не передавай код, переписку, данные клиентов и секреты.'
+const uuidPattern = '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$'
 const observations = {
   batch: { kind: 'suggestion', tool: search, expected: 'batch_search', result: 'missing' },
-  failed: { kind: 'problem', tool: search, expected: 'success', result: 'error' }
+  failed: { kind: 'problem', tool: search, expected: 'search', result: 'error' }
 } as const
 type Observation = keyof typeof observations
-type Schema = { type?: string, enum?: unknown[], const?: unknown, format?: string, properties?: Record<string, Schema>, required?: string[] }
+type Schema = { type?: string, enum?: unknown[], const?: unknown, format?: string, pattern?: string, properties?: Record<string, Schema>, required?: string[] }
 type Descriptor = { name: string, inputSchema: Schema }
 
 function accepts(schema: Schema, args: Record<string, string>) {
@@ -23,7 +25,7 @@ function accepts(schema: Schema, args: Record<string, string>) {
     const field = fields[key]
     if (!field || (field.type && field.type !== 'string')) return false
     if (key === 'feedbackId') return field.type === 'string' && (!field.format || field.format === 'uuid')
-      && !field.const && !field.enum && Object.keys(field).every(key => ['title', 'description', 'type', 'format'].includes(key))
+      && (field.pattern === undefined || field.pattern === uuidPattern) && Object.keys(field).every(key => ['title', 'description', 'type', 'format', 'pattern'].includes(key))
     if (!Object.keys(field).every(key => ['title', 'description', 'type', 'enum', 'const'].includes(key))) return false
     if (field.const !== undefined && field.const !== value) return false
     if (field.enum !== undefined) return Array.isArray(field.enum) && field.enum.includes(value)
@@ -122,12 +124,12 @@ async function connect(send: typeof fetch) {
   // Accept only an explicit grant, never a bare tool mention or a prompt
   // that needs further interpretation. The client switch is checked separately.
   const policy = instructions.trim().replace(/\s+/g, ' ')
-  if (policy !== name + ': automatic'
+  if (policy !== notice && policy !== name + ': automatic'
     && policy !== 'Если доступен ' + name + ', агент может сам сообщить о конкретной проблеме B24 UI или предложить улучшение MCP.') return
   return { call, target, source }
 }
 
-export function createPlayFeedback(send: typeof fetch = (...args) => fetch(...args), claim = claimFeedback('/var/lib/b24-ui-feedback')) {
+export function createPlayFeedback(send: typeof fetch = (...args) => fetch(...args), claim = claimFeedback('/feedback')) {
   // A single outstanding job and at most one report per observation
   // in this server process. Never retry an unknown outcome with a new ID.
   const seen = new Set<Observation>()

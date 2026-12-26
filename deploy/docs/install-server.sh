@@ -208,8 +208,6 @@ services:
     extra_hosts:
       - "b24-js-sdk.bx-shef.by:host-gateway"
       - "b24-ui.bx-shef.by:host-gateway"
-    volumes:
-      - play-feedback:/var/lib/b24-ui-feedback
     restart: unless-stopped
     mem_limit: 1g
     cpus: 1.0
@@ -234,9 +232,6 @@ services:
       - proxy-net
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
-
-volumes:
-  play-feedback:
 
 networks:
   proxy-net:

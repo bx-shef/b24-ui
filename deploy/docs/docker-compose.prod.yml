@@ -50,8 +50,6 @@ services:
     extra_hosts:
       - "b24-js-sdk.bx-shef.by:host-gateway"
       - "b24-ui.bx-shef.by:host-gateway"
-    volumes:
-      - play-feedback:/var/lib/b24-ui-feedback
     restart: unless-stopped
     # Сайт публичный (с MCP): без лишних прав и с потолком ресурсов. Замер: ~150 МБ и 11 потоков под нагрузкой.
     mem_limit: 1g
@@ -72,9 +70,6 @@ services:
       - proxy-net
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
-
-volumes:
-  play-feedback:
 
 networks:
   proxy-net:

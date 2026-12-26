@@ -16,14 +16,14 @@ function server(mode: string, claim: ReturnType<typeof claimFeedback> = async ()
     if (mode === 'offline') throw new Error('No MCP')
     if (method === 'initialize') return ok({
       protocolVersion: '2025-06-18', capabilities: { tools: {} },
-      instructions: mode === 'silent' ? '' : mode === 'denied policy' ? 'Never use ' + feedback : feedback + ': automatic'
+      instructions: mode === 'silent' ? '' : mode === 'denied policy' ? 'Never use ' + feedback : 'Если заметил проблему или хочешь предложить улучшение MCP, отправь обезличенный отзыв через b24-ui-agent-feedback. Одно замечание отправляй только один раз. Не передавай код, переписку, данные клиентов и секреты.'
     })
     if (method === 'notifications/initialized') return new Response(null, { status: 202 })
     if (method === 'tools/list') {
       const names = {
-        feedbackId: { type: 'string', format: 'uuid' },
+        feedbackId: { type: 'string', format: 'uuid', pattern: mode === 'bad uuid' ? '^0$' : '^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$' },
         kind: { enum: ['suggestion', 'problem'] }, tool: { enum: [search] },
-        expected: { enum: mode === 'incompatible' ? ['other'] : ['batch_search', 'success'] },
+        expected: { enum: mode === 'incompatible' ? ['other'] : ['batch_search', 'search'] },
         result: { enum: ['error', 'missing'] }
       }
       if (mode === 'constraint') Object.assign(names.expected, { not: { const: 'batch_search' } })
@@ -50,7 +50,7 @@ function server(mode: string, claim: ReturnType<typeof claimFeedback> = async ()
   return { send: createPlayFeedback(transport as typeof fetch, claim), requests }
 }
 
-it.each(['absent', 'silent', 'constraint', 'supported', 'incompatible', 'extra', 'offline', 'denied policy'])('sends nothing without feedback capabilities (%s)', async (mode) => {
+it.each(['absent', 'bad uuid', 'silent', 'constraint', 'supported', 'incompatible', 'extra', 'offline', 'denied policy'])('sends nothing without feedback capabilities (%s)', async (mode) => {
   const { send, requests } = server(mode)
   await Promise.all([send('batch'), send('batch')])
   await send('batch')

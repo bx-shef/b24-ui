@@ -62,7 +62,7 @@ COPY --from=build /repo/docs/.output ./.output
 # инструменты MCP и /__nuxt_content/* отвечают 500 («unable to open database file»). Путь переопределяется
 # в рантайме через runtimeConfig; база — в каталоге, который принадлежит node, код образа остаётся
 # только для чтения. База пересоздаётся при каждом старте, хранить её не нужно.
-RUN mkdir /data /var/lib/b24-ui-feedback && chown node:node /data /var/lib/b24-ui-feedback
+RUN mkdir /data && chown node:node /data
 ENV NUXT_CONTENT_DATABASE_FILENAME=/data/contents.sqlite
 EXPOSE 3000
 LABEL org.opencontainers.image.source=https://github.com/bx-shef/b24-ui \
