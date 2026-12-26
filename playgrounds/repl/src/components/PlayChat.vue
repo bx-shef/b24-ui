@@ -10,7 +10,7 @@ import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ canStart?: (committed: () => boolean) => Promise<boolean>, proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean, filename?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ canStart?: (committed: () => boolean) => Promise<boolean>, proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean, filename?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { standalonePromo?: boolean, promo?: string, tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, local?: boolean, sources?: { name: string, slug: string }[] }[]>([])
@@ -582,6 +582,14 @@ async function send(question?: string) {
       return
     }
     const audit = !image.value && /ux|аудит|проанализируй|перекр|обрез|проверь|адаптив|улучш|разбери/i.test(text)
+    const promos = props.choices?.filter(t => t.component === 'B24PromoModal')
+    const pair = /(?:обе|две|2)\s+кнопки|действия\s+(?:окна|модал|B24PromoModal)|primary-label.*secondary-label/i.test(text)
+    const restricted = /только|кроме|не\s+(?:перенос|меня|предлаг|исправ|трог|добав)|без\s+(?:правок|изменений|предложений)/i.test(text)
+    const mixed = /контраст|цвет|адаптив|размер|отступ|доступност|шрифт|выравнив|форм[ауые]|таблиц|escape|esc\b|фокус|клавиатур/i.test(text)
+    const scoped = !mixed && (props.example?.standalonePromo || /кнопки (?:этого )?(?:окна|промоокна|(?:B24)?PromoModal)|действия (?:окна|модал|B24PromoModal)|primary-label.*secondary-label/i.test(text))
+    const pairAudit = explain && !image.value && !focus && pair && scoped && !restricted
+      && /сработа|работают|работоспособ|появятся|отображаются|доступны ли|нажати/i.test(text)
+    const localPair = pairAudit && !readOnly.value && promos?.length === 1 && !promos[0]?.repeated && !!props.example?.promo
     const measured = audit && !followUp ? await measurePreview(props.choices ?? []) : undefined
     const comparison = measured && undo.value?.after === before ? compareReference(undo.value.bounds, measured) : ''
     const contextualTask = comparison && task.length + comparison.length < 1999 ? task + '\n' + comparison : task
@@ -606,7 +614,8 @@ async function send(question?: string) {
         body: JSON.stringify({ history, sample, prompt: attempt ? contextualTask.slice(0, 1740) + correction : contextualTask, code: before, tags: props.example?.tags, initial: !focus && (props.initial || (!!image.value && /^(?:создай|собери|замени весь пример|build|create)\s/i.test(text))), explain: explain && !frameAudit, frameAudit: frameAudit || undefined, image: explain && !frameAudit ? undefined : image.value || undefined }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
       })
-      if (!response.ok) {
+      const offlinePair = response.status === 502 && localPair
+      if (!response.ok && !offlinePair) {
         if (image.value && response.status === 502 && !response.headers.get('x-play-reader')) {
           error.value = 'Не удалось разобрать скриншот. Попробуйте обрезать его до одного экрана.'
           return
@@ -616,7 +625,7 @@ async function send(question?: string) {
           : before.length > 20000 ? 'Сократите App.vue до 20 000 знаков.' : 'Не удалось собрать пример. Уточните запрос или повторите позже.'
         return
       }
-      const result = await response.json()
+      const result = offlinePair ? { message: 'Не удалось разобрать пример. Ответ модели недоступен.' } : await response.json()
       controller.signal.throwIfAborted()
       if (!props.synchronized() || props.code !== before) {
         error.value = 'За время ответа код изменился. Отправьте запрос ещё раз.'
@@ -700,16 +709,16 @@ async function send(question?: string) {
         result.message = 'AI не удалось разобрать код. Проверка по шаблону в редакторе. ' + props.example!.summary
         delete result.fix
       }
-      const offer = missingContext ? undefined : playOffer(result.message)
+      const checkActions = pairAudit || (missingContext && pair && scoped && !restricted)
+      let localAudit = missingContext
+      const modelOffer = missingContext ? undefined : playOffer(result.message)
+      const offer = promos?.length && (pair || /actions/i.test(modelOffer ?? '')) && (restricted || mixed || (pair && !scoped)) ? undefined : modelOffer
       let nextOffer: Offer | undefined = !proposal.value && (explain || status.value === 'Код не изменён') && offer ? { code: before, text: offer, artwork: /svg|иллюстрац|анимац|персонаж|нарис|рисун/i.test(task) } : undefined
-      const promos = props.choices?.filter(t => t.component === 'B24PromoModal')
       const proposed = offer && /primary-label|secondary-label|@primary/i.test(result.message)
         && /actions/i.test(offer) && !/только|кроме|оставить одну|не перенос/i.test(offer)
         && (/(?:обе|две|2) кнопки/i.test(offer) || (/primary-label/i.test(offer) && /secondary-label/i.test(offer)))
-      const checkActions = missingContext && /(?:обе|две|2)\s+кнопки|действия\s+(?:окна|модал|B24PromoModal)|primary-label.*secondary-label/i.test(text)
-        && !/только|кроме|не перенос|не меня|без правок/i.test(text)
-      if (explain && audit && !image.value && !readOnly.value && !focus && promos?.length === 1 && !promos[0]?.repeated
-        && (proposed || checkActions)) {
+      if (explain && (audit || localPair) && !image.value && !readOnly.value && !focus && !proposal.value && promos?.length === 1 && !promos[0]?.repeated
+        && !restricted && (proposed || checkActions)) {
         const prepared = await props.prepare(before, { ops: [{ op: 'promoActions', component: 'B24PromoModal' }] }).catch(() => undefined)
         controller.signal.throwIfAborted()
         if (!props.synchronized() || props.code !== before || selected.value || candidate.value || picking.value) {
@@ -718,7 +727,11 @@ async function send(question?: string) {
         }
         if (prepared && prepared !== before) {
           if (checkActions) {
-            result.message += ' Атрибуты primary-label и secondary-label не создают кнопки B24PromoModal. Эти действия недоступны.'
+            localAudit = true
+            delete result.fix
+            result.message = (offlinePair ? 'Модель не ответила. ' : '') + 'Проверка по шаблону в редакторе. ' + (props.example?.promo ?? 'Обе кнопки отсутствуют.')
+              + ' Атрибуты primary-label и secondary-label не создают кнопки B24PromoModal.'
+              + ' В слоте #actions свои кнопки закрывают окно только при явном вызове close() или изменении состояния open.'
             if (prepared.split('@click="toast.add(').length > before.split('@click="toast.add(').length) result.message += ' Сейчас уведомление по этой кнопке не появится. При переносе сохранится локальный вызов toast.add.'
           }
           const fix = 'Перенести обе подписи в кнопки #actions и сохранить локальные действия'
@@ -730,7 +743,7 @@ async function send(question?: string) {
       const hideBadge = offer && /^Предлагаю убрать пустую метку B24Badge до появления результата(?:, отображая её только когда (play_\w{1,49}) непусто)?\.?$/i.exec(offer)
       const match = offer && /^Предлагаю добавить `?aria-label="([^"\n]{1,200})"`? кнопке «([^«»\n]+)»(?:, (?:чтобы|сохранив) .+)?\.?$/i.exec(offer)
       const buttonOffer = !!match
-      if (explain && audit && !image.value && !readOnly.value && !focus && !proposal.value && offer && (badgeAdvice || buttonOffer)) {
+      if (!nextOffer?.prepared && explain && audit && !image.value && !readOnly.value && !focus && !proposal.value && offer && (badgeAdvice || buttonOffer)) {
         const edit: Suggestion | undefined = hideBadge
           ? { hideEmptyBadge: hideBadge[1] || true }
           : match ? { buttonName: { label: match[2]!, value: match[1]! } } : undefined
@@ -774,7 +787,7 @@ async function send(question?: string) {
         }
       }
       suggestion.value = nextOffer
-      messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources, local: missingContext })
+      messages.value.push({ user: true, text: (!explain || frameAudit) && image.value ? `📎 ${text}` : text }, { user: false, text: result.message, sources: result.sources, local: localAudit })
       break
     }
     if (!question) {

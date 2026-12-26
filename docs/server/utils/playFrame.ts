@@ -139,27 +139,37 @@ export function cardResult(prompt: string) {
   return match[1]
 }
 
-export const cardReaderHint = 'Сверяй только видимые части. Для простой карточки с одним действием используй kind other и роли строго по порядку: карточка (внешний контур без текста), заголовок, текст (по области на абзац), кнопка. Каждый прямоугольник содержимого внутри контура, координаты всего кадра. Не считай неизвестное поведение после нажатия неопределённостью видимого макета. Если есть другие элементы, перечисли их. При сомнениях в полноте видимого содержимого обязательно заполни uncertain.'
+export const cardReaderHint = 'Сверяй только видимые части. Для простой карточки с одним действием используй kind other и роли строго по порядку: карточка (внешний контур без текста), заголовок, текст (по области на абзац), кнопка. Каждый прямоугольник содержимого внутри контура, координаты всего кадра. Не считай неизвестное поведение после нажатия неопределённостью видимого макета. Без сомнений верни uncertain пустой строкой. Не помещай текст кнопки в заголовок или в отдельную вторую область. Если есть другие элементы, перечисли их. При сомнениях в полноте видимого содержимого обязательно заполни uncertain.'
 
-export function cardFeedback(frame: Frame, prompt: string) {
-  if (frame.kind || frame.panelWidth || frame.missing || frame.uncertain || referenceBounds(frame)?.kind !== 'B24Card') return
+export function cardFeedback(frame: Frame, prompt: string, draft = false) {
+  if (frame.kind || frame.panelWidth || frame.missing || frame.uncertain) return
+  const surface = referenceBounds(frame)
+  // Only a confirmed draft can use an explicit card request without an outer
+  // box. Never infer a surface for subsequent measurements.
+  if (surface?.kind !== 'B24Card' && !(draft && /B24Card|карточку/i.test(prompt.split('«')[0]!))) return
   const result = cardResult(prompt)
   if (!result) return
-  const outer = frame.regions.find(r => /^карточка$/i.test(r.role))!
+  const contours = frame.regions.filter(r => /^карточка$/i.test(r.role))
+  if (contours.length > 1) return
+  const outer = contours[0]
   const parts = frame.regions.filter(r => !/^(?:карточка|фон)$/i.test(r.role))
   const title = parts.filter(r => /^заголовок$/i.test(r.role))
   const actions = parts.filter(r => /^кнопка$/i.test(r.role))
   const body = parts.filter(r => /^(?:текст|абзац|описание)$/i.test(r.role))
   if (title.length !== 1 || actions.length !== 1 || !body.length || body.length > 4 || parts.length !== body.length + 2 || parts.some(r => !r.text)) return
   if (frame.regions.some(r => /^фон$/i.test(r.role) && r.text)) return
-  const [x, y, w, h] = outer.box as [number, number, number, number]
-  if (parts.some(({ box }) => box[0]! < x || box[1]! < y || box[0]! + box[2]! > x + w || box[1]! + box[3]! > y + h)) return
+  if (outer) {
+    const [x, y, w, h] = outer.box as [number, number, number, number]
+    const tolerance = draft ? 10 : 0
+    if (parts.some(({ box }) => box[0]! < x - tolerance || box[1]! < y - tolerance
+      || box[0]! + box[2]! > x + w + tolerance || box[1]! + box[3]! > y + h + tolerance)) return
+  }
   body.sort((a, b) => a.box[1]! - b.box[1]!)
   const order = [...title, ...body, ...actions]
   if (order.some((r, index) => index && r.box[1]! < order[index - 1]!.box[1]! + order[index - 1]!.box[3]!)) return
   const texts = parts.map(r => r.text)
   if (new Set(texts).size !== texts.length || texts.some(text => text.includes(result))) return
-  const summary = outer.text
+  const summary = outer?.text ?? ''
   const remaining = texts.reduce((text, part) => text.replace(part, ''), summary)
   if (/[\p{L}\p{N}]/u.test(remaining)) return
   return { title: title[0]!.text, body: body.map(r => r.text), action: actions[0]!.text, result }
