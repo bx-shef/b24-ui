@@ -1,3 +1,4 @@
+import { libraryPlugin } from './type-libraries'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -22,7 +23,9 @@ export default defineConfig({
   define: {
     __REPL_ICONS__: JSON.stringify(replIcons)
   },
+  worker: { plugins: () => [libraryPlugin()] },
   plugins: [
+    libraryPlugin(),
     vueOverrides(),
     isolatePreview(),
     nativeExpressions(),

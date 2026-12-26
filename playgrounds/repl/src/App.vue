@@ -246,8 +246,8 @@ function synchronized() {
   return store.activeFile.filename === store.mainFile && live === code.value.replace(/\r\n/g, '\n')
 }
 
-async function compileReplay(source: string) {
-  const file = new File('src/Replay.vue', source)
+async function compileReplay(source: string, name = 'Replay.vue') {
+  const file = new File('src/' + name, source)
   const draft = { ...store, errors: [], files: { [file.filename]: file } }
   const errors = await compileFile(draft, file)
   if (errors.length || draft.errors.length) throw new Error('Не удалось собрать копию для проверки.')

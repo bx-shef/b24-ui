@@ -34,7 +34,7 @@ it.each([view + script, script + view])('moves the transitive closure in either 
   expect(() => batchFiles({ ...moved, 'data.ts': '' }, batch, true)).toThrow()
 })
 
-it.each([view.replace('<main>', '<main>{{ show }}'), view.replace('show', 'sh&#111;w'), view.replace('<section>', '<section v-for="n in rows">'), script.replace('const show', 'const vFocus = {}\nconst show') + view])('refuses ambiguous block %#', async (template) => {
+it.each([view.replace('<main>', '<main>{{ show }}').replace('click="reveal"', 'click="reveal(1)"'), view.replace('show', 'sh&#111;w'), view.replace('<section>', '<section v-for="n in rows">'), script.replace('const show', 'const vFocus = {}\nconst show') + view])('refuses ambiguous block %#', async (template) => {
   await expect(run('Выдели section в List.vue', { ...files, 'App.vue': template.startsWith('<script') ? template : script + template })).rejects.toThrow()
 })
 
