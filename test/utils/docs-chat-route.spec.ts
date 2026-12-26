@@ -919,7 +919,7 @@ describe('Play assistant', () => {
     }
   })
 
-  it.each(['selected', 'draft', 'uncertain', 'text-only'])('keeps an explicit local result separate from image text on a card (%s)', async (mode) => {
+  it.each(['selected', 'draft', 'uncertain', 'text-only', 'approximate', 'outside', 'missing', 'imprecise', 'renamed'])('keeps an explicit local result separate from image text on a card (%s)', async (mode) => {
     const result = (data: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(data) } }] })
     const ordinary = { message: 'Абзац', items: [{ type: 'text', label: 'Начало' }] }
     const frame = { uncertain: mode === 'uncertain' ? 'Не видна ссылка' : '', regions: [
@@ -928,15 +928,43 @@ describe('Play assistant', () => {
       { role: 'текст', text: 'Начало в 10:00', box: [20, 200, 500, 100] },
       { role: 'кнопка', text: 'Записаться', box: [20, 350, 300, 100] }
     ] }
+    const renamed = {
+      message: 'Новая карточка',
+      state: { status: '' },
+      items: [{ component: 'B24Card', items: [
+        { component: 'B24Button', props: { label: 'Готово' }, events: { click: { state: 'status', value: 'Вы записаны' } } },
+        { component: 'B24Badge', bind: { label: 'status' } }
+      ] }]
+    }
+    if (['approximate', 'imprecise', 'renamed'].includes(mode)) frame.regions.shift()
+    if (mode === 'outside') frame.regions[0]!.box[0] = 25
+    if (mode === 'missing') frame.regions[1]!.box = []
     const provider = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(result(frame))
-      .mockResolvedValueOnce(result({ useFeedbackCard: true, extra: true }))
-      .mockResolvedValueOnce(result(mode === 'selected' ? { useFeedbackCard: true } : mode === 'text-only' ? ordinary : { message: 'Нет кода' }))
+      .mockResolvedValueOnce(result(mode === 'imprecise' ? { useFeedbackCard: true } : mode === 'approximate' ? ordinary : { useFeedbackCard: true, extra: true }))
+      .mockResolvedValueOnce(result(mode === 'selected' ? { useFeedbackCard: true } : mode === 'renamed' ? renamed : ['text-only', 'approximate'].includes(mode) ? ordinary : { message: 'Нет кода' }))
     try {
       const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
-      const prompt = 'Собери экран. Сохрани размеры и положение. По клику покажи «Вы записаны».'
+      const prompt = 'Собери интерфейс по кадру через B24Card. Сохрани текст, положение, размеры и кнопку. После нажатия должно появиться «Вы записаны».'
       const event = makeEvent(JSON.stringify({ ...input, initial: true, image, prompt }), { 'content-type': 'application/json' })
       const built = await post(event)
+      if (['approximate', 'outside', 'missing', 'imprecise', 'renamed'].includes(mode)) {
+        expect(provider).toHaveBeenCalledTimes(mode === 'imprecise' ? 2 : 3)
+        expect(built.confirm).toBe(true)
+        expect(built.bounds).toBeUndefined()
+        expect(event.responseHeaders['x-play-review']).toBeUndefined()
+        if (mode === 'missing') {
+          expect(event.responseHeaders['x-play-card-skip']).toBe('missing')
+          expect(built.code).not.toContain('<B24Button')
+        } else {
+          expect(event.responseHeaders['x-play-card']).toBe('approximate')
+          expect(built.code).toContain('<B24Button label="Записаться" @click="done = true"')
+          expect(built.code).toContain('Вы записаны')
+          expect(built.code).toContain('Начало в 10:00')
+          expect(built.code).toContain('Календарь')
+        }
+        return
+      }
       const draft = mode === 'draft' || mode === 'text-only'
       expect(event.responseHeaders['x-play-card']).toBe(mode === 'uncertain' ? undefined : draft ? 'draft' : 'selected')
       if (draft) expect(built.message).toContain('Размеры и положение приблизительные')
@@ -948,6 +976,7 @@ describe('Play assistant', () => {
       expect(writer.response_format).toEqual({ type: 'json_object' })
       expect(writer.messages[0].content).toMatch(/\bJSON\b/i)
       if (mode === 'uncertain') {
+        expect(event.responseHeaders['x-play-card-skip']).toBe('uncertain')
         expect(writer.messages[0].content).toContain('events.click.value с точным текстом')
         expect(built.confirm).toBe(true)
         expect(built.code).not.toContain('<B24Button')
@@ -994,6 +1023,8 @@ describe('Play assistant', () => {
       expect(provider).toHaveBeenCalledTimes(8)
       const verifyRetry = JSON.parse(String(provider.mock.calls[6]![1]!.body))
       expect(verifyRetry.messages[0].content).toContain('скомпилированный черновик')
+      expect(verifyRetry.messages[0].content).toContain('role="status"')
+      expect(verifyRetry.messages[0].content).toContain('h1–h6')
       expect(verifyRetry.messages[1].content).toContain('currentApp')
       expect(verifyRetry.tools).toBeUndefined()
     } finally {

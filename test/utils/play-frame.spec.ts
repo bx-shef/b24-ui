@@ -189,6 +189,17 @@ it('only offers the action for one complete, ordered card with an explicit resul
     expect(cardFeedback(readFrame(JSON.stringify({ regions: [...regions, { ...regions[3], role: extra }] })), prompt)).toBeUndefined()
   }
   expect(cardFeedback(readFrame(JSON.stringify({ regions: [...regions.slice(0, 3), { ...regions[3], box: [0, 900, 100, 50] }] })), prompt)).toBeUndefined()
+  const noBox = readFrame(JSON.stringify({ regions: regions.slice(1) }))
+  expect(cardFeedback(noBox, prompt)).toBeUndefined()
+  expect(cardFeedback(noBox, prompt, true)?.result).toBe('Проверено')
+  expect(cardFeedback(noBox, 'Собери экран. По клику покажи «B24Card».', true)).toBeUndefined()
+  expect(cardFeedback({ ...noBox, uncertain: 'Подписи' }, prompt, true)).toBeUndefined()
+  expect(cardFeedback(readFrame(JSON.stringify({ regions: [...regions, regions[0]] })), prompt, true)).toBeUndefined()
+  expect(cardFeedback(readFrame(JSON.stringify({ regions: [...regions, regions[3]] })), prompt, true)).toBeUndefined()
+  const shifted = (x: number) => readFrame(JSON.stringify({ regions: [{ ...regions[0], box: [x, 0, 800, 700] }, ...regions.slice(1)] }))
+  expect(cardFeedback(shifted(30), prompt)).toBeUndefined()
+  expect(cardFeedback(shifted(30), prompt, true)?.result).toBe('Проверено')
+  expect(cardFeedback(shifted(31), prompt, true)).toBeUndefined()
   const text = '<img src=x> {{example}} " :title="extra'
   const { code } = renderFeedbackCard({ title: text, body: [text], action: text, result: text })
   const { descriptor } = compiler.parse(code)
