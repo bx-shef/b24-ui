@@ -19,7 +19,7 @@ async function checkSite({ site, sha, urls }) {
     try {
       const response = await getPublicResponse(manifestUrl, origin, { signal })
       const manifest = await readPublicJson(response, manifestUrl)
-      if (manifest?.sha !== revision || manifest.template !== site || manifest.sourceSha !== sha) {
+      if (manifest?.sha !== revision || manifest.runId !== process.env.GITHUB_RUN_ID || manifest.template !== site || manifest.sourceSha !== sha) {
         throw new PublicResponseError(`${manifestUrl}: waiting for build ${revision} and source ${sha}`, true)
       }
       for (const url of urls) {

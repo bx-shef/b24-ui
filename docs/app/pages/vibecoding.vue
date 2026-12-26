@@ -10,7 +10,7 @@ if (!page.value) {
 }
 
 // Шаблоны — из коллекции `templates` (тот же каталог, что /templates/, MCP и навык), не из этой страницы.
-// Ссылки на исходники и README — на ревизии, из которой собрано демо (docs/shared/templates.ts).
+// Ссылки на исходники и README — на ветке main (docs/shared/templates.ts).
 const { data: catalog } = await useAsyncData('vibecoding-templates', () => queryCollection('templates').first())
 const templates = computed(() => vibeTemplates(catalog.value?.items))
 
@@ -142,7 +142,7 @@ function iconOf(name?: string) {
             <div v-if="selected" class="flex flex-wrap gap-2">
               <B24Button
                 v-if="selected.repo"
-                :label="selected.revision ? 'Исходники (ревизия демо)' : 'Репозиторий шаблона'"
+                label="Исходники (main)"
                 :to="selected.repo"
                 target="_blank"
                 color="air-tertiary"

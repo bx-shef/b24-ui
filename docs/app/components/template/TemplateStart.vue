@@ -79,7 +79,7 @@ const primaryKind = computed<CopyKind>(() => path.value.copy === 'commands' && c
   <B24Modal
     v-model:open="open"
     :title="`Начать с шаблона «${template.title}» (${frameworkName})`"
-    description="Выберите, где запускать. Задача агенту собирается из каталога: репозиторий, ревизия демо, README и правила шаблона. В сервис ничего не отправляется — вы копируете текст и открываете его сами."
+    description="Выберите, где запускать. Задача агенту собирается из каталога: репозиторий, ветка main, README и правила шаблона. В сервис ничего не отправляется — вы копируете текст и открываете его сами."
     scrollable
     :b24ui="{ content: 'sm:max-w-3xl' }"
   >
@@ -115,7 +115,7 @@ const primaryKind = computed<CopyKind>(() => path.value.copy === 'commands' && c
 
           <div v-if="path.clone && commands.length" class="flex flex-col gap-2">
             <label :for="`template-start-commands-${template.id}`" class="text-sm font-semibold text-label">
-              Команды: исходники на ревизии демо, установка и запуск
+              Команды: исходники на ветке main, установка и запуск
             </label>
             <textarea
               :id="`template-start-commands-${template.id}`"

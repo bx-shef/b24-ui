@@ -4,7 +4,7 @@
  * Один генератор на три места: кнопка карточки на /templates/, стартовый промпт /vibecoding/
  * с выбранным шаблоном и MCP-промпт `b24-ui-setup-project-with-template` с `templateId`.
  * Данные шаблона — только из docs/content/templates.yml (через docs/shared/templates.ts):
- * репозиторий, опубликованная ревизия, демо, README, особые правила `agent_notes`.
+ * репозиторий, ветка main, демо, README, особые правила `agent_notes`.
  * Без Nuxt-рантайма: текст держат тесты test/utils/docs-template-start.spec.ts.
  *
  * Пути запуска. Импорт конкретного проекта по ссылке ни у одного сервиса не задокументирован
@@ -13,7 +13,7 @@
  * официальную точку входа. Единственная ссылка с выбором — своя: /vibecoding/?template=<id>.
  */
 
-import { ADAPTATION_RULES, UI_PACKAGE, findTemplate, templateDemoUrl, templatePrompt, templateReadmeUrl, templateRevision, templateSourceUrl } from './templates'
+import { ADAPTATION_RULES, UI_PACKAGE, findTemplate, templateDemoUrl, templatePrompt, templateReadmeUrl, templateSourceUrl } from './templates'
 import type { TemplateRecord } from './templates'
 
 /** Источники BX-SHEF и официальные документы — замечания владельца от 03.12.2026 к #254. */
@@ -134,7 +134,7 @@ export const START_PATHS: readonly StartPath[] = [
     copy: 'commands',
     steps: [
       'Установите Git, Node.js 24 и VS Code.',
-      'Скопируйте команды и выполните их в терминале: исходники на опубликованной ревизии, установка, запуск.',
+      'Скопируйте команды и выполните их в терминале: исходники на ветке main, установка, запуск.',
       'Откройте адрес, который покажет команда запуска, и папку проекта в VS Code. Задачу агенту можно скопировать отдельно — для AI-помощника редактора.'
     ],
     links: [
@@ -175,16 +175,14 @@ export function templateNotes(item: TemplateRecord): string[] {
 }
 
 /**
- * Команды полностью рабочего локального пути: исходники на опубликованной ревизии, установка
- * по lock-файлу и запуск. Без ревизии или репозитория — пусто (кнопка такой путь не показывает).
+ * Команды полностью рабочего локального пути: исходники на ветке main, установка
+ * по lock-файлу и запуск. Без репозитория — пусто (кнопка такой путь не показывает).
  */
 export function templateCommands(item: TemplateRecord): string[] {
-  const revision = templateRevision(item)
-  if (typeof item.repository !== 'string' || !item.repository || !revision) return []
+  if (typeof item.repository !== 'string' || !item.repository) return []
   return [
-    `git clone https://github.com/${item.repository}.git`,
+    `git clone --branch main https://github.com/${item.repository}.git`,
     `cd ${repoName(item.repository)}`,
-    `git checkout ${revision}`,
     'npm ci',
     '# переменные окружения, если они нужны шаблону, — по README: .env.example → .env',
     'npm run dev'
@@ -244,12 +242,11 @@ export const COMPONENT_RULE = 'Для каждого элемента интер
 export const SKILL_RULE = `Навык b24-ui-nuxt (установка: ${SKILL_INSTALL}). Инструменты MCP: b24-ui-search-components, b24-ui-get-component (параметр componentName), b24-ui-list-examples, b24-ui-get-example; b24-ui-find-component-for-usecase и b24-ui-setup-project-with-template — промпты, а не инструменты.`
 
 /**
- * Задача агенту для шаблона каталога. Только публичные адреса и SHA опубликованной ревизии:
+ * Задача агенту для шаблона каталога. Только публичные адреса ветки main:
  * ни ключей, ни вебхуков — секреты агент кладёт в переменные окружения на сервере.
  */
 export function templateTask(item: TemplateRecord, options: TemplateTaskOptions = {}): string {
   const framework = FRAMEWORK_NAME[String(item.framework)] ?? String(item.framework)
-  const revision = templateRevision(item)
   const source = templateSourceUrl(item)
   const readme = templateReadmeUrl(item)
   const demo = templateDemoUrl(item)
@@ -265,8 +262,7 @@ export function templateTask(item: TemplateRecord, options: TemplateTaskOptions 
 
   lines.push('', `Шаблон — запись каталога ${START_SOURCES.catalog}:`)
   if (typeof item.repository === 'string' && item.repository) lines.push(`- репозиторий: https://github.com/${item.repository}`)
-  if (revision) lines.push(`- опубликованная ревизия: ${revision} — бери исходники ровно на ней, не на main`)
-  if (source) lines.push(`- исходники на ревизии: ${source}`)
+  if (source) lines.push(`- исходники на main: ${source}`)
   if (readme) lines.push(`- README: ${readme}`)
   if (demo) lines.push(`- демо: ${demo}`)
 

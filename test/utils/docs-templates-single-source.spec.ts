@@ -18,12 +18,28 @@ const root = process.cwd()
 const read = (path: string) => readFileSync(resolve(root, path), 'utf-8')
 
 describe('public template checks', () => {
+  it('resolves main once per repository and skips unchanged deployments', async () => {
+    const { resolveTemplates, needsUpdate } = await import('../../deploy/templates/sources.mjs')
+    const catalog = read('docs/content/templates.yml')
+    const calls: string[] = []
+    const sha = 'a'.repeat(40)
+    const rows = resolveTemplates(catalog, (repo: string) => {
+      calls.push(repo)
+      return sha
+    })
+    expect(calls).toEqual(items.map(item => item.repository))
+    const live = async (site: string) => ({ template: site, sourceRepository: `bx-shef/b24-ui-template-${site}`, sourceSha: sha })
+    await expect(needsUpdate(rows, live)).resolves.toBe(false)
+    rows[0]!.sha = 'b'.repeat(40)
+    await expect(needsUpdate(rows, live)).resolves.toBe(true)
+  })
+
   it('rejects a demo URL on another host before deploy', async () => {
-    const { templatePublicChecks } = await import('../../deploy/templates/sources.mjs')
+    const { templatePublicChecks, templateSources } = await import('../../deploy/templates/sources.mjs')
     const catalog = read('docs/content/templates.yml')
     const modified = catalog.replace('https://landing.templates.bx-shef.by/', 'https://wrong.example/')
     expect(modified).not.toBe(catalog)
-    expect(() => templatePublicChecks(modified)).toThrow('неверный адрес демо')
+    expect(() => templatePublicChecks(modified, templateSources(modified))).toThrow('неверный адрес демо')
   })
 
   it('follows a redirect on the same origin and stops at a different origin', async () => {
@@ -75,7 +91,7 @@ describe('public template checks', () => {
   })
 })
 
-interface Item { id: string, repository: string, revision?: string, uiVersion?: string, links: { label: string, to: string }[] }
+interface Item { id: string, repository: string, branch: 'main', uiVersion?: string, links: { label: string, to: string }[] }
 const items = (parse(read('docs/content/templates.yml')) as { items: Item[] }).items
 const ids = items.map(item => item.id)
 const idSet = new Set(ids)
@@ -152,42 +168,42 @@ describe('шаблоны: один источник — docs/content/templates.y
   })
 })
 
-describe('шаблоны: исходники и демо — одна ревизия', () => {
-  it.each(ids)('%s: «Исходный код» ведёт на ревизию демо, а не на голый main', (id) => {
+describe('шаблоны: источник — main', () => {
+  it.each(ids)('%s: «Исходный код» ведёт на main', (id) => {
     const item = items.find(entry => entry.id === id)!
-    expect(item.revision).toMatch(/^[0-9a-f]{40}$/)
+    expect(item.branch).toBe('main')
     const github = item.links.filter(link => link.to.startsWith('https://github.com/'))
     expect(github.length).toBeGreaterThan(0)
     for (const link of github) {
-      expect(link.to).toBe(`https://github.com/${item.repository}/tree/${item.revision}`)
+      expect(link.to).toBe(`https://github.com/${item.repository}/tree/main`)
     }
   })
 
   it('ссылка «Исходный код» в карточке совпадает с templateSourceUrl', async () => {
     const { templateSourceUrl } = await import('../../docs/shared/templates')
     for (const item of items) {
-      expect(templateSourceUrl({ ...item }), item.id).toBe(`https://github.com/${item.repository}/tree/${item.revision}`)
+      expect(templateSourceUrl({ ...item }), item.id).toBe(`https://github.com/${item.repository}/tree/main`)
     }
   })
 })
 
 /**
- * Сборка демо (bx-shef/b24-ui#226): манифест исходников один — revision в docs/content/templates.yml.
+ * Сборка демо (bx-shef/b24-ui#226): манифест исходников один — branch в docs/content/templates.yml.
  * Workflow template-images.yml берёт матрицу только из deploy/templates/sources.mjs, клонирует шаблон
- * на закреплённом SHA и сверяет `/template-build.json` образа. Копий приложений в b24-ui нет.
+ * на разрешённом SHA main и сверяет `/template-build.json` образа. Копий приложений в b24-ui нет.
  */
 describe('шаблоны: сборка демо по манифесту каталога', async () => {
-  const { templateSources } = await import('../../deploy/templates/sources.mjs') as { templateSources: (text: string) => { site: string, repository: string, sha: string, uiVersion: string }[] }
+  const { templateSources } = await import('../../deploy/templates/sources.mjs') as { templateSources: (text: string) => { site: string, repository: string, branch: string, uiVersion: string }[] }
   const { checkUiVersion, lockedUiVersion } = await import('../../deploy/templates/check-ui-version.mjs') as { checkUiVersion: (uiVersion: string, lockText: string) => string, lockedUiVersion: (lockText: string) => string }
   const catalog = read('docs/content/templates.yml')
   const workflow = read('.github/workflows/template-images.yml')
   const build = read('deploy/templates/build-image.sh')
 
-  it('матрица сборки = каталог: id, repository, revision, uiVersion', () => {
-    expect(templateSources(catalog)).toEqual(items.map(item => ({ site: item.id, repository: item.repository, sha: item.revision, uiVersion: item.uiVersion })))
+  it('матрица сборки = каталог: id, repository, branch, uiVersion', () => {
+    expect(templateSources(catalog)).toEqual(items.map(item => ({ site: item.id, repository: item.repository, branch: item.branch, uiVersion: item.uiVersion })))
   })
 
-  it('uiVersion сверяется с package-lock.json шаблона на закреплённом SHA (bx-shef/b24-ui#226)', () => {
+  it('uiVersion сверяется с package-lock.json шаблона на разрешённом SHA main (bx-shef/b24-ui#226)', () => {
     // Шаг workflow после клона шаблона: версия из каталога = версия, которую ставит lock-файл
     const steps = workflow.match(/- &ui-version[\s\S]*?run: (.*)/)
     expect(steps?.[0]).toContain('UI_VERSION: ${{ matrix.uiVersion }}')
@@ -195,7 +211,7 @@ describe('шаблоны: сборка демо по манифесту ката
     const jobs = (parse(workflow) as { jobs: Record<string, { steps?: { name?: string }[] }> }).jobs
     for (const name of ['check', 'build']) {
       const names = (jobs[name]?.steps ?? []).map(step => step.name)
-      const at = names.indexOf('uiVersion matches package-lock.json of the pinned template commit')
+      const at = names.indexOf('uiVersion matches package-lock.json of the resolved main commit')
       expect(at, name).toBeGreaterThan(names.indexOf('Check out canonical template'))
       expect(at, name).toBeLessThan(names.indexOf('Build and smoke-test'))
     }
@@ -220,7 +236,7 @@ describe('шаблоны: сборка демо по манифесту ката
     expect(new Set(namedIds(workflow).filter(id => id.includes('-'))).size, 'workflow перечисляет коды шаблонов').toBeLessThan(2)
   })
 
-  it('workflow собирает по манифесту: матрица из sources.mjs, клон шаблона на закреплённом SHA', () => {
+  it('workflow собирает по манифесту: матрица из sources.mjs, клон шаблона на разрешённом SHA main', () => {
     expect(workflow).toContain('node deploy/templates/sources.mjs docs/content/templates.yml')
     expect(workflow).toContain('include: ${{ fromJSON(needs.sources.outputs.matrix) }}')
     expect(workflow).toMatch(/repository: \$\{\{ matrix\.repository \}\}\s+ref: \$\{\{ matrix\.sha \}\}/)
@@ -231,7 +247,7 @@ describe('шаблоны: сборка демо по манифесту ката
     expect(workflow.match(/- 'docs\/content\/templates\.yml'/g)?.length).toBe(2)
   })
 
-  it('PR только собирает и проверяет: вход в ghcr и push — лишь на push в ветку main', () => {
+  it('PR только собирает и проверяет: вход в ghcr и push — только из main', () => {
     const jobs = (parse(workflow) as { jobs: Record<string, { if?: string, steps?: { run?: string }[] }> }).jobs
     expect(parse(workflow).on.push.branches).toEqual(['main'])
     expect(parse(workflow).on.pull_request.branches).toEqual(['main'])
@@ -254,8 +270,9 @@ describe('шаблоны: сборка демо по манифесту ката
   it('разбор манифеста краснеет на поломках', () => {
     const swap = (from: string, to: string) => () => templateSources(catalog.replace(from, to))
     const first = items[0]!
-    expect(swap(`revision: ${first.revision}`, 'revision: main')).toThrow(/revision/)
-    expect(swap(`revision: ${first.revision}`, `revision: ${'a'.repeat(40)}`)).toThrow(/ссылка/)
+    expect(swap('branch: main', 'branch: other')).toThrow(/branch/)
+    expect(swap('branch: main', 'revision: main')).toThrow(/revision/)
+    expect(swap('/tree/main', '/tree/old')).toThrow(/ссылка/)
     expect(swap(`repository: ${first.repository}`, 'repository: someone/fork')).toThrow(/repository/)
     expect(swap(`uiVersion: ${first.uiVersion}`, 'uiVersion: ^2.20.0')).toThrow(/uiVersion/)
     expect(swap(`uiVersion: ${first.uiVersion}`, 'uiVersion: latest')).toThrow(/uiVersion/)

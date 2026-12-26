@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Собирает и проверяет образ демо одного шаблона из его репозитория на закреплённой ревизии.
+# Собирает и проверяет образ демо одного шаблона из его репозитория на проверенном коммите main.
 # SITE, SOURCE_REPOSITORY, SOURCE_SHA — строка матрицы из docs/content/templates.yml
-# (deploy/templates/sources.mjs). Образ остаётся локальным: публикует только workflow на push в staging.
+# (deploy/templates/sources.mjs). Образ остаётся локальным: публикует только workflow из main.
 source_dir=${1:?Expected the canonical checkout directory}
 site=${SITE:?Expected a template ID}
 source_sha=${SOURCE_SHA:?Expected a template commit}
 source_repository=${SOURCE_REPOSITORY:-bx-shef/b24-ui-template-$site}
 [[ $source_repository == "bx-shef/b24-ui-template-$site" ]] || { echo "Unexpected repository $source_repository" >&2; exit 1; }
-image="ghcr.io/$source_repository:$GITHUB_SHA"
+image="ghcr.io/$source_repository:run-$GITHUB_RUN_ID"
 target=nuxt
 case "$site" in
   chat|chat-vue|editor) target=chat ;;

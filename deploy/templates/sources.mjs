@@ -1,12 +1,7 @@
 #!/usr/bin/env node
-// Матрица сборки демо шаблонов — из единственного манифеста docs/content/templates.yml
-// (поля id, repository, revision, uiVersion). Второго списка SHA нет: workflow template-images.yml
-// получает матрицу только отсюда, а test/utils/docs-templates-single-source.spec.ts
-// проверяет и сам разбор, и то, что workflow зовёт этот скрипт.
-//
-//   node deploy/templates/sources.mjs [docs/content/templates.yml]
-//
-// Печатает JSON [{site, repository, sha, uiVersion}]; в GitHub Actions ещё пишет `matrix=` в $GITHUB_OUTPUT.
+// Каталог задаёт репозитории. Старт и сборка — только из main.
+import { execFileSync } from 'node:child_process'
+import { getPublicResponse, readPublicJson } from './public-response.mjs'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -16,12 +11,6 @@ const SHA = /^[0-9a-f]{40}$/
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9a-z.-]+)?$/
 
-/**
- * Разбирает каталог и возвращает матрицу сборки. Бросает ошибку, если у шаблона нет полного SHA,
- * репозиторий не `bx-shef/b24-ui-template-<id>`, код повторяется или ссылка на GitHub ведёт
- * не на ту же ревизию, а uiVersion — не точная версия (её сверяет с package-lock.json шаблона
- * check-ui-version.mjs).
- */
 export function templateSources(text) {
   const items = parse(text)?.items
   if (!Array.isArray(items) || items.length === 0) throw new Error('templates.yml: нет items')
@@ -33,21 +22,47 @@ export function templateSources(text) {
     seen.add(site)
     const repository = `bx-shef/b24-ui-template-${site}`
     if (item.repository !== repository) throw new Error(`${site}: repository ${JSON.stringify(item.repository)}, ожидался ${repository}`)
-    const sha = item.revision
-    if (typeof sha !== 'string' || !SHA.test(sha)) throw new Error(`${site}: revision не полный SHA: ${JSON.stringify(sha)}`)
+    if (item.branch !== 'main' || 'revision' in item) throw new Error(`${site}: используйте branch: main без revision`)
     const uiVersion = item.uiVersion
     if (typeof uiVersion !== 'string' || !VERSION.test(uiVersion)) throw new Error(`${site}: uiVersion не точная версия: ${JSON.stringify(uiVersion)}`)
     for (const link of [...(item.links ?? []), ...(item.open_links ?? [])]) {
       const to = typeof link?.to === 'string' ? link.to : ''
-      if (to.startsWith('https://github.com/') && to !== `https://github.com/${repository}/tree/${sha}`) {
-        throw new Error(`${site}: ссылка ${to} не на ревизию ${sha}`)
+      if (to.startsWith('https://github.com/') && to !== `https://github.com/${repository}/tree/main`) {
+        throw new Error(`${site}: ссылка ${to} не на main`)
       }
     }
-    return { site, repository, sha, uiVersion }
+    return { site, repository, branch: item.branch, uiVersion }
   })
 }
 
-export function templatePublicChecks(text, sources = templateSources(text)) {
+export function mainSha(repository) {
+  const sha = execFileSync('gh', ['api', `repos/${repository}/git/ref/heads/main`, '--jq', '.object.sha'], { encoding: 'utf8' }).trim()
+  if (!SHA.test(sha)) throw new Error(`Неверный SHA main в ${repository}`)
+  return sha
+}
+
+export function resolveTemplates(text, resolveHead = mainSha) {
+  return templateSources(text).map(row => ({ ...row, sha: resolveHead(row.repository) }))
+}
+
+export async function needsUpdate(sources, read = async (site) => {
+  const origin = `https://${site}.templates.bx-shef.by`
+  const url = `${origin}/template-build.json`
+  return readPublicJson(await getPublicResponse(url, origin), url)
+}) {
+  const results = await Promise.all(sources.map(async ({ site, repository, sha }) => {
+    try {
+      const build = await read(site)
+      return build.template !== site || build.sourceRepository !== repository || build.sourceSha !== sha
+    } catch {
+      console.warn(`${site}: манифест недоступен, требуется повторная сборка`)
+      return true
+    }
+  }))
+  return results.some(Boolean)
+}
+
+export function templatePublicChecks(text, sources) {
   return parse(text).items.map((item, index) => {
     const { site, sha, repository } = sources[index]
     const origin = `https://${site}.templates.bx-shef.by`
@@ -55,7 +70,7 @@ export function templatePublicChecks(text, sources = templateSources(text)) {
     const urls = [`${origin}/`]
     for (const link of links) {
       const to = link?.to
-      if (to === `https://github.com/${repository}/tree/${sha}`) continue
+      if (to === `https://github.com/${repository}/tree/main`) continue
       if (typeof to !== 'string') throw new Error(`${site}: отсутствует ссылка демо`)
       if (Array.from(to).some(char => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)) {
         throw new Error(`${site}: управляющий символ в ссылке демо`)
@@ -73,9 +88,10 @@ export function templatePublicChecks(text, sources = templateSources(text)) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const file = process.argv[2] ?? 'docs/content/templates.yml'
   const text = readFileSync(file, 'utf-8')
-  const sources = templateSources(text)
+  const sources = resolveTemplates(text)
+  const publish = process.env.GITHUB_EVENT_NAME !== 'schedule' || await needsUpdate(sources)
   const matrix = JSON.stringify(sources)
   const checks = JSON.stringify(templatePublicChecks(text, sources))
   console.log(matrix)
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nchecks=${checks}\n`)
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nchecks=${checks}\npublish=${publish}\n`)
 }

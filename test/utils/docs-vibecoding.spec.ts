@@ -31,18 +31,6 @@ function secretsIn(text: string): string[] {
   return SECRET_LIKE.flatMap(re => text.match(re) ?? [])
 }
 
-/**
- * Ревизии демо из каталога — публичные SHA коммитов, не секреты. Вырезаются только ровно они
- * и только в адресе исходников GitHub, в команде `git checkout` и в строке «опубликованная ревизия»
- * задачи агенту (#254), чтобы проверка секретов не ослабла для остального текста.
- */
-const REVISIONS = (templates.items as { revision?: string }[]).map(item => item.revision).filter(Boolean) as string[]
-function withoutRevisions(text: string): string {
-  return REVISIONS.reduce((acc, sha) => acc
-    .replace(new RegExp(`(https://github\\.com/[\\w.-]+/[\\w.-]+/(?:tree|blob)/)${sha}`, 'g'), '$1<revision>')
-    .replace(new RegExp(`^(git checkout |- опубликованная ревизия: )${sha}`, 'gm'), '$1<revision>'), text)
-}
-
 describe('главная: вход для AI', () => {
   it('в первом экране есть «Создать приложение с AI» → /vibecoding/', () => {
     const link = index.hero.links.find((item: { label: string }) => item.label === 'Создать приложение с AI')
@@ -141,8 +129,8 @@ describe('/vibecoding/', () => {
     expect(text).toContain('Vue 3')
     expect(text).toContain(`«${template!.title}»`)
     expect(text).toContain(template!.repo!)
-    // Исходники — на ревизии демо, не голый main
-    expect(template!.repo).toMatch(/\/tree\/[0-9a-f]{40}$/)
+    // Исходники — на main
+    expect(template!.repo).toMatch(/\/tree\/main$/)
     expect(text).toContain(template!.readme!)
     expect(text).toContain(AI_SOURCES.uiMcp)
     expect(text).toContain(AI_SOURCES.sdkMcp)
@@ -202,7 +190,7 @@ describe('/vibecoding/', () => {
       ...vibeTemplates(templates.items).map(item => buildStartPrompt(item.framework, item))
     ]
     for (const text of texts) {
-      expect(secretsIn(withoutRevisions(text))).toEqual([])
+      expect(secretsIn(text)).toEqual([])
     }
   })
 
@@ -213,12 +201,6 @@ describe('/vibecoding/', () => {
     expect(secretsIn('https://x.bitrix24.by/rest/1/k32t88gf3azpmwv3')).toHaveLength(1)
     expect(secretsIn('0123456789abcdef0123456789abcdef')).toHaveLength(1)
     expect(secretsIn('eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYjI0')).toHaveLength(1)
-    // Ревизия вырезается только в адресе исходников и только своя
-    const sha = REVISIONS[0]!
-    expect(secretsIn(withoutRevisions(`https://github.com/bx-shef/x/tree/${sha}`))).toEqual([])
-    expect(secretsIn(withoutRevisions(`token ${sha}`))).not.toEqual([])
-    expect(secretsIn(withoutRevisions(`git checkout ${sha}`))).toEqual([])
-    expect(secretsIn(withoutRevisions(`echo git checkout ${sha}`))).not.toEqual([])
-    expect(secretsIn(withoutRevisions(`https://github.com/bx-shef/x/tree/${'f'.repeat(40)}`))).not.toEqual([])
+    expect(secretsIn(`git checkout ${'f'.repeat(40)}`)).not.toEqual([])
   })
 })

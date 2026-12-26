@@ -8,7 +8,7 @@ import { START_PATH_IDS, setupProjectPrompt } from '../../utils/templates'
 // генератор один — docs/shared/templateStart.ts. Без шаблона — подбор по каталогу.
 export default defineMcpPrompt({
   title: 'Подбор шаблона и запуск проекта',
-  description: 'Подобрать шаблон Bitrix24 UI под задачу по опубликованному каталогу или получить задачу запуска выбранного шаблона: репозиторий и ревизия демо, вопросы о задаче, источники BX-SHEF и REST, правила Вайбкод',
+  description: 'Подобрать шаблон Bitrix24 UI под задачу по опубликованному каталогу или получить задачу запуска выбранного шаблона: репозиторий и ветка main, вопросы о задаче, источники BX-SHEF и REST, правила Вайбкод',
   inputSchema: {
     projectType: z.string().optional().describe('Задача или тип проекта своими словами (например, «акционная посадочная мебельной мастерской», «рабочий стол на Vue»)'),
     framework: z.string().optional().describe('Только шаблоны этого фреймворка: "nuxt" или "vue"'),

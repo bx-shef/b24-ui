@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Run as bitrix on the proxy host with the full staging build commit as argument.
+# Run as bitrix on the proxy host with the staging image tag as argument.
 set -Eeuo pipefail
 revision=${1:-}
-[[ $revision =~ ^[a-f0-9]{40}$ ]] || { echo 'Expected a full staging commit SHA' >&2; exit 2; }
+[[ $revision =~ ^([a-f0-9]{40}|run-[0-9]+)$ ]] || { echo 'Expected run-<runId> or a legacy build SHA' >&2; exit 2; }
 cd /home/bitrix/b24-ui-templates
 exec 9>.install.lock
 flock -n 9 || { echo 'Another template deployment is running' >&2; exit 1; }

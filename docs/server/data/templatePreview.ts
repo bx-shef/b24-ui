@@ -4,7 +4,7 @@ import type { TemplateRecord } from '../../shared/templates'
 /**
  * Живой пример — страница самого шаблона (решение владельца 07.12.2026, bx-shef/b24-ui#254): код, тексты
  * и картинки примера лежат в репозитории шаблона, документация только ведёт туда — на демо и на исходник
- * страницы на закреплённой ревизии. Копий примеров в docs нет (держит test/utils/docs-template-preview-source.spec.ts).
+ * страницы на ветке main. Копий примеров в docs нет (держит test/utils/docs-template-preview-source.spec.ts).
  */
 export interface TemplatePreviewExample {
   /** Маршрут страницы на демо шаблона. */
@@ -17,7 +17,6 @@ export interface TemplatePreviewExample {
 
 export const templatePreviewContent: Record<string, {
   description: string
-  captureRevision: string
   desktop: string
   mobile: string
   scenario: { path: string, label: string, description: string }
@@ -25,7 +24,6 @@ export const templatePreviewContent: Record<string, {
 }> = {
   landing: {
     description: 'Готовый проект на Nuxt и Битрикс24 UI для сайта продукта или услуги. Внутри — посадочная «Пульс» с анимированным терминалом, блоками возможностей и показателей, отдельная страница акции с формой и пример ремонта комнаты с расчётом сметы.',
-    captureRevision: 'e88210772613ee4683cce29854e6ab5576354a56',
     desktop: '/assets/templates/preview/landing-desktop.webp',
     mobile: '/assets/templates/preview/landing-mobile.webp',
     scenario: {
@@ -44,15 +42,11 @@ export const templatePreviewContent: Record<string, {
   }
 }
 
-/**
- * Примеры, которые есть на закреплённой ревизии шаблона. Признак — ссылка на страницу в `links` каталога
- * (docs/content/templates.yml): её добавляют вместе с новой `revision`, так что до этого пример не показывается
- * и не ведёт на страницу, которой на демо и в исходниках этой ревизии ещё нет.
- */
+/** Показываем только опубликованные маршруты из каталога. */
 export function previewExamples(item: TemplateRecord, examples: readonly TemplatePreviewExample[]) {
   const source = templateSourceUrl(item)
   return examples.flatMap((example) => {
     const href = item.links?.find(link => link.to && URL.canParse(link.to) && new URL(link.to).pathname === example.path)?.to
-    return href && source ? [{ title: example.title, description: example.description, href, source: `${source}/${example.file}` }] : []
+    return href && source ? [{ title: example.title, description: example.description, href, source: `${source.replace('/tree/main', '/blob/main')}/${example.file}` }] : []
   })
 }

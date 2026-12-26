@@ -170,9 +170,7 @@ export const collections = {
         description: z.string(),
         // owner/repo на GitHub, без адреса: ссылку и README строят из него
         repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
-        // Полный SHA коммита `repository`, из которого собрано опубликованное демо: ссылки на исходники
-        // и README ведут на эту ревизию, а не на main (решение владельца 02.12.2026, шаблоны 1:1)
-        revision: z.string().regex(/^[0-9a-f]{40}$/).optional(),
+        branch: z.literal('main'),
         // Превью из docs/public, путь от корня сайта (baseURL добавляет страница)
         image: z.string().startsWith('/assets/templates/').optional(),
         uiVersion: z.string().optional(),

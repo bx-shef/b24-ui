@@ -7,7 +7,7 @@ import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Список шаблонов',
-  description: 'Опубликованный каталог шаблонов Bitrix24 UI: полные записи (id, заголовок, фреймворк, описание, репозиторий, `revision` — коммит демо, демо, превью, оригинальные шаблоны nuxt-ui-templates) и число `total`. С `framework` остаются только шаблоны этого фреймворка (без учёта регистра); неизвестное значение даёт пустой список. Отсюда берут точный `id` или заголовок для `b24-ui-get-template`.',
+  description: 'Опубликованный каталог шаблонов Bitrix24 UI: полные записи (id, заголовок, фреймворк, описание, репозиторий, `branch` — ветка main, демо, превью, оригинальные шаблоны nuxt-ui-templates) и число `total`. С `framework` остаются только шаблоны этого фреймворка (без учёта регистра); неизвестное значение даёт пустой список. Отсюда берут точный `id` или заголовок для `b24-ui-get-template`.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,

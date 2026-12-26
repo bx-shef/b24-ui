@@ -7,7 +7,7 @@ import { previewExamples, templatePreviewContent } from '../../docs/server/data/
 /**
  * Один источник на шаблон (решение владельца 07.12.2026, bx-shef/b24-ui#254): живые примеры закрытого
  * предпросмотра /templates/preview/<id>/ — страницы самого шаблона. В документации нет компонентов, текстов
- * и картинок примеров: предпросмотр ведёт на демо и на исходник страницы на закреплённой ревизии каталога.
+ * и картинок примеров: предпросмотр ведёт на демо и на исходник страницы на ветке main.
  *
  * Тест краснеет, если копия примера вернулась в docs (компонент, фраза, картинка) или если пример
  * показывается без ссылки на страницу в каталоге (то есть раньше, чем ревизия шаблона её содержит).
@@ -65,7 +65,7 @@ describe('предпросмотр шаблона: примеры живут в 
   const example = { path: '/renovation', file: 'app/pages/renovation.vue', title: 'Пример', description: 'Описание' }
   const item = {
     repository: 'bx-shef/b24-ui-template-landing',
-    revision: '0123456789abcdef0123456789abcdef01234567',
+    branch: 'main' as const,
     links: [{ to: 'https://landing.templates.bx-shef.by/offers' }]
   }
 
@@ -73,13 +73,13 @@ describe('предпросмотр шаблона: примеры живут в 
     expect(previewExamples(item, [example])).toEqual([])
   })
 
-  it('со ссылкой — демо и исходник страницы на ревизии каталога', () => {
+  it('со ссылкой — демо и исходник страницы на main', () => {
     const withLink = { ...item, links: [...item.links, { to: 'https://landing.templates.bx-shef.by/renovation' }] }
     expect(previewExamples(withLink, [example])).toEqual([{
       title: 'Пример',
       description: 'Описание',
       href: 'https://landing.templates.bx-shef.by/renovation',
-      source: 'https://github.com/bx-shef/b24-ui-template-landing/tree/0123456789abcdef0123456789abcdef01234567/app/pages/renovation.vue'
+      source: 'https://github.com/bx-shef/b24-ui-template-landing/blob/main/app/pages/renovation.vue'
     }])
   })
 })

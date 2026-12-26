@@ -8,7 +8,7 @@ import { mcpCache, strictInput } from '~~/server/utils/mcpInput'
 
 export default defineMcpTool({
   title: 'Шаблон',
-  description: 'Шаблон по `id` или заголовку (без учёта регистра): описание, фреймворк, репозиторий на GitHub, `revision` — коммит, из которого собрано демо (исходники и README читайте на этой ревизии, не на main), ссылки на демо, превью и оригинальные шаблоны nuxt-ui-templates (`sources`). У вариантов Nuxt и Vue заголовок бывает одинаковым — уточните `framework` или передайте `id` (например, «dashboard-vue»); без уточнения берётся первая запись каталога. Инструкции по запуску — в README репозитория, кода шаблона здесь нет. Шаблон берут целиком и адаптируют под задачу (промпт b24-ui-plan-template-adaptation). Точный `id` — из `b24-ui-list-templates`.',
+  description: 'Шаблон по `id` или заголовку (без учёта регистра): описание, фреймворк, репозиторий на GitHub, `branch` — ветка main, ссылки на демо, превью и оригинальные шаблоны nuxt-ui-templates (`sources`). У вариантов Nuxt и Vue заголовок бывает одинаковым — уточните `framework` или передайте `id` (например, «dashboard-vue»); без уточнения берётся первая запись каталога. Инструкции по запуску — в README репозитория, кода шаблона здесь нет. Шаблон берут целиком и адаптируют под задачу (промпт b24-ui-plan-template-adaptation). Точный `id` — из `b24-ui-list-templates`.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,

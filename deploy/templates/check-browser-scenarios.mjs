@@ -130,7 +130,8 @@ async function verify(browser, site) {
     if (matrix) {
       const build = await context.request.get(new URL('/template-build.json', origin).href, { timeout: 10000, maxRedirects: 0 })
       assert.equal(build.status(), 200, 'Template build metadata')
-      const { template, sha, sourceSha } = await build.json()
+      const { template, sha, sourceSha, runId } = await build.json()
+      assert.equal(runId, process.env.GITHUB_RUN_ID)
       assert.deepEqual([template, sha, sourceSha], [site, process.env.GITHUB_SHA, matrix.get(site)])
     }
 

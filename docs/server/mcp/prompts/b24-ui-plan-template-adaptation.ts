@@ -9,7 +9,7 @@ import { templateAdaptationPrompt } from '../../utils/templates'
 // Шаблон и ссылки — из того же каталога docs/content/templates.yml; устаревший алиас b24-ui-plan-mock-template удалён (#300).
 export default defineMcpPrompt({
   title: 'План адаптации шаблона',
-  description: 'План адаптации готового шаблона каталога под задачу: исходники на ревизии демо, проверка версии пакета и компонентов, сохранение серверной части шаблона',
+  description: 'План адаптации готового шаблона каталога под задачу: исходники на ветке main, проверка версии пакета и компонентов, сохранение серверной части шаблона',
   inputSchema: {
     templateId: z.string().describe('Точный `id` шаблона из b24-ui-list-templates (например, «dashboard-vue»)'),
     useCase: z.string().describe('Задача пользователя своими словами')
