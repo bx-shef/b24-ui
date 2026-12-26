@@ -6,7 +6,8 @@ import { liveCorrection, liveInstructions, parseLayout, parseLiveReply, revise }
 import { airLibrary } from '../../utils/airLibrary'
 import { airFacts, airInstructions, namedStarter, searchAir } from '../../../utils/air'
 import { completePlay, sdkReference, toolInstructions } from '../../utils/playTools'
-import { playChatConfig, playSkills, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
+import { observePlaySearch } from '../../utils/playFeedback'
+import { playFeedbackEnabled, playChatConfig, playSkills, playEnabled, playVisionConfig } from '../../utils/chatAvailability'
 import { CatalogLimitError, availableTags, resolveCatalog, playDocs, referenceInstructions, evidenceInstructions } from '../../utils/playDocs'
 import { chatRateLimiter, clientAddress, readJsonLimited } from '../../utils/chatGuard'
 import { artworkInstructions, explainInstructions, playInstructions, playTaskInstructions, playRequest, renderFeedbackCard, renderPlayAnswer } from '../../utils/playAssistant'
@@ -30,6 +31,9 @@ export default defineEventHandler(async (event) => {
   if (!playEnabled(event)) throw createError({ statusCode: 404 })
   const chat = {
     ...playChatConfig(event),
+    onSearch: playFeedbackEnabled(event)
+      ? observePlaySearch(run => event.node.res.once('finish', run))
+      : undefined,
     thinking: { type: 'disabled' as const },
     onModel(model: unknown) {
       if (model === 'deepseek-v4-pro' || model === 'deepseek-flash') setResponseHeader(event, 'x-play-model', model)

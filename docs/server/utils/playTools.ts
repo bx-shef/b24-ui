@@ -54,7 +54,10 @@ export async function sdkReference(prompt: string, signal: AbortSignal) {
   return JSON.stringify({ hit, excerpt: page.slice(start, start + 1100) })
 }
 
-async function playTools() {
+type SearchObserver = (outcome: 'success' | 'failure') => void
+
+async function playTools(observe?: SearchObserver) {
+  const searches = new Set<string>()
   const available = new Map<string, Tool>(Object.entries(chatTools).filter(([name]) => allowed.has(name)))
   const definitions = await Promise.all([...available].map(async ([name, tool]) => ({
     type: 'function',
@@ -75,6 +78,15 @@ async function playTools() {
       const result = await tool.execute(parsed?.value ?? input, { toolCallId: call.id, messages: [], context: undefined, abortSignal: signal })
       const content = JSON.stringify(truncateToolResult(result, 2400))
       cache.set(key, content)
+      if (observe && name === 'b24-ui-search-documentation' && typeof input.search === 'string' && input.search.trim() && !signal.aborted) {
+        const term = input.search.trim().toLowerCase()
+        if (!searches.has(term)) {
+          searches.add(term)
+          const error = result && typeof result === 'object' && 'error' in result ? result.error : undefined
+          if (typeof error === 'string' && /^\[5\d\d\]/.test(error)) observe('failure')
+          else if (result && error === undefined && !(typeof result === 'object' && 'isError' in result && result.isError)) observe('success')
+        }
+      }
       return content
     } catch {
       return 'Справка недоступна.'
@@ -83,8 +95,8 @@ async function playTools() {
   return { definitions, run }
 }
 
-export async function completePlay(config: { model: string, apiKey: string, baseURL: string, thinking?: { type: 'disabled' }, onModel?: (model: unknown) => void }, messages: unknown[], withTools: boolean, signal: AbortSignal, charge: () => void) {
-  const tools = withTools ? await playTools() : undefined
+export async function completePlay(config: { model: string, apiKey: string, baseURL: string, thinking?: { type: 'disabled' }, onModel?: (model: unknown) => void, onSearch?: SearchObserver }, messages: unknown[], withTools: boolean, signal: AbortSignal, charge: () => void) {
+  const tools = withTools ? await playTools(config.onSearch) : undefined
   let remaining = 3
   for (let step = 0; step <= 2; step++) {
     signal.throwIfAborted()

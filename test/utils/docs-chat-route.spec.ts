@@ -22,10 +22,11 @@ vi.mock('../../docs/server/utils/componentMeta', () => ({
 const sdkSearch = vi.hoisted(() => vi.fn().mockResolvedValue({ data: 'SDK result' }))
 vi.mock('../../docs/server/utils/sdkDocs', () => ({ callSdkTool: sdkSearch, SDK_HOST: 'b24-js-sdk.bx-shef.by', SDK_TOOLS: { search: 'search', get: 'get' } }))
 const search = vi.hoisted(() => vi.fn().mockResolvedValue('B24Button'))
-vi.mock('../../docs/server/utils/chatTools', () => ({ chatTools: {
+const mockTools = vi.hoisted(() => ({
   'b24-ui-search-components': { inputSchema: {}, execute: search },
   'request_development': { inputSchema: {}, execute: vi.fn() }
-} }))
+}))
+vi.mock('../../docs/server/utils/chatTools', () => ({ chatTools: mockTools }))
 vi.mock('../../docs/server/utils/chatSdkTools', () => ({ createSdkTools: () => ({ 'b24-jssdk-search-documentation': { inputSchema: {}, execute: vi.fn() } }) }))
 vi.mock('../../docs/server/utils/chatModel', () => ({
   createChatModel: (options: unknown) => {
@@ -36,7 +37,7 @@ vi.mock('../../docs/server/utils/chatModel', () => ({
 vi.mock('../../docs/server/utils/chatAvailability', async () => {
   const { resolveChatConfig, resolvePlayConfig } = await import('../../docs/server/utils/chatConfig')
   const { visionConfig } = await import('../../docs/server/utils/playAssistant')
-  return { playChatConfig: () => resolvePlayConfig(state.config), playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review', air: state.config.air, screens: state.config.screens }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
+  return { playFeedbackEnabled: () => state.config.playAgentFeedbackEnabled === true, playChatConfig: () => resolvePlayConfig(state.config), playSkills: () => ({ nuxt: 'Nuxt skill', review: 'Design review', air: state.config.air, screens: state.config.screens }), playEnabled: () => state.config.playAiEnabled !== false, chatConfig: () => resolveChatConfig(state.config), playVisionConfig: () => visionConfig(state.config) }
 })
 vi.mock('ai', () => ({
   asSchema: () => ({ jsonSchema: { type: 'object' }, validate: (args: { search: string }) => ({ success: typeof args.search === 'string', value: args }) }),
@@ -335,6 +336,36 @@ describe('Play assistant', () => {
       expect(result.code).toContain('<B24Card title="Карточка"')
       expect(provider).toHaveBeenCalledTimes(2)
     } finally {
+      provider.mockRestore()
+    }
+  })
+
+  it.each(['off', 'single', 'duplicate', 'errors', 'enabled'])('only schedules MCP discovery after distinct searches when enabled (%s)', async (mode) => {
+    const chatTools: Record<string, unknown> = mockTools
+    const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+    state.config.playAgentFeedbackEnabled = mode !== 'off'
+    const name = 'b24-ui-search-documentation'
+    chatTools[name] = { inputSchema: {}, execute: vi.fn().mockResolvedValue(mode === 'errors' ? { error: '[503] private error' } : 'private document') }
+    const terms = mode === 'single' ? ['first'] : ['first', mode === 'duplicate' ? ' FIRST ' : 'second']
+    const completion = (message: unknown) => Response.json({ choices: [{ message }] })
+    const provider = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(completion({ tool_calls: terms.map(term => ({ id: term, type: 'function', function: { name, arguments: JSON.stringify({ search: term }) } })) }))
+      .mockResolvedValueOnce(completion({ content: '{"message":"OK"}' }))
+      .mockResolvedValue(new Response(null, { status: 503 }))
+    try {
+      const event = makeEvent(JSON.stringify({ ...input, explain: true }), { 'content-type': 'application/json' })
+      event.node.res.once = vi.fn()
+      expect(await post(event)).toMatchObject({ message: 'OK' })
+      expect(provider).toHaveBeenCalledTimes(2)
+      const finish = event.node.res.once.mock.calls.filter(([type]: string[]) => type === 'finish')
+      expect(finish).toHaveLength(['enabled', 'errors'].includes(mode) ? 1 : 0)
+      if (mode === 'enabled') {
+        finish[0][1]()
+        expect(provider.mock.calls[2]![0]).toBe('https://b24-ui.bx-shef.by/mcp/')
+        expect(String(provider.mock.calls[2]![1]!.body)).not.toMatch(/private|first|second|template|Окно/)
+      }
+    } finally {
+      Reflect.deleteProperty(chatTools, name)
       provider.mockRestore()
     }
   })
