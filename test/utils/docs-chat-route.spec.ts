@@ -917,9 +917,10 @@ describe('Play assistant', () => {
     }
   })
 
-  it('lets the editor select a bounded card operation but keeps the action text outside the image', async () => {
+  it.each(['selected', 'draft', 'uncertain', 'text-only'])('keeps an explicit local result separate from image text on a card (%s)', async (mode) => {
     const result = (data: unknown) => Response.json({ choices: [{ message: { content: JSON.stringify(data) } }] })
-    const frame = { regions: [
+    const ordinary = { message: 'Абзац', items: [{ type: 'text', label: 'Начало' }] }
+    const frame = { uncertain: mode === 'uncertain' ? 'Не видна ссылка' : '', regions: [
       { role: 'карточка', box: [0, 0, 900, 800] },
       { role: 'заголовок', text: 'Календарь', box: [20, 10, 500, 100] },
       { role: 'текст', text: 'Начало в 10:00', box: [20, 200, 500, 100] },
@@ -928,13 +929,29 @@ describe('Play assistant', () => {
     const provider = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(result(frame))
       .mockResolvedValueOnce(result({ useFeedbackCard: true, extra: true }))
-      .mockResolvedValueOnce(result({ useFeedbackCard: true }))
+      .mockResolvedValueOnce(result(mode === 'selected' ? { useFeedbackCard: true } : mode === 'text-only' ? ordinary : { message: 'Нет кода' }))
     try {
-      const built = await play({ ...input, initial: true, image, prompt: 'Собери экран. По клику покажи «Вы записаны».' })
+      const { default: post } = await loadRoute('../../docs/server/api/ai/play.post')
+      const prompt = 'Собери экран. Сохрани размеры и положение. По клику покажи «Вы записаны».'
+      const event = makeEvent(JSON.stringify({ ...input, initial: true, image, prompt }), { 'content-type': 'application/json' })
+      const built = await post(event)
+      const draft = mode === 'draft' || mode === 'text-only'
+      expect(event.responseHeaders['x-play-card']).toBe(mode === 'uncertain' ? undefined : draft ? 'draft' : 'selected')
+      if (draft) expect(built.message).toContain('Размеры и положение приблизительные')
       expect(provider).toHaveBeenCalledTimes(3)
+      const reader = String(provider.mock.calls[0]![1]!.body)
+      expect(reader).toContain('внешний контур без текста')
+      expect(reader).not.toContain('Вы записаны')
+      if (mode === 'uncertain') {
+        expect(built.confirm).toBe(true)
+        expect(built.code).not.toContain('<B24Button')
+        expect(built.code).not.toContain('Вы записаны')
+        return
+      }
+      expect(!!built.confirm).toBe(draft)
       expect(JSON.parse(String(provider.mock.calls[2]![1]!.body)).messages.at(-1).content).toContain('useFeedbackCard')
       expect(JSON.parse(String(provider.mock.calls[1]![1]!.body)).messages[0].content).toContain('useFeedbackCard')
-      expect(built.bounds.kind).toBe('B24Card')
+      expect(built.bounds).toMatchObject({ kind: 'B24Card', box: [0, 0, 900, 800] })
       expect(built.code).toContain('<B24Card>')
       expect(built.code).toContain('Начало в 10:00')
       expect(built.code).toContain('label="Записаться" @click="done = true"')
