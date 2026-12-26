@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import * as compiler from 'vue/compiler-sfc'
 import { playInventory } from '../../docs/utils/playInventory'
+import { checkFeedback } from '../../docs/server/utils/playCatalog'
 import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
 import { prepareChange } from '../../playgrounds/repl/src/playEditor'
 
@@ -254,6 +255,36 @@ describe('observable local actions', () => {
     expect(() => generate({ state, items: [finish, { component: 'B24Badge', props: { label: state.status } }] })).toThrow('не использует результат')
     const code = generate({ state, items: [finish, { component: 'B24Badge', bind: { label: 'status' } }] }).code!
     expect(code).toContain(':label="play_status"')
+    compile(code)
+  })
+
+  it('hides an empty text status until its button writes the requested result', () => {
+    const status = { component: 'B24Badge', props: { color: 'success' }, bind: { label: 'status' } }
+    const finish = { component: 'B24Button', props: { label: 'Подтвердить' }, events: { click: { state: 'status', value: 'Доступ открыт' } } }
+    const check = (value: unknown, initial: unknown = '') => checkFeedback([{ component: 'B24Card', slots: { default: [
+      { ...finish, events: { click: { state: 'status', value } } }, status
+    ] } }], { status: initial }, 'Доступ открыт')
+    expect(() => check('Доступ открыт')).not.toThrow()
+    expect(() => check(true, false)).toThrow('точным текстом')
+    expect(() => check('Готово')).toThrow('точным текстом')
+    for (const style of ['hidden', 'opacity-0!']) {
+      const hidden = { ...status, props: { class: style } }
+      expect(() => checkFeedback([finish, hidden], { status: '' }, 'Доступ открыт')).toThrow('видимыми')
+    }
+    const card = { type: 'card', items: [{ type: 'column', items: [finish, status] }] }
+    expect(checkFeedback([card], { status: '' }, 'Доступ открыт')).toBe('status')
+    expect(() => checkFeedback([{ component: 'B24Card', items: [card] }], { status: '' }, 'Доступ открыт')).toThrow('вложенных')
+    const nested = { component: 'B24FormField', slots: { default: [{ component: 'B24Card' }] } }
+    expect(() => checkFeedback([{ ...card, items: [...card.items, nested] }], { status: '' }, 'Доступ открыт')).toThrow('вложенных')
+    expect(() => checkFeedback([finish, status], { status: '' }, 'Доступ открыт')).toThrow('одна карточка')
+    const styled = { component: 'B24Card', props: { b24ui: { body: 'hidden' } }, items: [finish, status] }
+    expect(() => checkFeedback([styled], { status: '' }, 'Доступ открыт')).toThrow('без b24ui')
+    const answer = { message: 'OK', state: { status: '' }, items: [{ component: 'B24Card', items: [finish, status] }] }
+    expect(generate(answer).code).not.toContain('v-if=')
+    const code = renderPlayAnswer(JSON.stringify(answer), false, api, '', [], true, true, '', 'Доступ открыт').code!
+    expect(code).toContain(`v-if="play_status !== ''"`)
+    expect(code).toContain(':label="play_status"')
+    expect(code).toContain('play_status = &quot;Доступ открыт&quot;')
     compile(code)
   })
 

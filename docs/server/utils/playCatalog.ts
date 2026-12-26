@@ -57,7 +57,49 @@ function checkType(type: string | undefined, value: unknown) {
   if (!options.some(option => option === typeof value || option === JSON.stringify(value) || (typeof value === 'string' && option === `'${value}'`))) throw new Error('Значение должно соответствовать ' + type?.slice(0, 240))
 }
 
-export function playCatalog(api: Map<string, Surface>, state: unknown = {}, current = '') {
+function textStatus(node: any) {
+  return node?.component === 'B24Badge' && typeof node.bind?.label === 'string'
+    && !node.items?.length && !Object.keys(node.slots ?? {}).length
+    && Object.keys(node.bind).length === 1 && !node.models && !node.events
+    && Object.keys(node.props ?? {}).every(name => ['color', 'size', 'variant', 'class'].includes(name))
+}
+
+export function checkFeedback(items: unknown, state: unknown, result: string) {
+  const fields = new Map(entries(state ?? {}))
+  const statuses: string[] = []
+  const buttons: any[] = []
+  let cards = 0
+  function visit(nodes: unknown, depth = 0, visible = true) {
+    if (!Array.isArray(nodes) || depth > 8) return
+    for (const node of nodes) {
+      if (/(?:^|[\s:!])(?:hidden|invisible|sr-only|opacity-0|pointer-events-none)!?(?:$|\s)/.test(node?.props?.class ?? '')) {
+        throw new Error('Оставь кнопку и результат видимыми')
+      }
+      if (visible && textStatus(node) && fields.get(node.bind.label) === '') statuses.push(node.bind.label)
+      if (node?.component === 'B24Button' || node?.type === 'button') buttons.push(visible ? node : {})
+      const card = node?.component === 'B24Card' || (!node?.component && node?.type === 'card')
+      if (node?.props?.b24ui || node?.bind?.b24ui) throw new Error('Для статуса и карточки используй штатное оформление без b24ui')
+      if (card && ++cards > 1) throw new Error('Оставь одну карточку без вложенных карточек')
+      const layout = !node?.component && ['row', 'column', 'grid'].includes(node?.type)
+      visit(node?.items, depth + 1, visible && (card || layout))
+      for (const [slot, children] of Object.entries(node?.slots ?? {})) {
+        visit(children, depth + 1, visible && node?.component === 'B24Card' && ['default', 'header', 'footer'].includes(slot))
+      }
+    }
+  }
+  visit(items)
+  const button = buttons[0]
+  const click = button?.events?.click
+  const action = Array.isArray(click) && click.length === 1 ? click[0] : click
+  if (cards !== 1 || buttons.length !== 1 || button.component !== 'B24Button' || button.props?.disabled || button.props?.loading
+    || button.bind?.disabled || button.bind?.loading || button.disabledWhenEmpty || statuses.length !== 1 || statuses[0] !== action?.state
+    || action.value !== result || Object.keys(action).some(key => !['state', 'value'].includes(key))) {
+    throw new Error('Нужна одна карточка с активной B24Button с events.click {state, value} и точным текстом результата. Привяжи B24Badge без содержимого через bind.label к той же изначально пустой строке.')
+  }
+  return statuses[0]
+}
+
+export function playCatalog(api: Map<string, Surface>, state: unknown = {}, current = '', feedbackState?: string) {
   const fields = new Map(entries(state))
   const declarations: string[] = []
   const ref = (name: unknown) => 'play_' + key(name)
@@ -253,6 +295,10 @@ export function playCatalog(api: Map<string, Surface>, state: unknown = {}, curr
   }
   function render(node: any, group: (items: unknown, slotName?: string) => string, parent?: string) {
     const attrs = Object.values(attributes(node, true))
+    // A text-only status should take no space until the first result.
+    if (feedbackState && textStatus(node) && node.bind.label === feedbackState) {
+      attrs.push(`v-if="${variable(node.bind.label)} !== ''"`)
+    }
     if (node.component === 'B24Editor') attrs.push('v-slot="{ editor }"')
     const start = [node.component, ...attrs].join(' ')
     if (Object.keys(node.cells ?? {}).length > 32) throw new Error('Слишком много ячеек')

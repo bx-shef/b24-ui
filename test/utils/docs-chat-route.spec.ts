@@ -942,7 +942,11 @@ describe('Play assistant', () => {
       const reader = String(provider.mock.calls[0]![1]!.body)
       expect(reader).toContain('внешний контур без текста')
       expect(reader).not.toContain('Вы записаны')
+      const writer = JSON.parse(String(provider.mock.calls[1]![1]!.body))
+      expect(writer.response_format).toEqual({ type: 'json_object' })
+      expect(writer.messages[0].content).toMatch(/\bJSON\b/i)
       if (mode === 'uncertain') {
+        expect(writer.messages[0].content).toContain('events.click.value с точным текстом')
         expect(built.confirm).toBe(true)
         expect(built.code).not.toContain('<B24Button')
         expect(built.code).not.toContain('Вы записаны')
@@ -950,7 +954,8 @@ describe('Play assistant', () => {
       }
       expect(!!built.confirm).toBe(draft)
       expect(JSON.parse(String(provider.mock.calls[2]![1]!.body)).messages.at(-1).content).toContain('useFeedbackCard')
-      expect(JSON.parse(String(provider.mock.calls[1]![1]!.body)).messages[0].content).toContain('useFeedbackCard')
+      expect(writer.tools).toBeUndefined()
+      expect(writer.messages[0].content).toContain('useFeedbackCard')
       expect(built.bounds).toMatchObject({ kind: 'B24Card', box: [0, 0, 900, 800] })
       expect(built.code).toContain('<B24Card>')
       expect(built.code).toContain('Начало в 10:00')
