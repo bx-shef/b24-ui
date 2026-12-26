@@ -1,5 +1,50 @@
 # Changelog
 
+## [3.2.0](https://github.com/bx-shef/b24-ui/compare/v3.1.0...v3.2.0) (2026-12-26)
+
+
+### Новое
+
+* **FormField:** передавать disabled элементам управления (nuxt/ui@b6de270) ([#690](https://github.com/bx-shef/b24-ui/issues/690)) ([4dca0f7](https://github.com/bx-shef/b24-ui/commit/4dca0f76acac5f7aefee438b0f91746962d963b2))
+* **Modal:** добавить компактное подтверждение с синей основной кнопкой ([#703](https://github.com/bx-shef/b24-ui/issues/703)) ([e319d39](https://github.com/bx-shef/b24-ui/commit/e319d3962aa147901b974c01d88419657cb7b236)), closes [#582](https://github.com/bx-shef/b24-ui/issues/582)
+* **Modal:** добавить подтверждение с иллюстрацией и условиями ([#706](https://github.com/bx-shef/b24-ui/issues/706)) ([13a607a](https://github.com/bx-shef/b24-ui/commit/13a607a1c0bfe2f06ad43840e646b2f4fa30d802)), closes [#651](https://github.com/bx-shef/b24-ui/issues/651)
+* **Modal:** добавить предупреждение с блоком рисков и выбором действия ([#704](https://github.com/bx-shef/b24-ui/issues/704)) ([ec84f26](https://github.com/bx-shef/b24-ui/commit/ec84f26e9c42b3775cf76801d5b2d340a5561ffd)), closes [#664](https://github.com/bx-shef/b24-ui/issues/664)
+* **Play:** выбирать компонент и проверять направление правки ([#543](https://github.com/bx-shef/b24-ui/issues/543)) ([6d63711](https://github.com/bx-shef/b24-ui/commit/6d637119928f29092f57e82a80d3824e7729716c)), closes [#542](https://github.com/bx-shef/b24-ui/issues/542) [#539](https://github.com/bx-shef/b24-ui/issues/539) [#527](https://github.com/bx-shef/b24-ui/issues/527)
+* **Play:** добавить сценарии Air и стабилизировать разбор примеров ([#515](https://github.com/bx-shef/b24-ui/issues/515)) ([99c48a8](https://github.com/bx-shef/b24-ui/commit/99c48a802f9d382c11c249c505cbf805cd1e25cd)), closes [#511](https://github.com/bx-shef/b24-ui/issues/511)
+* **Play:** менять форму компании без потери ввода и проверять результат ([#530](https://github.com/bx-shef/b24-ui/issues/530)) ([a23561e](https://github.com/bx-shef/b24-ui/commit/a23561e9174999c7c8836e032b09c276c349c6c0)), closes [#528](https://github.com/bx-shef/b24-ui/issues/528) [#529](https://github.com/bx-shef/b24-ui/issues/529)
+* **Play:** обновлять шаблон открытого примера и проверять команды вставки ([#536](https://github.com/bx-shef/b24-ui/issues/536)) ([3237a93](https://github.com/bx-shef/b24-ui/commit/3237a93cf366b08f5548a70d9c8c10ef9fcf9276)), closes [#535](https://github.com/bx-shef/b24-ui/issues/535) [#527](https://github.com/bx-shef/b24-ui/issues/527)
+* **Play:** обозначить экспериментальную правку с AI и упростить шапку ([#541](https://github.com/bx-shef/b24-ui/issues/541)) ([0935696](https://github.com/bx-shef/b24-ui/commit/0935696ac239fdf2a8ae1f019dac4340c6b2378a)), closes [#540](https://github.com/bx-shef/b24-ui/issues/540)
+* **Play:** показывать шаги правки и подставлять название поля в чат ([#534](https://github.com/bx-shef/b24-ui/issues/534)) ([9f6dfbc](https://github.com/bx-shef/b24-ui/commit/9f6dfbce14607b0b64c25da39e3637cdd2ca0f13)), closes [#533](https://github.com/bx-shef/b24-ui/issues/533)
+* **Play:** редактировать файлы проекта и проверять результат аудита ([#673](https://github.com/bx-shef/b24-ui/issues/673)) ([35d4de5](https://github.com/bx-shef/b24-ui/commit/35d4de548ecc0c6d70613cb4d0160b4faaf04181))
+* **Play:** собрать интерфейс по снимку через DeepSeek и проверить предпросмотр ([#549](https://github.com/bx-shef/b24-ui/issues/549)) ([c642de7](https://github.com/bx-shef/b24-ui/commit/c642de7b2741975a4a19f8c69ad3e7a80c4d1eb4)), closes [#548](https://github.com/bx-shef/b24-ui/issues/548)
+* **Sidebar:** добавить настройку ширины перетаскиванием и v-model:width (nuxt/ui@074c9da) ([#693](https://github.com/bx-shef/b24-ui/issues/693)) ([a24c4d0](https://github.com/bx-shef/b24-ui/commit/a24c4d05b2ff18a4037ebd9f5623fbc324a6d250))
+* **Sidebar:** добавить предпросмотр свёрнутого меню (nuxt/ui@657f8f2) ([#692](https://github.com/bx-shef/b24-ui/issues/692)) ([abb4cd7](https://github.com/bx-shef/b24-ui/commit/abb4cd7b394c0af156132d8ebe78bfaad9190e18))
+* **Sidebar:** закрывать мобильное меню при смене маршрута (nuxt/ui@a1c8e47) ([#684](https://github.com/bx-shef/b24-ui/issues/684)) ([50ce643](https://github.com/bx-shef/b24-ui/commit/50ce643f1892524f87f17d6f8d317d7aa7f1199f))
+* **Slideover:** вынести действия за край панели и адаптировать отступы шторки ([#701](https://github.com/bx-shef/b24-ui/issues/701)) ([7e2be2a](https://github.com/bx-shef/b24-ui/commit/7e2be2a121c01b7129775ec0e13b9a269c7a203a)), closes [#460](https://github.com/bx-shef/b24-ui/issues/460)
+
+
+### Исправления
+
+* **Button:** использовать семантический цвет текста и иконок alert и success ([#677](https://github.com/bx-shef/b24-ui/issues/677)) ([b4204b2](https://github.com/bx-shef/b24-ui/commit/b4204b28f95d405aa9172154c7aac0a453995a3e)), closes [#647](https://github.com/bx-shef/b24-ui/issues/647)
+* **Button:** учитывать сторону иконки в отступах Button и PageCTA ([#702](https://github.com/bx-shef/b24-ui/issues/702)) ([4fb88dd](https://github.com/bx-shef/b24-ui/commit/4fb88ddafeb8d11caca9df26d0f064b3f8a5d8f1)), closes [#586](https://github.com/bx-shef/b24-ui/issues/586)
+* **Chart:** повысить контраст подписей осей ([#641](https://github.com/bx-shef/b24-ui/issues/641)) ([c547a32](https://github.com/bx-shef/b24-ui/commit/c547a32c5ee5c48b0277f8fcd151ea388910a3e1)), closes [#518](https://github.com/bx-shef/b24-ui/issues/518)
+* **ChatPrompt:** выводить очередь перед заголовком (nuxt/ui@8c67bf2) ([#688](https://github.com/bx-shef/b24-ui/issues/688)) ([8bd2893](https://github.com/bx-shef/b24-ui/commit/8bd28932c4f548185b49cacc12393ccfd6090787))
+* **deps:** bump hono from 4.13.20 to 4.13.28 ([#670](https://github.com/bx-shef/b24-ui/issues/670)) ([8f6e3d7](https://github.com/bx-shef/b24-ui/commit/8f6e3d798978392c66c7139021fa9c521a39e903))
+* **deps:** обновить HTML-парсер документации ([#642](https://github.com/bx-shef/b24-ui/issues/642)) ([dc85bc2](https://github.com/bx-shef/b24-ui/commit/dc85bc22829d6ed4a83189da0e78957fb48cecdf))
+* **deps:** обновить semver до 6.3.2 и 7.8.6 ([#700](https://github.com/bx-shef/b24-ui/issues/700)) ([13b5cd5](https://github.com/bx-shef/b24-ui/commit/13b5cd562f412c5c2f930d47e5de0b9f80e5d84b))
+* **deps:** обновить цепочку SVGO и es-toolkit для аудита ([#666](https://github.com/bx-shef/b24-ui/issues/666)) ([a5d45fc](https://github.com/bx-shef/b24-ui/commit/a5d45fc55c799755f1c5dcf305f31b9ddaeec7d1))
+* **Play:** восстановить действия промо и убрать переполнение каталога ([#617](https://github.com/bx-shef/b24-ui/issues/617)) ([6d0a07f](https://github.com/bx-shef/b24-ui/commit/6d0a07fb4607ac4218e168d2a800a2bb93e7da94)), closes [#615](https://github.com/bx-shef/b24-ui/issues/615) [#616](https://github.com/bx-shef/b24-ui/issues/616)
+* **Play:** проверять действие и видимый результат при генерации ([#580](https://github.com/bx-shef/b24-ui/issues/580)) ([a0d9048](https://github.com/bx-shef/b24-ui/commit/a0d9048802bffa7d466b0a7d3d8b9f10a6abf9dd)), closes [#578](https://github.com/bx-shef/b24-ui/issues/578)
+* **Play:** проверять обработчики, сохранять срок и уточнить диагностику ([#675](https://github.com/bx-shef/b24-ui/issues/675)) ([19380ce](https://github.com/bx-shef/b24-ui/commit/19380cea944eccf13d2d6c531892757266974157))
+* **Play:** разбирать точные команды формы до вызова модели ([#532](https://github.com/bx-shef/b24-ui/issues/532)) ([1e27603](https://github.com/bx-shef/b24-ui/commit/1e276031f90be848565cf6961d2ebc885735401a)), closes [#531](https://github.com/bx-shef/b24-ui/issues/531)
+* **Play:** сохранять сообщения ленты и различать ошибки генерации ([#668](https://github.com/bx-shef/b24-ui/issues/668)) ([56f06e1](https://github.com/bx-shef/b24-ui/commit/56f06e14d97b3280b3b5d2f304d1893d1bb62264))
+* **Play:** уточнить геометрию промо офисов и каталога Air ([#725](https://github.com/bx-shef/b24-ui/issues/725)) ([9b26711](https://github.com/bx-shef/b24-ui/commit/9b26711284562c8f0b6adf6e43b174d5c3736c7e))
+* **ProseTable:** дать доступ с клавиатуры к горизонтальной прокрутке ([#719](https://github.com/bx-shef/b24-ui/issues/719)) ([c5ec155](https://github.com/bx-shef/b24-ui/commit/c5ec155b5b2dfff86b5c5bea2b495a0b5d967ac4)), closes [#676](https://github.com/bx-shef/b24-ui/issues/676)
+* **Sidebar:** закрывать мобильное меню при переходе на широкий экран (nuxt/ui@86730fa) ([#681](https://github.com/bx-shef/b24-ui/issues/681)) ([d5d40cc](https://github.com/bx-shef/b24-ui/commit/d5d40ccca9a1fbb50749714a84bf9b028203f3bd))
+* **Sidebar:** исключить скрытую панель из порядка фокуса (nuxt/ui@82c70f9) ([#689](https://github.com/bx-shef/b24-ui/issues/689)) ([50515e0](https://github.com/bx-shef/b24-ui/commit/50515e0946331cffbd7cf4cf105b54aa0b934b12))
+* **ui:** улучшить доступность SelectMenu и Tabs и исправить узкие DropdownMenu ([#744](https://github.com/bx-shef/b24-ui/issues/744)) ([90c8482](https://github.com/bx-shef/b24-ui/commit/90c848288525e21cb7a43cd409d4f93305169be2))
+* **utils:** учитывать округление на границе единиц размера файла (nuxt/ui@8fb355b) ([#685](https://github.com/bx-shef/b24-ui/issues/685)) ([f8fcd9c](https://github.com/bx-shef/b24-ui/commit/f8fcd9cee5bfddffe507c996d6102185aa23d632))
+
 ## [3.1.0](https://github.com/bx-shef/b24-ui/compare/v3.0.1...v3.1.0) (2026-12-19)
 
 
