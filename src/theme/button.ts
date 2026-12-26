@@ -157,6 +157,9 @@ export default {
     leading: {
       true: ''
     },
+    trailing: {
+      true: ''
+    },
     active: {
       true: {
         base: ''
@@ -348,48 +351,34 @@ export default {
       class: '--style-link-dark'
     },
     // endregion ////
+    // Each icon compensates only its own edge.
     {
       leading: true,
       useLabel: true,
-      useDropdown: false,
       class: {
         baseLine: 'ps-[calc(var(--ui-btn-padding-left)_-_var(--ui-btn-icon-compensation))]'
       }
     },
-    // endregion ////
-    // region size && useDropdown ////
     {
-      leading: false,
+      trailing: true,
       useLabel: true,
-      useDropdown: true,
       class: {
         baseLine: 'pe-[calc(var(--ui-btn-padding-right)_-_var(--ui-btn-icon-compensation))]'
       }
     },
-    // endregion ////
-    // region size && leading && useDropdown ////
-    {
-      leading: true,
-      useLabel: true,
-      useDropdown: true,
-      class: {
-        baseLine: [
-          'ps-[calc(var(--ui-btn-padding-left)_-_var(--ui-btn-icon-compensation))]',
-          'pe-[calc(var(--ui-btn-padding-right)_-_var(--ui-btn-icon-compensation))]'
-        ].join(' ')
-      }
-    },
-    // endregion ////
     // region single icon ////
     {
       leading: true,
+      trailing: false,
       useLabel: false,
+      class: { base: 'w-(--ui-btn-height)' }
+    },
+    {
+      leading: false,
+      trailing: true,
       useDropdown: false,
-      class: {
-        base: [
-          'w-(--ui-btn-height)'
-        ].join(' ')
-      }
+      useLabel: false,
+      class: { base: 'w-(--ui-btn-height)' }
     }
     // endregion ////
   ],

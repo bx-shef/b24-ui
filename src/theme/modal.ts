@@ -44,9 +44,56 @@ export default {
       'text-(length:--ui-font-size-sm)',
       'wrap-break-word'
     ].join(' '),
+    confirm: [
+      '[--ui-btn-color:var(--ui-color-base-white-fixed)]',
+      'text-(--ui-color-base-white-fixed)!',
+      'bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_78%,black)]!',
+      'hover:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_70%,black)]!',
+      'active:bg-[color-mix(in_srgb,var(--ui-color-accent-main-primary)_62%,black)]!'
+    ].join(' '),
+    risk: [
+      'mt-5 flex flex-col gap-3 rounded-2xl px-4 py-4 sm:px-5',
+      'border border-[color-mix(in_srgb,var(--ui-color-accent-main-alert)_36%,transparent)]',
+      'bg-[color-mix(in_srgb,var(--ui-color-bg-content-primary)_60%,transparent)]',
+      'text-(--ui-color-base-1) wrap-anywhere',
+      '[&_a]:underline [&_a]:underline-offset-2 [&_a]:font-medium'
+    ].join(' '),
+    error: 'mt-4 font-medium text-(--ui-color-base-1)',
+    cancel: 'text-(--ui-color-base-2)!',
     close: '[--ui-btn-height:24px] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
   },
   variants: {
+    warning: {
+      true: {
+        content: 'bg-[linear-gradient(155deg,color-mix(in_srgb,var(--ui-color-accent-main-alert)_18%,transparent),transparent_48%)]'
+      }
+    },
+    expanded: {
+      true: {
+        body: 'text-[15px] leading-relaxed',
+        title: 'text-xl'
+      }
+    },
+    decision: {
+      true: {
+        body: 'leading-relaxed'
+      }
+    },
+    compact: {
+      true: {
+        content: 'overflow-y-auto',
+        wrapper: 'min-w-0',
+        title: 'leading-snug wrap-anywhere',
+        body: 'wrap-anywhere',
+        footer: [
+          'grid grid-cols-2 items-stretch shrink-0',
+          '*:min-w-0 *:h-auto *:min-h-(--ui-btn-height) pointer-coarse:*:min-h-11',
+          '[&_[data-slot=baseLine]]:h-auto [&_[data-slot=label]]:h-auto',
+          '[&_[data-slot=labelInner]]:whitespace-normal [&_[data-slot=labelInner]]:wrap-anywhere',
+          '[&_[data-slot=labelInner]]:leading-snug [&_[data-slot=labelInner]]:py-1'
+        ].join(' ')
+      }
+    },
     overlayBlur: {
       auto: { overlay: 'motion-safe:backdrop-blur-sm' },
       on: { overlay: 'backdrop-blur-sm' },
@@ -110,6 +157,38 @@ export default {
     }
   },
   compoundVariants: [
+    {
+      compact: true,
+      fullscreen: false,
+      expanded: false,
+      class: { content: 'max-w-[26rem]' }
+    },
+    {
+      expanded: true,
+      fullscreen: false,
+      class: { content: 'max-w-3xl' }
+    },
+    {
+      decision: true,
+      class: {
+        contentWrapper: 'flex-none overflow-visible!',
+        body: 'flex-none overflow-visible!',
+        footer: 'flex justify-center items-stretch *:max-w-full *:shrink'
+      }
+    },
+    {
+      compact: true,
+      sheet: true,
+      fullscreen: false,
+      class: { footer: 'max-md:grid-cols-1' }
+    },
+    {
+      // Let the overlay grow its grid row instead of clipping the top of a tall decision.
+      decision: true,
+      scrollable: true,
+      fullscreen: false,
+      class: { content: 'overflow-visible' }
+    },
     // region sheet (#298) ////
     {
       sheet: true,
