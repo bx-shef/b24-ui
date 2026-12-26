@@ -4,13 +4,13 @@ import { auditFrame } from '../../../../docs/utils/frameIntent'
 import { compareReference, describeMeasurement, measurePreview } from '../playMeasure'
 import { reviewDraft } from '../playReview'
 import type { Target } from '../playTarget'
-import { difference, playOffer, type Suggestion } from '../playEditor'
+import { difference, playOffer, type Suggestion, UnchangedEdit } from '../playEditor'
 import { computed, onBeforeUnmount, shallowRef, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { useSpeechRecognition } from '../../../../src/runtime/composables/useSpeechRecognition'
 
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
+const props = defineProps<{ proposeName?: (code: string, fix: { component: string, index: number, name: string }) => string | undefined, project?: Record<string, string>, commitCompanion?: (edit: CompanionEdit, undo: boolean) => Promise<void>, code: string, preserveResults?: (before: string, after: string) => void, renameHeading?: (code: string, request: string) => string | undefined, planAction?: (before: string, initial: boolean) => { siblings: string, after: string }, commitAction?: (expected: string, next: string, siblings: string, undo: boolean) => Promise<void>, choices?: Target[], compatible?: (before: string, after: string) => boolean, synchronized: () => boolean, prepare: (before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit?: boolean, filename?: string) => Promise<string>, draftTags?: (code: string) => string[], example?: { tags: string[], summary: string, ideas: string[] }, vision: boolean, initial: boolean }>()
 const open = defineModel<boolean>('open')
 const emit = defineEmits<{ apply: [code: string], preview: [] }>()
 const messages = ref<{ user: boolean, text: string, local?: boolean, sources?: { name: string, slug: string }[] }[]>([])
@@ -398,6 +398,7 @@ async function send(question?: string) {
     return
   }
   const text = question || draft || 'Собери интерфейс по скриншоту'
+  const protectNames = (command: string) => followUp || !/^(?:измени|замени|переименуй|добавь|задай|установи|исправь|убери|удали|set|change|replace|remove)\s+(?:только\s+)?(?:aria-label|доступное имя|accessible name)(?:\s|$|[=:.])/i.test(command)
   const localAction = !question && wantsEditorAction(text)
   if (localAction && (focus || image.value || explain || !props.planAction || !props.commitAction)) {
     error.value = 'Для локального действия выберите «Весь пример» и «Изменить» без скриншота. Запрос не отправлен.'
@@ -445,41 +446,74 @@ async function send(question?: string) {
         return
       }
       const query = text.replace(/^в \S+\s+/iu, '')
-      const reading = explain || !/^(?:измени|замени|переименуй|добавь|сделай|исправь|установи)\s/i.test(query)
-      const response = await fetch('../api/ai/play', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: text, code: source.before, tags: props.draftTags?.(source.before), explain: reading, initial: false }),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
-      })
-      if (!response.ok) throw new Error('Ответ недоступен')
-      const result = await response.json()
-      controller.signal.throwIfAborted()
-      if (!props.synchronized() || projectSnapshot(props.project) !== source.snapshot) {
-        error.value = 'Проект изменился. Повторите запрос.'
-        return
+      const reading = explain || (protectNames(query) && !/^(?:измени|замени|переименуй|добавь|сделай|исправь|установи)\s/i.test(query))
+      const current = () => {
+        try {
+          return props.synchronized() && props.code === before && props.project && projectSnapshot(props.project) === source.snapshot
+        } catch {
+          return false
+        }
       }
-      if (!reading && (result.ops || result.changes || result.code || result.append)) {
+      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(95000)])
+      let correction = ''
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const response = await fetch('../api/ai/play', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: text + correction, code: source.before, tags: props.draftTags?.(source.before), explain: reading, initial: false }),
+          signal
+        })
+        if (!response.ok) {
+          error.value = response.status === 429 ? 'Слишком много запросов. Попробуйте позже.' : 'Ответ недоступен. Файл сохранён.'
+          return
+        }
+        const result = await response.json()
+        signal.throwIfAborted()
+        if (!current()) {
+          error.value = 'Проект изменился. Повторите запрос.'
+          return
+        }
+        if (reading || !(result.ops || result.changes || result.code || result.append)) {
+          status.value = 'Код не изменён'
+          prompt.value = ''
+          messages.value.push({ user: true, text, local: true }, { user: false, local: true, text: reading ? String(result.message || 'Код не изменён') : 'Не получена точечная правка. Файл сохранён.' })
+          return
+        }
         if (result.code || result.append || result.declarations || (result.ops && (!Array.isArray(result.ops) || result.ops.some((op: { op: string }) => op.op !== 'set')))) {
           error.value = 'Для соседнего файла доступна точечная правка подписей и свойств.'
           return
         }
-        let after: string
+        // Never forward a compiler diagnostic. It can include code from another file.
+        let after: string | undefined
         try {
-          after = await props.prepare(source.before, { ops: result.ops, changes: result.changes })
-        } catch {
-          error.value = 'Правка не прошла проверку. Файл сохранён.'
-          return
+          after = await props.prepare(source.before, { ops: result.ops, changes: result.changes }, undefined, undefined, protectNames(query), file)
+        } catch (cause) {
+          after = cause instanceof UnchangedEdit ? source.before : undefined
         }
-        controller.signal.throwIfAborted()
-        if (!props.synchronized() || projectSnapshot(props.project) !== source.snapshot) {
+        signal.throwIfAborted()
+        if (!current()) {
           error.value = 'Файлы изменились. Повторите запрос.'
           return
         }
+        if (after === source.before) {
+          error.value = 'Предложенная правка не меняет файл.'
+          return
+        }
+        if (!after) {
+          const reason = 'Правка не прошла проверку.'
+          correction = '\n' + reason + ' Проверь цель и верни только точечную правку через ops.set или changes.'
+          if (attempt || text.length + correction.length > 2000) {
+            error.value = reason + ' Файл сохранён.'
+            return
+          }
+          continue
+        }
         await apply({ before, after: before, companion: { ...source, after }, bounds: undo.value?.after === before ? undo.value.bounds : undefined, task: text, restart: true, targets: [file] })
-      } else status.value = 'Код не изменён'
-      prompt.value = ''
-      messages.value.push({ user: true, text, local: true }, { user: false, local: true, text: proposal.value ? 'Подготовлена правка ' + file : reading ? String(result.message || 'Код не изменён') : 'Не получена точечная правка. Файл сохранён.' })
+        if (error.value) return
+        prompt.value = ''
+        messages.value.push({ user: true, text, local: true }, { user: false, local: true, text: 'Подготовлена правка ' + file })
+        return
+      }
       return
     }
     if (!question && !explain && !focus && !image.value && !followUp && props.renameHeading) {
@@ -589,7 +623,7 @@ async function send(question?: string) {
           if (followUp && (result as Suggestion).ops?.some(op => op.op === 'remove' && op.component === 'B24Badge')) {
             throw new Error('Для удаления метки нужен прямой запрос. Сохраните отображение результата.')
           }
-          let after = await props.prepare(before, result, focus)
+          let after = await props.prepare(before, result, focus, undefined, protectNames(text))
           const reviewed: string[] = []
           if (response.headers.get('x-play-review') === '1' && !result.confirm) {
             reviewing.value = true

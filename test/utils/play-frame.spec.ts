@@ -147,3 +147,12 @@ it('only offers an additive name on one unlabelled control', () => {
     expect(proposeName(compiler, '<template>' + source + '</template>', fix)).toBeUndefined()
   }
 })
+
+it('keeps the existing FormField name during follow-up and review, allowing explicit requests', () => {
+  const code = '<template><B24FormField label="Название" required><B24Input /></B24FormField></template>'
+  const result = { ops: [{ op: 'set' as const, component: 'B24Input', attributes: { 'aria-label': 'aria-label="Фирма"' } }] }
+  expect(() => prepareChange(compiler, code, result, undefined, undefined, true)).toThrow('существующую подпись')
+  expect(() => prepareChange(compiler, code, result, undefined, '')).toThrow('существующую подпись')
+  expect(prepareChange(compiler, code, result)).toContain('aria-label="Фирма"')
+  expect(prepareChange(compiler, '<template><B24Input /></template>', result, undefined, undefined, true)).toContain('aria-label="Фирма"')
+})

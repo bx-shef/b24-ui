@@ -1,3 +1,5 @@
+import * as compiler from 'vue/compiler-sfc'
+import { prepareChange } from '../../playgrounds/repl/src/playEditor'
 import * as measurement from '../../playgrounds/repl/src/playMeasure'
 import { afterEach, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
@@ -868,6 +870,77 @@ it('retains geometry through a screenshot, audit, local correction and second au
       const body = JSON.parse(String(call[1]!.body))
       expect(body.prompt).toContain('10% / 5% / 80% / 50%')
       expect(body.image).toBeUndefined()
+    }
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each([
+  ['Улучши доступность формы', true],
+  ['В Box.vue исправь доступность формы', true],
+  ['Замени aria-label у B24Input на «Имя»', false],
+  ['В Box.vue задай доступное имя поля «Имя»', false],
+  ['В Box.vue измени доступное имя поля на «Имя»', false]
+] as const)('protects associated labels unless explicitly asked to rename them in %s', async (prompt, protect) => {
+  const chat = mountChat('main')
+  const prepare = vi.fn(async () => 'next')
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ message: 'ok', ops: [{ op: 'set', component: 'B24Input', attributes: { 'aria-label': 'aria-label="Имя"' } }] }))
+  try {
+    await chat.setProps({ project: { 'App.vue': 'main', 'Box.vue': 'another' }, commitCompanion: vi.fn(), prepare })
+    await chat.get('textarea').setValue(prompt)
+    await chat.get('form').trigger('submit')
+    await flushPromises()
+    expect(prepare.mock.calls[0]).toHaveLength(prompt.startsWith('В Box.vue') ? 6 : 5)
+    expect(prepare.mock.calls[0]?.at(4)).toBe(protect)
+  } finally {
+    chat.unmount()
+  }
+})
+
+it.each(['invalid', 'unchanged', 'conflict', 'large', 'twice', 'limit', 'wide'])('bounds companion repair and preserves manual changes (%s)', async (mode) => {
+  const chat = mountChat('main')
+  const project = { 'App.vue': 'main', 'Box.vue': 'original', 'data.ts': 'private value' }
+  const commitCompanion = vi.fn()
+  const api = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+    if (mode === 'limit') return new Response(null, { status: 429 })
+    if (mode === 'wide') return Response.json({ code: 'replacement' })
+    return Response.json({ ops: [{ op: 'set', component: 'B24Button' }] })
+  })
+  let attempts = 0
+  const prepare = vi.fn(async () => {
+    if (++attempts === 2 && mode !== 'twice') return 'corrected'
+    if (mode === 'large') await chat.setProps({ project: { ...project, 'data.ts': 'x'.repeat(32001) } })
+    if (mode === 'conflict') await chat.setProps({ project: { ...project, 'data.ts': 'manual' } })
+    if (mode === 'unchanged') return prepareChange(compiler, '<template><B24Button label="X" /></template>', { changes: [{ component: 'B24Button', field: 'label', from: 'X', value: 'X' }] })
+    throw new Error('private diagnostic')
+  })
+  try {
+    await chat.setProps({ project, commitCompanion, prepare })
+    const send = async (text: string) => {
+      await chat.get('textarea').setValue(text)
+      await chat.get('form').trigger('submit')
+      await flushPromises()
+    }
+    await send('В Box.vue измени подпись')
+    expect(commitCompanion).not.toHaveBeenCalled()
+    const retry = ['invalid', 'twice'].includes(mode)
+    expect(api).toHaveBeenCalledTimes(retry ? 2 : 1)
+    if (retry) {
+      const body = String(api.mock.calls[1]![1]!.body)
+      expect(body).not.toMatch(/private|history|manual/)
+      expect(JSON.parse(body).code).toBe('original')
+      expect(JSON.parse(body).prompt).toContain('не прошла проверку')
+      expect(prepare.mock.calls[1]?.at(-1)).toBe('Box.vue')
+    }
+    if (mode === 'large') expect(chat.text()).toContain('Файлы изменились')
+    if (mode === 'unchanged') expect(chat.text()).toContain('не меняет файл')
+    if (mode === 'invalid') {
+      await send('Примени')
+      expect(commitCompanion).toHaveBeenCalledWith(expect.objectContaining({ name: 'Box.vue', after: 'corrected' }), false)
+    } else {
+      expect(chat.text()).not.toContain('Подготовлена правка')
+      expect(chat.get('textarea').element.value).toContain('В Box.vue')
     }
   } finally {
     chat.unmount()

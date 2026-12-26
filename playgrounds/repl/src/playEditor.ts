@@ -183,7 +183,7 @@ function checkLiveStatus(root: ReturnType<typeof template>['root'], target: Elem
   }
 }
 
-function operate(compiler: Compiler, code: string, operation: Operation, reviewBase?: string): string {
+function operate(compiler: Compiler, code: string, operation: Operation, reviewBase?: string, audit = false): string {
   const { root } = template(compiler, code)
   const node = locate(root, operation)
   const { start, end, source } = node.loc
@@ -261,6 +261,9 @@ function operate(compiler: Compiler, code: string, operation: Operation, reviewB
           return field.replaceAll('-', '').toLowerCase() === name.replaceAll('-', '').toLowerCase()
         })
         if (reviewBase !== undefined && existing.length) throw new Error('Самопроверка не заменяет существующие атрибуты.')
+        if (audit && name === 'aria-label' && ['B24Input', 'B24Textarea', 'B24Button'].includes(operation.component) && !canAddName(root, node)) {
+          throw new Error('Сначала проверьте существующую подпись в дереве доступности. Автоматическая замена имени отменена.')
+        }
         const prop = existing[0]
         const expr = prop?.type === 7 && prop.exp?.type === 4 ? prop.exp.content : ''
         const managed = /^play_[a-zA-Z]\w*$/.test(expr) && code.includes('const ' + expr + ' = playRef(')
@@ -451,7 +454,9 @@ function nameButton(compiler: Compiler, before: string, label: string, value: st
   return before.slice(0, pos) + ' aria-label="' + escaped + '"' + before.slice(pos)
 }
 
-export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string) {
+export class UnchangedEdit extends Error {}
+
+export function prepareChange(compiler: Compiler, before: string, result: Suggestion, selected?: Target, reviewBase?: string, audit = false) {
   if (result.ops?.some(op => op.op === 'convert' || op.op === 'promoActions' || op.attributes?.['aria-live']) && (result.ops.length !== 1 || result.changes?.length || result.append || result.code || result.declarations?.length)) throw new Error('Эту правку нужно выполнить отдельной операцией.')
   if (selected) {
     const { root } = template(compiler, before)
@@ -475,7 +480,7 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
   if (result.hideEmptyBadge && (selected || reviewBase || Object.keys(result).length !== 1)) throw new Error('Скрытие метки применяется отдельно.')
   let code = result.hideEmptyBadge ? hideEmptyBadge(compiler, before, result.hideEmptyBadge) : result.code ?? before
   for (const change of result.changes ?? []) code = patch(compiler, code, change, selected)
-  for (const operation of result.ops ?? []) code = operate(compiler, code, operation, reviewBase)
+  for (const operation of result.ops ?? []) code = operate(compiler, code, operation, reviewBase, audit || reviewBase !== undefined)
   if (result.declarations) code = addState(compiler, code, result.declarations)
   if (result.append) {
     const { block } = template(compiler, code)
@@ -485,7 +490,7 @@ export function prepareChange(compiler: Compiler, before: string, result: Sugges
       ? prefix.slice(0, -2) + '>\n' + result.append + '\n</template>' + code.slice(end)
       : prefix + '\n' + result.append + '\n' + code.slice(end)
   }
-  if (code === before) throw new Error('В примере уже есть эти изменения.')
+  if (code === before) throw new UnchangedEdit('В примере уже есть эти изменения.')
   template(compiler, code)
   return code
 }
@@ -521,17 +526,22 @@ export function proposeName(compiler: Compiler, code: string, fix: { component: 
     || /[<>{}"'&\\\p{Cc}\p{Bidi_Control}]/u.test(fix.name)) return
   const { root } = template(compiler, code)
   const node = locate(root, fix)
+  if (!canAddName(root, node)) return
+  const at = node.loc.start.offset + node.tag.length + 1
+  return code.slice(0, at) + ' aria-label="' + fix.name.trim() + '"' + code.slice(at)
+}
+
+function canAddName(root: ReturnType<typeof template>['root'], node: ElementNode) {
   const queue = [...root.children]
   for (const el of queue) {
     if (el.type !== 1) continue
-    if (el.tag === 'label' && el.props.some(p => p.type === 6 ? p.name === 'for' : p.name === 'bind')) return
+    if (el.tag === 'label' && el.props.some(p => p.type === 6 ? p.name === 'for' : p.name === 'bind')) return false
     if (el.loc.start.offset <= node.loc.start.offset && el.loc.end.offset >= node.loc.end.offset
-      && (['label', 'b24formfield'].includes(el.tag.replaceAll('-', '').toLowerCase()) || el.props.some(p => p.type === 7 && ['for', 'slot'].includes(p.name)))) return
+      && (['label', 'b24formfield'].includes(el.tag.replaceAll('-', '').toLowerCase()) || el.props.some(p => p.type === 7 && ['for', 'slot'].includes(p.name)))) return false
     queue.push(...el.children)
   }
   if (node.children.length || node.props.some(p => p.type === 6
     ? /^(?:label|aria-label|aria-labelledby|title)$/i.test(p.name)
-    : p.name === 'bind' && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || /^(?:label|aria-?label(?:ledby)?|title)$/i.test(p.arg.content)))) return
-  const at = node.loc.start.offset + node.tag.length + 1
-  return code.slice(0, at) + ' aria-label="' + fix.name.trim() + '"' + code.slice(at)
+    : p.name === 'bind' && (!p.arg || p.arg.type !== 4 || !p.arg.isStatic || /^(?:label|aria-?label(?:ledby)?|title)$/i.test(p.arg.content)))) return false
+  return true
 }
