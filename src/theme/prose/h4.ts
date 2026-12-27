@@ -6,7 +6,7 @@
 export default {
   slots: {
     base: [
-      'relative mb-2',
+      'relative mb-2 last:mb-0 wrap-anywhere',
       'scroll-mt-[calc(24px+45px+24px+var(--topbar-height))] lg:scroll-mt-[calc(24px+22px+15px+var(--topbar-height))]',
       'text-(length:--ui-font-size-2xl)',
       '[&>a>code]:text-(length:--ui-font-size-xl)/5',

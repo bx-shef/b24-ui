@@ -130,9 +130,9 @@ props:
 ---
 ::
 
-### Вариант {#variant}
+### Вариант :badge{label="Soon" class="align-text-top"} {#variant}
 
-Пропс `variant` задаёт оформление блока. Варианты — те же поверхности дизайн-системы air, что у [PageCard](/docs/components/page-card/) и [Card](/docs/components/card/): `filled-*`, `tinted-*`, `outline-*`, `plain-*`, `selection`. По умолчанию `outline`.
+Пропс `variant` задаёт оформление блока. Варианты — те же поверхности дизайн-системы air, что у [PageCard](/docs/components/page-card/) и [Card](/docs/components/card/): `filled-*`, `tinted-*`, `outline-*`, `plain-*`, `selection`. По умолчанию `outline`. На поверхностях `tinted` и `tinted-alt` у кнопки `air-secondary`, расположенной непосредственно в группе ссылок, есть внутренняя обводка в цвет текста. Она отделяет кнопку от подложки и сохраняет её размер.
 
 ::component-code{slug="page-CTA"}
 ---
@@ -154,7 +154,7 @@ props:
       color: 'air-primary'
     - label: 'Узнать больше'
       trailingIcon: 'i-bx24-actions-arrow-to-the-right'
-      color: 'air-tertiary'
+      color: 'air-secondary'
 ---
 ::
 

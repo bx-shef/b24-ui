@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest'
+import { h } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import { registerBuiltInIcons } from '../utils/registerBuiltInIcons'
-import type { ButtonProps } from '../../src/runtime/components/Button.vue'
+import Button, { type ButtonProps } from '../../src/runtime/components/Button.vue'
 import PageCTA from '../../src/runtime/components/PageCTA.vue'
 import theme from '#build/b24ui/page-cta'
 
@@ -11,6 +12,31 @@ registerBuiltInIcons('i-bx24-outline-arrow-right-l')
 
 describe('PageCTA', () => {
   const variants = Object.keys(theme.variants.variant) as any
+
+  it('outlines secondary actions only on matching tinted surfaces', async () => {
+    const wrapper = await mountSuspended(PageCTA, {
+      props: { links: [{ label: 'Secondary', color: 'air-secondary' }] }
+    })
+    const links = () => wrapper.get('[data-slot="links"]')
+    expect(links().classes()).not.toContain('[&>.--style-tinted]:ring')
+    for (const variant of ['tinted', 'tinted-alt'] as const) {
+      await wrapper.setProps({ variant })
+      expect(links().find(':scope > .--style-tinted').exists()).toBe(true)
+      expect(links().classes()).toContain('[&>.--style-tinted]:ring-inset')
+      expect(links().classes()).toContain('[&>.--style-tinted]:ring')
+      expect(links().classes()).toContain('[&>.--style-tinted]:ring-current')
+    }
+  })
+
+  it('also outlines the secondary button in the links slot', async () => {
+    const wrapper = await mountSuspended(PageCTA, {
+      props: { variant: 'tinted-alt' },
+      slots: { links: () => h(Button, { color: 'air-secondary', label: 'Secondary' }) }
+    })
+    const links = wrapper.get('[data-slot="links"]')
+    expect(links.find(':scope > .--style-tinted').exists()).toBe(true)
+    expect(links.classes()).toContain('[&>.--style-tinted]:ring')
+  })
 
   renderEach(PageCTA, [
     // Props

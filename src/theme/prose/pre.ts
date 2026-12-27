@@ -8,7 +8,7 @@ export default {
     root: [
       'relative',
       'group',
-      'my-5',
+      'my-5 first:mt-0 last:mb-0',
       'w-full'
     ].join(' '),
     header: [

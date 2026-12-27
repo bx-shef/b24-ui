@@ -30,10 +30,10 @@ const variant = Object.fromEntries(
 export default {
   slots: {
     root: 'relative isolate rounded-(--ui-border-radius-xl) overflow-hidden',
-    container: 'flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16',
+    container: 'flex flex-col lg:grid px-6 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12 gap-8 sm:gap-16',
     wrapper: '',
     header: '',
-    title: 'text-5xl sm:text-6xl text-pretty tracking-tight font-(--ui-font-weight-bold)',
+    title: 'text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold)',
     description: 'text-(length:--ui-font-size-xl) sm:text-(length:--ui-font-size-2xl)',
     body: 'mt-8',
     footer: 'mt-8',
@@ -64,6 +64,14 @@ export default {
       }
     }
   },
+  // air-secondary shares its fill with these surfaces. Keep the button's state
+  // colors and dimensions, including when the caller supplies the links slot.
+  compoundVariants: [{
+    variant: ['tinted', 'tinted-alt'],
+    class: {
+      links: '[&>.--style-tinted]:ring [&>.--style-tinted]:ring-inset [&>.--style-tinted]:ring-current'
+    }
+  }],
   defaultVariants: {
     variant: 'outline' as const
   }
