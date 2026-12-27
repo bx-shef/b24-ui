@@ -12,6 +12,7 @@ async function check(browser,site,width,colorScheme) {
   const page = await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,colorScheme,serviceWorkers:'block'})
   page.setDefaultTimeout(25000)
   try {
+    if(site==='landing') await page.addInitScript(theme=>localStorage.setItem('landing-color-scheme',theme),colorScheme)
     await page.route('**/*', r => ['GET','HEAD'].includes(r.request().method()) ? r.continue() : r.abort())
     const build = await page.request.get(origin+'/template-build.json',{maxRedirects:0})
     const {sourceSha,number,template} = await build.json()
@@ -25,9 +26,16 @@ async function check(browser,site,width,colorScheme) {
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
     const client = await page.context().newCDPSession(page)
     async function inspect(state) {
+      if(site==='editor'){
+        for(const ms of [0,250,600]){
+          if(ms)await page.waitForTimeout(ms)
+          const buttons=await page.evaluate(()=>Array.from(document.querySelectorAll('button[aria-haspopup]')).filter(b=>b.getBoundingClientRect().width>0).map(b=>[b.id,b.getAttribute('aria-label'),b.textContent.trim().slice(0,30),b.getAttribute('title'),b.querySelector('span')?.className?.slice(0,40)]))
+          if(state==='typed') console.log('MENU',id,ms,JSON.stringify(buttons))
+        }
+      }
       const data = await page.evaluate(async rules=>{
         const result = await axe.run({runOnly:{type:'rule',values:rules}})
-        return {version:axe.version,theme:document.documentElement.className,violations:result.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),incomplete:result.incomplete.map(v=>v.id)}
+        return {version:axe.version,theme:document.documentElement.className,violations:result.violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.html.slice(0,180)])]),incomplete:result.incomplete.map(v=>v.id)}
       },rules)
       if(site==='editor'){
         const tree = await client.send('Accessibility.getFullAXTree')
