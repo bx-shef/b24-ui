@@ -1,0 +1,90 @@
+const { chromium } = require('playwright-core')
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const sites = 'editor starter starter-vue dashboard dashboard-vue chat chat-vue calendar saas landing docs'.split(' ')
+const rules = ['aria-input-field-name','button-name','image-alt','aria-toggle-field-name','label','link-name']
+const out = 'audit-output'
+fs.mkdirSync(out, {recursive:true})
+async function check(browser,site,width,colorScheme) {
+  const mobile = width === 390
+  const id = [site,width,colorScheme].join('-')
+  const origin = 'https://' + site + '.templates.bx-shef.by'
+  const page = await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,colorScheme,serviceWorkers:'block'})
+  page.setDefaultTimeout(25000)
+  try {
+    await page.route('**/*', r => ['GET','HEAD'].includes(r.request().method()) ? r.continue() : r.abort())
+    const build = await page.request.get(origin+'/template-build.json',{maxRedirects:0})
+    const {sourceSha,number,template} = await build.json()
+    assert.equal(template,site)
+    console.log('BUILD',id,number,sourceSha)
+    const response = await page.goto(origin,{waitUntil:'domcontentloaded'})
+    assert.equal(response.status(),200)
+    await page.locator('body').waitFor()
+    await page.waitForTimeout(2300)
+    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+    const client = await page.context().newCDPSession(page)
+    async function inspect(state) {
+      const data = await page.evaluate(async rules=>{
+        const result = await axe.run({runOnly:{type:'rule',values:rules}})
+        return {version:axe.version,theme:document.documentElement.className,violations:result.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]),incomplete:result.incomplete.map(v=>v.id)}
+      },rules)
+      if(site==='editor'){
+        const tree = await client.send('Accessibility.getFullAXTree')
+        data.names = tree.nodes.filter(n=>n.role?.value==='textbox').map(n=>n.name?.value)
+        await page.screenshot({path:out+'/'+id+'-'+state+'.png'})
+      }
+      console.log('AXE',id,state,JSON.stringify(data))
+      if(data.violations.length) process.exitCode=1
+      if(data.names)assert.deepEqual(data.names,['Текст документа'])
+    }
+    if(site==='editor') {
+      await page.locator('html.'+colorScheme).waitFor({state:'attached'})
+      const box=page.getByRole('textbox',{name:'Текст документа',exact:true})
+      await box.waitFor()
+      await inspect('document')
+      const initial=await box.innerText()
+      assert.ok(initial.trim().length)
+      await box.focus()
+      await page.keyboard.press('Control+Home')
+      await page.keyboard.insertText('Проверка ввода')
+      assert.ok((await box.innerText()).includes('Проверка ввода'))
+      await page.keyboard.press('Control+z')
+      assert.equal(await box.innerText(),initial)
+      await page.evaluate(()=>localStorage.setItem('b24-editor:personal-draft:v1',''))
+      await page.reload({waitUntil:'domcontentloaded'})
+      await box.waitFor()
+      await box.focus()
+      assert.equal((await box.innerText()).trim(),'')
+      await page.keyboard.insertText('Быстрая правка')
+      assert.equal((await box.innerText()).trim(),'Быстрая правка')
+      for(let i=0;i<2;i++) {
+        await page.keyboard.press('Control+z')
+        assert.equal((await box.innerText()).trim(),'')
+      }
+      await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+      await inspect('empty')
+      if(mobile)await box.tap()
+      else await box.click()
+      await page.keyboard.insertText('Проверка черновика')
+      await inspect('typed')
+      for(const name of ['Отменить','Повторить','Отменить']){
+        const btn=page.getByRole('button',{name,exact:true}).first()
+        if(mobile)await btn.tap()
+        else await btn.click()
+        await page.waitForTimeout(350)
+        assert.equal((await box.innerText()).trim(),name==='Повторить'?'Проверка черновика':'')
+      }
+      await inspect('undo')
+    } else await inspect('home')
+    console.log('PASS',id)
+  }catch(err){
+    console.log('FAIL',id,err.message.slice(0,240))
+    process.exitCode=1
+  }finally{await page.close()}
+}
+;(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
+  try{
+    for(const site of sites)for(const width of [390,1440])for(const theme of ['light','dark'])await check(browser,site,width,theme)
+  }finally{await browser.close()}
+})()
