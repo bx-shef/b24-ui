@@ -57,6 +57,7 @@ pnpm run docs
 
 | Часть | Проверено |
 | --- | --- |
+| Вайбкод | [Профили 11 шаблонов](../deploy/templates/vibecode.md) в каталоге и MCP. Подтверждения сборки и публикации привязаны к SHA отдельно. |
 | npm | Опубликована 3.0.0 с удалением старых зависимостей иконок. Чистые Nuxt и Vue/Vite проекты собраны и проверены с пакетом из npm. [Релиз 3.0.0](https://github.com/bx-shef/b24-ui/releases/tag/v3.0.0) · [Отчёт Dinner для 2.23.0](https://github.com/bx-shef/ecosystem/pull/23) |
 | Документация и Playground | Проверены HTML и Markdown, импорты Vue, HTTP 404 и примеры песочницы. В шапке песочницы Василёк и ссылка на репозиторий BX-SHEF. [Markdown](https://github.com/bx-shef/b24-ui/pull/388) · [Playground](https://github.com/bx-shef/b24-ui/pull/396) |
 | Каталог | У всех 11 шаблонов есть «Проверка демо». Для Chat, Chat Vue и Editor каталог показывает состояние настройки ИИ. Starter и Chat Vue прошли клавиатурный сценарий и проверку копирования при недоступном буфере. [Демо](https://github.com/bx-shef/b24-ui/pull/419) · [Сценарий запуска](https://github.com/bx-shef/b24-ui/issues/254#issuecomment-7730436568) |

@@ -13,7 +13,7 @@
  * официальную точку входа. Единственная ссылка с выбором — своя: /vibecoding/?template=<id>.
  */
 
-import { ADAPTATION_RULES, UI_PACKAGE, findTemplate, templateDemoUrl, templatePrompt, templateReadmeUrl, templateSourceUrl } from './templates'
+import { ADAPTATION_RULES, UI_PACKAGE, findTemplate, templateDemoUrl, templateDeployLines, templatePrompt, templateReadmeUrl, templateSourceUrl } from './templates'
 import type { TemplateRecord } from './templates'
 
 /** Источники BX-SHEF и официальные документы — замечания владельца от 03.12.2026 к #254. */
@@ -69,7 +69,7 @@ export const START_PATHS: readonly StartPath[] = [
     steps: [
       'Откройте кабинет Вайбкод и создайте ключ по «Быстрому старту»: «для себя» или ключ авторизации, если приложение открывается внутри портала.',
       'Скопируйте задачу и вставьте её в AI-инструмент, который работает с файлами и командами (Claude Code, Codex, Cursor).',
-      'Ключ Вайбкод передайте агенту отдельным сообщением, когда он попросит. В код и в репозиторий ключ не попадает.'
+      'Сначала проверьте упаковку без ключа. Для публикации настройте секрет VIBE_API_KEY в GitHub Actions. Не отправляйте его в чат.'
     ],
     links: [
       { label: 'Кабинет Вайбкод', to: 'https://vibecode.bitrix24.tech/dashboard' },
@@ -292,6 +292,7 @@ export function templateTask(item: TemplateRecord, options: TemplateTaskOptions 
   lines.push('', 'Правила:', ...rules.map((rule, index) => `${index + 1}. ${rule}`))
 
   lines.push('', 'Если приложение запускается в Битрикс24 Вайбкод:', ...vibecodeLines())
+  if (!path || path.id === 'vibecode') lines.push(...templateDeployLines(item))
 
   lines.push(
     '',

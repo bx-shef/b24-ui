@@ -24,6 +24,18 @@ items:
     description: 'Готовая основа приложения на Nuxt и Bitrix24 UI: стартовая страница с возможностями шаблона, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter
     branch: main
+    deploy:
+      vibecode:
+        sha: "f08e4e647f58df60e1f6a63c685fecae8b145006"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: []
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     image: /assets/templates/business/starter.webp
     uiVersion: 3.2.0
     sources:
@@ -52,6 +64,19 @@ items:
     description: 'Шаблон Vue и Vite с TypeScript и компонентами Bitrix24 UI: стартовая страница с возможностями, установкой и исходным кодом.'
     repository: bx-shef/b24-ui-template-starter-vue
     branch: main
+    deploy:
+      vibecode:
+        sha: "7246299d8a184161c5f7d0ebd8cd2b4de81aad3b"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: ["/intake"]
+        routeText: "От запроса до первой консультации"
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"static","directory":"dist","healthPath":"/"}
     image: /assets/templates/business/starter-vue.webp
     uiVersion: 3.2.0
     sources:
@@ -78,6 +103,18 @@ items:
     description: 'Рабочий кабинет с отчётами, почтой, списками клиентов и настройками команды.'
     repository: bx-shef/b24-ui-template-dashboard
     branch: main
+    deploy:
+      vibecode:
+        sha: "1de96b02cab684aee7f33ef050e297dce34713f0"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: []
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     image: /assets/templates/business/dashboard.webp
     uiVersion: 3.2.0
     sources:
@@ -104,6 +141,19 @@ items:
     description: 'Рабочий кабинет на Vue с графиком выручки, почтой, клиентами и настройками.'
     repository: bx-shef/b24-ui-template-dashboard-vue
     branch: main
+    deploy:
+      vibecode:
+        sha: "3398aaf6480a19963691efd6a205630deac7a8e4"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: ["/inbox"]
+        routeText: "Входящие"
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"static","directory":"dist","healthPath":"/"}
     image: /assets/templates/business/dashboard-vue.webp
     uiVersion: 3.2.0
     sources:
@@ -130,6 +180,18 @@ items:
     description: 'База знаний команды на Nuxt Content: навигация по разделам, поиск, оглавление и Markdown-версии страниц.'
     repository: bx-shef/b24-ui-template-docs
     branch: main
+    deploy:
+      vibecode:
+        sha: "c38e2f5578c473b936a87789cb6a9f5ec9df0bab"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: []
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     image: /assets/templates/business/docs.webp
     uiVersion: 3.2.0
     sources:
@@ -147,6 +209,18 @@ items:
     description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
     branch: main
+    deploy:
+      vibecode:
+        sha: "8c15c7516ab448b27e651bdb44163e49d91f40b0"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: ["/offers"]
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     agent_notes:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
       - 'Основное действие для проверки: перейти на /offers и отправить форму с адресом test@example.test. В браузере появится подтверждение без отправки заявки на сервер.'
@@ -178,6 +252,18 @@ items:
     description: 'Сайт SaaS с тарифами, руководствами, формами входа, блогом и журналом обновлений.'
     repository: bx-shef/b24-ui-template-saas
     branch: main
+    deploy:
+      vibecode:
+        sha: "05c6b98bbe411d2df919338ad7e5bf3fe338eb79"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: []
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     image: /assets/templates/business/saas.webp
     uiVersion: 3.2.0
     sources:
@@ -195,6 +281,18 @@ items:
     description: 'Серверный чат с языковой моделью на Nuxt: история и видимость диалогов на сервере, потоковые ответы требуют подключения OpenAI, DeepSeek или совместимого провайдера.'
     repository: bx-shef/b24-ui-template-chat
     branch: main
+    deploy:
+      vibecode:
+        sha: "7df1a2ed8d88e5a7a1a32fed2d5890971b2ed91a"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: ["CHAT_PROVIDER","CHAT_API_KEY","CHAT_MODEL","CHAT_DATA_DIR","NUXT_APP_SECRET","NUXT_CSURF_ENCRYPT_SECRET"]
+        checks: ["/api/model"]
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: задать вопрос без личных данных и получить потоковый ответ модели. Для автоматической проверки используйте тестовый поток.'
@@ -215,6 +313,18 @@ items:
     description: 'Чат с ИИ на Vue и сервере Nitro: потоковые ответы, правка и оценка сообщений, переписка в SQLite, провайдер настраивает администратор.'
     repository: bx-shef/b24-ui-template-chat-vue
     branch: main
+    deploy:
+      vibecode:
+        sha: "54c082d25a0441f69d8fd594b278af874df5f659"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: ["CHAT_PROVIDER","CHAT_API_KEY","CHAT_MODEL","CHAT_DATA_DIR","SESSION_SECRET"]
+        checks: ["/api/provider"]
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: задать вопрос без личных данных и получить потоковый ответ модели. Для автоматической проверки используйте тестовый поток.'
@@ -237,6 +347,18 @@ items:
     description: 'Календарь с представлениями дня, недели, месяца и года, поиском и переносом событий.'
     repository: bx-shef/b24-ui-template-calendar
     branch: main
+    deploy:
+      vibecode:
+        sha: "422817d8a5616a24bc81421afcfe6870e0874c7d"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: []
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     image: /assets/templates/business/calendar.webp
     uiVersion: 3.2.0
     sources:
@@ -256,6 +378,18 @@ items:
     description: 'Редактор документов на TipTap: форматирование, таблицы, изображения, упоминания. В демо черновик сохраняется в этом браузере. Совместная работа в демо отключена. В своём проекте для неё подключите PartyKit, а для подсказок — серверный ИИ.'
     repository: bx-shef/b24-ui-template-editor
     branch: main
+    deploy:
+      vibecode:
+        sha: "ef041ad88adad16dfc502d9f396fe02d2ef96937"
+        install: "npm ci"
+        build: "npm run build"
+        archiveRoot: "."
+        port: 3000
+        serverEnv: []
+        checks: []
+        guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
+        action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
+        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
     image: /assets/templates/business/editor.webp
     uiVersion: 3.2.0
     sources:
