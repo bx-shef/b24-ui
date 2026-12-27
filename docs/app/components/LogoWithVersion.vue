@@ -16,10 +16,10 @@ const props = withDefaults(defineProps<LogoWithVersionProps>(), {
   <div
     class="h-[58px] overflow-hidden flex items-center relative my-0"
     :class="[
-      props.noPadding ? 'ps-0 pe-xs rtl:ps-xs rtl:pe-0' : 'in-data-[dismissable-layer]:ps-[22px] lg:ps-[22px] pe-xs rtl:ps-xs rtl:lg:pe-[22px]'
+      props.noPadding ? 'ps-0 sm:pe-xs rtl:sm:ps-xs rtl:pe-0' : 'in-data-[dismissable-layer]:ps-[22px] lg:ps-[22px] pe-xs rtl:ps-xs rtl:lg:pe-[22px]'
     ]"
   >
-    <div class="flex flex-col items-start gap-0.5 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-[6px]">
+    <div class="flex max-sm:flex-wrap items-center gap-x-1.5 gap-y-0.5">
       <NuxtLink
         to="/"
         aria-label="bx-shef UI"
