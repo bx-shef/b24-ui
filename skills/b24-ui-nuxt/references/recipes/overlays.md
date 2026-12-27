@@ -4,7 +4,7 @@
 
 ## Знакомство с функцией или результат действия
 
-Сначала проверьте наличие `B24PromoModal` в установленном пакете `@bxshefby/b24ui-nuxt`. Пока компонент отмечен `Soon`, его можно посмотреть на сайте документации до публикации в npm.
+B24PromoModal доступен с 3.0.0. Перед использованием новых параметров проверьте метаданные установленной версии. Размер задаёт size (sm, md, lg), ориентацию — orientation. На широком экране characterPosition (start, end, top) важнее ориентации. character=false скрывает и слот, animation=false оставляет статичный василёк. В #title повторите смысл обязательного title. В #body поместите доступный текст. Событие after:enter не ждёт анимации знака.
 
 Для короткого сообщения с иллюстрацией используйте `B24PromoModal`. На ширине меньше 768 CSS px и в мобильном приложении Bitrix24 он сам открывает шторку с жестом закрытия.
 
@@ -15,10 +15,7 @@
     :modal="{ overlayBlur: 'on' }"
     :drawer="{ overlayBlur: 'off', handleOnly: true }"
     description="Посмотрите, как изменились продажи за неделю."
-    :actions="[
-      { label: 'Открыть отчёт', color: 'air-primary', onClick: () => navigateTo('/report') },
-      { label: 'Позже', color: 'air-tertiary-no-accent' }
-    ]"
+    :actions="[{ label: 'Открыть отчёт', color: 'air-primary', onClick: () => navigateTo('/report') }]"
   >
     <B24Button label="Показать результат" />
   </B24PromoModal>

@@ -2,6 +2,9 @@ import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { defineComponent, h, nextTick, ref, onMounted } from 'vue'
+import { useOverlay } from '../../src/runtime/composables/useOverlay'
+import OverlayProvider from '../../src/runtime/components/OverlayProvider.vue'
+import Theme from '../../src/runtime/components/Theme.vue'
 import Drawer from '../../src/runtime/components/Drawer.vue'
 import Modal from '../../src/runtime/components/Modal.vue'
 import PromoModal from '../../src/runtime/components/PromoModal.vue'
@@ -40,7 +43,7 @@ describe('PromoModal', () => {
   it.each([0, 1])('calls only action %i and closes once', async (index) => {
     const actions = props.actions.map(action => ({ ...action, onClick: vi.fn() }))
     const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions }, attachTo: document.body })
-    const buttons = wrapper.findAll('[data-slot="root"] [data-slot="actions"] button')
+    const buttons = wrapper.findAll('[data-slot="footer"] [data-slot="actions"] button')
     await buttons[index]!.trigger('click')
     expect(actions[index]!.onClick).toHaveBeenCalledOnce()
     expect(actions[1 - index]!.onClick).not.toHaveBeenCalled()
@@ -109,7 +112,7 @@ describe('PromoModal', () => {
 
     expect(wrapper.get('[data-slot="cornflowerWrapper"]').classes()).toContain('overflow-clip')
     expect(wrapper.find('[data-slot="subtitle"]').exists()).toBe(slot === 'actions')
-    expect(wrapper.find('[data-slot="root"] [data-slot="actions"]').exists()).toBe(slot === 'actions')
+    expect(wrapper.find('[data-slot="footer"] [data-slot="actions"]').exists()).toBe(slot === 'actions')
     expect(wrapper.findAll('button').map(button => button.text())).not.toContain(props.actions[0]!.label)
     await wrapper.get('.custom').trigger('click')
     expect(wrapper.emitted('update:open')).toEqual([[false]])
@@ -297,6 +300,139 @@ describe('PromoModal', () => {
     } finally {
       media.mockRestore()
     }
+  })
+
+  it.each([
+    ['horizontal', undefined, 'flex-row-reverse'],
+    ['vertical', undefined, 'flex-col'],
+    ['vertical', 'start', 'flex-row'],
+    ['vertical', 'end', 'flex-row-reverse'],
+    ['horizontal', 'top', 'flex-col']
+  ] as const)('lays out %s with position %s', async (orientation, characterPosition, direction) => {
+    const wrapper = await mountSuspended(PromoModal, { props: { ...props, orientation, characterPosition } })
+    expect(wrapper.get('[data-slot="root"]').classes()).toContain(direction)
+  })
+
+  it('resolves defaults through Theme and lets explicit props override it', async () => {
+    const explicit = ref(false)
+    const wrapper = await mountSuspended(Theme, {
+      props: { props: { promoModal: { character: false, size: 'sm', animation: false } } },
+      slots: { default: () => h(PromoModal, { ...props, ...(explicit.value ? { character: true, size: 'lg' as const } : {}) }) }
+    })
+    expect(wrapper.get('[role="dialog"]').classes()).toContain('max-w-xl')
+    expect(wrapper.find('[data-slot="character"]').exists()).toBe(false)
+    explicit.value = true
+    await nextTick()
+    expect(wrapper.get('[role="dialog"]').classes()).toContain('max-w-5xl')
+    const flower = wrapper.get('[data-slot="cornflower"]')
+    expect(flower.attributes('class')).not.toContain('animate-')
+    expect(flower.get('path').attributes('class')).not.toContain('animate-')
+    expect(flower.get('stop').attributes('stop-color')).toContain('--b24ui-promo-start')
+  })
+
+  it('removes custom decoration and preserves the accessible name with custom headings', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props: { ...props, subtitle: undefined, animation: false },
+      slots: {
+        character: () => h('button', 'Decorative'),
+        title: ({ title }) => h('strong', title),
+        subtitle: () => 'Custom subtitle',
+        body: () => 'Custom body'
+      }
+    })
+    const decoration = wrapper.get('[data-slot="character"]')
+    expect(decoration.attributes()).toMatchObject({ 'inert': '', 'aria-hidden': 'true' })
+    expect(wrapper.get('[data-slot="header"] [data-slot="title"]').text()).toBe(props.title)
+    expect(wrapper.get('[data-slot="root"] strong').text()).toBe(props.title)
+    expect(wrapper.get('[data-slot="subtitle"]').text()).toBe('Custom subtitle')
+    expect(wrapper.text()).not.toContain(props.description)
+    await wrapper.setProps({ character: false })
+    expect(wrapper.find('[data-slot="character"]').exists()).toBe(false)
+    expect(wrapper.get('[data-slot="root"]').classes()).toContain('gap-0')
+  })
+
+  it.each([false, true])('enters once per opening and restores trigger focus (mobile %s)', async (mobile) => {
+    const matchMedia = window.matchMedia.bind(window)
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      matchMedia(mobile && query.includes('min-width') ? '(min-width: 9999px)' : query)
+    )
+    try {
+      const wrapper = await mountSuspended(PromoModal, {
+        props: { ...props, open: undefined, modal: { transition: false }, characterPosition: 'start', b24ui: { overlay: 'promo-overlay', handle: 'promo-handle' } },
+        slots: { default: () => h('button', { id: 'promo-trigger' }, 'Open'), character: () => h('a', { href: '#' }, 'Hidden') },
+        attachTo: document.body
+      })
+      const trigger = wrapper.get('#promo-trigger')
+      ;(trigger.element as HTMLElement).focus()
+      await trigger.trigger('click')
+      const dialog = wrapper.get('[role="dialog"]')
+      expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('promo-overlay')
+      expect(wrapper.find('.promo-handle').exists()).toBe(mobile)
+      expect(wrapper.get('[data-slot="root"]').classes()).toContain(mobile ? 'flex-col' : 'flex-row')
+      await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.get('[data-slot="close"]').element))
+      await wrapper.setProps({ size: 'lg' })
+      expect(wrapper.emitted('after:enter')).toHaveLength(1)
+      expect(await axe(dialog.element)).toHaveNoViolations()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      await finishExit(dialog.element)
+      await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element))
+      await trigger.trigger('click')
+      await vi.waitFor(() => expect(wrapper.emitted('after:enter')).toHaveLength(2))
+      wrapper.unmount()
+    } finally {
+      media.mockRestore()
+    }
+  })
+
+  it('keeps class on the trigger and gives simultaneous flowers different gradients', async () => {
+    const wrapper = await mountSuspended(defineComponent(() => () => h('div', [
+      h(PromoModal, { ...props, open: undefined, defaultOpen: true, class: 'trigger-only', b24ui: { content: 'first-panel' } }, () => h('button', 'Show')),
+      h(PromoModal, { ...props, class: 'second-panel' })
+    ])))
+    expect(wrapper.get('button.trigger-only').text()).toBe('Show')
+    expect(wrapper.get('.first-panel').classes()).not.toContain('trigger-only')
+    expect(wrapper.get('.second-panel').attributes('role')).toBe('dialog')
+    const ids = wrapper.findAll('defs [id]').map(node => node.attributes('id'))
+    expect(new Set(ids).size).toBe(2)
+  })
+
+  it('updates the accessible description as a conditional body appears and disappears', async () => {
+    const custom = ref(false)
+    const Host = defineComponent(() => () => h(PromoModal, props, custom.value ? { body: () => 'New body' } : {}))
+    const wrapper = await mountSuspended(Host)
+    const panel = wrapper.getComponent(Modal)
+    expect(panel.props('description')).toBe(props.description)
+    custom.value = true
+    await nextTick()
+    expect(panel.props('description')).toBeUndefined()
+    custom.value = false
+    await nextTick()
+    expect(panel.props('description')).toBe(props.description)
+  })
+
+  it('allows the whole panel to grow in scrollable mode and reserves reading space otherwise', async () => {
+    const wrapper = await mountSuspended(PromoModal, { props: { ...props, modal: { scrollable: true } } })
+    expect(wrapper.get('[data-slot="contentWrapper"]').classes()).toContain('flex-none')
+    expect(wrapper.get('[role="dialog"]').attributes('class')).not.toContain('max-h-[calc(100dvh-4rem)]')
+    const fixed = await mountSuspended(PromoModal, { props })
+    expect(fixed.get('[data-slot="contentWrapper"]').classes()).toContain('min-h-32')
+    expect(fixed.get('[role="dialog"]').attributes('class')).toContain('overflow-y-auto')
+  })
+
+  it('settles a programmatic opening and unmounts the panel on leave', async () => {
+    const Host = defineComponent(() => {
+      const overlay = useOverlay()
+      const promo = overlay.create(PromoModal, { props: { title: props.title, portal: false, character: false }, destroyOnClose: true })
+      return () => h('div', [h('button', { onClick: () => promo.open() }, 'Show'), h(OverlayProvider)])
+    })
+    const wrapper = await mountSuspended(Host, { attachTo: document.body })
+    await wrapper.get('button').trigger('click')
+    const dialog = wrapper.get('[role="dialog"]')
+    expect(dialog.find('[data-slot="footer"]').exists()).toBe(false)
+    await dialog.get('[data-slot="close"]').trigger('click')
+    await finishExit(dialog.element)
+    await vi.waitFor(() => expect(wrapper.findComponent(PromoModal).exists()).toBe(false))
+    wrapper.unmount()
   })
 
   it('passes accessibility tests', async () => {
