@@ -84,10 +84,29 @@ const BX_SHEF_SOURCES = [
 ]
 
 describe('«Начать с шаблона»: задача агенту из каталога', () => {
+  // Проверяем результат из check-browser-scenarios.mjs, чтобы одного «открыть» было недостаточно.
+  const outcomes: Record<string, RegExp> = {
+    'starter': /открыть меню.*в списке есть Dashboard/u,
+    'starter-vue': /открыть меню.*в списке есть Chat Vue/u,
+    'dashboard': /выбрать «По неделям».*период показан в поле/u,
+    'dashboard-vue': /выбрать «По неделям».*период показан в поле/u,
+    'docs': /найти «Проверка молока».*открылась статья «Приёмка поставки»/u,
+    'landing': /offers.*отправить форму.*подтверждение/u,
+    'saas': /выбрать «Год».*«Бригада».*590 BYN за год/u,
+    'chat': /вопрос.*получить потоковый ответ/u,
+    'chat-vue': /вопрос.*получить потоковый ответ/u,
+    'calendar': /ввести текст.*форма показывает введённый текст/u,
+    'editor': /ввести строку.*перезагрузить.*остаться в черновике/u
+  }
+
+  it('различает личный черновик в демо и подключение комнат в своём проекте', () => {
+    expect(byId('editor').description).toMatch(/черновик.*Совместная работа в демо отключена.*PartyKit/u)
+  })
+
   it.each(items)('даёт одну проверку демо для карточки и промпта $id', (item) => {
     expect((item.agent_notes as string[] | undefined)?.filter(note => note.startsWith('Основное действие для проверки:'))).toHaveLength(1)
     const check = templateDemoCheck(item)
-    expect(check).toBeTruthy()
+    expect(check).toMatch(outcomes[item.id]!)
     expect(templateTask(item)).toContain(check!)
   })
 
