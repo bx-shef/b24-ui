@@ -20,9 +20,9 @@ describe('MCP иконок: collectionVersion', () => {
     expect(getBx24Icon(name)!.collectionVersion).toBe(installed)
   })
 
-  it('версия — 0.7.1 или новее (#171: новые имена button-dots; #349: поиск вставки строк и столбцов)', () => {
+  it('версия — 0.7.2 или новее (размер social-github, bx-shef/b24-icons#161)', () => {
     const [major, minor, patch] = installed.split('.').map(Number) as [number, number, number]
-    expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(7001)
+    expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(7002)
   })
 
   it('0.7.1: вставка строк и столбцов находится по-русски (#349)', () => {

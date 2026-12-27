@@ -193,8 +193,8 @@ catalogs:
       specifier: ^2.0.7
       version: 2.0.7
     '@bxshefby/icons-json':
-      specifier: ^0.7.1
-      version: 0.7.1
+      specifier: ^0.7.2
+      version: 0.7.2
     '@comark/plugin-shiki':
       specifier: ^0.10.1
       version: 0.10.1
@@ -621,7 +621,7 @@ importers:
     dependencies:
       '@bxshefby/icons-json':
         specifier: 'catalog:'
-        version: 0.7.1
+        version: 0.7.2
       '@floating-ui/dom':
         specifier: 'catalog:'
         version: 1.8.1
@@ -961,7 +961,7 @@ importers:
         version: link:..
       '@bxshefby/icons-json':
         specifier: 'catalog:'
-        version: 0.7.1
+        version: 0.7.2
       '@comark/plugin-shiki':
         specifier: 'catalog:'
         version: 0.10.1
@@ -1134,7 +1134,7 @@ importers:
         version: link:../..
       '@bxshefby/icons-json':
         specifier: 'catalog:'
-        version: 0.7.1
+        version: 0.7.2
       '@iconify/vue':
         specifier: 'catalog:'
         version: 5.0.6(vue@3.5.48(typescript@6.0.3))
@@ -1162,7 +1162,7 @@ importers:
         version: link:../..
       '@bxshefby/icons-json':
         specifier: 'catalog:'
-        version: 0.7.1
+        version: 0.7.2
       '@iconify/vue':
         specifier: 'catalog:'
         version: 5.0.6(vue@3.5.48(typescript@6.0.3))
@@ -1416,8 +1416,8 @@ packages:
     peerDependencies:
       vue: ^3.5.24
 
-  '@bxshefby/icons-json@0.7.1':
-    resolution: {integrity: sha512-0D1E5p2gmeCYixI+DlHqpgjCNb0q5BeCj4es+rxnHr4MFblnP2JwQ6VfnzNpLrR4ZYySPwqMJ7GldsSIzwmJyA==}
+  '@bxshefby/icons-json@0.7.2':
+    resolution: {integrity: sha512-hSbWVTSJ8T/YZUhYXnkV6wLPB0YlY9zdLSWRiDzLhbZzSB0kRZZjKhVlR5tGXcPD/vZ/YpZGnGjq+Me5jaTjOg==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -9126,7 +9126,7 @@ snapshots:
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
 
-  '@bxshefby/icons-json@0.7.1':
+  '@bxshefby/icons-json@0.7.2':
     dependencies:
       '@iconify/types': 2.0.0
 
