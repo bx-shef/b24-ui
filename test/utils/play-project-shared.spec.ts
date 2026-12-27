@@ -38,9 +38,16 @@ it('keeps shared state and handlers in the parent, links only declared bindings'
   expect(next['Controls.vue']).not.toContain('ref(false)')
   expect(replayFiles(next, 'Показать')).toEqual(next)
   expect(() => replayFiles(next, 'Чужая')).toThrow()
-  const js = await compileReplayFiles(next, async code => code.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? code)
+  const js = await compileReplayFiles(next, async (code, filename) => {
+    if (filename?.endsWith('.ts')) return code
+    const { descriptor, errors } = compiler.parse(code, { filename })
+    expect(errors).toEqual([])
+    if (!descriptor.scriptSetup) throw new Error('Ожидался script setup в ' + filename)
+    return descriptor.scriptSetup.content
+  })
   expect(js).toContain('data:text/javascript')
   expect(js).not.toContain('./Controls.vue')
+  expect(js).not.toContain('./data.ts')
   for (const patch of [' :innerHTML="innerHTML"', ' :missing="missing"', ' @mouseover="run"']) {
     expect(() => replayFiles({ ...next, 'App.vue': next['App.vue']!.replace('<Controls', '<Controls' + patch) }, 'Показать')).toThrow()
   }
