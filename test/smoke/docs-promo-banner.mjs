@@ -9,7 +9,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 try {
   const page = await browser.newPage({
     viewport: { width: 320, height: 640 },
-    colorScheme: 'dark',
+    colorScheme: 'light',
     hasTouch: true,
     isMobile: true
   })
@@ -21,8 +21,18 @@ try {
 
   const button = await link.boundingBox()
   const bar = await banner.boundingBox()
+  assert.equal(button.height, 24, 'Действие баннера должно сохранять штатный размер xs')
   assert.ok(button.y - bar.y >= 8 && bar.y + bar.height - button.y - button.height >= 8,
     'Кнопка слишком близко к краям баннера')
+
+  const colors = () => link.evaluate((el) => {
+    const style = getComputedStyle(el)
+    return [style.color, style.backgroundColor]
+  })
+  const light = await colors()
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.locator('html.dark').waitFor()
+  assert.deepEqual(await colors(), light, 'Цвета действия на фиолетовой полосе должны сохраняться при смене темы')
 
   await link.tap()
   await page.waitForURL(new URL('/#promo-modal', site).href)
