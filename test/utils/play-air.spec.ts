@@ -3,18 +3,37 @@ import { inflateSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import { buildAir, parseAir } from '../../docs/utils/buildAir'
-import { airInstructions, searchAir, validateUsage } from '../../docs/utils/air'
-import { renderPlayAnswer } from '../../docs/server/utils/playAssistant'
+import { searchAir, validateUsage } from '../../docs/utils/air'
 
 const { patterns } = buildAir('skills/b24-ui-air/references')
 
-describe('Air in Play', () => {
+describe('Air in MCP and Play', () => {
+  it.each([
+    ['карточка компании', 'directory'], ['редактирование компании', 'company'],
+    ['список с фильтрами', 'directory'], ['закрепить действия', 'sidepanel'],
+    ['подтверждение удаления', 'confirmation'], ['настройки', 'sidepanel'],
+    ['пустое состояние', 'directory'], ['повторить после ошибки', 'directory'],
+    ['подключение интеграции', 'roles'], ['выбор пользователей', 'roles']
+  ])('grounds %s in a specific task, plan and verification step', (query, id) => {
+    const pattern = searchAir(patterns, query!)[0]
+    expect(pattern?.id).toBe(id)
+    expect(pattern?.tasks.find(item => item.task.toLowerCase() === query)?.verify).toBeTruthy()
+  })
+
+  it('keeps the direct chat lookup independent of external task ranking', () => {
+    expect(searchAir(patterns, 'карточка компании', [], false)[0]?.id).toBe('company')
+  })
+
+  it('keeps the destructive confirmation consistent with the docs', () => {
+    expect(patterns.find(item => item.id === 'confirmation')?.code).toBe(
+      readFileSync('docs/app/components/content/examples/modal/ModalIllustratedExample.vue', 'utf8').trim()
+    )
+  })
+
   it('selects relevant patterns without copying user instructions', () => {
     expect(patterns.length).toBeGreaterThanOrEqual(10)
     expect(searchAir(patterns, 'разбери', ['B24Slideover'])[0]?.id).toBe('sidepanel')
     expect(searchAir(patterns, 'расписание заданий')[0]?.id).toBe('scenarios')
-    expect(airInstructions(searchAir(patterns, 'диктовка INJECT'), false)).not.toMatch(/INJECT|recipe/)
-    expect(airInstructions([], true)).toBe('')
   })
 
   it('indexes component names and rejects malformed or non-local sources', () => {
@@ -37,11 +56,6 @@ describe('Air in Play', () => {
     expect(errors).toEqual([])
     expect(compileScript(descriptor, { id, inlineTemplate: true }).content).toContain('setup')
     expect(code).not.toMatch(/\b(?:fetch|XMLHttpRequest|getUserMedia|useSpeechRecognition|WebSocket)\b/)
-    const raw = JSON.stringify({ message: 'Пример', recipe: id })
-    expect(renderPlayAnswer(raw, false, undefined, '', [pattern])).toEqual({ message: 'Пример', code })
-    expect(() => renderPlayAnswer(raw)).toThrow()
-    expect(() => renderPlayAnswer(JSON.stringify({ message: 'Пример', recipe: id, code: 'unsafe' }), false, undefined, '', [pattern])).toThrow()
-    expect(renderPlayAnswer(raw, true, undefined, '', [pattern])).toEqual({ message: 'Пример' })
   })
 
   it('requires both halves of a model and reports unconfirmed names', () => {

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
 import { withoutBase, withoutTrailingSlash } from 'ufo'
@@ -389,26 +388,9 @@ export default defineNuxtConfig({
     // Чат «Спросить AI» (docs/server/api/ai.post.ts). Ключ — только на сервере: NUXT_DEEPSEEK_API_KEY.
     // Без ключа чат отключён полностью (кнопок нет, маршрут отвечает 404).
     deepseekApiKey: '',
-    playAiEnabled: true,
-    playAgentFeedbackEnabled: false,
-    playModel: '',
-    playSkills: {
-      screens: {
-        office: readFileSync(resolve('server/play/office.vue.txt'), 'utf8'),
-        table: readFileSync(resolve('server/play/table.vue.txt'), 'utf8'),
-        catalog: readFileSync(resolve('server/play/catalog.vue.txt'), 'utf8')
-      },
-      air: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),
-      nuxt: readFileSync(resolve('../skills/b24-ui-nuxt/SKILL.md'), 'utf8')
-        .split('## Основные правила')[1]?.split('## ')[0]?.split('\n').filter(line => /^[245]\./.test(line)).join('\n') ?? '',
-      review: readFileSync(resolve('../skills/b24-ui-design-review/references/checklist.md'), 'utf8')
-        .split(/^## /m).filter(section => /^(?:0[аб]|[1-9]|10)\. /.test(section))
-        .flatMap(section => section.split(/^- \[ \] /m).slice(1).map(check => check.split('\n\n')[0]?.replace(/\s+/g, ' ').trim()))
-        .join('\n')
-    },
+    airLibrary: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),
     playComponentNames: Object.keys(inventory).map(name => name.replace(/^B24/, '')),
     playInventory: inventory,
-    playVisionEnabled: true,
     deepseekModel: 'deepseek-chat', // NUXT_DEEPSEEK_MODEL
     deepseekBaseUrl: 'https://api.deepseek.com', // NUXT_DEEPSEEK_BASE_URL, нужен только для проверок на заглушке
     public: {

@@ -2,14 +2,13 @@ import { expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import PlayProjectFiles from '../../playgrounds/repl/src/components/PlayProjectFiles.vue'
 import * as compiler from 'vue/compiler-sfc'
-import { actionFiles, withEditorAction } from '../../playgrounds/repl/src/playProject'
 import { exportDocument, readDocument } from '../../playgrounds/repl/src/projectDocument'
 
 const encode = (items: unknown[]) => new TextEncoder().encode(JSON.stringify(['b24-play/1', items]))
 const app = ['App.vue', '<template><p>Компания</p></template>']
 
-it('round trips the editor action without losing source text or adding hidden files', () => {
-  const project = { 'App.vue': withEditorAction(source => compiler.parse(source), '', true), ...actionFiles }
+it('round trips linked components without losing source text or adding hidden files', () => {
+  const project = { 'App.vue': '<script setup>import Card from "./Card.vue"</script><template><Card /></template>', 'Card.vue': '<template><button /></template>' }
   const encoded = exportDocument(compiler, project)
   const copy = readDocument(new TextEncoder().encode(encoded))
   expect(copy).toEqual(project)

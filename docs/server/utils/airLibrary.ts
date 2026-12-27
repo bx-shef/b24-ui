@@ -1,6 +1,6 @@
 import type { Air } from '../../utils/buildAir'
 
-export function airLibrary(value: string = useRuntimeConfig().playSkills.air): Air {
+export function airLibrary(value: string = useRuntimeConfig().airLibrary): Air {
   return value ? JSON.parse(value) : { patterns: [], tokens: '' }
 }
 
