@@ -1,0 +1,17 @@
+[
+  "b24-play/1",
+  [
+    [
+      "App.vue",
+      "<script setup lang=\"ts\">\nimport { title } from './data.ts'\nimport Counter from './Counter.vue'\n</script>\n<template>\n  <main class=\"p-4\">\n    <h2>{{ title }}</h2>\n    <Counter />\n  </main>\n</template>"
+    ],
+    [
+      "Counter.vue",
+      "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nconst count = ref(0)\nfunction add() { count.value++ }\nfunction reset() { count.value = 0 }\n</script>\n<template>\n  <section class=\"flex gap-2\">\n    <B24Button label=\"Добавить\" @click=\"add\" />\n    <B24Button label=\"Сбросить\" @click=\"reset\" />\n  </section>\n  <p>{{ count }}</p>\n</template>"
+    ],
+    [
+      "data.ts",
+      "export const title = 'Задачи команды'"
+    ]
+  ]
+]

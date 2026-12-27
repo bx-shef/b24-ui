@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GuestProject from './GuestProject.vue'
 import { ref, watch } from 'vue'
 import { rememberExport, inspectBackup } from '../localBackup'
 import { projectZip } from '../../../../docs/app/utils/playZip'
@@ -15,6 +16,7 @@ const props = defineProps<{
   commit: (batch: Batch, undo: boolean) => Promise<void>
 }>()
 const open = ref(false)
+const gitOpen = ref(false)
 const error = ref('')
 const preview = ref<Record<string, string>>()
 const recovery = ref<Batch>()
@@ -28,6 +30,7 @@ let revision = 0
 
 function reset() {
   revision++
+  gitOpen.value = false
   recovery.value = undefined
   notice.value = ''
   preview.value = undefined
@@ -98,7 +101,7 @@ async function download(zip = false) {
         await rememberExport(bytes)
         if (current === revision) notice.value = 'Копию можно восстановить в этом браузере.'
       } catch {
-        if (current === revision) notice.value = 'Отпечаток не сохранён. Копия будет доступна только для чтения.'
+        if (current === revision) notice.value = 'Отпечаток не сохранён. Доступна отдельная копия без восстановления в редакторе.'
       } finally {
         if (current === revision) loading.value = false
       }
@@ -132,7 +135,7 @@ async function inspect(event: Event) {
     if (current !== revision) return
     if (!snapshot) {
       preview.value = readDocument(bytes)
-      notice.value = 'Только просмотр. Проверьте размер и состав текущего проекта перед восстановлением.'
+      notice.value = 'Доступна отдельная копия. Проверьте размер и состав текущего проекта перед восстановлением.'
       return
     }
     if (snapshot !== checkedSnapshot(props.files)) throw new Error('Проект изменился.')
@@ -146,7 +149,7 @@ async function inspect(event: Event) {
         ? 'Файлы совпадают с текущим проектом.'
         : result.batch
           ? 'Найдена копия из этого браузера. Проверьте код перед запуском.'
-          : 'Отпечаток не найден. Файлы доступны только для чтения.'
+          : 'Отпечаток не найден. Доступен отдельный просмотр без замены проекта.'
     } else propose({ kind: 'create', name: file.name, source: new TextDecoder('utf-8', { fatal: true }).decode(bytes) })
   } catch {
     if (current === revision) error.value = 'Проверьте формат файла и повторите выбор.'
@@ -224,14 +227,14 @@ async function inspect(event: Event) {
           </div>
           <p v-if="notice" role="status">{{ notice }}</p>
           <template v-if="preview">
-            <p>Файлов в документе — {{ Object.keys(preview).length }}. Безопасность кода не проверена.</p>
-            <details v-for="(source, name) in preview" :key="name">
-              <summary class="cursor-pointer break-all">{{ name }}</summary>
-              <pre class="text-sm whitespace-pre-wrap break-all select-text">{{ source }}</pre>
-            </details>
+            <GuestProject :files="preview" source="Локальный JSON" />
             <B24Button v-if="recovery" label="Сравнить и восстановить" :disabled="loading" @click="pending = { batch: recovery, target: 'App.vue', undo: false }" />
           </template>
         </template>
+        <details v-if="open && !pending && !preview && editing === undefined" @toggle="gitOpen = ($event.target as HTMLDetailsElement).open">
+          <summary class="cursor-pointer">Открыть из GitHub</summary>
+          <GuestProject v-if="gitOpen" />
+        </details>
         <p v-if="error" role="alert">{{ error }}</p>
       </div>
     </template>
