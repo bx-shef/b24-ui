@@ -19,7 +19,8 @@ async function check(browser,site,width,colorScheme) {
     console.log('BUILD',id,number,sourceSha)
     const response = await page.goto(origin,{waitUntil:'domcontentloaded'})
     assert.equal(response.status(),200)
-    await page.locator('body').waitFor()
+    await page.locator('body button:visible, body a[href]:visible, body [contenteditable=true]:visible').first().waitFor()
+    await page.waitForFunction(()=>document.body.innerText.trim().length>30)
     await page.waitForTimeout(2300)
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
     const client = await page.context().newCDPSession(page)
@@ -34,6 +35,7 @@ async function check(browser,site,width,colorScheme) {
         await page.screenshot({path:out+'/'+id+'-'+state+'.png'})
       }
       console.log('AXE',id,state,JSON.stringify(data))
+      assert.ok(data.theme.split(' ').includes(colorScheme),data.theme)
       if(data.violations.length) process.exitCode=1
       if(data.names)assert.deepEqual(data.names,['Текст документа'])
     }
@@ -85,6 +87,6 @@ async function check(browser,site,width,colorScheme) {
 ;(async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
   try{
-    for(const site of sites)for(const width of [390,1440])for(const theme of ['light','dark'])await check(browser,site,width,theme)
+    for(const site of sites)for(const width of [390,1440])await Promise.all(['light','dark'].map(theme=>check(browser,site,width,theme)))
   }finally{await browser.close()}
 })()
