@@ -19,16 +19,18 @@ function send(event: MouseEvent) {
     message.value = 'Сначала нажмите «Проверить».'
   }
 }
+const { screen, isBitrixMobile } = useDevice()
+const mobile = computed(() => screen.value.isMobile || isBitrixMobile.value)
+const primary = { key: 'primary', label: 'Отправить', color: 'air-primary' as const, onClick: send }
+const secondary = { key: 'secondary', label: 'Проверить', color: 'air-tertiary-no-accent' as const, closeOnClick: false, onClick: review }
+const actions = computed(() => mobile.value ? [primary, secondary] : [secondary, primary])
 </script>
 
 <template>
   <B24PromoModal
     title="Отправить задачи команде?"
     :dismissible="false"
-    :actions="[
-      { label: 'Отправить', color: 'air-primary', onClick: send },
-      { label: 'Проверить', color: 'air-tertiary-no-accent', closeOnClick: false, onClick: review }
-    ]"
+    :actions="actions"
     @close:prevent="message = 'Чтобы выйти без отправки, нажмите крестик.'"
     @after:leave="reset"
   >

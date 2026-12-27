@@ -12,6 +12,16 @@ type PromoModal = ComponentConfig<typeof theme, AppConfig, 'promoModal'>
 export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen' | 'portal' | 'dismissible' | 'overlayBlur'> {
   /** Accessible dialog name, also used by the default heading. */
   title: string
+  /** Maximum width of the desktop panel. @defaultValue 'md' */
+  size?: 'sm' | 'md' | 'lg'
+  /** Layout when characterPosition is omitted. @defaultValue 'horizontal' */
+  orientation?: 'horizontal' | 'vertical'
+  /** Overrides orientation on desktop. Sheets always place the artwork above the text. */
+  characterPosition?: 'start' | 'end' | 'top'
+  /** Show the decorative area, including the character slot. @defaultValue true */
+  character?: boolean
+  /** Animate the default flower when motion is allowed. @defaultValue true */
+  animation?: boolean
   subtitle?: string
   description?: string
   /** Options for the desktop Modal. Override shared settings only in this mode. */
@@ -32,6 +42,7 @@ export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen'
 export interface PromoModalEmits {
   'update:open': [open: boolean]
   'close:prevent': []
+  'after:enter': []
   'after:leave': []
 }
 
@@ -39,6 +50,8 @@ export interface PromoModalSlots {
   default?(props: { open: boolean }): VNode[]
   content?(props: { close: () => void, title: string, subtitle?: string, description?: string }): VNode[]
   actions?(props: { close: () => void }): VNode[]
+  title?(props: { title: string }): VNode[]
+  subtitle?(props: { subtitle?: string }): VNode[]
   character?(props?: {}): VNode[]
   body?(props?: {}): VNode[]
 }
@@ -46,6 +59,7 @@ export interface PromoModalSlots {
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { useResizeObserver } from '@vueuse/core'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
@@ -60,6 +74,10 @@ import B24Button from './Button.vue'
 
 const _props = withDefaults(defineProps<PromoModalProps>(), {
   open: undefined,
+  size: 'md',
+  orientation: 'horizontal',
+  character: true,
+  animation: true,
   portal: true,
   dismissible: true
 })
@@ -133,7 +151,7 @@ const panelProps = useForwardProps(computed(() => {
   return {
     portal: props.portal,
     title: props.title,
-    description: props.description,
+    description: slots.body || slots.content ? undefined : props.description,
     class: props.class,
     dismissible: options?.dismissible ?? props.dismissible,
     overlayBlur: options?.overlayBlur ?? props.overlayBlur,
@@ -144,9 +162,41 @@ const panelProps = useForwardProps(computed(() => {
   }
 }))
 
+// Vaul can deliver an old timer after a rapid reopen. Observe only this
+// panel's entrance, never the animation of the flower or slot descendants.
+const root = useTemplateRef('root')
+watch([open, root], async ([visible, element], _, onCleanup) => {
+  if (!visible || !element) return
+  let cancelled = false
+  onCleanup(() => {
+    cancelled = true
+  })
+  const panel = element.closest('[role="dialog"]')
+  const target = !isDrawer.value && scrollable.value ? panel?.parentElement : panel
+  const animations = target?.getAnimations?.().filter(animation => animation.effect?.getTiming().iterations !== Infinity)
+  await Promise.allSettled(animations?.map(animation => animation.finished) ?? [])
+  if (!cancelled && open.value) emits('after:enter')
+}, { flush: 'post' })
+
+const body = useTemplateRef('body')
+const message = useTemplateRef('message')
+const overflowing = ref(false)
+useResizeObserver([body, message], () => {
+  overflowing.value = !!body.value && body.value.scrollHeight > body.value.clientHeight + 1
+})
+
+const stacked = computed(() => isDrawer.value || mobile.value)
+const position = computed(() => stacked.value ? 'top' : props.characterPosition ?? (props.orientation === 'vertical' ? 'top' : 'end'))
+
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal || {}) })({
-  mobile: isDrawer.value || mobile.value
+  mobile: stacked.value,
+  size: props.size,
+  characterPosition: position.value,
+  character: props.character,
+  animation: props.animation,
+  overflowing: overflowing.value,
+  scrollbarThin: (isDrawer.value ? props.drawer : props.modal)?.scrollbarThin ?? true
 }))
 </script>
 
@@ -157,12 +207,16 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
     close
     v-bind="panelProps"
     :b24ui="{
+      overlay: b24ui.overlay({ class: props.b24ui?.overlay }),
+      handle: b24ui.handle({ class: props.b24ui?.handle }),
+      footer: b24ui.footer({ class: props.b24ui?.footer }),
+      contentWrapper: b24ui.contentWrapper({ class: props.b24ui?.contentWrapper }),
       content: b24ui.content({ class: props.b24ui?.content }),
       container: b24ui.container({ class: props.b24ui?.container }),
       header: b24ui.header({ class: props.b24ui?.header }),
       wrapper: b24ui.headerWrapper({ class: props.b24ui?.headerWrapper }),
       close: b24ui.close({ class: props.b24ui?.close }),
-      body: b24ui.panelBody({ class: props.b24ui?.panelBody })
+      body: b24ui.panelBody({ useFooter: !slots.content && !!(slots.actions || props.actions?.length), class: props.b24ui?.panelBody })
     }"
     @update:open="open = $event"
     @close:prevent="emits('close:prevent')"
@@ -174,8 +228,8 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
     </template>
 
     <template #body>
-      <div data-slot="root" :class="b24ui.root({ class: props.b24ui?.root })" @vue:unmounted="afterLeave">
-        <div aria-hidden="true" data-slot="character" :class="b24ui.character({ class: props.b24ui?.character })">
+      <div ref="root" data-slot="root" :class="b24ui.root({ class: props.b24ui?.root })" @vue:unmounted="afterLeave">
+        <div v-if="props.character" inert aria-hidden="true" data-slot="character" :class="b24ui.character({ class: props.b24ui?.character })">
           <slot name="character">
             <div data-slot="cornflowerWrapper" :class="b24ui.cornflowerWrapper({ class: props.b24ui?.cornflowerWrapper })">
               <svg
@@ -195,9 +249,9 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
                     x2="22.45"
                     y2="21.7"
                   >
-                    <stop offset="0" stop-color="#6E5BFF" />
-                    <stop offset=".5" stop-color="#3FA9FF" />
-                    <stop offset="1" stop-color="#7CFFE4" />
+                    <stop offset="0" stop-color="var(--b24ui-promo-start, #6E5BFF)" />
+                    <stop offset=".5" stop-color="var(--b24ui-promo-middle, #3FA9FF)" />
+                    <stop offset="1" stop-color="var(--b24ui-promo-end, #7CFFE4)" />
                   </linearGradient>
                 </defs>
                 <path
@@ -214,29 +268,34 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
         </div>
         <div data-slot="wrapper" :class="b24ui.wrapper({ class: props.b24ui?.wrapper })">
           <slot name="content" :close="close" :title="props.title" :subtitle="props.subtitle" :description="props.description">
-            <h2 aria-hidden="true" data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
-              {{ props.title }}
+            <h2 inert aria-hidden="true" data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
+              <slot name="title" :title="props.title">{{ props.title }}</slot>
             </h2>
-            <p v-if="props.subtitle" data-slot="subtitle" :class="b24ui.subtitle({ class: props.b24ui?.subtitle })">
-              {{ props.subtitle }}
+            <p v-if="props.subtitle || slots.subtitle" data-slot="subtitle" :class="b24ui.subtitle({ class: props.b24ui?.subtitle })">
+              <slot name="subtitle" :subtitle="props.subtitle">{{ props.subtitle }}</slot>
             </p>
-            <div v-if="props.description || slots.body" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body })">
-              <slot name="body">
-                <p aria-hidden="true">{{ props.description }}</p>
-              </slot>
-            </div>
-            <div v-if="slots.actions || props.actions?.length" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
-              <slot name="actions" :close="close">
-                <B24Button
-                  v-for="({ key, closeOnClick, ...action }, index) in props.actions"
-                  :key="key === undefined ? index : `${typeof key}:${key}`"
-                  v-bind="action"
-                  @click="closeOnClick !== false && !$event.defaultPrevented && close()"
-                />
-              </slot>
+            <div v-if="props.description || slots.body" ref="body" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body })">
+              <div ref="message" data-slot="message">
+                <slot name="body">
+                  <p aria-hidden="true">{{ props.description }}</p>
+                </slot>
+              </div>
             </div>
           </slot>
         </div>
+      </div>
+    </template>
+
+    <template v-if="!slots.content && (slots.actions || props.actions?.length)" #footer>
+      <div data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
+        <slot name="actions" :close="close">
+          <B24Button
+            v-for="({ key, closeOnClick, ...action }, index) in props.actions"
+            :key="key === undefined ? index : `${typeof key}:${key}`"
+            v-bind="action"
+            @click="closeOnClick !== false && !$event.defaultPrevented && close()"
+          />
+        </slot>
       </div>
     </template>
   </component>
