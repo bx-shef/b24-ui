@@ -1,3 +1,4 @@
+import { stateType } from './sharedBlock'
 import { babelParse, parse } from 'vue/compiler-sfc'
 import { checkedSnapshot } from './playBatch'
 
@@ -7,7 +8,7 @@ type Statement = ReturnType<typeof babelParse>['program']['body'][number]
 type Expression = NonNullable<Extract<Statement, { type: 'VariableDeclaration' }>['declarations'][number]['init']>
 
 function deny(): never {
-  throw new Error('Не запускал действие. Нужны App.vue, результат в p, дочерний компонент с одной B24Button и простые локальные данные.')
+  throw new Error('Не запускал действие. Нужны App.vue, результат в p, дочерний компонент с одной или двумя B24Button и простые локальные данные.')
 }
 
 function literal(node: Expression, depth = 0): boolean {
@@ -42,9 +43,27 @@ function dataOnly(source: string) {
   }
 }
 
+// Enumerate only own scalar leaves. Array length, prototypes, and absent keys
+// are never valid targets for writes in an isolated action check.
+function fields(value: Expression, path: string, targets: Map<string, string>) {
+  if (value.type === 'ObjectExpression') {
+    for (const prop of value.properties) {
+      if (prop.type !== 'ObjectProperty' || prop.key.type !== 'Identifier') return deny()
+      fields(prop.value as Expression, path + '.' + prop.key.name, targets)
+    }
+  } else if (value.type === 'ArrayExpression') {
+    value.elements.forEach((item, index) => {
+      if (item && item.type !== 'SpreadElement') fields(item, path + '[' + index + ']', targets)
+    })
+  } else {
+    targets.set(path, stateType(value) ?? deny())
+  }
+}
+
 // A small, closed language for replay. Validate all files, not just the
 // displayed label. Never put an arbitrary user module into the test frame.
-export function replayFiles(input: Files, label: string) {
+export function replayFiles(input: Files, label: string, second?: string) {
+  if (second !== undefined && (!second || second === label)) return deny()
   checkedSnapshot(input)
   const files = { ...input }
   const children = Object.keys(files).filter(name => name !== 'App.vue' && name.endsWith('.vue'))
@@ -52,7 +71,8 @@ export function replayFiles(input: Files, label: string) {
   const child = children[0]!
   let childTag = ''
   let output = 0
-  let triggers = 0
+  const labels = new Set<string>()
+  const states = new Map<string, string>()
   let mounted = 0
   const bindings = new Set<string>()
   for (const name of [child, 'App.vue', ...Object.keys(files).filter(n => n.endsWith('.ts'))]) {
@@ -66,8 +86,11 @@ export function replayFiles(input: Files, label: string) {
     const script = d.scriptSetup
     if (errors.length || !d.template?.ast || d.template.src || d.template.lang || d.script || d.customBlocks.length || d.styles.length
       || (script && Object.keys(script.attrs).some(k => !['setup', 'lang'].includes(k))) || (script?.lang && !['ts', 'js'].includes(script.lang))) return deny()
+    states.clear()
     const setup = script?.content ?? ''
-    for (const statement of statements(setup)) {
+    // Check declarations first so a handler can precede its state.
+    const program = statements(setup)
+    for (const statement of [...program.filter(s => s.type !== 'FunctionDeclaration'), ...program.filter(s => s.type === 'FunctionDeclaration')]) {
       const line = setup.slice(statement.start!, statement.end!).replace(/;$/, '')
       if (statement.type === 'ImportDeclaration') {
         const path = statement.source.value
@@ -80,17 +103,43 @@ export function replayFiles(input: Files, label: string) {
         if (/^\.\/[\w-]+\.ts$/.test(path) && Object.hasOwn(files, path.slice(2)) && statement.specifiers.every(s => s.type === 'ImportSpecifier')) continue
         return deny()
       }
+      if (statement.type === 'VariableDeclaration' && statement.kind === 'const' && statement.declarations.length === 1) {
+        const d = statement.declarations[0]!
+        const call = d.init
+        if (d.id.type === 'Identifier' && !d.id.typeAnnotation && call?.type === 'CallExpression' && call.callee.type === 'Identifier'
+          && ['ref', 'reactive'].includes(call.callee.name) && call.arguments.length === 1 && !call.typeParameters) {
+          const value = call.arguments[0]!
+          if (value.type !== 'SpreadElement' && value.type !== 'ArgumentPlaceholder'
+            && (call.callee.name === 'ref' || value.type === 'ObjectExpression' || value.type === 'ArrayExpression') && stateType(value)) {
+            fields(value, d.id.name + (call.callee.name === 'ref' ? '.value' : ''), states)
+            continue
+          }
+        }
+      }
+      const update = /^function [a-z]\w*\(\)\s*\{\s*([a-z]\w*(?:\.[a-z]\w*|\[\d{1,3}\]){1,7})(\+\+|--| = (?:true|false|-?\d+(?:\.\d+)?|'[^'\\]*'|"[^"\\]*"));?\s*\}$/.exec(line)
+      if (update) {
+        const type = states.get(update[1]!)
+        const operation = update[2]!
+        if (type === 'number' && /^(?:\+\+|--| = -?\d+(?:\.\d+)?)$/.test(operation)) continue
+        if (type === 'boolean' && /^ = (?:true|false)$/.test(operation)) continue
+        if (type === 'string' && /^ = ['"]/.test(operation)) continue
+      }
       if (/^const [a-z]\w* = (?:ref\()?(?:true|false|\d+|'[^'\\]*'|"[^"\\]*")\)?$/.test(line)) continue
       if (/^const [a-z]\w* = (?:createPlayData\(\)|(?:reactive|ref)\(createPlayData\(\)\))$/.test(line)) continue
-      if (/^function [a-z]\w*\(\)\s*\{\s*[a-z]\w*\.value(?:\+\+|--| = (?:true|false|\d+|'[^'\\]*'|"[^"\\]*"));?\s*\}$/.test(line)) continue
       if (!parent) {
-        const model = /^const ([a-z]\w*) = defineModel<(?:boolean|string|number)>\('\1', \{ required: true \}\)$/.exec(line)
+        const model = /^const ([a-z]\w*) = defineModel<(boolean|string|number)>\('\1', \{ required: true \}\)$/.exec(line)
         if (model) {
+          states.set(model[1] + '.value', model[2]!)
           bindings.add('model:' + model[1])
           continue
         }
-        if (/^defineProps<\{ [a-z]\w*: (?:boolean|string|number)(?:, [a-z]\w*: (?:boolean|string|number))* \}>\(\)$/.test(line)) {
-          for (const match of line.matchAll(/(\w+): /g)) bindings.add('bind:' + match[1])
+        if (/^defineProps<\{ [\w:, [\]{}]+ \}>\(\)$/.test(line) && statement.type === 'ExpressionStatement' && statement.expression.type === 'CallExpression') {
+          const type = statement.expression.typeParameters?.params[0]
+          if (type?.type !== 'TSTypeLiteral') return deny()
+          for (const member of type.members) {
+            if (member.type !== 'TSPropertySignature' || member.computed || member.key.type !== 'Identifier') return deny()
+            bindings.add('bind:' + member.key.name)
+          }
           continue
         }
         if (/^const playEmit = defineEmits<\{ 'play-[a-z]\w*': \[(?:event: MouseEvent)?\](?:, 'play-[a-z]\w*': \[(?:event: MouseEvent)?\])* \}>\(\)$/.test(line)) continue
@@ -101,7 +150,7 @@ export function replayFiles(input: Files, label: string) {
     for (const node of nodes) {
       if (node.type === 2 || node.type === 3) continue
       if (node.type === 5) {
-        if (!/^[a-z]\w*(?:\[\d{1,3}\])?(?:\.[a-z]\w*)?$/.test(node.content.loc.source.trim())) return deny()
+        if (!/^[a-z]\w*(?:\[\d{1,3}\]|\.[a-z]\w*){0,6}$/.test(node.content.loc.source.trim())) return deny()
         continue
       }
       if (node.type !== 1) return deny()
@@ -112,8 +161,10 @@ export function replayFiles(input: Files, label: string) {
       if (node.tag === 'p') output++
       else if (!component && !button && !['main', 'div', 'section', 'span', 'h2'].includes(node.tag)) return deny()
       if (button) {
-        triggers++
-        if (!node.props.some(p => p.type === 6 && p.name === 'label' && p.value?.content === label)) return deny()
+        const caption = node.props.find(p => p.type === 6 && p.name === 'label')
+        const text = caption?.type === 6 && caption.value?.content
+        if (!text || labels.has(text) || (text !== label && text !== second)) return deny()
+        labels.add(text)
       }
       for (const prop of node.props) {
         if (prop.type === 6 && (prop.name === 'class' || prop.name === 'role' || (button && prop.name === 'label'))) continue
@@ -130,7 +181,7 @@ export function replayFiles(input: Files, label: string) {
       }
     }
   }
-  if (mounted !== 1 || output !== 1 || triggers !== 1) return deny()
+  if (mounted !== 1 || output !== 1 || !labels.has(label) || (second && !labels.has(second))) return deny()
   return files
 }
 

@@ -5,19 +5,45 @@ type Template = NonNullable<NonNullable<SFCParseResult['descriptor']['template']
 type Element = Extract<Template['children'][number], { type: 1 }>
 type Unit = { names: string[], code: string, stmt: Statement, imported: boolean }
 
+type Value = NonNullable<Extract<Statement, { type: 'VariableDeclaration' }>['declarations'][number]['init']>
+
+// Emit types only from data, never splice user expressions into a macro.
+export function stateType(value: Value, depth = 0): string | undefined {
+  if (depth > 6) return
+  if (value.type === 'StringLiteral') return 'string'
+  if (value.type === 'BooleanLiteral') return 'boolean'
+  if (value.type === 'UnaryExpression' && value.operator === '-' && value.argument.type === 'NumericLiteral') return 'number'
+  if (value.type === 'NumericLiteral') return 'number'
+  if (value.type === 'ArrayExpression') {
+    const items = value.elements.map(item => item && item.type !== 'SpreadElement' && stateType(item, depth + 1))
+    if (items[0] && items.every(type => type === items[0])) return items[0] + '[]'
+  }
+  if (value.type !== 'ObjectExpression' || !value.properties.length) return
+  const fields = new Map<string, string>()
+  for (const prop of value.properties) {
+    if (prop.type !== 'ObjectProperty' || prop.computed || prop.shorthand || prop.key.type !== 'Identifier') return
+    const key = prop.key.name
+    if (!/^[a-z]\w*$/.test(key) || ['constructor', 'prototype'].includes(key) || fields.has(key)) return
+    const type = stateType(prop.value as Value, depth + 1)
+    if (!type) return
+    fields.set(key, type)
+  }
+  return '{ ' + [...fields].map(([key, type]) => key + ': ' + type).join(', ') + ' }'
+}
+
 // When the dependency graph crosses the boundary, the parent keeps all
 // declarations. The child receives only bindings used directly in its template.
 export function sharedBlock(root: Element, units: Unit[]) {
   const deny = (): never => {
-    throw new Error('Для общего состояния нужны простые ref или константы и прямые обработчики click. Сложные зависимости передайте вручную.')
+    throw new Error('Для общего состояния нужны ref, reactive или константы с простыми данными и прямые обработчики click. Сложные зависимости передайте вручную.')
   }
   if (/\$\w+|\bref\s*=/.test(root.loc.source)) return deny()
   const refs = new Map<string, string>()
   const props = new Map<string, string>()
   const functions = new Set<string>()
   const imports = new Set<string>()
-  const vueRef = units.some(({ stmt }) => stmt.type === 'ImportDeclaration' && stmt.source.value === 'vue'
-    && stmt.specifiers.some(s => s.type === 'ImportSpecifier' && s.imported.type === 'Identifier' && s.imported.name === 'ref' && s.local.name === 'ref'))
+  const fromVue = (key: string) => units.some(({ stmt }) => stmt.type === 'ImportDeclaration' && stmt.source.value === 'vue'
+    && stmt.specifiers.some(s => s.type === 'ImportSpecifier' && s.imported.type === 'Identifier' && s.imported.name === key && s.local.name === key))
   const tokens = new Set(root.loc.source.match(/\w+/g))
   for (const { stmt, names, imported, code } of units) {
     if (imported) {
@@ -38,11 +64,14 @@ export function sharedBlock(root: Element, units: Unit[]) {
         functions.add(name)
         continue
       }
-      const isRef = vueRef && init?.type === 'CallExpression' && init.callee.type === 'Identifier' && init.callee.name === 'ref'
-      const value = isRef && init.arguments.length === 1 ? init.arguments[0] : init
-      const type = value?.type === 'BooleanLiteral' ? 'boolean' : value?.type === 'NumericLiteral' ? 'number' : value?.type === 'StringLiteral' ? 'string' : undefined
-      if (!type || (isRef && init.typeParameters) || binding?.id.type !== 'Identifier' || binding.id.typeAnnotation) return deny()
-      if (isRef) refs.set(name, type)
+      const wrapped = init?.type === 'CallExpression' && init.callee.type === 'Identifier'
+        && ['ref', 'reactive'].includes(init.callee.name) && fromVue(init.callee.name)
+      const value = wrapped && init.arguments.length === 1 ? init.arguments[0] : init
+      if (!value || value.type === 'SpreadElement' || value.type === 'ArgumentPlaceholder') return deny()
+      const type = stateType(value)
+      const complex = value.type === 'ObjectExpression' || value.type === 'ArrayExpression'
+      if (!type || (wrapped && init.typeParameters) || binding?.id.type !== 'Identifier' || binding.id.typeAnnotation) return deny()
+      if (wrapped && !complex) refs.set(name, type)
       else props.set(name, type)
     }
   }
@@ -60,6 +89,7 @@ export function sharedBlock(root: Element, units: Unit[]) {
     for (const p of node.props) {
       if (p.type !== 7) continue
       if (['slot', 'for'].includes(p.name) || (p.arg && (p.arg.type !== 4 || !p.arg.isStatic))) return deny()
+      if (p.name === 'model' && (!p.exp || !refs.has(p.exp.loc.source.trim()))) return deny()
       if (!p.exp) continue
       const { source, start, end } = p.exp.loc
       const method = /^([a-z]\w*)(\(\))?$/.exec(source.trim())
