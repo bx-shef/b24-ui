@@ -39,3 +39,13 @@ it('keeps an unavailable demo distinct from a disconnected provider', async () =
 
   expect(await readTemplateAiStatus()).toEqual({ 'chat': false, 'chat-vue': null, 'editor': null })
 })
+
+it('ignores positive flags in HTTP errors and malformed responses', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    if (url === urls.chat) return Response.json({ configured: true }, { status: 503 })
+    if (url === urls.editor) return Response.json({ enabled: true }, { status: 502 })
+    return new Response('<html>Unavailable</html>')
+  }))
+
+  expect(await readTemplateAiStatus()).toEqual({ 'chat': null, 'chat-vue': null, 'editor': null })
+})
