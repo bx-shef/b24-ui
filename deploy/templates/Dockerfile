@@ -28,7 +28,17 @@ RUN printf 'server { listen 3000; root /usr/share/nginx/html; location ^~ /chat/
 EXPOSE 3000
 
 FROM vue AS starter-vue
-RUN printf 'server { listen 3000; root /usr/share/nginx/html; location = /mock-first { try_files /index.html =404; } location = /mock-first/ { try_files /index.html =404; } location = /llms.txt { charset utf-8; charset_types text/plain; try_files $uri =404; } location / { try_files $uri $uri/ =404; } error_page 404 /index.html; }\n' > /etc/nginx/conf.d/default.conf
+RUN printf '%s\n' \
+  'server {' \
+  '  listen 3000;' \
+  '  root /usr/share/nginx/html;' \
+  '  location = /mock-first { try_files /mock-first/index.html =404; }' \
+  '  location = /mock-first/ { try_files /mock-first/index.html =404; }' \
+  '  location = /mock-first/index.html { internal; }' \
+  '  location ~ ^/llms(-full)?\.txt$ { charset utf-8; charset_types text/plain; try_files $uri =404; }' \
+  '  location / { try_files $uri $uri/ =404; }' \
+  '  error_page 404 /index.html;' \
+  '}' > /etc/nginx/conf.d/default.conf
 
 FROM vue AS dashboard-vue
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
