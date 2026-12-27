@@ -24,12 +24,18 @@ export function parseAir(id: string, source: string): Pattern {
   // @vue/repl detects a compressed link only by the 0x78da zlib header.
   const hash = deflateSync(JSON.stringify({ 'App.vue': code }), { level: 9 }).toString('base64')
   const components = [...new Set((composition + ' ' + code).match(/B24[A-Z]\w+/g))]
-  return { id, title: title.slice(2), keys: keys.toLowerCase().split(/\s+/), components, sources, composition, contract, checks, code, link: '/play/#' + hash }
+  return { tasks: [], id, title: title.slice(2), keys: keys.toLowerCase().split(/\s+/), components, sources, composition, contract, checks, code, link: '/play/#' + hash }
 }
 
 export function buildAir(root: string) {
   const read = (file: string) => readFileSync(join(root, file), 'utf8').replaceAll('\r\n', '\n').trim()
   const patterns = readdirSync(join(root, 'patterns')).sort().map(file => parseAir(file.replace(/\.md$/, ''), read('patterns/' + file)))
+  for (const row of read('tasks.md').split('\n').filter(line => line.startsWith('|')).slice(2)) {
+    const [task, id, plan, verify] = row.split('|').slice(1).map(cell => cell.trim())
+    const pattern = patterns.find(item => item.id === id)
+    if (!pattern || !task || !plan || !verify) throw new Error('Invalid Air task ' + row)
+    pattern.tasks.push({ task, plan, verify })
+  }
   return { patterns, tokens: read('foundations.md') }
 }
 

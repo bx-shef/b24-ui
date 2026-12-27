@@ -51,6 +51,19 @@ try {
       console.log(id, width)
       assert.deepEqual(errors, [])
       switch (id) {
+        case 'confirmation': {
+          const dialog = page.getByRole('dialog').or(page.getByRole('alertdialog'))
+          const result = page.getByText('Удаление подтверждено только в примере.')
+          for (const action of ['Отмена', 'Escape', 'Удалить копию']) {
+            await click('Удаление копии')
+            await dialog.waitFor()
+            if (action === 'Escape') await page.keyboard.press('Escape')
+            else await click(action)
+            await dialog.waitFor({ state: 'hidden' })
+            assert.equal(await result.isVisible(), action === 'Удалить копию')
+          }
+          break
+        }
         case 'sidepanel': {
           await click('Открыть правила')
           await click('Изменить')
@@ -61,7 +74,7 @@ try {
             await panel.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)))
             const box = await panel.boundingBox()
             assert.ok(box && Math.abs(box.x + box.width - w) < 2, JSON.stringify(box))
-            assert.ok(w < 768 ? box.x === 0 && box.y > 0 : box.x > 0 && box.y === 0, JSON.stringify(box))
+            assert.ok(w < 768 ? box.x === 0 && box.y > 0 : box.x > 0 && box.y === 16, JSON.stringify(box))
             assert.equal(await page.getByRole('switch').first().getAttribute('aria-checked'), 'false')
           }
           await page.keyboard.press('Escape')

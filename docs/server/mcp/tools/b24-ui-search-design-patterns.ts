@@ -20,9 +20,12 @@ export default defineMcpTool({
   inputExamples: [
     { search: 'B24Slideover' }
   ],
-  async handler({ search }) {
+  async handler({ search }, extra) {
+    // Direct invocations by the docs chat pass {}. Keep the compact response there.
+    const external = extra?.requestId !== undefined
     const { patterns } = airLibrary()
-    const results = (search ? searchAir(patterns, search) : patterns).map(({ id, title }) => ({
+    const results = (search ? searchAir(patterns, search, [], external) : patterns).map(({ id, title, tasks }) => ({
+      ...(external && { tasks: tasks.map(item => item.task) }),
       id,
       title,
       sourceUrl: 'https://github.com/bx-shef/b24-ui/blob/main/skills/b24-ui-air/references/patterns/' + id + '.md'

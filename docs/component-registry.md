@@ -1,6 +1,6 @@
 # Component Registry
 
-[Карта](project-map.md) · [Композиция](ux-patterns.md) · [Проверки](quality-matrix.md) · [Play AI](play-ai.md)
+[Карта](project-map.md) · [Композиция](ux-patterns.md) · [Проверки](quality-matrix.md) · [MCP и Skills](agent-design.md)
 
 Срез на 21 декабря 2026. В таблице 209 исходных компонентов, включая вложенные, устаревшие и служебные. Ссылка ведёт к реализации, где проверяются тип, обязательность, значение по умолчанию и фактическая передача атрибутов. Для публичного использования дополнительно проверь экспорт и страницу документации. В Play три исключения из списка генерации — B24ContextMenuContent, B24DropdownMenuContent и ProseScript.
 

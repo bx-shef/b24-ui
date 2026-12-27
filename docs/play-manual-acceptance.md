@@ -1,5 +1,7 @@
 # Play · ручная приёмка 21 декабря
 
+> Архив AI Play. Действующий [план MCP и Skills](agent-design.md). В Play остаётся ручной редактор.
+
 > **Архивная версия.** Для новых работ и приёмки используйте [единый план Play](play-roadmap.md). Ниже сохранены решения и результаты на момент проверки.
 
 [Песочница](https://b24-ui.bx-shef.by/play/) · [Образцы](play-air-examples.md) · [Цели](play-air-visual-plan.md) · [Задача #548](https://github.com/bx-shef/b24-ui/issues/548)

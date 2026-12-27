@@ -1,6 +1,6 @@
 # Панель правил
 
-sidepanel slideover B24Slideover панел правил сортиров карточек
+настро закреп sidepanel slideover B24Slideover панел правил сортиров карточек
 
 [#433](https://github.com/bx-shef/b24-ui/issues/433) [#460](https://github.com/bx-shef/b24-ui/issues/460)
 
