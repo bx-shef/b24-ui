@@ -77,6 +77,23 @@ if [[ $site == starter-vue || $site == dashboard-vue ]]; then
   curl -fsSI "$url/llms.txt" | grep -qi '^content-type: text/plain; charset=utf-8'
 fi
 
+if [[ $site == starter-vue ]]; then
+  for path in /mock-first /mock-first/; do
+    test "$(curl -sS -o "$context/intake.html" -w '%{http_code}' "$url$path")" = 200
+    for tag in '<title>[^<]+' 'name="description" content="[^"]+'; do
+      value=$(grep -Eo "$tag" "$context/intake.html")
+      home_value=$(grep -Eo "$tag" "$context/page.html")
+      test "$value" != "$home_value"
+    done
+    grep -Fq 'rel="canonical" href="https://starter-vue.templates.bx-shef.by/mock-first"' "$context/intake.html"
+    grep -Fq 'property="og:url" content="https://starter-vue.templates.bx-shef.by/mock-first"' "$context/intake.html"
+  done
+  test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/mock-first/index.html")" = 404
+  curl -fsS "$url/llms-full.txt" -o "$context/served-llms.txt"
+  cmp "$context/public/llms-full.txt" "$context/served-llms.txt"
+  curl -fsSI "$url/llms-full.txt" | grep -qi '^content-type: text/plain; charset=utf-8'
+fi
+
 if [[ $site == dashboard-vue ]]; then
   test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/Inbox")" = 200
   test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/settings/audit-missing-page")" = 404
