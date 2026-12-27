@@ -31,6 +31,9 @@ const SECRET_LIKE = [
 function withoutProfileRefs(text: string) {
   for (const { deploy } of templates.items) {
     if (!deploy) continue
+    for (const proof of [deploy.vibecode.local, deploy.vibecode.live]) {
+      if (proof) text = text.replace(`— ${proof.url}.`, '')
+    }
     text = text.replace(`main@${deploy.vibecode.sha}.`, '').replace(`uses: ${deploy.vibecode.action} `, '')
   }
   return text

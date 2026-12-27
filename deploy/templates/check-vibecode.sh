@@ -10,7 +10,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-cd deploy/templates
+scripts="$PWD/deploy/templates"
+cd "$scripts"
 node --input-type=module - "$site" > "$work/item.json" <<'NODE'
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
@@ -46,6 +47,9 @@ git add -f vibecode.json
 git -c user.name=CI -c user.email=ci@example.invalid commit -qm 'test: local catalog profile' --allow-empty
 npm ci
 npm run build
+if [[ $(profile catalog.directory) == vibe-dist ]]; then
+  bash "$scripts/prepare-vibecode.sh"
+fi
 node --input-type=module <<'NODE'
 import { writeFileSync } from 'node:fs'
 import { pack } from '../action/scripts/vibecode.mjs'

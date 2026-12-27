@@ -122,7 +122,9 @@ export function templateDeployLines(item: TemplateRecord): string[] {
   return [
     `- Профиль Вайбкода для main@${p.sha}. Перед изменениями сравни git rev-parse HEAD с этим SHA. При расхождении заново проверь сборку, упаковку и маршруты.`,
     `- Добавь профиль в корневой vibecode.json и закоммить его, сохранив остальные профили. Фрагмент JSON ${JSON.stringify({ catalog })}`,
-    `- В Linux CI после checkout своего коммита на Node.js 24 выполни ${p.install} && ${p.build} со всеми lifecycle-скриптами. В корень архива положи содержимое ${catalog.directory}, включая сервер, если он есть.`,
+    `- В Linux CI после checkout своего коммита на Node.js 24 выполни ${p.install} && ${p.build} со всеми lifecycle-скриптами.`,
+    ...(p.prepare ? [`- Сохрани скрипт ${p.prepare} в проекте как scripts/prepare-vibecode.sh. После сборки выполни bash scripts/prepare-vibecode.sh.`] : []),
+    `- В корень архива положи содержимое ${catalog.directory}, включая сервер, если он есть.`,
     `- Шаг uses: ${p.action} с with: { profile: catalog, deploy: "false" }. Сначала только dry run. Для публикации нужно отдельное разрешение. Инструкция ${p.guide}`,
     `- Проверь HTTP на порту ${p.port} по путям ${[catalog.healthPath, ...p.checks].join(', ')}.`,
     ...(p.serverEnv.length ? [`- Переменные только на сервере (${p.serverEnv.join(', ')}). Проверь постоянное хранилище и доступ к API.`] : []),

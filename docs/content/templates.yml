@@ -27,6 +27,7 @@ items:
     deploy:
       vibecode:
         sha: "f08e4e647f58df60e1f6a63c685fecae8b145006"
+        local: {"sha":"f08e4e647f58df60e1f6a63c685fecae8b145006","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485875"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -72,7 +73,7 @@ items:
         archiveRoot: "."
         port: 3000
         serverEnv: []
-        checks: ["/intake"]
+        checks: ["/mock-first"]
         routeText: "От запроса до первой консультации"
         guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
         action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
@@ -106,6 +107,7 @@ items:
     deploy:
       vibecode:
         sha: "1de96b02cab684aee7f33ef050e297dce34713f0"
+        local: {"sha":"1de96b02cab684aee7f33ef050e297dce34713f0","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485910"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -144,6 +146,7 @@ items:
     deploy:
       vibecode:
         sha: "3398aaf6480a19963691efd6a205630deac7a8e4"
+        local: {"sha":"3398aaf6480a19963691efd6a205630deac7a8e4","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485856"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -183,6 +186,7 @@ items:
     deploy:
       vibecode:
         sha: "c38e2f5578c473b936a87789cb6a9f5ec9df0bab"
+        local: {"sha":"c38e2f5578c473b936a87789cb6a9f5ec9df0bab","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485853"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -220,7 +224,8 @@ items:
         checks: ["/offers"]
         guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
         action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
-        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
+        prepare: "https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/prepare-vibecode.sh"
+        catalog: {"runtime":"node24","directory":"vibe-dist","start":"node server/index.mjs","healthPath":"/"}
     agent_notes:
       - 'Сохрани ссылки на главную и на страницу акции /offers: из шапки, меню и кнопок обе страницы открываются.'
       - 'Основное действие для проверки: перейти на /offers и отправить форму с адресом test@example.test. В браузере появится подтверждение без отправки заявки на сервер.'
@@ -255,6 +260,7 @@ items:
     deploy:
       vibecode:
         sha: "05c6b98bbe411d2df919338ad7e5bf3fe338eb79"
+        local: {"sha":"05c6b98bbe411d2df919338ad7e5bf3fe338eb79","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485940"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -292,7 +298,8 @@ items:
         checks: ["/api/model"]
         guide: "https://vibecode.bitrix24.tech/docs/infra/deploy/deploy"
         action: "bx-shef/b24-ui-template-starter@bfb7062b46f988521afc0fb76c9d1f09e0617f40"
-        catalog: {"runtime":"node24","directory":".output","start":"node server/index.mjs","healthPath":"/"}
+        prepare: "https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/prepare-vibecode.sh"
+        catalog: {"runtime":"node24","directory":"vibe-dist","start":"node server/index.mjs","healthPath":"/"}
     agent_notes:
       - 'Ключ AI-провайдера, код доступа и другие секреты остаются на сервере — в переменных окружения (.env по образцу .env.example, .env — в .gitignore); в код браузера, в репозиторий и в ответ мне не попадают.'
       - 'Основное действие для проверки: задать вопрос без личных данных и получить потоковый ответ модели. Для автоматической проверки используйте тестовый поток.'
@@ -316,6 +323,7 @@ items:
     deploy:
       vibecode:
         sha: "54c082d25a0441f69d8fd594b278af874df5f659"
+        local: {"sha":"54c082d25a0441f69d8fd594b278af874df5f659","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485911"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -350,6 +358,7 @@ items:
     deploy:
       vibecode:
         sha: "422817d8a5616a24bc81421afcfe6870e0874c7d"
+        local: {"sha":"422817d8a5616a24bc81421afcfe6870e0874c7d","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485919"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -381,6 +390,7 @@ items:
     deploy:
       vibecode:
         sha: "ef041ad88adad16dfc502d9f396fe02d2ef96937"
+        local: {"sha":"ef041ad88adad16dfc502d9f396fe02d2ef96937","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485953"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."

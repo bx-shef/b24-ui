@@ -37,6 +37,7 @@ describe('Вайбкод из каталога и MCP', () => {
       expect(text).toContain(`main@${sha}`)
       expect(text).toContain(`uses: ${action}`)
       expect(text).toContain(JSON.stringify({ catalog }))
+      if (deploy.vibecode.prepare) expect(text).toContain(deploy.vibecode.prepare)
       expect(text).toContain('npm ci && npm run build')
       expect(text).toContain('deploy: "false"')
     }
@@ -52,6 +53,7 @@ describe('Вайбкод из каталога и MCP', () => {
     expect(valid({ catalog: web })).toBe(false)
     expect(valid({ catalog: { ...web, start: 'node server/index.mjs' }, serverEnv: [] })).toBe(false)
     expect(valid({ catalog: { ...p.catalog, start: undefined } })).toBe(false)
+    expect(valid({ catalog: { ...p.catalog, directory: 'vibe-dist' }, prepare: undefined })).toBe(false)
     expect(valid({ serverEnv: ['CHAT_API_KEY=value'] })).toBe(false)
     const proof = { sha: p.sha, url: 'https://github.com/bx-shef/b24-ui/actions/runs/123' }
     expect(valid({ local: proof })).toBe(true)
