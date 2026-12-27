@@ -10,10 +10,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
+cd deploy/templates
 node --input-type=module - "$site" > "$work/item.json" <<'NODE'
 import { readFileSync } from 'node:fs'
 import { parse } from 'yaml'
-const text = readFileSync('docs/content/templates.yml', 'utf8')
+const text = readFileSync('../../docs/content/templates.yml', 'utf8')
 const item = parse(text).items.find(entry => entry.id === process.argv[2])
 if (!item || item.repository !== 'bx-shef/b24-ui-template-' + item.id) throw new Error('Unknown template')
 console.log(JSON.stringify(item))
