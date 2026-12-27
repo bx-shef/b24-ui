@@ -27,7 +27,7 @@ items:
     deploy:
       vibecode:
         sha: "f08e4e647f58df60e1f6a63c685fecae8b145006"
-        local: {"sha":"f08e4e647f58df60e1f6a63c685fecae8b145006","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485875"}
+        local: {"sha":"f08e4e647f58df60e1f6a63c685fecae8b145006","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996780"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -68,6 +68,7 @@ items:
     deploy:
       vibecode:
         sha: "7246299d8a184161c5f7d0ebd8cd2b4de81aad3b"
+        local: {"sha":"7246299d8a184161c5f7d0ebd8cd2b4de81aad3b","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996812"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -107,7 +108,7 @@ items:
     deploy:
       vibecode:
         sha: "1de96b02cab684aee7f33ef050e297dce34713f0"
-        local: {"sha":"1de96b02cab684aee7f33ef050e297dce34713f0","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485910"}
+        local: {"sha":"1de96b02cab684aee7f33ef050e297dce34713f0","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996922"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -146,7 +147,7 @@ items:
     deploy:
       vibecode:
         sha: "3398aaf6480a19963691efd6a205630deac7a8e4"
-        local: {"sha":"3398aaf6480a19963691efd6a205630deac7a8e4","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485856"}
+        local: {"sha":"3398aaf6480a19963691efd6a205630deac7a8e4","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996729"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -186,7 +187,7 @@ items:
     deploy:
       vibecode:
         sha: "c38e2f5578c473b936a87789cb6a9f5ec9df0bab"
-        local: {"sha":"c38e2f5578c473b936a87789cb6a9f5ec9df0bab","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485853"}
+        local: {"sha":"c38e2f5578c473b936a87789cb6a9f5ec9df0bab","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996811"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -216,6 +217,7 @@ items:
     deploy:
       vibecode:
         sha: "8c15c7516ab448b27e651bdb44163e49d91f40b0"
+        local: {"sha":"8c15c7516ab448b27e651bdb44163e49d91f40b0","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996782"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -260,7 +262,7 @@ items:
     deploy:
       vibecode:
         sha: "05c6b98bbe411d2df919338ad7e5bf3fe338eb79"
-        local: {"sha":"05c6b98bbe411d2df919338ad7e5bf3fe338eb79","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485940"}
+        local: {"sha":"05c6b98bbe411d2df919338ad7e5bf3fe338eb79","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996864"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -290,6 +292,7 @@ items:
     deploy:
       vibecode:
         sha: "7df1a2ed8d88e5a7a1a32fed2d5890971b2ed91a"
+        local: {"sha":"7df1a2ed8d88e5a7a1a32fed2d5890971b2ed91a","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996777"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -323,7 +326,7 @@ items:
     deploy:
       vibecode:
         sha: "54c082d25a0441f69d8fd594b278af874df5f659"
-        local: {"sha":"54c082d25a0441f69d8fd594b278af874df5f659","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485911"}
+        local: {"sha":"54c082d25a0441f69d8fd594b278af874df5f659","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996801"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -358,7 +361,7 @@ items:
     deploy:
       vibecode:
         sha: "422817d8a5616a24bc81421afcfe6870e0874c7d"
-        local: {"sha":"422817d8a5616a24bc81421afcfe6870e0874c7d","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485919"}
+        local: {"sha":"422817d8a5616a24bc81421afcfe6870e0874c7d","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996842"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
@@ -390,7 +393,7 @@ items:
     deploy:
       vibecode:
         sha: "ef041ad88adad16dfc502d9f396fe02d2ef96937"
-        local: {"sha":"ef041ad88adad16dfc502d9f396fe02d2ef96937","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160261627/job/161291485953"}
+        local: {"sha":"ef041ad88adad16dfc502d9f396fe02d2ef96937","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996958"}
         install: "npm ci"
         build: "npm run build"
         archiveRoot: "."
