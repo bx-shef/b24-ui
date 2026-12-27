@@ -9,7 +9,6 @@ const config = useRuntimeConfig()
 const { enabled: chatEnabled, open: chatOpen } = useChat()
 const { track } = useAnalytics()
 const compact = computed(() => chatOpen.value && props.availableWidth > 0 && props.availableWidth < 1024)
-const compactSearch = computed(() => chatOpen.value && props.availableWidth > 0 && props.availableWidth < 1280)
 
 function toggleChat() {
   if (!chatOpen.value) {
@@ -63,11 +62,8 @@ defineShortcuts({
     />
 
     <template #right>
-      <!-- На широком экране — «Поиск» и сочетание клавиш (Ctrl K или ⌘K: B24Kbd показывает нужное по платформе без расхождения при гидрации), на узком — значок.
-           С xl, а не с lg: на 1024 px полная кнопка вместе с меню и переключателем выталкивала GitHub за край (контракт сайтов, #193) -->
-      <B24ContentSearchButton v-if="!compactSearch" class="hidden xl:flex" :collapsed="false" size="sm" />
       <B24Tooltip text="Поиск" :kbds="['meta', 'K']" ignore-non-keyboard-focus>
-        <B24ContentSearchButton :class="[!compactSearch && 'xl:hidden', 'pointer-coarse:min-h-11 pointer-coarse:min-w-11']" />
+        <B24ContentSearchButton class="max-sm:size-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11" />
       </B24Tooltip>
 
       <ClientOnly>
@@ -86,13 +82,12 @@ defineShortcuts({
 
       <div class="hidden sm:flex flex-nowrap flex-row items-center justify-end gap-3">
         <B24Button
-          aria-label="Bitrix24 UI на GitHub"
+          aria-label="bx-shef UI на GitHub"
           class="pointer-coarse:min-h-11 pointer-coarse:min-w-11"
           icon="i-bx24-social-github"
           :to="config.public.gitUrl"
           target="_blank"
-          size="sm"
-          :b24ui="{ baseLine: '[--ui-btn-icon-size:16px]' }"
+          color="air-tertiary-no-accent"
         />
       </div>
     </template>
