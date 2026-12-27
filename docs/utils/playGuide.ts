@@ -42,7 +42,7 @@ export function typographyHeading(tag: string) {
   }
 }
 
-// Evidence for the model, never additional permissions for the patch renderer.
+// Interaction guidance is distinct from metadata about public names.
 export function interactionHint(tag: string) {
   if (legacy.test(tag)) return 'Устаревшая раскладка. Для SidebarLayout рассмотри DashboardGroup, DashboardSidebar и DashboardPanel. Для дочернего элемента сверь замену в его строке usage. Не называй версию удаления. При точечной правке не мигрируй весь экран.'
   if (tag.startsWith('Prose')) return 'Типографика. Учитывай семантику и вложенность Markdown. Не переноси API одноимённого B24-компонента.'
@@ -60,7 +60,7 @@ export function interactionHint(tag: string) {
     case 'B24ContentNavigation': return 'update:modelValue без входного modelValue не подтверждает двустороннюю привязку.'
     case 'B24SelectMenu':
     case 'B24InputMenu': return 'Сверь valueKey с типом значения, одиночный и множественный выбор. Поисковый запрос и выбранное значение хранятся отдельно.'
-    case 'B24PromoModal': return 'Проверь значение title в открывающем теге, не путай required с отсутствующим значением. Произвольные подписи и слушатели не создают кнопки. Для двух статических подписей и локального toast.add заверши аудит одной строкой «Предлагаю перенести обе кнопки в #actions и сохранить уведомление». Проверь фактическое наличие actions или #actions. В слоте #actions собственная B24Button не закрывает окно автоматически. Передай close из слота в обработчик клика. В массиве actions onClick необязателен. Только для массива компонент сам запрашивает закрытие, кроме closeOnClick=false или синхронного preventDefault(). При управляемом open родитель должен принять update:open.'
+    case 'B24PromoModal': return 'Проверь значение title в открывающем теге, не путай required с отсутствующим значением. Произвольные подписи и слушатели не создают кнопки. Проверь фактическое наличие actions или #actions. В слоте #actions собственная B24Button не закрывает окно автоматически. Передай close из слота в обработчик клика. В массиве actions onClick необязателен. Только для массива компонент сам запрашивает закрытие, кроме closeOnClick=false или синхронного preventDefault(). При управляемом open родитель должен принять update:open.'
     case 'B24Modal':
     case 'B24Slideover':
     case 'B24Drawer': return 'Проверь триггер или внешнее управление open, доступное имя, закрытие и возврат фокуса. Не дублируй #content и его части.'

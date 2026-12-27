@@ -12,11 +12,3 @@ export function resolveChatConfig(config: Record<string, unknown>) {
     baseURL: String(config.deepseekBaseUrl ?? '').trim() || 'https://api.deepseek.com'
   }
 }
-
-// Play has its own model policy. The documentation chat keeps its existing model.
-export function resolvePlayConfig(config: Record<string, unknown>) {
-  return {
-    ...resolveChatConfig(config),
-    model: String(config.playModel ?? '').trim() || 'deepseek-v4-pro'
-  }
-}

@@ -1,6 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { libraryPlugin } from './type-libraries'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -26,7 +25,7 @@ const runtime = readFileSync(createRequire(import.meta.url).resolve('vue/dist/vu
 const filename = 'bitrix24-b24ui.vue.js'
 
 const replIcons = Object.fromEntries([
-  'outline-copy', 'outline-circle-check', 'outline-microphone-on', 'outline-stop-l', 'outline-share', 'outline-ai-stars', 'outline-close-chat', 'outline-trashcan', 'outline-complete-task-list'
+  'outline-copy', 'outline-circle-check', 'outline-folder', 'outline-share', 'outline-trashcan', 'outline-complete-task-list'
 ].map((name) => {
   const icon = bx24.icons[name]
   if (!icon) throw new Error(`The bx24 collection is missing ${name}`)
@@ -41,7 +40,6 @@ export default defineConfig({
     __REPL_ICONS__: JSON.stringify(replIcons),
     __GUEST_ASSETS__: JSON.stringify(guestAssets())
   },
-  worker: { plugins: () => [libraryPlugin()] },
   plugins: [
     {
       name: 'play:guest-runtime',
@@ -57,7 +55,6 @@ export default defineConfig({
         })
       }
     },
-    libraryPlugin(),
     vueOverrides(),
     isolatePreview(),
     nativeExpressions(),
