@@ -505,7 +505,7 @@ async function send(question?: string) {
           ? await replayProject(files, run, props.compileReplay, controller.signal)
           : await replay(before, run, props.compileReplay, controller.signal)
         if (!props.synchronized() || props.code !== before || (props.project && projectSnapshot(props.project) !== version) || controller.signal.aborted) throw new Error('Проверку прервали или изменили код. Повторите проверку.')
-        const result = run.action === 'cancel' ? 'Окно закрылось без подтверждения.' : run.action === 'confirm' ? 'Окно закрылось после подтверждения.' : 'После нажатия появился ожидаемый текст.'
+        const result = run.next ? 'Оба нажатия дали ожидаемые результаты по порядку.' : run.action === 'cancel' ? 'Окно закрылось без подтверждения.' : run.action === 'confirm' ? 'Окно закрылось после подтверждения.' : 'После нажатия появился ожидаемый текст.'
         messages.value.push({ user: true, text, local: true }, { user: false, local: true, text: passed ? 'Проверил на отдельной копии. ' + result : 'Действие на копии не дало ожидаемого результата. Проверьте условие и обработчик.' })
         prompt.value = ''
       } catch (cause) {
@@ -527,8 +527,8 @@ async function send(question?: string) {
         return
       }
     }
-    if (!question && (/^проверь\s+кнопку/iu.test(text) || (/провер/iu.test(text) && privateRequest(text)))) {
-      error.value = 'Запрос не отправлен. Напишите «Проверь отмену», «Проверь подтверждение» или «Проверь кнопку «Показать»: Весна».'
+    if (!question && (/^проверь\s+кнопку/iu.test(text) || /^(?:проверь|проверить)\s+(?:(?:обе|две|2)\s+)?кнопки(?:\s*[«“"]|.*→)/iu.test(text) || (/провер/iu.test(text) && privateRequest(text)))) {
+      error.value = 'Запрос не отправлен. Напишите «Проверь отмену», «Проверь подтверждение» или «Проверь кнопку «Показать»: Весна». Для двух шагов — «Проверь кнопки «Добавить»: 1 → «Сбросить»: 0».'
       return
     }
     if (!question && operation.value !== undefined && !localAction) {

@@ -8,6 +8,10 @@ import { confirmationSource } from '../../../docs/shared/playConfirmation'
 export function replayRequest(text: string) {
   if (/^проверь отмену[.!]?$/iu.test(text)) return { action: 'cancel' }
   if (/^проверь подтверждение[.!]?$/iu.test(text)) return { action: 'confirm' }
+  const pair = /^проверь кнопки «([^»]{1,80})»\s*:([^→\n]{1,102})→\s*«([^»]{1,80})»\s*:\s*(.{1,100})$/iu.exec(text)
+  if (pair && pair[1] !== pair[3] && pair[2]!.trim() && pair[4]!.trim()) {
+    return { action: 'button', label: pair[1], expected: pair[2]!.trim(), next: { label: pair[3]!, expected: pair[4]!.trim() } }
+  }
   const button = /^проверь кнопку «([^»]{1,80})»\s*:\s*(.{1,100})$/iu.exec(text)
   if (button) return { action: 'button', label: button[1], expected: button[2] }
 }
@@ -47,6 +51,19 @@ async function exercise(kind: string, action: string, expected: string, port: Me
   const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
   const dialog = () => document.querySelector('[role="dialog"],[role="alertdialog"]')
   const status = () => document.querySelector('[role="status"]')?.textContent?.trim()
+  if (kind === 'sequence') {
+    const steps: { label: string, expected: string }[] = JSON.parse(expected)
+    for (const step of steps) {
+      const buttons = Array.from(document.querySelectorAll('button')).filter(b => b.textContent?.trim() === step.label)
+      const button = buttons[0]
+      const result = () => document.querySelector('p')?.textContent?.trim()
+      if (buttons.length !== 1 || !button || button.disabled || dialog() || result() === step.expected) return port.postMessage(0)
+      button.click()
+      await wait(450)
+      if (result() !== step.expected) return port.postMessage(0)
+    }
+    return port.postMessage(1)
+  }
   const trigger = document.querySelector('button')
   if (!trigger || trigger.disabled || dialog() || (kind !== 'project' && status())) return port.postMessage(0)
   const resultText = () => document.querySelector(kind === 'card' ? '[role="status"] p' : 'p')?.textContent?.trim()
@@ -77,6 +94,7 @@ async function exercise(kind: string, action: string, expected: string, port: Me
 }
 
 export async function replay(source: string, task: Request, compile: (source: string) => Promise<string>, signal: AbortSignal) {
+  if (task.next) throw new Error('Для двух шагов нужен проект с дочерним компонентом.')
   const kind = replayKind(source, task)
   if (!kind) throw new Error('Не запускал действие. Поддерживаются три примера подтверждения B24Modal, созданные Play подтверждения и простая кнопка с ref(false) и v-if.')
   let instrumented = source.trim()
@@ -90,8 +108,12 @@ export async function replay(source: string, task: Request, compile: (source: st
 
 export async function replayProject(files: Record<string, string>, task: Request, compile: (source: string, name?: string) => Promise<string>, signal: AbortSignal) {
   if (!task.label || task.action !== 'button') throw new Error('Укажите кнопку и ожидаемый результат.')
-  const snapshot = replayFiles(files, task.label)
+  const snapshot = replayFiles(files, task.label, task.next?.label)
   const js = await compileReplayFiles(snapshot, compile)
+  if (task.next) {
+    const expected = JSON.stringify([{ label: task.label, expected: task.expected }, task.next])
+    return runFrame(js, 'sequence', { ...task, expected }, signal)
+  }
   return runFrame(js, 'project', task, signal)
 }
 

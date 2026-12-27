@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { rememberExport, inspectBackup } from '../localBackup'
 import { projectZip } from '../../../../docs/app/utils/playZip'
 import { type Batch, checkedSnapshot } from '../playBatch'
 import { difference } from '../playEditor'
@@ -16,6 +17,8 @@ const props = defineProps<{
 const open = ref(false)
 const error = ref('')
 const preview = ref<Record<string, string>>()
+const recovery = ref<Batch>()
+const notice = ref('')
 const loading = ref(false)
 const editing = ref<string>()
 const filename = ref('')
@@ -25,6 +28,8 @@ let revision = 0
 
 function reset() {
   revision++
+  recovery.value = undefined
+  notice.value = ''
   preview.value = undefined
   editing.value = undefined
   pending.value = undefined
@@ -71,7 +76,7 @@ async function confirmChange() {
   }
 }
 
-function download(zip = false) {
+async function download(zip = false) {
   reset()
   try {
     const content = props.serialize()
@@ -86,6 +91,18 @@ function download(zip = false) {
     link.download = zip ? 'play-project.zip' : 'play-project.json'
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
     link.click()
+    if (!zip) {
+      const current = revision
+      loading.value = true
+      try {
+        await rememberExport(bytes)
+        if (current === revision) notice.value = 'Копию можно восстановить в этом браузере.'
+      } catch {
+        if (current === revision) notice.value = 'Отпечаток не сохранён. Копия будет доступна только для чтения.'
+      } finally {
+        if (current === revision) loading.value = false
+      }
+    }
   } catch {
     error.value = 'Не удалось сохранить проект. Проверьте размер, имена файлов, синтаксис и импорты.'
   }
@@ -104,12 +121,33 @@ async function inspect(event: Event) {
   const current = revision
   loading.value = true
   try {
-    const snapshot = checkedSnapshot(props.files)
+    const json = file.name.endsWith('.json')
+    let snapshot: string | undefined
+    try {
+      snapshot = checkedSnapshot(props.files)
+    } catch {
+      if (!json) throw new Error('Проверьте текущий проект.')
+    }
     const bytes = new Uint8Array(await file.arrayBuffer())
     if (current !== revision) return
+    if (!snapshot) {
+      preview.value = readDocument(bytes)
+      notice.value = 'Только просмотр. Проверьте размер и состав текущего проекта перед восстановлением.'
+      return
+    }
     if (snapshot !== checkedSnapshot(props.files)) throw new Error('Проект изменился.')
-    if (file.name.endsWith('.json')) preview.value = readDocument(bytes)
-    else propose({ kind: 'create', name: file.name, source: new TextDecoder('utf-8', { fatal: true }).decode(bytes) })
+    if (json) {
+      preview.value = readDocument(bytes)
+      const result = await inspectBackup(bytes, props.files)
+      if (current !== revision) return
+      if (snapshot !== checkedSnapshot(props.files)) throw new Error('Проект изменился.')
+      recovery.value = result.batch
+      notice.value = result.identical
+        ? 'Файлы совпадают с текущим проектом.'
+        : result.batch
+          ? 'Найдена копия из этого браузера. Проверьте код перед запуском.'
+          : 'Отпечаток не найден. Файлы доступны только для чтения.'
+    } else propose({ kind: 'create', name: file.name, source: new TextDecoder('utf-8', { fatal: true }).decode(bytes) })
   } catch {
     if (current === revision) error.value = 'Проверьте формат файла и повторите выбор.'
   } finally {
@@ -133,7 +171,7 @@ async function inspect(event: Event) {
         <template v-if="pending">
           <p>Проверьте изменения. Пример перезапустится. Добавляйте только свои доверенные исходники. Код может обращаться к сети.</p>
           <details v-for="change in pending.batch.edits" :key="change.name" open>
-            <summary class="cursor-pointer break-all">{{ change.name }}</summary>
+            <summary class="cursor-pointer break-all">{{ change.name }} · {{ pending.undo ? 'Отменить' : change.query }}</summary>
             <pre class="max-h-48 overflow-auto text-sm whitespace-pre-wrap break-all select-text">{{ pending.undo ? difference(change.after, change.before) : difference(change.before, change.after) }}</pre>
           </details>
           <div class="flex gap-2">
@@ -179,17 +217,19 @@ async function inspect(event: Event) {
             Добавить .vue, .ts или проверить play-project.json
             <input type="file" accept=".vue,.ts,.json,application/json" class="max-w-full" :disabled="loading" @change="inspect">
           </label>
-          <p class="text-sm">JSON доступен только для просмотра. Новый файл попадёт в ссылку после подтверждения. До 8 файлов и 32 000 байт на проект.</p>
+          <p class="text-sm">Восстановить можно последние 20 неизменённых JSON из этого браузера. При скачивании сохраняется только отпечаток. Новый файл попадёт в ссылку после подтверждения. До 8 файлов и 32 000 байт на проект.</p>
           <div class="flex flex-wrap gap-2">
             <B24Button color="air-secondary" :disabled="loading" label="Скачать проект в JSON" @click="download()" />
             <B24Button color="air-secondary" :disabled="loading" label="Скачать ZIP" @click="download(true)" />
           </div>
+          <p v-if="notice" role="status">{{ notice }}</p>
           <template v-if="preview">
-            <p role="status">Файлов в документе — {{ Object.keys(preview).length }}. Безопасность кода не проверена.</p>
+            <p>Файлов в документе — {{ Object.keys(preview).length }}. Безопасность кода не проверена.</p>
             <details v-for="(source, name) in preview" :key="name">
               <summary class="cursor-pointer break-all">{{ name }}</summary>
               <pre class="text-sm whitespace-pre-wrap break-all select-text">{{ source }}</pre>
             </details>
+            <B24Button v-if="recovery" label="Сравнить и восстановить" :disabled="loading" @click="pending = { batch: recovery, target: 'App.vue', undo: false }" />
           </template>
         </template>
         <p v-if="error" role="alert">{{ error }}</p>
