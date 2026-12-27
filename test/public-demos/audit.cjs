@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core')
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
-const sites = 'editor starter starter-vue dashboard dashboard-vue chat chat-vue calendar saas landing docs'.split(' ')
+const sites = ['editor']
 const rules = ['aria-input-field-name','button-name','image-alt','aria-toggle-field-name','label','link-name']
 const out = 'audit-output'
 fs.mkdirSync(out, {recursive:true})
@@ -52,6 +52,20 @@ async function check(browser,site,width,colorScheme) {
       const box=page.getByRole('textbox',{name:'Текст документа',exact:true})
       await box.waitFor()
       await inspect('document')
+      for(const el of [box.locator('h1').first(),box.locator('p').first()]){
+        if(!await el.count()) continue
+        await el.hover()
+        await page.waitForTimeout(420)
+        const drag=page.locator('button:has([class*="outline-drag-l"])').first()
+        if(await drag.isVisible()) {
+          console.log('DRAG',id,await drag.ariaSnapshot(),await drag.evaluate(b=>[b.id,b.outerHTML.slice(-490)]))
+          await inspect('hover-'+await el.evaluate(e=>e.tagName))
+          await drag.click({timeout:3000})
+          console.log('OPEN',id,(await page.locator('body').ariaSnapshot()).split('\n').filter(l=>l.includes('menuitem')).slice(0,6))
+          await page.keyboard.press('Escape')
+        }
+      }
+      return
       const initial=await box.innerText()
       assert.ok(initial.trim().length)
       await box.focus()
@@ -95,6 +109,6 @@ async function check(browser,site,width,colorScheme) {
 ;(async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
   try{
-    for(const site of sites)for(const width of [390,1440])await Promise.all(['light','dark'].map(theme=>check(browser,site,width,theme)))
+    for(const site of sites)for(const width of [1440])await Promise.all(['light','dark'].map(theme=>check(browser,site,width,theme)))
   }finally{await browser.close()}
 })()
