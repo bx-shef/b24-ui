@@ -12,7 +12,7 @@ export default {
     wrapper: 'flex flex-col min-h-0 min-w-0 w-full wrap-anywhere text-start',
     title: 'text-label text-3xl font-bold leading-tight max-md:text-2xl',
     subtitle: 'mt-1 text-label text-lg font-medium leading-snug',
-    body: 'mt-4 min-h-11 overflow-y-auto text-description text-base leading-relaxed',
+    body: 'mt-4 min-h-[1lh] overflow-y-auto text-description text-base leading-relaxed',
     footer: 'shrink-0 px-4 py-4 sm:px-6 sm:py-6',
     actions: [
       'w-full flex flex-wrap justify-end gap-3 *:max-w-full pointer-coarse:*:min-h-11',
@@ -27,6 +27,7 @@ export default {
   },
   variants: {
     useFooter: {
+      true: { contentWrapper: 'min-h-32' },
       false: { panelBody: 'pb-4 sm:pb-6' }
     },
     size: {
@@ -40,13 +41,17 @@ export default {
       top: { root: 'flex-col gap-2' }
     },
     character: {
-      false: { root: 'gap-0' }
+      false: { root: 'gap-0 pointer-coarse:pt-14' }
     },
     animation: {
       true: {
         cornflower: 'motion-safe:animate-[promo-cornflower_3.6s_ease-in-out]',
         petal: 'motion-safe:animate-[promo-petal_2.6s_ease-in-out_backwards]'
       }
+    },
+    scrollable: {
+      true: { contentWrapper: 'flex-none overflow-visible', panelBody: 'flex-none overflow-visible' },
+      false: { content: 'overflow-y-auto' }
     },
     scrollbarThin: {
       true: { body: 'scrollbar-thin' }
@@ -62,7 +67,6 @@ export default {
         character: 'w-40'
       },
       false: {
-        content: 'max-h-[calc(100dvh-4rem)] overflow-hidden',
         root: 'sm:px-10',
         footer: 'sm:px-10'
       }

@@ -151,7 +151,6 @@ const panelProps = useForwardProps(computed(() => {
   return {
     portal: props.portal,
     title: props.title,
-    description: slots.body || slots.content ? undefined : props.description,
     class: props.class,
     dismissible: options?.dismissible ?? props.dismissible,
     overlayBlur: options?.overlayBlur ?? props.overlayBlur,
@@ -188,9 +187,15 @@ useResizeObserver([body, message], () => {
 const stacked = computed(() => isDrawer.value || mobile.value)
 const position = computed(() => stacked.value ? 'top' : props.characterPosition ?? (props.orientation === 'vertical' ? 'top' : 'end'))
 
+// Slot presence can change without a reactive prop change.
+function hasFooter() {
+  return !slots.content && !!(slots.actions || props.actions?.length)
+}
+
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal || {}) })({
   mobile: stacked.value,
+  scrollable: isDrawer.value ? undefined : !!scrollable.value,
   size: props.size,
   characterPosition: position.value,
   character: props.character,
@@ -206,17 +211,18 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
     :open="mounted && open"
     close
     v-bind="panelProps"
+    :description="slots.body || slots.content ? undefined : props.description"
     :b24ui="{
       overlay: b24ui.overlay({ class: props.b24ui?.overlay }),
       handle: b24ui.handle({ class: props.b24ui?.handle }),
       footer: b24ui.footer({ class: props.b24ui?.footer }),
-      contentWrapper: b24ui.contentWrapper({ class: props.b24ui?.contentWrapper }),
+      contentWrapper: b24ui.contentWrapper({ useFooter: hasFooter(), class: props.b24ui?.contentWrapper }),
       content: b24ui.content({ class: props.b24ui?.content }),
       container: b24ui.container({ class: props.b24ui?.container }),
       header: b24ui.header({ class: props.b24ui?.header }),
       wrapper: b24ui.headerWrapper({ class: props.b24ui?.headerWrapper }),
       close: b24ui.close({ class: props.b24ui?.close }),
-      body: b24ui.panelBody({ useFooter: !slots.content && !!(slots.actions || props.actions?.length), class: props.b24ui?.panelBody })
+      body: b24ui.panelBody({ useFooter: hasFooter(), class: props.b24ui?.panelBody })
     }"
     @update:open="open = $event"
     @close:prevent="emits('close:prevent')"
@@ -286,7 +292,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
       </div>
     </template>
 
-    <template v-if="!slots.content && (slots.actions || props.actions?.length)" #footer>
+    <template v-if="hasFooter()" #footer>
       <div data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
         <slot name="actions" :close="close">
           <B24Button

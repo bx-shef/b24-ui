@@ -396,6 +396,29 @@ describe('PromoModal', () => {
     expect(new Set(ids).size).toBe(2)
   })
 
+  it('updates the accessible description as a conditional body appears and disappears', async () => {
+    const custom = ref(false)
+    const Host = defineComponent(() => () => h(PromoModal, props, custom.value ? { body: () => 'New body' } : {}))
+    const wrapper = await mountSuspended(Host)
+    const panel = wrapper.getComponent(Modal)
+    expect(panel.props('description')).toBe(props.description)
+    custom.value = true
+    await nextTick()
+    expect(panel.props('description')).toBeUndefined()
+    custom.value = false
+    await nextTick()
+    expect(panel.props('description')).toBe(props.description)
+  })
+
+  it('allows the whole panel to grow in scrollable mode and reserves reading space otherwise', async () => {
+    const wrapper = await mountSuspended(PromoModal, { props: { ...props, modal: { scrollable: true } } })
+    expect(wrapper.get('[data-slot="contentWrapper"]').classes()).toContain('flex-none')
+    expect(wrapper.get('[role="dialog"]').attributes('class')).not.toContain('max-h-[calc(100dvh-4rem)]')
+    const fixed = await mountSuspended(PromoModal, { props })
+    expect(fixed.get('[data-slot="contentWrapper"]').classes()).toContain('min-h-32')
+    expect(fixed.get('[role="dialog"]').attributes('class')).toContain('overflow-y-auto')
+  })
+
   it('settles a programmatic opening and unmounts the panel on leave', async () => {
     const Host = defineComponent(() => {
       const overlay = useOverlay()
