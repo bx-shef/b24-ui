@@ -41,10 +41,11 @@ defineShortcuts({
     mode="drawer"
     class="bg-(--ui-color-accent-soft-element-violet)/40 dark:bg-(--ui-color-copilot-bg-content-3)/40 backdrop-blur-md"
     :b24ui="{
-      container: compact ? 'h-auto' : 'lg:ps-10.5 h-auto',
-      right: 'gap-1 sm:gap-3',
+      container: ['h-auto max-sm:gap-1', !compact && 'lg:ps-10.5'],
+      left: 'max-sm:gap-1',
+      right: 'gap-1 max-[360px]:gap-0 sm:gap-3 max-sm:-me-3',
       center: compact ? 'lg:hidden' : undefined,
-      toggle: compact ? 'lg:inline-flex' : undefined,
+      toggle: ['max-sm:size-11 max-sm:-ms-3', compact && 'lg:inline-flex'],
       content: compact ? 'lg:flex' : undefined,
       overlay: compact ? 'lg:block' : undefined
     }"
@@ -81,7 +82,7 @@ defineShortcuts({
         </B24Tooltip>
       </ClientOnly>
 
-      <B24ColorModeButton class="pointer-coarse:min-h-11 pointer-coarse:min-w-11" />
+      <B24ColorModeButton class="max-sm:size-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11" />
 
       <div class="hidden sm:flex flex-nowrap flex-row items-center justify-end gap-3">
         <B24Button
