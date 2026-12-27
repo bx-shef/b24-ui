@@ -6,6 +6,17 @@ import PageSection from '../../src/runtime/components/PageSection.vue'
 import Bitrix24Icon from '@bitrix24/b24icons-vue/common-b24/Bitrix24Icon'
 
 describe('PageSection', () => {
+  it('spaces a description only when a title precedes it and respects the slot override', async () => {
+    const wrapper = await mountSuspended(PageSection, { props: { description: 'Summary' } })
+    const description = () => wrapper.get('[data-slot="description"]').classes()
+    expect(description()).not.toContain('mt-3')
+    await wrapper.setProps({ title: 'Title' })
+    expect(description()).toContain('mt-3')
+    await wrapper.setProps({ b24ui: { description: 'mt-2' } })
+    expect(description()).toContain('mt-2')
+    expect(description()).not.toContain('mt-3')
+  })
+
   renderEach(PageSection, [
     // Props
     ['with as', { props: { as: 'div' } }],

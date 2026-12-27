@@ -9,8 +9,8 @@ export default {
     wrapper: '',
     leading: 'inline-flex items-center justify-center',
     leadingIcon: 'size-5 shrink-0 text-(--ui-color-accent-main-primary)',
-    title: 'text-(length:--ui-font-size-md) text-pretty font-(--ui-font-weight-semi-bold) text-legend',
-    description: 'text-(length:--ui-font-size-sm) text-pretty text-description'
+    title: 'text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-(--ui-font-weight-semi-bold) text-label',
+    description: 'text-(length:--ui-font-size-md) text-pretty wrap-anywhere text-description'
   },
   variants: {
     orientation: {

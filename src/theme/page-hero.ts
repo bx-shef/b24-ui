@@ -12,11 +12,11 @@
 export default {
   slots: {
     root: 'relative isolate',
-    container: 'flex flex-col lg:grid py-8 sm:py-12 lg:py-16 gap-8 sm:gap-16',
+    container: 'flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16',
     wrapper: '',
     header: '',
     headline: 'mb-4',
-    title: 'text-7xl sm:text-9xl text-pretty tracking-tight font-(--ui-font-weight-bold) text-label',
+    title: 'text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label',
     description: 'text-(length:--ui-font-size-2xl) sm:text-(length:--ui-font-size-3xl)/8 text-description',
     body: 'mt-10',
     footer: 'mt-10',

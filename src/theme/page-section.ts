@@ -6,13 +6,13 @@
 export default {
   slots: {
     root: 'relative isolate',
-    container: 'flex flex-col lg:grid py-8 sm:py-12 lg:py-16 gap-8 sm:gap-16',
+    container: 'flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16',
     wrapper: '',
     header: '',
     leading: 'flex items-center mb-6',
     leadingIcon: 'size-10 shrink-0 text-(--ui-color-accent-main-primary)',
     headline: 'mb-3',
-    title: 'text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty tracking-tight font-(--ui-font-weight-bold) text-label',
+    title: 'text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label',
     description: 'text-(length:--ui-font-size-md) sm:text-(length:--ui-font-size-lg) text-description',
     body: 'mt-8',
     features: 'grid',
@@ -48,7 +48,7 @@ export default {
     },
     title: {
       true: {
-        description: 'mt-6'
+        description: 'mt-3'
       }
     },
     description: {
