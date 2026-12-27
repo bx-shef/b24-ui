@@ -10,14 +10,24 @@ import PlayLinkError from './components/PlayLinkError.vue'
 import App from './App.vue'
 import ProjectEntry from './components/ProjectEntry.vue'
 import { gitProject } from './gitProject'
-import LivePlay from './components/LivePlay.vue'
 
 declare const __REPL_ICONS__: Record<string, Parameters<typeof addIcon>[1]>
 
 for (const [name, icon] of Object.entries(__REPL_ICONS__)) addIcon(`bx24:${name}`, icon)
 
 async function start(): Promise<ReturnType<typeof createApp>> {
-  if (new URLSearchParams(location.search).get('studio') === 'company') return createApp(LivePlay)
+  if (new URLSearchParams(location.search).get('studio') === 'company') {
+    const url = new URL(location.href)
+    try {
+      const { companyLink } = await import('./companyLink')
+      if (location.href !== url.href) return start()
+      url.hash = companyLink(url.hash)
+      url.searchParams.delete('studio')
+      history.replaceState({}, '', url)
+    } catch {
+      return createApp(PlayLinkError)
+    }
+  }
   const hash = location.hash
   if (hash.startsWith('#github/')) {
     try {
@@ -39,7 +49,6 @@ async function start(): Promise<ReturnType<typeof createApp>> {
 
 void start().then((app) => {
   app.use(b24UiPlugin).mount('#app')
-  if (new URLSearchParams(location.search).get('studio') === 'company') return
   // Internal saves use replaceState. A new fragment from the address bar
   // needs a fresh trust decision before mounting a different project.
   window.addEventListener('hashchange', (event) => {

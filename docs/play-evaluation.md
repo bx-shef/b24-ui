@@ -1,5 +1,7 @@
 # Оценка Play AI
 
+> Архив AI Play. Действующий [план MCP и Skills](agent-design.md). В Play остаётся ручной редактор.
+
 [План](play-roadmap.md) · [Как запускать](play-ai.md#проверка-сценариев-air) · [Матрица](quality-matrix.md)
 
 ## Условия

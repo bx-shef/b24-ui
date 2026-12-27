@@ -2,6 +2,7 @@ import { defineMcpTool } from '@nuxtjs/mcp-toolkit/server'
 import { z } from 'zod'
 import { uiMeta } from '~~/server/utils/knowledge'
 import { strictInput } from '~~/server/utils/mcpInput'
+import { airFacts } from '~~/utils/air'
 import { airPattern } from '~~/server/utils/airLibrary'
 
 export default defineMcpTool({
@@ -19,8 +20,9 @@ export default defineMcpTool({
   inputExamples: [
     { pattern: 'sidepanel' }
   ],
-  async handler({ pattern }) {
-    const { title, composition, contract, sources } = airPattern(pattern)
-    return { ...uiMeta(), title, composition, contract, sources }
+  async handler({ pattern }, extra) {
+    const { title, composition, contract, sources, components, tasks, checks } = airPattern(pattern)
+    if (extra?.requestId === undefined) return { ...uiMeta(), title, composition, contract, sources }
+    return { ...uiMeta(), title, composition, contract, sources, components, tasks, checks, notes: airFacts(components) }
   }
 })

@@ -11,13 +11,15 @@
         "references/patterns/catalog.md",
         "references/patterns/company.md",
         "references/patterns/composer.md",
+        "references/patterns/confirmation.md",
         "references/patterns/directory.md",
         "references/patterns/limits.md",
         "references/patterns/promo.md",
         "references/patterns/roles.md",
         "references/patterns/scenarios.md",
         "references/patterns/sidepanel.md",
-        "references/patterns/voice.md"
+        "references/patterns/voice.md",
+        "references/tasks.md"
       ]
     },
     {
