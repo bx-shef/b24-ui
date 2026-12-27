@@ -29,7 +29,7 @@ catalog:
   '@ai-sdk/vue': ^4.0.205
   '@bitrix24/b24icons-vue': ^2.0.7
   '@bxshefby/b24ui-nuxt': 'workspace:*'
-  '@bxshefby/icons-json': ^0.7.1
+  '@bxshefby/icons-json': ^0.7.2
   '@comark/plugin-shiki': ^0.10.1
   '@comark/vue': ^0.10.1
   '@conventional-commits/parser': 0.4.1
@@ -296,6 +296,6 @@ allowBuilds:
 # Свой пакет линейки (bx-shef/b24-icons, публикация из CI с provenance): ждать сутки после выпуска не нужно.
 # Точная версия — при обновлении @bxshefby/icons-json запись меняется вместе с catalog.
 minimumReleaseAgeExclude:
-  - '@bxshefby/icons-json@0.7.1'
+  - '@bxshefby/icons-json@0.7.2'
 # tar 8.0.5 вышел 2026-12-02 и закрывает high-уязвимости 7.x; ждать сутки — держать CI красным.
   - tar@8.0.5
