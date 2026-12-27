@@ -21,10 +21,13 @@ try {
     hasTouch: true,
     isMobile: true
   })
+  await page.route('**/api/ai/status', route => route.fulfill({ json: { enabled: true } }))
   await page.goto(new URL('/docs/components/button/', site).href)
   const banner = page.locator('[data-banner-id="banner-promo-modal-release"]')
   const link = banner.getByRole('link', { name: 'Попробовать' })
   await link.waitFor()
+  const header = page.locator('header').filter({ has: page.locator('[data-slot="toggle"]') }).first()
+  await header.getByRole('button', { name: 'Спросить AI' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
 
   const button = await link.boundingBox()
@@ -32,6 +35,22 @@ try {
   assert.equal(button.height, 24, 'Действие баннера должно сохранять штатный размер xs')
   assert.ok(button.y - bar.y >= 8 && bar.y + bar.height - button.y - button.height >= 8,
     'Кнопка слишком близко к краям баннера')
+
+  const title = banner.locator('[data-slot="title"]')
+  const toggle = header.locator('[data-slot="toggle"]')
+  const logo = header.getByRole('link', { name: 'bx-shef UI' })
+  const version = header.getByText(/^v\d+\.\d+\.\d+/).first()
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 640 })
+    assert.ok(await title.evaluate(el => el.scrollWidth <= el.clientWidth), 'Заголовок обрезан')
+    const icon = await banner.locator('[data-slot="icon"]').boundingBox()
+    const menu = await toggle.boundingBox()
+    const brand = await logo.boundingBox()
+    const badge = await version.boundingBox()
+    assert.equal(menu.x + menu.width / 2, icon.x + icon.width / 2)
+    assert.equal(brand.x, (await title.boundingBox()).x)
+    assert.ok(Math.abs(brand.y + brand.height / 2 - badge.y - badge.height / 2) <= 1, 'Версия на другой строке')
+  }
 
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme })
@@ -45,7 +64,8 @@ try {
     assert.ok(contrast >= 4.5, `${colorScheme}: контраст подписи ${contrast.toFixed(2)}:1`)
   }
 
-  await link.tap()
+  const target = await link.boundingBox()
+  await page.touchscreen.tap(target.x + target.width / 2, target.y + target.height / 2 - 21)
   await page.waitForURL(new URL('/#promo-modal', site).href)
 } finally {
   await browser.close()
