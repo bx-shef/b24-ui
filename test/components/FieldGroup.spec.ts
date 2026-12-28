@@ -18,14 +18,10 @@ describe('FieldGroup', () => {
     })
     const wrapper = await mountSuspended(FieldGroup, {
       props: { size: 'lg' },
-      slots: {
-        default: {
-          components: { B24Select, B24SelectMenu, Probe },
-          template: `<${control}><template #leading><Probe /></template></${control}>`
-        }
-      }
+      global: { components: { B24Select, B24SelectMenu, Probe } },
+      slots: { default: `<${control}><template #leading><Probe /></template><Probe /><template #trailing><Probe /></template></${control}>` }
     })
-    expect(wrapper.get('[data-probe]').text()).toBe('')
+    expect(wrapper.findAll('[data-probe]').map(probe => probe.text())).toEqual(['', '', ''])
   })
 
   const sizes = Object.keys(buttonTheme.variants.size) as any

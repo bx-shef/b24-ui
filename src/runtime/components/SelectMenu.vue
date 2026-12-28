@@ -727,6 +727,17 @@ const listboxId = `select-menu-listbox-${selectMenuId}`
 
 const comboboxRootRef = useTemplateRef('comboboxRootRef')
 
+// A programmatic search bypasses Reka's input handler. Restore a lost
+// highlight without moving one that survived the filter.
+watch(searchTerm, async () => {
+  if (props.virtualize || props.ignoreFilter || !comboboxRootRef.value?.highlightedElement) return
+
+  await nextTick()
+  if (!comboboxRootRef.value?.highlightedElement && triggerRef.value?.$el?.getAttribute('aria-expanded') === 'true') {
+    comboboxRootRef.value?.highlightFirstItem?.()
+  }
+})
+
 // reka-ui only re-highlights the first item when the list goes from empty to non-empty.
 // With `create-item`, the create item is always registered so the count never drops to 0,
 // leaving the highlight stale when async `items` load. Re-highlight when items change while open.

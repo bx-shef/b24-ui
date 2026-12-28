@@ -313,6 +313,7 @@ async function onSubmitWrapper(payload: Event) {
 
   const event = payload as FormSubmitEvent<FormData<S, T>>
 
+  let errorEvent: FormErrorEvent | undefined
   try {
     event.data = await _validate({ nested: true, transform: props.transform })
     await props.onSubmit?.(event)
@@ -322,18 +323,18 @@ async function onSubmitWrapper(payload: Event) {
       throw error
     }
 
-    const errorEvent: FormErrorEvent = {
+    errorEvent = {
       ...event,
       errors: error.errors
     }
-    // Error handlers may immediately focus the first invalid field.
-    if (loading.value) {
-      loading.value = false
-      await nextTick()
-    }
-    emits('error', errorEvent)
   } finally {
     loading.value = false
+  }
+
+  if (errorEvent) {
+    // Error handlers may immediately focus the first invalid field.
+    await nextTick()
+    emits('error', errorEvent)
   }
 }
 

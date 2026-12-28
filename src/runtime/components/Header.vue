@@ -107,7 +107,7 @@ const [DefineToggleTemplate, ReuseToggleTemplate] = createReusableTemplate()
 
 const ariaLabel = computed(() => {
   const slotText = slots.title && getSlotChildrenText(slots.title())
-  return (slotText || props.title)?.trim() || 'Bitrix24 UI'
+  return slotText?.trim() || props.title?.trim() || 'Bitrix24 UI'
 })
 
 // Observe the menu itself: its theme can hide it at a custom breakpoint.
