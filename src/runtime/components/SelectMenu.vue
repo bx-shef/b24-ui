@@ -439,7 +439,7 @@ const filteredGroups = computed(() => {
       isStructural: (item: SelectMenuItem) => isSelectItem(item) && !!item.type && ['label', 'separator'].includes(item.type)
     })
     return { groupIndex, rows: rows ?? [] }
-  }).filter(group => group.rows.length)
+  }).filter(group => !term || group.rows.length)
 })
 const filteredItems = computed(() => filteredGroups.value.flatMap(group => group.rows))
 
