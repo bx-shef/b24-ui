@@ -91,7 +91,7 @@ function reorder(key: FieldKey, delta: number) {
       >
         <slot name="presets" :draft="draft" :select="panel.select" :persisted-preset="persistedPreset" />
       </div>
-      <div class="min-w-0 space-y-[11px]" :class="!narrow && 'overflow-y-auto overscroll-contain px-6 pt-6 pb-2'">
+      <div class="min-w-0 space-y-[7px]" :class="!narrow && 'overflow-y-auto overscroll-contain px-6 pt-6 pb-2'">
         <B24Input
           v-if="narrow"
           v-model="search"

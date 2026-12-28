@@ -1,6 +1,7 @@
 ---
 title: EntitySelector
 description: Асинхронный выбор связанных объектов в черновике фильтра.
+category: form
 ---
 
 ## Использование

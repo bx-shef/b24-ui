@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { FilterPreset, FilterSnapshot, PresetScope } from '../types/filter'
+import { builtInIcons } from '../dictionary/built-in-icons'
+import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 import B24DropdownMenu from './DropdownMenu.vue'
 import B24Icon from './Icon.vue'
@@ -119,7 +121,7 @@ function confirm() {
 </script>
 
 <template>
-  <section data-slot="presets" class="flex h-full min-w-0 flex-col gap-1 rounded-lg bg-(--ui-color-base-5) p-2" aria-label="Сохранённые фильтры" :aria-busy="loading">
+  <section data-slot="presets" class="flex h-full min-w-0 flex-col gap-1" aria-label="Сохранённые фильтры" :aria-busy="loading">
     <p v-if="loading" role="status">
       Загрузка…
     </p>
@@ -148,7 +150,7 @@ function confirm() {
         @keydown.alt.up.stop.prevent="move(p, index - 1)"
         @keydown.alt.down.stop.prevent="move(p, index + 1)"
       >
-        <B24Icon v-if="managing && p.scope.kind === 'personal' && p.permissions.edit" name="i-bx24-outline-drag-l" class="size-4 shrink-0 cursor-grab text-muted" title="Потяните, чтобы изменить порядок" aria-hidden="true" />
+        <B24Icon v-if="managing && p.scope.kind === 'personal' && p.permissions.edit" :name="icons.drag" class="size-4 shrink-0 cursor-grab text-muted" title="Потяните, чтобы изменить порядок" aria-hidden="true" />
         <B24Button
           size="lg"
           class="min-w-0 flex-1"
@@ -160,19 +162,19 @@ function confirm() {
           :disabled="blocked || !!mode"
           @click="emit('select', p)"
         >
-          <span class="truncate text-sm" :class="draft.presetId === p.id ? 'font-medium' : 'font-normal'">{{ p.name }}</span>
+          <span class="truncate text-sm" :class="draft.presetId === p.id ? 'font-medium text-(--ui-color-accent-main-primary)' : 'font-normal text-description'">{{ p.name }}</span>
         </B24Button>
         <span v-if="p.pinned && !managing" class="inline-flex shrink-0 text-muted" role="img" aria-label="Закреплён" title="Закреплён">
-          <B24Icon name="i-bx24-outline-pin" class="size-4" aria-hidden="true" />
+          <B24Icon :name="builtInIcons.pin" class="size-4" aria-hidden="true" />
         </span>
         <span v-if="p.isDefault && (!managing || p.scope.kind !== 'personal')" class="inline-flex shrink-0 text-muted" role="img" aria-label="По умолчанию" title="По умолчанию">
-          <B24Icon name="i-bx24-outline-check-l" class="size-4" aria-hidden="true" />
+          <B24Icon :name="icons.check" class="size-4" aria-hidden="true" />
         </span>
         <div v-if="managing && p.scope.kind === 'personal'" class="ms-auto flex flex-wrap items-center">
           <B24Button
             size="sm"
             :color="p.isDefault ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
-            icon="i-bx24-outline-pin"
+            :icon="builtInIcons.pin"
             :aria-pressed="!!p.isDefault"
             :aria-label="'По умолчанию · ' + p.name"
             :title="p.isDefault ? 'Снять выбор по умолчанию' : 'Выбрать по умолчанию'"
@@ -182,7 +184,7 @@ function confirm() {
           <B24Button
             size="sm"
             color="air-tertiary-no-accent"
-            icon="i-bx24-outline-edit-l"
+            :icon="icons.edit"
             title="Изменить название фильтра"
             :aria-label="'Переименовать ' + p.name"
             :disabled="blocked || !!mode || !p.permissions.edit"
@@ -191,14 +193,14 @@ function confirm() {
           <B24Button
             size="sm"
             color="air-tertiary-no-accent"
-            icon="i-bx24-outline-trashcan"
+            :icon="icons.trash"
             title="Удалить фильтр"
             :aria-label="'Удалить ' + p.name"
             :disabled="blocked || !!mode || !p.permissions.delete"
             @click="begin('delete', p)"
           />
           <B24DropdownMenu :items="actions(p, index)">
-            <B24Button size="sm" color="air-tertiary" icon="i-bx24-outline-more-m" :aria-label="'Настроить ' + p.name" :disabled="blocked || !!mode" />
+            <B24Button size="sm" color="air-tertiary" :icon="icons.MoreMIcon" :aria-label="'Настроить ' + p.name" :disabled="blocked || !!mode" />
           </B24DropdownMenu>
         </div>
       </div>
@@ -222,7 +224,7 @@ function confirm() {
         v-if="!managing"
         size="sm"
         color="air-tertiary-no-accent"
-        icon="i-bx24-outline-plus-l"
+        :icon="builtInIcons.plusOutline"
         :label="draft.presetId ? 'Сохранить копию' : 'Сохранить фильтр'"
         class="min-w-0 max-w-full"
         :disabled="blocked"
@@ -232,7 +234,7 @@ function confirm() {
         v-else
         size="sm"
         label="Вернуть по умолчанию"
-        icon="i-bx24-outline-undo"
+        :icon="builtInIcons.undo"
         color="air-tertiary-no-accent"
         class="min-w-0 max-w-full"
         :disabled="blocked || !personal.length || personal.some(p => !p.permissions.edit)"
@@ -242,7 +244,7 @@ function confirm() {
         v-if="personal.length || managing"
         size="sm"
         color="air-tertiary-no-accent"
-        icon="i-bx24-outline-settings"
+        :icon="builtInIcons.settings"
         class="ms-auto shrink-0"
         aria-label="Настроить фильтр"
         title="Настроить фильтр"

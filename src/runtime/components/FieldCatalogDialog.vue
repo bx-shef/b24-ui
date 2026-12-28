@@ -94,7 +94,7 @@ function apply() {
 <template>
   <B24Modal
     v-model:open="open"
-    :title="props.mode === 'filter' ? 'Поля фильтра' : 'Столбцы таблицы'"
+    :title="props.mode === 'filter' ? 'Настройка полей фильтра' : 'Столбцы таблицы'"
     :b24ui="{ content: compactColumns ? 'max-w-[34rem]' : 'max-w-[50rem]', body: 'min-h-0', footer: 'shrink-0 gap-2 py-3 sm:py-3 border-t border-(--ui-color-divider-default) max-md:flex-row! max-md:items-center!' }"
   >
     <template v-if="$slots.default" #default>
@@ -110,6 +110,7 @@ function apply() {
             :b24ui="{ base: 'h-10' }"
             :trailing-icon="icons.search"
             aria-label="Поиск по полям"
+            @focusin="catalogRoot?.scrollIntoView?.({ block: 'start' })"
             placeholder="Поиск по полям"
             :disabled="props.disabled || props.loading"
           />
@@ -149,40 +150,52 @@ function apply() {
                 class="min-w-0 rounded-md px-2 py-1.5"
                 :class="{ 'bg-(--ui-color-design-selection-bg)': draft.has(f.key) }"
                 :label="f.title"
+                :title="f.title"
                 :aria-label="[f.group, f.title].filter(Boolean).join(', ')"
                 :description="f.reason || (f.required ? 'Обязательное поле' : undefined)"
-                :b24ui="{ wrapper: 'min-w-0 wrap-anywhere' }"
+                :b24ui="{ wrapper: 'min-w-0 wrap-anywhere', label: 'md:truncate' }"
                 :model-value="draft.has(f.key)"
                 :disabled="blocked || locked(f)"
                 @update:model-value="set([f], $event === true)"
-              />
+              >
+                <template #label>
+                  <span :title="f.title">{{ f.title }}</span>
+                </template>
+              </B24Checkbox>
             </div>
           </section>
         </template>
       </div>
     </template>
     <template #footer>
-      <div v-if="!props.error && !props.loading && catalog.length" data-slot="controls" class="me-auto flex max-h-[24dvh] min-w-0 flex-wrap items-center gap-2 overflow-y-auto p-1 max-sm:gap-1">
-        <B24Checkbox
-          :aria-label="props.searchable && search.trim() ? 'Все найденные' : 'Весь каталог'"
-          :label="props.searchable && search.trim() ? 'Все найденные' : 'Весь каталог'"
-          :model-value="state(results)"
-          :disabled="blocked || !editable(results).length"
-          @update:model-value="set(results, $event === true)"
-        />
-        <B24Button
-          v-if="props.searchable && search.trim()"
-          size="sm"
-          color="air-secondary-no-accent"
-          label="Выбрать весь каталог"
-          :disabled="blocked"
-          @click="set(catalog, true)"
-        />
-        <B24Button size="sm" color="air-tertiary-no-accent" label="Очистить всё" :disabled="blocked" @click="set(catalog, false)" />
-        <B24Button size="sm" color="air-tertiary-no-accent" label="По умолчанию" :disabled="blocked" @click="reset(true)" />
+      <div
+        class="flex w-full min-w-0 flex-wrap items-center justify-end gap-2 max-sm:gap-1"
+        :class="{ 'md:grid md:grid-cols-[1fr_auto_1fr]': !compactColumns }"
+      >
+        <div v-if="!props.error && !props.loading && catalog.length" data-slot="controls" class="me-auto flex max-h-[24dvh] min-w-0 flex-wrap items-center gap-1 overflow-y-auto p-1">
+          <B24Checkbox
+            :aria-label="props.searchable && search.trim() ? 'Все найденные' : 'Весь каталог'"
+            :label="props.searchable && search.trim() ? 'Все найденные' : 'Весь каталог'"
+            :model-value="state(results)"
+            :disabled="blocked || !editable(results).length"
+            @update:model-value="set(results, $event === true)"
+          />
+          <B24Button
+            v-if="props.searchable && search.trim()"
+            size="sm"
+            color="air-secondary-no-accent"
+            label="Выбрать весь каталог"
+            :disabled="blocked"
+            @click="set(catalog, true)"
+          />
+          <B24Button size="sm" color="air-tertiary-no-accent" label="Очистить всё" :disabled="blocked" @click="set(catalog, false)" />
+        </div>
+        <div class="order-last flex flex-wrap justify-end gap-2 md:order-none md:col-start-2">
+          <B24Button color="air-primary" label="Применить" :disabled="blocked" @click="apply" />
+          <B24Button label="Отмена" color="air-secondary-no-accent" @click="open = false" />
+        </div>
+        <B24Button v-if="!props.error && !props.loading && catalog.length" :disabled="blocked" class="justify-self-end" size="sm" color="air-tertiary-no-accent" label="По умолчанию" @click="reset(true)" />
       </div>
-      <B24Button color="air-primary" label="Применить" :disabled="blocked" @click="apply" />
-      <B24Button label="Отмена" color="air-secondary-no-accent" @click="open = false" />
     </template>
   </B24Modal>
 </template>

@@ -1,6 +1,7 @@
 ---
 title: FilterField
 description: Редактирование одного условия черновика фильтра.
+category: form
 ---
 
 ## Использование

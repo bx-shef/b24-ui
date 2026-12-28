@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import type { ApplySummary, FilterToken } from '../types/filter'
+import { builtInIcons } from '../dictionary/built-in-icons'
 import icons from '../dictionary/components'
 import B24Button from './Button.vue'
 import B24Badge from './Badge.vue'
@@ -51,7 +52,7 @@ function onKey(event: KeyboardEvent) {
   <div ref="root" class="filter-trigger min-w-0 flex-1" :aria-busy="loading" @keydown.esc="onKey">
     <div v-if="!open" data-compact class="relative w-fit">
       <B24Button
-        icon="i-bx24-outline-filter-funnel"
+        :icon="builtInIcons.filterFunnel"
         size="md"
         :b24ui="{ leadingIcon: 'size-6' }"
         color="air-secondary-no-accent"
