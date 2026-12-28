@@ -7,7 +7,10 @@ const showcase = useRuntimeConfig().public.showcase as ShowcaseEntry[]
 const route = useRoute()
 onMounted(() => {
   const current = showcase.find(item => route.hash === `#case-${item.id}`)
-  if (current) document.getElementById(`case-${current.id}`)?.querySelector('a')?.focus()
+  if (!current) return
+  const link = document.getElementById(`case-${current.id}`)
+  link?.focus({ preventScroll: true })
+  link?.scrollIntoView({ block: 'nearest' })
 })
 const title = 'Сделано на Б24 UI'
 const description = 'Приложения для Битрикс24 от команды и сообщества. Посмотрите, как устроены их интерфейсы и какие компоненты пригодятся в вашем проекте.'
@@ -42,7 +45,7 @@ useCanonical('/raw/showcase.md')
           :title="item.name"
           :as="{ title: 'h2' }"
           :description="item.summary"
-          class="group wrap-anywhere scroll-mt-32 overflow-hidden rounded-2xl focus-within:ring-2 focus-within:ring-blue-500"
+          class="group wrap-anywhere overflow-hidden rounded-2xl focus-within:ring-2 focus-within:ring-blue-500"
           :b24ui="{
             container: 'p-0 sm:p-0',
             wrapper: 'items-stretch',
@@ -76,3 +79,13 @@ useCanonical('/raw/showcase.md')
     </B24Container>
   </main>
 </template>
+
+<style scoped>
+/* The card link normally stretches only its child span. Give the anchor itself
+   the same hit area so keyboard and fragment navigation land on the card. */
+main :deep(a[id^="case-"]) {
+  position: absolute;
+  inset: 0;
+  scroll-margin-top: 8rem;
+}
+</style>

@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -14,7 +14,6 @@ const sample = {
 
 it('validates every published case and fully decodes each cover', async () => {
   const entries = readShowcase(root, components)
-  expect(entries.length).toBeGreaterThan(0)
   for (const item of entries) {
     await checkCover(join(root, item.id, 'cover.webp'))
   }
@@ -35,6 +34,10 @@ describe('showcase submissions', () => {
     writeFileSync(join(path, 'case.json'), JSON.stringify({ ...sample, ...change }))
     writeFileSync(join(path, 'cover.webp'), 'bad')
   }
+
+  it('allows removal of the final entry', () => {
+    expect(readShowcase(dir, components)).toEqual([])
+  })
 
   it('maps components to actual docs', () => {
     submit({})
@@ -63,7 +66,11 @@ describe('showcase submissions', () => {
     submit({})
     await expect(checkCover(join(dir, 'demo/cover.webp'))).rejects.toThrow(/WebP/)
     const path = join(dir, 'copy.webp')
-    copyFileSync(join(root, readShowcase(root, components)[0]!.id, 'cover.webp'), path)
+    const truncated = Buffer.from('RIFF0000WEBPVP8 0000')
+    truncated.writeUInt32LE(12, 4)
+    truncated.writeUInt32LE(0, 16)
+    writeFileSync(path, truncated)
+    await expect(checkCover(path)).rejects.toThrow(/copy.webp/)
     writeFileSync(path, 'trailing', { flag: 'a' })
     await expect(checkCover(path)).rejects.toThrow(/WebP/)
     symlinkSync(path, join(dir, 'link.webp'))

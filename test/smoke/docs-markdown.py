@@ -1,5 +1,6 @@
 """Exercise Markdown as delivered by the built docs image (bx-shef/b24-ui#308)."""
 import re
+from pathlib import Path
 import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -128,6 +129,32 @@ index = get("/llms.txt")[1].decode()
 indexed = set(re.findall(r"/raw/docs/[^)\s]+\.md", index))
 sitemap = ElementTree.fromstring(get("/sitemap.xml")[1])
 paths = {urlsplit(node.text).path for node in sitemap.findall(".//{*}loc") if node.text}
+# Every submitted case must reach the same Docker image as the site.
+catalog = get("/showcase/")[1].decode()
+raw_type, raw_index = get("/raw/showcase.md")
+if raw_type != "text/markdown":
+    sys.exit("Expected Markdown showcase index")
+raw_catalog = raw_index.decode()
+for case in Path("showcase").glob("*/case.json"):
+    slug = case.parent.name
+    page = f"/showcase/{slug}/"
+    image = f"/assets/showcase/{slug}.webp"
+    raw = f"/raw/showcase/{slug}.md"
+    if page not in paths or page not in catalog or raw not in raw_catalog:
+        sys.exit(f"Missing showcase entry: {slug}")
+    raw_type, body = get(raw)
+    if raw_type != "text/markdown" or not body.startswith(b"# "):
+        sys.exit(f"Broken showcase Markdown: {slug}")
+    if image not in get(page)[1].decode() or get(image)[0] != "image/webp":
+        sys.exit(f"Broken showcase page: {slug}")
+for missing in ("/showcase/_not_found/", "/raw/showcase/_not_found.md"):
+    try:
+        get(missing)
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+    else:
+        sys.exit(f"Expected 404: {missing}")
 paths = sorted(path for path in paths if path.startswith("/docs/"))
 expected = {f"/raw{path.rstrip('/')}.md" for path in paths}
 if not paths or indexed != expected:

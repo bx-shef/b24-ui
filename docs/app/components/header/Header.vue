@@ -8,7 +8,7 @@ const config = useRuntimeConfig()
 // Кнопка есть, только если на сервере включён чат (задан ключ DeepSeek)
 const { enabled: chatEnabled, open: chatOpen } = useChat()
 const { track } = useAnalytics()
-const compact = computed(() => chatOpen.value && props.availableWidth > 0 && props.availableWidth < 1024)
+const compact = computed(() => props.availableWidth > 0 && props.availableWidth < 1200)
 
 function toggleChat() {
   if (!chatOpen.value) {
@@ -51,7 +51,7 @@ defineShortcuts({
   >
     <template #left>
       <LogoWithVersion no-padding />
-      <div v-if="!compact" class="hidden xl:block ms-1">
+      <div v-if="!compact" class="hidden lg:block ms-1">
         <HeaderFamilySwitch />
       </div>
     </template>
