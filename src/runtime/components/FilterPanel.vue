@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
 import type { FieldKey, FieldSchema, FilterCondition, FilterOperator, FilterPreset, FilterSnapshot } from '../types/filter'
 import { useFilterPanel } from '../composables/useFilterPanel'
@@ -57,38 +57,83 @@ function hide(key: FieldKey) {
   if (props.fields.some(field => field.key === key && field.required)) return
   panel.setFields(visibleFields.value.filter(k => k !== key))
 }
-const dragging = ref<FieldKey>()
-const target = ref<FieldKey>()
+const motion = ref<{ from: number, to: number, offset: number, height: number, gap: number }>()
+let active: { handle: HTMLElement, list: HTMLElement, pointer: number, origin: number, y: number, frame: number } | undefined
 function reorder(key: FieldKey, destination?: FieldKey) {
   if (!destination || props.disabled || props.loading) return
   const from = visibleFields.value.indexOf(key)
   const to = visibleFields.value.indexOf(destination)
   if (from >= 0 && to >= 0 && from !== to) panel.move(from, to - from)
 }
-function startDrag(event: PointerEvent, key: FieldKey) {
-  if (!event.isPrimary || event.button !== 0 || dragging.value) return
+function startDrag(event: PointerEvent, from: number) {
+  if (!event.isPrimary || event.button !== 0 || active) return
   const handle = event.currentTarget as HTMLElement
+  const row = handle.parentElement!
+  const list = row.parentElement!
+  const bounds = row.getBoundingClientRect()
   handle.setPointerCapture(event.pointerId)
-  dragging.value = key
-  target.value = key
+  active = { handle, list, pointer: event.pointerId, origin: event.clientY - bounds.top, y: event.clientY, frame: 0 }
+  motion.value = { from, to: from, offset: 0, height: row.offsetHeight, gap: row.offsetTop }
 }
 function drag(event: PointerEvent) {
-  if (!dragging.value) return
-  const handle = event.currentTarget as HTMLElement
-  const list = handle.parentElement?.parentElement
-  if (!list || !handle.hasPointerCapture(event.pointerId)) return
+  if (!active || active.pointer !== event.pointerId) return
+  active.y = event.clientY
+  if (!active.frame) active.frame = requestAnimationFrame(positionRow)
+}
+function positionRow() {
+  const m = motion.value
+  if (!active || !m) return
+  const { list, y, origin } = active
+  active.frame = 0
   const bounds = list.getBoundingClientRect()
-  if (event.clientY < bounds.top + 30) list.scrollTop -= 14
-  if (event.clientY > bounds.bottom - 30) list.scrollTop += 14
+  const speed = Math.min(14, Math.max(-14, (y - Math.max(bounds.top + 32, Math.min(y, bounds.bottom - 32))) / 2))
+  const before = list.scrollTop
+  if (speed) list.scrollTop += speed
+  if (before !== list.scrollTop) active.frame = requestAnimationFrame(positionRow)
+  // Layout offsets exclude transforms, so moving neighbours never change the hit test.
   const fields = Array.from(list.querySelectorAll<HTMLElement>(':scope > [data-field-key]'))
-  const hit = fields.find(row => event.clientY <= row.getBoundingClientRect().bottom) ?? fields.at(-1)
-  target.value = hit?.dataset.fieldKey as FieldKey | undefined
+  const row = fields[m.from]
+  if (!row) return stopDrag()
+  const top = y - bounds.top + list.scrollTop - origin
+  const first = fields[0]!.offsetTop
+  const last = fields.at(-1)!
+  const next = Math.max(first, Math.min(top, last.offsetTop + last.offsetHeight - m.height))
+  m.offset = next - row.offsetTop
+  m.to = m.from
+  for (const [index, field] of fields.entries()) {
+    const middle = field.offsetTop + field.offsetHeight / 2
+    if (index < m.from && next < middle) m.to = Math.min(m.to, index)
+    if (index > m.from && next + m.height > middle) m.to = index
+  }
+  const destination = fields[m.to]!
+  m.gap = destination.offsetTop + (m.to > m.from ? destination.offsetHeight - m.height : 0)
 }
-function stopDrag(apply = false) {
-  if (apply && dragging.value) reorder(dragging.value, target.value)
-  target.value = undefined
-  dragging.value = undefined
+function shift(index: number) {
+  const m = motion.value
+  if (!m) return
+  if (index === m.from) return m.offset
+  if (index > m.from && index <= m.to) return -m.height
+  if (index < m.from && index >= m.to) return m.height
+  return 0
 }
+function stopDrag(apply = false, event?: PointerEvent) {
+  if (!active || (event && active.pointer !== event.pointerId)) return
+  if (apply && event) {
+    active.y = event.clientY
+    cancelAnimationFrame(active.frame)
+    positionRow()
+    if (!active) return
+  }
+  const { frame, handle, pointer } = active
+  const m = motion.value
+  active = undefined
+  motion.value = undefined
+  cancelAnimationFrame(frame)
+  if (handle.hasPointerCapture(pointer)) handle.releasePointerCapture(pointer)
+  if (apply && m) reorder(rows.value[m.from]!.key, rows.value[m.to]?.key)
+}
+watch([open, generation, narrow], () => stopDrag())
+onBeforeUnmount(() => stopDrag())
 </script>
 
 <template>
@@ -130,7 +175,7 @@ function stopDrag(apply = false) {
           :persisted-preset="persistedPreset"
         />
       </div>
-      <div class="min-w-0 space-y-[7px]" :class="!narrow && 'overflow-x-hidden overflow-y-auto overscroll-contain pt-6 pb-2'">
+      <div class="relative min-w-0" :data-sorting="motion ? true : undefined" :class="!narrow && 'overflow-x-hidden overflow-y-auto overscroll-contain pt-5 pb-2'">
         <B24Input
           v-if="narrow"
           v-model="search"
@@ -141,24 +186,30 @@ function stopDrag(apply = false) {
           @keydown.enter.prevent="!$event.isComposing && panel.apply()"
         />
         <div
+          v-if="motion"
+          aria-hidden="true"
+          class="absolute inset-x-1 rounded-md border border-dashed border-blue-400 bg-blue-400/10 pointer-events-none"
+          :style="{ top: motion.gap + 'px', height: motion.height + 'px' }"
+        />
+        <div
           v-for="(field, index) in rows"
           :key="field.key"
-          class="relative px-6 min-w-0 hover:bg-(--ui-color-bg-content-secondary) [&>fieldset>legend]:sr-only"
+          class="relative px-6 pt-0.5 pb-3.5 min-w-0 hover:bg-(--ui-color-bg-content-secondary) [&>fieldset>legend]:sr-only"
           :data-field-key="field.key"
-          :data-moving="dragging === field.key || undefined"
-          :data-drop="target === field.key && dragging !== target ? (visibleFields.indexOf(dragging!) < visibleFields.indexOf(field.key) ? 'after' : 'before') : undefined"
+          :data-moving="motion?.from === index || undefined"
+          :style="motion ? { transform: 'translateY(' + shift(index) + 'px)' } : undefined"
           :class="{ 'filter-field-desktop': !narrow }"
         >
           <button
             type="button"
-            class="filter-field-tools absolute start-0 top-4 bottom-0 w-6 touch-none cursor-grab active:cursor-grabbing text-description"
+            class="filter-field-tools absolute start-0 top-[22px] bottom-3.5 w-6 touch-none cursor-grab active:cursor-grabbing text-description"
             :aria-label="'Переместить ' + field.title"
             :disabled="disabled || loading || rows.length < 2"
-            @pointerdown="startDrag($event, field.key)"
+            @pointerdown="startDrag($event, index)"
             @pointermove="drag"
-            @pointerup="stopDrag(true)"
-            @lostpointercapture="stopDrag()"
-            @pointercancel="stopDrag()"
+            @pointerup="stopDrag(true, $event)"
+            @lostpointercapture="stopDrag(false, $event)"
+            @pointercancel="stopDrag(false, $event)"
             @keydown.esc.stop="stopDrag()"
             @keydown.up.prevent="reorder(field.key, rows[index - 1]?.key)"
             @keydown.down.prevent="reorder(field.key, rows[index + 1]?.key)"
@@ -167,9 +218,9 @@ function stopDrag(apply = false) {
               <circle v-for="n in 6" :key="n" :cx="n % 2 ? 2.5 : 7.5" :cy="3 + Math.floor((n - 1) / 2) * 5" r="1.25" />
             </svg>
           </button>
-          <div class="flex items-center gap-1">
+          <div class="mb-1 flex items-center gap-1">
             <span class="min-w-0 flex-1 truncate text-xs text-description" :title="field.title">{{ field.title }}</span>
-            <div class="filter-field-tools absolute end-0 top-4 bottom-0 flex w-6 items-center justify-center">
+            <div class="filter-field-tools absolute end-0 top-[22px] bottom-3.5 flex w-6 items-center justify-center">
               <B24Button
                 class="size-6! min-w-0! p-0!"
                 :icon="icons.close"
@@ -246,9 +297,17 @@ function stopDrag(apply = false) {
 </template>
 
 <style scoped>
-[data-moving] { opacity: 0.55; }
-[data-drop="before"] { box-shadow: inset 0 2px #168cff; }
-[data-drop="after"] { box-shadow: inset 0 -2px #168cff; }
+[data-sorting] { user-select: none; cursor: grabbing; overflow-anchor: none; }
+[data-moving] {
+  z-index: 2;
+  background: var(--ui-color-bg-content-primary-layer, Canvas) !important;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #88bfff, 0 5px 14px #14365733;
+}
+[data-moving] .filter-field-tools { opacity: 1 !important; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-sorting] [data-field-key]:not([data-moving]) { transition: transform 130ms ease-out; }
+}
 
 /* Keep the controls in the tab order and reserve their space even when hidden. */
 @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {

@@ -334,3 +334,18 @@ it.each(['exact', 'range'])('picks %s through date-only calendars', async (perio
   })
   w.unmount()
 })
+
+it('switches boolean presence to false and clears it through one selector', async () => {
+  const flag = { ...field('flag', 'Подтверждено', 'boolean'), operators: ['=', 'empty', 'filled'] as FilterOperator[] }
+  const w = mount(FilterField, { props: { field: flag, modelValue: OperatorCodec.encode(flag, 'empty', null) } })
+  expect(w.findAllComponents(B24Select)).toHaveLength(1)
+  expect(w.text()).not.toContain('null')
+  const select = w.getComponent(B24Select)
+  select.vm.$emit('update:modelValue', '=false')
+  await nextTick()
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ operator: '=', value: false })
+  expect(w.find('[role="alert"]').exists()).toBe(false)
+  select.vm.$emit('update:modelValue', 'any')
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toBeUndefined()
+  w.unmount()
+})

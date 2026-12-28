@@ -133,6 +133,32 @@ function commit(value?: FilterValue, options?: EntityOption[]) {
     issue.value = error instanceof RangeError ? 'Проверьте период' : (error as Error).message
   }
 }
+const booleanItems = computed(() => {
+  const items: { label: string, value: string, operator?: FilterOperator, flag?: boolean | null }[] = [
+    { label: 'Не учитывать', value: 'any' }
+  ]
+  for (const { value: operator, label } of choices.value) {
+    if (operator === 'empty' || operator === 'filled') items.push({ value: operator, label, operator, flag: null })
+    if (operator === '=' || operator === '!=') {
+      for (const flag of [true, false]) {
+        const text = flag ? 'Да' : 'Нет'
+        items.push({ value: operator + flag, label: operator === '=' ? text : 'Не равно «' + text + '»', operator, flag })
+      }
+      if (props.field.validation?.nullable) {
+        items.push({ value: operator + 'null', label: operator === '=' ? 'Без значения' : 'Со значением', operator, flag: null })
+      }
+    }
+  }
+  return items
+})
+const booleanValue = computed(() => booleanItems.value.find(item =>
+  item.operator === props.modelValue?.operator && item.flag === props.modelValue?.value)?.value)
+function chooseBoolean(key: string) {
+  const item = booleanItems.value.find(item => item.value === key)
+  if (!item) return
+  if (item.operator) reset(item.operator)
+  commit(item.flag)
+}
 function change(operator: FilterOperator) {
   reset(operator)
   if (operator === 'empty' || operator === 'filled') commit(null)
@@ -213,7 +239,18 @@ function date(change: Partial<FilterPeriod>) {
     <div v-if="!unavailable" data-slot="row" :class="ui.row()">
       <div :class="ui.controls()">
         <B24Select
-          v-if="primary.length > 1 || op === 'empty' || op === 'filled'"
+          v-if="props.field.type === 'boolean'"
+          size="lg"
+          :class="ui.control()"
+          :b24ui="{ ...menu, root: ui.input() }"
+          :items="booleanItems"
+          :model-value="booleanValue"
+          :aria-label="props.field.title"
+          :disabled="locked"
+          @update:model-value="chooseBoolean"
+        />
+        <B24Select
+          v-else-if="primary.length > 1 || op === 'empty' || op === 'filled'"
           size="lg"
           :class="ui.control()"
           :b24ui="{ ...menu, root: op === 'empty' || op === 'filled' ? ui.input() : ui.operator() }"
@@ -223,19 +260,18 @@ function date(change: Partial<FilterPeriod>) {
           aria-label="Условие"
           @update:model-value="change"
         />
-        <B24Button v-if="!props.modelValue && (op === 'empty' || op === 'filled')" label="Выбрать" :disabled="locked" @click="commit(null)" />
-        <span v-if="props.modelValue?.value === null && op !== 'empty' && op !== 'filled'">null</span>
-        <template v-if="op !== 'empty' && op !== 'filled'">
+        <B24Button v-if="props.field.type !== 'boolean' && !props.modelValue && (op === 'empty' || op === 'filled')" label="Выбрать" :disabled="locked" @click="commit(null)" />
+        <template v-if="props.field.type !== 'boolean' && op !== 'empty' && op !== 'filled'">
           <B24Select
-            v-if="props.field.type === 'boolean' || op === 'exists'"
+            v-if="op === 'exists'"
             size="lg"
             :class="ui.control()"
             :b24ui="{ ...menu, root: ui.input() }"
-            :items="['Не указан', ...(op === 'exists' ? ['Есть связь', 'Нет связи'] : ['Да', 'Нет'])]"
-            :model-value="props.modelValue?.value === true ? (op === 'exists' ? 'Есть связь' : 'Да') : props.modelValue?.value === false ? (op === 'exists' ? 'Нет связи' : 'Нет') : 'Не указан'"
+            :items="['Не указан', 'Есть связь', 'Нет связи']"
+            :model-value="props.modelValue?.value === true ? 'Есть связь' : props.modelValue?.value === false ? 'Нет связи' : 'Не указан'"
             :aria-label="props.field.title"
             :disabled="locked"
-            @update:model-value="commit($event === 'Не указан' ? undefined : ['Да', 'Есть связь'].includes($event))"
+            @update:model-value="commit($event === 'Не указан' ? undefined : $event === 'Есть связь')"
           />
           <template v-else-if="props.field.type === 'enum'">
             <B24SelectMenu

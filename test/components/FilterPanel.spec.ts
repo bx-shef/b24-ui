@@ -1,4 +1,6 @@
-import { reactive } from 'vue'
+import { nextTick, reactive } from 'vue'
+import { mount } from '@vue/test-utils'
+import FilterPanel from '../../src/runtime/components/FilterPanel.vue'
 import { expect, it, vi } from 'vitest'
 import { useFilterPanel } from '../../src/runtime/composables/useFilterPanel'
 import type { FilterPreset, FilterSnapshot } from '../../src/runtime/types/filter'
@@ -189,4 +191,37 @@ it('keeps free text independent of field conditions, preset selection and reset'
   expect(panel.search.value).toBe('доставка')
   panel.resetValues()
   expect(panel.search.value).toBe('')
+})
+
+it('moves the grabbed row before release, opens a gap and restores on cancellation', async () => {
+  const { modelValue } = setup()
+  const popup = { template: '<div><slot name="content" /></div>' }
+  const wrapper = mount(FilterPanel, {
+    props: { modelValue, defaults: modelValue, fields: schema.fields },
+    global: { stubs: { B24Popover: popup, Popover: popup, B24Modal: popup, Modal: popup } }
+  })
+  const rows = wrapper.findAll<HTMLElement>('[data-field-key]')
+  const first = rows[0]!
+  const second = rows[1]!
+  const parent = first.element.parentElement!
+  parent.getBoundingClientRect = () => new DOMRect(0, 0, 500, 400)
+  for (const [index, row] of rows.entries()) {
+    Object.defineProperties(row.element, { offsetTop: { value: index * 74 }, offsetHeight: { value: 74 } })
+  }
+  const handle = first.get('button')
+  Object.assign(handle.element, { setPointerCapture: vi.fn(), hasPointerCapture: () => false })
+  const pointer = { pointerId: 3, button: 0, isPrimary: true }
+  try {
+    await handle.trigger('pointerdown', { ...pointer, clientY: 40 })
+    await handle.trigger('pointermove', { ...pointer, clientY: 98 })
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    await nextTick()
+    expect(first.element.style.transform).toBe('translateY(58px)')
+    expect(second.element.style.transform).toBe('translateY(-74px)')
+    await handle.trigger('pointercancel', pointer)
+    expect(first.element.style.transform).toBe('')
+    expect(wrapper.findAll('[data-field-key]').map(row => row.attributes('data-field-key'))).toEqual(query.select)
+  } finally {
+    wrapper.unmount()
+  }
 })
