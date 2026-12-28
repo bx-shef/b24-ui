@@ -45,6 +45,7 @@ jq -n --arg sourceRepository "$source_repository" '{
   metrika: (env.TEMPLATES_METRIKA_ID // "")
 }' > "$context/template-build.json"
 cp "$context/template-build.json" "$context/public/template-build.json"
+cp -T --remove-destination -- deploy/templates/demo-notice.mjs "$context/.docker-demo-notice.mjs"
 
 if [[ $target == chat ]]; then
   cp deploy/templates/chat-entry.mjs "$context/.docker-chat-entry.mjs"
@@ -61,6 +62,13 @@ address=$(docker port "$container" 3000/tcp)
 url="http://$address"
 curl -fsSL --retry 20 --retry-all-errors --retry-delay 1 "$url/" -o "$context/page.html"
 grep -qi '<html' "$context/page.html"
+check_notice() {
+  grep -Fq 'не являются офертой' "$1"
+  grep -Fq "https://b24-ui.bx-shef.by/templates/#template-$site" "$1"
+}
+check_notice "$context/page.html"
+curl -sS "$url/audit-missing-page" -o "$context/missing.html"
+check_notice "$context/missing.html"
 curl -fsS "$url/template-build.json" -o "$context/served-build.json"
 jq -e --arg sourceRepository "$source_repository" '
   .template == env.SITE and .repository == env.GITHUB_REPOSITORY and .sha == env.GITHUB_SHA
@@ -80,6 +88,7 @@ fi
 if [[ $site == starter-vue ]]; then
   for path in /mock-first /mock-first/; do
     test "$(curl -sS -o "$context/intake.html" -w '%{http_code}' "$url$path")" = 200
+    check_notice "$context/intake.html"
     for tag in '<title>[^<]+' 'name="description" content="[^"]+'; do
       value=$(grep -Eo "$tag" "$context/intake.html")
       home_value=$(grep -Eo "$tag" "$context/page.html")

@@ -18,6 +18,19 @@ useSeoMeta({
 
 useCanonical()
 
+// A demo link can target a card hidden by the visitor's current framework.
+const route = useRoute()
+const { setFramework } = useFrameworks()
+onMounted(() => {
+  watch(() => route.hash, async (hash) => {
+    const item = page.value?.items.find(entry => hash === `#template-${entry.id}`)
+    if (!item) return
+    setFramework(item.framework, 'template-link')
+    await nextTick()
+    requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView())
+  }, { immediate: true })
+})
+
 const { data: templateAiStatus, status: aiStatusRequest } = useLazyFetch<TemplateAiStatus>('/api/template-ai-status', {
   server: false,
   timeout: 5000
@@ -77,11 +90,12 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
 
     <B24PageSection
       v-for="(template, index) in page.items"
+      :id="`template-${template.id}`"
       :key="template.id ?? index"
       :title="template.title"
       :features="template.features"
       orientation="horizontal"
-      class="lg:border-t-2 border-(--ui-color-divider-accent)"
+      class="scroll-mt-24 lg:border-t-2 border-(--ui-color-divider-accent)"
       :class="`${template.framework}-only`"
       :b24ui="{
         title: 'lg:text-4xl',
