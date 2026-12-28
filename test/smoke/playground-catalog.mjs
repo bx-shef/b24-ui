@@ -48,7 +48,7 @@ await context.route('**/*', async (route) => {
   if (cached) return route.fulfill({ response: cached })
   let result
   try {
-    result = await route.fetch({ maxRedirects: 0, timeout: 15000 })
+    result = await route.fetch({ maxRedirects: 0, maxRetries: 1, timeout: 15000 })
     if (result.status() >= 300 && result.status() < 400) return await route.abort()
     if (result.ok() && assets.size < 80 && cacheable) {
       assets.set(target.href, result)
