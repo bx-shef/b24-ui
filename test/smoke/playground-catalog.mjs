@@ -34,11 +34,31 @@ const emptyPages = new Set(['app', 'chat', 'dashboard-group', 'dashboard-resize-
 const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROME_PATH || undefined })
 const context = await browser.newContext({ serviceWorkers: 'block' })
 await context.routeWebSocket('**/*', socket => socket.close())
-await context.route('**/*', (route) => {
+const cdn = new Set(['https://cdn.jsdelivr.net', 'https://esm.sh'])
+const assets = new Map()
+await context.route('**/*', async (route) => {
   const request = route.request()
   const target = new URL(request.url())
-  const allowed = [site.origin, 'https://cdn.jsdelivr.net', 'https://esm.sh']
-  return request.method() === 'GET' && allowed.includes(target.origin) ? route.continue() : route.abort()
+  if (request.method() !== 'GET' || (target.origin !== site.origin && !cdn.has(target.origin))) return route.abort()
+  if (target.username || target.password || (request.isNavigationRequest() && target.origin !== site.origin)) return route.abort()
+  // A continued request can follow redirects without a second route check.
+  // Retain only a bounded number of immutable runtime assets across examples.
+  const cacheable = ['script', 'stylesheet', 'font'].includes(request.resourceType())
+  const cached = cacheable && assets.get(target.href)
+  if (cached) return route.fulfill({ response: cached })
+  let result
+  try {
+    result = await route.fetch({ maxRedirects: 0, timeout: 15000 })
+    if (result.status() >= 300 && result.status() < 400) return await route.abort()
+    if (result.ok() && assets.size < 80 && cacheable) {
+      assets.set(target.href, result)
+    }
+    await route.fulfill({ response: result })
+  } catch {
+    await route.abort().catch(() => {})
+  } finally {
+    if (result && assets.get(target.href) !== result) await result.dispose()
+  }
 })
 const page = await context.newPage()
 const seen = new Set()
@@ -48,6 +68,7 @@ let skipped = 0
 
 async function checkPreview(url, expected, interaction) {
   const preview = await context.newPage()
+  preview.setDefaultTimeout(15000)
   try {
     if (url.hash.length > 48000) throw new Error('Oversized Play link')
     const files = JSON.parse(inflateSync(Buffer.from(url.hash.slice(1), 'base64'), { maxOutputLength: 32000 }))
@@ -75,7 +96,7 @@ async function checkPreview(url, expected, interaction) {
       // Opening an example can mount lazy remote avatars. Keep probes local.
       await preview.route('**/*', (route) => {
         const request = route.request()
-        return request.method() === 'GET' && new URL(request.url()).origin === site.origin ? route.continue() : route.abort()
+        return request.method() === 'GET' && new URL(request.url()).origin === site.origin ? route.fallback() : route.abort()
       })
       const checked = await checkInteraction(interaction, frame, preview)
       if (await error.isVisible()) throw new Error(await error.textContent())
@@ -89,7 +110,7 @@ async function checkPreview(url, expected, interaction) {
 try {
   if (shard === 0) {
     try {
-      await checkRenderedContrast(browser, site)
+      await checkRenderedContrast(context, site)
     } catch (error) {
       failures.push(`Rendered contrast: ${error.message}`)
     }
@@ -114,13 +135,17 @@ const prefix = item?.name ?? 'Form'
     }
   }
 
+  let consecutiveFailures = 0
   for (const [index, route] of routes.entries()) {
+    if (consecutiveFailures >= 5) break
     if (index % shards !== shard) continue
     const counts = { linked: 0, unavailable: 0, interaction: false }
     const missing = []
     coverage[route] = counts
     try {
-      const response = await page.goto(new URL(`docs/components/${route}/`, site).href, { waitUntil: 'domcontentloaded' })
+      const componentUrl = new URL(`docs/components/${route}/`, site)
+      const response = await page.goto(componentUrl.href, { waitUntil: 'domcontentloaded' })
+      if (response?.request().redirectedFrom() || page.url() !== componentUrl.href) throw new Error('Unexpected component navigation')
       if (!response?.ok()) throw new Error(`Component page HTTP ${response?.status()}`)
       // A tab's lazy content can disappear and reappear during hydration. Use the
       // server's inventory and index each group only within its own active panel.
@@ -143,6 +168,7 @@ const prefix = item?.name ?? 'Form'
       if (!plan.length && !emptyPages.has(route)) throw new Error('No example blocks found')
       await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__)
       for (const [i, { tabs, offset, count }] of plan.entries()) {
+        if (consecutiveFailures >= 5) throw new Error('Stopping after five consecutive preview failures')
         for (const id of tabs) {
           const tab = page.locator(`[role="tab"][id=${JSON.stringify(id)}]`)
           if (await tab.getAttribute('aria-selected') !== 'true') await tab.click()
@@ -174,8 +200,10 @@ const prefix = item?.name ?? 'Form'
         if (url.origin !== site.origin || !url.pathname.endsWith('/play/')) throw new Error('Unexpected playground URL')
         try {
           const checked = await checkPreview(url, undefined, probe && route)
+          consecutiveFailures = 0
           if (checked) counts.interaction = true
         } catch (error) {
+          consecutiveFailures++
           failures.push(`${route} example ${i + 1}: ${error.message}`)
         }
       }

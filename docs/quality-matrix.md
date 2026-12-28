@@ -38,7 +38,8 @@
 ```sh
 pnpm exec vitest run test/components --reporter=json --outputFile=/tmp/component-tests.json
 pnpm exec vitest run test/utils/play-project.spec.ts test/utils/docs-chat-route.spec.ts test/utils/play-air.spec.ts
-PLAYGROUND_SITE=http://127.0.0.1:3000 PLAYGROUND_REVIEWED_IMAGE=yes PLAYGROUND_INTERACTIONS=1 PLAYGROUND_REPORT=/tmp/play-coverage.json node test/smoke/playground-catalog.mjs
+export PLAYGROUND_SITE=http://127.0.0.1:3000
+PLAYGROUND_REVIEWED_IMAGE=yes PLAYGROUND_INTERACTIONS=1 PLAYGROUND_REPORT=/tmp/play-coverage.json node test/smoke/playground-catalog.mjs
 node scripts/library-quality.mjs /tmp/play-coverage.json /tmp/component-tests.json
 ```
 
