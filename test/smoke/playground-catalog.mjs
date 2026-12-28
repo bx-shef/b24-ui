@@ -180,10 +180,13 @@ const prefix = item?.name ?? 'Form'
           const groups = document.querySelectorAll(selector)
           const group = groups[offset]
           if (groups.length !== count || !group?.getClientRects().length) return false
-          group.scrollIntoView({ block: 'nearest' })
+          // Trigger Nuxt's lazy hydration even for a partially visible example.
+          group.scrollIntoView({ block: 'center', behavior: 'instant' })
           const action = group.querySelector('a[href*="/play/#"], [data-playground-unavailable]')
           return action && { href: action.getAttribute('href'), unavailable: action.getAttribute('data-playground-unavailable') }
-        }, { selector, offset, count })
+        }, { selector, offset, count }).catch((error) => {
+          throw new Error(`Example ${i + 1} did not expose a Play action: ${error.message}`, { cause: error })
+        })
         const { href, unavailable } = await result.jsonValue()
         await result.dispose()
         if (!href) {
