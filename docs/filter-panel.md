@@ -4,39 +4,68 @@
 Хост хранит последний принятый снимок. Панель редактирует копию и никогда не вызывает provider.
 Один обработчик меняет состояние запроса и страницу. Загружайте данные один раз по изменению query.
 
+Пример из [страницы /filter-source](../playgrounds/nuxt/app/pages/filter-source.vue). Используйте состояние и обработчики из её `<script setup>`. В режиме «Сделки» хост передаёт системные и личные записи в `items`, а в `scope` — область записи личного фильтра. В режиме «Компании» слот пресетов не подключён. Кнопка «Добавить поле» открывает каталог через его слот по умолчанию.
+
 ```vue
-<FilterPanel
-  :key="scopeKey"
-  :model-value="snapshot"
-  :fields="schema.fields"
+<B24FilterPanel
+  :key="scope.dataset + mode"
+  :model-value="applied"
   :defaults="defaults"
+  :fields="fields"
+  :search-field="deals ? 'crm.deal.title' : 'crm.company.title'"
+  search-operator="="
   :persisted-preset="saved"
-  :search-field="titleKey"
-  :error="saveError"
   @apply="apply"
-  @cancel="discardPresetEdit"
+  @cancel="cancelPreset"
 >
-  <template #presets="{ draft, select, persistedPreset }">
-    <PresetList :draft="draft" :persisted-preset="persistedPreset" @select="select" />
+  <template v-if="deals" #presets="{ draft, select, persistedPreset }">
+    <B24PresetList
+      :items="[...system, ...personal]"
+      :scope="personalScope"
+      :draft="draft"
+      :persisted-preset="persistedPreset"
+      :loading="saving"
+      :error="presetError"
+      @select="selectPreset($event, select)"
+      @save="savePreset"
+      @remove="p => editPresets(store => store.remove(p.scope, p.id, p.revision))"
+      @move="(p, index) => editPresets(store => store.layout(personal, { id: p.id, index }))"
+      @restore="editPresets(store => store.layout(personal))"
+      @reload="editPresets()"
+    />
   </template>
   <template #field="{ field, condition, update, invalid }">
-    <FilterField :field="field" :model-value="condition" @update:model-value="update" @invalid="invalid" />
+    <B24FilterField
+      :field="field"
+      :model-value="condition"
+      timezone="Europe/Minsk"
+      @update:model-value="update"
+      @invalid="invalid"
+    >
+      <template #entity="{ value, multiple, update: setEntities }">
+        <B24EntitySelector
+          :field="field"
+          :scope="scope"
+          :provider="employees"
+          :multiple="multiple"
+          :model-value="value"
+          @update:model-value="setEntities"
+          @invalid="invalid"
+        />
+      </template>
+    </B24FilterField>
   </template>
   <template #catalog="{ visibleFields, setFields }">
-    <FieldCatalogDialog mode="filter" :fields="schema.fields" :model-value="visibleFields"
-      :defaults="defaults.visibleFields" @update:model-value="setFields" />
+    <B24FieldCatalogDialog mode="filter" :fields="catalog" :model-value="visibleFields" :defaults="defaults.visibleFields" @update:model-value="setFields">
+      <B24Button label="Добавить поле" size="sm" color="air-tertiary" />
+    </B24FieldCatalogDialog>
   </template>
-</FilterPanel>
+</B24FilterPanel>
 ```
 
-```ts
-function apply(next: FilterSnapshot, pageIndex: 0) {
-  snapshot.value = next
-  query.value = { ...query.value, applied: next.applied, pageIndex }
-}
-```
+На этой странице `query` вычисляется из `applied`, сортировки и пагинации. Обработчик `@apply` принимает снимок и индекс страницы 0. Сохранение пресета выполняется отдельно. См. [проверку пресетов](./filter-presets.md).
 
-Компоненты слотов подключает хост. Используйте отдельное поле поиска с contains. Для точного совпадения задайте search-operator="=" явно. Автоматической замены оператора нет.
+Для отдельного поиска выберите оператор из схемы поля. Страница использует точное совпадение `=`. Автоматической замены оператора нет.
 Редактор поддерживает одно условие на поле верхнего уровня. Для комбинации с пресетом
 панель помещает его первой группой AND, дополнительные условия рядом. Один токен на пресет.
 Это гипотеза для QA. Группа внутри пресета не редактируется по отдельным полям.

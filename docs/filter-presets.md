@@ -1,13 +1,27 @@
 # Сохранённые фильтры · локальный QA
 
-На панели без слота presets нельзя сохранить или повторно выбрать условия. Для проверки подключите PresetList к FilterPanel и оставьте загрузку B24Table у хоста. Воспроизведение регрессии отмены — выберите фильтр, добавьте условие связи, скройте поле, отмените, перезагрузите страницу и откройте фильтр повторно. Идентификатор связи должен отсутствовать и в черновике, и в хранилище.
+## Проверка на странице /filter-source
 
-## Пример на фикстурах
+Откройте [пример Nuxt](../playgrounds/nuxt/app/pages/filter-source.vue) на моках и выберите «Сделки». На странице есть три системных фильтра и личный «Крупные сделки». В «Компаниях» пресеты отключены.
 
-Импорты прямые до общей регистрации. Хост создаёт экземпляр на каждый scope. При смене пользователя, контекста или схемы пересоздайте хост с новым key. Никакого чтения localStorage на сервере. Используйте непрозрачные идентификаторы и только согласованные названия фильтров и безопасные значения, без ФИО, токенов, произвольного текста и данных контактов.
+1. Начните без выбранного пресета и с пустым поиском. В поле «Сумма» выберите `>=` и введите `100`. Редактор передаёт число. Нажмите «Сохранить фильтр» и введите «Проверка». Допустимы также «Мой фильтр» и «Крупные сделки».
+2. Выберите «Проверка». Условие входит в группу пресета. Проверьте выборку после «Применить». Чтобы сохранить отдельную запись на основе выбранной, используйте «Сохранить копию».
+3. Снова выберите «Проверка», добавьте тестового ответственного и скройте поле через каталог. Отмените изменения панели, откройте её и повторно выберите пресет. Условия по ответственному быть не должно. При явной записи хост оставляет у ссылки только `entityType` и `id`.
+4. Проверьте переименование и подтверждение удаления через «Настроить фильтр». Работайте только со своей тестовой записью.
+
+Страница хранит изменения в памяти экземпляра. Обновление страницы заново создаёт исходные данные. Для проверки сохранности после перезагрузки используйте отдельный пример ниже. На странице `allow` допускает стадии NEW, WON и LOSE, сотрудников из моков, поддерживаемые периоды даты, логические значения и конечные числа. Текст поиска сохранять нельзя.
+
+## Отдельный пример с localStorage
+
+В [тестовой схеме](../test/fixtures/filter.ts) «Сумма» имеет тип `decimal`. Редактор возвращает строку `'100'`. Разрешены только сумма `>= 100` и тестовый флаг со значением `true`. Сначала сохраните только сумму с именем «QA». Выберите «QA», включите флаг, скройте его через «Добавить поле» и отмените изменения панели без сохранения. Перезагрузите страницу и снова выберите «QA». Проверьте, что сохранена только сумма, флаг по-прежнему виден и не заполнен. Для копии используйте «Копия QA».
+
+Хост создаёт экземпляр на каждый scope. При смене пользователя, контекста или схемы пересоздайте хост с новым key. Никакого чтения localStorage на сервере. Используйте непрозрачные идентификаторы и только согласованные названия фильтров и безопасные значения, без ФИО, токенов, произвольного текста и данных контактов.
 
 ```ts
 import { ref, onMounted } from 'vue'
+import B24Button from '../src/runtime/components/Button.vue'
+import FieldCatalogDialog from '../src/runtime/components/FieldCatalogDialog.vue'
+import FilterField from '../src/runtime/components/FilterField.vue'
 import PresetList from '../src/runtime/components/PresetList.vue'
 import FilterPanel from '../src/runtime/components/FilterPanel.vue'
 import { createPresetStore, presetKey } from '../src/runtime/utils/presetStore'
@@ -18,9 +32,15 @@ const personal = { ...scope, kind: 'personal' as const }
 const scopeKey = JSON.stringify([presetKey(personal), scope.revision])
 const store = createPresetStore({
   scope, schema, titles: ['QA', 'Копия QA'],
-  allow: c => c.field === 'crm.deal.opportunity' && c.value === '100'
+  allow: c => (c.field === 'crm.deal.opportunity' && c.operator === '>=' && c.value === '100')
+    || (c.field === 'crm.deal.UF_CRM_QA_FLAG' && c.operator === '=' && c.value === true)
 })
-const defaults: FilterSnapshot = { applied: { logic: 'and', conditions: [] }, visibleFields: [], summary: { tokens: [] } }
+const defaults: FilterSnapshot = {
+  applied: { logic: 'and', conditions: [] },
+  visibleFields: ['crm.deal.opportunity', 'crm.deal.UF_CRM_QA_FLAG'],
+  summary: { tokens: [] }
+}
+const catalog = schema.fields.filter(field => defaults.visibleFields.includes(field.key))
 const applied = ref(defaults)
 const pageIndex = ref(0)
 const items = ref<FilterPreset[]>([])
@@ -68,7 +88,7 @@ async function run(task?: () => Promise<FilterPreset | FilterPreset[] | void>) {
 onMounted(() => run())
 ```
 
-Хост запоминает версию при выборе. Перезагрузка списка не даёт права перезаписать более новую версию. При конфликте сохраните копию или заново выберите запись. Во время записи Apply заблокирован. Для таблицы передайте applied и pageIndex загрузчику из примера filter-panel.md.
+Хост запоминает версию при выборе. Перезагрузка списка не даёт права перезаписать более новую версию. При конфликте сохраните копию или заново выберите запись. Во время записи Apply заблокирован. Для загрузки таблицы используйте `applied.value.applied` и `pageIndex.value` в запросе хоста.
 
 ```vue
 <FilterPanel
@@ -86,6 +106,17 @@ onMounted(() => run())
       @move="(p, index) => run(() => store.layout(mine(), { id: p.id, index }))"
       @restore="run(() => store.layout(mine()))"
     />
+  </template>
+  <template #field="{ field, condition, update, invalid }">
+    <FilterField :field="field" :model-value="condition" @update:model-value="update" @invalid="invalid" />
+  </template>
+  <template #catalog="{ visibleFields, setFields }">
+    <FieldCatalogDialog
+      mode="filter" :fields="catalog" :model-value="visibleFields"
+      :defaults="defaults.visibleFields" @update:model-value="setFields"
+    >
+      <B24Button label="Добавить поле" size="sm" color="air-tertiary" />
+    </FieldCatalogDialog>
   </template>
 </FilterPanel>
 ```
