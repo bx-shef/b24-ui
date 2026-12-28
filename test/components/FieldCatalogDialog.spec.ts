@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { nextTick } from 'vue'
+import Dialog from '../../src/runtime/components/FieldCatalogDialog.vue'
+import { field } from '../fixtures/filter'
+
+const fields = [
+  { ...field('id', 'ID', 'integer'), required: true },
+  { ...field('note', 'Комментарий', 'string'), disabled: true },
+  { ...field('utm', 'UTM', 'string'), group: 'Сделка', defaultFilter: true },
+  { ...field('utm', 'UTM', 'string', 'crm.contact'), group: 'Контакт', defaultColumn: true },
+  field('UF', 'Другое', 'string')
+]
+const saved = [fields[1]!.key, fields[4]!.key]
+const click = async (text: string) => {
+  const button = Array.from(document.querySelectorAll<HTMLButtonElement>('[role=dialog] button')).find(el => el.textContent?.trim() === text)!
+  button.click()
+  await nextTick()
+}
+describe('FieldCatalogDialog', () => {
+  it('limits selection to matches and preserves locked and unrelated keys', async () => {
+    const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode: 'filter', modelValue: saved } })
+    const input = document.querySelector<HTMLInputElement>('[role=dialog] input')!
+    input.value = 'utm'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+    document.querySelector<HTMLButtonElement>('[data-slot=controls] [role=checkbox]')!.click()
+    await nextTick()
+    await click('Применить')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[...saved, fields[0]!.key, fields[2]!.key, fields[3]!.key]])
+    expect(saved).toHaveLength(2)
+    wrapper.unmount()
+  })
+  it.each(['filter', 'columns'] as const)('uses separate defaults for %s', async (mode) => {
+    const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode, modelValue: saved } })
+    await click('По умолчанию')
+    await click('Применить')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[fields[0]!.key, fields[1]!.key, fields[mode === 'filter' ? 2 : 3]!.key]])
+    wrapper.unmount()
+  })
+  it('discards changes on cancel', async () => {
+    const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode: 'columns', modelValue: saved } })
+    await click('Очистить всё')
+    await click('Отмена')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+    wrapper.unmount()
+  })
+})

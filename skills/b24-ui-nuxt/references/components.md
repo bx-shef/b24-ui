@@ -41,6 +41,7 @@
 | `B24Calendar` | Календарь дат (одна дата, диапазон, несколько) | [calendar.md](https://b24-ui.bx-shef.by/raw/docs/components/calendar.md) |
 | `B24Collapsible` | Анимированное разворачивание и сворачивание | [collapsible.md](https://b24-ui.bx-shef.by/raw/docs/components/collapsible.md) |
 | `B24Carousel` | Карусель на Embla: `items` и слот по умолчанию, стрелки `arrows`, точки `dots`, `orientation`, плагины `autoplay`, `auto-scroll`, `auto-height`, `class-names`, `fade`, `wheel-gestures`; событие `select`, `emblaApi` через ref | [carousel.md](https://b24-ui.bx-shef.by/raw/docs/components/carousel.md) |
+| `B24FieldCatalogDialog` | Выбор полей для фильтра или колонок | [field-catalog-dialog.md](https://b24-ui.bx-shef.by/raw/docs/components/field-catalog-dialog.md) |
 | `B24FieldGroup` | Горизонтальная группа полей формы | [field-group.md](https://b24-ui.bx-shef.by/raw/docs/components/field-group.md) |
 | `B24Empty` | Заглушка пустого состояния с иконкой, заголовком и действиями | [empty.md](https://b24-ui.bx-shef.by/raw/docs/components/empty.md) |
 | `B24Error` | Вывод ошибки с действием «повторить» | [error.md](https://b24-ui.bx-shef.by/raw/docs/components/error.md) |
