@@ -38,7 +38,8 @@ describe('#300.1: b24-ui-get-documentation-page — страницы нет, з�
 
   it('маршрут /raw и инструмент пользуются одной константой; инструмент бросает 404', () => {
     const route = read('docs/server/routes/raw/[...slug].md.get.ts')
-    expect(route.match(/\$\{NOT_FOUND_FRONTMATTER\}/g)).toHaveLength(2)
+    // Неверное расширение, неизвестный кейс витрины и отсутствующая страница.
+    expect(route.match(/\$\{NOT_FOUND_FRONTMATTER\}/g)).toHaveLength(3)
     expect(route).not.toContain('title: Not Found')
     const tool = read('docs/server/mcp/tools/b24-ui-get-documentation-page.ts')
     expect(tool).toMatch(/if \(isNotFoundMarkdown\(content\)\) \{\s*throw createError\(\{ status: 404/)

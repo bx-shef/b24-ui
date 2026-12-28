@@ -1,11 +1,16 @@
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { createResolver } from '@nuxt/kit'
 import pkg from '../package.json' with { type: 'json' }
 import { withoutBase, withoutTrailingSlash } from 'ufo'
 import { buildAir } from './utils/buildAir'
+import { checkCover, readShowcase } from './utils/showcase'
 import { playInventory } from './utils/playInventory'
 import remarkHeadingId from './utils/remark-heading-id'
 
 const { resolve } = createResolver(import.meta.url)
+const showcase = readShowcase(resolve('../showcase'), resolve('content/docs/2.components'))
+const showcasePaths = ['/showcase/', ...showcase.map(item => `/showcase/${item.id}/`)]
 const inventory = playInventory(resolve('../src/runtime/components'))
 
 /**
@@ -275,6 +280,8 @@ const pagesFrameExamples = [
 ]
 
 const pagesService = [
+  ...showcasePaths,
+  ...showcasePaths.map(path => `/raw${withoutTrailingSlash(path)}.md`),
   '/api/navigation.json',
   '/api/countries.json',
   '/api/phone-codes.json',
@@ -302,6 +309,26 @@ const ogImageUrl = `${prodUrl}${baseUrl}/og-image.jpg`
 
 export default defineNuxtConfig({
   modules: [
+    async function showcaseAssets(_, nuxt) {
+      const covers = new Map<string, Buffer>()
+      for (const { id } of showcase) {
+        covers.set(id, await checkCover(resolve(`../showcase/${id}/cover.webp`)))
+      }
+      function publish(dir: string) {
+        rmSync(dir, { recursive: true, force: true })
+        mkdirSync(dir, { recursive: true })
+        for (const [id, image] of covers) writeFileSync(join(dir, `${id}.webp`), image)
+      }
+      if (nuxt.options.dev) {
+        const dir = join(nuxt.options.buildDir, 'showcase-images')
+        publish(dir)
+        nuxt.options.nitro.publicAssets ||= []
+        nuxt.options.nitro.publicAssets.push({ dir, baseURL: '/assets/showcase', maxAge: 3600 })
+      } else {
+        // Nitro excludes .nuxt from the production public asset copy.
+        nuxt.hook('nitro:build:public-assets', nitro => publish(join(nitro.options.output.publicDir, 'assets/showcase')))
+      }
+    },
     '../src/module',
     // '@bxshefby/b24ui-nuxt',
     '@nuxt/content',
@@ -394,6 +421,7 @@ export default defineNuxtConfig({
     deepseekModel: 'deepseek-chat', // NUXT_DEEPSEEK_MODEL
     deepseekBaseUrl: 'https://api.deepseek.com', // NUXT_DEEPSEEK_BASE_URL, нужен только для проверок на заглушке
     public: {
+      showcase,
       // Есть ли ключ у сервера в момент сборки или запуска. Предрендеренные страницы собираются без ключа,
       // поэтому браузер перепроверяет флаг через GET /api/ai/status (useChat) — источник правды там.
       aiChat: Boolean(process.env.NUXT_DEEPSEEK_API_KEY?.trim()),
@@ -443,9 +471,6 @@ export default defineNuxtConfig({
     // match the rewritten path. This rule re-applies it on the actual
     // served response.
     '/raw/**': { headers: { Vary: 'Accept, User-Agent' } },
-    // Витрина убрана (решение владельца 09.12.2026): старые ссылки — на главную
-    '/showcase/': { redirect: { to: '/', statusCode: 301 }, prerender: false },
-    '/showcase': { redirect: { to: '/', statusCode: 301 }, prerender: false },
     // v4 redirects - default root pages
     '/docs/': { redirect: '/docs/getting-started/', prerender: false },
     // the version lives in the package, not the url — `/migration/` is the page

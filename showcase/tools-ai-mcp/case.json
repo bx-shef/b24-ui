@@ -1,0 +1,17 @@
+{
+  "id": "tools-ai-mcp",
+  "name": "Tools AI MCP",
+  "category": "developer-tools",
+  "summary": "Сотрудник подключает AI-клиент к Битрикс24 через MCP и работает с данными портала в рамках своих прав.",
+  "url": "https://mcp.bx-shef.by/",
+  "author": "БэИксШефБай",
+  "package": "@bxshefby/b24ui-nuxt",
+  "version": "3.1.0",
+  "components": [
+    "B24PageHeader",
+    "B24Button",
+    "B24Alert"
+  ],
+  "usage": "В приложении на портале B24PageHeader содержит кнопку настроек B24Button. Если MCP выключен или у сотрудника нет доступа, B24Alert объясняет, что делать дальше.",
+  "alt": "Страница Tools AI MCP с инструкцией, где найти настройки на портале"
+}
