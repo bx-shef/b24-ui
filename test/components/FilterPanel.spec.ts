@@ -51,6 +51,21 @@ it('applies one detached snapshot with a single preset token', () => {
   panel.resetValues()
   expect(commit.mock.calls[0]![0].applied.conditions).toEqual([persistedPreset.applied])
 })
+it('detaches only the preset group and retains added draft conditions until apply', () => {
+  const { panel, commit, persistedPreset } = setup()
+  panel.select(persistedPreset)
+  const extra = { field: 'crm.deal.id', operator: '>', value: 5 } as const
+  panel.update(extra.field, extra)
+  expect(panel.draft.value.applied).toEqual({ logic: 'and', conditions: [persistedPreset.applied, extra] })
+  panel.detachPreset()
+  expect(panel.draft.value.presetId).toBeUndefined()
+  expect(panel.draft.value.summary.tokens.map(t => t.kind)).toEqual(['condition'])
+  expect(panel.draft.value.applied.conditions).toEqual([extra])
+  expect(commit).not.toHaveBeenCalled()
+  panel.apply()
+  expect(commit.mock.calls[0]![0].applied.conditions).toEqual([extra])
+})
+
 it('rejects inaccessible expressions', () => {
   const { panel, commit } = setup()
   panel.update('demo.hidden', { field: 'demo.hidden', value: false, operator: '=' })
@@ -78,6 +93,9 @@ it('keeps the draft editable when a save error blocks clear and remove', () => {
   const generation = panel.generation.value
 
   panel.clear()
+  panel.detachPreset()
+  panel.apply()
+  expect(panel.draft.value.presetId).toBe(persistedPreset.id)
   expect(panel.draft.value).toBe(draft)
   panel.update('crm.deal.id', { field: 'crm.deal.id', operator: '=', value: 42 })
   panel.remove(modelValue.summary.tokens[0]!)

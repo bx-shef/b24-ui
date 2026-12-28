@@ -89,7 +89,13 @@ function reorder(key: FieldKey, delta: number) {
         class="min-w-0 bg-(--ui-color-bg-content-secondary) p-4"
         :class="narrow ? 'rounded-(--ui-border-radius-md)' : 'row-span-2 overflow-y-auto overscroll-contain border-e border-(--ui-color-divider-default) ps-6'"
       >
-        <slot name="presets" :draft="draft" :select="panel.select" :persisted-preset="persistedPreset" />
+        <slot
+          name="presets"
+          :draft="draft"
+          :select="panel.select"
+          :detach-preset="panel.detachPreset"
+          :persisted-preset="persistedPreset"
+        />
       </div>
       <div class="min-w-0 space-y-[7px]" :class="!narrow && 'overflow-y-auto overscroll-contain px-6 pt-6 pb-2'">
         <B24Input

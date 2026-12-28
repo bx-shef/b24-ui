@@ -46,7 +46,7 @@ const loader = computed(() => createFilterLoader(source.value))
 const query = computed<Query>(() => ({
   scope: scope.value, applied: applied.value.applied,
   select: deals.value ? ['crm.deal.title', 'crm.deal.opportunity'] : ['crm.company.title'],
-  sorting: sorting.value.map(item => ({ id: `crm.deal.${item.id}` as FieldKey, desc: item.desc })), ...pagination.value
+  sorting: sorting.value.map(item => ({ id: `${scope.value.dataset}.${item.id}` as FieldKey, desc: item.desc })), ...pagination.value
 }))
 const schema = computed<FilterSchema>(() => ({ version: 1, datasetId: scope.value.dataset, revision: scope.value.revision, fields: fields.value }))
 const datasets: DatasetProvider = {
@@ -150,6 +150,24 @@ function savePreset(preset: FilterPreset, revision: number) {
   })
   void editPresets(store => store.save({ ...preset, applied: clean(preset.applied) }, revision))
 }
+function describeBase(expr?: FilterExpression): string {
+  if (!expr) return ''
+  if ('conditions' in expr) {
+    const parts = expr.conditions.map(describeBase)
+    if (!parts.length) return 'Без ограничений'
+    return parts.length === 1 ? parts[0]! : '(' + parts.join(expr.logic === 'and' ? ' И ' : ' ИЛИ ') + ')'
+  }
+  const field = fields.value.find(f => f.key === expr.field)
+  const value = expr.value
+  const label = field?.options?.find(o => o.value === value)?.label
+  if (value && typeof value === 'object' && 'id' in value) return 'Ответственный — ' + owners.find(o => o.id === value.id)?.label
+  if (value && typeof value === 'object' && 'period' in value) {
+    const range = periodBounds(value, 'ru-RU', new Date())
+    return 'Дата проверки от ' + range?.from + ' до ' + range?.to
+  }
+  const display = typeof value === 'boolean' ? (value ? 'Да' : 'Нет') : String(value)
+  return [field?.title, expr.operator, label ?? display].join(' ')
+}
 function selectPreset(preset: FilterPreset, select: (item: FilterPreset) => void) {
   saved.value = preset
   select(preset)
@@ -198,8 +216,12 @@ function apply(snapshot: FilterSnapshot) {
   cancelPreset()
   resetPage()
 }
+const sortLabel = computed(() => {
+  if (!sorting.value.length) return deals.value ? 'По сумме' : 'По названию'
+  return (deals.value ? 'Сумма' : 'Название') + (sorting.value[0]?.desc ? ' ↓' : ' ↑')
+})
 function sort() {
-  sorting.value = [{ id: 'opportunity', desc: !sorting.value[0]?.desc }]
+  sorting.value = [{ id: deals.value ? 'opportunity' : 'title', desc: !sorting.value[0]?.desc }]
 }
 watch([sorting, mode], resetPage, { flush: 'sync' })
 onMounted(() => {
@@ -291,10 +313,18 @@ function move(delta: number, last = false) {
           :search-field="deals ? 'crm.deal.title' : 'crm.company.title'"
           search-operator="="
           :persisted-preset="saved"
+          :loading="saving"
+          :error="presetError"
           @apply="apply"
           @cancel="cancelPreset"
         >
-          <template v-if="deals" #presets="{ draft, select, persistedPreset }">
+          <template v-if="deals" #presets="{ draft, select, detachPreset, persistedPreset }">
+            <div v-if="draft.presetId" class="mb-3 space-y-1 text-sm wrap-anywhere" role="status">
+              <p class="font-medium">Базовый фильтр «{{ draft.summary.tokens.find(token => token.kind === 'preset')?.label }}»</p>
+              <p>{{ describeBase(draft.applied.conditions[0]) }}</p>
+              <p class="text-description">Остальные условия дополняют базу через «И».</p>
+              <B24Button label="Снять базу" size="sm" color="air-tertiary-accent" :disabled="saving || !!presetError" @click="detachPreset" />
+            </div>
             <B24PresetList
               :items="[...system, ...personal]"
               :scope="personalScope"
@@ -341,7 +371,7 @@ function move(delta: number, last = false) {
     </div>
     <div class="flex items-center justify-between gap-2 flex-wrap">
       <span>{{ applied.summary.tokens.length ? 'Фильтр применён' : deals ? 'Все сделки' : 'Все компании' }}</span>
-      <B24Button v-if="deals" :label="sorting[0]?.desc ? 'Сумма ↓' : sorting.length ? 'Сумма ↑' : 'По сумме'" @click="sort" />
+      <B24Button :label="sortLabel" @click="sort" />
     </div>
     <div v-if="error" role="alert" class="flex items-center gap-2 flex-wrap">
       <span>{{ error }}</span>

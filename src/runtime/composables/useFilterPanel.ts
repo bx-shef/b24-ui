@@ -104,6 +104,15 @@ export function useFilterPanel(props: {
       if (field) update(field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined, true)
     }
   })
+  function detachPreset() {
+    if (commitBlocked()) return
+    const snapshot = draft.value
+    const first = snapshot.applied.conditions[0]
+    if (!snapshot.presetId || snapshot.applied.logic !== 'and' || !first || !('conditions' in first)) return
+    snapshot.applied.conditions.shift()
+    delete snapshot.presetId
+    snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
+  }
   function remove(token: FilterToken) {
     if (commitBlocked()) return
     // A chip edits the applied snapshot, never implicitly submits an unrelated draft.
@@ -122,5 +131,5 @@ export function useFilterPanel(props: {
     else return
     apply()
   }
-  return { open, applied, persistedPreset, draft, search, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, condition, update, remove }
+  return { open, applied, persistedPreset, draft, search, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }
 }
