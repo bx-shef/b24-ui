@@ -51,6 +51,7 @@ collapse: true
 name: 'dashboard-panel-example'
 class: '!p-0 !justify-start'
 props:
+  headingTag: 'h2'
   minSize: 200
   defaultSize: 240
   maxSize: 250

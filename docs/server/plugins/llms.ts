@@ -1,3 +1,4 @@
+import { withoutBase } from 'ufo'
 import type { H3Event } from 'h3'
 import { defineNitroPlugin } from 'nitropack/runtime'
 import type { PageCollectionItemBase } from '@nuxt/content'
@@ -23,10 +24,11 @@ export default defineNitroPlugin((nitroApp) => {
    * @see docs/server/routes/raw/[...slug].md.get.ts
    */
   nitroApp.hooks.hook('beforeResponse', (event, content) => {
-    if (getRequestURL(event).pathname === '/llms.txt' && typeof content.body === 'string') {
+    const path = withoutBase(getRequestURL(event).pathname, useRuntimeConfig(event).app.baseURL)
+    if (path === '/llms.txt' && typeof content.body === 'string') {
       content.body = localizeLlmsIndex(content.body)
     }
-    if (event.path === '/llms-full.txt') {
+    if (path === '/llms-full.txt') {
       content.body = clearMD(content.body)
     }
   })

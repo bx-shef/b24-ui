@@ -1,6 +1,5 @@
 <template>
   <B24DashboardNavbar
-    :as="{ title: 'h2' }"
     title="Дашборд"
     :toggle="{
       color: 'air-primary',
