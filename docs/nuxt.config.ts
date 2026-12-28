@@ -81,6 +81,7 @@ const pages = [
   '/docs/components/chip/',
   '/docs/components/collapsible/',
   '/docs/components/countdown/',
+  '/docs/components/entity-selector/',
   '/docs/components/field-catalog-dialog/',
   '/docs/components/field-group/',
   '/docs/components/kbd/',
