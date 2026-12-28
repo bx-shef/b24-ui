@@ -1,0 +1,59 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+const services = ref([
+  { id: 1, name: 'CRM Север', sync: 'Сегодня в 10:20', active: true, editable: true },
+  { id: 2, name: 'Почта', sync: 'Вчера в 18:10', active: true, editable: false }
+])
+const query = ref('')
+const pending = ref<number>()
+const changes = ref(0)
+const rows = computed(() => services.value.filter(s => s.name.toLowerCase().includes(query.value.trim().toLowerCase())))
+const target = computed(() => services.value.find(s => s.id === pending.value))
+
+function disconnect() {
+  if (!target.value?.editable || !target.value.active) return
+  target.value.active = false
+  changes.value++
+  pending.value = undefined
+}
+</script>
+
+<template>
+  <main class="mx-auto max-w-2xl space-y-4 p-2">
+    <h1 class="text-2xl font-semibold">Подключения</h1>
+    <B24FormField label="Поиск по названию">
+      <B24Input v-model="query" placeholder="Найти сервис" class="w-full" />
+    </B24FormField>
+    <B24Card v-for="service in rows" :key="service.id">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-semibold">{{ service.name }}</h2>
+          <p>{{ service.active ? 'Подключено' : 'Отключено' }}</p>
+          <p class="text-sm text-description">Последняя синхронизация · {{ service.sync }}</p>
+        </div>
+        <span v-if="!service.editable">Только просмотр</span>
+        <B24Button v-else-if="service.active" label="Отключить" @click="pending = service.id" />
+      </div>
+    </B24Card>
+    <div v-if="!rows.length" class="space-y-2">
+      <p>По вашему запросу ничего не найдено</p>
+      <B24Button label="Сбросить поиск" @click="query = ''" />
+    </div>
+    <p v-if="changes" role="status">Отключено сервисов · {{ changes }}</p>
+    <B24Modal
+      :open="!!target"
+      :title="'Отключить ' + (target?.name ?? '') + '?'"
+      description="Синхронизация остановится. Сохранённые данные останутся в CRM."
+      :confirm="{
+        warning: true,
+        actions: [
+          { key: 'confirm', label: 'Остановить синхронизацию' },
+          { key: 'cancel', label: 'Отмена' }
+        ]
+      }"
+      @confirm="disconnect"
+      @update:open="value => { if (!value) pending = undefined }"
+    />
+  </main>
+</template>
