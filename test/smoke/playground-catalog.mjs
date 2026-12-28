@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { deflateSync, inflateSync } from 'node:zlib'
 import { checkInteraction } from './playground-interactions.mjs'
-import { checkRenderedContrast } from './playground-contrast.mjs'
+import { checkRenderedContrast, isolatedPreview } from './playground-contrast.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_CORE ? resolve(process.env.PLAYWRIGHT_CORE) : 'playwright-core')
@@ -48,7 +48,7 @@ await context.route('**/*', async (route) => {
   if (cached) return route.fulfill({ response: cached })
   let result
   try {
-    result = await route.fetch({ maxRedirects: 0, timeout: 15000 })
+    result = await route.fetch({ maxRedirects: 0, maxRetries: 1, timeout: 15000 })
     if (result.status() >= 300 && result.status() < 400) return await route.abort()
     if (result.ok() && assets.size < 80 && cacheable) {
       assets.set(target.href, result)
@@ -79,8 +79,7 @@ async function checkPreview(url, expected, interaction) {
     }
     const response = await preview.goto(url.href, { waitUntil: 'domcontentloaded' })
     if (!response?.ok() || response.request().redirectedFrom() || preview.url() !== url.href) throw new Error('Unexpected Play navigation')
-    await preview.getByRole('button', { name: 'Доверяю коду, открыть в редакторе', exact: true }).click()
-    const frame = preview.frameLocator('iframe').first()
+    const frame = (await isolatedPreview(preview)).contentFrame()
     const error = preview.locator('.msg.err').first()
     await Promise.race([
       frame.locator('#app[data-v-app]').waitFor({ state: 'attached' }),

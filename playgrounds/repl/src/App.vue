@@ -299,7 +299,7 @@ const previewOptions = {
   headHTML: [
     `<script>(${initPreviewStorage.toString()})()<\/script>`,
     '<script>window.__VUE_PROD_DEVTOOLS__=false<\/script>',
-    '<link rel="stylesheet" href="./bitrix24-b24ui.css">',
+    '<link crossorigin="anonymous" rel="stylesheet" href="./bitrix24-b24ui.css">',
     '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>',
     '<style type="text/tailwindcss">@layer base { .light, :root { --air-theme-bg-color: #ffffff; } .dark { --air-theme-bg-color: #000000; } }</style>',
     '<style>#app { isolation: isolate; box-sizing: border-box; padding: clamp(12px, 2vw, 16px); }</style>'
