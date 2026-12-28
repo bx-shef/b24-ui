@@ -8,10 +8,15 @@ import { checkRenderedContrast } from './playground-contrast.mjs'
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_CORE ? resolve(process.env.PLAYWRIGHT_CORE) : 'playwright-core')
 const site = new URL(process.env.PLAYGROUND_SITE || 'https://b24-ui.bx-shef.by/')
+// Run linked code only from our own local build. A public URL is never a trust grant.
+const reviewed = process.env.GITHUB_ACTIONS === 'true'
+  ? process.env.GITHUB_REF === 'refs/heads/main' && ['schedule', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)
+  : process.env.PLAYGROUND_REVIEWED_IMAGE === 'yes'
+if (!reviewed || site.href !== 'http://127.0.0.1:3000/') throw new Error('Use the reviewed local Play image on port 3000 (docs/quality-matrix.md)')
 const exceptions = JSON.parse(readFileSync(new URL('./play-exceptions.json', import.meta.url), 'utf8'))
 const shard = Number(process.env.SHARD || 0)
 const shards = Number(process.env.SHARDS || 1)
-const response = await fetch(new URL('llms.txt', site))
+const response = await fetch(new URL('llms.txt', site), { redirect: 'error' })
 if (!response.ok) throw new Error(`llms.txt HTTP ${response.status}`)
 const routes = [...new Set(Array.from((await response.text()).matchAll(/\/raw\/docs\/components\/([\w-]+)\.md\)/g), match => match[1]))].sort()
 if (!routes.length) throw new Error('No component pages in llms.txt')
@@ -20,14 +25,21 @@ for (const [slug] of exceptions) {
 }
 const reporting = process.env.PLAYGROUND_REPORT && shards === 1
 async function buildId() {
-  const response = await fetch(new URL('_nuxt/builds/latest.json', site))
+  const response = await fetch(new URL('_nuxt/builds/latest.json', site), { redirect: 'error' })
   if (!response.ok) throw new Error('Cannot identify the docs build')
   return (await response.json()).id
 }
 const build = reporting && await buildId()
 const emptyPages = new Set(['app', 'chat', 'dashboard-group', 'dashboard-resize-handle', 'dashboard-search', 'main', 'page', 'page-aside', 'page-body', 'sidebar-layout'])
 const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROME_PATH || undefined })
-const context = await browser.newContext()
+const context = await browser.newContext({ serviceWorkers: 'block' })
+await context.routeWebSocket('**/*', socket => socket.close())
+await context.route('**/*', (route) => {
+  const request = route.request()
+  const target = new URL(request.url())
+  const allowed = [site.origin, 'https://cdn.jsdelivr.net', 'https://esm.sh']
+  return request.method() === 'GET' && allowed.includes(target.origin) ? route.continue() : route.abort()
+})
 const page = await context.newPage()
 const seen = new Set()
 const coverage = {}
@@ -37,10 +49,16 @@ let skipped = 0
 async function checkPreview(url, expected, interaction) {
   const preview = await context.newPage()
   try {
-    const files = JSON.parse(inflateSync(Buffer.from(url.hash.slice(1), 'base64')))
+    if (url.hash.length > 48000) throw new Error('Oversized Play link')
+    const files = JSON.parse(inflateSync(Buffer.from(url.hash.slice(1), 'base64'), { maxOutputLength: 32000 }))
     const code = files['App.vue']
-    if (!code) throw new Error('Missing App.vue')
-    await preview.goto(url.href, { waitUntil: 'domcontentloaded' })
+    if (typeof code !== 'string' || !code.trim()) throw new Error('Missing App.vue')
+    if (url.origin !== site.origin || url.pathname !== '/play/' || url.search || url.username || url.password) {
+      throw new Error('Catalog execution requires the local CI image on main')
+    }
+    const response = await preview.goto(url.href, { waitUntil: 'domcontentloaded' })
+    if (!response?.ok() || response.request().redirectedFrom() || preview.url() !== url.href) throw new Error('Unexpected Play navigation')
+    await preview.getByRole('button', { name: 'Доверяю коду, открыть в редакторе', exact: true }).click()
     const frame = preview.frameLocator('iframe').first()
     const error = preview.locator('.msg.err').first()
     await Promise.race([
