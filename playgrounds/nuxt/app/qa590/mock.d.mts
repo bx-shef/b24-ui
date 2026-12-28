@@ -2,3 +2,4 @@ export function mockRest(options: { latency?: number, aggregate?: boolean, fault
   calls: { method: string, params: Record<string, unknown> }[]
   call(method: string, params?: object, signal?: AbortSignal): Promise<{ result: Record<string, unknown> }>
 }
+export function matchingIds(key: string, operator: 'empty' | 'filled'): number[]

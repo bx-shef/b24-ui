@@ -13,15 +13,37 @@ const schemas = {
   deal: [id, title, field('categoryId', 'Воронка', 'integer'), field('stageId', 'Стадия', 'string'),
     field('opportunity', 'Сумма', 'double'), field('UF_CRM_QA_FLAG', 'Подтверждено', 'boolean'),
     field('UF_CRM_QA_TAGS', 'Метки', 'array', { multiple: true, elementType: 'string', sortable: false, filterable: false }),
-    field('UF_CRM_QA_DATE', 'Дата проверки', 'datetime')],
+    field('UF_CRM_QA_DATE', 'Дата проверки', 'datetime'),
+    field('assignedById', 'Ответственный', 'integer'), field('contactId', 'Контакт', 'integer'),
+    field('companyId', 'Компания', 'integer'), field('currencyId', 'Валюта', 'string'),
+    field('begindate', 'Дата начала', 'datetime'), field('closedate', 'Дата завершения', 'datetime'),
+    field('createdTime', 'Когда создана', 'datetime'), field('updatedTime', 'Когда изменена', 'datetime'),
+    field('sourceId', 'Источник', 'string'), field('typeId', 'Тип сделки', 'string'),
+    field('probability', 'Вероятность', 'integer'), field('opened', 'Доступна для всех', 'boolean'),
+    field('closed', 'Закрыта', 'boolean'), field('comments', 'Комментарий', 'string'),
+    field('createdBy', 'Кем создана', 'integer'), field('updatedBy', 'Кем изменена', 'integer'),
+    field('taxValue', 'Сумма налога', 'double'), field('product', 'Товар', 'string'),
+    field('companyName', 'Название компании', 'string'), field('companyIndustry', 'Сфера деятельности', 'string'),
+    field('contactName', 'Имя контакта', 'string'), field('contactPost', 'Должность', 'string'),
+    field('activityTitle', 'Тема дела', 'string'), field('activityDeadline', 'Крайний срок', 'datetime')],
   contact: [id, field('firstName', 'Имя', 'string')],
   company: [id, title],
   smartprocess1038: [id, title, field('categoryId', 'Воронка', 'integer')]
 }
+const date = offset => new Date(Date.UTC(2026, 11, 1 + offset)).toISOString()
 const rows = {
   deal: Array.from({ length: 120 }, (_, i) => ({
     id: i + 1, title: i === 0 ? '' : ('Сделка ' + (i + 1)), categoryId: i % 4 === 3 ? 1 : 0,
     stageId: i % 4 === 3 ? 'C1:NEW' : ['NEW', 'WON', 'LOSE'][i % 3],
+    assignedById: i < 40 ? 1 : 2 + Math.floor(i / 4) * 3 + i % 4 - 30, contactId: i % 59 + 1,
+    companyId: i % 2 + 1, currencyId: 'RUB', begindate: date(i), closedate: date(i + 5),
+    createdTime: date(i - 1), updatedTime: date(i + 2), sourceId: i % 2 ? 'Сайт' : 'Звонок',
+    typeId: i % 2 ? 'Продажа' : 'Услуга', probability: i % 101, opened: i % 2 === 0,
+    closed: i % 3 !== 0, comments: 'Заказ ' + (i + 1), createdBy: 1, updatedBy: 2,
+    taxValue: i * 2, product: i % 2 ? 'Монтаж' : 'Доставка',
+    companyName: i % 2 ? 'Компания Б' : 'Компания А', companyIndustry: i % 2 ? 'Торговля' : 'Строительство',
+    contactName: 'Контакт ' + (i % 59 + 1), contactPost: i % 2 ? 'Директор' : 'Менеджер',
+    activityTitle: i % 2 ? 'Звонок' : 'Встреча', activityDeadline: date(i + 3),
     opportunity: i === 1 ? null : i * 10.25, UF_CRM_QA_FLAG: [false, null, true][i % 3],
     UF_CRM_QA_TAGS: i % 2 ? ['QA', 'UTM'] : [],
     UF_CRM_QA_DATE: new Date(Date.UTC(2026, 11, 1, 20, 30) + i * 3600000).toISOString()
@@ -29,6 +51,11 @@ const rows = {
   company: [{ id: 1, title: 'Компания А' }, { id: 2, title: 'Компания Б' }],
   contact: [{ id: 1, firstName: 'Контакт 1' }, { id: 2, firstName: 'Контакт 2' }],
   smartprocess1038: [{ id: 1, categoryId: 69, title: 'Процесс QA' }]
+}
+// Only the local fixture resolves presence checks. No extra REST operators are implied.
+export function matchingIds(key, operator) {
+  const [, entity, name] = key.split('.')
+  return rows[entity].filter(row => (row[name] == null || row[name] === '') === (operator === 'empty')).map(row => row.id)
 }
 const copy = x => structuredClone(x)
 const envelope = items => ({ result: { items: copy(items) } })

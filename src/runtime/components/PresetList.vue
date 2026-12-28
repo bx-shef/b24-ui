@@ -11,6 +11,8 @@ import B24Modal from './Modal.vue'
 
 const props = defineProps<{
   items: FilterPreset[]
+  /** The host edits a private variant of a catalog preset, never the shared record. */
+  editPreset?: (preset: FilterPreset) => void
   scope: PresetScope
   draft: FilterSnapshot
   persistedPreset?: FilterPreset
@@ -103,6 +105,13 @@ function drop(index: number) {
   dragged.value = undefined
   if (source) move(source, index)
 }
+function canEdit(p: FilterPreset) {
+  return !!props.editPreset && (p.scope.kind === 'system' || p.permissions.edit)
+}
+function choose(p: FilterPreset) {
+  if (managing.value && canEdit(p)) props.editPreset?.(p)
+  else emit('select', p)
+}
 function actions(p: FilterPreset, index: number) {
   return [
     { label: p.pinned ? 'Открепить' : 'Закрепить', disabled: !p.permissions.edit, onSelect: () => save({ ...p, pinned: !p.pinned }) },
@@ -160,7 +169,7 @@ function confirm() {
           :aria-pressed="draft.presetId === p.id"
           :title="p.name"
           :disabled="blocked || !!mode"
-          @click="emit('select', p)"
+          @click="choose(p)"
         >
           <span class="truncate text-sm" :class="draft.presetId === p.id ? 'font-medium text-(--ui-color-accent-main-primary)' : 'font-normal text-description'">{{ p.name }}</span>
         </B24Button>
@@ -170,6 +179,15 @@ function confirm() {
         <span v-if="p.isDefault && (!managing || p.scope.kind !== 'personal')" class="inline-flex shrink-0 text-muted" role="img" aria-label="По умолчанию" title="По умолчанию">
           <B24Icon :name="icons.check" class="size-4" aria-hidden="true" />
         </span>
+        <B24Button
+          v-if="managing && canEdit(p) && p.scope.kind !== 'personal'"
+          size="sm"
+          color="air-tertiary-no-accent"
+          :icon="icons.edit"
+          :aria-label="'Изменить ' + p.name"
+          :disabled="blocked || !!mode"
+          @click="choose(p)"
+        />
         <div v-if="managing && p.scope.kind === 'personal'" class="ms-auto flex flex-wrap items-center">
           <B24Button
             size="sm"
@@ -185,10 +203,10 @@ function confirm() {
             size="sm"
             color="air-tertiary-no-accent"
             :icon="icons.edit"
-            title="Изменить название фильтра"
-            :aria-label="'Переименовать ' + p.name"
+            :title="editPreset ? 'Изменить фильтр' : 'Изменить название фильтра'"
+            :aria-label="(editPreset ? 'Изменить ' : 'Переименовать ') + p.name"
             :disabled="blocked || !!mode || !p.permissions.edit"
-            @click="begin('rename', p)"
+            @click="editPreset ? choose(p) : begin('rename', p)"
           />
           <B24Button
             size="sm"
@@ -241,7 +259,7 @@ function confirm() {
         @click="begin('restore')"
       />
       <B24Button
-        v-if="personal.length || managing"
+        v-if="personal.length || managing || scoped.some(canEdit)"
         size="sm"
         color="air-tertiary-no-accent"
         :icon="builtInIcons.settings"

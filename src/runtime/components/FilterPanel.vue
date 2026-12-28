@@ -26,7 +26,7 @@ const props = defineProps<{
 const emit = defineEmits<{ apply: [snapshot: FilterSnapshot, pageIndex: 0], cancel: [] }>()
 const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0))
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
-const narrow = useMediaQuery('(max-width: 768px)')
+const narrow = useMediaQuery('(max-width: 699px)')
 const trigger = ref<{ focus: () => void }>()
 function restoreFocus(event: Event) {
   event.preventDefault()
@@ -35,7 +35,7 @@ function restoreFocus(event: Event) {
 const anchor = ref<HTMLElement>()
 const [DefineBody, Body] = createReusableTemplate()
 const [DefineActions, Actions] = createReusableTemplate()
-const rows = computed(() => visibleFields.value.flatMap(key => available.value.filter(f => f.key === key && key !== props.searchField)))
+const rows = computed(() => visibleFields.value.flatMap(key => available.value.filter(f => f.key === key)))
 function toggle(value: boolean) {
   if (value) open.value = true
   else if (open.value) {
@@ -84,7 +84,7 @@ function reorder(key: FieldKey, delta: number) {
       class="grid min-w-0"
       :class="[
         narrow ? 'gap-4' : 'max-h-[min(710px,var(--reka-popover-content-available-height))] w-[min(780px,calc(100vw-2rem))] grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-(--ui-border-radius-xl)',
-        !narrow && $slots.presets && 'grid-cols-[256px_minmax(0,1fr)]'
+        !narrow && $slots.presets && 'grid-cols-[min(33%,256px)_minmax(0,1fr)]'
       ]"
     >
       <div
@@ -96,6 +96,8 @@ function reorder(key: FieldKey, delta: number) {
           name="presets"
           :draft="draft"
           :select="panel.select"
+          :replace="panel.replace"
+          :invalid="invalid"
           :detach-preset="panel.detachPreset"
           :persisted-preset="persistedPreset"
         />
@@ -155,9 +157,13 @@ function reorder(key: FieldKey, delta: number) {
         </div>
         <div class="flex min-w-0 flex-wrap items-center gap-1">
           <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
-          <B24Button size="sm" color="air-tertiary-no-accent" label="Сбросить значения" @click="panel.resetValues" />
-          <B24Button size="sm" color="air-tertiary-no-accent" label="Вернуть поля" @click="panel.restoreFields" />
-          <B24Button size="sm" color="air-tertiary-no-accent" label="По умолчанию" @click="panel.replace(defaults)" />
+          <button
+            type="button"
+            class="text-xs font-medium text-description underline decoration-dashed underline-offset-4 hover:text-default"
+            @click="panel.restoreFields"
+          >
+            Вернуть поля по умолчанию
+          </button>
         </div>
         <p v-if="invalid || error" role="alert">{{ error || 'Проверьте условия и доступность полей' }}</p>
       </div>
@@ -167,7 +173,7 @@ function reorder(key: FieldKey, delta: number) {
   <DefineActions>
     <div class="flex w-full flex-wrap justify-center gap-2" :class="!narrow && 'px-6 py-4'">
       <B24Button
-        label="Применить"
+        label="Найти"
         :icon="icons.search"
         size="lg"
         color="air-primary"
@@ -175,7 +181,13 @@ function reorder(key: FieldKey, delta: number) {
         :loading="loading"
         @click="panel.apply"
       />
-      <B24Button label="Отменить" size="lg" color="air-tertiary-no-accent" @click="toggle(false)" />
+      <B24Button
+        label="Сбросить"
+        size="lg"
+        color="air-tertiary-no-accent"
+        :disabled="disabled || loading || !!error"
+        @click="panel.clear"
+      />
     </div>
   </DefineActions>
   <B24Modal v-if="narrow" title="Фильтр" :content="{ onCloseAutoFocus: restoreFocus }" :open="open" @update:open="toggle">

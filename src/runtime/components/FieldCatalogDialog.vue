@@ -112,10 +112,10 @@ function apply() {
     :title="props.mode === 'filter' ? 'Настройка полей фильтра' : 'Столбцы таблицы'"
     :b24ui="{
       content: compactColumns ? 'max-w-[34rem]' : 'max-w-[50rem]',
-      header: 'sm:ps-[34px] sm:pe-4 pt-3 pb-2 md:min-h-[51px]',
+      header: 'sm:ps-[34px] sm:pe-4 pt-3 pb-2 min-[700px]:min-h-[51px]',
       title: 'font-medium',
       body: 'flex min-h-0 flex-col overflow-hidden sm:px-[30px]',
-      footer: 'shrink-0 py-2 sm:pt-0 sm:pb-1.5 sm:px-[30px] max-md:flex-row! max-md:items-center!'
+      footer: 'shrink-0 py-2 sm:pt-0 sm:pb-1.5 sm:px-[30px] max-[700px]:flex-row! max-[700px]:items-center!'
     }"
   >
     <template v-if="$slots.default" #default>
@@ -123,7 +123,7 @@ function apply() {
     </template>
     <template #body>
       <div data-slot="catalog" class="flex min-h-0 flex-col wrap-anywhere" :aria-busy="props.loading">
-        <div v-if="props.searchable || groupTitles.length > 1" class="flex shrink-0 flex-wrap items-center gap-2 pt-1 pb-3 md:pb-6">
+        <div v-if="props.searchable || groupTitles.length > 1" class="flex shrink-0 flex-wrap items-center gap-2 pt-1 pb-3 min-[700px]:pb-6">
           <B24Input
             v-if="props.searchable"
             v-model="search"
@@ -144,7 +144,7 @@ function apply() {
             <B24Button
               v-for="title in groupTitles"
               :key="title"
-              class="max-w-full min-w-0 rounded-md md:h-10 md:text-sm aria-pressed:border-(--ui-color-accent-main-primary)"
+              class="max-w-full min-w-0 rounded-md min-[700px]:h-10 min-[700px]:text-sm aria-pressed:border-(--ui-color-accent-main-primary)"
               size="sm"
               color="air-secondary-accent"
               :label="title"
@@ -154,12 +154,9 @@ function apply() {
               @click="toggleGroup(title)"
             >
               <template #trailing>
-                <component
-                  :is="icons.check"
-                  v-if="!hiddenGroups.has(title)"
-                  aria-hidden="true"
-                  class="absolute -top-1.5 -end-1.5 size-3.5 rounded-full bg-(--ui-color-accent-main-primary) text-(--ui-color-base-white-fixed)"
-                />
+                <span v-if="!hiddenGroups.has(title)" aria-hidden="true" class="absolute -top-1.5 -end-1.5 grid size-3.5 place-items-center rounded-full bg-[#22c4ff] text-white">
+                  <component :is="icons.check" class="size-3" />
+                </span>
               </template>
             </B24Button>
           </div>
@@ -171,13 +168,13 @@ function apply() {
             {{ !catalog.length ? 'Нет доступных полей' : hiddenGroups.size === groupTitles.length ? 'Выберите группу полей' : 'Ничего не найдено' }}
           </p>
           <section v-for="[title, items] in groups" :key="title" data-slot="section" :aria-label="title || 'Поля'">
-            <h3 v-if="title" class="mb-3 border-b border-(--ui-color-divider-default) pb-2 text-[17px] leading-[22px] font-normal md:mb-5">
+            <h3 v-if="title" class="mb-3 border-b border-(--ui-color-divider-default) pb-2 text-[17px] leading-[22px] font-normal min-[700px]:mb-5">
               {{ title }}
             </h3>
             <div
               data-slot="fields"
               class="grid grid-cols-1 gap-x-[5px] gap-y-1.5 p-px sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-(--rows-two)"
-              :class="{ 'md:grid-cols-4 md:grid-rows-(--rows-four)': !compactColumns }"
+              :class="{ 'min-[700px]:grid-cols-4! min-[700px]:grid-rows-(--rows-four)!': !compactColumns }"
               :style="{
                 '--rows-two': `repeat(${Math.ceil(items.length / 2)}, auto)`,
                 '--rows-four': `repeat(${Math.ceil(items.length / 4)}, auto)`
@@ -192,7 +189,7 @@ function apply() {
                 :title="f.title"
                 :aria-label="[f.group, f.title].filter(Boolean).join(', ')"
                 :description="f.reason || (f.required ? 'Обязательное поле' : undefined)"
-                :b24ui="{ ...checkboxUi, label: 'md:truncate', description: f.required && !f.reason ? 'sr-only' : '' }"
+                :b24ui="{ ...checkboxUi, label: 'min-[700px]:truncate', description: f.required && !f.reason ? 'sr-only' : '' }"
                 :model-value="draft.has(f.key)"
                 :disabled="blocked || locked(f)"
                 @update:model-value="set([f], $event === true)"
@@ -208,8 +205,8 @@ function apply() {
     </template>
     <template #footer>
       <div
-        class="flex w-full min-w-0 flex-wrap items-center justify-end gap-2 border-t border-(--ui-color-divider-default) pt-2 md:pt-3.5 max-sm:gap-1"
-        :class="{ 'md:grid md:grid-cols-[1fr_auto_1fr]': !compactColumns }"
+        class="flex w-full min-w-0 flex-wrap items-center justify-end gap-2 border-t border-(--ui-color-divider-default) pt-2 min-[700px]:pt-3.5 max-sm:gap-1"
+        :class="{ 'min-[700px]:grid min-[700px]:grid-cols-[1fr_auto_1fr]': !compactColumns }"
       >
         <div v-if="!props.error && !props.loading && catalog.length" data-slot="controls" class="me-auto min-w-0 p-1.5">
           <B24Checkbox
@@ -221,9 +218,9 @@ function apply() {
             @update:model-value="set(results, $event === true)"
           />
         </div>
-        <div class="order-last flex flex-wrap justify-end gap-1 md:order-none md:col-start-2">
-          <B24Button class="rounded md:h-10 md:min-w-29 md:text-xs md:uppercase" color="air-primary" label="Применить" :disabled="blocked" @click="apply" />
-          <B24Button class="md:h-10 md:text-xs md:uppercase" label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
+        <div class="order-last flex flex-wrap justify-end gap-1 min-[700px]:order-none min-[700px]:col-start-2">
+          <B24Button class="rounded min-[700px]:h-10 min-[700px]:min-w-29 min-[700px]:text-xs min-[700px]:uppercase" color="air-primary" label="Применить" :disabled="blocked" @click="apply" />
+          <B24Button class="min-[700px]:h-10 min-[700px]:text-xs min-[700px]:uppercase" label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
         </div>
         <B24Button
           v-if="!props.error && !props.loading && catalog.length"

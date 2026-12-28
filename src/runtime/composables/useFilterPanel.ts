@@ -1,6 +1,7 @@
 import { computed, ref, watch } from 'vue'
 import type { FieldKey, FieldSchema, FilterCondition, FilterExpression, FilterOperator, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
-import { OperatorCodec, operators } from '../utils/operatorCodec'
+import { periods } from '../utils/filterPeriod'
+import { labels, OperatorCodec, operators } from '../utils/operatorCodec'
 
 // Filter snapshots contain only JSON data. Copy through reactive proxies too.
 function copy<T>(value: T): T {
@@ -116,9 +117,19 @@ export function useFilterPanel(props: {
     removeField(snapshot, key)
     if (!value) return
     snapshot.applied.conditions.push(copy(value))
-    const title = props.fields.find(f => f.key === key)?.title ?? key
-    const detail = typeof value.value === 'object' ? '' : ' ' + String(value.value)
-    snapshot.summary.tokens.push({ id: 'field:' + key, kind: search ? 'search' : 'condition', field: key, label: title + ' ' + value.operator + detail })
+    const field = props.fields.find(f => f.key === key)
+    const raw = value.value
+    let detail = labels[value.operator]
+    if (raw && typeof raw === 'object' && 'period' in raw) {
+      const caption = periods[raw.period as keyof typeof periods] ?? 'Период'
+      detail = [caption.replace('N', String(raw.n ?? 'N')), raw.month, raw.quarter, raw.year, raw.start, raw.end].filter(Boolean).join(' ')
+    } else if (Array.isArray(raw)) {
+      detail += ' (' + raw.length + ')'
+    } else if (raw !== null && typeof raw !== 'object') {
+      const text = field?.options?.find(o => o.value === raw)?.label ?? (typeof raw === 'boolean' ? raw ? 'Да' : 'Нет' : String(raw))
+      detail = (/^[!=<>]+$/.test(value.operator) ? value.operator : detail) + ' ' + text
+    }
+    snapshot.summary.tokens.push({ id: 'field:' + key, kind: search ? 'search' : 'condition', field: key, label: (field?.title ?? key) + ' ' + detail })
   }
   const search = computed({
     get: () => props.searchField ? String(condition(props.searchField)?.value ?? '') : '',

@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { DatasetProvider, EntityOption, EntityProvider, FieldKey, FieldSchema, FilterExpression, FilterGroup, FilterPreset, FilterSchema, FilterSnapshot, Query } from '../../../../src/runtime/types/filter'
+import type { EntityOption, EntityProvider, FieldKey, FieldSchema, FilterExpression, FilterGroup, FilterPreset, FilterSchema, FilterSnapshot, Query } from '../../../../src/runtime/types/filter'
 import { createFilterLoader } from '../../../../src/runtime/utils/filter-page'
 import { createPresetStore } from '../../../../src/runtime/utils/presetStore'
 import { periodBounds } from '../../../../src/runtime/utils/filterPeriod'
 import { dealScope, demoSdk, demoSource } from '../qa590/demo'
 import { createCrmSource } from '../qa590/source'
-import { mockRest } from '../qa590/mock.mjs'
+import { mockRest, matchingIds } from '../qa590/mock.mjs'
 import FieldExample from '../qa590/FieldExample.vue'
 
-definePageMeta({ alias: '/components/filter-field' })
+definePageMeta({ alias: '/components/filter-field', colorMode: 'light' })
 const route = useRoute()
 const editors = computed(() => route.path === '/components/filter-field')
 const companyScope = { ...dealScope, dataset: 'crm.company' }
@@ -18,7 +18,7 @@ const title = computed(() => deals.value ? 'Сделки' : 'Компании')
 const columns = computed(() => [
   { accessorKey: 'id', header: 'ID' },
   { accessorKey: 'title', header: deals.value ? 'Сделка' : 'Компания' },
-  ...(deals.value ? [{ accessorKey: 'opportunity', header: 'Сумма' }] : [])
+  ...(deals.value ? [{ accessorKey: 'stageId', header: 'Стадия' }, { accessorKey: 'assignedById', header: 'Ответственный' }, { accessorKey: 'opportunity', header: 'Сумма' }] : [])
 ])
 const ownerKey = 'crm.deal.assignedById'
 const dealFields: FieldKey[] = [ownerKey, 'crm.deal.opportunity', 'crm.deal.UF_CRM_QA_DATE', 'crm.deal.stageId', 'crm.deal.UF_CRM_QA_FLAG']
@@ -27,9 +27,12 @@ const defaults = computed<FilterSnapshot>(() => ({
 }))
 const applied = shallowRef(defaults.value)
 const fields = shallowRef<FieldSchema[]>([])
-const catalog = computed(() => fields.value
-  .filter(f => f.name !== 'title' && f.name !== 'categoryId' && f.operators.length)
-  .map(f => ({ ...f, group: f.name.startsWith('UF_') ? 'Пользовательские поля' : title.value })))
+function groupName(name: string) {
+  if (!deals.value || ['companyName', 'companyIndustry'].includes(name)) return 'Компания'
+  if (['contactName', 'contactPost'].includes(name)) return 'Контакт'
+  return name.startsWith('activity') ? 'Дело' : 'Сделка'
+}
+const catalog = computed(() => fields.value.filter(f => f.operators.length).map(f => ({ ...f, group: groupName(f.name) })))
 const sorting = shallowRef<{ id: string, desc: boolean }[]>([])
 const pagination = shallowRef({ pageIndex: 0, pageSize: 10 })
 const mode = ref('normal')
@@ -45,55 +48,53 @@ const source = computed(() => deals.value ? dealProvider.value : companies.value
 const loader = computed(() => createFilterLoader(source.value))
 const query = computed<Query>(() => ({
   scope: scope.value, applied: applied.value.applied,
-  select: deals.value ? ['crm.deal.title', 'crm.deal.opportunity'] : ['crm.company.title'],
+  select: deals.value ? ['crm.deal.title', 'crm.deal.stageId', ownerKey, 'crm.deal.opportunity'] : ['crm.company.title'],
   sorting: sorting.value.map(item => ({ id: `${scope.value.dataset}.${item.id}` as FieldKey, desc: item.desc })), ...pagination.value
 }))
 const schema = computed<FilterSchema>(() => ({ version: 1, datasetId: scope.value.dataset, revision: scope.value.revision, fields: fields.value }))
-const datasets: DatasetProvider = {
-  async listDatasets(_, signal) {
-    signal.throwIfAborted()
-    return [
-      { id: dealScope.dataset, title: 'Сделки · Воронка 0', kind: 'crm', revision: dealScope.revision },
-      { id: companyScope.dataset, title: 'Компании', kind: 'crm', revision: companyScope.revision }
-    ]
-  },
-  getSchema(id, signal) {
-    return (id === dealScope.dataset ? dealProvider.value : companies.value).getSchema(id, signal)
-  }
-}
-async function validateSource(next: Query, target: FilterSchema, signal: AbortSignal) {
-  signal.throwIfAborted()
-  return next.scope.dataset === target.datasetId && next.scope.revision === target.revision && target.fields.some(f => f.name === 'title' && f.permissions.displayable)
-}
-function switchSource(next: Query) {
-  if (next.scope.dataset === scope.value.dataset) return
+const sources = [{ value: dealScope.dataset, label: 'Сделки' }, { value: companyScope.dataset, label: 'Компании' }]
+const states = new Map<string, { snapshot: FilterSnapshot, order: typeof sorting.value, page: typeof pagination.value }>()
+function switchSource(dataset: string) {
+  if (dataset === scope.value.dataset) return
+  states.set(scope.value.dataset, { snapshot: applied.value, order: sorting.value, page: pagination.value })
+  const state = states.get(dataset)
   fields.value = []
-  scope.value = next.scope.dataset === dealScope.dataset ? dealScope : companyScope
-  sorting.value = []
-  apply(defaults.value)
+  scope.value = dataset === dealScope.dataset ? dealScope : companyScope
+  sorting.value = state?.order ?? []
+  apply(state?.snapshot ?? defaults.value)
+  if (state) pagination.value = state.page
 }
+const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' })
+const labels: Record<string, string> = { NEW: 'В работе', WON: 'Выиграна', LOSE: 'Проиграна' }
 
-// Three disjoint ID ranges represent owners in the synthetic fixture, before pagination.
-const owners: EntityOption[] = ['Анна', 'Борис', 'Вера'].map((label, i) => ({ entityType: 'user', id: i + 1, label }))
+const owners: EntityOption[] = Array.from({ length: 61 }, (_, i) => ({
+  entityType: 'user', id: i + 1, label: ['Анна', 'Борис', 'Вера'][i] ?? 'Сотрудник ' + (i + 1)
+}))
+const directory = new Map<string, EntityOption[]>([
+  [ownerKey, owners], ['crm.deal.createdBy', owners], ['crm.deal.updatedBy', owners],
+  ['crm.deal.contactId', Array.from({ length: 59 }, (_, i) => ({ entityType: 'contact', id: i + 1, label: 'Контакт ' + (i + 1) }))],
+  ['crm.deal.companyId', ['Компания А', 'Компания Б'].map((label, i) => ({ entityType: 'company', id: i + 1, label }))]
+])
 const employees: EntityProvider = {
   async listEntities(key, input, signal) {
     signal.throwIfAborted()
-    if (key !== ownerKey || input.scope.dataset !== dealScope.dataset) throw new Error('Недоступное поле')
-    return { items: owners.filter(item => item.label.toLowerCase().includes(input.search.toLowerCase())), more: false }
+    const list = directory.get(key)
+    if (!list || input.scope.dataset !== dealScope.dataset) throw new Error('Недоступное поле')
+    return { items: list.filter(item => item.label.toLowerCase().includes(input.search.toLowerCase())), more: false }
   }
 }
 function decorate(list: FieldSchema[]): FieldSchema[] {
-  if (!deals.value) return list
-  const id = list.find(f => f.name === 'id')!
-  const owner: FieldSchema = {
-    ...id, key: ownerKey, name: 'assignedById', title: 'Ответственный', type: 'entity', entityType: 'user', operators: ['='],
-    validation: { allowAll: false },
-    options: owners.map(({ entityType, id, label }) => ({ label, value: { entityType, id } })),
-    capabilities: { ...id.capabilities, sortable: false, displayable: false }
-  }
-  return [owner, ...list.map((field): FieldSchema => field.name === 'stageId'
-    ? { ...field, type: 'enum', operators: ['='], options: [{ label: 'В работе', value: 'NEW' }, { label: 'Выиграна', value: 'WON' }, { label: 'Проиграна', value: 'LOSE' }] }
-    : field)]
+  return list.map((field): FieldSchema => {
+    const options = directory.get(field.key)
+    if (options) return {
+      ...field, type: 'entity', entityType: options[0]!.entityType, operators: ['in'],
+      validation: { allowAll: false },
+      options: options.map(({ entityType, id, label }) => ({ label, value: { entityType, id } }))
+    }
+    if (field.name === 'stageId') return { ...field, type: 'enum', operators: ['='], options: Object.entries(labels).map(([value, label]) => ({ label, value })) }
+    if (field.operators.length && field.name !== 'id' && field.name !== 'categoryId') return { ...field, operators: [...field.operators, 'empty', 'filled'] }
+    return field
+  })
 }
 
 // Keep edits in this page instance. No portal or browser storage is touched.
@@ -110,16 +111,28 @@ const personal = shallowRef<FilterPreset[]>([])
 const saved = shallowRef<FilterPreset>()
 const saving = ref(false)
 const presetError = ref('')
+const editing = shallowRef<{ preset: FilterPreset, previous: FilterSnapshot }>()
+const editName = ref('')
+const names = new Set(['Мой фильтр', 'Проверка', 'Крупные сделки', ...system.map(p => p.name)])
+const presets = computed(() => [
+  ...system.map((p) => {
+    const custom = personal.value.find(item => item.id === 'system-' + p.id)
+    return custom ? { ...p, name: custom.name, revision: custom.revision, applied: custom.applied, visibleFields: custom.visibleFields } : p
+  }),
+  ...personal.value.filter(p => !p.id.startsWith('system-'))
+])
 let memory: string | null = null
 function presetStore() {
   return createPresetStore({
     scope: dealScope, schema: schema.value, catalog: system,
-    titles: ['Мой фильтр', 'Проверка', 'Крупные сделки'],
+    titles: [...names],
     storage: { getItem: () => memory, setItem: (_, value) => { memory = value } },
     allow: ({ field, value }) => {
+      if (value === null) return true
       if (field === 'crm.deal.stageId') return ['NEW', 'WON', 'LOSE'].includes(String(value))
-      if (field === ownerKey) return !!value && typeof value === 'object' && 'id' in value && owners.some(o => o.id === value.id && o.entityType === value.entityType)
-      if (field === 'crm.deal.UF_CRM_QA_DATE') return !!value && typeof value === 'object' && 'period' in value && !!periodBounds(value, 'ru-RU', new Date())
+      if (directory.has(field)) return (Array.isArray(value) ? value : [value]).every(v => v && typeof v === 'object' && 'id' in v && directory.get(field)?.some(o => o.id === v.id && o.entityType === v.entityType))
+      if (value && typeof value === 'object' && 'period' in value) return !!periodBounds(value, 'ru-RU', new Date())
+      if (typeof value === 'string') return field !== 'crm.deal.title'
       return typeof value === 'boolean' || Number.isFinite(value)
     }
   })
@@ -140,34 +153,52 @@ async function editPresets(change?: (store: ReturnType<typeof presetStore>) => P
     saving.value = false
   }
 }
+function movePreset(preset: FilterPreset, index: number) {
+  const target = personal.value.filter(item => !item.id.startsWith('system-'))[index]
+  if (target) void editPresets(store => store.layout(personal.value, { id: preset.id, index: personal.value.indexOf(target) }))
+}
 function savePreset(preset: FilterPreset, revision: number) {
+  names.add(preset.name)
   void editPresets(store => store.save(preset, revision))
 }
-function describeBase(expr?: FilterExpression): string {
-  if (!expr) return ''
-  if ('conditions' in expr) {
-    const parts = expr.conditions.map(describeBase)
-    if (!parts.length) return 'Без ограничений'
-    return parts.length === 1 ? parts[0]! : '(' + parts.join(expr.logic === 'and' ? ' И ' : ' ИЛИ ') + ')'
-  }
-  const field = fields.value.find(f => f.key === expr.field)
-  const value = expr.value
-  const label = field?.options?.find(o => o.value === value)?.label
-  if (value && typeof value === 'object' && 'id' in value) return 'Ответственный — ' + owners.find(o => o.id === value.id)?.label
-  if (value && typeof value === 'object' && 'period' in value) {
-    const range = periodBounds(value, 'ru-RU', new Date())
-    return 'Дата проверки от ' + range?.from + ' до ' + range?.to
-  }
-  const display = typeof value === 'boolean' ? (value ? 'Да' : 'Нет') : String(value)
-  return [field?.title, expr.operator, label ?? display].join(' ')
+function startEdit(preset: FilterPreset, draft: FilterSnapshot, replace: (snapshot: FilterSnapshot) => void) {
+  editing.value = { preset, previous: draft }
+  editName.value = preset.name
+  replace({ visibleFields: preset.visibleFields, applied: preset.applied, summary: { tokens: [] } })
+}
+function stopEdit(replace: (snapshot: FilterSnapshot) => void) {
+  if (editing.value) replace(editing.value.previous)
+  editing.value = undefined
+  presetError.value = ''
+}
+async function updatePreset(draft: FilterSnapshot, select: (p: FilterPreset) => void) {
+  const original = editing.value?.preset
+  const name = editName.value.trim()
+  if (!original || !name || saving.value) return
+  const catalog = original.scope.kind === 'system'
+  const id = catalog ? 'system-' + original.id : original.id
+  const existing = personal.value.find(p => p.id === id)
+  const revision = existing?.revision ?? 0
+  if ((!catalog && !original.permissions.edit) || (existing && original.revision !== revision)) return
+  names.add(name)
+  await editPresets(store => store.save({
+    ...original, id, name, revision, scope: personalScope,
+    permissions: { edit: true, delete: catalog ? false : original.permissions.delete },
+    applied: draft.applied, visibleFields: draft.visibleFields
+  }, revision))
+  if (presetError.value || editing.value?.preset !== original) return
+  const updated = presets.value.find(p => p.id === original.id)
+  if (updated) selectPreset(updated, select)
+  editing.value = undefined
 }
 function selectPreset(preset: FilterPreset, select: (item: FilterPreset) => void) {
   saved.value = preset
   select(preset)
 }
 function cancelPreset() {
+  editing.value = undefined
   presetError.value = ''
-  saved.value = personal.value.find(item => item.id === applied.value.presetId)
+  saved.value = deals.value ? presets.value.find(item => item.id === applied.value.presetId) : undefined
 }
 
 const data = shallowRef<Record<string, unknown>[]>([])
@@ -183,15 +214,19 @@ function resolveConditions(group: FilterGroup, now: Date): FilterGroup {
     conditions: group.conditions.filter(item => !('conditions' in item) || item.conditions.length).map((item): FilterExpression => {
       if ('conditions' in item) return resolveConditions(item, now)
       const { field, value } = item
-      if (field === ownerKey) {
-        if (!value || typeof value !== 'object' || !('id' in value) || !owners.some(o => o.id === value.id && value.entityType === o.entityType)) throw new RangeError('Проверьте ответственного')
-        const last = Number(value.id) * 40
-        return {
-          logic: 'and',
-          conditions: [{ field: 'crm.deal.id', operator: '>', value: last - 40 }, { field: 'crm.deal.id', operator: '<=', value: last }]
-        }
+      if (item.operator === 'empty' || item.operator === 'filled') {
+        const ids = matchingIds(field, item.operator)
+        return { logic: 'or', conditions: (ids.length ? ids : [-1]).map(id => ({ field: `${scope.value.dataset}.id`, operator: '=', value: id })) }
       }
-      if (field !== 'crm.deal.UF_CRM_QA_DATE' || item.operator !== '=' || !value || typeof value !== 'object' || !('period' in value)) return item
+      const options = directory.get(field)
+      if (options) {
+        const values = Array.isArray(value) ? value : [value]
+        return { logic: 'or', conditions: values.map((v) => {
+          if (!v || typeof v !== 'object' || !('id' in v) || !options.some(o => o.id === v.id && o.entityType === v.entityType)) throw new RangeError('Проверьте выбор')
+          return { field, operator: '=', value: Number(v.id) }
+        }) }
+      }
+      if (item.operator !== '=' || !value || typeof value !== 'object' || !('period' in value)) return item
       const bounds = periodBounds(value, 'ru-RU', now)
       if (!bounds) throw new RangeError('Выберите период')
       const { from, to } = bounds
@@ -209,12 +244,8 @@ function apply(snapshot: FilterSnapshot) {
   cancelPreset()
   resetPage()
 }
-const sortLabel = computed(() => {
-  if (!sorting.value.length) return deals.value ? 'По сумме' : 'По названию'
-  return (deals.value ? 'Сумма' : 'Название') + (sorting.value[0]?.desc ? ' ↓' : ' ↑')
-})
-function sort() {
-  sorting.value = [{ id: deals.value ? 'opportunity' : 'title', desc: !sorting.value[0]?.desc }]
+function sort(id: string) {
+  sorting.value = [{ id, desc: sorting.value[0]?.id === id && !sorting.value[0].desc }]
 }
 watch([sorting, mode], resetPage, { flush: 'sync' })
 onMounted(() => {
@@ -229,8 +260,10 @@ onMounted(() => {
     })
     loading.value = true
     error.value = ''
-    data.value = []
-    count.value = null
+    if (!fields.value.length) {
+      data.value = []
+      count.value = null
+    }
     let expression: FilterGroup
     try {
       expression = resolveConditions(applied.value.applied, new Date())
@@ -281,21 +314,16 @@ function move(delta: number, last = false) {
 
 <template>
   <FieldExample v-if="editors" />
-  <section v-else class="w-full max-w-5xl min-w-0 space-y-4 px-3 sm:px-5" :aria-label="title">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <h1 class="text-xl font-semibold">{{ title }}</h1>
-      <B24Badge label="QA · Синтетические данные" />
-    </div>
-    <div class="flex min-w-0 flex-wrap items-start gap-3">
-      <B24DatasetSelector
-        v-if="fields.length"
-        class="w-full sm:w-52"
-        :context="dealScope"
-        :provider="datasets"
-        :current="schema"
-        :query="query"
-        :validate="validateSource"
-        @apply="switchSource"
+  <section v-else data-crm class="light mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
+    <div class="flex flex-wrap items-center gap-3 p-5">
+      <h1 class="sr-only">{{ title }}</h1>
+      <B24Select
+        aria-label="Раздел CRM"
+        :items="sources"
+        :model-value="scope.dataset"
+        class="w-44"
+        :disabled="saving"
+        @update:model-value="switchSource"
       />
       <div v-if="fields.length" class="min-w-0 flex-[1_1_18rem]">
         <B24FilterPanel
@@ -311,17 +339,26 @@ function move(delta: number, last = false) {
           @apply="apply"
           @cancel="cancelPreset"
         >
-          <template v-if="deals" #presets="{ draft, select, detachPreset, persistedPreset }">
+          <template v-if="deals" #presets="{ draft, select, replace, invalid, persistedPreset }">
             <div class="flex min-h-full flex-col">
-              <div v-if="draft.presetId" class="mb-3 space-y-1 text-sm wrap-anywhere" role="status">
-                <p class="font-medium">Базовый фильтр «{{ draft.summary.tokens.find(token => token.kind === 'preset')?.label }}»</p>
-                <p>{{ describeBase(draft.applied.conditions[0]) }}</p>
-                <p class="text-description">Остальные условия дополняют базу через «И».</p>
-                <B24Button label="Снять базу" size="sm" color="air-tertiary-accent" :disabled="saving || !!presetError" @click="detachPreset" />
+              <div v-if="editing" class="flex flex-col gap-3">
+                <B24Input v-model="editName" aria-label="Название фильтра" placeholder="Название фильтра" :disabled="saving" />
+                <div class="flex flex-wrap gap-1">
+                  <B24Button
+                    label="Сохранить"
+                    color="air-primary"
+                    :loading="saving"
+                    :disabled="!editName.trim() || invalid"
+                    @click="updatePreset(draft, select)"
+                  />
+                  <B24Button label="Отменить" color="air-tertiary-no-accent" :disabled="saving" @click="stopEdit(replace)" />
+                </div>
               </div>
               <B24PresetList
+                v-else
                 class="flex-1"
-                :items="[...system, ...personal]"
+                :items="presets"
+                :edit-preset="p => startEdit(p, draft, replace)"
                 :scope="personalScope"
                 :draft="draft"
                 :persisted-preset="persistedPreset"
@@ -330,7 +367,7 @@ function move(delta: number, last = false) {
                 @select="selectPreset($event, select)"
                 @save="savePreset"
                 @remove="p => editPresets(store => store.remove(p.scope, p.id, p.revision))"
-                @move="(p, index) => editPresets(store => store.layout(personal, { id: p.id, index }))"
+                @move="movePreset"
                 @restore="editPresets(store => store.layout(personal))"
                 @reload="editPresets()"
               />
@@ -359,17 +396,13 @@ function move(delta: number, last = false) {
           </template>
           <template #catalog="{ visibleFields, setFields }">
             <B24FieldCatalogDialog mode="filter" :fields="catalog" :model-value="visibleFields" :defaults="defaults.visibleFields" @update:model-value="setFields">
-              <B24Button label="Добавить поле" size="sm" color="air-tertiary" />
+              <B24Button label="Добавить поле" size="sm" color="air-tertiary-accent" />
             </B24FieldCatalogDialog>
           </template>
         </B24FilterPanel>
       </div>
     </div>
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <span>{{ applied.summary.tokens.length ? 'Фильтр применён' : deals ? 'Все сделки' : 'Все компании' }}</span>
-      <B24Button :label="sortLabel" @click="sort" />
-    </div>
-    <div v-if="error" role="alert" class="flex items-center gap-2 flex-wrap">
+    <div v-if="error" role="alert" class="p-5 flex items-center gap-2 flex-wrap">
       <span>{{ error }}</span>
       <B24Button label="Повторить" @click="retry++" />
     </div>
@@ -387,23 +420,50 @@ function move(delta: number, last = false) {
         :empty="deals ? 'Сделок не найдено' : 'Компаний не найдено'"
         class="w-full overflow-x-auto"
       >
+        <template v-for="col in columns" :key="col.accessorKey" #[`${col.accessorKey}-header`]>
+          <button type="button" class="cursor-pointer hover:text-blue-600" @click="sort(col.accessorKey)">
+            {{ col.header }} {{ sorting[0]?.id === col.accessorKey ? sorting[0].desc ? '↓' : '↑' : '↕' }}
+          </button>
+        </template>
+        <template #title-cell="{ row }">
+          <strong>{{ row.original.title || 'Без названия' }}</strong>
+        </template>
+        <template #assignedById-cell="{ row }">
+          {{ owners[Number(row.original.assignedById) - 1]?.label }}
+        </template>
+        <template #stageId-cell="{ row }">
+          <span :data-stage="row.original.stageId">{{ labels[String(row.original.stageId)] }}</span>
+        </template>
+        <template #opportunity-cell="{ row }">
+          {{ row.original.opportunity == null ? '—' : money.format(Number(row.original.opportunity)) }}
+        </template>
         <template #loading>
           Загрузка…
         </template>
       </B24Table>
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <B24Button label="Назад" :disabled="loading || pagination.pageIndex === 0" @click="move(-1)" />
-        <span aria-live="polite" class="wrap-anywhere">Страница {{ pagination.pageIndex + 1 }} · Всего {{ count ?? '—' }}</span>
-        <B24Button label="Далее" :disabled="loading || !hasNext" @click="move(1)" />
-      </div>
+      <footer class="flex items-center justify-between gap-3 flex-wrap p-4">
+        <span aria-live="polite">{{ count === null ? title : 'Всего ' + count }}</span>
+        <B24Pagination
+          v-if="hasNext || pagination.pageIndex > 0"
+          :page="pagination.pageIndex + 1"
+          :items-per-page="pagination.pageSize"
+          :total="count === null ? pagination.pageIndex * pagination.pageSize + data.length + Number(hasNext) : Number(count)"
+          :disabled="loading"
+          size="sm"
+          show-edges
+          :sibling-count="1"
+          @update:page="move($event - pagination.pageIndex - 1)"
+        />
+        <label class="flex items-center gap-2">На странице
+          <B24Select :model-value="pagination.pageSize" :items="[10, 20, 50]" size="sm" @update:model-value="pagination = { pageIndex: 0, pageSize: $event }" />
+        </label>
+      </footer>
     </template>
-    <div class="space-y-2 border-t border-muted pt-3">
+    <div v-if="route.query.qa" class="space-y-2 border-t border-muted p-3">
       <p class="text-sm text-description">
         Поиск по точному названию. Личные фильтры доступны до перезагрузки страницы.
       </p>
-      <p v-if="deals" class="text-sm text-description">
-        Тестовые названия для сохранения — «Мой фильтр», «Проверка», «Крупные сделки».
-      </p>
+
       <div class="flex flex-wrap gap-2">
         <B24Button
           v-for="item in [{ id: 'normal', label: 'Со счётчиком' }, { id: 'unknown', label: 'Без счётчика' }, { id: 'denied', label: 'Отказ 403' }]"
@@ -417,3 +477,18 @@ function move(delta: number, last = false) {
     </div>
   </section>
 </template>
+
+<style scoped>
+[data-crm] { background: white; color: #27364b; border-radius: 16px; box-shadow: 0 4px 18px #223d5710; }
+[data-crm] :deep(th) { background: #f5f8fb; color: #52647a; font-weight: 500; }
+[data-crm] :deep(td) { color: #26364b; padding-block: 12px; }
+[data-crm] :deep(td), [data-crm] :deep(th), footer { border-color: #e6ecf2; font-variant-numeric: tabular-nums; }
+[data-crm] :deep(tr:hover td) { background: #f5faff; }
+[data-crm] :deep(td:first-child) { color: #64758b; width: 9%; }
+[data-crm] :deep(td:nth-child(5)), [data-crm] :deep(th:nth-child(5)) { text-align: right; }
+footer { border-top: 1px solid #e6ecf2; font-size: 14px; color: #53657b; }
+[data-stage] { display: inline-block; border-radius: 6px; padding: 3px 10px; color: #145ca5; background: #e6f2ff; }
+[data-stage=WON] { color: #16734a; background: #e1f7eb; }
+[data-stage=LOSE] { color: #a33845; background: #ffebef; }
+:global(body:has([data-crm])) { --air-theme-bg-image: none; --air-theme-bg-image-blurred: none; --air-theme-bg-color: #edf2f7; background: #edf2f7 !important; }
+</style>
