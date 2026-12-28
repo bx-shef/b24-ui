@@ -31,6 +31,12 @@ for (const repository of repositories) {
     : Buffer.from(api(`${repository}/contents/docs/project-map.md?ref=main`).content, 'base64').toString('utf8')
   const open = map.split(/^## Открытые задачи\s*$/m)[1]?.split(/^## /m)[0]
   if (!open) throw new Error(`${repository}: missing open issues section`)
+  // Also check plain #N and owner/repo#N references outside Markdown links.
+  const plain = open.replace(/\[[^\]]*\]\([^)]+\)/g, '')
+  for (const [, project, number] of plain.matchAll(/(?:^|[\s(])(bx-shef\/[\w-]+)?#(\d+)\b/g)) {
+    const issue = api(`${project || repository}/issues/${number}`)
+    if (issue.state !== 'open') throw new Error(`${repository}: closed task #${number}`)
+  }
   for (const [, href] of map.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) {
     const url = new URL(href)
     if (origins.has(url.origin)) {
@@ -48,7 +54,14 @@ for (const repository of repositories) {
     const slug = `${owner}/${repo}`
     if (!path || path === 'issues') {
       if (path && url.searchParams.get('q') !== 'is:issue is:open') throw new Error('Expected open issues filter')
-      api(slug)
+      const repoInfo = api(slug)
+      if (path) {
+        if (!repoInfo.has_issues) throw new Error(`${slug}: issues disabled`)
+        const issues = api(`${slug}/issues?state=open&per_page=1`)
+        if (!Array.isArray(issues) || issues.some(entry => entry.state !== 'open')) {
+          throw new Error(`${slug}: invalid open issues response`)
+        }
+      }
     } else if (/^(?:issues|pull)\/\d+$/.test(path)) {
       const issue = api(`${slug}/${path.replace('pull/', 'pulls/')}`)
       if (open.includes(`(${href})`) && issue.state !== 'open') throw new Error(`${repository}: closed task ${href}`)
