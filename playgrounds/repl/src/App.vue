@@ -143,6 +143,7 @@ const state = reactive<Partial<Schema>>({
   </div>
 </template>`
 
+const fileTools = new URLSearchParams(location.search).get('files') === '1'
 const hasInitialHash = !!props.initialState
 
 if (!hasInitialHash) {
@@ -166,7 +167,7 @@ watchEffect(() => {
   currentHash.value = ''
   hasChanged.value = false
   if (isDefault) {
-    if (location.hash) history.replaceState({}, '', location.pathname)
+    if (location.hash) history.replaceState({}, '', location.pathname + location.search)
     return
   }
   try {
@@ -319,7 +320,7 @@ const previewOptions = {
           <B24Button size="sm" label="Закрыть" @click="unsavedTab = false" />
         </div>
         <div v-else-if="shareError" role="alert" class="flex items-center justify-center gap-2 p-2 text-sm">
-          {{ currentHash ? 'Не удалось скопировать ссылку. Проверьте доступ к буферу обмена.' : 'Адрес не отражает правки. Проверьте синтаксис, размер и импорты во всех файлах. Скопируйте исходники. Для слишком длинной ссылки скачайте исправный проект в JSON.' }}
+          {{ currentHash ? 'Не удалось скопировать ссылку. Проверьте доступ к буферу обмена.' : 'Адрес не отражает правки. Проверьте синтаксис, размер и импорты во всех файлах. Скопируйте исходники.' }}
           <B24Button size="sm" label="Закрыть" @click="shareError = false" />
         </div>
         <B24Header title="Песочница B24 UI" :toggle="false" :b24ui="{ container: 'max-w-full', right: 'gap-1' }">
@@ -331,6 +332,7 @@ const previewOptions = {
 
           <template #right>
             <PlayProjectFiles
+              v-if="fileTools"
               :files="projectFiles"
               :active="store.activeFile.filename.slice(4)"
               :serialize="serializeProject"
