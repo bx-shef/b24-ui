@@ -60,6 +60,7 @@ pnpm run docs
 | Часть | Проверено |
 | --- | --- |
 | npm | Опубликована 3.0.0 с удалением старых зависимостей иконок. Чистые Nuxt и Vue/Vite проекты собраны и проверены с пакетом из npm. [Релиз 3.0.0](https://github.com/bx-shef/b24-ui/releases/tag/v3.0.0) · [Отчёт Dinner для 2.23.0](https://github.com/bx-shef/ecosystem/pull/23) |
+| SEO и шаблоны | В 11 шаблонах CI проверяет `docs/project-map.md`. Проверка образа документации — [HTML и Markdown](../test/smoke/docs-markdown.py), замечания по индексации — [#323](https://github.com/bx-shef/b24-ui/issues/323). |
 | Документация и Playground | Проверены HTML и Markdown, импорты Vue, HTTP 404 и примеры песочницы. В шапке песочницы Василёк и ссылка на репозиторий BX-SHEF. [Markdown](https://github.com/bx-shef/b24-ui/pull/388) · [Playground](https://github.com/bx-shef/b24-ui/pull/396) |
 | Каталог | У всех 11 шаблонов есть «Проверка демо». Для Chat, Chat Vue и Editor каталог показывает состояние настройки ИИ. Starter и Chat Vue прошли клавиатурный сценарий и проверку копирования при недоступном буфере. [Демо](https://github.com/bx-shef/b24-ui/pull/419) · [Сценарий запуска](https://github.com/bx-shef/b24-ui/issues/254#issuecomment-7730436568) |
 | Демо шаблонов | Шаблоны используют B24 UI 3.2.0 и Icons JSON 0.7.2. На публичном демо сопоставляйте `sourceSha` из `/template-build.json` с вершиной main репозитория шаблона. 19.12.2026 владелец подтвердил прогон всех 11 демо после миграции на новый пакет иконок. [Каталог](content/templates.yml) · [Миграция #281](https://github.com/bx-shef/b24-ui/issues/281) |

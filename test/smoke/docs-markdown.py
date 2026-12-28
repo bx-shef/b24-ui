@@ -126,6 +126,23 @@ table = re.search(r"^# TableWrapper$", full, re.M)
 if not table or not re.search(r"<template>\n  +<B24", full[table.end():]):
     sys.exit("llms-full.txt: TableWrapper heading or indented Vue template missing")
 index = get("/llms.txt")[1].decode()
+for heading in ("Сервер MCP", "Полная документация", "Примечания"):
+    if f"## {heading}" not in index:
+        sys.exit(f"Missing localized heading in llms.txt: {heading}")
+with opener.open(server + "/", timeout=90) as home:
+    if '</raw/index.md>; rel="alternate"; type="text/markdown"' not in home.headers.get("Link", ""):
+        sys.exit("Home must advertise its Markdown URL")
+    html = home.read().decode()
+    for key in ("og:type", "og:locale"):
+        if f'property="{key}"' not in html:
+            sys.exit(f"Missing {key}")
+if get("/raw/index.md")[0] != "text/markdown":
+    sys.exit("Invalid Markdown alternate for home")
+for slug in ("components/dashboard-navbar", "components/dashboard-panel", "components/error",
+             "components/page-header", "components/page-hero", "typography/headers-and-text"):
+    html = get(f"/docs/{slug}/")[1].decode()
+    if len(re.findall(r"<h1(?:\s|>)", html)) != 1:
+        sys.exit(f"Expected a single H1 for {slug}")
 indexed = set(re.findall(r"/raw/docs/[^)\s]+\.md", index))
 sitemap = ElementTree.fromstring(get("/sitemap.xml")[1])
 paths = {urlsplit(node.text).path for node in sitemap.findall(".//{*}loc") if node.text}
