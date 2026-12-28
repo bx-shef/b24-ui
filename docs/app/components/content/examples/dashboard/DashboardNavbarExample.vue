@@ -1,5 +1,5 @@
 <template>
-  <B24DashboardNavbar title="Входящие" class="bg-(--ui-color-design-outline-bg-alt) backdrop-blur-md">
+  <B24DashboardNavbar :as="{ title: 'h2' }" title="Входящие" class="bg-(--ui-color-design-outline-bg-alt) backdrop-blur-md">
     <template #leading>
       <B24DashboardSidebarCollapse />
     </template>

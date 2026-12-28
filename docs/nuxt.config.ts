@@ -459,7 +459,7 @@ export default defineNuxtConfig({
           '</docs>; rel="service-doc"; type="text/html"',
           '</llms.txt>; rel="describedby"; type="text/plain"',
           '</llms-full.txt>; rel="describedby"; type="text/plain"',
-          '</>; rel="alternate"; type="text/markdown"'
+          '</raw/index.md>; rel="alternate"; type="text/markdown"'
         ].join(', '),
         Vary: 'Accept, User-Agent'
       }

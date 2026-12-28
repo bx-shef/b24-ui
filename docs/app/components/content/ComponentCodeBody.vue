@@ -153,6 +153,11 @@ const componentProps = reactive({
     return [key, cast ? castMap[cast]!.get(value) : value]
   }))
 })
+// The page already has an H1. Keep standalone code samples unchanged.
+const previewAs = name === 'B24Error'
+  ? { as: { root: 'div', statusMessage: 'h2' } }
+  : ['B24DashboardNavbar', 'B24PageHeader', 'B24PageHero'].includes(name) ? { as: { title: 'h2' } } : {}
+
 const componentEvents = reactive({
   ...Object.fromEntries((props.model || []).map(key => [`onUpdate:${key}`, (e: any) => setComponentProp(key, e)])),
   ...(componentProps.modelValue ? { [`onUpdate:modelValue`]: (e: any) => setComponentProp('modelValue', e) } : {})
@@ -481,7 +486,7 @@ const componentContainer = ref<HTMLElement | null>(null)
           { 'bg-grid-example [mask-image:linear-gradient(0deg,rgba(255,255,255,0.09),rgba(255,255,255,0.18))': !props.hideBgGrid }
         ]"
       >
-        <component :is="component" v-bind="{ ...componentProps, ...componentEvents }">
+        <component :is="component" v-bind="{ ...previewAs, ...componentProps, ...componentEvents }">
           <template v-for="slot in Object.keys(slots || {})" :key="slot" #[slot]>
             <slot :name="slot" mdc-unwrap="p">
               {{ typeof slots?.[slot] === 'string' ? slots[slot].trim() : slots?.[slot] }}
