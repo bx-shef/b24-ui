@@ -5,8 +5,9 @@ import B24Select from '../../src/runtime/components/Select.vue'
 import FilterField from '../../src/runtime/components/FilterField.vue'
 import { OperatorCodec, operators } from '../../src/runtime/utils/operatorCodec'
 import { periods, periodBounds } from '../../src/runtime/utils/filterPeriod'
-import { field } from '../fixtures/filter'
-import type { EntityOption, FieldSchema, FilterOperator, FilterValue } from '../../src/runtime/types/filter'
+import { createPresetStore } from '../../src/runtime/utils/presetStore'
+import { field, scope } from '../fixtures/filter'
+import type { EntityOption, FieldSchema, FilterCondition, FilterOperator, FilterValue } from '../../src/runtime/types/filter'
 
 function roundtrip(f: FieldSchema, op: FilterOperator, value: FilterValue) {
   const saved = OperatorCodec.encode(f, op, value)
@@ -81,7 +82,8 @@ it('passes the draft operator mode to the entity slot without truncating a selec
   const f = field('staff', '', 'entity')
   f.multiple = true
   f.operators = ['in', '=', 'notIn']
-  const users = [1, 2].map(id => ({ entityType: 'user', id, label: String(id) }))
+  const refs = [1, 2].map(id => ({ entityType: 'user', id }))
+  const users = refs.map(item => ({ ...item, label: String(item.id) }))
   let slot!: { multiple: boolean, value: EntityOption[], update: (items: EntityOption[]) => void }
   const w = mount(FilterField, {
     props: { field: f, modelValue: OperatorCodec.encode(f, 'in', users) },
@@ -103,14 +105,97 @@ it('passes the draft operator mode to the entity slot without truncating a selec
   expect(w.emitted('invalid')?.at(-1)?.[0]).toBeTruthy()
   expect(w.emitted('update:modelValue')).toBeUndefined()
   slot.update([users[1]!])
-  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ operator: '=', value: users[1] })
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toEqual({ field: f.key, operator: '=', value: refs[1] })
   select.vm.$emit('update:modelValue', 'notIn')
   await nextTick()
   expect(slot.multiple).toBe(true)
   slot.update(users)
-  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ operator: 'notIn', value: users })
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toEqual({ field: f.key, operator: 'notIn', value: refs })
   slot.update([])
   expect(w.emitted('update:modelValue')?.at(-1)).toEqual([undefined])
+})
+
+it('keeps entity labels in the editor and stores only references in a personal preset', async () => {
+  const f = field('contact', 'Контакт', 'entity')
+  f.entityType = 'contact'
+  const ref = { entityType: 'contact', id: '9007199254740993' }
+  const option = { ...ref, label: 'Контакт QA', hasChildren: false, disabled: false, metadata: 'private' }
+  let slot!: { value: EntityOption[], update: (items: EntityOption[]) => void }
+  const w = mount(FilterField, {
+    props: { field: f },
+    slots: {
+      entity: (props: typeof slot) => {
+        slot = props
+        return props.value[0]?.label ?? ''
+      }
+    }
+  })
+  slot.update([option])
+  const condition = w.emitted<[FilterCondition]>('update:modelValue')![0]![0]
+  expect(condition.value).toStrictEqual(ref)
+  expect(OperatorCodec.decode(f, { ...condition, value: option }).value).toStrictEqual(ref)
+  await w.setProps({ modelValue: structuredClone(condition) })
+  expect(w.text()).toContain(option.label)
+  let stored: string | null = null
+  const store = createPresetStore({
+    scope, schema: { version: 1, datasetId: scope.dataset, revision: scope.revision, fields: [f] },
+    storage: { getItem: () => stored, setItem: (_, value) => { stored = value } },
+    titles: ['QA'], allow: () => true
+  })
+  const saved = await store.save({
+    version: 1, revision: 0, scope: { ...scope, kind: 'personal' }, name: 'QA', id: 'qa',
+    visibleFields: [f.key], applied: { logic: 'and', conditions: [condition] },
+    permissions: { edit: true, delete: true }
+  }, 0)
+  expect(saved.applied.conditions).toEqual([condition])
+  expect(stored).not.toContain(option.label)
+  await w.setProps({ modelValue: undefined })
+  await w.setProps({ modelValue: condition, field: { ...f, options: [{ value: ref, label: 'Новое имя' }] } })
+  expect(slot.value[0]?.label).toBe('Новое имя')
+})
+
+it('validates the target type and preserves explicitly allowed staff and mixed references', () => {
+  const f = field('link', '', 'entity')
+  f.operators = ['=', 'in']
+  const contact = { id: 1, entityType: 'contact' }
+  const company = { id: 1, entityType: 'company' }
+  const department = { id: 1, entityType: 'department', recursive: true }
+  const all = { id: 'all', entityType: 'user', all: true }
+  roundtrip(f, 'in', [contact, company])
+  f.entityType = 'contact'
+  for (const bad of [company, department, all]) {
+    expect(() => OperatorCodec.encode(f, '=', bad)).toThrow()
+    expect(() => OperatorCodec.decode(f, { field: f.key, operator: 'in', value: [contact, bad] })).toThrow()
+  }
+  f.entityType = 'user'
+  f.validation = { allowAll: false }
+  expect(() => OperatorCodec.encode(f, '=', department)).toThrow()
+  expect(() => OperatorCodec.encode(f, '=', all)).toThrow()
+  f.validation = { allowDepartments: true, allowAll: true }
+  roundtrip(f, '=', all)
+  roundtrip(f, 'in', [department, { id: 0, entityType: 'user' }])
+  expect(() => OperatorCodec.encode(f, 'in', [all, department])).toThrow()
+})
+
+it('compares small native numbers without losing decimal and currency precision', async () => {
+  const f = field('ratio', '', 'number')
+  f.operators = ['=', 'between']
+  f.validation = { min: 1e-7, max: '2e-7' }
+  roundtrip(f, 'between', { from: 1e-7, to: 2e-7 })
+  const w = mount(FilterField, { props: { field: f, modelValue: OperatorCodec.encode(f, 'between', { from: 1e-7, to: 2e-7 }) } })
+  await w.findAll('input')[1]!.setValue('1.5e-7')
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ value: { from: 1e-7, to: 1.5e-7 } })
+  w.unmount()
+  for (const v of [0, 2.1e-7]) expect(() => OperatorCodec.encode(f, '=', v)).toThrow()
+  expect(() => OperatorCodec.encode(f, 'between', { from: 2e-7, to: 1e-7 })).toThrow()
+  f.type = 'integer'
+  f.validation = { min: -1e-7, max: 2e-7 }
+  roundtrip(f, '=', 0)
+  expect(() => OperatorCodec.encode(f, '=', 1e-7)).toThrow()
+  f.type = 'money'
+  f.validation = { currency: 'BYN', max: '9007199254740993.0000001' }
+  roundtrip(f, '=', { amount: '9007199254740993.0000001', currency: 'BYN' })
+  expect(() => OperatorCodec.encode(f, '=', { amount: '9007199254740993.0000002', currency: 'BYN' })).toThrow()
 })
 
 it('roundtrips all periods except any which clears the condition', () => {

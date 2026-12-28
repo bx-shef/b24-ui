@@ -7,6 +7,7 @@ const flags = { filterable: true, sortable: false, displayable: true, editable: 
 const scope = { user: 'qa', memberId: 'demo', context: 'company-demo', revision: '1', install: 'demo', dataset: 'demo' }
 const fields: FieldSchema[] = ['user', 'contact', 'company', 'product'].map((entityType, i) => ({
   key: `demo.${entityType}`, name: entityType, entityType, type: 'entity', title: ['Сотрудники', 'Контакты', 'Компании', 'Товары'][i]!,
+  validation: entityType === 'user' ? { allowDepartments: true, allowAll: true } : undefined,
   capabilities: flags, permissions: flags, operators: ['in'], multiple: true
 }))
 const selected = ref<Record<string, EntityOption[]>>({})

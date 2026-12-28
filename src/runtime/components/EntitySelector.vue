@@ -22,7 +22,7 @@ export interface EntitySelectorEmits {
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useElementSize } from '@vueuse/core'
 import { useComponentProps } from '../composables/useComponentProps'
-import { entityKey, entityScope, selectable, toggleEntity } from '../utils/entitySelection'
+import { entityKey, entityRef, entityScope, selectable, toggleEntity, validEntityRef } from '../utils/entitySelection'
 import { tv } from '../utils/tv'
 import theme from '../theme/entity-selector'
 import B24Popover from './Popover.vue'
@@ -55,6 +55,11 @@ const locked = computed(() => !scopeKey.value || denied.value || props.disabled)
 const selected = computed(() => scopeKey.value && !denied.value ? props.modelValue ?? [] : [])
 const category = computed(() => search.value.trim() ? 'search' : tree.value ? 'departments' : 'recent')
 const allowMultiple = computed(() => props.multiple ?? props.field.multiple)
+function selectionError(values: EntityOption[]) {
+  if (!allowMultiple.value && values.length > 1) return 'Выберите одну сущность'
+  if (values.some(item => !selectable(item, props.field) || (item.all && values.length > 1))) return 'Проверьте выбранные значения'
+}
+const draftError = computed(() => selectionError(draft.value))
 const chosen = (item: EntityOption) => draft.value.some(v => entityKey(v) === entityKey(item))
 let generation = 0
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -94,16 +99,17 @@ watch(() => props.disabled, (disabled) => {
 watch(() => props.modelValue, () => {
   if (open.value) close()
 }, { deep: true })
-watch([scopeKey, denied], () => emit('invalid', denied.value || !scopeKey.value ? 'Нет доступа' : undefined), { immediate: true })
+watch(() => denied.value || !scopeKey.value ? 'Нет доступа' : selectionError(selected.value), reason => emit('invalid', reason), { immediate: true })
 
 async function load() {
   if (!open.value || locked.value) return
   abort()
   const current = generation
   controller = new AbortController()
+  const parent = path.value.at(-1)
   const query: OptionQuery = {
     scope: { ...props.scope }, search: search.value.trim(), category: category.value,
-    parent: category.value === 'departments' ? path.value.at(-1) : undefined, page: page.value + 1, limit: 20
+    parent: category.value === 'departments' && parent ? entityRef(parent) : undefined, page: page.value + 1, limit: 20
   }
   loading.value = true
   error.value = ''
@@ -111,7 +117,9 @@ async function load() {
     const result = await props.provider.listEntities(props.field.key, query, controller.signal)
     if (generation !== current) return
     const unique = new Map(items.value.map(v => [entityKey(v), v]))
-    for (const item of result.items) unique.set(entityKey(item), item)
+    for (const item of result.items) {
+      if (validEntityRef(item, props.field)) unique.set(entityKey(item), item)
+    }
     items.value = [...unique.values()]
     more.value = result.more
     page.value = query.page
@@ -156,7 +164,7 @@ function toggle(show: boolean) {
   refresh()
 }
 function apply() {
-  if (locked.value || !open.value) return
+  if (locked.value || !open.value || draftError.value || loading.value || error.value) return
   const next = [...draft.value]
   close(false)
   emit('update:modelValue', next)
@@ -251,8 +259,8 @@ function move(event: KeyboardEvent) {
                   :color="chosen(item) ? 'air-secondary-accent' : 'air-tertiary'"
                   :label="(chosen(item) ? '✓ ' : '') + item.label"
                   :aria-pressed="chosen(item)"
-                  :disabled="!selectable(item)"
-                  @click="draft = toggleEntity(draft, item, allowMultiple)"
+                  :disabled="!selectable(item, props.field)"
+                  @click="draft = toggleEntity(draft, item, allowMultiple, props.field)"
                 >
                   <template v-if="!item.all && ['user', 'contact', 'company'].includes(item.entityType)" #leading>
                     <B24Avatar size="md" :alt="item.label" aria-hidden="true" />
@@ -272,8 +280,9 @@ function move(event: KeyboardEvent) {
               </div>
             </div>
           </div>
+          <span v-if="draftError" role="alert">{{ draftError }}</span>
           <div data-slot="actions" :class="ui.actions()">
-            <B24Button color="air-primary" :label="'Выбрать · ' + draft.length" :disabled="loading || !!error" @click="apply" />
+            <B24Button color="air-primary" :label="'Выбрать · ' + draft.length" :disabled="loading || !!error || !!draftError" @click="apply" />
             <B24Button label="Отмена" @click="close()" />
           </div>
         </div>

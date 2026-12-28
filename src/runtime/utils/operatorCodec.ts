@@ -1,5 +1,5 @@
 import type { FieldSchema, FilterCondition, FilterOperator, FilterScalar, FilterValue } from '../types/filter'
-import { validEntityRef } from './entitySelection'
+import { entityRef, validEntityRef } from './entitySelection'
 import { periodBounds } from './filterPeriod'
 
 const numeric = ['=', '!=', '>', '<', '>=', '<=', 'between']
@@ -34,7 +34,13 @@ function decimal(value: unknown) {
   return value
 }
 
-function compare(a: string, b: string) {
+function compare(a: string | number, b: string | number) {
+  if (typeof a === 'number') {
+    if (typeof b === 'string' && !/^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(b)) throw new Error('Проверьте границы')
+    const limit = Number(b)
+    if (!Number.isFinite(limit)) throw new Error('Проверьте границы')
+    return a - limit
+  }
   const [x, xf = ''] = decimal(a).split('.')
   const [y, yf = ''] = decimal(b).split('.')
   const scale = Math.max(xf.length, yf.length)
@@ -42,17 +48,17 @@ function compare(a: string, b: string) {
 }
 
 function amount(field: FieldSchema, v: FilterScalar) {
-  let raw: string
+  let raw: string | number
   if (field.type === 'money') {
     if (!v || typeof v !== 'object' || !('amount' in v) || !currencies(field).includes(v.currency)) throw new Error('Проверьте валюту')
     raw = decimal(v.amount)
   } else if (field.type === 'decimal') raw = decimal(v)
   else {
     if (typeof v !== 'number' || !Number.isFinite(v) || (field.type === 'integer' && !Number.isSafeInteger(v))) throw new Error('Недопустимое число')
-    raw = String(v)
+    raw = v
   }
   const { min, max } = field.validation ?? {}
-  if ((min != null && compare(raw, String(min)) < 0n) || (max != null && compare(raw, String(max)) > 0n)) throw new Error('Значение вне допустимых границ')
+  if ((min != null && compare(raw, String(min)) < 0) || (max != null && compare(raw, String(max)) > 0)) throw new Error('Значение вне допустимых границ')
   return raw
 }
 
@@ -64,7 +70,7 @@ function check(field: FieldSchema, op: FilterOperator, value: FilterValue, local
     if (value && typeof value === 'object' && 'from' in value) {
       const { from, to } = value
       if (from && to && typeof from === 'object' && typeof to === 'object' && 'currency' in from && 'currency' in to && from.currency !== to.currency) throw new Error('Разные валюты')
-      if (compare(amount(field, from), amount(field, to)) > 0n) throw new Error('Начало больше конца')
+      if (compare(amount(field, from), amount(field, to)) > 0) throw new Error('Начало больше конца')
       return
     }
   } else if (value === null && field.validation?.nullable === true && ['=', '!='].includes(op)) return
@@ -76,7 +82,7 @@ function check(field: FieldSchema, op: FilterOperator, value: FilterValue, local
     const values = Array.isArray(value) ? value : [value]
     if (values.length && values.every(item => field.type === 'enum'
       ? field.options?.some(option => !option.disabled && Object.is(option.value, item))
-      : item && typeof item === 'object' && 'id' in item && validEntityRef(item) && (!item.all || values.length === 1))) return
+      : item && typeof item === 'object' && 'id' in item && validEntityRef(item, field) && (!item.all || values.length === 1))) return
   } else if (field.type === 'string') {
     if (typeof value === 'string') return
   } else if (field.type === 'date' || field.type === 'datetime') {
@@ -88,16 +94,22 @@ function check(field: FieldSchema, op: FilterOperator, value: FilterValue, local
   throw new Error('Значение не соответствует полю')
 }
 
+function checkedValue(field: FieldSchema, operator: FilterOperator, value: FilterValue, locale: string): FilterValue {
+  check(field, operator, value, locale)
+  if (field.type !== 'entity') return value
+  const clean = (item: FilterScalar) => item && typeof item === 'object' && 'id' in item ? entityRef(item) : item
+  if (Array.isArray(value)) return value.map(clean)
+  return value && typeof value === 'object' && 'id' in value ? entityRef(value) : value
+}
+
 /** Validate values when encoding or reopening a condition. Preserve typed values for the provider. */
 export const OperatorCodec = {
   encode(field: FieldSchema, operator: FilterOperator, value: FilterValue, locale = 'ru-RU'): FilterCondition {
-    check(field, operator, value, locale)
-    return { field: field.key, operator, value }
+    return { field: field.key, operator, value: checkedValue(field, operator, value, locale) }
   },
   decode(field: FieldSchema, condition: FilterCondition, locale = 'ru-RU') {
     if (condition.field !== field.key) throw new Error('Поле изменилось')
     const { operator, value } = condition
-    check(field, operator, value, locale)
-    return { operator, value }
+    return { operator, value: checkedValue(field, operator, value, locale) }
   }
 }

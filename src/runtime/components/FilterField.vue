@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { EntityOption, FieldSchema, FilterCondition, FilterOperator, FilterPeriod, FilterScalar, FilterValue } from '../types/filter'
+import type { EntityOption, EntityRef, FieldSchema, FilterCondition, FilterOperator, FilterPeriod, FilterScalar, FilterValue } from '../types/filter'
 
 export interface FilterFieldProps {
   field: FieldSchema
@@ -23,6 +23,7 @@ import { parseDate } from '@internationalized/date'
 import { useComponentProps } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { currencies, labels, OperatorCodec, operators } from '../utils/operatorCodec'
+import { entityKey, entityRef, validEntityRef } from '../utils/entitySelection'
 import { periods } from '../utils/filterPeriod'
 import theme from '../theme/filter-field'
 import B24Input from './Input.vue'
@@ -53,7 +54,7 @@ const actions = computed(() => {
   const conditions = choices.value
     .filter(item => item.value === 'empty' || item.value === 'filled')
     .map(item => ({ label: item.label, onSelect: () => change(item.value) }))
-  const extra = []
+  const extra: typeof conditions = []
   if (props.modelValue || issue.value) extra.push({ label: 'Сбросить', onSelect: clear })
   if (conditions.length || hint.value) extra.push({ label: 'Как это работает', onSelect: toggleHelp })
   return [conditions, extra].filter(group => group.length)
@@ -80,11 +81,24 @@ const selected = computed(() => {
 })
 const indices = computed(() => options.value.filter(o => selected.value.includes(props.field.options![Number(o.value)]!.value)).map(o => o.value))
 const multi = computed(() => op.value === 'in' || op.value === 'notIn')
+// This cache belongs to the mounted editor, never to a condition or preset.
+const entityLabels = ref(new Map<string, string>())
+watch(() => [props.field.key, props.field.entityType, props.field.type] as const, (next, prev) => {
+  if (next.some((part, i) => part !== prev[i])) entityLabels.value.clear()
+})
+watch(() => props.modelValue, (model) => {
+  if (!model) entityLabels.value.clear()
+})
 const entities = computed(() => !multi.value && selected.value.length > 1
   ? []
-  : selected.value.flatMap(item => item && typeof item === 'object' && 'id' in item
-      ? [{ ...item, label: 'label' in item && typeof item.label === 'string' ? item.label : String(item.id) }]
+  : selected.value.flatMap(item => item && typeof item === 'object' && 'id' in item && validEntityRef(item, props.field)
+      ? [{ ...entityRef(item), label: entityLabel(item) }]
       : []))
+function entityLabel(item: EntityRef) {
+  const key = entityKey(item)
+  const option = props.field.options?.find(({ value, disabled }) => !disabled && value && typeof value === 'object' && 'id' in value && entityKey(value) === key)
+  return option?.label || entityLabels.value.get(key) || ('label' in item && typeof item.label === 'string' && item.label) || String(item.id)
+}
 watch(() => props.modelValue || issue.value ? message.value || (props.loading ? 'Загрузка…' : undefined) : undefined, v => emit('invalid', v), { immediate: true })
 
 function reset(operator: FilterOperator) {
@@ -115,10 +129,12 @@ watch(() => [props.field, props.modelValue, props.timezone, props.locale] as con
   }
 }, { immediate: true, deep: true })
 
-function commit(value?: FilterValue) {
+function commit(value?: FilterValue, options?: EntityOption[]) {
   if (locked.value) return
   try {
     const condition = value === undefined ? undefined : OperatorCodec.encode(props.field, op.value, value, props.locale)
+    if (options) entityLabels.value = new Map(options.map(item => [entityKey(item), item.label]))
+    else entityLabels.value.clear()
     issue.value = undefined
     emit('update:modelValue', condition)
   } catch (error) {
@@ -136,7 +152,8 @@ function input() {
     const value = text.replace(',', '.')
     if (props.field.type === 'money') return { amount: value, currency: currency.value }
     if (props.field.type === 'decimal') return value
-    return /^-?\d+(?:\.\d+)?$/.test(value) ? Number(value) : NaN
+    const pattern = props.field.type === 'number' ? /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i : /^-?\d+(?:\.\d+)?$/
+    return pattern.test(value) ? Number(value) : NaN
   }
   const from = number(raw.value[0]!)
   commit(op.value === 'between' ? { from, to: number(raw.value[1]!) } : from)
@@ -147,7 +164,7 @@ function updateEntities(values: EntityOption[]) {
     issue.value = 'Выберите одну сущность'
     return
   }
-  commit(multi.value ? values : values[0])
+  commit(multi.value ? values : values[0], values)
 }
 function choose(index: string | string[]) {
   const values = [index].flat().map(i => props.field.options![Number(i)]!.value)
