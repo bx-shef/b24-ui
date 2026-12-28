@@ -1,0 +1,104 @@
+import { mount } from '@vue/test-utils'
+import { expect, it } from 'vitest'
+import { addCollection } from '@iconify/vue'
+import { icons as bx24 } from '@bxshefby/icons-json'
+import { getIcons } from '@iconify/utils'
+import PresetList from '../../src/runtime/components/PresetList.vue'
+import type { FilterPreset, FilterSnapshot, PresetScope } from '../../src/runtime/types/filter'
+import { query, scope } from '../fixtures/filter'
+
+addCollection(getIcons(bx24, ['outline-more-m', 'outline-plus-l', 'outline-settings', 'outline-pin', 'outline-check-l', 'outline-drag-l', 'outline-undo', 'outline-edit-l', 'outline-trashcan'])!)
+
+const personal: PresetScope = { ...scope, kind: 'personal' }
+const item: FilterPreset = {
+  scope: personal, id: 'p', version: 1, name: 'QA', revision: 3,
+  applied: query.applied, visibleFields: query.select, permissions: { edit: true, delete: true }
+}
+const draft: FilterSnapshot = { applied: query.applied, visibleFields: query.select, summary: { tokens: [] } }
+
+it('only shows matching presets and emits an intent without saving on selection', async () => {
+  const foreign = { ...item, id: 'other', name: 'other', scope: { ...personal, user: 'other' } }
+  const wrapper = mount(PresetList, { props: { scope: personal, draft, items: [item, foreign] } })
+  expect(wrapper.text()).not.toContain('other')
+  await wrapper.get('[title="QA"]').trigger('click')
+  expect(wrapper.emitted('select')).toEqual([[item]])
+  expect(wrapper.emitted('save')).toBeUndefined()
+  await wrapper.setProps({ loading: true })
+  expect(wrapper.get('[title="QA"]').attributes('disabled')).toBeDefined()
+})
+
+it('cancels copy without a hidden name and retains the draft after a failed save', async () => {
+  const wrapper = mount(PresetList, { props: { scope: personal, draft, items: [] } })
+  const click = async (label: string) => wrapper.findAll('button').find(button => button.text() === label)!.trigger('click')
+  await click('Сохранить фильтр')
+  await wrapper.get('input').setValue('Discard')
+  await click('Отменить')
+  expect(wrapper.emitted('save')).toBeUndefined()
+  await click('Сохранить фильтр')
+  expect(wrapper.get('input').element.value).toBe('')
+  await wrapper.get('input').setValue('QA')
+  await click('Сохранить')
+  expect(wrapper.emitted('save')?.[0]).toMatchObject([{ name: 'QA', applied: draft.applied, scope: personal }, 0])
+  await wrapper.setProps({ loading: true })
+  await wrapper.setProps({ loading: false, error: 'Conflict' })
+  expect(wrapper.get('input').element.value).toBe('QA')
+  expect(wrapper.get('[role="alert"]').text()).toContain('Conflict')
+})
+
+it('discards a pending title when the active scope changes', async () => {
+  const wrapper = mount(PresetList, { props: { scope: personal, draft, items: [item] } })
+  await wrapper.findAll('button').find(b => b.text() === 'Сохранить фильтр')!.trigger('click')
+  await wrapper.get('input').setValue('Previous')
+  await wrapper.setProps({ scope: { ...personal, user: 'other' } })
+  expect(wrapper.find('input').exists()).toBe(false)
+  expect(wrapper.emitted('save')).toBeUndefined()
+})
+
+it('does not substitute the refreshed list revision for the selected snapshot', async () => {
+  const wrapper = mount(PresetList, { props: {
+    scope: personal, draft: { ...draft, presetId: item.id }, items: [item]
+  } })
+  await wrapper.setProps({ items: [{ ...item, revision: 4 }] })
+  await wrapper.findAll('button').find(b => b.text() === 'Обновить фильтр')?.trigger('click')
+  expect(wrapper.emitted('save')?.[0]?.[1]).not.toBe(4)
+})
+
+it.each([{ user: 'other' }, { kind: 'shared' as const }, { revision: '2' }])('blocks an unrelated persisted preset with the same id (%o)', async (change) => {
+  const persistedPreset = { ...item, scope: { ...personal, ...change } }
+  const wrapper = mount(PresetList, { props: {
+    scope: personal, draft: { ...draft, presetId: item.id }, persistedPreset, items: [item]
+  } })
+  expect(wrapper.text()).not.toContain('Обновить фильтр')
+  expect(wrapper.get('[role="alert"]').text()).toContain('выберите')
+})
+
+it('updates only the explicitly captured revision and unwraps the panel group once', async () => {
+  const wrapper = mount(PresetList, { props: {
+    scope: personal, items: [item], persistedPreset: item,
+    draft: { ...draft, presetId: item.id, applied: { logic: 'and', conditions: [item.applied] } }
+  } })
+  await wrapper.findAll('button').find(b => b.text() === 'Обновить фильтр')!.trigger('click')
+  expect(wrapper.emitted('save')).toEqual([[item, item.revision]])
+  await wrapper.setProps({ items: [{ ...item, revision: 4 }] })
+  expect(wrapper.text()).not.toContain('Обновить фильтр')
+})
+
+it('keeps status icons in the selected row and reveals management without saving', async () => {
+  const preset = { ...item, pinned: true, isDefault: true }
+  const wrapper = mount(PresetList, { props: {
+    scope: personal, items: [preset], draft: { ...draft, presetId: item.id }, persistedPreset: preset
+  } })
+  const row = wrapper.get('[data-slot="row"]')
+  expect(row.find('[aria-label="Закреплён"]').exists()).toBe(true)
+  expect(row.find('[aria-label="По умолчанию"]').exists()).toBe(true)
+  expect(wrapper.text()).toContain('Сохранить копию')
+  const settings = wrapper.get('[aria-label="Настроить фильтр"]')
+  expect(wrapper.find('[aria-label="Настроить QA"]').exists()).toBe(false)
+  await settings.trigger('click')
+  expect(settings.attributes('aria-pressed')).toBe('true')
+  expect(wrapper.find('[aria-label="Настроить QA"]').exists()).toBe(true)
+  expect(wrapper.text()).toContain('Вернуть по умолчанию')
+  await settings.trigger('click')
+  expect(wrapper.emitted('save')).toBeUndefined()
+  expect(wrapper.emitted('restore')).toBeUndefined()
+})
