@@ -110,9 +110,9 @@ function apply() {
             :b24ui="{ base: 'h-10' }"
             :trailing-icon="icons.search"
             aria-label="Поиск по полям"
-            @focusin="catalogRoot?.scrollIntoView?.({ block: 'start' })"
             placeholder="Поиск по полям"
             :disabled="props.disabled || props.loading"
+            @focusin="catalogRoot?.scrollIntoView?.({ block: 'start' })"
           />
           <nav v-if="groups.size > 1 && !blocked" aria-label="Группы полей" class="flex min-w-0 max-w-full flex-wrap gap-2 sm:ms-auto">
             <B24Button
@@ -132,7 +132,14 @@ function apply() {
         <p v-else-if="props.loading" role="status" data-slot="loading">Загрузка полей…</p>
         <template v-else>
           <p v-if="!results.length" role="status" data-slot="empty">{{ catalog.length ? 'Ничего не найдено' : 'Нет доступных полей' }}</p>
-          <section v-for="[title, items] in groups" :key="title" data-slot="section" tabindex="-1" class="scroll-mt-1 rounded-md focus-visible:outline-2 focus-visible:outline-(--ui-color-accent-main-primary)" :aria-label="title || 'Поля'">
+          <section
+            v-for="[title, items] in groups"
+            :key="title"
+            data-slot="section"
+            tabindex="-1"
+            class="scroll-mt-1 rounded-md focus-visible:outline-2 focus-visible:outline-(--ui-color-accent-main-primary)"
+            :aria-label="title || 'Поля'"
+          >
             <B24Checkbox
               v-if="title"
               class="mb-1 min-h-10 items-center border-b border-(--ui-color-divider-default)"
@@ -194,7 +201,15 @@ function apply() {
           <B24Button color="air-primary" label="Применить" :disabled="blocked" @click="apply" />
           <B24Button label="Отмена" color="air-secondary-no-accent" @click="open = false" />
         </div>
-        <B24Button v-if="!props.error && !props.loading && catalog.length" :disabled="blocked" class="justify-self-end" size="sm" color="air-tertiary-no-accent" label="По умолчанию" @click="reset(true)" />
+        <B24Button
+          v-if="!props.error && !props.loading && catalog.length"
+          :disabled="blocked"
+          class="justify-self-end"
+          size="sm"
+          color="air-tertiary-no-accent"
+          label="По умолчанию"
+          @click="reset(true)"
+        />
       </div>
     </template>
   </B24Modal>

@@ -156,7 +156,15 @@ function reorder(key: FieldKey, delta: number) {
   </DefineBody>
   <DefineActions>
     <div class="flex w-full flex-wrap justify-center gap-2" :class="!narrow && 'px-6 py-4'">
-      <B24Button label="Применить" :icon="icons.search" size="lg" color="air-primary" :disabled="disabled || invalid || !!error" :loading="loading" @click="panel.apply" />
+      <B24Button
+        label="Применить"
+        :icon="icons.search"
+        size="lg"
+        color="air-primary"
+        :disabled="disabled || invalid || !!error"
+        :loading="loading"
+        @click="panel.apply"
+      />
       <B24Button label="Отменить" size="lg" color="air-tertiary-no-accent" @click="toggle(false)" />
     </div>
   </DefineActions>
