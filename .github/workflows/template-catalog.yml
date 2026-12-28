@@ -43,6 +43,12 @@ jobs:
           done
           printf '%s\n' 'catalog_failed=true' >> "$GITHUB_OUTPUT"
           exit 1
+      - name: Check project maps and open issues on main
+        if: ${{ !cancelled() && github.event_name != 'workflow_run' }}
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node test/smoke/project-maps.mjs
 
   report:
     needs: verify
