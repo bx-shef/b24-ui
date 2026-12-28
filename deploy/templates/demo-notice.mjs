@@ -88,17 +88,19 @@ export function installNotice(root, site) {
   if (!vue) {
     // Decorate the final metadata, including error pages and client navigations.
     mkdirSync(join(root, 'app/plugins'), { recursive: true })
-    writeFileSync(join(root, 'app/plugins/demo-notice.js'), `import { injectHead } from '@unhead/vue'
+    writeFileSync(join(root, 'app/plugins/demo-notice.js'), `import { injectHead } from '#imports'
 
 export default defineNuxtPlugin(() => {
   const head = injectHead()
   const prefix = ${JSON.stringify(prefix)}
+  head.push({ meta: [
+    { name: 'description', content: prefix.trim(), tagPriority: 'low' },
+    { property: 'og:description', content: prefix.trim(), tagPriority: 'low' }
+  ] })
   head.hooks.hook('tags:afterResolve', ({ tags }) => {
     for (const [attr, key] of [['name', 'description'], ['property', 'og:description']]) {
       const tag = tags.find(t => t.tag === 'meta' && t.props[attr] === key)
-      if (!tag) {
-        tags.push({ tag: 'meta', props: { [attr]: key, content: prefix.trim() } })
-      } else if (!String(tag.props.content || '').startsWith(prefix)) {
+      if (tag && !String(tag.props.content || '').startsWith(prefix.trim())) {
         tag.props.content = prefix + (tag.props.content || '')
       }
     }

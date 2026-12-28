@@ -22,12 +22,20 @@ useCanonical()
 const route = useRoute()
 const { setFramework } = useFrameworks()
 onMounted(() => {
-  watch(() => route.hash, async (hash) => {
+  watch(() => route.hash, (hash, _previous, onCleanup) => {
     const item = page.value?.items.find(entry => hash === `#template-${entry.id}`)
     if (!item) return
     setFramework(item.framework, 'template-link')
-    await nextTick()
-    requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView())
+    const card = document.getElementById(hash.slice(1))
+    if (!card) return
+    // Framework visibility changes after the framework cookie reaches the head plugin.
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry?.contentRect.width) return
+      observer.disconnect()
+      card.scrollIntoView()
+    })
+    observer.observe(card)
+    onCleanup(() => observer.disconnect())
   }, { immediate: true })
 })
 

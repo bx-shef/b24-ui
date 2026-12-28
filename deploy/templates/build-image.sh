@@ -63,11 +63,15 @@ url="http://$address"
 curl -fsSL --retry 20 --retry-all-errors --retry-delay 1 "$url/" -o "$context/page.html"
 grep -qi '<html' "$context/page.html"
 check_notice() {
-  grep -Fq 'не являются офертой' "$1"
-  grep -Fq "https://b24-ui.bx-shef.by/templates/#template-$site" "$1"
+  grep -Fq 'не являются офертой' "$1" && grep -Fq "https://b24-ui.bx-shef.by/templates/#template-$site" "$1" || {
+    echo "$site: missing demo notice or catalog link in ${1##*/}" >&2
+    exit 1
+  }
 }
 check_notice "$context/page.html"
-curl -sS "$url/audit-missing-page" -o "$context/missing.html"
+# Nitro negotiates JSON for curl unless the client explicitly asks for HTML.
+missing_status=$(curl -sS -H 'Accept: text/html' -w '%{http_code}' "$url/audit-missing-page" -o "$context/missing.html")
+[[ $missing_status == 404 ]] || { echo "$site: expected HTML 404, got $missing_status" >&2; exit 1; }
 check_notice "$context/missing.html"
 curl -fsS "$url/template-build.json" -o "$context/served-build.json"
 jq -e --arg sourceRepository "$source_repository" '
