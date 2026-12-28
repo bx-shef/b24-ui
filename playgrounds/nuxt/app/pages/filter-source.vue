@@ -319,26 +319,29 @@ function move(delta: number, last = false) {
           @cancel="cancelPreset"
         >
           <template v-if="deals" #presets="{ draft, select, detachPreset, persistedPreset }">
-            <div v-if="draft.presetId" class="mb-3 space-y-1 text-sm wrap-anywhere" role="status">
-              <p class="font-medium">Базовый фильтр «{{ draft.summary.tokens.find(token => token.kind === 'preset')?.label }}»</p>
-              <p>{{ describeBase(draft.applied.conditions[0]) }}</p>
-              <p class="text-description">Остальные условия дополняют базу через «И».</p>
-              <B24Button label="Снять базу" size="sm" color="air-tertiary-accent" :disabled="saving || !!presetError" @click="detachPreset" />
+            <div class="flex min-h-full flex-col">
+              <div v-if="draft.presetId" class="mb-3 space-y-1 text-sm wrap-anywhere" role="status">
+                <p class="font-medium">Базовый фильтр «{{ draft.summary.tokens.find(token => token.kind === 'preset')?.label }}»</p>
+                <p>{{ describeBase(draft.applied.conditions[0]) }}</p>
+                <p class="text-description">Остальные условия дополняют базу через «И».</p>
+                <B24Button label="Снять базу" size="sm" color="air-tertiary-accent" :disabled="saving || !!presetError" @click="detachPreset" />
+              </div>
+              <B24PresetList
+                class="flex-1"
+                :items="[...system, ...personal]"
+                :scope="personalScope"
+                :draft="draft"
+                :persisted-preset="persistedPreset"
+                :loading="saving"
+                :error="presetError"
+                @select="selectPreset($event, select)"
+                @save="savePreset"
+                @remove="p => editPresets(store => store.remove(p.scope, p.id, p.revision))"
+                @move="(p, index) => editPresets(store => store.layout(personal, { id: p.id, index }))"
+                @restore="editPresets(store => store.layout(personal))"
+                @reload="editPresets()"
+              />
             </div>
-            <B24PresetList
-              :items="[...system, ...personal]"
-              :scope="personalScope"
-              :draft="draft"
-              :persisted-preset="persistedPreset"
-              :loading="saving"
-              :error="presetError"
-              @select="selectPreset($event, select)"
-              @save="savePreset"
-              @remove="p => editPresets(store => store.remove(p.scope, p.id, p.revision))"
-              @move="(p, index) => editPresets(store => store.layout(personal, { id: p.id, index }))"
-              @restore="editPresets(store => store.layout(personal))"
-              @reload="editPresets()"
-            />
           </template>
           <template #field="{ field, condition, update, invalid }">
             <B24FilterField
