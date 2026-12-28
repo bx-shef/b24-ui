@@ -114,6 +114,8 @@ if [[ $site == chat || $site == chat-vue ]]; then
   curl -fsS "$url/api/chats" | jq -e 'type == "array" and length == 0' >/dev/null
 fi
 
+timeout 180s python3 deploy/templates/check-seo.py "$url" "$site"
+
 image_id=$(docker image inspect --format '{{.Id}}' "$image")
 build=$(jq -c '{template, repository, sha, sourceRepository, sourceSha, runId}' "$context/served-build.json")
 echo "IMAGE $site $image_id $build"
