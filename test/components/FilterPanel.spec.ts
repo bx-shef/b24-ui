@@ -55,7 +55,7 @@ it('applies one detached snapshot with a single preset token', () => {
 it('detaches only the preset group and retains added draft conditions until apply', () => {
   const { panel, commit, persistedPreset } = setup()
   panel.select(persistedPreset)
-  const extra = { field: 'crm.deal.id', operator: '>', value: 5 } as const
+  const extra = { field: 'crm.deal.id', operator: '=', value: 5 } as const
   panel.update(extra.field, extra)
   expect(panel.draft.value.applied).toEqual({ logic: 'and', conditions: [persistedPreset.applied, extra] })
   panel.detachPreset()

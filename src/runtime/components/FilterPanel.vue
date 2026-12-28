@@ -135,7 +135,14 @@ function reorder(key: FieldKey, delta: number) {
                 :disabled="index === rows.length - 1"
                 @click="reorder(field.key, 1)"
               />
-              <B24Button :icon="icons.close" size="sm" color="air-tertiary-no-accent" :disabled="field.required" :aria-label="'Скрыть ' + field.title" @click="hide(field.key)" />
+              <B24Button
+                :icon="icons.close"
+                size="sm"
+                color="air-tertiary-no-accent"
+                :disabled="field.required"
+                :aria-label="'Скрыть ' + field.title"
+                @click="hide(field.key)"
+              />
             </div>
           </div>
           <slot
