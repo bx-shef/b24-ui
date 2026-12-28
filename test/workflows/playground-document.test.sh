@@ -5,20 +5,31 @@ node --input-type=module <<'JS'
 import assert from 'node:assert/strict'
 import { servePlayDocument } from './test/smoke/playground-document.mjs'
 
-const request = globalThis.fetch
-globalThis.fetch = async () => Response.redirect('https://example.org/')
-await assert.rejects(servePlayDocument, /Expected local Play HTML/)
-globalThis.fetch = async () => new Response('{}')
-await assert.rejects(servePlayDocument, /Expected local Play HTML/)
-globalThis.fetch = async (url, options) => {
-  assert.equal(url, 'http://127.0.0.1:3000/play/')
-  assert.equal(options.redirect, 'error')
-  return new Response('<main>Play</main>', {
-    headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "object-src 'none'", 'set-cookie': 'test=1' }
-  })
-}
-const document = await servePlayDocument()
-globalThis.fetch = request
+import { once } from 'node:events'
+import { createServer } from 'node:http'
+
+let mode = 'redirect'
+const source = createServer((req, res) => {
+  assert.equal(req.url, '/play/')
+  if (mode === 'redirect') return res.writeHead(302, { location: '/other' }).end()
+  if (mode === 'json') return res.end('{}')
+  res.writeHead(200, {
+    'content-type': 'text/html; charset=utf-8', 'content-security-policy': "object-src 'none'", 'set-cookie': 'test=1'
+  }).end(mode === 'big' ? 'a'.repeat(1024 * 1024 + 1) : '<main>Play</main>')
+})
+source.listen(0, '127.0.0.1')
+await once(source, 'listening')
+source.unref()
+const port = source.address().port
+await assert.rejects(servePlayDocument(port), /Expected local Play HTML/)
+mode = 'json'
+await assert.rejects(servePlayDocument(port), /Expected local Play HTML/)
+mode = 'big'
+await assert.rejects(servePlayDocument(port), /Oversized Play HTML/)
+mode = 'ok'
+const document = await servePlayDocument(port)
+source.close()
+const request = fetch
 try {
   assert.equal(new URL(document.url).hostname, '127.0.0.1')
   const response = await request(document.url, { redirect: 'error' })

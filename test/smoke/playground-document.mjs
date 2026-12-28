@@ -1,18 +1,30 @@
-import { createServer } from 'node:http'
+import { createServer, get } from 'node:http'
 import { once } from 'node:events'
 
 // A Playwright-fulfilled document has no loopback peer. Chromium can then
 // deny its opaque iframe access to the local Air stylesheet. Serve only
 // the reviewed HTML over a real loopback socket. Never forward requests.
-export async function servePlayDocument() {
-  const response = await fetch('http://127.0.0.1:3000/play/', { redirect: 'error', signal: AbortSignal.timeout(15000) })
-  if (response.status !== 200 || !/^text\/html(?:;|$)/i.test(response.headers.get('content-type') || '')) {
+export async function servePlayDocument(port = 3000) {
+  const request = get({
+    hostname: '127.0.0.1', port, path: '/play/', agent: false, signal: AbortSignal.timeout(15000)
+  })
+  const [response] = await once(request, 'response')
+  const type = response.headers['content-type']
+  if (response.statusCode !== 200 || !/^text\/html(?:;|$)/i.test(type || '') || response.headers['content-encoding']) {
+    response.destroy()
     throw new Error('Expected local Play HTML')
   }
-  const html = Buffer.from(await response.arrayBuffer())
-  const headers = { 'content-type': response.headers.get('content-type'), 'cache-control': 'no-store' }
+  const chunks = []
+  let length = 0
+  for await (const chunk of response) {
+    length += chunk.length
+    if (length > 1024 * 1024) throw new Error('Oversized Play HTML')
+    chunks.push(chunk)
+  }
+  const html = Buffer.concat(chunks)
+  const headers = { 'content-type': type, 'cache-control': 'no-store' }
   for (const name of ['content-security-policy', 'permissions-policy', 'referrer-policy', 'x-content-type-options', 'cross-origin-opener-policy', 'cross-origin-embedder-policy']) {
-    if (response.headers.has(name)) headers[name] = response.headers.get(name)
+    if (response.headersDistinct[name]) headers[name] = response.headersDistinct[name]
   }
   const server = createServer((req, res) => {
     if (req.method !== 'GET' || req.url !== '/play/') return res.writeHead(404).end()
