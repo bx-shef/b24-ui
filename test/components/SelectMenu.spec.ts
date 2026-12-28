@@ -15,6 +15,24 @@ import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
 import Shining2Icon from '@bitrix24/b24icons-vue/main/Shining2Icon'
 
 describe('SelectMenu', () => {
+  it('keeps option ids attached to items when filtering removes a group', async () => {
+    const wrapper = mount(SelectMenu, {
+      attachTo: document.body,
+      props: { items: [['Apple'], ['Berry', 'Berry']], open: true, portal: false }
+    })
+    try {
+      await flushPromises()
+      const ids = () => wrapper.findAll('[role="option"]').map(option => option.attributes('id'))
+      const before = ids()
+      expect(new Set(before).size).toBe(3)
+      await wrapper.setProps({ searchTerm: 'Berry' })
+      await flushPromises()
+      expect(ids()).toEqual(before.slice(1))
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   const sizes = Object.keys(theme.variants.size) as any
   // const variants = [] as any
 

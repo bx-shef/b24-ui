@@ -326,6 +326,11 @@ async function onSubmitWrapper(payload: Event) {
       ...event,
       errors: error.errors
     }
+    // Error handlers may immediately focus the first invalid field.
+    if (loading.value) {
+      loading.value = false
+      await nextTick()
+    }
     emits('error', errorEvent)
   } finally {
     loading.value = false

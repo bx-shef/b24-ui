@@ -425,19 +425,37 @@ const groups = computed<SelectMenuItem[][]>(() =>
 // eslint-disable-next-line vue/no-dupe-keys
 const items = computed(() => groups.value.flatMap(group => group) as T[])
 
+// Keep Reka option ids attached to their original rows when filtering reorders
+// matches or removes whole groups. Equal values retain their occurrence order.
 const filteredGroups = computed(() => {
-  if (props.ignoreFilter || !searchTerm.value) {
-    return groups.value
-  }
-
+  const term = props.ignoreFilter ? '' : searchTerm.value
   const fields = Array.isArray(props.filterFields) ? props.filterFields : [props.labelKey] as string[]
 
-  return filterGroups(groups.value, searchTerm.value, {
-    fields,
-    isStructural: (item: SelectMenuItem) => isSelectItem(item) && !!item.type && ['label', 'separator'].includes(item.type)
-  })
+  return groups.value.map((group, groupIndex) => {
+    if (!term) return { groupIndex, rows: group }
+
+    const [rows] = filterGroups([group], term, {
+      fields,
+      isStructural: (item: SelectMenuItem) => isSelectItem(item) && !!item.type && ['label', 'separator'].includes(item.type)
+    })
+    return { groupIndex, rows: rows ?? [] }
+  }).filter(group => group.rows.length)
 })
-const filteredItems = computed(() => filteredGroups.value.flatMap(group => group))
+const filteredItems = computed(() => filteredGroups.value.flatMap(group => group.rows))
+
+const keyedGroups = computed(() => filteredGroups.value.map(({ groupIndex, rows }) => {
+  const original = groups.value[groupIndex]!
+  if (original === rows) return { groupIndex, rows: rows.map((item, key) => ({ item, key })) }
+
+  const positions = new Map<SelectMenuItem, number[]>()
+  for (let i = original.length - 1; i >= 0; i--) {
+    const item = original[i]!
+    const keys = positions.get(item)
+    if (keys) keys.push(i)
+    else positions.set(item, [i])
+  }
+  return { groupIndex, rows: rows.map(item => ({ item, key: positions.get(item)!.pop()! })) }
+}))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const createItem = computed(() => {
@@ -869,77 +887,79 @@ defineExpose({
           @keydown.down="onTriggerKeydown"
           @keydown.up="onTriggerKeydown"
         >
-          <B24Badge
-            v-if="isTag"
-            data-slot="tag"
-            :class="b24ui.tag({ class: props.b24ui?.tag })"
-            :color="props.tagColor"
-            :label="props.tag"
-            size="xs"
-          />
-          <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="leading" :class="b24ui.leading({ class: props.b24ui?.leading })">
-            <slot name="leading" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('leading', modelValue)" :open="open" :b24ui="b24ui">
-              <Component
-                :is="leadingIconName"
-                v-if="isLeading && leadingIconName"
-                data-slot="leadingIcon"
-                :class="b24ui.leadingIcon({ class: props.b24ui?.leadingIcon })"
-              />
-              <B24Avatar
-                v-else-if="!!props.avatar"
-                :size="((props.b24ui?.leadingAvatarSize || b24ui.leadingAvatarSize()) as AvatarProps['size'])"
-                v-bind="props.avatar"
-                data-slot="leadingAvatar"
-                :class="b24ui.leadingAvatar({ class: props.b24ui?.leadingAvatar })"
-              />
-            </slot>
-          </span>
-
-          <slot :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('default', modelValue)" :open="open" :b24ui="b24ui">
-            <template v-for="displayedModelValue in [displayValue(modelValue as GetModelValue<T, VK, M, ExcludeItem>)]" :key="displayedModelValue">
-              <span
-                v-if="displayedModelValue !== undefined && displayedModelValue !== null"
-                data-slot="value"
-                :class="b24ui.value({ class: props.b24ui?.value })"
-              >
-                {{ displayedModelValue }}
-              </span>
-              <span
-                v-else
-                data-slot="placeholder"
-                :class="b24ui.placeholder({ class: props.b24ui?.placeholder })"
-              >
-                {{ props.placeholder ?? '&nbsp;' }}
-              </span>
-            </template>
-          </slot>
-
-          <span v-if="isTrailing || !!slots.trailing || !!props.clear" data-slot="trailing" :class="b24ui.trailing({ class: props.b24ui?.trailing })">
-            <slot name="trailing" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('trailing', modelValue)" :open="open" :b24ui="b24ui">
-              <ComboboxCancel v-if="canClear(modelValue)" as-child>
-                <B24Button
-                  ref="clearRef"
-                  as="span"
-                  :icon="props.clearIcon || icons.close"
-                  :size="selectSize"
-                  color="air-tertiary-no-accent"
-                  tabindex="-1"
-                  :title="clearHint"
-                  v-bind="clearProps"
-                  data-slot="trailingClear"
-                  :class="b24ui.trailingClear({ class: props.b24ui?.trailingClear })"
-                  @click.stop="onClear"
+          <FieldGroupReset>
+            <B24Badge
+              v-if="isTag"
+              data-slot="tag"
+              :class="b24ui.tag({ class: props.b24ui?.tag })"
+              :color="props.tagColor"
+              :label="props.tag"
+              size="xs"
+            />
+            <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="leading" :class="b24ui.leading({ class: props.b24ui?.leading })">
+              <slot name="leading" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('leading', modelValue)" :open="open" :b24ui="b24ui">
+                <Component
+                  :is="leadingIconName"
+                  v-if="isLeading && leadingIconName"
+                  data-slot="leadingIcon"
+                  :class="b24ui.leadingIcon({ class: props.b24ui?.leadingIcon })"
                 />
-              </ComboboxCancel>
+                <B24Avatar
+                  v-else-if="!!props.avatar"
+                  :size="((props.b24ui?.leadingAvatarSize || b24ui.leadingAvatarSize()) as AvatarProps['size'])"
+                  v-bind="props.avatar"
+                  data-slot="leadingAvatar"
+                  :class="b24ui.leadingAvatar({ class: props.b24ui?.leadingAvatar })"
+                />
+              </slot>
+            </span>
 
-              <Component
-                :is="trailingIconName"
-                v-else-if="trailingIconName"
-                data-slot="trailingIcon"
-                :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
-              />
+            <slot :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('default', modelValue)" :open="open" :b24ui="b24ui">
+              <template v-for="displayedModelValue in [displayValue(modelValue as GetModelValue<T, VK, M, ExcludeItem>)]" :key="displayedModelValue">
+                <span
+                  v-if="displayedModelValue !== undefined && displayedModelValue !== null"
+                  data-slot="value"
+                  :class="b24ui.value({ class: props.b24ui?.value })"
+                >
+                  {{ displayedModelValue }}
+                </span>
+                <span
+                  v-else
+                  data-slot="placeholder"
+                  :class="b24ui.placeholder({ class: props.b24ui?.placeholder })"
+                >
+                  {{ props.placeholder ?? '&nbsp;' }}
+                </span>
+              </template>
             </slot>
-          </span>
+
+            <span v-if="isTrailing || !!slots.trailing || !!props.clear" data-slot="trailing" :class="b24ui.trailing({ class: props.b24ui?.trailing })">
+              <slot name="trailing" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('trailing', modelValue)" :open="open" :b24ui="b24ui">
+                <ComboboxCancel v-if="canClear(modelValue)" as-child>
+                  <B24Button
+                    ref="clearRef"
+                    as="span"
+                    :icon="props.clearIcon || icons.close"
+                    :size="selectSize"
+                    color="air-tertiary-no-accent"
+                    tabindex="-1"
+                    :title="clearHint"
+                    v-bind="clearProps"
+                    data-slot="trailingClear"
+                    :class="b24ui.trailingClear({ class: props.b24ui?.trailingClear })"
+                    @click.stop="onClear"
+                  />
+                </ComboboxCancel>
+
+                <Component
+                  :is="trailingIconName"
+                  v-else-if="trailingIconName"
+                  data-slot="trailingIcon"
+                  :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
+                />
+              </slot>
+            </span>
+          </FieldGroupReset>
         </ComboboxTrigger>
       </ComboboxAnchor>
 
@@ -1021,8 +1041,8 @@ defineExpose({
                     <ReuseCreateItemTemplate />
                   </ComboboxGroup>
 
-                  <ComboboxGroup v-for="(group, groupIndex) in filteredGroups" :key="`group-${groupIndex}`" data-slot="group" :class="b24ui.group({ class: props.b24ui?.group })">
-                    <ReuseItemTemplate v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`" :item="item" :index="index" />
+                  <ComboboxGroup v-for="{ groupIndex, rows } in keyedGroups" :key="`group-${groupIndex}`" data-slot="group" :class="b24ui.group({ class: props.b24ui?.group })">
+                    <ReuseItemTemplate v-for="({ item, key }, index) in rows" :key="key" :item="item" :index="index" />
                   </ComboboxGroup>
 
                   <ComboboxGroup v-if="createItem && createItemPosition === 'bottom'" data-slot="group" :class="b24ui.group({ class: props.b24ui?.group })">
