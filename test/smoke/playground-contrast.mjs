@@ -23,7 +23,20 @@ export async function checkRenderedContrast(context, site) {
       if (response.request().redirectedFrom() || page.url() !== preview.href) throw new Error('Unexpected Play navigation')
       await page.getByRole('button', { name: 'Доверяю коду, открыть в редакторе', exact: true }).click()
       const surface = page.frameLocator('iframe').first().locator('#contrast-surface')
-      await surface.waitFor({ timeout: 20_000 })
+      await surface.waitFor({ timeout: 60_000 })
+      // The REPL can mount Vue before the frame has applied the Air stylesheet.
+      // Wait for the tokens and the surface, not a particular contrast result.
+      const frame = await (await page.locator('iframe').first().elementHandle()).contentFrame()
+      if (!frame) throw new Error('Missing Play frame')
+      await frame.waitForFunction(() => {
+        const root = document.querySelector('#contrast-surface')
+        if (!root || getComputedStyle(root).backgroundColor === 'rgba(0, 0, 0, 0)') return false
+        return ['success', 'alert'].every((id) => {
+          const button = root.querySelector(`#${id}`)
+          return button && getComputedStyle(button).getPropertyValue('--ui-btn-background').trim()
+            && !button.getAnimations().some(animation => animation.playState === 'running')
+        })
+      }, undefined, { timeout: 15000 })
       const samples = await surface.evaluate((root) => {
         const canvas = document.createElement('canvas')
         canvas.width = canvas.height = 1
