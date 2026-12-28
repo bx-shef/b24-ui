@@ -16,6 +16,8 @@ const props = defineProps<{
   fields: FieldSchema[]
   searchField: FieldKey
   searchOperator?: FilterOperator
+  /** Validate schema-declared operations outside the built-in editor registry. */
+  validateCustomCondition?: (field: FieldSchema, condition: FilterCondition) => boolean
   persistedPreset?: FilterPreset
   disabled?: boolean
   loading?: boolean
@@ -52,6 +54,7 @@ const popoverContent = {
   'aria-label': 'Фильтр'
 }
 function hide(key: FieldKey) {
+  if (props.fields.some(field => field.key === key && field.required)) return
   panel.setFields(visibleFields.value.filter(k => k !== key))
 }
 function reorder(key: FieldKey, delta: number) {
@@ -132,7 +135,7 @@ function reorder(key: FieldKey, delta: number) {
                 :disabled="index === rows.length - 1"
                 @click="reorder(field.key, 1)"
               />
-              <B24Button :icon="icons.close" size="sm" color="air-tertiary-no-accent" :aria-label="'Скрыть ' + field.title" @click="hide(field.key)" />
+              <B24Button :icon="icons.close" size="sm" color="air-tertiary-no-accent" :disabled="field.required" :aria-label="'Скрыть ' + field.title" @click="hide(field.key)" />
             </div>
           </div>
           <slot

@@ -1,5 +1,6 @@
 import { computed, ref, watch } from 'vue'
 import type { FieldKey, FieldSchema, FilterCondition, FilterExpression, FilterOperator, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
+import { OperatorCodec, operators } from '../utils/operatorCodec'
 
 // Filter snapshots contain only JSON data. Copy through reactive proxies too.
 function copy<T>(value: T): T {
@@ -17,6 +18,8 @@ export function useFilterPanel(props: {
   fields: FieldSchema[]
   searchField?: FieldKey
   searchOperator?: FilterOperator
+  /** Validate schema-declared operations outside the built-in editor registry. */
+  validateCustomCondition?: (field: FieldSchema, condition: FilterCondition) => boolean
   persistedPreset?: FilterPreset
   disabled?: boolean
   loading?: boolean
@@ -30,11 +33,28 @@ export function useFilterPanel(props: {
   const generation = ref(0)
   const visibleFields = computed(() => draft.value.visibleFields)
   const available = computed(() => props.fields.filter(f => !f.disabled && f.capabilities.filterable && f.permissions.filterable))
-  function allowed(expr: FilterExpression): boolean {
-    if ('conditions' in expr) return expr.conditions.every(allowed)
-    return available.value.some(f => f.key === expr.field && f.operators.includes(expr.operator))
+  function validFields(keys: FieldKey[]) {
+    const selected = new Set(keys)
+    return selected.size === keys.length
+      && keys.every(key => available.value.some(field => field.key === key && field.operators.length))
+      && available.value.every(field => !field.required || selected.has(field.key))
   }
-  const invalid = computed(() => !allowed(draft.value.applied) || Object.values(errors.value).some(Boolean))
+  function allowed(expr: FilterExpression): boolean {
+    if ('conditions' in expr) return (expr.logic === 'and' || expr.logic === 'or') && expr.conditions.every(allowed)
+    const field = available.value.find(f => f.key === expr.field)
+    if (!field?.operators.includes(expr.operator)) return false
+    try {
+      if (!operators(field).includes(expr.operator)) return props.validateCustomCondition?.(field, expr) === true
+      OperatorCodec.decode(field, expr)
+      return true
+    } catch {
+      return false
+    }
+  }
+  function validSnapshot(snapshot: FilterSnapshot) {
+    return validFields(snapshot.visibleFields) && allowed(snapshot.applied)
+  }
+  const invalid = computed(() => !validSnapshot(draft.value) || Object.values(errors.value).some(Boolean))
   function replace(snapshot: FilterSnapshot) {
     draft.value = copy(snapshot)
     errors.value = {}
@@ -59,12 +79,12 @@ export function useFilterPanel(props: {
     replace({ applied: { logic: 'and', conditions: [] }, visibleFields: visibleFields.value, summary: { tokens: [] } })
   }
   function clear() {
-    if (commitBlocked()) return
+    if (commitBlocked() || !validFields(visibleFields.value)) return
     resetValues()
     apply()
   }
   function setFields(keys: FieldKey[]) {
-    draft.value.visibleFields = [...new Set(keys)].filter(key => available.value.some(f => f.key === key))
+    if (validFields(keys)) draft.value.visibleFields = [...keys]
   }
   function restoreFields() {
     setFields(props.defaults.visibleFields)
@@ -85,12 +105,15 @@ export function useFilterPanel(props: {
   function condition(key: FieldKey) {
     return draft.value.applied.conditions.find((c): c is FilterCondition => 'field' in c && c.field === key)
   }
+  function removeField(snapshot: FilterSnapshot, key: FieldKey) {
+    const index = snapshot.applied.conditions.findIndex(c => 'field' in c && c.field === key)
+    if (index !== -1) snapshot.applied.conditions.splice(index, 1)
+    snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.field !== key)
+  }
   function update(key: FieldKey, value?: FilterCondition, search = false) {
     if (value && value.field !== key) return
     const snapshot = draft.value
-    const previous = condition(key)
-    if (previous) snapshot.applied.conditions.splice(snapshot.applied.conditions.indexOf(previous), 1)
-    snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.field !== key)
+    removeField(snapshot, key)
     if (!value) return
     snapshot.applied.conditions.push(copy(value))
     const title = props.fields.find(f => f.key === key)?.title ?? key
@@ -116,19 +139,17 @@ export function useFilterPanel(props: {
   function remove(token: FilterToken) {
     if (commitBlocked()) return
     // A chip edits the applied snapshot, never implicitly submits an unrelated draft.
-    replace(applied.value)
+    const snapshot = copy(applied.value)
     if (token.kind === 'preset') {
-      const snapshot = draft.value
       if (snapshot.presetId !== token.id) return
-      if (snapshot.summary.tokens.length === 1) resetValues()
-      else {
-        if (!snapshot.applied.conditions[0] || !('conditions' in snapshot.applied.conditions[0])) return
-        snapshot.applied.conditions.shift()
-        delete snapshot.presetId
-        snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
-      }
-    } else if (token.field) update(token.field)
+      if (!snapshot.applied.conditions[0] || !('conditions' in snapshot.applied.conditions[0])) return
+      snapshot.applied.conditions.shift()
+      delete snapshot.presetId
+      snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
+    } else if (token.field) removeField(snapshot, token.field)
     else return
+    if (!validSnapshot(snapshot)) return
+    replace(snapshot)
     apply()
   }
   return { open, applied, persistedPreset, draft, search, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }

@@ -1,7 +1,8 @@
+import { reactive } from 'vue'
 import { expect, it, vi } from 'vitest'
 import { useFilterPanel } from '../../src/runtime/composables/useFilterPanel'
 import type { FilterPreset, FilterSnapshot } from '../../src/runtime/types/filter'
-import { query, schema, scope } from '../fixtures/filter'
+import { field, query, schema, scope } from '../fixtures/filter'
 
 function setup() {
   const modelValue: FilterSnapshot = { applied: query.applied, visibleFields: query.select, summary: { tokens: [{ id: 'a', kind: 'condition', label: '100', field: 'crm.deal.opportunity' }] } }
@@ -110,4 +111,67 @@ it('keeps the draft editable when a save error blocks clear and remove', () => {
   panel.errors.value.id = undefined
   panel.apply()
   expect(commit).toHaveBeenCalledExactlyOnceWith(draft)
+})
+
+it('rechecks hidden nested enum values against the current schema without dropping the preset', () => {
+  const { modelValue, persistedPreset, commit } = setup()
+  const stage = field('stage', 'Стадия', 'enum')
+  stage.options = [{ label: 'В работе', value: 'NEW' }]
+  const props = reactive({ fields: [...schema.fields, stage], modelValue, defaults: modelValue })
+  const panel = useFilterPanel(props, commit)
+  panel.select({
+    ...persistedPreset,
+    applied: { logic: 'or', conditions: [{ field: stage.key, operator: '=', value: 'NEW' }] }
+  })
+  expect(panel.invalid.value).toBe(false)
+  props.fields.at(-1)!.options![0]!.disabled = true
+  panel.apply()
+  expect(panel.invalid.value).toBe(true)
+  expect(panel.draft.value.presetId).toBe(persistedPreset.id)
+  expect(commit).not.toHaveBeenCalled()
+})
+
+it('rejects a hidden invalid decimal even when a custom validator accepts everything', () => {
+  const { modelValue, commit } = setup()
+  const panel = useFilterPanel({ modelValue, defaults: modelValue, fields: schema.fields, validateCustomCondition: () => true }, commit)
+  panel.setFields([])
+  panel.update('crm.deal.opportunity', { field: 'crm.deal.opportunity', operator: '=', value: '1e5' })
+  panel.apply()
+  expect(panel.condition('crm.deal.opportunity')?.value).toBe('1e5')
+  expect(commit).not.toHaveBeenCalled()
+})
+
+it('requires an explicit validator for a declared custom operation', () => {
+  const { modelValue, commit } = setup()
+  const custom = field('custom', 'Код', 'unknown')
+  const props = { modelValue, defaults: modelValue, fields: [...schema.fields, custom] }
+  const condition = { field: custom.key, operator: '=' as const, value: 'QA' }
+  const blocked = useFilterPanel(props, commit)
+  blocked.update(custom.key, condition)
+  blocked.apply()
+  expect(commit).not.toHaveBeenCalled()
+  const panel = useFilterPanel({ ...props, validateCustomCondition: (f, c) => f.key === custom.key && c.value === 'QA' }, commit)
+  panel.update(custom.key, condition)
+  panel.apply()
+  expect(commit).toHaveBeenCalledTimes(1)
+})
+
+it('keeps required fields and blocks presets with missing or forbidden field keys', () => {
+  const { modelValue, persistedPreset, commit } = setup()
+  const fields = schema.fields.map(f => ({ ...f, required: f.key === 'crm.deal.opportunity', disabled: f.key === 'crm.deal.UF_CRM_QA_FLAG' }))
+  const panel = useFilterPanel({ modelValue, defaults: modelValue, fields }, commit)
+  panel.setFields(['crm.deal.title'])
+  expect(panel.visibleFields.value).toEqual(modelValue.visibleFields)
+  panel.select({ ...persistedPreset, visibleFields: ['crm.deal.title'] })
+  panel.apply()
+  expect(panel.invalid.value).toBe(true)
+  panel.select({ ...persistedPreset, visibleFields: [...query.select, 'crm.deal.UF_CRM_QA_FLAG'] })
+  panel.apply()
+  panel.clear()
+  expect(panel.visibleFields.value).toEqual([...query.select, 'crm.deal.UF_CRM_QA_FLAG'])
+  expect(panel.draft.value.presetId).toBe(persistedPreset.id)
+  expect(commit).not.toHaveBeenCalled()
+  panel.restoreFields()
+  panel.apply()
+  expect(commit).toHaveBeenCalledTimes(1)
 })
