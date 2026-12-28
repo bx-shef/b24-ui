@@ -15,6 +15,49 @@ import Search2Icon from '@bitrix24/b24icons-vue/main/Search2Icon'
 import Shining2Icon from '@bitrix24/b24icons-vue/main/Shining2Icon'
 
 describe('SelectMenu', () => {
+  it('announces the new match and selects it with Enter after typing', async () => {
+    const wrapper = mount(SelectMenu, {
+      attachTo: document.body,
+      props: { items: ['Alpha', 'Beta', 'Gamma'], open: true, portal: false }
+    })
+    try {
+      await flushPromises()
+      const input = wrapper.get('input[data-slot="input"]')
+      const active = () => wrapper.get('[role="option"][data-highlighted]')
+      const firstId = active().attributes('id')
+      expect(input.attributes('aria-activedescendant')).toBe(firstId)
+      await input.setValue('Gam')
+      await flushPromises()
+      expect(active().text()).toContain('Gamma')
+      expect(active().attributes('id')).not.toBe(firstId)
+      expect(input.attributes('aria-activedescendant')).toBe(active().attributes('id'))
+      await input.trigger('keydown', { key: 'Enter' })
+      await flushPromises()
+      expect(wrapper.emitted('update:modelValue')).toEqual([['Gamma']])
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('keeps option ids attached to items when filtering removes a group', async () => {
+    const wrapper = mount(SelectMenu, {
+      attachTo: document.body,
+      props: { items: [['Apple'], ['Berry', 'Berry']], open: true, portal: false }
+    })
+    try {
+      await flushPromises()
+      const ids = () => wrapper.findAll('[role="option"]').map(option => option.attributes('id'))
+      const before = ids()
+      expect(new Set(before).size).toBe(3)
+      await wrapper.setProps({ searchTerm: 'Berry' })
+      await flushPromises()
+      expect(ids()).toEqual(before.slice(1))
+      expect(wrapper.get('input[data-slot="input"]').attributes('aria-activedescendant')).toBe(before[1])
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   const sizes = Object.keys(theme.variants.size) as any
   // const variants = [] as any
 
