@@ -1,4 +1,5 @@
 import type { FieldCapabilities, FieldKey, FieldSchema, FieldType, FilterDataSource, FilterErrorCode, FilterExpression, FilterGroup, FilterOperator, FilterSchema, FilterScope, Query } from '../../../../src/runtime/types/filter'
+import { copyFilterRequest } from '../../../../src/runtime/utils/filter-page'
 
 type Row = Record<string, unknown>
 type Comparison = '=' | '>' | '>=' | '<' | '<='
@@ -157,8 +158,8 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
 
 // A new instance is mandatory after any identity, ACL, scope or schema change.
 export function createCrmSource(sdk: SdkReads, host: Host): FilterDataSource<Row> {
-  const scope = structuredClone(host.scope)
-  const base = structuredClone(host.baseScope)
+  const scope = copyFilterRequest(host.scope)
+  const base = copyFilterRequest(host.baseScope)
   const { dataset, revision, memberId, install, user, context } = scope
 
   const entity = host.entity
@@ -215,7 +216,7 @@ export function createCrmSource(sdk: SdkReads, host: Host): FilterDataSource<Row
     }
   }
   async function plan(query: Query, signal: AbortSignal) {
-    const snapshot = structuredClone(query)
+    const snapshot = copyFilterRequest(query)
     authorize(snapshot.scope)
     const { schema, canCount } = await metadata(signal)
     return { params: compile(snapshot, base, schema), canCount }
@@ -232,7 +233,7 @@ export function createCrmSource(sdk: SdkReads, host: Host): FilterDataSource<Row
       return structuredClone((await metadata(signal)).schema)
     },
     async listOptions(key, input, signal) {
-      const snapshot = structuredClone(input)
+      const snapshot = copyFilterRequest(input)
       authorize(snapshot.scope)
       const field = (await metadata(signal)).schema.fields.find(f => f.key === key)
       if (!field?.permissions.filterable || !field.capabilities.filterable) fail('forbidden')

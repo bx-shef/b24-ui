@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { reactive } from 'vue'
 import type { Query } from '../../src/runtime/types/filter'
 import { createFilterLoader } from '../../src/runtime/utils/filter-page'
 import { createCrmSource } from '../../playgrounds/nuxt/app/qa590/source'
@@ -15,6 +16,15 @@ function query(): Query {
 }
 
 describe('scoped table provider', () => {
+  it('isolates reactive queries, including nested proxies, before loading', async () => {
+    const source = dealSource(demoSdk(mockRest({})))
+    const q = reactive(query())
+    const pending = createFilterLoader(source).load(q)
+    q.applied.conditions = []
+    expect(await pending).toMatchObject({ status: 'success', data: { count: '82' } })
+    expect(await source.count({ ...q, applied: reactive(query().applied) }, signal)).toBe('82')
+    expect(await source.count(q, signal)).toBe('90')
+  })
   it('loads one schema and one immutable filter for list and aggregate', async () => {
     const rest = mockRest({})
     const source = dealSource(demoSdk(rest))
@@ -81,7 +91,7 @@ describe('scoped table provider', () => {
     sdk.actions.v3.aggregate.make = async () => ({ isSuccess: false, getStatus: () => 403, getData: () => null, getErrors: () => [new Error('denied')] })
     await expect(ds.count(q, signal)).rejects.toThrow('forbidden')
   })
-  it.each([['403', 'forbidden'], ['429', 'rateLimit'], ['500', 'server'], ['missing', 'network']])('does not retry %s via v2', async (fault, code) => {
+  it.each([['403', 'forbidden'], ['429', 'rateLimit'], ['500', 'server'], ['missing', 'unavailable'], ['404', 'network']])('does not retry %s via v2', async (fault, code) => {
     const rest = mockRest({ fault })
     await expect(dealSource(demoSdk(rest)).list(query(), signal)).rejects.toThrow(code)
     expect(rest.calls.length).toBeLessThanOrEqual(2)

@@ -74,7 +74,8 @@ export function mockRest({ fault, latency = 0, aggregate = true } = {}) {
     if (fault === '500') fail('INTERNAL_SERVER_ERROR', 500)
     if (fault === '429') fail('QUERY_LIMIT_EXCEEDED', 429)
     if (method === 'rest.documentation.openapi') return { result: { paths: Object.fromEntries(methods.map(m => ['/' + m, { post: {} }])) } }
-    if (fault === 'missing' || !methods.includes(method)) fail('BITRIX_REST_V3_METHODNOTFOUNDEXCEPTION', 404)
+    if (fault === '404') fail('NOT_FOUND', 404)
+    if (fault === 'missing' || !methods.includes(method)) fail('BITRIX_REST_V3_EXCEPTION_METHODNOTFOUNDEXCEPTION', 404)
     const kind = method.split('.')[1], fields = schemas[kind]
     if (method.endsWith('.field.list')) {
       const keys = Object.keys(id)
