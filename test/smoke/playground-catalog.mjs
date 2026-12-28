@@ -1,3 +1,4 @@
+import { servePlayDocument } from './playground-document.mjs'
 import { samePlayProject } from './playground-url.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -32,6 +33,7 @@ async function buildId() {
 }
 const build = reporting && await buildId()
 const emptyPages = new Set(['app', 'chat', 'dashboard-group', 'dashboard-resize-handle', 'dashboard-search', 'main', 'page', 'page-aside', 'page-body', 'sidebar-layout'])
+const playDocument = await servePlayDocument()
 const browser = await chromium.launch({ chromiumSandbox: true, executablePath: process.env.CHROME_PATH || undefined })
 const context = await browser.newContext({ serviceWorkers: 'block' })
 await context.routeWebSocket('**/*', socket => socket.close())
@@ -42,7 +44,11 @@ await context.route('**/*', async (route) => {
   const target = new URL(request.url())
   if (request.method() !== 'GET' || (target.origin !== site.origin && !cdn.has(target.origin))) return route.abort()
   if (target.username || target.password || (request.isNavigationRequest() && target.origin !== site.origin)) return route.abort()
-  // A continued request can follow redirects without a second route check.
+  // This one local endpoint serves only a fixed 200/404, never a redirect.
+  if (request.isNavigationRequest() && target.href === 'http://127.0.0.1:3000/play/') {
+    return route.continue({ url: playDocument.url })
+  }
+  // Other continued requests can follow redirects without a second route check.
   // Retain only a bounded number of immutable runtime assets across examples.
   const cacheable = ['script', 'stylesheet', 'font'].includes(request.resourceType())
   const cached = cacheable && assets.get(target.href)
@@ -219,6 +225,7 @@ const prefix = item?.name ?? 'Form'
     }
   }
 } finally {
+  playDocument.close()
   await browser.close()
 }
 console.log(`Checked ${seen.size} distinct previews. ${skipped} unavailable in the single-file playground.`)
