@@ -299,7 +299,7 @@ function move(delta: number, last = false) {
       />
       <div v-if="fields.length" class="min-w-0 flex-[1_1_18rem]">
         <B24FilterPanel
-          :key="scope.dataset + mode"
+          :key="JSON.stringify([scope.memberId, scope.install, scope.user, scope.context, scope.dataset, scope.revision, mode])"
           :model-value="applied"
           :defaults="defaults"
           :fields="fields"
