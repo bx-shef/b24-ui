@@ -38,9 +38,37 @@ describe('FieldCatalogDialog', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[fields[0]!.key, fields[1]!.key, fields[mode === 'filter' ? 2 : 3]!.key]])
     wrapper.unmount()
   })
+  it('filters groups without losing hidden selections and restores the group on demand', async () => {
+    const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode: 'filter', modelValue: [fields[3]!.key] } })
+    const dialog = document.querySelector('[role=dialog]')!
+    const group = dialog.querySelector<HTMLButtonElement>('[aria-label="Группы полей"] button[title="Контакт"]')!
+    expect(group.getAttribute('aria-pressed')).toBe('true')
+    expect(dialog.querySelectorAll('h3 [role=checkbox]')).toHaveLength(0)
+    expect(dialog.textContent).not.toContain('Очистить всё')
+    await click('Контакт')
+    expect(group.getAttribute('aria-pressed')).toBe('false')
+    expect(dialog.querySelector('section[aria-label="Контакт"]')).toBeNull()
+    const all = dialog.querySelector<HTMLButtonElement>('[data-slot=controls] [role=checkbox]')!
+    all.click()
+    await nextTick()
+    all.click()
+    await nextTick()
+    await click('Контакт')
+    expect(dialog.querySelector('section[aria-label="Контакт"] [role=checkbox]')?.getAttribute('aria-checked')).toBe('true')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await click('Применить')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[fields[3]!.key, fields[0]!.key]])
+    wrapper.unmount()
+  })
   it('discards changes on cancel', async () => {
     const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode: 'columns', modelValue: saved } })
-    await click('Очистить всё')
+    const all = document.querySelector<HTMLButtonElement>('[data-slot=controls] [role=checkbox]')!
+    all.click()
+    await nextTick()
+    expect(all.getAttribute('aria-checked')).toBe('true')
+    all.click()
+    await nextTick()
+    expect(all.getAttribute('aria-checked')).toBe('false')
     await click('Отмена')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     expect(wrapper.emitted('update:open')).toEqual([[false]])
