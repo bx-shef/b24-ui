@@ -1,3 +1,4 @@
+import { samePlayProject } from './playground-url.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
@@ -78,7 +79,7 @@ async function checkPreview(url, expected, interaction) {
       throw new Error('Catalog execution requires the local CI image on main')
     }
     const response = await preview.goto(url.href, { waitUntil: 'domcontentloaded' })
-    if (!response?.ok() || response.request().redirectedFrom() || preview.url() !== url.href) throw new Error('Unexpected Play navigation')
+    if (!response?.ok() || response.request().redirectedFrom() || !samePlayProject(url, preview.url())) throw new Error('Unexpected Play navigation')
     const frame = (await isolatedPreview(preview)).contentFrame()
     const error = preview.locator('.msg.err').first()
     await Promise.race([
