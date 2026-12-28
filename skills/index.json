@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "b24-ui-air",
-      "description": "Сборка и проверка интерфейсов Bitrix24 Air в Play и Vue. Используйте для панелей, каталогов, промо, чата, ролей, расписаний и аналитики звонков.",
+      "description": "Сборка интерфейсов Bitrix24 Air по скриншоту и визуальная проверка результата в Vue и Play. Используйте для панелей, каталогов, промо, чата, ролей, расписаний и аналитики звонков.",
       "files": [
         "SKILL.md",
         "references/foundations.md",
@@ -19,7 +19,8 @@
         "references/patterns/scenarios.md",
         "references/patterns/sidepanel.md",
         "references/patterns/voice.md",
-        "references/tasks.md"
+        "references/tasks.md",
+        "references/visual-reproduction.md"
       ]
     },
     {
