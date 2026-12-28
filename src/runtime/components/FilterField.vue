@@ -59,6 +59,15 @@ const raw = ref(['', ''])
 const currency = ref('')
 const period = ref<FilterPeriod>({ period: 'any', timezone: props.timezone })
 const issue = ref<string>()
+const pendingPeriod = computed(() => {
+  const { period: kind, n, year, month, quarter, start, end } = period.value
+  if (kind === 'lastN' || kind === 'nextN') return n === undefined
+  if (kind === 'year') return year === undefined
+  if (kind === 'month') return month === undefined || year === undefined
+  if (kind === 'quarter') return quarter === undefined || year === undefined
+  if (kind === 'exact') return !start
+  return kind === 'range' && (!start || !end)
+})
 const unavailable = computed(() => {
   if (!choices.value.length) return props.field.reason || 'Фильтрация недоступна'
   if (props.field.type === 'money' && !codes.value.length) return 'Валюта не задана'
@@ -90,7 +99,10 @@ function entityLabel(item: EntityRef) {
   const option = props.field.options?.find(({ value, disabled }) => !disabled && value && typeof value === 'object' && 'id' in value && entityKey(value) === key)
   return option?.label || entityLabels.value.get(key) || ('label' in item && typeof item.label === 'string' && item.label) || String(item.id)
 }
-watch(() => props.modelValue || issue.value ? message.value || (props.loading ? 'Загрузка…' : undefined) : undefined, v => emit('invalid', v), { immediate: true })
+watch(() => {
+  if (!props.modelValue && !issue.value && !pendingPeriod.value) return
+  return message.value || (props.loading ? 'Загрузка…' : pendingPeriod.value ? 'Выберите период' : undefined)
+}, v => emit('invalid', v), { immediate: true })
 
 function reset(operator: FilterOperator) {
   op.value = operator
@@ -213,9 +225,7 @@ function date(change: Partial<FilterPeriod>) {
     }
   }
   period.value = value
-  if ((change.period && (dayCount.value || change.period === 'exact'))
-    || (value.period === 'month' && !value.month) || (value.period === 'quarter' && !value.quarter)
-    || (value.period === 'range' && (!value.start || !value.end))) {
+  if (pendingPeriod.value) {
     // A new, incomplete period must not leave the previous condition active.
     issue.value = undefined
     if (props.modelValue) {

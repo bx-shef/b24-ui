@@ -225,3 +225,21 @@ it('moves the grabbed row before release, opens a gap and restores on cancellati
     wrapper.unmount()
   }
 })
+
+it('shows simple preset fields and replaces a value without retaining a conflicting condition', () => {
+  const { modelValue, persistedPreset, commit } = setup()
+  const panel = useFilterPanel({ inlinePreset: true, fields: schema.fields, modelValue, defaults: modelValue }, commit)
+  panel.select(persistedPreset)
+  expect(panel.condition('crm.deal.id')?.value).toBe(0)
+  panel.update('crm.deal.id', { field: 'crm.deal.id', operator: '=', value: 42 })
+  expect(panel.draft.value.presetId).toBeUndefined()
+  expect(panel.draft.value.applied.conditions).toEqual([...query.applied.conditions, { field: 'crm.deal.id', operator: '=', value: 42 }])
+  expect(persistedPreset.applied.conditions[1]).toMatchObject({ value: 0 })
+})
+it('drops transient editor errors when a field is hidden', () => {
+  const { panel } = setup()
+  panel.errors.value['crm.deal.opportunity'] = 'Ошибка'
+  expect(panel.invalid.value).toBe(true)
+  panel.setFields(['crm.deal.title'])
+  expect(panel.invalid.value).toBe(false)
+})

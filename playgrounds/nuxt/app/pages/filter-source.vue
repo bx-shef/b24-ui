@@ -230,9 +230,14 @@ const end = ref(false)
 const retry = ref(0)
 // Resolve relative periods once, before loading either leg of the request.
 function resolveConditions(group: FilterGroup, now: Date): FilterGroup {
+  if (!group.conditions.length && group.logic !== 'and') throw new RangeError('Пустая группа ИЛИ')
   return {
     logic: group.logic,
-    conditions: group.conditions.filter(item => !('conditions' in item) || item.conditions.length).map((item): FilterExpression => {
+    conditions: group.conditions.filter((item) => {
+      if (!('conditions' in item) || item.conditions.length) return true
+      if (item.logic !== 'and' || group.logic !== 'and') throw new RangeError('Недопустимая группа')
+      return false
+    }).map((item): FilterExpression => {
       if ('conditions' in item) return resolveConditions(item, now)
       const { field, value } = item
       if (item.operator === 'empty' || item.operator === 'filled') {
@@ -352,6 +357,7 @@ function move(delta: number, last = false) {
       <div v-if="fields.length" class="min-w-0 flex-[1_1_18rem]">
         <B24FilterPanel
           :key="JSON.stringify([scope.memberId, scope.install, scope.user, scope.context, scope.dataset, scope.revision, mode])"
+          inline-preset
           :model-value="applied"
           :defaults="defaults"
           :fields="fields"

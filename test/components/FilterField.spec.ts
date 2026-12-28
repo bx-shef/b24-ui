@@ -231,13 +231,21 @@ it.each(['lastN', 'nextN'])('waits for a day count in %s without an early error'
   await nextTick()
   expect(w.find('[role="alert"]').exists()).toBe(false)
   expect(w.emitted('update:modelValue')).toBeUndefined()
+  expect(w.emitted('invalid')?.at(-1)).toEqual(['Выберите период'])
   const input = w.get('input[type="number"]')
   expect(input.attributes('aria-label')).toBe('Количество дней')
   await input.setValue('0')
   expect(w.find('[role="alert"]').exists()).toBe(true)
   await input.setValue('12')
   expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ value: { period, n: 12, timezone: 'Europe/Minsk' } })
+  expect(w.emitted('invalid')?.at(-1)).toEqual([undefined])
   expect(w.find('[role="alert"]').exists()).toBe(false)
+  await input.setValue('')
+  expect(w.emitted('invalid')?.at(-1)).toEqual(['Выберите период'])
+  expect(w.find('[role="alert"]').exists()).toBe(false)
+  w.getComponent(B24Select).vm.$emit('update:modelValue', 'any')
+  await nextTick()
+  expect(w.emitted('invalid')?.at(-1)).toEqual([undefined])
   w.unmount()
 })
 
@@ -252,8 +260,15 @@ it('replaces an applied period without reviving the previous value', async () =>
   w.getComponent(B24Select).vm.$emit('update:modelValue', 'nextN')
   await nextTick()
   expect(w.emitted('update:modelValue')?.[0]).toEqual([undefined])
+  expect(w.emitted('invalid')?.at(-1)).toEqual(['Выберите период'])
+  expect(w.find('[role="alert"]').exists()).toBe(false)
   await w.get('input').setValue('5')
   expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ value: { period: 'nextN', n: 5 } })
+  expect(w.emitted('invalid')?.at(-1)).toEqual([undefined])
+  await w.get('input').setValue('')
+  expect(w.emitted('update:modelValue')?.at(-1)).toEqual([undefined])
+  expect(w.emitted('invalid')?.at(-1)).toEqual(['Выберите период'])
+  expect(w.find('[role="alert"]').exists()).toBe(false)
   w.unmount()
 })
 
@@ -262,6 +277,7 @@ it.each(['month', 'quarter', 'year'])('shows calendar choices and an editable ye
   w.getComponent(B24Select).vm.$emit('update:modelValue', period)
   await nextTick()
   expect(w.find('[role="alert"]').exists()).toBe(false)
+  expect(w.emitted('invalid')?.at(-1)).toEqual(period === 'year' ? [undefined] : ['Выберите период'])
   const year = w.get('input[aria-label="Год"]')
   expect((year.element as HTMLInputElement).value).toBe(String(new Date().getUTCFullYear()))
   await year.setValue('2031')
@@ -274,6 +290,7 @@ it.each(['month', 'quarter', 'year'])('shows calendar choices and an editable ye
   }
   const value = period === 'year' ? { period, year: 2031 } : { period, year: 2031, [period]: 2 }
   expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ value })
+  expect(w.emitted('invalid')?.at(-1)).toEqual([undefined])
   w.unmount()
 })
 
@@ -327,8 +344,18 @@ it.each(['exact', 'range'])('picks %s through date-only calendars', async (perio
   const pickers = w.findAllComponents(B24DateTimePicker)
   expect(pickers).toHaveLength(period === 'range' ? 2 : 1)
   expect(pickers.every(p => p.props('dateOnly'))).toBe(true)
+  expect(w.emitted('invalid')?.at(-1)).toEqual(['Выберите период'])
+  expect(w.find('[role="alert"]').exists()).toBe(false)
   pickers[0]!.vm.$emit('update:modelValue', parseDate('2026-12-02'))
-  if (period === 'range') pickers[1]!.vm.$emit('update:modelValue', parseDate('2026-12-04'))
+  if (period === 'range') {
+    await nextTick()
+    expect(w.emitted('invalid')?.at(-1)).toEqual(['Выберите период'])
+    expect(w.emitted('update:modelValue')).toBeUndefined()
+    expect(w.find('[role="alert"]').exists()).toBe(false)
+    pickers[1]!.vm.$emit('update:modelValue', parseDate('2026-12-04'))
+  }
+  await nextTick()
+  expect(w.emitted('invalid')?.at(-1)).toEqual([undefined])
   expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({
     value: { period, start: '2026-12-02', ...(period === 'range' ? { end: '2026-12-04' } : {}) }
   })

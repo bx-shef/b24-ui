@@ -17,6 +17,7 @@ export function useFilterPanel(props: {
   modelValue: FilterSnapshot
   defaults: FilterSnapshot
   fields: FieldSchema[]
+  inlinePreset?: boolean
   searchField?: FieldKey
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
@@ -85,7 +86,9 @@ export function useFilterPanel(props: {
     apply()
   }
   function setFields(keys: FieldKey[]) {
-    if (validFields(keys)) draft.value.visibleFields = [...keys]
+    if (!validFields(keys)) return
+    draft.value.visibleFields = [...keys]
+    errors.value = Object.fromEntries(Object.entries(errors.value).filter(([key]) => keys.includes(key as FieldKey)))
   }
   function restoreFields() {
     setFields(props.defaults.visibleFields)
@@ -104,8 +107,18 @@ export function useFilterPanel(props: {
       visibleFields: preset.visibleFields, summary: { tokens: [{ kind: 'preset', label: preset.name, id: preset.id }] }
     })
   }
+  function editablePreset(): FilterCondition[] {
+    const snapshot = draft.value
+    const base = snapshot.applied.conditions[0]
+    if (!props.inlinePreset || !snapshot.presetId || snapshot.applied.logic !== 'and'
+      || !base || !('conditions' in base) || base.logic !== 'and') return []
+    const simple = base.conditions.filter((c): c is FilterCondition => 'field' in c)
+    if (simple.length !== base.conditions.length || new Set(simple.map(c => c.field)).size !== simple.length) return []
+    return simple
+  }
   function condition(key: FieldKey) {
     return draft.value.applied.conditions.find((c): c is FilterCondition => 'field' in c && c.field === key)
+      ?? editablePreset().find(c => c.field === key)
   }
   function removeField(snapshot: FilterSnapshot, key: FieldKey) {
     const index = snapshot.applied.conditions.findIndex(c => 'field' in c && c.field === key)
@@ -114,6 +127,14 @@ export function useFilterPanel(props: {
   }
   function update(key: FieldKey, value?: FilterCondition, search = false) {
     if (value && value.field !== key) return
+    const inherited = editablePreset()
+    if (inherited.some(c => c.field === key)) {
+      if (commitBlocked()) return
+      detachPreset()
+      for (const inheritedCondition of inherited) {
+        if (inheritedCondition.field !== key && !condition(inheritedCondition.field)) update(inheritedCondition.field, inheritedCondition)
+      }
+    }
     const snapshot = draft.value
     removeField(snapshot, key)
     if (!value) return

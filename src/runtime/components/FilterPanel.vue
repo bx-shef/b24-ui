@@ -14,6 +14,7 @@ const props = defineProps<{
   modelValue: FilterSnapshot
   defaults: FilterSnapshot
   fields: FieldSchema[]
+  inlinePreset?: boolean
   searchField?: FieldKey
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
@@ -26,6 +27,7 @@ const props = defineProps<{
 const emit = defineEmits<{ apply: [snapshot: FilterSnapshot, pageIndex: 0], cancel: [] }>()
 const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0))
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
+const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))
 const narrow = useMediaQuery('(max-width: 699px)')
 const trigger = ref<{ focus: () => void }>()
 function restoreFocus(event: Event) {
@@ -250,7 +252,7 @@ onBeforeUnmount(() => stopDrag())
             Вернуть поля по умолчанию
           </button>
         </div>
-        <p v-if="invalid || error" role="alert">{{ error || 'Проверьте условия и доступность полей' }}</p>
+        <p v-if="(invalid && !incompletePeriod) || error" role="alert">{{ error || 'Проверьте условия и доступность полей' }}</p>
       </div>
       <Actions v-if="!narrow" />
     </div>
@@ -259,6 +261,7 @@ onBeforeUnmount(() => stopDrag())
     <div class="flex w-full flex-wrap justify-center gap-2" :class="!narrow && 'px-6 py-4'">
       <B24Button
         label="Найти"
+        :title="incompletePeriod ? 'Выберите период' : undefined"
         :icon="icons.search"
         size="lg"
         color="air-primary"
