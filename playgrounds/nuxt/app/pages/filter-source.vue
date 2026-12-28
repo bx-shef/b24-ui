@@ -8,7 +8,7 @@ import { createCrmSource } from '../qa590/source'
 import { mockRest, matchingIds } from '../qa590/mock.mjs'
 import FieldExample from '../qa590/FieldExample.vue'
 
-definePageMeta({ alias: '/components/filter-field', colorMode: 'light' })
+definePageMeta({ alias: '/components/filter-field' })
 const route = useRoute()
 const editors = computed(() => route.path === '/components/filter-field')
 const companyScope = { ...dealScope, dataset: 'crm.company' }
@@ -21,9 +21,10 @@ const columns = computed(() => [
   ...(deals.value ? [{ accessorKey: 'stageId', header: 'Стадия' }, { accessorKey: 'assignedById', header: 'Ответственный' }, { accessorKey: 'opportunity', header: 'Сумма' }] : [])
 ])
 const ownerKey = 'crm.deal.assignedById'
+const companyFields: FieldKey[] = ['crm.company.title', 'crm.company.companyType', 'crm.company.industry', 'crm.company.createdTime', 'crm.company.id']
 const dealFields: FieldKey[] = [ownerKey, 'crm.deal.opportunity', 'crm.deal.UF_CRM_QA_DATE', 'crm.deal.stageId', 'crm.deal.UF_CRM_QA_FLAG']
 const defaults = computed<FilterSnapshot>(() => ({
-  applied: { logic: 'and', conditions: [] }, summary: { tokens: [] }, visibleFields: deals.value ? dealFields : ['crm.company.id']
+  applied: { logic: 'and', conditions: [] }, summary: { tokens: [] }, visibleFields: deals.value ? dealFields : companyFields
 }))
 const applied = shallowRef(defaults.value)
 const fields = shallowRef<FieldSchema[]>([])
@@ -37,13 +38,13 @@ const sorting = shallowRef<{ id: string, desc: boolean }[]>([])
 const pagination = shallowRef({ pageIndex: 0, pageSize: 10 })
 const mode = ref('normal')
 const companies = computed(() => createCrmSource(demoSdk(mockRest({
-  latency: 120, aggregate: mode.value !== 'unknown', fault: mode.value === 'denied' ? '403' : undefined
+  search: applied.value.search, latency: 120, aggregate: mode.value !== 'unknown', fault: mode.value === 'denied' ? '403' : undefined
 })), {
   entity: 4, scope: companyScope, baseScope: { logic: 'and', conditions: [] },
   permissions: () => ({ filterable: true, sortable: true, displayable: true, editable: false }),
   operators: () => ['=', '>', '>=', '<', '<=']
 }))
-const dealProvider = computed(() => demoSource(mode.value))
+const dealProvider = computed(() => demoSource(mode.value, applied.value.search))
 const source = computed(() => deals.value ? dealProvider.value : companies.value)
 const loader = computed(() => createFilterLoader(source.value))
 const query = computed<Query>(() => ({
@@ -65,7 +66,11 @@ function switchSource(dataset: string) {
   if (state) pagination.value = state.page
 }
 const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' })
-const labels: Record<string, string> = { NEW: 'В работе', WON: 'Выиграна', LOSE: 'Проиграна' }
+const stageGroups = { P: 'В работе', S: 'Выиграна', F: 'Проиграна' }
+const labels: Record<string, string> = {
+  NEW: 'Новая', PREPARATION: 'Подготовка', PREPAYMENT_INVOICE: 'Счёт на предоплату',
+  EXECUTING: 'В работе', FINAL_INVOICE: 'Финальный счёт', WON: 'Выиграна', LOSE: 'Проиграна'
+}
 
 const owners: EntityOption[] = Array.from({ length: 61 }, (_, i) => ({
   entityType: 'user', id: i + 1, label: ['Анна', 'Борис', 'Вера'][i] ?? 'Сотрудник ' + (i + 1)
@@ -91,64 +96,80 @@ function decorate(list: FieldSchema[]): FieldSchema[] {
       validation: { allowAll: false },
       options: options.map(({ entityType, id, label }) => ({ label, value: { entityType, id } }))
     }
-    if (field.name === 'stageId') return { ...field, type: 'enum', operators: ['='], options: Object.entries(labels).map(([value, label]) => ({ label, value })) }
+    if (field.name === 'companyType') return { ...field, type: 'enum', operators: ['in'], options: [{ label: 'Клиент', value: 'CUSTOMER' }, { label: 'Поставщик', value: 'SUPPLIER' }] }
+    if (field.name === 'stageId' || field.name === 'stageSemanticId') {
+      const entries = field.name === 'stageId' ? labels : stageGroups
+      return { ...field, type: 'enum', operators: ['in'], options: Object.entries(entries).map(([value, label]) => ({ label, value })) }
+    }
     if (field.operators.length && field.name !== 'id' && field.name !== 'categoryId') return { ...field, operators: [...field.operators, 'empty', 'filled'] }
     return field
   })
 }
 
 // Keep edits in this page instance. No portal or browser storage is touched.
-const personalScope = { ...dealScope, kind: 'personal' as const }
+const personalScope = computed(() => ({ ...scope.value, kind: 'personal' as const }))
 const stages = [
   ['NEW', 'Сделки в работе'], ['WON', 'Выигранные сделки'], ['LOSE', 'Проигранные сделки']
 ] as const
-const system: FilterPreset[] = stages.map(([stage, name]) => ({
+const dealSystem: FilterPreset[] = stages.map(([stage, name]) => ({
   version: 1, id: stage, name, revision: 1, scope: { ...dealScope, kind: 'system' },
-  permissions: { edit: false, delete: false }, visibleFields: dealFields,
-  applied: { logic: 'and', conditions: [{ field: 'crm.deal.stageId', operator: '=', value: stage }] }
+  permissions: { edit: false, delete: false }, visibleFields: [...dealFields, 'crm.deal.stageSemanticId'],
+  applied: { logic: 'and', conditions: [{ field: 'crm.deal.stageSemanticId', operator: 'in', value: [stage === 'NEW' ? 'P' : stage === 'WON' ? 'S' : 'F'] }] }
 }))
-const personal = shallowRef<FilterPreset[]>([])
+const companySystem: FilterPreset[] = [['CUSTOMER', 'Клиенты'], ['SUPPLIER', 'Поставщики']].map(([id, name]) => ({
+  version: 1, id: id!, name: name!, revision: 1, scope: { ...companyScope, kind: 'system' },
+  permissions: { edit: false, delete: false }, visibleFields: companyFields,
+  applied: { logic: 'and', conditions: [{ field: 'crm.company.companyType', operator: 'in', value: [id!] }] }
+}))
+const system = computed(() => deals.value ? dealSystem : companySystem)
+const personalByDataset = shallowRef<Record<string, FilterPreset[]>>({})
+const personal = computed(() => personalByDataset.value[scope.value.dataset] ?? [])
 const saved = shallowRef<FilterPreset>()
 const saving = ref(false)
 const presetError = ref('')
 const editing = shallowRef<{ preset: FilterPreset, previous: FilterSnapshot }>()
 const editName = ref('')
-const names = new Set(['Мой фильтр', 'Проверка', 'Крупные сделки', ...system.map(p => p.name)])
+const names = new Set(['Мой фильтр', 'Проверка', 'Крупные сделки', ...[...dealSystem, ...companySystem].map(p => p.name)])
 const presets = computed(() => [
-  ...system.map((p) => {
+  ...system.value.map((p) => {
     const custom = personal.value.find(item => item.id === 'system-' + p.id)
     return custom ? { ...p, name: custom.name, revision: custom.revision, applied: custom.applied, visibleFields: custom.visibleFields } : p
   }),
   ...personal.value.filter(p => !p.id.startsWith('system-'))
 ])
-let memory: string | null = null
+const memory = new Map<string, string>()
 function presetStore() {
+  const key = scope.value.dataset
   return createPresetStore({
-    scope: dealScope, schema: schema.value, catalog: system,
+    scope: scope.value, schema: schema.value, catalog: system.value,
     titles: [...names],
-    storage: { getItem: () => memory, setItem: (_, value) => { memory = value } },
+    storage: { getItem: () => memory.get(key) ?? null, setItem: (_, value) => { memory.set(key, value) } },
     allow: ({ field, value }) => {
       if (value === null) return true
-      if (field === 'crm.deal.stageId') return ['NEW', 'WON', 'LOSE'].includes(String(value))
+      if (field === 'crm.company.companyType') return Array.isArray(value) && value.every(id => id === 'CUSTOMER' || id === 'SUPPLIER')
+      if (field === 'crm.deal.stageId' || field === 'crm.deal.stageSemanticId') {
+        const entries = field === 'crm.deal.stageId' ? labels : stageGroups
+        return Array.isArray(value) && value.every(id => typeof id === 'string' && Object.hasOwn(entries, id))
+      }
       if (directory.has(field)) return (Array.isArray(value) ? value : [value]).every(v => v && typeof v === 'object' && 'id' in v && directory.get(field)?.some(o => o.id === v.id && o.entityType === v.entityType))
       if (value && typeof value === 'object' && 'period' in value) return !!periodBounds(value, 'ru-RU', new Date())
-      if (typeof value === 'string') return field !== 'crm.deal.title'
+      if (typeof value === 'string') return true
       return typeof value === 'boolean' || Number.isFinite(value)
     }
   })
 }
 async function editPresets(change?: (store: ReturnType<typeof presetStore>) => Promise<unknown>) {
-  if (saving.value || !deals.value) return
+  if (saving.value) return
   saving.value = true
   presetError.value = ''
   try {
     const store = presetStore()
     await change?.(store)
-    const items = await store.list(personalScope, new AbortController().signal)
-    personal.value = items
+    const items = await store.list(personalScope.value, new AbortController().signal)
+    personalByDataset.value = { ...personalByDataset.value, [scope.value.dataset]: items }
     saved.value = items.find(item => item.id === saved.value?.id)
   } catch {
-    presetError.value = 'Проверьте название и условия. Текст поиска не сохраняется.'
+    presetError.value = 'Проверьте название и условия.'
   } finally {
     saving.value = false
   }
@@ -182,7 +203,7 @@ async function updatePreset(draft: FilterSnapshot, select: (p: FilterPreset) => 
   if ((!catalog && !original.permissions.edit) || (existing && original.revision !== revision)) return
   names.add(name)
   await editPresets(store => store.save({
-    ...original, id, name, revision, scope: personalScope,
+    ...original, id, name, revision, scope: personalScope.value,
     permissions: { edit: true, delete: catalog ? false : original.permissions.delete },
     applied: draft.applied, visibleFields: draft.visibleFields
   }, revision))
@@ -198,7 +219,7 @@ function selectPreset(preset: FilterPreset, select: (item: FilterPreset) => void
 function cancelPreset() {
   editing.value = undefined
   presetError.value = ''
-  saved.value = deals.value ? presets.value.find(item => item.id === applied.value.presetId) : undefined
+  saved.value = presets.value.find(item => item.id === applied.value.presetId)
 }
 
 const data = shallowRef<Record<string, unknown>[]>([])
@@ -217,6 +238,9 @@ function resolveConditions(group: FilterGroup, now: Date): FilterGroup {
       if (item.operator === 'empty' || item.operator === 'filled') {
         const ids = matchingIds(field, item.operator)
         return { logic: 'or', conditions: (ids.length ? ids : [-1]).map(id => ({ field: `${scope.value.dataset}.id`, operator: '=', value: id })) }
+      }
+      if ((field === 'crm.company.companyType' || field === 'crm.deal.stageId' || field === 'crm.deal.stageSemanticId') && item.operator === 'in' && Array.isArray(value)) {
+        return { logic: 'or', conditions: value.map(id => ({ field, operator: '=', value: id })) }
       }
       const options = directory.get(field)
       if (options) {
@@ -282,9 +306,9 @@ onMounted(() => {
       const metadata = await provider.getSchema(scope.value.dataset, controller.signal)
       if (controller.signal.aborted) return
       fields.value = decorate(metadata.fields)
-      if (deals.value && memory === null && !saving.value) {
+      if (deals.value && !memory.has(scope.value.dataset) && !saving.value) {
         savePreset({
-          version: 1, id: 'large', name: 'Крупные сделки', revision: 0, scope: personalScope,
+          version: 1, id: 'large', name: 'Крупные сделки', revision: 0, scope: personalScope.value,
           visibleFields: dealFields, pinned: true, permissions: { edit: true, delete: true },
           applied: { logic: 'and', conditions: [{ field: 'crm.deal.opportunity', operator: '>=', value: 1000 }] }
         }, 0)
@@ -314,7 +338,7 @@ function move(delta: number, last = false) {
 
 <template>
   <FieldExample v-if="editors" />
-  <section v-else data-crm class="light mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
+  <section v-else data-crm class="mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
     <div class="flex flex-wrap items-center gap-3 p-5">
       <h1 class="sr-only">{{ title }}</h1>
       <B24Select
@@ -331,15 +355,13 @@ function move(delta: number, last = false) {
           :model-value="applied"
           :defaults="defaults"
           :fields="fields"
-          :search-field="deals ? 'crm.deal.title' : 'crm.company.title'"
-          search-operator="="
           :persisted-preset="saved"
           :loading="saving"
           :error="presetError"
           @apply="apply"
           @cancel="cancelPreset"
         >
-          <template v-if="deals" #presets="{ draft, select, replace, invalid, persistedPreset }">
+          <template #presets="{ draft, select, replace, invalid, persistedPreset }">
             <div class="flex min-h-full flex-col">
               <div v-if="editing" class="flex flex-col gap-3">
                 <B24Input v-model="editName" aria-label="Название фильтра" placeholder="Название фильтра" :disabled="saving" />
@@ -461,7 +483,7 @@ function move(delta: number, last = false) {
     </template>
     <div v-if="route.query.qa" class="space-y-2 border-t border-muted p-3">
       <p class="text-sm text-description">
-        Поиск по точному названию. Личные фильтры доступны до перезагрузки страницы.
+        Поиск по словам. Личные фильтры доступны до перезагрузки страницы.
       </p>
 
       <div class="flex flex-wrap gap-2">
@@ -479,16 +501,36 @@ function move(delta: number, last = false) {
 </template>
 
 <style scoped>
-[data-crm] { background: white; color: #27364b; border-radius: 16px; box-shadow: 0 4px 18px #223d5710; }
-[data-crm] :deep(th) { background: #f5f8fb; color: #52647a; font-weight: 500; }
-[data-crm] :deep(td) { color: #26364b; padding-block: 12px; }
-[data-crm] :deep(td), [data-crm] :deep(th), footer { border-color: #e6ecf2; font-variant-numeric: tabular-nums; }
-[data-crm] :deep(tr:hover td) { background: #f5faff; }
-[data-crm] :deep(td:first-child) { color: #64758b; width: 9%; }
+[data-crm] {
+  --surface: #fff;
+  --header: #f5f8fb;
+  --line: #e6ecf2;
+  --ink: #26364b;
+  --muted: #53657b;
+  --hover: #f5faff;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #223d5710;
+}
+:global(html.light body:has([data-crm])) { background: #edf2f7; }
+:global(html.dark body:has([data-crm])) { background: #10151c; }
+:global(html:is(.edge-dark, .dark) [data-crm]) {
+  --surface: #202936;
+  --header: #2a3545;
+  --line: #394558;
+  --ink: #eff5ff;
+  --muted: #c0ccdb;
+  --hover: #303f53;
+}
+[data-crm] :deep(th) { background: var(--header); color: var(--muted); font-weight: 500; }
+[data-crm] :deep(td) { color: var(--ink); padding-block: 12px; }
+[data-crm] :deep(td), [data-crm] :deep(th), footer { border-color: var(--line); font-variant-numeric: tabular-nums; }
+[data-crm] :deep(tr:hover td) { background: var(--hover); }
+[data-crm] :deep(td:first-child) { color: var(--muted); width: 9%; }
 [data-crm] :deep(td:nth-child(5)), [data-crm] :deep(th:nth-child(5)) { text-align: right; }
-footer { border-top: 1px solid #e6ecf2; font-size: 14px; color: #53657b; }
+footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 [data-stage] { display: inline-block; border-radius: 6px; padding: 3px 10px; color: #145ca5; background: #e6f2ff; }
 [data-stage=WON] { color: #16734a; background: #e1f7eb; }
 [data-stage=LOSE] { color: #a33845; background: #ffebef; }
-:global(body:has([data-crm])) { --air-theme-bg-image: none; --air-theme-bg-image-blurred: none; --air-theme-bg-color: #edf2f7; background: #edf2f7 !important; }
 </style>

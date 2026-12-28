@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest'
+import { parseDate } from '@internationalized/date'
+import B24DateTimePicker from '../../src/runtime/components/DateTimePicker.vue'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import B24DropdownMenu from '../../src/runtime/components/DropdownMenu.vue'
@@ -261,7 +263,9 @@ it.each(['month', 'quarter', 'year'])('shows calendar choices and an editable ye
   await nextTick()
   expect(w.find('[role="alert"]').exists()).toBe(false)
   const year = w.get('input[aria-label="Год"]')
+  expect((year.element as HTMLInputElement).value).toBe(String(new Date().getUTCFullYear()))
   await year.setValue('2031')
+  await year.trigger('blur')
   if (period !== 'year') {
     const part = w.findAllComponents(B24Select)[1]!
     expect(part.props()).toMatchObject({ items: expect.arrayContaining([{ value: 2, label: period === 'month' ? 'Февраль' : 'II квартал' }]) })
@@ -314,4 +318,19 @@ it('reports invalid drafts and resets on a type change', async () => {
   expect(w.text()).toContain('Загрузка')
   await w.setProps({ loading: false, error: 'Повторите позже' })
   expect(w.get('[role="alert"]').text()).toBe('Повторите позже')
+})
+
+it.each(['exact', 'range'])('picks %s through date-only calendars', async (period) => {
+  const w = mount(FilterField, { props: { field: field('date', 'Дата', 'date') } })
+  w.getComponent(B24Select).vm.$emit('update:modelValue', period)
+  await nextTick()
+  const pickers = w.findAllComponents(B24DateTimePicker)
+  expect(pickers).toHaveLength(period === 'range' ? 2 : 1)
+  expect(pickers.every(p => p.props('dateOnly'))).toBe(true)
+  pickers[0]!.vm.$emit('update:modelValue', parseDate('2026-12-02'))
+  if (period === 'range') pickers[1]!.vm.$emit('update:modelValue', parseDate('2026-12-04'))
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({
+    value: { period, start: '2026-12-02', ...(period === 'range' ? { end: '2026-12-04' } : {}) }
+  })
+  w.unmount()
 })

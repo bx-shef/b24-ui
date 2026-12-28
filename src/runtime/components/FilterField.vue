@@ -27,7 +27,8 @@ import { entityKey, entityRef, validEntityRef } from '../utils/entitySelection'
 import { periods } from '../utils/filterPeriod'
 import theme from '../theme/filter-field'
 import B24Input from './Input.vue'
-import B24InputDate from './InputDate.vue'
+import B24DateTimePicker from './DateTimePicker.vue'
+import B24InputNumber from './InputNumber.vue'
 import B24Select from './Select.vue'
 import B24SelectMenu from './SelectMenu.vue'
 import B24Button from './Button.vue'
@@ -161,6 +162,8 @@ function choose(index: string | string[]) {
   const values = [index].flat().map(i => props.field.options![Number(i)]!.value)
   commit(values.length && multi.value ? values : values[0])
 }
+const nextYear = { 'color': 'air-tertiary-no-accent' as const, 'aria-label': 'Следующий год' }
+const previousYear = { 'color': 'air-tertiary-no-accent' as const, 'aria-label': 'Предыдущий год' }
 const dayCount = computed(() => ['lastN', 'nextN'].includes(period.value.period))
 const calendarPart = computed(() => ['month', 'quarter'].includes(period.value.period))
 const months = computed(() => {
@@ -175,7 +178,7 @@ const quarters = ['I', 'II', 'III', 'IV'].map((name, index) => ({ value: index +
 function date(change: Partial<FilterPeriod>) {
   if (locked.value) return
   const value: FilterPeriod = change.period ? { period: change.period, timezone: props.timezone } : { ...period.value, ...change }
-  if (change.period === 'month' || change.period === 'quarter') {
+  if (change.period && ['year', 'month', 'quarter'].includes(change.period)) {
     try {
       value.year = today(props.timezone).year
     } catch {
@@ -184,7 +187,7 @@ function date(change: Partial<FilterPeriod>) {
     }
   }
   period.value = value
-  if ((change.period && (dayCount.value || ['year', 'exact'].includes(change.period)))
+  if ((change.period && (dayCount.value || change.period === 'exact'))
     || (value.period === 'month' && !value.month) || (value.period === 'quarter' && !value.quarter)
     || (value.period === 'range' && (!value.start || !value.end))) {
     // A new, incomplete period must not leave the previous condition active.
@@ -245,21 +248,32 @@ function date(change: Partial<FilterPeriod>) {
               :aria-label="props.field.title"
               :disabled="locked"
               size="lg"
-              :b24ui="{ root: ui.input() }"
+              :b24ui="{ root: ui.input(), base: multi ? 'h-auto min-h-[38px]' : undefined }"
               :class="ui.control()"
               @update:model-value="choose"
-            />
+            >
+              <template v-if="multi" #default>
+                <span class="flex min-w-0 flex-1 flex-wrap gap-1 py-1">
+                  <span
+                    v-for="id in indices"
+                    :key="id"
+                    class="inline-flex min-w-0 items-center gap-2 rounded-md bg-[#e5f3ff] px-2 py-1 text-[#0065d9]"
+                  >
+                    <span class="truncate">{{ options[Number(id)]?.label }}</span>
+                    <span
+                      role="button"
+                      tabindex="0"
+                      :aria-label="'Убрать ' + options[Number(id)]?.label"
+                      @pointerdown.stop.prevent
+                      @click.stop="choose(indices.filter(i => i !== id))"
+                      @keydown.enter.stop.prevent="choose(indices.filter(i => i !== id))"
+                      @keydown.space.stop.prevent="choose(indices.filter(i => i !== id))"
+                    >×</span>
+                  </span>
+                </span>
+              </template>
+            </B24SelectMenu>
             <span v-else-if="!props.loading && !props.error" role="status">Нет вариантов</span>
-            <template v-if="multi">
-              <B24Button
-                v-for="id in indices"
-                :key="id"
-                size="sm"
-                :label="options[Number(id)]?.label + ' ×'"
-                :disabled="locked"
-                @click="choose(indices.filter(i => i !== id))"
-              />
-            </template>
           </template>
           <slot
             v-else-if="props.field.type === 'entity'"
@@ -272,11 +286,11 @@ function date(change: Partial<FilterPeriod>) {
             <span role="status">Нет поставщика вариантов</span>
           </slot>
           <template v-else-if="props.field.type === 'date' || props.field.type === 'datetime'">
-            <div :class="ui.periodRow({ class: (dayCount || calendarPart || period.period === 'year') && ui.pair() })">
+            <div :class="ui.periodRow({ class: (dayCount || calendarPart || ['year', 'exact', 'range'].includes(period.period)) && ui.pair() })">
               <B24Select
                 size="lg"
                 :class="ui.control()"
-                :b24ui="{ ...menu, root: calendarPart ? 'col-span-2 min-w-0 w-full' : 'min-w-0 w-full' }"
+                :b24ui="{ ...menu, root: calendarPart || period.period === 'range' ? 'col-span-2 min-w-0 w-full' : 'min-w-0 w-full' }"
                 :items="dates"
                 :model-value="period.period"
                 :aria-label="props.field.title"
@@ -309,38 +323,51 @@ function date(change: Partial<FilterPeriod>) {
                 :disabled="locked"
                 @update:model-value="date(period.period === 'month' ? { month: $event } : { quarter: $event })"
               />
-              <B24Input
+              <B24InputNumber
                 v-if="calendarPart || period.period === 'year'"
-                type="number"
-                inputmode="numeric"
+                orientation="horizontal"
+                :increment="nextYear"
+                :decrement="previousYear"
                 size="lg"
                 :class="ui.parameter()"
-                :b24ui="{ base: ui.spinner() }"
                 :model-value="period.year"
+                :format-options="{ useGrouping: false }"
                 :min="1"
                 :max="9999"
+                :locale="props.locale"
                 placeholder="Год"
                 aria-label="Год"
                 :disabled="locked"
                 @update:model-value="date({ year: typeof $event === 'number' ? $event : undefined })"
               />
+              <B24DateTimePicker
+                v-if="period.period === 'exact' || period.period === 'range'"
+                :key="period.period"
+                date-only
+                hide-presets
+                size="lg"
+                :class="ui.parameter()"
+                :placeholder="period.period === 'range' ? 'Начало' : 'Выбрать дату'"
+                :model-value="period.start ? parseDate(period.start) : undefined"
+                :locale="props.locale"
+                :format="{ day: '2-digit', month: '2-digit', year: 'numeric' }"
+                :disabled="locked"
+                @update:model-value="date({ start: $event?.toString() })"
+              />
+              <B24DateTimePicker
+                v-if="period.period === 'range'"
+                date-only
+                hide-presets
+                size="lg"
+                :class="ui.parameter()"
+                placeholder="Конец"
+                :model-value="period.end ? parseDate(period.end) : undefined"
+                :locale="props.locale"
+                :format="{ day: '2-digit', month: '2-digit', year: 'numeric' }"
+                :disabled="locked"
+                @update:model-value="date({ end: $event?.toString() })"
+              />
             </div>
-            <B24InputDate
-              v-if="['exact', 'range'].includes(period.period)"
-              :model-value="period.start ? parseDate(period.start) : undefined"
-              :locale="props.locale"
-              aria-label="Начало"
-              :disabled="locked"
-              @update:model-value="date({ start: $event?.toString() })"
-            />
-            <B24InputDate
-              v-if="period.period === 'range'"
-              :model-value="period.end ? parseDate(period.end) : undefined"
-              :locale="props.locale"
-              aria-label="Конец"
-              :disabled="locked"
-              @update:model-value="date({ end: $event?.toString() })"
-            />
           </template>
           <template v-else>
             <B24Input

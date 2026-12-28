@@ -99,6 +99,7 @@ export function useFilterPanel(props: {
   }
   function select(preset: FilterPreset) {
     replace({
+      ...(draft.value.search ? { search: draft.value.search } : {}),
       presetId: preset.id, applied: { logic: 'and', conditions: [preset.applied] },
       visibleFields: preset.visibleFields, summary: { tokens: [{ kind: 'preset', label: preset.name, id: preset.id }] }
     })
@@ -132,10 +133,15 @@ export function useFilterPanel(props: {
     snapshot.summary.tokens.push({ id: 'field:' + key, kind: search ? 'search' : 'condition', field: key, label: (field?.title ?? key) + ' ' + detail })
   }
   const search = computed({
-    get: () => props.searchField ? String(condition(props.searchField)?.value ?? '') : '',
+    get: () => props.searchField ? String(condition(props.searchField)?.value ?? '') : draft.value.search ?? '',
     set(text: string) {
       const field = props.searchField
-      if (field) update(field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined, true)
+      if (!field) {
+        if (text) draft.value.search = text
+        else delete draft.value.search
+        return
+      }
+      update(field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined, true)
     }
   })
   function detachPreset() {

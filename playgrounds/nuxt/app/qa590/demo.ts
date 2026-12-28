@@ -29,6 +29,6 @@ export function dealSource(sdk: SdkReads) {
     operators: () => ['=', '>', '>=', '<', '<=']
   })
 }
-export function demoSource(mode: string) {
-  return dealSource(demoSdk(mockRest({ latency: 120, aggregate: mode !== 'unknown', fault: mode === 'denied' ? '403' : undefined })))
+export function demoSource(mode: string, search?: string) {
+  return dealSource(demoSdk(mockRest({ search, latency: 120, aggregate: mode !== 'unknown', fault: mode === 'denied' ? '403' : undefined })))
 }

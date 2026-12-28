@@ -175,3 +175,18 @@ it('keeps required fields and blocks presets with missing or forbidden field key
   panel.apply()
   expect(commit).toHaveBeenCalledTimes(1)
 })
+
+it('keeps free text independent of field conditions, preset selection and reset', () => {
+  const { panel, persistedPreset } = setup()
+  panel.search.value = 'Компа'
+  expect(panel.condition('crm.deal.title')).toBeUndefined()
+  panel.update('crm.deal.title', { field: 'crm.deal.title', operator: '=', value: 'Компания А' })
+  expect(panel.search.value).toBe('Компа')
+  panel.search.value = ''
+  expect(panel.condition('crm.deal.title')?.value).toBe('Компания А')
+  panel.search.value = 'доставка'
+  panel.select(persistedPreset)
+  expect(panel.search.value).toBe('доставка')
+  panel.resetValues()
+  expect(panel.search.value).toBe('')
+})

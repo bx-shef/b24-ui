@@ -14,7 +14,7 @@ const props = defineProps<{
   modelValue: FilterSnapshot
   defaults: FilterSnapshot
   fields: FieldSchema[]
-  searchField: FieldKey
+  searchField?: FieldKey
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
   validateCustomCondition?: (field: FieldSchema, condition: FilterCondition) => boolean
@@ -57,9 +57,37 @@ function hide(key: FieldKey) {
   if (props.fields.some(field => field.key === key && field.required)) return
   panel.setFields(visibleFields.value.filter(k => k !== key))
 }
-function reorder(key: FieldKey, delta: number) {
-  const target = rows.value[rows.value.findIndex(f => f.key === key) + delta]
-  if (target) panel.move(visibleFields.value.indexOf(key), visibleFields.value.indexOf(target.key) - visibleFields.value.indexOf(key))
+const dragging = ref<FieldKey>()
+const target = ref<FieldKey>()
+function reorder(key: FieldKey, destination?: FieldKey) {
+  if (!destination || props.disabled || props.loading) return
+  const from = visibleFields.value.indexOf(key)
+  const to = visibleFields.value.indexOf(destination)
+  if (from >= 0 && to >= 0 && from !== to) panel.move(from, to - from)
+}
+function startDrag(event: PointerEvent, key: FieldKey) {
+  if (!event.isPrimary || event.button !== 0 || dragging.value) return
+  const handle = event.currentTarget as HTMLElement
+  handle.setPointerCapture(event.pointerId)
+  dragging.value = key
+  target.value = key
+}
+function drag(event: PointerEvent) {
+  if (!dragging.value) return
+  const handle = event.currentTarget as HTMLElement
+  const list = handle.parentElement?.parentElement
+  if (!list || !handle.hasPointerCapture(event.pointerId)) return
+  const bounds = list.getBoundingClientRect()
+  if (event.clientY < bounds.top + 30) list.scrollTop -= 14
+  if (event.clientY > bounds.bottom - 30) list.scrollTop += 14
+  const fields = Array.from(list.querySelectorAll<HTMLElement>(':scope > [data-field-key]'))
+  const hit = fields.find(row => event.clientY <= row.getBoundingClientRect().bottom) ?? fields.at(-1)
+  target.value = hit?.dataset.fieldKey as FieldKey | undefined
+}
+function stopDrag(apply = false) {
+  if (apply && dragging.value) reorder(dragging.value, target.value)
+  target.value = undefined
+  dragging.value = undefined
 }
 </script>
 
@@ -102,7 +130,7 @@ function reorder(key: FieldKey, delta: number) {
           :persisted-preset="persistedPreset"
         />
       </div>
-      <div class="min-w-0 space-y-[7px]" :class="!narrow && 'overflow-y-auto overscroll-contain px-6 pt-6 pb-2'">
+      <div class="min-w-0 space-y-[7px]" :class="!narrow && 'overflow-x-hidden overflow-y-auto overscroll-contain pt-6 pb-2'">
         <B24Input
           v-if="narrow"
           v-model="search"
@@ -115,29 +143,35 @@ function reorder(key: FieldKey, delta: number) {
         <div
           v-for="(field, index) in rows"
           :key="field.key"
-          class="min-w-0 [&>fieldset>legend]:sr-only"
+          class="relative px-6 min-w-0 hover:bg-(--ui-color-bg-content-secondary) [&>fieldset>legend]:sr-only"
+          :data-field-key="field.key"
+          :data-moving="dragging === field.key || undefined"
+          :data-drop="target === field.key && dragging !== target ? (visibleFields.indexOf(dragging!) < visibleFields.indexOf(field.key) ? 'after' : 'before') : undefined"
           :class="{ 'filter-field-desktop': !narrow }"
         >
+          <button
+            type="button"
+            class="filter-field-tools absolute start-0 top-4 bottom-0 w-6 touch-none cursor-grab active:cursor-grabbing text-description"
+            :aria-label="'Переместить ' + field.title"
+            :disabled="disabled || loading || rows.length < 2"
+            @pointerdown="startDrag($event, field.key)"
+            @pointermove="drag"
+            @pointerup="stopDrag(true)"
+            @lostpointercapture="stopDrag()"
+            @pointercancel="stopDrag()"
+            @keydown.esc.stop="stopDrag()"
+            @keydown.up.prevent="reorder(field.key, rows[index - 1]?.key)"
+            @keydown.down.prevent="reorder(field.key, rows[index + 1]?.key)"
+          >
+            <svg class="mx-auto" width="10" height="16" aria-hidden="true" fill="currentColor">
+              <circle v-for="n in 6" :key="n" :cx="n % 2 ? 2.5 : 7.5" :cy="3 + Math.floor((n - 1) / 2) * 5" r="1.25" />
+            </svg>
+          </button>
           <div class="flex items-center gap-1">
             <span class="min-w-0 flex-1 truncate text-xs text-description" :title="field.title">{{ field.title }}</span>
-            <div class="filter-field-tools flex shrink-0 gap-1">
+            <div class="filter-field-tools absolute end-0 top-4 bottom-0 flex w-6 items-center justify-center">
               <B24Button
-                :icon="icons.arrowUp"
-                size="sm"
-                color="air-tertiary-no-accent"
-                :aria-label="'Выше ' + field.title"
-                :disabled="!index"
-                @click="reorder(field.key, -1)"
-              />
-              <B24Button
-                :icon="icons.arrowDown"
-                size="sm"
-                color="air-tertiary-no-accent"
-                :aria-label="'Ниже ' + field.title"
-                :disabled="index === rows.length - 1"
-                @click="reorder(field.key, 1)"
-              />
-              <B24Button
+                class="size-6! min-w-0! p-0!"
                 :icon="icons.close"
                 size="sm"
                 color="air-tertiary-no-accent"
@@ -155,7 +189,7 @@ function reorder(key: FieldKey, delta: number) {
             :invalid="(reason?: string) => errors[field.key] = reason"
           />
         </div>
-        <div class="flex min-w-0 flex-wrap items-center gap-1">
+        <div class="flex min-w-0 flex-wrap items-center gap-1 px-6">
           <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
           <button
             type="button"
@@ -212,6 +246,10 @@ function reorder(key: FieldKey, delta: number) {
 </template>
 
 <style scoped>
+[data-moving] { opacity: 0.55; }
+[data-drop="before"] { box-shadow: inset 0 2px #168cff; }
+[data-drop="after"] { box-shadow: inset 0 -2px #168cff; }
+
 /* Keep the controls in the tab order and reserve their space even when hidden. */
 @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
   .filter-field-desktop:not(:hover, :focus-within) .filter-field-tools {

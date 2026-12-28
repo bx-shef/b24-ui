@@ -96,6 +96,8 @@ export interface ApplySummary {
   tokens: FilterToken[]
 }
 export interface FilterSnapshot {
+  /** Free text supplied to the host independently of structured field conditions. */
+  search?: string
   applied: FilterGroup
   visibleFields: FieldKey[]
   summary: ApplySummary

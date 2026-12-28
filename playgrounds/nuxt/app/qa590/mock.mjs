@@ -10,7 +10,7 @@ const field = (name, title, type, opts = {}) => ({
 const id = field('id', 'ID', 'integer')
 const title = field('title', 'Название', 'string')
 const schemas = {
-  deal: [id, title, field('categoryId', 'Воронка', 'integer'), field('stageId', 'Стадия', 'string'),
+  deal: [id, title, field('categoryId', 'Воронка', 'integer'), field('stageId', 'Стадия', 'string'), field('stageSemanticId', 'Группа стадий', 'string'),
     field('opportunity', 'Сумма', 'double'), field('UF_CRM_QA_FLAG', 'Подтверждено', 'boolean'),
     field('UF_CRM_QA_TAGS', 'Метки', 'array', { multiple: true, elementType: 'string', sortable: false, filterable: false }),
     field('UF_CRM_QA_DATE', 'Дата проверки', 'datetime'),
@@ -27,14 +27,19 @@ const schemas = {
     field('contactName', 'Имя контакта', 'string'), field('contactPost', 'Должность', 'string'),
     field('activityTitle', 'Тема дела', 'string'), field('activityDeadline', 'Крайний срок', 'datetime')],
   contact: [id, field('firstName', 'Имя', 'string')],
-  company: [id, title],
+  company: [id, title, field('companyType', 'Тип компании', 'string'), field('industry', 'Сфера деятельности', 'string'), field('createdTime', 'Дата создания', 'datetime')],
   smartprocess1038: [id, title, field('categoryId', 'Воронка', 'integer')]
 }
 const date = offset => new Date(Date.UTC(2026, 11, 1 + offset)).toISOString()
 const rows = {
   deal: Array.from({ length: 120 }, (_, i) => ({
     id: i + 1, title: i === 0 ? '' : ('Сделка ' + (i + 1)), categoryId: i % 4 === 3 ? 1 : 0,
-    stageId: i % 4 === 3 ? 'C1:NEW' : ['NEW', 'WON', 'LOSE'][i % 3],
+    stageSemanticId: ['P', 'S', 'F'][i % 3],
+    stageId: i % 4 === 3
+      ? 'C1:NEW'
+      : i % 3 === 0
+        ? ['NEW', 'PREPARATION', 'PREPAYMENT_INVOICE', 'EXECUTING', 'FINAL_INVOICE'][i % 5]
+        : i % 3 === 1 ? 'WON' : 'LOSE',
     assignedById: i < 40 ? 1 : 2 + Math.floor(i / 4) * 3 + i % 4 - 30, contactId: i % 59 + 1,
     companyId: i % 2 + 1, currencyId: 'RUB', begindate: date(i), closedate: date(i + 5),
     createdTime: date(i - 1), updatedTime: date(i + 2), sourceId: i % 2 ? 'Сайт' : 'Звонок',
@@ -48,7 +53,7 @@ const rows = {
     UF_CRM_QA_TAGS: i % 2 ? ['QA', 'UTM'] : [],
     UF_CRM_QA_DATE: new Date(Date.UTC(2026, 11, 1, 20, 30) + i * 3600000).toISOString()
   })),
-  company: [{ id: 1, title: 'Компания А' }, { id: 2, title: 'Компания Б' }],
+  company: [{ id: 1, title: 'Компания А', companyType: 'CUSTOMER', industry: 'Строительство', createdTime: date(0) }, { id: 2, title: 'Компания Б', companyType: 'SUPPLIER', industry: 'Торговля', createdTime: date(1) }],
   contact: [{ id: 1, firstName: 'Контакт 1' }, { id: 2, firstName: 'Контакт 2' }],
   smartprocess1038: [{ id: 1, categoryId: 69, title: 'Процесс QA' }]
 }
@@ -89,7 +94,7 @@ function predicate(nodes, fields, depth = 0) {
   })
   return (row, logic = 'and') => logic === 'or' ? tests.some(t => t(row)) : tests.every(t => t(row))
 }
-export function mockRest({ fault, latency = 0, aggregate = true } = {}) {
+export function mockRest({ search = '', fault, latency = 0, aggregate = true } = {}) {
   const calls = []
   const methods = Object.keys(schemas).flatMap(t => ['field.list', 'list', ...(aggregate ? ['aggregate'] : [])].map(op => 'crm.' + t + '.' + op))
   async function call(method, params = {}, signal) {
@@ -109,7 +114,13 @@ export function mockRest({ fault, latency = 0, aggregate = true } = {}) {
       return envelope(project(fields, params.select ?? keys, keys))
     }
     const test = predicate(params.filter ?? [], fields)
-    const match = rows[kind].filter(row => test(row))
+    const terms = search.toLocaleLowerCase('ru').split(/\s+/).filter(Boolean)
+    const match = rows[kind].filter((row) => {
+      if (!test(row)) return false
+      if (!terms.length) return true
+      const index = [row.title, row.companyName, row.contactName, row.industry, row.comments, row.product].join(' ').toLocaleLowerCase('ru')
+      return terms.every(term => index.includes(term))
+    })
     if (method.endsWith('.aggregate')) {
       if (JSON.stringify(params.select) !== '{"count":["id"]}') bad('INVALIDSELECT')
       return { result: { count: { id: String(match.length) } } }
