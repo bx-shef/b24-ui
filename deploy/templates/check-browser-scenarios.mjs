@@ -157,6 +157,12 @@ async function verify(browser, site) {
         return app && !app.config.globalProperties.$nuxt?.isHydrating
       }, undefined, { timeout: 10000 })
     }
+    const notice = page.locator('.banner.demo-notice')
+    await notice.waitFor()
+    assert.equal(await notice.count(), 1)
+    const link = notice.getByRole('link', { name: 'Взять шаблон' })
+    assert.equal(await link.getAttribute('href'), 'https://b24-ui.bx-shef.by/templates/#template-' + site)
+    assert.ok((await link.boundingBox())?.height >= 44)
     await checks[site](page, origin)
     console.log('PASS', site)
   } finally {
