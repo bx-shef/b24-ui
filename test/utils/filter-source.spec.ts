@@ -78,6 +78,20 @@ describe('scoped table provider', () => {
     }
     expect(rest.calls).toHaveLength(2)
   })
+  it('rejects impossible transport dates and fractional pages before querying rows or count', async () => {
+    const rest = mockRest({})
+    const source = dealSource(demoSdk(rest))
+    await source.getSchema(dealScope.dataset, signal)
+    const q = query()
+    q.applied.conditions = [{ field: 'crm.deal.UF_CRM_QA_DATE', operator: '=', value: '2026-02-31T10:00:00+03:00' }]
+    await expect(source.list(q, signal)).rejects.toThrow('invalid')
+    await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    await expect(source.list({ ...query(), pageIndex: Number.EPSILON / 2 }, signal)).rejects.toThrow('invalid')
+    expect(rest.calls.map(call => call.method)).toEqual(['rest.documentation.openapi', 'crm.deal.field.list'])
+    q.applied.conditions = [{ field: 'crm.deal.UF_CRM_QA_DATE', operator: '=', value: '2026-12-01T23:30:00+03:00' }]
+    expect(await source.count(q, signal)).toBe('1')
+    expect(await source.list(q, signal)).toHaveLength(1)
+  })
   it('distinguishes unknown, empty, large and failed count', async () => {
     const q = query()
     q.applied.conditions = [{ field: 'crm.deal.id', operator: '=', value: 0 }]

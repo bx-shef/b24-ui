@@ -103,6 +103,18 @@ function normalize(field: Row, host: Host, dataset: string): FieldSchema {
   }
 }
 
+// Date.parse normalizes some impossible dates (for example February 31).
+function calendarDate(value: string) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(value)) return false
+  const time = Date.parse(value)
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value
+}
+
+function timestamp(value: string) {
+  return /^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(value)
+    && calendarDate(value.slice(0, 10)) && Number.isFinite(Date.parse(value))
+}
+
 function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
   const fields = new Map(schema.fields.map(f => [f.key, f]))
   function resolve(key: FieldKey, flag: keyof FieldCapabilities) {
@@ -128,9 +140,9 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
         break
       case 'string': check(typeof value === 'string')
         break
-      case 'date': check(typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) && Number.isFinite(Date.parse(value)))
+      case 'date': check(typeof value === 'string' && calendarDate(value))
         break
-      case 'datetime': check(typeof value === 'string' && /T.*(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value)))
+      case 'datetime': check(typeof value === 'string' && timestamp(value))
         break
       default: fail('invalid')
     }
@@ -152,7 +164,7 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
   check(Object.keys(order).length === entries.length)
   if (!Object.hasOwn(order, 'id')) order[resolve(id, 'sortable').name] = 'ASC'
   const { pageIndex, pageSize } = query
-  check(Number.isSafeInteger(pageIndex + 1) && pageIndex >= 0 && Number.isSafeInteger(pageSize) && pageSize > 0)
+  check(Number.isSafeInteger(pageIndex) && Number.isSafeInteger(pageIndex + 1) && pageIndex >= 0 && Number.isSafeInteger(pageSize) && pageSize > 0)
   return { filter, select, order, pagination: { page: pageIndex + 1, limit: pageSize } }
 }
 
