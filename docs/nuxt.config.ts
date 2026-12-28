@@ -310,15 +310,24 @@ const ogImageUrl = `${prodUrl}${baseUrl}/og-image.jpg`
 export default defineNuxtConfig({
   modules: [
     async function showcaseAssets(_, nuxt) {
-      const dir = join(nuxt.options.buildDir, 'showcase-images')
-      rmSync(dir, { recursive: true, force: true })
-      mkdirSync(dir, { recursive: true })
+      const covers = new Map<string, Buffer>()
       for (const { id } of showcase) {
-        const image = await checkCover(resolve(`../showcase/${id}/cover.webp`))
-        writeFileSync(join(dir, `${id}.webp`), image)
+        covers.set(id, await checkCover(resolve(`../showcase/${id}/cover.webp`)))
       }
-      nuxt.options.nitro.publicAssets ||= []
-      nuxt.options.nitro.publicAssets.push({ dir, baseURL: '/assets/showcase', maxAge: 3600 })
+      function publish(dir: string) {
+        rmSync(dir, { recursive: true, force: true })
+        mkdirSync(dir, { recursive: true })
+        for (const [id, image] of covers) writeFileSync(join(dir, `${id}.webp`), image)
+      }
+      if (nuxt.options.dev) {
+        const dir = join(nuxt.options.buildDir, 'showcase-images')
+        publish(dir)
+        nuxt.options.nitro.publicAssets ||= []
+        nuxt.options.nitro.publicAssets.push({ dir, baseURL: '/assets/showcase', maxAge: 3600 })
+      } else {
+        // Nitro excludes .nuxt from the production public asset copy.
+        nuxt.hook('nitro:build:public-assets', nitro => publish(join(nitro.options.output.publicDir, 'assets/showcase')))
+      }
     },
     '../src/module',
     // '@bxshefby/b24ui-nuxt',
