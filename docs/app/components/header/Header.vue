@@ -51,7 +51,7 @@ defineShortcuts({
   >
     <template #left>
       <LogoWithVersion no-padding />
-      <div v-if="!compact" class="hidden lg:block ms-1">
+      <div v-if="!compact" class="hidden xl:block ms-1">
         <HeaderFamilySwitch />
       </div>
     </template>

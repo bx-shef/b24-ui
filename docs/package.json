@@ -55,6 +55,7 @@
   },
   "devDependencies": {
     "@shikijs/types": "catalog:",
-    "@types/sortablejs": "catalog:"
+    "@types/sortablejs": "catalog:",
+    "sharp": "catalog:"
   }
 }

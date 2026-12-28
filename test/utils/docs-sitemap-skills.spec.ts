@@ -39,13 +39,11 @@ describe('skills page gives commands that exist', () => {
   })
 })
 
-// Витрина убрана (решение владельца 09.12.2026): страницы, коллекции и пункта в карте сайта нет, старый адрес — 301 на главную.
-describe('docs: /showcase/ removed', () => {
-  it('has no page, collection or sitemap entry, and redirects to /', () => {
-    expect(existsSync(resolve(root, 'docs/app/pages/showcase.vue'))).toBe(false)
-    expect(existsSync(resolve(root, 'docs/content/showcase.yml'))).toBe(false)
-    expect(read('docs/content.config.ts')).not.toMatch(/showcase/)
-    expect(read('docs/server/routes/sitemap.xml.get.ts')).not.toMatch(/showcase/)
-    expect(read('docs/nuxt.config.ts')).toMatch(/'\/showcase\/': \{ redirect: \{ to: '\/', statusCode: 301 \}/)
+describe('docs: community showcase', () => {
+  it('serves the index and case routes without the obsolete redirect', () => {
+    expect(existsSync(resolve(root, 'docs/app/pages/showcase/index.vue'))).toBe(true)
+    expect(existsSync(resolve(root, 'docs/app/pages/showcase/[id].vue'))).toBe(true)
+    expect(read('docs/server/routes/sitemap.xml.get.ts')).toContain('/showcase/')
+    expect(read('docs/nuxt.config.ts')).not.toMatch(/'\/showcase\/?': \{ redirect/)
   })
 })

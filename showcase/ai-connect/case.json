@@ -1,0 +1,17 @@
+{
+  "id": "ai-connect",
+  "name": "AI Connect",
+  "category": "ai",
+  "summary": "Администратор подключает свою языковую модель, а сотрудники выбирают её в привычных инструментах BitrixGPT.",
+  "url": "https://aiconnect.bx-shef.by/",
+  "author": "БэИксШефБай",
+  "package": "@bxshefby/b24ui-nuxt",
+  "version": "2.23.1",
+  "components": [
+    "B24FormField",
+    "B24Button"
+  ],
+  "usage": "В настройках B24FormField объединяет подписи и поля подключения. Администратор указывает параметры провайдера и подтверждает выбор кнопкой B24Button.",
+  "alt": "Схема подключения внешнего AI-сервиса к облачному Битрикс24 через AI Connect",
+  "repository": "https://github.com/bx-shef/aiconnect"
+}
