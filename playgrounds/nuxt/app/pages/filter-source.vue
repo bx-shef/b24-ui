@@ -87,6 +87,8 @@ function decorate(list: FieldSchema[]): FieldSchema[] {
   const id = list.find(f => f.name === 'id')!
   const owner: FieldSchema = {
     ...id, key: ownerKey, name: 'assignedById', title: 'Ответственный', type: 'entity', entityType: 'user', operators: ['='],
+    validation: { allowAll: false },
+    options: owners.map(({ entityType, id, label }) => ({ label, value: { entityType, id } })),
     capabilities: { ...id.capabilities, sortable: false, displayable: false }
   }
   return [owner, ...list.map((field): FieldSchema => field.name === 'stageId'
@@ -139,16 +141,7 @@ async function editPresets(change?: (store: ReturnType<typeof presetStore>) => P
   }
 }
 function savePreset(preset: FilterPreset, revision: number) {
-  const clean = (group: FilterGroup): FilterGroup => ({
-    logic: group.logic,
-    conditions: group.conditions.map((item) => {
-      if ('conditions' in item) return clean(item)
-      const value = item.value
-      if (item.field !== ownerKey || !value || typeof value !== 'object' || !('entityType' in value)) return item
-      return { ...item, value: { entityType: value.entityType, id: value.id } }
-    })
-  })
-  void editPresets(store => store.save({ ...preset, applied: clean(preset.applied) }, revision))
+  void editPresets(store => store.save(preset, revision))
 }
 function describeBase(expr?: FilterExpression): string {
   if (!expr) return ''
