@@ -1,0 +1,531 @@
+entity,field,type,status,negative
+Лиды,assignedById,user,paired,empty
+Лиды,birthdate,date,pass,
+Лиды,comments,text,pass,
+Лиды,companyId,crm_company,paired,empty
+Лиды,companyTitle,string,no_sample,empty
+Лиды,contactId,crm_contact,pass,
+Лиды,contactIds,crm_contact,structured,empty
+Лиды,contacts,crm_contact,no_sample,rejected
+Лиды,createdBy,user,paired,empty
+Лиды,createdTime,datetime,pass,
+Лиды,currencyId,crm_currency,paired,empty
+Лиды,dateClosed,datetime,paired,empty
+Лиды,fm,crm_multifield,structured,rejected
+Лиды,hasEmail,boolean,paired,empty
+Лиды,hasImol,boolean,paired,empty
+Лиды,hasPhone,boolean,paired,empty
+Лиды,honorific,crm_status,no_sample,empty
+Лиды,id,integer,pass,
+Лиды,isManualOpportunity,boolean,paired,empty
+Лиды,isReturnCustomer,boolean,paired,empty
+Лиды,lastActivityBy,user,paired,empty
+Лиды,lastActivityTime,datetime,pass,
+Лиды,lastCommunicationCallTime,datetime,no_sample,empty
+Лиды,lastCommunicationEmailTime,datetime,no_sample,empty
+Лиды,lastCommunicationImolTime,datetime,no_sample,empty
+Лиды,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Лиды,lastCommunicationWebformTime,datetime,no_sample,empty
+Лиды,lastName,string,pass,
+Лиды,movedBy,user,paired,empty
+Лиды,movedTime,datetime,pass,
+Лиды,name,string,pass,
+Лиды,observers,user,structured,empty
+Лиды,opened,boolean,pass,
+Лиды,opportunity,double,pass,
+Лиды,originId,string,pass,
+Лиды,originatorId,string,paired,empty
+Лиды,post,string,pass,
+Лиды,secondName,string,no_sample,empty
+Лиды,sourceDescription,text,pass,
+Лиды,sourceId,crm_status,no_sample,empty
+Лиды,stageId,crm_status,paired,empty
+Лиды,stageSemanticId,string,paired,empty
+Лиды,statusDescription,text,no_sample,empty
+Лиды,title,string,pass,
+Лиды,updatedBy,user,paired,empty
+Лиды,updatedTime,datetime,pass,
+Лиды,utmCampaign,string,pass,
+Лиды,utmContent,string,no_sample,empty
+Лиды,utmMedium,string,no_sample,empty
+Лиды,utmSource,string,paired,empty
+Лиды,utmTerm,string,no_sample,empty
+Лиды,webformId,integer,paired,empty
+Смарт-процесс A,UF_CRM_8_QA583_AMOUNT,integer,pass,
+Смарт-процесс A,UF_CRM_8_QA583_NOTE,string,pass,
+Смарт-процесс A,assignedById,user,paired,empty
+Смарт-процесс A,categoryId,crm_category,paired,empty
+Смарт-процесс A,createdBy,user,paired,empty
+Смарт-процесс A,createdTime,datetime,paired,empty
+Смарт-процесс A,id,integer,pass,
+Смарт-процесс A,lastActivityBy,user,paired,empty
+Смарт-процесс A,lastActivityTime,datetime,paired,empty
+Смарт-процесс A,lastCommunicationCallTime,datetime,no_sample,empty
+Смарт-процесс A,lastCommunicationEmailTime,datetime,no_sample,empty
+Смарт-процесс A,lastCommunicationImolTime,datetime,no_sample,empty
+Смарт-процесс A,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Смарт-процесс A,lastCommunicationWebformTime,datetime,no_sample,empty
+Смарт-процесс A,opened,boolean,pass,
+Смарт-процесс A,title,string,pass,
+Смарт-процесс A,updatedBy,user,paired,empty
+Смарт-процесс A,updatedTime,datetime,paired,empty
+Смарт-процесс A,webformId,crm_webform,paired,empty
+Смарт-процесс A,xmlId,string,no_sample,empty
+Смарт-процесс B,UF_CRM_10_QA583_AMOUNT,integer,pass,
+Смарт-процесс B,UF_CRM_10_QA583_REGION,string,pass,
+Смарт-процесс B,assignedById,user,paired,empty
+Смарт-процесс B,categoryId,crm_category,paired,empty
+Смарт-процесс B,createdBy,user,paired,empty
+Смарт-процесс B,createdTime,datetime,paired,empty
+Смарт-процесс B,id,integer,pass,
+Смарт-процесс B,lastActivityBy,user,paired,empty
+Смарт-процесс B,lastActivityTime,datetime,paired,empty
+Смарт-процесс B,lastCommunicationCallTime,datetime,no_sample,empty
+Смарт-процесс B,lastCommunicationEmailTime,datetime,no_sample,empty
+Смарт-процесс B,lastCommunicationImolTime,datetime,no_sample,empty
+Смарт-процесс B,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Смарт-процесс B,lastCommunicationWebformTime,datetime,no_sample,empty
+Смарт-процесс B,opened,boolean,pass,
+Смарт-процесс B,title,string,pass,
+Смарт-процесс B,updatedBy,user,paired,empty
+Смарт-процесс B,updatedTime,datetime,paired,empty
+Смарт-процесс B,webformId,crm_webform,paired,empty
+Смарт-процесс B,xmlId,string,no_sample,empty
+Сделки,additionalInfo,string,pass,
+Сделки,assignedById,user,paired,empty
+Сделки,begindate,date,pass,
+Сделки,categoryId,crm_category,paired,empty
+Сделки,closed,boolean,paired,empty
+Сделки,closedate,date,pass,
+Сделки,comments,text,pass,
+Сделки,companyId,crm_company,pass,
+Сделки,contactId,crm_contact,pass,
+Сделки,contactIds,crm_contact,structured,empty
+Сделки,contacts,crm_contact,no_sample,rejected
+Сделки,createdBy,user,paired,empty
+Сделки,createdTime,datetime,pass,
+Сделки,currencyId,crm_currency,paired,empty
+Сделки,id,integer,pass,
+Сделки,isManualOpportunity,boolean,paired,empty
+Сделки,isNew,boolean,pass,
+Сделки,isRecurring,boolean,paired,empty
+Сделки,isRepeatedApproach,boolean,paired,empty
+Сделки,isReturnCustomer,boolean,paired,empty
+Сделки,lastActivityBy,user,paired,empty
+Сделки,lastActivityTime,datetime,pass,
+Сделки,lastCommunicationCallTime,datetime,no_sample,empty
+Сделки,lastCommunicationEmailTime,datetime,no_sample,empty
+Сделки,lastCommunicationImolTime,datetime,no_sample,empty
+Сделки,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Сделки,lastCommunicationWebformTime,datetime,no_sample,empty
+Сделки,leadId,crm_lead,no_sample,empty
+Сделки,locationId,location,no_sample,empty
+Сделки,movedBy,user,paired,empty
+Сделки,movedTime,datetime,pass,
+Сделки,mycompanyId,crm_company,paired,empty
+Сделки,observers,user,structured,empty
+Сделки,opened,boolean,pass,
+Сделки,opportunity,double,pass,
+Сделки,originId,string,pass,
+Сделки,originatorId,string,paired,empty
+Сделки,previousStageId,crm_status,no_sample,empty
+Сделки,probability,integer,pass,
+Сделки,quoteId,crm_quote,no_sample,empty
+Сделки,repeatSaleSegmentId,crm_repeat_sale_segment_title,no_sample,rejected
+Сделки,sourceDescription,text,pass,
+Сделки,sourceId,crm_status,no_sample,empty
+Сделки,stageId,crm_status,pass,
+Сделки,stageSemanticId,string,paired,empty
+Сделки,taxValue,double,paired,empty
+Сделки,title,string,pass,
+Сделки,typeId,crm_status,paired,empty
+Сделки,updatedBy,user,paired,empty
+Сделки,updatedTime,datetime,pass,
+Сделки,utmCampaign,string,pass,
+Сделки,utmContent,string,no_sample,empty
+Сделки,utmMedium,string,no_sample,empty
+Сделки,utmSource,string,paired,empty
+Сделки,utmTerm,string,no_sample,empty
+Сделки,webformId,crm_webform,paired,empty
+Контакты,assignedById,user,paired,empty
+Контакты,birthdate,date,pass,
+Контакты,categoryId,crm_category,paired,empty
+Контакты,comments,text,pass,
+Контакты,companies,crm_company,no_sample,rejected
+Контакты,companyId,crm_company,pass,
+Контакты,companyIds,crm_company,structured,empty
+Контакты,createdBy,user,paired,empty
+Контакты,createdTime,datetime,pass,
+Контакты,export,boolean,paired,empty
+Контакты,fm,crm_multifield,structured,rejected
+Контакты,hasEmail,boolean,paired,empty
+Контакты,hasImol,boolean,paired,empty
+Контакты,hasPhone,boolean,paired,empty
+Контакты,honorific,crm_status,no_sample,empty
+Контакты,id,integer,pass,
+Контакты,lastActivityBy,user,paired,empty
+Контакты,lastActivityTime,datetime,pass,
+Контакты,lastCommunicationCallTime,datetime,no_sample,empty
+Контакты,lastCommunicationEmailTime,datetime,no_sample,empty
+Контакты,lastCommunicationImolTime,datetime,no_sample,empty
+Контакты,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Контакты,lastCommunicationWebformTime,datetime,no_sample,empty
+Контакты,lastName,string,pass,
+Контакты,leadId,crm_lead,no_sample,empty
+Контакты,name,string,pass,
+Контакты,observers,user,structured,empty
+Контакты,opened,boolean,pass,
+Контакты,originId,string,pass,
+Контакты,originVersion,string,no_sample,empty
+Контакты,originatorId,string,paired,empty
+Контакты,photo,file,no_sample,empty
+Контакты,post,string,pass,
+Контакты,secondName,string,no_sample,empty
+Контакты,sourceDescription,text,pass,
+Контакты,sourceId,crm_status,paired,empty
+Контакты,typeId,crm_status,paired,empty
+Контакты,updatedBy,user,paired,empty
+Контакты,updatedTime,datetime,pass,
+Контакты,utmCampaign,string,pass,
+Контакты,utmContent,string,no_sample,empty
+Контакты,utmMedium,string,no_sample,empty
+Контакты,utmSource,string,paired,empty
+Контакты,utmTerm,string,no_sample,empty
+Контакты,webformId,crm_webform,paired,empty
+Счета,accountNumber,string,pass,
+Счета,assignedById,user,paired,empty
+Счета,begindate,date,pass,
+Счета,categoryId,crm_category,paired,empty
+Счета,closedate,date,pass,
+Счета,comments,text,pass,
+Счета,companyId,crm_company,pass,
+Счета,contactId,crm_contact,pass,
+Счета,contactIds,crm_contact,structured,empty
+Счета,contacts,crm_contact,no_sample,rejected
+Счета,createdBy,user,paired,empty
+Счета,createdTime,datetime,pass,
+Счета,currencyId,crm_currency,paired,empty
+Счета,id,integer,pass,
+Счета,isManualOpportunity,boolean,paired,empty
+Счета,isRecurring,boolean,paired,empty
+Счета,lastActivityBy,user,paired,empty
+Счета,lastActivityTime,datetime,pass,
+Счета,lastCommunicationCallTime,datetime,no_sample,empty
+Счета,lastCommunicationEmailTime,datetime,no_sample,empty
+Счета,lastCommunicationImolTime,datetime,no_sample,empty
+Счета,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Счета,lastCommunicationWebformTime,datetime,no_sample,empty
+Счета,locationId,location,no_sample,empty
+Счета,movedBy,user,paired,empty
+Счета,movedTime,datetime,pass,
+Счета,mycompanyId,crm_company,paired,empty
+Счета,observers,user,structured,empty
+Счета,opened,boolean,pass,
+Счета,opportunity,double,pass,
+Счета,parentId2,crm_entity,no_sample,empty
+Счета,parentId7,crm_entity,no_sample,empty
+Счета,previousStageId,crm_status,no_sample,empty
+Счета,sourceDescription,text,pass,
+Счета,sourceId,crm_status,paired,empty
+Счета,stageId,crm_status,paired,empty
+Счета,taxValue,double,paired,empty
+Счета,title,string,pass,
+Счета,updatedBy,user,paired,empty
+Счета,updatedTime,datetime,pass,
+Счета,webformId,crm_webform,paired,empty
+Счета,xmlId,string,no_sample,empty
+Компании,assignedById,user,paired,empty
+Компании,bankingDetails,text,no_sample,empty
+Компании,categoryId,crm_category,paired,empty
+Компании,comments,text,pass,
+Компании,contactIds,crm_contact,structured,empty
+Компании,contacts,crm_contact,no_sample,rejected
+Компании,createdBy,user,paired,empty
+Компании,createdTime,datetime,pass,
+Компании,currencyId,crm_currency,paired,empty
+Компании,employees,crm_status,paired,empty
+Компании,fm,crm_multifield,structured,rejected
+Компании,hasEmail,boolean,paired,empty
+Компании,hasImol,boolean,paired,empty
+Компании,hasPhone,boolean,paired,empty
+Компании,id,integer,pass,
+Компании,industry,crm_status,no_sample,empty
+Компании,isMyCompany,boolean,paired,empty
+Компании,lastActivityBy,user,paired,empty
+Компании,lastActivityTime,datetime,pass,
+Компании,lastCommunicationCallTime,datetime,no_sample,empty
+Компании,lastCommunicationEmailTime,datetime,no_sample,empty
+Компании,lastCommunicationImolTime,datetime,no_sample,empty
+Компании,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Компании,lastCommunicationWebformTime,datetime,no_sample,empty
+Компании,leadId,crm_lead,no_sample,empty
+Компании,logo,file,no_sample,empty
+Компании,observers,user,structured,empty
+Компании,opened,boolean,pass,
+Компании,originId,string,pass,
+Компании,originVersion,string,no_sample,empty
+Компании,originatorId,string,paired,empty
+Компании,revenue,double,pass,
+Компании,title,string,pass,
+Компании,typeId,crm_status,paired,empty
+Компании,updatedBy,user,paired,empty
+Компании,updatedTime,datetime,pass,
+Компании,utmCampaign,string,pass,
+Компании,utmContent,string,no_sample,empty
+Компании,utmMedium,string,no_sample,empty
+Компании,utmSource,string,paired,empty
+Компании,utmTerm,string,no_sample,empty
+Компании,webformId,crm_webform,paired,empty
+Предложения,actualDate,date,paired,empty
+Предложения,assignedById,user,paired,empty
+Предложения,begindate,date,pass,
+Предложения,closed,boolean,paired,empty
+Предложения,closedate,date,pass,
+Предложения,comments,text,pass,
+Предложения,companyId,crm_company,pass,
+Предложения,contactId,crm_contact,pass,
+Предложения,contactIds,crm_contact,structured,empty
+Предложения,contacts,crm_contact,no_sample,rejected
+Предложения,content,text,no_sample,empty
+Предложения,createdBy,user,paired,empty
+Предложения,createdTime,datetime,paired,empty
+Предложения,currencyId,crm_currency,paired,empty
+Предложения,dealId,crm_deal,pass,
+Предложения,id,integer,pass,
+Предложения,isManualOpportunity,boolean,paired,empty
+Предложения,lastActivityBy,user,paired,empty
+Предложения,lastActivityTime,datetime,paired,empty
+Предложения,lastCommunicationCallTime,datetime,no_sample,empty
+Предложения,lastCommunicationEmailTime,datetime,no_sample,empty
+Предложения,lastCommunicationImolTime,datetime,no_sample,empty
+Предложения,lastCommunicationTime,string,no_sample,ignored_or_coerced
+Предложения,lastCommunicationWebformTime,datetime,no_sample,empty
+Предложения,leadId,crm_lead,no_sample,empty
+Предложения,locationId,location,no_sample,empty
+Предложения,mycompanyId,crm_company,paired,empty
+Предложения,opened,boolean,pass,
+Предложения,opportunity,double,pass,
+Предложения,personTypeId,integer,pass,
+Предложения,quoteNumber,string,pass,
+Предложения,stageId,crm_status,paired,empty
+Предложения,storageElementIds,integer,structured,empty
+Предложения,storageTypeId,integer,paired,empty
+Предложения,taxValue,double,paired,empty
+Предложения,terms,text,no_sample,empty
+Предложения,title,string,pass,
+Предложения,updatedBy,user,paired,empty
+Предложения,updatedTime,datetime,paired,empty
+Предложения,utmCampaign,string,pass,
+Предложения,utmContent,string,no_sample,empty
+Предложения,utmMedium,string,no_sample,empty
+Предложения,utmSource,string,paired,empty
+Предложения,utmTerm,string,no_sample,empty
+Предложения,webformId,integer,paired,empty
+Товары,ACTIVE,char,paired,empty
+Товары,CATALOG_ID,integer,constant,ignored_or_coerced
+Товары,CODE,string,pass,
+Товары,CREATED_BY,integer,paired,empty
+Товары,CURRENCY_ID,string,constant,ignored_or_coerced
+Товары,DATE_CREATE,datetime,pass,
+Товары,DESCRIPTION,string,no_sample,empty
+Товары,DESCRIPTION_TYPE,string,paired,empty
+Товары,DETAIL_PICTURE,product_file,no_sample,empty
+Товары,ID,integer,pass,
+Товары,MEASURE,integer,no_sample,ignored_or_coerced
+Товары,MODIFIED_BY,integer,paired,empty
+Товары,NAME,string,pass,
+Товары,PREVIEW_PICTURE,product_file,no_sample,empty
+Товары,PRICE,double,mismatch,
+Товары,PROPERTY_100,product_property,no_sample,empty
+Товары,PROPERTY_106,product_property,no_sample,empty
+Товары,SECTION_ID,integer,no_sample,empty
+Товары,SORT,integer,paired,empty
+Товары,TIMESTAMP_X,datetime,pass,
+Товары,VAT_ID,integer,no_sample,ignored_or_coerced
+Товары,VAT_INCLUDED,char,constant,ignored_or_coerced
+Товары,XML_ID,string,pass,
+Реквизиты,ACTIVE,char,paired,empty
+Реквизиты,ADDRESS_ONLY,char,paired,empty
+Реквизиты,CODE,string,no_sample,empty
+Реквизиты,CREATED_BY_ID,user,paired,empty
+Реквизиты,DATE_CREATE,datetime,pass,
+Реквизиты,DATE_MODIFY,datetime,no_sample,empty
+Реквизиты,ENTITY_ID,integer,pass,
+Реквизиты,ENTITY_TYPE_ID,integer,constant,rejected
+Реквизиты,ID,integer,pass,
+Реквизиты,MODIFY_BY_ID,user,no_sample,empty
+Реквизиты,NAME,string,pass,
+Реквизиты,ORIGINATOR_ID,string,no_sample,empty
+Реквизиты,PRESET_ID,integer,paired,empty
+Реквизиты,RQ_ACCOUNTANT,string,no_sample,empty
+Реквизиты,RQ_BASE_DOC,string,no_sample,empty
+Реквизиты,RQ_BIN,string,no_sample,empty
+Реквизиты,RQ_CAPITAL,string,no_sample,empty
+Реквизиты,RQ_CEO_NAME,string,no_sample,empty
+Реквизиты,RQ_CEO_WORK_POS,string,no_sample,empty
+Реквизиты,RQ_CNPJ,string,no_sample,empty
+Реквизиты,RQ_COMPANY_FULL_NAME,string,no_sample,empty
+Реквизиты,RQ_COMPANY_ID,string,no_sample,empty
+Реквизиты,RQ_COMPANY_NAME,string,pass,
+Реквизиты,RQ_COMPANY_REG_DATE,string,no_sample,empty
+Реквизиты,RQ_CONTACT,string,no_sample,empty
+Реквизиты,RQ_CPF,string,no_sample,empty
+Реквизиты,RQ_DIRECTOR,string,no_sample,empty
+Реквизиты,RQ_DRFO,string,no_sample,empty
+Реквизиты,RQ_EDRPOU,string,no_sample,empty
+Реквизиты,RQ_EMAIL,string,no_sample,empty
+Реквизиты,RQ_FAX,string,no_sample,empty
+Реквизиты,RQ_FIRST_NAME,string,no_sample,empty
+Реквизиты,RQ_IDENT_DOC,string,no_sample,empty
+Реквизиты,RQ_IDENT_DOC_DATE,string,no_sample,empty
+Реквизиты,RQ_IDENT_DOC_DEP_CODE,string,no_sample,empty
+Реквизиты,RQ_IDENT_DOC_ISSUED_BY,string,no_sample,empty
+Реквизиты,RQ_IDENT_DOC_NUM,string,no_sample,empty
+Реквизиты,RQ_IDENT_DOC_PERS_NUM,string,no_sample,empty
+Реквизиты,RQ_IDENT_DOC_SER,string,no_sample,empty
+Реквизиты,RQ_IDENT_TYPE,crm_status,no_sample,empty
+Реквизиты,RQ_IFNS,string,no_sample,empty
+Реквизиты,RQ_IIN,string,no_sample,empty
+Реквизиты,RQ_INN,string,no_sample,empty
+Реквизиты,RQ_KBE,string,no_sample,empty
+Реквизиты,RQ_KPP,string,no_sample,empty
+Реквизиты,RQ_KRS,string,no_sample,empty
+Реквизиты,RQ_LAST_NAME,string,no_sample,empty
+Реквизиты,RQ_LEGAL_FORM,string,no_sample,empty
+Реквизиты,RQ_MNPL_REG,string,no_sample,empty
+Реквизиты,RQ_NAME,string,no_sample,empty
+Реквизиты,RQ_OGRN,string,no_sample,empty
+Реквизиты,RQ_OGRNIP,string,no_sample,empty
+Реквизиты,RQ_OKPO,string,no_sample,empty
+Реквизиты,RQ_OKTMO,string,no_sample,empty
+Реквизиты,RQ_OKVED,string,no_sample,empty
+Реквизиты,RQ_PESEL,string,no_sample,empty
+Реквизиты,RQ_PHONE,string,no_sample,empty
+Реквизиты,RQ_RCS,string,no_sample,empty
+Реквизиты,RQ_REGON,string,no_sample,empty
+Реквизиты,RQ_RESIDENCE_COUNTRY,string,no_sample,empty
+Реквизиты,RQ_SECOND_NAME,string,no_sample,empty
+Реквизиты,RQ_SIREN,string,no_sample,empty
+Реквизиты,RQ_SIRET,string,no_sample,empty
+Реквизиты,RQ_STATE_REG,string,no_sample,empty
+Реквизиты,RQ_ST_CERT_DATE,string,no_sample,empty
+Реквизиты,RQ_ST_CERT_NUM,string,no_sample,empty
+Реквизиты,RQ_ST_CERT_SER,string,no_sample,empty
+Реквизиты,RQ_TAX_REGIME,crm_status,no_sample,empty
+Реквизиты,RQ_USRLE,string,no_sample,empty
+Реквизиты,RQ_VAT_CERT_DATE,string,no_sample,empty
+Реквизиты,RQ_VAT_CERT_NUM,string,no_sample,empty
+Реквизиты,RQ_VAT_CERT_SER,string,no_sample,empty
+Реквизиты,RQ_VAT_ID,string,no_sample,empty
+Реквизиты,RQ_VAT_PAYER,char,paired,empty
+Реквизиты,SORT,integer,pass,
+Реквизиты,XML_ID,string,no_sample,empty
+Задачи,ACCOMPLICES,array,structured,ignored_or_coerced
+Задачи,ACTIVITY_DATE,datetime,pass,
+Задачи,ADD_IN_REPORT,enum,paired,empty
+Задачи,ALLOW_CHANGE_DEADLINE,enum,paired,empty
+Задачи,ALLOW_TIME_TRACKING,enum,paired,empty
+Задачи,AUDITORS,array,structured,ignored_or_coerced
+Задачи,BACKLOG_ID,integer,no_sample,empty
+Задачи,CHANGED_BY,integer,paired,empty
+Задачи,CHANGED_DATE,datetime,pass,
+Задачи,CHAT_ID,integer,mismatch,
+Задачи,CHECKLIST,array,no_sample,ignored_or_coerced
+Задачи,CLOSED_BY,integer,no_sample,ignored_or_coerced
+Задачи,CLOSED_DATE,datetime,no_sample,empty
+Задачи,COMMENTS_COUNT,integer,no_sample,ignored_or_coerced
+Задачи,CREATED_BY,integer,paired,empty
+Задачи,CREATED_DATE,datetime,pass,
+Задачи,DATE_START,datetime,no_sample,empty
+Задачи,DEADLINE,datetime,pass,
+Задачи,DESCRIPTION,string,constant,ignored_or_coerced
+Задачи,DURATION_FACT,integer,no_sample,ignored_or_coerced
+Задачи,DURATION_PLAN,integer,no_sample,ignored_or_coerced
+Задачи,DURATION_TYPE,enum,constant,ignored_or_coerced
+Задачи,END_DATE_PLAN,datetime,no_sample,empty
+Задачи,EXCHANGE_ID,integer,no_sample,ignored_or_coerced
+Задачи,EXCHANGE_MODIFIED,datetime,no_sample,ignored_or_coerced
+Задачи,FAVORITE,enum,paired,empty
+Задачи,FLOW_ID,integer,no_sample,empty
+Задачи,FORKED_BY_TEMPLATE_ID,enum,no_sample,empty
+Задачи,FORUM_ID,integer,no_sample,ignored_or_coerced
+Задачи,FORUM_TOPIC_ID,integer,no_sample,empty
+Задачи,GROUP_ID,integer,paired,empty
+Задачи,GUID,string,pass,
+Задачи,ID,integer,pass,
+Задачи,IS_MUTED,enum,paired,empty
+Задачи,IS_PINNED,enum,paired,empty
+Задачи,IS_PINNED_IN_GROUP,enum,paired,empty
+Задачи,MARK,enum,no_sample,empty
+Задачи,MATCH_WORK_TIME,integer,paired,empty
+Задачи,MULTITASK,enum,constant,ignored_or_coerced
+Задачи,NEW_COMMENTS_COUNT,integer,constant,ignored_or_coerced
+Задачи,NOT_VIEWED,enum,paired,empty
+Задачи,OUTLOOK_VERSION,integer,constant,ignored_or_coerced
+Задачи,PARENT_ID,integer,no_sample,empty
+Задачи,PRIORITY,enum,pass,
+Задачи,REPLICATE,enum,paired,empty
+Задачи,RESPONSIBLE_ID,integer,paired,empty
+Задачи,SERVICE_COMMENTS_COUNT,integer,no_sample,ignored_or_coerced
+Задачи,SITE_ID,string,paired,empty
+Задачи,SORTING,double,no_sample,ignored_or_coerced
+Задачи,SPRINT_ID,integer,no_sample,empty
+Задачи,STAGE_ID,integer,paired,empty
+Задачи,START_DATE_PLAN,datetime,no_sample,empty
+Задачи,STATUS,enum,paired,empty
+Задачи,STATUS_CHANGED_BY,integer,no_sample,empty
+Задачи,STATUS_CHANGED_DATE,datetime,mismatch,
+Задачи,SUBORDINATE,enum,constant,ignored_or_coerced
+Задачи,TASK_CONTROL,enum,constant,ignored_or_coerced
+Задачи,TIME_ESTIMATE,integer,paired,empty
+Задачи,TIME_SPENT_IN_LOGS,integer,no_sample,ignored_or_coerced
+Задачи,TITLE,string,pass,
+Задачи,UF_CRM_TASK,crm,no_sample,empty
+Задачи,UF_MAIL_MESSAGE,mail_message,no_sample,empty
+Задачи,UF_TASK_WEBDAV_FILES,disk_file,no_sample,empty
+Задачи,VIEWED_DATE,datetime,no_sample,ignored_or_coerced
+Задачи,XML_ID,string,no_sample,empty
+Дела CRM,ASSOCIATED_ENTITY_ID,integer,paired,empty
+Дела CRM,AUTHOR_ID,user,paired,empty
+Дела CRM,AUTOCOMPLETE_RULE,integer,paired,empty
+Дела CRM,BINDINGS,crm_activity_binding,no_sample,ignored_or_coerced
+Дела CRM,COMMUNICATIONS,crm_activity_communication,no_sample,ignored_or_coerced
+Дела CRM,COMPLETED,char,paired,empty
+Дела CRM,CREATED,datetime,pass,
+Дела CRM,DEADLINE,datetime,pass,
+Дела CRM,DESCRIPTION,string,paired,empty
+Дела CRM,DESCRIPTION_TYPE,crm_enum_contenttype,paired,empty
+Дела CRM,DIRECTION,crm_enum_activitydirection,paired,empty
+Дела CRM,EDITOR_ID,user,paired,empty
+Дела CRM,END_TIME,datetime,pass,
+Дела CRM,FILES,diskfile,no_sample,ignored_or_coerced
+Дела CRM,ID,integer,pass,
+Дела CRM,IS_INCOMING_CHANNEL,char,no_sample,ignored_or_coerced
+Дела CRM,LAST_UPDATED,datetime,pass,
+Дела CRM,LOCATION,string,no_sample,empty
+Дела CRM,NOTIFY_TYPE,crm_enum_activitynotifytype,paired,empty
+Дела CRM,NOTIFY_VALUE,integer,paired,empty
+Дела CRM,ORIGINATOR_ID,string,no_sample,empty
+Дела CRM,ORIGIN_ID,string,no_sample,empty
+Дела CRM,OWNER_ID,integer,pass,
+Дела CRM,OWNER_TYPE_ID,crm_enum_ownertype,paired,empty
+Дела CRM,PRIORITY,crm_enum_activitypriority,paired,empty
+Дела CRM,PROVIDER_DATA,string,no_sample,empty
+Дела CRM,PROVIDER_GROUP_ID,string,no_sample,empty
+Дела CRM,PROVIDER_ID,string,paired,empty
+Дела CRM,PROVIDER_PARAMS,object,structured,empty
+Дела CRM,PROVIDER_TYPE_ID,string,paired,empty
+Дела CRM,RESPONSIBLE_ID,user,paired,empty
+Дела CRM,RESULT_CURRENCY_ID,string,no_sample,empty
+Дела CRM,RESULT_MARK,integer,paired,empty
+Дела CRM,RESULT_SOURCE_ID,string,no_sample,empty
+Дела CRM,RESULT_STATUS,integer,paired,empty
+Дела CRM,RESULT_STREAM,integer,paired,empty
+Дела CRM,RESULT_SUM,double,no_sample,empty
+Дела CRM,RESULT_VALUE,double,no_sample,empty
+Дела CRM,SETTINGS,object,structured,empty
+Дела CRM,START_TIME,datetime,pass,
+Дела CRM,STATUS,crm_enum_activitystatus,paired,empty
+Дела CRM,SUBJECT,string,pass,
+Дела CRM,TYPE_ID,crm_enum_activitytype,paired,empty
+Дела CRM,WEBDAV_ELEMENTS,diskfile,no_sample,ignored_or_coerced
