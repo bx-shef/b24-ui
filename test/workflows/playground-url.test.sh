@@ -20,5 +20,6 @@ for (const other of ['https://example.com/play/', 'http://127.0.0.1:3000/other/'
 }
 for (const data of ['', 'bad', 'a'.repeat(48000), pack('a'.repeat(32001)), Buffer.concat([Buffer.from(pack(doc), 'base64'), Buffer.from([1])]).toString('base64')]) {
   assert.throws(() => samePlayProject(expected, base + data))
+  assert.throws(() => samePlayProject(new URL(base + data), base + data))
 }
 JS

@@ -3,7 +3,6 @@ import { inflateSync } from 'node:zlib'
 // Play serializes the same files with fflate on mount. Node's zlib can
 // produce different compressed bytes even for an identical UTF-8 document.
 export function samePlayProject(expected, actual) {
-  if (actual === expected.href) return true
   if (actual.split('#', 1)[0] !== expected.href.split('#', 1)[0]) return false
   const unpack = (hash) => {
     if (!hash || hash.length > 48000) throw new Error('Invalid Play fragment length')
