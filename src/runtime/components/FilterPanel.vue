@@ -91,7 +91,7 @@ function reorder(key: FieldKey, delta: number) {
       >
         <slot name="presets" :draft="draft" :select="panel.select" :persisted-preset="persistedPreset" />
       </div>
-      <div class="min-w-0 space-y-3" :class="!narrow && 'overflow-y-auto overscroll-contain px-6 pt-6 pb-2'">
+      <div class="min-w-0 space-y-[11px]" :class="!narrow && 'overflow-y-auto overscroll-contain px-6 pt-6 pb-2'">
         <B24Input
           v-if="narrow"
           v-model="search"
@@ -101,26 +101,33 @@ function reorder(key: FieldKey, delta: number) {
           :icon="icons.search"
           @keydown.enter.prevent="!$event.isComposing && panel.apply()"
         />
-        <div v-for="(field, index) in rows" :key="field.key" class="min-w-0 [&>fieldset>legend]:sr-only">
+        <div
+          v-for="(field, index) in rows"
+          :key="field.key"
+          class="min-w-0 [&>fieldset>legend]:sr-only"
+          :class="{ 'filter-field-desktop': !narrow }"
+        >
           <div class="flex items-center gap-1">
             <span class="min-w-0 flex-1 truncate text-xs text-description" :title="field.title">{{ field.title }}</span>
-            <B24Button
-              :icon="icons.arrowUp"
-              size="sm"
-              color="air-tertiary-no-accent"
-              :aria-label="'Выше ' + field.title"
-              :disabled="!index"
-              @click="reorder(field.key, -1)"
-            />
-            <B24Button
-              :icon="icons.arrowDown"
-              size="sm"
-              color="air-tertiary-no-accent"
-              :aria-label="'Ниже ' + field.title"
-              :disabled="index === rows.length - 1"
-              @click="reorder(field.key, 1)"
-            />
-            <B24Button :icon="icons.close" size="sm" color="air-tertiary-no-accent" :aria-label="'Скрыть ' + field.title" @click="hide(field.key)" />
+            <div class="filter-field-tools flex shrink-0 gap-1">
+              <B24Button
+                :icon="icons.arrowUp"
+                size="sm"
+                color="air-tertiary-no-accent"
+                :aria-label="'Выше ' + field.title"
+                :disabled="!index"
+                @click="reorder(field.key, -1)"
+              />
+              <B24Button
+                :icon="icons.arrowDown"
+                size="sm"
+                color="air-tertiary-no-accent"
+                :aria-label="'Ниже ' + field.title"
+                :disabled="index === rows.length - 1"
+                @click="reorder(field.key, 1)"
+              />
+              <B24Button :icon="icons.close" size="sm" color="air-tertiary-no-accent" :aria-label="'Скрыть ' + field.title" @click="hide(field.key)" />
+            </div>
           </div>
           <slot
             name="field"
@@ -130,8 +137,8 @@ function reorder(key: FieldKey, delta: number) {
             :invalid="(reason?: string) => errors[field.key] = reason"
           />
         </div>
-        <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
-        <div class="flex flex-wrap gap-1">
+        <div class="flex min-w-0 flex-wrap items-center gap-1">
+          <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
           <B24Button size="sm" color="air-tertiary-no-accent" label="Сбросить значения" @click="panel.resetValues" />
           <B24Button size="sm" color="air-tertiary-no-accent" label="Вернуть поля" @click="panel.restoreFields" />
           <B24Button size="sm" color="air-tertiary-no-accent" label="По умолчанию" @click="panel.replace(defaults)" />
@@ -167,3 +174,12 @@ function reorder(key: FieldKey, delta: number) {
     </template>
   </B24Popover>
 </template>
+
+<style scoped>
+/* Keep the controls in the tab order and reserve their space even when hidden. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .filter-field-desktop:not(:hover, :focus-within) .filter-field-tools {
+    opacity: 0;
+  }
+}
+</style>
