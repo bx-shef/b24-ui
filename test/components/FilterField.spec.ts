@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import B24DropdownMenu from '../../src/runtime/components/DropdownMenu.vue'
 import B24Select from '../../src/runtime/components/Select.vue'
 import FilterField from '../../src/runtime/components/FilterField.vue'
 import { OperatorCodec, operators } from '../../src/runtime/utils/operatorCodec'
@@ -219,6 +220,84 @@ it('uses local midnight, week origin, leap day and valid N', () => {
   expect(periodBounds({ ...p, period: 'nextN', n: 1 }, 'ru', now)?.start).toBe('2024-03-01')
   for (const n of [0, -1, 1.5, NaN]) expect(() => periodBounds({ ...p, period: 'lastN', n }, 'ru')).toThrow()
   expect(() => periodBounds({ ...p, period: 'range', start: '2024-03-01', end: '2024-02-29' }, 'ru')).toThrow()
+})
+
+it.each(['lastN', 'nextN'])('waits for a day count in %s without an early error', async (period) => {
+  const f = field('date', 'Дата', 'date')
+  const w = mount(FilterField, { props: { field: f, timezone: 'Europe/Minsk' } })
+  w.getComponent(B24Select).vm.$emit('update:modelValue', period)
+  await nextTick()
+  expect(w.find('[role="alert"]').exists()).toBe(false)
+  expect(w.emitted('update:modelValue')).toBeUndefined()
+  const input = w.get('input[type="number"]')
+  expect(input.attributes('aria-label')).toBe('Количество дней')
+  await input.setValue('0')
+  expect(w.find('[role="alert"]').exists()).toBe(true)
+  await input.setValue('12')
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ value: { period, n: 12, timezone: 'Europe/Minsk' } })
+  expect(w.find('[role="alert"]').exists()).toBe(false)
+  w.unmount()
+})
+
+it('replaces an applied period without reviving the previous value', async () => {
+  const f = field('date', 'Дата', 'datetime')
+  const w = mount(FilterField, {
+    props: {
+      'field': f, 'modelValue': OperatorCodec.encode(f, '=', { period: 'today', timezone: 'UTC' }),
+      'onUpdate:modelValue': (modelValue: FilterCondition | undefined) => w.setProps({ modelValue })
+    }
+  })
+  w.getComponent(B24Select).vm.$emit('update:modelValue', 'nextN')
+  await nextTick()
+  expect(w.emitted('update:modelValue')?.[0]).toEqual([undefined])
+  await w.get('input').setValue('5')
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ value: { period: 'nextN', n: 5 } })
+  w.unmount()
+})
+
+it.each(['month', 'quarter', 'year'])('shows calendar choices and an editable year for %s', async (period) => {
+  const w = mount(FilterField, { props: { field: field('date', 'Дата', 'date') } })
+  w.getComponent(B24Select).vm.$emit('update:modelValue', period)
+  await nextTick()
+  expect(w.find('[role="alert"]').exists()).toBe(false)
+  const year = w.get('input[aria-label="Год"]')
+  await year.setValue('2031')
+  if (period !== 'year') {
+    const part = w.findAllComponents(B24Select)[1]!
+    expect(part.props()).toMatchObject({ items: expect.arrayContaining([{ value: 2, label: period === 'month' ? 'Февраль' : 'II квартал' }]) })
+    part.vm.$emit('update:modelValue', 2)
+    await nextTick()
+  }
+  const value = period === 'year' ? { period, year: 2031 } : { period, year: 2031, [period]: 2 }
+  expect(w.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ value })
+  w.unmount()
+})
+
+it('restricts the extra menu to available conditions and linked help, and localizes enum search', async () => {
+  const f = field('title', 'Название', 'string')
+  f.operators = ['=', 'empty', 'filled']
+  const w = mount(FilterField, { props: { field: f, modelValue: OperatorCodec.encode(f, '=', 'QA') } })
+  expect(w.getComponent(B24DropdownMenu).props()).toMatchObject({ items: [
+    [{ label: 'Не заполнено', onSelect: expect.any(Function) }, { label: 'Заполнено', onSelect: expect.any(Function) }],
+    [{ label: 'Как это работает', to: 'https://helpdesk.bitrix24.ru/open/25505108/', target: '_blank' }]
+  ] })
+  await w.setProps({ modelValue: undefined, field: { ...field('stage', 'Стадия', 'enum'), options: [{ label: 'QA', value: 1 }] } })
+  expect(w.findComponent(B24DropdownMenu).exists()).toBe(false)
+  expect(w.getComponent({ name: 'SelectMenu' }).props()).toMatchObject({ searchInput: { placeholder: 'Поиск' } })
+  w.unmount()
+})
+
+it('uses the single in operator for staff without an operator dropdown', () => {
+  const f = field('staff', 'Ответственные', 'entity')
+  f.operators = ['in']
+  const w = mount(FilterField, {
+    props: { field: f },
+    slots: { entity: ({ multiple }: { multiple: boolean }) => multiple ? 'Несколько' : 'Один' }
+  })
+  expect(w.text()).toContain('Несколько')
+  expect(w.findComponent(B24Select).exists()).toBe(false)
+  expect(w.findComponent(B24DropdownMenu).exists()).toBe(false)
+  w.unmount()
 })
 
 it('reports invalid drafts and resets on a type change', async () => {

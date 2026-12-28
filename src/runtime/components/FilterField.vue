@@ -18,8 +18,8 @@ export interface FilterFieldEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { parseDate } from '@internationalized/date'
+import { computed, nextTick, ref, watch } from 'vue'
+import { parseDate, today } from '@internationalized/date'
 import { useComponentProps } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { currencies, labels, OperatorCodec, operators } from '../utils/operatorCodec'
@@ -27,7 +27,6 @@ import { entityKey, entityRef, validEntityRef } from '../utils/entitySelection'
 import { periods } from '../utils/filterPeriod'
 import theme from '../theme/filter-field'
 import B24Input from './Input.vue'
-import B24InputNumber from './InputNumber.vue'
 import B24InputDate from './InputDate.vue'
 import B24Select from './Select.vue'
 import B24SelectMenu from './SelectMenu.vue'
@@ -40,24 +39,15 @@ const props = useComponentProps('filterField', _props)
 const emit = defineEmits<FilterFieldEmits>()
 const ui = computed(() => tv(theme)())
 const choices = computed(() => operators(props.field).map(value => ({ value, label: labels[value] })))
-const primary = computed(() => choices.value.filter(item => item.value !== 'empty' && item.value !== 'filled'))
-const help = ref(false)
-const hint = computed(() => {
-  if (props.field.type === 'date' || props.field.type === 'datetime') return 'Выберите период или точную дату. «Любая дата» снимает условие.'
-  if (['number', 'integer', 'decimal', 'money'].includes(props.field.type)) return 'Выберите доступное сравнение и укажите число. Ноль учитывается как значение.'
-  return undefined
-})
-function toggleHelp() {
-  help.value = !help.value
-}
+const listField = computed(() => ['enum', 'entity', 'boolean'].includes(props.field.type))
+const primary = computed(() => listField.value ? choices.value : choices.value.filter(item => item.value !== 'empty' && item.value !== 'filled'))
 const actions = computed(() => {
+  if (listField.value) return []
   const conditions = choices.value
     .filter(item => item.value === 'empty' || item.value === 'filled')
     .map(item => ({ label: item.label, onSelect: () => change(item.value) }))
-  const extra: typeof conditions = []
-  if (props.modelValue || issue.value) extra.push({ label: 'Сбросить', onSelect: clear })
-  if (conditions.length || hint.value) extra.push({ label: 'Как это работает', onSelect: toggleHelp })
-  return [conditions, extra].filter(group => group.length)
+  const help = [{ label: 'Как это работает', to: 'https://helpdesk.bitrix24.ru/open/25505108/', target: '_blank' as const }]
+  return conditions.length ? [conditions, help] : [help]
 })
 const menu = computed(() => ({ content: ui.value.popup(), viewport: ui.value.viewport(), item: ui.value.option() }))
 const codes = computed(() => currencies(props.field))
@@ -115,8 +105,9 @@ function display(v: FilterScalar) {
   }
   return String(v ?? '')
 }
+let clearingPeriod = false
 watch(() => [props.field, props.modelValue, props.timezone, props.locale] as const, ([field, model]) => {
-  help.value = false
+  if (clearingPeriod && !model) return
   reset(model?.operator ?? primary.value[0]?.value ?? choices.value[0]?.value ?? '=')
   if (!model) return
   try {
@@ -170,13 +161,44 @@ function choose(index: string | string[]) {
   const values = [index].flat().map(i => props.field.options![Number(i)]!.value)
   commit(values.length && multi.value ? values : values[0])
 }
+const dayCount = computed(() => ['lastN', 'nextN'].includes(period.value.period))
+const calendarPart = computed(() => ['month', 'quarter'].includes(period.value.period))
+const months = computed(() => {
+  const format = new Intl.DateTimeFormat(props.locale, { month: 'long', timeZone: 'UTC' })
+  return Array.from({ length: 12 }, (_, index) => {
+    const name = format.format(new Date(Date.UTC(2024, index, 1)))
+    return { value: index + 1, label: name.charAt(0).toLocaleUpperCase(props.locale) + name.slice(1) }
+  })
+})
+const quarters = ['I', 'II', 'III', 'IV'].map((name, index) => ({ value: index + 1, label: name + ' квартал' }))
+
 function date(change: Partial<FilterPeriod>) {
-  period.value = change.period ? { period: change.period, timezone: props.timezone } : { ...period.value, ...change }
-  commit(period.value.period === 'any' ? undefined : period.value)
-}
-function clear() {
-  reset(primary.value[0]?.value ?? choices.value[0]?.value ?? '=')
-  commit()
+  if (locked.value) return
+  const value: FilterPeriod = change.period ? { period: change.period, timezone: props.timezone } : { ...period.value, ...change }
+  if (change.period === 'month' || change.period === 'quarter') {
+    try {
+      value.year = today(props.timezone).year
+    } catch {
+      issue.value = 'Проверьте часовой пояс'
+      return
+    }
+  }
+  period.value = value
+  if ((change.period && (dayCount.value || ['year', 'exact'].includes(change.period)))
+    || (value.period === 'month' && !value.month) || (value.period === 'quarter' && !value.quarter)
+    || (value.period === 'range' && (!value.start || !value.end))) {
+    // A new, incomplete period must not leave the previous condition active.
+    issue.value = undefined
+    if (props.modelValue) {
+      clearingPeriod = true
+      commit()
+      nextTick(() => {
+        clearingPeriod = false
+      })
+    }
+    return
+  }
+  commit(value.period === 'any' ? undefined : value)
 }
 </script>
 
@@ -217,6 +239,7 @@ function clear() {
               v-if="options.length"
               :model-value="multi ? indices : indices[0]"
               :items="options"
+              :search-input="{ placeholder: 'Поиск' }"
               value-key="value"
               :multiple="multi"
               :aria-label="props.field.title"
@@ -249,51 +272,59 @@ function clear() {
             <span role="status">Нет поставщика вариантов</span>
           </slot>
           <template v-else-if="props.field.type === 'date' || props.field.type === 'datetime'">
-            <B24Select
-              size="lg"
-              :class="ui.control()"
-              :b24ui="{ ...menu, root: 'w-full' }"
-              :items="dates"
-              :model-value="period.period"
-              :aria-label="props.field.title"
-              :disabled="locked"
-              @update:model-value="date({ period: $event })"
-            />
-            <B24InputNumber
-              v-if="['lastN', 'nextN'].includes(period.period)"
-              :model-value="period.n"
-              :min="1"
-              aria-label="Количество дней"
-              :disabled="locked"
-              @update:model-value="date({ n: $event })"
-            />
-            <B24InputNumber
-              v-if="['year', 'month', 'quarter'].includes(period.period)"
-              :model-value="period.year"
-              :min="1"
-              :max="9999"
-              aria-label="Год"
-              :disabled="locked"
-              @update:model-value="date({ year: $event })"
-            />
-            <B24InputNumber
-              v-if="period.period === 'month'"
-              :model-value="period.month"
-              :min="1"
-              :max="12"
-              aria-label="Месяц"
-              :disabled="locked"
-              @update:model-value="date({ month: $event })"
-            />
-            <B24InputNumber
-              v-if="period.period === 'quarter'"
-              :model-value="period.quarter"
-              :min="1"
-              :max="4"
-              aria-label="Квартал"
-              :disabled="locked"
-              @update:model-value="date({ quarter: $event })"
-            />
+            <div :class="ui.periodRow({ class: (dayCount || calendarPart || period.period === 'year') && ui.pair() })">
+              <B24Select
+                size="lg"
+                :class="ui.control()"
+                :b24ui="{ ...menu, root: calendarPart ? 'col-span-2 min-w-0 w-full' : 'min-w-0 w-full' }"
+                :items="dates"
+                :model-value="period.period"
+                :aria-label="props.field.title"
+                :disabled="locked"
+                @update:model-value="date({ period: $event })"
+              />
+              <B24Input
+                v-if="dayCount"
+                type="number"
+                inputmode="numeric"
+                size="lg"
+                :class="ui.parameter()"
+                :b24ui="{ base: ui.spinner() }"
+                :model-value="period.n"
+                :min="1"
+                :step="1"
+                aria-label="Количество дней"
+                :disabled="locked"
+                @update:model-value="date({ n: typeof $event === 'number' ? $event : undefined })"
+              />
+              <B24Select
+                v-if="calendarPart"
+                size="lg"
+                :class="ui.control()"
+                :b24ui="{ ...menu, root: 'min-w-0 w-full' }"
+                :items="period.period === 'month' ? months : quarters"
+                :model-value="period.period === 'month' ? period.month : period.quarter"
+                :placeholder="period.period === 'month' ? 'Месяц' : 'Квартал'"
+                :aria-label="period.period === 'month' ? 'Месяц' : 'Квартал'"
+                :disabled="locked"
+                @update:model-value="date(period.period === 'month' ? { month: $event } : { quarter: $event })"
+              />
+              <B24Input
+                v-if="calendarPart || period.period === 'year'"
+                type="number"
+                inputmode="numeric"
+                size="lg"
+                :class="ui.parameter()"
+                :b24ui="{ base: ui.spinner() }"
+                :model-value="period.year"
+                :min="1"
+                :max="9999"
+                placeholder="Год"
+                aria-label="Год"
+                :disabled="locked"
+                @update:model-value="date({ year: typeof $event === 'number' ? $event : undefined })"
+              />
+            </div>
             <B24InputDate
               v-if="['exact', 'range'].includes(period.period)"
               :model-value="period.start ? parseDate(period.start) : undefined"
@@ -345,9 +376,6 @@ function clear() {
         />
       </B24DropdownMenu>
     </div>
-    <span v-if="help" class="text-sm text-description" role="status">
-      {{ hint || '«Не заполнено» и «Заполнено» проверяют наличие значения. Сброс удаляет условие из фильтра.' }}
-    </span>
     <span v-if="props.loading" role="status">Загрузка…</span>
     <span v-if="message" data-slot="error" role="alert" :class="ui.error()">{{ message }}</span>
   </fieldset>
