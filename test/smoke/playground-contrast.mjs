@@ -1,6 +1,14 @@
 import { deflateSync } from 'node:zlib'
 import { contrastResult } from './playground-air.mjs'
 
+export async function isolatedPreview(page) {
+  const frame = page.locator('.vue-repl iframe').first()
+  if (await frame.getAttribute('sandbox', { timeout: 15000 }) !== 'allow-scripts allow-forms') {
+    throw new Error('Unexpected Play sandbox permissions')
+  }
+  return frame
+}
+
 export async function checkRenderedContrast(context, site) {
   for (const theme of ['light', 'dark']) {
     const page = await context.newPage()
@@ -21,12 +29,12 @@ export async function checkRenderedContrast(context, site) {
 
       // Only the literal fixture above is submitted to Play.
       if (response.request().redirectedFrom() || page.url() !== preview.href) throw new Error('Unexpected Play navigation')
-      await page.getByRole('button', { name: 'Доверяю коду, открыть в редакторе', exact: true }).click()
-      const surface = page.frameLocator('iframe').first().locator('#contrast-surface')
+      const previewFrame = await isolatedPreview(page)
+      const surface = previewFrame.contentFrame().locator('#contrast-surface')
       await surface.waitFor({ timeout: 60_000 })
       // The REPL can mount Vue before the frame has applied the Air stylesheet.
       // Wait for the tokens and the surface, not a particular contrast result.
-      const frame = await (await page.locator('iframe').first().elementHandle()).contentFrame()
+      const frame = await (await previewFrame.elementHandle()).contentFrame()
       if (!frame) throw new Error('Missing Play frame')
       await frame.waitForFunction(() => {
         const root = document.querySelector('#contrast-surface')
