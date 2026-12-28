@@ -172,3 +172,39 @@ it('maps missing fields in visible keys and nested conditions without discarding
   expect(result?.visibleFields).toContain('crm.deal.total')
   expect(result?.applied).toMatchObject({ conditions: [{ conditions: [{ field: 'crm.deal.total', value: '100' }] }] })
 })
+
+it('requires Web Locks for localStorage mutations but still permits reads and isolated memory writes', async () => {
+  const { options, values } = setup()
+  const calls: string[] = []
+  const locks = {
+    request(key: string, commit: () => unknown) {
+      calls.push(key)
+      return commit()
+    }
+  }
+  vi.stubGlobal('window', { localStorage: options.storage })
+  vi.stubGlobal('navigator', { locks })
+  try {
+    const store = createPresetStore({ ...options, storage: undefined })
+    const saved = await store.save(sample, 0)
+    const key = presetKey(personal)
+    expect(calls).toEqual([key])
+    const before = values.get(key)
+    vi.stubGlobal('navigator', {})
+    const items = await store.list(personal, new AbortController().signal)
+    expect(items).toEqual([{ ...saved, order: 0 }])
+    await expect(store.save({ ...saved, name: 'Copy' }, saved.revision)).rejects.toThrow('web-locks-required')
+    await expect(store.remove(personal, saved.id, saved.revision)).rejects.toThrow('web-locks-required')
+    await expect(store.layout(items)).rejects.toThrow('web-locks-required')
+    const plan = store.prepareMigration()
+    await expect(plan.confirm(new Map(plan.fields.map(k => [k, k])))).rejects.toThrow('web-locks-required')
+    await expect(createPresetStore(options).save(saved, saved.revision)).rejects.toThrow('web-locks-required')
+    expect(values.get(key)).toBe(before)
+    const isolated = setup()
+    const pending = isolated.store.save(sample, 0)
+    expect(isolated.values.size).toBe(1)
+    await pending
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})

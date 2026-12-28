@@ -8,6 +8,7 @@ interface Options {
   titles: readonly string[]
   allow: (condition: FilterCondition) => boolean
   catalog?: FilterPreset[]
+  /** Custom ports must be single-writer or provide their own coordination. */
   storage?: StoragePort
 }
 
@@ -112,6 +113,16 @@ export function createPresetStore(options: Options) {
     check(typeof window !== 'undefined', 'unavailable')
     return window.localStorage
   }
+  function requiresLock(port: StoragePort) {
+    if (!options.storage) return true
+    // An explicitly injected localStorage is shared too. A blocked browser
+    // storage getter must not prevent an isolated in-memory port from working.
+    try {
+      return typeof window !== 'undefined' && port === window.localStorage
+    } catch {
+      return false
+    }
+  }
   function decode(raw: string | null) {
     if (raw === null) return { revision, items: [] as FilterPreset[], sequence: 0 }
     const data = JSON.parse(raw)
@@ -134,8 +145,9 @@ export function createPresetStore(options: Options) {
     return data.items.map(p => normalize(p, 'personal'))
   }
   async function write<T>(change: (items: FilterPreset[], next: number) => T, expectedRaw?: string): Promise<T> {
+    const port = storage()
     const commit = () => {
-      const raw = storage().getItem(key)
+      const raw = port.getItem(key)
       if (expectedRaw !== undefined) check(raw === expectedRaw)
       const data = decode(raw)
       const items = expectedRaw === undefined ? read(data) : data.items
@@ -143,10 +155,11 @@ export function createPresetStore(options: Options) {
       const sequence = data.sequence + 1
       check(Number.isSafeInteger(sequence))
       const result = change(items, sequence)
-      storage().setItem(key, JSON.stringify({ version: 1, revision, sequence, items }))
+      port.setItem(key, JSON.stringify({ version: 1, revision, sequence, items }))
       return copy(result)
     }
-    if (typeof navigator !== 'undefined' && navigator.locks) return navigator.locks.request(key, commit)
+    if (typeof navigator !== 'undefined' && typeof navigator.locks?.request === 'function') return navigator.locks.request(key, commit)
+    check(!requiresLock(port), 'web-locks-required')
     return commit()
   }
   // Expose field keys only. Confirm against the exact original bytes under
