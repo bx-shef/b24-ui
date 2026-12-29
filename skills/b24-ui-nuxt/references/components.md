@@ -41,8 +41,6 @@
 | `B24Calendar` | Календарь дат (одна дата, диапазон, несколько) | [calendar.md](https://b24-ui.bx-shef.by/raw/docs/components/calendar.md) |
 | `B24Collapsible` | Анимированное разворачивание и сворачивание | [collapsible.md](https://b24-ui.bx-shef.by/raw/docs/components/collapsible.md) |
 | `B24Carousel` | Карусель на Embla: `items` и слот по умолчанию, стрелки `arrows`, точки `dots`, `orientation`, плагины `autoplay`, `auto-scroll`, `auto-height`, `class-names`, `fade`, `wheel-gestures`; событие `select`, `emblaApi` через ref | [carousel.md](https://b24-ui.bx-shef.by/raw/docs/components/carousel.md) |
-| `B24FieldCatalogDialog` | Выбор полей для фильтра или колонок | [field-catalog-dialog.md](https://b24-ui.bx-shef.by/raw/docs/components/field-catalog-dialog.md) |
-| `B24FilterField` | Редактор условия по схеме поля | [filter-field.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-field.md) |
 | `B24FieldGroup` | Горизонтальная группа полей формы | [field-group.md](https://b24-ui.bx-shef.by/raw/docs/components/field-group.md) |
 | `B24Empty` | Заглушка пустого состояния с иконкой, заголовком и действиями | [empty.md](https://b24-ui.bx-shef.by/raw/docs/components/empty.md) |
 | `B24Error` | Вывод ошибки с действием «повторить» | [error.md](https://b24-ui.bx-shef.by/raw/docs/components/error.md) |
@@ -61,6 +59,9 @@
 | `B24Input` | Поле ввода — текст, email, пароль, поиск | [input.md](https://b24-ui.bx-shef.by/raw/docs/components/input.md) |
 | `B24Textarea` | Многострочный текст с автоподбором высоты | [textarea.md](https://b24-ui.bx-shef.by/raw/docs/components/textarea.md) |
 | `B24EntitySelector` | Асинхронный выбор связанных объектов для условия фильтра | [entity-selector.md](https://b24-ui.bx-shef.by/raw/docs/components/entity-selector.md) |
+| `B24FilterPanel` | Поиск и применение условий | [filter-panel.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-panel.md) |
+| `B24FilterTrigger` | Строка поиска с чипами | [filter-trigger.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-trigger.md) |
+| `B24PresetList` | Выбор и редактирование шаблонов фильтра | [preset-list.md](https://b24-ui.bx-shef.by/raw/docs/components/preset-list.md) |
 | `B24FilterField` | Редактор оператора и значения одного условия фильтра | [filter-field.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-field.md) |
 | `B24Select` | Выпадающий список, похожий на нативный, для небольших списков | [select.md](https://b24-ui.bx-shef.by/raw/docs/components/select.md) |
 | `B24SelectMenu` | Богатый выпадающий список с поиском, множественным выбором и группами | [select-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/select-menu.md) |
