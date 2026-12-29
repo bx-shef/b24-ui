@@ -165,9 +165,11 @@ export function useFilterPanel(props: {
       detail += ' (' + raw.length + ')'
     } else if (raw !== null && typeof raw !== 'object') {
       const text = field?.options?.find(o => o.value === raw)?.label ?? (typeof raw === 'boolean' ? raw ? 'Да' : 'Нет' : String(raw))
-      detail = (/^[!=<>]+$/.test(value.operator) ? value.operator : detail) + ' ' + text
+      detail = value.operator === '=' ? text : (/^[!=<>]+$/.test(value.operator) ? value.operator : detail) + ' ' + text
     }
-    snapshot.summary.tokens.push({ id: 'field:' + key, kind: search ? 'search' : 'condition', field: key, label: (field?.title ?? key) + ' ' + detail })
+    const prefix = field?.chipPrefix ?? (field?.title ?? key) + ':'
+    const label = prefix ? prefix + ' ' + detail : detail
+    snapshot.summary.tokens.push({ id: 'field:' + key, kind: search ? 'search' : 'condition', field: key, label })
   }
   const search = computed({
     get: () => props.searchField ? String(condition(props.searchField)?.value ?? '') : draft.value.search ?? '',

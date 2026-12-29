@@ -309,3 +309,18 @@ it.each([1200, false] as const)('respects search delay %s when clearing text', (
     vi.useRealTimers()
   }
 })
+
+it.each([
+  [undefined, 'Название: Без названия'],
+  ['Сделка;', 'Сделка; Без названия'],
+  ['', 'Без названия']
+] as const)('customizes only the search chip prefix %s', (chipPrefix, expected) => {
+  const { modelValue, commit } = setup()
+  const title = { ...field('title', 'Название', 'string'), chipPrefix }
+  const panel = useFilterPanel({ fields: [title], modelValue, defaults: modelValue }, commit)
+  const condition = { field: title.key, operator: '=' as const, value: 'Без названия' }
+  panel.update(title.key, condition)
+  expect(panel.draft.value.summary.tokens.at(-1)?.label).toBe(expected)
+  expect(panel.condition(title.key)).toEqual(condition)
+  expect(title.title).toBe('Название')
+})

@@ -4,7 +4,7 @@ import type { Query } from '../../src/runtime/types/filter'
 import { createFilterLoader } from '../../src/runtime/utils/filter-page'
 import { createCrmSource } from '../../playgrounds/nuxt/app/qa590/source'
 import { dealScope, dealSource, demoSdk } from '../../playgrounds/nuxt/app/qa590/demo'
-import { mockRest } from '../../playgrounds/nuxt/app/qa590/mock.mjs'
+import { matchingIds, mockRest } from '../../playgrounds/nuxt/app/qa590/mock.mjs'
 
 const signal = new AbortController().signal
 function query(): Query {
@@ -16,6 +16,14 @@ function query(): Query {
 }
 
 describe('scoped table provider', () => {
+  it.each(['text', 'field', 'both'])('finds the displayed untitled deal by %s without changing presence', async (mode) => {
+    const source = dealSource(demoSdk(mockRest({ search: mode === 'field' ? '' : 'без названия' })))
+    const q = query()
+    q.applied.conditions = mode === 'text' ? [] : [{ field: 'crm.deal.title', operator: '=', value: 'Без названия' }]
+    expect(await source.list(q, signal)).toMatchObject([{ id: 1, title: '' }])
+    expect(await source.count(q, signal)).toBe('1')
+    expect(matchingIds('crm.deal.title', 'empty')).toEqual([1])
+  })
   it('keeps deal comments readable without silently dropping an unsupported v3 condition', async () => {
     const rest = mockRest({})
     const source = dealSource(demoSdk(rest))

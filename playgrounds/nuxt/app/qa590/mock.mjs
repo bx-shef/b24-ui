@@ -57,6 +57,10 @@ const rows = {
   contact: [{ id: 1, firstName: 'Контакт 1' }, { id: 2, firstName: 'Контакт 2' }],
   smartprocess1038: [{ id: 1, categoryId: 69, title: 'Процесс QA' }]
 }
+export function displayTitle(title) {
+  return title || 'Без названия'
+}
+
 // Only the local fixture resolves presence checks. No extra REST operators are implied.
 export function matchingIds(key, operator) {
   const [, entity, name] = key.split('.')
@@ -92,6 +96,9 @@ function predicate(nodes, fields, depth = 0) {
     if (op !== '=' && (!(number || f.type === 'datetime') || !['>', '>=', '<', '<='].includes(op))) bad('UNKNOWNFILTEROPERATOR')
     const norm = x => f.type === 'datetime' ? Date.parse(x) : x
     return (row) => {
+      if (key === 'title' && op === '=' && !row.title && v.trim()) {
+        return displayTitle(row.title).toLocaleLowerCase('ru') === v.trim().toLocaleLowerCase('ru')
+      }
       if (row[key] == null) return false
       const a = norm(row[key]), b = norm(v)
       return op === '=' ? a === b : op === '>' ? a > b : op === '>=' ? a >= b : op === '<' ? a < b : a <= b
@@ -123,7 +130,7 @@ export function mockRest({ search = '', fault, latency = 0, aggregate = true } =
     const match = rows[kind].filter((row) => {
       if (!test(row)) return false
       if (!terms.length) return true
-      const index = [row.title, row.companyName, row.contactName, row.industry, row.comments, row.product].join(' ').toLocaleLowerCase('ru')
+      const index = [displayTitle(row.title), row.companyName, row.contactName, row.industry, row.comments, row.product].join(' ').toLocaleLowerCase('ru')
       return terms.every(term => index.includes(term))
     })
     if (method.endsWith('.aggregate')) {

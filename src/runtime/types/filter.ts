@@ -42,6 +42,8 @@ export interface FilterOption {
   disabled?: boolean
 }
 export interface FieldSchema {
+  /** Prefix including punctuation for the search chip only. Empty hides the prefix. */
+  chipPrefix?: string
   key: FieldKey
   name: string
   title: string

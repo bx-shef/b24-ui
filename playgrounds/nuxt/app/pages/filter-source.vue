@@ -5,7 +5,7 @@ import { createPresetStore } from '../../../../src/runtime/utils/presetStore'
 import { periodBounds } from '../../../../src/runtime/utils/filterPeriod'
 import { dealScope, demoSdk, demoSource } from '../qa590/demo'
 import { createCrmSource } from '../qa590/source'
-import { mockRest, matchingIds } from '../qa590/mock.mjs'
+import { mockRest, matchingIds, displayTitle } from '../qa590/mock.mjs'
 import FieldExample from '../qa590/FieldExample.vue'
 
 definePageMeta({ alias: '/components/filter-field' })
@@ -453,7 +453,7 @@ function move(delta: number, last = false) {
           </button>
         </template>
         <template #title-cell="{ row }">
-          <strong>{{ row.original.title || 'Без названия' }}</strong>
+          <strong>{{ displayTitle(row.original.title) }}</strong>
         </template>
         <template #assignedById-cell="{ row }">
           {{ owners[Number(row.original.assignedById) - 1]?.label }}
