@@ -41,8 +41,11 @@ const hooks = registerHooks({
     return next(specifier, context)
   }
 })
-const { default: get } = await import('../../docs/server/mcp/tools/b24-ui-get-design-pattern.ts')
-const { default: review } = await import('../../docs/server/mcp/tools/b24-ui-review-interface.ts')
+// Resolve Nuxt server files at runtime in the docs alias scope. The root
+// TypeScript project excludes docs and has a different meaning for ~~.
+const loadTool = name => import(new URL('../../docs/server/mcp/tools/' + name + '.ts', import.meta.url).href)
+const { default: get } = await loadTool('b24-ui-get-design-pattern')
+const { default: review } = await loadTool('b24-ui-review-interface')
 hooks.deregister()
 for (const { id } of library.patterns) {
   const result = await get.handler({ pattern: id }, { requestId: 1 })
