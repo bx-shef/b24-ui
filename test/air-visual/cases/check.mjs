@@ -60,7 +60,7 @@ export async function checkCase(page, mobile, sample, screenshot, checkDialog) {
     if (mobile) await page.touchscreen.tap(hit.x, hit.y)
     else await page.mouse.click(hit.x, hit.y)
     await screenshot('after')
-    const state = await output.textContent()
+    const state = (await output.textContent()).trim()
     assert.equal(state, 'Сохранений ' + (broken ? 0 : 1))
     assert.equal(await input.inputValue(), 'Ромашка')
     if (id === 'V1') assert.equal(await page.locator('span[role=status]').textContent(), broken ? 'Есть изменения' : 'Сохранено')
@@ -87,7 +87,7 @@ export async function checkCase(page, mobile, sample, screenshot, checkDialog) {
     }
     await press(create)
     await screenshot('after')
-    const state = await output.textContent()
+    const state = (await output.textContent()).trim()
     assert.equal(state, 'Черновиков 1')
     return { action: 'create', label, description, state }
   }
@@ -108,7 +108,7 @@ export async function checkCase(page, mobile, sample, screenshot, checkDialog) {
   assert.equal(end.center, 'self')
   await press(target)
   await screenshot('after')
-  const state = await output.textContent()
+  const state = (await output.textContent()).trim()
   assert.equal(state, 'Заказчик согласовал встречу.')
   return { action: 'expand', before, end, distance, state }
 }
