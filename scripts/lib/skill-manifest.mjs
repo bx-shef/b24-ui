@@ -174,7 +174,7 @@ function readScalar(frontmatter, key, context) {
 }
 
 /**
- * Markdown plus the explicitly shipped local scanner under `dir`, as `/`-separated paths relative to it, sorted.
+ * Markdown plus the explicitly shipped local review scripts under `dir`, as `/`-separated paths relative to it, sorted.
  *
  * Paths are split on the *platform* separator and rejoined with `/`, and every
  * segment is validated — see `assertPortableSegment` for why that matters.
@@ -205,8 +205,8 @@ async function listSkillFiles(dir, name) {
 
     const path = relative(dir, join(entry.parentPath, entry.name))
     const segments = path.split(sep)
-    const scanner = name === 'b24-ui-design-review' && segments.join('/') === 'scripts/scan.mjs'
-    if (!entry.isFile() || (!entry.name.endsWith('.md') && !scanner)) continue
+    const reviewScript = name === 'b24-ui-design-review' && ['scripts/scan.mjs', 'scripts/cycle.mjs'].includes(segments.join('/'))
+    if (!entry.isFile() || (!entry.name.endsWith('.md') && !reviewScript)) continue
 
     if (isAbsolute(path)) {
       throw new Error(`skill file resolves outside its package: ${path}`)

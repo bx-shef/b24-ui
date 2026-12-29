@@ -326,7 +326,7 @@ describe('skill package', () => {
     expect(manifest.skills.map(skill => skill.name).sort()).toEqual(packages)
 
     const listed = manifest.skills.flatMap(skill => skill.files.map(file => `${skill.name}/${file}`)).sort()
-    const onDisk = (await glob(['*/**/*.md', 'b24-ui-design-review/scripts/scan.mjs'], { cwd: skillsDir, ...GLOB })).sort()
+    const onDisk = (await glob(['*/**/*.md', 'b24-ui-design-review/scripts/cycle.mjs', 'b24-ui-design-review/scripts/scan.mjs'], { cwd: skillsDir, ...GLOB })).sort()
 
     // Kept alongside the generator check because it fails *legibly*: a diff of
     // two path lists says which reference an agent would lose, where a diff of
@@ -842,13 +842,13 @@ describe('skill package', () => {
     expect(stray).toEqual([])
   })
 
-  it('ships only markdown and the local scanner', async () => {
+  it('ships only markdown and the local review scripts', async () => {
     const packages = await listPackages()
     const other = (await Promise.all(packages.map(name =>
       glob('**/*', { cwd: join(skillsDir, name), dot: true, ignore: ['**/*.md', '**/node_modules/**'] })
         .then(found => found.map(file => `${name}/${file}`))
     ))).flat()
 
-    expect(other).toEqual(['b24-ui-design-review/scripts/scan.mjs'])
+    expect(other.sort()).toEqual(['b24-ui-design-review/scripts/cycle.mjs', 'b24-ui-design-review/scripts/scan.mjs'])
   })
 })
