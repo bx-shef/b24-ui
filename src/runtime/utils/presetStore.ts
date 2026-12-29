@@ -146,7 +146,9 @@ export function createPresetStore(options: Options) {
   }
   function read(data = decode(storage().getItem(key))) {
     check(data.revision === revision)
-    const items = data.items.map(p => normalize(p, 'personal'))
+    return normalizeDefault(data.items.map(p => normalize(p, 'personal')))
+  }
+  function normalizeDefault(items: FilterPreset[]) {
     // Legacy data allowed independent pins. Keep the explicit default first.
     const active = items.find(p => p.isDefault) ?? items.find(p => p.pinned)
     for (const p of items) p.pinned = p.isDefault = p === active
@@ -204,7 +206,7 @@ export function createPresetStore(options: Options) {
             p.visibleFields = p.visibleFields.map(map)
             items[index] = normalize({ ...p, scope: personal, revision: next }, 'personal')
           }
-          return items
+          return normalizeDefault(items)
         }, raw)
       }
     }
@@ -241,7 +243,8 @@ export function createPresetStore(options: Options) {
     },
     async save(input, expected) {
       check(input.scope.kind === 'personal', 'forbidden')
-      const preset = normalize(copy(input), 'personal')
+      const snapshot = copy(input)
+      const preset = normalize(snapshot, 'personal')
       check(preset.revision === expected && !catalog.some(p => p.id === preset.id))
       return write((items, next) => {
         const index = items.findIndex(p => p.id === preset.id)
@@ -252,7 +255,7 @@ export function createPresetStore(options: Options) {
           preset.permissions = old.permissions
         }
         // Accept either legacy flag when a client changes only that flag.
-        const active = input.pinned !== undefined && (input.isDefault === undefined || (old && preset.isDefault === old.isDefault))
+        const active = snapshot.pinned !== undefined && (snapshot.isDefault === undefined || (old && preset.isDefault === old.isDefault))
           ? preset.pinned
           : preset.isDefault
         preset.pinned = preset.isDefault = active

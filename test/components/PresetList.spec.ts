@@ -45,6 +45,18 @@ it('cancels copy without a hidden name and retains the draft after a failed save
   expect(wrapper.get('[role="alert"]').text()).toContain('Conflict')
 })
 
+it('requests a trimmed rename with the original id, conditions and revision', async () => {
+  const wrapper = mount(PresetList, { props: { scope: personal, draft, items: [item] } })
+  await wrapper.get('[aria-label="Настроить фильтр"]').trigger('click')
+  await wrapper.get('[aria-label="Переименовать QA"]').trigger('click')
+  await wrapper.get('input').setValue('  Copy  ')
+  await wrapper.get('input').trigger('keydown.enter')
+  expect(wrapper.emitted('preset-save')).toEqual([[{ ...item, name: 'Copy' }, item.revision]])
+  expect(wrapper.emitted('save')).toEqual(wrapper.emitted('preset-save'))
+  expect(item.name).toBe('QA')
+  wrapper.unmount()
+})
+
 it('requests deletion only after confirmation', async () => {
   const wrapper = mount(PresetList, { props: { scope: personal, draft, items: [item] } })
   await wrapper.get('[aria-label="Настроить фильтр"]').trigger('click')

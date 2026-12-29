@@ -72,6 +72,42 @@ it('migrates independent pins, switches the default and clears it on toggle or d
   expect(await active()).toEqual([])
 })
 
+it('writes a single default during schema migration and keeps it when renamed and reopened', async () => {
+  const { options, values } = setup()
+  const items = ['a', 'b', 'c'].map(id => ({ ...sample, id, revision: 4, pinned: true, isDefault: id === 'b' }))
+  const key = presetKey(personal)
+  values.set(key, JSON.stringify({ version: 1, revision: scope.revision, items }))
+  const next = { ...personal, revision: '2' }
+  const open = () => createPresetStore({ ...options, scope: next, schema: { ...schema, revision: next.revision } })
+  const plan = open().prepareMigration()
+  const migrated = await plan.confirm(new Map(plan.fields.map(k => [k, k])))
+  expect(migrated.map(p => [p.pinned, p.isDefault])).toEqual([[false, false], [true, true], [false, false]])
+  expect(JSON.parse(values.get(key)!).items).toEqual(migrated)
+  const original = migrated[1]!
+  expect(original.revision).toBeGreaterThan(4)
+  const renamed = await open().save({ ...original, name: 'Copy' }, original.revision)
+  expect(renamed.revision).toBeGreaterThan(original.revision)
+  await expect(open().remove(next, original.id, original.revision)).rejects.toThrow('conflict')
+  expect(await open().list(next, new AbortController().signal)).toMatchObject([
+    { id: 'a', pinned: false }, { ...renamed, id: 'b', name: 'Copy', pinned: true, isDefault: true }, { id: 'c', pinned: false }
+  ])
+})
+
+it('captures the pin intent before waiting for a browser lock', async () => {
+  const { store, list } = setup()
+  const saved = await store.save(sample, 0)
+  const input: FilterPreset = { ...saved, pinned: true }
+  vi.stubGlobal('navigator', { locks: { request: (_key: string, commit: () => unknown) => Promise.resolve().then(commit) } })
+  try {
+    const pending = store.save(input, input.revision)
+    delete input.pinned
+    await pending
+    expect(await list()).toMatchObject([{ pinned: true, isDefault: true }])
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})
+
 it('commits order and defaults atomically and rejects stale operations', async () => {
   const { store, list } = setup()
   const a = await store.save({ ...sample, isDefault: true }, 0)
