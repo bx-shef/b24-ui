@@ -1,7 +1,7 @@
 export default {
   slots: {
     field: 'style-blurred-bg-input ring ring-inset ring-(--ui-color-design-outline-stroke) flex flex-1 basis-32 flex-wrap items-center min-w-0 min-h-[38px] rounded-[8px] p-[3px] gap-1 focus-within:ring-1 focus-within:ring-(--ui-color-accent-main-primary)',
-    trigger: 'flex-1 min-w-8 h-[30px] justify-end text-description',
+    trigger: 'flex-1 min-w-8 h-[30px] justify-end text-description hover:bg-transparent focus:bg-transparent active:bg-transparent',
     body: 'flex min-h-12 flex-1 flex-col gap-2',
     finder: 'w-[min(691px,calc(100vw-2rem))] h-[278px]',
     staff: 'w-[min(476px,calc(100vw-2rem))] h-[300px]',
