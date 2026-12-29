@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { OptionsManager } from '@bxshefby/b24jssdk'
+import { createFrameStores } from './storage.ts'
 import { userSetting } from './provider.mjs'
 
 // Exercise the installed SDK. Only the parent window transport is local.
@@ -53,4 +54,64 @@ test('malformed options and unrelated errors never become an empty layout', asyn
     throw new Error('ACCESS_DENIED')
   }
   assert.throws(() => userSetting(client, 'layout').read(), /ACCESS_DENIED/)
+})
+
+test('three scoped stores restore through a fresh OptionsManager and preserve an empty list', async () => {
+  const saved = {}
+  const send = async (_, { name, value }) => {
+    saved[name] = value
+  }
+  const scope = { memberId: 'qa', install: 'app', user: 'qa', context: 'list', dataset: 'crm.deal', revision: '1' }
+  const owner = { ...scope, kind: 'personal' }
+  const signal = new AbortController().signal
+  const field = 'crm.deal.id'
+  const permissions = { filterable: true, displayable: true, sortable: true, editable: false }
+  const schema = {
+    version: 1, datasetId: scope.dataset, revision: scope.revision,
+    fields: [{ key: field, type: 'integer', permissions, capabilities: permissions, operators: ['='] }]
+  }
+  function open(filterId, current = scope, transport = send) {
+    return createFrameStores(frame(saved, transport), {
+      scope: current, filterId, schema: { ...schema, revision: current.revision }, titles: ['QA'], allow: c => c.value === 7
+    })
+  }
+  const layout = { visibleFields: [field], select: [field] }
+  const applied = { logic: 'and', conditions: [{ field, operator: '=', value: 7 }] }
+  const view = {
+    snapshot: { search: 'example', applied, visibleFields: [field], presetId: 'p' },
+    sorting: [{ id: field, desc: true }], pageSize: 20
+  }
+  const preset = {
+    version: 1, revision: 0, id: 'p', scope: owner, name: 'QA', pinned: true,
+    permissions: { edit: true, delete: true }, applied, visibleFields: [field]
+  }
+  const first = open('a')
+  await first.layout.save(scope, 'a', layout)
+  await first.view.save(scope, 'a', view)
+  const created = await first.presets.save(preset, 0)
+  assert.equal(Object.keys(saved).length, 3)
+  const second = open('a')
+  assert.deepEqual(await second.layout.load(scope, 'a'), layout)
+  assert.deepEqual(await second.view.load(scope, 'a'), view)
+  assert.deepEqual(await second.presets.list(owner, signal), [{ ...created, order: 0 }])
+  assert.deepEqual(await open('b').presets.list(owner, signal), [])
+  assert.equal(await open('b').view.load(scope, 'b'), null)
+  await assert.rejects(second.layout.clear({ ...scope, user: 'other' }, 'a'), /forbidden/)
+  await assert.rejects(second.view.save(scope, 'b', view), /forbidden/)
+  const changed = { ...scope, revision: '2' }
+  await assert.rejects(open('a', changed).view.load(changed, 'a'), /schema-changed/)
+  const denied = open('a', scope, async () => {
+    throw new Error('denied')
+  })
+  await assert.rejects(denied.presets.remove(owner, 'p', created.revision), /denied/)
+  assert.equal((await open('a').presets.list(owner, signal)).length, 1)
+  await second.presets.remove(owner, 'p', created.revision)
+  await second.view.clear(scope, 'a')
+  const third = open('a')
+  assert.deepEqual(await third.presets.list(owner, signal), [])
+  assert.equal(await third.view.load(scope, 'a'), null)
+  assert.deepEqual(await third.layout.load(scope, 'a'), layout)
+  const key = Object.keys(saved).find(name => name.startsWith('view.'))
+  saved[key] = 'null'
+  await assert.rejects(open('a').view.load(scope, 'a'))
 })

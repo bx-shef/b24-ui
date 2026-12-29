@@ -89,7 +89,7 @@ const { layout, view } = createFilterStorage(window.localStorage)
 const id = 'crm-list'
 const personal = { ...scope, kind: 'personal' as const }
 const presets = createPresetStore({
-  scope, schema, titles: allowedPresetNames, allow: allowCondition,
+  filterId: id, scope, schema, titles: allowedPresetNames, allow: allowCondition,
   storage: window.localStorage
 })
 const [layoutState, viewState, templates] = await Promise.all([
@@ -102,6 +102,8 @@ const [layoutState, viewState, templates] = await Promise.all([
 await layout.save(scope, id, { visibleFields, select })
 await view.save(scope, id, { snapshot, sorting, pageSize })
 ~~~
+
+Одинаковый filterId изолирует три раздела одного фильтра от остальных в том же контексте. Для нового приложения с JS SDK см. [три хранилища через SDK](filter-sdk.md#три-хранилища-через-sdk).
 
 Пример показывает последовательность вызовов. Приложение задаёт список допустимых имён, проверку условий, сигнал отмены и данные. Источник [страницы](../playgrounds/nuxt/app/pages/filter-source.vue) показывает резервный режим, восстановление и обработку ошибок.
 

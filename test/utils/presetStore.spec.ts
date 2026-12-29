@@ -280,3 +280,25 @@ it('treats starter filters like new filters and respects a saved empty list', as
   expect(await list()).toEqual([])
   expect(initialPersonal[0]).toEqual({ ...sample, revision: 1 })
 })
+
+it('isolates namespaced presets and waits for the storage acknowledgement', async () => {
+  const { options, values } = setup()
+  const a = createPresetStore({ ...options, filterId: 'a' })
+  const b = createPresetStore({ ...options, filterId: 'b' })
+  const saved = await a.save(sample, 0)
+  expect(values.has(presetKey(personal, 'a'))).toBe(true)
+  expect(values.has(presetKey(personal))).toBe(false)
+  expect(await b.list(personal, new AbortController().signal)).toEqual([])
+  expect(() => presetKey(personal, ' ')).toThrow('invalid')
+  const denied = createPresetStore({
+    ...options, filterId: 'a',
+    storage: {
+      getItem: options.storage.getItem,
+      async setItem() {
+        throw new Error('denied')
+      }
+    }
+  })
+  await expect(denied.remove(personal, saved.id, saved.revision)).rejects.toThrow('denied')
+  expect(await a.list(personal, new AbortController().signal)).toHaveLength(1)
+})

@@ -1,7 +1,13 @@
 import type { FieldKey, FilterCondition, FilterExpression, FilterPreset, FilterScalar, FilterSchema, FilterScope, FilterValue, PresetScope, PresetStore } from '../types/filter'
 
-type StoragePort = Pick<Storage, 'getItem' | 'setItem'>
+interface StoragePort {
+  getItem(key: string): string | null
+  /** A returned promise must settle before the mutation is acknowledged. */
+  setItem(key: string, value: string): unknown
+}
 interface Options {
+  /** Omit only to keep the legacy single-filter namespace. */
+  filterId?: string
   scope: FilterScope
   schema: FilterSchema
   /** Explicit host allowlists. Never pass raw search strings or entity labels. */
@@ -19,8 +25,9 @@ function check(ok: unknown, code = 'conflict'): asserts ok {
 }
 
 /** Build the storage key for one preset scope across schema revisions so older records can be migrated. */
-export function presetKey(scope: PresetScope) {
+export function presetKey(scope: PresetScope, filterId?: string) {
   const parts = [scope.memberId, scope.install, scope.user, scope.dataset, scope.context, scope.kind]
+  if (filterId !== undefined) parts.push(filterId)
   check([...parts, scope.revision].every(v => typeof v === 'string' && v.trim()), 'invalid')
   check(['personal', 'system', 'shared'].includes(scope.kind), 'invalid')
   return 'b24.filter.' + JSON.stringify(parts)
@@ -66,7 +73,7 @@ export function createPresetStore(options: Options) {
   const { memberId, install, user, dataset, context, revision } = options.scope
   const base = { memberId, install, user, dataset, context, revision }
   const personal = { ...base, kind: 'personal' as const }
-  const key = presetKey(personal)
+  const key = presetKey(personal, options.filterId)
   const schema = copy(options.schema)
   const titles = new Set(options.titles)
   const catalog = copy(options.catalog ?? [])
@@ -157,7 +164,7 @@ export function createPresetStore(options: Options) {
   }
   async function write<T>(change: (items: FilterPreset[], next: number) => T, expectedRaw?: string): Promise<T> {
     const port = storage()
-    const commit = () => {
+    const commit = async () => {
       const raw = port.getItem(key)
       if (expectedRaw !== undefined) check(raw === expectedRaw)
       const data = decode(raw)
@@ -166,7 +173,7 @@ export function createPresetStore(options: Options) {
       const sequence = data.sequence + 1
       check(Number.isSafeInteger(sequence))
       const result = change(items, sequence)
-      port.setItem(key, JSON.stringify({ version: 1, revision, sequence, items }))
+      await port.setItem(key, JSON.stringify({ version: 1, revision, sequence, items }))
       return copy(result)
     }
     if (typeof navigator !== 'undefined' && typeof navigator.locks?.request === 'function') return navigator.locks.request(key, commit)
