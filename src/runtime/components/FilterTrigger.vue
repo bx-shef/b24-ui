@@ -172,6 +172,17 @@ function onKey(event: KeyboardEvent) {
 .filter-trigger {
   container: filter-search / inline-size;
 }
+[data-full] {
+  max-width: 448px;
+}
+[data-full][data-open="true"] {
+  max-width: 748px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-full] {
+    transition: max-width 180ms ease-out;
+  }
+}
 [data-compact] {
   display: none;
 }

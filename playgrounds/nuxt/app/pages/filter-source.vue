@@ -373,17 +373,18 @@ function move(delta: number, last = false) {
 <template>
   <FieldExample v-if="editors" />
   <section v-else data-crm class="mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
-    <div class="flex flex-wrap items-center gap-3 p-5">
+    <div class="flex items-center gap-3 p-5">
       <h1 class="sr-only">{{ title }}</h1>
       <B24Select
         aria-label="Раздел CRM"
         :items="sources"
         :model-value="scope.dataset"
-        class="w-44"
+        class="w-full"
+        :b24ui="{ root: 'w-44 min-w-0 max-w-[calc(100%-4rem)] shrink-0' }"
         :disabled="saving"
         @update:model-value="switchSource"
       />
-      <div v-if="fields.length" class="min-w-0 flex-[1_1_4rem]">
+      <div v-if="fields.length" class="min-w-0 flex-1">
         <B24FilterPanel
           :key="JSON.stringify([scope.memberId, scope.install, scope.user, scope.context, scope.dataset, scope.revision, mode])"
           inline-preset
