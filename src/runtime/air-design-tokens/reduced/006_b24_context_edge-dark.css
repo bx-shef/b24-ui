@@ -47,6 +47,7 @@
     --ui-color-bg-state-hover-default-overlay-hex: #fff;
     --ui-color-bg-state-hover-default-overlay-opacity: 20%;
     --ui-color-bg-content-inapp: #00428f;
+    --ui-color-bg-content-primary-layer: #fff;
     --ui-color-bg-content-light: #eee;
     --ui-color-accent-main-primary: #1587fa;
     --ui-color-design-filled-bg: var(--ui-color-accent-main-primary);
