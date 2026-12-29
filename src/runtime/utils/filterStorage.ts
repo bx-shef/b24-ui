@@ -1,4 +1,4 @@
-import type { FieldKey, FilterExpression, FilterGroup, FilterScope, FilterSnapshot, Query } from '../types/filter'
+import type { FieldKey, FilterExpression, FilterGroup, FilterPreset, FilterScope, FilterSnapshot, Query } from '../types/filter'
 import { labels } from './operatorCodec'
 import { validateValue } from './presetStore'
 
@@ -117,4 +117,26 @@ export function createFilterStorage(storage: Pick<Storage, 'getItem' | 'setItem'
   }
 
   return { layout: store('layout', layout), view: store('view', view) }
+}
+
+/** Resolve startup precedence before the host validates keys against the current schema. */
+export async function resolveFilterView(options: {
+  explicit?: ViewState
+  load: () => Promise<ViewState | null>
+  initial?: ViewState
+  pinned?: FilterPreset
+  defaults: ViewState
+}): Promise<ViewState> {
+  const chosen = options.explicit ?? await options.load() ?? options.initial
+  if (chosen) return view(chosen)
+  const { pinned, defaults } = options
+  if (!pinned) return view(defaults)
+  return view({
+    ...defaults,
+    snapshot: {
+      presetId: pinned.id,
+      applied: { logic: 'and', conditions: [pinned.applied] },
+      visibleFields: pinned.visibleFields
+    }
+  })
 }

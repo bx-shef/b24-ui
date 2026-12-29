@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createFilterStorage } from '../../src/runtime/utils/filterStorage'
+import { createFilterStorage, resolveFilterView } from '../../src/runtime/utils/filterStorage'
 import type { ViewState } from '../../src/runtime/utils/filterStorage'
 import { query, scope } from '../fixtures/filter'
 
@@ -112,4 +112,22 @@ it('rejects misplaced filters, invalid search and ambiguous groups instead of br
     stores.data.set(key, JSON.stringify({ version: 1, value }))
     await expect(stores.view.load(scope, 'a')).rejects.toThrow()
   }
+})
+
+it('resolves explicit, last, initial, pinned and default views in order', async () => {
+  const initial = { ...view, pageSize: 20 }
+  const defaults = { ...view, pageSize: 50 }
+  const pinned = {
+    version: 1, id: 'pin', name: 'Demo', revision: 1, scope: { ...scope, kind: 'personal' },
+    applied: query.applied, visibleFields: query.select, permissions: { edit: true, delete: true }
+  } as const
+  const load = async () => null
+  const config = { load, initial, pinned, defaults }
+  const explicit = await resolveFilterView({ ...config, explicit: view, load: () => Promise.reject(new Error('unexpected read')) })
+  expect(explicit).toEqual(view)
+  expect(await resolveFilterView({ ...config, load: async () => view })).toEqual(view)
+  expect(await resolveFilterView(config)).toEqual(initial)
+  const active = await resolveFilterView({ load, pinned, defaults })
+  expect(active.snapshot).toMatchObject({ presetId: pinned.id, applied: { logic: 'and', conditions: [pinned.applied] } })
+  expect(await resolveFilterView({ load, defaults })).toEqual(defaults)
 })

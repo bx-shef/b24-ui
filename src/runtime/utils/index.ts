@@ -650,7 +650,7 @@ export function resolveAs<T extends { root: any }>(as: any, defaults: T): T {
 }
 
 export * from './content'
-export { createFilterStorage } from './filterStorage'
+export { createFilterStorage, resolveFilterView } from './filterStorage'
 export { createPresetStore } from './presetStore'
 export type { LayoutState, LayoutStore, ViewState, ViewStore } from './filterStorage'
 export type { PresetStore, PresetScope, FilterPreset, FilterScope } from '../types/filter'
