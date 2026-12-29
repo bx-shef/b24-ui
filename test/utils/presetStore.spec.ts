@@ -208,3 +208,21 @@ it('requires Web Locks for localStorage mutations but still permits reads and is
     vi.unstubAllGlobals()
   }
 })
+
+it('treats starter filters like new filters and respects a saved empty list', async () => {
+  const { options } = setup()
+  const initialPersonal = [{ ...sample, revision: 1 }]
+  const open = () => createPresetStore({ ...options, initialPersonal })
+  const list = () => open().list(personal, new AbortController().signal)
+  const store = open()
+  await store.save({ ...sample, id: 'new', name: 'Copy' }, 0)
+  await store.layout(await list(), { id: sample.id, index: 1 })
+  const [created, starter] = await list()
+  expect([created!.id, starter!.id]).toEqual(['new', sample.id])
+  const edited = await store.save({ ...starter!, pinned: true }, starter!.revision)
+  expect(edited.pinned).toBe(true)
+  await store.remove(personal, edited.id, edited.revision)
+  await store.remove(personal, created!.id, created!.revision)
+  expect(await list()).toEqual([])
+  expect(initialPersonal[0]).toEqual({ ...sample, revision: 1 })
+})

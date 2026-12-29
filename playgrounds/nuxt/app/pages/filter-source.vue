@@ -111,37 +111,35 @@ const personalScope = computed(() => ({ ...scope.value, kind: 'personal' as cons
 const stages = [
   ['NEW', 'Сделки в работе'], ['WON', 'Выигранные сделки'], ['LOSE', 'Проигранные сделки']
 ] as const
-const dealSystem: FilterPreset[] = stages.map(([stage, name]) => ({
-  version: 1, id: stage, name, revision: 1, scope: { ...dealScope, kind: 'system' },
-  permissions: { edit: false, delete: false }, visibleFields: [...dealFields, 'crm.deal.stageSemanticId'],
+const dealInitial: FilterPreset[] = stages.map(([stage, name]) => ({
+  version: 1, id: stage, name, revision: 1, scope: { ...dealScope, kind: 'personal' },
+  permissions: { edit: true, delete: true }, visibleFields: [...dealFields, 'crm.deal.stageSemanticId'],
   applied: { logic: 'and', conditions: [{ field: 'crm.deal.stageSemanticId', operator: 'in', value: [stage === 'NEW' ? 'P' : stage === 'WON' ? 'S' : 'F'] }] }
 }))
-const companySystem: FilterPreset[] = [['CUSTOMER', 'Клиенты'], ['SUPPLIER', 'Поставщики']].map(([id, name]) => ({
-  version: 1, id: id!, name: name!, revision: 1, scope: { ...companyScope, kind: 'system' },
-  permissions: { edit: false, delete: false }, visibleFields: companyFields,
+const companyInitial: FilterPreset[] = [['CUSTOMER', 'Клиенты'], ['SUPPLIER', 'Поставщики']].map(([id, name]) => ({
+  version: 1, id: id!, name: name!, revision: 1, scope: { ...companyScope, kind: 'personal' },
+  permissions: { edit: true, delete: true }, visibleFields: companyFields,
   applied: { logic: 'and', conditions: [{ field: 'crm.company.companyType', operator: 'in', value: [id!] }] }
 }))
-const system = computed(() => deals.value ? dealSystem : companySystem)
+dealInitial.push({
+  version: 1, id: 'large', name: 'Крупные сделки', revision: 1, scope: { ...dealScope, kind: 'personal' },
+  visibleFields: dealFields, pinned: true, permissions: { edit: true, delete: true },
+  applied: { logic: 'and', conditions: [{ field: 'crm.deal.opportunity', operator: '>=', value: 1000 }] }
+})
+const initial = computed(() => deals.value ? dealInitial : companyInitial)
 const personalByDataset = shallowRef<Record<string, FilterPreset[]>>({})
-const personal = computed(() => personalByDataset.value[scope.value.dataset] ?? [])
+const presets = computed(() => personalByDataset.value[scope.value.dataset] ?? initial.value)
 const saved = shallowRef<FilterPreset>()
 const saving = ref(false)
 const presetError = ref('')
 const editing = shallowRef<{ preset: FilterPreset, previous: FilterSnapshot }>()
 const editName = ref('')
-const names = new Set(['Мой фильтр', 'Проверка', 'Крупные сделки', ...[...dealSystem, ...companySystem].map(p => p.name)])
-const presets = computed(() => [
-  ...system.value.map((p) => {
-    const custom = personal.value.find(item => item.id === 'system-' + p.id)
-    return custom ? { ...p, name: custom.name, revision: custom.revision, applied: custom.applied, visibleFields: custom.visibleFields } : p
-  }),
-  ...personal.value.filter(p => !p.id.startsWith('system-'))
-])
+const names = new Set(['Мой фильтр', 'Проверка', 'Крупные сделки', ...[...dealInitial, ...companyInitial].map(p => p.name)])
 const memory = new Map<string, string>()
 function presetStore() {
   const key = scope.value.dataset
   return createPresetStore({
-    scope: scope.value, schema: schema.value, catalog: system.value,
+    scope: scope.value, schema: schema.value, initialPersonal: initial.value,
     titles: [...names],
     storage: { getItem: () => memory.get(key) ?? null, setItem: (_, value) => { memory.set(key, value) } },
     allow: ({ field, value }) => {
@@ -164,9 +162,11 @@ async function editPresets(change?: (store: ReturnType<typeof presetStore>) => P
   presetError.value = ''
   try {
     const store = presetStore()
+    const owner = personalScope.value
     await change?.(store)
-    const items = await store.list(personalScope.value, new AbortController().signal)
-    personalByDataset.value = { ...personalByDataset.value, [scope.value.dataset]: items }
+    const items = await store.list(owner, new AbortController().signal)
+    personalByDataset.value = { ...personalByDataset.value, [owner.dataset]: items }
+    if (owner.dataset !== scope.value.dataset) return
     saved.value = items.find(item => item.id === saved.value?.id)
   } catch {
     presetError.value = 'Проверьте название и условия.'
@@ -175,8 +175,20 @@ async function editPresets(change?: (store: ReturnType<typeof presetStore>) => P
   }
 }
 function movePreset(preset: FilterPreset, index: number) {
-  const target = personal.value.filter(item => !item.id.startsWith('system-'))[index]
-  if (target) void editPresets(store => store.layout(personal.value, { id: preset.id, index: personal.value.indexOf(target) }))
+  void editPresets(store => store.layout(presets.value, { id: preset.id, index }))
+}
+async function removePreset(preset: FilterPreset, draft: FilterSnapshot, detach: () => void) {
+  if (saving.value) return
+  await editPresets(store => store.remove(preset.scope, preset.id, preset.revision))
+  if (presetError.value || scope.value.dataset !== preset.scope.dataset) return
+  if (applied.value.presetId === preset.id) {
+    const { applied: group, summary, visibleFields, search } = applied.value
+    apply({
+      applied: { logic: 'and', conditions: group.conditions.slice(1) },
+      summary: { tokens: summary.tokens.filter(t => t.kind !== 'preset') },
+      visibleFields, search
+    })
+  } else if (draft.presetId === preset.id) detach()
 }
 function savePreset(preset: FilterPreset, revision: number) {
   names.add(preset.name)
@@ -196,17 +208,11 @@ async function updatePreset(draft: FilterSnapshot, select: (p: FilterPreset) => 
   const original = editing.value?.preset
   const name = editName.value.trim()
   if (!original || !name || saving.value) return
-  const catalog = original.scope.kind === 'system'
-  const id = catalog ? 'system-' + original.id : original.id
-  const existing = personal.value.find(p => p.id === id)
-  const revision = existing?.revision ?? 0
-  if ((!catalog && !original.permissions.edit) || (existing && original.revision !== revision)) return
+  if (!original.permissions.edit) return
   names.add(name)
   await editPresets(store => store.save({
-    ...original, id, name, revision, scope: personalScope.value,
-    permissions: { edit: true, delete: catalog ? false : original.permissions.delete },
-    applied: draft.applied, visibleFields: draft.visibleFields
-  }, revision))
+    ...original, name, applied: draft.applied, visibleFields: draft.visibleFields
+  }, original.revision))
   if (presetError.value || editing.value?.preset !== original) return
   const updated = presets.value.find(p => p.id === original.id)
   if (updated) selectPreset(updated, select)
@@ -311,13 +317,6 @@ onMounted(() => {
       const metadata = await provider.getSchema(scope.value.dataset, controller.signal)
       if (controller.signal.aborted) return
       fields.value = decorate(metadata.fields)
-      if (deals.value && !memory.has(scope.value.dataset) && !saving.value) {
-        savePreset({
-          version: 1, id: 'large', name: 'Крупные сделки', revision: 0, scope: personalScope.value,
-          visibleFields: dealFields, pinned: true, permissions: { edit: true, delete: true },
-          applied: { logic: 'and', conditions: [{ field: 'crm.deal.opportunity', operator: '>=', value: 1000 }] }
-        }, 0)
-      }
       if (!result.data.items.length && query.value.pageIndex > 0) {
         end.value = true
         move(-1, true)
@@ -367,7 +366,7 @@ function move(delta: number, last = false) {
           @apply="apply"
           @cancel="cancelPreset"
         >
-          <template #presets="{ draft, select, replace, invalid, persistedPreset }">
+          <template #presets="{ draft, select, replace, invalid, persistedPreset, detachPreset }">
             <div class="flex min-h-full flex-col">
               <div v-if="editing" class="flex flex-col gap-3">
                 <B24Input v-model="editName" aria-label="Название фильтра" placeholder="Название фильтра" :disabled="saving" />
@@ -394,9 +393,9 @@ function move(delta: number, last = false) {
                 :error="presetError"
                 @select="selectPreset($event, select)"
                 @save="savePreset"
-                @remove="p => editPresets(store => store.remove(p.scope, p.id, p.revision))"
+                @remove="p => removePreset(p, draft, detachPreset)"
                 @move="movePreset"
-                @restore="editPresets(store => store.layout(personal))"
+                @restore="editPresets(store => store.layout(presets))"
                 @reload="editPresets()"
               />
             </div>

@@ -8,6 +8,8 @@ interface Options {
   titles: readonly string[]
   allow: (condition: FilterCondition) => boolean
   catalog?: FilterPreset[]
+  /** Editable starter rows used only when this scope has never been saved. */
+  initialPersonal?: readonly FilterPreset[]
   /** Custom ports must be single-writer or provide their own coordination. */
   storage?: StoragePort
 }
@@ -67,6 +69,7 @@ export function createPresetStore(options: Options) {
   const schema = copy(options.schema)
   const titles = new Set(options.titles)
   const catalog = copy(options.catalog ?? [])
+  const initial = copy(options.initialPersonal ?? [])
   check(schema.version === 1 && schema.datasetId === dataset && schema.revision === revision)
 
   const catalogIds = new Set(catalog.map(p => p.id))
@@ -124,8 +127,9 @@ export function createPresetStore(options: Options) {
     }
   }
   function decode(raw: string | null) {
-    if (raw === null) return { revision, items: [] as FilterPreset[], sequence: 0 }
-    const data = JSON.parse(raw)
+    const data = raw === null
+      ? { version: 1, revision, items: copy(initial) }
+      : JSON.parse(raw)
     check(data.version === 1 && typeof data.revision === 'string' && Array.isArray(data.items))
     const items = data.items as FilterPreset[]
     check(new Set(items.map(p => p.id)).size === items.length)

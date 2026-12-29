@@ -33,6 +33,11 @@ const target = ref<FilterPreset>()
 const name = ref('')
 const managing = ref(false)
 const dragged = ref<string>()
+const over = ref<string>()
+function endDrag() {
+  dragged.value = undefined
+  over.value = undefined
+}
 const blocked = computed(() => props.loading || props.disabled || !!props.error)
 function matchesScope(p: FilterPreset) {
   const { memberId, install, user, context, dataset, revision } = props.scope
@@ -41,6 +46,7 @@ function matchesScope(p: FilterPreset) {
 }
 const scoped = computed(() => props.items.filter(matchesScope))
 const personal = computed(() => scoped.value.filter(p => p.scope.kind === 'personal'))
+const dragIndex = computed(() => personal.value.findIndex(p => p.id === dragged.value))
 const kinds = { system: 'Системные', personal: 'Личные', shared: 'Общие' }
 const groups = computed(() => Object.entries(kinds).map(([kind, title]) => ({
   title, items: scoped.value.filter(p => p.scope.kind === kind)
@@ -63,7 +69,7 @@ watch(() => {
   const { memberId, install, user, dataset, context, kind, revision } = props.scope
   return [memberId, install, user, dataset, context, kind, revision]
 }, () => {
-  dragged.value = undefined
+  endDrag()
   managing.value = false
   close()
 })
@@ -102,7 +108,7 @@ function move(p: FilterPreset, index: number) {
 }
 function drop(index: number) {
   const source = personal.value.find(p => p.id === dragged.value)
-  dragged.value = undefined
+  endDrag()
   if (source) move(source, index)
 }
 function canEdit(p: FilterPreset) {
@@ -144,17 +150,22 @@ function confirm() {
     <p v-if="!error && selected?.permissions.edit && !current" role="alert">
       Версия фильтра не подтверждена. Сохраните копию или выберите фильтр заново.
     </p>
-    <div v-for="group in groups" :key="group.title" data-slot="group">
+    <div v-for="group in groups" :key="group.title" data-slot="group" :class="{ '-ms-4 -me-3': managing && editPreset }">
       <h3 class="sr-only">{{ group.title }}</h3>
       <div
         v-for="(p, index) in group.items"
         :key="p.id"
         data-slot="row"
-        class="flex min-w-0 flex-wrap items-center gap-1"
+        class="flex min-w-0 items-center gap-0.5"
+        :class="{
+          'opacity-50': dragged === p.id,
+          'border-t-2 border-(--ui-color-accent-main-primary)': dragged && over === p.id && dragIndex > index,
+          'border-b-2 border-(--ui-color-accent-main-primary)': dragged && over === p.id && dragIndex < index
+        }"
         :draggable="p.scope.kind === 'personal' && p.permissions.edit && !blocked && !mode"
         @dragstart="dragged = p.id"
-        @dragend="dragged = undefined"
-        @dragover.prevent
+        @dragend="endDrag"
+        @dragover.prevent="over = dragged && p.scope.kind === 'personal' ? p.id : undefined"
         @drop.prevent="p.scope.kind === 'personal' && drop(index)"
         @keydown.alt.up.stop.prevent="move(p, index - 1)"
         @keydown.alt.down.stop.prevent="move(p, index + 1)"
@@ -163,8 +174,8 @@ function confirm() {
         <B24Button
           size="lg"
           class="min-w-0 flex-1"
-          :class="{ 'basis-16': managing }"
-          :b24ui="{ baseLine: 'justify-start px-2' }"
+          :class="{ 'basis-0': managing }"
+          :b24ui="{ baseLine: managing ? 'justify-start px-0.5' : 'justify-start px-2' }"
           :color="draft.presetId === p.id ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
           :aria-pressed="draft.presetId === p.id"
           :title="p.name"
@@ -188,19 +199,19 @@ function confirm() {
           :disabled="blocked || !!mode"
           @click="choose(p)"
         />
-        <div v-if="managing && p.scope.kind === 'personal'" class="ms-auto flex flex-wrap items-center">
+        <div v-if="managing && p.scope.kind === 'personal'" class="ms-auto flex shrink-0 items-center">
           <B24Button
-            size="sm"
-            :color="p.isDefault ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
+            size="xs"
+            :color="p.pinned ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
             :icon="builtInIcons.pin"
-            :aria-pressed="!!p.isDefault"
-            :aria-label="'По умолчанию · ' + p.name"
-            :title="p.isDefault ? 'Снять выбор по умолчанию' : 'Выбрать по умолчанию'"
+            :aria-pressed="!!p.pinned"
+            :aria-label="(p.pinned ? 'Открепить ' : 'Закрепить ') + p.name"
+            :title="p.pinned ? 'Открепить' : 'Закрепить'"
             :disabled="blocked || !!mode || !p.permissions.edit"
-            @click="save({ ...p, isDefault: !p.isDefault })"
+            @click="save({ ...p, pinned: !p.pinned })"
           />
           <B24Button
-            size="sm"
+            size="xs"
             color="air-tertiary-no-accent"
             :icon="icons.edit"
             :title="editPreset ? 'Изменить фильтр' : 'Изменить название фильтра'"
@@ -209,16 +220,16 @@ function confirm() {
             @click="editPreset ? choose(p) : begin('rename', p)"
           />
           <B24Button
-            size="sm"
+            size="xs"
             color="air-tertiary-no-accent"
-            :icon="icons.trash"
+            :icon="icons.close"
             title="Удалить фильтр"
             :aria-label="'Удалить ' + p.name"
             :disabled="blocked || !!mode || !p.permissions.delete"
             @click="begin('delete', p)"
           />
-          <B24DropdownMenu :items="actions(p, index)">
-            <B24Button size="sm" color="air-tertiary" :icon="icons.MoreMIcon" :aria-label="'Настроить ' + p.name" :disabled="blocked || !!mode" />
+          <B24DropdownMenu v-if="!editPreset" :items="actions(p, index)">
+            <B24Button size="xs" color="air-tertiary" :icon="icons.MoreMIcon" :aria-label="'Настроить ' + p.name" :disabled="blocked || !!mode" />
           </B24DropdownMenu>
         </div>
       </div>
@@ -282,7 +293,7 @@ function confirm() {
     <B24Modal
       :open="mode === 'delete' || mode === 'restore'"
       :title="target ? 'Удалить фильтр «' + target.name + '»?' : 'Вернуть исходный порядок?'"
-      :description="error || (target ? 'Восстановить фильтр будет нельзя.' : 'Личные фильтры будут отсортированы по названию. Закрепление и выбор по умолчанию будут сняты.')"
+      :description="error || (target ? 'Восстановить фильтр будет нельзя.' : 'Фильтры будут отсортированы по названию. Закрепление и выбор по умолчанию будут сняты.')"
       :confirm="{ label: target ? 'Удалить' : 'Восстановить', cancel: 'Отмена', warning: !!target, loading, disabled: blocked }"
       @update:open="value => !value && close()"
       @confirm="confirm"
