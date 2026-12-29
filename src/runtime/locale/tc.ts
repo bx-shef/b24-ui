@@ -184,6 +184,33 @@ export default defineLocale<Messages>({
         openIn: '在 {name} 中開啟'
       }
     },
+    chatApproval: {
+      approve: '核准',
+      reject: '拒絕',
+      approved: '已核准',
+      rejected: '已拒絕',
+      expired: '已逾時',
+      invalid: '需要審核',
+      pending: '等待中',
+      running: '進行中',
+      success: '已完成',
+      error: '失敗',
+      before: '之前',
+      after: '之後'
+    },
+    chatFindBar: {
+      search: '在對話中搜尋',
+      previous: '上一個相符項目',
+      next: '下一個相符項目',
+      close: '關閉搜尋',
+      noMatches: '沒有相符項目'
+    },
+    copyButton: {
+      copy: '複製',
+      copied: '已複製',
+      error: '複製失敗',
+      unavailable: '剪貼簿無法使用'
+    },
     chatAsk: {
       custom: '其他回答',
       send: '提交回答',

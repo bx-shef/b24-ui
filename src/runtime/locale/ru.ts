@@ -184,6 +184,33 @@ export default defineLocale<Messages>({
         openIn: 'Открыть в {name}'
       }
     },
+    chatApproval: {
+      approve: 'Подтвердить',
+      reject: 'Отклонить',
+      approved: 'Подтверждено',
+      rejected: 'Отклонено',
+      expired: 'Время истекло',
+      invalid: 'Требуется проверка',
+      pending: 'Ожидает',
+      running: 'Выполняется',
+      success: 'Выполнено',
+      error: 'Ошибка',
+      before: 'Было',
+      after: 'Станет'
+    },
+    chatFindBar: {
+      search: 'Найти в переписке',
+      previous: 'Предыдущее совпадение',
+      next: 'Следующее совпадение',
+      close: 'Закрыть поиск',
+      noMatches: 'Нет совпадений'
+    },
+    copyButton: {
+      copy: 'Копировать',
+      copied: 'Скопировано',
+      error: 'Не удалось скопировать',
+      unavailable: 'Буфер обмена недоступен'
+    },
     chatAsk: {
       custom: 'Свой вариант',
       send: 'Ответить',

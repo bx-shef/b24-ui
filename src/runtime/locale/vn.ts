@@ -184,6 +184,33 @@ export default defineLocale<Messages>({
         openIn: 'Mở trong {name}'
       }
     },
+    chatApproval: {
+      approve: 'Duyệt',
+      reject: 'Từ chối',
+      approved: 'Đã duyệt',
+      rejected: 'Đã từ chối',
+      expired: 'Hết giờ',
+      invalid: 'Cần kiểm tra',
+      pending: 'Đang chờ',
+      running: 'Đang xử lý',
+      success: 'Hoàn tất',
+      error: 'Lỗi',
+      before: 'Trước',
+      after: 'Sau'
+    },
+    chatFindBar: {
+      search: 'Tìm trong hội thoại',
+      previous: 'Kết quả trước',
+      next: 'Kết quả tiếp',
+      close: 'Đóng tìm kiếm',
+      noMatches: 'Không có kết quả'
+    },
+    copyButton: {
+      copy: 'Sao chép',
+      copied: 'Đã sao chép',
+      error: 'Không thể sao chép',
+      unavailable: 'Không có bộ nhớ tạm'
+    },
     chatAsk: {
       custom: 'Câu trả lời khác',
       send: 'Gửi câu trả lời',

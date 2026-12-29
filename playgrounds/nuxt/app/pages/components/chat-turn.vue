@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { ChatTurnStatus, ChatTurnStep } from '@bxshefby/b24ui-nuxt'
+import ApprovalDemo from '../../components/ApprovalDemo.vue'
+import FindDemo from '../../components/FindDemo.vue'
+import CopyDemo from '../../components/CopyDemo.vue'
+import PartsDemo from '../../components/PartsDemo.vue'
+import FunnelDemo from '../../components/FunnelDemo.vue'
 import AskDemo from '../../components/AskDemo.vue'
 
-const ask = ref(false)
+const demo = ref('')
 const pending = ref(false)
 const waiting = ref(true)
 function start() {
@@ -30,7 +35,7 @@ function change(next: ChatTurnStatus) {
 }
 
 function switchDemo() {
-  ask.value = false
+  demo.value = ''
   pending.value = !pending.value
   if (pending.value) start()
   else change('running')
@@ -49,9 +54,21 @@ const steps = computed<ChatTurnStep[]>(() => [
         :label="pending ? 'Show ChatTurn' : 'Show ChatPending'"
         @click="switchDemo"
       />
-      <B24Button :label="ask ? 'Back' : 'Show ChatAsk'" @click="ask = !ask" />
+      <B24Button
+        v-for="item in ['Ask', 'Approval', 'Find', 'Copy', 'Parts', 'Funnel']"
+        :key="item"
+        :label="item"
+        :aria-pressed="demo === item"
+        :color="demo === item ? 'air-primary' : 'air-secondary-no-accent'"
+        @click="demo = demo === item ? '' : item"
+      />
     </div>
-    <AskDemo v-if="ask" />
+    <AskDemo v-if="demo === 'Ask'" />
+    <ApprovalDemo v-else-if="demo === 'Approval'" />
+    <FindDemo v-else-if="demo === 'Find'" />
+    <CopyDemo v-else-if="demo === 'Copy'" />
+    <PartsDemo v-else-if="demo === 'Parts'" />
+    <FunnelDemo v-else-if="demo === 'Funnel'" />
     <section v-else-if="pending" class="grid w-full max-w-lg min-w-0 mx-auto gap-5 p-2" data-demo="pending">
       <div class="justify-self-end rounded-2xl bg-elevated px-4 py-3 text-sm">Summarize this month’s sales.</div>
       <B24ChatPending v-if="waiting" label="Looking up sales" :metadata="{ startedAt }" stoppable @stop="waiting = false">

@@ -187,6 +187,33 @@ export type Messages = {
       openIn: string
     }
   }
+  chatApproval?: {
+    approve: string
+    reject: string
+    approved: string
+    rejected: string
+    expired: string
+    invalid: string
+    pending: string
+    running: string
+    success: string
+    error: string
+    before: string
+    after: string
+  }
+  chatFindBar?: {
+    search: string
+    previous: string
+    next: string
+    close: string
+    noMatches: string
+  }
+  copyButton?: {
+    copy: string
+    copied: string
+    error: string
+    unavailable: string
+  }
   chatAsk?: {
     custom: string
     send: string
