@@ -60,11 +60,12 @@ function reset(defaults = false) {
 }
 
 // A change of selection context discards the previous draft, including search.
-watch([open, () => props.mode, () => props.flat, () => props.fields, () => props.modelValue], () => {
+function resetDraft() {
   hiddenGroups.value.clear()
   search.value = ''
   reset()
-}, { immediate: true, deep: true })
+}
+watch([open, () => props.mode, () => props.flat, () => props.fields, () => props.modelValue], resetDraft, { immediate: true, deep: true })
 
 const results = computed(() => {
   const term = props.searchable ? search.value.trim().toLowerCase() : ''
@@ -220,9 +221,15 @@ function apply() {
             @update:model-value="set(results, $event === true)"
           />
         </div>
-        <div class="order-last flex flex-wrap justify-end gap-1 min-[700px]:order-none min-[700px]:col-start-2">
-          <B24Button class="rounded min-[700px]:h-10 min-[700px]:min-w-29 min-[700px]:text-xs min-[700px]:uppercase" color="air-primary" label="Применить" :disabled="blocked" @click="apply" />
-          <B24Button class="min-[700px]:h-10 min-[700px]:text-xs min-[700px]:uppercase" label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
+        <div class="order-last flex flex-wrap justify-center gap-2 max-[699px]:w-full min-[700px]:order-none min-[700px]:col-start-2">
+          <template v-if="props.mode === 'filter'">
+            <B24Button label="Найти" :icon="icons.search" size="lg" color="air-primary" :disabled="blocked" @click="apply" />
+            <B24Button label="Сбросить" size="lg" color="air-tertiary-no-accent" :disabled="blocked" @click="resetDraft" />
+          </template>
+          <template v-else>
+            <B24Button label="Применить" size="lg" color="air-primary" :disabled="blocked" @click="apply" />
+            <B24Button label="Отмена" size="lg" color="air-tertiary-no-accent" @click="open = false" />
+          </template>
         </div>
         <B24Button
           v-if="!props.error && !props.loading && catalog.length"
