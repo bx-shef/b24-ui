@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: '{name} ішінде ашу'
       }
     },
+    chatAsk: {
+      custom: 'Басқа жауап',
+      send: 'Жауап беру',
+      skip: 'Өткізу',
+      skipped: 'Өткізілді',
+      answered: 'Жауап берілді',
+      expired: 'Уақыт аяқталды'
+    },
     chatTurn: {
       pending: 'Жауап күтілуде',
       running: 'Орындалуда',

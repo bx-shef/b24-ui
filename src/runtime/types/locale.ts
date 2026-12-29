@@ -187,6 +187,14 @@ export type Messages = {
       openIn: string
     }
   }
+  chatAsk?: {
+    custom: string
+    send: string
+    skip: string
+    skipped: string
+    answered: string
+    expired: string
+  }
   chatTurn?: {
     pending: string
     running: string

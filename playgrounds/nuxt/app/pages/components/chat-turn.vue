@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { ChatTurnStatus, ChatTurnStep } from '@bxshefby/b24ui-nuxt'
+import AskDemo from '../../components/AskDemo.vue'
 
+const ask = ref(false)
 const pending = ref(false)
 const waiting = ref(true)
 function start() {
@@ -28,6 +30,7 @@ function change(next: ChatTurnStatus) {
 }
 
 function switchDemo() {
+  ask.value = false
   pending.value = !pending.value
   if (pending.value) start()
   else change('running')
@@ -41,13 +44,15 @@ const steps = computed<ChatTurnStep[]>(() => [
 
 <template>
   <PlaygroundPage>
-    <div class="w-full flex justify-center">
+    <div class="w-full flex flex-wrap gap-2 justify-center">
       <B24Button
         :label="pending ? 'Show ChatTurn' : 'Show ChatPending'"
         @click="switchDemo"
       />
+      <B24Button :label="ask ? 'Back' : 'Show ChatAsk'" @click="ask = !ask" />
     </div>
-    <section v-if="pending" class="grid w-full max-w-lg min-w-0 mx-auto gap-5 p-2" data-demo="pending">
+    <AskDemo v-if="ask" />
+    <section v-else-if="pending" class="grid w-full max-w-lg min-w-0 mx-auto gap-5 p-2" data-demo="pending">
       <div class="justify-self-end rounded-2xl bg-elevated px-4 py-3 text-sm">Summarize this month’s sales.</div>
       <B24ChatPending v-if="waiting" label="Looking up sales" :metadata="{ startedAt }" stoppable @stop="waiting = false">
         <template #leading>

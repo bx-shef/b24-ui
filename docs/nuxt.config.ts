@@ -197,6 +197,7 @@ const pages = [
   '/docs/components/chat-prompt/',
   '/docs/components/chat-prompt-submit/',
   '/docs/components/chat-reasoning/',
+  '/docs/components/chat-ask/',
   '/docs/components/chat-pending/',
   '/docs/components/chat-turn/',
   '/docs/components/chat-shimmer/',

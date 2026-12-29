@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: '{name} में खोलें'
       }
     },
+    chatAsk: {
+      custom: 'अन्य उत्तर',
+      send: 'उत्तर भेजें',
+      skip: 'छोड़ें',
+      skipped: 'छोड़ा गया',
+      answered: 'उत्तर दिया गया',
+      expired: 'समय समाप्त'
+    },
     chatTurn: {
       pending: 'उत्तर की प्रतीक्षा है',
       running: 'जारी है',
