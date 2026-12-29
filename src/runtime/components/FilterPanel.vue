@@ -150,6 +150,7 @@ onBeforeUnmount(() => stopDrag())
       @update:open="toggle"
       @clear="panel.clear"
       @remove="panel.remove"
+      @remove-group="panel.remove"
       @submit="panel.apply"
     />
   </div>

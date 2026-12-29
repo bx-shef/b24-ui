@@ -174,18 +174,22 @@ export function useFilterPanel(props: {
     delete snapshot.presetId
     snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
   }
-  function remove(token: FilterToken) {
+  function remove(selection: FilterToken | FilterToken[]) {
     if (commitBlocked()) return
     // A chip edits the applied snapshot, never implicitly submits an unrelated draft.
     const snapshot = copy(applied.value)
-    if (token.kind === 'preset') {
-      if (snapshot.presetId !== token.id) return
-      if (!snapshot.applied.conditions[0] || !('conditions' in snapshot.applied.conditions[0])) return
-      snapshot.applied.conditions.shift()
-      delete snapshot.presetId
-      snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
-    } else if (token.field) removeField(snapshot, token.field)
-    else return
+    const tokens = Array.isArray(selection) ? selection : [selection]
+    if (!tokens.length) return
+    for (const token of tokens) {
+      if (token.kind === 'preset') {
+        if (snapshot.presetId !== token.id) return
+        if (!snapshot.applied.conditions[0] || !('conditions' in snapshot.applied.conditions[0])) return
+        snapshot.applied.conditions.shift()
+        delete snapshot.presetId
+        snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
+      } else if (token.field) removeField(snapshot, token.field)
+      else return
+    }
     if (!validSnapshot(snapshot)) return
     replace(snapshot)
     apply()

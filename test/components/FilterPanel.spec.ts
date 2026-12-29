@@ -243,3 +243,21 @@ it('drops transient editor errors when a field is hidden', () => {
   panel.setFields(['crm.deal.title'])
   expect(panel.invalid.value).toBe(false)
 })
+
+it('removes grouped conditions in a single commit while preserving the preset, first condition and search', () => {
+  const { modelValue, persistedPreset, panel, commit } = setup()
+  panel.select(persistedPreset)
+  panel.update('crm.deal.title', { field: 'crm.deal.title', operator: '=', value: 'QA' })
+  panel.update('crm.deal.UF_CRM_QA_FLAG', { field: 'crm.deal.UF_CRM_QA_FLAG', operator: '=', value: false })
+  panel.search.value = 'текст'
+  panel.update('crm.deal.id', { field: 'crm.deal.id', operator: '=', value: 42 })
+  Object.assign(modelValue, panel.draft.value)
+  const tokens = modelValue.summary.tokens
+  expect(tokens).toHaveLength(4)
+  panel.remove(tokens.slice(2))
+  expect(commit).toHaveBeenCalledTimes(1)
+  expect(commit.mock.calls[0]![0]).toMatchObject({
+    search: 'текст', presetId: persistedPreset.id, summary: { tokens: tokens.slice(0, 2) },
+    applied: { conditions: modelValue.applied.conditions.slice(0, 2) }
+  })
+})

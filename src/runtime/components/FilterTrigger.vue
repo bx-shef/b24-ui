@@ -22,11 +22,15 @@ const emit = defineEmits<{
   'update:open': [open: boolean]
   'update:search': [search: string]
   'remove': [token: FilterToken]
+  'removeGroup': [tokens: FilterToken[]]
   'clear': []
   'submit': []
 }>()
 const root = ref<HTMLElement>()
 const count = computed(() => props.summary.tokens.length)
+const visible = computed(() => props.summary.tokens.slice(0, 2))
+const remaining = computed(() => props.summary.tokens.slice(2))
+const details = computed(() => remaining.value.map(token => token.label).join('\n'))
 const busy = computed(() => props.disabled || props.loading)
 function focus() {
   const compact = root.value?.querySelector<HTMLButtonElement>('[data-compact] button')
@@ -75,12 +79,12 @@ function onKey(event: KeyboardEvent) {
     <div
       data-full
       :data-open="open"
-      class="style-blurred-bg-input flex min-w-0 flex-wrap items-center gap-1 rounded-(--ui-border-radius-md) px-1 ring ring-inset ring-(--ui-color-design-outline-stroke) focus-within:ring-2 focus-within:ring-(--ui-color-design-outline-focused-stroke)"
+      class="style-blurred-bg-input flex min-w-0 flex-nowrap items-center gap-1 rounded-(--ui-border-radius-md) px-1 ring ring-inset ring-(--ui-color-design-outline-stroke) focus-within:ring-2 focus-within:ring-(--ui-color-design-outline-focused-stroke)"
     >
       <B24Button
-        v-for="token in summary.tokens"
+        v-for="token in visible"
         :key="token.id"
-        class="my-0.5 max-w-full min-w-0"
+        class="my-0.5 max-w-full min-w-0 shrink!"
         size="sm"
         color="air-secondary"
         :title="token.label"
@@ -91,11 +95,33 @@ function onKey(event: KeyboardEvent) {
       >
         <span class="truncate">{{ token.label }}</span>
       </B24Button>
+      <div v-if="remaining.length" data-overflow class="flex shrink-0 items-center gap-0">
+        <B24Button
+          size="sm"
+          color="air-secondary"
+          class="rounded-e-none pe-1"
+          :title="details"
+          :label="'и ещё ' + remaining.length"
+          aria-haspopup="dialog"
+          :aria-expanded="open"
+          :disabled="busy"
+          @click="emit('update:open', true)"
+        />
+        <B24Button
+          size="sm"
+          color="air-secondary"
+          class="rounded-s-none px-1"
+          :icon="icons.close"
+          :aria-label="removeLabel + ' остальные условия (' + remaining.length + ')'"
+          :disabled="busy"
+          @click="emit('removeGroup', remaining); nextTick(focus)"
+        />
+      </div>
       <B24Input
-        class="min-w-0 flex-[1_1_7rem]"
+        class="min-w-[min(28cqw,9rem)] flex-1"
         no-border
         :model-value="search"
-        :placeholder="label"
+        :placeholder="remaining.length && label === 'Фильтр и поиск' ? 'Поиск' : label"
         :aria-label="label"
         aria-haspopup="dialog"
         :aria-expanded="open"
