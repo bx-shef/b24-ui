@@ -2,14 +2,16 @@ import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import { chromium } from 'playwright-core'
+import { scanPage } from '../../skills/b24-ui-design-review/scripts/scan.mjs'
 import { bundle, root } from './build.mjs'
 import { cases, checkCase } from './cases/check.mjs'
 
 const args = process.argv.slice(2)
 const local = args[0] === '--local'
-const examples = args.length === 1 && args[0] === '--cases'
+const scan = args.length === 1 && args[0] === '--scan'
+const examples = scan || (args.length === 1 && args[0] === '--cases')
 if (!examples && args.length && (!local || ![1, 3].includes(args.length))) {
-  throw new Error('Usage: node test/air-visual/run.mjs [--cases | --local [WIDTH HEIGHT]]')
+  throw new Error('Usage: node test/air-visual/run.mjs [--scan | --cases | --local [WIDTH HEIGHT]]')
 }
 const width = Number(args[1] ?? 1280)
 const height = Number(args[2] ?? 832)
@@ -164,7 +166,14 @@ async function run(browser, assets, dir, mobile, sample) {
       if (msg.type() === 'error') errors.push(msg.text())
     })
     const shots = {}
+    let inspection
+    let target
     const screenshot = async (state) => {
+      if (scan && (state === 'before' || state === 'dialog')) {
+        inspection = await scanPage(page, dir, name + '-scan')
+        const names = { V1: 'Сохранить', V2: 'Создать приложение', V3: 'Расшифровка' }
+        target = sample.broken && await page.getByRole('button', { name: names[sample.id], exact: true }).boundingBox()
+      }
       const file = name + '-' + state + '.png'
       shots[file] = await capture(page, viewport, join(dir, file))
       assert.equal(shots[file].touch, mobile)
@@ -179,43 +188,66 @@ async function run(browser, assets, dir, mobile, sample) {
     else if (local) await screenshot('local')
     else checks = await checkDialog(page, mobile, screenshot)
     assert.deepEqual(errors, [])
-    return { name, expected: sample?.expected, shots, checks }
+    if (scan) {
+      assert(inspection?.frames.length && !inspection.incomplete)
+      assert.equal(inspection.frames[0].scroll, null)
+      const expected = sample.broken ? [sample.id === 'V2' ? 'truncated' : 'covered'] : []
+      if (sample.id === 'V3') assert(inspection.frames.some(f => f.scroll?.offset > 0 && f.scroll.offset === f.scroll.end))
+      for (const frame of inspection.frames) {
+        assert(frame.tested > 0)
+        if (target) {
+          const [x, y, w, h] = frame.findings[0]?.area || []
+          assert(Math.abs(x - target.x) <= 1 && Math.abs(y + (frame.scroll?.offset || 0) - target.y) <= 1
+            && Math.abs(w - target.width) <= 1 && Math.abs(h - target.height) <= 1, JSON.stringify(frame))
+        }
+        assert.deepEqual(frame.findings.map(f => f.reason), expected, JSON.stringify(frame))
+      }
+    }
+    return { name, inspection, expected: sample?.expected, shots, checks }
   } finally {
     await context.close()
   }
 }
 
-const assets = await bundle(local, examples)
 const results = join(root, 'results')
 await mkdir(results, { recursive: true })
 const dir = await mkdtemp(join(results, examples ? 'cases-' : local ? 'local-' : 'check-'))
 console.log(dir)
-const browser = await chromium.launch({
-  executablePath: process.env.CHROME_PATH,
-  args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND']
-})
+let phase = 'build'
 try {
-  const report = { chromium: browser.version(), local, runs: [] }
-  for (const mobile of [false, true]) {
-    for (const sample of examples ? cases : [undefined]) {
-      try {
-        const result = await run(browser, assets, dir, mobile, sample)
-        report.runs.push(result)
-        console.log(result.name, Object.keys(result.shots), result.checks)
-      } catch (error) {
-        if (!sample) throw error
-        report.runs.push({ ...sample, mobile, error: error.message })
-        console.error(sample.id, mobile, error.message)
-        process.exitCode = 1
+  const assets = await bundle(local, examples)
+  phase = 'browser'
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH,
+    args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND']
+  })
+  try {
+    phase = 'check'
+    const report = { chromium: browser.version(), local, runs: [] }
+    for (const mobile of [false, true]) {
+      for (const sample of examples ? cases : [undefined]) {
+        try {
+          const result = await run(browser, assets, dir, mobile, sample)
+          report.runs.push(result)
+          console.log(result.name, Object.keys(result.shots), result.checks)
+        } catch (error) {
+          if (!sample) throw error
+          report.runs.push({ ...sample, mobile, error: error.message })
+          console.error(sample.id, mobile, error.message)
+          process.exitCode = 1
+        }
       }
     }
+    if (examples) {
+      report.passed = report.runs.filter(r => !r.error).length
+      console.log(report.passed + '/18')
+      if (report.passed !== 18) process.exitCode = 1
+    }
+    await writeFile(join(dir, 'report.json'), JSON.stringify(report, null, 2) + '\n')
+  } finally {
+    await browser.close()
   }
-  if (examples) {
-    report.passed = report.runs.filter(r => !r.error).length
-    console.log(report.passed + '/18')
-    if (report.passed !== 18) process.exitCode = 1
-  }
-  await writeFile(join(dir, 'report.json'), JSON.stringify(report, null, 2) + '\n')
-} finally {
-  await browser.close()
+} catch (error) {
+  await writeFile(join(dir, 'failure.json'), JSON.stringify({ phase, error: error.name }))
+  throw error
 }

@@ -1,0 +1,750 @@
+{
+  "vue-good": {
+    "phase": "scan",
+    "status": "measured",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 832
+        },
+        "mobile": false,
+        "frames": [
+          {
+            "file": "vue-good-desktop-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          },
+          {
+            "file": "vue-good-desktop-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 263,
+              "end": 263,
+              "x": 8,
+              "y": -255
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "frames": [
+          {
+            "file": "vue-good-phone-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          },
+          {
+            "file": "vue-good-phone-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 264,
+              "end": 264,
+              "x": 8,
+              "y": -256
+            },
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "chromium": "156.0.8078.79"
+  },
+  "vue-bad": {
+    "phase": "scan",
+    "status": "findings",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 832
+        },
+        "mobile": false,
+        "frames": [
+          {
+            "file": "vue-bad-desktop-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  8,
+                  100,
+                  154,
+                  50
+                ],
+                "expected": 5,
+                "actual": 2,
+                "misses": [
+                  [
+                    85,
+                    125,
+                    "aside"
+                  ],
+                  [
+                    144,
+                    125,
+                    "aside"
+                  ],
+                  [
+                    85,
+                    105,
+                    "aside"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "file": "vue-bad-desktop-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 263,
+              "end": 263,
+              "x": 8,
+              "y": -255
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "frames": [
+          {
+            "file": "vue-bad-phone-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  8,
+                  100,
+                  154,
+                  50
+                ],
+                "expected": 5,
+                "actual": 2,
+                "misses": [
+                  [
+                    85,
+                    125,
+                    "aside"
+                  ],
+                  [
+                    144,
+                    125,
+                    "aside"
+                  ],
+                  [
+                    85,
+                    105,
+                    "aside"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "file": "vue-bad-phone-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 264,
+              "end": 264,
+              "x": 8,
+              "y": -256
+            },
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "chromium": "156.0.8078.79"
+  },
+  "vue-error": {
+    "phase": "scan",
+    "status": "incomplete",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 832
+        },
+        "mobile": false,
+        "frames": [
+          {
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          },
+          {
+            "scroll": {
+              "i": 0,
+              "offset": 263,
+              "end": 263,
+              "x": 8,
+              "y": -255
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": [
+          "pageerror"
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "frames": [
+          {
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          },
+          {
+            "scroll": {
+              "i": 0,
+              "offset": 264,
+              "end": 264,
+              "x": 8,
+              "y": -256
+            },
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": [
+          "pageerror"
+        ]
+      }
+    ],
+    "chromium": "156.0.8078.79"
+  },
+  "vue-wide": {
+    "phase": "scan",
+    "status": "incomplete",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 832
+        },
+        "mobile": false,
+        "frames": [
+          {
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "overflow",
+                "area": [
+                  0,
+                  0,
+                  1280,
+                  832
+                ],
+                "expected": 1280,
+                "actual": 1558
+              }
+            ]
+          },
+          {
+            "scroll": {
+              "i": 0,
+              "offset": 263,
+              "end": 263,
+              "x": 8,
+              "y": -255
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "overflow",
+                "area": [
+                  0,
+                  0,
+                  1280,
+                  832
+                ],
+                "expected": 1280,
+                "actual": 1558
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "frames": [
+          {
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1559,
+              3372
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": [
+              {
+                "reason": "overflow",
+                "area": [
+                  0,
+                  0,
+                  1559,
+                  3372
+                ],
+                "expected": 390,
+                "actual": 1558
+              }
+            ]
+          }
+        ],
+        "incomplete": "scroll mismatch",
+        "errors": [
+          "viewport mismatch"
+        ]
+      }
+    ],
+    "chromium": "156.0.8078.79"
+  },
+  "vue-empty": {
+    "phase": "scan",
+    "status": "findings",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 832
+        },
+        "mobile": false,
+        "frames": [
+          {
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 0,
+            "findings": [
+              {
+                "reason": "empty",
+                "area": [
+                  0,
+                  0,
+                  1280,
+                  832
+                ],
+                "expected": "visible content",
+                "actual": "none detected"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "frames": [
+          {
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 0,
+            "findings": [
+              {
+                "reason": "empty",
+                "area": [
+                  0,
+                  0,
+                  390,
+                  844
+                ],
+                "expected": "visible content",
+                "actual": "none detected"
+              }
+            ]
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "chromium": "156.0.8078.79"
+  },
+  "nuxt-good": {
+    "phase": "scan",
+    "status": "measured",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 832
+        },
+        "mobile": false,
+        "frames": [
+          {
+            "file": "nuxt-good-desktop-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 0,
+            "findings": []
+          },
+          {
+            "file": "nuxt-good-desktop-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 164,
+              "end": 164,
+              "x": 0,
+              "y": -164
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "frames": [
+          {
+            "file": "nuxt-good-phone-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 0,
+            "findings": []
+          },
+          {
+            "file": "nuxt-good-phone-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 164,
+              "end": 164,
+              "x": 0,
+              "y": -164
+            },
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "chromium": "156.0.8078.79"
+  },
+  "nuxt-bad": {
+    "phase": "scan",
+    "status": "findings",
+    "runs": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 832
+        },
+        "mobile": false,
+        "frames": [
+          {
+            "file": "nuxt-bad-desktop-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 0,
+            "findings": []
+          },
+          {
+            "file": "nuxt-bad-desktop-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 164,
+              "end": 164,
+              "x": 0,
+              "y": -164
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "truncated",
+                "area": [
+                  8,
+                  782,
+                  96,
+                  42
+                ],
+                "expected": [
+                  180,
+                  42
+                ],
+                "actual": [
+                  96,
+                  42
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "frames": [
+          {
+            "file": "nuxt-bad-phone-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 0,
+            "findings": []
+          },
+          {
+            "file": "nuxt-bad-phone-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 164,
+              "end": 164,
+              "x": 0,
+              "y": -164
+            },
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "truncated",
+                "area": [
+                  8,
+                  794,
+                  96,
+                  42
+                ],
+                "expected": [
+                  180,
+                  42
+                ],
+                "actual": [
+                  96,
+                  42
+                ]
+              }
+            ]
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "chromium": "156.0.8078.79"
+  },
+  "missing-browser": {
+    "phase": "browser",
+    "status": "incomplete",
+    "runs": [],
+    "failure": "Error"
+  },
+  "external-url": {
+    "phase": "arguments",
+    "status": "incomplete",
+    "runs": [],
+    "failure": "Error"
+  },
+  "missing-source": {
+    "phase": "build",
+    "error": "Error"
+  }
+}
