@@ -155,12 +155,8 @@ def run():
             raise ValueError('duplicate scope')
         scopes[key] = ids
 
-    methods = call('methods')['result']
-    for method in ('user.option.get', 'user.option.set', 'biconnector.dataset.list',
-                   'biconnector.dataset.fields', 'biconnector.table.list', 'biconnector.source.list'):
-        print(method, 'advertised' if method in methods else 'absent')
-        if not method.endswith('.set'):
-            report_read(method, **({'option': 'qa583_probe'} if method.endswith('.get') else {}))
+    if '--user-options' in sys.argv:
+        report_read('user.option.get', option='qa583_probe')
     fields = batch({k: command('crm.item.fields', entityTypeId=int(k[1:]), useOriginalUfNames='Y')
                     if k.startswith('e') else OTHER[k][2] for k in scopes})
     data = batch({k: listing(k, full=True) for k in scopes})

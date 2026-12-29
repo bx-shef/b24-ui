@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --import tsx --test options.test.mjs",
     "check": "tsc --ignoreConfig --noEmit --skipLibCheck --allowImportingTsExtensions --strict --allowJs --checkJs --moduleResolution bundler --module esnext --target es2022 provider.mjs"
   },
   "dependencies": {
