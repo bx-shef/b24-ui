@@ -16,6 +16,22 @@ function query(): Query {
 }
 
 describe('scoped table provider', () => {
+  it('keeps deal comments readable without silently dropping an unsupported v3 condition', async () => {
+    const rest = mockRest({})
+    const source = dealSource(demoSdk(rest))
+    const field = 'crm.deal.comments'
+    const schema = await source.getSchema(dealScope.dataset, signal)
+    expect(schema.fields.find(f => f.key === field)).toMatchObject({
+      capabilities: { filterable: false, displayable: true }, operators: []
+    })
+    const q = query()
+    q.applied.conditions = [{ field, operator: '=', value: 'QA' }]
+    await expect(source.list(q, signal)).rejects.toThrow('invalid')
+    await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    expect(rest.calls).toHaveLength(2)
+    const rows = await source.list({ ...query(), select: [field] }, signal)
+    expect(rows[0]).toMatchObject({ comments: expect.stringMatching(/^Заказ /) })
+  })
   it('isolates reactive queries, including nested proxies, before loading', async () => {
     const source = dealSource(demoSdk(mockRest({})))
     const q = reactive(query())

@@ -89,17 +89,20 @@ function normalize(field: Row, host: Host, dataset: string): FieldSchema {
   const comparisons: Comparison[] = ['integer', 'number', 'datetime', 'date'].includes(kind) ? ['=', '>', '>=', '<', '<='] : ['=']
   const rules = field.validationRules ?? field.validation
   const validation = record(rules) ? { ...rules } : Array.isArray(rules) ? { rules } : undefined
+  // crm.deal.field.list advertises comments, but v3 rejects equality (HTTP 400).
+  // Keep the column readable and reject stale conditions before list and aggregate.
+  const filterable = field.filterable === true && !(dataset === 'crm.deal' && name === 'comments')
   const allowed = host.operators(name)
   return {
     key: `${dataset}.${name}`, name, title: (typeof field.title === 'string' && field.title) || name,
     type: kind, sourceType: type, multiple, elementType: typeof elementType === 'string' ? elementType : undefined,
     validation: field.requiredGroups ? { ...validation, requiredGroups: field.requiredGroups } : validation,
     capabilities: {
-      filterable: field.filterable === true, sortable: field.sortable === true,
+      filterable, sortable: field.sortable === true,
       displayable: field.displayable !== false, editable: field.editable === true
     },
     permissions: { ...host.permissions(name) },
-    operators: kind === 'unknown' || multiple || !field.filterable ? [] : comparisons.filter(op => allowed.includes(op))
+    operators: kind === 'unknown' || multiple || !filterable ? [] : comparisons.filter(op => allowed.includes(op))
   }
 }
 
