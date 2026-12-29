@@ -73,3 +73,43 @@ it('distinguishes missing, malformed and incompatible records and surfaces write
   }
   await expect(stores.view.save(scope, 'a', view)).rejects.toThrow('quota')
 })
+
+it('keeps searches and layouts separate across sources, users and filter IDs', async () => {
+  const stores = setup()
+  const other = { ...scope, user: '2' }
+  const company = { ...scope, dataset: 'crm.company' }
+  await stores.view.save(scope, 'a', view)
+  await stores.layout.save(scope, 'a', layout)
+  for (const [context, id] of [[other, 'a'], [company, 'a'], [scope, 'b']] as const) {
+    expect(await stores.layout.load(context, id)).toBeNull()
+    expect(await stores.view.load(context, id)).toBeNull()
+    await stores.layout.clear(context, id)
+    await stores.view.clear(context, id)
+  }
+  expect(await stores.view.load(scope, 'a')).toEqual(view)
+  expect(await stores.layout.load(scope, 'a')).toEqual(layout)
+  for (const search of ['', undefined]) {
+    await stores.view.save(scope, 'a', { ...view, snapshot: { ...view.snapshot, search } })
+    expect((await stores.view.load(scope, 'a'))?.snapshot.search).toBe(search)
+    expect([...stores.data.values()].join()).not.toContain('"test"')
+  }
+})
+
+it('rejects misplaced filters, invalid search and ambiguous groups instead of broadening the query', async () => {
+  const stores = setup()
+  await stores.view.save(scope, 'a', view)
+  const key = [...stores.data.keys()][0]!
+  const { search, ...snapshot } = view.snapshot
+  const ambiguous = { logic: 'and', conditions: [], ...query.applied.conditions[0] }
+  for (const value of [
+    { ...view, snapshot, search },
+    { ...view, snapshot: { ...snapshot, search: ['private'] } },
+    { ...view, snapshot: { ...snapshot, applied: ambiguous } },
+    { ...view, snapshot: { ...snapshot, applied: { ...query.applied, conditions: [ambiguous] } } },
+    { ...view, snapshot: { ...snapshot, summary: { tokens: [] } } },
+    { ...view, sorting: [{ ...view.sorting[0], label: 'private' }] }
+  ]) {
+    stores.data.set(key, JSON.stringify({ version: 1, value }))
+    await expect(stores.view.load(scope, 'a')).rejects.toThrow()
+  }
+})

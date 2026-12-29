@@ -37,17 +37,18 @@ function fields(ids: FieldKey[]) {
 }
 
 function expression(expr: FilterExpression): FilterExpression {
-  if ('conditions' in expr) {
-    check(!('field' in expr))
-    return group(expr)
-  }
-  const { field, operator, value } = expr
+  if ('conditions' in expr) return group(expr)
+  check(!('logic' in expr))
+  const { field, operator } = expr
+  const value = Array.isArray(expr.value) ? Array.from(expr.value) : expr.value
   check(typeof operator === 'string' && Object.hasOwn(labels, operator))
   validateValue(value)
   return { field: fieldKey(field), operator, value }
 }
 
-function group({ logic, conditions }: FilterGroup): FilterGroup {
+function group(input: FilterGroup): FilterGroup {
+  check(!('field' in input || 'operator' in input || 'value' in input))
+  const { logic, conditions } = input
   check((logic === 'and' || logic === 'or') && Array.isArray(conditions))
   return { logic, conditions: Array.from(conditions, expression) }
 }
@@ -72,6 +73,17 @@ function view({ snapshot, sorting, pageSize }: ViewState): ViewState {
   }
 }
 
+// On save the host may pass a richer snapshot, including summary tokens.
+// On load, silently dropping unexpected keys could lose a misplaced restriction.
+function checkStoredKeys(raw: unknown, normalized: unknown) {
+  if (!raw || typeof raw !== 'object' || raw === normalized) return
+  check(normalized && typeof normalized === 'object')
+  for (const [key, item] of Object.entries(raw)) {
+    check(Object.hasOwn(normalized, key))
+    checkStoredKeys(item, Reflect.get(normalized, key))
+  }
+}
+
 /**
  * Store only the requested layout or applied view. Omit search before saving when private.
  * Missing keys resolve to null. Invalid records and storage failures reject the operation.
@@ -91,7 +103,9 @@ export function createFilterStorage(storage: Pick<Storage, 'getItem' | 'setItem'
         if (raw === null) return null
         const record = JSON.parse(raw)
         check(record.version === 1)
-        return normalize(record.value)
+        const value = normalize(record.value)
+        checkStoredKeys(record, { version: 1, value })
+        return value
       },
       async save(scope, filterId, value) {
         storage.setItem(key(scope, filterId), JSON.stringify({ version: 1, value: normalize(value) }))
