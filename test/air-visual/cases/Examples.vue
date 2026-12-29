@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import Confirmation from '../Confirmation.vue'
 
-const { id, broken } = (window as Window & { airCase: { id: string, broken: boolean } }).airCase
+const { id, broken } = (window as typeof window & { airCase: { id: string, broken: boolean } }).airCase
 const name = ref('')
 const count = ref(0)
 const expanded = ref(false)
