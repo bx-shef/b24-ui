@@ -385,9 +385,13 @@ async function editPresets(change?: (store: ReturnType<typeof presetStore>) => P
     personalByDataset.value = { ...personalByDataset.value, [owner.dataset]: items }
     saved.value = items.find(item => item.id === (saved.value?.id ?? applied.value.presetId))
     return items
-  } catch {
+  } catch (cause) {
     if (request === presetRequest && owner.dataset === scope.value.dataset) {
-      presetError.value = change ? 'Проверьте название и условия.' : 'Не удалось загрузить сохранённые фильтры.'
+      if (change && cause instanceof Error && cause.message === 'conflict') {
+        presetError.value = 'Список изменён в другой вкладке. Обновите страницу перед повторной правкой.'
+      } else {
+        presetError.value = change ? 'Проверьте название и условия.' : 'Не удалось загрузить сохранённые фильтры.'
+      }
     }
   } finally {
     if (request === presetRequest) {
