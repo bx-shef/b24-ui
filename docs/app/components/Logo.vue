@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Cornflower from './Cornflower.vue'
+
 // Логотип сайта: знак «Василёк» (Cornflower.vue — один знак на весь сайт) и название «UI» шрифтом Inter Tight 700,
 // как у соседа bx-shef/b24-js-sdk («Василёк» + «JS SDK»). Товарного логотипа Bitrix24 здесь нет.
 defineProps<{
