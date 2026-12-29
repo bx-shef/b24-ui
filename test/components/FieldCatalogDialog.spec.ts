@@ -104,3 +104,21 @@ describe('FieldCatalogDialog', () => {
     wrapper.unmount()
   })
 })
+
+it('publishes live field changes before closing and keeps the opening selection for reset', async () => {
+  const wrapper = await mountSuspended(Dialog, { props: { open: true, live: true, fields, mode: 'filter', modelValue: saved } })
+  const input = document.querySelector<HTMLInputElement>('[role=dialog] input')!
+  input.value = 'utm'
+  input.dispatchEvent(new Event('input'))
+  await nextTick()
+  document.querySelector<HTMLButtonElement>('section[aria-label="Контакт"] [role=checkbox]')!.click()
+  await nextTick()
+  const expected = [...saved, fields[0]!.key, fields[3]!.key]
+  expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([expected])
+  await wrapper.setProps({ modelValue: expected })
+  expect(input.value).toBe('utm')
+  await click('Сбросить')
+  expect(wrapper.emitted('update:modelValue')?.[1]).toEqual([[...saved, fields[0]!.key]])
+  expect(wrapper.emitted('update:open')).toBeUndefined()
+  wrapper.unmount()
+})

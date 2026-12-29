@@ -28,10 +28,13 @@ export function useFilterPanel(props: {
   disabled?: boolean
   loading?: boolean
   error?: string
-}, commit: (snapshot: FilterSnapshot) => void) {
+}, commit: (snapshot: FilterSnapshot) => void, saveLayout?: (keys: FieldKey[]) => void) {
   const open = ref(false)
   const draft = ref(copy(props.modelValue))
-  const applied = computed(() => props.modelValue)
+  const layout = ref<FieldKey[]>()
+  const applied = computed(() => layout.value && validFields(layout.value)
+    ? { ...props.modelValue, visibleFields: layout.value }
+    : props.modelValue)
   const persistedPreset = computed(() => props.persistedPreset)
   const errors = ref<Record<string, string | undefined>>({})
   const generation = ref(0)
@@ -79,6 +82,7 @@ export function useFilterPanel(props: {
   watch(() => props.modelValue, (snapshot) => {
     const ownSearch = toRaw(snapshot) === pendingSearch
     pendingSearch = undefined
+    layout.value = undefined
     if (!ownSearch) cancel()
   })
   watch(() => [props.disabled, props.error, props.searchDelay], stopSearch)
@@ -104,6 +108,11 @@ export function useFilterPanel(props: {
   function setFields(keys: FieldKey[]) {
     if (!validFields(keys)) return
     draft.value.visibleFields = [...keys]
+    // Field layout is independent of unsubmitted values and preset previews.
+    if (draft.value.presetId === props.modelValue.presetId && !props.disabled && !props.loading) {
+      layout.value = [...keys]
+      saveLayout?.([...keys])
+    }
     errors.value = Object.fromEntries(Object.entries(errors.value).filter(([key]) => keys.includes(key as FieldKey)))
   }
   function restoreFields() {

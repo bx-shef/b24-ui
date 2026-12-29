@@ -14,6 +14,7 @@ const _props = withDefaults(defineProps<{
   mode: 'filter' | 'columns'
   modelValue: readonly FieldKey[]
   defaults?: readonly FieldKey[]
+  live?: boolean
   searchable?: boolean
   flat?: boolean
   loading?: boolean
@@ -47,15 +48,16 @@ const compactColumns = computed(() => props.mode === 'columns' && !props.flat &&
 const blocked = computed(() => props.disabled || props.loading || !!props.error || !catalog.value.length)
 const locked = (field: FieldSchema) => !!(field.required || field.disabled)
 
+const opening = ref<FieldKey[]>([])
 function reset(defaults = false) {
-  const saved = new Set(props.modelValue)
+  const saved = new Set(opening.value)
   const initial = props.defaults && new Set(props.defaults)
   const next = new Set<FieldKey>()
   for (const f of catalog.value) {
     const preferred = initial?.has(f.key) ?? (props.mode === 'filter' ? f.defaultFilter : f.defaultColumn)
     if (f.required || (defaults && !f.disabled ? preferred : saved.has(f.key))) next.add(f.key)
   }
-  const order = defaults ? props.defaults ?? [] : props.modelValue
+  const order = defaults ? props.defaults ?? [] : opening.value
   draft.value = new Set([...order.filter(key => next.has(key)), ...next])
 }
 
@@ -65,7 +67,25 @@ function resetDraft() {
   search.value = ''
   reset()
 }
-watch([open, () => props.mode, () => props.flat, () => props.fields, () => props.modelValue], resetDraft, { immediate: true, deep: true })
+function startDraft() {
+  opening.value = [...props.modelValue]
+  resetDraft()
+}
+watch([open, () => props.mode, () => props.flat, () => props.fields], startDraft, { immediate: true, deep: true })
+function matchesModel() {
+  return props.modelValue.length === draft.value.size && [...draft.value].every((key, i) => props.modelValue[i] === key)
+}
+watch(() => props.modelValue, () => {
+  if (!props.live || !matchesModel()) startDraft()
+}, { deep: true })
+function publish() {
+  if (props.live && !blocked.value && !matchesModel()) emit('update:modelValue', [...draft.value])
+}
+function resetSelection(defaults: boolean) {
+  if (defaults) reset(true)
+  else resetDraft()
+  publish()
+}
 
 const results = computed(() => {
   const term = props.searchable ? search.value.trim().toLowerCase() : ''
@@ -99,10 +119,11 @@ function set(fields: FieldSchema[], checked: boolean) {
     if (checked) draft.value.add(field.key)
     else draft.value.delete(field.key)
   }
+  publish()
 }
 function apply() {
   if (blocked.value) return
-  emit('update:modelValue', [...draft.value])
+  if (!props.live || !matchesModel()) emit('update:modelValue', [...draft.value])
   open.value = false
 }
 </script>
@@ -223,8 +244,15 @@ function apply() {
         </div>
         <div class="order-last flex flex-wrap justify-center gap-2 max-[699px]:w-full min-[700px]:order-none min-[700px]:col-start-2">
           <template v-if="props.mode === 'filter'">
-            <B24Button label="Найти" :icon="icons.search" size="lg" color="air-primary" :disabled="blocked" @click="apply" />
-            <B24Button label="Сбросить" size="lg" color="air-tertiary-no-accent" :disabled="blocked" @click="resetDraft" />
+            <B24Button
+              label="Найти"
+              :icon="icons.search"
+              size="lg"
+              color="air-primary"
+              :disabled="blocked"
+              @click="apply"
+            />
+            <B24Button label="Сбросить" size="lg" color="air-tertiary-no-accent" :disabled="blocked" @click="resetSelection(false)" />
           </template>
           <template v-else>
             <B24Button label="Применить" size="lg" color="air-primary" :disabled="blocked" @click="apply" />
@@ -239,7 +267,7 @@ function apply() {
           size="sm"
           color="air-tertiary-no-accent"
           label="По умолчанию"
-          @click="reset(true)"
+          @click="resetSelection(true)"
         />
       </div>
     </template>

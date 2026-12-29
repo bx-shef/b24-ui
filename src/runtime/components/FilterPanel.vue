@@ -26,8 +26,8 @@ const props = withDefaults(defineProps<{
   loading?: boolean
   error?: string
 }>(), { searchDelay: 500 })
-const emit = defineEmits<{ apply: [snapshot: FilterSnapshot, pageIndex: 0], cancel: [] }>()
-const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0))
+const emit = defineEmits<{ 'apply': [snapshot: FilterSnapshot, pageIndex: 0], 'cancel': [], 'update:visibleFields': [keys: FieldKey[]] }>()
+const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0), keys => emit('update:visibleFields', keys))
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
 const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))
 const narrow = useMediaQuery('(max-width: 699px)')

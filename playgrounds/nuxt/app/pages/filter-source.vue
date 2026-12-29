@@ -27,6 +27,34 @@ const defaults = computed<FilterSnapshot>(() => ({
   applied: { logic: 'and', conditions: [] }, summary: { tokens: [] }, visibleFields: deals.value ? dealFields : companyFields
 }))
 const applied = shallowRef(defaults.value)
+const layouts = new Map<string, FieldKey[]>()
+function layoutKey() {
+  const { memberId, install, user, context, dataset, revision } = scope.value
+  return 'qa590.fields.' + JSON.stringify([memberId, install, user, context, dataset, revision])
+}
+function saveLayout(keys: FieldKey[]) {
+  if (editing.value || applied.value.presetId) return
+  const key = layoutKey()
+  layouts.set(key, [...keys])
+  try {
+    sessionStorage.setItem(key, JSON.stringify(keys))
+  } catch {
+    // The in-memory layout still works when browser storage is unavailable.
+  }
+}
+function restoreLayout(snapshot: FilterSnapshot) {
+  if (snapshot.presetId) return snapshot
+  const key = layoutKey()
+  try {
+    const keys = layouts.get(key) ?? JSON.parse(sessionStorage.getItem(key) ?? 'null')
+    if (Array.isArray(keys) && keys.every(k => typeof k === 'string' && k.startsWith(scope.value.dataset + '.'))) {
+      return { ...snapshot, visibleFields: [...new Set<FieldKey>(keys)] }
+    }
+  } catch {
+    // Ignore malformed storage.
+  }
+  return snapshot
+}
 const fields = shallowRef<FieldSchema[]>([])
 function groupName(name: string) {
   if (!deals.value || ['companyName', 'companyIndustry'].includes(name)) return 'Компания'
@@ -62,7 +90,7 @@ function switchSource(dataset: string) {
   fields.value = []
   scope.value = dataset === dealScope.dataset ? dealScope : companyScope
   sorting.value = state?.order ?? []
-  apply(state?.snapshot ?? defaults.value)
+  apply(restoreLayout(state?.snapshot ?? defaults.value))
   if (state) pagination.value = state.page
 }
 const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' })
@@ -285,6 +313,7 @@ function sort(id: string) {
 }
 watch([sorting, mode], resetPage, { flush: 'sync' })
 onMounted(() => {
+  applied.value = restoreLayout(applied.value)
   watch([applied, sorting, pagination, loader, retry, editors], async (_, __, cleanup) => {
     if (editors.value) return
     const current = loader.value
@@ -364,6 +393,7 @@ function move(delta: number, last = false) {
           :persisted-preset="saved"
           :loading="saving"
           :error="presetError"
+          @update:visible-fields="saveLayout"
           @apply="apply"
           @cancel="cancelPreset"
         >
@@ -423,7 +453,14 @@ function move(delta: number, last = false) {
             </B24FilterField>
           </template>
           <template #catalog="{ visibleFields, setFields }">
-            <B24FieldCatalogDialog mode="filter" :fields="catalog" :model-value="visibleFields" :defaults="defaults.visibleFields" @update:model-value="setFields">
+            <B24FieldCatalogDialog
+              live
+              mode="filter"
+              :fields="catalog"
+              :model-value="visibleFields"
+              :defaults="defaults.visibleFields"
+              @update:model-value="setFields"
+            >
               <B24Button label="Добавить поле" size="sm" color="air-tertiary-accent" />
             </B24FieldCatalogDialog>
           </template>
