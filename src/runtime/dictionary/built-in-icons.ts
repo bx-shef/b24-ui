@@ -5,6 +5,7 @@ export const builtInIcons = {
   buttonSpinner: 'i-bx24-button-specialized-btn-spinner',
   calendar: 'i-bx24-main-calendar-1',
   clock: 'i-bx24-outline-clock',
+  lockSmall: 'i-bx24-outline-lock-s',
   filterFunnel: 'i-bx24-outline-filter-funnel',
   pin: 'i-bx24-outline-pin',
   plusOutline: 'i-bx24-outline-plus-l',

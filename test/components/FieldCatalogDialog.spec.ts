@@ -81,6 +81,7 @@ describe('FieldCatalogDialog', () => {
     input.dispatchEvent(new Event('input'))
     await nextTick()
     await click('Отменить')
+    expect(wrapper.emitted('cancel')).toEqual([[]])
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     expect(wrapper.emitted('update:open')).toEqual([[false]])
     wrapper.unmount()
@@ -116,5 +117,23 @@ it('publishes live field changes before closing and keeps the opening selection 
   await click('Отменить')
   expect(wrapper.emitted('update:modelValue')?.[1]).toEqual([[...saved, fields[0]!.key]])
   expect(wrapper.emitted('update:open')).toEqual([[false]])
+  wrapper.unmount()
+})
+
+it.each(['filter', 'columns'] as const)('clears a failed search without changing locked choices in %s', async (mode) => {
+  const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode, modelValue: saved } })
+  const dialog = document.querySelector('[role=dialog]')!
+  const input = dialog.querySelector<HTMLInputElement>('input')!
+  input.value = 'Склад'
+  input.dispatchEvent(new Event('input'))
+  await nextTick()
+  expect(dialog.querySelector('[data-slot=empty]')?.textContent).toContain('Не найдено')
+  dialog.querySelector<HTMLButtonElement>('[aria-label="Очистить поиск по полям"]')!.click()
+  await nextTick()
+  expect(input.value).toBe('')
+  expect(dialog.querySelector('[data-slot=empty]')).toBeNull()
+  expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  await click('Применить')
+  expect(wrapper.emitted('apply')).toEqual([[[...saved, fields[0]!.key]]])
   wrapper.unmount()
 })

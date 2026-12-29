@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { FieldKey, FieldSchema } from '../types/filter'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useComponentProps } from '../composables/useComponentProps'
 import { builtInIcons } from '../dictionary/built-in-icons'
 import icons from '../dictionary/components'
 import B24Modal from './Modal.vue'
 import B24Checkbox from './Checkbox.vue'
 import B24Button from './Button.vue'
+import B24Icon from './Icon.vue'
 import B24Input from './Input.vue'
 
 const _props = withDefaults(defineProps<{
@@ -23,7 +24,11 @@ const _props = withDefaults(defineProps<{
 }>(), { searchable: true })
 const props = useComponentProps('fieldCatalogDialog', _props)
 const open = defineModel<boolean>('open', { default: false })
-const emit = defineEmits<{ 'update:modelValue': [keys: FieldKey[]] }>()
+const emit = defineEmits<{
+  'update:modelValue': [keys: FieldKey[]]
+  'apply': [keys: FieldKey[]]
+  'cancel': []
+}>()
 const hiddenGroups = ref(new Set<string>())
 const groupTitle = (field: FieldSchema) => props.flat ? '' : field.group || 'Поля'
 
@@ -33,6 +38,11 @@ function toggleGroup(title: string) {
 }
 
 const search = ref('')
+const searchBox = useTemplateRef('searchBox')
+function clearSearch() {
+  search.value = ''
+  searchBox.value?.inputRef?.focus()
+}
 const list = ref<HTMLElement>()
 watch(search, () => {
   if (list.value) list.value.scrollTop = 0
@@ -123,11 +133,13 @@ function set(fields: FieldSchema[], checked: boolean) {
 }
 function cancel() {
   resetSelection(false)
+  emit('cancel')
   open.value = false
 }
 function apply() {
   if (blocked.value) return
   if (!props.live || !matchesModel()) emit('update:modelValue', [...draft.value])
+  emit('apply', [...draft.value])
   open.value = false
 }
 </script>
@@ -152,15 +164,29 @@ function apply() {
         <div v-if="props.searchable || groupTitles.length > 1" class="flex shrink-0 flex-wrap items-center gap-2 pt-1 pb-3 min-[700px]:pb-6">
           <B24Input
             v-if="props.searchable"
+            ref="searchBox"
             v-model="search"
             class="w-full min-w-0 sm:w-52"
             :b24ui="{ base: 'h-10 text-sm' }"
-            :trailing-icon="icons.search"
             aria-label="Поиск по полям"
             placeholder="Поиск по полям"
             :disabled="props.disabled || props.loading"
             autofocus
-          />
+          >
+            <template #trailing>
+              <B24Button
+                v-if="search"
+                aria-label="Очистить поиск по полям"
+                :icon="icons.close"
+                color="air-tertiary-no-accent"
+                size="sm"
+                class="pointer-events-auto"
+                :disabled="props.disabled || props.loading"
+                @click="clearSearch"
+              />
+              <B24Icon v-else :name="icons.search" class="size-4 text-description" aria-hidden="true" />
+            </template>
+          </B24Input>
           <div
             v-if="groupTitles.length > 1 && !props.error && !props.loading"
             role="group"
@@ -190,9 +216,27 @@ function apply() {
         <p v-if="props.error" role="alert" data-slot="error">{{ props.error }}</p>
         <p v-else-if="props.loading" role="status" data-slot="loading">Загрузка полей…</p>
         <div v-else ref="list" data-slot="list" class="min-h-0 space-y-7 overflow-y-auto overscroll-contain pb-4 scrollbar-thin">
-          <p v-if="!results.length" role="status" data-slot="empty">
-            {{ !catalog.length ? 'Нет доступных полей' : hiddenGroups.size === groupTitles.length ? 'Выберите группу полей' : 'Ничего не найдено' }}
-          </p>
+          <div v-if="!results.length" role="status" data-slot="empty" class="flex min-h-48 flex-col items-center justify-center gap-2 py-5 text-center">
+            <template v-if="catalog.length && hiddenGroups.size !== groupTitles.length">
+              <svg aria-hidden="true" class="mb-2 h-20 w-28 text-(--ui-color-accent-main-primary)" viewBox="0 0 112 80" fill="none" stroke="currentColor">
+                <rect
+                  x="9"
+                  y="8"
+                  width="80"
+                  height="62"
+                  rx="4"
+                  stroke-dasharray="2 2"
+                  opacity=".35"
+                />
+                <path d="M18 17h23m-23 8h32m-32 13h37m-37 11h33m-33 11h43" stroke-width="4" stroke-linecap="round" opacity=".16" />
+                <circle cx="75" cy="38" r="20" stroke-width="4" />
+                <path d="m90 53 15 15" stroke-linecap="round" stroke-width="5" />
+              </svg>
+              <span class="text-[22px] leading-7">Не найдено</span>
+              <span class="text-sm text-description">Измените параметры поиска</span>
+            </template>
+            <span v-else>{{ catalog.length ? 'Выберите группу полей' : 'Нет доступных полей' }}</span>
+          </div>
           <section v-for="[title, items] in groups" :key="title" data-slot="section" :aria-label="title || 'Поля'">
             <h3 v-if="title" class="mb-3 border-b border-(--ui-color-divider-default) pb-2 text-[17px] leading-[22px] font-normal min-[700px]:mb-5">
               {{ title }}
@@ -222,7 +266,10 @@ function apply() {
                 @update:model-value="set([f], $event === true)"
               >
                 <template #label>
-                  <span :title="f.title">{{ f.title }}</span>
+                  <span class="flex min-w-0 items-center gap-1">
+                    <span class="truncate" :title="f.title">{{ f.title }}</span>
+                    <B24Icon v-if="locked(f)" :name="builtInIcons.lockSmall" class="ms-auto size-4 shrink-0 text-description" aria-hidden="true" />
+                  </span>
                 </template>
               </B24Checkbox>
             </div>
@@ -259,7 +306,7 @@ function apply() {
           </template>
           <template v-else>
             <B24Button label="Применить" size="lg" color="air-primary" :disabled="blocked" @click="apply" />
-            <B24Button label="Отмена" size="lg" color="air-tertiary-no-accent" @click="open = false" />
+            <B24Button label="Отмена" size="lg" color="air-tertiary-no-accent" @click="cancel" />
           </template>
         </div>
         <B24Button
