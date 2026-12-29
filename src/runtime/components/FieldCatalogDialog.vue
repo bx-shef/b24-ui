@@ -139,7 +139,7 @@ function apply() {
             v-if="groupTitles.length > 1 && !props.error && !props.loading"
             role="group"
             aria-label="Группы полей"
-            class="-my-2 flex max-h-[20dvh] min-w-0 max-w-full flex-wrap gap-3 overflow-y-auto p-2 sm:ms-auto max-sm:gap-2"
+            class="-mb-2 flex max-h-[20dvh] min-w-0 max-w-full flex-wrap gap-3 overflow-y-auto p-2 sm:ms-auto max-sm:gap-2"
           >
             <B24Button
               v-for="title in groupTitles"
@@ -183,7 +183,8 @@ function apply() {
               <B24Checkbox
                 v-for="f in items"
                 :key="f.key"
-                class="min-w-0 rounded-md p-1.5"
+                as="label"
+                class="min-w-0 rounded-md p-1.5 has-enabled:cursor-pointer"
                 :class="{ 'bg-(--ui-color-design-selection-bg)': draft.has(f.key) }"
                 :label="f.title"
                 :title="f.title"
@@ -210,6 +211,7 @@ function apply() {
       >
         <div v-if="!props.error && !props.loading && catalog.length" data-slot="controls" class="me-auto min-w-0 p-1.5">
           <B24Checkbox
+            as="label"
             label="Выбрать всё"
             title="Выбрать или снять выбор со всех видимых полей"
             :b24ui="checkboxUi"

@@ -18,6 +18,18 @@ const click = async (text: string) => {
   await nextTick()
 }
 describe('FieldCatalogDialog', () => {
+  it.each(['filter', 'columns'] as const)('labels the whole field and select-all row in %s mode', async (mode) => {
+    const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode, modelValue: [] } })
+    const dialog = document.querySelector('[role=dialog]')!
+    for (const selector of ['section[aria-label="Контакт"]', '[data-slot=controls]']) {
+      const row = dialog.querySelector<HTMLElement>(selector)!
+      const label = row.querySelector<HTMLElement>('[data-slot=label]')!
+      const box = row.querySelector<HTMLElement>('[role=checkbox]')!
+      expect(label.closest('label')?.contains(box)).toBe(true)
+    }
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    wrapper.unmount()
+  })
   it('limits selection to matches and preserves locked and unrelated keys', async () => {
     const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode: 'filter', modelValue: saved } })
     const input = document.querySelector<HTMLInputElement>('[role=dialog] input')!
