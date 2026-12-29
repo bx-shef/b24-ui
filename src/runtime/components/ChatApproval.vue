@@ -37,7 +37,7 @@ export interface ChatApprovalEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, reactive, ref, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -71,9 +71,10 @@ const fingerprint = computed(() => JSON.stringify(items.value.map(row => [
   row.id, row.title, row.fields.map(f => [f.label, f.before, f.after])
 ])))
 const original = ref(fingerprint.value)
-const local = ref<ChatApprovalProps['decision']>()
+// A reused message view may return to an earlier tool call before persistence completes.
+const decisions = reactive(new Map<string, 'approved' | 'rejected' | 'invalid'>())
 const now = ref<number>()
-const response = computed(() => props.decision ?? local.value)
+const response = computed(() => props.decision ?? decisions.get(props.approvalId))
 const finished = computed(() => items.value.filter(row => row.status && row.status !== 'pending' && row.status !== 'running').length)
 const started = computed(() => items.value.some(row => (row.status && row.status !== 'pending') || row.result != null))
 const remaining = computed(() => {
@@ -87,15 +88,18 @@ const state = computed(() => {
     if (finished.value < items.value.length) return 'running'
     return items.value.every(row => row.status === 'success') ? 'success' : 'error'
   }
-  if (response.value) return 'approved'
+  if (response.value) return response.value
   return remaining.value === 0 ? 'expired' : 'pending'
 })
 const blocked = computed(() => props.disabled || (props.expiresAt != null && now.value == null))
 const summary = useTemplateRef<HTMLElement>('summary')
 watch(() => props.approvalId, () => {
   original.value = fingerprint.value
-  local.value = undefined
 })
+watch([() => props.approvalId, () => props.decision, started], ([id, saved, executing]) => {
+  if (saved) decisions.set(id, saved)
+  else if (executing && !decisions.has(id)) decisions.set(id, 'invalid')
+}, { immediate: true })
 watch(state, (next, prev) => {
   const target = summary.value
   if (prev === 'pending' && next !== 'pending' && target?.parentElement?.contains(target.ownerDocument.activeElement)) {
@@ -116,7 +120,7 @@ onMounted(() => {
 function respond(approve: boolean) {
   now.value = Date.now()
   if (blocked.value || state.value !== 'pending') return
-  local.value = approve ? 'approved' : 'rejected'
+  decisions.set(props.approvalId, approve ? 'approved' : 'rejected')
   if (approve) emit('approve', props.approvalId)
   else emit('reject', props.approvalId)
 }
@@ -153,7 +157,7 @@ function respond(approve: boolean) {
         </p>
       </li>
     </ol>
-    <div v-if="state === 'pending'" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
+    <div v-if="state === 'pending'" :key="props.approvalId" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
       <B24Button
         type="button"
         color="air-primary"

@@ -7,14 +7,14 @@ import security from '@comark/vue/plugins/security'
 type Message = UIMessage<unknown, { code: string, extra: unknown }>
 
 const plugins = [security({
-  allowedTags: ['p', 'strong', 'em', 'code', 'pre', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
+  allowedTags: ['p', 'strong', 'em', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
   tagFallback: () => ' [вложение скрыто] '
 })]
 
 function sourceLink(value: string) {
   try {
     const url = new URL(value)
-    if (url.origin === 'https://b24-ui.bx-shef.by' && url.protocol === 'https:' && !url.username && !url.password) return url.href
+    if (url.origin === 'https://b24-ui.bx-shef.by' && /^\/docs\/(?:[a-z0-9-]+\/)*$/.test(url.pathname) && !url.username && !url.password) return url.href
   } catch {
     return undefined
   }
@@ -80,7 +80,7 @@ const messages = computed<Message[]>(() => {
       :assistant="{ b24ui: { content: 'grid min-w-0 gap-3 wrap-anywhere' } }"
     >
       <template #part="{ part, message, streaming }">
-        <template v-if="part.type === 'text'">
+        <template v-if="part.type === 'text' && typeof part.text === 'string'">
           <span v-if="message.role !== 'assistant' || plain" class="whitespace-pre-wrap">{{ part.text }}</span>
           <Suspense v-else>
             <Markdown

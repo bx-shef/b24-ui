@@ -53,6 +53,7 @@ const ranges: Range[] = []
 let previous: HTMLElement | null = null
 let registry: HighlightRegistry | undefined
 let active: Range | undefined
+let dirty = false
 
 // Shared highlight names allow static CSS. Only remove ranges owned by this instance.
 function remove(name: string, items: Range[]) {
@@ -84,20 +85,78 @@ function clear() {
   preview.value = ''
 }
 
+function reveal(range: Range) {
+  // A whole paragraph or code block can already intersect the viewport while
+  // the selected line is off screen. Reveal the range from the inside out.
+  const parent = range.startContainer.parentElement
+  if (!range.getClientRects?.().length) {
+    parent?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+    return
+  }
+  for (let el = parent; el; el = el.parentElement) {
+    const viewport = el === document.scrollingElement
+    const style = getComputedStyle(el)
+    const x = el.scrollWidth > el.clientWidth && (viewport || /auto|scroll|overlay/.test(style.overflowX))
+    const y = el.scrollHeight > el.clientHeight && (viewport || /auto|scroll|overlay/.test(style.overflowY))
+    if (!x && !y) continue
+
+    const rect = range.getClientRects()[0]
+    if (!rect) break
+    const box = el.getBoundingClientRect()
+    const top = viewport ? 0 : box.top + el.clientTop
+    const left = viewport ? 0 : box.left + el.clientLeft
+    const dx = x && (rect.left < left || rect.right > left + el.clientWidth)
+      ? rect.left - left - Math.max(0, (el.clientWidth - rect.width) / 2)
+      : 0
+    const dy = y && (rect.top < top || rect.bottom > top + el.clientHeight)
+      ? rect.top - top - Math.max(0, (el.clientHeight - rect.height) / 2)
+      : 0
+    if (dx || dy) el.scrollBy({ left: dx, top: dy, behavior: 'instant' })
+  }
+}
+
 function select(index: number, scroll: boolean) {
   if (!ranges.length) return
   if (active) remove('b24-chat-current', [active])
   current.value = (index + ranges.length) % ranges.length
   active = ranges[current.value]!
+  // Live DOM ranges can collapse into a parent when a streamed node disappears.
+  const node = active.startContainer
+  if (node.nodeType !== Node.TEXT_NODE || active.collapsed || !props.target?.contains(node)
+    || node.parentElement?.matches('details:not([open])') || !searchable(node.parentElement, new Map())) {
+    clear()
+    return
+  }
   paint('b24-chat-current', [active], 1)
   if (!registry) {
     const text = active.startContainer.textContent ?? ''
     preview.value = text.slice(Math.max(0, active.startOffset - 24), active.endOffset + 24)
   }
-  if (scroll) active.startContainer.parentElement?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  if (scroll) reveal(active)
+}
+
+function searchable(element: Element | null, cache: Map<Element, boolean>): boolean {
+  if (!element) return true
+  const cached = cache.get(element)
+  if (cached !== undefined) return cached
+  const parent = element.parentElement
+  const style = getComputedStyle(element)
+  const hidden = element.matches('script, style, template, noscript, button, textarea, [hidden], [aria-hidden="true"], [data-find-ignore]')
+    || style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse'
+    || style.contentVisibility === 'hidden' || style.opacity === '0'
+    || (parent?.matches('details:not([open])') && parent.querySelector(':scope > summary') !== element)
+  const allowed = !hidden && searchable(parent, cache)
+  cache.set(element, allowed)
+  return allowed
+}
+
+function navigate(delta: number) {
+  if (dirty) collect(false)
+  select(current.value + delta, true)
 }
 
 function collect(reset: boolean) {
+  dirty = false
   const target = props.target
   const needle = query.value.trim()
   const index = reset ? 0 : current.value
@@ -106,9 +165,11 @@ function collect(reset: boolean) {
 
   // Match on the original string so case folding never invalidates DOM offsets.
   const pattern = new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu')
+  const cache = new Map<Element, boolean>()
   const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT)
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (node.parentElement?.closest('script, style, template, noscript, button, textarea, [hidden], [aria-hidden="true"], [data-find-ignore]')) continue
+    const parent = node.parentElement
+    if (parent?.matches('details:not([open])') || !searchable(parent, cache)) continue
     for (const match of (node.textContent ?? '').matchAll(pattern)) {
       if (ranges.length === limit) {
         truncated.value = true
@@ -133,6 +194,12 @@ function restore() {
 }
 
 onMounted(() => {
+  // Inspect focus before v-if removes the toolbar. External state changes
+  // must not steal focus from another control.
+  watch(opened, (show) => {
+    if (!show && bar.value?.contains(document.activeElement)) restore()
+  })
+
   watch(opened, (show) => {
     if (show) {
       registry = typeof Highlight === 'function' && typeof CSS !== 'undefined' ? CSS.highlights : undefined
@@ -140,7 +207,7 @@ onMounted(() => {
       bar.value?.querySelector('input')?.focus()
     } else {
       query.value = ''
-      restore()
+      previous = null
     }
   }, { immediate: true, flush: 'post' })
 
@@ -151,12 +218,18 @@ onMounted(() => {
     // Coalesce chunks without starving a continuous stream or scrolling on every update.
     let timer: ReturnType<typeof setTimeout> | undefined
     const observer = new MutationObserver(() => {
+      dirty = true
+      preview.value = ''
       timer ??= setTimeout(() => {
         timer = undefined
-        collect(false)
+        if (dirty) collect(false)
       }, 100)
     })
-    observer.observe(target, { subtree: true, characterData: true, childList: true, attributes: true, attributeFilter: ['hidden', 'aria-hidden', 'data-find-ignore'] })
+    const attributeFilter = ['hidden', 'aria-hidden', 'data-find-ignore', 'style', 'class', 'open']
+    observer.observe(target, { subtree: true, characterData: true, childList: true, attributes: true, attributeFilter })
+    for (let el = target.parentElement; el; el = el.parentElement) {
+      observer.observe(el, { attributes: true, attributeFilter })
+    }
     cleanup(() => {
       observer.disconnect()
       clearTimeout(timer)
@@ -175,7 +248,7 @@ function close() {
 
 const { onKeydown: onEnter, onCompositionEnd } = useIMEGuard((event) => {
   event.stopPropagation()
-  select(current.value + (event.shiftKey ? -1 : 1), true)
+  navigate(event.shiftKey ? -1 : 1)
 })
 
 function onEscape(event: KeyboardEvent) {
@@ -204,6 +277,7 @@ function onEscape(event: KeyboardEvent) {
       :class="b24ui.field({ class: props.b24ui?.field })"
       :b24ui="{ base: 'min-h-11' }"
       autocomplete="off"
+      :spellcheck="false"
       maxlength="256"
       @keydown.enter="onEnter"
       @compositionend="onCompositionEnd"
@@ -219,7 +293,7 @@ function onEscape(event: KeyboardEvent) {
       :aria-label="labels.previous"
       :disabled="!total"
       :class="b24ui.button({ class: props.b24ui?.button })"
-      @click="select(current - 1, true)"
+      @click="navigate(-1)"
     />
     <B24Button
       type="button"
@@ -228,7 +302,7 @@ function onEscape(event: KeyboardEvent) {
       :aria-label="labels.next"
       :disabled="!total"
       :class="b24ui.button({ class: props.b24ui?.button })"
-      @click="select(current + 1, true)"
+      @click="navigate(1)"
     />
     <B24Button
       type="button"

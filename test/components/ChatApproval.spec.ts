@@ -28,6 +28,25 @@ describe('ChatApproval', () => {
     expect(wrapper.findAll('li')).toHaveLength(50)
     await wrapper.findAll('button')[1]!.trigger('click')
     expect(wrapper.emitted('reject')).toEqual([['b']])
+    await wrapper.setProps(props)
+    expect(wrapper.find('button').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Approved')
+    await wrapper.setProps({ approvalId: 'c', decision: 'rejected' })
+    await wrapper.setProps({ decision: undefined })
+    expect(wrapper.text()).toContain('Rejected')
+    expect(wrapper.find('button').exists()).toBe(false)
+  })
+
+  it('replaces a focused confirmation when the request changes', async () => {
+    const wrapper = await mountSuspended(ChatApproval, { props, attachTo: document.body })
+    const button = wrapper.get('button').element
+    button.focus()
+    expect(document.activeElement).toBe(button)
+    await wrapper.setProps({ approvalId: 'b' })
+    expect(wrapper.get('button').element).not.toBe(button)
+    expect(document.activeElement).not.toBe(wrapper.get('button').element)
+    expect(wrapper.emitted('approve')).toBeUndefined()
+    wrapper.unmount()
   })
 
   it('blocks incomplete, duplicated, oversized and changed actions', async () => {
