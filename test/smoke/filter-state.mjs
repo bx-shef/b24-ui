@@ -24,7 +24,7 @@ async function reopen() {
 }
 async function choose(label) {
   const dialog = page.getByRole('dialog').filter({ hasText: /Настройка полей фильтра|Столбцы таблицы/ })
-  await dialog.getByText(label, { exact: true }).first().click()
+  await dialog.locator('section').getByText(label, { exact: true }).first().click()
   await dialog.getByRole('button', { name: 'Применить', exact: true }).click()
   await dialog.waitFor({ state: 'hidden' })
 }
@@ -46,6 +46,7 @@ async function damage(prefix) {
 try {
   await reopen()
   await button('Настроить столбцы').click()
+  await button('Выше Стадия').click()
   await choose('Сумма')
   await page.locator('[data-crm] footer [role=combobox]').click()
   await page.getByRole('option', { name: '20', exact: true }).click()
@@ -75,6 +76,7 @@ try {
   await tokens().first().waitFor()
   await reopen()
   await search().click()
+  assert.match(await page.locator('thead th').nth(1).textContent(), /Стадия/)
   assert.equal(await field().inputValue(), 'Сделка 2')
   await page.keyboard.press('Escape')
   await source('Компании')

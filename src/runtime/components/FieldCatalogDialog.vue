@@ -18,6 +18,9 @@ const _props = withDefaults(defineProps<{
   live?: boolean
   searchable?: boolean
   flat?: boolean
+  title?: string
+  columns?: 1 | 2 | 3 | 4
+  reorderable?: boolean
   loading?: boolean
   disabled?: boolean
   error?: string
@@ -28,6 +31,8 @@ const emit = defineEmits<{
   'update:modelValue': [keys: FieldKey[]]
   'apply': [keys: FieldKey[]]
   'cancel': []
+  'change': [key: FieldKey, checked: boolean]
+  'reorder': [keys: FieldKey[]]
 }>()
 const hiddenGroups = ref(new Set<string>())
 const groupTitle = (field: FieldSchema) => props.flat ? '' : field.group || 'Поля'
@@ -126,8 +131,10 @@ function state(fields: FieldSchema[]) {
 function set(fields: FieldSchema[], checked: boolean) {
   if (blocked.value) return
   for (const field of editable(fields)) {
+    if (draft.value.has(field.key) === checked) continue
     if (checked) draft.value.add(field.key)
     else draft.value.delete(field.key)
+    emit('change', field.key, checked)
   }
   publish()
 }
@@ -142,12 +149,27 @@ function apply() {
   emit('apply', [...draft.value])
   open.value = false
 }
+const ordered = computed(() => {
+  if (!props.reorderable) return []
+  const byKey = new Map(catalog.value.map(field => [field.key, field]))
+  return [...draft.value].flatMap(key => byKey.get(key) ?? [])
+})
+function move(index: number, delta: number) {
+  const target = index + delta
+  const keys = [...draft.value]
+  if (blocked.value || !props.reorderable || !keys[index] || !keys[target]) return
+  keys.splice(target, 0, ...keys.splice(index, 1))
+  draft.value = new Set(keys)
+  emit('reorder', keys)
+  publish()
+}
+defineExpose({ apply, cancel, reset: () => resetSelection(true) })
 </script>
 
 <template>
   <B24Modal
     v-model:open="open"
-    :title="props.mode === 'filter' ? 'Настройка полей фильтра' : 'Столбцы таблицы'"
+    :title="props.title ?? (props.mode === 'filter' ? 'Настройка полей фильтра' : 'Столбцы таблицы')"
     :b24ui="{
       content: compactColumns ? 'max-w-[34rem]' : 'max-w-[50rem]',
       header: 'sm:ps-[34px] sm:pe-4 pt-3 pb-2 min-[700px]:min-h-[51px]',
@@ -194,19 +216,19 @@ function apply() {
             class="-mb-2 flex max-h-[20dvh] min-w-0 max-w-full flex-wrap gap-3 overflow-y-auto p-2 sm:ms-auto max-sm:gap-2"
           >
             <B24Button
-              v-for="title in groupTitles"
-              :key="title"
+              v-for="category in groupTitles"
+              :key="category"
               class="max-w-full min-w-0 rounded-md min-[700px]:h-10 min-[700px]:text-sm aria-pressed:border-(--ui-color-accent-main-primary)"
               size="sm"
               color="air-secondary-accent"
-              :label="title"
-              :title="title"
-              :aria-pressed="!hiddenGroups.has(title)"
+              :label="category"
+              :title="category"
+              :aria-pressed="!hiddenGroups.has(category)"
               :disabled="props.disabled"
-              @click="toggleGroup(title)"
+              @click="toggleGroup(category)"
             >
               <template #trailing>
-                <span v-if="!hiddenGroups.has(title)" aria-hidden="true" class="absolute -top-1.5 -end-1.5 grid size-3.5 place-items-center rounded-full bg-[#22c4ff] text-white">
+                <span v-if="!hiddenGroups.has(category)" aria-hidden="true" class="absolute -top-1.5 -end-1.5 grid size-3.5 place-items-center rounded-full bg-[#22c4ff] text-white">
                   <component :is="icons.check" class="size-3" />
                 </span>
               </template>
@@ -237,41 +259,58 @@ function apply() {
             </template>
             <span v-else>{{ catalog.length ? 'Выберите группу полей' : 'Нет доступных полей' }}</span>
           </div>
-          <section v-for="[title, items] in groups" :key="title" data-slot="section" :aria-label="title || 'Поля'">
-            <h3 v-if="title" class="mb-3 border-b border-(--ui-color-divider-default) pb-2 text-[17px] leading-[22px] font-normal min-[700px]:mb-5">
-              {{ title }}
+          <ol v-if="ordered.length > 1 && !search" aria-label="Порядок выбранных элементов">
+            <li v-for="(field, index) in ordered" :key="field.key" class="flex items-center gap-1">
+              <span class="me-auto truncate text-sm">{{ field.title }}</span>
+              <B24Button
+                v-for="delta in [-1, 1]"
+                :key="delta"
+                size="xs"
+                color="air-tertiary-no-accent"
+                :icon="delta < 0 ? icons.chevronUp : icons.chevronDown"
+                :aria-label="(delta < 0 ? 'Выше ' : 'Ниже ') + field.title"
+                :disabled="blocked || !ordered[index + delta]"
+                @click="move(index, delta)"
+              />
+            </li>
+          </ol>
+          <section v-for="[sectionName, items] in groups" :key="sectionName" data-slot="section" :aria-label="sectionName || 'Поля'">
+            <h3 v-if="sectionName" class="mb-3 border-b border-(--ui-color-divider-default) pb-2 text-[17px] leading-[22px] font-normal min-[700px]:mb-5">
+              {{ sectionName }}
             </h3>
             <div
               data-slot="fields"
-              class="grid grid-cols-1 gap-x-[5px] gap-y-1.5 p-px sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-(--rows-two)"
-              :class="{ 'min-[700px]:grid-cols-4! min-[700px]:grid-rows-(--rows-four)!': !compactColumns }"
+              class="grid grid-cols-1 gap-x-[5px] gap-y-1.5 p-px sm:grid-flow-col sm:grid-cols-(--catalog-cols) sm:grid-rows-(--catalog-rows) min-[700px]:grid-cols-(--wide-cols) min-[700px]:grid-rows-(--wide-rows)"
               :style="{
-                '--rows-two': `repeat(${Math.ceil(items.length / 2)}, auto)`,
-                '--rows-four': `repeat(${Math.ceil(items.length / 4)}, auto)`
+                '--catalog-cols': 'repeat(' + Math.min(props.columns ?? 2, 2) + ', minmax(0, 1fr))',
+                '--catalog-rows': 'repeat(' + Math.ceil(items.length / Math.min(props.columns ?? 2, 2)) + ', auto)',
+                '--wide-cols': 'repeat(' + (props.columns ?? (compactColumns ? 2 : 4)) + ', minmax(0, 1fr))',
+                '--wide-rows': 'repeat(' + Math.ceil(items.length / (props.columns ?? (compactColumns ? 2 : 4))) + ', auto)'
               }"
             >
-              <B24Checkbox
-                v-for="f in items"
-                :key="f.key"
-                as="label"
-                class="min-w-0 rounded-md p-1.5 has-enabled:cursor-pointer"
-                :class="{ 'bg-(--ui-color-design-selection-bg)': draft.has(f.key) }"
-                :label="f.title"
-                :title="f.title"
-                :aria-label="[f.group, f.title].filter(Boolean).join(', ')"
-                :description="f.reason || (f.required ? 'Обязательное поле' : undefined)"
-                :b24ui="{ ...checkboxUi, label: 'min-[700px]:truncate', description: f.required && !f.reason ? 'sr-only' : '' }"
-                :model-value="draft.has(f.key)"
-                :disabled="blocked || locked(f)"
-                @update:model-value="set([f], $event === true)"
-              >
-                <template #label>
-                  <span class="flex min-w-0 items-center gap-1">
-                    <span class="truncate" :title="f.title">{{ f.title }}</span>
-                    <B24Icon v-if="locked(f)" :name="builtInIcons.lockSmall" class="ms-auto size-4 shrink-0 text-description" aria-hidden="true" />
-                  </span>
-                </template>
-              </B24Checkbox>
+              <div v-for="f in items" :key="f.key" class="flex min-w-0 items-center">
+                <B24Checkbox
+                  as="label"
+                  class="min-w-0 flex-1 rounded-md p-1.5 has-enabled:cursor-pointer"
+                  :class="{ 'bg-(--ui-color-design-selection-bg)': draft.has(f.key) }"
+                  :label="f.title"
+                  :title="f.title"
+                  :aria-label="[f.group, f.title].filter(Boolean).join(', ')"
+                  :description="f.reason || (f.required ? 'Обязательное поле' : undefined)"
+                  :b24ui="{ ...checkboxUi, label: 'min-[700px]:truncate', description: f.required && !f.reason ? 'sr-only' : '' }"
+                  :model-value="draft.has(f.key)"
+                  :disabled="blocked || locked(f)"
+                  @update:model-value="set([f], $event === true)"
+                >
+                  <template #label>
+                    <span class="flex min-w-0 items-center gap-1">
+                      <span class="truncate" :title="f.title">{{ f.title }}</span>
+                      <B24Icon v-if="locked(f)" :name="builtInIcons.lockSmall" class="ms-auto size-4 shrink-0 text-description" aria-hidden="true" />
+                    </span>
+                  </template>
+                </B24Checkbox>
+                <slot name="actions" :field="f" :selected="draft.has(f.key)" />
+              </div>
             </div>
           </section>
         </div>

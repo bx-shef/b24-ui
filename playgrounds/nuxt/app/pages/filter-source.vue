@@ -43,8 +43,10 @@ const columnFields = computed(() => allColumns.value.flatMap((column) => {
     ? [{ ...field, title: column.header, required: field.name === 'id', defaultColumn: true }]
     : []
 }))
-const columns = computed(() => allColumns.value.filter(column =>
-  columnFields.value.some(f => f.name === column.accessorKey && selected.value.includes(f.key))))
+const columns = computed(() => selected.value.flatMap((key) => {
+  const name = columnFields.value.find(field => field.key === key)?.name
+  return allColumns.value.find(column => column.accessorKey === name) ?? []
+}))
 const defaultColumns = computed(() => columnFields.value.map(f => f.key))
 const memory = new Map<string, string | null>()
 const recovery = ref(false)
@@ -668,6 +670,7 @@ function move(delta: number, last = false) {
       <B24FieldCatalogDialog
         v-if="ready && columnFields.length"
         mode="columns"
+        reorderable
         :fields="columnFields"
         :model-value="selected"
         :defaults="defaultColumns"

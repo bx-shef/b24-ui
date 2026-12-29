@@ -137,3 +137,17 @@ it.each(['filter', 'columns'] as const)('clears a failed search without changing
   expect(wrapper.emitted('apply')).toEqual([[[...saved, fields[0]!.key]]])
   wrapper.unmount()
 })
+
+it('keeps column order in the draft and publishes the order only on apply', async () => {
+  const wrapper = await mountSuspended(Dialog, { props: {
+    open: true, fields, mode: 'columns', reorderable: true, modelValue: saved, title: 'Настройки', columns: 1
+  } })
+  document.querySelector<HTMLButtonElement>('[aria-label="Выше Другое"]')!.click()
+  await nextTick()
+  const order = [saved[1], saved[0], fields[0]!.key]
+  expect(wrapper.emitted('reorder')).toEqual([[order]])
+  expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  await click('Применить')
+  expect(wrapper.emitted('update:modelValue')).toEqual([[order]])
+  wrapper.unmount()
+})
