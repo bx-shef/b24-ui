@@ -3,7 +3,7 @@ WORKDIR /src
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+RUN node .docker-demo-notice.mjs && npm run build
 
 FROM node:24-bookworm-slim AS nuxt
 WORKDIR /app
