@@ -261,3 +261,51 @@ it('removes grouped conditions in a single commit while preserving the preset, f
     applied: { conditions: modelValue.applied.conditions.slice(0, 2) }
   })
 })
+
+it('debounces typing separately from draft fields and cancels the timer on submit and cancel', () => {
+  vi.useFakeTimers()
+  try {
+    const { panel, commit, modelValue } = setup()
+    panel.update('crm.deal.id', { field: 'crm.deal.id', operator: '=', value: 42 })
+    panel.inputSearch('1')
+    vi.advanceTimersByTime(400)
+    panel.inputSearch('123')
+    vi.advanceTimersByTime(499)
+    expect(commit).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    expect(commit).toHaveBeenCalledWith({ ...modelValue, search: '123' })
+    expect(panel.open.value).toBe(true)
+    expect(panel.condition('crm.deal.id')?.value).toBe(42)
+    panel.inputSearch('456')
+    panel.apply()
+    vi.advanceTimersByTime(600)
+    expect(commit).toHaveBeenCalledTimes(2)
+    panel.inputSearch('789')
+    panel.cancel()
+    vi.advanceTimersByTime(600)
+    expect(commit).toHaveBeenCalledTimes(2)
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it.each([1200, false] as const)('respects search delay %s when clearing text', (searchDelay) => {
+  vi.useFakeTimers()
+  try {
+    const { modelValue, commit } = setup()
+    const panel = useFilterPanel({ fields: schema.fields, modelValue: { ...modelValue, search: '123' }, defaults: modelValue, searchDelay }, commit)
+    panel.open.value = true
+    panel.inputSearch('')
+    vi.advanceTimersByTime(1199)
+    expect(commit).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    if (searchDelay === false) {
+      expect(commit).not.toHaveBeenCalled()
+      panel.apply()
+    }
+    expect(commit).toHaveBeenCalledWith(modelValue)
+    expect(panel.open.value).toBe(false)
+  } finally {
+    vi.useRealTimers()
+  }
+})

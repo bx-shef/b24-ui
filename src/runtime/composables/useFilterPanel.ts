@@ -1,4 +1,5 @@
-import { computed, ref, watch } from 'vue'
+import { computed, onScopeDispose, ref, toRaw, watch } from 'vue'
+import { isEqual } from 'ohash/utils'
 import type { FieldKey, FieldSchema, FilterCondition, FilterExpression, FilterOperator, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
 import { periods } from '../utils/filterPeriod'
 import { labels, OperatorCodec, operators } from '../utils/operatorCodec'
@@ -18,6 +19,7 @@ export function useFilterPanel(props: {
   defaults: FilterSnapshot
   fields: FieldSchema[]
   inlinePreset?: boolean
+  searchDelay?: number | false
   searchField?: FieldKey
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
@@ -57,7 +59,15 @@ export function useFilterPanel(props: {
     return validFields(snapshot.visibleFields) && allowed(snapshot.applied)
   }
   const invalid = computed(() => !validSnapshot(draft.value) || Object.values(errors.value).some(Boolean))
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let pendingSearch: FilterSnapshot | undefined
+  function stopSearch() {
+    clearTimeout(timer)
+    timer = undefined
+  }
+  onScopeDispose(stopSearch, true)
   function replace(snapshot: FilterSnapshot) {
+    stopSearch()
     draft.value = copy(snapshot)
     errors.value = {}
     generation.value++
@@ -66,11 +76,17 @@ export function useFilterPanel(props: {
     replace(applied.value)
     open.value = false
   }
-  watch(() => props.modelValue, cancel)
+  watch(() => props.modelValue, (snapshot) => {
+    const ownSearch = toRaw(snapshot) === pendingSearch
+    pendingSearch = undefined
+    if (!ownSearch) cancel()
+  })
+  watch(() => [props.disabled, props.error, props.searchDelay], stopSearch)
   function commitBlocked() {
     return !!(props.disabled || props.loading || props.error)
   }
   function apply() {
+    stopSearch()
     if (commitBlocked() || invalid.value) return
     const snapshot = copy(draft.value)
     open.value = false
@@ -165,6 +181,29 @@ export function useFilterPanel(props: {
       update(field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined, true)
     }
   })
+  function inputSearch(text: string) {
+    stopSearch()
+    search.value = text
+    const delay = props.searchDelay ?? 500
+    if (delay === false || commitBlocked()) return
+    timer = setTimeout(() => {
+      timer = undefined
+      if (commitBlocked() || search.value !== text) return
+      if (props.searchField) {
+        apply()
+        return
+      }
+      // Typing should not commit unfinished field edits.
+      if (text === (applied.value.search ?? '')) return
+      const snapshot = copy(applied.value)
+      if (text) snapshot.search = text
+      else delete snapshot.search
+      if (!validSnapshot(snapshot)) return
+      if (!invalid.value && isEqual(draft.value, snapshot)) open.value = false
+      pendingSearch = snapshot
+      commit(snapshot)
+    }, Math.max(0, delay))
+  }
   function detachPreset() {
     if (commitBlocked()) return
     const snapshot = draft.value
@@ -194,5 +233,5 @@ export function useFilterPanel(props: {
     replace(snapshot)
     apply()
   }
-  return { open, applied, persistedPreset, draft, search, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }
+  return { open, applied, persistedPreset, draft, search, inputSearch, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }
 }

@@ -129,7 +129,7 @@ function onKey(event: KeyboardEvent) {
         :loading="loading"
         :icon="icons.search"
         trailing
-        :b24ui="{ trailing: 'pointer-events-none' }"
+        :b24ui="{ trailing: 'pointer-events-none pe-0!' }"
         @click="emit('update:open', true)"
         @keydown.enter="onKey"
         @keydown.down.prevent="emit('update:open', true)"
@@ -139,6 +139,7 @@ function onKey(event: KeyboardEvent) {
         v-if="count || search"
         :icon="icons.close"
         size="sm"
+        class="-ms-1 size-6! shrink-0"
         :aria-label="clearLabel"
         color="air-tertiary-no-accent"
         :disabled="busy"

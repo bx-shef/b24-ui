@@ -10,11 +10,13 @@ import B24Modal from './Modal.vue'
 import B24Popover from './Popover.vue'
 import FilterTrigger from './FilterTrigger.vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   modelValue: FilterSnapshot
   defaults: FilterSnapshot
   fields: FieldSchema[]
   inlinePreset?: boolean
+  /** Pause after typing in milliseconds (500 by default). Set false for manual search. */
+  searchDelay?: number | false
   searchField?: FieldKey
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
@@ -23,7 +25,7 @@ const props = defineProps<{
   disabled?: boolean
   loading?: boolean
   error?: string
-}>()
+}>(), { searchDelay: 500 })
 const emit = defineEmits<{ apply: [snapshot: FilterSnapshot, pageIndex: 0], cancel: [] }>()
 const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0))
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
@@ -142,11 +144,12 @@ onBeforeUnmount(() => stopDrag())
   <div ref="anchor" class="flex min-w-0 flex-1">
     <FilterTrigger
       ref="trigger"
-      v-model:search="search"
+      :search="search"
       :open="open"
       :summary="modelValue.summary"
       :disabled="disabled"
       :loading="loading"
+      @update:search="panel.inputSearch"
       @update:open="toggle"
       @clear="panel.clear"
       @remove="panel.remove"
