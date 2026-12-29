@@ -82,13 +82,19 @@ export function useFilterPanel(props: {
   const visibleFields = computed(() => draft.value.visibleFields)
   const available = computed(() => props.fields.filter(f => !f.disabled && f.capabilities.filterable && f.permissions.filterable))
   function validFields(keys: FieldKey[]) {
+    if (!Array.isArray(keys)) return false
     const selected = new Set(keys)
     return selected.size === keys.length
       && keys.every(key => available.value.some(field => field.key === key && field.operators.length))
       && available.value.every(field => !field.required || selected.has(field.key))
   }
   function allowed(expr: FilterExpression): boolean {
-    if ('conditions' in expr) return (expr.logic === 'and' || expr.logic === 'or') && expr.conditions.every(allowed)
+    if (!expr || typeof expr !== 'object') return false
+    if ('conditions' in expr) {
+      return !('field' in expr) && (expr.logic === 'and' || expr.logic === 'or')
+        && Array.isArray(expr.conditions) && expr.conditions.every(allowed)
+    }
+    if (!('value' in expr)) return false
     const field = available.value.find(f => f.key === expr.field)
     if (!field?.operators.includes(expr.operator)) return false
     try {
@@ -100,7 +106,18 @@ export function useFilterPanel(props: {
     }
   }
   function validSnapshot(snapshot: FilterSnapshot) {
-    return validFields(snapshot.visibleFields) && allowed(snapshot.applied)
+    if (!snapshot || typeof snapshot !== 'object' || !validFields(snapshot.visibleFields)
+      || !allowed(snapshot.applied) || !Array.isArray(snapshot.applied.conditions)) return false
+    const { search, presetId, summary } = snapshot
+    if (search !== undefined && typeof search !== 'string') return false
+    if (presetId !== undefined) {
+      const first = snapshot.applied.conditions[0]
+      if (typeof presetId !== 'string' || !presetId.trim() || snapshot.applied.logic !== 'and' || !first || !('conditions' in first)) return false
+    }
+    return Array.isArray(summary?.tokens) && summary.tokens.every(token =>
+      token && typeof token.id === 'string' && typeof token.label === 'string'
+      && (token.kind === 'condition' || token.kind === 'preset' || token.kind === 'search')
+      && (token.field === undefined || typeof token.field === 'string'))
   }
   const invalid = computed(() => !validSnapshot(draft.value) || Object.values(errors.value).some(Boolean))
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -131,7 +148,7 @@ export function useFilterPanel(props: {
     layout.value = undefined
     if (!ownSearch) cancel('external')
   })
-  watch(() => [props.disabled, props.error, props.searchDelay], stopSearch)
+  watch(() => [props.disabled, props.loading, props.error, props.searchDelay, props.searchField, props.searchOperator], stopSearch)
   function commitBlocked() {
     return !!(props.disabled || props.loading || props.error)
   }
@@ -191,12 +208,13 @@ export function useFilterPanel(props: {
   }
   function setPreset(id: string) {
     const preset = props.presets?.find(item => item.id === id)
-    if (!preset || commitBlocked() || !validFields(preset.visibleFields) || !allowed(preset.applied)) return false
+    if (!preset || commitBlocked() || typeof id !== 'string' || !id.trim() || typeof preset.name !== 'string'
+      || !validFields(preset.visibleFields) || !allowed(preset.applied) || !Array.isArray(preset.applied.conditions)) return false
     select(preset)
     return true
   }
   function extendFilter(conditions: FilterCondition[]) {
-    if (commitBlocked() || !conditions.every(allowed)) return false
+    if (commitBlocked() || !Array.isArray(conditions) || !conditions.every(item => allowed(item) && !('conditions' in item))) return false
     stopSearch()
     for (const item of conditions) update(item.field, item, item.field === props.searchField)
     return true
@@ -206,8 +224,7 @@ export function useFilterPanel(props: {
     replace(snapshot)
     return true
   }
-  function editablePreset(): FilterCondition[] {
-    const snapshot = draft.value
+  function editablePreset(snapshot: FilterSnapshot): FilterCondition[] {
     const base = snapshot.applied.conditions[0]
     if (!props.inlinePreset || !snapshot.presetId || snapshot.applied.logic !== 'and'
       || !base || !('conditions' in base) || base.logic !== 'and') return []
@@ -215,9 +232,9 @@ export function useFilterPanel(props: {
     if (simple.length !== base.conditions.length || new Set(simple.map(c => c.field)).size !== simple.length) return []
     return simple
   }
-  function condition(key: FieldKey) {
-    return draft.value.applied.conditions.find((c): c is FilterCondition => 'field' in c && c.field === key)
-      ?? editablePreset().find(c => c.field === key)
+  function condition(key: FieldKey, snapshot = draft.value) {
+    return snapshot.applied.conditions.find((c): c is FilterCondition => 'field' in c && c.field === key)
+      ?? editablePreset(snapshot).find(c => c.field === key)
   }
   function removeField(snapshot: FilterSnapshot, key: FieldKey) {
     const index = snapshot.applied.conditions.findIndex(c => 'field' in c && c.field === key)
@@ -225,51 +242,53 @@ export function useFilterPanel(props: {
     snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.field !== key)
   }
   function update(key: FieldKey, value?: FilterCondition, search = false) {
+    updateSnapshot(draft.value, key, value, search)
+  }
+  function updateSnapshot(snapshot: FilterSnapshot, key: FieldKey, value?: FilterCondition, search = false) {
     if (value && value.field !== key) return
-    const inherited = editablePreset()
+    const inherited = editablePreset(snapshot)
     if (inherited.some(c => c.field === key)) {
       if (commitBlocked()) return
-      detachPreset()
+      removePreset(snapshot)
       for (const inheritedCondition of inherited) {
-        if (inheritedCondition.field !== key && !condition(inheritedCondition.field)) update(inheritedCondition.field, inheritedCondition)
+        if (inheritedCondition.field !== key && !condition(inheritedCondition.field, snapshot)) updateSnapshot(snapshot, inheritedCondition.field, inheritedCondition)
       }
     }
-    const snapshot = draft.value
     removeField(snapshot, key)
     if (!value) return
     snapshot.applied.conditions.push(copy(value))
     snapshot.summary.tokens.push(conditionToken(value, props.fields, search))
   }
+  function searchText(snapshot: FilterSnapshot) {
+    return props.searchField ? String(condition(props.searchField, snapshot)?.value ?? '') : snapshot.search ?? ''
+  }
+  function writeSearch(snapshot: FilterSnapshot, text: string) {
+    const field = props.searchField
+    if (field) {
+      updateSnapshot(snapshot, field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined, true)
+    } else if (text) snapshot.search = text
+    else delete snapshot.search
+  }
   const search = computed({
-    get: () => props.searchField ? String(condition(props.searchField)?.value ?? '') : draft.value.search ?? '',
-    set(text: string) {
-      const field = props.searchField
-      if (!field) {
-        if (text) draft.value.search = text
-        else delete draft.value.search
-        return
-      }
-      update(field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined, true)
-    }
+    get: () => searchText(draft.value),
+    set: (text: string) => writeSearch(draft.value, text)
   })
   function inputSearch(text: string) {
     stopSearch()
     search.value = text
+    scheduleSearch(text)
     events.searchInput?.(text)
+  }
+  function scheduleSearch(text: string) {
     const delay = props.searchDelay ?? 500
     if (delay === false || commitBlocked()) return
     timer = setTimeout(() => {
       timer = undefined
       if (commitBlocked() || search.value !== text) return
-      if (props.searchField) {
-        apply()
-        return
-      }
-      // Typing should not commit unfinished field edits.
-      if (text === (applied.value.search ?? '')) return
+      // Typing should not commit unfinished field edits, including in field search mode.
+      if (text === searchText(applied.value)) return
       const snapshot = copy(applied.value)
-      if (text) snapshot.search = text
-      else delete snapshot.search
+      writeSearch(snapshot, text)
       if (!validSnapshot(snapshot)) return
       events.beforeApply?.(copy(snapshot), 'apply')
       if (!invalid.value && isEqual(draft.value, snapshot)) close('apply')
@@ -279,7 +298,9 @@ export function useFilterPanel(props: {
   }
   function detachPreset() {
     if (commitBlocked()) return
-    const snapshot = draft.value
+    removePreset(draft.value)
+  }
+  function removePreset(snapshot: FilterSnapshot) {
     const first = snapshot.applied.conditions[0]
     if (!snapshot.presetId || snapshot.applied.logic !== 'and' || !first || !('conditions' in first)) return
     snapshot.applied.conditions.shift()

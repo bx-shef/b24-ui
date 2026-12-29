@@ -53,7 +53,7 @@ defineExpose({
   setPreset: panel.setPreset,
   extendFilter: panel.extendFilter,
   open: () => toggle(true),
-  close: () => toggle(false)
+  close: () => open.value ? toggle(false) : panel.cancel()
 })
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
 const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))

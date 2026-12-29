@@ -98,3 +98,69 @@ it('keeps the open draft on debounced search and reports external replacement', 
     vi.useRealTimers()
   }
 })
+
+it('rejects malformed JSON atomically for both draft setters', () => {
+  const { api, wrapper, modelValue } = setup()
+  api.setPreset('p')
+  const original = api.getValues()
+  for (const input of [
+    null, {}, { ...modelValue, applied: title }, { ...modelValue, search: 42 },
+    { ...modelValue, visibleFields: {} }, { ...modelValue, summary: null },
+    { ...modelValue, summary: { tokens: [null] } }, { ...modelValue, presetId: 'missing-group' },
+    { ...modelValue, applied: { logic: 'or', conditions: [null] } },
+    { ...modelValue, applied: { logic: 'and', conditions: [{ logic: 'or', conditions: {} }] } }
+  ]) {
+    expect(api.setValues(JSON.parse(JSON.stringify(input)))).toBe(false)
+  }
+  for (const input of [null, {}, [null], [title, query.applied]]) {
+    expect(api.extendFilter(JSON.parse(JSON.stringify(input)))).toBe(false)
+  }
+  expect(api.getValues()).toEqual(original)
+  expect(wrapper.emitted('apply')).toBeUndefined()
+})
+
+it('debounces field search against the applied snapshot without submitting a draft preset', async () => {
+  vi.useFakeTimers()
+  try {
+    const { wrapper, api, modelValue } = setup()
+    await wrapper.setProps({ searchField: title.field, searchOperator: '=' })
+    api.open()
+    api.setPreset('p')
+    wrapper.getComponent(FilterTrigger).vm.$emit('update:search', title.value)
+    vi.advanceTimersByTime(500)
+    const [submitted] = wrapper.emitted<[FilterSnapshot, number]>('apply')![0]!
+    expect(submitted.applied.conditions).toEqual([...modelValue.applied.conditions, title])
+    expect(submitted.summary.tokens[0]?.kind).toBe('search')
+    expect(submitted.search).toBeUndefined()
+    await wrapper.setProps({ modelValue: submitted })
+    expect(api.getValues().presetId).toBe('p')
+    expect(wrapper.emitted('blur')).toBeUndefined()
+    api.reset({ keepSearch: true })
+    expect(api.getValues().applied.conditions).toEqual([title])
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it('cancels scheduled work on close even with the popover hidden, on loading and during input callbacks', async () => {
+  vi.useFakeTimers()
+  try {
+    const { wrapper, api, modelValue } = setup()
+    const trigger = wrapper.getComponent(FilterTrigger)
+    trigger.vm.$emit('update:search', 'first')
+    api.close()
+    expect(api.getValues()).toEqual(modelValue)
+    vi.advanceTimersByTime(500)
+    trigger.vm.$emit('update:search', 'second')
+    await wrapper.setProps({ loading: true })
+    await wrapper.setProps({ loading: false })
+    vi.advanceTimersByTime(500)
+    await wrapper.setProps({ 'onSearch-input': (search: string) => api.setValues({ ...modelValue, search }) })
+    trigger.vm.$emit('update:search', 'third')
+    vi.advanceTimersByTime(500)
+    expect(wrapper.emitted('apply')).toBeUndefined()
+    expect(wrapper.emitted('blur')).toBeUndefined()
+  } finally {
+    vi.useRealTimers()
+  }
+})
