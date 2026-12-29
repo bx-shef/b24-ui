@@ -4,7 +4,6 @@ import type { FilterPreset, FilterSnapshot, PresetScope } from '../types/filter'
 import { builtInIcons } from '../dictionary/built-in-icons'
 import icons from '../dictionary/components'
 import B24Button from './Button.vue'
-import B24DropdownMenu from './DropdownMenu.vue'
 import B24Icon from './Icon.vue'
 import B24Input from './Input.vue'
 import B24Modal from './Modal.vue'
@@ -118,16 +117,6 @@ function choose(p: FilterPreset) {
   if (managing.value && canEdit(p)) props.editPreset?.(p)
   else emit('select', p)
 }
-function actions(p: FilterPreset, index: number) {
-  return [
-    { label: p.pinned ? 'Открепить' : 'Закрепить', disabled: !p.permissions.edit, onSelect: () => save({ ...p, pinned: !p.pinned }) },
-    { label: p.isDefault ? 'Снять выбор по умолчанию' : 'Выбрать по умолчанию', disabled: !p.permissions.edit, onSelect: () => save({ ...p, isDefault: !p.isDefault }) },
-    { label: 'Выше', disabled: !index || !p.permissions.edit, onSelect: () => move(p, index - 1) },
-    { label: 'Ниже', disabled: index === personal.value.length - 1 || !p.permissions.edit, onSelect: () => move(p, index + 1) },
-    { label: 'Переименовать', disabled: !p.permissions.edit, onSelect: () => begin('rename', p) },
-    { label: 'Удалить', disabled: !p.permissions.delete, onSelect: () => begin('delete', p) }
-  ]
-}
 function confirm() {
   if (blocked.value) return
   if (mode.value === 'restore') emit('restore')
@@ -201,7 +190,17 @@ function confirm() {
         />
         <div v-if="managing && p.scope.kind === 'personal'" class="ms-auto flex shrink-0 items-center">
           <B24Button
-            size="xs"
+            size="xss"
+            :color="p.isDefault ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
+            :icon="icons.check"
+            :aria-pressed="!!p.isDefault"
+            :aria-label="'По умолчанию · ' + p.name"
+            :title="p.isDefault ? 'Снять выбор по умолчанию' : 'Выбрать по умолчанию'"
+            :disabled="blocked || !!mode || !p.permissions.edit"
+            @click="save({ ...p, isDefault: !p.isDefault })"
+          />
+          <B24Button
+            size="xss"
             :color="p.pinned ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
             :icon="builtInIcons.pin"
             :aria-pressed="!!p.pinned"
@@ -211,7 +210,7 @@ function confirm() {
             @click="save({ ...p, pinned: !p.pinned })"
           />
           <B24Button
-            size="xs"
+            size="xss"
             color="air-tertiary-no-accent"
             :icon="icons.edit"
             :title="editPreset ? 'Изменить фильтр' : 'Изменить название фильтра'"
@@ -220,7 +219,7 @@ function confirm() {
             @click="editPreset ? choose(p) : begin('rename', p)"
           />
           <B24Button
-            size="xs"
+            size="xss"
             color="air-tertiary-no-accent"
             :icon="icons.close"
             title="Удалить фильтр"
@@ -228,9 +227,6 @@ function confirm() {
             :disabled="blocked || !!mode || !p.permissions.delete"
             @click="begin('delete', p)"
           />
-          <B24DropdownMenu v-if="!editPreset" :items="actions(p, index)">
-            <B24Button size="xs" color="air-tertiary" :icon="icons.MoreMIcon" :aria-label="'Настроить ' + p.name" :disabled="blocked || !!mode" />
-          </B24DropdownMenu>
         </div>
       </div>
     </div>

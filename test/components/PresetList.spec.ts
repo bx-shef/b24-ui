@@ -7,7 +7,7 @@ import PresetList from '../../src/runtime/components/PresetList.vue'
 import type { FilterPreset, FilterSnapshot, PresetScope } from '../../src/runtime/types/filter'
 import { query, scope } from '../fixtures/filter'
 
-addCollection(getIcons(bx24, ['outline-more-m', 'outline-plus-l', 'outline-settings', 'outline-pin', 'outline-check-l', 'outline-drag-l', 'outline-undo', 'outline-edit-l', 'outline-trashcan'])!)
+addCollection(getIcons(bx24, ['outline-plus-l', 'outline-settings', 'outline-pin', 'outline-check-l', 'outline-drag-l', 'outline-undo', 'outline-edit-l', 'outline-cross-m'])!)
 
 const personal: PresetScope = { ...scope, kind: 'personal' }
 const item: FilterPreset = {
@@ -93,12 +93,31 @@ it('keeps status icons in the selected row and reveals management without saving
   expect(row.find('[aria-label="По умолчанию"]').exists()).toBe(true)
   expect(wrapper.text()).toContain('Сохранить копию')
   const settings = wrapper.get('[aria-label="Настроить фильтр"]')
-  expect(wrapper.find('[aria-label="Настроить QA"]').exists()).toBe(false)
+  expect(wrapper.find('[aria-label="Открепить QA"]').exists()).toBe(false)
   await settings.trigger('click')
   expect(settings.attributes('aria-pressed')).toBe('true')
-  expect(wrapper.find('[aria-label="Настроить QA"]').exists()).toBe(true)
+  expect(wrapper.find('[aria-label="Открепить QA"]').exists()).toBe(true)
   expect(wrapper.text()).toContain('Вернуть по умолчанию')
   await settings.trigger('click')
   expect(wrapper.emitted('save')).toBeUndefined()
   expect(wrapper.emitted('restore')).toBeUndefined()
+})
+
+it('exposes direct actions and keyboard movement with and without a host editor', async () => {
+  for (const editPreset of [undefined, () => {}]) {
+    const wrapper = mount(PresetList, { props: {
+      scope: personal, draft, editPreset, items: [item, { ...item, id: 'next', name: 'Next' }]
+    } })
+    await wrapper.get('[aria-label="Настроить фильтр"]').trigger('click')
+    const row = wrapper.get('[data-slot="row"]')
+    expect(row.find('[aria-haspopup="menu"]').exists()).toBe(false)
+    expect(row.find('[aria-label="Удалить QA"]').exists()).toBe(true)
+    expect(row.find(editPreset ? '[aria-label="Изменить QA"]' : '[aria-label="Переименовать QA"]').exists()).toBe(true)
+    await row.get('[aria-label="Закрепить QA"]').trigger('click')
+    await row.get('[aria-label="По умолчанию · QA"]').trigger('click')
+    expect(wrapper.emitted('save')).toEqual([[{ ...item, pinned: true }, 3], [{ ...item, isDefault: true }, 3]])
+    await row.trigger('keydown', { key: 'ArrowDown', altKey: true })
+    expect(wrapper.emitted('move')).toEqual([[item, 1]])
+    wrapper.unmount()
+  }
 })
