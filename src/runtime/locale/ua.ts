@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: 'Відкрити в {name}'
       }
     },
+    chatTurn: {
+      pending: 'Очікування відповіді',
+      running: 'У роботі',
+      completed: 'Готово',
+      stopped: 'Зупинено',
+      error: 'Помилка',
+      tools: 'Інструментів: {count}'
+    },
     chatReasoning: {
       thinking: 'Думає…',
       thought: 'Подумав',

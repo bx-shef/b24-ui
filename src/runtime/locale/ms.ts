@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: 'Buka dalam {name}'
       }
     },
+    chatTurn: {
+      pending: 'Menunggu respons',
+      running: 'Sedang diproses',
+      completed: 'Selesai',
+      stopped: 'Dihentikan',
+      error: 'Ralat',
+      tools: 'Alat: {count}'
+    },
     chatReasoning: {
       thinking: 'Berfikir…',
       thought: 'Selesai berfikir',

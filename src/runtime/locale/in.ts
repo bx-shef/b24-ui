@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: '{name} में खोलें'
       }
     },
+    chatTurn: {
+      pending: 'उत्तर की प्रतीक्षा है',
+      running: 'जारी है',
+      completed: 'पूरा हुआ',
+      stopped: 'रोका गया',
+      error: 'त्रुटि',
+      tools: 'टूल: {count}'
+    },
     chatReasoning: {
       thinking: 'सोच रहा है…',
       thought: 'सोच पूरी हुई',

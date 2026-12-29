@@ -20,6 +20,8 @@ const components = [
   'chat-attachment',
   'chat-message',
   'chat-reasoning',
+  'chat-pending',
+  'chat-turn',
   'chat-shimmer',
   'chat-tool',
   'changelog-version',

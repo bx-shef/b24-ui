@@ -1,0 +1,112 @@
+<script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import type { VNode } from 'vue'
+import theme from '#build/b24ui/chat-turn'
+import type { TurnTiming } from '../utils/turnClock'
+import type { ComponentConfig } from '../types/tv'
+
+type ChatTurn = ComponentConfig<typeof theme, AppConfig, 'chatTurn'>
+
+export type ChatTurnStatus = 'pending' | 'running' | 'completed' | 'stopped' | 'error'
+export interface ChatTurnStep {
+  id: string
+  label: string
+  status: ChatTurnStatus
+  detail?: string
+}
+export interface ChatTurnProps {
+  status: ChatTurnStatus
+  /** Tool calls in execution order. */
+  steps?: ChatTurnStep[]
+  /** Public progress notes. */
+  reasoning?: string
+  /** Start time (Unix milliseconds) or a fixed duration in seconds. */
+  metadata?: TurnTiming
+  label?: string
+  stoppable?: boolean
+  open?: boolean
+  defaultOpen?: boolean
+  class?: any
+  b24ui?: ChatTurn['slots']
+}
+export interface ChatTurnEmits {
+  'stop': []
+  'update:open': [open: boolean]
+}
+export interface ChatTurnSlots {
+  leading?(): VNode[]
+  default?(props: { status: ChatTurnStatus }): VNode[]
+  step?(props: { step: ChatTurnStep }): VNode[]
+}
+</script>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppConfig } from '#imports'
+import { useComponentProps } from '../composables/useComponentProps'
+import { useLocale } from '../composables/useLocale'
+import { useTurnClock } from '../utils/turnClock'
+import { tv } from '../utils/tv'
+import B24ChatReasoning from './ChatReasoning.vue'
+import B24ChatTool from './ChatTool.vue'
+import B24ChatShimmer from './ChatShimmer.vue'
+import B24ChatPromptSubmit from './ChatPromptSubmit.vue'
+
+const _props = withDefaults(defineProps<ChatTurnProps>(), { open: undefined })
+const props = useComponentProps('chatTurn', _props)
+const emit = defineEmits<ChatTurnEmits>()
+defineSlots<ChatTurnSlots>()
+const { t } = useLocale()
+const active = computed(() => props.status === 'pending' || props.status === 'running')
+const clock = useTurnClock(() => props.metadata, () => active.value)
+const summary = computed(() => [
+  props.label || t(`chatTurn.${props.status}`),
+  clock.value,
+  props.steps?.length && t('chatTurn.tools', { count: props.steps.length })
+].filter(Boolean).join(' · '))
+const appConfig = useAppConfig() as ChatTurn['AppConfig']
+// eslint-disable-next-line vue/no-dupe-keys
+const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatTurn })())
+</script>
+
+<template>
+  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+    <div data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
+      <span v-if="$slots.leading" data-slot="leading" :class="b24ui.leading({ class: props.b24ui?.leading })"><slot name="leading" /></span>
+      <B24ChatReasoning
+        v-if="props.reasoning || props.steps?.length"
+        :text="props.reasoning || summary"
+        :label="summary"
+        :open="props.open"
+        :default-open="props.defaultOpen"
+        :class="b24ui.progress({ class: props.b24ui?.progress })"
+        :b24ui="{ trigger: b24ui.trigger({ class: props.b24ui?.trigger }), label: b24ui.label({ class: props.b24ui?.label }) }"
+        @update:open="emit('update:open', $event)"
+      >
+        <p v-if="props.reasoning" class="wrap-anywhere">{{ props.reasoning }}</p>
+        <ol v-if="props.steps?.length" data-slot="steps" :class="b24ui.steps({ class: props.b24ui?.steps })">
+          <li v-for="step in props.steps" :key="step.id" data-slot="step" :class="b24ui.step({ class: props.b24ui?.step })">
+            <slot name="step" :step="step">
+              <B24ChatTool
+                :text="step.label"
+                :suffix="t(`chatTurn.${step.status}`)"
+                :loading="active && step.status === 'running'"
+                :error="step.status === 'error'"
+              >
+                <template v-if="step.detail" #default>{{ step.detail }}</template>
+              </B24ChatTool>
+            </slot>
+          </li>
+        </ol>
+      </B24ChatReasoning>
+      <div v-else :class="[b24ui.progress({ class: props.b24ui?.progress }), 'flex items-center min-h-10']">
+        <B24ChatShimmer v-if="active" :text="summary" />
+        <span v-else>{{ summary }}</span>
+      </div>
+      <B24ChatPromptSubmit v-if="active && props.stoppable" type="button" status="streaming" :class="b24ui.stop({ class: props.b24ui?.stop })" @stop="emit('stop')" />
+    </div>
+    <div v-if="$slots.default" data-slot="answer" :class="b24ui.answer({ class: props.b24ui?.answer })">
+      <slot :status="props.status" />
+    </div>
+  </div>
+</template>
