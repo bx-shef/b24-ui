@@ -187,7 +187,7 @@ export type Messages = {
       openIn: string
     }
   }
-  chatTurn: {
+  chatTurn?: {
     pending: string
     running: string
     completed: string

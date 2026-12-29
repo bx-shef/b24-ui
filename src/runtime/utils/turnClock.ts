@@ -6,6 +6,7 @@ export interface TurnTiming {
   duration?: number
 }
 
+/** Show elapsed time while active and release the interval when a duration arrives or the component unmounts. */
 export function useTurnClock(timing: () => TurnTiming | undefined, active: () => boolean) {
   const now = ref<number>()
   onMounted(() => {

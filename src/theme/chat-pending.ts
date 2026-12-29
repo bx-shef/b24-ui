@@ -4,6 +4,6 @@ export default {
     leading: 'shrink-0 empty:hidden',
     label: 'min-w-0 truncate',
     duration: 'shrink-0 tabular-nums text-description',
-    stop: 'shrink-0 ms-auto min-w-10 min-h-10'
+    stop: 'shrink-0 ms-auto min-w-11 min-h-11'
   }
 }

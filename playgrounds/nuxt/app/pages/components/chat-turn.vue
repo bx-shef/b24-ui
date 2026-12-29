@@ -1,9 +1,38 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import type { ChatTurnStatus, ChatTurnStep } from '@bxshefby/b24ui-nuxt'
+
+const pending = ref(false)
+const waiting = ref(true)
+function start() {
+  startedAt.value = Date.now()
+  waiting.value = true
+}
 
 const status = ref<ChatTurnStatus>('running')
 const open = ref(true)
+const startedAt = ref<number>()
+const duration = ref<number>()
+onMounted(() => {
+  startedAt.value = Date.now()
+})
+
+function change(next: ChatTurnStatus) {
+  if (next === 'running') {
+    startedAt.value = Date.now()
+    duration.value = undefined
+  } else if (startedAt.value != null && duration.value == null) {
+    duration.value = Math.floor((Date.now() - startedAt.value) / 1000)
+  }
+  status.value = next
+}
+
+function switchDemo() {
+  pending.value = !pending.value
+  if (pending.value) start()
+  else change('running')
+}
+
 const steps = computed<ChatTurnStep[]>(() => [
   { id: 'crm', label: 'Find deals', status: 'completed', detail: '12 deals closed this month.' },
   { id: 'report', label: 'Compare revenue', status: status.value, detail: 'Compare the totals for May and June.' }
@@ -12,16 +41,34 @@ const steps = computed<ChatTurnStep[]>(() => [
 
 <template>
   <PlaygroundPage>
-    <section class="grid w-full max-w-lg min-w-0 mx-auto gap-5 p-2" data-demo="turn">
+    <div class="w-full flex justify-center">
+      <B24Button
+        :label="pending ? 'Show ChatTurn' : 'Show ChatPending'"
+        @click="switchDemo"
+      />
+    </div>
+    <section v-if="pending" class="grid w-full max-w-lg min-w-0 mx-auto gap-5 p-2" data-demo="pending">
+      <div class="justify-self-end rounded-2xl bg-elevated px-4 py-3 text-sm">Summarize this month’s sales.</div>
+      <B24ChatPending v-if="waiting" label="Looking up sales" :metadata="{ startedAt }" stoppable @stop="waiting = false">
+        <template #leading>
+          <B24Avatar text="AI" size="sm" />
+        </template>
+      </B24ChatPending>
+      <div v-else class="flex items-center justify-between gap-2">
+        <span role="status">Request stopped</span>
+        <B24Button label="Try again" @click="start" />
+      </div>
+    </section>
+    <section v-else class="grid w-full max-w-lg min-w-0 mx-auto gap-5 p-2" data-demo="turn">
       <div class="justify-self-end rounded-2xl bg-elevated px-4 py-3 text-sm">How did sales change in June?</div>
       <B24ChatTurn
         v-model:open="open"
         :status="status"
-        :metadata="{ duration: 12 }"
+        :metadata="{ startedAt, duration }"
         :steps="steps"
         reasoning="Checking closed deals for both months."
         stoppable
-        @stop="status = 'stopped'"
+        @stop="change('stopped')"
       >
         <template #leading>
           <B24Avatar text="AI" size="sm" />
@@ -33,9 +80,9 @@ const steps = computed<ChatTurnStep[]>(() => [
         </p>
       </B24ChatTurn>
       <div class="flex flex-wrap gap-2 border-t border-default pt-4">
-        <B24Button label="Start" size="sm" @click="status = 'running'" />
-        <B24Button label="Complete" size="sm" @click="status = 'completed'" />
-        <B24Button label="Simulate error" size="sm" @click="status = 'error'" />
+        <B24Button label="Start" size="sm" @click="change('running')" />
+        <B24Button label="Complete" size="sm" @click="change('completed')" />
+        <B24Button label="Simulate error" size="sm" @click="change('error')" />
       </div>
     </section>
   </PlaygroundPage>

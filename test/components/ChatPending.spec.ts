@@ -28,11 +28,13 @@ describe('ChatPending', () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] })
     try {
       const wrapper = await mountSuspended(ChatPending, { props: { metadata: { startedAt: Date.now() - 4000 } } })
+      const runningTimers = vi.getTimerCount()
       vi.advanceTimersByTime(1000)
       await nextTick()
       expect(wrapper.text()).toContain('00:05')
       expect(wrapper.find('button').exists()).toBe(false)
       await wrapper.setProps({ metadata: { duration: 0 } })
+      expect(vi.getTimerCount()).toBe(runningTimers - 1)
       vi.advanceTimersByTime(2000)
       await nextTick()
       expect(wrapper.text()).toContain('00:00')

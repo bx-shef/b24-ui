@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { h } from 'vue'
+import ChatPrompt from '../../src/runtime/components/ChatPrompt.vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import ChatTurn, { type ChatTurnStep } from '../../src/runtime/components/ChatTurn.vue'
@@ -28,6 +30,19 @@ describe('ChatTurn', () => {
     expect(wrapper.text()).toContain('Verify totals')
     expect(wrapper.text()).toContain('12 deals')
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('keeps stop independent of a prompt with a queued draft', async () => {
+    const wrapper = await mountSuspended(ChatPrompt, {
+      props: { modelValue: 'Draft', queue: [], status: 'streaming' },
+      slots: { footer: () => h(ChatTurn, { status: 'running', stoppable: true }) }
+    })
+    const turn = wrapper.getComponent(ChatTurn)
+    const button = turn.get('button')
+    expect(button.attributes('type')).toBe('button')
+    await button.trigger('click')
+    expect(turn.emitted('stop')).toHaveLength(1)
+    expect(wrapper.emitted('submit')).toBeUndefined()
   })
 
   it('requests stop and preserves partial content for terminal states', async () => {
