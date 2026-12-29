@@ -27,6 +27,7 @@ items:
     deploy:
       vibecode:
         sha: "f08e4e647f58df60e1f6a63c685fecae8b145006"
+        standaloneVibe: {"sha":"745ae7adc123f5d99c33fbc52ceb04c14fbb9a9b","url":"https://github.com/bx-shef/b24-ui-template-starter/issues/30#issuecomment-8182476170"}
         local: {"sha":"f08e4e647f58df60e1f6a63c685fecae8b145006","url":"https://github.com/bx-shef/b24-ui/actions/runs/52160766999/job/161292996780"}
         install: "npm ci"
         build: "npm run build"

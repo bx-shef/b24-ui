@@ -34,7 +34,9 @@ export const templateDeploy = z.object({
       }).strict()
     ]),
     local: evidence.optional(),
-    live: evidence.optional()
+    live: evidence.optional(),
+    // Independent PR revision deployed with the Starter's built-in vibe profile.
+    standaloneVibe: evidence.optional()
   }).strict().refine(p => p.catalog.runtime !== 'static' || (p.serverEnv.length === 0 && p.checks.length > 0 && !!p.routeText), 'Для static нужны прямой маршрут и текст страницы без серверных переменных')
     .refine(p => (p.catalog.directory === 'vibe-dist') === !!p.prepare, 'vibe-dist требует подготовки архива')
     .refine(p => [p.local, p.live].every(result => !result || result.sha === p.sha), 'Результат проверки относится к другому SHA')
