@@ -19,7 +19,7 @@ const columns = computed(() => [
   { accessorKey: 'id', header: 'ID' },
   { accessorKey: 'title', header: deals.value ? 'Сделка' : 'Компания' },
   ...(deals.value ? [{ accessorKey: 'stageId', header: 'Стадия' }, { accessorKey: 'assignedById', header: 'Ответственный' }, { accessorKey: 'opportunity', header: 'Сумма' }] : [])
-])
+].map(column => ({ ...column, enableSorting: true })))
 const ownerKey = 'crm.deal.assignedById'
 const companyFields: FieldKey[] = ['crm.company.title', 'crm.company.companyType', 'crm.company.industry', 'crm.company.createdTime', 'crm.company.id']
 const dealFields: FieldKey[] = [ownerKey, 'crm.deal.opportunity', 'crm.deal.UF_CRM_QA_DATE', 'crm.deal.stageId', 'crm.deal.UF_CRM_QA_FLAG']
@@ -280,7 +280,8 @@ function apply(snapshot: FilterSnapshot) {
   resetPage()
 }
 function sort(id: string) {
-  sorting.value = [{ id, desc: sorting.value[0]?.id === id && !sorting.value[0].desc }]
+  const active = sorting.value[0]
+  sorting.value = active?.id === id && active.desc ? [] : [{ id, desc: active?.id === id }]
 }
 watch([sorting, mode], resetPage, { flush: 'sync' })
 onMounted(() => {
@@ -448,8 +449,14 @@ function move(delta: number, last = false) {
         class="w-full overflow-x-auto"
       >
         <template v-for="col in columns" :key="col.accessorKey" #[`${col.accessorKey}-header`]>
-          <button type="button" class="cursor-pointer hover:text-blue-600" @click="sort(col.accessorKey)">
-            {{ col.header }} {{ sorting[0]?.id === col.accessorKey ? sorting[0].desc ? '↓' : '↑' : '↕' }}
+          <button type="button" class="relative cursor-pointer pe-4 hover:text-blue-600" @click="sort(col.accessorKey)">
+            {{ col.header }}
+            <B24Icon
+              v-if="sorting[0]?.id === col.accessorKey"
+              :name="sorting[0].desc ? 'i-bx24-outline-chevron-down-l' : 'i-bx24-outline-chevron-top-l'"
+              class="absolute end-0 top-1/2 size-3.5 -translate-y-1/2"
+              aria-hidden="true"
+            />
           </button>
         </template>
         <template #title-cell="{ row }">
