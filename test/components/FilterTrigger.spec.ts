@@ -43,3 +43,17 @@ it('keeps two tokens including the preset and groups the remainder without mutat
   expect(wrapper.find('[data-overflow]').exists()).toBe(false)
   expect(wrapper.get('input').attributes('placeholder')).toBe('Фильтр и поиск')
 })
+
+it('opens search from the magnifier, submits text and respects disabled state', async () => {
+  const wrapper = mount(FilterTrigger, { props: { open: false, summary: { tokens: [] }, search: '' } })
+  const button = wrapper.get('[data-search-button]')
+  await button.trigger('click')
+  expect(wrapper.emitted('update:open')).toEqual([[true]])
+  expect(wrapper.emitted('submit')).toBeUndefined()
+  await wrapper.setProps({ search: '123' })
+  await button.trigger('click')
+  expect(wrapper.emitted('submit')).toHaveLength(1)
+  await wrapper.setProps({ disabled: true })
+  await button.trigger('click')
+  expect(wrapper.emitted('submit')).toHaveLength(1)
+})

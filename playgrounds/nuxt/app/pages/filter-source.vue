@@ -353,7 +353,7 @@ function move(delta: number, last = false) {
         :disabled="saving"
         @update:model-value="switchSource"
       />
-      <div v-if="fields.length" class="min-w-0 flex-[1_1_18rem]">
+      <div v-if="fields.length" class="min-w-0 flex-[1_1_4rem]">
         <B24FilterPanel
           :key="JSON.stringify([scope.memberId, scope.install, scope.user, scope.context, scope.dataset, scope.revision, mode])"
           inline-preset

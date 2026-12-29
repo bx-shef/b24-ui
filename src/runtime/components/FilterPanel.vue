@@ -166,6 +166,27 @@ onBeforeUnmount(() => stopDrag())
         !narrow && $slots.presets && 'grid-cols-[min(33%,256px)_minmax(0,1fr)]'
       ]"
     >
+      <B24Input
+        v-if="narrow"
+        :model-value="search"
+        class="w-full"
+        placeholder="Поиск"
+        aria-label="Поиск"
+        :disabled="disabled || loading"
+        @update:model-value="panel.inputSearch(String($event))"
+        @keydown.enter.prevent="!$event.isComposing && panel.apply()"
+      >
+        <template #trailing>
+          <B24Button
+            :icon="icons.search"
+            size="sm"
+            aria-label="Искать"
+            color="air-tertiary-no-accent"
+            :disabled="disabled || loading"
+            @click="panel.apply"
+          />
+        </template>
+      </B24Input>
       <div
         v-if="$slots.presets"
         class="min-w-0 bg-(--ui-color-bg-content-secondary) p-4"
@@ -182,15 +203,6 @@ onBeforeUnmount(() => stopDrag())
         />
       </div>
       <div class="relative min-w-0" :data-sorting="motion ? true : undefined" :class="!narrow && 'overflow-x-hidden overflow-y-auto overscroll-contain pt-5 pb-2'">
-        <B24Input
-          v-if="narrow"
-          v-model="search"
-          class="w-full"
-          placeholder="Поиск"
-          aria-label="Поиск"
-          :icon="icons.search"
-          @keydown.enter.prevent="!$event.isComposing && panel.apply()"
-        />
         <div
           v-if="motion"
           aria-hidden="true"

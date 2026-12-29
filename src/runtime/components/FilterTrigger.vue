@@ -35,11 +35,17 @@ const busy = computed(() => props.disabled || props.loading)
 function focus() {
   const compact = root.value?.querySelector<HTMLButtonElement>('[data-compact] button')
   const input = root.value?.querySelector('input')
-  const target = compact?.getClientRects().length ? compact : input
+  const button = root.value?.querySelector<HTMLButtonElement>('[data-search-button]')
+  const target = compact?.getClientRects().length ? compact : input?.getClientRects().length ? input : button
   target?.focus({ preventScroll: true })
 }
 defineExpose({ focus })
 watch(() => props.open, () => nextTick(focus))
+function searchClick() {
+  if (busy.value) return
+  if (!props.open && !props.search) emit('update:open', true)
+  else emit('submit')
+}
 function onKey(event: KeyboardEvent) {
   if (busy.value || event.isComposing) return
   if (event.key === 'Enter') {
@@ -54,7 +60,7 @@ function onKey(event: KeyboardEvent) {
 
 <template>
   <div ref="root" class="filter-trigger min-w-0 flex-1" :aria-busy="loading" @keydown.esc="onKey">
-    <div v-if="!open" data-compact class="relative w-fit">
+    <div v-if="!open" data-compact class="relative w-fit" :class="{ 'pt-1': count }">
       <B24Button
         :icon="builtInIcons.filterFunnel"
         size="md"
@@ -70,7 +76,7 @@ function onKey(event: KeyboardEvent) {
       <B24Badge
         v-if="count"
         size="xss"
-        class="pointer-events-none absolute -end-1 -top-1 h-4 min-w-4 justify-center rounded-full px-1 text-[11px] font-semibold"
+        class="pointer-events-none absolute -end-1 top-0 h-4 min-w-4 justify-center rounded-full px-1 text-[11px] font-semibold"
         :b24ui="{ wrapper: 'h-4' }"
         aria-hidden="true"
         :label="count > 99 ? '99+' : count"
@@ -79,11 +85,14 @@ function onKey(event: KeyboardEvent) {
     <div
       data-full
       :data-open="open"
-      class="style-blurred-bg-input flex min-w-0 flex-nowrap items-center gap-1 rounded-(--ui-border-radius-md) px-1 ring ring-inset ring-(--ui-color-design-outline-stroke) focus-within:ring-2 focus-within:ring-(--ui-color-design-outline-focused-stroke)"
+      :data-typing="!!search"
+      class="style-blurred-bg-input flex min-h-[34px] min-w-0 flex-nowrap items-center gap-1 rounded-(--ui-border-radius-md) px-1 ring ring-inset ring-(--ui-color-design-outline-stroke) focus-within:ring-2 focus-within:ring-(--ui-color-design-outline-focused-stroke)"
+      @click.self="!busy && emit('update:open', true)"
     >
       <B24Button
         v-for="token in visible"
         :key="token.id"
+        data-token
         class="my-0.5 max-w-full min-w-0 shrink!"
         size="sm"
         color="air-secondary"
@@ -117,26 +126,36 @@ function onKey(event: KeyboardEvent) {
           @click="emit('removeGroup', remaining); nextTick(focus)"
         />
       </div>
-      <B24Input
-        class="min-w-[min(28cqw,9rem)] flex-1"
-        no-border
-        :model-value="search"
-        :placeholder="remaining.length && label === 'Фильтр и поиск' ? 'Поиск' : label"
-        :aria-label="label"
-        aria-haspopup="dialog"
-        :aria-expanded="open"
-        :disabled="busy"
-        :loading="loading"
+      <div data-entry class="min-w-0 flex-1" @click.self="!busy && emit('update:open', true)">
+        <B24Input
+          class="w-full min-w-0"
+          no-border
+          :model-value="search"
+          :placeholder="remaining.length && label === 'Фильтр и поиск' ? 'Поиск' : label"
+          :aria-label="label"
+          aria-haspopup="dialog"
+          :aria-expanded="open"
+          :disabled="busy"
+          @click="emit('update:open', true)"
+          @keydown.enter="onKey"
+          @keydown.down.prevent="emit('update:open', true)"
+          @update:model-value="emit('update:search', String($event))"
+        />
+      </div>
+      <B24Button
+        data-search-button
         :icon="icons.search"
-        trailing
-        :b24ui="{ trailing: 'pointer-events-none pe-0!' }"
-        @click="emit('update:open', true)"
-        @keydown.enter="onKey"
-        @keydown.down.prevent="emit('update:open', true)"
-        @update:model-value="emit('update:search', String($event))"
+        size="sm"
+        class="size-6! shrink-0 enabled:cursor-pointer"
+        :aria-label="open || search ? 'Искать' : label"
+        color="air-tertiary-no-accent"
+        :loading="loading"
+        :disabled="busy"
+        @click="searchClick"
       />
       <B24Button
         v-if="count || search"
+        data-clear-button
         :icon="icons.close"
         size="sm"
         class="-ms-1 size-6! shrink-0"
@@ -156,12 +175,37 @@ function onKey(event: KeyboardEvent) {
 [data-compact] {
   display: none;
 }
+[data-entry] {
+  container: search-entry / inline-size;
+}
+[data-full]:is([data-open="true"], [data-typing="true"]) [data-entry] {
+  min-width: min(28cqw, 9rem);
+}
+@container search-entry (width < 112px) {
+  [data-full][data-open="false"][data-typing="false"] [data-entry] > * {
+    display: none;
+  }
+}
 @container filter-search (max-width: 350px) {
+  [data-token], [data-overflow] {
+    display: none;
+  }
   [data-compact] {
     display: block;
   }
   [data-full][data-open="false"] {
     display: none;
+  }
+}
+@container filter-search (max-width: 140px) {
+  [data-search-button], [data-clear-button] {
+    display: none;
+  }
+  [data-entry] :deep(input) {
+    padding-inline: 2px;
+  }
+  [data-entry] :deep(input::placeholder) {
+    color: transparent;
   }
 }
 </style>
