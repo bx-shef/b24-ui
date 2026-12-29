@@ -179,3 +179,26 @@ it('derives tokens from JSON, rejects revoked fields and isolates panel instance
   expect(second.api.getValues()).toEqual(second.modelValue)
   expect(second.wrapper.emitted('apply')).toBeUndefined()
 })
+
+it('prevents recursive submissions during manual, clear and debounced dispatch', async () => {
+  vi.useFakeTimers()
+  try {
+    const { wrapper, api } = setup()
+    await wrapper.setProps({
+      'onBefore-apply': () => api.apply(),
+      'onApply': () => api.reset(),
+      'onClear': () => api.apply()
+    })
+    api.apply()
+    api.reset()
+    wrapper.getComponent(FilterTrigger).vm.$emit('update:search', 'text')
+    vi.advanceTimersByTime(500)
+    expect(wrapper.emitted('before-apply')?.map(args => args[1])).toEqual(['apply', 'clear', 'apply'])
+    expect(wrapper.emitted('apply')).toHaveLength(3)
+    expect(wrapper.emitted('clear')).toHaveLength(1)
+    expect(api.getValues().search).toBe('text')
+    wrapper.unmount()
+  } finally {
+    vi.useRealTimers()
+  }
+})

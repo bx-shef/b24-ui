@@ -51,14 +51,10 @@ const defaultColumns = computed(() => columnFields.value.map(f => f.key))
 const memory = new Map<string, string | null>()
 const recovery = ref(false)
 const storage = createFilterStorage({
+  keys: () => new Set([...Object.keys(localStorage), ...memory.keys()]),
   getItem(key) {
     if (memory.has(key)) return memory.get(key) ?? null
-    try {
-      return localStorage.getItem(key)
-    } catch {
-      failedWrite()
-      return null
-    }
+    return localStorage.getItem(key)
   },
   setItem(key, value) {
     try {

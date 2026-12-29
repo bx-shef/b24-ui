@@ -660,7 +660,7 @@ export { createFilterStorage } from './filterStorage'
 export { resolveFilterView } from './filterStorage'
 /** Bind versioned personal presets to a storage backend. */
 export { createPresetStore } from './presetStore'
-export type { LayoutState, LayoutStore, ViewState, ViewStore } from './filterStorage'
+export type { AsyncFilterStorage, LayoutState, LayoutStore, ViewState, ViewStore } from './filterStorage'
 export type { PresetStore, PresetScope, FilterPreset, FilterScope } from '../types/filter'
 
 /** Markdown links can use a URL or a Vue Router location. */

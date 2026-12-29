@@ -84,12 +84,37 @@ function checkStoredKeys(raw: unknown, normalized: unknown) {
   }
 }
 
+export interface AsyncFilterStorage {
+  getItem(key: string): Promise<string | null>
+  setItem(key: string, value: string): Promise<void>
+  removeItem(key: string): Promise<void>
+}
+
+type Transport = (Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | AsyncFilterStorage) & {
+  /** Enumerate storage keys to detect a saved view belonging to an older schema. */
+  keys?: () => Iterable<string> | Promise<Iterable<string>>
+}
+
 /**
  * Store only the requested layout or applied view. Omit search before saving when private.
  * Missing keys resolve to null. Invalid records and storage failures reject the operation.
  * Hosts must check the current schema, permissions and preset availability before use.
  */
-export function createFilterStorage(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>): { layout: LayoutStore, view: ViewStore } {
+export function createFilterStorage(storage: Transport): { layout: LayoutStore, view: ViewStore } {
+  // Synchronous transports (including localStorage) retain immediate side effects.
+  // Only overlapping writes to the very same record need to wait.
+  const pending = new Map<string, Promise<void>>()
+  function write(key: string, operation: () => void | Promise<void>) {
+    const previous = pending.get(key)
+    const result = previous ? previous.then(operation, operation) : operation()
+    if (!result || typeof result.then !== 'function') return
+    const current = Promise.resolve(result).finally(() => {
+      if (pending.get(key) === current) pending.delete(key)
+    })
+    pending.set(key, current)
+    return current
+  }
+
   function store<T>(kind: 'layout' | 'view', normalize: (value: T) => T): StateStore<T> {
     function key(scope: FilterScope, filterId: string) {
       const parts = [scope.memberId, scope.install, scope.user, scope.context, scope.dataset, scope.revision, filterId]
@@ -99,8 +124,23 @@ export function createFilterStorage(storage: Pick<Storage, 'getItem' | 'setItem'
 
     return {
       async load(scope, filterId) {
-        const raw = storage.getItem(key(scope, filterId))
-        if (raw === null) return null
+        const id = key(scope, filterId)
+        const raw = await storage.getItem(id)
+        if (raw === null) {
+          if (kind === 'view') {
+            const prefix = 'b24.filter.view.v1.'
+            const keys = typeof storage.keys === 'function'
+              ? await storage.keys()
+              : Object.keys(storage)
+            for (const other of keys) {
+              if (other === id || !other.startsWith(prefix)) continue
+              const parts = JSON.parse(other.slice(prefix.length))
+              if (Array.isArray(parts) && parts.length === 7 && typeof parts[5] === 'string'
+                && key({ ...scope, revision: parts[5] }, filterId) === other) throw new Error('schema-changed')
+            }
+          }
+          return null
+        }
         const record = JSON.parse(raw)
         check(record.version === 1)
         const value = normalize(record.value)
@@ -108,10 +148,13 @@ export function createFilterStorage(storage: Pick<Storage, 'getItem' | 'setItem'
         return value
       },
       async save(scope, filterId, value) {
-        storage.setItem(key(scope, filterId), JSON.stringify({ version: 1, value: normalize(value) }))
+        const id = key(scope, filterId)
+        const raw = JSON.stringify({ version: 1, value: normalize(value) })
+        return write(id, () => storage.setItem(id, raw))
       },
       async clear(scope, filterId) {
-        storage.removeItem(key(scope, filterId))
+        const id = key(scope, filterId)
+        return write(id, () => storage.removeItem(id))
       }
     }
   }

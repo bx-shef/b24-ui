@@ -80,8 +80,9 @@ export function useFilterPanel(props: {
     if (!ownSearch) cancel('external')
   })
   watch(() => [props.disabled, props.loading, props.error, props.searchDelay, props.searchField, props.searchOperator], stopSearch)
+  let submitting = false
   function commitBlocked() {
-    return !!(props.disabled || props.loading || props.error)
+    return submitting || !!(props.disabled || props.loading || props.error)
   }
   function apply() {
     submit('apply')
@@ -89,12 +90,21 @@ export function useFilterPanel(props: {
   function submit(action: Action) {
     stopSearch()
     if (commitBlocked() || invalid.value) return
-    const snapshot = copy(draft.value)
-    events.beforeApply?.(copy(snapshot), action)
-    if (action === 'clear') events.clear?.(copy(snapshot))
-    close(action)
-    commit(snapshot)
-    replace(snapshot)
+    dispatch(copy(draft.value), action)
+  }
+  function dispatch(snapshot: FilterSnapshot, action: Action, automatic = false) {
+    // Host listeners can call apply/reset synchronously, even from before-apply.
+    submitting = true
+    try {
+      events.beforeApply?.(copy(snapshot), action)
+      if (action === 'clear') events.clear?.(copy(snapshot))
+      if (!automatic || (!invalid.value && isEqual(draft.value, snapshot))) close(action)
+      if (automatic) pendingSearch = snapshot
+      commit(snapshot)
+      if (!automatic) replace(snapshot)
+    } finally {
+      submitting = false
+    }
   }
   function resetValues() {
     replace({ applied: { logic: 'and', conditions: [] }, visibleFields: visibleFields.value, summary: { tokens: [] } })
@@ -221,10 +231,7 @@ export function useFilterPanel(props: {
       const snapshot = copy(applied.value)
       writeSearch(snapshot, text)
       if (!validSnapshot(snapshot)) return
-      events.beforeApply?.(copy(snapshot), 'apply')
-      if (!invalid.value && isEqual(draft.value, snapshot)) close('apply')
-      pendingSearch = snapshot
-      commit(snapshot)
+      dispatch(snapshot, 'apply', true)
     }, Math.max(0, delay))
   }
   function detachPreset() {

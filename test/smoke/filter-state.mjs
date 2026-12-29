@@ -163,6 +163,16 @@ try {
   await search().fill('Сделка 23')
   await page.getByText(/Настройки не удалось сохранить/).waitFor()
   await page.locator('tbody tr').filter({ hasText: 'Сделка 23' }).waitFor()
+  await context.addInitScript(() => {
+    const get = Storage.prototype.getItem
+    Storage.prototype.getItem = function (key) {
+      if (key.startsWith('b24.filter.view.')) throw new DOMException('Unavailable', 'SecurityError')
+      return get.call(this, key)
+    }
+  })
+  await reopen()
+  await button('Сбросить фильтр').waitFor()
+  assert.equal(await page.locator('tbody tr').count(), 0)
   assert.deepEqual(errors, [])
   console.log('PASS: filter state, independent sources, exclusive pin and storage recovery', url.origin)
 } catch (error) {
