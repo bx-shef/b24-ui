@@ -56,11 +56,11 @@ it('discards a pending title when the active scope changes', async () => {
 
 it('does not substitute the refreshed list revision for the selected snapshot', async () => {
   const wrapper = mount(PresetList, { props: {
-    scope: personal, draft: { ...draft, presetId: item.id }, items: [item]
+    scope: personal, draft: { ...draft, presetId: item.id }, persistedPreset: item, items: [item]
   } })
   await wrapper.setProps({ items: [{ ...item, revision: 4 }] })
-  await wrapper.findAll('button').find(b => b.text() === 'Обновить фильтр')?.trigger('click')
-  expect(wrapper.emitted('save')?.[0]?.[1]).not.toBe(4)
+  expect(wrapper.get('[role="alert"]').text()).toContain('выберите')
+  expect(wrapper.emitted('save')).toBeUndefined()
 })
 
 it.each([{ user: 'other' }, { kind: 'shared' as const }, { revision: '2' }])('blocks an unrelated persisted preset with the same id (%o)', async (change) => {
@@ -68,19 +68,23 @@ it.each([{ user: 'other' }, { kind: 'shared' as const }, { revision: '2' }])('bl
   const wrapper = mount(PresetList, { props: {
     scope: personal, draft: { ...draft, presetId: item.id }, persistedPreset, items: [item]
   } })
-  expect(wrapper.text()).not.toContain('Обновить фильтр')
   expect(wrapper.get('[role="alert"]').text()).toContain('выберите')
 })
 
-it('updates only the explicitly captured revision and unwraps the panel group once', async () => {
+it('offers only copy and settings for a selection and saves a separate unwrapped copy', async () => {
   const wrapper = mount(PresetList, { props: {
     scope: personal, items: [item], persistedPreset: item,
     draft: { ...draft, presetId: item.id, applied: { logic: 'and', conditions: [item.applied] } }
   } })
-  await wrapper.findAll('button').find(b => b.text() === 'Обновить фильтр')!.trigger('click')
-  expect(wrapper.emitted('save')).toEqual([[item, item.revision]])
-  await wrapper.setProps({ items: [{ ...item, revision: 4 }] })
-  expect(wrapper.text()).not.toContain('Обновить фильтр')
+  const actions = wrapper.get('[data-slot="preset-actions"]').findAll('button')
+  expect(actions).toHaveLength(2)
+  expect(actions[0]!.text()).toBe('Сохранить копию')
+  expect(actions[1]!.attributes('aria-label')).toBe('Настроить фильтр')
+  await actions[0]!.trigger('click')
+  await wrapper.get('input').setValue('Копия')
+  await wrapper.findAll('button').find(b => b.text() === 'Сохранить')!.trigger('click')
+  expect(wrapper.emitted('save')?.[0]).toMatchObject([{ name: 'Копия', applied: item.applied, revision: 0 }, 0])
+  expect(wrapper.emitted<[FilterPreset, number]>('save')![0]![0].id).not.toBe(item.id)
 })
 
 it('keeps status icons in the selected row and reveals management without saving', async () => {

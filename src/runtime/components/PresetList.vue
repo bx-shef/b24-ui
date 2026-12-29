@@ -277,14 +277,6 @@ function confirm() {
         :disabled="blocked"
         @click="managing = !managing"
       />
-      <B24Button
-        v-if="!managing && current?.permissions.edit"
-        size="sm"
-        label="Обновить фильтр"
-        color="air-tertiary-accent"
-        :disabled="blocked"
-        @click="save({ ...current, ...snapshot() })"
-      />
     </div>
     <B24Modal
       :open="mode === 'delete' || mode === 'restore'"
