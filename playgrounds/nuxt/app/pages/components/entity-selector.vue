@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import B24EntitySelector from '../../../../../src/runtime/components/EntitySelector.vue'
-import type { EntityOption, EntityProvider, FieldSchema } from '../../../../../src/runtime/types/filter'
+import B24EntitySelector from '@bxshefby/b24ui-nuxt/components/EntitySelector.vue'
+import type { EntityOption, EntityProvider, FieldSchema } from '@bxshefby/b24ui-nuxt'
 
 const flags = { filterable: true, sortable: false, displayable: true, editable: false }
 const scope = { user: 'qa', memberId: 'demo', context: 'company-demo', revision: '1', install: 'demo', dataset: 'demo' }
