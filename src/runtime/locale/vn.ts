@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: 'Mở trong {name}'
       }
     },
+    chatAsk: {
+      custom: 'Câu trả lời khác',
+      send: 'Gửi câu trả lời',
+      skip: 'Bỏ qua',
+      skipped: 'Đã bỏ qua',
+      answered: 'Đã trả lời',
+      expired: 'Đã hết giờ'
+    },
     chatTurn: {
       pending: 'Đang chờ phản hồi',
       running: 'Đang xử lý',

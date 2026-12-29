@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: '{name} ile aç'
       }
     },
+    chatAsk: {
+      custom: 'Diğer yanıt',
+      send: 'Yanıtla',
+      skip: 'Atla',
+      skipped: 'Atlandı',
+      answered: 'Yanıtlandı',
+      expired: 'Süre doldu'
+    },
     chatTurn: {
       pending: 'Yanıt bekleniyor',
       running: 'İşleniyor',

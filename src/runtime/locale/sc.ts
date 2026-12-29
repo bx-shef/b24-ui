@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: '在 {name} 中打开'
       }
     },
+    chatAsk: {
+      custom: '其他回答',
+      send: '提交回答',
+      skip: '跳过',
+      skipped: '已跳过',
+      answered: '已回答',
+      expired: '已超时'
+    },
     chatTurn: {
       pending: '等待回复',
       running: '处理中',

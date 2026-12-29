@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: 'Buka di {name}'
       }
     },
+    chatAsk: {
+      custom: 'Jawaban lain',
+      send: 'Kirim jawaban',
+      skip: 'Lewati',
+      skipped: 'Dilewati',
+      answered: 'Dijawab',
+      expired: 'Waktu habis'
+    },
     chatTurn: {
       pending: 'Menunggu jawaban',
       running: 'Sedang berjalan',

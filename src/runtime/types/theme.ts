@@ -44,6 +44,7 @@ export interface ThemeDefaults {
   changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
   changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>
+  chatAsk?: Partial<ComponentTypes.ChatAskProps>
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
   chatMessages?: Partial<ComponentTypes.ChatMessagesProps>

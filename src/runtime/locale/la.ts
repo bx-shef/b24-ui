@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: 'Abrir en {name}'
       }
     },
+    chatAsk: {
+      custom: 'Otra respuesta',
+      send: 'Responder',
+      skip: 'Omitir',
+      skipped: 'Omitido',
+      answered: 'Respondido',
+      expired: 'Tiempo agotado'
+    },
     chatTurn: {
       pending: 'Esperando respuesta',
       running: 'En curso',
