@@ -1,21 +1,22 @@
 <script setup lang="ts">
 import type { EntityOption, EntityProvider, FieldKey, FieldSchema, FilterExpression, FilterGroup, FilterPreset, FilterSchema, FilterSnapshot, Query } from '../../../../src/runtime/types/filter'
 import { createFilterLoader } from '../../../../src/runtime/utils/filter-page'
-import { createPresetStore } from '../../../../src/runtime/utils/presetStore'
+import { buildFilterSummary } from '../../../../src/runtime/composables/useFilterPanel'
+import { OperatorCodec } from '../../../../src/runtime/utils/operatorCodec'
+import { createFilterStorage } from '../../../../src/runtime/utils/filterStorage'
+import { createPresetStore, presetKey } from '../../../../src/runtime/utils/presetStore'
 import { periodBounds } from '../../../../src/runtime/utils/filterPeriod'
 import { dealScope, demoSdk, demoSource } from '../qa590/demo'
 import { createCrmSource } from '../qa590/source'
 import { mockRest, matchingIds, displayTitle } from '../qa590/mock.mjs'
-import FieldExample from '../qa590/FieldExample.vue'
+import { useRoute } from 'vue-router'
 
-definePageMeta({ alias: '/components/filter-field' })
 const route = useRoute()
-const editors = computed(() => route.path === '/components/filter-field')
 const companyScope = { ...dealScope, dataset: 'crm.company' }
 const scope = shallowRef(dealScope)
 const deals = computed(() => scope.value.dataset === dealScope.dataset)
 const title = computed(() => deals.value ? 'Сделки' : 'Компании')
-const columns = computed(() => [
+const allColumns = computed(() => [
   { accessorKey: 'id', header: 'ID' },
   { accessorKey: 'title', header: deals.value ? 'Сделка' : 'Компания' },
   ...(deals.value ? [{ accessorKey: 'stageId', header: 'Стадия' }, { accessorKey: 'assignedById', header: 'Ответственный' }, { accessorKey: 'opportunity', header: 'Сумма' }] : [])
@@ -27,33 +28,58 @@ const defaults = computed<FilterSnapshot>(() => ({
   applied: { logic: 'and', conditions: [] }, summary: { tokens: [] }, visibleFields: deals.value ? dealFields : companyFields
 }))
 const applied = shallowRef(defaults.value)
-const layouts = new Map<string, FieldKey[]>()
-function layoutKey() {
-  const { memberId, install, user, context, dataset, revision } = scope.value
-  return 'qa590.fields.' + JSON.stringify([memberId, install, user, context, dataset, revision])
+const filterId = 'crm-list'
+const ready = ref(false)
+const notice = ref('')
+const selected = shallowRef<FieldKey[]>([])
+const layoutFields = shallowRef<FieldKey[]>([])
+const columnFields = computed(() => allColumns.value.flatMap((column) => {
+  const field = fields.value.find(item => item.name === column.accessorKey)
+  return field?.permissions.displayable && field.capabilities.displayable
+    ? [{ ...field, title: column.header, required: field.name === 'id', defaultColumn: true }]
+    : []
+}))
+const columns = computed(() => allColumns.value.filter(column =>
+  columnFields.value.some(f => f.name === column.accessorKey && selected.value.includes(f.key))))
+const defaultColumns = computed(() => columnFields.value.map(f => f.key))
+const memory = new Map<string, string | null>()
+const recovery = ref(false)
+const storage = createFilterStorage({
+  getItem(key) {
+    if (memory.has(key)) return memory.get(key) ?? null
+    try {
+      return localStorage.getItem(key)
+    } catch {
+      failedWrite()
+      return null
+    }
+  },
+  setItem(key, value) {
+    memory.set(key, value)
+    localStorage.setItem(key, value)
+  },
+  removeItem(key) {
+    memory.set(key, null)
+    localStorage.removeItem(key)
+  }
+})
+function failedWrite() {
+  notice.value = 'Настройки не удалось сохранить в браузере. Они доступны до закрытия страницы.'
 }
 function saveLayout(keys: FieldKey[]) {
   if (editing.value || applied.value.presetId) return
-  const key = layoutKey()
-  layouts.set(key, [...keys])
-  try {
-    sessionStorage.setItem(key, JSON.stringify(keys))
-  } catch {
-    // The in-memory layout still works when browser storage is unavailable.
-  }
+  layoutFields.value = [...keys]
+  writeLayout()
 }
-function restoreLayout(snapshot: FilterSnapshot) {
-  if (snapshot.presetId) return snapshot
-  const key = layoutKey()
-  try {
-    const keys = layouts.get(key) ?? JSON.parse(sessionStorage.getItem(key) ?? 'null')
-    if (Array.isArray(keys) && keys.every(k => typeof k === 'string' && k.startsWith(scope.value.dataset + '.'))) {
-      return { ...snapshot, visibleFields: [...new Set<FieldKey>(keys)] }
-    }
-  } catch {
-    // Ignore malformed storage.
-  }
-  return snapshot
+function writeLayout() {
+  void storage.layout.save(scope.value, filterId, {
+    visibleFields: layoutFields.value, select: selected.value
+  }).catch(failedWrite)
+}
+function changeColumns(keys: FieldKey[]) {
+  selected.value = [...keys]
+  sorting.value = sorting.value.filter(order => columns.value.some(c => c.accessorKey === order.id))
+  writeLayout()
 }
 const fields = shallowRef<FieldSchema[]>([])
 function groupName(name: string) {
@@ -77,21 +103,110 @@ const source = computed(() => deals.value ? dealProvider.value : companies.value
 const loader = computed(() => createFilterLoader(source.value))
 const query = computed<Query>(() => ({
   scope: scope.value, applied: applied.value.applied,
-  select: deals.value ? ['crm.deal.title', 'crm.deal.stageId', ownerKey, 'crm.deal.opportunity'] : ['crm.company.title'],
+  select: selected.value,
   sorting: sorting.value.map(item => ({ id: `${scope.value.dataset}.${item.id}` as FieldKey, desc: item.desc })), ...pagination.value
 }))
 const schema = computed<FilterSchema>(() => ({ version: 1, datasetId: scope.value.dataset, revision: scope.value.revision, fields: fields.value }))
 const sources = [{ value: dealScope.dataset, label: 'Сделки' }, { value: companyScope.dataset, label: 'Компании' }]
-const states = new Map<string, { snapshot: FilterSnapshot, order: typeof sorting.value, page: typeof pagination.value }>()
-function switchSource(dataset: string) {
-  if (dataset === scope.value.dataset) return
-  states.set(scope.value.dataset, { snapshot: applied.value, order: sorting.value, page: pagination.value })
-  const state = states.get(dataset)
+function validCondition(item: FilterExpression): boolean {
+  if ('conditions' in item) return item.conditions.every(validCondition)
+  const f = catalog.value.find(f => f.key === item.field)
+  if (!f?.permissions.filterable || !f.capabilities.filterable || !f.operators.includes(item.operator)) return false
+  OperatorCodec.decode(f, item)
+  return true
+}
+function rememberView() {
+  if (!ready.value) return
+  void storage.view.save(scope.value, filterId, {
+    snapshot: applied.value,
+    sorting: query.value.sorting,
+    pageSize: pagination.value.pageSize
+  }).catch(failedWrite)
+}
+watch([applied, sorting, () => pagination.value.pageSize], rememberView, { flush: 'sync' })
+let boot: AbortController | undefined
+onBeforeUnmount(() => boot?.abort())
+async function switchSource(dataset: string, initialLoad = false) {
+  if (!initialLoad && dataset === scope.value.dataset) return
+  boot?.abort()
+  boot = new AbortController()
+  const { signal } = boot
+  ready.value = false
+  recovery.value = false
+  loading.value = true
+  notice.value = ''
+  error.value = ''
   fields.value = []
+  data.value = []
+  count.value = null
   scope.value = dataset === dealScope.dataset ? dealScope : companyScope
-  sorting.value = state?.order ?? []
-  apply(restoreLayout(state?.snapshot ?? defaults.value))
-  if (state) pagination.value = state.page
+  applied.value = defaults.value
+  sorting.value = []
+  pagination.value = { pageSize: 10, pageIndex: 0 }
+  selected.value = []
+  saved.value = undefined
+  editing.value = undefined
+  try {
+    const metadata = await source.value.getSchema(dataset, signal)
+    if (signal.aborted) return
+    fields.value = decorate(metadata.fields)
+  } catch {
+    if (!signal.aborted) {
+      error.value = 'Не удалось загрузить поля'
+      loading.value = false
+    }
+    return
+  }
+  const pinned = await restorePresets()
+  if (signal.aborted) return
+  selected.value = defaultColumns.value
+  layoutFields.value = defaults.value.visibleFields
+  try {
+    const layout = await storage.layout.load(scope.value, filterId)
+    if (signal.aborted) return
+    if (layout) {
+      if (!layout.visibleFields.every(key => catalog.value.some(f => f.key === key && f.permissions.filterable && f.capabilities.filterable))
+        || !layout.select.every(key => defaultColumns.value.includes(key))
+        || !columnFields.value.every(f => !f.required || layout.select.includes(f.key))) throw new Error('layout')
+      layoutFields.value = layout.visibleFields
+      selected.value = layout.select
+    }
+  } catch {
+    if (signal.aborted) return
+    notice.value = 'Сохранённая раскладка недоступна. Показаны стандартные поля.'
+  }
+  try {
+    const view = await storage.view.load(scope.value, filterId)
+    if (signal.aborted) return
+    const snapshot = view?.snapshot ?? (pinned
+      ? { presetId: pinned.id, applied: { logic: 'and' as const, conditions: [pinned.applied] }, visibleFields: pinned.visibleFields }
+      : defaults.value)
+    const preset = presets.value.find(p => p.id === snapshot.presetId)
+    if ((snapshot.presetId && !preset) || !validCondition(snapshot.applied)
+      || !snapshot.visibleFields.every(key => catalog.value.some(f => f.key === key && f.permissions.filterable && f.capabilities.filterable))) throw new Error('invalid')
+    const order = (view?.sorting ?? []).map((item) => {
+      const f = columnFields.value.find(f => f.key === item.id)
+      if (!f?.permissions.sortable || !f.capabilities.sortable || !selected.value.includes(f.key)) throw new Error('sort')
+      return { id: f.name, desc: item.desc }
+    })
+    const pageSize = view?.pageSize ?? 10
+    if (![10, 20, 50].includes(pageSize)) throw new Error('size')
+    applied.value = {
+      ...snapshot,
+      visibleFields: preset ? snapshot.visibleFields : layoutFields.value,
+      summary: buildFilterSummary(snapshot, fields.value, preset)
+    }
+    saved.value = preset
+    sorting.value = order
+    pagination.value = { pageSize, pageIndex: 0 }
+  } catch {
+    if (signal.aborted) return
+    recovery.value = true
+    error.value = 'Не удалось восстановить выборку. Задайте условия заново или сбросьте фильтр.'
+    loading.value = false
+    applied.value = { ...defaults.value, visibleFields: layoutFields.value }
+  }
+  ready.value = !recovery.value
 }
 const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' })
 const stageGroups = { P: 'В работе', S: 'Выиграна', F: 'Проиграна' }
@@ -134,7 +249,6 @@ function decorate(list: FieldSchema[]): FieldSchema[] {
   })
 }
 
-// Keep edits in this page instance. No portal or browser storage is touched.
 const personalScope = computed(() => ({ ...scope.value, kind: 'personal' as const }))
 const stages = [
   ['NEW', 'Сделки в работе'], ['WON', 'Выигранные сделки'], ['LOSE', 'Проигранные сделки']
@@ -151,25 +265,63 @@ const companyInitial: FilterPreset[] = [['CUSTOMER', 'Клиенты'], ['SUPPLI
 }))
 dealInitial.push({
   version: 1, id: 'large', name: 'Крупные сделки', revision: 1, scope: { ...dealScope, kind: 'personal' },
-  visibleFields: dealFields, pinned: true, permissions: { edit: true, delete: true },
+  visibleFields: dealFields, permissions: { edit: true, delete: true },
   applied: { logic: 'and', conditions: [{ field: 'crm.deal.opportunity', operator: '>=', value: 1000 }] }
 })
 const initial = computed(() => deals.value ? dealInitial : companyInitial)
 const personalByDataset = shallowRef<Record<string, FilterPreset[]>>({})
 const presets = computed(() => personalByDataset.value[scope.value.dataset] ?? initial.value)
+const defaultId = computed(() => presets.value.find(p => p.isDefault)?.id)
+watch(defaultId, () => {
+  if (ready.value) void storage.view.clear(scope.value, filterId).catch(failedWrite)
+}, { flush: 'sync' })
 const saved = shallowRef<FilterPreset>()
 const saving = ref(false)
 const presetError = ref('')
 const editing = shallowRef<{ preset: FilterPreset, previous: FilterSnapshot }>()
 const editName = ref('')
-const names = new Set(['Мой фильтр', 'Проверка', 'Крупные сделки', ...[...dealInitial, ...companyInitial].map(p => p.name)])
-const memory = new Map<string, string>()
-function presetStore() {
-  const key = scope.value.dataset
+const presetNotice = ref('')
+const presetMemory = new Map<string, string>()
+const volatileKeys = new Set<string>()
+const presetStorage = {
+  getItem(key: string) {
+    if (!volatileKeys.has(key)) {
+      try {
+        const raw = localStorage.getItem(key)
+        if (raw === null) presetMemory.delete(key)
+        else presetMemory.set(key, raw)
+        if (typeof navigator.locks?.request === 'function') return raw
+      } catch {
+        // Browser storage is blocked. Continue with the last known snapshot.
+      }
+      volatileKeys.add(key)
+    }
+    return presetMemory.get(key) ?? null
+  },
+  setItem(key: string, value: string) {
+    if (!volatileKeys.has(key)) {
+      try {
+        localStorage.setItem(key, value)
+      } catch {
+        volatileKeys.add(key)
+      }
+    }
+    presetMemory.set(key, value)
+  }
+}
+function presetStore(title?: string) {
+  const raw = presetStorage.getItem(presetKey(personalScope.value))
+  const titles = initial.value.map(p => p.name)
+  if (title) titles.push(title)
+  if (raw) {
+    const record = JSON.parse(raw)
+    for (const item of record.items) {
+      if (typeof item.name === 'string' && item.name.trim()) titles.push(item.name)
+    }
+  }
   return createPresetStore({
     scope: scope.value, schema: schema.value, initialPersonal: initial.value,
-    titles: [...names],
-    storage: { getItem: () => memory.get(key) ?? null, setItem: (_, value) => { memory.set(key, value) } },
+    titles, storage: presetStorage,
     allow: ({ field, value }) => {
       if (value === null) return true
       if (field === 'crm.company.companyType') return Array.isArray(value) && value.every(id => id === 'CUSTOMER' || id === 'SUPPLIER')
@@ -184,22 +336,34 @@ function presetStore() {
     }
   })
 }
-async function editPresets(change?: (store: ReturnType<typeof presetStore>) => Promise<unknown>) {
-  if (saving.value) return
+let presetRequest = 0
+async function restorePresets() {
+  const items = await editPresets()
+  return items?.find(item => item.isDefault)
+}
+async function editPresets(change?: (store: ReturnType<typeof presetStore>) => Promise<unknown>, title?: string) {
+  if (saving.value && change) return
+  const request = ++presetRequest
+  const owner = personalScope.value
   saving.value = true
   presetError.value = ''
   try {
-    const store = presetStore()
-    const owner = personalScope.value
-    await change?.(store)
+    const store = presetStore(title)
+    if (change) await change(store)
     const items = await store.list(owner, new AbortController().signal)
+    if (request !== presetRequest || owner.dataset !== scope.value.dataset) return
     personalByDataset.value = { ...personalByDataset.value, [owner.dataset]: items }
-    if (owner.dataset !== scope.value.dataset) return
-    saved.value = items.find(item => item.id === saved.value?.id)
+    saved.value = items.find(item => item.id === (saved.value?.id ?? applied.value.presetId))
+    return items
   } catch {
-    presetError.value = 'Проверьте название и условия.'
+    if (request === presetRequest && owner.dataset === scope.value.dataset) {
+      presetError.value = change ? 'Проверьте название и условия.' : 'Не удалось загрузить сохранённые фильтры.'
+    }
   } finally {
-    saving.value = false
+    if (request === presetRequest) {
+      presetNotice.value = volatileKeys.has(presetKey(owner)) ? 'Изменения фильтров сохраняются только до закрытия или обновления страницы.' : ''
+      saving.value = false
+    }
   }
 }
 function movePreset(preset: FilterPreset, index: number) {
@@ -207,8 +371,8 @@ function movePreset(preset: FilterPreset, index: number) {
 }
 async function removePreset(preset: FilterPreset, draft: FilterSnapshot, detach: () => void) {
   if (saving.value) return
-  await editPresets(store => store.remove(preset.scope, preset.id, preset.revision))
-  if (presetError.value || scope.value.dataset !== preset.scope.dataset) return
+  const items = await editPresets(store => store.remove(preset.scope, preset.id, preset.revision))
+  if (!items) return
   if (applied.value.presetId === preset.id) {
     const { applied: group, summary, visibleFields, search } = applied.value
     apply({
@@ -219,8 +383,7 @@ async function removePreset(preset: FilterPreset, draft: FilterSnapshot, detach:
   } else if (draft.presetId === preset.id) detach()
 }
 function savePreset(preset: FilterPreset, revision: number) {
-  names.add(preset.name)
-  void editPresets(store => store.save(preset, revision))
+  return editPresets(store => store.save(preset, revision), preset.name)
 }
 function startEdit(preset: FilterPreset, draft: FilterSnapshot, replace: (snapshot: FilterSnapshot) => void) {
   editing.value = { preset, previous: draft }
@@ -237,12 +400,11 @@ async function updatePreset(draft: FilterSnapshot, select: (p: FilterPreset) => 
   const name = editName.value.trim()
   if (!original || !name || saving.value) return
   if (!original.permissions.edit) return
-  names.add(name)
-  await editPresets(store => store.save({
+  const items = await editPresets(store => store.save({
     ...original, name, applied: draft.applied, visibleFields: draft.visibleFields
-  }, original.revision))
-  if (presetError.value || editing.value?.preset !== original) return
-  const updated = presets.value.find(p => p.id === original.id)
+  }, original.revision), name)
+  if (!items || editing.value?.preset !== original) return
+  const updated = items.find(p => p.id === original.id)
   if (updated) selectPreset(updated, select)
   editing.value = undefined
 }
@@ -303,6 +465,10 @@ function resetPage() {
   end.value = false
 }
 function apply(snapshot: FilterSnapshot) {
+  if (recovery.value) {
+    recovery.value = false
+    ready.value = true
+  }
   applied.value = snapshot
   cancelPreset()
   resetPage()
@@ -313,9 +479,9 @@ function sort(id: string) {
 }
 watch([sorting, mode], resetPage, { flush: 'sync' })
 onMounted(() => {
-  applied.value = restoreLayout(applied.value)
-  watch([applied, sorting, pagination, loader, retry, editors], async (_, __, cleanup) => {
-    if (editors.value) return
+  void switchSource(scope.value.dataset, true)
+  watch([ready, applied, sorting, pagination, loader, retry, selected], async (_, __, cleanup) => {
+    if (!ready.value) return
     const current = loader.value
     const controller = new AbortController()
     const provider = source.value
@@ -371,8 +537,7 @@ function move(delta: number, last = false) {
 </script>
 
 <template>
-  <FieldExample v-if="editors" />
-  <section v-else data-crm class="mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
+  <section data-crm class="mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
     <div class="flex items-center gap-3 p-5">
       <h1 class="sr-only">{{ title }}</h1>
       <B24Select
@@ -381,13 +546,14 @@ function move(delta: number, last = false) {
         :model-value="scope.dataset"
         class="w-full"
         :b24ui="{ root: 'w-44 min-w-0 max-w-[calc(100%-4rem)] shrink-0' }"
-        :disabled="saving"
+        :disabled="saving || (!ready && loading)"
         @update:model-value="switchSource"
       />
       <div v-if="fields.length" class="min-w-0 flex-1">
         <B24FilterPanel
           :key="JSON.stringify([scope.memberId, scope.install, scope.user, scope.context, scope.dataset, scope.revision, mode])"
           inline-preset
+          :presets="presets"
           :model-value="applied"
           :defaults="defaults"
           :fields="fields"
@@ -424,8 +590,8 @@ function move(delta: number, last = false) {
                 :loading="saving"
                 :error="presetError"
                 @select="selectPreset($event, select)"
-                @save="savePreset"
-                @remove="p => removePreset(p, draft, detachPreset)"
+                @preset-save="savePreset"
+                @preset-delete="p => removePreset(p, draft, detachPreset)"
                 @move="movePreset"
                 @restore="editPresets(store => store.layout(presets))"
                 @reload="editPresets()"
@@ -467,10 +633,27 @@ function move(delta: number, last = false) {
           </template>
         </B24FilterPanel>
       </div>
+      <B24FieldCatalogDialog
+        v-if="ready && columnFields.length"
+        mode="columns"
+        :fields="columnFields"
+        :model-value="selected"
+        :defaults="defaultColumns"
+        @update:model-value="changeColumns"
+      >
+        <B24Button aria-label="Настроить столбцы" icon="i-bx24-outline-settings" color="air-tertiary-no-accent" />
+      </B24FieldCatalogDialog>
     </div>
+    <p v-if="notice" role="status" class="px-5 pb-2">
+      {{ notice }}
+    </p>
+    <p v-if="presetNotice" role="status" class="px-5 pb-2">
+      {{ presetNotice }}
+    </p>
     <div v-if="error" role="alert" class="p-5 flex items-center gap-2 flex-wrap">
       <span>{{ error }}</span>
-      <B24Button label="Повторить" @click="retry++" />
+      <B24Button v-if="recovery" label="Сбросить фильтр" @click="apply({ ...defaults, visibleFields: layoutFields })" />
+      <B24Button v-else label="Повторить" @click="ready ? retry++ : switchSource(scope.dataset, true)" />
     </div>
     <template v-else>
       <B24Table
@@ -533,7 +716,7 @@ function move(delta: number, last = false) {
     </template>
     <div v-if="route.query.qa" class="space-y-2 border-t border-muted p-3">
       <p class="text-sm text-description">
-        Поиск по словам. Личные фильтры доступны до перезагрузки страницы.
+        Поиск по словам. Личные фильтры сохраняются в этом браузере.
       </p>
 
       <div class="flex flex-wrap gap-2">
