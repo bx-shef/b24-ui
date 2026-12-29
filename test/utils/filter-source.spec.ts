@@ -32,6 +32,51 @@ describe('scoped table provider', () => {
     const rows = await source.list({ ...query(), select: [field] }, signal)
     expect(rows[0]).toMatchObject({ comments: expect.stringMatching(/^Заказ /) })
   })
+  it('sends one flat v3 filter for a funnel, multiple stages and range bounds', async () => {
+    const rest = mockRest({})
+    const source = dealSource(demoSdk(rest))
+    const q = query()
+    q.applied.conditions.push(
+      { logic: 'or', conditions: ['NEW', 'WON'].map(value => ({ field: 'crm.deal.stageId', operator: '=', value })) },
+      { logic: 'and', conditions: [{ field: 'crm.deal.opportunity', operator: '<', value: 300 }] }
+    )
+    const rows = await source.list(q, signal)
+    expect(rows.length).toBeGreaterThan(0)
+    const count = await source.count(q, signal)
+    expect(Number(count)).toBeGreaterThanOrEqual(rows.length)
+    const expected = [['categoryId', '=', 0], ['opportunity', '>=', 100], ['stageId', 'in', ['NEW', 'WON']], ['opportunity', '<', 300]]
+    expect(rest.calls[2]!.params.filter).toEqual(expected)
+    expect(rest.calls[3]!.params.filter).toEqual(expected)
+  })
+  it('checks typed link IDs even when v3 reports multiple=false for an array', async () => {
+    const sdk = demoSdk(mockRest({}))
+    const original = sdk.actions.v3.call.make
+    const field = 'crm.deal.contactsId'
+    sdk.actions.v3.call.make = async (input) => {
+      if (input.method !== 'crm.deal.field.list') return original(input)
+      const items = [
+        { name: 'id', type: 'int', sortable: true, filterable: true },
+        { name: 'contactsId', type: 'array', elementType: 'int', multiple: false, filterable: true }
+      ]
+      return { isSuccess: true, getErrors: () => [], getData: () => ({ result: { items } }) }
+    }
+    const source = createCrmSource(sdk, {
+      entity: 2, scope: dealScope, baseScope: { logic: 'and', conditions: [] },
+      permissions: () => ({ displayable: true, sortable: true, filterable: true, editable: false }),
+      operators: () => ['=', 'in', '>=']
+    })
+    const q = { ...query(), sorting: [], select: [] }
+    const count = vi.fn(async () => ({ isSuccess: true, getErrors: () => [], getData: () => ({ count: { id: 2 } }) }))
+    sdk.actions.v3.aggregate.make = count
+    for (const value of [[], [0], [-1], [2.5], ['2']]) {
+      q.applied.conditions = [{ field, operator: 'in', value }]
+      await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    }
+    expect(count).not.toHaveBeenCalled()
+    q.applied.conditions = [{ field, operator: 'in', value: [1, 2] }]
+    expect(await source.count(q, signal)).toBe('2')
+    expect(count).toHaveBeenCalledWith(expect.objectContaining({ params: { filter: [['contactsId', 'in', [1, 2]]] } }))
+  })
   it('isolates reactive queries, including nested proxies, before loading', async () => {
     const source = dealSource(demoSdk(mockRest({})))
     const q = reactive(query())

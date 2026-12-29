@@ -81,6 +81,11 @@ function predicate(nodes, fields, depth = 0) {
     const f = fields.find(f => f.name === key)
     if (!f) bad('UNKNOWNDTOPROPERTY')
     if (!f.filterable || v == null) bad('INVALIDFILTER')
+    if (op === 'in') {
+      if (!Array.isArray(v) || !v.length) bad('INVALIDFILTER')
+      const choices = predicate(v.map(item => [key, '=', item]), fields, depth + 1)
+      return row => choices(row, 'or')
+    }
     const number = ['integer', 'double'].includes(f.type)
     if (number ? !Number.isFinite(v) || (f.type === 'integer' && !Number.isInteger(v)) : typeof v !== (f.type === 'boolean' ? 'boolean' : 'string')) bad('INVALIDFILTER')
     if (f.type === 'datetime' && (!/T.*(?:Z|[+-]\d\d:\d\d)$/.test(v) || !Number.isFinite(Date.parse(v)))) bad('INVALIDFILTER')

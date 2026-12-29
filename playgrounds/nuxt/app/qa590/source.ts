@@ -3,7 +3,7 @@ import { copyFilterRequest } from '../../../../src/runtime/utils/filter-page'
 
 type Row = Record<string, unknown>
 type Comparison = '=' | '>' | '>=' | '<' | '<='
-type Node = [string, Comparison, unknown] | { logic: 'and' | 'or', conditions: Node[] }
+type Node = [string, Comparison | 'in', unknown] | { logic: 'and' | 'or', conditions: Node[] }
 type Params = { filter?: Node[], order?: Record<string, string>, select?: string[], pagination?: { page: number, limit: number } }
 interface Reply {
   isSuccess: boolean
@@ -84,7 +84,11 @@ const types = new Map<string, FieldType>([
 function normalize(field: Row, host: Host, dataset: string): FieldSchema {
   const { name, type, elementType } = field
   check(typeof name === 'string' && name.trim() && typeof type === 'string')
-  const multiple = field.multiple === true
+  // CRM link collections report type=array, elementType=int and multiple=false.
+  const links = ((dataset === 'crm.deal' && name === 'contactsId')
+    || (name === 'observersId' && ['crm.deal', 'crm.contact', 'crm.company'].includes(dataset)))
+  && type === 'array' && elementType === 'int'
+  const multiple = field.multiple === true || links
   const kind = types.get(multiple && typeof elementType === 'string' ? elementType : type) ?? 'unknown'
   const comparisons: Comparison[] = ['integer', 'number', 'datetime', 'date'].includes(kind) ? ['=', '>', '>=', '<', '<='] : ['=']
   const rules = field.validationRules ?? field.validation
@@ -93,6 +97,9 @@ function normalize(field: Row, host: Host, dataset: string): FieldSchema {
   // Keep the column readable and reject stale conditions before list and aggregate.
   const filterable = field.filterable === true && !(dataset === 'crm.deal' && name === 'comments')
   const allowed = host.operators(name)
+  const operators = multiple
+    ? allowed.filter(op => links && (op === '=' || op === 'in'))
+    : comparisons.filter(op => allowed.includes(op))
   return {
     key: `${dataset}.${name}`, name, title: (typeof field.title === 'string' && field.title) || name,
     type: kind, sourceType: type, multiple, elementType: typeof elementType === 'string' ? elementType : undefined,
@@ -102,7 +109,7 @@ function normalize(field: Row, host: Host, dataset: string): FieldSchema {
       displayable: field.displayable !== false, editable: field.editable === true
     },
     permissions: { ...host.permissions(name) },
-    operators: kind === 'unknown' || multiple || !filterable ? [] : comparisons.filter(op => allowed.includes(op))
+    operators: filterable && kind !== 'unknown' ? operators : []
   }
 }
 
@@ -134,6 +141,11 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
     const field = resolve(expr.field, 'filterable')
     check(field.operators.includes(expr.operator))
     const value = expr.value
+    if (field.multiple) {
+      const values = expr.operator === 'in' ? value : [value]
+      check(Array.isArray(values) && values.length > 0 && values.every(v => Number.isSafeInteger(v) && Number(v) > 0))
+      return [field.name, 'in', values]
+    }
     switch (field.type) {
       case 'integer': check(Number.isSafeInteger(value))
         break
@@ -151,12 +163,25 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
     }
     return [field.name, expr.operator as Comparison, value]
   }
+  // Bitrix v3 accepts a single group or a flat list of comparisons. Never
+  // combine the base scope and user predicates as adjacent group objects.
+  function flatten(expr: Node): Node[] {
+    if (Array.isArray(expr)) return [expr]
+    if (expr.logic === 'and') return expr.conditions.flatMap(flatten)
+    if (expr.conditions.length === 1) return flatten(expr.conditions[0]!)
+    const first = expr.conditions[0]
+    if (Array.isArray(first) && expr.conditions.every(c => Array.isArray(c) && c[0] === first[0] && (c[1] === '=' || c[1] === 'in'))) {
+      return [[first[0], 'in', expr.conditions.flatMap(c => Array.isArray(c) ? [c[2]].flat() : [])]]
+    }
+    return [expr]
+  }
   const filter: Node[] = []
   for (const group of [base, query.applied]) {
     check(Array.isArray(group.conditions) && (group.logic === 'and' || group.logic === 'or'))
-    if (group.conditions.length) filter.push(node(group))
+    if (group.conditions.length) filter.push(...flatten(node(group)))
     else check(group.logic === 'and')
   }
+  check(filter.length <= 1 || filter.every(Array.isArray))
   const id: FieldKey = `${schema.datasetId}.id`
   const select = [...new Set([id, ...query.select].map(key => resolve(key, 'displayable').name))]
   const entries = query.sorting.map(({ id, desc }) => {
