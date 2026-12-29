@@ -73,7 +73,7 @@ export function installNotice(root, site) {
   }
 
   writeFileSync(join(root, dir, 'DemoNotice.vue'), `<template>
-  <B24Banner class="demo-notice" color="air-primary" role="note" :close="false">
+  <B24Banner class="demo-notice" color="air-primary" role="region" aria-label="О демонстрации" :close="false">
     <template #title>${content}</template>
   </B24Banner>
 </template>
@@ -124,7 +124,7 @@ function originalPageMeta(path: string) {`)
     // Initial HTML for clients without JS. Vue replaces the children of #app on mount.
     for (const file of site === 'starter-vue' ? ['index.html', 'mock-first/index.html'] : ['index.html']) {
       replace(file, /<\/head>/g, `<style>${styles}</style>$&`)
-      replace(file, /<div id="app"><\/div>/g, `<div id="app"><div class="demo-notice" role="note">${content}</div></div>`)
+      replace(file, /<div id="app"><\/div>/g, `<div id="app"><div class="demo-notice" role="region" aria-label="О демонстрации">${content}</div></div>`)
     }
   }
   if (/^(?:chat|dashboard)(?:-vue)?$/.test(site)) {
