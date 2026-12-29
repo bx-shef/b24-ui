@@ -38,7 +38,7 @@ describe('FieldCatalogDialog', () => {
     await nextTick()
     document.querySelector<HTMLButtonElement>('[data-slot=controls] [role=checkbox]')!.click()
     await nextTick()
-    await click('Найти')
+    await click('Применить')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[...saved, fields[0]!.key, fields[2]!.key, fields[3]!.key]])
     expect(saved).toHaveLength(2)
     wrapper.unmount()
@@ -46,7 +46,7 @@ describe('FieldCatalogDialog', () => {
   it.each(['filter', 'columns'] as const)('uses separate defaults for %s', async (mode) => {
     const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode, modelValue: saved } })
     await click('По умолчанию')
-    await click(mode === 'filter' ? 'Найти' : 'Применить')
+    await click('Применить')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[fields[0]!.key, fields[1]!.key, fields[mode === 'filter' ? 2 : 3]!.key]])
     wrapper.unmount()
   })
@@ -68,11 +68,11 @@ describe('FieldCatalogDialog', () => {
     await click('Контакт')
     expect(dialog.querySelector('section[aria-label="Контакт"] [role=checkbox]')?.getAttribute('aria-checked')).toBe('true')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    await click('Найти')
+    await click('Применить')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([[fields[3]!.key, fields[0]!.key]])
     wrapper.unmount()
   })
-  it('resets the filter draft and search without closing or saving', async () => {
+  it('closes without saving the filter draft on cancel', async () => {
     const wrapper = await mountSuspended(Dialog, { props: { open: true, fields, mode: 'filter', modelValue: saved } })
     await click('По умолчанию')
     await click('Контакт')
@@ -80,13 +80,9 @@ describe('FieldCatalogDialog', () => {
     input.value = 'utm'
     input.dispatchEvent(new Event('input'))
     await nextTick()
-    await click('Сбросить')
-    expect(input.value).toBe('')
-    expect(document.querySelector('section[aria-label="Контакт"]')).not.toBeNull()
+    await click('Отменить')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    expect(wrapper.emitted('update:open')).toBeUndefined()
-    await click('Найти')
-    expect(wrapper.emitted('update:modelValue')).toEqual([[[...saved, fields[0]!.key]]])
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
     wrapper.unmount()
   })
   it('discards changes on cancel', async () => {
@@ -105,7 +101,7 @@ describe('FieldCatalogDialog', () => {
   })
 })
 
-it('publishes live field changes before closing and keeps the opening selection for reset', async () => {
+it('publishes live field changes before closing and keeps the opening selection for cancel', async () => {
   const wrapper = await mountSuspended(Dialog, { props: { open: true, live: true, fields, mode: 'filter', modelValue: saved } })
   const input = document.querySelector<HTMLInputElement>('[role=dialog] input')!
   input.value = 'utm'
@@ -117,8 +113,8 @@ it('publishes live field changes before closing and keeps the opening selection 
   expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([expected])
   await wrapper.setProps({ modelValue: expected })
   expect(input.value).toBe('utm')
-  await click('Сбросить')
+  await click('Отменить')
   expect(wrapper.emitted('update:modelValue')?.[1]).toEqual([[...saved, fields[0]!.key]])
-  expect(wrapper.emitted('update:open')).toBeUndefined()
+  expect(wrapper.emitted('update:open')).toEqual([[false]])
   wrapper.unmount()
 })

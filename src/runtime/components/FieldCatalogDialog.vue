@@ -121,6 +121,10 @@ function set(fields: FieldSchema[], checked: boolean) {
   }
   publish()
 }
+function cancel() {
+  resetSelection(false)
+  open.value = false
+}
 function apply() {
   if (blocked.value) return
   if (!props.live || !matchesModel()) emit('update:modelValue', [...draft.value])
@@ -245,14 +249,13 @@ function apply() {
         <div class="order-last flex flex-wrap justify-center gap-2 max-[699px]:w-full min-[700px]:order-none min-[700px]:col-start-2">
           <template v-if="props.mode === 'filter'">
             <B24Button
-              label="Найти"
-              :icon="icons.search"
+              label="Применить"
               size="lg"
-              color="air-primary"
+              color="air-secondary"
               :disabled="blocked"
               @click="apply"
             />
-            <B24Button label="Сбросить" size="lg" color="air-tertiary-no-accent" :disabled="blocked" @click="resetSelection(false)" />
+            <B24Button label="Отменить" size="lg" color="air-tertiary-no-accent" @click="cancel" />
           </template>
           <template v-else>
             <B24Button label="Применить" size="lg" color="air-primary" :disabled="blocked" @click="apply" />
