@@ -21,13 +21,40 @@ const props = withDefaults(defineProps<{
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
   validateCustomCondition?: (field: FieldSchema, condition: FilterCondition) => boolean
+  presets?: FilterPreset[]
   persistedPreset?: FilterPreset
   disabled?: boolean
   loading?: boolean
   error?: string
 }>(), { searchDelay: 500 })
-const emit = defineEmits<{ 'apply': [snapshot: FilterSnapshot, pageIndex: 0], 'cancel': [], 'update:visibleFields': [keys: FieldKey[]] }>()
-const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0), keys => emit('update:visibleFields', keys))
+const emit = defineEmits<{
+  'apply': [snapshot: FilterSnapshot, pageIndex: 0]
+  'cancel': []
+  'update:visibleFields': [keys: FieldKey[]]
+  'show': []
+  'blur': [reason: 'cancel' | 'apply' | 'clear' | 'external']
+  'search-input': [text: string]
+  'before-apply': [snapshot: FilterSnapshot, action: 'apply' | 'clear']
+  'clear': [snapshot: FilterSnapshot]
+  'preset-select': [id: string]
+}>()
+const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0), keys => emit('update:visibleFields', keys), {
+  beforeApply: (snapshot, action) => emit('before-apply', snapshot, action),
+  blur: reason => emit('blur', reason),
+  searchInput: text => emit('search-input', text),
+  clear: snapshot => emit('clear', snapshot),
+  presetSelect: id => emit('preset-select', id)
+})
+defineExpose({
+  getValues: panel.getValues,
+  setValues: panel.setValues,
+  apply: panel.apply,
+  reset: panel.reset,
+  setPreset: panel.setPreset,
+  extendFilter: panel.extendFilter,
+  open: () => toggle(true),
+  close: () => toggle(false)
+})
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
 const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))
 const narrow = useMediaQuery('(max-width: 699px)')
@@ -41,8 +68,11 @@ const [DefineBody, Body] = createReusableTemplate()
 const [DefineActions, Actions] = createReusableTemplate()
 const rows = computed(() => visibleFields.value.flatMap(key => available.value.filter(f => f.key === key)))
 function toggle(value: boolean) {
-  if (value) open.value = true
-  else if (open.value) {
+  if (value) {
+    if (open.value || props.disabled || props.loading) return
+    open.value = true
+    emit('show')
+  } else if (open.value) {
     panel.cancel()
     emit('cancel')
   }
@@ -262,7 +292,7 @@ onBeforeUnmount(() => stopDrag())
           <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
           <button
             type="button"
-            class="text-xs font-medium text-description underline decoration-dashed underline-offset-4 hover:text-default"
+            class="cursor-pointer rounded-sm text-xs font-medium text-description underline decoration-dashed underline-offset-4 hover:text-(--ui-color-accent-main-primary-alt-2) hover:decoration-solid focus-visible:text-(--ui-color-accent-main-primary-alt-2) focus-visible:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)"
             @click="panel.restoreFields"
           >
             Вернуть поля по умолчанию
