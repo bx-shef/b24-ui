@@ -36,8 +36,21 @@ describe('ChatAsk', () => {
     await inputs[1]!.setValue('   ')
     expect(wrapper.get('[data-slot=actions] button').attributes('disabled')).toBeDefined()
     await inputs[1]!.setValue(' Report ')
+    const composing = new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, cancelable: true })
+    inputs[1]!.element.dispatchEvent(composing)
+    expect(composing.defaultPrevented).toBe(false)
+    expect(wrapper.emitted('submit')).toBeUndefined()
     await inputs[1]!.trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('submit')).toEqual([[{ answers: [{ selected: ['May', 'June'], custom: 'April' }, { selected: [], custom: 'Report' }] }]])
+  })
+
+  it('does not submit Enter immediately after compositionend', async () => {
+    const wrapper = await mountSuspended(ChatAsk, { props: { ...props, questions: [{ question: 'Name?' }] } })
+    const input = wrapper.get('input')
+    await input.setValue('東京')
+    await input.trigger('compositionend')
+    await input.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('submit')).toBeUndefined()
   })
 
   it('restores output before considering expiry and never resubmits', async () => {

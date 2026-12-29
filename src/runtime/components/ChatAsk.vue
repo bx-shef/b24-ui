@@ -35,9 +35,10 @@ export interface ChatAskEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
+import { useIMEGuard } from '../composables/useIMEGuard'
 import { useLocale } from '../composables/useLocale'
 import en from '../locale/en'
 import { tv } from '../utils/tv'
@@ -64,6 +65,14 @@ const remaining = computed(() => {
 })
 const expired = computed(() => remaining.value === 0)
 const blocked = computed(() => !!props.disabled || !!result.value || expired.value || (props.expiresAt != null && now.value == null))
+
+const status = useTemplateRef<HTMLElement>('status')
+watch(() => !!result.value || expired.value, (finished) => {
+  const target = status.value
+  if (finished && target?.parentElement?.contains(target.ownerDocument.activeElement)) {
+    target.focus({ preventScroll: true })
+  }
+})
 
 onMounted(() => {
   watch([() => props.expiresAt, result, () => props.requestId], ([deadline, output], _, cleanup) => {
@@ -105,6 +114,11 @@ const answers = computed(() => groups.value.map((group, i) => {
 }))
 const ready = computed(() => answers.value.length > 0 && answers.value.every(a => a.custom != null ? !!a.custom : a.selected.length > 0))
 
+const { onKeydown: onEnter, onCompositionEnd } = useIMEGuard((event) => {
+  event.stopPropagation()
+  submit(false)
+})
+
 function submit(skip: boolean) {
   now.value = Date.now()
   if (blocked.value || !groups.value.length || (skip ? !props.skippable : !ready.value)) return
@@ -116,11 +130,11 @@ function submit(skip: boolean) {
 
 <template>
   <div v-if="groups.length" :key="props.requestId" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
-    <div role="status" :class="b24ui.hint({ class: props.b24ui?.hint })">
+    <div ref="status" role="status" tabindex="-1" class="empty:sr-only" :class="b24ui.hint({ class: props.b24ui?.hint })">
       <template v-if="result">{{ result.decision === 'no' ? labels.skipped : labels.answered }}</template>
       <template v-else-if="expired">{{ labels.expired }}</template>
-      <span v-else-if="remaining != null" aria-live="off" dir="ltr">{{ Math.floor(remaining / 60) }}:{{ String(remaining % 60).padStart(2, '0') }}</span>
     </div>
+    <span v-if="!result && remaining" role="timer" :class="b24ui.hint({ class: props.b24ui?.hint })" dir="ltr">{{ Math.floor(remaining / 60) }}:{{ String(remaining % 60).padStart(2, '0') }}</span>
     <div v-for="(group, i) in groups" :key="i" data-slot="question" :class="b24ui.question({ class: props.b24ui?.question })">
       <p :class="b24ui.title({ class: props.b24ui?.title })">{{ group.question }}</p>
       <template v-if="result">
@@ -155,12 +169,20 @@ function submit(skip: boolean) {
           :disabled="blocked"
           :maxlength="500"
           :b24ui="{ base: 'min-h-11' }"
-          @keydown.enter.prevent.stop="!$event.isComposing && submit(false)"
+          @keydown.enter="onEnter"
+          @compositionend="onCompositionEnd"
         />
       </template>
     </div>
     <div v-if="!result && !expired" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
-      <B24Button type="button" :label="labels.send" :class="b24ui.button({ class: props.b24ui?.button })" :disabled="blocked || !ready" @click="submit(false)" />
+      <B24Button
+        type="button"
+        color="air-primary"
+        :label="labels.send"
+        :class="b24ui.button({ class: props.b24ui?.button })"
+        :disabled="blocked || !ready"
+        @click="submit(false)"
+      />
       <B24Button
         v-if="props.skippable"
         type="button"
