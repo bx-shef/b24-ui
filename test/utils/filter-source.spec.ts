@@ -24,6 +24,22 @@ describe('scoped table provider', () => {
     expect(await source.count(q, signal)).toBe('1')
     expect(matchingIds('crm.deal.title', 'empty')).toEqual([1])
   })
+  it('hides operators denied by the host and rejects stale predicates before reading rows', async () => {
+    const rest = mockRest({})
+    const source = createCrmSource(demoSdk(rest), {
+      scope: dealScope, entity: 2,
+      baseScope: { logic: 'and', conditions: [] },
+      permissions: name => ({ displayable: true, sortable: true, filterable: name !== 'opportunity', editable: false }),
+      operators: () => ['=', '>=']
+    })
+    const schema = await source.getSchema(dealScope.dataset, signal)
+    expect(schema.fields.find(f => f.name === 'opportunity')).toMatchObject({
+      permissions: { filterable: false }, operators: []
+    })
+    await expect(source.list(query(), signal)).rejects.toThrow('invalid')
+    await expect(source.count(query(), signal)).rejects.toThrow('invalid')
+    expect(rest.calls).toHaveLength(2)
+  })
   it('keeps deal comments readable without silently dropping an unsupported v3 condition', async () => {
     const rest = mockRest({})
     const source = dealSource(demoSdk(rest))
