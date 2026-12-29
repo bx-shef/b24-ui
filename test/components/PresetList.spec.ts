@@ -45,6 +45,17 @@ it('cancels copy without a hidden name and retains the draft after a failed save
   expect(wrapper.get('[role="alert"]').text()).toContain('Conflict')
 })
 
+it('requests deletion only after confirmation', async () => {
+  const wrapper = mount(PresetList, { props: { scope: personal, draft, items: [item] } })
+  await wrapper.get('[aria-label="Настроить фильтр"]').trigger('click')
+  await wrapper.get('[aria-label="Удалить QA"]').trigger('click')
+  expect(wrapper.emitted('preset-delete')).toBeUndefined()
+  wrapper.getComponent({ name: 'Modal' }).vm.$emit('confirm')
+  expect(wrapper.emitted('preset-delete')).toEqual([[item]])
+  expect(wrapper.emitted('remove')).toEqual([[item]])
+  wrapper.unmount()
+})
+
 it('discards a pending title when the active scope changes', async () => {
   const wrapper = mount(PresetList, { props: { scope: personal, draft, items: [item] } })
   await wrapper.findAll('button').find(b => b.text() === 'Сохранить фильтр')!.trigger('click')
@@ -87,13 +98,13 @@ it('offers only copy and settings for a selection and saves a separate unwrapped
   expect(wrapper.emitted<[FilterPreset, number]>('save')![0]![0].id).not.toBe(item.id)
 })
 
-it('keeps status icons in the selected row and reveals management without saving', async () => {
+it('keeps one default indicator in the selected row and reveals management without saving', async () => {
   const preset = { ...item, pinned: true, isDefault: true }
   const wrapper = mount(PresetList, { props: {
     scope: personal, items: [preset], draft: { ...draft, presetId: item.id }, persistedPreset: preset
   } })
   const row = wrapper.get('[data-slot="row"]')
-  expect(row.find('[aria-label="Закреплён"]').exists()).toBe(true)
+  expect(row.findAll('span[role="img"][aria-label]')).toHaveLength(1)
   expect(row.find('[aria-label="По умолчанию"]').exists()).toBe(true)
   expect(wrapper.text()).toContain('Сохранить копию')
   const settings = wrapper.get('[aria-label="Настроить фильтр"]')
@@ -118,10 +129,15 @@ it('exposes direct actions and keyboard movement with and without a host editor'
     expect(row.find('[aria-label="Удалить QA"]').exists()).toBe(true)
     expect(row.find(editPreset ? '[aria-label="Изменить QA"]' : '[aria-label="Переименовать QA"]').exists()).toBe(true)
     await row.get('[aria-label="Закрепить QA"]').trigger('click')
-    await row.get('[aria-label="По умолчанию · QA"]').trigger('click')
-    expect(wrapper.emitted('save')).toEqual([[{ ...item, pinned: true }, 3], [{ ...item, isDefault: true }, 3]])
+    expect(row.find('[aria-label="По умолчанию · QA"]').exists()).toBe(false)
+    const pinned = { ...item, pinned: true, isDefault: true }
+    expect(wrapper.emitted('preset-save')).toEqual([[pinned, 3]])
+    expect(wrapper.emitted('save')).toEqual(wrapper.emitted('preset-save'))
+    await wrapper.setProps({ items: [pinned, { ...item, id: 'next', name: 'Next' }] })
+    await row.get('[aria-label="Открепить QA"]').trigger('click')
+    expect(wrapper.emitted('preset-save')?.[1]).toEqual([{ ...item, pinned: false, isDefault: false }, 3])
     await row.trigger('keydown', { key: 'ArrowDown', altKey: true })
-    expect(wrapper.emitted('move')).toEqual([[item, 1]])
+    expect(wrapper.emitted('move')).toEqual([[pinned, 1]])
     wrapper.unmount()
   }
 })

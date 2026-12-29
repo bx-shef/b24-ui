@@ -1,0 +1,106 @@
+import type { FieldKey, FilterExpression, FilterGroup, FilterScope, FilterSnapshot, Query } from '../types/filter'
+import { labels } from './operatorCodec'
+import { validateValue } from './presetStore'
+
+export interface LayoutState {
+  visibleFields: FieldKey[]
+  select: FieldKey[]
+}
+
+export interface ViewState {
+  snapshot: Omit<FilterSnapshot, 'summary'>
+  sorting: Query['sorting']
+  pageSize: number
+}
+
+interface StateStore<T> {
+  load(scope: FilterScope, filterId: string): Promise<T | null>
+  save(scope: FilterScope, filterId: string, value: T): Promise<void>
+  clear(scope: FilterScope, filterId: string): Promise<void>
+}
+
+export type LayoutStore = StateStore<LayoutState>
+export type ViewStore = StateStore<ViewState>
+
+function check(ok: unknown): asserts ok {
+  if (!ok) throw new Error('invalid')
+}
+
+function fieldKey(id: FieldKey) {
+  check(typeof id === 'string' && id.includes('.'))
+  return id
+}
+
+function fields(ids: FieldKey[]) {
+  check(Array.isArray(ids) && new Set(ids).size === ids.length)
+  return Array.from(ids, fieldKey)
+}
+
+function expression(expr: FilterExpression): FilterExpression {
+  if ('conditions' in expr) {
+    check(!('field' in expr))
+    return group(expr)
+  }
+  const { field, operator, value } = expr
+  check(typeof operator === 'string' && Object.hasOwn(labels, operator))
+  validateValue(value)
+  return { field: fieldKey(field), operator, value }
+}
+
+function group({ logic, conditions }: FilterGroup): FilterGroup {
+  check((logic === 'and' || logic === 'or') && Array.isArray(conditions))
+  return { logic, conditions: Array.from(conditions, expression) }
+}
+
+function layout({ visibleFields, select }: LayoutState): LayoutState {
+  return { visibleFields: fields(visibleFields), select: fields(select) }
+}
+
+function view({ snapshot, sorting, pageSize }: ViewState): ViewState {
+  const { search, presetId, applied, visibleFields } = snapshot
+  check(search === undefined || typeof search === 'string')
+  check(presetId === undefined || (typeof presetId === 'string' && presetId.trim()))
+  check(Number.isSafeInteger(pageSize) && pageSize > 0)
+  check(Array.isArray(sorting) && new Set(sorting.map(item => item.id)).size === sorting.length)
+  return {
+    snapshot: { search, presetId, applied: group(applied), visibleFields: fields(visibleFields) },
+    sorting: Array.from(sorting, ({ id, desc }) => {
+      check(typeof desc === 'boolean')
+      return { id: fieldKey(id), desc }
+    }),
+    pageSize
+  }
+}
+
+/**
+ * Store only the requested layout or applied view. Omit search before saving when private.
+ * Missing keys resolve to null. Invalid records and storage failures reject the operation.
+ * Hosts must check the current schema, permissions and preset availability before use.
+ */
+export function createFilterStorage(storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>): { layout: LayoutStore, view: ViewStore } {
+  function store<T>(kind: 'layout' | 'view', normalize: (value: T) => T): StateStore<T> {
+    function key(scope: FilterScope, filterId: string) {
+      const parts = [scope.memberId, scope.install, scope.user, scope.context, scope.dataset, scope.revision, filterId]
+      check(parts.every(part => typeof part === 'string' && part.trim()))
+      return 'b24.filter.' + kind + '.v1.' + JSON.stringify(parts)
+    }
+
+    return {
+      async load(scope, filterId) {
+        const raw = storage.getItem(key(scope, filterId))
+        if (raw === null) return null
+        const record = JSON.parse(raw)
+        check(record.version === 1)
+        return normalize(record.value)
+      },
+      async save(scope, filterId, value) {
+        storage.setItem(key(scope, filterId), JSON.stringify({ version: 1, value: normalize(value) }))
+      },
+      async clear(scope, filterId) {
+        storage.removeItem(key(scope, filterId))
+      }
+    }
+  }
+
+  return { layout: store('layout', layout), view: store('view', view) }
+}

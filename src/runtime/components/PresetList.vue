@@ -20,12 +20,14 @@ const props = defineProps<{
   error?: string
 }>()
 const emit = defineEmits<{
-  select: [preset: FilterPreset]
-  save: [preset: FilterPreset, expectedRevision: number]
-  remove: [preset: FilterPreset]
-  move: [preset: FilterPreset, targetIndex: number]
-  restore: []
-  reload: []
+  'preset-save': [preset: FilterPreset, expectedRevision: number]
+  'preset-delete': [preset: FilterPreset]
+  'select': [preset: FilterPreset]
+  'save': [preset: FilterPreset, expectedRevision: number]
+  'remove': [preset: FilterPreset]
+  'move': [preset: FilterPreset, targetIndex: number]
+  'restore': []
+  'reload': []
 }>()
 const mode = ref<'copy' | 'rename' | 'delete' | 'restore'>()
 const target = ref<FilterPreset>()
@@ -83,6 +85,7 @@ function begin(action: typeof mode.value, preset?: FilterPreset) {
 }
 function save(p: FilterPreset) {
   if (blocked.value || !matchesScope(p) || !p.permissions.edit || p.scope.kind !== 'personal') return
+  emit('preset-save', JSON.parse(JSON.stringify(p)), p.revision)
   emit('save', JSON.parse(JSON.stringify(p)), p.revision)
 }
 function snapshot() {
@@ -120,7 +123,10 @@ function choose(p: FilterPreset) {
 function confirm() {
   if (blocked.value) return
   if (mode.value === 'restore') emit('restore')
-  if (mode.value === 'delete' && target.value?.permissions.delete) emit('remove', target.value)
+  if (mode.value === 'delete' && target.value?.permissions.delete) {
+    emit('preset-delete', JSON.parse(JSON.stringify(target.value)))
+    emit('remove', target.value)
+  }
 }
 </script>
 
@@ -173,11 +179,8 @@ function confirm() {
         >
           <span class="truncate text-sm" :class="draft.presetId === p.id ? 'font-medium text-(--ui-color-accent-main-primary)' : 'font-normal text-description'">{{ p.name }}</span>
         </B24Button>
-        <span v-if="p.pinned && !managing" class="inline-flex shrink-0 text-muted" role="img" aria-label="Закреплён" title="Закреплён">
+        <span v-if="p.isDefault && (!managing || p.scope.kind !== 'personal')" class="inline-flex shrink-0 items-center" role="img" aria-label="По умолчанию" title="По умолчанию">
           <B24Icon :name="builtInIcons.pin" class="size-4" aria-hidden="true" />
-        </span>
-        <span v-if="p.isDefault && (!managing || p.scope.kind !== 'personal')" class="inline-flex shrink-0 text-muted" role="img" aria-label="По умолчанию" title="По умолчанию">
-          <B24Icon :name="icons.check" class="size-4" aria-hidden="true" />
         </span>
         <B24Button
           v-if="managing && canEdit(p) && p.scope.kind !== 'personal'"
@@ -192,22 +195,12 @@ function confirm() {
           <B24Button
             size="xss"
             :color="p.isDefault ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
-            :icon="icons.check"
+            :icon="builtInIcons.pin"
             :aria-pressed="!!p.isDefault"
-            :aria-label="'По умолчанию · ' + p.name"
+            :aria-label="(p.isDefault ? 'Открепить ' : 'Закрепить ') + p.name"
             :title="p.isDefault ? 'Снять выбор по умолчанию' : 'Выбрать по умолчанию'"
             :disabled="blocked || !!mode || !p.permissions.edit"
-            @click="save({ ...p, isDefault: !p.isDefault })"
-          />
-          <B24Button
-            size="xss"
-            :color="p.pinned ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
-            :icon="builtInIcons.pin"
-            :aria-pressed="!!p.pinned"
-            :aria-label="(p.pinned ? 'Открепить ' : 'Закрепить ') + p.name"
-            :title="p.pinned ? 'Открепить' : 'Закрепить'"
-            :disabled="blocked || !!mode || !p.permissions.edit"
-            @click="save({ ...p, pinned: !p.pinned })"
+            @click="save({ ...p, pinned: !p.isDefault, isDefault: !p.isDefault })"
           />
           <B24Button
             size="xss"
@@ -281,7 +274,7 @@ function confirm() {
     <B24Modal
       :open="mode === 'delete' || mode === 'restore'"
       :title="target ? 'Удалить фильтр «' + target.name + '»?' : 'Вернуть исходный порядок?'"
-      :description="error || (target ? 'Восстановить фильтр будет нельзя.' : 'Фильтры будут отсортированы по названию. Закрепление и выбор по умолчанию будут сняты.')"
+      :description="error || (target ? 'Восстановить фильтр будет нельзя.' : 'Фильтры будут отсортированы по названию. Выбор по умолчанию будет снят.')"
       :confirm="{ label: target ? 'Удалить' : 'Восстановить', cancel: 'Отмена', warning: !!target, loading, disabled: blocked }"
       @update:open="value => !value && close()"
       @confirm="confirm"

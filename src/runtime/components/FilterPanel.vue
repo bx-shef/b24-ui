@@ -290,13 +290,13 @@ onBeforeUnmount(() => stopDrag())
         </div>
         <div class="flex min-w-0 flex-wrap items-center gap-1 px-6">
           <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
-          <button
+          <B24Button
             type="button"
-            class="cursor-pointer rounded-sm text-xs font-medium text-description underline decoration-dashed underline-offset-4 hover:text-(--ui-color-accent-main-primary-alt-2) hover:decoration-solid focus-visible:text-(--ui-color-accent-main-primary-alt-2) focus-visible:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)"
+            label="Вернуть поля по умолчанию"
+            color="air-tertiary-no-accent"
+            size="sm"
             @click="panel.restoreFields"
-          >
-            Вернуть поля по умолчанию
-          </button>
+          />
         </div>
         <p v-if="(invalid && !incompletePeriod) || error" role="alert">{{ error || 'Проверьте условия и доступность полей' }}</p>
       </div>

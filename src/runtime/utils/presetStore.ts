@@ -51,7 +51,7 @@ function validateScalar(value: FilterScalar) {
   }
 }
 
-function validateValue(value: FilterValue) {
+export function validateValue(value: FilterValue) {
   if (Array.isArray(value)) value.forEach(validateScalar)
   else if (value && typeof value === 'object' && 'from' in value) {
     check(Object.keys(value).length === 2 && 'to' in value)
@@ -146,7 +146,11 @@ export function createPresetStore(options: Options) {
   }
   function read(data = decode(storage().getItem(key))) {
     check(data.revision === revision)
-    return data.items.map(p => normalize(p, 'personal'))
+    const items = data.items.map(p => normalize(p, 'personal'))
+    // Legacy data allowed independent pins. Keep the explicit default first.
+    const active = items.find(p => p.isDefault) ?? items.find(p => p.pinned)
+    for (const p of items) p.pinned = p.isDefault = p === active
+    return items
   }
   async function write<T>(change: (items: FilterPreset[], next: number) => T, expectedRaw?: string): Promise<T> {
     const port = storage()
@@ -247,11 +251,16 @@ export function createPresetStore(options: Options) {
           check(old.permissions.edit, 'forbidden')
           preset.permissions = old.permissions
         }
-        if (preset.isDefault) {
+        // Accept either legacy flag when a client changes only that flag.
+        const active = input.pinned !== undefined && (input.isDefault === undefined || (old && preset.isDefault === old.isDefault))
+          ? preset.pinned
+          : preset.isDefault
+        preset.pinned = preset.isDefault = active
+        if (active) {
           for (const p of items) {
             if (p.id !== preset.id && p.isDefault) {
               check(p.permissions.edit, 'forbidden')
-              p.isDefault = false
+              p.pinned = p.isDefault = false
               p.revision = next
             }
           }
