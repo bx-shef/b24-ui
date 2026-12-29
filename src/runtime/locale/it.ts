@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: 'Apri in {name}'
       }
     },
+    chatTurn: {
+      pending: 'In attesa di risposta',
+      running: 'In corso',
+      completed: 'Completato',
+      stopped: 'Interrotto',
+      error: 'Errore',
+      tools: 'Strumenti: {count}'
+    },
     chatReasoning: {
       thinking: 'Sta pensando…',
       thought: 'Ragionamento completato',

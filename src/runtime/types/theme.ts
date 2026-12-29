@@ -48,11 +48,13 @@ export interface ThemeDefaults {
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
   chatMessages?: Partial<ComponentTypes.ChatMessagesProps>
   chatPalette?: Partial<ComponentTypes.ChatPaletteProps>
+  chatPending?: Partial<ComponentTypes.ChatPendingProps>
   chatPrompt?: Partial<ComponentTypes.ChatPromptProps>
   chatPromptSubmit?: Partial<ComponentTypes.ChatPromptSubmitProps>
   chatReasoning?: Partial<ComponentTypes.ChatReasoningProps>
   chatShimmer?: Partial<ComponentTypes.ChatShimmerProps>
   chatTool?: Partial<ComponentTypes.ChatToolProps>
+  chatTurn?: Partial<ComponentTypes.ChatTurnProps>
   checkbox?: Partial<ComponentTypes.CheckboxProps>
   checkboxGroup?: Partial<ComponentTypes.CheckboxGroupProps>
   chip?: Partial<ComponentTypes.ChipProps>

@@ -187,6 +187,14 @@ export type Messages = {
       openIn: string
     }
   }
+  chatTurn?: {
+    pending: string
+    running: string
+    completed: string
+    stopped: string
+    error: string
+    tools: string
+  }
   chatReasoning: {
     thinking: string
     thought: string

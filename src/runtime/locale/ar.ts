@@ -185,6 +185,14 @@ export default defineLocale<Messages>({
         openIn: 'فتح في {name}'
       }
     },
+    chatTurn: {
+      pending: 'في انتظار الرد',
+      running: 'قيد التنفيذ',
+      completed: 'اكتمل',
+      stopped: 'توقف',
+      error: 'خطأ',
+      tools: 'الأدوات: {count}'
+    },
     chatReasoning: {
       thinking: 'يفكر…',
       thought: 'تم التفكير',

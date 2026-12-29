@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: 'Mở trong {name}'
       }
     },
+    chatTurn: {
+      pending: 'Đang chờ phản hồi',
+      running: 'Đang xử lý',
+      completed: 'Đã hoàn tất',
+      stopped: 'Đã dừng',
+      error: 'Lỗi',
+      tools: 'Công cụ: {count}'
+    },
     chatReasoning: {
       thinking: 'Đang suy nghĩ…',
       thought: 'Đã suy nghĩ',

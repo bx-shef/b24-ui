@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: '在 {name} 中開啟'
       }
     },
+    chatTurn: {
+      pending: '等待回覆',
+      running: '處理中',
+      completed: '已完成',
+      stopped: '已停止',
+      error: '錯誤',
+      tools: '工具數：{count}'
+    },
     chatReasoning: {
       thinking: '思考中…',
       thought: '思考完成',

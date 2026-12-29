@@ -184,6 +184,14 @@ export default defineLocale<Messages>({
         openIn: '{name} ile aç'
       }
     },
+    chatTurn: {
+      pending: 'Yanıt bekleniyor',
+      running: 'İşleniyor',
+      completed: 'Tamamlandı',
+      stopped: 'Durduruldu',
+      error: 'Hata',
+      tools: 'Araçlar: {count}'
+    },
     chatReasoning: {
       thinking: 'Düşünüyor…',
       thought: 'Düşünüldü',

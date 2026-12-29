@@ -28,6 +28,8 @@ Bitrix24 UI даёт набор компонентов для чат-интер�
 | [ChatMessage](/docs/components/chat-message/) | Отдельное сообщение с аватаром, действиями и слотами. |
 | [ChatPrompt](/docs/components/chat-prompt/) | Улучшенное многострочное поле для отправки запросов. |
 | [ChatPromptSubmit](/docs/components/chat-prompt-submit/) | Кнопка отправки, которая сама учитывает статус. |
+| [ChatPending](/docs/components/chat-pending/) | Ожидание первого фрагмента ответа и остановка. |
+| [ChatTurn](/docs/components/chat-turn/) | Раскрываемая сводка шагов и результат одного запроса. |
 | [ChatReasoning](/docs/components/chat-reasoning/) | Сворачиваемый блок с рассуждениями AI. |
 | [ChatTool](/docs/components/chat-tool/) | Сворачиваемый блок со статусом вызова инструмента AI. |
 | [ChatShimmer](/docs/components/chat-shimmer/) | Мерцание текста для состояний потока. |
