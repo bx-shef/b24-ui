@@ -91,6 +91,15 @@ const state = computed(() => {
   if (response.value) return response.value
   return remaining.value === 0 ? 'expired' : 'pending'
 })
+const summaryText = computed(() => {
+  if (state.value === 'running') return labels.value.running + ' · ' + finished.value + '/' + items.value.length
+  if (state.value !== 'success' && state.value !== 'error') return labels.value[state.value]
+  const outcomes = ['success', 'rejected', 'error'] as const
+  return outcomes.flatMap((status) => {
+    const count = items.value.filter(row => row.status === status).length
+    return count ? [labels.value[status] + ' · ' + count + '/' + items.value.length] : []
+  }).join(' · ')
+})
 const blocked = computed(() => props.disabled || (props.expiresAt != null && now.value == null))
 const summary = useTemplateRef<HTMLElement>('summary')
 watch(() => props.approvalId, () => {
@@ -129,10 +138,7 @@ function respond(approve: boolean) {
 <template>
   <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <div ref="summary" tabindex="-1" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
-      <span role="status">
-        {{ labels[state] }}
-        <template v-if="started && state !== 'invalid'"> · {{ finished }}/{{ items.length }}</template>
-      </span>
+      <span role="status">{{ summaryText }}</span>
       <span v-if="state === 'pending' && remaining" role="timer" dir="ltr">{{ Math.floor(remaining / 60) }}:{{ String(remaining % 60).padStart(2, '0') }}</span>
     </div>
     <ol v-if="state !== 'invalid'" data-slot="list" :class="b24ui.list({ class: props.b24ui?.list })">

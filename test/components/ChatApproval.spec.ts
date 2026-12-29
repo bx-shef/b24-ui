@@ -65,7 +65,7 @@ describe('ChatApproval', () => {
     } })
     expect(wrapper.get('[role=status]').text()).toContain('1/2')
     await wrapper.setProps({ actions: [{ ...rows[0]!, status: 'success' }, { ...rows[1]!, status: 'rejected', result: 'Locked' }] })
-    expect(wrapper.get('[role=status]').text()).toContain('2/2')
+    expect(wrapper.get('[role=status]').text()).toBe('Completed · 1/2 · Rejected · 1/2')
     expect(wrapper.text()).toContain('Locked')
     expect(wrapper.find('button').exists()).toBe(false)
   })
