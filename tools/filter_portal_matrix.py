@@ -136,28 +136,28 @@ def run():
                            filter=scope | filters, select=['*'])
         return command(OTHER[k][1], filter=scope | filters, select=['*'] if full else ['ID'])
 
+    def report_read(method, **data):
+        status = call(method, **data)
+        result = status.get('result')
+        error = status.get('error') or (result.get('error') if isinstance(result, dict) else None)
+        if error or result is None:
+            code = str(error.get('error') if isinstance(error, dict) else error)
+            print(method, 'denied or unavailable', code if re.fullmatch('[a-zA-Z0-9_.-]{1,64}', code) else 'unknown')
+            return
+        print(method, 'read ok, top-level size', len(result) if isinstance(result, (list, dict)) else 0)
+
     methods = call('methods')['result']
-    for method in ('user.option.get', 'user.option.set', 'biconnector.dataset.list', 'biconnector.dataset.fields', 'biconnector.table.list'):
+    for method in ('user.option.get', 'user.option.set', 'biconnector.dataset.list',
+                   'biconnector.dataset.fields', 'biconnector.table.list', 'biconnector.source.list'):
         print(method, 'advertised' if method in methods else 'absent')
-        if method.endswith('.set'):
-            continue
-        status = call(method, **({'option': 'qa583_probe'} if method.endswith('.get') else {}))
-        code = str(status.get('error', 'unknown'))
-        if 'result' in status:
-            result = status['result']
-            print('read ok, top-level size', len(result) if isinstance(result, (list, dict)) else 0)
-        else:
-            print('read denied or unavailable', code if re.fullmatch('[A-Z0-9_]{1,64}', code) else 'unknown')
+        if not method.endswith('.set'):
+            report_read(method, **({'option': 'qa583_probe'} if method.endswith('.get') else {}))
     fields = batch({k: command('crm.item.fields', entityTypeId=int(k[1:]), useOriginalUfNames='Y')
                     if k.startswith('e') else OTHER[k][2] for k in scopes})
     data = batch({k: listing(k, full=True) for k in scopes})
     if '--extra' in sys.argv:
         from filter_portal_regression import check_portal_filters
         print(check_portal_filters(lambda m, p: call(m, **p), scopes['task'], scopes['product']))
-        for kind in ('dataset', 'table', 'source'):
-            result = call('biconnector.' + kind + '.list')['result']
-            print('BI', kind, [len(v) for v in result.values() if isinstance(v, list)]
-                  if isinstance(result, dict) else len(result))
         deals = sorted(rows(data['e2']), key=ident)
         stages = [row['stageId'] for row in deals[:4]]
         cases = {
