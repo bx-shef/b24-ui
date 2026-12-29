@@ -44,8 +44,10 @@ export interface ThemeDefaults {
   changelogVersion?: Partial<ComponentTypes.ChangelogVersionProps>
   changelogVersions?: Partial<ComponentTypes.ChangelogVersionsProps>
   chart?: Partial<ComponentTypes.ChartProps>
+  chatApproval?: Partial<ComponentTypes.ChatApprovalProps>
   chatAsk?: Partial<ComponentTypes.ChatAskProps>
   chatAttachment?: Partial<ComponentTypes.ChatAttachmentProps>
+  chatFindBar?: Partial<ComponentTypes.ChatFindBarProps>
   chatMessage?: Partial<ComponentTypes.ChatMessageProps>
   chatMessages?: Partial<ComponentTypes.ChatMessagesProps>
   chatPalette?: Partial<ComponentTypes.ChatPaletteProps>
@@ -69,6 +71,8 @@ export interface ThemeDefaults {
   contentSurround?: Partial<ComponentTypes.ContentSurroundProps>
   contentToc?: Partial<ComponentTypes.ContentTocProps>
   contextMenu?: Partial<ComponentTypes.ContextMenuProps>
+  copyBlock?: Partial<ComponentTypes.CopyBlockProps>
+  copyButton?: Partial<ComponentTypes.CopyButtonProps>
   dashboardGroup?: Partial<ComponentTypes.DashboardGroupProps>
   dashboardNavbar?: Partial<ComponentTypes.DashboardNavbarProps>
   dashboardPanel?: Partial<ComponentTypes.DashboardPanelProps>

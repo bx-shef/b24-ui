@@ -184,6 +184,33 @@ export default defineLocale<Messages>({
         openIn: 'เปิดใน{name}'
       }
     },
+    chatApproval: {
+      approve: 'อนุมัติ',
+      reject: 'ปฏิเสธ',
+      approved: 'อนุมัติแล้ว',
+      rejected: 'ปฏิเสธแล้ว',
+      expired: 'หมดเวลา',
+      invalid: 'ต้องตรวจสอบ',
+      pending: 'กำลังรอ',
+      running: 'กำลังดำเนินการ',
+      success: 'เสร็จแล้ว',
+      error: 'ล้มเหลว',
+      before: 'ก่อน',
+      after: 'หลัง'
+    },
+    chatFindBar: {
+      search: 'ค้นหาในบทสนทนา',
+      previous: 'ผลก่อนหน้า',
+      next: 'ผลถัดไป',
+      close: 'ปิดการค้นหา',
+      noMatches: 'ไม่พบผลลัพธ์'
+    },
+    copyButton: {
+      copy: 'คัดลอก',
+      copied: 'คัดลอกแล้ว',
+      error: 'คัดลอกไม่สำเร็จ',
+      unavailable: 'คลิปบอร์ดไม่พร้อมใช้งาน'
+    },
     chatAsk: {
       custom: 'คำตอบอื่น',
       send: 'ส่งคำตอบ',
