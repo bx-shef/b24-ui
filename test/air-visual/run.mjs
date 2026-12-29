@@ -3,11 +3,13 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { bundle, root } from './build.mjs'
+import { cases, checkCase } from './cases/check.mjs'
 
 const args = process.argv.slice(2)
 const local = args[0] === '--local'
-if (args.length && (!local || ![1, 3].includes(args.length))) {
-  throw new Error('Usage: node test/air-visual/run.mjs [--local [WIDTH HEIGHT]]')
+const examples = args.length === 1 && args[0] === '--cases'
+if (!examples && args.length && (!local || ![1, 3].includes(args.length))) {
+  throw new Error('Usage: node test/air-visual/run.mjs [--cases | --local [WIDTH HEIGHT]]')
 }
 const width = Number(args[1] ?? 1280)
 const height = Number(args[2] ?? 832)
@@ -93,6 +95,7 @@ async function checkDialog(page, mobile, screenshot) {
   const cancel = button('Отмена')
   const confirm = button('Да, удалить')
   const checks = []
+  let backgroundBlocked
   for (const action of ['cancel', 'escape', 'confirm']) {
     await press(trigger)
     await dialog.waitFor()
@@ -107,6 +110,12 @@ async function checkDialog(page, mobile, screenshot) {
       }
       if (mobile) assert(primary.y + primary.height <= secondary.y, 'Expected stacked buttons')
       else assert(primary.x + primary.width <= secondary.x, 'Expected adjacent buttons')
+      const background = await page.locator('main button').first().evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+      })
+      backgroundBlocked = !background
+      assert.equal(background, false, 'Modal must intercept background clicks')
       await screenshot('dialog')
     }
     if (action === 'escape') await page.keyboard.press('Escape')
@@ -118,14 +127,15 @@ async function checkDialog(page, mobile, screenshot) {
       ? 'Интеграций 0 · Вебхуков 0 · Подтверждений 1'
       : 'Интеграций 1 · Вебхуков 2 · Подтверждений 0')
     if (action !== 'confirm') await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Удалить интеграцию')
-    checks.push({ action, state })
+    checks.push({ action, state, backgroundBlocked })
   }
   await screenshot('result')
   return checks
 }
 
-async function run(browser, assets, dir, mobile) {
-  const name = mobile ? 'phone' : 'desktop'
+async function run(browser, assets, dir, mobile, sample) {
+  const screen = mobile ? 'phone' : 'desktop'
+  const name = sample ? [sample.id, sample.broken ? 'broken' : 'valid', screen].join('-') : screen
   const viewport = mobile ? { width: 390, height: 844 } : { width, height }
   const context = await browser.newContext({
     viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, locale: 'ru-RU',
@@ -159,22 +169,26 @@ async function run(browser, assets, dir, mobile) {
       shots[file] = await capture(page, viewport, join(dir, file))
       assert.equal(shots[file].touch, mobile)
     }
+    if (sample) await page.addInitScript((value) => {
+      window.airCase = value
+    }, { id: sample.id, broken: !!sample.broken })
     await page.goto(origin)
     await settle(page)
     let checks = []
-    if (local) await screenshot('local')
+    if (sample) checks = await checkCase(page, mobile, sample, screenshot, checkDialog)
+    else if (local) await screenshot('local')
     else checks = await checkDialog(page, mobile, screenshot)
     assert.deepEqual(errors, [])
-    return { name, shots, checks }
+    return { name, expected: sample?.expected, shots, checks }
   } finally {
     await context.close()
   }
 }
 
-const assets = await bundle(local)
+const assets = await bundle(local, examples)
 const results = join(root, 'results')
 await mkdir(results, { recursive: true })
-const dir = await mkdtemp(join(results, local ? 'local-' : 'check-'))
+const dir = await mkdtemp(join(results, examples ? 'cases-' : local ? 'local-' : 'check-'))
 console.log(dir)
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH,
@@ -183,9 +197,23 @@ const browser = await chromium.launch({
 try {
   const report = { chromium: browser.version(), local, runs: [] }
   for (const mobile of [false, true]) {
-    const result = await run(browser, assets, dir, mobile)
-    report.runs.push(result)
-    console.log(result.name, Object.keys(result.shots), result.checks)
+    for (const sample of examples ? cases : [undefined]) {
+      try {
+        const result = await run(browser, assets, dir, mobile, sample)
+        report.runs.push(result)
+        console.log(result.name, Object.keys(result.shots), result.checks)
+      } catch (error) {
+        if (!sample) throw error
+        report.runs.push({ ...sample, mobile, error: error.message })
+        console.error(sample.id, mobile, error.message)
+        process.exitCode = 1
+      }
+    }
+  }
+  if (examples) {
+    report.passed = report.runs.filter(r => !r.error).length
+    console.log(report.passed + '/18')
+    if (report.passed !== 18) process.exitCode = 1
   }
   await writeFile(join(dir, 'report.json'), JSON.stringify(report, null, 2) + '\n')
 } finally {
