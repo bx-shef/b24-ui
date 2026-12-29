@@ -212,7 +212,7 @@ async function copyPrompt() {
         </summary>
         <dl class="space-y-2">
           <div><dt class="inline font-semibold">Ветка исходников</dt> <dd class="inline break-all font-mono">{{ preview.branch }}</dd></div>
-          <div v-if="preview.uiVersion"><dt class="inline font-semibold">Битрикс24 UI</dt> <dd class="inline">{{ preview.uiVersion }}</dd></div>
+          <div v-if="preview.uiVersion"><dt class="inline font-semibold">Bitrix24 UI</dt> <dd class="inline">{{ preview.uiVersion }}</dd></div>
           <div v-for="upstream in preview.upstream" :key="upstream">
             <dt class="inline font-semibold">Оригинал Nuxt UI</dt>
             <dd class="inline"><a :href="upstream" class="break-all underline">{{ upstream }}</a></dd>
