@@ -9,10 +9,19 @@ if not sys.stdin.isatty():
     sys.exit('Interactive terminal required')
 ids = sorted(map(int, json.loads(Path('created.json').read_text('utf8'))['2'].values()))
 url = getpass.getpass('Test webhook URL: ')
+script = 'smoke.mjs'
+data = dict(url=url, ids=ids)
+if '--editors' in sys.argv:
+    from editors import editor_cases
+    script = 'editors.mjs'
+    try:
+        data['cases'] = editor_cases(url, ids)
+    except Exception:
+        sys.exit('SDK fixture unavailable')
 result = subprocess.run(
-    ['node', '--import', 'tsx', 'smoke.mjs'],
+    ['node', '--import', 'tsx', script],
     cwd=Path(__file__).resolve().parent,
-    input=json.dumps(dict(url=url, ids=ids)).encode(),
+    input=json.dumps(data).encode(),
     stdout=subprocess.DEVNULL,
     stderr=subprocess.DEVNULL,
     timeout=120,

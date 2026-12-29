@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { reactive } from 'vue'
 import type { Query } from '../../src/runtime/types/filter'
+import { OperatorCodec } from '../../src/runtime/utils/operatorCodec'
 import { createFilterLoader } from '../../src/runtime/utils/filter-page'
 import { createCrmSource } from '../../playgrounds/nuxt/app/qa590/source'
 import { dealScope, dealSource, demoSdk } from '../../playgrounds/nuxt/app/qa590/demo'
@@ -71,6 +72,55 @@ describe('scoped table provider', () => {
     const expected = [['categoryId', '=', 0], ['opportunity', '>=', 100], ['stageId', 'in', ['NEW', 'WON']], ['opportunity', '<', 300]]
     expect(rest.calls[2]!.params.filter).toEqual(expected)
     expect(rest.calls[3]!.params.filter).toEqual(expected)
+  })
+  it.each(['date', 'datetime'] as const)('compiles calendar bounds and selected CRM links for list and count (%s)', async (type) => {
+    const sdk = demoSdk(mockRest({}))
+    const items = [
+      { name: 'id', type: 'int', sortable: true, filterable: true },
+      { name: 'when', type, filterable: true },
+      ...['contactsId', 'observersId'].map(name => ({ name, type: 'array', elementType: 'int', filterable: true }))
+    ]
+    const original = sdk.actions.v3.call.make
+    const list = vi.fn(async (_input: unknown) => ({ isSuccess: true, getErrors: () => [], getData: () => ({ result: { items: [] } }) }))
+    sdk.actions.v3.call.make = async (input) => {
+      if (input.method === 'crm.deal.field.list') return { isSuccess: true, getErrors: () => [], getData: () => ({ result: { items } }) }
+      return input.method === 'crm.deal.list' ? list(input) : original(input)
+    }
+    const count = vi.fn(async () => ({ isSuccess: true, getErrors: () => [], getData: () => ({ count: { id: 0 } }) }))
+    sdk.actions.v3.aggregate.make = count
+    const source = createCrmSource(sdk, {
+      entity: 2, scope: dealScope, baseScope: { logic: 'and', conditions: [] },
+      permissions: () => ({ displayable: true, sortable: true, filterable: true, editable: false }),
+      operators: () => ['=', 'in', '>=', '<']
+    })
+    const { fields } = await source.getSchema(dealScope.dataset, signal)
+    const [when, contacts, observers] = ['when', 'contactsId', 'observersId'].map(name => fields.find(f => f.name === name)!)
+    const q = { ...query(), sorting: [], select: [] }
+    q.applied.conditions = [
+      OperatorCodec.encode(when!, '=', { period: 'range', start: '2024-02-28', end: '2024-02-29', timezone: 'Europe/Minsk' }),
+      OperatorCodec.encode(contacts!, 'in', [{ entityType: 'contact', id: '1' }, { entityType: 'contact', id: 2 }]),
+      OperatorCodec.encode(observers!, 'in', [{ entityType: 'user', id: 3 }])
+    ]
+    await source.list(q, signal)
+    await source.count(q, signal)
+    const filter = [
+      ['when', '>=', type === 'date' ? '2024-02-28' : '2024-02-27T21:00:00.000Z'],
+      ['when', '<', type === 'date' ? '2024-03-01' : '2024-02-29T21:00:00.000Z'],
+      ['contactsId', 'in', [1, 2]], ['observersId', 'in', [3]]
+    ]
+    for (const request of [list, count]) {
+      expect(request).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ filter }) }))
+    }
+    for (const value of [{ entityType: 'user', id: 1 }, { entityType: 'contact', id: '1e2' }, { entityType: 'contact', id: 1, all: true }]) {
+      q.applied.conditions = [{ field: contacts!.key, operator: 'in', value: [value] }]
+      await expect(source.list(q, signal)).rejects.toThrow('invalid')
+    }
+    for (const period of ['any', 'not-a-period']) {
+      q.applied.conditions = [{ field: when!.key, operator: '=', value: { period, timezone: 'UTC' } }]
+      await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    }
+    expect(list).toHaveBeenCalledTimes(1)
+    expect(count).toHaveBeenCalledTimes(1)
   })
   it('checks typed link IDs even when v3 reports multiple=false for an array', async () => {
     const sdk = demoSdk(mockRest({}))

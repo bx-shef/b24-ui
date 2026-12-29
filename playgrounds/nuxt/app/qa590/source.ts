@@ -1,5 +1,6 @@
 import type { FieldCapabilities, FieldKey, FieldSchema, FieldType, FilterDataSource, FilterErrorCode, FilterExpression, FilterGroup, FilterOperator, FilterSchema, FilterScope, Query } from '../../../../src/runtime/types/filter'
 import { copyFilterRequest } from '../../../../src/runtime/utils/filter-page'
+import { periodBounds } from '../../../../src/runtime/utils/filterPeriod'
 
 type Row = Record<string, unknown>
 type Comparison = '=' | '>' | '>=' | '<' | '<='
@@ -25,6 +26,7 @@ export interface SdkReads {
 
 interface Host {
   scope: FilterScope
+  locale?: string
   entity: number
   smartProcessIds?: ReadonlySet<number>
   baseScope: FilterGroup
@@ -89,10 +91,11 @@ function normalize(field: Row, host: Host, dataset: string): FieldSchema {
     || (name === 'observersId' && ['crm.deal', 'crm.contact', 'crm.company'].includes(dataset)))
   && type === 'array' && elementType === 'int'
   const multiple = field.multiple === true || links
-  const kind = types.get(multiple && typeof elementType === 'string' ? elementType : type) ?? 'unknown'
+  const kind = links ? 'entity' : types.get(multiple && typeof elementType === 'string' ? elementType : type) ?? 'unknown'
   const comparisons: Comparison[] = ['integer', 'number', 'datetime', 'date'].includes(kind) ? ['=', '>', '>=', '<', '<='] : ['=']
   const rules = field.validationRules ?? field.validation
-  const validation = record(rules) ? { ...rules } : Array.isArray(rules) ? { rules } : undefined
+  const constraints = record(rules) ? { ...rules } : Array.isArray(rules) ? { rules } : undefined
+  const validation = links ? { ...constraints, allowAll: false, allowDepartments: false } : constraints
   // crm.deal.field.list advertises comments, but v3 rejects equality (HTTP 400).
   // Keep the column readable and reject stale conditions before list and aggregate.
   const filterable = field.filterable === true && !(dataset === 'crm.deal' && name === 'comments')
@@ -103,6 +106,7 @@ function normalize(field: Row, host: Host, dataset: string): FieldSchema {
     : comparisons.filter(op => allowed.includes(op))
   return {
     key: `${dataset}.${name}`, name, title: (typeof field.title === 'string' && field.title) || name,
+    ...(links ? { entityType: name === 'contactsId' ? 'contact' : 'user' } : {}),
     type: kind, sourceType: type, multiple, elementType: typeof elementType === 'string' ? elementType : undefined,
     validation: field.requiredGroups ? { ...validation, requiredGroups: field.requiredGroups } : validation,
     capabilities: {
@@ -126,7 +130,8 @@ function timestamp(value: string) {
     && calendarDate(value.slice(0, 10)) && Number.isFinite(Date.parse(value))
 }
 
-function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
+function compile(query: Query, base: FilterGroup, schema: FilterSchema, locale = 'ru-RU') {
+  const now = new Date()
   const fields = new Map(schema.fields.map(f => [f.key, f]))
   function resolve(key: FieldKey, flag: keyof FieldCapabilities) {
     const field = fields.get(key)
@@ -144,8 +149,35 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
     const value = expr.value
     if (field.multiple) {
       const values = expr.operator === 'in' ? value : [value]
-      check(Array.isArray(values) && values.length > 0 && values.every(v => Number.isSafeInteger(v) && Number(v) > 0))
-      return [field.name, 'in', values]
+      check(Array.isArray(values) && values.length > 0)
+      const ids = values.map((item) => {
+        // Direct numeric IDs remain supported for existing SDK consumers.
+        if (typeof item === 'number') return item
+        check(item && typeof item === 'object' && 'id' in item && item.entityType === field.entityType)
+        check((item.all === undefined || item.all === false) && (item.recursive === undefined || item.recursive === false))
+        check(typeof item.id === 'number' || (typeof item.id === 'string' && /^[1-9]\d*$/.test(item.id)))
+        return Number(item.id)
+      })
+      check(ids.every(id => Number.isSafeInteger(id) && id > 0))
+      return [field.name, 'in', ids]
+    }
+    if ((field.type === 'date' || field.type === 'datetime') && value && typeof value === 'object' && 'period' in value) {
+      check(expr.operator === '=' && field.operators.includes('>=') && field.operators.includes('<'))
+      let bounds
+      try {
+        bounds = periodBounds(value, locale, now)
+      } catch {
+        fail('invalid')
+      }
+      if (!bounds) fail('invalid')
+      const dateOnly = field.type === 'date'
+      return {
+        logic: 'and',
+        conditions: [
+          [field.name, '>=', dateOnly ? bounds.start : bounds.from],
+          [field.name, '<', dateOnly ? bounds.endExclusive : bounds.to]
+        ]
+      }
     }
     switch (field.type) {
       case 'integer': check(Number.isSafeInteger(value))
@@ -260,7 +292,7 @@ export function createCrmSource(sdk: SdkReads, host: Host): FilterDataSource<Row
     const snapshot = copyFilterRequest(query)
     authorize(snapshot.scope)
     const { schema, canCount } = await metadata(signal)
-    return { params: compile(snapshot, base, schema), canCount }
+    return { params: compile(snapshot, base, schema, host.locale), canCount }
   }
 
   return {
