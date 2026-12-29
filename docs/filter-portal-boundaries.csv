@@ -1,0 +1,24 @@
+entity,field,type,editor,operators,multiple,sample,expected,actual,status,control,reason
+e1048,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e1048,title,string,string,eq,False,row0,[0],[0],pass,,
+e1048,xmlId,string,string,none,False,,,,no_sample,,no_scalar_value
+e1048,createdTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e1048,updatedTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e1048,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",paired,empty,constant_sample_empty_control
+e1048,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",paired,empty,constant_sample_empty_control
+e1048,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",paired,empty,constant_sample_empty_control
+e1048,opened,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",paired,empty,constant_sample_empty_control
+e1048,webformId,crm_webform,none,eq,False,row0,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",paired,empty,constant_sample_empty_control
+e1048,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e1048,begindate,date,date,eq,False,row0,[0],[0],pass,,
+e1048,closedate,date,date,eq,False,row0,[0],[0],pass,,
+e1048,categoryId,crm_category,enum,eq,False,row0,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",paired,empty,constant_sample_empty_control
+e1048,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4, 5, 6, 7]","[0, 1, 2, 3, 4, 5, 6, 7]",paired,empty,constant_sample_empty_control
+e1048,lastActivityTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e1048,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1048,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1048,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1048,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1048,UF_CRM_12_QA583_WHEN,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e1048,UF_CRM_12_QA583_TAGS,enumeration,none,none,True,,,,structured,,requires_specialized_query
+e1048,UF_CRM_12_QA583_NOTES,string,string,eq,False,row1,[1],[1],pass,,

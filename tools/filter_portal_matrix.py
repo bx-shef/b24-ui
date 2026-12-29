@@ -146,6 +146,15 @@ def run():
             return
         print(method, 'read ok, top-level size', len(result) if isinstance(result, (list, dict)) else 0)
 
+    extended = '--boundaries' in sys.argv
+    if extended:
+        from filter_portal_boundaries import check_boundaries
+        reg = json.loads(Path('edge583-registry.json').read_text('utf8'))
+        key, ids = check_boundaries(call, reg, int(path.split('/')[0]))
+        if key in scopes:
+            raise ValueError('duplicate scope')
+        scopes[key] = ids
+
     methods = call('methods')['result']
     for method in ('user.option.get', 'user.option.set', 'biconnector.dataset.list',
                    'biconnector.dataset.fields', 'biconnector.table.list', 'biconnector.source.list'):
@@ -224,7 +233,7 @@ def run():
     print('fields', len(tests), 'probes', len(commands), flush=True)
     replies = batch(commands)
     summary = Counter()
-    with Path('qa583-matrix.csv').open('w', encoding='utf8', newline='') as out:
+    with Path('qa583-extended.csv' if extended else 'qa583-matrix.csv').open('w', encoding='utf8', newline='') as out:
         writer = csv.writer(out)
         writer.writerow('entity field type editor operators multiple sample expected actual status control reason'.split())
         for key, (k, name, kind, multiple, index, expected, structured) in enumerate(tests):
@@ -256,5 +265,5 @@ if __name__ == '__main__':
     except Exception as error:
         import traceback
         print('Stopped', type(error).__name__, 'lines',
-              [frame.lineno for frame in traceback.extract_tb(error.__traceback__) if frame.filename == __file__])
+              [frame.lineno for frame in traceback.extract_tb(error.__traceback__) if Path(frame.filename).name in ('filter_portal_matrix.py', 'filter_portal_boundaries.py')])
         sys.exit(1)
