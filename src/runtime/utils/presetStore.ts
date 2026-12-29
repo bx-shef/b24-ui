@@ -51,6 +51,7 @@ function validateScalar(value: FilterScalar) {
   }
 }
 
+/** Reject values that cannot round-trip through preset or view storage. */
 export function validateValue(value: FilterValue) {
   if (Array.isArray(value)) value.forEach(validateScalar)
   else if (value && typeof value === 'object' && 'from' in value) {

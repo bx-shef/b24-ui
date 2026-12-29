@@ -650,7 +650,15 @@ export function resolveAs<T extends { root: any }>(as: any, defaults: T): T {
 }
 
 export * from './content'
-export { createFilterStorage, resolveFilterView } from './filterStorage'
+/** Render chip labels from schema metadata. */
+export { buildFilterSummary } from './filterSnapshot'
+/** Create panel state from JSON or structured conditions. */
+export { createFilterSnapshot } from './filterSnapshot'
+/** Bind independent layout and last-view stores. */
+export { createFilterStorage } from './filterStorage'
+/** Resolve startup precedence for a filter. */
+export { resolveFilterView } from './filterStorage'
+/** Bind versioned personal presets to a storage backend. */
 export { createPresetStore } from './presetStore'
 export type { LayoutState, LayoutStore, ViewState, ViewStore } from './filterStorage'
 export type { PresetStore, PresetScope, FilterPreset, FilterScope } from '../types/filter'

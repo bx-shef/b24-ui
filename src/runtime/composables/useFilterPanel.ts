@@ -1,43 +1,11 @@
 import { computed, onScopeDispose, ref, toRaw, watch } from 'vue'
 import { isEqual } from 'ohash/utils'
-import type { FieldKey, FieldSchema, FilterCondition, FilterExpression, FilterOperator, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
-import { periods } from '../utils/filterPeriod'
-import { labels, OperatorCodec, operators } from '../utils/operatorCodec'
+import type { FieldKey, FieldSchema, FilterCondition, FilterOperator, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
+import { conditionToken, snapshotChecks } from '../utils/filterSnapshot'
 
 // Filter snapshots contain only JSON data. Copy through reactive proxies too.
 function copy<T>(value: T): T {
   return JSON.parse(JSON.stringify(value))
-}
-
-function conditionToken(value: FilterCondition, fields: FieldSchema[], search: boolean): FilterToken {
-  const key = value.field
-  const field = fields.find(f => f.key === key)
-  const raw = value.value
-  let detail = labels[value.operator]
-  if (raw && typeof raw === 'object' && 'period' in raw) {
-    const caption = periods[raw.period as keyof typeof periods] ?? 'Период'
-    detail = [caption.replace('N', String(raw.n ?? 'N')), raw.month, raw.quarter, raw.year, raw.start, raw.end].filter(Boolean).join(' ')
-  } else if (Array.isArray(raw)) {
-    detail += ' (' + raw.length + ')'
-  } else if (raw !== null && typeof raw !== 'object') {
-    const text = field?.options?.find(o => o.value === raw)?.label ?? (typeof raw === 'boolean' ? raw ? 'Да' : 'Нет' : String(raw))
-    detail = value.operator === '=' ? text : (/^[!=<>]+$/.test(value.operator) ? value.operator : detail) + ' ' + text
-  }
-  const prefix = field?.chipPrefix ?? (field?.title ?? key) + ':'
-  const label = prefix ? prefix + ' ' + detail : detail
-  return { id: 'field:' + key, kind: search ? 'search' : 'condition', field: key, label }
-}
-
-export function buildFilterSummary(snapshot: Pick<FilterSnapshot, 'applied' | 'presetId'>, fields: FieldSchema[], preset?: FilterPreset, searchField?: FieldKey): FilterSnapshot['summary'] {
-  const tokens: FilterToken[] = []
-  if (snapshot.presetId) {
-    const id = snapshot.presetId
-    tokens.push({ kind: 'preset', id, label: preset?.id === id ? preset.name : id })
-  }
-  for (const item of snapshot.applied.conditions) {
-    if ('field' in item) tokens.push(conditionToken(item, fields, item.field === searchField))
-  }
-  return { tokens }
 }
 
 type Action = 'apply' | 'clear'
@@ -81,44 +49,7 @@ export function useFilterPanel(props: {
   const generation = ref(0)
   const visibleFields = computed(() => draft.value.visibleFields)
   const available = computed(() => props.fields.filter(f => !f.disabled && f.capabilities.filterable && f.permissions.filterable))
-  function validFields(keys: FieldKey[]) {
-    if (!Array.isArray(keys)) return false
-    const selected = new Set(keys)
-    return selected.size === keys.length
-      && keys.every(key => available.value.some(field => field.key === key && field.operators.length))
-      && available.value.every(field => !field.required || selected.has(field.key))
-  }
-  function allowed(expr: FilterExpression): boolean {
-    if (!expr || typeof expr !== 'object') return false
-    if ('conditions' in expr) {
-      return !('field' in expr) && (expr.logic === 'and' || expr.logic === 'or')
-        && Array.isArray(expr.conditions) && expr.conditions.every(allowed)
-    }
-    if (!('value' in expr)) return false
-    const field = available.value.find(f => f.key === expr.field)
-    if (!field?.operators.includes(expr.operator)) return false
-    try {
-      if (!operators(field).includes(expr.operator)) return props.validateCustomCondition?.(field, expr) === true
-      OperatorCodec.decode(field, expr)
-      return true
-    } catch {
-      return false
-    }
-  }
-  function validSnapshot(snapshot: FilterSnapshot) {
-    if (!snapshot || typeof snapshot !== 'object' || !validFields(snapshot.visibleFields)
-      || !allowed(snapshot.applied) || !Array.isArray(snapshot.applied.conditions)) return false
-    const { search, presetId, summary } = snapshot
-    if (search !== undefined && typeof search !== 'string') return false
-    if (presetId !== undefined) {
-      const first = snapshot.applied.conditions[0]
-      if (typeof presetId !== 'string' || !presetId.trim() || snapshot.applied.logic !== 'and' || !first || !('conditions' in first)) return false
-    }
-    return Array.isArray(summary?.tokens) && summary.tokens.every(token =>
-      token && typeof token.id === 'string' && typeof token.label === 'string'
-      && (token.kind === 'condition' || token.kind === 'preset' || token.kind === 'search')
-      && (token.field === undefined || typeof token.field === 'string'))
-  }
+  const { validFields, allowed, validSnapshot } = snapshotChecks(() => available.value, props)
   const invalid = computed(() => !validSnapshot(draft.value) || Object.values(errors.value).some(Boolean))
   let timer: ReturnType<typeof setTimeout> | undefined
   let pendingSearch: FilterSnapshot | undefined

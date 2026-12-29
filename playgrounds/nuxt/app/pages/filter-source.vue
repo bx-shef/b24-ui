@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { EntityOption, EntityProvider, FieldKey, FieldSchema, FilterExpression, FilterGroup, FilterPreset, FilterSchema, FilterSnapshot, Query } from '../../../../src/runtime/types/filter'
 import { createFilterLoader } from '../../../../src/runtime/utils/filter-page'
-import { buildFilterSummary } from '../../../../src/runtime/composables/useFilterPanel'
+import { createFilterSnapshot } from '../../../../src/runtime/utils/filterSnapshot'
 import { OperatorCodec } from '../../../../src/runtime/utils/operatorCodec'
 import { createFilterStorage, resolveFilterView, type ViewState } from '../../../../src/runtime/utils/filterStorage'
 import { createPresetStore, presetKey } from '../../../../src/runtime/utils/presetStore'
@@ -218,11 +218,10 @@ async function switchSource(dataset: string, initialLoad = false) {
     })
     const pageSize = view.pageSize
     if (![10, 20, 50].includes(pageSize)) throw new Error('size')
-    applied.value = {
+    applied.value = createFilterSnapshot({
       ...snapshot,
-      visibleFields: (preset || explicit || hasLayoutOverride) ? snapshot.visibleFields : layoutFields.value,
-      summary: buildFilterSummary(snapshot, fields.value, preset)
-    }
+      visibleFields: (preset || explicit || hasLayoutOverride) ? snapshot.visibleFields : layoutFields.value
+    }, fields.value, preset)
     saved.value = preset
     sorting.value = order
     pagination.value = { pageSize, pageIndex: 0 }

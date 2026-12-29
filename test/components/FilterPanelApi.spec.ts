@@ -2,7 +2,7 @@ import { shallowMount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import FilterPanel from '../../src/runtime/components/FilterPanel.vue'
 import FilterTrigger from '../../src/runtime/components/FilterTrigger.vue'
-import { buildFilterSummary } from '../../src/runtime/composables/useFilterPanel'
+import { buildFilterSummary, createFilterSnapshot } from '../../src/runtime/utils/filterSnapshot'
 import type { FilterPreset, FilterSnapshot } from '../../src/runtime/types/filter'
 import { query, schema, scope } from '../fixtures/filter'
 
@@ -163,4 +163,19 @@ it('cancels scheduled work on close even with the popover hidden, on loading and
   } finally {
     vi.useRealTimers()
   }
+})
+
+it('derives tokens from JSON, rejects revoked fields and isolates panel instances', () => {
+  const state = { applied: { logic: 'and', conditions: [title] }, visibleFields: query.select, search: 'independent' } as const
+  const value = createFilterSnapshot(JSON.stringify(state), schema.fields)
+  expect(value.summary.tokens).toEqual([{ id: 'field:crm.deal.title', field: title.field, label: 'Название: test', kind: 'condition' }])
+  expect(() => createFilterSnapshot(value, schema.fields.filter(f => f.key !== title.field))).toThrow()
+  const first = setup()
+  const second = setup()
+  first.api.open()
+  expect(first.api.setValues(value)).toBe(true)
+  first.api.apply()
+  expect(first.wrapper.emitted('apply')).toEqual([[value, 0]])
+  expect(second.api.getValues()).toEqual(second.modelValue)
+  expect(second.wrapper.emitted('apply')).toBeUndefined()
 })
