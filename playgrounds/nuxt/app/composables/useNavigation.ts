@@ -134,7 +134,8 @@ export const useNavigation = () => {
   // const appConfig = useAppConfig()
 
   const items = [
-    { label: 'Home', icon: 'i-bx24-outline-home', to: '/' }
+    { label: 'Home', icon: 'i-bx24-outline-home', to: '/' },
+    { label: 'Фильтр CRM', icon: 'i-bx24-outline-filter-funnel', to: '/filter-source' }
   ]
 
   const groups = computed(() => [
