@@ -20,7 +20,7 @@ function projectFile(root, id) {
 }
 
 // Locations are Vue compiler offsets into the unmodified UTF-16 string, including CRLF.
-function inspect(root, file, source) {
+export function inspect(root, file, source) {
   const { parse } = local(root)('vue/compiler-sfc')
   const { descriptor, errors } = parse(source, { filename: file, sourceMap: false })
   const template = descriptor.template
@@ -147,6 +147,15 @@ export async function guardNavigation(page) {
   }, events)
 }
 
+const live = new WeakMap()
+
+// Serialized coordinates are evidence only, never authority for an edit.
+export function takeSelection(selection) {
+  const context = live.get(selection)
+  live.delete(selection)
+  return context
+}
+
 export async function pickButton(page, { root = process.cwd(), timeout = 60000 } = {}) {
   if (!session()) return refused('inactive')
   const url = new URL(page.url())
@@ -206,12 +215,14 @@ export async function pickButton(page, { root = process.cwd(), timeout = 60000 }
   }), { marker, timeout, events })
   if (!pick.id) return refused(pick.reason)
   const result = resolvePick(pick.id, root, pick.label ?? null)
-  return result.status === 'selected' && pick.unique !== true ? refused('multiple-instances') : result
+  if (result.status !== 'selected') return result
+  if (!pick.unique) return refused('multiple-instances')
+  live.set(result, { root: realpathSync(root), page, id: pick.id, label: pick.label })
+  return Object.freeze(result)
 }
 
 // Optional interactive client. The Vite plugin never imports Playwright.
-if (import.meta.main) {
-  const url = new URL(process.argv[2])
+export async function choose(url, handle) {
   if (!session() || url.protocol !== 'http:' || !loopback.includes(url.hostname) || url.username || url.password) {
     throw new Error('Set B24_PICK_SESSION and pass a local HTTP URL without credentials')
   }
@@ -230,10 +241,14 @@ if (import.meta.main) {
     await page.locator('[' + marker + ']').first().waitFor({ state: 'attached', timeout: 60000 })
     await page.evaluate(() => document.fonts.ready.then(() => true))
     if (new URL(page.url()).origin !== url.origin) throw new Error('Unexpected origin')
-    const result = await pickButton(page)
-    console.log(JSON.stringify(result))
-    if (result.status !== 'selected') process.exitCode = 1
+    return await handle(await pickButton(page))
   } finally {
     await browser.close()
   }
+}
+
+if (import.meta.main) {
+  const result = await choose(new URL(process.argv[2]), selection => selection)
+  console.log(JSON.stringify(result))
+  if (result.status !== 'selected') process.exitCode = 1
 }
