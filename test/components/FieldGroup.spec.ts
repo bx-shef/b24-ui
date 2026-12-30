@@ -4,9 +4,26 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import FieldGroup from '../../src/runtime/components/FieldGroup.vue'
 import buttonTheme from '#build/b24ui/button'
-import { B24Input, B24Button } from '#components'
+import { B24Input, B24Button, B24Select, B24SelectMenu } from '#components'
+import { defineComponent, h } from 'vue'
+import { useFieldGroup } from '../../src/runtime/composables/useFieldGroup'
 
 describe('FieldGroup', () => {
+  it.each(['B24Select', 'B24SelectMenu'])('isolates the %s trigger slot from the outer group', async (control) => {
+    const Probe = defineComponent({
+      setup() {
+        const { size, orientation } = useFieldGroup({})
+        return () => h('span', { 'data-probe': '' }, [size.value, orientation.value])
+      }
+    })
+    const wrapper = await mountSuspended(FieldGroup, {
+      props: { size: 'lg' },
+      global: { components: { B24Select, B24SelectMenu, Probe } },
+      slots: { default: `<${control}><template #leading><Probe /></template><Probe /><template #trailing><Probe /></template></${control}>` }
+    })
+    expect(wrapper.findAll('[data-probe]').map(probe => probe.text())).toEqual(['', '', ''])
+  })
+
   const sizes = Object.keys(buttonTheme.variants.size) as any
 
   renderEach(FieldGroup, [

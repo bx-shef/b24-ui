@@ -451,53 +451,55 @@ defineExpose({
         @focus="mountItems"
         @click="onTriggerClick(open)"
       >
-        <B24Badge
-          v-if="isTag"
-          data-slot="tag"
-          :class="b24ui.tag({ class: props.b24ui?.tag })"
-          :color="props.tagColor"
-          :label="props.tag"
-          size="xs"
-        />
-        <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="leading" :class="b24ui.leading({ class: props.b24ui?.leading })">
-          <slot name="leading" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('leading', modelValue)" :open="open" :b24ui="b24ui">
-            <Component
-              :is="leadingIconName"
-              v-if="isLeading && leadingIconName"
-              data-slot="leadingIcon"
-              :class="b24ui.leadingIcon({ class: props.b24ui?.leadingIcon })"
-            />
-            <B24Avatar
-              v-else-if="!!props.avatar"
-              :size="((props.b24ui?.leadingAvatarSize || b24ui.leadingAvatarSize()) as AvatarProps['size'])"
-              v-bind="props.avatar"
-              data-slot="leadingAvatar"
-              :class="b24ui.leadingAvatar({ class: props.b24ui?.leadingAvatar })"
-            />
-          </slot>
-        </span>
-
-        <template v-for="displayedModelValue in [displayValue(modelValue as any)]" :key="displayedModelValue">
-          <RSelectValue
-            :data-slot="displayedModelValue != null ? 'value' : 'placeholder'"
-            :class="displayedModelValue != null ? b24ui.value({ class: props.b24ui?.value }) : b24ui.placeholder({ class: props.b24ui?.placeholder })"
-          >
-            <slot :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('default', modelValue)" :open="open" :b24ui="b24ui">
-              {{ displayedModelValue ?? (props.placeholder ?? '&nbsp;') }}
+        <FieldGroupReset>
+          <B24Badge
+            v-if="isTag"
+            data-slot="tag"
+            :class="b24ui.tag({ class: props.b24ui?.tag })"
+            :color="props.tagColor"
+            :label="props.tag"
+            size="xs"
+          />
+          <span v-if="isLeading || !!props.avatar || !!slots.leading" data-slot="leading" :class="b24ui.leading({ class: props.b24ui?.leading })">
+            <slot name="leading" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('leading', modelValue)" :open="open" :b24ui="b24ui">
+              <Component
+                :is="leadingIconName"
+                v-if="isLeading && leadingIconName"
+                data-slot="leadingIcon"
+                :class="b24ui.leadingIcon({ class: props.b24ui?.leadingIcon })"
+              />
+              <B24Avatar
+                v-else-if="!!props.avatar"
+                :size="((props.b24ui?.leadingAvatarSize || b24ui.leadingAvatarSize()) as AvatarProps['size'])"
+                v-bind="props.avatar"
+                data-slot="leadingAvatar"
+                :class="b24ui.leadingAvatar({ class: props.b24ui?.leadingAvatar })"
+              />
             </slot>
-          </RSelectValue>
-        </template>
+          </span>
 
-        <span v-if="isTrailing || !!slots.trailing" data-slot="trailing" :class="b24ui.trailing({ class: props.b24ui?.trailing })">
-          <slot name="trailing" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('trailing', modelValue)" :open="open" :b24ui="b24ui">
-            <Component
-              :is="trailingIconName"
-              v-if="trailingIconName"
-              data-slot="trailingIcon"
-              :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
-            />
-          </slot>
-        </span>
+          <template v-for="displayedModelValue in [displayValue(modelValue as any)]" :key="displayedModelValue">
+            <RSelectValue
+              :data-slot="displayedModelValue != null ? 'value' : 'placeholder'"
+              :class="displayedModelValue != null ? b24ui.value({ class: props.b24ui?.value }) : b24ui.placeholder({ class: props.b24ui?.placeholder })"
+            >
+              <slot :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('default', modelValue)" :open="open" :b24ui="b24ui">
+                {{ displayedModelValue ?? (props.placeholder ?? '&nbsp;') }}
+              </slot>
+            </RSelectValue>
+          </template>
+
+          <span v-if="isTrailing || !!slots.trailing" data-slot="trailing" :class="b24ui.trailing({ class: props.b24ui?.trailing })">
+            <slot name="trailing" :model-value="(modelValue as ApplyModifiers<GetModelValue<T, VK, M, ExcludeItem>, Mod>)" :item="resolveSelectedItem('trailing', modelValue)" :open="open" :b24ui="b24ui">
+              <Component
+                :is="trailingIconName"
+                v-if="trailingIconName"
+                data-slot="trailingIcon"
+                :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
+              />
+            </slot>
+          </span>
+        </FieldGroupReset>
       </SelectTrigger>
 
       <SelectPortal v-bind="portalProps">

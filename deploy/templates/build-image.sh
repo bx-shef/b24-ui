@@ -45,6 +45,7 @@ jq -n --arg sourceRepository "$source_repository" '{
   metrika: (env.TEMPLATES_METRIKA_ID // "")
 }' > "$context/template-build.json"
 cp "$context/template-build.json" "$context/public/template-build.json"
+cp -T --remove-destination -- deploy/templates/demo-notice.mjs "$context/.docker-demo-notice.mjs"
 
 if [[ $target == chat ]]; then
   cp deploy/templates/chat-entry.mjs "$context/.docker-chat-entry.mjs"
@@ -61,6 +62,17 @@ address=$(docker port "$container" 3000/tcp)
 url="http://$address"
 curl -fsSL --retry 20 --retry-all-errors --retry-delay 1 "$url/" -o "$context/page.html"
 grep -qi '<html' "$context/page.html"
+check_notice() {
+  grep -Fq 'не являются офертой' "$1" && grep -Fq "https://b24-ui.bx-shef.by/templates/#template-$site" "$1" || {
+    echo "$site: missing demo notice or catalog link in ${1##*/}" >&2
+    exit 1
+  }
+}
+check_notice "$context/page.html"
+# Nitro negotiates JSON for curl unless the client explicitly asks for HTML.
+missing_status=$(curl -sS -H 'Accept: text/html' -w '%{http_code}' "$url/audit-missing-page" -o "$context/missing.html")
+[[ $missing_status == 404 ]] || { echo "$site: expected HTML 404, got $missing_status" >&2; exit 1; }
+check_notice "$context/missing.html"
 curl -fsS "$url/template-build.json" -o "$context/served-build.json"
 jq -e --arg sourceRepository "$source_repository" '
   .template == env.SITE and .repository == env.GITHUB_REPOSITORY and .sha == env.GITHUB_SHA
@@ -80,6 +92,7 @@ fi
 if [[ $site == starter-vue ]]; then
   for path in /mock-first /mock-first/; do
     test "$(curl -sS -o "$context/intake.html" -w '%{http_code}' "$url$path")" = 200
+    check_notice "$context/intake.html"
     for tag in '<title>[^<]+' 'name="description" content="[^"]+'; do
       value=$(grep -Eo "$tag" "$context/intake.html")
       home_value=$(grep -Eo "$tag" "$context/page.html")
@@ -113,6 +126,8 @@ if [[ $site == chat || $site == chat-vue ]]; then
   # Exercise the guest session and database inside the image.
   curl -fsS "$url/api/chats" | jq -e 'type == "array" and length == 0' >/dev/null
 fi
+
+timeout 180s python3 deploy/templates/check-seo.py "$url" "$site"
 
 image_id=$(docker image inspect --format '{{.Id}}' "$image")
 build=$(jq -c '{template, repository, sha, sourceRepository, sourceSha, runId}' "$context/served-build.json")

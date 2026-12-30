@@ -1,5 +1,3 @@
-import { getPromoScenarioPlayground } from '../../../docs/app/utils/promo-playground'
-import { promoScenarios } from '../../../docs/app/utils/promo-scenarios'
 import './main.css'
 
 import { addIcon } from '@iconify/vue'
@@ -38,19 +36,13 @@ async function start(): Promise<ReturnType<typeof createApp>> {
   }
   const initialState = await readPlayLink(hash).catch(() => null)
   if (location.hash !== hash) return start()
-  // Compare the entire encoded project with a locally generated site demo.
-  // Neither the referrer nor a preview query parameter grants trust.
-  if (initialState && promoScenarios.some((scenario) => {
-    const demo = getPromoScenarioPlayground(scenario, {})
-    return demo && new URL(demo.url, location.href).hash === hash
-  })) return createApp(App, { initialState })
-  return initialState === null ? createApp(PlayLinkError) : initialState ? createApp(ProjectEntry, { initialState }) : createApp(App, { initialState })
+  return initialState === null ? createApp(PlayLinkError) : createApp(App, { initialState })
 }
 
 void start().then((app) => {
   app.use(b24UiPlugin).mount('#app')
   // Internal saves use replaceState. A new fragment from the address bar
-  // needs a fresh trust decision before mounting a different project.
+  // must pass through the same validation as the first load.
   window.addEventListener('hashchange', (event) => {
     if (event.newURL !== location.href) return
     if (window.confirm('Открыть другую ссылку Play? Несохранённые правки в этой вкладке будут потеряны.')) location.reload()
