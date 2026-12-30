@@ -119,6 +119,7 @@ export function templateDeployLines(item: TemplateRecord): string[] {
   if (!p) return ['- Профиль Вайбкода в каталоге отсутствует. Сначала проверь README и vibecode.json в main. Не угадывай параметры запуска.']
   return [
     `- Профиль Вайбкода ${p.profile} получен из main@${p.sha}. Сравни HEAD исходного шаблона с этой ревизией. При расхождении перечитай ${p.config} и workflow в main.`,
+    `- Сборка без ключей на Node.js 24: ${[p.install, p.build, p.prepare].filter(Boolean).join(' → ')}. В корень архива (${p.archiveRoot}) положи содержимое ${p.directory} без внешней папки. Порт приложения — ${p.port}.`,
     `- Возьми проект целиком. Сохрани ${p.runtime}, папку ${p.directory}${p.profile === 'nitro' ? `, запуск ${p.start}` : ', возврат index.html для маршрутов SPA'}. Проверь ${p.healthPath}.`,
     `- Инструкция ${p.guide}. Для своей копии открой Actions → Вайбкод → Run workflow на main. Оригинал workflow для сверки — ${p.workflow}.`,
     '- Сначала проверь упаковку в CI без ключа. Перед публикацией получи разрешение. Проверь выделенный сервер STANDALONE с доступом OWNER_ONLY, displayName своей копии owner/repo, снимок и восстановление данных. Не создавай сервер автоматически.',
