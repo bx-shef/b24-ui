@@ -1,5 +1,6 @@
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import { createSharedComposable } from '@vueuse/core'
+import { showcaseListed } from '../../shared/showcase'
 import { VIBECODING_PATH } from '../../shared/vibecoding'
 
 /** Посадочная разработки на заказ (решение владельца 29.11: пункт «Ресурсы» ведёт сюда). */
@@ -7,7 +8,7 @@ const OFFER_URL = 'https://offer.bx-shef.by/'
 
 const _useHeader = () => {
   const route = useRoute()
-  const hasCases = useRuntimeConfig().public.showcase.length > 0
+  const hasCases = showcaseListed && useRuntimeConfig().public.showcase.length > 0
 
   const tgLink = computed(() => 'https://t.me/bitrix24apps')
   // Сайт русскоязычный: документация REST API — русская, одна и та же на сервере и в браузере.
