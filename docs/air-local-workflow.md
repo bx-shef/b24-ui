@@ -8,7 +8,7 @@
 
 **Статус.** Этап 1 выполнен в [PR #816](https://github.com/bx-shef/b24-ui/pull/816). [Два прогона по 18/18 и снимки](air-local-cases/README.md). Этап 2 выполнен в [PR #824](https://github.com/bx-shef/b24-ui/pull/824). [18/18, Vue и Nuxt, снимки и ограничения](air-local-scan/README.md). Этап 3 выполнен в [PR #826](https://github.com/bx-shef/b24-ui/pull/826). [Реальные правки, остановка и проверка MCP](air-local-cycle/README.md). [Этап 4](air-local-picker/README.md) выполнен в [PR #828](https://github.com/bx-shef/b24-ui/pull/828). Проверен выбор подписи B24Button в Vue и Nuxt. [Этап 5](air-local-edit/README.md) выполнен в [PR #830](https://github.com/bx-shef/b24-ui/pull/830). Проверены точечная правка, сохранение и Undo в VS Code на Vue и Nuxt. [Этап 6](air-local-portability/README.md) проверен в [PR #832](https://github.com/bx-shef/b24-ui/pull/832). Два проекта работают с ручной заменой. Автоправка кнопок внутри слотов пока не прошла приёмку. Ниже каждый этап даёт проверяемый результат в отдельном PR. После приёмки отметить пункт и приложить ссылку на PR, версию, результаты и оставшиеся ограничения.
 
-**Этап 7.** [Эксперимент завершён](air-local-seven/README.md). Приняты четыре экрана из пяти. Блок масштаба в просмотрщике вышел за допуск на 2 px. Этапы 8–10 остаются в плане. Нумерация относится к Skills и MCP. [Исследование форка](play-visual-roadmap.md) ведётся отдельно.
+**Этап 7.** [Эксперимент завершён](air-local-seven/README.md) в [PR #838](https://github.com/bx-shef/b24-ui/pull/838). Приняты четыре экрана из пяти. Блок масштаба в просмотрщике вышел за допуск на 2 px. Этапы 8–10 остаются в плане. Нумерация относится к Skills и MCP. [Исследование форка](play-visual-roadmap.md) ведётся отдельно.
 
 ## Два сценария для разработчика
 
