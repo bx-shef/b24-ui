@@ -56,6 +56,29 @@ for (const [template, reason] of [
 }
 assert.equal(transform('<template><B24Button label="a" label="b"/></template>').length, 0)
 assert.equal(transform('<template><B24Button data-b24-pick="x" label="a"/></template>').length, 0)
+const button = '<B24Button label="A" />'
+const modal = '<B24Modal><template #footer>' + button + '</template></B24Modal>'
+const card = '<B24Form><B24PageCard>' + button + '</B24PageCard></B24Form>'
+function checkSlot(body, script = '') {
+  const [id] = transform(script + '<template>' + body + '</template>')
+  return resolvePick(id, root, 'A')
+}
+assert.equal(checkSlot(modal).scope, 'footer')
+assert.equal(checkSlot(modal.replace('#footer', 'v-slot:footer')).scope, 'footer')
+assert.equal(checkSlot(card).scope, 'card')
+for (const body of [
+  ...[modal, card].map(html => html.replace('Button ', 'Button :as="Widget" ')),
+  ...['#footer="props"', '#footer.foo', '#[name]', '#body', '#footer v-for="i in 2"'].map(attr => modal.replace('#footer', attr)),
+  '<Widget>' + modal + '</Widget>', '<div v-for="i in 2">' + card + '</div>',
+  modal.replace(button, '<div>' + button + '</div>'),
+  card.replace('PageCard>', 'PageCard v-bind="options">'),
+  card.replace('PageCard>', 'PageCard is="vue:Custom">'),
+  card.replace('Form>', 'Form :as="widget">'),
+  modal.replace('Modal>', 'Modal is="vue:Custom">'),
+  modal.replace('Button ', 'Button is="vue:Custom" '),
+  '<B24App is="vue:Custom">' + card + '</B24App>'
+]) assert.equal(checkSlot(body).status, 'refused', body)
+assert.equal(checkSlot(modal, '<script setup>import B24Modal from "./Other.vue"</script>').status, 'refused')
 transform(source)
 process.env.B24_PICK_SESSION = randomBytes(16).toString('hex')
 assert.equal(resolvePick(b, root).reason, 'unknown-file')

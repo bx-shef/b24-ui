@@ -142,3 +142,16 @@ VSCODE_BIN=/opt/VSCode-linux-x64/code xvfb-run -a node test/air-visual/picker-ch
 ```
 
 Запуск создаёт отдельный профиль и временное тестовое расширение. В editor.json сохраняется результат выбора через Playwright, сохранения через TextEditor и Undo. Рабочий профиль не используется. [Отчёт этапа 5](../../docs/air-local-edit/README.md).
+
+## P0 после проверки переносимости
+
+Из корня с установленными зависимостями и Chromium (при необходимости задайте CHROME_PATH) запустите по очереди.
+
+```sh
+node test/air-visual/picker-policy.mjs
+node test/air-visual/edit-policy.mjs
+node test/air-visual/label-check.mjs
+node test/air-visual/cycle-check.mjs
+```
+
+Первый тест проверяет два разрешённых пути в AST и отказы. Второй проверяет охрану записи и гонки редактора. Третий проверяет текст и область вывода в браузере. Четвёртый проверяет, что результаты по одним и тем же действиям есть на обоих размерах и сбой блокирует verified. [Отдельная приёмка в Dashboard и на пяти экранах Air](../../docs/air-local-p0/README.md).
