@@ -1,5 +1,6 @@
-// Keep direct previews and validation available while the covers are being replaced.
-export const showcaseListed = false
+import visibility from './showcase-visibility.json'
+
+export const showcaseListed = visibility.showcaseListed
 
 export const showcaseCategories = {
   'ai': 'Искусственный интеллект',
