@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { showcaseMarkdownLinks, showcaseRel } from '../../docs/shared/showcase-links'
 import { checkCover, readShowcase } from '../../docs/utils/showcase'
 
 const root = resolve(__dirname, '../../showcase')
@@ -35,6 +36,23 @@ describe('showcase submissions', () => {
     writeFileSync(join(path, 'cover.webp'), 'bad')
   }
 
+  it('keeps both links of a community submission untrusted even with a copied author', () => {
+    submit({ author: 'БэИксШефБай', repository: 'https://github.com/example/demo' })
+    const [entry] = readShowcase(dir, components)
+    expect(showcaseMarkdownLinks(entry!, 'https://docs.example.org/')).toEqual(['[Сайт и материалы проекта](https://docs.example.org/showcase/demo/)'])
+    expect(showcaseRel(entry!)).toBe('ugc nofollow noopener noreferrer')
+  })
+
+  it('requires the exact reviewed destinations for a first-party case', () => {
+    const entry = { id: 'ai-connect', url: 'https://aiconnect.bx-shef.by/', repository: 'https://github.com/bx-shef/aiconnect' }
+    expect(showcaseRel(entry)).toBe('noopener noreferrer')
+    expect(showcaseMarkdownLinks(entry, '')).toEqual([`[Открыть проект](${entry.url})`, `[Исходный код](${entry.repository})`])
+    for (const change of [{ id: 'demo' }, { url: sample.url }, { repository: sample.url }]) {
+      expect(showcaseRel({ ...entry, ...change })).toBe('ugc nofollow noopener noreferrer')
+    }
+    expect(showcaseRel({ id: 'tools-ai-mcp', url: 'https://mcp.bx-shef.by/', repository: sample.url })).toContain('nofollow')
+  })
+
   it('allows removal of the final entry', () => {
     expect(readShowcase(dir, components)).toEqual([])
   })
@@ -45,7 +63,7 @@ describe('showcase submissions', () => {
   })
 
   it.each([
-    { id: 'wrong' }, { components: ['B24MissingWidget'] }, { name: '<b>HTML</b>' },
+    { trusted: true }, { rel: 'follow' }, { id: 'wrong' }, { components: ['B24MissingWidget'] }, { name: '<b>HTML</b>' },
     { url: 'http://example.org' }, { url: 'https://127.1/' }, { url: 'https://test.local/' },
     { repository: 'https://example.org/?token=1' }, { screenshotOptions: {} },
     { summary: 'a'.repeat(181) }, { version: 'latest' }

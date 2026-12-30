@@ -1,3 +1,4 @@
+import { samePlayProject } from './playground-url.mjs'
 import { deflateSync } from 'node:zlib'
 import { contrastResult } from './playground-air.mjs'
 
@@ -28,7 +29,7 @@ export async function checkRenderedContrast(context, site) {
       if (!response?.ok()) throw new Error(`Playground HTTP ${response?.status()}`)
 
       // Only the literal fixture above is submitted to Play.
-      if (response.request().redirectedFrom() || page.url() !== preview.href) throw new Error('Unexpected Play navigation')
+      if (response.request().redirectedFrom() || !samePlayProject(preview, page.url())) throw new Error('Unexpected Play navigation')
       const previewFrame = await isolatedPreview(page)
       const surface = previewFrame.contentFrame().locator('#contrast-surface')
       await surface.waitFor({ timeout: 60_000 })
