@@ -1,5 +1,6 @@
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
 import { createSharedComposable } from '@vueuse/core'
+import { showcaseListed } from '../../shared/showcase'
 import { VIBECODING_PATH } from '../../shared/vibecoding'
 
 /** Посадочная разработки на заказ (решение владельца 29.11: пункт «Ресурсы» ведёт сюда). */
@@ -7,6 +8,7 @@ const OFFER_URL = 'https://offer.bx-shef.by/'
 
 const _useHeader = () => {
   const route = useRoute()
+  const hasCases = showcaseListed && useRuntimeConfig().public.showcase.length > 0
 
   const tgLink = computed(() => 'https://t.me/bitrix24apps')
   // Сайт русскоязычный: документация REST API — русская, одна и та же на сервере и в браузере.
@@ -22,6 +24,13 @@ const _useHeader = () => {
       label: 'Шаблоны',
       to: '/templates/'
     },
+    ...(hasCases
+      ? [{
+          label: 'Решения',
+          to: '/showcase/',
+          active: route.path.startsWith('/showcase')
+        }]
+      : []),
     {
       label: 'Создать с AI',
       to: VIBECODING_PATH
@@ -105,6 +114,14 @@ const _useHeader = () => {
       to: '/templates/',
       icon: 'i-bx24-outline-form'
     },
+    ...(hasCases
+      ? [{
+          label: 'Решения',
+          to: '/showcase/',
+          active: route.path.startsWith('/showcase'),
+          icon: 'i-bx24-outline-form'
+        }]
+      : []),
     {
       label: 'Создать с AI',
       to: VIBECODING_PATH,

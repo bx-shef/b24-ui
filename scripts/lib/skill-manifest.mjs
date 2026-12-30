@@ -8,7 +8,7 @@
  * and absent from the manifest (#93). Nothing about that looks wrong in review —
  * the file is a plausible list of plausible paths.
  *
- * Both fields are derivations, not decisions: `files` is the package's own `.md`
+ * Both fields are derivations, not decisions: `files` is the package's allowed
  * tree, `description` is the `SKILL.md` frontmatter. The routing table, the
  * guidelines and the recipes stay hand-written — those are editorial, and a
  * generator has no opinion worth having about them.
@@ -174,7 +174,7 @@ function readScalar(frontmatter, key, context) {
 }
 
 /**
- * Every `.md` under `dir`, as `/`-separated paths relative to it, sorted.
+ * Markdown plus the explicitly shipped local review scripts under `dir`, as `/`-separated paths relative to it, sorted.
  *
  * Paths are split on the *platform* separator and rejoined with `/`, and every
  * segment is validated — see `assertPortableSegment` for why that matters.
@@ -191,9 +191,10 @@ function readScalar(frontmatter, key, context) {
  * and never arrives.
  *
  * @param {string} dir - absolute path to one skill package
+ * @param {string} name - skill package name
  * @returns {Promise<string[]>} sorted, `/`-separated paths relative to `dir`
  */
-async function listMarkdown(dir) {
+async function listSkillFiles(dir, name) {
   const entries = await readdir(dir, { withFileTypes: true, recursive: true })
   const files = []
 
@@ -202,15 +203,10 @@ async function listMarkdown(dir) {
       throw new Error(`skill packages must not contain symlinks: ${join(entry.parentPath, entry.name)}`)
     }
 
-    // Case-sensitive on purpose: a `.MD` file would be excluded here, and the
-    // markdown-only check in `test/utils/skill-manifest.spec.ts` fails on it
-    // rather than letting it ship unlisted.
-    if (!entry.isFile() || !entry.name.endsWith('.md')) {
-      continue
-    }
-
     const path = relative(dir, join(entry.parentPath, entry.name))
     const segments = path.split(sep)
+    const reviewScript = name === 'b24-ui-design-review' && ['scripts/scan.mjs', 'scripts/cycle.mjs', 'scripts/picker.mjs'].includes(segments.join('/'))
+    if (!entry.isFile() || (!entry.name.endsWith('.md') && !reviewScript)) continue
 
     if (isAbsolute(path)) {
       throw new Error(`skill file resolves outside its package: ${path}`)
@@ -255,7 +251,7 @@ export async function buildManifest(repoRoot) {
     .sort()
 
   // A symlinked package directory reports `isDirectory()` false, so it would be
-  // dropped without a word — the same silence `listMarkdown` refuses.
+  // dropped without a word — the same silence `listSkillFiles` refuses.
   const linked = entries.find(entry => entry.isSymbolicLink())
   if (linked) {
     throw new Error(`skills/ must not contain symlinks: ${linked.name}`)
@@ -295,7 +291,7 @@ export async function buildManifest(repoRoot) {
       throw new Error(`${context} has no \`description\` in its frontmatter`)
     }
 
-    skills.push({ name, description, files: await listMarkdown(packageDir) })
+    skills.push({ name, description, files: await listSkillFiles(packageDir, name) })
   }
 
   if (!skills.length) {

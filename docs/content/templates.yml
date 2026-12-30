@@ -212,7 +212,7 @@ items:
   - title: 'Landing'
     id: landing
     framework: nuxt
-    description: 'Посадочная страница с анимированным первым экраном, карточками, показателями, страницей акции /offers и примером ремонта комнаты /renovation.'
+    description: 'Посадочная страница сервиса мониторинга «Пульс» на Nuxt и Bitrix24 UI. Примеры проекта кухни /project, акции /offers и ремонта комнаты /renovation.'
     repository: bx-shef/b24-ui-template-landing
     branch: main
     deploy:

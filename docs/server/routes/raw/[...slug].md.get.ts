@@ -1,3 +1,5 @@
+import type { ShowcaseEntry } from '../../../shared/showcase'
+import { showcaseMarkdownLinks } from '../../../shared/showcase-links'
 import { withLeadingSlash } from 'ufo'
 import { stringify } from 'minimark/stringify'
 import { queryCollection } from '@nuxt/content/server'
@@ -21,8 +23,27 @@ export default defineEventHandler(async (event) => {
   }
 
   let path = withLeadingSlash(slug.replace('.md', ''))
-  if (path.endsWith('/index')) {
+  if (!path.startsWith('/showcase/') && path.endsWith('/index')) {
     path = path.substring(0, path.length - 6)
+  }
+
+  if (path === '/showcase' || path.startsWith('/showcase/')) {
+    const entries = config.public.showcase as ShowcaseEntry[]
+    setResponseHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
+    if (path === '/showcase') {
+      return '# Решения на Б24 UI\n\n' + entries.map(item => `- [${item.name}](${baseUrl}/raw/showcase/${item.id}.md) — ${item.summary}`).join('\n')
+    }
+    const item = entries.find(entry => path === `/showcase/${entry.id}`)
+    if (!item) {
+      setResponseStatus(event, 404)
+      return `${NOT_FOUND_FRONTMATTER}\n# Решение не найдено\n`
+    }
+    return [
+      `# ${item.name}`, item.author, item.summary, item.usage,
+      `${item.package} ${item.version}`,
+      ...item.components.map(c => `[${c.name}](${baseUrl}/raw/docs/components/${c.slug}.md)`),
+      ...showcaseMarkdownLinks(item, baseUrl)
+    ].filter(Boolean).join('\n\n')
   }
 
   const _collections = Object.entries(collections as unknown as Record<string, { type: string }>)

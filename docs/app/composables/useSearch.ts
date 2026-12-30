@@ -1,7 +1,9 @@
+import { type ShowcaseEntry, showcaseListed } from '../../shared/showcase'
 import type { ContentSearchLink } from '@bxshefby/b24ui-nuxt'
 
 export function useSearch() {
   const route = useRoute()
+  const showcase = showcaseListed ? useRuntimeConfig().public.showcase as ShowcaseEntry[] : []
   const { frameworks } = useFrameworks()
   const { track } = useAnalytics()
   const { enabled: chatEnabled, open: chatOpen, ask } = useChat()
@@ -62,6 +64,18 @@ export function useSearch() {
       description: 'Официальные шаблоны на Bitrix24 UI.',
       to: '/templates/'
     },
+    ...(showcase.length
+      ? [{
+          label: 'Решения',
+          description: 'Работающие проекты на Б24 UI',
+          to: '/showcase/'
+        }]
+      : []),
+    ...showcase.map(item => ({
+      label: item.name,
+      description: item.summary,
+      to: `/showcase/${item.id}/`
+    })),
     {
       label: 'GitHub',
       description: 'Репозиторий Bitrix24 UI: следите за разработкой на GitHub.',

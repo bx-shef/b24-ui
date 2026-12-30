@@ -38,6 +38,21 @@ const actions = computed(() => mobile.value ? [primary, secondary] : [secondary,
         <p v-for="i in 30" :key="i">Задача {{ i }}. Проверьте срок и ответственного перед отправкой.</p>
       </template>
     </B24PromoModal>
+    <B24PromoModal
+      variant="error"
+      :title="long ? 'Не удалось подключиться к серверу управления документами организации' : 'Не удалось подключиться'"
+      :character="character"
+      description="Попробуйте позже"
+      :actions="[{ label: 'Понятно', color: 'air-primary' }]"
+    >
+      <B24Button label="Ошибка подключения" />
+    </B24PromoModal>
+    <B24PromoModal variant="error" title="Нет соединения" :actions="actions">
+      <B24Button label="Ошибка со своей графикой" />
+      <template #character>
+        <B24Icon name="i-bx24-outline-link" class="mx-auto block size-16" />
+      </template>
+    </B24PromoModal>
     <B24PromoModal character-position="start" title="Сохранить черновик?" subtitle="Вы сможете вернуться к нему позже." :dismissible="false">
       <B24Button label="Свои кнопки" />
       <template #actions="{ close }">

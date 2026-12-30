@@ -9,6 +9,7 @@ and the banner on a new issue both look for a file with this name.
 
 | I want to… | Read |
 |---|---|
+| submit a project to the showcase | [Правила и пример заявки](showcase/README.md) |
 | set up the repository and run it | [Contribution guide](https://bitrix24.github.io/b24ui/docs/getting-started/contribution/) |
 | understand how the project is laid out | [`AGENTS.md`](AGENTS.md) |
 | add or change a component | [Component structure](.github/contributing/component-structure.md) |

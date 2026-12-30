@@ -1,3 +1,4 @@
+import { type ShowcaseEntry, showcaseListed } from '../../shared/showcase'
 import { queryCollection } from '@nuxt/content/server'
 
 export default defineEventHandler(async (event) => {
@@ -32,6 +33,14 @@ export default defineEventHandler(async (event) => {
 
   let md = '# Bitrix24 UI Sitemap\n\n'
   md += `> Markdown index of every page on ${siteUrl}/. Each link points to the raw \`.md\` source (e.g. \`${baseUrl}/docs/components.md\`).\n\n`
+
+  if (showcaseListed && config.public.showcase.length) {
+    md += `## [Решения на Б24 UI](${baseUrl}/showcase.md)\n\n`
+    for (const item of config.public.showcase as ShowcaseEntry[]) {
+      md += `- [${item.name}](${baseUrl}/showcase/${item.id}.md)\n`
+    }
+    md += '\n'
+  }
 
   for (const [key, pages] of Object.entries(sections)) {
     const label = sectionLabels[key] || key.charAt(0).toUpperCase() + key.slice(1).replace(/-/g, ' ')

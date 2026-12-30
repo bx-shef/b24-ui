@@ -1,4 +1,5 @@
 import { queryCollection } from '@nuxt/content/server'
+import { showcaseListed } from '../../shared/showcase'
 
 function xmlEscape(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
@@ -23,10 +24,14 @@ export default defineEventHandler(async (event) => {
     .order('path', 'ASC')
     .all()
 
+  const showcasePaths = showcaseListed && config.public.showcase.length
+    ? ['/showcase/', ...config.public.showcase.map(item => `/showcase/${item.id}/`)]
+    : []
+
   // No `<lastmod>`: this route runs as a serverless function (no git, no source files) so a
   // truthful per-page date is unavailable, and a uniform build date is a signal search engines
   // learn to ignore. Omitting it lets them rely on their own crawl history instead.
-  const urls = [...SITE_PAGES, ...pages.map(page => `${page.path}/`)].map(path =>
+  const urls = [...SITE_PAGES, ...showcasePaths, ...pages.map(page => `${page.path}/`)].map(path =>
     `  <url>\n    <loc>${xmlEscape(`${baseUrl}${path}`)}</loc>\n  </url>`
   ).join('\n')
 
