@@ -108,9 +108,13 @@ export async function measureLabel(locator, id, expected) {
     if (normalize(label.textContent) !== normalize(expected)) return 'mismatch'
     const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT)
     const range = document.createRange()
+    const parts = []
+    let offset = 0
     let seen = false
     while (walker.nextNode()) {
       const node = walker.currentNode
+      parts.push({ node, offset })
+      offset += node.length
       if (!node.nodeValue.trim()) continue
       const parent = node.parentElement
       if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return 'hidden'
@@ -139,9 +143,95 @@ export async function measureLabel(locator, id, expected) {
         }
       }
     }
-    return seen ? 'readable' : 'hidden'
+    if (!seen) return 'hidden'
+    // DOM Range and Segmenter use UTF-16 offsets. Keep words spanning inline nodes.
+    const words = new Intl.Segmenter('und', { granularity: 'word' })
+    for (const { index, segment, isWordLike } of words.segment(label.textContent)) {
+      if (!isWordLike || !/[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}]/u.test(segment)) continue
+      const end = index + segment.length
+      let previous
+      let previousNode
+      for (const part of parts) {
+        if (part.offset >= end) break
+        if (part.offset + part.node.length <= index) continue
+        range.setStart(part.node, Math.max(0, index - part.offset))
+        range.setEnd(part.node, Math.min(part.node.length, end - part.offset))
+        for (const rect of range.getClientRects()) {
+          if (!rect.width || !rect.height) continue
+          if (previous) {
+            const dy = Math.abs(rect.top + rect.height / 2 - previous.top - previous.height / 2)
+            // Same-node fragments share a font baseline. For different nodes
+            // distinguish a line break from superscript on the same line.
+            if (previousNode === part.node && dy > 1) return 'split-word'
+            const block = getComputedStyle(part.node.parentElement).display === 'block'
+            if ((rect.left < previous.right - 1 || block) && dy > Math.min(previous.height, rect.height) * 0.45) return 'split-word'
+          }
+          previous = rect
+          previousNode = part.node
+        }
+      }
+    }
+    return 'readable'
   }, expected)
   return { id, status }
+}
+
+// Probe only a declared icon. No image bytes leave the local browser runner.
+export async function measureIcon(locator, id) {
+  const result = status => ({ id, status })
+  let svg
+  try {
+    if (await locator.count() !== 1) return result('unknown')
+    const icons = locator.locator('xpath=descendant-or-self::*[local-name()="svg" and not(ancestor::*[local-name()="svg"])]')
+    const count = await icons.count()
+    if (count !== 1) return result(count ? 'unknown' : 'missing')
+    svg = await icons.elementHandle({ timeout: 3000 })
+    const state = await svg.evaluate((el) => {
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return 'hidden'
+      const r = el.getBoundingClientRect()
+      if (!r.width || !r.height) return 'hidden'
+      if (![...el.querySelectorAll('path,circle,ellipse,rect,line,polygon,polyline,use,text,image')]
+        .some(n => !n.closest('defs,clipPath,mask,symbol,pattern'))) return 'empty'
+    })
+    if (state) return result(state)
+    const clip = await svg.boundingBox()
+    const page = locator.page()
+    const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }))
+    if (!clip || clip.x < 0 || clip.y < 0 || clip.x + clip.width > viewport.width || clip.y + clip.height > viewport.height) return result('unknown')
+    const capture = () => page.screenshot({ clip, timeout: 5000, scale: 'css', caret: 'hide' })
+    const before = await capture()
+    // A paused animation leaves Vue attributes, focus and layout intact.
+    const mask = await svg.evaluateHandle((el) => {
+      const animations = []
+      try {
+        for (const child of el.children) {
+          if (!(child instanceof SVGGraphicsElement)) continue
+          const animation = child.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: 'both' })
+          animations.push(animation)
+          animation.pause()
+        }
+        return animations
+      } catch (e) {
+        for (const animation of animations) animation.cancel()
+        throw e
+      }
+    })
+    let hidden
+    try {
+      if (!await mask.evaluate(list => list.length && list.every(a => getComputedStyle(a.effect.target).opacity === '0'))) return result('unknown')
+      hidden = await capture()
+      if (!hidden.equals(await capture())) return result('unknown')
+    } finally {
+      await mask.evaluate(list => list.forEach(a => a.cancel()))
+      await mask.dispose()
+    }
+    if (!before.equals(await capture())) return result('unknown')
+    return result(before.equals(hidden) ? 'empty' : 'visible')
+  } catch {
+    return result('unknown')
+  } finally {
+    await svg?.dispose()
+  }
 }
 
 export async function scanPage(page, directory, prefix) {

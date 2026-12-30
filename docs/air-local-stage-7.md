@@ -2,7 +2,7 @@
 
 [Единый план](air-local-workflow.md) · [Результаты P0](air-local-p0/README.md) · [Стенд](../test/air-visual/README.md) · [Цикл проверки](../skills/b24-ui-design-review/references/repair-cycle.md)
 
-**Статус — опыт завершён, приёмка 4/5.** [Сравнение и выводы](air-local-seven/README.md) · [Изменения кода](air-local-seven/changes.md) · [Измерения](air-local-seven/metrics.md). Все пять кандидатов использованы без замены. Не пройдена одна область S7-02. Повтор на этих же эталонах будет регрессионной проверкой.
+**Статус — опыт завершён, приёмка 4/5.** [Сравнение и выводы](air-local-seven/README.md) · [Изменения кода](air-local-seven/changes.md) · [Измерения](air-local-seven/metrics.md). Все пять кандидатов использованы без замены. Не пройдена одна область S7-02. В [отдельной регрессионной проверке после P0](air-local-seven-p0/README.md) приняты все 5/5, включая S7-02 v3.
 
 ## Что проверяем
 
