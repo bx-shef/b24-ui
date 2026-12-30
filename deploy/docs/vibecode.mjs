@@ -1,4 +1,5 @@
 // Docs image only. Do not execute scripts from templates or copy their secrets into the catalogue.
+import { deepStrictEqual } from 'node:assert'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -77,6 +78,19 @@ export async function buildCatalog(text, head, read) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const file = 'docs/content/templates.yml'
-  const result = await buildCatalog(readFileSync(file, 'utf8'))
-  writeFileSync(file, result)
+  const text = readFileSync(file, 'utf8')
+  if (process.argv[2] === '--check-image') {
+    const response = await fetch('http://127.0.0.1:3000/mcp/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'accept': 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'b24-ui-list-templates', arguments: {} } }),
+      signal: AbortSignal.timeout(30000)
+    })
+    const { result } = await response.json()
+    const { templates } = JSON.parse(result.content[0].text)
+    const profiles = rows => rows.map(item => [item.id, item.deploy?.vibecode])
+    deepStrictEqual(profiles(templates), profiles(parse(text).items))
+  } else {
+    writeFileSync(file, await buildCatalog(text))
+  }
 }
