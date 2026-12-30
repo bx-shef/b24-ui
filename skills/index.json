@@ -31,7 +31,9 @@
         "references/checklist.md",
         "references/local-scan.md",
         "references/measurements.md",
+        "references/repair-cycle.md",
         "references/report-template.md",
+        "scripts/cycle.mjs",
         "scripts/scan.mjs"
       ]
     },
