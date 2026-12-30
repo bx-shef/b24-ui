@@ -6,7 +6,7 @@ import { airPattern } from '~~/server/utils/airLibrary'
 
 export default defineMcpTool({
   title: 'Review Interface',
-  description: 'Compare observed scenario results with an Air checklist. Supply one-based failed and passed check numbers. Unspecified checks remain untested.',
+  description: 'Compare observed scenario results with an Air checklist. Supply one-based failed and passed check numbers. Use only pattern, passed and failed from the current get-design-pattern checklist. Never include project data. Unspecified checks remain untested.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,

@@ -1,0 +1,72 @@
+[
+  {
+    "prefix": "vue-desktop",
+    "result": {
+      "status": "selected",
+      "file": "src/components/customers/CustomersAddModal.vue",
+      "revision": "d9ee5f5e34776c3984a151fa5881f4c1a230bf913a8db27a05f5d10ff80258c6",
+      "attribute": "label",
+      "scope": "footer",
+      "start": 2021,
+      "end": 2030,
+      "line": 78,
+      "column": 47
+    },
+    "afterPick": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "afterEdit": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "beforeLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "afterLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "undo": true,
+    "submit": true,
+    "reload": true
+  },
+  {
+    "prefix": "vue-phone",
+    "result": {
+      "status": "selected",
+      "file": "src/components/customers/CustomersAddModal.vue",
+      "revision": "d9ee5f5e34776c3984a151fa5881f4c1a230bf913a8db27a05f5d10ff80258c6",
+      "attribute": "label",
+      "scope": "footer",
+      "start": 2021,
+      "end": 2030,
+      "line": 78,
+      "column": 47
+    },
+    "afterPick": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "afterEdit": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "beforeLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "afterLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "undo": true,
+    "submit": true,
+    "reload": true
+  }
+]

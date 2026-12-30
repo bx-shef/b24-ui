@@ -1,0 +1,13 @@
+{
+  "version": "1.151.1",
+  "buttonIndex": 2,
+  "actionsAfterUndo": [
+    3,
+    3
+  ],
+  "cancelled": true,
+  "saved": true,
+  "hotReload": true,
+  "undo": true,
+  "conflict": true
+}
