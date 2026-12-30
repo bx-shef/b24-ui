@@ -94,26 +94,6 @@ jobs:
           TEMPLATES_METRIKA_ID: ${{ vars.TEMPLATES_METRIKA_ID }}
         run: deploy/templates/build-image.sh template-source
 
-  vibecode:
-    if: github.event_name == 'pull_request'
-    needs: sources
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy: *image-matrix
-    steps:
-      - *checkout-deployment
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        with:
-          node-version: 24
-      - name: Build, pack and start without deployment credentials
-        env:
-          SITE: ${{ matrix.site }}
-        run: |
-          npm install --no-save --no-package-lock --ignore-scripts --prefix deploy/templates yaml@2.9.0
-          echo '| Template | Source | Runtime | Local | VibeCode |' >> "$GITHUB_STEP_SUMMARY"
-          echo '| --- | --- | --- | --- | --- |' >> "$GITHUB_STEP_SUMMARY"
-          bash deploy/templates/check-vibecode.sh "$SITE"
-
   build:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.sources.outputs.publish == 'true'
     needs: sources

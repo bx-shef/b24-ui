@@ -5,7 +5,7 @@ import { queryCollection } from '@nuxt/content/server'
 export default defineMcpResource({
   title: 'Шаблоны Bitrix24 UI',
   uri: 'resource://bitrix24-ui/templates',
-  description: 'Профиль Вайбкода в deploy.vibecode включает SHA, сборку, упаковку catalog для GitHub Action и раздельные подтверждения local и live. Опубликованный каталог шаблонов Bitrix24 UI (Nuxt и Vue): описание, репозиторий с веткой main, демо, превью и оригинальные шаблоны каждого',
+  description: 'Если доступен deploy.vibecode, он содержит профиль Вайбкода с ревизией main на момент сборки сайта, параметрами запуска и ссылками на инструкцию и workflow. Получение профиля ничего не публикует. Опубликованный каталог шаблонов Bitrix24 UI (Nuxt и Vue): описание, репозиторий с веткой main, демо, превью и оригинальные шаблоны каждого',
   cache: '1h',
   async handler(uri: URL) {
     const event = useEvent()

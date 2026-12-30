@@ -54,20 +54,7 @@ const SECRET_LIKE = [
   /\/rest\/\d+\/[a-z0-9]{8,}/i
 ]
 
-// Публичные ссылки из каталога разрешены только в своих позициях.
-function withoutProfileRefs(text: string) {
-  for (const { deploy } of items) {
-    if (!deploy) continue
-    for (const proof of [deploy.vibecode.local, deploy.vibecode.live]) {
-      if (proof) text = text.replace(`— ${proof.url}.`, '')
-    }
-    text = text.replace(`main@${deploy.vibecode.sha}.`, '').replace(`uses: ${deploy.vibecode.action} `, '')
-  }
-  return text
-}
-
 function secretsIn(text: string): string[] {
-  text = withoutProfileRefs(text)
   return SECRET_LIKE.flatMap(re => text.match(re) ?? [])
 }
 
@@ -80,7 +67,7 @@ function expectMatchesCatalog(text: string, item: Item) {
   expect(text).toContain(`https://github.com/${item.repository}/tree/main`)
   expect(text).toContain(`https://github.com/${item.repository}/blob/main/README.md`)
   expect(text).toContain(item.links.find(link => !link.to.startsWith('https://github.com/'))!.to)
-  expect(withoutProfileRefs(text)).not.toMatch(/\b[0-9a-f]{40}\b/)
+  expect(text).not.toMatch(/\b[0-9a-f]{40}\b/)
 }
 
 const BX_SHEF_SOURCES = [

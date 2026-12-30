@@ -116,19 +116,16 @@ export function templateSummary(item: TemplateRecord) {
 /** Общая инструкция для карточки, генератора и плана адаптации MCP. */
 export function templateDeployLines(item: TemplateRecord): string[] {
   const p = item.deploy?.vibecode
-  if (!p) return []
-  const { catalog } = p
-  const result = (proof?: typeof p.live) => proof?.sha === p.sha ? proof.url : 'нет подтверждения'
+  if (!p) return ['- Профиль Вайбкода в каталоге отсутствует. Сначала проверь README и vibecode.json в main. Не угадывай параметры запуска.']
   return [
-    `- Профиль Вайбкода для main@${p.sha}. Перед изменениями сравни git rev-parse HEAD с этим SHA. При расхождении заново проверь сборку, упаковку и маршруты.`,
-    `- Добавь профиль в корневой vibecode.json и закоммить его, сохранив остальные профили. Фрагмент JSON ${JSON.stringify({ catalog })}`,
-    `- В Linux CI после checkout своего коммита на Node.js 24 выполни ${p.install} && ${p.build} со всеми lifecycle-скриптами.`,
-    ...(p.prepare ? [`- Сохрани скрипт ${p.prepare} в проекте как scripts/prepare-vibecode.sh. После сборки выполни bash scripts/prepare-vibecode.sh.`] : []),
-    `- В корень архива положи содержимое ${catalog.directory}, включая сервер, если он есть.`,
-    `- Шаг uses: ${p.action} с with: { profile: catalog, deploy: "false" }. Сначала только dry run. Для публикации нужно отдельное разрешение. Инструкция ${p.guide}`,
-    `- Проверь HTTP на порту ${p.port} по путям ${[catalog.healthPath, ...p.checks].join(', ')}.`,
-    ...(p.serverEnv.length ? [`- Переменные только на сервере (${p.serverEnv.join(', ')}). Проверь постоянное хранилище и доступ к API.`] : []),
-    `- Локальная проверка — ${result(p.local)}. Деплой в Вайбкод — ${result(p.live)}.`
+    `- Профиль Вайбкода ${p.profile} получен из main@${p.sha}. Сравни HEAD исходного шаблона с этой ревизией. При расхождении перечитай ${p.config} и workflow в main.`,
+    `- Возьми проект целиком. Сохрани ${p.runtime}, папку ${p.directory}${p.profile === 'nitro' ? `, запуск ${p.start}` : ', возврат index.html для маршрутов SPA'}. Проверь ${p.healthPath}.`,
+    `- Инструкция ${p.guide}. Для своей копии открой Actions → Вайбкод → Run workflow на main. Оригинал workflow для сверки — ${p.workflow}.`,
+    '- Сначала проверь упаковку в CI без ключа. Перед публикацией получи разрешение. Проверь выделенный сервер STANDALONE с доступом OWNER_ONLY, displayName своей копии owner/repo, снимок и восстановление данных. Не создавай сервер автоматически.',
+    '- Настрой VIBE_SERVER_ID и VIBE_API_KEY только в секретах окружения vibecode-test с доступом из main. Не передавай секреты в чат.',
+    ...(p.profile === 'nitro' && p.dataDirs ? [`- В VIBE_ENV_JSON укажи CHAT_DATA_DIR=${p.dataDirs[0]} для постоянных данных этого приложения.`] : []),
+    ...(p.serverEnv.length ? [`- Сверь постоянное хранилище и полный набор серверных настроек VIBE_ENV_JSON по инструкции. Возможные переменные — ${p.serverEnv.join(', ')}. При обновлении не потеряй прежние значения.`] : []),
+    '- Профиль подтверждает параметры сборки. Реальный запуск проверяй отдельно по адресу приложения и ревизии.'
   ]
 }
 

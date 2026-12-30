@@ -27,20 +27,7 @@ const SECRET_LIKE = [
   /\/rest\/\d+\/[a-z0-9]{8,}/i
 ]
 
-// Публичные ссылки из каталога разрешены только в своих позициях.
-function withoutProfileRefs(text: string) {
-  for (const { deploy } of templates.items) {
-    if (!deploy) continue
-    for (const proof of [deploy.vibecode.local, deploy.vibecode.live]) {
-      if (proof) text = text.replace(`— ${proof.url}.`, '')
-    }
-    text = text.replace(`main@${deploy.vibecode.sha}.`, '').replace(`uses: ${deploy.vibecode.action} `, '')
-  }
-  return text
-}
-
 function secretsIn(text: string): string[] {
-  text = withoutProfileRefs(text)
   return SECRET_LIKE.flatMap(re => text.match(re) ?? [])
 }
 

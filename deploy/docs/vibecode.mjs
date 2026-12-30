@@ -1,0 +1,82 @@
+// Docs image only. Do not execute scripts from templates or copy their secrets into the catalogue.
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { parse, stringify } from 'yaml'
+import { resolveTemplates } from '../templates/sources.mjs'
+
+async function readPublicFile(repository, sha, path) {
+  const response = await fetch(`https://raw.githubusercontent.com/${repository}/${sha}/${path}`, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(15000)
+  })
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error(`${repository}/${path}: HTTP ${response.status}`)
+  return response.text()
+}
+
+export async function readProfile({ site, repository, sha }, read = readPublicFile) {
+  const config = await read(repository, sha, 'vibecode.json')
+  if (config === null) return null
+  const profiles = JSON.parse(config)
+  const workflow = parse(await read(repository, sha, '.github/workflows/vibecode.yml') || '')
+  const steps = workflow?.jobs?.deploy?.steps
+  const profile = steps?.find(step => step.with?.deploy === 'true')?.with.profile
+  if (!['static', 'nitro'].includes(profile) || !await read(repository, sha, 'docs/VIBECODE.md')) {
+    throw new Error(`${site}: проверьте workflow и инструкцию Вайбкода`)
+  }
+  const item = profiles[profile]
+  if (!item) throw new Error(`${site}: нет профиля ${profile}`)
+  const { directory, runtime, start, healthPath, dataDirs } = item
+  if (profile === 'static' && !['starter-vue', 'dashboard-vue'].includes(site)) {
+    throw new Error(`${site}: нельзя потерять серверную часть`)
+  }
+  if (profile === 'static'
+    ? runtime !== 'static' || directory !== 'dist' || start !== undefined || healthPath !== '/'
+    : runtime !== 'node24' || !['.output', 'vibe-dist'].includes(directory)
+      || start !== 'node server/index.mjs' || healthPath !== '/api/health') {
+    throw new Error(`${site}: несовместимый профиль ${profile}`)
+  }
+  const persistent = ['chat', 'chat-vue', 'editor'].includes(site)
+  if (persistent
+    ? !Array.isArray(dataDirs) || dataDirs.length !== 1 || dataDirs[0] !== `/opt/data/b24-${site}`
+    : dataDirs !== undefined) {
+    throw new Error(`${site}: проверьте каталог постоянных данных`)
+  }
+  const serverEnv = persistent
+    ? ['CHAT_DATA_DIR', 'CHAT_PROVIDER', 'CHAT_MODEL', 'CHAT_API_KEY']
+    : []
+  if (site === 'chat') serverEnv.push('NUXT_APP_SECRET', 'NUXT_CSURF_ENCRYPT_SECRET')
+  if (site === 'chat-vue') serverEnv.push('SESSION_SECRET')
+  const base = `https://github.com/${repository}`
+  return {
+    vibecode: {
+      sha, profile, runtime, directory, healthPath,
+      ...(start ? { start } : {}),
+      serverEnv,
+      ...(persistent ? { dataDirs } : {}),
+      config: `${base}/blob/main/vibecode.json`,
+      guide: `${base}/blob/main/docs/VIBECODE.md`,
+      workflow: `${base}/actions/workflows/vibecode.yml`
+    }
+  }
+}
+
+export async function buildCatalog(text, head, read) {
+  const catalog = parse(text)
+  const sources = resolveTemplates(text, head)
+  for (const [index, source] of sources.entries()) {
+    const item = catalog.items[index]
+    if ('deploy' in item) throw new Error(`${source.site}: не сохраняйте профиль в исходном каталоге`)
+    const deploy = await readProfile(source, read)
+    if (deploy) item.deploy = deploy
+    else console.warn(`${source.site}: в main ещё нет vibecode.json`)
+  }
+  return stringify(catalog, { lineWidth: 0 })
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const file = 'docs/content/templates.yml'
+  const result = await buildCatalog(readFileSync(file, 'utf8'))
+  writeFileSync(file, result)
+}

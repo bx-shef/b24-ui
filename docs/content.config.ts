@@ -172,7 +172,7 @@ export const collections = {
         // owner/repo на GitHub, без адреса: ссылку и README строят из него
         repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
         branch: z.literal('main'),
-        deploy: templateDeploy,
+        deploy: templateDeploy.optional(),
         // Превью из docs/public, путь от корня сайта (baseURL добавляет страница)
         image: z.string().startsWith('/assets/templates/').optional(),
         uiVersion: z.string().optional(),
