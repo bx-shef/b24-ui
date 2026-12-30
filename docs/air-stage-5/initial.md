@@ -184,9 +184,9 @@ function remove() {
 </style>
 ```
 
-## Offices.vue
-
 В примере Offices.vue полные имена трёх иконок перенесены в массив. SHA-256 текущего блока с завершающим переводом строки — `073d71b5d93e796fcc5bdb19d23617b302d6ad9d1755481ee81ca44b971ae3c7`. Для сверки с журналом эксперимента используйте [исходную версию](https://github.com/bx-shef/b24-ui/blob/38fbe14e22fb0b1e664967042b455ffa671bbf60/docs/air-stage-5/initial.md#officesvue).
+
+## Offices.vue
 
 ```vue
 <script setup lang="ts">
