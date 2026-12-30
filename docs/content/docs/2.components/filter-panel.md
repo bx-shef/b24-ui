@@ -197,6 +197,8 @@ collapse: true
 | `modelValue` | `FilterSnapshot` | Обязательный применённый снимок. Внешняя замена отменяет черновик. |
 | `defaults` | `FilterSnapshot` | Обязательные исходные настройки полей. |
 | `fields` | `FieldSchema[]` | Обязательная схема. Для поиска без полей передайте пустой массив. |
+| `searchable` | `boolean` | Показывать строку поиска. По умолчанию включено. |
+| `preserveSearchOnDisable` | `boolean` | При отключённом поиске сохранять текст в `getValues()` и `apply`. По умолчанию выключено. Условия по полям сохраняются всегда. |
 | `searchDelay` | `number` или `false` | Задержка в мс, по умолчанию 500. `false` включает ручную отправку. |
 | `searchField`, `searchOperator` | `FieldKey`, `FilterOperator` | Поиск как условие по полю. Оператор по умолчанию `contains`. Без поля текст передаётся отдельно в `search`. |
 | `presets`, `persistedPreset` | `FilterPreset[]`, `FilterPreset` | Доступные шаблоны и подтверждённая версия текущего. |

@@ -16,7 +16,7 @@ const preset: FilterPreset = {
 }
 function setup(applied: FilterGroup = range) {
   const modelValue = createFilterSnapshot({ applied, visibleFields: query.select }, schema.fields)
-  const props = reactive({ modelValue, defaults: modelValue, fields: schema.fields, presets: [preset], searchable: true, inlinePreset: true })
+  const props = reactive({ modelValue, defaults: modelValue, fields: schema.fields, presets: [preset], searchable: true, preserveSearchOnDisable: false, inlinePreset: true })
   const commit = vi.fn<(snapshot: FilterSnapshot) => void>()
   const panel = useFilterPanel(props, commit)
   return { props, panel, commit }
@@ -79,6 +79,7 @@ it('displays disabled free search as a removable chip and cancels pending text',
     const { props, panel, commit } = setup()
     props.modelValue = { ...props.modelValue, search: 'old' }
     await nextTick()
+    props.preserveSearchOnDisable = true
     panel.inputSearch('next')
     props.searchable = false
     await nextTick()
@@ -97,6 +98,7 @@ it('displays disabled free search as a removable chip and cancels pending text',
 
 it('edits the matching bound and keeps free text visible without a search box', () => {
   const { panel, props } = setup()
+  props.preserveSearchOnDisable = true
   props.searchable = false
   props.modelValue = { ...props.modelValue, search: 'пример' }
   expect(panel.summary.value.tokens.map(t => t.kind)).toEqual(['condition', 'condition', 'search'])
@@ -131,4 +133,42 @@ it('keeps both inherited and extra bounds when editing another preset field inli
   expect(panel.getValues().applied.conditions).toEqual([lower, upper, changed])
   expect(panel.draftSummary.value.tokens).toHaveLength(3)
   expect(original.conditions).toEqual([lower, title])
+})
+
+it('risk-024: drops restored free text without changing the source, field conditions or preset', () => {
+  const modelValue = createFilterSnapshot({
+    search: 'монтаж', presetId: preset.id, visibleFields: query.select,
+    applied: { logic: 'and', conditions: [either, title] }
+  }, schema.fields, preset)
+  const commit = vi.fn()
+  const panel = useFilterPanel({ fields: schema.fields, modelValue, defaults: modelValue, searchable: false, presets: [preset] }, commit)
+  expect(panel.getValues().search).toBeUndefined()
+  expect(commit).not.toHaveBeenCalled()
+  panel.setValues(modelValue)
+  panel.cancel()
+  panel.apply()
+  expect(commit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ presetId: preset.id, applied: modelValue.applied }))
+  expect(commit.mock.calls[0]![0]).not.toHaveProperty('search')
+  expect(modelValue.search).toBe('монтаж')
+})
+
+it('cancels pending free text on disable without submitting draft field edits', async () => {
+  vi.useFakeTimers()
+  try {
+    const { props, panel, commit } = setup()
+    props.modelValue = { ...props.modelValue, search: 'old' }
+    await nextTick()
+    panel.update(title.field, title)
+    panel.inputSearch('next')
+    props.searchable = false
+    await nextTick()
+    vi.advanceTimersByTime(900)
+    expect(commit).not.toHaveBeenCalled()
+    expect(panel.getValues().search).toBeUndefined()
+    expect(panel.getValues().applied.conditions).toContainEqual(title)
+    panel.apply()
+    expect(commit.mock.calls[0]![0]).not.toHaveProperty('search')
+  } finally {
+    vi.useRealTimers()
+  }
 })

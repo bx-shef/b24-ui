@@ -24,6 +24,8 @@ export interface FilterPanelProps {
   error?: string
   /** Show the independent text search. @defaultValue true */
   searchable?: boolean
+  /** Retain a removable text chip when the search input is disabled. @defaultValue false */
+  preserveSearchOnDisable?: boolean
   class?: string
   b24ui?: FilterPanel['slots']
 }

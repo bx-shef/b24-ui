@@ -29,6 +29,7 @@ export function useFilterPanel(props: {
   inlinePreset?: boolean
   searchDelay?: number | false
   searchable?: boolean
+  preserveSearchOnDisable?: boolean
   searchField?: FieldKey
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
@@ -40,7 +41,13 @@ export function useFilterPanel(props: {
   error?: string
 }, commit: (snapshot: FilterSnapshot) => void, saveLayout?: (keys: FieldKey[]) => void, events: PanelEvents = {}) {
   const open = ref(false)
-  const draft = ref(copy(props.modelValue))
+  const omitText = computed(() => props.searchable === false && !props.preserveSearchOnDisable)
+  function prepare(snapshot: FilterSnapshot) {
+    const next = copy(snapshot)
+    if (omitText.value) delete next.search
+    return next
+  }
+  const draft = ref(prepare(props.modelValue))
   const layout = ref<FieldKey[]>()
   const applied = computed(() => layout.value && validFields(layout.value)
     ? { ...props.modelValue, visibleFields: layout.value }
@@ -95,7 +102,7 @@ export function useFilterPanel(props: {
   onScopeDispose(stopSearch, true)
   function replace(snapshot: FilterSnapshot) {
     stopSearch()
-    draft.value = copy(snapshot)
+    draft.value = prepare(snapshot)
     errors.value = {}
     generation.value++
   }
@@ -115,8 +122,12 @@ export function useFilterPanel(props: {
     if (!ownSearch) cancel('external')
   })
   watch(() => [props.disabled, props.loading, props.error, props.searchDelay, props.searchable, props.searchField, props.searchOperator], stopSearch)
-  watch(() => props.searchable, (enabled) => {
-    if (enabled === false && !props.searchField) writeSearch(draft.value, applied.value.search ?? '')
+  watch([() => props.searchable, () => props.preserveSearchOnDisable], ([enabled]) => {
+    if (enabled === false) {
+      stopSearch()
+      if (omitText.value) delete draft.value.search
+      else if (!props.searchField) writeSearch(draft.value, applied.value.search ?? '')
+    }
   })
   let submitting = false
   function commitBlocked() {
@@ -128,7 +139,7 @@ export function useFilterPanel(props: {
   function submit(action: Action) {
     stopSearch()
     if (commitBlocked() || invalid.value) return
-    const snapshot = copy(draft.value)
+    const snapshot = prepare(draft.value)
     if (!snapshot.summary.tokens.length) snapshot.summary = describe(snapshot)
     dispatch(snapshot, action)
   }
@@ -318,5 +329,5 @@ export function useFilterPanel(props: {
     replace(snapshot)
     apply()
   }
-  return { summary, draftSummary, getValues: () => copy(draft.value), setValues, reset, setPreset, extendFilter, open, applied, persistedPreset, draft, search, inputSearch, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }
+  return { summary, draftSummary, getValues: () => prepare(draft.value), setValues, reset, setPreset, extendFilter, open, applied, persistedPreset, draft, search, inputSearch, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }
 }
