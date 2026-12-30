@@ -8,7 +8,8 @@ import { registerHooks } from 'node:module'
 import { buildAir } from '../../docs/utils/buildAir.ts'
 import { decide, reviewArguments } from '../../skills/b24-ui-design-review/scripts/cycle.mjs'
 
-const ok = { build: true, types: true, desktop: true, phone: true, actions: true, state: true, visual: true }
+const labels = (status = 'readable') => ({ desktop: [{ id: 'save', status: 'readable' }], phone: [{ id: 'save', status }] })
+const ok = { labels: labels(), build: true, types: true, desktop: true, phone: true, actions: true, state: true, visual: true }
 const run = (...failures) => ({ ...ok, failures })
 const base = run('tap', 'caption', 'focus')
 const input = { mode: 'repair', allowed: true, unchanged: true, runs: [base] }
@@ -27,6 +28,16 @@ assert.deepEqual(decide({ ...input, runs: [base, run('caption', 'focus'), run('f
 for (const key of Object.keys(ok)) {
   assert.deepEqual(decide({ ...input, runs: [base, { ...run(), [key]: false }] }), { next: 'stop', reason: 'incomplete', best: 0 })
 }
+
+const clipped = { ...run(), labels: labels('clipped') }
+assert.equal(decide({ ...input, runs: [clipped] }).next, 'edit')
+assert.equal(decide({ ...input, runs: [clipped, run()] }).reason, 'verified')
+assert.equal(decide({ ...input, runs: [base, clipped] }).reason, 'regression')
+for (const invalid of [undefined, {}, labels('unknown'), { ...labels(), phone: [] }, { ...labels(), desktop: [{ id: 'other', status: 'readable' }] }]) {
+  assert.equal(decide({ ...input, runs: [{ ...run(), labels: invalid }] }).reason, 'incomplete')
+}
+const switched = { desktop: [{ id: 'other', status: 'readable' }], phone: [{ id: 'other', status: 'readable' }] }
+assert.equal(decide({ ...input, runs: [clipped, { ...run(), labels: switched }] }).reason, 'incomplete')
 
 const library = buildAir('skills/b24-ui-air/references')
 globalThis.useRuntimeConfig = () => ({ airLibrary: JSON.stringify(library) })

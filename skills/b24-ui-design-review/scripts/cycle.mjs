@@ -25,6 +25,28 @@ export function reviewArguments(snapshot, current, observations) {
   return passed.length + failed.length ? { pattern: snapshot.id, passed, failed } : null
 }
 
+// Compare the same actions across viewports and revisions. Dropping a
+// failed action or supplying a geometry-only report cannot clear the gate.
+function labelChecks(labels) {
+  const failures = []
+  let ids
+  for (const size of ['desktop', 'phone']) {
+    const entries = labels?.[size]
+    if (!Array.isArray(entries) || !entries.length) return
+    const seen = new Set()
+    for (const entry of entries) {
+      if (typeof entry?.id !== 'string' || !/^[a-z][a-z0-9_-]{0,63}$/.test(entry.id) || seen.has(entry.id)) return
+      seen.add(entry.id)
+      if (!['readable', 'clipped', 'hidden', 'covered', 'mismatch'].includes(entry.status)) return
+      if (entry.status !== 'readable') failures.push('label:' + size + ':' + entry.id)
+    }
+    const key = [...seen].sort().join(',')
+    if (ids && key !== ids) return
+    ids = key
+  }
+  return { ids, failures }
+}
+
 // Each failure id denotes one reproducible check in one scenario, not a log line.
 // A candidate improves on the last verified state only by removing failures.
 export function decide({ mode, runs, allowed, unchanged }) {
@@ -34,8 +56,12 @@ export function decide({ mode, runs, allowed, unchanged }) {
   if (unchanged === false || (mode !== 'audit' && unchanged !== true)) return stop('source-changed')
   let best = null
   let previous
+  let actions
   for (const [index, run] of runs.entries()) {
-    const failures = run?.failures
+    const labels = labelChecks(run?.labels)
+    if (!labels || (actions && labels.ids !== actions)) return stop('incomplete', best)
+    actions = labels.ids
+    const failures = Array.isArray(run?.failures) ? [...run.failures, ...labels.failures] : null
     if (!gates.every(key => run?.[key] === true) || !Array.isArray(failures)
       || failures.some(id => typeof id !== 'string' || !id.trim()) || new Set(failures).size !== failures.length) return stop('incomplete', best)
     if (previous) {

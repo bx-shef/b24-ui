@@ -91,6 +91,59 @@ async function settle(page) {
   await page.evaluate(() => document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))))
 }
 
+// A scoped check for the actual action, independent of the reference rectangle.
+// Expected copy is local only. Never infer it from the potentially shortened DOM.
+export async function measureLabel(locator, id, expected) {
+  if (typeof expected !== 'string' || !expected.trim()) return { id, status: 'unknown' }
+  const status = await locator.evaluateAll(async (nodes, expected) => {
+    if (nodes.length !== 1) return 'unknown'
+    await document.fonts.ready
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))
+    const control = nodes[0]
+    if (!control.isConnected) return 'unknown'
+    const labels = control.querySelectorAll('[data-slot="labelInner"]')
+    if (labels.length > 1) return 'unknown'
+    const label = labels[0] || control
+    const normalize = text => text.replace(/\s+/g, ' ').trim()
+    if (normalize(label.textContent) !== normalize(expected)) return 'mismatch'
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT)
+    const range = document.createRange()
+    let seen = false
+    while (walker.nextNode()) {
+      const node = walker.currentNode
+      if (!node.nodeValue.trim()) continue
+      const parent = node.parentElement
+      if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return 'hidden'
+      const ink = getComputedStyle(parent)
+      if (/(?:,|\/)\s*0(?:\.0+)?%?\)$/.test(ink.webkitTextFillColor || ink.color) && !/^rgb\(/.test(ink.webkitTextFillColor || ink.color)) return 'hidden'
+      range.selectNodeContents(node)
+      const rects = [...range.getClientRects()].filter(r => r.width && r.height)
+      if (!rects.length) return 'hidden'
+      for (const r of rects) {
+        seen = true
+        if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) return 'clipped'
+        for (let el = parent; el && el !== document.body; el = el.parentElement) {
+          const style = getComputedStyle(el)
+          if (style.display === 'contents' || style.display === 'inline') continue
+          const box = el.getBoundingClientRect()
+          const x = box.left + el.clientLeft
+          const y = box.top + el.clientTop
+          if (style.overflowX !== 'visible' && (r.left < x - 1 || r.right > x + el.clientWidth + 1)) return 'clipped'
+          if (style.overflowY !== 'visible' && (r.top < y - 1 || r.bottom > y + el.clientHeight + 1)) return 'clipped'
+          // A teleported dialog escapes the document's scroll lock.
+          if (style.position === 'fixed') break
+        }
+        for (const fraction of [0.08, 0.5, 0.92]) {
+          const hit = document.elementFromPoint(r.left + r.width * fraction, r.top + r.height / 2)
+          if (!control.contains(hit) || !hit.contains(parent)) return 'covered'
+        }
+      }
+    }
+    return seen ? 'readable' : 'hidden'
+  }, expected)
+  return { id, status }
+}
+
 export async function scanPage(page, directory, prefix) {
   if (!/^[\w-]+$/.test(prefix)) throw new Error('Invalid screenshot prefix')
   const frames = []
