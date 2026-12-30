@@ -40,7 +40,7 @@ describe('PromoModal', () => {
     }]
   ])
 
-  it('shows a static error above the message and closes only on acknowledgement', async () => {
+  it('shows a static error above the message and closes on acknowledgement', async () => {
     const wrapper = await mountSuspended(PromoModal, {
       props: { ...props, variant: 'error', characterPosition: 'end', actions: [{ label: 'OK', color: 'air-primary' }] },
       attachTo: document.body
@@ -63,6 +63,7 @@ describe('PromoModal', () => {
     expect(wrapper.find('[data-slot="errorIllustration"]').exists()).toBe(false)
     expect(wrapper.find('[data-slot="message"]').exists()).toBe(false)
     await wrapper.setProps({ character: false })
+    expect(wrapper.get('[data-slot="root"]').classes()).toContain('pt-10')
     expect(wrapper.find('[data-slot="character"]').exists()).toBe(false)
   })
 

@@ -83,7 +83,8 @@ export default {
     }
   },
   compoundVariants: [
-    { variant: 'error', mobile: false, class: { content: 'max-w-[380px]', root: 'sm:px-6 pt-6', footer: 'sm:px-6' } },
+    { variant: 'error', mobile: false, class: { content: 'max-w-[380px]', root: 'sm:px-6', footer: 'sm:px-6' } },
+    { variant: 'error', mobile: false, character: true, class: { root: 'pt-6' } },
     { variant: 'error', character: true, class: { character: 'w-36 text-(--ui-color-accent-main-alert)' } },
     { variant: 'error', mobile: true, class: { actions: '*:w-auto' } },
     {
