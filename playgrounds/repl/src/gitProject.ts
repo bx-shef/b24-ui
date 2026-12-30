@@ -1,7 +1,7 @@
 import { maxDocumentBytes, readDocument } from './projectDocument'
 
 const invalid = 'Укажите ссылку GitHub на play-project.json. На странице файла нажмите Y, чтобы закрепить полный SHA.'
-const unavailable = 'Не удалось получить публичный проект. Скачайте play-project.json и откройте через «Файлы проекта».'
+const unavailable = 'Не удалось получить публичный проект. Скачайте play-project.json и откройте через «Файлы проекта» на /play/?files=1.'
 
 export function gitProject(input: string) {
   const parts = input.split('/')

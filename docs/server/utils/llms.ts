@@ -43,3 +43,12 @@ export function rewriteLlmsSections(sections: LlmsSection[], site: string): void
     sections.push(docSet!)
   }
 }
+
+/** Заголовки, которые модули Nuxt добавляют уже при генерации llms.txt. */
+export function localizeLlmsIndex(body: string): string {
+  return body
+    .replace(/^## MCP Server$/gm, '## Сервер MCP')
+    .replace(/^## Documentation Sets$/gm, '## Полная документация')
+    .replace(/^## Notes$/gm, '## Примечания')
+    .replace(/^- \[MCP documentation\]\(/gm, '- [Документация MCP](')
+}

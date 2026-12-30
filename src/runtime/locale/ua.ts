@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: 'Відкрити в {name}'
       }
     },
+    chatApproval: {
+      approve: 'Підтвердити',
+      reject: 'Відхилити',
+      approved: 'Підтверджено',
+      rejected: 'Відхилено',
+      expired: 'Час минув',
+      invalid: 'Потрібна перевірка',
+      pending: 'Очікує',
+      running: 'Виконується',
+      success: 'Виконано',
+      error: 'Помилка',
+      before: 'Було',
+      after: 'Стане'
+    },
+    chatFindBar: {
+      search: 'Знайти в чаті',
+      previous: 'Попередній збіг',
+      next: 'Наступний збіг',
+      close: 'Закрити пошук',
+      noMatches: 'Немає збігів'
+    },
+    copyButton: {
+      copy: 'Копіювати',
+      copied: 'Скопійовано',
+      error: 'Не вдалося скопіювати',
+      unavailable: 'Буфер обміну недоступний'
+    },
+    chatAsk: {
+      custom: 'Свій варіант',
+      send: 'Відповісти',
+      skip: 'Пропустити',
+      skipped: 'Пропущено',
+      answered: 'Відповідь отримано',
+      expired: 'Час минув'
+    },
+    chatTurn: {
+      pending: 'Очікування відповіді',
+      running: 'У роботі',
+      completed: 'Готово',
+      stopped: 'Зупинено',
+      error: 'Помилка',
+      tools: 'Інструментів: {count}'
+    },
     chatReasoning: {
       thinking: 'Думає…',
       thought: 'Подумав',

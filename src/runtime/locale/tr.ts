@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: '{name} ile aç'
       }
     },
+    chatApproval: {
+      approve: 'Onayla',
+      reject: 'Reddet',
+      approved: 'Onaylandı',
+      rejected: 'Reddedildi',
+      expired: 'Süre doldu',
+      invalid: 'İnceleme gerekli',
+      pending: 'Bekliyor',
+      running: 'Devam ediyor',
+      success: 'Tamamlandı',
+      error: 'Hata',
+      before: 'Önce',
+      after: 'Sonra'
+    },
+    chatFindBar: {
+      search: 'Sohbette ara',
+      previous: 'Önceki eşleşme',
+      next: 'Sonraki eşleşme',
+      close: 'Aramayı kapat',
+      noMatches: 'Eşleşme yok'
+    },
+    copyButton: {
+      copy: 'Kopyala',
+      copied: 'Kopyalandı',
+      error: 'Kopyalanamadı',
+      unavailable: 'Pano kullanılamıyor'
+    },
+    chatAsk: {
+      custom: 'Diğer yanıt',
+      send: 'Yanıtla',
+      skip: 'Atla',
+      skipped: 'Atlandı',
+      answered: 'Yanıtlandı',
+      expired: 'Süre doldu'
+    },
+    chatTurn: {
+      pending: 'Yanıt bekleniyor',
+      running: 'İşleniyor',
+      completed: 'Tamamlandı',
+      stopped: 'Durduruldu',
+      error: 'Hata',
+      tools: 'Araçlar: {count}'
+    },
     chatReasoning: {
       thinking: 'Düşünüyor…',
       thought: 'Düşünüldü',
