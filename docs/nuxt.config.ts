@@ -84,6 +84,7 @@ const pages = [
   '/docs/components/entity-selector/',
   '/docs/components/field-catalog-dialog/',
   '/docs/components/field-group/',
+  '/docs/components/filter-field/',
   '/docs/components/kbd/',
   '/docs/components/marquee/',
   '/docs/components/progress/',
