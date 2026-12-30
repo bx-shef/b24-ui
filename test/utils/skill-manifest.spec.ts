@@ -733,7 +733,7 @@ describe('skill package', () => {
       // A deprecated component must stay OUT of the index — steering an agent
       // onto `B24SidebarLayout` is worse than not mentioning it at all — so
       // this is part of the rule, not an exemption from it.
-      const front = (await readFile(join(pagesDir, page), 'utf8')).match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
+      const front = (await readFile(join(pagesDir, page), 'utf8')).replaceAll('\r\n', '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
       if (/^category:\s*deprecated\s*$/m.test(front)) {
         continue
       }
@@ -777,7 +777,7 @@ describe('skill package', () => {
     const titles = new Map<string, string>()
 
     for (const page of await glob('*.md', { cwd: pagesDir })) {
-      const front = (await readFile(join(pagesDir, page), 'utf8')).match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
+      const front = (await readFile(join(pagesDir, page), 'utf8')).replaceAll('\r\n', '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
       const title = front.match(/^title:(.*)$/m)?.[1]?.trim().replace(/^['"]|['"]$/g, '')
       if (title) {
         titles.set(page, title)

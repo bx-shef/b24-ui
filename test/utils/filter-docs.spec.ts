@@ -1,0 +1,26 @@
+import { readFileSync } from 'node:fs'
+import { expect, it } from 'vitest'
+import { parse } from 'yaml'
+
+const read = (file: string) => readFileSync(file, 'utf8')
+const page = (name: string) => read(`docs/content/docs/2.components/${name}.md`)
+const metadata = (source: string) => parse(source.split(/^---\s*$/m)[1]!)
+
+it('connects the table skill, filter overview and component references used by MCP', () => {
+  const guide = page('filter')
+  const recipe = read('skills/b24-ui-nuxt/references/recipes/data-tables.md')
+  const catalog = read('skills/b24-ui-nuxt/references/components.md')
+  expect(metadata(guide).index).toBe(true)
+  expect(recipe).toContain('/docs/components/filter/')
+  expect(recipe).toContain('/raw/docs/components/filter.md')
+  for (const name of ['dataset-selector', 'entity-selector', 'field-catalog-dialog', 'filter-field', 'filter-panel', 'filter-trigger', 'preset-list']) {
+    const source = page(name)
+    expect(metadata(source).category, name).toBe('filter')
+    expect(metadata(source).index, name).toBeUndefined()
+    expect(catalog).toContain(`/raw/docs/components/${name}.md`)
+    expect(guide).toContain(`/docs/components/${name}/`)
+    const anchor = source.match(/\(\/docs\/components\/filter\/#([\w-]+)\)/)?.[1]
+    expect(anchor, name).toBeTruthy()
+    expect(guide).toContain(`{#${anchor}}`)
+  }
+})

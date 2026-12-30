@@ -48,7 +48,7 @@ const registeredSlugs = [...read('docs/nuxt.config.ts').matchAll(/^ {2}'\/docs\/
 
 /** The front-matter block of a page, as raw YAML-ish text. */
 function frontMatter(slug: string): string {
-  const source = read(`${COMPONENTS_DIR}/${slug}.md`)
+  const source = read(`${COMPONENTS_DIR}/${slug}.md`).replaceAll('\r\n', '\n')
   expect(source.startsWith('---\n'), `${slug}.md: no front matter`).toBe(true)
   const end = source.indexOf('\n---\n', 4)
   expect(end, `${slug}.md: unterminated front matter`).toBeGreaterThan(0)
