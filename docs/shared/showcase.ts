@@ -1,3 +1,6 @@
+// Keep direct previews and validation available while the covers are being replaced.
+export const showcaseListed = false
+
 export const showcaseCategories = {
   'ai': 'Искусственный интеллект',
   'developer-tools': 'Инструменты разработчика',
