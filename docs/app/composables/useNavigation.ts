@@ -27,6 +27,11 @@ const categories = {
       icon: 'i-bx24-outline-bulleted-list'
     },
     {
+      id: 'filter',
+      title: 'Фильтрация',
+      icon: 'i-bx24-outline-bulleted-list'
+    },
+    {
       id: 'navigation',
       title: 'Навигация',
       icon: 'i-bx24-outline-link'
@@ -113,8 +118,12 @@ function groupChildrenByCategory(items: ContentNavigationItem[], slug: string): 
   for (const item of items) {
     item.path = withTrailingSlash(item.path)
     if (item.category) {
-      categorized[item.category as string] = categorized[item.category as string] || []
-      categorized[item.category as string]?.push(item)
+      const group = categorized[item.category as string] ??= []
+      if (item.path === '/docs/components/filter/') {
+        group.unshift(item)
+      } else {
+        group.push(item)
+      }
     } else {
       uncategorized.push(item)
     }

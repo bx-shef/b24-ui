@@ -2,6 +2,8 @@
 
 Краткий индекс 160+ компонентов. В таблицах перечислены те, что вы используете напрямую; составные части вроде `B24SidebarSection` или `B24DropdownMenuContent` описаны на странице родительского компонента. Подробные спецификации API (пропсы, слоты, события и примеры) — в официальной документации.
 
+Для фильтра с таблицей откройте [общий пример](https://b24-ui.bx-shef.by/raw/docs/components/filter.md) и [рецепт подключения](recipes/data-tables.md).
+
 ## Раскладка
 
 | Компонент | Назначение | Документация |
@@ -41,8 +43,6 @@
 | `B24Calendar` | Календарь дат (одна дата, диапазон, несколько) | [calendar.md](https://b24-ui.bx-shef.by/raw/docs/components/calendar.md) |
 | `B24Collapsible` | Анимированное разворачивание и сворачивание | [collapsible.md](https://b24-ui.bx-shef.by/raw/docs/components/collapsible.md) |
 | `B24Carousel` | Карусель на Embla: `items` и слот по умолчанию, стрелки `arrows`, точки `dots`, `orientation`, плагины `autoplay`, `auto-scroll`, `auto-height`, `class-names`, `fade`, `wheel-gestures`; событие `select`, `emblaApi` через ref | [carousel.md](https://b24-ui.bx-shef.by/raw/docs/components/carousel.md) |
-| `B24FieldCatalogDialog` | Выбор полей для фильтра или колонок | [field-catalog-dialog.md](https://b24-ui.bx-shef.by/raw/docs/components/field-catalog-dialog.md) |
-| `B24FilterField` | Редактор условия по схеме поля | [filter-field.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-field.md) |
 | `B24FieldGroup` | Горизонтальная группа полей формы | [field-group.md](https://b24-ui.bx-shef.by/raw/docs/components/field-group.md) |
 | `B24Empty` | Заглушка пустого состояния с иконкой, заголовком и действиями | [empty.md](https://b24-ui.bx-shef.by/raw/docs/components/empty.md) |
 | `B24Error` | Вывод ошибки с действием «повторить» | [error.md](https://b24-ui.bx-shef.by/raw/docs/components/error.md) |
@@ -61,6 +61,10 @@
 | `B24Input` | Поле ввода — текст, email, пароль, поиск | [input.md](https://b24-ui.bx-shef.by/raw/docs/components/input.md) |
 | `B24Textarea` | Многострочный текст с автоподбором высоты | [textarea.md](https://b24-ui.bx-shef.by/raw/docs/components/textarea.md) |
 | `B24EntitySelector` | Асинхронный выбор связанных объектов для условия фильтра | [entity-selector.md](https://b24-ui.bx-shef.by/raw/docs/components/entity-selector.md) |
+| `B24FilterPanel` | Поиск и применение условий | [filter-panel.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-panel.md) |
+| `B24FilterTrigger` | Строка поиска с чипами | [filter-trigger.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-trigger.md) |
+| `B24PresetList` | Выбор и редактирование шаблонов фильтра | [preset-list.md](https://b24-ui.bx-shef.by/raw/docs/components/preset-list.md) |
+| `B24FilterField` | Редактор оператора и значения одного условия фильтра | [filter-field.md](https://b24-ui.bx-shef.by/raw/docs/components/filter-field.md) |
 | `B24Select` | Выпадающий список, похожий на нативный, для небольших списков | [select.md](https://b24-ui.bx-shef.by/raw/docs/components/select.md) |
 | `B24SelectMenu` | Богатый выпадающий список с поиском, множественным выбором и группами | [select-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/select-menu.md) |
 | `B24InputMenu` | Автодополнение / combobox | [input-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/input-menu.md) |
@@ -112,8 +116,9 @@
 
 | Компонент | Назначение | Документация |
 |---|---|---|
-| `B24Table` | Таблица данных (TanStack Table) с сортировкой, выбором, закреплением | [table.md](https://b24-ui.bx-shef.by/raw/docs/components/table.md) |
 | `B24DatasetSelector` | Выбор источника таблицы с проверкой совместимости полей перед переходом | [dataset-selector.md](https://b24-ui.bx-shef.by/raw/docs/components/dataset-selector.md) |
+| `B24FieldCatalogDialog` | Выбор полей фильтра или столбцов таблицы по схеме и правам доступа | [field-catalog-dialog.md](https://b24-ui.bx-shef.by/raw/docs/components/field-catalog-dialog.md) |
+| `B24Table` | Таблица данных (TanStack Table) с сортировкой, выбором, закреплением | [table.md](https://b24-ui.bx-shef.by/raw/docs/components/table.md) |
 | `B24Chart` | Линейные, площадные, столбчатые и кольцевые графики (TanStack Charts, необязательный peer `@tanstack/charts`); `colors` необязателен — палитра темы `--b24ui-chart-1…6`, своя — этими переменными с веткой `.dark` | [chart.md](https://b24-ui.bx-shef.by/raw/docs/components/chart.md) |
 | `B24TableWrapper` | Обёртка, оформляющая обычный HTML `<table>` | [table-wrapper.md](https://b24-ui.bx-shef.by/raw/docs/components/table-wrapper.md) |
 | `B24DescriptionList` | Список «ключ — значение»: строка таблицы, превращённая в отдельный блок | [description-list.md](https://b24-ui.bx-shef.by/raw/docs/components/description-list.md) |

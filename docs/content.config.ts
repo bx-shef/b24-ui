@@ -67,7 +67,7 @@ export const collections = {
       // reaches the collection at runtime, so nothing failed; what was wrong is
       // the contract, and with it the `category` union the MCP tools filter on.
       // `test/utils/search-components.spec.ts` now keeps the two in step.
-      category: z.enum(['layout', 'form', 'element', 'navigation', 'data', 'overlay', 'dashboard', 'page', 'chat', 'content', 'components', 'integrations', 'editor', 'color-mode', 'i18n', 'deprecated']).optional(),
+      category: z.enum(['layout', 'form', 'element', 'navigation', 'data', 'filter', 'overlay', 'dashboard', 'page', 'chat', 'content', 'components', 'integrations', 'editor', 'color-mode', 'i18n', 'deprecated']).optional(),
       // Alternate names from other ecosystems, so an MCP search for
       // "segmented control" or "combobox" reaches the right component.
       keywords: z.array(z.string()).optional(),

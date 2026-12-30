@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 // Знак «Василёк» (семь лепестков, заполненный режим с переливом «Ледяной неон»).
 // Источник: toolsai-assistant docs/design/v2/brand/svg/cornflower-solid-iris.svg
 const gid = `vsk-${useId()}`

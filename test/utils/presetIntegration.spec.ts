@@ -4,12 +4,14 @@ import { mockRest } from '../../playgrounds/nuxt/app/qa590/mock.mjs'
 import { useFilterPanel } from '../../src/runtime/composables/useFilterPanel'
 import { createFilterLoader } from '../../src/runtime/utils/filter-page'
 import { createPresetStore } from '../../src/runtime/utils/presetStore'
-import { query, schema } from '../fixtures/filter'
+import { query, schema as fixture } from '../fixtures/filter'
 
 it('submits the selected preset to the table source only on Apply', async () => {
   const rest = mockRest({})
   const loader = createFilterLoader(dealSource(demoSdk(rest)))
   let raw: string | null = null
+  // The mock provider takes numeric amounts, while the shared editor fixture uses decimal strings.
+  const schema = { ...fixture, fields: fixture.fields.map(f => f.key === 'crm.deal.opportunity' ? { ...f, type: 'number' as const } : f) }
   const store = createPresetStore({
     scope: dealScope, schema, titles: ['QA'], allow: c => c.field === 'crm.deal.opportunity' && c.value === 100,
     storage: { getItem: () => raw, setItem: (_, data) => { raw = data } }

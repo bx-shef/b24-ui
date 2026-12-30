@@ -42,6 +42,8 @@ export interface FilterOption {
   disabled?: boolean
 }
 export interface FieldSchema {
+  /** Prefix including punctuation for the search chip only. Empty hides the prefix. */
+  chipPrefix?: string
   key: FieldKey
   name: string
   title: string
@@ -96,6 +98,8 @@ export interface ApplySummary {
   tokens: FilterToken[]
 }
 export interface FilterSnapshot {
+  /** Free text supplied to the host independently of structured field conditions. */
+  search?: string
   applied: FilterGroup
   visibleFields: FieldKey[]
   summary: ApplySummary

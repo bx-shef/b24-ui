@@ -572,6 +572,10 @@ class: '!p-0'
 Пропс `column-visibility` управляет видимостью столбцов (его можно привязать через `v-model`).
 ::
 
+### С панелью фильтрации :badge{label="Soon" class="align-text-top"} {#filter-panel}
+
+В [примере со сделками и компаниями](/docs/components/filter/#demo) можно выбрать несколько стадий, ограничить сумму и сохранить условия. При применении фильтра приложение передаёт текст и условия источнику данных, возвращается на первую страницу и обновляет строки таблицы и счётчик. [Подключение панели к таблице](/docs/components/filter-panel/#table).
+
 ### С фильтрами столбцов {#with-column-filters}
 
 Компонент [Input](/docs/components/input/) фильтрует строки по каждому столбцу через [Column Filtering API](https://tanstack.com/table/v8/docs/api/features/column-filtering) TanStack Table.

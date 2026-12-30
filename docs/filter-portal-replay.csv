@@ -1,0 +1,531 @@
+entity,field,type,editor,operators,multiple,sample,expected,actual,status,control,reason
+e4,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e4,title,string,string,eq,False,row0,[0],[0],pass,,
+e4,typeId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,categoryId,crm_category,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,logo,file,none,eq,False,row3,[3],[3],pass,,
+e4,bankingDetails,text,text,eq,False,row3,[3],[3],pass,,
+e4,industry,crm_status,enum,eq,False,row3,[3],[3],pass,,
+e4,employees,crm_status,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,currencyId,crm_currency,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,revenue,double,number,eq,False,row1,[1],[1],pass,,
+e4,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e4,comments,text,text,eq,False,row0,[0],[0],pass,,
+e4,hasPhone,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,hasEmail,boolean,boolean,eq,False,row0,"[0, 1, 2, 3]","[0, 1, 2, 3]",pass,,
+e4,hasImol,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,isMyCompany,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,createdTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e4,updatedTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e4,lastActivityTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e4,contactIds,crm_contact,entity,none,True,,,,structured,,requires_specialized_query
+e4,contacts,crm_contact,entity,none,True,,,,no_sample,,no_scalar_value
+e4,leadId,crm_lead,entity,eq,False,row3,[3],[3],pass,,
+e4,originatorId,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,originId,string,string,eq,False,row0,[0],[0],pass,,
+e4,originVersion,string,string,eq,False,row3,[3],[3],pass,,
+e4,fm,crm_multifield,none,none,True,,,,structured,,requires_specialized_query
+e4,observers,user,entity,none,True,,,,structured,,requires_specialized_query
+e4,webformId,crm_webform,none,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e4,utmSource,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e4,utmMedium,string,string,eq,False,row3,[3],[3],pass,,
+e4,utmCampaign,string,string,eq,False,row0,[0],[0],pass,,
+e4,utmContent,string,string,eq,False,row3,[3],[3],pass,,
+e4,utmTerm,string,string,eq,False,row3,[3],[3],pass,,
+e4,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e4,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e4,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e4,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e3,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e3,honorific,crm_status,enum,eq,False,row3,[3],[3],pass,,
+e3,name,string,string,eq,False,row0,[0],[0],pass,,
+e3,secondName,string,string,eq,False,row3,[3],[3],pass,,
+e3,lastName,string,string,eq,False,row0,[0],[0],pass,,
+e3,photo,file,none,eq,False,row3,[3],[3],pass,,
+e3,birthdate,date,date,eq,False,row0,[0],[0],pass,,
+e3,typeId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,sourceId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3]","[0, 1, 2, 3]",pass,,
+e3,sourceDescription,text,text,eq,False,row0,[0],[0],pass,,
+e3,post,string,string,eq,False,row0,[0],[0],pass,,
+e3,comments,text,text,eq,False,row0,[0],[0],pass,,
+e3,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e3,export,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,hasPhone,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,hasEmail,boolean,boolean,eq,False,row0,"[0, 1, 2, 3]","[0, 1, 2, 3]",pass,,
+e3,hasImol,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,createdTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e3,updatedTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e3,lastActivityTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e3,companyId,crm_company,entity,eq,False,row1,[1],[1],pass,,
+e3,companyIds,crm_company,entity,none,True,,,,structured,,requires_specialized_query
+e3,companies,crm_company,entity,none,True,,,,no_sample,,no_scalar_value
+e3,leadId,crm_lead,entity,eq,False,row3,[3],[3],pass,,
+e3,originatorId,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,originId,string,string,eq,False,row0,[0],[0],pass,,
+e3,originVersion,string,string,eq,False,row3,[3],[3],pass,,
+e3,categoryId,crm_category,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,fm,crm_multifield,none,none,True,,,,structured,,requires_specialized_query
+e3,observers,user,entity,none,True,,,,structured,,requires_specialized_query
+e3,webformId,crm_webform,none,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e3,utmSource,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e3,utmMedium,string,string,eq,False,row3,[3],[3],pass,,
+e3,utmCampaign,string,string,eq,False,row0,[0],[0],pass,,
+e3,utmContent,string,string,eq,False,row3,[3],[3],pass,,
+e3,utmTerm,string,string,eq,False,row3,[3],[3],pass,,
+e3,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e3,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e3,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e3,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e1,title,string,string,eq,False,row0,[0],[0],pass,,
+e1,honorific,crm_status,enum,eq,False,row3,[3],[3],pass,,
+e1,name,string,string,eq,False,row0,[0],[0],pass,,
+e1,secondName,string,string,eq,False,row3,[3],[3],pass,,
+e1,lastName,string,string,eq,False,row0,[0],[0],pass,,
+e1,birthdate,date,date,eq,False,row0,[0],[0],pass,,
+e1,companyTitle,string,string,eq,False,row3,[3],[3],pass,,
+e1,sourceId,crm_status,enum,eq,False,row3,[3],[3],pass,,
+e1,sourceDescription,text,text,eq,False,row0,[0],[0],pass,,
+e1,stageId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,statusDescription,text,text,eq,False,row3,[3],[3],pass,,
+e1,stageSemanticId,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,post,string,string,eq,False,row0,[0],[0],pass,,
+e1,currencyId,crm_currency,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,isManualOpportunity,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,opportunity,double,number,eq,False,row1,[1],[1],pass,,
+e1,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e1,comments,text,text,eq,False,row0,[0],[0],pass,,
+e1,hasPhone,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,hasEmail,boolean,boolean,eq,False,row0,"[0, 1, 2, 3]","[0, 1, 2, 3]",pass,,
+e1,hasImol,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,movedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,createdTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e1,updatedTime,datetime,datetime,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",pass,,
+e1,movedTime,datetime,datetime,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",pass,,
+e1,lastActivityTime,datetime,datetime,eq,False,row0,[0],[0],pass,,
+e1,companyId,crm_company,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,contactId,crm_contact,entity,eq,False,row0,[0],[0],pass,,
+e1,contactIds,crm_contact,entity,none,True,,,,structured,,requires_specialized_query
+e1,contacts,crm_contact,entity,none,True,,,,no_sample,,no_scalar_value
+e1,isReturnCustomer,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,dateClosed,datetime,datetime,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,originatorId,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,originId,string,string,eq,False,row0,[0],[0],pass,,
+e1,webformId,integer,integer,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,observers,user,entity,none,True,,,,structured,,requires_specialized_query
+e1,fm,crm_multifield,none,none,True,,,,structured,,requires_specialized_query
+e1,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e1,utmSource,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1,utmMedium,string,string,eq,False,row3,[3],[3],pass,,
+e1,utmCampaign,string,string,eq,False,row0,[0],[0],pass,,
+e1,utmContent,string,string,eq,False,row3,[3],[3],pass,,
+e1,utmTerm,string,string,eq,False,row3,[3],[3],pass,,
+e1,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e2,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e2,title,string,string,eq,False,row0,[0],[0],pass,,
+e2,typeId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,categoryId,crm_category,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,stageId,crm_status,enum,eq,False,row0,[0],[0],pass,,
+e2,previousStageId,crm_status,enum,eq,False,row4,[4],[4],pass,,
+e2,stageSemanticId,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,isNew,boolean,boolean,eq,False,row0,[0],[0],pass,,
+e2,isRecurring,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,isReturnCustomer,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,isRepeatedApproach,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,probability,integer,integer,eq,False,row1,[1],[1],pass,,
+e2,currencyId,crm_currency,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,isManualOpportunity,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,opportunity,double,number,eq,False,row1,[1],[1],pass,,
+e2,taxValue,double,number,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,companyId,crm_company,entity,eq,False,row1,[1],[1],pass,,
+e2,contactId,crm_contact,entity,eq,False,row1,[1],[1],pass,,
+e2,contactIds,crm_contact,entity,none,True,,,,structured,,requires_specialized_query
+e2,contacts,crm_contact,entity,none,True,,,,no_sample,,no_scalar_value
+e2,mycompanyId,crm_company,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,quoteId,crm_quote,entity,eq,False,row3,[3],[3],pass,,
+e2,begindate,date,date,eq,False,row0,[0],[0],pass,,
+e2,closedate,date,date,eq,False,row0,[0],[0],pass,,
+e2,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e2,closed,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,comments,text,text,eq,False,row0,[0],[0],pass,,
+e2,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,movedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,createdTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e2,updatedTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e2,movedTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e2,lastActivityTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e2,sourceId,crm_status,enum,eq,False,row3,[3],[3],pass,,
+e2,sourceDescription,text,text,eq,False,row0,[0],[0],pass,,
+e2,leadId,crm_lead,entity,eq,False,row3,[3],[3],pass,,
+e2,additionalInfo,string,string,eq,False,row0,[0],[0],pass,,
+e2,originatorId,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,originId,string,string,eq,False,row0,[0],[0],pass,,
+e2,observers,user,entity,none,True,,,,structured,,requires_specialized_query
+e2,webformId,crm_webform,none,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e2,repeatSaleSegmentId,crm_repeat_sale_segment_title,none,none,True,,,,no_sample,,no_scalar_value
+e2,locationId,location,none,none,False,,,,no_sample,,no_scalar_value
+e2,utmSource,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e2,utmMedium,string,string,eq,False,row3,[3],[3],pass,,
+e2,utmCampaign,string,string,eq,False,row0,[0],[0],pass,,
+e2,utmContent,string,string,eq,False,row3,[3],[3],pass,,
+e2,utmTerm,string,string,eq,False,row3,[3],[3],pass,,
+e2,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e2,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e2,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e2,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e7,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e7,quoteNumber,string,string,eq,False,row0,[0],[0],pass,,
+e7,title,string,string,eq,False,row0,[0],[0],pass,,
+e7,createdTime,datetime,datetime,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,updatedTime,datetime,datetime,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",pass,,
+e7,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,lastActivityTime,datetime,datetime,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e7,content,text,text,eq,False,row3,[3],[3],pass,,
+e7,terms,text,text,eq,False,row3,[3],[3],pass,,
+e7,comments,text,text,eq,False,row0,[0],[0],pass,,
+e7,dealId,crm_deal,entity,eq,False,row0,[0],[0],pass,,
+e7,leadId,crm_lead,entity,eq,False,row3,[3],[3],pass,,
+e7,storageTypeId,integer,integer,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,storageElementIds,integer,integer,none,True,,,,structured,,requires_specialized_query
+e7,webformId,integer,integer,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e7,companyId,crm_company,entity,eq,False,row1,[1],[1],pass,,
+e7,contactId,crm_contact,entity,eq,False,row1,[1],[1],pass,,
+e7,contactIds,crm_contact,entity,none,True,,,,structured,,requires_specialized_query
+e7,contacts,crm_contact,entity,none,True,,,,no_sample,,no_scalar_value
+e7,personTypeId,integer,integer,eq,False,row0,[0],[0],pass,,
+e7,locationId,location,none,none,False,,,,no_sample,,no_scalar_value
+e7,currencyId,crm_currency,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,isManualOpportunity,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,opportunity,double,number,eq,False,row1,[1],[1],pass,,
+e7,taxValue,double,number,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,stageId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,closed,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,begindate,date,date,eq,False,row0,[0],[0],pass,,
+e7,closedate,date,date,eq,False,row0,[0],[0],pass,,
+e7,actualDate,date,date,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,mycompanyId,crm_company,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,utmSource,string,string,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e7,utmMedium,string,string,eq,False,row3,[3],[3],pass,,
+e7,utmCampaign,string,string,eq,False,row0,[0],[0],pass,,
+e7,utmContent,string,string,eq,False,row3,[3],[3],pass,,
+e7,utmTerm,string,string,eq,False,row3,[3],[3],pass,,
+e7,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e7,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e7,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e7,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e31,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e31,title,string,string,eq,False,row0,[0],[0],pass,,
+e31,xmlId,string,string,eq,False,row3,[3],[3],pass,,
+e31,createdTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e31,updatedTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e31,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e31,webformId,crm_webform,none,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e31,begindate,date,date,eq,False,row0,[0],[0],pass,,
+e31,closedate,date,date,eq,False,row0,[0],[0],pass,,
+e31,companyId,crm_company,entity,eq,False,row1,[1],[1],pass,,
+e31,contactId,crm_contact,entity,eq,False,row1,[1],[1],pass,,
+e31,contactIds,crm_contact,entity,none,True,,,,structured,,requires_specialized_query
+e31,contacts,crm_contact,entity,none,True,,,,no_sample,,no_scalar_value
+e31,observers,user,entity,none,True,,,,structured,,requires_specialized_query
+e31,categoryId,crm_category,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,movedTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e31,movedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,stageId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,previousStageId,crm_status,enum,none,False,,,,no_sample,,no_scalar_value
+e31,sourceId,crm_status,enum,eq,False,row0,"[0, 1, 2, 3]","[0, 1, 2, 3]",pass,,
+e31,sourceDescription,text,text,eq,False,row0,[0],[0],pass,,
+e31,currencyId,crm_currency,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,isManualOpportunity,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,opportunity,double,number,eq,False,row1,[1],[1],pass,,
+e31,taxValue,double,number,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,mycompanyId,crm_company,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,lastActivityTime,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+e31,isRecurring,boolean,boolean,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e31,comments,text,text,eq,False,row0,[0],[0],pass,,
+e31,accountNumber,string,string,eq,False,row0,[0],[0],pass,,
+e31,locationId,location,none,none,False,,,,no_sample,,no_scalar_value
+e31,parentId2,crm_entity,entity,eq,False,row3,[3],[3],pass,,
+e31,parentId7,crm_entity,entity,eq,False,row3,[3],[3],pass,,
+e31,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e31,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e31,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e31,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1040,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e1040,title,string,string,eq,False,row0,[0],[0],pass,,
+e1040,xmlId,string,string,eq,False,row3,[3],[3],pass,,
+e1040,createdTime,datetime,datetime,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,updatedTime,datetime,datetime,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",pass,,
+e1040,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e1040,webformId,crm_webform,none,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e1040,categoryId,crm_category,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,lastActivityTime,datetime,datetime,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1040,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1040,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1040,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1040,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1040,UF_CRM_8_QA583_AMOUNT,integer,integer,eq,False,row0,[0],[0],pass,,
+e1040,UF_CRM_8_QA583_NOTE,string,string,eq,False,row0,[0],[0],pass,,
+e1044,id,integer,integer,eq,False,row0,[0],[0],pass,,
+e1044,title,string,string,eq,False,row0,[0],[0],pass,,
+e1044,xmlId,string,string,eq,False,row3,[3],[3],pass,,
+e1044,createdTime,datetime,datetime,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,updatedTime,datetime,datetime,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",pass,,
+e1044,createdBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,updatedBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,assignedById,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,opened,boolean,boolean,eq,False,row0,"[0, 2, 4]","[0, 2, 4]",pass,,
+e1044,webformId,crm_webform,none,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,lastCommunicationTime,string,string,none,False,,,,no_sample,,no_scalar_value
+e1044,categoryId,crm_category,enum,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,lastActivityBy,user,entity,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,lastActivityTime,datetime,datetime,eq,False,row0,"[0, 1, 2, 3, 4]","[0, 1, 2, 3, 4]",paired,empty,constant_sample_empty_control
+e1044,lastCommunicationCallTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1044,lastCommunicationEmailTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1044,lastCommunicationImolTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1044,lastCommunicationWebformTime,datetime,datetime,none,False,,,,no_sample,,no_scalar_value
+e1044,UF_CRM_10_QA583_AMOUNT,integer,integer,eq,False,row0,[0],[0],pass,,
+e1044,UF_CRM_10_QA583_REGION,string,string,eq,False,row0,[0],[0],pass,,
+task,ID,integer,integer,eq,unknown,row0,[0],[0],pass,,
+task,PARENT_ID,integer,integer,eq,unknown,row1,"[1, 2]","[1, 2]",pass,,
+task,TITLE,string,string,eq,unknown,row0,[0],[0],pass,,
+task,DESCRIPTION,string,string,none,unknown,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+task,MARK,enum,enum,eq,unknown,row2,[2],[2],pass,,
+task,PRIORITY,enum,enum,eq,unknown,row0,"[0, 1]","[0, 1]",pass,,
+task,STATUS,enum,enum,eq,unknown,row0,"[0, 1]","[0, 1]",pass,,
+task,MULTITASK,enum,enum,none,unknown,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+task,NOT_VIEWED,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,REPLICATE,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,GROUP_ID,integer,integer,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,STAGE_ID,integer,integer,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,SPRINT_ID,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,BACKLOG_ID,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,CREATED_BY,integer,integer,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,CREATED_DATE,datetime,datetime,eq,unknown,row0,[0],[0],pass,,
+task,RESPONSIBLE_ID,integer,integer,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,ACCOMPLICES,array,none,none,array,,,,structured,,requires_specialized_query
+task,AUDITORS,array,none,none,array,,,,structured,,requires_specialized_query
+task,CHANGED_BY,integer,integer,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,CHANGED_DATE,datetime,datetime,eq,unknown,row0,[0],[0],pass,,
+task,STATUS_CHANGED_BY,integer,integer,eq,unknown,row2,[2],[2],pass,,
+task,STATUS_CHANGED_DATE,datetime,datetime,none,unknown,row0,[0],"[0, 1, 2]",mismatch,,wrong_subset
+task,CLOSED_BY,integer,integer,none,unknown,row2,[2],"[0, 1, 2]",mismatch,,wrong_subset
+task,CLOSED_DATE,datetime,datetime,eq,unknown,row2,[2],[2],pass,,
+task,ACTIVITY_DATE,datetime,datetime,eq,unknown,row0,"[0, 1]","[0, 1]",pass,,
+task,DATE_START,datetime,datetime,eq,unknown,row2,[2],[2],pass,,
+task,DEADLINE,datetime,datetime,eq,unknown,row0,[0],[0],pass,,
+task,START_DATE_PLAN,datetime,datetime,eq,unknown,row1,[1],[1],pass,,
+task,END_DATE_PLAN,datetime,datetime,eq,unknown,row1,[1],[1],pass,,
+task,GUID,string,string,eq,unknown,row0,[0],[0],pass,,
+task,XML_ID,string,string,eq,unknown,row1,[1],[1],pass,,
+task,COMMENTS_COUNT,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,SERVICE_COMMENTS_COUNT,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,NEW_COMMENTS_COUNT,integer,integer,none,unknown,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+task,ALLOW_CHANGE_DEADLINE,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,ALLOW_TIME_TRACKING,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,TASK_CONTROL,enum,enum,none,unknown,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+task,ADD_IN_REPORT,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,FORKED_BY_TEMPLATE_ID,enum,enum,none,unknown,,,,no_sample,,no_scalar_value
+task,TIME_ESTIMATE,integer,integer,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,TIME_SPENT_IN_LOGS,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,MATCH_WORK_TIME,integer,integer,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,FORUM_TOPIC_ID,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,FORUM_ID,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,SITE_ID,string,string,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,SUBORDINATE,enum,enum,none,unknown,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+task,FAVORITE,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,EXCHANGE_MODIFIED,datetime,datetime,none,unknown,,,,no_sample,,no_scalar_value
+task,EXCHANGE_ID,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,OUTLOOK_VERSION,integer,integer,none,unknown,row0,[0],"[0, 1, 2]",mismatch,,wrong_subset
+task,VIEWED_DATE,datetime,datetime,none,unknown,,,,no_sample,,no_scalar_value
+task,SORTING,double,number,none,unknown,,,,no_sample,,no_scalar_value
+task,DURATION_PLAN,integer,integer,none,unknown,row1,"[1, 2]","[0, 1, 2]",mismatch,,wrong_subset
+task,DURATION_FACT,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,CHECKLIST,array,none,none,unknown,,,,no_sample,,no_scalar_value
+task,DURATION_TYPE,enum,enum,none,unknown,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+task,IS_MUTED,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,IS_PINNED,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,IS_PINNED_IN_GROUP,enum,enum,eq,unknown,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+task,FLOW_ID,integer,integer,none,unknown,,,,no_sample,,no_scalar_value
+task,CHAT_ID,integer,integer,none,unknown,row0,[0],"[0, 1, 2]",mismatch,,wrong_subset
+task,UF_CRM_TASK,crm,none,none,array,,,,structured,,requires_specialized_query
+task,UF_TASK_WEBDAV_FILES,disk_file,none,none,unknown,,,,no_sample,,no_scalar_value
+task,UF_MAIL_MESSAGE,mail_message,none,none,unknown,,,,no_sample,,no_scalar_value
+todo,ID,integer,integer,eq,False,row0,[0],[0],pass,,
+todo,OWNER_ID,integer,integer,eq,False,row0,[0],[0],pass,,
+todo,OWNER_TYPE_ID,crm_enum_ownertype,enum,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,TYPE_ID,crm_enum_activitytype,enum,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,PROVIDER_ID,string,string,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,PROVIDER_TYPE_ID,string,string,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,PROVIDER_GROUP_ID,string,string,none,False,,,,no_sample,,no_scalar_value
+todo,ASSOCIATED_ENTITY_ID,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,SUBJECT,string,string,eq,False,row0,[0],[0],pass,,
+todo,START_TIME,datetime,datetime,eq,False,row0,[0],[0],pass,,
+todo,END_TIME,datetime,datetime,eq,False,row0,[0],[0],pass,,
+todo,DEADLINE,datetime,datetime,eq,False,row0,[0],[0],pass,,
+todo,COMPLETED,char,char,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,STATUS,crm_enum_activitystatus,enum,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,RESPONSIBLE_ID,user,entity,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,PRIORITY,crm_enum_activitypriority,enum,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,NOTIFY_TYPE,crm_enum_activitynotifytype,enum,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,NOTIFY_VALUE,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,DESCRIPTION,string,string,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,DESCRIPTION_TYPE,crm_enum_contenttype,enum,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,DIRECTION,crm_enum_activitydirection,enum,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,LOCATION,string,string,eq,False,row1,[1],[1],pass,,
+todo,CREATED,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+todo,AUTHOR_ID,user,entity,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,LAST_UPDATED,datetime,datetime,eq,False,row0,[0],[0],pass,,
+todo,EDITOR_ID,user,entity,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,SETTINGS,object,none,none,False,,,,structured,,requires_specialized_query
+todo,ORIGIN_ID,string,string,eq,False,row1,[1],[1],pass,,
+todo,ORIGINATOR_ID,string,string,eq,False,row1,"[1, 2]","[1, 2]",pass,,
+todo,RESULT_STATUS,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,RESULT_STREAM,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,RESULT_SOURCE_ID,string,string,none,False,,,,no_sample,,no_scalar_value
+todo,PROVIDER_PARAMS,object,none,none,False,,,,structured,,requires_specialized_query
+todo,PROVIDER_DATA,string,string,none,False,,,,no_sample,,no_scalar_value
+todo,RESULT_MARK,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,RESULT_VALUE,double,number,none,False,,,,no_sample,,no_scalar_value
+todo,RESULT_SUM,double,number,none,False,,,,no_sample,,no_scalar_value
+todo,RESULT_CURRENCY_ID,string,string,none,False,,,,no_sample,,no_scalar_value
+todo,AUTOCOMPLETE_RULE,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+todo,BINDINGS,crm_activity_binding,none,none,True,,,,structured,,requires_specialized_query
+todo,COMMUNICATIONS,crm_activity_communication,none,none,True,,,,no_sample,,no_scalar_value
+todo,FILES,diskfile,none,none,True,,,,no_sample,,no_scalar_value
+todo,WEBDAV_ELEMENTS,diskfile,none,none,True,,,,no_sample,,no_scalar_value
+todo,IS_INCOMING_CHANNEL,char,char,none,False,,,,no_sample,,no_scalar_value
+product,ID,integer,integer,eq,False,row0,[0],[0],pass,,
+product,CATALOG_ID,integer,integer,none,False,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+product,PRICE,double,number,none,False,row0,[0],"[0, 1, 2]",mismatch,,wrong_subset
+product,CURRENCY_ID,string,string,none,False,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+product,NAME,string,string,eq,False,row0,[0],[0],pass,,
+product,CODE,string,string,eq,False,row0,[0],[0],pass,,
+product,DESCRIPTION,string,string,eq,False,row1,[1],[1],pass,,
+product,DESCRIPTION_TYPE,string,string,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+product,ACTIVE,char,char,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+product,SECTION_ID,integer,integer,none,False,,,,no_sample,,no_scalar_value
+product,SORT,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+product,VAT_ID,integer,integer,none,False,row1,[1],"[0, 1, 2]",mismatch,,wrong_subset
+product,VAT_INCLUDED,char,char,none,False,row0,"[0, 1, 2]","[0, 1, 2]",constant,nonempty,control_not_verified
+product,MEASURE,integer,integer,none,False,row2,[2],"[0, 1, 2]",mismatch,,wrong_subset
+product,XML_ID,string,string,eq,False,row0,[0],[0],pass,,
+product,PREVIEW_PICTURE,product_file,none,none,False,,,,structured,,requires_specialized_query
+product,DETAIL_PICTURE,product_file,none,none,False,,,,structured,,requires_specialized_query
+product,DATE_CREATE,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+product,TIMESTAMP_X,datetime,datetime,eq,False,row0,[0],[0],pass,,
+product,MODIFIED_BY,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+product,CREATED_BY,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+product,PROPERTY_100,product_property,none,none,True,,,,no_sample,,no_scalar_value
+product,PROPERTY_106,product_property,none,none,False,,,,no_sample,,no_scalar_value
+requisite,ID,integer,integer,eq,False,row0,[0],[0],pass,,
+requisite,ENTITY_TYPE_ID,integer,integer,none,False,row0,"[0, 1, 2]","[0, 1, 2]",constant,rejected,control_not_verified
+requisite,ENTITY_ID,integer,integer,eq,False,row0,[0],[0],pass,,
+requisite,PRESET_ID,integer,integer,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+requisite,DATE_CREATE,datetime,datetime,eq,False,row0,"[0, 1]","[0, 1]",pass,,
+requisite,DATE_MODIFY,datetime,datetime,eq,False,row1,[1],[1],pass,,
+requisite,CREATED_BY_ID,user,entity,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+requisite,MODIFY_BY_ID,user,entity,eq,False,row1,[1],[1],pass,,
+requisite,NAME,string,string,eq,False,row0,[0],[0],pass,,
+requisite,CODE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,XML_ID,string,string,eq,False,row1,[1],[1],pass,,
+requisite,ORIGINATOR_ID,string,string,eq,False,row1,[1],[1],pass,,
+requisite,ACTIVE,char,char,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+requisite,ADDRESS_ONLY,char,char,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+requisite,SORT,integer,integer,eq,False,row0,[0],[0],pass,,
+requisite,RQ_NAME,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_FIRST_NAME,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_LAST_NAME,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_SECOND_NAME,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_COMPANY_ID,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_COMPANY_NAME,string,string,eq,False,row0,[0],[0],pass,,
+requisite,RQ_COMPANY_FULL_NAME,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_COMPANY_REG_DATE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_DIRECTOR,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_ACCOUNTANT,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_CEO_NAME,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_CEO_WORK_POS,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_CONTACT,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_EMAIL,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_PHONE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_FAX,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IDENT_TYPE,crm_status,enum,none,False,,,,no_sample,,no_scalar_value
+requisite,RQ_IDENT_DOC,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IDENT_DOC_SER,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IDENT_DOC_NUM,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IDENT_DOC_PERS_NUM,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IDENT_DOC_DATE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IDENT_DOC_ISSUED_BY,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IDENT_DOC_DEP_CODE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_INN,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_KPP,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_USRLE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IFNS,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_OGRN,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_OGRNIP,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_OKPO,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_OKTMO,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_OKVED,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_EDRPOU,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_DRFO,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_KBE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_IIN,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_BIN,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_ST_CERT_SER,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_ST_CERT_NUM,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_ST_CERT_DATE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_VAT_PAYER,char,char,eq,False,row0,"[0, 1, 2]","[0, 1, 2]",paired,empty,constant_sample_empty_control
+requisite,RQ_VAT_ID,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_VAT_CERT_SER,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_VAT_CERT_NUM,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_VAT_CERT_DATE,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_RESIDENCE_COUNTRY,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_BASE_DOC,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_REGON,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_KRS,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_PESEL,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_LEGAL_FORM,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_SIRET,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_SIREN,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_CAPITAL,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_RCS,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_CNPJ,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_STATE_REG,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_MNPL_REG,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_CPF,string,string,eq,False,row1,[1],[1],pass,,
+requisite,RQ_TAX_REGIME,crm_status,enum,none,False,,,,no_sample,,no_scalar_value

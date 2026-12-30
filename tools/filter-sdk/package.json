@@ -1,0 +1,16 @@
+{
+  "name": "filter-sdk-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test options.test.mjs",
+    "check": "tsc --ignoreConfig --noEmit --skipLibCheck --allowImportingTsExtensions --strict --allowJs --checkJs --moduleResolution bundler --module esnext --target es2022 provider.mjs storage.ts"
+  },
+  "dependencies": {
+    "@bxshefby/b24jssdk": "3.8.1"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
+  }
+}

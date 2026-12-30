@@ -1,8 +1,10 @@
 import type { FieldCapabilities, FieldKey, FieldSchema, FieldType, FilterDataSource, FilterErrorCode, FilterExpression, FilterGroup, FilterOperator, FilterSchema, FilterScope, Query } from '../../../../src/runtime/types/filter'
+import { copyFilterRequest } from '../../../../src/runtime/utils/filter-page'
+import { periodBounds } from '../../../../src/runtime/utils/filterPeriod'
 
 type Row = Record<string, unknown>
 type Comparison = '=' | '>' | '>=' | '<' | '<='
-type Node = [string, Comparison, unknown] | { logic: 'and' | 'or', conditions: Node[] }
+type Node = [string, Comparison | 'in', unknown] | { logic: 'and' | 'or', conditions: Node[] }
 type Params = { filter?: Node[], order?: Record<string, string>, select?: string[], pagination?: { page: number, limit: number } }
 interface Reply {
   isSuccess: boolean
@@ -24,6 +26,7 @@ export interface SdkReads {
 
 interface Host {
   scope: FilterScope
+  locale?: string
   entity: number
   smartProcessIds?: ReadonlySet<number>
   baseScope: FilterGroup
@@ -83,26 +86,52 @@ const types = new Map<string, FieldType>([
 function normalize(field: Row, host: Host, dataset: string): FieldSchema {
   const { name, type, elementType } = field
   check(typeof name === 'string' && name.trim() && typeof type === 'string')
-  const multiple = field.multiple === true
-  const kind = types.get(multiple && typeof elementType === 'string' ? elementType : type) ?? 'unknown'
+  // CRM link collections report type=array, elementType=int and multiple=false.
+  const links = ((dataset === 'crm.deal' && name === 'contactsId')
+    || (name === 'observersId' && ['crm.deal', 'crm.contact', 'crm.company'].includes(dataset)))
+  && type === 'array' && elementType === 'int'
+  const multiple = field.multiple === true || links
+  const kind = links ? 'entity' : types.get(multiple && typeof elementType === 'string' ? elementType : type) ?? 'unknown'
   const comparisons: Comparison[] = ['integer', 'number', 'datetime', 'date'].includes(kind) ? ['=', '>', '>=', '<', '<='] : ['=']
   const rules = field.validationRules ?? field.validation
-  const validation = record(rules) ? { ...rules } : Array.isArray(rules) ? { rules } : undefined
-  const allowed = host.operators(name)
+  const constraints = record(rules) ? { ...rules } : Array.isArray(rules) ? { rules } : undefined
+  const validation = links ? { ...constraints, allowAll: false, allowDepartments: false } : constraints
+  // crm.deal.field.list advertises comments, but v3 rejects equality (HTTP 400).
+  // Keep the column readable and reject stale conditions before list and aggregate.
+  const filterable = field.filterable === true && !(dataset === 'crm.deal' && name === 'comments')
+  const permissions = { ...host.permissions(name) }
+  const allowed = permissions.filterable ? host.operators(name) : []
+  const operators = multiple
+    ? allowed.filter(op => links && (op === '=' || op === 'in'))
+    : comparisons.filter(op => allowed.includes(op))
   return {
     key: `${dataset}.${name}`, name, title: (typeof field.title === 'string' && field.title) || name,
+    ...(links ? { entityType: name === 'contactsId' ? 'contact' : 'user' } : {}),
     type: kind, sourceType: type, multiple, elementType: typeof elementType === 'string' ? elementType : undefined,
     validation: field.requiredGroups ? { ...validation, requiredGroups: field.requiredGroups } : validation,
     capabilities: {
-      filterable: field.filterable === true, sortable: field.sortable === true,
+      filterable, sortable: field.sortable === true,
       displayable: field.displayable !== false, editable: field.editable === true
     },
-    permissions: { ...host.permissions(name) },
-    operators: kind === 'unknown' || multiple || !field.filterable ? [] : comparisons.filter(op => allowed.includes(op))
+    permissions,
+    operators: filterable && kind !== 'unknown' ? operators : []
   }
 }
 
-function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
+// Date.parse normalizes some impossible dates (for example February 31).
+function calendarDate(value: string) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(value)) return false
+  const time = Date.parse(value)
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value
+}
+
+function timestamp(value: string) {
+  return /^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(value)
+    && calendarDate(value.slice(0, 10)) && Number.isFinite(Date.parse(value))
+}
+
+function compile(query: Query, base: FilterGroup, schema: FilterSchema, locale = 'ru-RU') {
+  const now = new Date()
   const fields = new Map(schema.fields.map(f => [f.key, f]))
   function resolve(key: FieldKey, flag: keyof FieldCapabilities) {
     const field = fields.get(key)
@@ -118,6 +147,38 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
     const field = resolve(expr.field, 'filterable')
     check(field.operators.includes(expr.operator))
     const value = expr.value
+    if (field.multiple) {
+      const values = expr.operator === 'in' ? value : [value]
+      check(Array.isArray(values) && values.length > 0)
+      const ids = values.map((item) => {
+        // Direct numeric IDs remain supported for existing SDK consumers.
+        if (typeof item === 'number') return item
+        check(item && typeof item === 'object' && 'id' in item && item.entityType === field.entityType)
+        check((item.all === undefined || item.all === false) && (item.recursive === undefined || item.recursive === false))
+        check(typeof item.id === 'number' || (typeof item.id === 'string' && /^[1-9]\d*$/.test(item.id)))
+        return Number(item.id)
+      })
+      check(ids.every(id => Number.isSafeInteger(id) && id > 0))
+      return [field.name, 'in', ids]
+    }
+    if ((field.type === 'date' || field.type === 'datetime') && value && typeof value === 'object' && 'period' in value) {
+      check(expr.operator === '=' && field.operators.includes('>=') && field.operators.includes('<'))
+      let bounds
+      try {
+        bounds = periodBounds(value, locale, now)
+      } catch {
+        fail('invalid')
+      }
+      if (!bounds) fail('invalid')
+      const dateOnly = field.type === 'date'
+      return {
+        logic: 'and',
+        conditions: [
+          [field.name, '>=', dateOnly ? bounds.start : bounds.from],
+          [field.name, '<', dateOnly ? bounds.endExclusive : bounds.to]
+        ]
+      }
+    }
     switch (field.type) {
       case 'integer': check(Number.isSafeInteger(value))
         break
@@ -127,20 +188,33 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
         break
       case 'string': check(typeof value === 'string')
         break
-      case 'date': check(typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) && Number.isFinite(Date.parse(value)))
+      case 'date': check(typeof value === 'string' && calendarDate(value))
         break
-      case 'datetime': check(typeof value === 'string' && /T.*(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value)))
+      case 'datetime': check(typeof value === 'string' && timestamp(value))
         break
       default: fail('invalid')
     }
     return [field.name, expr.operator as Comparison, value]
   }
+  // Bitrix v3 accepts a single group or a flat list of comparisons. Never
+  // combine the base scope and user predicates as adjacent group objects.
+  function flatten(expr: Node): Node[] {
+    if (Array.isArray(expr)) return [expr]
+    if (expr.logic === 'and') return expr.conditions.flatMap(flatten)
+    if (expr.conditions.length === 1) return flatten(expr.conditions[0]!)
+    const first = expr.conditions[0]
+    if (Array.isArray(first) && expr.conditions.every(c => Array.isArray(c) && c[0] === first[0] && (c[1] === '=' || c[1] === 'in'))) {
+      return [[first[0], 'in', expr.conditions.flatMap(c => Array.isArray(c) ? [c[2]].flat() : [])]]
+    }
+    return [expr]
+  }
   const filter: Node[] = []
   for (const group of [base, query.applied]) {
     check(Array.isArray(group.conditions) && (group.logic === 'and' || group.logic === 'or'))
-    if (group.conditions.length) filter.push(node(group))
+    if (group.conditions.length) filter.push(...flatten(node(group)))
     else check(group.logic === 'and')
   }
+  check(filter.length <= 1 || filter.every(Array.isArray))
   const id: FieldKey = `${schema.datasetId}.id`
   const select = [...new Set([id, ...query.select].map(key => resolve(key, 'displayable').name))]
   const entries = query.sorting.map(({ id, desc }) => {
@@ -151,14 +225,14 @@ function compile(query: Query, base: FilterGroup, schema: FilterSchema) {
   check(Object.keys(order).length === entries.length)
   if (!Object.hasOwn(order, 'id')) order[resolve(id, 'sortable').name] = 'ASC'
   const { pageIndex, pageSize } = query
-  check(Number.isSafeInteger(pageIndex + 1) && pageIndex >= 0 && Number.isSafeInteger(pageSize) && pageSize > 0)
+  check(Number.isSafeInteger(pageIndex) && Number.isSafeInteger(pageIndex + 1) && pageIndex >= 0 && Number.isSafeInteger(pageSize) && pageSize > 0)
   return { filter, select, order, pagination: { page: pageIndex + 1, limit: pageSize } }
 }
 
 // A new instance is mandatory after any identity, ACL, scope or schema change.
 export function createCrmSource(sdk: SdkReads, host: Host): FilterDataSource<Row> {
-  const scope = structuredClone(host.scope)
-  const base = structuredClone(host.baseScope)
+  const scope = copyFilterRequest(host.scope)
+  const base = copyFilterRequest(host.baseScope)
   const { dataset, revision, memberId, install, user, context } = scope
 
   const entity = host.entity
@@ -215,10 +289,10 @@ export function createCrmSource(sdk: SdkReads, host: Host): FilterDataSource<Row
     }
   }
   async function plan(query: Query, signal: AbortSignal) {
-    const snapshot = structuredClone(query)
+    const snapshot = copyFilterRequest(query)
     authorize(snapshot.scope)
     const { schema, canCount } = await metadata(signal)
-    return { params: compile(snapshot, base, schema), canCount }
+    return { params: compile(snapshot, base, schema, host.locale), canCount }
   }
 
   return {
@@ -232,7 +306,7 @@ export function createCrmSource(sdk: SdkReads, host: Host): FilterDataSource<Row
       return structuredClone((await metadata(signal)).schema)
     },
     async listOptions(key, input, signal) {
-      const snapshot = structuredClone(input)
+      const snapshot = copyFilterRequest(input)
       authorize(snapshot.scope)
       const field = (await metadata(signal)).schema.fields.find(f => f.key === key)
       if (!field?.permissions.filterable || !field.capabilities.filterable) fail('forbidden')

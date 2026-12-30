@@ -85,7 +85,11 @@ const pages = [
   '/docs/components/entity-selector/',
   '/docs/components/field-catalog-dialog/',
   '/docs/components/field-group/',
+  '/docs/components/filter/',
   '/docs/components/filter-field/',
+  '/docs/components/filter-panel/',
+  '/docs/components/filter-trigger/',
+  '/docs/components/preset-list/',
   '/docs/components/kbd/',
   '/docs/components/marquee/',
   '/docs/components/progress/',
@@ -274,6 +278,7 @@ const pages = [
  * @memo need add for iframe examples
  */
 const pagesFrameExamples = [
+  '/examples/filter-workspace-example/',
   '/examples/sidebar-layout-example/',
   '/examples/sidebar-layout-inner-example/',
   '/examples/banner-example/',

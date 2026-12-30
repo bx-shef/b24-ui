@@ -1,13 +1,22 @@
 import type { FieldKey, FilterCondition, FilterExpression, FilterPreset, FilterScalar, FilterSchema, FilterScope, FilterValue, PresetScope, PresetStore } from '../types/filter'
 
-type StoragePort = Pick<Storage, 'getItem' | 'setItem'>
+interface StoragePort {
+  getItem(key: string): string | null
+  /** A returned promise must settle before the mutation is acknowledged. */
+  setItem(key: string, value: string): unknown
+}
 interface Options {
+  /** Omit only to keep the legacy single-filter namespace. */
+  filterId?: string
   scope: FilterScope
   schema: FilterSchema
   /** Explicit host allowlists. Never pass raw search strings or entity labels. */
   titles: readonly string[]
   allow: (condition: FilterCondition) => boolean
   catalog?: FilterPreset[]
+  /** Editable starter rows used only when this scope has never been saved. */
+  initialPersonal?: readonly FilterPreset[]
+  /** Custom ports must be single-writer or provide their own coordination. */
   storage?: StoragePort
 }
 
@@ -16,8 +25,9 @@ function check(ok: unknown, code = 'conflict'): asserts ok {
 }
 
 /** Build the storage key for one preset scope across schema revisions so older records can be migrated. */
-export function presetKey(scope: PresetScope) {
+export function presetKey(scope: PresetScope, filterId?: string) {
   const parts = [scope.memberId, scope.install, scope.user, scope.dataset, scope.context, scope.kind]
+  if (filterId !== undefined) parts.push(filterId)
   check([...parts, scope.revision].every(v => typeof v === 'string' && v.trim()), 'invalid')
   check(['personal', 'system', 'shared'].includes(scope.kind), 'invalid')
   return 'b24.filter.' + JSON.stringify(parts)
@@ -48,7 +58,8 @@ function validateScalar(value: FilterScalar) {
   }
 }
 
-function validateValue(value: FilterValue) {
+/** Reject values that cannot round-trip through preset or view storage. */
+export function validateValue(value: FilterValue) {
   if (Array.isArray(value)) value.forEach(validateScalar)
   else if (value && typeof value === 'object' && 'from' in value) {
     check(Object.keys(value).length === 2 && 'to' in value)
@@ -62,10 +73,11 @@ export function createPresetStore(options: Options) {
   const { memberId, install, user, dataset, context, revision } = options.scope
   const base = { memberId, install, user, dataset, context, revision }
   const personal = { ...base, kind: 'personal' as const }
-  const key = presetKey(personal)
+  const key = presetKey(personal, options.filterId)
   const schema = copy(options.schema)
   const titles = new Set(options.titles)
   const catalog = copy(options.catalog ?? [])
+  const initial = copy(options.initialPersonal ?? [])
   check(schema.version === 1 && schema.datasetId === dataset && schema.revision === revision)
 
   const catalogIds = new Set(catalog.map(p => p.id))
@@ -112,9 +124,20 @@ export function createPresetStore(options: Options) {
     check(typeof window !== 'undefined', 'unavailable')
     return window.localStorage
   }
+  function requiresLock(port: StoragePort) {
+    if (!options.storage) return true
+    // An explicitly injected localStorage is shared too. A blocked browser
+    // storage getter must not prevent an isolated in-memory port from working.
+    try {
+      return typeof window !== 'undefined' && port === window.localStorage
+    } catch {
+      return false
+    }
+  }
   function decode(raw: string | null) {
-    if (raw === null) return { revision, items: [] as FilterPreset[], sequence: 0 }
-    const data = JSON.parse(raw)
+    const data = raw === null
+      ? { version: 1, revision, items: copy(initial) }
+      : JSON.parse(raw)
     check(data.version === 1 && typeof data.revision === 'string' && Array.isArray(data.items))
     const items = data.items as FilterPreset[]
     check(new Set(items.map(p => p.id)).size === items.length)
@@ -131,11 +154,18 @@ export function createPresetStore(options: Options) {
   }
   function read(data = decode(storage().getItem(key))) {
     check(data.revision === revision)
-    return data.items.map(p => normalize(p, 'personal'))
+    return normalizeDefault(data.items.map(p => normalize(p, 'personal')))
+  }
+  function normalizeDefault(items: FilterPreset[]) {
+    // Legacy data allowed independent pins. Keep the explicit default first.
+    const active = items.find(p => p.isDefault) ?? items.find(p => p.pinned)
+    for (const p of items) p.pinned = p.isDefault = p === active
+    return items
   }
   async function write<T>(change: (items: FilterPreset[], next: number) => T, expectedRaw?: string): Promise<T> {
-    const commit = () => {
-      const raw = storage().getItem(key)
+    const port = storage()
+    const commit = async () => {
+      const raw = port.getItem(key)
       if (expectedRaw !== undefined) check(raw === expectedRaw)
       const data = decode(raw)
       const items = expectedRaw === undefined ? read(data) : data.items
@@ -143,10 +173,11 @@ export function createPresetStore(options: Options) {
       const sequence = data.sequence + 1
       check(Number.isSafeInteger(sequence))
       const result = change(items, sequence)
-      storage().setItem(key, JSON.stringify({ version: 1, revision, sequence, items }))
+      await port.setItem(key, JSON.stringify({ version: 1, revision, sequence, items }))
       return copy(result)
     }
-    if (typeof navigator !== 'undefined' && navigator.locks) return navigator.locks.request(key, commit)
+    if (typeof navigator !== 'undefined' && typeof navigator.locks?.request === 'function') return navigator.locks.request(key, commit)
+    check(!requiresLock(port), 'web-locks-required')
     return commit()
   }
   // Expose field keys only. Confirm against the exact original bytes under
@@ -183,7 +214,7 @@ export function createPresetStore(options: Options) {
             p.visibleFields = p.visibleFields.map(map)
             items[index] = normalize({ ...p, scope: personal, revision: next }, 'personal')
           }
-          return items
+          return normalizeDefault(items)
         }, raw)
       }
     }
@@ -220,7 +251,8 @@ export function createPresetStore(options: Options) {
     },
     async save(input, expected) {
       check(input.scope.kind === 'personal', 'forbidden')
-      const preset = normalize(copy(input), 'personal')
+      const snapshot = copy(input)
+      const preset = normalize(snapshot, 'personal')
       check(preset.revision === expected && !catalog.some(p => p.id === preset.id))
       return write((items, next) => {
         const index = items.findIndex(p => p.id === preset.id)
@@ -230,11 +262,16 @@ export function createPresetStore(options: Options) {
           check(old.permissions.edit, 'forbidden')
           preset.permissions = old.permissions
         }
-        if (preset.isDefault) {
+        // Accept either legacy flag when a client changes only that flag.
+        const active = snapshot.pinned !== undefined && (snapshot.isDefault === undefined || (old && preset.isDefault === old.isDefault))
+          ? preset.pinned
+          : preset.isDefault
+        preset.pinned = preset.isDefault = active
+        if (active) {
           for (const p of items) {
             if (p.id !== preset.id && p.isDefault) {
               check(p.permissions.edit, 'forbidden')
-              p.isDefault = false
+              p.pinned = p.isDefault = false
               p.revision = next
             }
           }

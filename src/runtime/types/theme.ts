@@ -83,6 +83,7 @@ export interface ThemeDefaults {
   dashboardSidebarCollapse?: Partial<ComponentTypes.DashboardSidebarCollapseProps>
   dashboardSidebarToggle?: Partial<ComponentTypes.DashboardSidebarToggleProps>
   dashboardToolbar?: Partial<ComponentTypes.DashboardToolbarProps>
+  datasetSelector?: Partial<ComponentTypes.DatasetSelectorProps>
   dateTimePicker?: Partial<ComponentTypes.DateTimePickerProps>
   drawer?: Partial<ComponentTypes.DrawerProps>
   dropdownMenu?: Partial<ComponentTypes.DropdownMenuProps>
@@ -90,9 +91,14 @@ export interface ThemeDefaults {
   editorDragHandle?: Partial<ComponentTypes.EditorDragHandleProps>
   editorToolbar?: Partial<ComponentTypes.EditorToolbarProps>
   empty?: Partial<ComponentTypes.EmptyProps>
+  entitySelector?: Partial<ComponentTypes.EntitySelectorProps>
   error?: Partial<ComponentTypes.ErrorProps>
+  fieldCatalogDialog?: Partial<ComponentTypes.FieldCatalogDialogProps>
   fieldGroup?: Partial<ComponentTypes.FieldGroupProps>
   fileUpload?: Partial<ComponentTypes.FileUploadProps>
+  filterField?: Partial<ComponentTypes.FilterFieldProps>
+  filterPanel?: Partial<ComponentTypes.FilterPanelProps>
+  filterTrigger?: Partial<ComponentTypes.FilterTriggerProps>
   footer?: Partial<ComponentTypes.FooterProps>
   footerColumns?: Partial<ComponentTypes.FooterColumnsProps>
   // TODO: `FormProps` carries three generics for state, schema, and fields —
@@ -133,6 +139,7 @@ export interface ThemeDefaults {
   pagination?: Partial<ComponentTypes.PaginationProps>
   pinInput?: Partial<ComponentTypes.PinInputProps>
   popover?: Partial<ComponentTypes.PopoverProps>
+  presetList?: Partial<ComponentTypes.PresetListProps>
   pricingPlan?: Partial<ComponentTypes.PricingPlanProps>
   pricingPlans?: Partial<ComponentTypes.PricingPlansProps>
   pricingTable?: Partial<ComponentTypes.PricingTableProps>

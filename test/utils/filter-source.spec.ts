@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
+import { reactive } from 'vue'
 import type { Query } from '../../src/runtime/types/filter'
+import { OperatorCodec } from '../../src/runtime/utils/operatorCodec'
 import { createFilterLoader } from '../../src/runtime/utils/filter-page'
 import { createCrmSource } from '../../playgrounds/nuxt/app/qa590/source'
 import { dealScope, dealSource, demoSdk } from '../../playgrounds/nuxt/app/qa590/demo'
-import { mockRest } from '../../playgrounds/nuxt/app/qa590/mock.mjs'
+import { matchingIds, mockRest } from '../../playgrounds/nuxt/app/qa590/mock.mjs'
 
 const signal = new AbortController().signal
 function query(): Query {
@@ -15,6 +17,149 @@ function query(): Query {
 }
 
 describe('scoped table provider', () => {
+  it.each(['text', 'field', 'both'])('finds the displayed untitled deal by %s without changing presence', async (mode) => {
+    const source = dealSource(demoSdk(mockRest({ search: mode === 'field' ? '' : 'без названия' })))
+    const q = query()
+    q.applied.conditions = mode === 'text' ? [] : [{ field: 'crm.deal.title', operator: '=', value: 'Без названия' }]
+    expect(await source.list(q, signal)).toMatchObject([{ id: 1, title: '' }])
+    expect(await source.count(q, signal)).toBe('1')
+    expect(matchingIds('crm.deal.title', 'empty')).toEqual([1])
+  })
+  it('hides operators denied by the host and rejects stale predicates before reading rows', async () => {
+    const rest = mockRest({})
+    const source = createCrmSource(demoSdk(rest), {
+      scope: dealScope, entity: 2,
+      baseScope: { logic: 'and', conditions: [] },
+      permissions: name => ({ displayable: true, sortable: true, filterable: name !== 'opportunity', editable: false }),
+      operators: () => ['=', '>=']
+    })
+    const schema = await source.getSchema(dealScope.dataset, signal)
+    expect(schema.fields.find(f => f.name === 'opportunity')).toMatchObject({
+      permissions: { filterable: false }, operators: []
+    })
+    await expect(source.list(query(), signal)).rejects.toThrow('invalid')
+    await expect(source.count(query(), signal)).rejects.toThrow('invalid')
+    expect(rest.calls).toHaveLength(2)
+  })
+  it('keeps deal comments readable without silently dropping an unsupported v3 condition', async () => {
+    const rest = mockRest({})
+    const source = dealSource(demoSdk(rest))
+    const field = 'crm.deal.comments'
+    const schema = await source.getSchema(dealScope.dataset, signal)
+    expect(schema.fields.find(f => f.key === field)).toMatchObject({
+      capabilities: { filterable: false, displayable: true }, operators: []
+    })
+    const q = query()
+    q.applied.conditions = [{ field, operator: '=', value: 'QA' }]
+    await expect(source.list(q, signal)).rejects.toThrow('invalid')
+    await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    expect(rest.calls).toHaveLength(2)
+    const rows = await source.list({ ...query(), select: [field] }, signal)
+    expect(rows[0]).toMatchObject({ comments: expect.stringMatching(/^Заказ /) })
+  })
+  it('sends one flat v3 filter for a funnel, multiple stages and range bounds', async () => {
+    const rest = mockRest({})
+    const source = dealSource(demoSdk(rest))
+    const q = query()
+    q.applied.conditions.push(
+      { logic: 'or', conditions: ['NEW', 'WON'].map(value => ({ field: 'crm.deal.stageId', operator: '=', value })) },
+      { logic: 'and', conditions: [{ field: 'crm.deal.opportunity', operator: '<', value: 300 }] }
+    )
+    const rows = await source.list(q, signal)
+    expect(rows.length).toBeGreaterThan(0)
+    const count = await source.count(q, signal)
+    expect(Number(count)).toBeGreaterThanOrEqual(rows.length)
+    const expected = [['categoryId', '=', 0], ['opportunity', '>=', 100], ['stageId', 'in', ['NEW', 'WON']], ['opportunity', '<', 300]]
+    expect(rest.calls[2]!.params.filter).toEqual(expected)
+    expect(rest.calls[3]!.params.filter).toEqual(expected)
+  })
+  it.each(['date', 'datetime'] as const)('compiles calendar bounds and selected CRM links for list and count (%s)', async (type) => {
+    const sdk = demoSdk(mockRest({}))
+    const items = [
+      { name: 'id', type: 'int', sortable: true, filterable: true },
+      { name: 'when', type, filterable: true },
+      ...['contactsId', 'observersId'].map(name => ({ name, type: 'array', elementType: 'int', filterable: true }))
+    ]
+    const original = sdk.actions.v3.call.make
+    const list = vi.fn(async (_input: unknown) => ({ isSuccess: true, getErrors: () => [], getData: () => ({ result: { items: [] } }) }))
+    sdk.actions.v3.call.make = async (input) => {
+      if (input.method === 'crm.deal.field.list') return { isSuccess: true, getErrors: () => [], getData: () => ({ result: { items } }) }
+      return input.method === 'crm.deal.list' ? list(input) : original(input)
+    }
+    const count = vi.fn(async () => ({ isSuccess: true, getErrors: () => [], getData: () => ({ count: { id: 0 } }) }))
+    sdk.actions.v3.aggregate.make = count
+    const source = createCrmSource(sdk, {
+      entity: 2, scope: dealScope, baseScope: { logic: 'and', conditions: [] },
+      permissions: () => ({ displayable: true, sortable: true, filterable: true, editable: false }),
+      operators: () => ['=', 'in', '>=', '<']
+    })
+    const { fields } = await source.getSchema(dealScope.dataset, signal)
+    const [when, contacts, observers] = ['when', 'contactsId', 'observersId'].map(name => fields.find(f => f.name === name)!)
+    const q = { ...query(), sorting: [], select: [] }
+    q.applied.conditions = [
+      OperatorCodec.encode(when!, '=', { period: 'range', start: '2024-02-28', end: '2024-02-29', timezone: 'Europe/Minsk' }),
+      OperatorCodec.encode(contacts!, 'in', [{ entityType: 'contact', id: '1' }, { entityType: 'contact', id: 2 }]),
+      OperatorCodec.encode(observers!, 'in', [{ entityType: 'user', id: 3 }])
+    ]
+    await source.list(q, signal)
+    await source.count(q, signal)
+    const filter = [
+      ['when', '>=', type === 'date' ? '2024-02-28' : '2024-02-27T21:00:00.000Z'],
+      ['when', '<', type === 'date' ? '2024-03-01' : '2024-02-29T21:00:00.000Z'],
+      ['contactsId', 'in', [1, 2]], ['observersId', 'in', [3]]
+    ]
+    for (const request of [list, count]) {
+      expect(request).toHaveBeenCalledWith(expect.objectContaining({ params: expect.objectContaining({ filter }) }))
+    }
+    for (const value of [{ entityType: 'user', id: 1 }, { entityType: 'contact', id: '1e2' }, { entityType: 'contact', id: 1, all: true }]) {
+      q.applied.conditions = [{ field: contacts!.key, operator: 'in', value: [value] }]
+      await expect(source.list(q, signal)).rejects.toThrow('invalid')
+    }
+    for (const period of ['any', 'not-a-period']) {
+      q.applied.conditions = [{ field: when!.key, operator: '=', value: { period, timezone: 'UTC' } }]
+      await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    }
+    expect(list).toHaveBeenCalledTimes(1)
+    expect(count).toHaveBeenCalledTimes(1)
+  })
+  it('checks typed link IDs even when v3 reports multiple=false for an array', async () => {
+    const sdk = demoSdk(mockRest({}))
+    const original = sdk.actions.v3.call.make
+    const field = 'crm.deal.contactsId'
+    sdk.actions.v3.call.make = async (input) => {
+      if (input.method !== 'crm.deal.field.list') return original(input)
+      const items = [
+        { name: 'id', type: 'int', sortable: true, filterable: true },
+        { name: 'contactsId', type: 'array', elementType: 'int', multiple: false, filterable: true }
+      ]
+      return { isSuccess: true, getErrors: () => [], getData: () => ({ result: { items } }) }
+    }
+    const source = createCrmSource(sdk, {
+      entity: 2, scope: dealScope, baseScope: { logic: 'and', conditions: [] },
+      permissions: () => ({ displayable: true, sortable: true, filterable: true, editable: false }),
+      operators: () => ['=', 'in', '>=']
+    })
+    const q = { ...query(), sorting: [], select: [] }
+    const count = vi.fn(async () => ({ isSuccess: true, getErrors: () => [], getData: () => ({ count: { id: 2 } }) }))
+    sdk.actions.v3.aggregate.make = count
+    for (const value of [[], [0], [-1], [2.5], ['2']]) {
+      q.applied.conditions = [{ field, operator: 'in', value }]
+      await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    }
+    expect(count).not.toHaveBeenCalled()
+    q.applied.conditions = [{ field, operator: 'in', value: [1, 2] }]
+    expect(await source.count(q, signal)).toBe('2')
+    expect(count).toHaveBeenCalledWith(expect.objectContaining({ params: { filter: [['contactsId', 'in', [1, 2]]] } }))
+  })
+  it('isolates reactive queries, including nested proxies, before loading', async () => {
+    const source = dealSource(demoSdk(mockRest({})))
+    const q = reactive(query())
+    const pending = createFilterLoader(source).load(q)
+    q.applied.conditions = []
+    expect(await pending).toMatchObject({ status: 'success', data: { count: '82' } })
+    expect(await source.count({ ...q, applied: reactive(query().applied) }, signal)).toBe('82')
+    expect(await source.count(q, signal)).toBe('90')
+  })
   it('loads one schema and one immutable filter for list and aggregate', async () => {
     const rest = mockRest({})
     const source = dealSource(demoSdk(rest))
@@ -68,6 +213,20 @@ describe('scoped table provider', () => {
     }
     expect(rest.calls).toHaveLength(2)
   })
+  it('rejects impossible transport dates and fractional pages before querying rows or count', async () => {
+    const rest = mockRest({})
+    const source = dealSource(demoSdk(rest))
+    await source.getSchema(dealScope.dataset, signal)
+    const q = query()
+    q.applied.conditions = [{ field: 'crm.deal.UF_CRM_QA_DATE', operator: '=', value: '2026-02-31T10:00:00+03:00' }]
+    await expect(source.list(q, signal)).rejects.toThrow('invalid')
+    await expect(source.count(q, signal)).rejects.toThrow('invalid')
+    await expect(source.list({ ...query(), pageIndex: Number.EPSILON / 2 }, signal)).rejects.toThrow('invalid')
+    expect(rest.calls.map(call => call.method)).toEqual(['rest.documentation.openapi', 'crm.deal.field.list'])
+    q.applied.conditions = [{ field: 'crm.deal.UF_CRM_QA_DATE', operator: '=', value: '2026-12-01T23:30:00+03:00' }]
+    expect(await source.count(q, signal)).toBe('1')
+    expect(await source.list(q, signal)).toHaveLength(1)
+  })
   it('distinguishes unknown, empty, large and failed count', async () => {
     const q = query()
     q.applied.conditions = [{ field: 'crm.deal.id', operator: '=', value: 0 }]
@@ -81,7 +240,7 @@ describe('scoped table provider', () => {
     sdk.actions.v3.aggregate.make = async () => ({ isSuccess: false, getStatus: () => 403, getData: () => null, getErrors: () => [new Error('denied')] })
     await expect(ds.count(q, signal)).rejects.toThrow('forbidden')
   })
-  it.each([['403', 'forbidden'], ['429', 'rateLimit'], ['500', 'server'], ['missing', 'network']])('does not retry %s via v2', async (fault, code) => {
+  it.each([['403', 'forbidden'], ['429', 'rateLimit'], ['500', 'server'], ['missing', 'unavailable'], ['404', 'network']])('does not retry %s via v2', async (fault, code) => {
     const rest = mockRest({ fault })
     await expect(dealSource(demoSdk(rest)).list(query(), signal)).rejects.toThrow(code)
     expect(rest.calls.length).toBeLessThanOrEqual(2)

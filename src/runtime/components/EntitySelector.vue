@@ -1,7 +1,14 @@
 <script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import theme from '#build/b24ui/entity-selector'
+import type { ComponentConfig, SlotClass } from '../types/tv'
 import type { EntityOption, EntityProvider, FieldSchema, FilterScope, OptionQuery } from '../types/filter'
 
+type EntitySelector = ComponentConfig<typeof theme, AppConfig, 'entitySelector'>
+
 export interface EntitySelectorProps {
+  class?: SlotClass
+  b24ui?: EntitySelector['slots']
   field: FieldSchema
   scope: FilterScope
   provider: EntityProvider
@@ -21,10 +28,10 @@ export interface EntitySelectorEmits {
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useElementSize } from '@vueuse/core'
+import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
-import { entityKey, entityScope, selectable, toggleEntity } from '../utils/entitySelection'
+import { entityKey, entityRef, entityScope, selectable, toggleEntity, validEntityRef } from '../utils/entitySelection'
 import { tv } from '../utils/tv'
-import theme from '../theme/entity-selector'
 import B24Popover from './Popover.vue'
 import B24Button from './Button.vue'
 import B24Input from './Input.vue'
@@ -34,9 +41,10 @@ import icons from '../dictionary/components'
 const _props = withDefaults(defineProps<EntitySelectorProps>(), { debounce: 250, multiple: undefined })
 const props = useComponentProps('entitySelector', _props)
 const emit = defineEmits<EntitySelectorEmits>()
-const ui = computed(() => tv(theme)())
+const appConfig = useAppConfig() as EntitySelector['AppConfig']
+const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.entitySelector || {}) })())
 const finder = computed(() => props.field.entityType === 'contact' || props.field.entityType === 'company')
-const panelSize = computed(() => finder.value ? ui.value.finder() : props.field.entityType === 'product' ? ui.value.product() : ui.value.staff())
+const panelSize = computed(() => finder.value ? ui.value.finder({ class: props.b24ui?.finder }) : props.field.entityType === 'product' ? ui.value.product({ class: props.b24ui?.product }) : ui.value.staff({ class: props.b24ui?.staff }))
 const scopeKey = computed(() => entityScope(props.field, props.scope))
 // CSS zoom changes the body's layout width without changing viewport units.
 const { width: bodyWidth } = useElementSize(typeof document === 'undefined' ? null : document.body)
@@ -55,6 +63,11 @@ const locked = computed(() => !scopeKey.value || denied.value || props.disabled)
 const selected = computed(() => scopeKey.value && !denied.value ? props.modelValue ?? [] : [])
 const category = computed(() => search.value.trim() ? 'search' : tree.value ? 'departments' : 'recent')
 const allowMultiple = computed(() => props.multiple ?? props.field.multiple)
+function selectionError(values: EntityOption[]) {
+  if (!allowMultiple.value && values.length > 1) return 'Выберите одну сущность'
+  if (values.some(item => !selectable(item, props.field) || (item.all && values.length > 1))) return 'Проверьте выбранные значения'
+}
+const draftError = computed(() => selectionError(draft.value))
 const chosen = (item: EntityOption) => draft.value.some(v => entityKey(v) === entityKey(item))
 let generation = 0
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -94,16 +107,17 @@ watch(() => props.disabled, (disabled) => {
 watch(() => props.modelValue, () => {
   if (open.value) close()
 }, { deep: true })
-watch([scopeKey, denied], () => emit('invalid', denied.value || !scopeKey.value ? 'Нет доступа' : undefined), { immediate: true })
+watch(() => denied.value || !scopeKey.value ? 'Нет доступа' : selectionError(selected.value), reason => emit('invalid', reason), { immediate: true })
 
 async function load() {
   if (!open.value || locked.value) return
   abort()
   const current = generation
   controller = new AbortController()
+  const parent = path.value.at(-1)
   const query: OptionQuery = {
     scope: { ...props.scope }, search: search.value.trim(), category: category.value,
-    parent: category.value === 'departments' ? path.value.at(-1) : undefined, page: page.value + 1, limit: 20
+    parent: category.value === 'departments' && parent ? entityRef(parent) : undefined, page: page.value + 1, limit: 20
   }
   loading.value = true
   error.value = ''
@@ -111,7 +125,9 @@ async function load() {
     const result = await props.provider.listEntities(props.field.key, query, controller.signal)
     if (generation !== current) return
     const unique = new Map(items.value.map(v => [entityKey(v), v]))
-    for (const item of result.items) unique.set(entityKey(item), item)
+    for (const item of result.items) {
+      if (validEntityRef(item, props.field)) unique.set(entityKey(item), item)
+    }
     items.value = [...unique.values()]
     more.value = result.more
     page.value = query.page
@@ -156,7 +172,7 @@ function toggle(show: boolean) {
   refresh()
 }
 function apply() {
-  if (locked.value || !open.value) return
+  if (locked.value || !open.value || draftError.value || loading.value || error.value) return
   const next = [...draft.value]
   close(false)
   emit('update:modelValue', next)
@@ -177,34 +193,37 @@ function move(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div data-slot="root" :class="ui.field()" role="group" :aria-label="props.field.title">
+  <div data-slot="root" :class="ui.root({ class: [props.b24ui?.root, props.class] })" role="group" :aria-label="props.field.title">
     <B24Button
       v-for="item in selected"
       :key="entityKey(item)"
+      data-slot="chip"
       :disabled="locked"
       size="sm"
       color="air-secondary-accent"
       :label="item.label + ' ×'"
       :aria-label="'Удалить ' + item.label"
-      :class="ui.chip()"
+      :class="ui.chip({ class: props.b24ui?.chip })"
       @click="remove(item)"
     />
-    <span v-if="!scopeKey || denied" role="alert">{{ props.field.reason || 'Нет доступа' }}</span>
-    <B24Popover v-else :open="open" :content="{ align: 'start', collisionPadding: 10 }" @update:open="toggle">
+    <span v-if="!scopeKey || denied" data-slot="denied" role="alert">{{ props.field.reason || 'Нет доступа' }}</span>
+    <B24Popover v-else data-slot="popover" :open="open" :content="{ align: 'start', collisionPadding: 10 }" @update:open="toggle">
       <B24Button
+        data-slot="trigger"
         :disabled="locked"
         :aria-label="props.field.title + ' · Выбрать'"
-        :class="ui.trigger()"
+        :class="ui.trigger({ class: props.b24ui?.trigger })"
         :icon="icons.search"
         :b24ui="{ baseLine: 'justify-end pe-2' }"
         color="air-tertiary-no-accent"
       />
       <template #content>
-        <div data-slot="panel" :class="[ui.panel(), panelSize]" :style="{ maxWidth: bodyWidth ? Math.max(0, bodyWidth - 24) + 'px' : undefined }">
-          <B24Input v-model="search" aria-label="Поиск" placeholder="Поиск" class="w-full" />
-          <div :class="ui.body({ class: finder && '@[560px]:flex-row-reverse' })">
-            <div v-if="props.departments || finder" data-slot="tabs" :class="ui.tabs({ class: finder && '@[560px]:w-40 @[560px]:items-start @[560px]:border-s @[560px]:border-(--ui-color-divider-default) @[560px]:ps-2' })">
+        <div data-slot="panel" :class="[ui.panel({ class: props.b24ui?.panel }), panelSize]" :style="{ maxWidth: bodyWidth ? Math.max(0, bodyWidth - 24) + 'px' : undefined }">
+          <B24Input v-model="search" data-slot="search" aria-label="Поиск" placeholder="Поиск" class="w-full" />
+          <div data-slot="body" :class="ui.body({ class: [finder && '@[560px]:flex-row-reverse', props.b24ui?.body] })">
+            <div v-if="props.departments || finder" data-slot="tabs" :class="ui.tabs({ class: [finder && '@[560px]:w-40 @[560px]:items-start @[560px]:border-s @[560px]:border-(--ui-color-divider-default) @[560px]:ps-2', props.b24ui?.tabs] })">
               <B24Button
+                data-slot="recent"
                 size="sm"
                 :color="category === 'recent' ? 'air-secondary-accent' : 'air-tertiary'"
                 :label="finder ? 'Последние' : 'Недавние'"
@@ -214,6 +233,7 @@ function move(event: KeyboardEvent) {
               />
               <B24Button
                 v-if="props.departments"
+                data-slot="departments"
                 size="sm"
                 :color="category === 'departments' ? 'air-secondary-accent' : 'air-tertiary'"
                 label="Отделы"
@@ -221,22 +241,24 @@ function move(event: KeyboardEvent) {
                 @click="navigate(true)"
               />
             </div>
-            <div data-slot="results" :class="[ui.results(), finder && ui.columns()]" :aria-busy="loading" @keydown="move">
-              <div v-if="category === 'departments'" role="tree" aria-label="Путь отдела">
+            <div data-slot="results" :class="[ui.results({ class: props.b24ui?.results }), finder && ui.columns({ class: props.b24ui?.columns })]" :aria-busy="loading" @keydown="move">
+              <div v-if="category === 'departments'" data-slot="path" role="tree" aria-label="Путь отдела">
                 <B24Button
                   v-for="(node, index) in path"
                   :key="entityKey(node)"
+                  data-slot="ancestor"
                   role="treeitem"
                   :aria-level="index + 1"
                   aria-expanded="true"
                   :label="'− ' + node.label"
-                  :class="ui.chip()"
+                  :class="ui.chip({ class: props.b24ui?.chip })"
                   @click="navigate(true, path.slice(0, index))"
                 />
               </div>
-              <div v-for="item in items" :key="entityKey(item)" data-slot="row" :class="ui.row()">
+              <div v-for="item in items" :key="entityKey(item)" data-slot="row" :class="ui.row({ class: props.b24ui?.row })">
                 <B24Button
                   v-if="item.hasChildren && props.departments"
+                  data-slot="expand"
                   :disabled="item.disabled"
                   :aria-label="'Раскрыть ' + item.label"
                   label="+"
@@ -245,36 +267,38 @@ function move(event: KeyboardEvent) {
                 />
                 <B24Button
                   v-if="!item.hasChildren || item.recursive !== undefined"
-                  :class="ui.item({ class: finder && 'h-10' })"
+                  data-slot="item"
+                  :class="ui.item({ class: [finder && 'h-10', props.b24ui?.item] })"
                   :title="item.label"
-                  :b24ui="{ baseLine: ui.line() }"
+                  :b24ui="{ baseLine: ui.line({ class: props.b24ui?.line }) }"
                   :color="chosen(item) ? 'air-secondary-accent' : 'air-tertiary'"
                   :label="(chosen(item) ? '✓ ' : '') + item.label"
                   :aria-pressed="chosen(item)"
-                  :disabled="!selectable(item)"
-                  @click="draft = toggleEntity(draft, item, allowMultiple)"
+                  :disabled="!selectable(item, props.field)"
+                  @click="draft = toggleEntity(draft, item, allowMultiple, props.field)"
                 >
                   <template v-if="!item.all && ['user', 'contact', 'company'].includes(item.entityType)" #leading>
-                    <B24Avatar size="md" :alt="item.label" aria-hidden="true" />
+                    <B24Avatar data-slot="avatar" size="md" :alt="item.label" aria-hidden="true" />
                   </template>
                 </B24Button>
-                <span v-else class="wrap-anywhere">{{ item.label }}</span>
+                <span v-else data-slot="itemLabel" class="wrap-anywhere">{{ item.label }}</span>
               </div>
-              <span v-if="loading" role="status">Загрузка…</span>
-              <div v-else-if="error" role="alert">
+              <span v-if="loading" data-slot="loading" role="status">Загрузка…</span>
+              <div v-else-if="error" data-slot="error" role="alert">
                 {{ error }}
-                <B24Button label="Повторить" @click="load" />
+                <B24Button data-slot="retry" label="Повторить" @click="load" />
               </div>
-              <B24Button v-else-if="more" label="Ещё" @click="load" />
-              <div v-else-if="!items.length" role="status" :class="ui.empty()">
-                <span>{{ search.trim() ? 'Нет совпадений' : 'Ничего не найдено' }}</span>
-                <span v-if="search.trim()" class="text-description">Попробуйте изменить условия поиска</span>
+              <B24Button v-else-if="more" data-slot="more" label="Ещё" @click="load" />
+              <div v-else-if="!items.length" data-slot="empty" role="status" :class="ui.empty({ class: props.b24ui?.empty })">
+                <span data-slot="emptyTitle">{{ search.trim() ? 'Нет совпадений' : 'Ничего не найдено' }}</span>
+                <span v-if="search.trim()" data-slot="emptyHint" class="text-description">Попробуйте изменить условия поиска</span>
               </div>
             </div>
           </div>
-          <div data-slot="actions" :class="ui.actions()">
-            <B24Button color="air-primary" :label="'Выбрать · ' + draft.length" :disabled="loading || !!error" @click="apply" />
-            <B24Button label="Отмена" @click="close()" />
+          <span v-if="draftError" data-slot="draftError" role="alert">{{ draftError }}</span>
+          <div data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
+            <B24Button data-slot="apply" color="air-primary" :label="'Выбрать · ' + draft.length" :disabled="loading || !!error || !!draftError" @click="apply" />
+            <B24Button data-slot="cancel" label="Отмена" @click="close()" />
           </div>
         </div>
       </template>

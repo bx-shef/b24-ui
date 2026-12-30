@@ -3,7 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent } from 'vue'
 import EntitySelector from '../../src/runtime/components/EntitySelector.vue'
 import { entityScope, toggleEntity } from '../../src/runtime/utils/entitySelection'
-import type { EntityOption, EntityProvider, OptionPage } from '../../src/runtime/types/filter'
+import type { EntityOption, EntityProvider, FieldSchema, OptionPage } from '../../src/runtime/types/filter'
 import { field, scope } from '../fixtures/filter'
 
 const user = { entityType: 'user', id: 0, label: 'U' }
@@ -14,9 +14,9 @@ const popup = defineComponent({
   emits: ['update:open'],
   template: '<div><button id="open" @click="$emit(\'update:open\',true)">Open</button><slot v-if="open" name="content" /></div>'
 })
-function create(provider: EntityProvider) {
+function create(provider: EntityProvider, initialField: FieldSchema = staff) {
   return mount(EntitySelector, {
-    props: { provider, field: staff, scope, modelValue: [user], debounce: 1, departments: true },
+    props: { provider, field: initialField, scope, modelValue: [user], debounce: 1, departments: true },
     global: { stubs: { B24Popover: popup, Popover: popup } }
   })
 }
@@ -76,7 +76,7 @@ describe('EntitySelector', () => {
     }
     await click('Отделы')
     await click('+')
-    expect(listEntities.mock.calls.at(-1)?.[1].parent).toMatchObject(department)
+    expect(listEntities.mock.calls.at(-1)?.[1].parent).toStrictEqual({ entityType: department.entityType, id: department.id })
     await click('Ещё')
     expect(listEntities.mock.calls.at(-1)?.[1].page).toBe(2)
     await click('✓ U')
@@ -94,6 +94,25 @@ it('cancels the open draft when the operator changes selection mode', async () =
   expect(w.emitted('cancel')).toHaveLength(1)
   expect(w.emitted('update:modelValue')).toBeUndefined()
   expect(w.find('input').exists()).toBe(false)
+})
+
+it('requires an explicit single choice after a multiple selection', async () => {
+  const second = { ...user, id: 2, label: 'Second' }
+  const w = create({ listEntities: async () => ({ items: [user, second, department], more: false }) }, { ...staff, entityType: 'user' })
+  await w.setProps({ modelValue: [user, second] })
+  await w.setProps({ multiple: false })
+  await w.get('#open').trigger('click')
+  await flushPromises()
+  const apply = () => w.get('[data-slot=actions] button')
+  expect(apply().attributes('disabled')).toBeDefined()
+  expect(w.findAll('[data-slot=row]')).toHaveLength(2)
+  await apply().trigger('click')
+  expect(w.emitted('update:modelValue')).toBeUndefined()
+  await w.get('[data-slot=row] button').trigger('click')
+  expect(apply().attributes('disabled')).toBeUndefined()
+  await apply().trigger('click')
+  expect(w.emitted('update:modelValue')).toEqual([[[user]]])
+  w.unmount()
 })
 
 it('keeps company scope on search and never retries empty relations unscoped', async () => {
