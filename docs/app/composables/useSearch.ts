@@ -1,9 +1,9 @@
-import type { ShowcaseEntry } from '../../shared/showcase'
+import { type ShowcaseEntry, showcaseListed } from '../../shared/showcase'
 import type { ContentSearchLink } from '@bxshefby/b24ui-nuxt'
 
 export function useSearch() {
   const route = useRoute()
-  const showcase = useRuntimeConfig().public.showcase as ShowcaseEntry[]
+  const showcase = showcaseListed ? useRuntimeConfig().public.showcase as ShowcaseEntry[] : []
   const { frameworks } = useFrameworks()
   const { track } = useAnalytics()
   const { enabled: chatEnabled, open: chatOpen, ask } = useChat()

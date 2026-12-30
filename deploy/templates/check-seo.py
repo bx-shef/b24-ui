@@ -120,6 +120,9 @@ for entry in urls:
     for field in ("description", "theme-color", "og:title", "og:description", "og:image", "icon", "apple-touch-icon"):
         if not tags.get(field):
             sys.exit(f"{url}: missing {field}")
+    for field in ("description", "og:description"):
+        if not tags.get(field, "").startswith("Демонстрация шаблона."):
+            sys.exit(f"{url}: missing demo notice in {field}")
     if tags.get("canonical") != url or tags.get("og:url") != url:
         sys.exit(f"{url}: canonical or og:url mismatch")
     for icon in ("icon", "apple-touch-icon"):

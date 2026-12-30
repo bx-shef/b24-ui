@@ -8,6 +8,8 @@
 2. Запустите node run.mjs и node actions.mjs из рабочего каталога. Первый сохраняет снимки, второй выводит OK / FAIL и пишет metrics.json. Проверяйте строки FAIL даже при коде выхода 0. Сеть подменена локальной выдачей dist. Сценарии показаны по адресам /?1 … /?5.
 3. Для пар положите проверенные [оригиналы](../play-visual-cases.md) в ref под именами 1.jpg, 2.png, 3.jpg, 4.png, 5.png. Команда node pairs.mjs создаёт пять локальных сравнений. Не коммитьте оригиналы и пары.
 
+В примере Offices.vue полные имена трёх иконок перенесены в массив. SHA-256 текущего блока с завершающим переводом строки — `ec375576786b4517336849d55a63f7d197177853ce6d47ef145379190a8a40d6`. Для сверки с журналом эксперимента используйте [исходную версию](https://github.com/bx-shef/b24-ui/blob/38fbe14e22fb0b1e664967042b455ffa671bbf60/docs/air-baseline/sources.md#srcofficesvue).
+
 Контрольные суммы до первого запуска
 
 ```text
@@ -88,9 +90,9 @@ import { ref } from 'vue'
 const open = ref(true)
 const draft = ref(false)
 const benefits = [
-  ['map','Офисы компании на карте','В карточке офиса — адрес, часы работы и фото'],
-  ['location','Кто из коллег сейчас на месте','Видно, кто закреплён за офисом и кто сделал чекин'],
-  ['person','Офис в профиле коллеги','Его офис можно сразу открыть на карте']
+  ['i-bx24-outline-map','Офисы компании на карте','В карточке офиса — адрес, часы работы и фото'],
+  ['i-bx24-outline-location','Кто из коллег сейчас на месте','Видно, кто закреплён за офисом и кто сделал чекин'],
+  ['i-bx24-outline-person','Офис в профиле коллеги','Его офис можно сразу открыть на карте']
 ]
 </script>
 <template>
@@ -101,7 +103,7 @@ const benefits = [
       <B24Button v-if="!draft" label="Офисы" />
       <template #body>
         <div v-for="[icon,title,body] in benefits" :key="title" class="flex gap-3 mb-7 items-start">
-          <B24Icon :name="'i-bx24-outline-'+icon" class="size-9 p-2 rounded-lg bg-white/15 shrink-0" />
+          <B24Icon :name="icon" class="size-9 p-2 rounded-lg bg-white/15 shrink-0" />
           <div><b>{{ title }}</b><p class="text-sm mt-1">{{ body }}</p></div>
         </div>
         <B24Button label="Создать офис" color="air-boost" class="mt-6 px-6 min-h-11" @click="draft = true; open = false" />
