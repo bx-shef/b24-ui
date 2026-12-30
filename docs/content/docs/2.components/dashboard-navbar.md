@@ -45,6 +45,7 @@ prettier: true
 name: 'dashboard-navbar-example'
 class: '!px-0 !pt-0'
 props:
+  headingTag: 'h2'
   class: 'w-full'
 ---
 ::
