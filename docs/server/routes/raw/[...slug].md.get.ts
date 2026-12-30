@@ -1,4 +1,5 @@
 import type { ShowcaseEntry } from '../../../shared/showcase'
+import { showcaseMarkdownLinks } from '../../../shared/showcase-links'
 import { withLeadingSlash } from 'ufo'
 import { stringify } from 'minimark/stringify'
 import { queryCollection } from '@nuxt/content/server'
@@ -41,8 +42,7 @@ export default defineEventHandler(async (event) => {
       `# ${item.name}`, item.author, item.summary, item.usage,
       `${item.package} ${item.version}`,
       ...item.components.map(c => `[${c.name}](${baseUrl}/raw/docs/components/${c.slug}.md)`),
-      `[Открыть проект](${item.url})`,
-      item.repository && `[Исходный код](${item.repository})`
+      ...showcaseMarkdownLinks(item, baseUrl)
     ].filter(Boolean).join('\n\n')
   }
 
