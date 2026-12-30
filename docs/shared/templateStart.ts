@@ -67,8 +67,9 @@ export const START_PATHS: readonly StartPath[] = [
     clone: false,
     copy: 'task',
     steps: [
-      'Создайте свой репозиторий из шаблона. Выберите отдельный сервер STANDALONE с доступом «Только владелец». В displayName укажите полное имя своей копии, например owner/repo.',
-      'Добавьте VIBE_SERVER_ID и VIBE_API_KEY в секреты окружения vibecode-test для main. Для обоих чатов и Editor обязателен VIBE_ENV_JSON с CHAT_DATA_DIR из инструкции. Ключ в чат не отправляйте.',
+      'Создайте свой репозиторий из шаблона. Выберите сервер STANDALONE или отдельное приложение GALAXY_APP с доступом «Только владелец». В displayName укажите полное имя своей копии, например owner/repo.',
+      'Добавьте VIBE_SERVER_ID (UUID приложения или отдельного сервера) и VIBE_API_KEY в секреты окружения vibecode-test для main. Для обоих чатов и Editor обязателен VIBE_ENV_JSON с CHAT_DATA_DIR из инструкции. Ключ в чат не отправляйте.',
+      'В Галактике дополнительно задайте VIBE_GALAXY_ID (UUID хоста) и полный VIBE_ENV_JSON. Для обоих чатов и Editor укажите CHAT_DATA_DIR=/data. Для остальных шаблонов задайте {} только при отсутствии настроек.',
       'После успешной проверки кода в своём репозитории откройте Actions → Вайбкод → Run workflow. Выберите main. Результат откройте в карточке приложения.'
     ],
     links: [
