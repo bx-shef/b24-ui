@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: '{name} में खोलें'
       }
     },
+    chatApproval: {
+      approve: 'स्वीकार करें',
+      reject: 'अस्वीकार करें',
+      approved: 'स्वीकृत',
+      rejected: 'अस्वीकृत',
+      expired: 'समय समाप्त',
+      invalid: 'समीक्षा आवश्यक',
+      pending: 'लंबित',
+      running: 'जारी है',
+      success: 'पूर्ण',
+      error: 'विफल',
+      before: 'पहले',
+      after: 'बाद में'
+    },
+    chatFindBar: {
+      search: 'बातचीत में खोजें',
+      previous: 'पिछला मिलान',
+      next: 'अगला मिलान',
+      close: 'खोज बंद करें',
+      noMatches: 'कोई मिलान नहीं'
+    },
+    copyButton: {
+      copy: 'कॉपी करें',
+      copied: 'कॉपी किया गया',
+      error: 'कॉपी नहीं हो सकी',
+      unavailable: 'क्लिपबोर्ड उपलब्ध नहीं है'
+    },
+    chatAsk: {
+      custom: 'अन्य उत्तर',
+      send: 'उत्तर भेजें',
+      skip: 'छोड़ें',
+      skipped: 'छोड़ा गया',
+      answered: 'उत्तर दिया गया',
+      expired: 'समय समाप्त'
+    },
+    chatTurn: {
+      pending: 'उत्तर की प्रतीक्षा है',
+      running: 'जारी है',
+      completed: 'पूरा हुआ',
+      stopped: 'रोका गया',
+      error: 'त्रुटि',
+      tools: 'टूल: {count}'
+    },
     chatReasoning: {
       thinking: 'सोच रहा है…',
       thought: 'सोच पूरी हुई',
