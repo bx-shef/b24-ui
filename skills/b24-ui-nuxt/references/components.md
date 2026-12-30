@@ -60,6 +60,7 @@
 |---|---|---|
 | `B24Input` | Поле ввода — текст, email, пароль, поиск | [input.md](https://b24-ui.bx-shef.by/raw/docs/components/input.md) |
 | `B24Textarea` | Многострочный текст с автоподбором высоты | [textarea.md](https://b24-ui.bx-shef.by/raw/docs/components/textarea.md) |
+| `B24EntitySelector` | Асинхронный выбор связанных объектов для условия фильтра | [entity-selector.md](https://b24-ui.bx-shef.by/raw/docs/components/entity-selector.md) |
 | `B24Select` | Выпадающий список, похожий на нативный, для небольших списков | [select.md](https://b24-ui.bx-shef.by/raw/docs/components/select.md) |
 | `B24SelectMenu` | Богатый выпадающий список с поиском, множественным выбором и группами | [select-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/select-menu.md) |
 | `B24InputMenu` | Автодополнение / combobox | [input-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/input-menu.md) |

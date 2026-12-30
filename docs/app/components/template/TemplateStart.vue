@@ -107,7 +107,14 @@ const primaryKind = computed<CopyKind>(() => path.value.copy === 'commands' && c
           <h3 id="template-start-steps" class="mb-0 text-base font-semibold text-label">
             {{ path.label }}: что сделать
           </h3>
-          <ol class="m-0 ps-5 list-decimal flex flex-col gap-1 text-label">
+          <div v-if="pathId === 'vibecode' && template.deploy" class="flex flex-wrap gap-3">
+            <B24Link :to="template.deploy.vibecode.guide" target="_blank" class="underline">Настройка Вайбкода</B24Link>
+            <B24Link :to="template.deploy.vibecode.workflow" target="_blank" class="underline">Workflow исходного шаблона</B24Link>
+          </div>
+          <p v-if="pathId === 'vibecode' && !template.deploy" class="m-0 text-description">
+            В каталоге пока нет профиля. Проверьте README и vibecode.json в основном репозитории шаблона.
+          </p>
+          <ol v-else class="m-0 ps-5 list-decimal flex flex-col gap-1 text-label">
             <li v-for="step in path.steps" :key="step">
               {{ step }}
             </li>
