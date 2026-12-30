@@ -3,6 +3,11 @@ import { z } from 'zod'
 const url = z.string().regex(/^https:\/\/github\.com\/bx-shef\/b24-ui-template-[a-z0-9-]+\/(?:blob\/main\/(?:docs\/VIBECODE\.md|vibecode\.json)|actions\/workflows\/vibecode\.yml)$/)
 const base = z.object({
   sha: z.string().regex(/^[a-f0-9]{40}$/),
+  install: z.literal('npm ci'),
+  build: z.literal('npm run build'),
+  prepare: z.literal('bash scripts/prepare-vibecode.sh').optional(),
+  port: z.literal(3000),
+  archiveRoot: z.literal('.'),
   serverEnv: z.array(z.string().regex(/^[A-Z][A-Z0-9_]*$/)),
   config: url,
   guide: url,

@@ -38,6 +38,16 @@ export async function readProfile({ site, repository, sha }, read = readPublicFi
       || start !== 'node server/index.mjs' || healthPath !== '/api/health') {
     throw new Error(`${site}: несовместимый профиль ${profile}`)
   }
+  // Only expose the known build steps, never arbitrary shell text from a template.
+  const buildSteps = workflow.jobs.build?.steps ?? []
+  const pack = buildSteps.findIndex(step => step.id === 'pack' && step.with?.profile === profile)
+  const commands = buildSteps.slice(0, pack).flatMap(step => (step.run || '').split('\n').map(line => line.trim()))
+  const install = commands.indexOf('npm ci')
+  const build = commands.indexOf('npm run build')
+  const prepare = commands.indexOf('bash scripts/prepare-vibecode.sh')
+  if (pack < 0 || install < 0 || build <= install || (directory === 'vibe-dist' ? prepare <= build : prepare !== -1)) {
+    throw new Error(`${site}: проверьте порядок сборки и упаковки Вайбкода`)
+  }
   const persistent = ['chat', 'chat-vue', 'editor'].includes(site)
   if (persistent
     ? !Array.isArray(dataDirs) || dataDirs.length !== 1 || dataDirs[0] !== `/opt/data/b24-${site}`
@@ -53,6 +63,12 @@ export async function readProfile({ site, repository, sha }, read = readPublicFi
   return {
     vibecode: {
       sha, profile, runtime, directory, healthPath,
+      install: commands[install],
+      build: commands[build],
+      ...(prepare >= 0 ? { prepare: commands[prepare] } : {}),
+      // The shared Starter Action binds port 3000 and runs tar -C <directory> .
+      port: 3000,
+      archiveRoot: '.',
       ...(start ? { start } : {}),
       serverEnv,
       ...(persistent ? { dataDirs } : {}),
