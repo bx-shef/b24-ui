@@ -12,6 +12,8 @@ type PromoModal = ComponentConfig<typeof theme, AppConfig, 'promoModal'>
 export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen' | 'portal' | 'dismissible' | 'overlayBlur'> {
   /** Accessible dialog name, also used by the default heading. */
   title: string
+  /** Compact, centered error result with a static illustration. @defaultValue 'promo' */
+  variant?: 'promo' | 'error'
   /** Maximum width of the desktop panel. @defaultValue 'md' */
   size?: 'sm' | 'md' | 'lg'
   /** Layout when characterPosition is omitted. @defaultValue 'horizontal' */
@@ -74,6 +76,7 @@ import B24Button from './Button.vue'
 
 const _props = withDefaults(defineProps<PromoModalProps>(), {
   open: undefined,
+  variant: 'promo',
   size: 'md',
   orientation: 'horizontal',
   character: true,
@@ -185,7 +188,7 @@ useResizeObserver([body, message], () => {
 })
 
 const stacked = computed(() => isDrawer.value || mobile.value)
-const position = computed(() => stacked.value ? 'top' : props.characterPosition ?? (props.orientation === 'vertical' ? 'top' : 'end'))
+const position = computed(() => stacked.value || props.variant === 'error' ? 'top' : props.characterPosition ?? (props.orientation === 'vertical' ? 'top' : 'end'))
 
 // Slot presence can change without a reactive prop change.
 function hasFooter() {
@@ -194,6 +197,7 @@ function hasFooter() {
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal || {}) })({
+  variant: props.variant,
   mobile: stacked.value,
   scrollable: isDrawer.value ? undefined : !!scrollable.value,
   size: props.size,
@@ -237,7 +241,25 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
       <div ref="root" data-slot="root" :class="b24ui.root({ class: props.b24ui?.root })" @vue:unmounted="afterLeave">
         <div v-if="props.character" inert aria-hidden="true" data-slot="character" :class="b24ui.character({ class: props.b24ui?.character })">
           <slot name="character">
-            <div data-slot="cornflowerWrapper" :class="b24ui.cornflowerWrapper({ class: props.b24ui?.cornflowerWrapper })">
+            <svg
+              v-if="props.variant === 'error'"
+              data-slot="errorIllustration"
+              class="block h-auto w-full"
+              viewBox="0 0 144 128"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="72" cy="64" r="57" fill="currentColor" opacity=".08" />
+              <circle cx="124" cy="30" r="5" fill="currentColor" opacity=".4" />
+              <circle cx="17" cy="90" r="3" fill="currentColor" opacity=".55" />
+              <g fill="none" stroke="currentColor" stroke-linecap="round">
+                <path d="M48 59 36 71a19 19 0 0 0 27 27l12-12" stroke-width="11" />
+                <path d="m69 42 12-12a19 19 0 0 1 27 27L96 69" stroke-width="11" opacity=".68" />
+                <path d="m52 75 11-11m18 0 11-11" stroke-width="10" />
+                <path d="m42 34 9 9m-2-22 9 3M30 44l9 3m54 38 9 9m-16 10 9 3m10-26 9 3" stroke-width="4" />
+              </g>
+            </svg>
+            <div v-else data-slot="cornflowerWrapper" :class="b24ui.cornflowerWrapper({ class: props.b24ui?.cornflowerWrapper })">
               <svg
                 viewBox="0 0 24 24"
                 aria-hidden="true"

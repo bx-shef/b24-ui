@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: 'Open in {name}'
       }
     },
+    chatApproval: {
+      approve: 'Approve',
+      reject: 'Reject',
+      approved: 'Approved',
+      rejected: 'Rejected',
+      expired: 'Time expired',
+      invalid: 'Review required',
+      pending: 'Pending',
+      running: 'In progress',
+      success: 'Completed',
+      error: 'Failed',
+      before: 'Before',
+      after: 'After'
+    },
+    chatFindBar: {
+      search: 'Find in conversation',
+      previous: 'Previous match',
+      next: 'Next match',
+      close: 'Close search',
+      noMatches: 'No matches'
+    },
+    copyButton: {
+      copy: 'Copy',
+      copied: 'Copied',
+      error: 'Could not copy',
+      unavailable: 'Clipboard unavailable'
+    },
+    chatAsk: {
+      custom: 'Other answer',
+      send: 'Send answer',
+      skip: 'Skip',
+      skipped: 'Skipped',
+      answered: 'Answered',
+      expired: 'Time expired'
+    },
+    chatTurn: {
+      pending: 'Waiting for a response',
+      running: 'Working',
+      completed: 'Completed',
+      stopped: 'Stopped',
+      error: 'Error',
+      tools: 'Tools: {count}'
+    },
     chatReasoning: {
       thinking: 'Thinking…',
       thought: 'Thought',
