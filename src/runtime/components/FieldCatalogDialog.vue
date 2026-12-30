@@ -131,7 +131,14 @@ function apply() {
         <p v-else-if="props.loading" role="status" data-slot="loading">Загрузка полей…</p>
         <template v-else>
           <p v-if="!results.length" role="status" data-slot="empty">{{ catalog.length ? 'Ничего не найдено' : 'Нет доступных полей' }}</p>
-          <section v-for="[title, items] in groups" :key="title" data-slot="section" tabindex="-1" class="scroll-mt-1 rounded-md focus-visible:outline-2 focus-visible:outline-(--ui-color-accent-main-primary)" :aria-label="title || 'Поля'">
+          <section
+            v-for="[title, items] in groups"
+            :key="title"
+            data-slot="section"
+            tabindex="-1"
+            class="scroll-mt-1 rounded-md focus-visible:outline-2 focus-visible:outline-(--ui-color-accent-main-primary)"
+            :aria-label="title || 'Поля'"
+          >
             <B24Checkbox
               v-if="title"
               class="mb-1 min-h-10 items-center border-b border-(--ui-color-divider-default)"
