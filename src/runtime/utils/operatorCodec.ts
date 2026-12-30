@@ -1,5 +1,5 @@
 import type { FieldSchema, FilterCondition, FilterOperator, FilterScalar, FilterValue } from '../types/filter'
-import { entityRef, validEntityRef } from './entitySelection'
+import { entityKey, entityRef, validEntityRef } from './entitySelection'
 import { periodBounds } from './filterPeriod'
 
 const numeric = ['=', '!=', '>', '<', '>=', '<=', 'between']
@@ -80,6 +80,10 @@ function check(field: FieldSchema, op: FilterOperator, value: FilterValue, local
     const many = op === 'in' || op === 'notIn'
     if (many !== Array.isArray(value)) throw new Error('Проверьте количество значений')
     const values = Array.isArray(value) ? value : [value]
+    if (many) {
+      const keys = values.map(item => item && typeof item === 'object' && 'id' in item ? entityKey(item) : item)
+      if (new Set(keys).size !== keys.length) throw new Error('Повторяющиеся значения')
+    }
     if (values.length && values.every(item => field.type === 'enum'
       ? field.options?.some(option => !option.disabled && Object.is(option.value, item))
       : item && typeof item === 'object' && 'id' in item && validEntityRef(item, field) && (!item.all || values.length === 1))) return

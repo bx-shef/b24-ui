@@ -16,6 +16,8 @@ export function conditionToken(value: FilterCondition, fields: FieldSchema[], se
       ? v.amount + ' ' + v.currency
       : String(v ?? '')
     detail = boundary(raw.from) + '–' + boundary(raw.to)
+  } else if (raw && typeof raw === 'object' && 'amount' in raw) {
+    detail = (value.operator === '=' ? '' : value.operator + ' ') + raw.amount + ' ' + raw.currency
   } else if (Array.isArray(raw)) {
     detail += ' (' + raw.length + ')'
   } else if (raw !== null && typeof raw !== 'object') {
