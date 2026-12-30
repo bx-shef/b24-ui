@@ -12,6 +12,7 @@
   ["editor-mention-menu", "editor-mention-menu-ignore-filter-example", "useLazyFetch"],
   ["editor", "editor-example", "./EditorImageUploadExtension, ./EditorLinkPopover.vue"],
   ["editor", "editor-image-upload-example", "./EditorImageUploadExtension"],
+  ["filter", "filter-workspace-example", "../../../../../../playgrounds/nuxt/app/pages/filter-source.vue"],
   ["input-menu", "input-menu-content-width-example", "useLazyFetch"],
   ["input-menu", "input-menu-countries-example", "useLazyFetch"],
   ["input-menu", "input-menu-fetch-example", "useLazyFetch"],
