@@ -13,7 +13,7 @@
  * официальную точку входа. Единственная ссылка с выбором — своя: /vibecoding/?template=<id>.
  */
 
-import { ADAPTATION_RULES, UI_PACKAGE, findTemplate, templateDemoUrl, templatePrompt, templateReadmeUrl, templateSourceUrl } from './templates'
+import { ADAPTATION_RULES, UI_PACKAGE, findTemplate, templateDemoUrl, templateDeployLines, templatePrompt, templateReadmeUrl, templateSourceUrl } from './templates'
 import type { TemplateRecord } from './templates'
 
 /** Источники BX-SHEF и официальные документы — замечания владельца от 03.12.2026 к #254. */
@@ -62,14 +62,14 @@ export const START_PATHS: readonly StartPath[] = [
   {
     id: 'vibecode',
     label: 'Битрикс24 Вайбкод',
-    description: 'Платформа Битрикс24 для приложений с AI: ключ доступа к порталу, сервер и публикация. Задачу выполняет AI-инструмент с доступом к файлам и командам.',
+    description: 'Выгрузите приложение из своего репозитория через GitHub Actions. Для адаптации шаблона скопируйте задачу агенту.',
     environment: 'Битрикс24 Вайбкод — приложение размещается на сервере платформы.',
     clone: false,
     copy: 'task',
     steps: [
-      'Откройте кабинет Вайбкод и создайте ключ по «Быстрому старту»: «для себя» или ключ авторизации, если приложение открывается внутри портала.',
-      'Скопируйте задачу и вставьте её в AI-инструмент, который работает с файлами и командами (Claude Code, Codex, Cursor).',
-      'Ключ Вайбкод передайте агенту отдельным сообщением, когда он попросит. В код и в репозиторий ключ не попадает.'
+      'Создайте свой репозиторий из шаблона. Выберите отдельный сервер STANDALONE с доступом «Только владелец». В displayName укажите полное имя своей копии, например owner/repo.',
+      'Добавьте VIBE_SERVER_ID и VIBE_API_KEY в секреты окружения vibecode-test для main. Для обоих чатов и Editor обязателен VIBE_ENV_JSON с CHAT_DATA_DIR из инструкции. Ключ в чат не отправляйте.',
+      'После успешной проверки кода в своём репозитории откройте Actions → Вайбкод → Run workflow. Выберите main. Результат откройте в карточке приложения.'
     ],
     links: [
       { label: 'Кабинет Вайбкод', to: 'https://vibecode.bitrix24.tech/dashboard' },
@@ -292,6 +292,7 @@ export function templateTask(item: TemplateRecord, options: TemplateTaskOptions 
   lines.push('', 'Правила:', ...rules.map((rule, index) => `${index + 1}. ${rule}`))
 
   lines.push('', 'Если приложение запускается в Битрикс24 Вайбкод:', ...vibecodeLines())
+  if (!path || path.id === 'vibecode') lines.push(...templateDeployLines(item))
 
   lines.push(
     '',

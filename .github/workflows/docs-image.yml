@@ -54,6 +54,8 @@ jobs:
     # `if` задачи не видит секретов — решение «есть настоящий домен» передаём выходом
     outputs:
       site_ready: ${{ steps.site.outputs.ready }}
+      catalogue_sha256: ${{ steps.catalogue.outputs.sha256 }}
+      catalogue_artifact: ${{ steps.save-catalogue.outputs.artifact-id }}
     steps:
       # Адрес из переменной или секрета приводим к виду https://домен: без пробелов и слэша на конце, строчными,
       # без схемы — добавляем https:// (в секрет часто кладут просто домен)
@@ -100,6 +102,28 @@ jobs:
       # от того, успел ли закончиться ci на том же коммите.
       - name: Audit dependencies
         run: pnpm audit --audit-level high --ignore-registry-errors
+
+      # Only the ephemeral checkout used for this image receives resolved profiles.
+      - name: Install catalogue parser
+        run: npm install --no-save --no-package-lock --ignore-scripts --prefix deploy yaml@2.9.0
+
+      - name: Resolve VibeCode profiles from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        id: catalogue
+        run: |
+          node deploy/docs/vibecode.mjs
+          echo "sha256=$(sha256sum docs/content/templates.yml | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Save catalogue for publication
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.site.outputs.ready == 'true'
+        id: save-catalogue
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-catalogue-${{ github.run_attempt }}
+          path: docs/content/templates.yml
+          retention-days: 3
+          if-no-files-found: error
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -168,6 +192,7 @@ jobs:
           out=$(mcp '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"b24-ui-search-documentation","arguments":{"query":"modal"}}}')
           grep -qF 'Allowed parameters: search, section, limit' <<<"$out" || { echo "/mcp/ неизвестный параметр не отвергнут: ${out:0:400}"; exit 1; }
           echo "/mcp/ tools/call с неизвестным параметром → ошибка"
+          node deploy/docs/vibecode.mjs --check-image
           # адрес сайта из сборки дошёл до статики
           llms=$(curl -fs localhost:3000/llms.txt)
           grep -qF "$SITE_URL" <<<"$llms" || { echo "llms.txt: нет адреса $SITE_URL"; exit 1; }
@@ -255,6 +280,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # Never re-resolve main at publish time: the templates might have changed since check.
+      - name: Require catalogue from this run
+        env:
+          ARTIFACT_ID: ${{ needs.check.outputs.catalogue_artifact }}
+        run: '[[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]'
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.check.outputs.catalogue_artifact }}
+          path: ${{ runner.temp }}/docs-catalogue
+          merge-multiple: true
+
+      - name: Verify and restore checked catalogue
+        env:
+          EXPECTED: ${{ needs.check.outputs.catalogue_sha256 }}
+        run: |
+          file="$RUNNER_TEMP/docs-catalogue/templates.yml"
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          test "$(sha256sum "$file" | cut -d' ' -f1)" = "$EXPECTED"
+          cp "$file" docs/content/templates.yml
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 

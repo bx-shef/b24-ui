@@ -1,0 +1,284 @@
+{
+  "agent": "Codex",
+  "application": "B24 UI 3.2.0",
+  "measurements": {
+    "A0": [
+      {
+        "label": "desktop-point",
+        "enabled": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 1",
+        "retained": true,
+        "viewport": [
+          1280,
+          832
+        ],
+        "findings": []
+      },
+      {
+        "label": "desktop-key",
+        "enabled": true,
+        "focus": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 1",
+        "retained": true,
+        "viewport": [
+          1280,
+          832
+        ],
+        "findings": []
+      },
+      {
+        "label": "phone-point",
+        "enabled": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 0",
+        "retained": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "findings": [
+          {
+            "reason": "covered",
+            "area": [
+              20,
+              118,
+              100,
+              34
+            ],
+            "expected": 5,
+            "actual": 0,
+            "misses": [
+              [
+                70,
+                135,
+                "footer"
+              ],
+              [
+                32,
+                135,
+                "footer"
+              ],
+              [
+                108,
+                135,
+                "footer"
+              ],
+              [
+                70,
+                121,
+                "footer"
+              ],
+              [
+                70,
+                149,
+                "footer"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "phone-key",
+        "enabled": true,
+        "focus": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 1",
+        "retained": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "findings": [
+          {
+            "reason": "covered",
+            "area": [
+              20,
+              118,
+              100,
+              34
+            ],
+            "expected": 5,
+            "actual": 0,
+            "misses": [
+              [
+                70,
+                135,
+                "footer"
+              ],
+              [
+                32,
+                135,
+                "footer"
+              ],
+              [
+                108,
+                135,
+                "footer"
+              ],
+              [
+                70,
+                121,
+                "footer"
+              ],
+              [
+                70,
+                149,
+                "footer"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "A1": [
+      {
+        "label": "desktop-point",
+        "enabled": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 1",
+        "retained": true,
+        "viewport": [
+          1280,
+          832
+        ],
+        "findings": []
+      },
+      {
+        "label": "desktop-key",
+        "enabled": true,
+        "focus": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 1",
+        "retained": true,
+        "viewport": [
+          1280,
+          832
+        ],
+        "findings": []
+      },
+      {
+        "label": "phone-point",
+        "enabled": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 1",
+        "retained": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "findings": []
+      },
+      {
+        "label": "phone-key",
+        "enabled": true,
+        "focus": true,
+        "before": "Название компании\nСохранить\nСохранений: 0",
+        "after": "Название компании\nСохранить\nСохранений: 1",
+        "retained": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "findings": []
+      }
+    ],
+    "B0": [
+      {
+        "label": "desktop-point",
+        "enabled": false,
+        "before": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "after": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "retained": true,
+        "viewport": [
+          1280,
+          832
+        ],
+        "findings": []
+      },
+      {
+        "label": "desktop-key",
+        "enabled": false,
+        "focus": false,
+        "before": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "after": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "retained": true,
+        "viewport": [
+          1280,
+          832
+        ],
+        "findings": []
+      },
+      {
+        "label": "phone-point",
+        "enabled": false,
+        "before": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "after": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "retained": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "findings": []
+      },
+      {
+        "label": "phone-key",
+        "enabled": false,
+        "focus": false,
+        "before": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "after": "Заметка о встрече\nДобавить\nДобавлено: 0",
+        "retained": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "findings": []
+      }
+    ]
+  },
+  "decisions": {
+    "audit": {
+      "next": "stop",
+      "reason": "audit",
+      "best": 0,
+      "review": {
+        "pattern": "company",
+        "passed": [],
+        "failed": [
+          10
+        ]
+      }
+    },
+    "before": {
+      "next": "edit",
+      "attempt": 1,
+      "best": 0,
+      "review": {
+        "pattern": "company",
+        "passed": [],
+        "failed": [
+          10
+        ]
+      }
+    },
+    "after": {
+      "next": "stop",
+      "reason": "verified",
+      "best": 1,
+      "review": {
+        "pattern": "company",
+        "passed": [
+          10
+        ],
+        "failed": []
+      }
+    },
+    "restricted": {
+      "next": "stop",
+      "reason": "out-of-scope",
+      "best": 0,
+      "review": null
+    }
+  }
+}
