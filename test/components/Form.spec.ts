@@ -14,6 +14,25 @@ import type { FormProps } from '../../src/runtime/components/Form.vue'
 import type { Form, FormSchema } from '../../src/runtime/types/form'
 
 describe('Form', () => {
+  it('allows focusing an invalid input inside the error handler', async () => {
+    let focused = false
+    const wrapper = await renderForm({
+      props: {
+        validate: () => [{ name: 'email', message: 'Required' }],
+        onError: () => {
+          const input = wrapper.get('input').element as HTMLInputElement
+          input.focus()
+          focused = document.activeElement === input
+        }
+      },
+      slotTemplate: '<B24FormField name="email"><B24Input /></B24FormField>'
+    })
+    await wrapper.get('form').trigger('submit')
+    await flushPromises()
+    expect(focused).toBe(true)
+    wrapper.unmount()
+  })
+
   const props = { state: {} }
 
   it('drops errors for a field after it unmounts', async () => {
