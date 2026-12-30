@@ -68,7 +68,7 @@ export const START_PATHS: readonly StartPath[] = [
     copy: 'task',
     steps: [
       'Создайте свой репозиторий из шаблона. Выберите отдельный сервер STANDALONE с доступом «Только владелец». В displayName укажите полное имя своей копии, например owner/repo.',
-      'Добавьте VIBE_SERVER_ID и VIBE_API_KEY в секреты окружения vibecode-test для main. Если нужно, задайте VIBE_ENV_JSON по инструкции. Ключ в чат не отправляйте.',
+      'Добавьте VIBE_SERVER_ID и VIBE_API_KEY в секреты окружения vibecode-test для main. Для обоих чатов и Editor обязателен VIBE_ENV_JSON с CHAT_DATA_DIR из инструкции. Ключ в чат не отправляйте.',
       'После успешной проверки кода в своём репозитории откройте Actions → Вайбкод → Run workflow. Выберите main. Результат откройте в карточке приложения.'
     ],
     links: [
