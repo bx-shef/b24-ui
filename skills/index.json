@@ -35,6 +35,7 @@
         "references/report-template.md",
         "references/source-picker.md",
         "scripts/cycle.mjs",
+        "scripts/edit.mjs",
         "scripts/picker.mjs",
         "scripts/scan.mjs"
       ]

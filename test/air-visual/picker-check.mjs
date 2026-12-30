@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { chromium } from 'playwright-core'
 import { pickButton, guardNavigation } from '../../skills/b24-ui-design-review/scripts/picker.mjs'
 
+const editing = process.argv.includes('--edit')
 const session = randomBytes(16).toString('hex')
 process.env.B24_PICK_SESSION = session
 const kind = process.argv[2]
@@ -58,6 +59,7 @@ const title = 'Переменная'
 <style>
 main { display:grid; gap:12px; width:min(300px,90%); margin:30px auto }
 </style>`)
+if (editing) write('app/app.vue', (await import('./edit-check.mjs')).form)
 write('app/Detail.vue', `<script setup>
 defineEmits(['save'])
 </script>
@@ -105,30 +107,35 @@ try {
   for (const mobile of [false, true]) {
     const page = await browser.newPage({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 832 }, hasTouch: mobile, isMobile: mobile })
     page.on('pageerror', e => console.error(e.message))
-    await guardNavigation(page)
+    if (!editing) await guardNavigation(page)
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 })
     await page.waitForFunction(() => document.querySelector('main output') && document.querySelector('#__nuxt,#app')?.__vue_app__, null, { timeout: 50000 })
     await page.evaluate(() => document.fonts.ready.then(() => true))
     const buttons = page.locator('main button')
+    if (editing) {
+      const { checkEdit } = await import('./edit-check.mjs')
+      evidence.push(await checkEdit({ root, page, mobile, path, read, write, pick }))
+      continue
+    }
     console.log('buttons', await buttons.count(), 'markers', await page.locator('[data-b24-pick]').count())
     assert.equal(await buttons.count(), 9)
     const output = page.locator('main output')
     await buttons.first().click()
     assert.equal(await output.textContent(), '0')
-    async function pick(index) {
-      await buttons.nth(index).scrollIntoViewIfNeeded()
-      const box = await buttons.nth(index).boundingBox()
+    async function pick(index, controls = buttons, expected = '0') {
+      await controls.nth(index).scrollIntoViewIfNeeded()
+      const box = await controls.nth(index).boundingBox()
       const pending = pickButton(page, { root, timeout: 8000 })
       await page.getByText('Выберите кнопку', { exact: false }).waitFor()
       const xy = [box.x + box.width / 2, box.y + box.height / 2]
-      if (index === 1) {
+      if (!editing && index === 1) {
         if (!mobile) await page.mouse.move(...xy)
         await page.screenshot({ path: path(mobile ? 'phone.png' : 'desktop.png') })
       }
       if (mobile) await page.touchscreen.tap(...xy)
       else await page.mouse.click(...xy)
       const result = await pending
-      assert.equal(await output.textContent(), '0')
+      assert.equal(await page.locator('main output').textContent(), expected)
       return result
     }
     const first = await pick(0)
@@ -158,6 +165,7 @@ try {
     evidence.push({ mobile, first, second, refusals, afterSelection: 0, afterOrdinaryClick: 1 })
     await page.close()
   }
+  if (editing && process.env.VSCODE_BIN) (await import('./edit-vscode.mjs')).testEditor(root, url)
 } finally {
   dev.kill('SIGTERM')
   await browser?.close()
