@@ -16,6 +16,7 @@
  */
 @source "../../..";
 @source "../../../../src";
+@source "../../../../playgrounds/nuxt/app/pages/filter-source.vue";
 @source "../../../content/**/*";
 
 @theme static {

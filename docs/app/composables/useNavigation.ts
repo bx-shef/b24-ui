@@ -27,6 +27,11 @@ const categories = {
       icon: 'i-bx24-outline-bulleted-list'
     },
     {
+      id: 'filter',
+      title: 'Фильтрация',
+      icon: 'i-bx24-outline-bulleted-list'
+    },
+    {
       id: 'navigation',
       title: 'Навигация',
       icon: 'i-bx24-outline-link'

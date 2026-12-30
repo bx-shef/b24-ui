@@ -12,6 +12,7 @@ import { mockRest, matchingIds, displayTitle } from '../qa590/mock.mjs'
 import { useRoute } from 'vue-router'
 
 const props = defineProps<{
+  embedded?: boolean
   explicitViews?: Record<string, ViewState>
   initialViews?: Record<string, ViewState>
 }>()
@@ -749,7 +750,7 @@ function move(delta: number, last = false) {
         </label>
       </footer>
     </template>
-    <div v-if="route.query.qa" class="space-y-2 border-t border-muted p-3">
+    <div v-if="!props.embedded && route.query.qa" class="space-y-2 border-t border-muted p-3">
       <p class="text-sm text-description">
         Поиск по словам. Личные фильтры сохраняются в этом браузере.
       </p>
