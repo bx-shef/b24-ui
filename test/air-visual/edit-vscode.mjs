@@ -74,7 +74,7 @@ export async function run(vscode, root, url, report) {
   }
 }
 
-export function testEditor(root, url) {
+export function testEditor(root, url, moduleUrl = import.meta.url, timeout = 150000) {
   const tmp = mkdtempSync(join(tmpdir(), 'air-editor-'))
   const ext = join(tmp, 'extension')
   mkdirSync(ext)
@@ -82,12 +82,12 @@ export function testEditor(root, url) {
   const entry = join(ext, 'index.cjs')
   const report = join(root, 'editor.json')
   const args = JSON.stringify([root, url, report])
-  writeFileSync(entry, `exports.run = async () => (await import(${JSON.stringify(import.meta.url)})).run(require('vscode'), ...${args})`)
+  writeFileSync(entry, `exports.run = async () => (await import(${JSON.stringify(moduleUrl)})).run(require('vscode'), ...${args})`)
   const result = spawnSync(process.env.VSCODE_BIN, [
     '--disable-extensions', '--disable-telemetry', '--disable-gpu', '--skip-welcome', '--skip-release-notes',
     '--user-data-dir=' + join(tmp, 'profile'), '--extensions-dir=' + join(tmp, 'extensions'),
     '--extensionDevelopmentPath=' + ext, '--extensionTestsPath=' + entry
-  ], { stdio: 'inherit', timeout: 150000 })
+  ], { stdio: 'inherit', timeout })
   assert.equal(result.status, 0)
   console.log(readFileSync(report, 'utf8'))
 }

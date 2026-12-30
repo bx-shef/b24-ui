@@ -79,6 +79,24 @@ for (const body of [
   '<B24App is="vue:Custom">' + card + '</B24App>'
 ]) assert.equal(checkSlot(body).status, 'refused', body)
 assert.equal(checkSlot(modal, '<script setup>import B24Modal from "./Other.vue"</script>').status, 'refused')
+const field = '<B24FormField label="Фирма"><B24Input v-model="name" placeholder="Название" /></B24FormField>'
+const pair = '<template><B24Form :state="draft">' + field + '</B24Form></template>'
+const pairIds = transform(pair)
+assert.deepEqual(pairIds.map(id => resolvePick(id, root).attribute), ['label', 'placeholder'])
+assert.equal(resolvePick(pairIds[1], root, 'Другое').status, 'refused')
+for (const unsupported of [
+  field.replace('label=', ':label='),
+  field.replace('placeholder=', ':placeholder='),
+  field.replace('v-model=', 'v-bind="attrs" v-model='),
+  field.replace('v-model=', 'aria-label="Другое" v-model='),
+  field.replace('v-model=', 'v-for="n of names" v-model='),
+  field.replace('</B24FormField>', '<B24Input /></B24FormField>'),
+  field.replace('</B24FormField>', '<template #label>Нет</template></B24FormField>'),
+  '<Widget>' + field + '</Widget>',
+  '<div v-for="item in rows">' + field + '</div>'
+]) assert.deepEqual(transform('<template><div>' + unsupported + '</div></template>'), [])
+assert.deepEqual(transform('<script setup>import B24Input from "./Other.vue"</script>' + pair), [])
+assert.deepEqual(transform('<template>' + field + '</template>'), [])
 transform(source)
 process.env.B24_PICK_SESSION = randomBytes(16).toString('hex')
 assert.equal(resolvePick(b, root).reason, 'unknown-file')
