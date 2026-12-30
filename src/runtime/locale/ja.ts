@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: '{name} で開く'
       }
     },
+    chatApproval: {
+      approve: '承認',
+      reject: '拒否',
+      approved: '承認済み',
+      rejected: '拒否済み',
+      expired: '時間切れ',
+      invalid: '要確認',
+      pending: '待機中',
+      running: '実行中',
+      success: '完了',
+      error: '失敗',
+      before: '変更前',
+      after: '変更後'
+    },
+    chatFindBar: {
+      search: '会話内を検索',
+      previous: '前の一致',
+      next: '次の一致',
+      close: '検索を閉じる',
+      noMatches: '一致なし'
+    },
+    copyButton: {
+      copy: 'コピー',
+      copied: 'コピーしました',
+      error: 'コピーできませんでした',
+      unavailable: 'クリップボードを利用できません'
+    },
+    chatAsk: {
+      custom: 'その他の回答',
+      send: '回答を送信',
+      skip: 'スキップ',
+      skipped: 'スキップ済み',
+      answered: '回答済み',
+      expired: '時間切れ'
+    },
+    chatTurn: {
+      pending: '応答待ち',
+      running: '処理中',
+      completed: '完了',
+      stopped: '停止',
+      error: 'エラー',
+      tools: 'ツール数: {count}'
+    },
     chatReasoning: {
       thinking: '思考中…',
       thought: '思考完了',
