@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { join, relative, isAbsolute, sep } from 'node:path'
-import { choose, inspect, resolvePick, takeSelection } from './picker.mjs'
+import { choose, inspect, matchesOutlet, resolvePick, takeSelection } from './picker.mjs'
 
 const refuse = reason => ({ status: 'refused', reason })
 
@@ -20,6 +20,7 @@ async function checkCurrent({ root, page, id, label }, selection) {
     nodes.length === 1 && !nodes[0].hasAttribute('data-b24-pick-inherited')
     && nodes[0].querySelector('[data-slot="labelInner"]')?.textContent)
   if (matches !== label) return refuse('changed-dom')
+  if (!await matchesOutlet(page, id, selection.scope)) return refuse('outlet')
   const target = resolvePick(id, root, matches)
   if (target.status !== 'selected') return target
   if (Object.keys(selection).some(key => target[key] !== selection[key])) return refuse('stale')

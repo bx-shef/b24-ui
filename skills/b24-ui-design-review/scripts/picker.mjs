@@ -28,12 +28,27 @@ export function inspect(root, file, source) {
   const revision = createHash('sha256').update(source).digest('hex')
   const prefix = token(file)
   const targets = []
-  function visit(node, inherited, top) {
+  // Restrict slot expansion to library auto-imports in trusted projects.
+  const shadowed = [descriptor.script, descriptor.scriptSetup].some(block =>
+    block && (block.src || /\bB24(?:Modal|PageCard|Form|Button|App)\b/.test(block.content)))
+  // Only these exact chains have a single, reviewed outlet. Never clear an
+  // ancestor refusal when entering a nested component.
+  function visit(node, inherited, top, scope) {
     if (node.type !== 1) return
     const directives = node.props.filter(p => p.type === 7)
     let reason = inherited
+    if (node.props.some(p => (p.type === 6 && ['as', 'is'].includes(p.name))
+      || (p.type === 7 && p.name === 'bind' && ['as', 'is'].includes(p.arg?.content)))) reason ||= 'dynamic'
+    if (scope && shadowed) reason ||= 'unsupported'
     if (directives.some(d => d.name === 'for')) reason = 'v-for'
-    if (directives.some(d => d.name === 'slot') || node.tag === 'slot') reason = 'slot'
+    const slot = directives.find(d => d.name === 'slot')
+    const footer = scope === 'modal' && node.tag === 'template' && node.props.length === 1
+      && slot?.arg?.isStatic && slot.arg.content === 'footer' && !slot.exp && ['#footer', 'v-slot:footer'].includes(slot.loc.source)
+    if ((slot && !footer) || node.tag === 'slot') reason ||= 'slot'
+    if (scope === 'modal' && !footer) reason ||= 'slot'
+    if (scope === 'footer' && node.tag !== 'B24Button') reason ||= 'slot'
+    if (scope === 'form' && node.tag !== 'B24PageCard') reason ||= 'slot'
+    if (scope === 'card' && node.tag !== 'B24Button') reason ||= 'slot'
     if (directives.some(d => ['once', 'memo', 'pre'].includes(d.name))) reason = 'unsupported'
     if (node.tag === 'B24Button') {
       const labels = node.props.filter(p => p.type === 6 && p.name === 'label')
@@ -48,16 +63,21 @@ export function inspect(root, file, source) {
         ? refused(reason)
         : {
             status: 'selected', file, revision, attribute: 'label',
+            ...(scope ? { scope } : {}),
             start: value.loc.start.offset, end: value.loc.end.offset,
             line: value.loc.start.line, column: value.loc.start.column
           }
       targets.push({ id, offset, result, label: value?.content, top })
       reason = 'slot'
     }
-    // B24App is the single application shell. Unknown components may
-    // project or repeat their implicit default slot.
-    if (node.tagType === 1 && node.tag !== 'B24App') reason = 'slot'
-    for (const child of node.children) visit(child, reason, top && node.tag === 'template')
+    let childScope
+    if (footer) childScope = 'footer'
+    else if (node.tag === 'B24Modal') childScope = 'modal'
+    else if (node.tag === 'B24Form') childScope = 'form'
+    else if (node.tag === 'B24PageCard' && scope === 'form') childScope = 'card'
+    else if (node.tagType === 1 && node.tag !== 'B24App') reason ||= 'slot'
+    if (childScope && !footer && directives.some(d => d.name === 'bind' && (!d.arg?.isStatic || ['is', 'as'].includes(d.arg.content)))) reason ||= 'dynamic'
+    for (const child of node.children) visit(child, reason, top && node.tag === 'template', childScope)
   }
   for (const node of template.ast.children) visit(node, undefined, true)
   return targets
@@ -147,6 +167,17 @@ export async function guardNavigation(page) {
   }, events)
 }
 
+// Recheck the actual outlet in the same browser page at selection and commit.
+export function matchesOutlet(page, id, scope) {
+  if (!scope) return true
+  return page.locator('[data-b24-pick="' + id + '"]').evaluateAll(([el, other], scope) => {
+    if (!el || other || el.querySelectorAll('[data-slot="labelInner"]').length !== 1) return false
+    if (scope === 'footer') return !!el.closest('[data-slot="footer"]')?.closest('[role="dialog"],[role="alertdialog"],dialog')
+    if (scope === 'card') return !!el.closest('[data-slot="container"]')?.closest('form')
+    return false
+  }, scope)
+}
+
 const live = new WeakMap()
 
 // Serialized coordinates are evidence only, never authority for an edit.
@@ -217,6 +248,7 @@ export async function pickButton(page, { root = process.cwd(), timeout = 60000 }
   const result = resolvePick(pick.id, root, pick.label ?? null)
   if (result.status !== 'selected') return result
   if (!pick.unique) return refused('multiple-instances')
+  if (!await matchesOutlet(page, pick.id, result.scope)) return refused('outlet')
   live.set(result, { root: realpathSync(root), page, id: pick.id, label: pick.label })
   return Object.freeze(result)
 }
