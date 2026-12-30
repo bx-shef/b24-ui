@@ -11,6 +11,11 @@ export function conditionToken(value: FilterCondition, fields: FieldSchema[], se
   if (raw && typeof raw === 'object' && 'period' in raw) {
     const caption = periods[raw.period as keyof typeof periods] ?? 'Период'
     detail = [caption.replace('N', String(raw.n ?? 'N')), raw.month, raw.quarter, raw.year, raw.start, raw.end].filter(Boolean).join(' ')
+  } else if (raw && typeof raw === 'object' && 'from' in raw) {
+    const boundary = (v: typeof raw.from) => v && typeof v === 'object' && 'amount' in v
+      ? v.amount + ' ' + v.currency
+      : String(v ?? '')
+    detail = boundary(raw.from) + '–' + boundary(raw.to)
   } else if (Array.isArray(raw)) {
     detail += ' (' + raw.length + ')'
   } else if (raw !== null && typeof raw !== 'object') {
@@ -29,8 +34,24 @@ export function buildFilterSummary(snapshot: Pick<FilterSnapshot, 'applied' | 'p
     const id = snapshot.presetId
     tokens.push({ kind: 'preset', id, label: preset?.id === id ? preset.name : id })
   }
-  for (const item of snapshot.applied.conditions) {
-    if ('field' in item) tokens.push(conditionToken(item, fields, item.field === searchField))
+  const { logic, conditions } = snapshot.applied
+  const counts = new Map<FieldKey, number>()
+  for (const item of conditions) {
+    if ('field' in item) counts.set(item.field, (counts.get(item.field) ?? 0) + 1)
+  }
+  function describe(item: FilterExpression): string {
+    if ('field' in item) return conditionToken(item, fields, false).label
+    const glue = item.logic === 'and' ? ' И ' : ' ИЛИ '
+    return '(' + item.conditions.map(describe).join(glue) + ')'
+  }
+  for (const [index, item] of conditions.entries()) {
+    if (!index && snapshot.presetId) continue
+    const token: FilterToken = 'field' in item
+      ? conditionToken(item, fields, item.field === searchField)
+      : { id: 'group:' + index, kind: 'condition', label: describe(item) }
+    if (token.field && counts.get(token.field)! > 1) token.id = 'condition:' + index
+    if (logic === 'or' && conditions.length > 1) token.label = 'ИЛИ ' + token.label
+    tokens.push(token)
   }
   return { tokens }
 }

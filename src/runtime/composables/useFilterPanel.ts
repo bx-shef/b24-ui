@@ -1,7 +1,7 @@
 import { computed, onScopeDispose, ref, toRaw, watch } from 'vue'
 import { isEqual } from 'ohash/utils'
 import type { FieldKey, FieldSchema, FilterCondition, FilterOperator, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
-import { conditionToken, snapshotChecks } from '../utils/filterSnapshot'
+import { buildFilterSummary, snapshotChecks } from '../utils/filterSnapshot'
 
 // Filter snapshots contain only JSON data. Copy through reactive proxies too.
 function copy<T>(value: T): T {
@@ -28,6 +28,7 @@ export function useFilterPanel(props: {
   fields: FieldSchema[]
   inlinePreset?: boolean
   searchDelay?: number | false
+  searchable?: boolean
   searchField?: FieldKey
   searchOperator?: FilterOperator
   /** Validate schema-declared operations outside the built-in editor registry. */
@@ -51,6 +52,40 @@ export function useFilterPanel(props: {
   const available = computed(() => props.fields.filter(f => !f.disabled && f.capabilities.filterable && f.permissions.filterable))
   const { validFields, allowed, validSnapshot } = snapshotChecks(() => available.value, props)
   const invalid = computed(() => !validSnapshot(draft.value) || Object.values(errors.value).some(Boolean))
+  // Keep one chip per root expression in the same order as the tree. The preset
+  // represents its entire first group. Preserve unique, host-supplied field labels.
+  function describe(snapshot: FilterSnapshot) {
+    const preset = props.presets?.find(item => item.id === snapshot.presetId) ?? props.persistedPreset
+    const result = buildFilterSummary(snapshot, props.fields, preset, props.searchField)
+    const custom = new Map<FieldKey, FilterToken>()
+    for (const token of snapshot.summary.tokens) {
+      if (token.kind === 'preset' && token.id === snapshot.presetId && preset?.id !== token.id) result.tokens[0] = token
+      if (token.field && token.kind !== 'preset' && token.id !== 'field:' + token.field && !token.id.startsWith('condition:')) {
+        custom.set(token.field, token)
+      }
+    }
+    const used = new Set(result.tokens.map(t => t.id))
+    for (const [i, token] of result.tokens.entries()) {
+      if (!token.field || token.id !== 'field:' + token.field) continue
+      const saved = custom.get(token.field)
+      if (saved && !used.has(saved.id)) {
+        result.tokens[i] = { ...token, id: saved.id, label: snapshot.applied.logic === 'or' && result.tokens.length > 1 && !saved.label.startsWith('ИЛИ ') ? 'ИЛИ ' + saved.label : saved.label }
+        used.add(saved.id)
+      }
+    }
+    return result
+  }
+  function display(snapshot: FilterSnapshot) {
+    const result = describe(snapshot)
+    if (props.searchable === false && snapshot.search) {
+      let id = 'text'
+      while (result.tokens.some(token => token.id === id)) id += ':'
+      result.tokens.push({ id, kind: 'search', label: 'Поиск: ' + snapshot.search })
+    }
+    return result
+  }
+  const summary = computed(() => display(applied.value))
+  const draftSummary = computed(() => display(draft.value))
   let timer: ReturnType<typeof setTimeout> | undefined
   let pendingSearch: FilterSnapshot | undefined
   function stopSearch() {
@@ -79,7 +114,10 @@ export function useFilterPanel(props: {
     layout.value = undefined
     if (!ownSearch) cancel('external')
   })
-  watch(() => [props.disabled, props.loading, props.error, props.searchDelay, props.searchField, props.searchOperator], stopSearch)
+  watch(() => [props.disabled, props.loading, props.error, props.searchDelay, props.searchable, props.searchField, props.searchOperator], stopSearch)
+  watch(() => props.searchable, (enabled) => {
+    if (enabled === false && !props.searchField) writeSearch(draft.value, applied.value.search ?? '')
+  })
   let submitting = false
   function commitBlocked() {
     return submitting || !!(props.disabled || props.loading || props.error)
@@ -90,7 +128,9 @@ export function useFilterPanel(props: {
   function submit(action: Action) {
     stopSearch()
     if (commitBlocked() || invalid.value) return
-    dispatch(copy(draft.value), action)
+    const snapshot = copy(draft.value)
+    if (!snapshot.summary.tokens.length) snapshot.summary = describe(snapshot)
+    dispatch(snapshot, action)
   }
   function dispatch(snapshot: FilterSnapshot, action: Action, automatic = false) {
     // Host listeners can call apply/reset synchronously, even from before-apply.
@@ -157,12 +197,22 @@ export function useFilterPanel(props: {
   function extendFilter(conditions: FilterCondition[]) {
     if (commitBlocked() || !Array.isArray(conditions) || !conditions.every(item => allowed(item) && !('conditions' in item))) return false
     stopSearch()
-    for (const item of conditions) update(item.field, item, item.field === props.searchField)
+    for (const item of conditions) {
+      const group = draft.value.applied.conditions
+      const index = group.findIndex(c => 'field' in c && c.field === item.field && c.operator === item.operator)
+      if (index >= 0) group[index] = copy(item)
+      else group.push(copy(item))
+      draft.value.summary.tokens = draft.value.summary.tokens.filter(token => token.field !== item.field)
+    }
+    draft.value.summary = describe(draft.value)
     return true
   }
   function setValues(snapshot: FilterSnapshot) {
     if (commitBlocked() || !validSnapshot(snapshot)) return false
     replace(snapshot)
+    if (snapshot.applied.logic === 'or' || snapshot.applied.conditions.length > 1 || snapshot.applied.conditions.some(c => 'conditions' in c)) {
+      draft.value.summary = describe(draft.value)
+    }
     return true
   }
   function editablePreset(snapshot: FilterSnapshot): FilterCondition[] {
@@ -177,28 +227,26 @@ export function useFilterPanel(props: {
     return snapshot.applied.conditions.find((c): c is FilterCondition => 'field' in c && c.field === key)
       ?? editablePreset(snapshot).find(c => c.field === key)
   }
-  function removeField(snapshot: FilterSnapshot, key: FieldKey) {
-    const index = snapshot.applied.conditions.findIndex(c => 'field' in c && c.field === key)
-    if (index !== -1) snapshot.applied.conditions.splice(index, 1)
-    snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.field !== key)
+  function update(key: FieldKey, value?: FilterCondition) {
+    updateSnapshot(draft.value, key, value)
   }
-  function update(key: FieldKey, value?: FilterCondition, search = false) {
-    updateSnapshot(draft.value, key, value, search)
-  }
-  function updateSnapshot(snapshot: FilterSnapshot, key: FieldKey, value?: FilterCondition, search = false) {
+  function updateSnapshot(snapshot: FilterSnapshot, key: FieldKey, value?: FilterCondition) {
     if (value && value.field !== key) return
     const inherited = editablePreset(snapshot)
-    if (inherited.some(c => c.field === key)) {
+    if (!snapshot.applied.conditions.some(c => 'field' in c && c.field === key) && inherited.some(c => c.field === key)) {
       if (commitBlocked()) return
       removePreset(snapshot)
-      for (const inheritedCondition of inherited) {
-        if (inheritedCondition.field !== key && !condition(inheritedCondition.field, snapshot)) updateSnapshot(snapshot, inheritedCondition.field, inheritedCondition)
-      }
+      // An added upper bound must not erase an inherited lower bound on another field.
+      snapshot.applied.conditions.unshift(...copy(inherited.filter(item => item.field !== key)))
     }
-    removeField(snapshot, key)
-    if (!value) return
-    snapshot.applied.conditions.push(copy(value))
-    snapshot.summary.tokens.push(conditionToken(value, props.fields, search))
+    const group = snapshot.applied.conditions
+    let index = group.findIndex(c => 'field' in c && c.field === key && c.operator === value?.operator)
+    if (index < 0) index = group.findIndex(c => 'field' in c && c.field === key)
+    if (index >= 0) group.splice(index, 1, ...(value ? [copy(value)] : []))
+    else if (value) group.push(copy(value))
+    if (!group.length) snapshot.applied.logic = 'and'
+    snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.field !== key)
+    snapshot.summary = describe(snapshot)
   }
   function searchText(snapshot: FilterSnapshot) {
     return props.searchField ? String(condition(props.searchField, snapshot)?.value ?? '') : snapshot.search ?? ''
@@ -206,7 +254,9 @@ export function useFilterPanel(props: {
   function writeSearch(snapshot: FilterSnapshot, text: string) {
     const field = props.searchField
     if (field) {
-      updateSnapshot(snapshot, field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined, true)
+      const legacy = !snapshot.summary.tokens.length && snapshot.applied.conditions.length > 0
+      updateSnapshot(snapshot, field, text ? { field, operator: props.searchOperator ?? 'contains', value: text } : undefined)
+      if (legacy) snapshot.summary.tokens.sort((a, b) => Number(b.kind === 'search') - Number(a.kind === 'search'))
     } else if (text) snapshot.search = text
     else delete snapshot.search
   }
@@ -216,6 +266,7 @@ export function useFilterPanel(props: {
   })
   function inputSearch(text: string) {
     stopSearch()
+    if (props.searchable === false) return
     search.value = text
     scheduleSearch(text)
     events.searchInput?.(text)
@@ -225,7 +276,7 @@ export function useFilterPanel(props: {
     if (delay === false || commitBlocked()) return
     timer = setTimeout(() => {
       timer = undefined
-      if (commitBlocked() || search.value !== text) return
+      if (props.searchable === false || commitBlocked() || search.value !== text) return
       // Typing should not commit unfinished field edits, including in field search mode.
       if (text === searchText(applied.value)) return
       const snapshot = copy(applied.value)
@@ -243,7 +294,7 @@ export function useFilterPanel(props: {
     if (!snapshot.presetId || snapshot.applied.logic !== 'and' || !first || !('conditions' in first)) return
     snapshot.applied.conditions.shift()
     delete snapshot.presetId
-    snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
+    snapshot.summary = describe(snapshot)
   }
   function remove(selection: FilterToken | FilterToken[]) {
     if (commitBlocked()) return
@@ -251,19 +302,21 @@ export function useFilterPanel(props: {
     const snapshot = copy(applied.value)
     const tokens = Array.isArray(selection) ? selection : [selection]
     if (!tokens.length) return
+    const current = display(snapshot).tokens
+    const removed = new Set<number>()
     for (const token of tokens) {
-      if (token.kind === 'preset') {
-        if (snapshot.presetId !== token.id) return
-        if (!snapshot.applied.conditions[0] || !('conditions' in snapshot.applied.conditions[0])) return
-        snapshot.applied.conditions.shift()
-        delete snapshot.presetId
-        snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.kind !== 'preset')
-      } else if (token.field) removeField(snapshot, token.field)
-      else return
+      const index = current.findIndex(item => isEqual(token, item))
+      if (index < 0 || removed.has(index)) return
+      removed.add(index)
+      if (token.kind === 'preset') delete snapshot.presetId
+      if (token.kind === 'search' && !token.field) delete snapshot.search
     }
+    snapshot.applied.conditions = snapshot.applied.conditions.filter((_, index) => !removed.has(index))
+    if (!snapshot.applied.conditions.length) snapshot.applied.logic = 'and'
+    snapshot.summary = describe(snapshot)
     if (!validSnapshot(snapshot)) return
     replace(snapshot)
     apply()
   }
-  return { getValues: () => copy(draft.value), setValues, reset, setPreset, extendFilter, open, applied, persistedPreset, draft, search, inputSearch, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }
+  return { summary, draftSummary, getValues: () => copy(draft.value), setValues, reset, setPreset, extendFilter, open, applied, persistedPreset, draft, search, inputSearch, visibleFields, generation, errors, available, invalid, replace, cancel, apply, clear, resetValues, setFields, restoreFields, move, select, detachPreset, condition, update, remove }
 }
