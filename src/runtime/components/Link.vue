@@ -9,10 +9,11 @@ import type { ComponentConfig } from '../types/tv'
 type Link = ComponentConfig<typeof theme, AppConfig, 'link'>
 
 interface NuxtLinkProps extends Omit<RouterLinkProps, 'to'> {
+  // Keep Vue's LooseRequired<T> from cross-multiplying the typed route union (TS2590).
   /**
    * Route Location the link should navigate to when clicked on.
    */
-  to?: RouteLocationRaw
+  to?: NoInfer<RouteLocationRaw>
   /**
    * An alias for `to`. If used with `to`, `href` will be ignored
    */
