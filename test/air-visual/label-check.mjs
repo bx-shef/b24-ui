@@ -12,6 +12,14 @@ try {
     await page.setContent('<!doctype html>' + html)
     assert.deepEqual(await measureLabel(page.locator('button'), 'create', expected), { id: 'create', status }, html)
   }
+  const narrow = '<style>button{font:16px monospace;width:5.2ch;word-break:break-all;padding:0;border:0}</style>'
+  await check(narrow + '<button>Отмена</button>', 'split-word', 'Отмена')
+  await check(narrow + '<button><span>Отмен</span>а</button>', 'split-word', 'Отмена')
+  await check('<button style="width:12ch;font:16px monospace">Создать приложение</button>', 'readable')
+  await check('<button>Создать <b>прило</b>жение</button>', 'readable')
+  await check('<button>S<sup style="font-size:1em;position:relative;top:-12px">ave</sup></button>', 'readable', 'Save')
+  await check('<button style="font:16px/10px monospace;width:5.2ch;word-break:break-all;padding:8px 0;border:0">Отмена</button>', 'split-word', 'Отмена')
+  await check('<button><span style="display:block;text-align:left">От</span><span style="display:block;padding-left:40px">мена</span></button>', 'split-word', 'Отмена')
   await check('', 'unknown')
   await check(button + button, 'unknown')
   await check(button, 'mismatch', 'Создать')

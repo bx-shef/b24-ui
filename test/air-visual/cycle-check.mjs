@@ -9,7 +9,8 @@ import { buildAir } from '../../docs/utils/buildAir.ts'
 import { decide, reviewArguments } from '../../skills/b24-ui-design-review/scripts/cycle.mjs'
 
 const labels = (status = 'readable') => ({ desktop: [{ id: 'save', status: 'readable' }], phone: [{ id: 'save', status }] })
-const ok = { labels: labels(), build: true, types: true, desktop: true, phone: true, actions: true, state: true, visual: true }
+const icons = (status = 'visible') => ({ desktop: [{ id: 'plus', status: 'visible' }], phone: [{ id: 'plus', status }] })
+const ok = { icons: icons(), labels: labels(), build: true, types: true, desktop: true, phone: true, actions: true, state: true, visual: true }
 const run = (...failures) => ({ ...ok, failures })
 const base = run('tap', 'caption', 'focus')
 const input = { mode: 'repair', allowed: true, unchanged: true, runs: [base] }
@@ -29,6 +30,18 @@ for (const key of Object.keys(ok)) {
   assert.deepEqual(decide({ ...input, runs: [base, { ...run(), [key]: false }] }), { next: 'stop', reason: 'incomplete', best: 0 })
 }
 
+const none = { ...run(), icons: { desktop: [], phone: [] } }
+assert.equal(decide({ ...input, runs: [none] }).reason, 'verified')
+assert.equal(decide({ ...input, runs: [{ ...run(), labels: labels('split-word') }] }).next, 'edit')
+for (const status of ['missing', 'empty', 'hidden']) {
+  const broken = { ...run(), icons: icons(status) }
+  assert.equal(decide({ ...input, runs: [broken] }).next, 'edit')
+  assert.equal(decide({ ...input, runs: [broken, none] }).reason, 'incomplete')
+  assert.equal(decide({ ...input, runs: [broken, run()] }).reason, 'verified')
+}
+for (const invalid of [undefined, icons('unknown'), { ...icons(), desktop: [] }, { ...icons(), phone: [] }]) {
+  assert.equal(decide({ ...input, runs: [{ ...run(), icons: invalid }] }).reason, 'incomplete')
+}
 const clipped = { ...run(), labels: labels('clipped') }
 assert.equal(decide({ ...input, runs: [clipped] }).next, 'edit')
 assert.equal(decide({ ...input, runs: [clipped, run()] }).reason, 'verified')

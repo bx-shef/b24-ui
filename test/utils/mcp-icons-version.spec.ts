@@ -20,6 +20,17 @@ describe('MCP иконок: collectionVersion', () => {
     expect(getBx24Icon(name)!.collectionVersion).toBe(installed)
   })
 
+  it('даёт готовые данные одной иконки без импорта коллекции в приложение', () => {
+    const item = getBx24Icon('i-bx24-outline-circle-plus')!
+    const prefix = 'import { addIcon } from \'@iconify/vue\'\naddIcon(\'bx24:outline-circle-plus\', '
+    expect(item.usage.vueLocal.startsWith(prefix)).toBe(true)
+    const data = JSON.parse(item.usage.vueLocal.slice(prefix.length, -1))
+    expect(data.body.length).toBeGreaterThan(0)
+    expect(getBx24Icon('specialized-none')!.usage.vueLocal).not.toContain('"hidden"')
+    expect(item.svg).toContain(data.body)
+    expect(item.svg).toContain(`width="${data.width}" height="${data.height}"`)
+  })
+
   it('версия — 0.7.2 или новее (размер social-github, bx-shef/b24-icons#161)', () => {
     const [major, minor, patch] = installed.split('.').map(Number) as [number, number, number]
     expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(7002)
