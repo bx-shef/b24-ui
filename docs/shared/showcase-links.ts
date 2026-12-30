@@ -16,7 +16,7 @@ function owned(entry: Destinations) {
 }
 
 export function showcaseMarkdownLinks(entry: Destinations, baseUrl: string) {
-  if (!owned(entry)) return [`[Сайт и материалы проекта](${baseUrl}/showcase/${entry.id}/)`]
+  if (!owned(entry)) return [`[Сайт и материалы проекта](${baseUrl.replace(/\/$/, '')}/showcase/${entry.id}/)`]
   return [
     `[Открыть проект](${entry.url})`,
     entry.repository && `[Исходный код](${entry.repository})`

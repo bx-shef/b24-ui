@@ -39,7 +39,7 @@ describe('showcase submissions', () => {
   it('keeps both links of a community submission untrusted even with a copied author', () => {
     submit({ author: 'БэИксШефБай', repository: 'https://github.com/example/demo' })
     const [entry] = readShowcase(dir, components)
-    expect(showcaseMarkdownLinks(entry!, 'https://docs.example.org')).toEqual(['[Сайт и материалы проекта](https://docs.example.org/showcase/demo/)'])
+    expect(showcaseMarkdownLinks(entry!, 'https://docs.example.org/')).toEqual(['[Сайт и материалы проекта](https://docs.example.org/showcase/demo/)'])
     expect(showcaseRel(entry!)).toBe('ugc nofollow noopener noreferrer')
   })
 
