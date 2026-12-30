@@ -161,7 +161,7 @@ function confirm() {
     </p>
     <div v-if="props.error" role="alert" data-slot="error" :class="ui.error({ class: props.b24ui?.error })">
       {{ props.error }}
-      <B24Button size="sm" label="Обновить список" :disabled="props.disabled || props.loading" @click="emit('reload')" />
+      <B24Button data-slot="reload" size="sm" label="Обновить список" :disabled="props.disabled || props.loading" @click="emit('reload')" />
     </div>
     <p v-else-if="!scoped.length && !props.loading" data-slot="empty" :class="ui.empty({ class: props.b24ui?.empty })">
       Нет сохранённых фильтров
@@ -221,6 +221,7 @@ function confirm() {
         </span>
         <B24Button
           v-if="managing && canEdit(p) && p.scope.kind !== 'personal'"
+          data-slot="editShared"
           size="sm"
           color="air-tertiary-no-accent"
           :icon="icons.edit"
@@ -230,6 +231,7 @@ function confirm() {
         />
         <div v-if="managing && p.scope.kind === 'personal'" data-slot="itemActions" :class="ui.itemActions({ class: props.b24ui?.itemActions })">
           <B24Button
+            data-slot="pin"
             size="xss"
             :color="p.isDefault ? 'air-tertiary-accent' : 'air-tertiary-no-accent'"
             :icon="builtInIcons.pin"
@@ -240,6 +242,7 @@ function confirm() {
             @click="save({ ...p, pinned: !p.isDefault, isDefault: !p.isDefault })"
           />
           <B24Button
+            data-slot="edit"
             size="xss"
             color="air-tertiary-no-accent"
             :icon="icons.edit"
@@ -249,6 +252,7 @@ function confirm() {
             @click="props.editPreset ? choose(p) : begin('rename', p)"
           />
           <B24Button
+            data-slot="delete"
             size="xss"
             color="air-tertiary-no-accent"
             :icon="icons.close"
@@ -263,6 +267,7 @@ function confirm() {
     <div v-if="editing" data-slot="editor" :class="ui.editor({ class: props.b24ui?.editor })" @keydown.esc.stop.prevent="close">
       <B24Input
         v-model="name"
+        data-slot="name"
         autofocus
         aria-label="Название фильтра"
         placeholder="Название фильтра"
@@ -270,8 +275,22 @@ function confirm() {
         @keydown.enter.stop.prevent="submit"
       />
       <div data-slot="editorActions" :class="ui.editorActions({ class: props.b24ui?.editorActions })">
-        <B24Button size="sm" label="Сохранить" color="air-primary" :disabled="blocked || !name.trim()" @click="submit" />
-        <B24Button size="sm" label="Отменить" color="air-tertiary" :disabled="props.loading" @click="close" />
+        <B24Button
+          data-slot="save"
+          size="sm"
+          label="Сохранить"
+          color="air-primary"
+          :disabled="blocked || !name.trim()"
+          @click="submit"
+        />
+        <B24Button
+          data-slot="cancel"
+          size="sm"
+          label="Отменить"
+          color="air-tertiary"
+          :disabled="props.loading"
+          @click="close"
+        />
       </div>
     </div>
     <div v-else :class="ui.actions({ class: props.b24ui?.actions })" data-slot="preset-actions">
@@ -312,6 +331,7 @@ function confirm() {
       />
     </div>
     <B24Modal
+      data-slot="confirmation"
       :open="mode === 'delete' || mode === 'restore'"
       :title="target ? 'Удалить фильтр «' + target.name + '»?' : 'Вернуть исходный порядок?'"
       :description="props.error || (target ? 'Восстановить фильтр будет нельзя.' : 'Фильтры будут отсортированы по названию. Выбор по умолчанию будет снят.')"

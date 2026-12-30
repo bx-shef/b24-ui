@@ -26,7 +26,7 @@ export interface DatasetSelectorEmits {
 }
 
 export interface DatasetSelectorSlots {
-  default?(props: { query: Query, schema: FilterSchema }): VNode[]
+  default?(props: { b24ui: DatasetSelector['b24ui'], query: Query, schema: FilterSchema }): VNode[]
 }
 </script>
 
@@ -144,7 +144,7 @@ onBeforeUnmount(clear)
       title="Не удалось проверить источник или нет доступа."
     >
       <template #actions>
-        <B24Button label="Повторить" size="sm" @click="selected ? select(selected) : discover()" />
+        <B24Button data-slot="retry" label="Повторить" size="sm" @click="selected ? select(selected) : discover()" />
       </template>
     </B24Alert>
     <p v-else-if="!items.length && !props.disabled" role="status" data-slot="empty" :class="ui.empty({ class: props.b24ui?.empty })">Нет доступных источников</p>
@@ -164,11 +164,18 @@ onBeforeUnmount(clear)
           </ul>
         </template>
       </B24Alert>
-      <slot :query="pending.next" :schema="pending.schema" />
+      <slot :b24ui="ui" :query="pending.next" :schema="pending.schema" />
     </div>
     <div v-if="selected" data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
-      <B24Button v-if="pending" color="air-primary" :label="pending.issues.length ? 'Исключить и перейти' : 'Применить'" :disabled="loading || props.disabled" @click="apply" />
-      <B24Button label="Отмена" color="air-secondary-no-accent" @click="cancel" />
+      <B24Button
+        v-if="pending"
+        data-slot="apply"
+        color="air-primary"
+        :label="pending.issues.length ? 'Исключить и перейти' : 'Применить'"
+        :disabled="loading || props.disabled"
+        @click="apply"
+      />
+      <B24Button data-slot="cancel" label="Отмена" color="air-secondary-no-accent" @click="cancel" />
     </div>
   </div>
 </template>

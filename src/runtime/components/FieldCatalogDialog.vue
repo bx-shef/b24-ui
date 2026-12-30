@@ -34,8 +34,8 @@ export interface FieldCatalogDialogEmits {
 }
 
 export interface FieldCatalogDialogSlots {
-  default?(props?: {}): VNode[]
-  actions?(props: { field: FieldSchema, selected: boolean }): VNode[]
+  default?(props: { b24ui: FieldCatalogDialog['b24ui'] }): VNode[]
+  actions?(props: { b24ui: FieldCatalogDialog['b24ui'], field: FieldSchema, selected: boolean }): VNode[]
 }
 </script>
 
@@ -195,6 +195,7 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
 <template>
   <B24Modal
     v-model:open="open"
+    data-slot="dialog"
     :title="props.title ?? (props.mode === 'filter' ? 'Настройка полей фильтра' : 'Столбцы таблицы')"
     :b24ui="{
       content: ui.content({ class: props.b24ui?.content }),
@@ -205,7 +206,7 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
     }"
   >
     <template v-if="$slots.default" #default>
-      <slot />
+      <slot :b24ui="ui" />
     </template>
     <template #body>
       <div data-slot="catalog" :class="ui.root({ class: [props.b24ui?.root, props.class] })" :aria-busy="props.loading">
@@ -279,6 +280,7 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
                 stroke="currentColor"
               >
                 <rect
+                  data-slot="illustrationFrame"
                   x="9"
                   y="8"
                   width="80"
@@ -287,14 +289,14 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
                   stroke-dasharray="2 2"
                   opacity=".35"
                 />
-                <path d="M18 17h23m-23 8h32m-32 13h37m-37 11h33m-33 11h43" stroke-width="4" stroke-linecap="round" opacity=".16" />
-                <circle cx="75" cy="38" r="20" stroke-width="4" />
-                <path d="m90 53 15 15" stroke-linecap="round" stroke-width="5" />
+                <path data-slot="illustrationLines" d="M18 17h23m-23 8h32m-32 13h37m-37 11h33m-33 11h43" stroke-width="4" stroke-linecap="round" opacity=".16" />
+                <circle data-slot="illustrationLens" cx="75" cy="38" r="20" stroke-width="4" />
+                <path data-slot="illustrationHandle" d="m90 53 15 15" stroke-linecap="round" stroke-width="5" />
               </svg>
               <span data-slot="emptyTitle" :class="ui.emptyTitle({ class: props.b24ui?.emptyTitle })">Не найдено</span>
               <span data-slot="emptyDescription" :class="ui.emptyDescription({ class: props.b24ui?.emptyDescription })">Измените параметры поиска</span>
             </template>
-            <span v-else>{{ catalog.length ? 'Выберите группу полей' : 'Нет доступных полей' }}</span>
+            <span v-else data-slot="emptyMessage">{{ catalog.length ? 'Выберите группу полей' : 'Нет доступных полей' }}</span>
           </div>
           <ol v-if="ordered.length > 1 && !search" data-slot="order" :class="ui.order({ class: props.b24ui?.order })" aria-label="Порядок выбранных элементов">
             <li v-for="(field, index) in ordered" :key="field.key" data-slot="orderItem" :class="ui.orderItem({ class: props.b24ui?.orderItem })">
@@ -302,6 +304,7 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
               <B24Button
                 v-for="delta in [-1, 1]"
                 :key="delta"
+                data-slot="move"
                 size="xs"
                 color="air-tertiary-no-accent"
                 :icon="delta < 0 ? icons.chevronUp : icons.chevronDown"
@@ -350,7 +353,7 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
                     </span>
                   </template>
                 </B24Checkbox>
-                <slot name="actions" :field="f" :selected="draft.has(f.key)" />
+                <slot name="actions" :b24ui="ui" :field="f" :selected="draft.has(f.key)" />
               </div>
             </div>
           </section>
@@ -364,6 +367,7 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
       >
         <div v-if="!props.error && !props.loading && catalog.length" data-slot="controls" :class="ui.controls({ class: props.b24ui?.controls })">
           <B24Checkbox
+            data-slot="selectAll"
             as="label"
             label="Выбрать всё"
             title="Выбрать или снять выбор со всех видимых полей"
@@ -376,17 +380,25 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
         <div data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
           <template v-if="props.mode === 'filter'">
             <B24Button
+              data-slot="apply"
               label="Применить"
               size="lg"
               color="air-secondary"
               :disabled="blocked"
               @click="apply"
             />
-            <B24Button label="Отменить" size="lg" color="air-tertiary-no-accent" @click="cancel" />
+            <B24Button data-slot="cancel" label="Отменить" size="lg" color="air-tertiary-no-accent" @click="cancel" />
           </template>
           <template v-else>
-            <B24Button label="Применить" size="lg" color="air-primary" :disabled="blocked" @click="apply" />
-            <B24Button label="Отмена" size="lg" color="air-tertiary-no-accent" @click="cancel" />
+            <B24Button
+              data-slot="apply"
+              label="Применить"
+              size="lg"
+              color="air-primary"
+              :disabled="blocked"
+              @click="apply"
+            />
+            <B24Button data-slot="cancel" label="Отмена" size="lg" color="air-tertiary-no-accent" @click="cancel" />
           </template>
         </div>
         <B24Button

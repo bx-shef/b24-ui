@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/filter-panel'
 import type { FieldKey, FieldSchema, FilterCondition, FilterOperator, FilterPreset, FilterSnapshot } from '../types/filter'
@@ -29,13 +30,49 @@ export interface FilterPanelProps {
   class?: string
   b24ui?: FilterPanel['slots']
 }
+
+export interface FilterPanelEmits {
+  'apply': [snapshot: FilterSnapshot, pageIndex: 0]
+  'cancel': []
+  'update:visibleFields': [keys: FieldKey[]]
+  'show': []
+  'blur': [reason: 'cancel' | 'apply' | 'clear' | 'external']
+  'search-input': [text: string]
+  'before-apply': [snapshot: FilterSnapshot, action: 'apply' | 'clear']
+  'clear': [snapshot: FilterSnapshot]
+  'preset-select': [id: string]
+}
+
+export interface FilterPanelSlots {
+  presets?(props: {
+    b24ui: FilterPanel['b24ui']
+    draft: FilterSnapshot
+    select: (preset: FilterPreset) => void
+    replace: (snapshot: FilterSnapshot) => void
+    invalid: boolean
+    detachPreset: () => void
+    persistedPreset?: FilterPreset
+  }): VNode[]
+  field?(props: {
+    b24ui: FilterPanel['b24ui']
+    field: FieldSchema
+    condition?: FilterCondition
+    update: (value?: FilterCondition) => void
+    invalid: (reason?: string) => void
+  }): VNode[]
+  catalog?(props: {
+    b24ui: FilterPanel['b24ui']
+    visibleFields: FieldKey[]
+    setFields: (keys: FieldKey[]) => void
+  }): VNode[]
+}
 </script>
 
 <script setup lang="ts">
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
-import { useSlots, computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { createReusableTemplate, useElementSize, useMediaQuery } from '@vueuse/core'
 import { useFilterPanel } from '../composables/useFilterPanel'
 import icons from '../dictionary/components'
@@ -48,18 +85,8 @@ import FilterTrigger from './FilterTrigger.vue'
 const _props = withDefaults(defineProps<FilterPanelProps>(), { searchable: true, searchDelay: 500 })
 const props = useComponentProps('filterPanel', _props)
 const appConfig = useAppConfig() as FilterPanel['AppConfig']
-const slots = useSlots()
-const emit = defineEmits<{
-  'apply': [snapshot: FilterSnapshot, pageIndex: 0]
-  'cancel': []
-  'update:visibleFields': [keys: FieldKey[]]
-  'show': []
-  'blur': [reason: 'cancel' | 'apply' | 'clear' | 'external']
-  'search-input': [text: string]
-  'before-apply': [snapshot: FilterSnapshot, action: 'apply' | 'clear']
-  'clear': [snapshot: FilterSnapshot]
-  'preset-select': [id: string]
-}>()
+const slots = defineSlots<FilterPanelSlots>()
+const emit = defineEmits<FilterPanelEmits>()
 const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0), keys => emit('update:visibleFields', keys), {
   beforeApply: (snapshot, action) => emit('before-apply', snapshot, action),
   blur: reason => emit('blur', reason),
@@ -205,6 +232,7 @@ onBeforeUnmount(() => stopDrag())
   <div ref="anchor" data-slot="root" :class="ui.root({ class: [props.class, props.b24ui?.root] })">
     <FilterTrigger
       ref="trigger"
+      data-slot="trigger"
       :search="search"
       :open="open"
       :summary="panel.summary.value"
@@ -238,6 +266,7 @@ onBeforeUnmount(() => stopDrag())
       >
         <template #trailing>
           <B24Button
+            data-slot="submitSearch"
             :icon="icons.search"
             size="sm"
             aria-label="Искать"
@@ -254,6 +283,7 @@ onBeforeUnmount(() => stopDrag())
       >
         <slot
           name="presets"
+          :b24ui="ui"
           :draft="draft"
           :select="panel.select"
           :replace="panel.replace"
@@ -263,10 +293,11 @@ onBeforeUnmount(() => stopDrag())
         />
       </div>
       <div data-slot="fields" :class="ui.fields({ class: props.b24ui?.fields })" :data-sorting="motion ? true : undefined">
-        <div v-if="extraTokens.length" role="group" aria-label="Применённые условия" :class="ui.catalog({ class: props.b24ui?.catalog })">
+        <div v-if="extraTokens.length" data-slot="extraTokens" role="group" aria-label="Применённые условия" :class="ui.catalog({ class: props.b24ui?.catalog })">
           <B24Button
             v-for="token in extraTokens"
             :key="token.id"
+            data-slot="removeToken"
             color="air-secondary"
             size="sm"
             :aria-label="'Снять условие ' + token.label"
@@ -274,7 +305,7 @@ onBeforeUnmount(() => stopDrag())
             :disabled="props.disabled || props.loading || !!props.error"
             @click="panel.remove(token)"
           >
-            <span class="min-w-0 whitespace-normal wrap-anywhere">{{ token.label }}</span>
+            <span data-slot="tokenLabel" class="min-w-0 whitespace-normal wrap-anywhere">{{ token.label }}</span>
           </B24Button>
         </div>
         <div
@@ -344,6 +375,7 @@ onBeforeUnmount(() => stopDrag())
           </div>
           <slot
             name="field"
+            :b24ui="ui"
             :field="field"
             :condition="panel.condition(field.key)"
             :update="(value?: FilterCondition) => panel.update(field.key, value)"
@@ -351,8 +383,9 @@ onBeforeUnmount(() => stopDrag())
           />
         </div>
         <div data-slot="catalog" :class="ui.catalog({ class: props.b24ui?.catalog })">
-          <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
+          <slot name="catalog" :b24ui="ui" :visible-fields="visibleFields" :set-fields="panel.setFields" />
           <B24Button
+            data-slot="restoreFields"
             type="button"
             label="Вернуть поля по умолчанию"
             color="air-tertiary-no-accent"
@@ -368,6 +401,7 @@ onBeforeUnmount(() => stopDrag())
   <DefineActions>
     <div data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
       <B24Button
+        data-slot="apply"
         :label="props.searchable ? 'Найти' : 'Применить'"
         :title="incompletePeriod ? 'Выберите период' : undefined"
         :icon="props.searchable ? icons.search : undefined"
@@ -378,6 +412,7 @@ onBeforeUnmount(() => stopDrag())
         @click="panel.apply"
       />
       <B24Button
+        data-slot="reset"
         label="Сбросить"
         size="lg"
         color="air-tertiary-no-accent"
@@ -386,7 +421,14 @@ onBeforeUnmount(() => stopDrag())
       />
     </div>
   </DefineActions>
-  <B24Modal v-if="narrow" title="Фильтр" :content="{ onCloseAutoFocus: restoreFocus }" :open="open" @update:open="toggle">
+  <B24Modal
+    v-if="narrow"
+    data-slot="modal"
+    title="Фильтр"
+    :content="{ onCloseAutoFocus: restoreFocus }"
+    :open="open"
+    @update:open="toggle"
+  >
     <template #body>
       <Body />
     </template>
@@ -396,6 +438,7 @@ onBeforeUnmount(() => stopDrag())
   </B24Modal>
   <B24Popover
     v-else
+    data-slot="popover"
     :reference="anchor"
     :open="open"
     :content="popoverContent"

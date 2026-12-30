@@ -1,7 +1,7 @@
 import { computed, onScopeDispose, ref, toRaw, watch } from 'vue'
 import { isEqual } from 'ohash/utils'
 import type { FieldKey, FieldSchema, FilterCondition, FilterOperator, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
-import { buildFilterSummary, snapshotChecks } from '../utils/filterSnapshot'
+import { buildFilterSummary, cleanEntityValues, snapshotChecks } from '../utils/filterSnapshot'
 
 // Filter snapshots contain only JSON data. Copy through reactive proxies too.
 function copy<T>(value: T): T {
@@ -45,6 +45,7 @@ export function useFilterPanel(props: {
   function prepare(snapshot: FilterSnapshot) {
     const next = copy(snapshot)
     if (omitText.value) delete next.search
+    if (cleanEntityValues(next.applied)) next.summary = describe(next)
     return next
   }
   const draft = ref(prepare(props.modelValue))
@@ -61,9 +62,9 @@ export function useFilterPanel(props: {
   const invalid = computed(() => !validSnapshot(draft.value) || Object.values(errors.value).some(Boolean))
   // Keep one chip per root expression in the same order as the tree. The preset
   // represents its entire first group. Preserve unique, host-supplied field labels.
-  function describe(snapshot: FilterSnapshot) {
+  function describe(snapshot: FilterSnapshot, live = false) {
     const preset = props.presets?.find(item => item.id === snapshot.presetId) ?? props.persistedPreset
-    const result = buildFilterSummary(snapshot, props.fields, preset, props.searchField)
+    const result = buildFilterSummary(snapshot, props.fields, preset, props.searchField, live)
     const custom = new Map<FieldKey, FilterToken>()
     for (const token of snapshot.summary.tokens) {
       if (token.kind === 'preset' && token.id === snapshot.presetId && preset?.id !== token.id) result.tokens[0] = token
@@ -75,7 +76,7 @@ export function useFilterPanel(props: {
     for (const [i, token] of result.tokens.entries()) {
       if (!token.field || token.id !== 'field:' + token.field) continue
       const saved = custom.get(token.field)
-      if (saved && !used.has(saved.id)) {
+      if (saved && !used.has(saved.id) && props.fields.some(f => f.key === token.field && f.type !== 'entity')) {
         result.tokens[i] = { ...token, id: saved.id, label: snapshot.applied.logic === 'or' && result.tokens.length > 1 && !saved.label.startsWith('ИЛИ ') ? 'ИЛИ ' + saved.label : saved.label }
         used.add(saved.id)
       }
@@ -83,7 +84,7 @@ export function useFilterPanel(props: {
     return result
   }
   function display(snapshot: FilterSnapshot) {
-    const result = describe(snapshot)
+    const result = describe(snapshot, true)
     if (props.searchable === false && snapshot.search) {
       let id = 'text'
       while (result.tokens.some(token => token.id === id)) id += ':'
@@ -215,6 +216,7 @@ export function useFilterPanel(props: {
       else group.push(copy(item))
       draft.value.summary.tokens = draft.value.summary.tokens.filter(token => token.field !== item.field)
     }
+    cleanEntityValues(draft.value.applied)
     draft.value.summary = describe(draft.value)
     return true
   }
@@ -256,6 +258,7 @@ export function useFilterPanel(props: {
     if (index >= 0) group.splice(index, 1, ...(value ? [copy(value)] : []))
     else if (value) group.push(copy(value))
     if (!group.length) snapshot.applied.logic = 'and'
+    cleanEntityValues(snapshot.applied)
     snapshot.summary.tokens = snapshot.summary.tokens.filter(t => t.field !== key)
     snapshot.summary = describe(snapshot)
   }
@@ -290,7 +293,7 @@ export function useFilterPanel(props: {
       if (props.searchable === false || commitBlocked() || search.value !== text) return
       // Typing should not commit unfinished field edits, including in field search mode.
       if (text === searchText(applied.value)) return
-      const snapshot = copy(applied.value)
+      const snapshot = prepare(applied.value)
       writeSearch(snapshot, text)
       if (!validSnapshot(snapshot)) return
       dispatch(snapshot, 'apply', true)

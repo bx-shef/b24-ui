@@ -1,14 +1,62 @@
-import type { FieldKey, FieldSchema, FilterCondition, FilterExpression, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
+import type { EntityRef, FieldKey, FieldSchema, FilterCondition, FilterExpression, FilterPreset, FilterSnapshot, FilterToken } from '../types/filter'
+import { entityKey, entityRef, validEntityRef } from './entitySelection'
 import { periods } from './filterPeriod'
 import { labels, OperatorCodec, operators } from './operatorCodec'
 
+function isReference(item: unknown): item is EntityRef {
+  return !!item && typeof item === 'object' && 'entityType' in item && 'id' in item
+}
+
+/** Strip provider metadata from a detached tree before it leaves the panel. */
+export function cleanEntityValues(item: FilterExpression): boolean {
+  if ('conditions' in item) {
+    let found = false
+    for (const child of item.conditions) {
+      if (cleanEntityValues(child)) found = true
+    }
+    return found
+  }
+  if (isReference(item.value)) {
+    item.value = entityRef(item.value)
+    return true
+  }
+  if (Array.isArray(item.value) && item.value.some(isReference)) {
+    item.value = item.value.map(value => isReference(value) ? entityRef(value) : value)
+    return true
+  }
+  return false
+}
+
+const entityNames = new Map([['user', 'Сотрудник'], ['department', 'Отдел'], ['contact', 'Контакт'], ['company', 'Компания'], ['deal', 'Сделка']])
+
+// Only the live UI may resolve directory labels. Snapshots use typed references.
+function entityCaption(ref: EntityRef, field: FieldSchema | undefined, live: boolean) {
+  const unavailable = 'Недоступное значение'
+  if (!field || field.type !== 'entity' || field.disabled || !field.permissions.filterable
+    || !field.permissions.displayable || !field.capabilities.displayable || !field.capabilities.filterable || !validEntityRef(ref, field)) return unavailable
+  const key = entityKey(ref)
+  const options = field.options ?? []
+  const option = options.find(o => isReference(o.value) && entityKey(o.value) === key)
+  if (option?.disabled) return unavailable
+  const code = (entityNames.get(ref.entityType) ?? ref.entityType) + ' №' + ref.id
+  const label = live && option?.label?.trim()
+  const suffix = ref.recursive ? ' (с подотделами)' : ref.all ? ' (все сотрудники)' : ''
+  if (!label) return code + suffix
+  const duplicate = options.some(o => o !== option && !o.disabled && o.label?.trim() === label && isReference(o.value) && entityKey(o.value) !== key)
+  return label + (duplicate ? ' (' + code + ')' : '') + suffix
+}
+
 /** Render an editor condition using the current schema. */
-export function conditionToken(value: FilterCondition, fields: FieldSchema[], search: boolean): FilterToken {
+export function conditionToken(value: FilterCondition, fields: FieldSchema[], search: boolean, live = false): FilterToken {
   const key = value.field
   const field = fields.find(f => f.key === key)
   const raw = value.value
   let detail = labels[value.operator]
-  if (raw && typeof raw === 'object' && 'period' in raw) {
+  if (isReference(raw)) {
+    detail = (value.operator === '=' ? '' : detail + ' ') + entityCaption(raw, field, live)
+  } else if (Array.isArray(raw) && raw.length && raw.every(isReference)) {
+    detail += ' (' + raw.map(item => entityCaption(item, field, live)).join(', ') + ')'
+  } else if (raw && typeof raw === 'object' && 'period' in raw) {
     const caption = periods[raw.period as keyof typeof periods] ?? 'Период'
     detail = [caption.replace('N', String(raw.n ?? 'N')), raw.month, raw.quarter, raw.year, raw.start, raw.end].filter(Boolean).join(' ')
   } else if (raw && typeof raw === 'object' && 'from' in raw) {
@@ -30,7 +78,7 @@ export function conditionToken(value: FilterCondition, fields: FieldSchema[], se
 }
 
 /** Regenerate presentation tokens without persisting translated text. */
-export function buildFilterSummary(snapshot: Pick<FilterSnapshot, 'applied' | 'presetId'>, fields: FieldSchema[], preset?: FilterPreset, searchField?: FieldKey): FilterSnapshot['summary'] {
+export function buildFilterSummary(snapshot: Pick<FilterSnapshot, 'applied' | 'presetId'>, fields: FieldSchema[], preset?: FilterPreset, searchField?: FieldKey, live = false): FilterSnapshot['summary'] {
   const tokens: FilterToken[] = []
   if (snapshot.presetId) {
     const id = snapshot.presetId
@@ -42,14 +90,14 @@ export function buildFilterSummary(snapshot: Pick<FilterSnapshot, 'applied' | 'p
     if ('field' in item) counts.set(item.field, (counts.get(item.field) ?? 0) + 1)
   }
   function describe(item: FilterExpression): string {
-    if ('field' in item) return conditionToken(item, fields, false).label
+    if ('field' in item) return conditionToken(item, fields, false, live).label
     const glue = item.logic === 'and' ? ' И ' : ' ИЛИ '
     return '(' + item.conditions.map(describe).join(glue) + ')'
   }
   for (const [index, item] of conditions.entries()) {
     if (!index && snapshot.presetId) continue
     const token: FilterToken = 'field' in item
-      ? conditionToken(item, fields, item.field === searchField)
+      ? conditionToken(item, fields, item.field === searchField, live)
       : { id: 'group:' + index, kind: 'condition', label: describe(item) }
     if (token.field && counts.get(token.field)! > 1) token.id = 'condition:' + index
     if (logic === 'or' && conditions.length > 1) token.label = 'ИЛИ ' + token.label
@@ -110,6 +158,7 @@ export function createFilterSnapshot(input: string | Omit<FilterSnapshot, 'summa
   const available = fields.filter(f => !f.disabled && f.capabilities.filterable && f.permissions.filterable)
   if (!snapshotChecks(() => available, {}).validSnapshot(snapshot)
     || (presetId !== undefined && presetId !== preset?.id)) throw new Error('invalid')
+  cleanEntityValues(snapshot.applied)
   snapshot.summary = buildFilterSummary(snapshot, fields, preset)
   return snapshot
 }

@@ -125,6 +125,9 @@ export function createFilterStorage(storage: Transport): { layout: LayoutStore, 
     return {
       async load(scope, filterId) {
         const id = key(scope, filterId)
+        // Read our previous save/clear, including a queued write on this key.
+        const prior = pending.get(id)
+        if (prior) await prior
         const raw = await storage.getItem(id)
         if (raw === null) {
           if (kind === 'view') {
@@ -134,8 +137,15 @@ export function createFilterStorage(storage: Transport): { layout: LayoutStore, 
               : Object.keys(storage)
             for (const other of keys) {
               if (other === id || !other.startsWith(prefix)) continue
-              const parts = JSON.parse(other.slice(prefix.length))
-              if (Array.isArray(parts) && parts.length === 7 && typeof parts[5] === 'string'
+              // Enumerating a shared store can encounter unrelated malformed keys.
+              // The record for our exact key is still strictly checked below.
+              let parts: unknown
+              try {
+                parts = JSON.parse(other.slice(prefix.length))
+              } catch {
+                continue
+              }
+              if (Array.isArray(parts) && parts.length === 7 && typeof parts[5] === 'string' && parts[5].trim()
                 && key({ ...scope, revision: parts[5] }, filterId) === other) throw new Error('schema-changed')
             }
           }

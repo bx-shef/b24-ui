@@ -197,6 +197,7 @@ function move(event: KeyboardEvent) {
     <B24Button
       v-for="item in selected"
       :key="entityKey(item)"
+      data-slot="chip"
       :disabled="locked"
       size="sm"
       color="air-secondary-accent"
@@ -205,9 +206,10 @@ function move(event: KeyboardEvent) {
       :class="ui.chip({ class: props.b24ui?.chip })"
       @click="remove(item)"
     />
-    <span v-if="!scopeKey || denied" role="alert">{{ props.field.reason || 'Нет доступа' }}</span>
-    <B24Popover v-else :open="open" :content="{ align: 'start', collisionPadding: 10 }" @update:open="toggle">
+    <span v-if="!scopeKey || denied" data-slot="denied" role="alert">{{ props.field.reason || 'Нет доступа' }}</span>
+    <B24Popover v-else data-slot="popover" :open="open" :content="{ align: 'start', collisionPadding: 10 }" @update:open="toggle">
       <B24Button
+        data-slot="trigger"
         :disabled="locked"
         :aria-label="props.field.title + ' · Выбрать'"
         :class="ui.trigger({ class: props.b24ui?.trigger })"
@@ -217,10 +219,11 @@ function move(event: KeyboardEvent) {
       />
       <template #content>
         <div data-slot="panel" :class="[ui.panel({ class: props.b24ui?.panel }), panelSize]" :style="{ maxWidth: bodyWidth ? Math.max(0, bodyWidth - 24) + 'px' : undefined }">
-          <B24Input v-model="search" aria-label="Поиск" placeholder="Поиск" class="w-full" />
-          <div :class="ui.body({ class: [finder && '@[560px]:flex-row-reverse', props.b24ui?.body] })">
+          <B24Input v-model="search" data-slot="search" aria-label="Поиск" placeholder="Поиск" class="w-full" />
+          <div data-slot="body" :class="ui.body({ class: [finder && '@[560px]:flex-row-reverse', props.b24ui?.body] })">
             <div v-if="props.departments || finder" data-slot="tabs" :class="ui.tabs({ class: [finder && '@[560px]:w-40 @[560px]:items-start @[560px]:border-s @[560px]:border-(--ui-color-divider-default) @[560px]:ps-2', props.b24ui?.tabs] })">
               <B24Button
+                data-slot="recent"
                 size="sm"
                 :color="category === 'recent' ? 'air-secondary-accent' : 'air-tertiary'"
                 :label="finder ? 'Последние' : 'Недавние'"
@@ -230,6 +233,7 @@ function move(event: KeyboardEvent) {
               />
               <B24Button
                 v-if="props.departments"
+                data-slot="departments"
                 size="sm"
                 :color="category === 'departments' ? 'air-secondary-accent' : 'air-tertiary'"
                 label="Отделы"
@@ -238,10 +242,11 @@ function move(event: KeyboardEvent) {
               />
             </div>
             <div data-slot="results" :class="[ui.results({ class: props.b24ui?.results }), finder && ui.columns({ class: props.b24ui?.columns })]" :aria-busy="loading" @keydown="move">
-              <div v-if="category === 'departments'" role="tree" aria-label="Путь отдела">
+              <div v-if="category === 'departments'" data-slot="path" role="tree" aria-label="Путь отдела">
                 <B24Button
                   v-for="(node, index) in path"
                   :key="entityKey(node)"
+                  data-slot="ancestor"
                   role="treeitem"
                   :aria-level="index + 1"
                   aria-expanded="true"
@@ -253,6 +258,7 @@ function move(event: KeyboardEvent) {
               <div v-for="item in items" :key="entityKey(item)" data-slot="row" :class="ui.row({ class: props.b24ui?.row })">
                 <B24Button
                   v-if="item.hasChildren && props.departments"
+                  data-slot="expand"
                   :disabled="item.disabled"
                   :aria-label="'Раскрыть ' + item.label"
                   label="+"
@@ -261,6 +267,7 @@ function move(event: KeyboardEvent) {
                 />
                 <B24Button
                   v-if="!item.hasChildren || item.recursive !== undefined"
+                  data-slot="item"
                   :class="ui.item({ class: [finder && 'h-10', props.b24ui?.item] })"
                   :title="item.label"
                   :b24ui="{ baseLine: ui.line({ class: props.b24ui?.line }) }"
@@ -271,27 +278,27 @@ function move(event: KeyboardEvent) {
                   @click="draft = toggleEntity(draft, item, allowMultiple, props.field)"
                 >
                   <template v-if="!item.all && ['user', 'contact', 'company'].includes(item.entityType)" #leading>
-                    <B24Avatar size="md" :alt="item.label" aria-hidden="true" />
+                    <B24Avatar data-slot="avatar" size="md" :alt="item.label" aria-hidden="true" />
                   </template>
                 </B24Button>
-                <span v-else class="wrap-anywhere">{{ item.label }}</span>
+                <span v-else data-slot="itemLabel" class="wrap-anywhere">{{ item.label }}</span>
               </div>
-              <span v-if="loading" role="status">Загрузка…</span>
-              <div v-else-if="error" role="alert">
+              <span v-if="loading" data-slot="loading" role="status">Загрузка…</span>
+              <div v-else-if="error" data-slot="error" role="alert">
                 {{ error }}
-                <B24Button label="Повторить" @click="load" />
+                <B24Button data-slot="retry" label="Повторить" @click="load" />
               </div>
-              <B24Button v-else-if="more" label="Ещё" @click="load" />
-              <div v-else-if="!items.length" role="status" :class="ui.empty({ class: props.b24ui?.empty })">
-                <span>{{ search.trim() ? 'Нет совпадений' : 'Ничего не найдено' }}</span>
-                <span v-if="search.trim()" class="text-description">Попробуйте изменить условия поиска</span>
+              <B24Button v-else-if="more" data-slot="more" label="Ещё" @click="load" />
+              <div v-else-if="!items.length" data-slot="empty" role="status" :class="ui.empty({ class: props.b24ui?.empty })">
+                <span data-slot="emptyTitle">{{ search.trim() ? 'Нет совпадений' : 'Ничего не найдено' }}</span>
+                <span v-if="search.trim()" data-slot="emptyHint" class="text-description">Попробуйте изменить условия поиска</span>
               </div>
             </div>
           </div>
-          <span v-if="draftError" role="alert">{{ draftError }}</span>
+          <span v-if="draftError" data-slot="draftError" role="alert">{{ draftError }}</span>
           <div data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
-            <B24Button color="air-primary" :label="'Выбрать · ' + draft.length" :disabled="loading || !!error || !!draftError" @click="apply" />
-            <B24Button label="Отмена" @click="close()" />
+            <B24Button data-slot="apply" color="air-primary" :label="'Выбрать · ' + draft.length" :disabled="loading || !!error || !!draftError" @click="apply" />
+            <B24Button data-slot="cancel" label="Отмена" @click="close()" />
           </div>
         </div>
       </template>

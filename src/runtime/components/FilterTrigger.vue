@@ -20,6 +20,15 @@ export interface FilterTriggerProps {
   class?: string
   b24ui?: FilterTrigger['slots']
 }
+
+export interface FilterTriggerEmits {
+  'update:open': [open: boolean]
+  'update:search': [search: string]
+  'remove': [token: FilterToken]
+  'removeGroup': [tokens: FilterToken[]]
+  'clear': []
+  'submit': []
+}
 </script>
 
 <script setup lang="ts">
@@ -36,14 +45,7 @@ import B24Input from './Input.vue'
 const _props = withDefaults(defineProps<FilterTriggerProps>(), { searchable: true, label: 'Фильтр и поиск', clearLabel: 'Очистить фильтр', removeLabel: 'Удалить' })
 const props = useComponentProps('filterTrigger', _props)
 const appConfig = useAppConfig() as FilterTrigger['AppConfig']
-const emit = defineEmits<{
-  'update:open': [open: boolean]
-  'update:search': [search: string]
-  'remove': [token: FilterToken]
-  'removeGroup': [tokens: FilterToken[]]
-  'clear': []
-  'submit': []
-}>()
+const emit = defineEmits<FilterTriggerEmits>()
 const root = ref<HTMLElement>()
 const count = computed(() => props.summary.tokens.length)
 const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterTrigger || {}) })({ counted: count.value > 0, labelled: !props.searchable && !count.value }))
@@ -90,6 +92,7 @@ function onKey(event: KeyboardEvent) {
   >
     <div v-if="!props.open" data-compact data-slot="compact" :class="ui.compact({ class: props.b24ui?.compact })">
       <B24Button
+        data-slot="compactButton"
         :icon="builtInIcons.filterFunnel"
         size="md"
         :b24ui="{ leadingIcon: 'size-6' }"
