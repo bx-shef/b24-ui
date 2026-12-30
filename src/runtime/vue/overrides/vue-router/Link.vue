@@ -7,12 +7,14 @@ import type { ComponentConfig } from '../../../types/tv'
 
 type Link = ComponentConfig<typeof theme, AppConfig, 'link'>
 
-export interface LinkProps extends Partial<Omit<RouterLinkProps, 'custom'>>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled'>, /** @vue-ignore */ Omit<AnchorHTMLAttributes, 'href' | 'target' | 'rel' | 'type'> {
+export interface LinkProps extends Partial<Omit<RouterLinkProps, 'custom' | 'to'>>, /** @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'disabled'>, /** @vue-ignore */ Omit<AnchorHTMLAttributes, 'href' | 'target' | 'rel' | 'type'> {
   /**
    * The element or component this component should render as when not a link.
    * @defaultValue 'button'
    */
   as?: any
+  // As in the Nuxt adapter, defer expansion of the typed route union in LooseRequired<T>.
+  to?: NoInfer<RouterLinkProps['to']>
   /**
    * An alias for `to`. If used with `to`, `href` will be ignored
    */
