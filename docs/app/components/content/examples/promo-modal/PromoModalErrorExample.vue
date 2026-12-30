@@ -30,7 +30,7 @@ function connect() {
         v-model:open="failed"
         variant="error"
         title="Не удалось подключиться"
-        description="Попробуйте позже. Настройки сохранены."
+        description="Попробуйте позже. Черновик остался в мастере."
         :actions="[{ label: 'Понятно', color: 'air-primary' }]"
       />
     </template>
