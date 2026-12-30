@@ -1,8 +1,9 @@
+import { withoutBase } from 'ufo'
 import type { H3Event } from 'h3'
 import { defineNitroPlugin } from 'nitropack/runtime'
 import type { PageCollectionItemBase } from '@nuxt/content'
 import { clearMD } from '../utils/clearMD'
-import { rewriteLlmsSections } from '../utils/llms'
+import { localizeLlmsIndex, rewriteLlmsSections } from '../utils/llms'
 
 export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('content:llms:generate:document', async (event: H3Event, doc: PageCollectionItemBase) => {
@@ -23,7 +24,11 @@ export default defineNitroPlugin((nitroApp) => {
    * @see docs/server/routes/raw/[...slug].md.get.ts
    */
   nitroApp.hooks.hook('beforeResponse', (event, content) => {
-    if (event.path === '/llms-full.txt') {
+    const path = withoutBase(getRequestURL(event).pathname, useRuntimeConfig(event).app.baseURL)
+    if (path === '/llms.txt' && typeof content.body === 'string') {
+      content.body = localizeLlmsIndex(content.body)
+    }
+    if (path === '/llms-full.txt') {
       content.body = clearMD(content.body)
     }
   })

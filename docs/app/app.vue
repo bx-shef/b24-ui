@@ -43,6 +43,8 @@ useHead({
 if (import.meta.server) {
   useSeoMeta({
     ogSiteName: 'Bitrix24 UI',
+    ogType: 'website',
+    ogLocale: 'ru_RU',
     twitterCard: 'summary_large_image'
   })
 

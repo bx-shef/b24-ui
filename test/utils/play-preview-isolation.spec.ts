@@ -22,3 +22,8 @@ it('requires a review when upstream changes or duplicates its sandbox policy', (
   expect(() => restrictPreview(source + source)).toThrow(/permissions/)
   expect(() => restrictPreview('')).toThrow(/permissions/)
 })
+
+it('loads Air CSS anonymously in the opaque preview, including on loopback', () => {
+  const app = readFileSync(resolve('playgrounds/repl/src/App.vue'), 'utf8')
+  expect(app).toContain('<link crossorigin="anonymous" rel="stylesheet" href="./bitrix24-b24ui.css">')
+})
