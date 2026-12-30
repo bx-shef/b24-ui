@@ -14,6 +14,8 @@ export interface ChatReasoningProps extends Pick<CollapsibleRootProps, 'defaultO
    * The reasoning text content to display.
    */
   text?: string
+  /** Custom summary for the disclosure button. */
+  label?: string
   /**
    * Whether the reasoning content is currently streaming.
    * @defaultValue false
@@ -141,6 +143,7 @@ watch(() => props.streaming, (streaming, wasStreaming) => {
 const actualDuration = computed(() => props.duration ?? internalDuration.value)
 
 const thinkingText = computed(() => {
+  if (props.label) return props.label
   if (props.streaming || actualDuration.value === 0) {
     return t('chatReasoning.thinking')
   }
