@@ -1,4 +1,7 @@
 import { describe, it, expect, expectTypeOf } from 'vitest'
+import type { RouteLocationRaw } from 'vue-router'
+import type { ButtonProps } from '../../src/runtime/components/Button.vue'
+import type { LinkProps as RouterLinkProps } from '../../src/runtime/vue/overrides/vue-router/Link.vue'
 import type { LinkProps } from '../../src/runtime/components/Link.vue'
 import type { PageLink } from '../../src/runtime/components/PageLinks.vue'
 import type { FooterColumnLink } from '../../src/runtime/components/FooterColumns.vue'
@@ -58,4 +61,19 @@ describe('isAction is not inherited by components that cannot honour it', () => 
     expectTypeOf<HasIsAction<FooterColumnLink>>().toEqualTypeOf<false>()
     expectTypeOf<HasIsAction<ContentSearchLink>>().toEqualTypeOf<false>()
   })
+})
+
+it('preserves vue-router destinations through optional props and generic inference', () => {
+  type Destination<T> = T extends { to?: infer Route } ? Route : never
+
+  // NoInfer changes type identity, so check assignability in both directions.
+  type Routes<T extends { href?: RouteLocationRaw }> = [Destination<T>, T['href']]
+  type Expected = [RouteLocationRaw, RouteLocationRaw | undefined]
+
+  expectTypeOf<Routes<LinkProps>>().toExtend<Expected>()
+  expectTypeOf<Expected>().toExtend<Routes<LinkProps>>()
+  expectTypeOf<Routes<RouterLinkProps>>().toExtend<Expected>()
+  expectTypeOf<Expected>().toExtend<Routes<RouterLinkProps>>()
+  expectTypeOf<Routes<ButtonProps>>().toExtend<Expected>()
+  expectTypeOf<Expected>().toExtend<Routes<ButtonProps>>()
 })
