@@ -9,7 +9,7 @@ const requireVue = createRequire(new URL('../../playgrounds/vue/package.json', i
 const { build } = requireVue('vite')
 export const root = fileURLToPath(new URL('.', import.meta.url))
 
-export async function bundle(local) {
+export async function bundle(local, examples = false) {
   const result = await build({
     root,
     configFile: false,
@@ -18,7 +18,7 @@ export async function bundle(local) {
     logLevel: 'warn',
     plugins: [vue(), ui({ dts: false, colorModeInitialValue: 'light' })],
     resolve: {
-      alias: { '#air-example': join(root, local ? 'Local.vue' : 'Confirmation.vue') },
+      alias: { '#air-example': join(root, examples ? 'cases/Examples.vue' : local ? 'Local.vue' : 'Confirmation.vue') },
       dedupe: ['vue', 'vue-router']
     },
     build: { write: false, target: 'esnext', reportCompressedSize: false }
