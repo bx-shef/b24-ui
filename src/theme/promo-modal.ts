@@ -49,6 +49,16 @@ export default {
         petal: 'motion-safe:animate-[promo-petal_2.6s_ease-in-out_backwards]'
       }
     },
+    variant: {
+      promo: {},
+      error: {
+        content: 'bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--ui-color-accent-main-alert)_14%,transparent),transparent_70%)]',
+        wrapper: 'text-center',
+        title: 'text-xl max-md:text-xl font-semibold',
+        body: 'mt-2 text-sm leading-5',
+        actions: 'justify-center items-center'
+      }
+    },
     scrollable: {
       true: { contentWrapper: 'flex-none overflow-visible', panelBody: 'flex-none overflow-visible' },
       false: { content: 'overflow-y-auto' }
@@ -73,6 +83,9 @@ export default {
     }
   },
   compoundVariants: [
+    { variant: 'error', mobile: false, class: { content: 'max-w-[380px]', root: 'sm:px-6 pt-6', footer: 'sm:px-6' } },
+    { variant: 'error', character: true, class: { character: 'w-36 text-(--ui-color-accent-main-alert)' } },
+    { variant: 'error', mobile: true, class: { actions: '*:w-auto' } },
     {
       mobile: true,
       useFooter: false,
