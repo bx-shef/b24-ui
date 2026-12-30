@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
-import { SITE_SECTION_TITLE, rawDocLink, rewriteLlmsSections } from '../../docs/server/utils/llms'
+import { SITE_SECTION_TITLE, localizeLlmsIndex, rawDocLink, rewriteLlmsSections } from '../../docs/server/utils/llms'
 import type { LlmsSection } from '../../docs/server/utils/llms'
 
 // llms.txt (bx-shef/b24-ui#302): ссылки ведут на содержимое, а не на заглушку; каталог шаблонов и «Создать с AI» в нём есть.
@@ -56,4 +56,9 @@ describe('llms.txt: разделы', () => {
     expect(config).not.toContain('не включает материалы Bitrix24 UI v2')
     expect(read('docs/server/plugins/llms.ts')).toContain('rewriteLlmsSections(sections,')
   })
+})
+
+it('переводит заголовки llms.txt, сохраняя URL и текст ссылок в описаниях', () => {
+  const index = '## MCP Server\n- [MCP documentation](/mcp): Notes\n## Documentation Sets\n## Notes'
+  expect(localizeLlmsIndex(index)).toBe('## Сервер MCP\n- [Документация MCP](/mcp): Notes\n## Полная документация\n## Примечания')
 })

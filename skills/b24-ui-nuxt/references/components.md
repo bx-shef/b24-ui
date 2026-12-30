@@ -228,6 +228,13 @@ Bitrix24 UI также регистрирует краткие псевдони�
 | `B24ChatAttachment` | Файл, прикреплённый к запросу или сообщению | [chat-attachment.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-attachment.md) |
 | `B24ChatMessages` | Прокручиваемый список сообщений | [chat-messages.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-messages.md) |
 | `B24ChatMessage` | Отдельное сообщение | [chat-message.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-message.md) |
+| `B24CopyBlock` | Блок кода с копированием | [copy-block.md](https://b24-ui.bx-shef.by/raw/docs/components/copy-block.md) |
+| `B24CopyButton` | Копирование текущего текста | [copy-button.md](https://b24-ui.bx-shef.by/raw/docs/components/copy-button.md) |
+| `B24ChatFindBar` | Поиск по тексту открытой переписки | [chat-find-bar.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-find-bar.md) |
+| `B24ChatApproval` | Подтверждение действий и результаты по шагам | [chat-approval.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-approval.md) |
+| `B24ChatAsk` | Уточняющие вопросы в чате, выбор вариантов и срок ответа | [chat-ask.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-ask.md) |
+| `B24ChatPending` | Ожидание первого фрагмента ответа с таймером и остановкой | [chat-pending.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-pending.md) |
+| `B24ChatTurn` | Ход ответа с раскрываемыми шагами и частичным результатом | [chat-turn.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-turn.md) |
 | `B24ChatReasoning` | Сворачиваемый блок рассуждений AI | [chat-reasoning.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-reasoning.md) |
 | `B24ChatTool` | Статус вызова инструмента | [chat-tool.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-tool.md) |
 | `B24ChatShimmer` | Анимация потокового текста | [chat-shimmer.md](https://b24-ui.bx-shef.by/raw/docs/components/chat-shimmer.md) |

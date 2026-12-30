@@ -1,0 +1,108 @@
+<script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import theme from '#build/b24ui/copy-button'
+import type { ComponentConfig } from '../types/tv'
+
+type CopyButton = ComponentConfig<typeof theme, AppConfig, 'copyButton'>
+
+export type CopyButtonError = 'failed' | 'unavailable'
+export interface CopyButtonProps {
+  /** Plain text written on activation, including whitespace. */
+  text: string
+  /** Accessible action name, also displayed unless iconOnly is set. */
+  label?: string
+  iconOnly?: boolean
+  disabled?: boolean
+  class?: any
+  b24ui?: CopyButton['slots']
+}
+export interface CopyButtonEmits {
+  copied: []
+  error: [reason: CopyButtonError]
+}
+</script>
+
+<script setup lang="ts">
+import { computed, nextTick, onScopeDispose, ref, watch } from 'vue'
+import { useAppConfig } from '#imports'
+import { useComponentProps } from '../composables/useComponentProps'
+import { useLocale } from '../composables/useLocale'
+import icons from '../dictionary/components'
+import en from '../locale/en'
+import { tv } from '../utils/tv'
+import B24Button from './Button.vue'
+
+const _props = defineProps<CopyButtonProps>()
+const props = useComponentProps('copyButton', _props)
+const emit = defineEmits<CopyButtonEmits>()
+const appConfig = useAppConfig() as CopyButton['AppConfig']
+// eslint-disable-next-line vue/no-dupe-keys
+const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.copyButton })())
+
+const { locale } = useLocale()
+const labels = computed(() => locale.value.messages.copyButton ?? en.messages.copyButton!)
+const name = computed(() => props.label || labels.value.copy)
+const feedback = ref<'copied' | 'error' | 'unavailable'>()
+const writing = ref(false)
+const blocked = computed(() => props.disabled || !props.text || writing.value)
+let timer: ReturnType<typeof setTimeout> | undefined
+let revision = 0
+
+// A streamed replacement can reuse this instance while the browser still
+// awaits permission to write an older snapshot.
+function reset() {
+  revision++
+  clearTimeout(timer)
+  feedback.value = undefined
+}
+watch([() => props.text, () => props.disabled], reset, { flush: 'sync' })
+onScopeDispose(reset)
+
+async function copy() {
+  if (blocked.value) return
+  reset()
+  const current = revision
+  writing.value = true
+  let reason: CopyButtonError | undefined
+  try {
+    // Keep the write in the original user activation, before any awaits.
+    const clipboard = navigator.clipboard
+    if (typeof clipboard?.writeText !== 'function') reason = 'unavailable'
+    else await clipboard.writeText(props.text)
+  } catch {
+    reason = 'failed'
+  }
+  // Flush the empty live region even for repeated synchronous failures.
+  await nextTick()
+  writing.value = false
+  if (current !== revision) return
+  feedback.value = reason === 'failed' ? 'error' : reason ?? 'copied'
+  timer = setTimeout(reset, 2500)
+  if (reason) emit('error', reason)
+  else emit('copied')
+}
+</script>
+
+<template>
+  <span data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+    <B24Button
+      type="button"
+      color="air-secondary-no-accent"
+      :icon="feedback === 'copied' ? icons.copyCheck : icons.copy"
+      :label="props.iconOnly ? undefined : name"
+      :aria-label="name"
+      :title="props.iconOnly ? name : undefined"
+      :aria-disabled="blocked"
+      data-slot="button"
+      :class="b24ui.button({ class: props.b24ui?.button })"
+      @click="copy"
+    />
+    <span
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      data-slot="status"
+      :class="b24ui.status({ class: [props.b24ui?.status, (!feedback || feedback === 'copied') && 'sr-only'] })"
+    >{{ feedback ? labels[feedback] : '' }}</span>
+  </span>
+</template>

@@ -204,6 +204,13 @@ const pages = [
   '/docs/components/chat-prompt/',
   '/docs/components/chat-prompt-submit/',
   '/docs/components/chat-reasoning/',
+  '/docs/components/chat-approval/',
+  '/docs/components/chat-find-bar/',
+  '/docs/components/copy-button/',
+  '/docs/components/copy-block/',
+  '/docs/components/chat-ask/',
+  '/docs/components/chat-pending/',
+  '/docs/components/chat-turn/',
   '/docs/components/chat-shimmer/',
   '/docs/components/chat-tool/',
   // endregion ////
@@ -466,7 +473,7 @@ export default defineNuxtConfig({
           '</docs>; rel="service-doc"; type="text/html"',
           '</llms.txt>; rel="describedby"; type="text/plain"',
           '</llms-full.txt>; rel="describedby"; type="text/plain"',
-          '</>; rel="alternate"; type="text/markdown"'
+          `<${baseUrl}/raw/index.md>; rel="alternate"; type="text/markdown"`
         ].join(', '),
         Vary: 'Accept, User-Agent'
       }

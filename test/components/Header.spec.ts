@@ -6,6 +6,16 @@ import Header from '../../src/runtime/components/Header.vue'
 import Slideover from '../../src/runtime/components/Slideover.vue'
 
 describe('Header', () => {
+  it('uses the local brand when the title is empty', async () => {
+    const wrapper = await mountSuspended(Header, { props: { title: '' } })
+    expect(wrapper.get('[data-slot="title"]').attributes('aria-label')).toBe('Bitrix24 UI')
+  })
+
+  it('uses the configured title when the slot has only whitespace', async () => {
+    const wrapper = await mountSuspended(Header, { props: { title: 'Acme' }, slots: { title: () => '  ' } })
+    expect(wrapper.get('[data-slot="title"]').attributes('aria-label')).toBe('Acme')
+  })
+
   renderEach(Header, [
     // Props
     ['with title', { props: { title: 'Documentation' } }],
