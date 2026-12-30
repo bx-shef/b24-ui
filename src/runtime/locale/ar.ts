@@ -185,6 +185,49 @@ export default defineLocale<Messages>({
         openIn: 'فتح في {name}'
       }
     },
+    chatApproval: {
+      approve: 'موافقة',
+      reject: 'رفض',
+      approved: 'تمت الموافقة',
+      rejected: 'تم الرفض',
+      expired: 'انتهى الوقت',
+      invalid: 'المراجعة مطلوبة',
+      pending: 'قيد الانتظار',
+      running: 'قيد التنفيذ',
+      success: 'مكتمل',
+      error: 'فشل',
+      before: 'قبل',
+      after: 'بعد'
+    },
+    chatFindBar: {
+      search: 'البحث في المحادثة',
+      previous: 'التطابق السابق',
+      next: 'التطابق التالي',
+      close: 'إغلاق البحث',
+      noMatches: 'لا توجد نتائج'
+    },
+    copyButton: {
+      copy: 'نسخ',
+      copied: 'تم النسخ',
+      error: 'تعذر النسخ',
+      unavailable: 'الحافظة غير متاحة'
+    },
+    chatAsk: {
+      custom: 'إجابة أخرى',
+      send: 'إرسال الإجابة',
+      skip: 'تخطّي',
+      skipped: 'تم التخطي',
+      answered: 'تمت الإجابة',
+      expired: 'انتهى الوقت'
+    },
+    chatTurn: {
+      pending: 'في انتظار الرد',
+      running: 'قيد التنفيذ',
+      completed: 'اكتمل',
+      stopped: 'توقف',
+      error: 'خطأ',
+      tools: 'الأدوات: {count}'
+    },
     chatReasoning: {
       thinking: 'يفكر…',
       thought: 'تم التفكير',

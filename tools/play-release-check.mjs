@@ -12,7 +12,7 @@ try {
 }
 delete process.env.PLAY_MEETING_URL
 assert(path.origin === site && path.pathname === '/play/' && !path.username && !path.password && /^#[-\w+/=]{10,12000}$/.test(path.hash), 'Supply PLAY_MEETING_URL with the original meeting link')
-path.search = '?view=preview'
+path.search = ''
 const build = async () => {
   const response = await fetch(site + '/_nuxt/builds/latest.json?t=' + Date.now(), { redirect: 'error', signal: AbortSignal.timeout(15000) })
   assert(response.ok)
@@ -48,12 +48,17 @@ async function tab(width, height) {
 
 async function meeting(width, height) {
   const page = await tab(width, height)
-  await page.goto(path.href, { waitUntil: 'domcontentloaded' })
-  const trust = page.getByRole('button', { name: 'Доверяю коду, открыть в редакторе' })
-  await trust.waitFor()
-  assert.equal(await page.locator('iframe').count(), 0)
   assert.equal(process.env.PLAY_TRUST_REVIEWED_SOURCE, 'yes', 'Review the meeting example before opting into execution')
-  await trust.click()
+  for (const query of ['', '?view=preview']) {
+    const url = new URL(path)
+    url.search = query
+    await page.goto(url.href, { waitUntil: 'domcontentloaded' })
+    if (!query) await page.locator('.CodeMirror').first().waitFor()
+    else await page.locator('.vue-repl iframe').first().waitFor({ state: 'attached' })
+    assert.equal(await page.getByRole('heading', { name: 'Проект в Play' }).count(), 0)
+    assert.equal(await page.getByRole('button', { name: 'Файлы проекта' }).count(), 0)
+  }
+  assert.equal(await page.locator('.vue-repl iframe').first().getAttribute('sandbox'), 'allow-scripts allow-forms')
   const preview = page.frameLocator('iframe').first()
   await preview.getByText('Показать итоги встречи').click()
   const title = preview.getByText('Итоги встречи готовы').last()

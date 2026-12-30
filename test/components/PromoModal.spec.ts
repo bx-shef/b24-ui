@@ -40,6 +40,33 @@ describe('PromoModal', () => {
     }]
   ])
 
+  it('shows a static error above the message and closes on acknowledgement', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props: { ...props, variant: 'error', characterPosition: 'end', actions: [{ label: 'OK', color: 'air-primary' }] },
+      attachTo: document.body
+    })
+    const dialog = wrapper.get('[role="dialog"]')
+    expect(dialog.get('[data-slot="errorIllustration"]').attributes('aria-hidden')).toBe('true')
+    expect(dialog.find('[data-slot="cornflower"]').exists()).toBe(false)
+    expect(dialog.get('[data-slot="root"]').classes()).toContain('flex-col')
+    expect(await axe(dialog.element)).toHaveNoViolations()
+    await dialog.get('[data-slot="actions"] button').trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false]])
+  })
+
+  it('supports custom, hidden and omitted error content', async () => {
+    const wrapper = await mountSuspended(PromoModal, {
+      props: { ...props, variant: 'error', description: undefined },
+      slots: { character: () => 'Custom illustration' }
+    })
+    expect(wrapper.get('[data-slot="character"]').text()).toBe('Custom illustration')
+    expect(wrapper.find('[data-slot="errorIllustration"]').exists()).toBe(false)
+    expect(wrapper.find('[data-slot="message"]').exists()).toBe(false)
+    await wrapper.setProps({ character: false })
+    expect(wrapper.get('[data-slot="root"]').classes()).toContain('pt-10')
+    expect(wrapper.find('[data-slot="character"]').exists()).toBe(false)
+  })
+
   it.each([0, 1])('calls only action %i and closes once', async (index) => {
     const actions = props.actions.map(action => ({ ...action, onClick: vi.fn() }))
     const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions }, attachTo: document.body })
