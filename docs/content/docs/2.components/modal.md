@@ -1,6 +1,6 @@
 ---
 title: Modal
-description: 'Всплывающее окно для показа сообщений или получения данных от пользователя.'
+description: 'Модальное окно (dialog) для сообщений, подтверждения действий и ввода данных.'
 category: overlay
 keywords:
   - dialog

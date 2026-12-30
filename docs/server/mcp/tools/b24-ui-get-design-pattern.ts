@@ -7,7 +7,7 @@ import { airPattern } from '~~/server/utils/airLibrary'
 
 export default defineMcpTool({
   title: 'Get Design Pattern',
-  description: 'Get an Air pattern with anatomy, constraints, evidence and source issues.',
+  description: 'Get an Air pattern with anatomy, constraints, tasks, ten ordered checks and local repair guidance. Use only a public pattern id.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -23,6 +23,19 @@ export default defineMcpTool({
   async handler({ pattern }, extra) {
     const { title, composition, contract, sources, components, tasks, checks } = airPattern(pattern)
     if (extra?.requestId === undefined) return { ...uiMeta(), title, composition, contract, sources }
-    return { ...uiMeta(), title, composition, contract, sources, components, tasks, checks, notes: airFacts(components) }
+    return {
+      ...uiMeta(), title, composition, contract, sources, components, tasks, checks, notes: airFacts(components),
+      review: {
+        pattern,
+        tool: 'b24-ui-review-interface',
+        maxCorrections: 2,
+        steps: [
+          'Локально воспроизведите действие и сохраните состояние, ввод и кадры двух размеров. При аудите не меняйте файлы.',
+          'Сверьте API с установленной версией. При разрешённой правке устраните причину, повторите сборку, типы, кадры и действия.',
+          'Остановитесь при повторе сбоя, регрессии или ручном изменении. Покажите лучший проверенный diff и пробелы.',
+          'Сверьте версию и порядок checks повторно. Передавайте только pattern и номера 1–10 в passed и failed. Пропустите неизмеренное.'
+        ]
+      }
+    }
   }
 })
