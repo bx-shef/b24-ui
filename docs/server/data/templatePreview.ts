@@ -23,7 +23,7 @@ export const templatePreviewContent: Record<string, {
   examples: TemplatePreviewExample[]
 }> = {
   landing: {
-    description: 'Готовый проект на Nuxt и Битрикс24 UI для сайта продукта или услуги. Внутри — посадочная «Пульс» с анимированным терминалом, блоками возможностей и показателей, отдельная страница акции с формой и пример ремонта комнаты с расчётом сметы.',
+    description: 'Готовый проект на Nuxt и Bitrix24 UI для сайта продукта или услуги. Внутри — посадочная «Пульс» с анимированным терминалом, блоками возможностей и показателей, отдельная страница акции с формой и пример ремонта комнаты с расчётом сметы.',
     desktop: '/assets/templates/preview/landing-desktop.webp',
     mobile: '/assets/templates/preview/landing-mobile.webp',
     scenario: {
