@@ -243,7 +243,8 @@ overrides:
   # raised here — @nuxt/eslint-config only asks for ^4.x — and the remaining 10.x
   # users (typescript-estree, editorconfig, readdir-glob) follow the override.
   eslint-plugin-import-x: ^4.18.1
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  # GHSA-p9q2-3w37-w9wr: avoid superlinear compilation of glob patterns.
+  minimatch@>=7.0.0 <11.0.25: ^11.0.25
   # GHSA-7pqw-9j4j-h8q3, GHSA-jmr9-qjv8-65gv: extract-zip <=2.0.1 came with @puppeteer/browsers 2.x
   # (puppeteer 24); puppeteer 25 uses @puppeteer/browsers 3 without extract-zip.
   # capture-website 5.1.0 declares `puppeteer ^24.27.0`, hence the override.

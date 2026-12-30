@@ -33,12 +33,18 @@
 
 Проверка каталога открывает встроенные примеры сразу в редакторе и проверяет изоляцию iframe. Запуск разрешён только в локальном образе документации на `http://127.0.0.1:3000`. Перед ручным запуском проверьте содержимое и происхождение образа. Указывайте `PLAYGROUND_REVIEWED_IMAGE=yes` только для собственной проверенной сборки. В GitHub Actions используется локальный сервис из опубликованного командой образа и запуск по расписанию или вручную из main. Проверка не даёт согласия на исполнение проектов с публичных адресов.
 
+Для этой проверки нужен отдельный playwright-core 1.66.1. Он блокирует регистрацию Service Worker без чтения недоступного свойства в изолированном iframe. Браузер получает HTML Play из того же локального образа через временный сервер на 127.0.0.1. Он отдаёт только предварительно проверенную страницу без перенаправлений. Так Chromium видит локальный адрес и разрешает загрузку CSS.
+
 Из корня после подготовки проекта. Нужны браузер Playwright и собранные метаданные. Проверяй сборку из того же коммита. Для локального стенда задай PLAYGROUND_SITE, для выгрузки с сервера укажи DOCS_PUBLIC с каталогом public той же сборки. Генератор сверяет origin и id сборки с отчётом, наличие метаданных с предыдущим реестром. Привязку сборки к коммиту проверяй по CI. Запускай полный каталог без шардов с новым путём отчёта. Запускай генератор только после успешного завершения проверок.
 
 ```sh
 pnpm exec vitest run test/components --reporter=json --outputFile=/tmp/component-tests.json
 pnpm exec vitest run test/utils/play-project.spec.ts test/utils/docs-chat-route.spec.ts test/utils/play-air.spec.ts
 export PLAYGROUND_SITE=http://127.0.0.1:3000
+PW_DIR=$(mktemp -d)
+npm install --prefix "$PW_DIR" --ignore-scripts --no-save playwright-core@1.66.1
+export PLAYWRIGHT_CORE="$PW_DIR/node_modules/playwright-core"
+export CHROME_PATH=$(command -v google-chrome)
 PLAYGROUND_REVIEWED_IMAGE=yes PLAYGROUND_INTERACTIONS=1 PLAYGROUND_REPORT=/tmp/play-coverage.json node test/smoke/playground-catalog.mjs
 node scripts/library-quality.mjs /tmp/play-coverage.json /tmp/component-tests.json
 ```
