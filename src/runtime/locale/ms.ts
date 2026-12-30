@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: 'Buka dalam {name}'
       }
     },
+    chatApproval: {
+      approve: 'Luluskan',
+      reject: 'Tolak',
+      approved: 'Diluluskan',
+      rejected: 'Ditolak',
+      expired: 'Masa tamat',
+      invalid: 'Semakan diperlukan',
+      pending: 'Menunggu',
+      running: 'Sedang berjalan',
+      success: 'Selesai',
+      error: 'Gagal',
+      before: 'Sebelum',
+      after: 'Selepas'
+    },
+    chatFindBar: {
+      search: 'Cari dalam perbualan',
+      previous: 'Hasil sebelumnya',
+      next: 'Hasil seterusnya',
+      close: 'Tutup carian',
+      noMatches: 'Tiada hasil'
+    },
+    copyButton: {
+      copy: 'Salin',
+      copied: 'Disalin',
+      error: 'Gagal menyalin',
+      unavailable: 'Papan klip tidak tersedia'
+    },
+    chatAsk: {
+      custom: 'Jawapan lain',
+      send: 'Hantar jawapan',
+      skip: 'Langkau',
+      skipped: 'Dilangkau',
+      answered: 'Dijawab',
+      expired: 'Masa tamat'
+    },
+    chatTurn: {
+      pending: 'Menunggu respons',
+      running: 'Sedang diproses',
+      completed: 'Selesai',
+      stopped: 'Dihentikan',
+      error: 'Ralat',
+      tools: 'Alat: {count}'
+    },
     chatReasoning: {
       thinking: 'Berfikir…',
       thought: 'Selesai berfikir',

@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: '{name} ішінде ашу'
       }
     },
+    chatApproval: {
+      approve: 'Растау',
+      reject: 'Қабылдамау',
+      approved: 'Расталды',
+      rejected: 'Қабылданбады',
+      expired: 'Уақыт аяқталды',
+      invalid: 'Тексеру қажет',
+      pending: 'Күтілуде',
+      running: 'Орындалуда',
+      success: 'Орындалды',
+      error: 'Қате',
+      before: 'Бұрын',
+      after: 'Кейін'
+    },
+    chatFindBar: {
+      search: 'Чаттан іздеу',
+      previous: 'Алдыңғы нәтиже',
+      next: 'Келесі нәтиже',
+      close: 'Іздеуді жабу',
+      noMatches: 'Нәтиже жоқ'
+    },
+    copyButton: {
+      copy: 'Көшіру',
+      copied: 'Көшірілді',
+      error: 'Көшіру мүмкін болмады',
+      unavailable: 'Алмасу буфері қолжетімсіз'
+    },
+    chatAsk: {
+      custom: 'Басқа жауап',
+      send: 'Жауап беру',
+      skip: 'Өткізу',
+      skipped: 'Өткізілді',
+      answered: 'Жауап берілді',
+      expired: 'Уақыт аяқталды'
+    },
+    chatTurn: {
+      pending: 'Жауап күтілуде',
+      running: 'Орындалуда',
+      completed: 'Дайын',
+      stopped: 'Тоқтатылды',
+      error: 'Қате',
+      tools: 'Құралдар: {count}'
+    },
     chatReasoning: {
       thinking: 'Ойлануда…',
       thought: 'Ойлану аяқталды',
