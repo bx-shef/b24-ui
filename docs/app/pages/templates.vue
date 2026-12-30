@@ -159,6 +159,11 @@ const isRepoLink = (to?: string) => typeof to === 'string' && to.startsWith('htt
 
       <template #description>
         <MDC :value="template.description" unwrap="p" :cache-key="`pro-templates-${index}-description`" />
+        <p v-if="template.deploy" class="mt-3 mb-0 text-sm text-description">
+          <B24Link :to="template.deploy.vibecode.guide" target="_blank" class="underline">
+            Как выгрузить в Битрикс24 Вайбкод
+          </B24Link>
+        </p>
         <p v-if="templateDemoCheck(template)" class="mt-3 mb-0 text-sm text-description">
           <strong>Проверка демо.</strong> {{ templateDemoCheck(template) }}
         </p>

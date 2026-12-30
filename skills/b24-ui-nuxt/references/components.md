@@ -60,6 +60,7 @@
 |---|---|---|
 | `B24Input` | Поле ввода — текст, email, пароль, поиск | [input.md](https://b24-ui.bx-shef.by/raw/docs/components/input.md) |
 | `B24Textarea` | Многострочный текст с автоподбором высоты | [textarea.md](https://b24-ui.bx-shef.by/raw/docs/components/textarea.md) |
+| `B24EntitySelector` | Асинхронный выбор связанных объектов для условия фильтра | [entity-selector.md](https://b24-ui.bx-shef.by/raw/docs/components/entity-selector.md) |
 | `B24Select` | Выпадающий список, похожий на нативный, для небольших списков | [select.md](https://b24-ui.bx-shef.by/raw/docs/components/select.md) |
 | `B24SelectMenu` | Богатый выпадающий список с поиском, множественным выбором и группами | [select-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/select-menu.md) |
 | `B24InputMenu` | Автодополнение / combobox | [input-menu.md](https://b24-ui.bx-shef.by/raw/docs/components/input-menu.md) |
@@ -112,6 +113,7 @@
 | Компонент | Назначение | Документация |
 |---|---|---|
 | `B24Table` | Таблица данных (TanStack Table) с сортировкой, выбором, закреплением | [table.md](https://b24-ui.bx-shef.by/raw/docs/components/table.md) |
+| `B24DatasetSelector` | Выбор источника таблицы с проверкой совместимости полей перед переходом | [dataset-selector.md](https://b24-ui.bx-shef.by/raw/docs/components/dataset-selector.md) |
 | `B24Chart` | Линейные, площадные, столбчатые и кольцевые графики (TanStack Charts, необязательный peer `@tanstack/charts`); `colors` необязателен — палитра темы `--b24ui-chart-1…6`, своя — этими переменными с веткой `.dark` | [chart.md](https://b24-ui.bx-shef.by/raw/docs/components/chart.md) |
 | `B24TableWrapper` | Обёртка, оформляющая обычный HTML `<table>` | [table-wrapper.md](https://b24-ui.bx-shef.by/raw/docs/components/table-wrapper.md) |
 | `B24DescriptionList` | Список «ключ — значение»: строка таблицы, превращённая в отдельный блок | [description-list.md](https://b24-ui.bx-shef.by/raw/docs/components/description-list.md) |
