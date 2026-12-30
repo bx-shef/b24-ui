@@ -151,7 +151,8 @@ VSCODE_BIN=/opt/VSCode-linux-x64/code xvfb-run -a node test/air-visual/picker-ch
 node test/air-visual/picker-policy.mjs
 node test/air-visual/edit-policy.mjs
 node test/air-visual/label-check.mjs
+node test/air-visual/icon-check.mjs
 node test/air-visual/cycle-check.mjs
 ```
 
-Первый тест проверяет два разрешённых пути в AST и отказы. Второй проверяет охрану записи и гонки редактора. Третий проверяет текст и область вывода в браузере. Четвёртый проверяет, что результаты по одним и тем же действиям есть на обоих размерах и сбой блокирует verified. [Отдельная приёмка в Dashboard и на пяти экранах Air](../../docs/air-local-p0/README.md).
+Первый тест проверяет два разрешённых пути в AST и отказы. Второй проверяет охрану записи и гонки редактора. Третий проверяет текст и область вывода в браузере. Четвёртый проверяет отрисовку SVG без сети и восстановление состояния. Пятый проверяет, что результаты по одним и тем же действиям есть на обоих размерах и сбой блокирует verified. [Отдельная приёмка в Dashboard и на пяти экранах Air](../../docs/air-local-p0/README.md).
