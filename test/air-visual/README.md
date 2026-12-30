@@ -122,3 +122,23 @@ node test/air-visual/picker-check.mjs nuxt
 ```
 
 Каждый браузерный запуск печатает путь к временному проекту с символьной ссылкой на зависимости. В нём остаются report.json, desktop.png, phone.png и сборка. [Результат этапа 4](../../docs/air-local-picker/README.md).
+
+## Правка одной подписи
+
+Те же зависимости, порты и переменная CHROME_PATH, что для выбора кнопки.
+
+```sh
+node test/air-visual/edit-policy.mjs
+node test/air-visual/picker-check.mjs vue --edit
+node test/air-visual/picker-check.mjs nuxt --edit
+```
+
+Во временном проекте смотрите report.json и пары desktop-before/after и phone-before/after. Стенд имитирует версионный буфер редактора и записывает проверенный результат в тестовый проект. Только в тестах используется прямая запись на диск.
+
+Чтобы дополнительно проверить настоящий редактор, задайте VSCODE_BIN с абсолютным путём к исполняемому файлу VS Code (Electron, без оболочки CLI). На Linux нужен графический сеанс или Xvfb.
+
+```sh
+VSCODE_BIN=/opt/VSCode-linux-x64/code xvfb-run -a node test/air-visual/picker-check.mjs vue --edit
+```
+
+Запуск создаёт отдельный профиль и временное тестовое расширение. В editor.json сохраняется результат выбора через Playwright, сохранения через TextEditor и Undo. Рабочий профиль не используется. [Отчёт этапа 5](../../docs/air-local-edit/README.md).

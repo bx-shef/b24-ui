@@ -1,0 +1,26 @@
+[
+  {
+    "mobile": false,
+    "file": "app/Detail.vue",
+    "label": "Записать «А» & \"Б\"",
+    "afterCancel": "1,1",
+    "afterSave": "2,2",
+    "focus": true,
+    "tab": "Контакты",
+    "input": "Иван",
+    "validation": true,
+    "preservedConcurrentChanges": true
+  },
+  {
+    "mobile": true,
+    "file": "app/Detail.vue",
+    "label": "Записать «А» & \"Б\"",
+    "afterCancel": "1,1",
+    "afterSave": "2,2",
+    "focus": true,
+    "tab": "Контакты",
+    "input": "Иван",
+    "validation": true,
+    "preservedConcurrentChanges": true
+  }
+]
