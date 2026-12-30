@@ -18,6 +18,10 @@ B24 UI — библиотека интерфейсов для приложени
 | [MCP и Skills](agent-design.md) | Агентский цикл, генерация и редактирование | Изменились справка, инструменты, проверка или применение |
 | [Quality Matrix](quality-matrix.md) | Покрытие проверками каждого компонента | Добавлен компонент, пример или регрессия |
 
+### Локальная работа агента
+
+[План переноса в Skills и MCP](air-local-workflow.md) охватывает самопроверку Playwright и точечные правки Vue. Отдельное приложение отложено по решению владельца.
+
 ### Проекты Play
 
 [План визуальной проверки Air и эксперимента screenshot-to-code](play-visual-roadmap.md) · [Задание первого этапа](play-visual-stage-1.md) · [Проверка по скриншоту в Skills](air-stage-3/README.md) · [Локальная проверка Playwright](air-stage-4/README.md) · [Повторная проверка пяти экранов](air-stage-5/README.md) · [Экспорт App.vue из форка](air-stage-6/README.md) · [Справка Air в форке](air-stage-7/README.md) · [Обратная связь Playwright](air-stage-8/README.md) · [Выбор элемента и правка App.vue](air-stage-9/README.md) · [Сравнение и решение по форку](air-stage-10/README.md). Play остаётся ручным редактором.
