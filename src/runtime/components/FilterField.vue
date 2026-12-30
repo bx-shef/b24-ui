@@ -53,7 +53,7 @@ const actions = computed(() => {
   const conditions = choices.value
     .filter(item => item.value === 'empty' || item.value === 'filled')
     .map(item => ({ label: item.label, onSelect: () => change(item.value) }))
-  const extra = []
+  const extra: { label: string, onSelect: () => void }[] = []
   if (props.modelValue || issue.value) extra.push({ label: 'Сбросить', onSelect: clear })
   if (conditions.length || hint.value) extra.push({ label: 'Как это работает', onSelect: toggleHelp })
   return [conditions, extra].filter(group => group.length)

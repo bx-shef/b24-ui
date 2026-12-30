@@ -1,0 +1,72 @@
+[
+  {
+    "prefix": "nuxt-desktop",
+    "result": {
+      "status": "selected",
+      "file": "app/pages/settings/index.vue",
+      "revision": "5789e33f26e4187088562efa6a57cb7fe81abf64c45ed354be800a921a959a60",
+      "attribute": "label",
+      "scope": "card",
+      "start": 1988,
+      "end": 2009,
+      "line": 76,
+      "column": 15
+    },
+    "afterPick": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "afterEdit": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "beforeLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "afterLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "undo": true,
+    "submit": true,
+    "reload": true
+  },
+  {
+    "prefix": "nuxt-phone",
+    "result": {
+      "status": "selected",
+      "file": "app/pages/settings/index.vue",
+      "revision": "5789e33f26e4187088562efa6a57cb7fe81abf64c45ed354be800a921a959a60",
+      "attribute": "label",
+      "scope": "card",
+      "start": 1988,
+      "end": 2009,
+      "line": 76,
+      "column": 15
+    },
+    "afterPick": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "afterEdit": {
+      "focus": true,
+      "input": true,
+      "error": true
+    },
+    "beforeLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "afterLabel": {
+      "id": "submit",
+      "status": "readable"
+    },
+    "undo": true,
+    "submit": true,
+    "reload": true
+  }
+]

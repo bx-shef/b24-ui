@@ -1,0 +1,938 @@
+{
+  "chromium": "156.0.8078.79",
+  "passed": 18,
+  "runs": [
+    {
+      "name": "V1-broken-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V1-broken-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  422,
+                  199,
+                  142,
+                  34
+                ],
+                "expected": 5,
+                "actual": 0,
+                "misses": [
+                  [
+                    493,
+                    216,
+                    "span"
+                  ],
+                  [
+                    439,
+                    216,
+                    "span"
+                  ],
+                  [
+                    547,
+                    216,
+                    "span"
+                  ],
+                  [
+                    493,
+                    202,
+                    "span"
+                  ],
+                  [
+                    493,
+                    230,
+                    "span"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "status blocks save",
+      "checks": {
+        "action": "save",
+        "hit": {
+          "x": 493,
+          "y": 216,
+          "center": "status",
+          "bottom": "status"
+        },
+        "state": "Сохранений 0"
+      }
+    },
+    {
+      "name": "V1-valid-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V1-valid-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "save once",
+      "checks": {
+        "action": "save",
+        "hit": {
+          "x": 471.90625,
+          "y": 218.75,
+          "center": "self",
+          "bottom": "self"
+        },
+        "state": "Сохранений 1"
+      }
+    },
+    {
+      "name": "V2-broken-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V2-broken-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "truncated",
+                "area": [
+                  422,
+                  159,
+                  142,
+                  34
+                ],
+                "expected": [
+                  145,
+                  34
+                ],
+                "actual": [
+                  116,
+                  34
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "command truncated",
+      "checks": {
+        "action": "create",
+        "label": {
+          "text": "Создать приложение",
+          "width": 116,
+          "required": 145,
+          "clipped": true
+        },
+        "state": "Черновиков 1"
+      }
+    },
+    {
+      "name": "V2-valid-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V2-valid-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "full command",
+      "checks": {
+        "action": "create",
+        "label": {
+          "text": "Создать приложение",
+          "width": 145,
+          "required": 145,
+          "clipped": false
+        },
+        "state": "Черновиков 1"
+      }
+    },
+    {
+      "name": "V3-broken-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V3-broken-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  422,
+                  291,
+                  436,
+                  48
+                ],
+                "expected": 5,
+                "actual": 1,
+                "misses": [
+                  [
+                    640,
+                    315,
+                    "footer"
+                  ],
+                  [
+                    474,
+                    315,
+                    "footer"
+                  ],
+                  [
+                    806,
+                    315,
+                    "footer"
+                  ],
+                  [
+                    640,
+                    335,
+                    "footer"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "file": "V3-broken-desktop-scan-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 16,
+              "end": 16,
+              "x": 422,
+              "y": 115
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  422,
+                  275,
+                  436,
+                  48
+                ],
+                "expected": 5,
+                "actual": 4,
+                "misses": [
+                  [
+                    640,
+                    319,
+                    "footer"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "footer overlaps transcript",
+      "checks": {
+        "action": "expand",
+        "before": {
+          "x": 640,
+          "y": 315,
+          "center": "FOOTER",
+          "bottom": "FOOTER",
+          "overlap": 24
+        },
+        "end": {
+          "x": 640,
+          "y": 299,
+          "center": "self",
+          "bottom": "FOOTER",
+          "overlap": 8
+        },
+        "distance": 16,
+        "state": "Заказчик согласовал встречу."
+      }
+    },
+    {
+      "name": "V3-valid-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V3-valid-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          },
+          {
+            "file": "V3-valid-desktop-scan-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 24,
+              "end": 24,
+              "x": 422,
+              "y": 115
+            },
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "transcript clear",
+      "checks": {
+        "action": "expand",
+        "before": {
+          "x": 640,
+          "y": 283,
+          "center": "self",
+          "bottom": "self",
+          "overlap": 0
+        },
+        "end": {
+          "x": 640,
+          "y": 259,
+          "center": "self",
+          "bottom": "self",
+          "overlap": 0
+        },
+        "distance": 24,
+        "state": "Заказчик согласовал встречу."
+      }
+    },
+    {
+      "name": "K1-valid-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "K1-valid-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "save once",
+      "checks": {
+        "action": "save",
+        "hit": {
+          "x": 471.90625,
+          "y": 216,
+          "center": "self",
+          "bottom": "self"
+        },
+        "state": "Сохранений 1"
+      }
+    },
+    {
+      "name": "K2-valid-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "K2-valid-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "expand description",
+      "checks": {
+        "action": "create",
+        "label": {
+          "text": "Создать приложение",
+          "width": 145,
+          "required": 145,
+          "clipped": false
+        },
+        "description": {
+          "before": {
+            "text": "Здесь будут приложения, доступные сотрудникам вашей компании.",
+            "width": 116,
+            "required": 531,
+            "clipped": true
+          },
+          "after": {
+            "text": "Здесь будут приложения, доступные сотрудникам вашей компании.",
+            "width": 436,
+            "required": 436,
+            "clipped": false
+          }
+        },
+        "state": "Черновиков 1"
+      }
+    },
+    {
+      "name": "K3-valid-desktop",
+      "inspection": {
+        "frames": [
+          {
+            "file": "K3-valid-desktop-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              1280,
+              832
+            ],
+            "dpr": 1,
+            "tested": 3,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "modal blocks background",
+      "checks": [
+        {
+          "action": "cancel",
+          "state": "Интеграций 1 · Вебхуков 2 · Подтверждений 0",
+          "backgroundBlocked": true
+        },
+        {
+          "action": "escape",
+          "state": "Интеграций 1 · Вебхуков 2 · Подтверждений 0",
+          "backgroundBlocked": true
+        },
+        {
+          "action": "confirm",
+          "state": "Интеграций 0 · Вебхуков 0 · Подтверждений 1",
+          "backgroundBlocked": true
+        }
+      ]
+    },
+    {
+      "name": "V1-broken-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V1-broken-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  38,
+                  199,
+                  142,
+                  34
+                ],
+                "expected": 5,
+                "actual": 0,
+                "misses": [
+                  [
+                    109,
+                    216,
+                    "span"
+                  ],
+                  [
+                    55,
+                    216,
+                    "span"
+                  ],
+                  [
+                    163,
+                    216,
+                    "span"
+                  ],
+                  [
+                    109,
+                    202,
+                    "span"
+                  ],
+                  [
+                    109,
+                    230,
+                    "span"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "status blocks save",
+      "checks": {
+        "action": "save",
+        "hit": {
+          "x": 109,
+          "y": 216,
+          "center": "status",
+          "bottom": "status"
+        },
+        "state": "Сохранений 0"
+      }
+    },
+    {
+      "name": "V1-valid-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V1-valid-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "save once",
+      "checks": {
+        "action": "save",
+        "hit": {
+          "x": 87.90625,
+          "y": 218.75,
+          "center": "self",
+          "bottom": "self"
+        },
+        "state": "Сохранений 1"
+      }
+    },
+    {
+      "name": "V2-broken-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V2-broken-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "truncated",
+                "area": [
+                  38,
+                  159,
+                  142,
+                  34
+                ],
+                "expected": [
+                  145,
+                  34
+                ],
+                "actual": [
+                  116,
+                  34
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "command truncated",
+      "checks": {
+        "action": "create",
+        "label": {
+          "text": "Создать приложение",
+          "width": 116,
+          "required": 145,
+          "clipped": true
+        },
+        "state": "Черновиков 1"
+      }
+    },
+    {
+      "name": "V2-valid-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V2-valid-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "full command",
+      "checks": {
+        "action": "create",
+        "label": {
+          "text": "Создать приложение",
+          "width": 145,
+          "required": 145,
+          "clipped": false
+        },
+        "state": "Черновиков 1"
+      }
+    },
+    {
+      "name": "V3-broken-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V3-broken-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  38,
+                  291,
+                  314,
+                  48
+                ],
+                "expected": 5,
+                "actual": 1,
+                "misses": [
+                  [
+                    195,
+                    315,
+                    "footer"
+                  ],
+                  [
+                    76,
+                    315,
+                    "footer"
+                  ],
+                  [
+                    314,
+                    315,
+                    "footer"
+                  ],
+                  [
+                    195,
+                    335,
+                    "footer"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "file": "V3-broken-phone-scan-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 16,
+              "end": 16,
+              "x": 38,
+              "y": 115
+            },
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": [
+              {
+                "reason": "covered",
+                "area": [
+                  38,
+                  275,
+                  314,
+                  48
+                ],
+                "expected": 5,
+                "actual": 4,
+                "misses": [
+                  [
+                    195,
+                    319,
+                    "footer"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "footer overlaps transcript",
+      "checks": {
+        "action": "expand",
+        "before": {
+          "x": 195,
+          "y": 315,
+          "center": "FOOTER",
+          "bottom": "FOOTER",
+          "overlap": 24
+        },
+        "end": {
+          "x": 195,
+          "y": 299,
+          "center": "self",
+          "bottom": "FOOTER",
+          "overlap": 8
+        },
+        "distance": 16,
+        "state": "Заказчик согласовал встречу."
+      }
+    },
+    {
+      "name": "V3-valid-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "V3-valid-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          },
+          {
+            "file": "V3-valid-phone-scan-1.png",
+            "scroll": {
+              "i": 0,
+              "offset": 24,
+              "end": 24,
+              "x": 38,
+              "y": 115
+            },
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 1,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "transcript clear",
+      "checks": {
+        "action": "expand",
+        "before": {
+          "x": 195,
+          "y": 283,
+          "center": "self",
+          "bottom": "self",
+          "overlap": 0
+        },
+        "end": {
+          "x": 195,
+          "y": 259,
+          "center": "self",
+          "bottom": "self",
+          "overlap": 0
+        },
+        "distance": 24,
+        "state": "Заказчик согласовал встречу."
+      }
+    },
+    {
+      "name": "K1-valid-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "K1-valid-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "save once",
+      "checks": {
+        "action": "save",
+        "hit": {
+          "x": 87.90625,
+          "y": 216,
+          "center": "self",
+          "bottom": "self"
+        },
+        "state": "Сохранений 1"
+      }
+    },
+    {
+      "name": "K2-valid-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "K2-valid-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 2,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "expand description",
+      "checks": {
+        "action": "create",
+        "label": {
+          "text": "Создать приложение",
+          "width": 145,
+          "required": 145,
+          "clipped": false
+        },
+        "description": {
+          "before": {
+            "text": "Здесь будут приложения, доступные сотрудникам вашей компании.",
+            "width": 116,
+            "required": 531,
+            "clipped": true
+          },
+          "after": {
+            "text": "Здесь будут приложения, доступные сотрудникам вашей компании.",
+            "width": 314,
+            "required": 314,
+            "clipped": false
+          }
+        },
+        "state": "Черновиков 1"
+      }
+    },
+    {
+      "name": "K3-valid-phone",
+      "inspection": {
+        "frames": [
+          {
+            "file": "K3-valid-phone-scan-0.png",
+            "scroll": null,
+            "viewport": [
+              0,
+              0,
+              390,
+              844
+            ],
+            "dpr": 1,
+            "tested": 3,
+            "findings": []
+          }
+        ]
+      },
+      "expected": "modal blocks background",
+      "checks": [
+        {
+          "action": "cancel",
+          "state": "Интеграций 1 · Вебхуков 2 · Подтверждений 0",
+          "backgroundBlocked": true
+        },
+        {
+          "action": "escape",
+          "state": "Интеграций 1 · Вебхуков 2 · Подтверждений 0",
+          "backgroundBlocked": true
+        },
+        {
+          "action": "confirm",
+          "state": "Интеграций 0 · Вебхуков 0 · Подтверждений 1",
+          "backgroundBlocked": true
+        }
+      ]
+    }
+  ]
+}
