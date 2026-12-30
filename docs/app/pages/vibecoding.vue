@@ -149,6 +149,7 @@ function iconOf(name?: string) {
                 icon="i-bx24-social-github"
               />
               <B24Button v-if="selected.readme" label="README" :to="selected.readme" target="_blank" color="air-tertiary" />
+              <B24Button v-if="selected.record?.deploy" label="Настроить Вайбкод" :to="selected.record.deploy.vibecode.guide" target="_blank" color="air-tertiary" />
               <B24Button v-if="selected.preview" label="Демо" :to="selected.preview" target="_blank" color="air-tertiary" />
             </div>
           </div>

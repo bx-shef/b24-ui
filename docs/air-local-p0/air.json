@@ -1,0 +1,474 @@
+{
+  "before": {
+    "chromium": "156.0.8078.79",
+    "viewports": {
+      "1": [
+        1425,
+        891
+      ],
+      "2": [
+        996,
+        561
+      ],
+      "3": [
+        1329,
+        936
+      ],
+      "4": [
+        465,
+        227
+      ],
+      "5": [
+        703,
+        928
+      ],
+      "1m": [
+        390,
+        844
+      ],
+      "2m": [
+        390,
+        844
+      ],
+      "3m": [
+        390,
+        844
+      ],
+      "4m": [
+        390,
+        844
+      ],
+      "5m": [
+        390,
+        844
+      ]
+    },
+    "labels": {
+      "1": [
+        {
+          "id": "action0",
+          "status": "clipped"
+        }
+      ],
+      "2": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "3": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "4": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "5": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "1m": [
+        {
+          "id": "action0",
+          "status": "clipped"
+        }
+      ],
+      "2m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "3m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "4m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "5m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ]
+    },
+    "catalogButton": {
+      "1": {
+        "sel": ".catalog footer button",
+        "center": true,
+        "fits": true,
+        "clips": true
+      },
+      "1m": {
+        "sel": ".catalog footer button",
+        "center": true,
+        "fits": true,
+        "clips": true
+      }
+    },
+    "edgeErrorsPx": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      3,
+      0,
+      4,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      3
+    ],
+    "passed": [
+      [
+        "1",
+        "search"
+      ],
+      [
+        "2",
+        "create"
+      ],
+      [
+        "2",
+        "close"
+      ],
+      [
+        "3",
+        "title"
+      ],
+      [
+        "4",
+        "Отмена"
+      ],
+      [
+        "4",
+        "close"
+      ],
+      [
+        "4",
+        "Escape"
+      ],
+      [
+        "4",
+        "Да, удалить"
+      ],
+      [
+        "5",
+        "toggle"
+      ],
+      [
+        "1m",
+        "search"
+      ],
+      [
+        "2m",
+        "create"
+      ],
+      [
+        "2m",
+        "close"
+      ],
+      [
+        "3m",
+        "title"
+      ],
+      [
+        "4m",
+        "Отмена"
+      ],
+      [
+        "4m",
+        "close"
+      ],
+      [
+        "4m",
+        "Escape"
+      ],
+      [
+        "4m",
+        "Да, удалить"
+      ],
+      [
+        "5m",
+        "toggle"
+      ]
+    ],
+    "failed": []
+  },
+  "after": {
+    "chromium": "156.0.8078.79",
+    "viewports": {
+      "1": [
+        1425,
+        891
+      ],
+      "2": [
+        996,
+        561
+      ],
+      "3": [
+        1329,
+        936
+      ],
+      "4": [
+        465,
+        227
+      ],
+      "5": [
+        703,
+        928
+      ],
+      "1m": [
+        390,
+        844
+      ],
+      "2m": [
+        390,
+        844
+      ],
+      "3m": [
+        390,
+        844
+      ],
+      "4m": [
+        390,
+        844
+      ],
+      "5m": [
+        390,
+        844
+      ]
+    },
+    "labels": {
+      "1": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "2": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "3": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "4": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "5": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "1m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "2m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ],
+      "3m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "4m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        },
+        {
+          "id": "action1",
+          "status": "readable"
+        }
+      ],
+      "5m": [
+        {
+          "id": "action0",
+          "status": "readable"
+        }
+      ]
+    },
+    "catalogButton": {
+      "1": {
+        "sel": ".catalog footer button",
+        "center": true,
+        "fits": true,
+        "clips": false
+      },
+      "1m": {
+        "sel": ".catalog footer button",
+        "center": true,
+        "fits": true,
+        "clips": false
+      }
+    },
+    "edgeErrorsPx": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      3,
+      0,
+      4,
+      1,
+      1,
+      1,
+      0,
+      0,
+      2,
+      3
+    ],
+    "passed": [
+      [
+        "1",
+        "search"
+      ],
+      [
+        "2",
+        "create"
+      ],
+      [
+        "2",
+        "close"
+      ],
+      [
+        "3",
+        "title"
+      ],
+      [
+        "4",
+        "Отмена"
+      ],
+      [
+        "4",
+        "close"
+      ],
+      [
+        "4",
+        "Escape"
+      ],
+      [
+        "4",
+        "Да, удалить"
+      ],
+      [
+        "5",
+        "toggle"
+      ],
+      [
+        "1m",
+        "search"
+      ],
+      [
+        "2m",
+        "create"
+      ],
+      [
+        "2m",
+        "close"
+      ],
+      [
+        "3m",
+        "title"
+      ],
+      [
+        "4m",
+        "Отмена"
+      ],
+      [
+        "4m",
+        "close"
+      ],
+      [
+        "4m",
+        "Escape"
+      ],
+      [
+        "4m",
+        "Да, удалить"
+      ],
+      [
+        "5m",
+        "toggle"
+      ]
+    ],
+    "failed": [],
+    "catalogHint": {
+      "1": "readable",
+      "1m": "readable"
+    }
+  }
+}

@@ -114,6 +114,7 @@ export function getBx24Icon(name: string) {
       // строковые иконки в пропах b24-ui — с 2.17.0
       b24ui: `<B24Button icon="i-bx24-${short}" /> <!-- строковый icon: с b24-ui 2.17.0 -->`,
       nuxtIcon: `<Icon name="i-bx24-${short}" />`,
+      vueLocal: `import { addIcon } from '@iconify/vue'\naddIcon('bx24:${short}', ${JSON.stringify({ width, height, left: icon.left, top: icon.top, body: icon.body }).replaceAll('<', '\\u003c')})`,
       vue: `<Icon icon="bx24:${short}" /> <!-- @iconify/vue + addCollection(icons) из @bxshefby/icons-json -->`,
       react: `<Icon icon="bx24:${short}" /> {/* @iconify/react + addCollection(icons) */}`
     }
