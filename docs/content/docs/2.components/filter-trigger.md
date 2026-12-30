@@ -13,6 +13,8 @@ import B24FilterTrigger from '@bxshefby/b24ui-nuxt/components/FilterTrigger.vue'
 import type { ApplySummary, FilterToken } from '@bxshefby/b24ui-nuxt'
 ```
 
+Для отбора только по полям передайте `:searchable="false"`. Кнопка «Фильтр» открывает условия без строки поиска. Параметр `searchDelay` панели управляет только таймером.
+
 ## Примеры {#examples}
 
 Введите слово и нажмите Enter. Escape запрашивает закрытие открытого редактора. Пример выводит последнюю отправленную строку.

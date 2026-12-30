@@ -54,6 +54,8 @@
 
 Чтобы пропустить ручное заполнение summary, импортируйте `createFilterSnapshot` из `@bxshefby/b24ui-nuxt/utils` и вызовите `createFilterSnapshot(jsonOrObject, fields, preset)`. Передайте applied, visibleFields, при необходимости search и presetId. Для presetId нужен соответствующий preset и первая вложенная группа в AND. Функция проверяет доступность полей и встроенные операторы, пересобирает подписи. Некорректный ввод вызывает исключение. Не запускайте неограниченную выборку в обработчике ошибки.
 
+У каждого условия верхнего уровня есть своя метка. Две границы одного поля можно снять по отдельности. Вложенная группа отображается в скобках с операторами И/ИЛИ и снимается целиком. У именованного пресета первая группа представлена названием пресета. После изменений используйте актуальные метки из панели, их идентификаторы могут измениться. На узкой панели и для свёрнутых условий доступны отдельные кнопки снятия.
+
 `summary.tokens` задаёт отображение чипов. Запрос строится из условий и поиска, текст чипа разбирать нельзя. Если выбрали шаблон, передайте его `presetId` вместе с развёрнутыми условиями. Один идентификатор не загружает шаблон. Параметр `persistedPreset` передаёт сохранённый оригинал для редактирования.
 
 ~~~vue
@@ -67,9 +69,19 @@
   @apply="onApply"
   @cancel="onCancel"
   @update:visible-fields="saveLayout"
-/>
+>
+  <template #field="{ field, condition, update, invalid }">
+    <B24FilterField
+      :field="field"
+      :model-value="condition"
+      @update:model-value="update"
+      @invalid="invalid"
+    />
+  </template>
+</B24FilterPanel>
 ~~~
 
+- Для режима без текстового поиска передайте `:searchable="false"`. Останутся условия и кнопка «Фильтр». На телефоне строка поиска также скрыта. Если передать ранее сохранённый текст, он остаётся видимым условием с кнопкой снятия. Для запуска без ограничений по тексту удалите `search` перед первой выборкой.
 - При первом показе приложение само загружает данные для `current`. Установка начальных параметров не вызывает `apply`.
 - `onApply(snapshot, 0)` принимает проверенный снимок и индекс первой страницы. Обновите `current` тем же объектом, сбросьте страницу и выполните один запрос. Если загрузкой уже управляет наблюдатель, второй запрос в обработчике не нужен.
 - По умолчанию `search` независим от условий. Пауза после ввода применяет текст к последним применённым условиям, минуя незаконченные правки. `:search-delay="false"` отключает таймер. `searchField` явно переключает поиск на конкретное поле.
@@ -168,3 +180,17 @@ if (panel?.setPreset('WON')) {
 - Для произвольного набора настроек передайте title, columns от 1 до 4, при необходимости flat и reorderable. Слот actions получает field и selected. При переключении флажка приходит change(key, checked), при переносе reorder(keys). Методы apply, cancel и reset управляют черновиком. Настройка колонок поддержана на уровне диалога. В примере шестерёнка над таблицей меняет `Query.select`. Столбец ID обязателен.
 
 Для исторического контекста использованы [введение](https://bx24devbook.website.yandexcloud.net/Razrabotka/UI/Filtr/O_module.html), [обзор](https://bx24devbook.website.yandexcloud.net/Razrabotka/UI/Filtr/Obzor.html), [фильтры пользователя](https://bx24devbook.website.yandexcloud.net/Razrabotka/UI/Filtr/Filtry_polzovatela.html), [публичный JavaScript API](https://bx24devbook.website.yandexcloud.net/Razrabotka/UI/Filtr/Publicnaa_cast.html) и [собственный фильтр с провайдерами](https://bx24devbook.website.yandexcloud.net/Razrabotka/UI/Filtr/Svoj_filtr.html).
+
+
+## Настройка внешнего вида
+
+Для семи компонентов зарегистрированы ключи `filterPanel`, `filterTrigger`, `filterField`, `entitySelector`, `presetList`, `fieldCatalogDialog` и `datasetSelector`. Пример задаёт режим панели в пределах одного блока. Явно переданный параметр компонента имеет приоритет.
+
+~~~vue
+<B24Theme
+  :props="{ filterPanel: { searchable: false } }"
+  :b24ui="{ filterTrigger: { full: 'rounded-lg' } }"
+>
+  <MyFilter />
+</B24Theme>
+~~~

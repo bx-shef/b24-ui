@@ -1,7 +1,14 @@
 <script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import theme from '#build/b24ui/entity-selector'
+import type { ComponentConfig, SlotClass } from '../types/tv'
 import type { EntityOption, EntityProvider, FieldSchema, FilterScope, OptionQuery } from '../types/filter'
 
+type EntitySelector = ComponentConfig<typeof theme, AppConfig, 'entitySelector'>
+
 export interface EntitySelectorProps {
+  class?: SlotClass
+  b24ui?: EntitySelector['slots']
   field: FieldSchema
   scope: FilterScope
   provider: EntityProvider
@@ -21,10 +28,10 @@ export interface EntitySelectorEmits {
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useElementSize } from '@vueuse/core'
+import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { entityKey, entityRef, entityScope, selectable, toggleEntity, validEntityRef } from '../utils/entitySelection'
 import { tv } from '../utils/tv'
-import theme from '../theme/entity-selector'
 import B24Popover from './Popover.vue'
 import B24Button from './Button.vue'
 import B24Input from './Input.vue'
@@ -34,9 +41,10 @@ import icons from '../dictionary/components'
 const _props = withDefaults(defineProps<EntitySelectorProps>(), { debounce: 250, multiple: undefined })
 const props = useComponentProps('entitySelector', _props)
 const emit = defineEmits<EntitySelectorEmits>()
-const ui = computed(() => tv(theme)())
+const appConfig = useAppConfig() as EntitySelector['AppConfig']
+const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.entitySelector || {}) })())
 const finder = computed(() => props.field.entityType === 'contact' || props.field.entityType === 'company')
-const panelSize = computed(() => finder.value ? ui.value.finder() : props.field.entityType === 'product' ? ui.value.product() : ui.value.staff())
+const panelSize = computed(() => finder.value ? ui.value.finder({ class: props.b24ui?.finder }) : props.field.entityType === 'product' ? ui.value.product({ class: props.b24ui?.product }) : ui.value.staff({ class: props.b24ui?.staff }))
 const scopeKey = computed(() => entityScope(props.field, props.scope))
 // CSS zoom changes the body's layout width without changing viewport units.
 const { width: bodyWidth } = useElementSize(typeof document === 'undefined' ? null : document.body)
@@ -185,7 +193,7 @@ function move(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div data-slot="root" :class="ui.field()" role="group" :aria-label="props.field.title">
+  <div data-slot="root" :class="ui.root({ class: [props.b24ui?.root, props.class] })" role="group" :aria-label="props.field.title">
     <B24Button
       v-for="item in selected"
       :key="entityKey(item)"
@@ -194,7 +202,7 @@ function move(event: KeyboardEvent) {
       color="air-secondary-accent"
       :label="item.label + ' ×'"
       :aria-label="'Удалить ' + item.label"
-      :class="ui.chip()"
+      :class="ui.chip({ class: props.b24ui?.chip })"
       @click="remove(item)"
     />
     <span v-if="!scopeKey || denied" role="alert">{{ props.field.reason || 'Нет доступа' }}</span>
@@ -202,16 +210,16 @@ function move(event: KeyboardEvent) {
       <B24Button
         :disabled="locked"
         :aria-label="props.field.title + ' · Выбрать'"
-        :class="ui.trigger()"
+        :class="ui.trigger({ class: props.b24ui?.trigger })"
         :icon="icons.search"
         :b24ui="{ baseLine: 'justify-end pe-2' }"
         color="air-tertiary-no-accent"
       />
       <template #content>
-        <div data-slot="panel" :class="[ui.panel(), panelSize]" :style="{ maxWidth: bodyWidth ? Math.max(0, bodyWidth - 24) + 'px' : undefined }">
+        <div data-slot="panel" :class="[ui.panel({ class: props.b24ui?.panel }), panelSize]" :style="{ maxWidth: bodyWidth ? Math.max(0, bodyWidth - 24) + 'px' : undefined }">
           <B24Input v-model="search" aria-label="Поиск" placeholder="Поиск" class="w-full" />
-          <div :class="ui.body({ class: finder && '@[560px]:flex-row-reverse' })">
-            <div v-if="props.departments || finder" data-slot="tabs" :class="ui.tabs({ class: finder && '@[560px]:w-40 @[560px]:items-start @[560px]:border-s @[560px]:border-(--ui-color-divider-default) @[560px]:ps-2' })">
+          <div :class="ui.body({ class: [finder && '@[560px]:flex-row-reverse', props.b24ui?.body] })">
+            <div v-if="props.departments || finder" data-slot="tabs" :class="ui.tabs({ class: [finder && '@[560px]:w-40 @[560px]:items-start @[560px]:border-s @[560px]:border-(--ui-color-divider-default) @[560px]:ps-2', props.b24ui?.tabs] })">
               <B24Button
                 size="sm"
                 :color="category === 'recent' ? 'air-secondary-accent' : 'air-tertiary'"
@@ -229,7 +237,7 @@ function move(event: KeyboardEvent) {
                 @click="navigate(true)"
               />
             </div>
-            <div data-slot="results" :class="[ui.results(), finder && ui.columns()]" :aria-busy="loading" @keydown="move">
+            <div data-slot="results" :class="[ui.results({ class: props.b24ui?.results }), finder && ui.columns({ class: props.b24ui?.columns })]" :aria-busy="loading" @keydown="move">
               <div v-if="category === 'departments'" role="tree" aria-label="Путь отдела">
                 <B24Button
                   v-for="(node, index) in path"
@@ -238,11 +246,11 @@ function move(event: KeyboardEvent) {
                   :aria-level="index + 1"
                   aria-expanded="true"
                   :label="'− ' + node.label"
-                  :class="ui.chip()"
+                  :class="ui.chip({ class: props.b24ui?.chip })"
                   @click="navigate(true, path.slice(0, index))"
                 />
               </div>
-              <div v-for="item in items" :key="entityKey(item)" data-slot="row" :class="ui.row()">
+              <div v-for="item in items" :key="entityKey(item)" data-slot="row" :class="ui.row({ class: props.b24ui?.row })">
                 <B24Button
                   v-if="item.hasChildren && props.departments"
                   :disabled="item.disabled"
@@ -253,9 +261,9 @@ function move(event: KeyboardEvent) {
                 />
                 <B24Button
                   v-if="!item.hasChildren || item.recursive !== undefined"
-                  :class="ui.item({ class: finder && 'h-10' })"
+                  :class="ui.item({ class: [finder && 'h-10', props.b24ui?.item] })"
                   :title="item.label"
-                  :b24ui="{ baseLine: ui.line() }"
+                  :b24ui="{ baseLine: ui.line({ class: props.b24ui?.line }) }"
                   :color="chosen(item) ? 'air-secondary-accent' : 'air-tertiary'"
                   :label="(chosen(item) ? '✓ ' : '') + item.label"
                   :aria-pressed="chosen(item)"
@@ -274,14 +282,14 @@ function move(event: KeyboardEvent) {
                 <B24Button label="Повторить" @click="load" />
               </div>
               <B24Button v-else-if="more" label="Ещё" @click="load" />
-              <div v-else-if="!items.length" role="status" :class="ui.empty()">
+              <div v-else-if="!items.length" role="status" :class="ui.empty({ class: props.b24ui?.empty })">
                 <span>{{ search.trim() ? 'Нет совпадений' : 'Ничего не найдено' }}</span>
                 <span v-if="search.trim()" class="text-description">Попробуйте изменить условия поиска</span>
               </div>
             </div>
           </div>
           <span v-if="draftError" role="alert">{{ draftError }}</span>
-          <div data-slot="actions" :class="ui.actions()">
+          <div data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
             <B24Button color="air-primary" :label="'Выбрать · ' + draft.length" :disabled="loading || !!error || !!draftError" @click="apply" />
             <B24Button label="Отмена" @click="close()" />
           </div>

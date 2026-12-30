@@ -1,7 +1,14 @@
 <script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import theme from '#build/b24ui/filter-field'
+import type { ComponentConfig, SlotClass } from '../types/tv'
 import type { EntityOption, EntityRef, FieldSchema, FilterCondition, FilterOperator, FilterPeriod, FilterScalar, FilterValue } from '../types/filter'
 
+type FilterField = ComponentConfig<typeof theme, AppConfig, 'filterField'>
+
 export interface FilterFieldProps {
+  class?: SlotClass
+  b24ui?: FilterField['slots']
   field: FieldSchema
   modelValue?: FilterCondition
   disabled?: boolean
@@ -9,7 +16,6 @@ export interface FilterFieldProps {
   error?: string
   locale?: string
   timezone?: string
-  class?: any
 }
 export interface FilterFieldEmits {
   'update:modelValue': [value: FilterCondition | undefined]
@@ -20,12 +26,12 @@ export interface FilterFieldEmits {
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { parseDate, today } from '@internationalized/date'
+import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { currencies, labels, OperatorCodec, operators } from '../utils/operatorCodec'
 import { entityKey, entityRef, validEntityRef } from '../utils/entitySelection'
 import { periods } from '../utils/filterPeriod'
-import theme from '../theme/filter-field'
 import B24Input from './Input.vue'
 import B24DateTimePicker from './DateTimePicker.vue'
 import B24InputNumber from './InputNumber.vue'
@@ -38,7 +44,8 @@ import icons from '../dictionary/components'
 const _props = withDefaults(defineProps<FilterFieldProps>(), { locale: 'ru-RU', timezone: 'UTC' })
 const props = useComponentProps('filterField', _props)
 const emit = defineEmits<FilterFieldEmits>()
-const ui = computed(() => tv(theme)())
+const appConfig = useAppConfig() as FilterField['AppConfig']
+const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterField || {}) })())
 const choices = computed(() => operators(props.field).map(value => ({ value, label: labels[value] })))
 const listField = computed(() => ['enum', 'entity', 'boolean'].includes(props.field.type))
 const primary = computed(() => listField.value ? choices.value : choices.value.filter(item => item.value !== 'empty' && item.value !== 'filled'))
@@ -50,7 +57,7 @@ const actions = computed(() => {
   const help = [{ label: 'Как это работает', to: 'https://helpdesk.bitrix24.ru/open/25505108/', target: '_blank' as const }]
   return conditions.length ? [conditions, help] : [help]
 })
-const menu = computed(() => ({ content: ui.value.popup(), viewport: ui.value.viewport(), item: ui.value.option() }))
+const menu = computed(() => ({ content: ui.value.popup({ class: props.b24ui?.popup }), viewport: ui.value.viewport({ class: props.b24ui?.viewport }), item: ui.value.option({ class: props.b24ui?.option }) }))
 const codes = computed(() => currencies(props.field))
 const options = computed(() => props.field.options?.map(({ label, disabled }, index) => ({ value: String(index), label, disabled })) ?? [])
 const dates = Object.entries(periods).map(([value, label]) => ({ value, label }))
@@ -242,17 +249,17 @@ function date(change: Partial<FilterPeriod>) {
 </script>
 
 <template>
-  <fieldset data-slot="root" :class="ui.root({ class: props.class })" :disabled="locked" :aria-busy="props.loading">
-    <legend data-slot="label" :class="ui.label()">
+  <fieldset data-slot="root" :class="ui.root({ class: [props.b24ui?.root, props.class] })" :disabled="locked" :aria-busy="props.loading">
+    <legend data-slot="label" :class="ui.label({ class: props.b24ui?.label })">
       {{ props.field.title }}
     </legend>
-    <div v-if="!unavailable" data-slot="row" :class="ui.row()">
-      <div :class="ui.controls()">
+    <div v-if="!unavailable" data-slot="row" :class="ui.row({ class: props.b24ui?.row })">
+      <div :class="ui.controls({ class: props.b24ui?.controls })">
         <B24Select
           v-if="props.field.type === 'boolean'"
           size="lg"
-          :class="ui.control()"
-          :b24ui="{ ...menu, root: ui.input() }"
+          :class="ui.control({ class: props.b24ui?.control })"
+          :b24ui="{ ...menu, root: ui.input({ class: props.b24ui?.input }) }"
           :items="booleanItems"
           :model-value="booleanValue"
           :aria-label="props.field.title"
@@ -262,8 +269,8 @@ function date(change: Partial<FilterPeriod>) {
         <B24Select
           v-else-if="primary.length > 1 || op === 'empty' || op === 'filled'"
           size="lg"
-          :class="ui.control()"
-          :b24ui="{ ...menu, root: op === 'empty' || op === 'filled' ? ui.input() : ui.operator() }"
+          :class="ui.control({ class: props.b24ui?.control })"
+          :b24ui="{ ...menu, root: op === 'empty' || op === 'filled' ? ui.input({ class: props.b24ui?.input }) : ui.operator({ class: props.b24ui?.operator }) }"
           :model-value="op"
           :items="op === 'empty' || op === 'filled' ? choices : primary"
           :disabled="locked"
@@ -275,8 +282,8 @@ function date(change: Partial<FilterPeriod>) {
           <B24Select
             v-if="op === 'exists'"
             size="lg"
-            :class="ui.control()"
-            :b24ui="{ ...menu, root: ui.input() }"
+            :class="ui.control({ class: props.b24ui?.control })"
+            :b24ui="{ ...menu, root: ui.input({ class: props.b24ui?.input }) }"
             :items="['Не указан', 'Есть связь', 'Нет связи']"
             :model-value="props.modelValue?.value === true ? 'Есть связь' : props.modelValue?.value === false ? 'Нет связи' : 'Не указан'"
             :aria-label="props.field.title"
@@ -294,8 +301,8 @@ function date(change: Partial<FilterPeriod>) {
               :aria-label="props.field.title"
               :disabled="locked"
               size="lg"
-              :b24ui="{ root: ui.input(), base: multi ? 'h-auto min-h-[38px]' : undefined }"
-              :class="ui.control()"
+              :b24ui="{ root: ui.input({ class: props.b24ui?.input }), base: multi ? 'h-auto min-h-[38px]' : undefined }"
+              :class="ui.control({ class: props.b24ui?.control })"
               @update:model-value="choose"
             >
               <template v-if="multi" #default>
@@ -303,7 +310,7 @@ function date(change: Partial<FilterPeriod>) {
                   <span
                     v-for="id in indices"
                     :key="id"
-                    class="inline-flex min-w-0 items-center gap-2 rounded-md bg-[#e5f3ff] px-2 py-1 text-[#0065d9]"
+                    :class="ui.chip({ class: props.b24ui?.chip })"
                   >
                     <span class="truncate">{{ options[Number(id)]?.label }}</span>
                     <span
@@ -332,10 +339,10 @@ function date(change: Partial<FilterPeriod>) {
             <span role="status">Нет поставщика вариантов</span>
           </slot>
           <template v-else-if="props.field.type === 'date' || props.field.type === 'datetime'">
-            <div :class="ui.periodRow({ class: (dayCount || calendarPart || ['year', 'exact', 'range'].includes(period.period)) && ui.pair() })">
+            <div :class="ui.periodRow({ class: [(dayCount || calendarPart || ['year', 'exact', 'range'].includes(period.period)) && ui.pair({ class: props.b24ui?.pair }), props.b24ui?.periodRow] })">
               <B24Select
                 size="lg"
-                :class="ui.control()"
+                :class="ui.control({ class: props.b24ui?.control })"
                 :b24ui="{ ...menu, root: calendarPart || period.period === 'range' ? 'col-span-2 min-w-0 w-full' : 'min-w-0 w-full' }"
                 :items="dates"
                 :model-value="period.period"
@@ -348,8 +355,8 @@ function date(change: Partial<FilterPeriod>) {
                 type="number"
                 inputmode="numeric"
                 size="lg"
-                :class="ui.parameter()"
-                :b24ui="{ base: ui.spinner() }"
+                :class="ui.parameter({ class: props.b24ui?.parameter })"
+                :b24ui="{ base: ui.spinner({ class: props.b24ui?.spinner }) }"
                 :model-value="period.n"
                 :min="1"
                 :step="1"
@@ -360,7 +367,7 @@ function date(change: Partial<FilterPeriod>) {
               <B24Select
                 v-if="calendarPart"
                 size="lg"
-                :class="ui.control()"
+                :class="ui.control({ class: props.b24ui?.control })"
                 :b24ui="{ ...menu, root: 'min-w-0 w-full' }"
                 :items="period.period === 'month' ? months : quarters"
                 :model-value="period.period === 'month' ? period.month : period.quarter"
@@ -375,7 +382,7 @@ function date(change: Partial<FilterPeriod>) {
                 :increment="nextYear"
                 :decrement="previousYear"
                 size="lg"
-                :class="ui.parameter()"
+                :class="ui.parameter({ class: props.b24ui?.parameter })"
                 :model-value="period.year"
                 :format-options="{ useGrouping: false }"
                 :min="1"
@@ -392,7 +399,7 @@ function date(change: Partial<FilterPeriod>) {
                 date-only
                 hide-presets
                 size="lg"
-                :class="ui.parameter()"
+                :class="ui.parameter({ class: props.b24ui?.parameter })"
                 :placeholder="period.period === 'range' ? 'Начало' : 'Выбрать дату'"
                 :model-value="period.start ? parseDate(period.start) : undefined"
                 :locale="props.locale"
@@ -405,7 +412,7 @@ function date(change: Partial<FilterPeriod>) {
                 date-only
                 hide-presets
                 size="lg"
-                :class="ui.parameter()"
+                :class="ui.parameter({ class: props.b24ui?.parameter })"
                 placeholder="Конец"
                 :model-value="period.end ? parseDate(period.end) : undefined"
                 :locale="props.locale"
@@ -421,8 +428,8 @@ function date(change: Partial<FilterPeriod>) {
               :key="i"
               v-model="raw[i - 1]"
               size="lg"
-              :b24ui="{ base: ui.control() }"
-              :class="ui.input({ class: props.field.type !== 'string' && op !== 'between' && 'basis-20' })"
+              :b24ui="{ base: ui.control({ class: props.b24ui?.control }) }"
+              :class="ui.input({ class: [props.field.type !== 'string' && op !== 'between' && 'basis-20', props.b24ui?.input] })"
               :disabled="locked"
               :aria-label="i === 1 ? props.field.title : 'До'"
               :inputmode="props.field.type === 'string' ? 'text' : 'decimal'"
@@ -443,13 +450,13 @@ function date(change: Partial<FilterPeriod>) {
         <B24Button
           :icon="icons.ellipsis"
           :aria-label="'Дополнительные условия: ' + props.field.title"
-          :class="ui.menu()"
+          :class="ui.menu({ class: props.b24ui?.menu })"
           color="air-tertiary-no-accent"
           :disabled="locked"
         />
       </B24DropdownMenu>
     </div>
     <span v-if="props.loading" role="status">Загрузка…</span>
-    <span v-if="message" data-slot="error" role="alert" :class="ui.error()">{{ message }}</span>
+    <span v-if="message" data-slot="error" role="alert" :class="ui.error({ class: props.b24ui?.error })">{{ message }}</span>
   </fieldset>
 </template>

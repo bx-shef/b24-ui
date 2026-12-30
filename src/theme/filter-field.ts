@@ -15,6 +15,7 @@ export default {
     popup: 'w-(--reka-select-trigger-width) max-h-[min(177px,var(--reka-select-content-available-height,100vh))] rounded-[18px]',
     viewport: 'w-full min-w-0',
     input: 'flex-1 basis-32',
+    chip: 'inline-flex min-w-0 items-center gap-2 rounded-md bg-(--ui-color-design-selection-bg) px-2 py-1 text-(--ui-color-accent-main-primary)',
     error: 'text-sm text-(--ui-color-accent-main-alert) wrap-anywhere'
   }
 }

@@ -57,3 +57,15 @@ it('opens search from the magnifier, submits text and respects disabled state', 
   await button.trigger('click')
   expect(wrapper.emitted('submit')).toHaveLength(1)
 })
+
+it('does not resubmit on key repeat or the second click of a double click', async () => {
+  const wrapper = mount(FilterTrigger, { props: { open: true, summary: { tokens: [] }, search: '123' } })
+  await wrapper.get('input').trigger('keydown', { key: 'Enter' })
+  await wrapper.get('input').trigger('keydown', { key: 'Enter', repeat: true })
+  expect(wrapper.emitted('submit')).toHaveLength(1)
+  const button = wrapper.get('[data-search-button]')
+  await button.trigger('click', { detail: 1 })
+  await button.trigger('click', { detail: 2 })
+  expect(wrapper.emitted('submit')).toHaveLength(2)
+  wrapper.unmount()
+})

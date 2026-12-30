@@ -1,13 +1,13 @@
-<script setup lang="ts">
+<script lang="ts">
+import type { VNode } from 'vue'
+import type { AppConfig } from '@nuxt/schema'
 import type { Dataset, DatasetProvider, FieldKey, FilterContext, FilterSchema, Query } from '../types/filter'
-import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
-import { useComponentProps } from '../composables/useComponentProps'
-import { assertDatasetContext, planDatasetChange } from '../utils/dataset'
-import B24Select from './Select.vue'
-import B24Alert from './Alert.vue'
-import B24Button from './Button.vue'
+import type { ComponentConfig, SlotClass } from '../types/tv'
+import theme from '#build/b24ui/dataset-selector'
 
-const _props = defineProps<{
+type DatasetSelector = ComponentConfig<typeof theme, AppConfig, 'datasetSelector'>
+
+export interface DatasetSelectorProps {
   context: FilterContext
   provider: DatasetProvider
   current: FilterSchema
@@ -15,13 +15,38 @@ const _props = defineProps<{
   mapping?: Partial<Record<FieldKey, FieldKey>>
   disabled?: boolean
   validate: (query: Query, schema: FilterSchema, signal: AbortSignal) => Promise<boolean>
-}>()
-const props = useComponentProps('datasetSelector', _props)
-const emit = defineEmits<{
+  class?: SlotClass
+  b24ui?: DatasetSelector['slots']
+}
+
+export interface DatasetSelectorEmits {
   invalidate: []
   apply: [query: Query, schema: FilterSchema]
   cancel: []
-}>()
+}
+
+export interface DatasetSelectorSlots {
+  default?(props: { query: Query, schema: FilterSchema }): VNode[]
+}
+</script>
+
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { useAppConfig } from '#imports'
+import { tv } from '../utils/tv'
+import { useComponentProps } from '../composables/useComponentProps'
+import { assertDatasetContext, planDatasetChange } from '../utils/dataset'
+import B24Select from './Select.vue'
+import B24Alert from './Alert.vue'
+import B24Button from './Button.vue'
+
+const _props = defineProps<DatasetSelectorProps>()
+const props = useComponentProps('datasetSelector', _props)
+defineSlots<DatasetSelectorSlots>()
+const emit = defineEmits<DatasetSelectorEmits>()
+const appConfig = useAppConfig() as DatasetSelector['AppConfig']
+const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.datasetSelector || {}) })())
+
 const datasets = shallowRef<Dataset[]>([])
 const items = computed(() => datasets.value.map(d => ({ value: d.id, label: d.title, disabled: d.disabled })))
 const selected = ref('')
@@ -98,9 +123,10 @@ onBeforeUnmount(clear)
 </script>
 
 <template>
-  <div data-slot="root" class="flex min-w-0 flex-col gap-3 wrap-anywhere" :aria-busy="loading">
+  <div data-slot="root" :class="ui.root({ class: [props.b24ui?.root, props.class] })" :aria-busy="loading">
     <B24Select
-      class="w-full min-w-0"
+      data-slot="select"
+      :class="ui.select({ class: props.b24ui?.select })"
       :items="items"
       :model-value="selected || items.find(item => item.value === props.current.datasetId)?.value"
       :disabled="props.disabled || !items.length"
@@ -108,31 +134,39 @@ onBeforeUnmount(clear)
       placeholder="Выберите источник"
       @update:model-value="select"
     />
-    <p v-if="loading" role="status" data-slot="loading">Загрузка…</p>
-    <B24Alert v-else-if="error" role="alert" data-slot="error" color="air-secondary-alert" title="Не удалось проверить источник или нет доступа.">
+    <p v-if="loading" role="status" data-slot="loading" :class="ui.loading({ class: props.b24ui?.loading })">Загрузка…</p>
+    <B24Alert
+      v-else-if="error"
+      role="alert"
+      data-slot="error"
+      :class="ui.error({ class: props.b24ui?.error })"
+      color="air-secondary-alert"
+      title="Не удалось проверить источник или нет доступа."
+    >
       <template #actions>
         <B24Button label="Повторить" size="sm" @click="selected ? select(selected) : discover()" />
       </template>
     </B24Alert>
-    <p v-else-if="!items.length && !props.disabled" role="status" data-slot="empty">Нет доступных источников</p>
-    <div v-if="pending" data-slot="preview" class="space-y-2">
-      <p data-slot="summary">Полей в источнике — {{ pending.schema.fields.length }}</p>
+    <p v-else-if="!items.length && !props.disabled" role="status" data-slot="empty" :class="ui.empty({ class: props.b24ui?.empty })">Нет доступных источников</p>
+    <div v-if="pending" data-slot="preview" :class="ui.preview({ class: props.b24ui?.preview })">
+      <p data-slot="summary" :class="ui.summary({ class: props.b24ui?.summary })">Полей в источнике — {{ pending.schema.fields.length }}</p>
       <B24Alert
         v-if="pending.issues.length"
         role="alert"
         data-slot="conflict"
+        :class="ui.conflict({ class: props.b24ui?.conflict })"
         color="air-secondary"
         title="При переходе будут исключены несовместимые условия, столбцы или сортировка"
       >
         <template #description>
-          <ul data-slot="issues" class="list-inside list-disc wrap-anywhere">
-            <li v-for="issue in pending.issues" :key="issue" data-slot="issue">{{ issue }}</li>
+          <ul data-slot="issues" :class="ui.issues({ class: props.b24ui?.issues })">
+            <li v-for="issue in pending.issues" :key="issue" data-slot="issue" :class="ui.issue({ class: props.b24ui?.issue })">{{ issue }}</li>
           </ul>
         </template>
       </B24Alert>
       <slot :query="pending.next" :schema="pending.schema" />
     </div>
-    <div v-if="selected" data-slot="actions" class="flex flex-wrap gap-2">
+    <div v-if="selected" data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
       <B24Button v-if="pending" color="air-primary" :label="pending.issues.length ? 'Исключить и перейти' : 'Применить'" :disabled="loading || props.disabled" @click="apply" />
       <B24Button label="Отмена" color="air-secondary-no-accent" @click="cancel" />
     </div>

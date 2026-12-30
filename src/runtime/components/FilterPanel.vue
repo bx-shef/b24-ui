@@ -1,16 +1,12 @@
-<script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { createReusableTemplate, useMediaQuery } from '@vueuse/core'
+<script lang="ts">
+import type { AppConfig } from '@nuxt/schema'
+import theme from '#build/b24ui/filter-panel'
 import type { FieldKey, FieldSchema, FilterCondition, FilterOperator, FilterPreset, FilterSnapshot } from '../types/filter'
-import { useFilterPanel } from '../composables/useFilterPanel'
-import icons from '../dictionary/components'
-import B24Button from './Button.vue'
-import B24Input from './Input.vue'
-import B24Modal from './Modal.vue'
-import B24Popover from './Popover.vue'
-import FilterTrigger from './FilterTrigger.vue'
+import type { ComponentConfig } from '../types/tv'
 
-const props = withDefaults(defineProps<{
+type FilterPanel = ComponentConfig<typeof theme, AppConfig, 'filterPanel'>
+
+export interface FilterPanelProps {
   modelValue: FilterSnapshot
   defaults: FilterSnapshot
   fields: FieldSchema[]
@@ -26,7 +22,31 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   loading?: boolean
   error?: string
-}>(), { searchDelay: 500 })
+  /** Show the independent text search. @defaultValue true */
+  searchable?: boolean
+  class?: string
+  b24ui?: FilterPanel['slots']
+}
+</script>
+
+<script setup lang="ts">
+import { useAppConfig } from '#imports'
+import { useComponentProps } from '../composables/useComponentProps'
+import { tv } from '../utils/tv'
+import { useSlots, computed, onBeforeUnmount, ref, watch } from 'vue'
+import { createReusableTemplate, useElementSize, useMediaQuery } from '@vueuse/core'
+import { useFilterPanel } from '../composables/useFilterPanel'
+import icons from '../dictionary/components'
+import B24Button from './Button.vue'
+import B24Input from './Input.vue'
+import B24Modal from './Modal.vue'
+import B24Popover from './Popover.vue'
+import FilterTrigger from './FilterTrigger.vue'
+
+const _props = withDefaults(defineProps<FilterPanelProps>(), { searchable: true, searchDelay: 500 })
+const props = useComponentProps('filterPanel', _props)
+const appConfig = useAppConfig() as FilterPanel['AppConfig']
+const slots = useSlots()
 const emit = defineEmits<{
   'apply': [snapshot: FilterSnapshot, pageIndex: 0]
   'cancel': []
@@ -58,12 +78,21 @@ defineExpose({
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
 const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))
 const narrow = useMediaQuery('(max-width: 699px)')
+const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterPanel || {}) })({ narrow: narrow.value, sidebar: !narrow.value && !!slots.presets }))
 const trigger = ref<{ focus: () => void }>()
 function restoreFocus(event: Event) {
   event.preventDefault()
   if (!open.value) trigger.value?.focus()
 }
 const anchor = ref<HTMLElement>()
+const { width } = useElementSize(anchor)
+// The compact trigger shows only a badge. Keep each applied constraint reachable,
+// including expressions that have no corresponding single-field editor.
+const extraTokens = computed(() => {
+  const tokens = panel.summary.value.tokens
+  return tokens.filter((token, index) => narrow.value || width.value <= 350 || index >= 2
+    || (token.kind === 'condition' && !token.field))
+})
 const [DefineBody, Body] = createReusableTemplate()
 const [DefineActions, Actions] = createReusableTemplate()
 const rows = computed(() => visibleFields.value.flatMap(key => available.value.filter(f => f.key === key)))
@@ -171,14 +200,15 @@ onBeforeUnmount(() => stopDrag())
 </script>
 
 <template>
-  <div ref="anchor" class="flex min-w-0 flex-1">
+  <div ref="anchor" data-slot="root" :class="ui.root({ class: [props.class, props.b24ui?.root] })">
     <FilterTrigger
       ref="trigger"
       :search="search"
       :open="open"
-      :summary="modelValue.summary"
-      :disabled="disabled"
-      :loading="loading"
+      :summary="panel.summary.value"
+      :searchable="props.searchable"
+      :disabled="props.disabled"
+      :loading="props.loading"
       @update:search="panel.inputSearch"
       @update:open="toggle"
       @clear="panel.clear"
@@ -190,21 +220,19 @@ onBeforeUnmount(() => stopDrag())
   <DefineBody>
     <div
       :key="generation"
-      class="grid min-w-0"
-      :class="[
-        narrow ? 'gap-4' : 'max-h-[min(710px,var(--reka-popover-content-available-height))] w-[min(780px,calc(100vw-2rem))] grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-(--ui-border-radius-xl)',
-        !narrow && $slots.presets && 'grid-cols-[min(33%,256px)_minmax(0,1fr)]'
-      ]"
+      data-slot="body"
+      :class="ui.body({ class: props.b24ui?.body })"
     >
       <B24Input
-        v-if="narrow"
+        v-if="narrow && props.searchable"
         :model-value="search"
-        class="w-full"
+        data-slot="search"
+        :class="ui.search({ class: props.b24ui?.search })"
         placeholder="Поиск"
         aria-label="Поиск"
-        :disabled="disabled || loading"
+        :disabled="props.disabled || props.loading"
         @update:model-value="panel.inputSearch(String($event))"
-        @keydown.enter.prevent="!$event.isComposing && panel.apply()"
+        @keydown.enter.prevent="!$event.repeat && !$event.isComposing && panel.apply()"
       >
         <template #trailing>
           <B24Button
@@ -212,15 +240,15 @@ onBeforeUnmount(() => stopDrag())
             size="sm"
             aria-label="Искать"
             color="air-tertiary-no-accent"
-            :disabled="disabled || loading"
+            :disabled="props.disabled || props.loading"
             @click="panel.apply"
           />
         </template>
       </B24Input>
       <div
         v-if="$slots.presets"
-        class="min-w-0 bg-(--ui-color-bg-content-secondary) p-4"
-        :class="narrow ? 'rounded-(--ui-border-radius-md)' : 'row-span-2 overflow-y-auto overscroll-contain border-e border-(--ui-color-divider-default) ps-6'"
+        data-slot="presets"
+        :class="ui.presets({ class: props.b24ui?.presets })"
       >
         <slot
           name="presets"
@@ -229,30 +257,47 @@ onBeforeUnmount(() => stopDrag())
           :replace="panel.replace"
           :invalid="invalid"
           :detach-preset="panel.detachPreset"
-          :persisted-preset="persistedPreset"
+          :persisted-preset="props.persistedPreset"
         />
       </div>
-      <div class="relative min-w-0" :data-sorting="motion ? true : undefined" :class="!narrow && 'overflow-x-hidden overflow-y-auto overscroll-contain pt-5 pb-2'">
+      <div data-slot="fields" :class="ui.fields({ class: props.b24ui?.fields })" :data-sorting="motion ? true : undefined">
+        <div v-if="extraTokens.length" role="group" aria-label="Применённые условия" :class="ui.catalog({ class: props.b24ui?.catalog })">
+          <B24Button
+            v-for="token in extraTokens"
+            :key="token.id"
+            color="air-secondary"
+            size="sm"
+            :aria-label="'Снять условие ' + token.label"
+            :trailing-icon="icons.close"
+            :disabled="props.disabled || props.loading || !!props.error"
+            @click="panel.remove(token)"
+          >
+            <span class="min-w-0 whitespace-normal wrap-anywhere">{{ token.label }}</span>
+          </B24Button>
+        </div>
         <div
           v-if="motion"
           aria-hidden="true"
-          class="absolute inset-x-1 rounded-md border border-dashed border-blue-400 bg-blue-400/10 pointer-events-none"
+          data-slot="dropTarget"
+          :class="ui.dropTarget({ class: props.b24ui?.dropTarget })"
           :style="{ top: motion.gap + 'px', height: motion.height + 'px' }"
         />
         <div
           v-for="(field, index) in rows"
           :key="field.key"
-          class="relative px-6 pt-0.5 pb-3.5 min-w-0 hover:bg-(--ui-color-bg-content-secondary) [&>fieldset>legend]:sr-only"
+          data-slot="row"
+          :data-desktop="!narrow || undefined"
+          :class="ui.row({ class: props.b24ui?.row })"
           :data-field-key="field.key"
           :data-moving="motion?.from === index || undefined"
           :style="motion ? { transform: 'translateY(' + shift(index) + 'px)' } : undefined"
-          :class="{ 'filter-field-desktop': !narrow }"
         >
           <button
             type="button"
-            class="filter-field-tools absolute start-0 top-[22px] bottom-3.5 w-6 touch-none cursor-grab active:cursor-grabbing text-description"
+            data-slot="handle"
+            :class="ui.handle({ class: props.b24ui?.handle })"
             :aria-label="'Переместить ' + field.title"
-            :disabled="disabled || loading || rows.length < 2"
+            :disabled="props.disabled || props.loading || rows.length < 2"
             @pointerdown="startDrag($event, index)"
             @pointermove="drag"
             @pointerup="stopDrag(true, $event)"
@@ -262,15 +307,30 @@ onBeforeUnmount(() => stopDrag())
             @keydown.up.prevent="reorder(field.key, rows[index - 1]?.key)"
             @keydown.down.prevent="reorder(field.key, rows[index + 1]?.key)"
           >
-            <svg class="mx-auto" width="10" height="16" aria-hidden="true" fill="currentColor">
-              <circle v-for="n in 6" :key="n" :cx="n % 2 ? 2.5 : 7.5" :cy="3 + Math.floor((n - 1) / 2) * 5" r="1.25" />
+            <svg
+              data-slot="grip"
+              :class="ui.grip({ class: props.b24ui?.grip })"
+              width="10"
+              height="16"
+              aria-hidden="true"
+              fill="currentColor"
+            >
+              <circle
+                v-for="n in 6"
+                :key="n"
+                data-slot="dot"
+                :cx="n % 2 ? 2.5 : 7.5"
+                :cy="3 + Math.floor((n - 1) / 2) * 5"
+                r="1.25"
+              />
             </svg>
           </button>
-          <div class="mb-1 flex items-center gap-1">
-            <span class="min-w-0 flex-1 truncate text-xs text-description" :title="field.title">{{ field.title }}</span>
-            <div class="filter-field-tools absolute end-0 top-[22px] bottom-3.5 flex w-6 items-center justify-center">
+          <div data-slot="heading" :class="ui.heading({ class: props.b24ui?.heading })">
+            <span data-slot="label" :class="ui.label({ class: props.b24ui?.label })" :title="field.title">{{ field.title }}</span>
+            <div data-slot="tools" :class="ui.tools({ class: props.b24ui?.tools })">
               <B24Button
-                class="size-6! min-w-0! p-0!"
+                data-slot="hide"
+                :class="ui.hide({ class: props.b24ui?.hide })"
                 :icon="icons.close"
                 size="sm"
                 color="air-tertiary-no-accent"
@@ -288,7 +348,7 @@ onBeforeUnmount(() => stopDrag())
             :invalid="(reason?: string) => errors[field.key] = reason"
           />
         </div>
-        <div class="flex min-w-0 flex-wrap items-center gap-1 px-6">
+        <div data-slot="catalog" :class="ui.catalog({ class: props.b24ui?.catalog })">
           <slot name="catalog" :visible-fields="visibleFields" :set-fields="panel.setFields" />
           <B24Button
             type="button"
@@ -298,28 +358,28 @@ onBeforeUnmount(() => stopDrag())
             @click="panel.restoreFields"
           />
         </div>
-        <p v-if="(invalid && !incompletePeriod) || error" role="alert">{{ error || 'Проверьте условия и доступность полей' }}</p>
+        <p v-if="(invalid && !incompletePeriod) || props.error" data-slot="error" :class="ui.error({ class: props.b24ui?.error })" role="alert">{{ props.error || 'Проверьте условия и доступность полей' }}</p>
       </div>
       <Actions v-if="!narrow" />
     </div>
   </DefineBody>
   <DefineActions>
-    <div class="flex w-full flex-wrap justify-center gap-2" :class="!narrow && 'px-6 py-4'">
+    <div data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
       <B24Button
-        label="Найти"
+        :label="props.searchable ? 'Найти' : 'Применить'"
         :title="incompletePeriod ? 'Выберите период' : undefined"
-        :icon="icons.search"
+        :icon="props.searchable ? icons.search : undefined"
         size="lg"
         color="air-primary"
-        :disabled="disabled || invalid || !!error"
-        :loading="loading"
+        :disabled="props.disabled || invalid || !!props.error"
+        :loading="props.loading"
         @click="panel.apply"
       />
       <B24Button
         label="Сбросить"
         size="lg"
         color="air-tertiary-no-accent"
-        :disabled="disabled || loading || !!error"
+        :disabled="props.disabled || props.loading || !!props.error"
         @click="panel.clear"
       />
     </div>
@@ -351,16 +411,16 @@ onBeforeUnmount(() => stopDrag())
   z-index: 2;
   background: var(--ui-color-bg-content-primary-layer, Canvas) !important;
   border-radius: 8px;
-  box-shadow: inset 0 0 0 1px #88bfff, 0 5px 14px #14365733;
+  box-shadow: inset 0 0 0 1px var(--ui-color-design-outline-focused-stroke), 0 5px 14px color-mix(in srgb, var(--ui-color-base-1) 20%, transparent);
 }
-[data-moving] .filter-field-tools { opacity: 1 !important; }
+[data-moving] :is([data-slot="handle"], [data-slot="tools"]) { opacity: 1 !important; }
 @media (prefers-reduced-motion: no-preference) {
   [data-sorting] [data-field-key]:not([data-moving]) { transition: transform 130ms ease-out; }
 }
 
 /* Keep the controls in the tab order and reserve their space even when hidden. */
 @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
-  .filter-field-desktop:not(:hover, :focus-within) .filter-field-tools {
+  [data-desktop]:not(:hover, :focus-within) :is([data-slot="handle"], [data-slot="tools"]) {
     opacity: 0;
   }
 }

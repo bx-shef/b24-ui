@@ -1,16 +1,13 @@
-<script setup lang="ts">
+<script lang="ts">
+import type { VNode } from 'vue'
+import type { AppConfig } from '@nuxt/schema'
 import type { FieldKey, FieldSchema } from '../types/filter'
-import { computed, ref, useTemplateRef, watch } from 'vue'
-import { useComponentProps } from '../composables/useComponentProps'
-import { builtInIcons } from '../dictionary/built-in-icons'
-import icons from '../dictionary/components'
-import B24Modal from './Modal.vue'
-import B24Checkbox from './Checkbox.vue'
-import B24Button from './Button.vue'
-import B24Icon from './Icon.vue'
-import B24Input from './Input.vue'
+import type { ComponentConfig, SlotClass } from '../types/tv'
+import theme from '#build/b24ui/field-catalog-dialog'
 
-const _props = withDefaults(defineProps<{
+type FieldCatalogDialog = ComponentConfig<typeof theme, AppConfig, 'fieldCatalogDialog'>
+
+export interface FieldCatalogDialogProps {
   fields: readonly FieldSchema[]
   mode: 'filter' | 'columns'
   modelValue: readonly FieldKey[]
@@ -24,16 +21,42 @@ const _props = withDefaults(defineProps<{
   loading?: boolean
   disabled?: boolean
   error?: string
-}>(), { searchable: true })
-const props = useComponentProps('fieldCatalogDialog', _props)
-const open = defineModel<boolean>('open', { default: false })
-const emit = defineEmits<{
+  class?: SlotClass
+  b24ui?: FieldCatalogDialog['slots']
+}
+
+export interface FieldCatalogDialogEmits {
   'update:modelValue': [keys: FieldKey[]]
   'apply': [keys: FieldKey[]]
   'cancel': []
   'change': [key: FieldKey, checked: boolean]
   'reorder': [keys: FieldKey[]]
-}>()
+}
+
+export interface FieldCatalogDialogSlots {
+  default?(props?: {}): VNode[]
+  actions?(props: { field: FieldSchema, selected: boolean }): VNode[]
+}
+</script>
+
+<script setup lang="ts">
+import { computed, ref, useTemplateRef, watch } from 'vue'
+import { useAppConfig } from '#imports'
+import { tv } from '../utils/tv'
+import { useComponentProps } from '../composables/useComponentProps'
+import { builtInIcons } from '../dictionary/built-in-icons'
+import icons from '../dictionary/components'
+import B24Modal from './Modal.vue'
+import B24Checkbox from './Checkbox.vue'
+import B24Button from './Button.vue'
+import B24Icon from './Icon.vue'
+import B24Input from './Input.vue'
+
+const _props = withDefaults(defineProps<FieldCatalogDialogProps>(), { searchable: true })
+const props = useComponentProps('fieldCatalogDialog', _props)
+const open = defineModel<boolean>('open', { default: false })
+defineSlots<FieldCatalogDialogSlots>()
+const emit = defineEmits<FieldCatalogDialogEmits>()
 const hiddenGroups = ref(new Set<string>())
 const groupTitle = (field: FieldSchema) => props.flat ? '' : field.group || 'Поля'
 
@@ -60,6 +83,9 @@ const catalog = computed(() => {
 const groupTitles = computed(() => [...new Set(catalog.value.map(groupTitle))])
 const compactColumns = computed(() => props.mode === 'columns' && !props.flat && catalog.value.length > 0
   && catalog.value.every(f => f.group === catalog.value[0]?.group))
+const appConfig = useAppConfig() as FieldCatalogDialog['AppConfig']
+const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.fieldCatalogDialog || {}) })({ compact: compactColumns.value }))
+
 const blocked = computed(() => props.disabled || props.loading || !!props.error || !catalog.value.length)
 const locked = (field: FieldSchema) => !!(field.required || field.disabled)
 
@@ -116,12 +142,12 @@ const groups = computed(() => {
   }
   return sections
 })
-const checkboxUi = {
-  base: 'size-[13px] rounded-[2px] ring-(--ui-color-base-4)',
-  indicator: 'rounded-[2px] ring-0',
-  container: 'h-[18px]',
-  wrapper: 'min-w-0 wrap-anywhere text-sm leading-[18px]'
-}
+const checkboxUi = computed(() => ({
+  base: ui.value.checkboxBase({ class: props.b24ui?.checkboxBase }),
+  indicator: ui.value.checkboxIndicator({ class: props.b24ui?.checkboxIndicator }),
+  container: ui.value.checkboxContainer({ class: props.b24ui?.checkboxContainer }),
+  wrapper: ui.value.checkboxWrapper({ class: props.b24ui?.checkboxWrapper })
+}))
 const editable = (fields: FieldSchema[]) => fields.filter(f => !locked(f))
 function state(fields: FieldSchema[]) {
   const items = editable(fields)
@@ -171,25 +197,26 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
     v-model:open="open"
     :title="props.title ?? (props.mode === 'filter' ? 'Настройка полей фильтра' : 'Столбцы таблицы')"
     :b24ui="{
-      content: compactColumns ? 'max-w-[34rem]' : 'max-w-[50rem]',
-      header: 'sm:ps-[34px] sm:pe-4 pt-3 pb-2 min-[700px]:min-h-[51px]',
-      title: 'font-medium',
-      body: 'flex min-h-0 flex-col overflow-hidden sm:px-[30px]',
-      footer: 'shrink-0 py-2 sm:pt-0 sm:pb-1.5 sm:px-[30px] max-[700px]:flex-row! max-[700px]:items-center!'
+      content: ui.content({ class: props.b24ui?.content }),
+      header: ui.header({ class: props.b24ui?.header }),
+      title: ui.title({ class: props.b24ui?.title }),
+      body: ui.body({ class: props.b24ui?.body }),
+      footer: ui.modalFooter({ class: props.b24ui?.modalFooter })
     }"
   >
     <template v-if="$slots.default" #default>
       <slot />
     </template>
     <template #body>
-      <div data-slot="catalog" class="flex min-h-0 flex-col wrap-anywhere" :aria-busy="props.loading">
-        <div v-if="props.searchable || groupTitles.length > 1" class="flex shrink-0 flex-wrap items-center gap-2 pt-1 pb-3 min-[700px]:pb-6">
+      <div data-slot="catalog" :class="ui.root({ class: [props.b24ui?.root, props.class] })" :aria-busy="props.loading">
+        <div v-if="props.searchable || groupTitles.length > 1" data-slot="toolbar" :class="ui.toolbar({ class: props.b24ui?.toolbar })">
           <B24Input
             v-if="props.searchable"
             ref="searchBox"
             v-model="search"
-            class="w-full min-w-0 sm:w-52"
-            :b24ui="{ base: 'h-10 text-sm' }"
+            data-slot="search"
+            :class="ui.search({ class: props.b24ui?.search })"
+            :b24ui="{ base: ui.searchBase({ class: props.b24ui?.searchBase }) }"
             aria-label="Поиск по полям"
             placeholder="Поиск по полям"
             :disabled="props.disabled || props.loading"
@@ -202,23 +229,26 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
                 :icon="icons.close"
                 color="air-tertiary-no-accent"
                 size="sm"
-                class="pointer-events-auto"
+                data-slot="clear"
+                :class="ui.clear({ class: props.b24ui?.clear })"
                 :disabled="props.disabled || props.loading"
                 @click="clearSearch"
               />
-              <B24Icon v-else :name="icons.search" class="size-4 text-description" aria-hidden="true" />
+              <B24Icon v-else :name="icons.search" data-slot="searchIcon" :class="ui.searchIcon({ class: props.b24ui?.searchIcon })" aria-hidden="true" />
             </template>
           </B24Input>
           <div
             v-if="groupTitles.length > 1 && !props.error && !props.loading"
             role="group"
             aria-label="Группы полей"
-            class="-mb-2 flex max-h-[20dvh] min-w-0 max-w-full flex-wrap gap-3 overflow-y-auto p-2 sm:ms-auto max-sm:gap-2"
+            data-slot="groups"
+            :class="ui.groups({ class: props.b24ui?.groups })"
           >
             <B24Button
               v-for="category in groupTitles"
               :key="category"
-              class="max-w-full min-w-0 rounded-md min-[700px]:h-10 min-[700px]:text-sm aria-pressed:border-(--ui-color-accent-main-primary)"
+              data-slot="group"
+              :class="ui.group({ class: props.b24ui?.group })"
               size="sm"
               color="air-secondary-accent"
               :label="category"
@@ -228,19 +258,26 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
               @click="toggleGroup(category)"
             >
               <template #trailing>
-                <span v-if="!hiddenGroups.has(category)" aria-hidden="true" class="absolute -top-1.5 -end-1.5 grid size-3.5 place-items-center rounded-full bg-[#22c4ff] text-white">
-                  <component :is="icons.check" class="size-3" />
+                <span v-if="!hiddenGroups.has(category)" aria-hidden="true" data-slot="check" :class="ui.check({ class: props.b24ui?.check })">
+                  <component :is="icons.check" data-slot="checkIcon" :class="ui.checkIcon({ class: props.b24ui?.checkIcon })" />
                 </span>
               </template>
             </B24Button>
           </div>
         </div>
-        <p v-if="props.error" role="alert" data-slot="error">{{ props.error }}</p>
-        <p v-else-if="props.loading" role="status" data-slot="loading">Загрузка полей…</p>
-        <div v-else ref="list" data-slot="list" class="min-h-0 space-y-7 overflow-y-auto overscroll-contain pb-4 scrollbar-thin">
-          <div v-if="!results.length" role="status" data-slot="empty" class="flex min-h-48 flex-col items-center justify-center gap-2 py-5 text-center">
+        <p v-if="props.error" role="alert" data-slot="error" :class="ui.error({ class: props.b24ui?.error })">{{ props.error }}</p>
+        <p v-else-if="props.loading" role="status" data-slot="loading" :class="ui.loading({ class: props.b24ui?.loading })">Загрузка полей…</p>
+        <div v-else ref="list" data-slot="list" :class="ui.list({ class: props.b24ui?.list })">
+          <div v-if="!results.length" role="status" data-slot="empty" :class="ui.empty({ class: props.b24ui?.empty })">
             <template v-if="catalog.length && hiddenGroups.size !== groupTitles.length">
-              <svg aria-hidden="true" class="mb-2 h-20 w-28 text-(--ui-color-accent-main-primary)" viewBox="0 0 112 80" fill="none" stroke="currentColor">
+              <svg
+                aria-hidden="true"
+                data-slot="emptyIcon"
+                :class="ui.emptyIcon({ class: props.b24ui?.emptyIcon })"
+                viewBox="0 0 112 80"
+                fill="none"
+                stroke="currentColor"
+              >
                 <rect
                   x="9"
                   y="8"
@@ -254,14 +291,14 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
                 <circle cx="75" cy="38" r="20" stroke-width="4" />
                 <path d="m90 53 15 15" stroke-linecap="round" stroke-width="5" />
               </svg>
-              <span class="text-[22px] leading-7">Не найдено</span>
-              <span class="text-sm text-description">Измените параметры поиска</span>
+              <span data-slot="emptyTitle" :class="ui.emptyTitle({ class: props.b24ui?.emptyTitle })">Не найдено</span>
+              <span data-slot="emptyDescription" :class="ui.emptyDescription({ class: props.b24ui?.emptyDescription })">Измените параметры поиска</span>
             </template>
             <span v-else>{{ catalog.length ? 'Выберите группу полей' : 'Нет доступных полей' }}</span>
           </div>
-          <ol v-if="ordered.length > 1 && !search" aria-label="Порядок выбранных элементов">
-            <li v-for="(field, index) in ordered" :key="field.key" class="flex items-center gap-1">
-              <span class="me-auto truncate text-sm">{{ field.title }}</span>
+          <ol v-if="ordered.length > 1 && !search" data-slot="order" :class="ui.order({ class: props.b24ui?.order })" aria-label="Порядок выбранных элементов">
+            <li v-for="(field, index) in ordered" :key="field.key" data-slot="orderItem" :class="ui.orderItem({ class: props.b24ui?.orderItem })">
+              <span data-slot="orderLabel" :class="ui.orderLabel({ class: props.b24ui?.orderLabel })">{{ field.title }}</span>
               <B24Button
                 v-for="delta in [-1, 1]"
                 :key="delta"
@@ -274,13 +311,13 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
               />
             </li>
           </ol>
-          <section v-for="[sectionName, items] in groups" :key="sectionName" data-slot="section" :aria-label="sectionName || 'Поля'">
-            <h3 v-if="sectionName" class="mb-3 border-b border-(--ui-color-divider-default) pb-2 text-[17px] leading-[22px] font-normal min-[700px]:mb-5">
+          <section v-for="[sectionName, items] in groups" :key="sectionName" data-slot="section" :class="ui.section({ class: props.b24ui?.section })" :aria-label="sectionName || 'Поля'">
+            <h3 v-if="sectionName" data-slot="sectionTitle" :class="ui.sectionTitle({ class: props.b24ui?.sectionTitle })">
               {{ sectionName }}
             </h3>
             <div
               data-slot="fields"
-              class="grid grid-cols-1 gap-x-[5px] gap-y-1.5 p-px sm:grid-flow-col sm:grid-cols-(--catalog-cols) sm:grid-rows-(--catalog-rows) min-[700px]:grid-cols-(--wide-cols) min-[700px]:grid-rows-(--wide-rows)"
+              :class="ui.fields({ class: props.b24ui?.fields })"
               :style="{
                 '--catalog-cols': 'repeat(' + Math.min(props.columns ?? 2, 2) + ', minmax(0, 1fr))',
                 '--catalog-rows': 'repeat(' + Math.ceil(items.length / Math.min(props.columns ?? 2, 2)) + ', auto)',
@@ -288,24 +325,28 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
                 '--wide-rows': 'repeat(' + Math.ceil(items.length / (props.columns ?? (compactColumns ? 2 : 4))) + ', auto)'
               }"
             >
-              <div v-for="f in items" :key="f.key" class="flex min-w-0 items-center">
+              <div v-for="f in items" :key="f.key" data-slot="field" :class="ui.field({ class: props.b24ui?.field })">
                 <B24Checkbox
                   as="label"
-                  class="min-w-0 flex-1 rounded-md p-1.5 has-enabled:cursor-pointer"
-                  :class="{ 'bg-(--ui-color-design-selection-bg)': draft.has(f.key) }"
+                  data-slot="checkbox"
+                  :class="ui.checkbox({ selected: draft.has(f.key), class: props.b24ui?.checkbox })"
                   :label="f.title"
                   :title="f.title"
                   :aria-label="[f.group, f.title].filter(Boolean).join(', ')"
                   :description="f.reason || (f.required ? 'Обязательное поле' : undefined)"
-                  :b24ui="{ ...checkboxUi, label: 'min-[700px]:truncate', description: f.required && !f.reason ? 'sr-only' : '' }"
+                  :b24ui="{
+                    ...checkboxUi,
+                    label: ui.checkboxLabel({ class: props.b24ui?.checkboxLabel }),
+                    description: ui.checkboxDescription({ required: !!f.required && !f.reason, class: props.b24ui?.checkboxDescription })
+                  }"
                   :model-value="draft.has(f.key)"
                   :disabled="blocked || locked(f)"
                   @update:model-value="set([f], $event === true)"
                 >
                   <template #label>
-                    <span class="flex min-w-0 items-center gap-1">
-                      <span class="truncate" :title="f.title">{{ f.title }}</span>
-                      <B24Icon v-if="locked(f)" :name="builtInIcons.lockSmall" class="ms-auto size-4 shrink-0 text-description" aria-hidden="true" />
+                    <span data-slot="label" :class="ui.label({ class: props.b24ui?.label })">
+                      <span data-slot="fieldTitle" :class="ui.fieldTitle({ class: props.b24ui?.fieldTitle })" :title="f.title">{{ f.title }}</span>
+                      <B24Icon v-if="locked(f)" :name="builtInIcons.lockSmall" data-slot="lock" :class="ui.lock({ class: props.b24ui?.lock })" aria-hidden="true" />
                     </span>
                   </template>
                 </B24Checkbox>
@@ -318,10 +359,10 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
     </template>
     <template #footer>
       <div
-        class="flex w-full min-w-0 flex-wrap items-center justify-end gap-2 border-t border-(--ui-color-divider-default) pt-2 min-[700px]:pt-3.5 max-sm:gap-1"
-        :class="{ 'min-[700px]:grid min-[700px]:grid-cols-[1fr_auto_1fr]': !compactColumns }"
+        data-slot="footer"
+        :class="ui.footer({ class: props.b24ui?.footer })"
       >
-        <div v-if="!props.error && !props.loading && catalog.length" data-slot="controls" class="me-auto min-w-0 p-1.5">
+        <div v-if="!props.error && !props.loading && catalog.length" data-slot="controls" :class="ui.controls({ class: props.b24ui?.controls })">
           <B24Checkbox
             as="label"
             label="Выбрать всё"
@@ -332,7 +373,7 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
             @update:model-value="set(results, $event === true)"
           />
         </div>
-        <div class="order-last flex flex-wrap justify-center gap-2 max-[699px]:w-full min-[700px]:order-none min-[700px]:col-start-2">
+        <div data-slot="actions" :class="ui.actions({ class: props.b24ui?.actions })">
           <template v-if="props.mode === 'filter'">
             <B24Button
               label="Применить"
@@ -352,7 +393,8 @@ defineExpose({ apply, cancel, reset: () => resetSelection(true) })
           v-if="!props.error && !props.loading && catalog.length"
           :disabled="blocked"
           :icon="builtInIcons.undo"
-          class="justify-self-end"
+          data-slot="reset"
+          :class="ui.reset({ class: props.b24ui?.reset })"
           size="sm"
           color="air-tertiary-no-accent"
           label="По умолчанию"
