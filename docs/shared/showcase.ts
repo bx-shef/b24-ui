@@ -1,3 +1,7 @@
+import visibility from './showcase-visibility.json'
+
+export const showcaseListed = visibility.showcaseListed
+
 export const showcaseCategories = {
   'ai': 'Искусственный интеллект',
   'developer-tools': 'Инструменты разработчика',

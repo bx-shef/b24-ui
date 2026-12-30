@@ -43,17 +43,7 @@ useCanonical(`/raw/showcase/${item.id}.md`)
           <p class="mt-4 text-lg leading-relaxed">
             {{ item.summary }}
           </p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <B24Button :to="item.url" target="_blank" color="air-primary" label="Открыть проект" />
-            <B24Button
-              v-if="item.repository"
-              :to="item.repository"
-              target="_blank"
-              color="air-secondary"
-              icon="i-bx24-outline-link"
-              :label="`Код · ${item.repositoryHost}`"
-            />
-          </div>
+          <ShowcaseLinks :item="item" />
           <p class="mt-2 text-sm">
             {{ item.host }}
           </p>
