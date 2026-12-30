@@ -205,7 +205,7 @@ async function listSkillFiles(dir, name) {
 
     const path = relative(dir, join(entry.parentPath, entry.name))
     const segments = path.split(sep)
-    const reviewScript = name === 'b24-ui-design-review' && ['scripts/scan.mjs', 'scripts/cycle.mjs'].includes(segments.join('/'))
+    const reviewScript = name === 'b24-ui-design-review' && ['scripts/scan.mjs', 'scripts/cycle.mjs', 'scripts/picker.mjs'].includes(segments.join('/'))
     if (!entry.isFile() || (!entry.name.endsWith('.md') && !reviewScript)) continue
 
     if (isAbsolute(path)) {

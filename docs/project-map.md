@@ -20,7 +20,7 @@ B24 UI — библиотека интерфейсов для приложени
 
 ### Локальная работа агента
 
-[План переноса в Skills и MCP](air-local-workflow.md) охватывает самопроверку Playwright и точечные правки Vue. [Контрольные примеры этапа 1](air-local-cases/README.md) прошли проверку. [Этап 2](air-local-scan/README.md) добавил локальную проверку Playwright в b24-ui-design-review. [Запуск в своём проекте](../skills/b24-ui-design-review/references/local-scan.md). [Этап 3](air-local-cycle/README.md) связал результаты замеров с правками агента и проверками MCP. Отдельное приложение отложено по решению владельца.
+[План переноса в Skills и MCP](air-local-workflow.md) охватывает самопроверку Playwright и точечные правки Vue. [Контрольные примеры этапа 1](air-local-cases/README.md) прошли проверку. [Этап 2](air-local-scan/README.md) добавил локальную проверку Playwright в b24-ui-design-review. [Запуск в своём проекте](../skills/b24-ui-design-review/references/local-scan.md). [Этап 3](air-local-cycle/README.md) связал результаты замеров с правками агента и проверками MCP. [Этап 4](air-local-picker/README.md) связывает выбранный B24Button с исходным Vue-файлом. Отдельное приложение отложено по решению владельца.
 
 ### Проекты Play
 

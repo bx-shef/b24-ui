@@ -110,3 +110,15 @@ node test/air-visual/repair-check.mjs
 ```
 
 Первая проверяет решения локальной утилиты и два обработчика MCP. Временный сервер на 127.0.0.1 перехватывает тестовые запросы. Вторая заново собирает три сохранённые формы и проверяет 12 действий Playwright. Результаты и PNG в отдельной папке внутри results. Это повтор измерений, агент в тестах не имитируется. Для самостоятельной оценки агента дайте ему [задания](../../docs/air-local-cycle/tasks.md) и рабочие копии Before.vue и Restricted.vue под именами A.vue и B.vue. Не показывайте After.vue или отчёт.
+
+## Выбор кнопки
+
+В Linux с установленными зависимостями репозитория, Node.js 24.2+ и Chromium укажите CHROME_PATH, если требуется. Освободите локальные порты 4875 и 4876.
+
+```bash
+node test/air-visual/picker-policy.mjs
+node test/air-visual/picker-check.mjs vue
+node test/air-visual/picker-check.mjs nuxt
+```
+
+Каждый браузерный запуск печатает путь к временному проекту с символьной ссылкой на зависимости. В нём остаются report.json, desktop.png, phone.png и сборка. [Результат этапа 4](../../docs/air-local-picker/README.md).
