@@ -113,6 +113,7 @@
 | Компонент | Назначение | Документация |
 |---|---|---|
 | `B24Table` | Таблица данных (TanStack Table) с сортировкой, выбором, закреплением | [table.md](https://b24-ui.bx-shef.by/raw/docs/components/table.md) |
+| `B24DatasetSelector` | Выбор источника таблицы с проверкой совместимости полей перед переходом | [dataset-selector.md](https://b24-ui.bx-shef.by/raw/docs/components/dataset-selector.md) |
 | `B24Chart` | Линейные, площадные, столбчатые и кольцевые графики (TanStack Charts, необязательный peer `@tanstack/charts`); `colors` необязателен — палитра темы `--b24ui-chart-1…6`, своя — этими переменными с веткой `.dark` | [chart.md](https://b24-ui.bx-shef.by/raw/docs/components/chart.md) |
 | `B24TableWrapper` | Обёртка, оформляющая обычный HTML `<table>` | [table-wrapper.md](https://b24-ui.bx-shef.by/raw/docs/components/table-wrapper.md) |
 | `B24DescriptionList` | Список «ключ — значение»: строка таблицы, превращённая в отдельный блок | [description-list.md](https://b24-ui.bx-shef.by/raw/docs/components/description-list.md) |
