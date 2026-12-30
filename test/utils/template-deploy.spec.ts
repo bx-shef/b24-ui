@@ -19,7 +19,16 @@ async function read(repository: string, revision: string, path: string) {
   const spa = /-(?:starter|dashboard)-vue$/.test(repository)
   if (path === 'docs/VIBECODE.md') return '# Вайбкод'
   if (path === '.github/workflows/vibecode.yml') return JSON.stringify({
-    jobs: { deploy: { steps: [{ with: { deploy: 'true', profile: spa ? 'static' : 'nitro' } }] } }
+    jobs: {
+      build: {
+        steps: [
+          { run: 'npm ci' },
+          { run: 'npm run build' },
+          { id: 'pack', with: { profile: spa ? 'static' : 'nitro' } }
+        ]
+      },
+      deploy: { steps: [{ with: { deploy: 'true', profile: spa ? 'static' : 'nitro' } }] }
+    }
   })
   expect(path).toBe('vibecode.json')
   const site = repository.replace('bx-shef/b24-ui-template-', '')
@@ -39,6 +48,7 @@ describe('Вайбкод из каталога и MCP', () => {
       expect(templateDeploy.parse(deploy)).toEqual(deploy)
       const p = deploy!.vibecode
       expect(p.sha).toBe(sha)
+      expect(p).toMatchObject({ install: 'npm ci', build: 'npm run build', port: 3000, archiveRoot: '.' })
       expect(p.config).toBe(`https://github.com/${item.repository}/blob/main/vibecode.json`)
       expect(p).not.toHaveProperty('ignored')
       const list = filterTemplates(items, framework.toUpperCase())
@@ -54,6 +64,8 @@ describe('Вайбкод из каталога и MCP', () => {
       const prompt = buildStartPrompt(framework, vibeTemplates([item])[0])
       for (const output of [task, prompt, templateAdaptationPrompt(id, 'план', items)]) {
         expect(output).toContain(`main@${sha}`)
+        expect(output).toContain('npm ci → npm run build')
+        expect(output).toContain('3000')
         expect(output).toContain(p.guide)
         expect(output).toContain(p.workflow)
         expect(output).toContain('Run workflow')
@@ -69,6 +81,19 @@ describe('Вайбкод из каталога и MCP', () => {
     for (const value of [{ static: web }, { nitro: web }, { nitro: server }, { nitro: { ...server, start: 'npm run custom' } }]) {
       await expect(readProfile(chat, async (_repository: string, _revision: string, path: string) => path === 'vibecode.json' ? JSON.stringify(value) : read(chat.repository, sha, path))).rejects.toThrow()
     }
+  })
+
+  it('требует подготовку vibe-dist до упаковки и не копирует произвольные команды', async () => {
+    const landing = { ...chat, site: 'landing', repository: 'bx-shef/b24-ui-template-landing' }
+    const fixture = (command: string) => async (repository: string, revision: string, path: string) => {
+      if (path === 'vibecode.json') return JSON.stringify({ nitro: { ...server, directory: 'vibe-dist' } })
+      const source = await read(repository, revision, path)
+      return source.replace('npm run build', JSON.stringify(command).slice(1, -1))
+    }
+    await expect(readProfile(landing, fixture('npm run build'))).rejects.toThrow('порядок')
+    const profile = await readProfile(landing, fixture('npm run build\necho private\nbash scripts/prepare-vibecode.sh'))
+    expect(profile?.vibecode.prepare).toBe('bash scripts/prepare-vibecode.sh')
+    expect(JSON.stringify(profile)).not.toContain('private')
   })
 
   it('сохраняет каталог без неподтверждённой инструкции, если профиля пока нет', async () => {
