@@ -1,4 +1,5 @@
 """Exercise Markdown as delivered by the built docs image (bx-shef/b24-ui#308)."""
+import json
 import re
 from pathlib import Path
 import sys
@@ -146,18 +147,27 @@ for slug in ("components/dashboard-navbar", "components/dashboard-panel", "compo
 indexed = set(re.findall(r"/raw/docs/[^)\s]+\.md", index))
 sitemap = ElementTree.fromstring(get("/sitemap.xml")[1])
 paths = {urlsplit(node.text).path for node in sitemap.findall(".//{*}loc") if node.text}
+# Listings can be paused while the preview pages stay public.
+listed = json.loads(Path("docs/shared/showcase-visibility.json").read_text())["showcaseListed"]
+slugs = {case.parent.name for case in Path("showcase").glob("*/case.json")}
+xml_entries = {path for path in paths if path.startswith("/showcase/")}
+md_entries = set(re.findall(r"/raw/showcase(?:/[^)\s]+)?\.md", get("/sitemap.md")[1].decode()))
+expected_xml = {"/showcase/", *(f"/showcase/{slug}/" for slug in slugs)} if listed and slugs else set()
+expected_md = {"/raw/showcase.md", *(f"/raw/showcase/{slug}.md" for slug in slugs)} if listed and slugs else set()
+if xml_entries != expected_xml or md_entries != expected_md:
+    sys.exit(f"Unexpected showcase listings: XML {xml_entries ^ expected_xml}, Markdown {md_entries ^ expected_md}")
+
 # Every submitted case must reach the same Docker image as the site.
 catalog = get("/showcase/")[1].decode()
 raw_type, raw_index = get("/raw/showcase.md")
 if raw_type != "text/markdown":
     sys.exit("Expected Markdown showcase index")
 raw_catalog = raw_index.decode()
-for case in Path("showcase").glob("*/case.json"):
-    slug = case.parent.name
+for slug in sorted(slugs):
     page = f"/showcase/{slug}/"
     image = f"/assets/showcase/{slug}.webp"
     raw = f"/raw/showcase/{slug}.md"
-    if page not in paths or page not in catalog or raw not in raw_catalog:
+    if page not in catalog or raw not in raw_catalog:
         sys.exit(f"Missing showcase entry: {slug}")
     raw_type, body = get(raw)
     if raw_type != "text/markdown" or not body.startswith(b"# "):

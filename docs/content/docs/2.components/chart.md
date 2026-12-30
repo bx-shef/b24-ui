@@ -31,6 +31,8 @@ links:
 
 Компонент Chart построен на [TanStack Charts](https://tanstack.com/charts/v1) и отрисовывает SVG на сервере.
 
+Для [воронки с конверсией между этапами](/docs/components/bar-list/#funnel) используйте `BarList`. Он показывает горизонтальные полосы, полные подписи и значения без установки TanStack Charts.
+
 TanStack Charts — необязательная peer-зависимость, сначала установите её:
 
 ::code-group{sync="pm"}

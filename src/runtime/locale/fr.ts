@@ -184,6 +184,49 @@ export default defineLocale<Messages>({
         openIn: 'Ouvrir dans {name}'
       }
     },
+    chatApproval: {
+      approve: 'Approuver',
+      reject: 'Refuser',
+      approved: 'Approuvé',
+      rejected: 'Refusé',
+      expired: 'Temps écoulé',
+      invalid: 'Vérification requise',
+      pending: 'En attente',
+      running: 'En cours',
+      success: 'Terminé',
+      error: 'Échec',
+      before: 'Avant',
+      after: 'Après'
+    },
+    chatFindBar: {
+      search: 'Rechercher dans la conversation',
+      previous: 'Résultat précédent',
+      next: 'Résultat suivant',
+      close: 'Fermer la recherche',
+      noMatches: 'Aucun résultat'
+    },
+    copyButton: {
+      copy: 'Copier',
+      copied: 'Copié',
+      error: 'Échec de la copie',
+      unavailable: 'Presse-papiers indisponible'
+    },
+    chatAsk: {
+      custom: 'Autre réponse',
+      send: 'Répondre',
+      skip: 'Passer',
+      skipped: 'Ignoré',
+      answered: 'Réponse envoyée',
+      expired: 'Temps écoulé'
+    },
+    chatTurn: {
+      pending: 'En attente de réponse',
+      running: 'En cours',
+      completed: 'Terminé',
+      stopped: 'Arrêté',
+      error: 'Erreur',
+      tools: 'Outils : {count}'
+    },
     chatReasoning: {
       thinking: 'Réfléchit…',
       thought: 'Réflexion terminée',
