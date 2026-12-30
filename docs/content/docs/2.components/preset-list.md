@@ -30,6 +30,26 @@ collapse: true
 ---
 ::
 
+### Выбранная версия {#selected-version}
+
+Для личного фильтра запомните выбранную запись в `saved` и передайте её панели. Слот `presets` передаст тот же объект списку. При восстановлении загрузите запись из хранилища и проверьте её область и версию. Если список обновился во время редактирования, сохраните исходную ревизию до повторного выбора.
+
+```vue
+<B24FilterPanel v-bind="panelProps" :persisted-preset="saved" @apply="apply">
+  <template #presets="{ draft, select, persistedPreset }">
+    <B24PresetList
+      :items="items"
+      :scope="scope"
+      :draft="draft"
+      :persisted-preset="persistedPreset"
+      @select="item => { saved = item; select(item) }"
+    />
+  </template>
+</B24FilterPanel>
+```
+
+Здесь `saved` — `shallowRef<FilterPreset>()`. При отмене верните запись применённого фильтра. Без `persistedPreset` можно просматривать условия и сохранять копию. Если переданная версия отличается от версии в списке, выберите фильтр повторно или сохраните свои изменения отдельно. При записи хранилище должно проверять `expectedRevision`.
+
 ## API {#api}
 
 ### Свойства {#props}

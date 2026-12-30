@@ -11,7 +11,7 @@ export default {
     removeGroup: 'rounded-s-none px-1',
     entry: 'min-w-0 flex-1',
     input: 'w-full min-w-0',
-    searchButton: 'shrink-0 enabled:cursor-pointer',
+    searchButton: 'ms-auto shrink-0 enabled:cursor-pointer',
     clearButton: '-ms-1 size-6! shrink-0'
   },
   variants: {

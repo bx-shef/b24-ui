@@ -69,3 +69,16 @@ it('does not resubmit on key repeat or the second click of a double click', asyn
   expect(wrapper.emitted('submit')).toHaveLength(2)
   wrapper.unmount()
 })
+
+it('aligns the filter action at the end of a token row without adding a search input', async () => {
+  const wrapper = mount(FilterTrigger, { props: {
+    open: false, searchable: false, summary: { tokens: [{ id: 'one', kind: 'condition' as const, label: 'Счёт' }] }, search: ''
+  } })
+  expect(wrapper.find('input').exists()).toBe(false)
+  expect(wrapper.get('[data-filter-only]').classes()).toContain('ms-auto')
+  await wrapper.get('[data-filter-only]').trigger('click')
+  expect(wrapper.emitted('update:open')).toEqual([[true]])
+  expect(wrapper.emitted('submit')).toBeUndefined()
+  await wrapper.get('[data-clear-button]').trigger('click')
+  expect(wrapper.emitted('clear')).toHaveLength(1)
+})

@@ -153,3 +153,21 @@ it('exposes direct actions and keyboard movement with and without a host editor'
     wrapper.unmount()
   }
 })
+
+it('only warns about a conflicting saved version after loading a personal preset', async () => {
+  const wrapper = mount(PresetList, { props: {
+    scope: personal, draft: { ...draft, presetId: item.id }, items: [item]
+  } })
+  expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+  expect(wrapper.text()).toContain('Сохранить копию')
+  await wrapper.setProps({ persistedPreset: JSON.parse(JSON.stringify(item)) })
+  expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+  const newer = { ...item, revision: item.revision + 1 }
+  await wrapper.setProps({ items: [newer], loading: true })
+  expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+  await wrapper.setProps({ loading: false })
+  expect(wrapper.get('[role="alert"]').text()).toContain('выберите фильтр заново')
+  await wrapper.setProps({ persistedPreset: newer })
+  expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+  expect(wrapper.emitted('save')).toBeUndefined()
+})

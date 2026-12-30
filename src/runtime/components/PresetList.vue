@@ -166,8 +166,8 @@ function confirm() {
     <p v-else-if="!scoped.length && !props.loading" data-slot="empty" :class="ui.empty({ class: props.b24ui?.empty })">
       Нет сохранённых фильтров
     </p>
-    <p v-if="!props.error && selected?.permissions.edit && !current" role="alert" data-slot="warning" :class="ui.warning({ class: props.b24ui?.warning })">
-      Версия фильтра не подтверждена. Сохраните копию или выберите фильтр заново.
+    <p v-if="!props.error && !props.loading && props.persistedPreset && selected?.permissions.edit && !current" role="alert" data-slot="warning" :class="ui.warning({ class: props.b24ui?.warning })">
+      Чтобы загрузить актуальные условия, выберите фильтр заново. Текущие условия можно сохранить как копию.
     </p>
     <div v-for="group in groups" :key="group.title" data-slot="group" :class="ui.group({ class: props.b24ui?.group })">
       <h3 data-slot="groupTitle" :class="ui.groupTitle({ class: props.b24ui?.groupTitle })">{{ group.title }}</h3>
