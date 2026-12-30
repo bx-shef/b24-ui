@@ -1,0 +1,11 @@
+@import "tailwindcss" theme(static) source(none);
+@import "../../dist/runtime/index.css";
+@source "./";
+@source "../../src/runtime";
+@source "../../src/theme";
+
+html, body, #app {
+  min-height: 100dvh;
+  margin: 0;
+  font-family: "Open Sans", Arial, sans-serif;
+}

@@ -326,7 +326,7 @@ describe('skill package', () => {
     expect(manifest.skills.map(skill => skill.name).sort()).toEqual(packages)
 
     const listed = manifest.skills.flatMap(skill => skill.files.map(file => `${skill.name}/${file}`)).sort()
-    const onDisk = (await glob('*/**/*.md', { cwd: skillsDir, ...GLOB })).sort()
+    const onDisk = (await glob(['*/**/*.md', 'b24-ui-design-review/scripts/cycle.mjs', 'b24-ui-design-review/scripts/edit.mjs', 'b24-ui-design-review/scripts/picker.mjs', 'b24-ui-design-review/scripts/scan.mjs'], { cwd: skillsDir, ...GLOB })).sort()
 
     // Kept alongside the generator check because it fails *legibly*: a diff of
     // two path lists says which reference an agent would lose, where a diff of
@@ -842,22 +842,13 @@ describe('skill package', () => {
     expect(stray).toEqual([])
   })
 
-  it('ships markdown only', async () => {
-    // Every other check globs `**/*.md`, which is only sufficient while the
-    // package contains nothing else — an image or a stray `.DS_Store` inside
-    // it is invisible to all of them, in both directions. That matters beyond
-    // tidiness: the docs also advertise installing the raw directory tree
-    // (Cursor's `install-skill?url=…/tree/main/skills/b24-ui-nuxt`), which
-    // copies whatever is there rather than what `index.json` lists.
-    //
-    // If an asset is ever genuinely needed, this is the line that says so out
-    // loud, and the manifest has to grow a way to carry it.
+  it('ships only markdown and the local review scripts', async () => {
     const packages = await listPackages()
     const other = (await Promise.all(packages.map(name =>
       glob('**/*', { cwd: join(skillsDir, name), dot: true, ignore: ['**/*.md', '**/node_modules/**'] })
         .then(found => found.map(file => `${name}/${file}`))
     ))).flat()
 
-    expect(other).toEqual([])
+    expect(other.sort()).toEqual(['b24-ui-design-review/scripts/cycle.mjs', 'b24-ui-design-review/scripts/edit.mjs', 'b24-ui-design-review/scripts/picker.mjs', 'b24-ui-design-review/scripts/scan.mjs'])
   })
 })

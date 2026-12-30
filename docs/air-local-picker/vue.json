@@ -1,0 +1,66 @@
+[
+  {
+    "mobile": false,
+    "first": {
+      "status": "selected",
+      "file": "app/app.vue",
+      "revision": "9eb02397e8ceb526cd82460e64c3bad46019d02b1fe1268f11a4e9af2a2cf3f0",
+      "attribute": "label",
+      "start": 298,
+      "end": 309,
+      "line": 13,
+      "column": 24
+    },
+    "second": {
+      "status": "selected",
+      "file": "app/Detail.vue",
+      "revision": "a98c8957f918490b75c20b108cf02edd8490318bec4a564f6c82c16837133341",
+      "attribute": "label",
+      "start": 105,
+      "end": 116,
+      "line": 7,
+      "column": 13
+    },
+    "refusals": [
+      "dynamic",
+      "v-for",
+      "slot",
+      "multiple-instances",
+      "overridden-label"
+    ],
+    "afterSelection": 0,
+    "afterOrdinaryClick": 1
+  },
+  {
+    "mobile": true,
+    "first": {
+      "status": "selected",
+      "file": "app/app.vue",
+      "revision": "9eb02397e8ceb526cd82460e64c3bad46019d02b1fe1268f11a4e9af2a2cf3f0",
+      "attribute": "label",
+      "start": 298,
+      "end": 309,
+      "line": 13,
+      "column": 24
+    },
+    "second": {
+      "status": "selected",
+      "file": "app/Detail.vue",
+      "revision": "a98c8957f918490b75c20b108cf02edd8490318bec4a564f6c82c16837133341",
+      "attribute": "label",
+      "start": 105,
+      "end": 116,
+      "line": 7,
+      "column": 13
+    },
+    "refusals": [
+      "dynamic",
+      "v-for",
+      "slot",
+      "multiple-instances",
+      "overridden-label"
+    ],
+    "afterSelection": 0,
+    "afterOrdinaryClick": 1
+  }
+]
