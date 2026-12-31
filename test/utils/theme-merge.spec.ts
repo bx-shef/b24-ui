@@ -32,6 +32,21 @@ describe('theme merger settings', () => {
       .toBe('p-2 p-4 tw:p-4')
   })
 
+  it('accepts flat options while keeping custom groups and unprefixed consumer classes', async () => {
+    const settings = { prefix: 'tw', cacheSize: 0, mergeConfig: { prefix: 'old', classGroups: { sample: ['sample-a', 'sample-b'] } } }
+    const input = 'tw:p-2 tw:p-4 p-2 p-4 tw:style-filled-success tw:style-filled-alert tw:sample-a tw:sample-b'
+    expect(await render(settings, input)).toBe('tw:p-4 p-2 p-4 tw:style-filled-alert tw:sample-b')
+    expect(await render({ ...settings, merge: false }, input)).toBe(input)
+  })
+
+  it.each([
+    ['style-filled-success', 'style-filled-alert'],
+    ['edge-light', 'edge-dark'],
+    ['style-blurred-bg', 'style-transparent-bg']
+  ])('keeps only the last prefixed Air class for %s', async (first, last) => {
+    expect(await render({ prefix: 'tw' }, `tw:flex tw:${first} tw:${last}`)).toBe(`tw:flex tw:${last}`)
+  })
+
   it('respects explicit opt-out and gives merge priority over the legacy setting', async () => {
     expect(await render({ merge: false })).toContain('p-2 p-4 style-filled style-filled-alert')
     expect(await render({ twMerge: false, merge: true })).toBe('p-4 style-filled-alert sample-a sample-b')

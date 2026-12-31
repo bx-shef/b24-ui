@@ -1010,6 +1010,8 @@ const compileComponent = createTV({
   merge: settings?.merge ?? settings?.twMerge,
   mergeConfig: {
     ...custom,
+    prefix: settings?.prefix ?? custom.prefix ?? prefix,
+    cacheSize: settings?.cacheSize ?? custom.cacheSize,
     // Append Air groups even when the application extends a built-in group.
     extend: defu(custom.extend, airMergeConfig) as NonNullable<TVMergeConfig['mergeConfig']>['extend']
   }
