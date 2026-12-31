@@ -1,0 +1,39 @@
+diff --git a/App.vue b/App.vue
+index 4dde5d3..2e139d2 100644
+--- a/App.vue
++++ b/App.vue
+@@ -29,2 +29 @@ function save() {
+-      <B24Button v-if="!open" label="Новый клиент" @click="open = true" />
+-      <Editor v-else :invalid="invalid && draft.company.trim().length < 2" @save="save" @cancel="close" />
++      <Editor v-model:open="open" :invalid="invalid && draft.company.trim().length < 2" @save="save" @cancel="close" />
+diff --git a/Editor.vue b/Editor.vue
+index 1aec875..eabc88e 100644
+--- a/Editor.vue
++++ b/Editor.vue
+@@ -4,0 +5 @@ import Fields from './Fields.vue'
++const open = defineModel('open', { type: Boolean, required: true })
+@@ -10,7 +11,12 @@ defineEmits(['save', 'cancel'])
+-  <section class="grid gap-4 py-4">
+-    <h2 class="text-xl">
+-      Новый клиент
+-    </h2>
+-    <Fields :invalid="invalid" />
+-    <div class="relative flex gap-2">
+-      <span v-if="audit" class="absolute left-4 top-0 z-10 rounded-lg bg-amber-100 p-1.5 text-amber-950 sm:hidden">Черновик</span>
++  <B24Slideover
++    v-model:open="open"
++    side="right"
++    title="Новый клиент"
++    :b24ui="{ content: 'md:max-w-lg md:h-fit md:max-h-[calc(100dvh-2rem)]', body: 'md:flex-auto pb-4' }"
++  >
++    <B24Button label="Новый клиент" />
++    <template #body>
++      <Fields :invalid="invalid" />
++      <span v-if="audit" class="mt-2 inline-block rounded-lg bg-amber-100 p-1.5 text-amber-950 sm:hidden">Черновик</span>
++    </template>
++    <template #footer>
+@@ -19,2 +25,2 @@ defineEmits(['save', 'cancel'])
+-    </div>
+-  </section>
++    </template>
++  </B24Slideover>

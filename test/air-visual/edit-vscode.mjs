@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { pickButton } from '../../skills/b24-ui-design-review/scripts/picker.mjs'
 import { proposeLabel, vscodeEditor } from '../../skills/b24-ui-design-review/scripts/edit.mjs'
@@ -74,20 +75,23 @@ export async function run(vscode, root, url, report) {
   }
 }
 
-export function testEditor(root, url) {
+export function testEditor(root, url, scenario = 'button') {
+  assert.ok(scenario === 'button' || scenario === 'sequence')
   const tmp = mkdtempSync(join(tmpdir(), 'air-editor-'))
   const ext = join(tmp, 'extension')
   mkdirSync(ext)
   writeFileSync(join(ext, 'package.json'), JSON.stringify({ name: 'air-editor-test', version: '0.0.1', publisher: 'local', engines: { vscode: '*' } }))
-  const entry = join(ext, 'index.cjs')
+  const entry = fileURLToPath(new URL('./editor-entry.cjs', import.meta.url))
   const report = join(root, 'editor.json')
-  const args = JSON.stringify([root, url, report])
-  writeFileSync(entry, `exports.run = async () => (await import(${JSON.stringify(import.meta.url)})).run(require('vscode'), ...${args})`)
   const result = spawnSync(process.env.VSCODE_BIN, [
     '--disable-extensions', '--disable-telemetry', '--disable-gpu', '--skip-welcome', '--skip-release-notes',
     '--user-data-dir=' + join(tmp, 'profile'), '--extensions-dir=' + join(tmp, 'extensions'),
     '--extensionDevelopmentPath=' + ext, '--extensionTestsPath=' + entry
-  ], { stdio: 'inherit', timeout: 150000 })
+  ], {
+    stdio: 'inherit',
+    timeout: scenario === 'sequence' ? 300000 : 150000,
+    env: { ...process.env, B24_EDITOR_CASE: scenario, B24_EDITOR_ROOT: root, B24_EDITOR_URL: url }
+  })
   assert.equal(result.status, 0)
   console.log(readFileSync(report, 'utf8'))
 }

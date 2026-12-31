@@ -75,6 +75,17 @@ for (const { id } of library.patterns) {
   const result = await get.handler({ pattern: id }, { requestId: 1 })
   assert.equal(result.review.maxCorrections, 2)
   assert.equal(result.checks.length, 10)
+  const measured = await review.handler({ pattern: id, passed: [2], failed: [6] })
+  if (id === 'company' || id === 'sidepanel') {
+    assert(result.review.steps.some(step => step.includes('sidepanel')))
+    assert.equal(measured.followUp.length, 9)
+    assert(!measured.followUp.some(item => item.number === 2))
+    assert.equal(measured.followUp.find(item => item.number === 6).action, 'repair-and-recheck')
+    assert.equal(measured.followUp[0].action, 'measure')
+    assert.equal(measured.checks[0].status, 'untested')
+  } else {
+    assert(!('followUp' in measured))
+  }
   const current = { id, ...result }
   assert(reviewArguments(current, current, [{ number: 1, status: 'passed' }]))
   assert(!('review' in await get.handler({ pattern: id }, {})))

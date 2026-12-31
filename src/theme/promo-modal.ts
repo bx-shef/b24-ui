@@ -71,7 +71,8 @@ export default {
     },
     mobile: {
       true: {
-        content: 'max-w-full rounded-t-2xl',
+        // The Vaul overscroll backdrop would add two empty panel heights to the scroll range.
+        content: 'max-w-full rounded-t-2xl after:hidden',
         footer: 'pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]',
         actions: 'flex-col *:w-full',
         character: 'w-40'
