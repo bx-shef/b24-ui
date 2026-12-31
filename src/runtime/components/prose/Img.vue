@@ -27,7 +27,7 @@ import { AnimatePresence, Motion } from 'motion-v'
 import { useEventListener, createReusableTemplate } from '@vueuse/core'
 import { useAppConfig, useRuntimeConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/b24ui-image-component'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { resolveBaseURL } from '../../utils'
 import { tv } from '../../utils/tv'
 
@@ -39,6 +39,7 @@ const _props = withDefaults(defineProps<ProseImgProps>(), {
 
 const props = useComponentProps('prose.img', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseImg['AppConfig']
 
 const [DefineImageTemplate, ReuseImageTemplate] = createReusableTemplate()
@@ -47,7 +48,7 @@ const [DefineZoomedImageTemplate, ReuseZoomedImageTemplate] = createReusableTemp
 const open = ref(false)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.img)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.img)({
   zoom: props.zoom,
   open: open.value,
   width: !!props.width

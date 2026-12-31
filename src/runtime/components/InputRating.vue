@@ -63,7 +63,7 @@ export interface InputRatingSlots {
 import { computed } from 'vue'
 import { RatingRoot, RatingItem, RatingItemIndicator } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -87,6 +87,7 @@ defineSlots<InputRatingSlots>()
 const props = useComponentProps<InputRatingProps>('inputRating', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as InputRating['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'length', 'step', 'hoverable', 'clearable', 'required', 'modelValue', 'defaultValue'], emits)
@@ -106,7 +107,7 @@ const isDisabled = computed(() => formFieldDisabled.value ?? props.disabled)
 const disabled = computed(() => isDisabled.value || props.readonly)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.inputRating)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputRating)({
   size: size.value,
   color: color.value,
   orientation: props.orientation,

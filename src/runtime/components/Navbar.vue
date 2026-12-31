@@ -33,7 +33,7 @@ export interface NavbarSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<NavbarProps>(), {
@@ -44,10 +44,11 @@ defineSlots<NavbarSlots>()
 
 const props = useComponentProps('navbar', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Navbar['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.navbar)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.navbar)())
 </script>
 
 <template>

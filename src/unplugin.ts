@@ -26,6 +26,7 @@ import type { TVConfig, TVMergeConfig } from './runtime/types/tv'
 import type { ColorModeType, ColorModeTypeLight, ThemeDefaultVariants } from './runtime/types'
 
 type AppConfigB24UI = {
+  unstyled?: boolean
   defaultVariants?: ThemeDefaultVariants
   tv?: TVMergeConfig
   prefix?: string

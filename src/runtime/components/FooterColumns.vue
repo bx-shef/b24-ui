@@ -52,7 +52,7 @@ export interface FooterColumnsSlots<T extends FooterColumnLink = FooterColumnLin
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -65,13 +65,14 @@ const slots = defineSlots<FooterColumnsSlots<T>>()
 
 const props = useComponentProps<FooterColumnsProps<T>>('footerColumns', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as FooterColumns['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'nav', label: 'h3' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.footerColumns)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.footerColumns)())
 </script>
 
 <template>

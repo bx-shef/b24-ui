@@ -70,7 +70,7 @@ export interface FilterPanelSlots {
 
 <script setup lang="ts">
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { createReusableTemplate, useElementSize, useMediaQuery } from '@vueuse/core'
@@ -84,6 +84,7 @@ import FilterTrigger from './FilterTrigger.vue'
 
 const _props = withDefaults(defineProps<FilterPanelProps>(), { searchable: true, searchDelay: 500 })
 const props = useComponentProps('filterPanel', _props, theme)
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as FilterPanel['AppConfig']
 const slots = defineSlots<FilterPanelSlots>()
 const emit = defineEmits<FilterPanelEmits>()
@@ -107,7 +108,7 @@ defineExpose({
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
 const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))
 const narrow = useMediaQuery('(max-width: 699px)')
-const ui = computed(() => tv(theme, appConfig.b24ui?.filterPanel)({ narrow: narrow.value, sidebar: !narrow.value && !!slots.presets }))
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.filterPanel)({ narrow: narrow.value, sidebar: !narrow.value && !!slots.presets }))
 const trigger = ref<{ focus: () => void }>()
 function restoreFocus(event: Event) {
   event.preventDefault()

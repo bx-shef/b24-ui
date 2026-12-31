@@ -35,7 +35,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
 import B24Marquee from './Marquee.vue'
@@ -53,13 +53,14 @@ const slots = defineSlots<PageLogosSlots>()
 
 const props = useComponentProps('pageLogos', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PageLogos['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageLogos)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageLogos)())
 </script>
 
 <template>

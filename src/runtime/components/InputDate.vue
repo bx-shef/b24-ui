@@ -99,7 +99,7 @@ import { computed, onMounted, ref } from 'vue'
 import { DateFieldRoot, DateFieldInput, DateRangeFieldRoot, DateRangeFieldInput } from 'reka-ui'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -124,6 +124,7 @@ const slots = defineSlots<InputDateSlots>()
 const props = useComponentProps<InputDateProps<R>>('inputDate', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as InputDate['AppConfig']
 
 /** @memo we not use `variant`, `leading`, `leadingIcon`, `trailing` and `loadingIcon` */
@@ -151,7 +152,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.inputDate)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputDate)({
   color: color.value,
   size: inputSize.value,
   loading: props.loading,

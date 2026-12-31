@@ -9,6 +9,8 @@ export interface ThemeProps {
    * @example `{ button: { color: 'air-primary-alert' }, tooltip: { delayDuration: 0 } }`
    */
   props?: ThemeDefaults
+  /** Omit built-in theme classes for descendants. False restores the generated theme. */
+  unstyled?: boolean
   /**
    * Per-component slot class overrides (flat shorthand for `:props.<name>.b24ui`).
    * @example `{ button: { base: 'rounded-full' } }`
@@ -26,7 +28,7 @@ import { computed } from 'vue'
 import { layoutSlots, mergeThemeDefaults } from '../utils/layoutTheme'
 import { injectThemeContext, provideThemeContext } from '../composables/useComponentProps'
 
-const _props = defineProps<ThemeProps>()
+const _props = withDefaults(defineProps<ThemeProps>(), { unstyled: undefined })
 defineSlots<ThemeSlots>()
 
 const parent = injectThemeContext()
@@ -72,6 +74,7 @@ function normalizeProps(props?: ThemeDefaults): ThemeContextDefaults {
 }
 
 provideThemeContext({
+  unstyled: computed(() => _props.unstyled ?? parent.unstyled?.value),
   defaults: computed(() => mergeThemeDefaults(
     normalizeProps(_props.props),
     normalizeUi(_props.b24ui),

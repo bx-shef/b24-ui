@@ -96,7 +96,7 @@ export interface PaginationSlots {
 import { computed } from 'vue'
 import { PaginationRoot, PaginationList, PaginationListItem, PaginationFirst, PaginationPrev, PaginationEllipsis, PaginationNext, PaginationLast } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -118,6 +118,7 @@ const slots = defineSlots<PaginationSlots>()
 const props = useComponentProps('pagination', _props, theme)
 
 const { dir, t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Pagination['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'defaultPage', 'disabled', 'itemsPerPage', 'page', 'showEdges', 'siblingCount', 'total'], emits)
@@ -132,7 +133,7 @@ const nextIcon = computed(() => props.nextIcon || (dir.value === 'rtl' ? icons.c
 const lastIcon = computed(() => props.lastIcon || (dir.value === 'rtl' ? icons.chevronDoubleLeft : icons.chevronDoubleRight))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pagination)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pagination)())
 </script>
 
 <template>

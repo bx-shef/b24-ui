@@ -32,7 +32,7 @@ export interface ProseCardSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
 import icons from '../../dictionary/components'
@@ -45,12 +45,13 @@ const slots = defineSlots<ProseCardSlots>()
 
 const props = useComponentProps('prose.card', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseCard['AppConfig']
 
 const linkTo = computed(() => isUnsafeProseLink(props.to) ? undefined : props.to)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.card)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.card)({
   color: props.color,
   to: !!linkTo.value,
   title: !!props.title

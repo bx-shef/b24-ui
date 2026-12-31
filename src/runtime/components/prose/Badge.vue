@@ -19,7 +19,7 @@ export interface ProseBadgeSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Badge from '../Badge.vue'
 import type { AvatarProps } from '../Avatar.vue'
@@ -32,10 +32,11 @@ defineSlots<ProseBadgeSlots>()
 
 const props = useComponentProps('prose.badge', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseBadge['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.badge))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.badge))
 
 const avatarKeys = ['src', 'alt', 'icon', 'text', 'size', 'color', 'class', 'b24ui'] as const satisfies readonly (keyof AvatarProps)[]
 

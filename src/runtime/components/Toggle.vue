@@ -35,7 +35,7 @@ import { computed } from 'vue'
 import { Toggle } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useFieldGroup } from '../composables/useFieldGroup'
@@ -52,6 +52,7 @@ const slots = defineSlots<ToggleSlots>()
 
 const props = useComponentProps('toggle', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Toggle['AppConfig']
 
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'required'], emits)
@@ -71,7 +72,7 @@ const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.toggle))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toggle))
 
 function onUpdate(value: boolean) {
   // @ts-expect-error - 'target' does not exist in type 'EventInit'

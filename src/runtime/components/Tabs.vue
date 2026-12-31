@@ -97,7 +97,7 @@ import { ref, computed } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
 import { TabsRoot, TabsList, TabsIndicator, TabsTrigger, TabsContent } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -117,12 +117,13 @@ const slots = defineSlots<TabsSlots<T>>()
 
 const props = useComponentProps<TabsProps<T>>('tabs', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Tabs['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'unmountOnHide'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.tabs)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.tabs)({
   variant: props.variant,
   size: props.size,
   orientation: props.orientation

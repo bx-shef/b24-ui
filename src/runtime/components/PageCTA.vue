@@ -55,7 +55,7 @@ export interface PageCTASlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -70,6 +70,7 @@ const slots = defineSlots<PageCTASlots>()
 
 const props = useComponentProps('pageCTA', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PageCTA['AppConfig']
 const prefix = usePrefix()
 
@@ -77,7 +78,7 @@ const prefix = usePrefix()
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageCTA)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageCTA)({
   variant: props.variant,
   orientation: props.orientation,
   reverse: props.reverse,

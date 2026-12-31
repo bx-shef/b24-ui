@@ -100,7 +100,7 @@ import { Presence } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useElementSize, useEventListener, useMutationObserver, watchThrottled } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -143,6 +143,7 @@ function isMessageStreaming(message: UIMessage) {
 }
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ChatMessages['AppConfig']
 
 const userProps = toRef(() => defu(props.user, { side: 'right' as const, variant: 'message' as const }))
@@ -150,7 +151,7 @@ const userProps = toRef(() => defu(props.user, { side: 'right' as const, variant
 const assistantProps = toRef(() => defu(props.assistant, { side: 'left' as const, variant: 'naked' as const }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatMessages)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatMessages)({
   compact: props.compact,
   footer: !!slots.footer
 }))

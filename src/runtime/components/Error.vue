@@ -60,7 +60,7 @@ export interface ErrorSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { clearError, useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -76,13 +76,14 @@ const slots = defineSlots<ErrorSlots>()
 const props = useComponentProps('error', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Error['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'main', statusMessage: 'h1' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.error)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.error)())
 
 function handleError() {
   clearError({ redirect: props.redirect })

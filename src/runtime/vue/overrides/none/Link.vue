@@ -79,7 +79,7 @@ import { computed, inject } from 'vue'
 import { Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useAppConfig } from '#imports'
-import { injectThemeContext } from '../../../composables/useComponentProps'
+import { injectThemeContext, useComponentTheme } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import B24LinkBase from '../../../components/LinkBase.vue'
 
@@ -95,9 +95,10 @@ const props = withDefaults(defineProps<LinkProps>(), {
 defineSlots<LinkSlots>()
 
 const { defaults } = injectThemeContext()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Link['AppConfig']
 
-const linkStyles = computed(() => tv(theme, appConfig.b24ui?.link))
+const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const href = computed(() => props.to ?? props.href ?? '')
 

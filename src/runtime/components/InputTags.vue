@@ -89,7 +89,7 @@ export interface InputTagsSlots<T extends InputTagItem = InputTagItem> {
 import { computed, useTemplateRef, onMounted, toRaw, toRef } from 'vue'
 import { TagsInputRoot, TagsInputItem, TagsInputItemText, TagsInputItemDelete, TagsInputInput } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -110,6 +110,7 @@ const slots = defineSlots<InputTagsSlots<T>>()
 
 const props = useComponentProps<InputTagsProps<T>>('inputTags', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as InputTags['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'addOnPaste', 'addOnTab', 'addOnBlur', 'duplicate', 'delimiter', 'max', 'convertValue', 'displayValue', 'required'], emits)
@@ -132,7 +133,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.inputTags)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputTags)({
   color: color.value,
   size: inputSize.value,
   loading: props.loading,

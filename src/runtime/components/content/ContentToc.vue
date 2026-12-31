@@ -62,7 +62,7 @@ import { computed, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRouter, useAppConfig, useNuxtApp } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useScrollspy } from '../../composables/useScrollspy'
 import { useScrollShadow } from '../../composables/useScrollShadow'
@@ -85,6 +85,7 @@ const rootProps = useForwardProps(props, ['as', 'open', 'defaultOpen'], emits)
 
 const { t } = useLocale()
 const router = useRouter()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ContentToc['AppConfig']
 const prefix = usePrefix()
 const { activeHeadings, updateHeadings } = useScrollspy()
@@ -102,7 +103,7 @@ const [DefineTriggerTemplate, ReuseTriggerTemplate] = createReusableTemplate<{ o
 
 // @memo We not support: color, highlight, highlightVariant, highlightColor
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.contentToc)({}))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentToc)({}))
 
 function scrollToHeading(id: string) {
   const encodedId = encodeURIComponent(id)

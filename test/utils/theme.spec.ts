@@ -3,6 +3,18 @@ import { applyDefaultVariants, applyUnstyled } from '../../src/utils/theme'
 import fieldGroup from '../../src/theme/field-group'
 
 describe('applyUnstyled', () => {
+  it('keeps Air size tokens without retaining stylesheet classes', () => {
+    const theme = {
+      slots: { avatarSize: '2xs', fileSize: 'truncate', label: 'text-sm' },
+      variants: { size: { sm: { leadingAvatarSize: '3xs', base: 'p-4' } } },
+      compoundVariants: [{ size: 'sm', className: { base: 'p-2' } }]
+    }
+    const result = applyUnstyled(theme, true)
+    expect(result.slots).toEqual({ avatarSize: '2xs', fileSize: '', label: '' })
+    expect(result.variants.size.sm).toEqual({ leadingAvatarSize: '3xs', base: '' })
+    expect(result.compoundVariants).toEqual([{ size: 'sm', className: { base: '' } }])
+  })
+
   const theme = () => ({
     slots: {
       base: 'inline-flex rounded-md',

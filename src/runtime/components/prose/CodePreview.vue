@@ -20,7 +20,7 @@ export interface ProseCodePreviewSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseCodePreviewProps>()
@@ -28,10 +28,11 @@ const slots = defineSlots<ProseCodePreviewSlots>()
 
 const props = useComponentProps('prose.codePreview', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseCodePreview['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.codePreview)({ code: !!slots.code }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.codePreview)({ code: !!slots.code }))
 </script>
 
 <template>

@@ -55,7 +55,7 @@ import { useAppConfig } from '#imports'
 import { omit } from '../utils'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import B24PricingPlan from './PricingPlan.vue'
 
 const _props = withDefaults(defineProps<PricingPlansProps>(), {
@@ -69,10 +69,11 @@ const props = useComponentProps<PricingPlansProps>('pricingPlans', _props, theme
 
 const getProxySlots = () => omit(slots, ['default'])
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PricingPlans['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.pricingPlans)))
+const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.pricingPlans)))
 
 const count = computed(() => props.plans?.length || slots.default?.()?.flatMap(mapSlot).filter(Boolean)?.length || 3)
 

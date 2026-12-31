@@ -44,7 +44,7 @@ import { useAppConfig } from '#imports'
 import { omit } from '../utils'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import B24BlogPost from './BlogPost.vue'
 
 const _props = withDefaults(defineProps<BlogPostsProps>(), {
@@ -56,10 +56,11 @@ const props = useComponentProps<BlogPostsProps>('blogPosts', _props, theme)
 
 const getProxySlots = () => omit(slots, ['default'])
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as BlogPosts['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.blogPosts)))
+const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.blogPosts)))
 </script>
 
 <template>

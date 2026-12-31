@@ -27,7 +27,7 @@ export interface ProsePSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = withDefaults(defineProps<ProsePProps>(), {
@@ -39,10 +39,11 @@ defineSlots<ProsePSlots>()
 
 const props = useComponentProps('prose.p', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseP['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.p)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.p)({
   small: Boolean(props.small),
   accent: props.accent
 }))

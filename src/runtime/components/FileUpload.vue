@@ -158,7 +158,7 @@ import { Primitive, VisuallyHidden } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { useFileUpload } from '../composables/useFileUpload'
 import { formatFileSize } from '../utils/file'
@@ -189,6 +189,7 @@ const modelValue = defineModel<FileUploadFiles<T | File, M>>()
 
 const props = useComponentProps<FileUploadProps<M, T>>('fileUpload', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as FileUpload['AppConfig']
 
 const { t } = useLocale()
@@ -231,7 +232,7 @@ const position = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.fileUpload)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.fileUpload)({
   dropzone: props.dropzone,
   interactive: props.interactive,
   color: color.value,

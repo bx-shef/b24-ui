@@ -66,7 +66,7 @@ export interface SwitchSlots {
 import { computed, useId } from 'vue'
 import { Primitive, SwitchRoot, SwitchThumb, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
@@ -81,6 +81,7 @@ const emits = defineEmits<SwitchEmits<T>>()
 
 const props = useComponentProps<SwitchProps<T>>('switch', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Switch['AppConfig']
 
 const rootProps = useForwardProps(props, ['required', 'value', 'defaultValue', 'modelValue', 'trueValue', 'falseValue'], emits)
@@ -98,7 +99,7 @@ const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.switch)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.switch)({
   size: size.value,
   color: color.value,
   highlight: highlight.value,

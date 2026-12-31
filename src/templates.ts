@@ -363,11 +363,12 @@ import type { TVConfig, TVMergeConfig, ThemeDefaultVariants, DeepRequired } from
 
 type AppConfigUI = {
   prefix?: string
+  unstyled?: boolean
   defaultVariants?: ThemeDefaultVariants
   tv?: TVMergeConfig
 } & TVConfig<typeof b24ui>
 
-type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix' | 'defaultVariants'> & typeof b24ui
+type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled'> & typeof b24ui
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {

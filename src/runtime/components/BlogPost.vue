@@ -63,7 +63,7 @@ import { computed } from 'vue'
 import { Primitive, useDateFormatter } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import ImageComponent from '#build/b24ui-image-component'
 import { getSlotChildrenText, resolveAs } from '../utils'
@@ -84,6 +84,7 @@ const slots = defineSlots<BlogPostSlots>()
 const props = useComponentProps('blogPost', _props, theme)
 
 const { locale } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as BlogPost['AppConfig']
 // The locale `code` here is Bitrix24's (`br`, `la`, `sc` …), not a BCP 47 tag;
 // `Intl` needs the locale's `locale` (`pt-BR`, `es`, `zh-CN` …).
@@ -94,7 +95,7 @@ const prefix = usePrefix()
 const as = computed(() => resolveAs(props.as, { root: 'article', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.blogPost)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.blogPost)({
   orientation: props.orientation,
   variant: props.variant,
   image: !!props.image,

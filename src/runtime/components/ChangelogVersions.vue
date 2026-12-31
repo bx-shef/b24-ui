@@ -54,7 +54,7 @@ import { Primitive } from 'reka-ui'
 import { Motion, useScroll, useSpring, useTransform } from 'motion-v'
 import { defu } from 'defu'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import B24ChangelogVersion from './ChangelogVersion.vue'
@@ -69,6 +69,7 @@ const props = useComponentProps<ChangelogVersionsProps<T>>('changelogVersions', 
 
 const getProxySlots = () => omit(slots, ['default', 'indicator'])
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ChangelogVersions['AppConfig']
 
 const springOptions = computed(() => defu(typeof props.indicatorMotion === 'object' ? props.indicatorMotion : {}, { damping: 30, restDelta: 0.001 }))
@@ -79,7 +80,7 @@ const y = useSpring(scrollYProgress, springOptions)
 const height = useTransform(() => `${Number(y.get()) * 100}%`)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.changelogVersions)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.changelogVersions)())
 </script>
 
 <template>

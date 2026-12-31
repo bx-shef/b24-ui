@@ -56,7 +56,7 @@ export interface BarListSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = defineProps<BarListProps>()
@@ -64,6 +64,7 @@ defineSlots<BarListSlots>()
 
 const props = useComponentProps('barList', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as BarList['AppConfig']
 
 const top = computed(() => {
@@ -129,7 +130,7 @@ function text(item: BarListItem) {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.barList)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.barList)({
   color: props.color,
   size: props.size
 }))

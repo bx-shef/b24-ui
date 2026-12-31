@@ -73,7 +73,7 @@ import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, RouterLink } from 'vue-router'
 import { useAppConfig } from '#imports'
-import { injectThemeContext } from '../../../composables/useComponentProps'
+import { injectThemeContext, useComponentTheme } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import { omit } from '../../../utils'
 import { isPartiallyEqual } from '../../../utils/link'
@@ -93,6 +93,7 @@ defineSlots<LinkSlots>()
 const route = useRoute()
 
 const { defaults } = injectThemeContext()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Link['AppConfig']
 
 // Everything on this list is ours and means nothing to the router's link.
@@ -102,7 +103,7 @@ const appConfig = useAppConfig() as Link['AppConfig']
 // only produced a console warning; here it shipped (#87).
 const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel', 'isAction', 'b24ui'])))
 
-const linkStyles = computed(() => tv(theme, appConfig.b24ui?.link))
+const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const to = computed(() => props.to ?? props.href ?? '')
 

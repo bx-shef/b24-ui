@@ -54,7 +54,7 @@ export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = 
 import { safeIcon } from '../utils'
 import { computed, h, inject, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { createHandlers } from '../utils/editor'
@@ -62,35 +62,39 @@ import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
+const props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
   pluginKey: 'suggestionMenu',
   char: '/'
 })
 
-const props = useComponentProps<EditorSuggestionMenuProps<T>>('editorSuggestionMenu', _props, theme)
+const appearance = useComponentProps('editorSuggestionMenu', props, theme)
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as EditorSuggestionMenu['AppConfig']
 const { t } = useLocale()
 
 const handlers = inject('editorHandlers', computed(() => createHandlers()))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorSuggestionMenu)({
-  size: props.size
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.editorSuggestionMenu)({
+  size: appearance.size
 }))
 
 let menu: ReturnType<typeof useEditorMenu> | null = null
+let unregister: (() => void) | undefined
+let disposed = false
 
 onMounted(async () => {
   await nextTick()
 
-  if (!props.editor || props.editor.isDestroyed) {
+  const { editor, pluginKey } = props
+  if (disposed || !editor || editor.isDestroyed) {
     return
   }
 
   menu = useEditorMenu({
-    editor: props.editor,
+    editor,
     char: props.char,
-    pluginKey: props.pluginKey,
+    pluginKey,
     items: toRef(() => props.items),
     filterFields: props.filterFields,
     limit: props.limit,
@@ -135,18 +139,20 @@ onMounted(async () => {
     }
   })
 
-  props.editor.registerPlugin(menu.plugin)
+  editor.registerPlugin(menu.plugin)
+  unregister = () => {
+    if (!editor.isDestroyed) editor.unregisterPlugin(pluginKey)
+  }
 })
 
 onBeforeUnmount(() => {
+  disposed = true
   if (menu) {
     menu.destroy()
     menu = null
   }
 
-  if (props.editor && !props.editor.isDestroyed) {
-    props.editor.unregisterPlugin(props.pluginKey)
-  }
+  unregister?.()
 })
 </script>
 

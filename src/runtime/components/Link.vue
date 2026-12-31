@@ -130,7 +130,7 @@ import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, useAppConfig, useNuxtApp, onNuxtReady } from '#imports'
 import { omit } from '../utils'
-import { injectThemeContext } from '../composables/useComponentProps'
+import { injectThemeContext, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { isPartiallyEqual } from '../utils/link'
 import { requestIdleCallback, cancelIdleCallback, observeIntersection } from '../utils/prefetch'
@@ -150,6 +150,7 @@ defineSlots<LinkSlots>()
 
 const route = useRoute()
 const { defaults } = injectThemeContext()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Link['AppConfig']
 const nuxtApp = useNuxtApp()
 
@@ -170,7 +171,7 @@ const hasRouterLink = typeof routerLink === 'object' && !!routerLink.useLink
 // `isAction` did exactly that, 2825 times across the suite, silently (#87).
 const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction', 'b24ui'])))
 
-const linkStyles = computed(() => tv(theme, appConfig.b24ui?.link))
+const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const to = computed(() => {
   const path = props.to ?? props.href

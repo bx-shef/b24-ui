@@ -155,7 +155,7 @@ import { builtInIcons } from '../dictionary/built-in-icons'
 import B24Icon from './Icon.vue'
 import icons from '../dictionary/components'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useDevice } from '../composables/useDevice'
 import { tv } from '../utils/tv'
@@ -177,12 +177,13 @@ defineSlots<DateTimePickerSlots>()
 
 const props = useComponentProps('dateTimePicker', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as DateTimePicker['AppConfig']
 const { t, code } = useLocale()
 const { screen } = useDevice()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.dateTimePicker)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dateTimePicker)({
   color: props.color,
   size: props.size
 }))

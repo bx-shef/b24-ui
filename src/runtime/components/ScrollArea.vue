@@ -98,7 +98,7 @@ import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { useLocale } from '../composables/useLocale'
 import { useScrollShadow } from '../composables/useScrollShadow'
@@ -114,13 +114,14 @@ const emits = defineEmits<ScrollAreaEmits>()
 const props = useComponentProps<ScrollAreaProps<T>>('scrollArea', _props, theme)
 
 const { dir } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ScrollArea['AppConfig']
 
 // When an external scroll element is provided, it owns the scroll (the root grows inline).
 const isExternalScroll = computed(() => typeof props.virtualize === 'object' && !!props.virtualize.getScrollElement)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.scrollArea)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.scrollArea)({
   orientation: props.orientation,
   externalScroll: isExternalScroll.value
 }))

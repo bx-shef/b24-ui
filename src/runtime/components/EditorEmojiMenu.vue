@@ -30,41 +30,45 @@ export interface EditorEmojiMenuProps<T extends EditorEmojiMenuItem = EditorEmoj
 <script setup lang="ts" generic="T extends EditorEmojiMenuItem">
 import { computed, h, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
 
-const _props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
+const props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
   pluginKey: 'emojiMenu',
   char: ':',
   filterFields: () => ['name', 'shortcodes', 'tags']
 })
 
-const props = useComponentProps<EditorEmojiMenuProps<T>>('editorEmojiMenu', _props, theme)
+const appearance = useComponentProps('editorEmojiMenu', props, theme)
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as EditorEmojiMenu['AppConfig']
 const { t } = useLocale()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorEmojiMenu)({
-  size: props.size
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.editorEmojiMenu)({
+  size: appearance.size
 }))
 
 let menu: ReturnType<typeof useEditorMenu> | null = null
+let unregister: (() => void) | undefined
+let disposed = false
 
 onMounted(async () => {
   await nextTick()
 
-  if (!props.editor || props.editor.isDestroyed) {
+  const { editor, pluginKey } = props
+  if (disposed || !editor || editor.isDestroyed) {
     return
   }
 
   menu = useEditorMenu({
-    editor: props.editor,
+    editor,
     char: props.char,
-    pluginKey: props.pluginKey,
+    pluginKey,
     items: toRef(() => props.items),
     filterFields: props.filterFields,
     limit: props.limit,
@@ -95,18 +99,20 @@ onMounted(async () => {
     }
   })
 
-  props.editor.registerPlugin(menu.plugin)
+  editor.registerPlugin(menu.plugin)
+  unregister = () => {
+    if (!editor.isDestroyed) editor.unregisterPlugin(pluginKey)
+  }
 })
 
 onBeforeUnmount(() => {
+  disposed = true
   if (menu) {
     menu.destroy()
     menu = null
   }
 
-  if (props.editor && !props.editor.isDestroyed) {
-    props.editor.unregisterPlugin(props.pluginKey)
-  }
+  unregister?.()
 })
 </script>
 

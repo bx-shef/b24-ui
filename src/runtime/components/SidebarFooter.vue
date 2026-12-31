@@ -31,7 +31,7 @@ export interface SidebarFooterSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<SidebarFooterProps>(), {
@@ -42,10 +42,11 @@ defineSlots<SidebarFooterSlots>()
 
 const props = useComponentProps('sidebarFooter', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as SidebarFooter['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.sidebarFooter)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebarFooter)())
 </script>
 
 <template>

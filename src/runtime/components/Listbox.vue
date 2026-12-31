@@ -166,7 +166,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { createReusableTemplate } from '@vueuse/core'
 import { defu } from 'defu'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useFilter } from '../composables/useFilter'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -196,6 +196,7 @@ const props = useComponentProps<ListboxProps<T, VK, M, Mod>>('listbox', _props, 
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Listbox['AppConfig']
 const { filterGroups } = useFilter()
 
@@ -238,7 +239,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: L
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.listbox)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.listbox)({
   // @todo error ts: fix this -> this for input ?? color
   // color: color.value ?? props.color,
   color: props.color,

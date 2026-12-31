@@ -98,7 +98,7 @@ import { computed } from 'vue'
 import { Primitive, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useRoute, useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { pickLinkProps } from '../../utils/link'
 import { safeIcon } from '../../utils'
@@ -129,12 +129,13 @@ const props = useComponentProps<ContentNavigationProps<T>>('contentNavigation', 
 const rootProps = useForwardProps(props, ['collapsible', 'type', 'unmountOnHide'], emits)
 
 const route = useRoute()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ContentNavigation['AppConfig']
 
 const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link: ContentNavigationLink, active: boolean }>()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.contentNavigation)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentNavigation)({
   color: props.color,
   variant: props.variant,
   highlight: props.highlight,

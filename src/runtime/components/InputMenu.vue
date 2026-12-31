@@ -274,7 +274,7 @@ import { defu } from 'defu'
 import { isEqual } from 'ohash/utils'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -316,6 +316,7 @@ const props = useComponentProps<InputMenuProps<T, VK, M, Mod, C>>('inputMenu', _
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as InputMenu['AppConfig']
 const { filterGroups } = useFilter()
 
@@ -380,7 +381,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: I
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.inputMenu)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputMenu)({
   color: color.value,
   size: inputSize.value,
   loading: props.loading,

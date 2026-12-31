@@ -31,7 +31,7 @@ export interface SidebarSpacerSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<SidebarSpacerProps>(), {
@@ -42,10 +42,11 @@ defineSlots<SidebarSpacerSlots>()
 
 const props = useComponentProps('sidebarSpacer', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as SidebarSpacer['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.sidebarSpacer)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebarSpacer)())
 </script>
 
 <template>

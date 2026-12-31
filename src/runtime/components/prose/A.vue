@@ -21,7 +21,7 @@ export interface ProseASlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
 import B24Link from '../Link.vue'
@@ -34,10 +34,11 @@ defineSlots<ProseASlots>()
 
 const props = useComponentProps('prose.a', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseA['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.a)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.a)())
 </script>
 
 <template>

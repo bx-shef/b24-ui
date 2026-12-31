@@ -64,7 +64,7 @@ import { computed, nextTick, onMounted, ref, useId, useTemplateRef, watch } from
 import { useResizeObserver } from '@vueuse/core'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { pick } from '../utils'
 import { tv } from '../utils/tv'
@@ -87,6 +87,7 @@ const _props = withDefaults(defineProps<PromoModalProps>(), {
 const emits = defineEmits<PromoModalEmits>()
 const slots = defineSlots<PromoModalSlots>()
 const props = useComponentProps('promoModal', _props, theme)
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PromoModal['AppConfig']
 const { screen, isBitrixMobile } = useDevice()
 const gradientId = useId()
@@ -196,7 +197,7 @@ function hasFooter() {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.promoModal)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.promoModal)({
   variant: props.variant,
   mobile: stacked.value,
   scrollable: isDrawer.value ? undefined : !!scrollable.value,

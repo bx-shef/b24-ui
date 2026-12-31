@@ -100,7 +100,7 @@ export interface RadioGroupSlots<T extends RadioGroupItem[] = RadioGroupItem[]> 
 import { computed, useId } from 'vue'
 import { RadioGroupRoot, RadioGroupItem as RRadioGroupItem, RadioGroupIndicator, Label } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { get, safeIcon } from '../utils'
@@ -117,6 +117,7 @@ const slots = defineSlots<RadioGroupSlots<T>>()
 
 const props = useComponentProps<RadioGroupProps<T, VK>>('radioGroup', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as RadioGroup['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'loop', 'required'], emits)
@@ -134,7 +135,7 @@ const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.radioGroup)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.radioGroup)({
   size: size.value,
   color: color.value,
   highlight: highlight.value,

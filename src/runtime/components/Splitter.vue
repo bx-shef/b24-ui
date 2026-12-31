@@ -76,7 +76,7 @@ export type SplitterSlots<T extends SplitterItem = SplitterItem> = {
 import { ref, computed, onBeforeUpdate } from 'vue'
 import { SplitterGroup, SplitterPanel, SplitterResizeHandle } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { tv } from '../utils/tv'
 
@@ -88,12 +88,13 @@ defineSlots<SplitterSlots<T>>()
 
 const props = useComponentProps<SplitterProps<T>>('splitter', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Splitter['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'id', 'autoSaveId', 'keyboardResizeBy', 'storage'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.splitter)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.splitter)({
   orientation: props.orientation
 }))
 

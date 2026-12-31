@@ -95,7 +95,7 @@ import { defu } from 'defu'
 import { BubbleMenu, FloatingMenu } from '@tiptap/vue-3/menus'
 import { reactiveOmit } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { isArrayOfArray, pick, omit } from '../utils'
 import { createHandlers } from '../utils/editor'
@@ -116,6 +116,7 @@ defineSlots<EditorToolbarSlots<T>>()
 
 const props = useComponentProps<EditorToolbarProps<T>>('editorToolbar', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as EditorToolbar['AppConfig']
 
 const handlers = inject('editorHandlers', computed(() => createHandlers()))
@@ -136,7 +137,7 @@ const options = computed(() => defu((props as any).options, {
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorToolbar)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.editorToolbar)({
   layout: props.layout
 }))
 

@@ -117,7 +117,7 @@ export type AuthFormSlots<T extends object = object, F extends AuthFormField = A
 import { reactive, shallowReactive, computed, useTemplateRef } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit, pick, resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -157,13 +157,14 @@ const slots = defineSlots<AuthFormSlots<typeof state, F>>()
 const props = useComponentProps<AuthFormProps<T, F>>('authForm', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as AuthForm['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.authForm)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.authForm)())
 
 const formRef = useTemplateRef('formRef')
 const passwordVisibility = reactive<Record<string, boolean>>(

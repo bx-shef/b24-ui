@@ -62,7 +62,7 @@ export type ProgressSlots = {
 import { computed } from 'vue'
 import { Primitive, ProgressRoot, ProgressIndicator } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -78,6 +78,7 @@ const slots = defineSlots<ProgressSlots>()
 const props = useComponentProps('progress', _props, theme)
 
 const { dir } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Progress['AppConfig']
 
 const rootProps = useForwardProps(props, ['getValueLabel', 'getValueText', 'modelValue'], emits)
@@ -170,7 +171,7 @@ function stepVariant(index: number | string) {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.progress)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.progress)({
   animation: props.animation,
   size: props.size,
   color: props.color,

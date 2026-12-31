@@ -62,7 +62,7 @@ import { computed } from 'vue'
 import { Separator } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { tv } from '../utils/tv'
 import B24Avatar from './Avatar.vue'
@@ -80,6 +80,7 @@ const slots = defineSlots<SeparatorSlots>()
 
 const props = useComponentProps('separator', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Separator['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'decorative', 'orientation'])
@@ -89,7 +90,7 @@ const [DefineContainer, ReuseContainer] = createReusableTemplate()
 const hasContent = computed(() => !!(props.label || props.icon || props.avatar || slots.default))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.separator)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.separator)({
   accent: props.accent,
   orientation: props.orientation,
   size: props.size,

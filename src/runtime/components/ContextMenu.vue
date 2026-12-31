@@ -112,7 +112,7 @@ export type ContextMenuSlots<
 import { computed, toRef } from 'vue'
 import { ContextMenuRoot, ContextMenuTrigger } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -131,6 +131,7 @@ const slots = defineSlots<ContextMenuSlots<T>>()
 
 const props = useComponentProps<ContextMenuProps<T>>('contextMenu', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ContextMenu['AppConfig']
 
 const rootProps = useForwardProps(props, ['open', 'pressOpenDelay', 'modal', 'unmountOnHide'], emits)
@@ -138,7 +139,7 @@ const contentProps = toRef(() => props.content)
 const getProxySlots = () => omit(slots, ['default'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.contextMenu)({}))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contextMenu)({}))
 </script>
 
 <template>

@@ -102,9 +102,9 @@ export interface ThemeDefaults extends ThemeGlobalDefaults {
   dropdownMenu?: Partial<ComponentTypes.DropdownMenuProps>
   editor?: Partial<ComponentTypes.EditorProps>
   editorDragHandle?: Partial<ComponentTypes.EditorDragHandleProps>
-  editorEmojiMenu?: Partial<ComponentTypes.EditorEmojiMenuProps>
-  editorMentionMenu?: Partial<ComponentTypes.EditorMentionMenuProps>
-  editorSuggestionMenu?: Partial<ComponentTypes.EditorSuggestionMenuProps>
+  editorEmojiMenu?: Pick<ComponentTypes.EditorEmojiMenuProps, 'size'>
+  editorMentionMenu?: Pick<ComponentTypes.EditorMentionMenuProps, 'size'>
+  editorSuggestionMenu?: Pick<ComponentTypes.EditorSuggestionMenuProps, 'size'>
   editorToolbar?: Partial<ComponentTypes.EditorToolbarProps>
   empty?: Partial<ComponentTypes.EmptyProps>
   entitySelector?: Partial<ComponentTypes.EntitySelectorProps>

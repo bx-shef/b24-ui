@@ -75,7 +75,7 @@ import { safeIcon } from '../utils'
 import { computed } from 'vue'
 import { Primitive, ProgressRoot, ProgressIndicator } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<ProgressGroupProps<T>>(), {
@@ -86,10 +86,11 @@ const slots = defineSlots<ProgressGroupSlots<T>>()
 
 const props = useComponentProps<ProgressGroupProps<T>>('progressGroup', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProgressGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.progressGroup)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.progressGroup)({
   size: props.size,
   color: props.color,
   orientation: props.orientation

@@ -20,7 +20,7 @@ export interface ProseKbdSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Kbd from '../Kbd.vue'
 
@@ -29,10 +29,11 @@ defineSlots<ProseKbdSlots>()
 
 const props = useComponentProps('prose.kbd', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseKbd['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.kbd))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.kbd))
 </script>
 
 <template>

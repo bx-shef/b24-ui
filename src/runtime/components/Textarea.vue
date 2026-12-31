@@ -99,7 +99,7 @@ import { useTemplateRef, computed, onMounted, nextTick, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useVModel } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { isEmpty, looseToNumber } from '../utils'
@@ -123,6 +123,7 @@ const props = useComponentProps<TextareaProps<T, Mod>>('textarea', _props, theme
 // eslint-disable-next-line vue/no-dupe-keys
 const modelValue = useVModel<TextareaProps<T, Mod>, 'modelValue', 'update:modelValue'>(props, 'modelValue', emits, { defaultValue: props.defaultValue })
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Textarea['AppConfig']
 
 // @memo we remove size
@@ -141,7 +142,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.textarea)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.textarea)({
   color: color.value,
   // size: size?.value ?? props.size,
   loading: props.loading,

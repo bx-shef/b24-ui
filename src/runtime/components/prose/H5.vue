@@ -24,7 +24,7 @@ export interface ProseH5Slots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = withDefaults(defineProps<ProseH5Props>(), {
@@ -35,10 +35,11 @@ defineSlots<ProseH5Slots>()
 
 const props = useComponentProps('prose.h5', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseH5['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.h5)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.h5)({
   accent: props.accent
 }))
 </script>

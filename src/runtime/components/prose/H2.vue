@@ -30,7 +30,7 @@ export interface ProseH2Slots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig, useRuntimeConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import icons from '../../dictionary/components'
 
@@ -42,11 +42,12 @@ defineSlots<ProseH2Slots>()
 
 const props = useComponentProps('prose.h2', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseH2['AppConfig']
 const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.h2)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.h2)({
   accent: props.accent
 }))
 

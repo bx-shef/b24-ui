@@ -56,7 +56,7 @@ import { defu } from 'defu'
 import { TooltipRoot, TooltipTrigger, TooltipPortal, TooltipContent, TooltipArrow, injectTooltipProviderContext } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useKbd } from '../composables/useKbd'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { usePortal } from '../composables/usePortal'
@@ -72,6 +72,7 @@ const slots = defineSlots<TooltipSlots>()
 
 const props = useComponentProps('tooltip', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Tooltip['AppConfig']
 
 const providerContext = injectTooltipProviderContext()
@@ -91,7 +92,7 @@ const ariaLabel = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.tooltip)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.tooltip)())
 </script>
 
 <template>

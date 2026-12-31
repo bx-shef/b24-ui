@@ -21,7 +21,7 @@ export interface ProseTabsItemSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseTabsItemProps>()
@@ -30,10 +30,11 @@ defineSlots<ProseTabsItemSlots>()
 
 const props = useComponentProps('prose.tabsItem', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseTabsItem['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.tabsItem))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.tabsItem))
 </script>
 
 <template>

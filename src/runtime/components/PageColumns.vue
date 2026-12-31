@@ -27,7 +27,7 @@ import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { flattenSlot } from '../utils/vnode'
 
 const _props = defineProps<PageColumnsProps>()
@@ -35,10 +35,11 @@ const slots = defineSlots<PageColumnsSlots>()
 
 const props = useComponentProps('pageColumns', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PageColumns['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.pageColumns))())
+const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.pageColumns))())
 </script>
 
 <template>

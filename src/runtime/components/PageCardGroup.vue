@@ -134,7 +134,7 @@ export type PageCardGroupEmits = {
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { get } from '../utils'
 import { tv } from '../utils/tv'
@@ -160,6 +160,7 @@ const slots = defineSlots<PageCardGroupSlots>()
 
 const props = useComponentProps<PageCardGroupProps>('pageCardGroup', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PageCardGroup['AppConfig']
 
 // Pass raw `_props` so a wrapping `<B24FormField>` keeps precedence over
@@ -181,7 +182,7 @@ const currentValue = computed<PageCardGroupValue | PageCardGroupValue[] | undefi
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageCardGroup)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageCardGroup)({
   size: props.size,
   columns: props.columns,
   disabled: disabled.value

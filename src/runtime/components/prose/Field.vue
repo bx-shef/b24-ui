@@ -41,7 +41,7 @@ export interface ProseFieldSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { isUnsafeAs } from '../../utils'
 import { tv } from '../../utils/tv'
 
@@ -50,10 +50,11 @@ const slots = defineSlots<ProseFieldSlots>()
 
 const props = useComponentProps('prose.field', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseField['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.field)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.field)())
 </script>
 
 <template>

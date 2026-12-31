@@ -47,7 +47,7 @@ export interface RangeEmits {
 import { computed, useAttrs } from 'vue'
 import { SliderRoot, SliderRange, SliderTrack, SliderThumb } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -70,6 +70,7 @@ const modelValue = defineModel<T>()
 const props = useComponentProps<RangeProps>('range', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Range['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'orientation', 'min', 'max', 'step', 'minStepsBetweenThumbs', 'inverted'])
@@ -123,7 +124,7 @@ function thumbLabel(index: number) {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.range)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.range)({
   disabled: disabled.value,
   size: size.value,
   color: color.value,

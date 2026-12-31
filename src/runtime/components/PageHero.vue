@@ -56,7 +56,7 @@ export interface PageHeroSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -70,6 +70,7 @@ const slots = defineSlots<PageHeroSlots>()
 
 const props = useComponentProps('pageHero', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PageHero['AppConfig']
 const prefix = usePrefix()
 
@@ -77,7 +78,7 @@ const prefix = usePrefix()
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h1' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageHero)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageHero)({
   orientation: props.orientation,
   reverse: props.reverse,
   title: !!props.title || !!slots.title

@@ -1,11 +1,30 @@
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { h, ref } from 'vue'
+import Theme from '../../src/runtime/components/Theme.vue'
 import { Editor } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
 import EditorSuggestionMenu from '../../src/runtime/components/EditorSuggestionMenu.vue'
 
 describe('EditorSuggestionMenu', () => {
+  it('keeps plugin registration local and tears down the original key', async ({ onTestFinished }) => {
+    const editor = new Editor({ extensions: [StarterKit] })
+    onTestFinished(() => editor.destroy())
+    const key = ref<string>()
+    const scoped = { size: 'sm' as const, pluginKey: 'fromTheme' }
+    const wrapper = await mountSuspended(Theme, {
+      props: { props: { editorSuggestionMenu: scoped } },
+      slots: { default: () => h(EditorSuggestionMenu, { editor, pluginKey: key.value }) }
+    })
+    const registered = () => editor.state.plugins.some(plugin => (plugin as any).key.startsWith('suggestionMenu'))
+    await vi.waitFor(() => expect(registered()).toBe(true))
+    key.value = 'other'
+    await wrapper.vm.$nextTick()
+    wrapper.unmount()
+    expect(registered()).toBe(false)
+  })
+
   it('renders an accessible listbox', async ({ onTestFinished }) => {
     const container = document.createElement('div')
     const element = document.createElement('div')

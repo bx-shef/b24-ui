@@ -4,9 +4,11 @@ import { createContext } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { get, isIconName, isUnsafeAs, isUnsafeIcon } from '../utils'
 import { mergeSlots } from '../utils/layoutTheme'
+import { unstyledTheme } from '../utils/unstyled'
 import { iconComponent } from '../utils/icon'
 
 export type ThemeContext = {
+  unstyled?: ComputedRef<boolean | undefined>
   defaults: ComputedRef<Record<string, Record<string, any> | undefined>>
 }
 
@@ -188,9 +190,10 @@ export function useComponentProps<T extends object>(name: string, props: T, them
       if (prop === 'color' || prop === 'size') {
         const canonical = prop === 'color' ? 'air-primary' : 'md'
         if (theme?.defaultVariants?.[prop] === canonical) {
-          const value = defaults.value['*']?.[prop] ?? appConfig.b24ui?.defaultVariants?.[prop]
           const choices = theme.variants?.[prop]
-          if (typeof value === 'string' && (!choices || Object.hasOwn(choices, value) || Object.hasOwn(appConfigEntry?.variants?.[prop] ?? {}, value))) return value
+          for (const value of [defaults.value['*']?.[prop], appConfig.b24ui?.defaultVariants?.[prop]]) {
+            if (typeof value === 'string' && (!choices || Object.hasOwn(choices, value) || Object.hasOwn(appConfigEntry?.variants?.[prop] ?? {}, value))) return value
+          }
         }
       }
 
@@ -216,4 +219,13 @@ export function useComponentProps<T extends object>(name: string, props: T, them
     ownKeys: t => Reflect.ownKeys(t),
     getOwnPropertyDescriptor: (t, p) => Reflect.getOwnPropertyDescriptor(t, p)
   })
+}
+
+/** Select the component theme before applying app, slot and class overrides. */
+export function useComponentTheme<T extends object>(source: () => T): ComputedRef<T> {
+  const scope = injectThemeContext()
+  const appConfig = useAppConfig()
+  return computed(() => (scope.unstyled?.value ?? appConfig.b24ui?.unstyled) === true
+    ? unstyledTheme(source())
+    : source())
 }

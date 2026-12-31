@@ -141,7 +141,7 @@ import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { DropdownMenuRoot, DropdownMenuTrigger, DropdownMenuArrow } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -164,6 +164,7 @@ const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const props = useComponentProps<DropdownMenuProps<T>>('dropdownMenu', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as DropdownMenu['AppConfig']
 
 const rootProps = useForwardProps(props, ['defaultOpen', 'open', 'modal', 'unmountOnHide'], emits)
@@ -172,7 +173,7 @@ const arrowProps = toRef(() => defu(typeof props.arrow === 'boolean' ? {} : prop
 const getProxySlots = () => omit(slots, ['default'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.dropdownMenu)({}))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dropdownMenu)({}))
 </script>
 
 <template>

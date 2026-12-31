@@ -43,7 +43,7 @@ export interface FieldCatalogDialogSlots {
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { builtInIcons } from '../dictionary/built-in-icons'
 import icons from '../dictionary/components'
 import B24Modal from './Modal.vue'
@@ -83,8 +83,9 @@ const catalog = computed(() => {
 const groupTitles = computed(() => [...new Set(catalog.value.map(groupTitle))])
 const compactColumns = computed(() => props.mode === 'columns' && !props.flat && catalog.value.length > 0
   && catalog.value.every(f => f.group === catalog.value[0]?.group))
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as FieldCatalogDialog['AppConfig']
-const ui = computed(() => tv(theme, appConfig.b24ui?.fieldCatalogDialog)({ compact: compactColumns.value }))
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.fieldCatalogDialog)({ compact: compactColumns.value }))
 
 const blocked = computed(() => props.disabled || props.loading || !!props.error || !catalog.value.length)
 const locked = (field: FieldSchema) => !!(field.required || field.disabled)

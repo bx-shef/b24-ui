@@ -238,7 +238,7 @@ import { FlexRender, getCoreRowModel, getFilteredRowModel, getSortedRowModel, ge
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { createReusableTemplate, createRef } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -256,6 +256,7 @@ const slots = defineSlots<TableSlots<T>>()
 const props = useComponentProps<TableProps<T>>('table', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Table['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -296,7 +297,7 @@ function processColumns(columns: TableColumn<T>[]): TableColumn<T>[] {
 const isExternalScroll = computed(() => typeof props.virtualize === 'object' && !!props.virtualize.getScrollElement)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.table)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.table)({
   sticky: props.sticky,
   loading: props.loading,
   loadingColor: props.loadingColor,

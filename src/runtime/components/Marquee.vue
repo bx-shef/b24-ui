@@ -50,7 +50,7 @@ export interface MarqueeSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<MarqueeProps>(), {
@@ -62,10 +62,11 @@ defineSlots<MarqueeSlots>()
 
 const props = useComponentProps('marquee', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Marquee['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.marquee)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.marquee)({
   pauseOnHover: props.pauseOnHover,
   orientation: props.orientation,
   reverse: props.reverse,

@@ -95,7 +95,7 @@ import { computed, ref, toRef } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { DrawerRoot, DrawerRootNested, DrawerTrigger, DrawerPortal, DrawerOverlay, DrawerContent, DrawerTitle, DrawerDescription, DrawerHandle, DrawerClose } from 'vaul-vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
 import { useLocale } from '../composables/useLocale'
@@ -123,6 +123,7 @@ const props = useComponentProps('drawer', _props, theme)
 
 const { t } = useLocale()
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Drawer['AppConfig']
 
 // `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
@@ -191,7 +192,7 @@ function onAnimationEnd(open: boolean) {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.drawer)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
   direction: props.direction,
   inset: props.inset,
   snapPoints: props.snapPoints && props.snapPoints.length > 0,

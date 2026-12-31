@@ -248,7 +248,7 @@ import { NavigationMenuRoot, NavigationMenuList, NavigationMenuItem, NavigationM
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, isArrayOfArray, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -280,6 +280,7 @@ const slots = defineSlots<NavigationMenuSlots<T>>()
 
 const props = useComponentProps<NavigationMenuProps<T, K, O>>('navigationMenu', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as NavigationMenu['AppConfig']
 
 const rootProps = useForwardProps(computed(() => ({
@@ -311,7 +312,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: N
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.navigationMenu)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.navigationMenu)({
   orientation: props.orientation,
   collapsed: props.collapsed
 }))

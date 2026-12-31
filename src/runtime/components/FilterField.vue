@@ -38,7 +38,7 @@ export interface FilterFieldSlots {
 import { computed, nextTick, ref, watch } from 'vue'
 import { parseDate, today } from '@internationalized/date'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { currencies, labels, OperatorCodec, operators } from '../utils/operatorCodec'
 import { entityKey, entityRef, validEntityRef } from '../utils/entitySelection'
@@ -56,8 +56,9 @@ const _props = withDefaults(defineProps<FilterFieldProps>(), { locale: 'ru-RU', 
 const props = useComponentProps('filterField', _props, theme)
 defineSlots<FilterFieldSlots>()
 const emit = defineEmits<FilterFieldEmits>()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as FilterField['AppConfig']
-const ui = computed(() => tv(theme, appConfig.b24ui?.filterField)())
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.filterField)())
 const choices = computed(() => operators(props.field).map(value => ({ value, label: labels[value] })))
 const listField = computed(() => ['enum', 'entity', 'boolean'].includes(props.field.type))
 const primary = computed(() => listField.value ? choices.value : choices.value.filter(item => item.value !== 'empty' && item.value !== 'filled'))

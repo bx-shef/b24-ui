@@ -24,7 +24,7 @@ export interface ProseStepsSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseStepsProps>()
@@ -33,10 +33,11 @@ defineSlots<ProseStepsSlots>()
 
 const props = useComponentProps('prose.steps', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseSteps['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.steps))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.steps))
 </script>
 
 <template>

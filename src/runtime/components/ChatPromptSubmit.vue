@@ -69,7 +69,7 @@ export interface ChatPromptSubmitEmits {
 import { computed, inject } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { transformUI } from '../utils'
@@ -93,6 +93,7 @@ const slots = defineSlots<ButtonSlots>()
 const props = useComponentProps('chatPromptSubmit', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ChatPromptSubmit['AppConfig']
 
 // @memo we not use `variant`, `streamingVariant`, `submittedVariant`, `errorVariant`
@@ -141,7 +142,7 @@ const ariaLabel = computed(() => ({
 })[currentStatus.value])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatPromptSubmit)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatPromptSubmit)())
 </script>
 
 <template>

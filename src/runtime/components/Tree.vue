@@ -148,7 +148,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { createReusableTemplate } from '@vueuse/core'
 import { defu } from 'defu'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { get, resolveAs, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
@@ -166,6 +166,7 @@ const slots = defineSlots<TreeSlots<T>>()
 
 const props = useComponentProps<TreeProps<T, M>>('tree', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Tree['AppConfig']
 
 const rootProps = useForwardProps(props, ['items', 'multiple', 'expanded', 'disabled', 'propagateSelect', 'bubbleSelect', 'loop'], emits)
@@ -215,7 +216,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: T
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.tree)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.tree)({
   color: props.color,
   size: props.size,
   virtualize: !!props.virtualize

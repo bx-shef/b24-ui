@@ -193,7 +193,7 @@ import { useTemplateRef, computed, onMounted, ref, toRef, watch } from 'vue'
 import { Primitive, SelectRoot, SelectArrow, SelectTrigger, SelectPortal, SelectContent, SelectViewport, SelectValue as RSelectValue, SelectLabel, SelectGroup, SelectItem as RSelectItem, SelectItemIndicator, SelectItemText, SelectSeparator } from 'reka-ui'
 import { defu } from 'defu'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -220,6 +220,7 @@ const slots = defineSlots<SelectSlots<T, VK, M, Mod>>()
 
 const props = useComponentProps<SelectProps<T, VK, M, Mod>>('select', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Select['AppConfig']
 
 const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'disabled', 'autocomplete', 'required', 'multiple', 'nullableValue'], emits)
@@ -259,7 +260,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.select)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.select)({
   color: color.value,
   size: selectSize.value,
   loading: props.loading,

@@ -26,7 +26,7 @@ export interface DashboardGroupSlots {
 import { ref, computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useNuxtApp, useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { provideDashboardContext } from '../utils/dashboard'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
@@ -42,10 +42,11 @@ defineSlots<DashboardGroupSlots>()
 const props = useComponentProps('dashboardGroup', _props, theme)
 
 const nuxtApp = useNuxtApp()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as DashboardGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.dashboardGroup)))
+const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.dashboardGroup)))
 
 const sidebarOpen = ref(false)
 const sidebarCollapsed = ref(false)

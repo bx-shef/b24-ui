@@ -78,7 +78,7 @@ import { computed, provide, useId } from 'vue'
 import { ToggleGroupRoot, ToggleGroupItem as RToggleGroupItem } from 'reka-ui'
 import { defu } from 'defu'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { fieldGroupInjectionKey, useFieldGroup } from '../composables/useFieldGroup'
 import { useFormField } from '../composables/useFormField'
@@ -99,6 +99,7 @@ const slots = defineSlots<ToggleGroupSlots<T>>()
 
 const props = useComponentProps<ToggleGroupProps<T>>('toggleGroup', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ToggleGroup['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'type', 'modelValue', 'defaultValue', 'loop', 'rovingFocus', 'orientation', 'required'], emits)
@@ -119,7 +120,7 @@ const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.toggleGroup)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toggleGroup)({
   orientation: props.orientation,
   attached: Boolean(props.attached)
 }))

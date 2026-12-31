@@ -58,7 +58,7 @@ export interface BadgeSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { tv } from '../utils/tv'
@@ -74,6 +74,7 @@ const slots = defineSlots<BadgeSlots>()
 
 const props = useComponentProps('badge', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Badge['AppConfig']
 
 async function onCloseClickWrapper(event: MouseEvent) {
@@ -87,7 +88,7 @@ const { orientation, size: fieldGroupSize } = useFieldGroup<BadgeProps>(_props)
 const { isLeading, leadingIconName } = useComponentIcons(props)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.badge)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.badge)({
   color: props.color,
   inverted: Boolean(props.inverted),
   size: fieldGroupSize.value ?? props.size,

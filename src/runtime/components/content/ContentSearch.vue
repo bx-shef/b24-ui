@@ -143,7 +143,7 @@ import { computed, defineAsyncComponent, shallowRef, useAttrs, useTemplateRef, w
 import { defu } from 'defu'
 import { refDebounced } from '@vueuse/core'
 import { useAppConfig, useColorMode, defineShortcuts } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useContentSearch } from '../../composables/useContentSearch'
 import { useLocale } from '../../composables/useLocale'
@@ -170,6 +170,7 @@ const { t, locale } = useLocale()
 const { open, mapNavigationItems, mapLinks, mapSearchResults, postFilter } = useContentSearch()
 // eslint-disable-next-line vue/no-dupe-keys
 const colorMode = useColorMode()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ContentSearch['AppConfig']
 
 /** @memo not use loadingIcon */
@@ -194,7 +195,7 @@ const fuse = computed(() => defu({}, props.fuse, {
 } as UseFuseOptions<T>))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.contentSearch)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSearch)({
   size: props.size,
   fullscreen: props.fullscreen
 }))

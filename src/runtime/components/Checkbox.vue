@@ -61,7 +61,7 @@ import { computed, useId } from 'vue'
 import { Primitive, CheckboxRoot, CheckboxIndicator, Label, injectCheckboxGroupRootContext } from 'reka-ui'
 import { isEqual } from 'ohash/utils'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
@@ -76,6 +76,7 @@ const emits = defineEmits<CheckboxEmits<T>>()
 
 const props = useComponentProps<CheckboxProps<T>>('checkbox', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Checkbox['AppConfig']
 
 const rootProps = useForwardProps(props, ['required', 'value', 'defaultValue', 'modelValue', 'trueValue', 'falseValue'], emits)
@@ -111,7 +112,7 @@ const maxReached = computed(() => {
 const labelIcon = computed(() => props.indicator === 'hidden' ? props.icon : undefined)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.checkbox)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.checkbox)({
   size: size.value,
   color: color.value,
   variant: props.variant,

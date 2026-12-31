@@ -19,7 +19,7 @@ export interface ProseLiSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseLiProps>()
@@ -28,10 +28,11 @@ defineSlots<ProseLiSlots>()
 
 const props = useComponentProps('prose.li', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseLi['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.li)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.li)())
 </script>
 
 <template>

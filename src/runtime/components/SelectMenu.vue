@@ -266,7 +266,7 @@ import { Primitive, ComboboxRoot, ComboboxArrow, ComboboxAnchor, ComboboxInput, 
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -307,6 +307,7 @@ const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const { t, locale } = useLocale()
 const clearHint = computed(() => locale.value.messages.selectMenu?.clear ?? 'Clear selection (Delete)')
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as SelectMenu['AppConfig']
 const { filterGroups } = useFilter()
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'unmountOnHide', 'by'], emits)
@@ -366,7 +367,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.selectMenu)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.selectMenu)({
   color: color.value,
   size: selectSize.value,
   loading: props.loading,

@@ -37,6 +37,39 @@ import type { ButtonProps } from '../../src/runtime/types'
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
 
 describe('Theme', () => {
+  test('unstyled is inherited and nested false restores Air', async () => {
+    const wrapper = await mountSuspended({
+      components: { Theme, Container },
+      template: `<div>
+        <Theme unstyled>
+          <Theme><Container id="bare" class="local" :b24ui="{ root: 'custom' }" /></Theme>
+          <Theme :unstyled="false"><Container id="restored" /></Theme>
+        </Theme>
+        <Container id="outside" />
+      </div>`
+    })
+    expect(wrapper.get('#bare').classes().sort()).toEqual(['custom', 'local'])
+    expect(wrapper.get('#outside').classes()).toContain('mx-auto')
+    expect(wrapper.get('#restored').classes()).toEqual(wrapper.get('#outside').classes())
+  })
+
+  test('app-wide unstyled retains configured slots', async () => {
+    const config = useAppConfig().b24ui as Record<string, any>
+    const previous = { unstyled: config.unstyled, container: config.container }
+    try {
+      config.unstyled = true
+      config.container = { slots: { root: 'configured' } }
+      const wrapper = await mountSuspended(Container)
+      expect(wrapper.classes()).toEqual(['configured'])
+      wrapper.unmount()
+    } finally {
+      for (const [key, value] of Object.entries(previous)) {
+        if (value === undefined) Reflect.deleteProperty(config, key)
+        else config[key] = value
+      }
+    }
+  })
+
   test('wildcard defaults preserve the Button palette and explicit sizes', async () => {
     const wrapper = await mountSuspended({
       components: { Theme, Button, Checkbox },
@@ -63,15 +96,17 @@ describe('Theme', () => {
         template: `<div>
           <Checkbox label="App" />
           <Theme :props="{ '*': { size: 'sm' } }"><Checkbox label="Scoped" /></Theme>
+          <Theme :props="{ '*': { size: '3xs' } }"><Checkbox label="Unsupported" /></Theme>
         </div>`
       })
       const first = await render()
       expect(first.findAll('[role="checkbox"]')[0]!.classes()).toContain('size-5')
       expect(first.findAll('[role="checkbox"]')[1]!.classes()).toContain('size-3.5')
+      expect(first.findAll('[role="checkbox"]')[2]!.classes()).toContain('size-5')
       first.unmount()
       config.checkbox = { defaultVariants: { size: 'xs' } }
       const second = await render()
-      expect(second.findAll('[role="checkbox"]')).toHaveLength(2)
+      expect(second.findAll('[role="checkbox"]')).toHaveLength(3)
       for (const el of second.findAll('[role="checkbox"]')) expect(el.classes()).toContain('size-3')
       second.unmount()
     } finally {

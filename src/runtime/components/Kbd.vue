@@ -39,7 +39,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig, useHead } from '#imports'
 import { useKbd, kbdKeysPlatformMap } from '../composables/useKbd'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
 
@@ -69,10 +69,11 @@ if (!import.meta.client && platformKey.value) {
   })
 }
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Kbd['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.kbd)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.kbd)({
   accent: props.accent,
   size: props.size
 }))

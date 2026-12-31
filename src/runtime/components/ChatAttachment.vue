@@ -93,7 +93,7 @@ export interface ChatAttachmentEmits {
 import { computed, ref, watchEffect } from 'vue'
 import { Primitive, VisuallyHidden } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
@@ -112,6 +112,7 @@ const emits = defineEmits<ChatAttachmentEmits>()
 const props = useComponentProps('chatAttachment', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ChatAttachment['AppConfig']
 
 const fileName = computed(() => props.name ?? props.file?.name)
@@ -149,7 +150,7 @@ const leadingIcon = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatAttachment)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatAttachment)({
   size: props.size,
   orientation: props.orientation,
   status: props.status,

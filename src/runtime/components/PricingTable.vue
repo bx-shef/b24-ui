@@ -105,7 +105,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import icons from '../dictionary/components'
@@ -120,6 +120,7 @@ const slots = defineSlots<PricingTableSlots<T>>()
 const props = useComponentProps<PricingTableProps<T>>('pricingTable', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PricingTable['AppConfig']
 
 const formatSlotName = (item: { id?: string, title: string }): string => {
@@ -134,7 +135,7 @@ const formatSlotName = (item: { id?: string, title: string }): string => {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pricingTable)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pricingTable)())
 
 const [DefineTierTemplate, ReuseTierTemplate] = createReusableTemplate<{ tier: PricingTableTier }>({
   props: {

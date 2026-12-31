@@ -67,7 +67,7 @@ import { ref, computed, watch, onUnmounted } from 'vue' // useId, toRef
 import { useRoute } from 'vue-router'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports' // useRuntimeHook
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
@@ -94,6 +94,7 @@ const slots = defineSlots<SidebarLayoutSlots>()
 const props = useComponentProps('sidebarLayout', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as SidebarLayout['AppConfig']
 
 const route = useRoute()
@@ -104,7 +105,7 @@ const openSidebarSlideover = ref(false)
 const isLoading = ref(false)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.sidebarLayout)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebarLayout)({
   useSidebar: isUseSideBar.value,
   useNavbar: isUseNavbar.value,
   useRightBar: isUseRightBar.value,

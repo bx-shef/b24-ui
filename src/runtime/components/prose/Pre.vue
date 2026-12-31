@@ -44,7 +44,7 @@ import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { useClipboard } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
 import { omit } from '../../utils'
@@ -64,12 +64,13 @@ const props = useComponentProps('prose.pre', _props, theme)
 
 const { t } = useLocale()
 const { copy: copyToClipboard, copied } = useClipboard()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProsePre['AppConfig']
 
 const baseRef = useTemplateRef('baseRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.pre)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.pre)())
 
 // Markdown can configure the copy button's appearance and state.
 const copyProps = computed(() => {

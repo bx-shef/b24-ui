@@ -19,7 +19,7 @@ export interface ProseIconProps {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Icon from '../Icon.vue'
 
@@ -27,10 +27,11 @@ const _props = defineProps<ProseIconProps>()
 
 const props = useComponentProps('prose.icon', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseIcon['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.icon))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.icon))
 </script>
 
 <template>

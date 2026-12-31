@@ -104,7 +104,7 @@ export interface ChatToolSlots {
 import { ref, computed, watch } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
 import icons from '../dictionary/components'
@@ -129,10 +129,11 @@ const slots = defineSlots<ChatToolSlots>()
 
 const props = useComponentProps('chatTool', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ChatTool['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatTool)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatTool)({
   variant: props.variant,
   chevron: props.chevron,
   loading: Boolean(props.loading),

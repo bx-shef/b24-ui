@@ -37,7 +37,7 @@ export interface ChatAskEmits {
 <script setup lang="ts">
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useIMEGuard } from '../composables/useIMEGuard'
 import { useLocale } from '../composables/useLocale'
 import en from '../locale/en'
@@ -50,9 +50,10 @@ import B24Button from './Button.vue'
 const _props = withDefaults(defineProps<ChatAskProps>(), { skippable: true })
 const props = useComponentProps('chatAsk', _props, theme)
 const emit = defineEmits<ChatAskEmits>()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ChatAsk['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatAsk)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatAsk)())
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.chatAsk ?? en.messages.chatAsk!)
 const submitted = ref<ChatAskOutput>()

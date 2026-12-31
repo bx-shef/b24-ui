@@ -47,7 +47,7 @@ import { ref, computed, watch } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import ImageComponent from '#build/b24ui-image-component'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useAvatarGroup } from '../composables/useAvatarGroup'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -70,12 +70,13 @@ const fallback = computed(() => props.text || Array.from((props.alt || '')
   .join('')
 ).slice(0, 2).join(''))
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Avatar['AppConfig']
 
 const { size, color } = useAvatarGroup(_props)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.avatar)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.avatar)({
   size: size.value ?? props.size,
   color: color.value ?? props.color
 }))

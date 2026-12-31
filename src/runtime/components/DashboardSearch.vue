@@ -80,7 +80,7 @@ import { computed, defineAsyncComponent, useTemplateRef } from 'vue'
 import { useForwardProps } from '../composables/useForwardProps'
 import { defu } from 'defu'
 import { useAppConfig, useColorMode, defineShortcuts, useRuntimeHook } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
@@ -109,6 +109,7 @@ useRuntimeHook('dashboard:search:toggle', () => {
 const { t, locale } = useLocale()
 // eslint-disable-next-line vue/no-dupe-keys
 const colorMode = useColorMode()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as DashboardSearch['AppConfig']
 
 /** @memo not use loadingIcon */
@@ -131,7 +132,7 @@ const fuse = computed(() => defu({}, props.fuse, {
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.dashboardSearch)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardSearch)({
   size: props.size,
   fullscreen: props.fullscreen
 }))

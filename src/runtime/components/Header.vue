@@ -69,7 +69,7 @@ import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useResizeObserver } from '@vueuse/core'
 import { useAppConfig, useRoute } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
@@ -99,6 +99,7 @@ const open = defineModel<boolean>('open', { default: false })
 
 const route = useRoute()
 const { t, locale } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Header['AppConfig']
 
 const [DefineLeftTemplate, ReuseLeftTemplate] = createReusableTemplate()
@@ -125,7 +126,7 @@ watch(() => route.fullPath, () => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.header)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.header)())
 
 const { slideover: B24Slideover, modal: B24Modal, drawer: B24Drawer } = lazyOverlays
 

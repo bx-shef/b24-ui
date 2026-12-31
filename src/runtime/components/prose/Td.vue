@@ -20,7 +20,7 @@ export interface ProseTdSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseTdProps>()
@@ -29,10 +29,11 @@ defineSlots<ProseTdSlots>()
 
 const props = useComponentProps('prose.td', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseTd['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.td)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.td)({
   align: props.align
 }))
 </script>

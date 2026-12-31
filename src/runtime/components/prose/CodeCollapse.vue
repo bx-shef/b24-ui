@@ -40,7 +40,7 @@ export interface ProseCodeCollapseSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
 import icons from '../../dictionary/components'
@@ -55,10 +55,11 @@ const props = useComponentProps('prose.codeCollapse', _props, theme)
 const open = defineModel<boolean>('open', { default: false })
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as ProseCodeCollapse['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.codeCollapse)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.codeCollapse)({
   open: open.value
 }))
 </script>

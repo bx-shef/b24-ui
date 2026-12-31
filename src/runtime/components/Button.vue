@@ -103,7 +103,7 @@ export interface ButtonSlots {
 <script setup lang="ts">
 import { computed, ref, inject } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { formLoadingInjectionKey } from '../composables/useFormField'
@@ -128,6 +128,7 @@ const slots = defineSlots<ButtonSlots>()
 
 const props = useComponentProps('button', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Button['AppConfig']
 const { orientation, size: buttonSize, noSplit } = useFieldGroup<ButtonProps>(_props)
 
@@ -191,7 +192,7 @@ const isLabel = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.button)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.button)({
   color: props.color,
   depth: props.depth,
   size: buttonSize.value ?? props.size,

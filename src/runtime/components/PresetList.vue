@@ -36,7 +36,7 @@ export interface PresetListEmits {
 import { computed, ref, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { builtInIcons } from '../dictionary/built-in-icons'
 import icons from '../dictionary/components'
 import B24Button from './Button.vue'
@@ -53,8 +53,9 @@ const name = ref('')
 const managing = ref(false)
 const dragged = ref<string>()
 const over = ref<string>()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as PresetList['AppConfig']
-const ui = computed(() => tv(theme, appConfig.b24ui?.presetList)({
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.presetList)({
   managing: managing.value,
   expanded: managing.value && !!props.editPreset
 }))

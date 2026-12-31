@@ -104,7 +104,7 @@ import { computed, toRef, useTemplateRef, watch, shallowRef } from 'vue'
 import { DialogRoot, DialogTrigger, DialogPortal, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose, VisuallyHidden } from 'reka-ui'
 import { useResizeObserver } from '@vueuse/core'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
 import OverlayScope from '../utils/OverlayScope'
@@ -132,6 +132,7 @@ const slots = defineSlots<SlideoverSlots>()
 const props = useComponentProps('slideover', _props, theme)
 
 const { t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Slideover['AppConfig']
 
 // `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
@@ -158,7 +159,7 @@ const contentEvents = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.slideover)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.slideover)({
   transition: props.transition,
   side: props.side,
   inset: props.inset,

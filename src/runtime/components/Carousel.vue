@@ -121,7 +121,7 @@ import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import useEmblaCarousel from 'embla-carousel-vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -163,6 +163,7 @@ const emits = defineEmits<CarouselEmits>()
 const props = useComponentProps<CarouselProps<T>>('carousel', _props, theme)
 
 const { dir, t } = useLocale()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as Carousel['AppConfig']
 
 const rootProps = useForwardProps(props, ['active', 'align', 'breakpoints', 'containScroll', 'dragFree', 'dragThreshold', 'duration', 'inViewThreshold', 'loop', 'skipSnaps', 'slidesToScroll', 'startIndex', 'watchDrag', 'watchResize', 'watchSlides', 'watchFocus'])
@@ -189,7 +190,7 @@ const stopAutoScrollOnInteraction = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.carousel)({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.carousel)({
   orientation: props.orientation
 }))
 

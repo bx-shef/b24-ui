@@ -31,7 +31,7 @@ export interface SidebarSectionSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<SidebarSectionProps>(), {
@@ -42,10 +42,11 @@ defineSlots<SidebarSectionSlots>()
 
 const props = useComponentProps('sidebarSection', _props, theme)
 
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as SidebarSection['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.sidebarSection)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebarSection)())
 </script>
 
 <template>

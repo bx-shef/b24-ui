@@ -34,7 +34,7 @@ export interface DatasetSelectorSlots {
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { assertDatasetContext, planDatasetChange } from '../utils/dataset'
 import B24Select from './Select.vue'
 import B24Alert from './Alert.vue'
@@ -44,8 +44,9 @@ const _props = defineProps<DatasetSelectorProps>()
 const props = useComponentProps('datasetSelector', _props, theme)
 defineSlots<DatasetSelectorSlots>()
 const emit = defineEmits<DatasetSelectorEmits>()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as DatasetSelector['AppConfig']
-const ui = computed(() => tv(theme, appConfig.b24ui?.datasetSelector)())
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.datasetSelector)())
 
 const datasets = shallowRef<Dataset[]>([])
 const items = computed(() => datasets.value.map(d => ({ value: d.id, label: d.title, disabled: d.disabled })))

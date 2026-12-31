@@ -29,7 +29,7 @@ export interface CopyBlockSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import B24CopyButton from './CopyButton.vue'
 
@@ -37,9 +37,10 @@ const _props = defineProps<CopyBlockProps>()
 const props = useComponentProps('copyBlock', _props, theme)
 const emit = defineEmits<CopyBlockEmits>()
 defineSlots<CopyBlockSlots>()
+const componentTheme = useComponentTheme(() => theme)
 const appConfig = useAppConfig() as CopyBlock['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.copyBlock)())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.copyBlock)())
 </script>
 
 <template>
