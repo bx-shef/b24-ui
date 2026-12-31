@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { parse } from 'yaml'
@@ -42,4 +43,8 @@ it('links filter sources to the current main branch', () => {
   for (const name of ['filter', 'filter-panel']) {
     expect(page(name)).not.toMatch(/github\.com\/bx-shef\/b24-ui\/blob\/(?!main\/)/)
   }
+})
+
+it('runs the documented deals service against synthetic SDK responses', () => {
+  execFileSync(process.execPath, ['test/smoke/filter-sdk-docs.mjs'])
 })

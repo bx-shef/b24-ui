@@ -74,6 +74,25 @@ source: false
 
 ## Подключение к приложению {#integration}
 
+Сначала отфильтруйте массив из трёх заказов. Введите «чай» и нажмите Enter. Останутся две строки. Задайте «Количество от» равным 3 и нажмите «Найти». Останется чёрный чай. Замените 3 на 0 — снова увидите оба заказа.
+
+::component-example
+---
+name: 'filter-table-example'
+collapse: true
+---
+::
+
+В коде примера `@apply` заменяет текущий `FilterSnapshot`. Вычисляемый список проверяет и текст `search`, и условие из `applied.conditions`. Попробуйте заменить массив своими данными. Пока все записи в памяти, `rows.length` даёт точный итог.
+
+Для CRM перенесите отбор на портал. [Полный пример с JS SDK](/docs/components/filter-panel/#sdk) заменяет локальный `filter` запросом страницы сделок. Оставьте панель и редактор на странице. По мере роста приложения их можно вынести в `components/DealsFilter.vue`, а схему и стартовые значения — в `composables/useDealFilters.ts`.
+
+| Назначение | Nuxt 4 | Vue с Vite |
+| --- | --- | --- |
+| Панель, сортировка, таблица | `app/pages/deals.vue` | `src/pages/deals.vue` |
+| Применённый снимок, страницы, отмена | `app/composables/useDeals.ts` | `src/composables/useDeals.ts` |
+| Тип сделки, проверка условий и REST | `app/services/deals.ts` | `src/services/deals.ts` |
+
 | Задача | Где посмотреть |
 | --- | --- |
 | Создать панель и подключить редактор | [Минимальный пример](/docs/components/filter-panel/#simple) |
