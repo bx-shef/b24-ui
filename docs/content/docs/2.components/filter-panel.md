@@ -10,7 +10,7 @@ keywords:
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bx-shef/b24-ui/blob/23174ff422b6e82c9cc906633e8ffa98ed2c1b37/src/runtime/components/FilterPanel.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/FilterPanel.vue
 ---
 
 [Фильтрация — общий пример сделок и компаний](/docs/components/filter/#demo)
@@ -134,7 +134,7 @@ collapse: true
 
 ### Подключение Битрикс24 через JS SDK {#sdk}
 
-Пример выполняется в приложении с авторизованным `B24Frame` или `B24Hook` из `@bxshefby/b24jssdk`. В проекте с поддержкой импорта TypeScript и allowJs подключите [адаптер сделок](https://github.com/bx-shef/b24-ui/blob/7637436dddda747cad52da7c06e32330d96d5348/tools/filter-sdk/provider.mjs) из файла в корне проекта. Он относится к примеру приложения и не входит в пакет UI. Публичная страница документации не обращается к порталу.
+Пример выполняется в приложении с авторизованным `B24Frame` или `B24Hook` из `@bxshefby/b24jssdk`. В проекте с поддержкой импорта TypeScript и allowJs подключите [адаптер сделок](https://github.com/bx-shef/b24-ui/blob/main/tools/filter-sdk/provider.mjs) из файла в корне проекта. Он относится к примеру приложения и не входит в пакет UI. Публичная страница документации не обращается к порталу.
 
 ```ts
 import type { Query } from '@bxshefby/b24ui-nuxt'

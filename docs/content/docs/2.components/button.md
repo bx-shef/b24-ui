@@ -91,7 +91,7 @@ slots:
 ---
 ::
 
-### Иконка после текста :badge{label="Soon" class="align-text-top"} {#trailing-icon}
+### Иконка после текста :badge{label="3.2+" class="align-text-top"} {#trailing-icon}
 
 Чтобы разместить стрелку после текста, задайте `trailing-icon` или передайте `icon` вместе с `trailing`. Для разных иконок по обе стороны используйте `leading-icon` и `trailing-icon`. Кнопка уменьшает отступ со стороны иконки и сохраняет полный отступ со стороны текста.
 
@@ -373,7 +373,7 @@ slots:
 Компонент поддерживает и все нативные HTML-атрибуты `<button>`.
 ::
 
-::callout{color="air-secondary-accent" icon-name="GitHubIcon" to="https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Link.vue#L13"}
+::callout{color="air-secondary-accent" icon-name="GitHubIcon" to="https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/Link.vue#L63"}
 Компонент `Button` расширяет компонент `Link`. Исходный код — на GitHub.
 ::
 
