@@ -9,7 +9,7 @@ export default defineTheme({
   slots: {
     content: [
       'base-mode',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'shadow-(--popup-window-box-shadow)',
       'rounded-(--ui-border-radius-xl) will-change-[opacity]',
       // 'ring ring-(--ui-color-divider-default)',
@@ -17,6 +17,6 @@ export default defineTheme({
       'origin-(--reka-popover-content-transform-origin)',
       'focus:outline-none pointer-events-auto'
     ].join(' '),
-    arrow: 'fill-(--ui-color-bg-content-primary)' // stroke-(--ui-color-divider-default)
+    arrow: 'fill-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]' // stroke-(--ui-color-divider-default)
   }
 })

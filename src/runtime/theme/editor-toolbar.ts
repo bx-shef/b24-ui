@@ -20,11 +20,11 @@ export default defineTheme({
        * matches the 8px `shift` padding of the menu in EditorToolbar.vue.
        */
       bubble: {
-        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]',
+        base: 'backdrop-blur-3xl bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]',
         group: 'flex-wrap'
       },
       floating: {
-        base: 'backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]',
+        base: 'backdrop-blur-3xl bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] border border-(--ui-color-divider-default) rounded-md p-1 flex-wrap max-w-[calc(100vw-1rem)]',
         group: 'flex-wrap'
       },
       fixed: {

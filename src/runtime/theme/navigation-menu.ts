@@ -93,7 +93,7 @@ export default defineTheme({
       'relative',
       'w-full',
       'base-mode',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'shadow-(--popup-window-box-shadow)',
       'h-(--reka-navigation-menu-viewport-height)',
       'w-(--reka-navigation-menu-viewport-width) left-(--reka-navigation-menu-viewport-left)',

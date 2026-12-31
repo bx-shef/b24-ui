@@ -10,7 +10,7 @@ export default defineTheme({
     content: [
       'fixed',
       'base-mode',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'flex',
       'focus:outline-none',
       'ring ring-(--ui-color-divider-default)'

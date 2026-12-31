@@ -35,7 +35,7 @@ export default defineTheme({
       'flex gap-4',
       'focus-visible:outline-(length:--ui-design-outline-stroke-weight) focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       'font-[family-name:var(--ui-font-family-primary)]',
-      'bg-(--ui-color-base-black-fixed)/80',
+      'bg-[color:var(--b24ui-bg-toast,color-mix(in_oklab,var(--ui-color-base-black-fixed)_80%,transparent))]',
       'text-(--ui-color-design-plain-na-focused-content)',
       'text-(length:--ui-font-size-sm) font-(--ui-font-weight-normal)'
     ].join(' '),
