@@ -23,8 +23,7 @@ export interface ThemeSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import defu from 'defu'
-import { layoutSlots } from '../utils/layoutTheme'
+import { layoutSlots, mergeThemeDefaults } from '../utils/layoutTheme'
 import { injectThemeContext, provideThemeContext } from '../composables/useComponentProps'
 
 const _props = defineProps<ThemeProps>()
@@ -73,7 +72,7 @@ function normalizeProps(props?: ThemeDefaults): ThemeContextDefaults {
 }
 
 provideThemeContext({
-  defaults: computed(() => defu(
+  defaults: computed(() => mergeThemeDefaults(
     normalizeProps(_props.props),
     normalizeUi(_props.b24ui),
     parent.defaults.value

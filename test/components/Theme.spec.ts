@@ -36,12 +36,13 @@ import type { ButtonProps } from '../../src/runtime/types'
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
 
 describe('Theme', () => {
-  test('local base beats scoped root, and inner defaults beat outer defaults', async () => {
+  test.each([false, true])('local and inner layout overrides beat outer defaults (array=%s)', async (array) => {
+    const classes = (value: string) => array ? [value] : value
     const wrapper = await mountSuspended(Theme, {
-      props: { b24ui: { container: { root: 'p-2' } } },
+      props: { b24ui: { container: { root: classes('p-2') } } },
       slots: { default: () => [
-        h(Container, { id: 'local-base', b24ui: { base: 'p-8' } }),
-        h(Theme, { props: { container: { b24ui: { base: 'p-4' } } } }, {
+        h(Container, { id: 'local-base', b24ui: { base: classes('p-8') } }),
+        h(Theme, { props: { container: { b24ui: { base: classes('p-4') } } } }, {
           default: () => h(Container, { id: 'inner-base' })
         })
       ] }

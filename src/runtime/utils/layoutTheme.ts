@@ -1,6 +1,25 @@
+import defu, { createDefu } from 'defu'
 import type { LayoutKey } from '../types/tv'
 
 const layouts = new Set<string>(['blogPosts', 'container', 'dashboardGroup', 'dashboardResizeHandle', 'fieldGroup', 'form', 'main', 'pageBody', 'pageColumns', 'pageGrid', 'pageList', 'pricingPlans'] satisfies LayoutKey[])
+
+// defu concatenates arrays in local-first order. The last conflicting class
+// wins, so treat a layout's root array as one override, just like a string.
+const mergeLayout = createDefu((target, key, value, path) => {
+  if (key !== 'root' || !Array.isArray(value)) return
+  if (!path || (path.endsWith('.b24ui') && layouts.has(path.slice(0, -6)))) {
+    return Reflect.set(target, key, value)
+  }
+})
+
+/** Merge nested Theme defaults after resolving layout aliases. */
+export const mergeThemeDefaults = mergeLayout
+
+/** Merge the explicit component slots over their scoped defaults. */
+export function mergeSlots(name: string, local?: Record<string, any>, scoped?: Record<string, any>) {
+  if (!layouts.has(name)) return defu(local ?? {}, scoped ?? {})
+  return mergeLayout(layoutSlots(name, local) ?? {}, layoutSlots(name, scoped) ?? {})
+}
 
 /** Resolve layout aliases at each scope before merging the defaults of its parent. */
 export function layoutSlots(name: string, slots?: Record<string, any>) {
