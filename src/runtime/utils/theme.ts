@@ -1,6 +1,6 @@
 import type { TVCompoundVariants, TVDefaultVariants, TVSlots } from '../types/tv'
 
-/** Check the variant names and values at the declaration, before generating either adapter. */
+/** Check values of declared variants in defaults and compounds. Extra keys remain open for extensions. */
 export function defineTheme<S extends TVSlots, V extends Record<string, any>, T extends {
   slots: S
   variants?: V

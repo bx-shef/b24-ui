@@ -507,6 +507,13 @@ function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
 
 const isNullishOrFalse = (value: any) => value === null || value === undefined || value === false
 
+// Object keys become strings in generated Nuxt and Vue modules. Match only
+// the canonical string form so '02', null and false stay distinct from 2 or 0.
+function sameVariant(a: unknown, b: unknown) {
+  return a === b || (typeof a === 'number' && Number.isFinite(a) && String(a) === b)
+    || (typeof b === 'number' && Number.isFinite(b) && String(b) === a)
+}
+
 /**
  * Slot props are read with `in`, so an inherited enumerable key counts, the same
  * way the variant lookup below reads it through `slotProps[key]`.
@@ -526,7 +533,7 @@ function matchesCompound(compound: CompiledCompound, defaults: Record<string, an
       actual = defaults[key]
     }
     if (Array.isArray(expected)) {
-      if (!expected.includes(actual)) {
+      if (!expected.includes(actual) && !expected.some(value => sameVariant(value, actual))) {
         return false
       }
     } else {
@@ -534,7 +541,7 @@ function matchesCompound(compound: CompiledCompound, defaults: Record<string, an
       if (isNullishOrFalse(expected) && isNullishOrFalse(actual)) {
         continue
       }
-      if (actual !== expected) {
+      if (!sameVariant(actual, expected)) {
         return false
       }
     }

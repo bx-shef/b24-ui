@@ -204,7 +204,7 @@ export default defineTheme({
       }
     },
     // endregion ////
-    // region inner.noContentScrollbar ////
+    // region inner.offContentScrollbar ////
     {
       inner: true,
       offContentScrollbar: false,
@@ -271,7 +271,7 @@ export default defineTheme({
   ],
   defaultVariants: {
     inner: false,
-    noContentScrollbar: false,
+    offContentScrollbar: false,
     useLightContent: true
   }
 })

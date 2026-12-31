@@ -162,5 +162,29 @@ describe('declared theme variants', () => {
     })
     expect(tv(theme, undefined)({ columns: 2 }).root()).toBe('grid-cols-2')
     expect(tv(theme, undefined)({ columns: '2' }).root()).toBe('grid-cols-2')
+    const generated = defineTheme({
+      slots: { root: '' },
+      variants: { columns: { '2': { root: 'grid-cols-2' }, '02': { root: 'custom' } } },
+      compoundVariants: [
+        { columns: 2, class: { root: 'grid' } },
+        { columns: ['2'], class: { root: 'gap-1' } }
+      ]
+    })
+    const render = tv(generated, undefined)
+    expect(render({ columns: 2 }).root()).toBe('grid-cols-2 grid gap-1')
+    expect(render({ columns: '2' }).root()).toBe('grid-cols-2 grid gap-1')
+    expect(render({ columns: '02' }).root()).toBe('custom')
   })
+})
+
+it('declares the variant names used in defaults and compound selectors', () => {
+  const missing = new Set<string>()
+  for (const [name, theme] of themes) {
+    for (const rule of [theme.defaultVariants ?? {}, ...(theme.compoundVariants ?? [])]) {
+      for (const key of Object.keys(rule)) {
+        if (key !== 'class' && key !== 'className' && !Object.hasOwn(theme.variants ?? {}, key)) missing.add(`${name}.${key}`)
+      }
+    }
+  }
+  expect([...missing]).toEqual([])
 })

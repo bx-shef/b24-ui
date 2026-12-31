@@ -153,6 +153,7 @@ export default () => {
       tagsInput: ''
     },
     variants: {
+      active: { true: {}, false: {} },
       // `root` and `base` are the same element in `multiple` mode — `Root` renders
       // with `as-child` and `Anchor` renders the element — so the unnamed
       // `group-*` rounding inherited from `input` has no separate parent to match

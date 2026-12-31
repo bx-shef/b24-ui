@@ -116,6 +116,7 @@ export default () => {
         itemDescription: 'truncate -mt-[6px] text-description text-(length:--ui-font-size-sm)'
       },
       variants: {
+        active: { true: {}, false: {} },
         ...fieldGroupVariantWithRoot,
         size: {
           xss: {

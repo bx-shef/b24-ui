@@ -83,7 +83,10 @@ export type SlotClassValue = ClassValue | SlotClassReplacer | readonly SlotClass
 export type SlotClass = ClassValue | SlotClassReplacer
 
 /** Boolean variants use booleans. Numeric keys also accept their serialized strings. */
-type VariantKey<T> = T extends 'true' | 'false' ? boolean : T extends number ? T | `${T}` : T
+type VariantKey<T> = T extends 'true' | 'false' ? boolean
+  : T extends number ? T | `${T}`
+    : T extends `${infer N extends number}` ? number extends N ? T : T | N
+      : T
 
 type BaseSlot<B extends ClassValue> = [B] extends [undefined] ? never : 'base'
 
