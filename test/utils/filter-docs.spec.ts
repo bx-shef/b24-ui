@@ -45,6 +45,14 @@ it('links filter sources to the current main branch', () => {
   }
 })
 
+it('links the integration guide and FilterPanel to the published CRM recipe', () => {
+  const sdk = 'https://b24-js-sdk.bx-shef.by/docs/examples/crm-filter-ui'
+  const integration = page('filter').split('{#integration}')[1]
+  expect(integration).toContain('](/docs/components/filter-panel/#sdk)')
+  expect(integration).toContain(`](${sdk})`)
+  expect(page('filter-panel')).toContain(`](${sdk})`)
+})
+
 it('runs the documented deals service against synthetic SDK responses', () => {
   execFileSync(process.execPath, ['test/smoke/filter-sdk-docs.mjs'])
 })
