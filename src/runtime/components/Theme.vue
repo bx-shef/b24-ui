@@ -98,7 +98,7 @@ function stack(base: Record<string, any>, defaults: Record<string, any>, variant
 
 provideThemeContext({
   config: computed(() => {
-    const base = inherited.b24ui
+    const base = parent.config ? inherited.b24ui : stack(inherited.b24ui, parent.defaults.value, {})
     const result = stack(base, local.value, _props.variants ?? {})
     if (_props.icons) result.icons = { ...base.icons, ..._props.icons }
     return result
