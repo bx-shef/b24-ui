@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { ComboboxRootProps, ComboboxRootEmits, ComboboxContentProps, ComboboxContentEmits, ComboboxArrowProps } from 'reka-ui'
+import type { AutocompleteRootProps, ComboboxRootProps, ComboboxRootEmits, ComboboxContentProps, ComboboxContentEmits, ComboboxArrowProps } from 'reka-ui'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/input-menu'
@@ -324,7 +324,7 @@ const isAutocomplete = computed(() => props.mode === 'autocomplete')
 const isMultiple = computed(() => !!props.multiple && !isAutocomplete.value)
 const comboboxRootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'openOnClick', 'openOnFocus', 'unmountOnHide', 'by'], emits)
 const autocompleteRootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'resetSearchTermOnBlur', 'highlightOnHover', 'loop', 'openOnClick', 'openOnFocus'], emits)
-const rootProps = computed(() => isAutocomplete.value ? autocompleteRootProps.value : comboboxRootProps.value)
+const rootProps = computed(() => isAutocomplete.value ? autocompleteRootProps.value as AutocompleteRootProps : comboboxRootProps.value as ComboboxRootProps)
 const Component = computed(() => isAutocomplete.value ? Autocomplete : Combobox)
 const portalProps = usePortal(toRef(() => props.portal))
 const contentProps = toRef(() => defu(props.content, { side: 'bottom', sideOffset: 8, collisionPadding: 8, position: 'popper' }) as ComboboxContentProps)
