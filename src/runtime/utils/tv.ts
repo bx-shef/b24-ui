@@ -1,10 +1,10 @@
-import { isChildSize } from './childSize'
-
 import { computed, isReactive, isShallow } from 'vue'
 import type { ComputedRef } from 'vue'
 import defu, { createDefu } from 'defu'
 import { twMerge, extendTailwindMerge } from 'tailwind-merge'
 import type { AppConfig } from '@nuxt/schema'
+import { isChildSize } from './childSize'
+import { applyPrefixToObject } from './prefix'
 import { isEmpty } from './index'
 import type { ClassValue, SlotClassReplacer, TVMergeConfig, TV } from '../types/tv'
 import appConfig from '#build/app.config'
@@ -970,7 +970,9 @@ function warnUnknownVariants(
   }
 }
 
-const appConfigTv = appConfig as AppConfig & { b24ui: { tv: TVMergeConfig } }
+const appConfigTv = appConfig as AppConfig & { b24ui: { tv: TVMergeConfig, prefix?: string } }
+const prefix = appConfigTv.b24ui?.prefix
+const prefixed = new WeakMap<object, Record<string, any>>()
 const settings = appConfigTv.b24ui?.tv
 // Resolve nested and flat keys within each spelling before applying the
 // newer spelling. A group is atomic, unrelated groups are inherited.
@@ -999,6 +1001,12 @@ const createComponent = createTV({
 /** Build a component class resolver from an Air theme and optional app.config.b24ui overrides. */
 export const tv = (function (theme?: Record<string, any>, overrides?: Record<string, unknown> | null) {
   const separate = arguments.length > 1
+  // Generated files keep their prefixed literals for Tailwind scanning.
+  // Source themes (dev and direct imports) need the same prefix at runtime.
+  if (prefix && theme && !theme.extend) {
+    if (!prefixed.has(theme)) prefixed.set(theme, applyPrefixToObject(theme, prefix))
+    theme = prefixed.get(theme)
+  }
   const componentConfig = separate ? { ...overrides, extend: theme } : theme
   const extend = componentConfig?.extend
   if (!extend || typeof extend !== 'object') return createComponent(componentConfig)

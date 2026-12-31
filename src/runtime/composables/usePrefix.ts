@@ -1,3 +1,4 @@
+import { prefixClasses } from '../utils/prefix'
 import { useAppConfig } from '#imports'
 
 /**
@@ -9,14 +10,5 @@ export function usePrefix() {
   const appConfig = useAppConfig()
   const prefix = appConfig.b24ui?.prefix
 
-  return (classString: string): string => {
-    if (!prefix || !classString) {
-      return classString
-    }
-    return classString
-      .split(/\s+/)
-      .filter(Boolean)
-      .map(cls => `${prefix}:${cls}`)
-      .join(' ')
-  }
+  return (classString: string) => prefixClasses(classString, prefix)
 }

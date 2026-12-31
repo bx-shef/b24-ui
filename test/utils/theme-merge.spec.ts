@@ -37,3 +37,25 @@ describe('theme merger settings', () => {
     expect(await render({ twMerge: false, merge: true })).toBe('p-4 style-filled-alert sample-a sample-b')
   })
 })
+
+it('prefixes Air once without rewriting size props, matchers or consumer classes', async () => {
+  vi.resetModules()
+  vi.doMock('#build/app.config', () => ({ default: { b24ui: { prefix: 'tw', tv: { mergeConfig: { prefix: 'tw' } } } } }))
+  try {
+    const { tv } = await import('../../src/runtime/utils/tv')
+    const theme = {
+      slots: { base: 'tw:flex\npx-2', avatarSize: 'xs' },
+      defaultVariants: { size: 'md' },
+      variants: { size: { md: { base: 'text-sm' } } },
+      compoundVariants: [{ size: 'md' as const, className: { base: 'font-bold' } }]
+    }
+    expect(tv(theme)().base()).toBe('tw:flex tw:px-2 tw:text-sm tw:font-bold')
+    const ui = tv(theme, { slots: { base: 'custom tw:px-4' } })()
+    expect(ui.base({ class: 'mine' })).toBe('tw:flex tw:text-sm tw:font-bold custom tw:px-4 mine')
+    expect(ui.avatarSize()).toBe('xs')
+    expect(theme.slots.base).toBe('tw:flex\npx-2')
+  } finally {
+    vi.doUnmock('#build/app.config')
+    vi.resetModules()
+  }
+})
