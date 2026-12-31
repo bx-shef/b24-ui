@@ -302,7 +302,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
             <p v-if="props.subtitle || slots.subtitle" data-slot="subtitle" :class="b24ui.subtitle({ class: props.b24ui?.subtitle })">
               <slot name="subtitle" :subtitle="props.subtitle">{{ props.subtitle }}</slot>
             </p>
-            <div v-if="props.description || slots.body" ref="body" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body })">
+            <div v-if="props.description || slots.body" ref="body" data-slot="body" :data-vaul-no-drag="isDrawer ? '' : undefined" :class="b24ui.body({ class: props.b24ui?.body })">
               <div ref="message" data-slot="message">
                 <slot name="body">
                   <p aria-hidden="true">{{ props.description }}</p>
@@ -315,7 +315,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal
     </template>
 
     <template v-if="hasFooter()" #footer>
-      <div data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
+      <div data-slot="actions" :data-vaul-no-drag="isDrawer ? '' : undefined" :class="b24ui.actions({ class: props.b24ui?.actions })">
         <slot name="actions" :close="close">
           <B24Button
             v-for="({ key, closeOnClick, ...action }, index) in props.actions"

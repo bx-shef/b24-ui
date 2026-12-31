@@ -249,6 +249,10 @@ describe('PromoModal', () => {
         attachTo: document.body
       })
       const panel = wrapper.getComponent(Drawer)
+      expect(wrapper.get('[role="dialog"]').classes()).toContain('after:hidden')
+      expect(wrapper.get('[data-slot="message"]').element.closest('[data-vaul-no-drag]')).not.toBeNull()
+      expect(wrapper.get('[data-slot="footer"] button').element.closest('[data-vaul-no-drag]')).not.toBeNull()
+      expect(wrapper.get('[data-slot="handle"]').element.closest('[data-vaul-no-drag]')).toBeNull()
       expect(panel.props()).toMatchObject({
         open: true, close: true, direction: 'bottom', overlay: true, overlayBlur: 'on',
         handleOnly: true, handle: true, closeThreshold: 0.6, dismissible: true
