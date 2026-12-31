@@ -56,6 +56,7 @@ it('prefixes Air once without rewriting size props, matchers or consumer classes
     expect(ui.avatarSize()).toBe('xs')
     expect(theme.slots.base).toBe('tw:flex\npx-2')
     theme.slots.base = 'grid'
+    expect(tv(theme, { slots: { base: 'other' } })().base()).toBe('tw:grid tw:text-sm tw:font-bold other')
     expect(tv(theme)().base()).toBe('tw:grid tw:text-sm tw:font-bold')
     expect(tv({ extend: theme, slots: { base: 'custom' } })().base()).toBe('tw:grid tw:text-sm tw:font-bold custom')
   } finally {

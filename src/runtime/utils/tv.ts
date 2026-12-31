@@ -972,7 +972,6 @@ function warnUnknownVariants(
 
 const appConfigTv = appConfig as AppConfig & { b24ui: { tv: TVMergeConfig, prefix?: string } }
 const prefix = appConfigTv.b24ui?.prefix
-const prefixed = new WeakMap<object, Record<string, any>>()
 const settings = appConfigTv.b24ui?.tv
 // Resolve nested and flat keys within each spelling before applying the
 // newer spelling. A group is atomic, unrelated groups are inherited.
@@ -989,7 +988,7 @@ function normalizeSettings(options: TVMergeConfig['mergeConfig'] = {}) {
 }
 
 const custom = mergeSettings(normalizeSettings(settings?.mergeConfig), normalizeSettings(settings?.twMergeConfig))
-const createComponent = createTV({
+const compileComponent = createTV({
   merge: settings?.merge ?? settings?.twMerge,
   mergeConfig: {
     ...custom,
@@ -998,25 +997,21 @@ const createComponent = createTV({
   }
 })
 
+// Prefix only on a component cache miss. Never cache a separate copy of a
+// mutable source theme, and leave application overrides as written.
+function createComponent(config?: Record<string, any>) {
+  if (!prefix || !config) return compileComponent(config)
+  if (!config.extend) return compileComponent(applyPrefixToObject(config, prefix))
+  if (typeof config.extend !== 'object') return compileComponent(config)
+  return compileComponent({ ...config, extend: applyPrefixToObject(config.extend, prefix) })
+}
+
 /** Build a component class resolver from an Air theme and optional app.config.b24ui overrides. */
 export const tv = (function (theme?: Record<string, any>, overrides?: Record<string, unknown> | null) {
   const separate = arguments.length > 1
-  // Generated files keep their prefixed literals for Tailwind scanning.
-  // Source themes (dev and direct imports) need the same prefix at runtime.
-  if (prefix && theme) {
-    if (!separate && theme.extend) {
-      if (typeof theme.extend === 'object') theme = { ...theme, extend: applyPrefixToObject(theme.extend, prefix) }
-    } else if (separate && !isReactive(theme)) {
-      // Only generated component themes have the immutable identity contract.
-      if (!prefixed.has(theme)) prefixed.set(theme, applyPrefixToObject(theme, prefix))
-      theme = prefixed.get(theme)
-    } else {
-      theme = applyPrefixToObject(theme, prefix)
-    }
-  }
   const componentConfig = separate ? { ...overrides, extend: theme } : theme
   const extend = componentConfig?.extend
-  if (!extend || typeof extend !== 'object') return createComponent(componentConfig)
+  if (!extend || typeof extend !== 'object' || (prefix && isReactive(extend))) return createComponent(componentConfig)
   const key = separate && overrides && isReactive(overrides)
     ? overrideKey(overrides)
     : componentCacheKey(componentConfig)
