@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'pathe'
 import { describe, it, expect, afterAll } from 'vitest'
-import { findTailwindPrefix, getTailwindPrefix } from '../../src/utils/tailwind'
+import { findTailwindPrefix, getTailwindLayer, getTailwindPrefix } from '../../src/utils/tailwind'
 
 describe('getTailwindPrefix', () => {
   it.each([
@@ -54,4 +54,10 @@ describe('findTailwindPrefix', () => {
   it('is undefined when no stylesheet imports Tailwind CSS', async () => {
     expect(await findTailwindPrefix([file('fonts.css', '@font-face { font-family: Inter; }')])).toBeUndefined()
   })
+})
+
+it('detects only the cascade layer around the entire Tailwind import', () => {
+  expect(getTailwindLayer('@import "tailwindcss" layer(app.framework) prefix(tw);')).toBe('app.framework')
+  expect(getTailwindLayer('@import "tailwindcss/theme.css" layer(theme);')).toBeUndefined()
+  expect(getTailwindLayer('@import "tailwindcss" supports(--content: layer(app));')).toBeUndefined()
 })

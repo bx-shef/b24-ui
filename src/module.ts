@@ -10,7 +10,6 @@ import type { Bitrix24UIESLintOptions } from './utils/eslint'
 import { registersESLintConfig } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
-// @memo skep:  resolveColors
 import { findTailwindPrefix } from './utils/tailwind'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { generateI18nPlugin, getLocaleTags } from './utils/locales'
@@ -173,7 +172,9 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
     }
   },
   defaults: defaultOptions,
-  moduleDependencies(nuxt): ModuleDependencies {
+  async moduleDependencies(nuxt): Promise<ModuleDependencies> {
+    const stylesheets = await Promise.all(nuxt.options.css.filter(entry => typeof entry === 'string').map(entry => resolvePath(entry)))
+    const layer = (await findTailwindPrefix(stylesheets))?.layer
     const userUiOptions = nuxt.options.b24ui || {}
     return {
       // String icons (`icon="i-bx24-outline-check-l"`, `<B24Icon name>`) render through `@nuxt/icon`;
@@ -188,7 +189,7 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
           // `@nuxt/icon` writes `width: 1em; height: 1em` for every icon. Unlayered, it beats Tailwind's
           // `size-*` utilities (they live in `@layer utilities`), so `<B24Icon class="size-15">` stayed 1em.
           // Inside a layer below `utilities` the class wins again.
-          cssLayer: 'components',
+          cssLayer: layer ? `${layer}.components` : 'components',
           customCollections: [bx24],
           clientBundle: {
             includeCustomCollections: false,
@@ -331,7 +332,6 @@ export default config
         }
       })
     })
-    addPlugin({ src: resolve('./runtime/plugins/colors') })
     addPlugin({ src: resolve('./runtime/plugins/ui-version') })
     addPlugin({ src: resolve('./runtime/plugins/platform') })
 

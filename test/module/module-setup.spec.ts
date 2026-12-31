@@ -51,6 +51,7 @@ describe('module setup()', () => {
   it('bundles built-in and file icons without registering the legacy Nuxt icon module', { timeout: 60_000 }, async () => {
     const nuxt = await loadNuxt({ cwd, dev: false })
     try {
+      expect(nuxt.options.plugins.some(plugin => String(typeof plugin === 'string' ? plugin : plugin.src).includes('/runtime/plugins/colors'))).toBe(false)
       const icons = new Set<string>()
       await nuxt.callHook('icon:clientBundleIcons', icons)
       expect([...icons]).toEqual(expect.arrayContaining([
@@ -111,6 +112,19 @@ describe('module setup()', () => {
     for (const section of ['b24ui', 'appConfig']) {
       const { appConfig } = await loadFixture({ extends: [layer], [section]: { colorModeStorageKey: null } })
       expect(appConfig.colorModeStorageKey).toBeNull()
+    }
+  })
+
+  it('uses the Tailwind prefix and icon layer from CSS together', { timeout: 60_000 }, async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'b24ui-layer-'))
+    try {
+      const path = join(dir, 'app.css')
+      await writeFile(path, '@import "tailwindcss" layer(app) prefix(tw);')
+      const { icon, b24ui } = await loadFixture({ css: [path] })
+      expect(icon.cssLayer).toBe('app.components')
+      expect(b24ui?.prefix).toBe('tw')
+    } finally {
+      await rm(dir, { recursive: true, force: true })
     }
   })
 
