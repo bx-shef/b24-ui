@@ -5,7 +5,7 @@ import { tv } from '../../src/runtime/utils/tv'
 // Cast to a permissive local signature: the strongly-typed `tv` is what
 // components rely on, whereas these tests exercise the runtime wrapper with
 // inline themes and the `(defaults) => classes` replacer form.
-const tvt = tv as unknown as (config?: any) => (variants?: any) => {
+const tvt = tv as unknown as (config?: any, overrides?: any) => (variants?: any) => {
   base: (props?: any) => string
   label: (props?: any) => string
 }
@@ -704,5 +704,56 @@ describe('theme and overrides', () => {
     config.slots.base = 'style-filled-alert'
     expect(tv(theme, config)().base()).toBe('flex style-filled-alert')
     expect(tv(theme, null)().base()).toBe('flex style-filled')
+  })
+})
+
+describe('tv override layers', () => {
+  // Shapes taken from the template app configs the order was measured against.
+  const theme = {
+    slots: { base: 'inline-flex px-2.5', label: 'text-muted' },
+    variants: {
+      size: { md: { base: 'px-2.5 text-sm' } },
+      square: { true: '' },
+      tone: { quiet: { label: 'text-dimmed' } }
+    },
+    compoundVariants: [{ size: 'md', square: true, class: { base: 'p-1.5' } }],
+    defaultVariants: { size: 'md', tone: 'quiet' }
+  }
+
+  it('lets an override slot class win over the theme variants and compounds', () => {
+    // `label` loses to the `tone` variant when it rides beneath it.
+    expect(tvt(theme, { slots: { label: 'text-inherit' } })().label()).toBe('text-inherit')
+    expect(tvt(theme, { slots: { base: 'p-4' } })({ square: true }).base()).toBe('inline-flex text-sm p-4')
+  })
+
+  it('keeps an override variant beneath the theme compounds', () => {
+    // Tuning a size from `app.config.b24ui` doesn't cancel the `square` exception.
+    const ui = tvt(theme, { variants: { size: { md: { base: 'px-4' } } } })
+    expect(ui().base()).toBe('inline-flex text-sm px-4')
+    expect(ui({ square: true }).base()).toBe('inline-flex text-sm p-1.5')
+  })
+
+  it('lets an override compound win over an override slot class', () => {
+    const ui = tvt(theme, {
+      slots: { label: 'text-default' },
+      compoundVariants: [{ tone: 'quiet', class: { label: 'text-toned' } }]
+    })
+    expect(ui().label()).toBe('text-toned')
+    expect(ui({ tone: null }).label()).toBe('text-default')
+  })
+
+  it('still lets `:b24ui` and `class` win over every layer', () => {
+    const ui = tvt(theme, { slots: { label: 'text-default' }, compoundVariants: [{ tone: 'quiet', class: { label: 'text-toned' } }] })
+    expect(ui().label({ class: 'text-highlighted' })).toBe('text-highlighted')
+  })
+
+  it('keeps the theme variants on top of an override slot replacer', () => {
+    expect(tvt(theme, { slots: { label: () => 'font-bold text-default' } })().label()).toBe('font-bold text-dimmed')
+  })
+
+  it('resolves a slotless theme through the same layers', () => {
+    const tvBase = tv as unknown as (theme: any, overrides?: any) => (props?: any) => string | undefined
+    const slotless = { base: 'px-2', variants: { size: { md: 'px-3' } }, defaultVariants: { size: 'md' } }
+    expect(tvBase(slotless, { base: 'px-6' })()).toBe('px-6')
   })
 })

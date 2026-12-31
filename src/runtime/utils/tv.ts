@@ -223,13 +223,20 @@ function mergeVariantValue(own: any, extended: any): any {
   return flat
 }
 
+interface Layer {
+  /** Per slot, or under `base` for a slotless theme. */
+  statics: Record<string, ClassValue>
+  variants: Record<string, Record<string, any> | undefined>
+  compoundVariants: Record<string, any>[]
+}
+
 interface Spec {
+  layers: Layer[]
   config: TVMergeConfig | undefined
   base: ClassValue
   slots: Record<string, ClassValue>
   hasSlots: boolean
   variants: Record<string, Record<string, any> | undefined>
-  variantKeys: string[]
   compoundVariants: Record<string, any>[]
   defaultVariants: Record<string, any>
   /** Lazily compiled per-slot resolvers, shared across factory rebuilds. */
@@ -244,8 +251,15 @@ function replaceClasses(config: TVMergeConfig | undefined, replacer: SlotClassRe
   return replacer(mergeClasses(config, extended) ?? '')
 }
 
+function flatten(value: any): any[] {
+  const flat: any[] = []
+  flatFilter(flat, value)
+  return flat
+}
+
 function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undefined): Spec {
-  const extend = options.extend ?? null
+  const extend = options.extend ?? options
+  if (!options.extend) options = {}
   const ownVariants = options.variants ?? {}
   const ownCompound = options.compoundVariants ?? []
   const ownDefaults = options.defaultVariants ?? {}
@@ -286,16 +300,35 @@ function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undef
 
   const base = baseReplaced || !extend?.base ? ownBase : cx(extend.base, ownBase)
 
-  // Slot keys come from both sides, `base` included as soon as there are slots
-  // at all; a theme with nothing but a `base` stays slotless. Extended classes
-  // come first so the own ones win conflicts, unless a replacer resolved them.
-  const slots: Record<string, any> = {}
-  if (!isExtendedSlotsEmpty || !isEmpty(ownSlots)) {
-    for (const key of new Set(['base', ...Object.keys(extendSlots), ...Object.keys(ownSlots)])) {
-      const own = key === 'base' ? cx(ownBase, ownSlots.base) : ownSlots[key]
-      const replaced = typeof rawSlots[key] === 'function' || (key === 'base' && baseReplaced)
-      slots[key] = replaced ? own : cx(extended(key), own)
+  const hasSlots = !isExtendedSlotsEmpty || !isEmpty(ownSlots)
+  const slotKeys = hasSlots ? [...new Set(['base', ...Object.keys(extendSlots), ...Object.keys(ownSlots)])] : []
+
+  const themeStatics: Record<string, ClassValue> = {}
+  const ownStatics: Record<string, ClassValue> = {}
+  for (const key of hasSlots ? slotKeys : ['base']) {
+    const ownClasses = key === 'base' ? cx(ownBase, hasSlots ? ownSlots.base : undefined) : ownSlots[key]
+    const replaced = typeof rawSlots[key] === 'function' || (key === 'base' && baseReplaced)
+    if (replaced) {
+      themeStatics[key] = ownClasses
+    } else {
+      themeStatics[key] = extended(key)
+      ownStatics[key] = ownClasses
     }
+  }
+
+  const layers: Layer[] = [{
+    statics: themeStatics,
+    variants,
+    compoundVariants: flatten(extend.compoundVariants)
+  }]
+  if (options.extend) {
+    layers.push({ statics: ownStatics, variants: {}, compoundVariants: flatten(options.compoundVariants) })
+  }
+
+  // Flatten only for the public metadata used by legacy extend chains.
+  const slots: Record<string, ClassValue> = {}
+  for (const key of slotKeys) {
+    slots[key] = cx(themeStatics[key], ownStatics[key])
   }
 
   return {
@@ -304,7 +337,7 @@ function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undef
     slots,
     hasSlots: !isEmpty(slots),
     variants,
-    variantKeys: Object.keys(variants),
+    layers,
     compoundVariants,
     defaultVariants,
     compiled: Object.create(null)
@@ -328,10 +361,14 @@ interface CompiledCompound {
   cls: string
 }
 
-interface CompiledSlot {
+interface CompiledLayer {
   static: ClassValue
   variants: CompiledVariant[]
   compounds: CompiledCompound[]
+}
+
+interface CompiledSlot {
+  layers: CompiledLayer[]
   /** Every prop key that can change this slot's output, the memo key domain. */
   relevantKeys: string[]
   cache: SlotCache
@@ -348,12 +385,10 @@ function classForSlot(value: any, slotKey: string): any {
   return slotKey === 'base' ? value : undefined
 }
 
-function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
-  const relevant = new Set<string>()
+function compileLayer(layer: Layer, defaultVariants: Record<string, any>, slotKey: string, relevant: Set<string>): CompiledLayer {
   const variants: CompiledVariant[] = []
-
-  for (const key of spec.variantKeys) {
-    const group = spec.variants[key]
+  for (const key in layer.variants) {
+    const group = layer.variants[key]
     if (!group || isEmpty(group)) {
       continue
     }
@@ -370,12 +405,12 @@ function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
     // so it stays out of both the resolve path and the cache key.
     if (hasAny) {
       relevant.add(key)
-      variants.push({ key, table, defaultValue: spec.defaultVariants[key] })
+      variants.push({ key, table, defaultValue: defaultVariants[key] })
     }
   }
 
   const compounds: CompiledCompound[] = []
-  for (const compound of spec.compoundVariants) {
+  for (const compound of layer.compoundVariants) {
     const cls = cx(classForSlot(compound.class, slotKey), classForSlot(compound.className, slotKey))
     if (!cls) {
       continue
@@ -392,12 +427,14 @@ function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
     compounds.push({ keys, values, cls })
   }
 
+  return { static: layer.statics[slotKey], variants, compounds }
+}
+
+function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
+  const relevant = new Set<string>()
+  const layers = spec.layers.map(layer => compileLayer(layer, spec.defaultVariants, slotKey, relevant))
   return {
-    // A slotless theme resolves through an implicit `base` slot fed by its
-    // top-level `base`, which stays off `spec.slots` so `extend` still reads `{}`.
-    static: spec.hasSlots ? spec.slots[slotKey] : spec.base,
-    variants,
-    compounds,
+    layers,
     relevantKeys: [...relevant],
     cache: new SlotCache()
   }
@@ -458,16 +495,19 @@ function variantClass(variant: CompiledVariant, props: Props, slotProps: Props):
  * match, then whatever the caller passed.
  */
 function resolveSlot(spec: Spec, compiled: CompiledSlot, props: Props, slotProps: Props): string | undefined {
-  const parts: any[] = [compiled.static]
-  for (const variant of compiled.variants) {
-    const cls = variantClass(variant, props, slotProps)
-    if (cls) {
-      parts.push(cls)
+  const parts: any[] = []
+  for (const layer of compiled.layers) {
+    parts.push(layer.static)
+    for (const variant of layer.variants) {
+      const cls = variantClass(variant, props, slotProps)
+      if (cls) {
+        parts.push(cls)
+      }
     }
-  }
-  for (const compound of compiled.compounds) {
-    if (matchesCompound(compound, spec.defaultVariants, props, slotProps)) {
-      parts.push(compound.cls)
+    for (const compound of layer.compounds) {
+      if (matchesCompound(compound, spec.defaultVariants, props, slotProps)) {
+        parts.push(compound.cls)
+      }
     }
   }
   return mergeWithOverrides(spec.config, parts, slotProps)
