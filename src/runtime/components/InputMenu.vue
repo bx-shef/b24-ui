@@ -864,10 +864,10 @@ defineExpose({
           />
           <B24Avatar
             v-else-if="!!props.avatar"
-            :size="((props.b24ui?.itemLeadingAvatarSize || b24ui.itemLeadingAvatarSize()) as AvatarProps['size'])"
+            :size="((props.b24ui?.leadingAvatarSize || b24ui.leadingAvatarSize()) as AvatarProps['size'])"
             v-bind="props.avatar"
-            data-slot="itemLeadingAvatar"
-            :class="b24ui.itemLeadingAvatar({ class: props.b24ui?.itemLeadingAvatar })"
+            data-slot="leadingAvatar"
+            :class="b24ui.leadingAvatar({ class: props.b24ui?.leadingAvatar })"
           />
         </slot>
       </span>

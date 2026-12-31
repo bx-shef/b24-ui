@@ -109,6 +109,7 @@ export default () => {
         'group-data-[state=open]:text-(--ui-color-accent-main-primary)',
         'group-data-[state=checked]:text-(--ui-color-accent-main-primary)'
       ].join(' '),
+      leadingAvatar: 'shrink-0 size-[16px]',
       itemLeadingAvatar: 'shrink-0 size-[16px]', // @memo 18-2px
       itemLeadingAvatarSize: '2xs', // @memo this wrong
       itemLeadingChip: 'shrink-0 size-[16px]',
@@ -234,6 +235,7 @@ export default () => {
           leading: 'px-1',
           trailing: 'px-1',
           leadingIcon: 'size-[12px]',
+          leadingAvatar: 'size-[12px]',
           itemLeadingAvatar: 'size-[12px]',
           itemLeadingAvatarSize: '3xs', // @memo this wrong
           trailingIcon: 'size-[12px]',
@@ -249,6 +251,7 @@ export default () => {
           leading: 'px-1',
           trailing: 'px-1',
           leadingIcon: 'size-[14px]',
+          leadingAvatar: 'size-[14px]',
           itemLeadingAvatar: 'size-[14px]',
           itemLeadingAvatarSize: '3xs', // @memo this wrong
           trailingIcon: 'size-[14px]',
