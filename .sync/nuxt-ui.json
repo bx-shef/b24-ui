@@ -4962,8 +4962,8 @@
       "summary": "fix(module): обнаруживать компоненты в пакетах, макетах и Nuxt Content"
     },
     "d62558377155bc117141d0a628453f8c01ca5fd0": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 881,
+      "b24ui_sha": "bef2b6eb9abd3773fab82535427f387f68d5d681",
       "decision": "port",
       "summary": "fix(Tabs): использовать слот indicator до измерения вкладки"
     }
