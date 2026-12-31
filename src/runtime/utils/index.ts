@@ -495,7 +495,7 @@ export function resolveIcon(name?: string | null): IconComponent | undefined {
 }
 
 /**
- * Resolves a `tailwind-variants` slot object into plain class strings,
+ * Resolves a variant engine slot object into plain class strings,
  * threading the caller's per-slot `b24ui` overrides through each slot function.
  *
  * What turns `b24ui.base({ class: … })` into something a template can bind.

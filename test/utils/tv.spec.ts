@@ -1,4 +1,5 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, expectTypeOf } from 'vitest'
+import type { VariantProps } from '../../src/runtime/types/tv'
 import { tv } from '../../src/runtime/utils/tv'
 
 // Cast to a permissive local signature: the strongly-typed `tv` is what
@@ -226,8 +227,8 @@ describe('tv slot memoization', () => {
   it('caches a slot whose chain resolves to no classes', () => {
     // `tv` returns `undefined` for such a slot rather than `''`, so it can't
     // double as the "not cached yet" sentinel (`navigation-menu` has two).
-    const ui = tvt({ extend: tvt({ slots: { base: '' }, variants: { active: { true: {}, false: {} } } }) })()
-    const [props, counter] = countingProps(true)
+    const ui = tvt({ extend: tvt({ slots: { base: '' }, variants: { active: { true: { base: 'font-bold' }, false: {} } } }) })()
+    const [props, counter] = countingProps(false)
 
     expect(ui.base(props)).toBeUndefined()
     const miss = counter.reads
@@ -468,5 +469,205 @@ describe('tv factory memoization', () => {
   it('does not key configs carrying inherited enumerable props as plain ones', () => {
     expect(tvt({ extend: theme, variants: {} })().base()).not.toContain('p-4')
     expect(tvt({ extend: theme, variants: Object.create({ color: { primary: { base: 'p-4' } } }) })().base()).toContain('p-4')
+  })
+})
+
+describe('tv variant merging', () => {
+  const theme = {
+    slots: { base: 'inline-flex', label: 'truncate' },
+    variants: {
+      size: {
+        md: { base: 'text-base', label: 'leading-5' }
+      }
+    },
+    defaultVariants: { size: 'md' }
+  }
+
+  it('reads a plain override over a per-slot value as its `base`', () => {
+    // `app.config.b24ui.<c>.variants.size.md = 'text-lg'` over a theme's
+    // `{ base, label }` used to resolve to `"[object Object] text-lg"`.
+    const ui = tvt({ extend: theme, variants: { size: { md: 'text-lg' } } })()
+    expect(ui.base()).toBe('inline-flex text-lg')
+    expect(ui.label()).toBe('truncate leading-5')
+  })
+
+  it('reads an array override over a per-slot value as its `base`', () => {
+    // The array form used to leak the per-slot object's keys as classes.
+    const ui = tvt({ extend: theme, variants: { size: { md: ['text-lg'] } } })()
+    expect(ui.base()).toBe('inline-flex text-lg')
+    expect(ui.base()).not.toContain('label')
+  })
+
+  it('merges two per-slot values slot by slot', () => {
+    const ui = tvt({ extend: theme, variants: { size: { md: { label: 'font-medium' } } } })()
+    expect(ui.base()).toBe('inline-flex text-base')
+    expect(ui.label()).toBe('truncate leading-5 font-medium')
+  })
+
+  it('applies an array variant value to `base` in a slotted theme', () => {
+    const ui = tvt({ extend: { slots: { base: 'x', label: 'y' }, variants: { size: { sm: ['text-sm', 'p-1'] } } } })({ size: 'sm' })
+    expect(ui.base()).toBe('x text-sm p-1')
+    expect(ui.label()).toBe('y')
+  })
+
+  it('resolves a per-slot value in a slotless theme through `base`', () => {
+    const tvBase = tv as unknown as (config?: any) => (props?: any) => string | undefined
+    const ui = tvBase({ extend: { base: 'x', variants: { size: { md: { base: 'text-md' } } }, defaultVariants: { size: 'md' } } })
+    expect(ui()).toBe('x text-md')
+    // A value that names no `base` contributes nothing rather than its key.
+    expect(tvBase({ extend: { base: 'x', variants: { size: { md: { label: 'text-md' } } }, defaultVariants: { size: 'md' } } })()).toBe('x')
+  })
+
+  it('still matches compound variants on a slotless theme without variants', () => {
+    const tvBase = tv as unknown as (config?: any) => (props?: any) => string | undefined
+    const ui = tvBase({ extend: { base: 'x', compoundVariants: [{ class: 'always' }] } })
+    expect(ui()).toBe('x always')
+  })
+})
+
+// Inference is the half the snapshot suite can't prove: it breaks in user-land
+// (`app.config.b24ui` autocomplete, `ComponentConfig`-derived props) rather than in
+// CI. These assertions are checked by `vue-tsc`, not at runtime, so they use the
+// strongly-typed `tv` rather than `tvt`.
+const button = {
+  slots: {
+    base: 'inline-flex rounded-md',
+    label: 'truncate'
+  },
+  variants: {
+    size: {
+      sm: { base: 'text-sm' },
+      md: { base: 'text-base' }
+    },
+    block: {
+      true: { base: 'w-full' }
+    }
+  },
+  compoundVariants: [{ size: 'sm' as const, block: true, class: { base: 'gap-1' } }],
+  defaultVariants: { size: 'md' as const }
+}
+
+describe('tv types', () => {
+  it('returns one function per slot', () => {
+    const ui = tv({ extend: tv(button) })()
+
+    expectTypeOf(ui.base()).toEqualTypeOf<string>()
+    expectTypeOf(ui.label()).toEqualTypeOf<string>()
+    // @ts-expect-error a slot the theme doesn't declare
+    expectTypeOf(ui.trailing).toBeNever()
+  })
+
+  it('returns a string for a theme with no slots', () => {
+    const ui = tv({ extend: { base: 'w-full mx-auto' } })()
+
+    expectTypeOf(ui).toEqualTypeOf<string>()
+  })
+
+  it('keeps both sides of an extend chain callable', () => {
+    const ui = tv({ extend: tv(button), slots: { icon: 'size-5' } })()
+
+    expectTypeOf(ui.base()).toEqualTypeOf<string>()
+    expectTypeOf(ui.icon()).toEqualTypeOf<string>()
+  })
+
+  it('keeps the slots when app config overrides are spread in', () => {
+    const appConfig = { slots: { base: 'shadow-sm' } }
+    const ui = tv({ extend: tv(button), ...appConfig })()
+
+    expectTypeOf(ui.base()).toEqualTypeOf<string>()
+    expectTypeOf(ui.label()).toEqualTypeOf<string>()
+  })
+
+  it('types invocation props from the declared variants', () => {
+    const component = tv({ extend: tv(button) })
+
+    component({ size: 'sm' })
+    // a variant keyed `true` reads as a boolean
+    component({ block: true })
+    // @ts-expect-error `lg` is not a declared size
+    component({ size: 'lg' })
+    // @ts-expect-error a prop no variant declares
+    component({ sizee: 'sm' })
+    // classes, and a replacer, at any depth
+    component({ class: ['p-2', () => 'block'] })
+  })
+
+  it('keeps slot functions for a theme typed with optional slots', () => {
+    const loose: { slots?: Record<string, string>, variants?: Record<string, Record<string, { base?: string }>> } = button
+    const ui = tv({ extend: loose })()
+
+    expectTypeOf(ui).not.toEqualTypeOf<string>()
+  })
+
+  it('derives the variant props of a built component', () => {
+    const component = tv(button)
+
+    expectTypeOf(component).parameter(0).exclude<undefined>().omit<'class'>().toEqualTypeOf<VariantProps<typeof component>>()
+    expectTypeOf<VariantProps<typeof component>>().toEqualTypeOf<{ size?: 'sm' | 'md', block?: boolean }>()
+  })
+
+  it('checks defaultVariants against the declared variants', () => {
+    tv({ extend: tv(button), defaultVariants: { size: 'sm', block: false } })
+    // @ts-expect-error `lg` is not a declared size
+    tv({ extend: tv(button), defaultVariants: { size: 'lg' } })
+  })
+
+  it('accepts one value or several in compoundVariants', () => {
+    tv({
+      extend: tv(button),
+      compoundVariants: [
+        { size: 'sm', class: { base: 'gap-1' } },
+        { size: ['sm', 'md'], block: true, class: { label: 'sr-only' } }
+      ]
+    })
+  })
+
+  it('carries the theme metadata that `extend` reads', () => {
+    const component = tv(button)
+
+    expectTypeOf(component.slots).toEqualTypeOf<typeof button.slots>()
+    expectTypeOf(component.variants).toEqualTypeOf<typeof button.variants>()
+  })
+})
+
+describe('tv extend joins', () => {
+  // A slotted theme on top of a slotless one: the extended `base` lands in the
+  // `base` slot, and the own classes come last so they win conflicts, like
+  // every other join. 3.2.2 dropped the extended base in this shape.
+  it('joins a slotless extended base into the `base` slot', () => {
+    const ui = tvt({ extend: { base: 'p-4 text-sm' }, slots: { base: 'p-2', label: 'truncate' } })()
+    expect(ui.base()).toBe('text-sm p-2')
+    expect(ui.label()).toBe('truncate')
+  })
+
+  it('joins a slotless extended base under a top-level own base too', () => {
+    const ui = tvt({ extend: { base: 'p-4 text-sm' }, base: 'p-2', slots: { label: 'truncate' } })()
+    expect(ui.base()).toBe('text-sm p-2')
+  })
+
+  it('hands a slotless extended base to a `slots.base` replacer', () => {
+    let received: string | undefined
+    tvt({ extend: { base: 'p-4' }, slots: { base: (defaults: string) => {
+      received = defaults
+      return 'block'
+    }, label: '' } })()
+    expect(received).toBe('p-4')
+  })
+
+  it('keeps a theme with only a base slotless when extending a slotless one', () => {
+    const tvBase = tv as unknown as (config?: any) => (props?: any) => string | undefined
+    expect(tvBase({ extend: { base: 'p-4' }, base: 'p-2' })()).toBe('p-2')
+  })
+})
+
+describe('Air class groups', () => {
+  it.each([
+    ['style-filled-success', 'style-filled-alert'],
+    ['edge-light', 'edge-dark'],
+    ['style-blurred-bg', 'style-transparent-bg']
+  ])('replaces %s without dropping unrelated classes', (initial, replacement) => {
+    const ui = tvt({ slots: { base: 'flex ' + initial } })()
+    expect(ui.base({ class: replacement })).toBe('flex ' + replacement)
+    expect(ui.base()).toBe('flex ' + initial)
   })
 })

@@ -22,10 +22,11 @@ import ComponentImportPlugin from './plugins/components'
 import Bitrix24EnvironmentPlugin from './plugins/bitrix24-environment'
 import AutoImportPlugin from './plugins/auto-import'
 
-import type { TVConfig } from './runtime/types/tv'
+import type { TVConfig, TVMergeConfig } from './runtime/types/tv'
 import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
 
 type AppConfigB24UI = {
+  tv?: TVMergeConfig
   prefix?: string
 } & TVConfig<typeof b24ui>
 

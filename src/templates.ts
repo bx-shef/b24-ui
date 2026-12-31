@@ -359,12 +359,11 @@ ${themeBlocks}`
     dependsOn: [],
     getContents: () => {
       return `import * as b24ui from '#build/b24ui'
-import type { TVConfig, DeepRequired } from '#b24ui/types'
-import type { defaultConfig } from 'tailwind-variants'
+import type { TVConfig, TVMergeConfig, DeepRequired } from '#b24ui/types'
 
 type AppConfigUI = {
   prefix?: string
-  tv?: typeof defaultConfig
+  tv?: TVMergeConfig
 } & TVConfig<typeof b24ui>
 
 type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix'> & typeof b24ui

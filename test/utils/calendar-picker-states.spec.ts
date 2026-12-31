@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { tv } from 'tailwind-variants'
+import { tv } from '../../src/runtime/utils/tv'
 import theme from '../../src/theme/calendar'
 
 /**

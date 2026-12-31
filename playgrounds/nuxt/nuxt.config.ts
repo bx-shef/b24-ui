@@ -57,7 +57,6 @@ export default defineNuxtConfig({
         '@vueuse/core',
         'tailwindcss/colors',
         'vaul-vue',
-        'tailwind-variants',
         '@vueuse/integrations/useFuse',
         'ai',
         '@ai-sdk/vue',
