@@ -1,6 +1,4 @@
-import { reactive } from 'vue'
-import appConfig from '#build/app.config'
+import { hasInjectionContext, inject } from 'vue'
+import { appConfigKey, buildConfig } from '../app-config'
 
-const _appConfig = reactive(appConfig)
-
-export const useAppConfig = () => _appConfig
+export const useAppConfig = () => hasInjectionContext() ? inject(appConfigKey, buildConfig) : buildConfig

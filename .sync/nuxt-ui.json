@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "f80659a15c52adf35648b21702f2e4a57c2fda39",
+  "cursor": "c3242546b92aea55614b67a2f7636bfa0da0ae30",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5016,16 +5016,52 @@
       "summary": "test(ChatPrompt): локальные снимки учитывают высоту строки Air"
     },
     "e2214da916e8a9d1f8f259ffb2d87123f09f01f0": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 886,
+      "b24ui_sha": "b7da01fcef23c582501c49401cb471691a8315f4",
       "decision": "port",
       "summary": "feat(theme): шрифт и насыщенность заголовков Air"
     },
     "f80659a15c52adf35648b21702f2e4a57c2fda39": {
+      "pr": 886,
+      "b24ui_sha": "b7da01fcef23c582501c49401cb471691a8315f4",
+      "decision": "port",
+      "summary": "docs(useTour): использовать цвета Air в примере с подсветкой"
+    },
+    "49684e3a19a5b8da879c471b5a6d613fecda2f6d": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "docs(useTour): использовать цвета Air в примере с подсветкой"
+      "summary": "feat(vite): настройки темы на уровне приложения Vue"
+    },
+    "c22a7ffee4251c44f20f71d9ad737add417cc4df": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "docs(theme): отделить тему приложения от настроек блока"
+    },
+    "ef4df9397e345fba39f79110a8278a804e730385": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "skip",
+      "summary": "refactor(vite): сохранить совместимость с inertia"
+    },
+    "18052638c542c9854cf33866f5bf903e1e24a0e3": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "skip",
+      "summary": "refactor(module): сохранить совместимость с mdc"
+    },
+    "4c44b8ae129a5475211ba01ce6a1f724f47b3524": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "docs(vue): определить алиас типов темы в tsconfig.app"
+    },
+    "c3242546b92aea55614b67a2f7636bfa0da0ae30": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "skip",
+      "summary": "feat(Toaster): сохранить развёрнутые уведомления Air по умолчанию"
     }
   }
 }

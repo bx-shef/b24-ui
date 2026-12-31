@@ -33,10 +33,19 @@ type AppConfigB24UI = {
   prefix?: string
 } & TVConfig<typeof b24ui>
 
+/** Per-app Vue options. Prefix, merge settings and icons are resolved by Vite. */
+export interface Bitrix24UIPluginOptions {
+  b24ui?: Omit<AppConfigB24UI, 'icons' | 'prefix' | 'tv'> & { icons?: never, prefix?: never, tv?: never }
+  router?: (event: MouseEvent, context: { href: string, external: boolean, target?: string | null }) => void
+}
+
 export interface Bitrix24UIOptions extends Omit<ModuleOptions, 'colorMode' | 'content' | 'eslint'> {
   /** Whether to generate declaration files for auto-imported components. */
   dts?: boolean
+  /** Build-time defaults retained for existing Vite configurations. */
   b24ui?: AppConfigB24UI
+  /** Icon overrides shared by the apps in this build. */
+  icons?: ThemeIcons
   /**
    * Enable or disable `@vueuse/core` color-mode integration
    * @defaultValue `true`
@@ -95,9 +104,12 @@ export const Bitrix24UIPlugin = createUnplugin<Bitrix24UIOptions | undefined>((_
   options.theme = options.theme || {}
   options.theme.prefix = options.tailwindPrefix ?? options.theme.prefix
 
+  // A component is an atomic icon value. Never merge its setup/render
+  // functions with another component, or erase a default with undefined.
+  const icons = Object.fromEntries(Object.entries(options.icons ?? {}).filter(([, value]) => value != null))
   const appConfig = defu(
     {
-      b24ui: options.b24ui,
+      b24ui: options.icons ? { ...options.b24ui, icons: { ...options.b24ui?.icons, ...icons } } : options.b24ui,
       version: options.version,
       colorMode: options.colorMode,
       colorModeInitialValue: options.colorModeInitialValue,
