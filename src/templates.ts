@@ -62,6 +62,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
 
   let hasProse = false
   let hasContent = false
+  let externalFiles = new Set<string>()
   let previousDetectedComponents: Set<string> | undefined
 
   const isDev = process.argv.includes('--uiDev')
@@ -213,6 +214,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
       const pages = (list: NuxtPage[] = []): string[] => list.flatMap(page => [page.file, ...pages(page.children)]).filter((file): file is string => !!file)
       const files = [...(app?.components ?? []).map(component => component.filePath), ...pages(app?.pages)]
         .filter(file => !file.startsWith(runtimeDir!) && !layers.some(layer => file.startsWith(layer)))
+      externalFiles = new Set(files)
       detected = await detectUsedComponents([...layers, ...content], 'B24', resolve('./runtime/components'),
         Array.isArray(detection) ? detection : undefined, { prose: hasProse, files })
       const added = [...(detected ?? [])].filter(name => !previousDetectedComponents?.has(name))
@@ -264,7 +266,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     // With component detection, the sources depend on the contents of the layer files
     // `detectUsedComponents` scans. Otherwise only on options and which layers exist.
     dependsOn: detection && nuxt
-      ? ({ path }) => COMPONENT_DETECTION_WATCH_RE.test(path) && getLayerDirectories(nuxt).some(layer => path.startsWith(layer.app) || (hasProse && path.startsWith(join(layer.root, 'content') + '/')))
+      ? ({ path }) => COMPONENT_DETECTION_WATCH_RE.test(path) && (externalFiles.has(path) || getLayerDirectories(nuxt).some(layer => path.startsWith(layer.app) || (hasProse && path.startsWith(join(layer.root, 'content') + '/'))))
       : [],
     getContents: ({ app }) => generateSources(app)
   })

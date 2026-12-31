@@ -278,7 +278,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   snapshots are the tell: fourteen entries, seven in each of
   `test/components/__snapshots__/Card.spec.ts.snap` and its `-vue` counterpart.
 - **Generated CSS template is `b24ui.css`, never upstream's `ui.css`.** Since
-  nuxt/ui@6f1cdd8 the `experimental.componentDetection` refresh is not a
+  nuxt/ui@6f1cdd8 the `componentDetection` refresh is not a
   `builder:watch` hook filtering `updateTemplates` on a name any more: the CSS
   template declares `dependsOn` and Nuxt asks it whether a changed file
   concerns it (a layer's source file, per `COMPONENT_DETECTION_WATCH_RE`), and
@@ -290,7 +290,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   a new template must declare it. Guarded by `describe('regeneration on file
   changes')` in `test/utils/templates.spec.ts`, which runs the predicate Nuxt
   really calls against the templates really registered.
-  Only the Nuxt adapter regenerates on file changes; the Vue adapter (`src/plugins/templates.ts`) detects components once and never did. `dependsOn` needs Nuxt 4.6+ — on older Nuxt the dev update silently stops (no `nuxt` peer range, same as upstream).
+  The Vue adapter refreshes the CSS template via its Vite watcher on add, change and unlink. `dependsOn` needs Nuxt 4.6+ — on older Nuxt the dev update silently stops (no `nuxt` peer range, same as upstream).
 - **`ChatMessages.updateLastMessageHeight()` measures with
   `getBoundingClientRect()`, not `useElementBounding()`.** The function runs from
   the `status` watcher and a window `resize` handler, both outside any effect

@@ -154,7 +154,7 @@ export function useComponentProps<T extends object>(name: string, props: T, them
   const { defaults } = injectThemeContext()
   const appConfig = useThemeConfig() as { b24ui?: Record<string, any> }
   const isNested = name.includes('.')
-  if (import.meta.dev && import.meta.client && theme && !isNested) warnUndetected(name)
+  if ((import.meta.dev || import.meta.env?.DEV) && import.meta.client && typeof document !== 'undefined' && theme && !isNested) warnUndetected(name)
 
   return new Proxy(props, {
     get(target, prop, receiver) {

@@ -5,6 +5,7 @@ import { dirname, join, normalize, resolve } from 'pathe'
 import { globSync } from 'tinyglobby'
 import { kebabCase, pascalCase } from 'scule'
 import { resolvePathSync } from 'mlly'
+import { PACKAGE_NAMES } from './package-names'
 
 /**
  * Source extensions component detection scans.
@@ -123,6 +124,12 @@ async function buildComponentDependencyGraph(componentDir: string): Promise<Map<
         }
       }
 
+      // A local binding can omit the B24 prefix (FilterPanel -> FilterTrigger).
+      for (const match of content.matchAll(/['"](\.\.?\/[^'"]+\.vue)['"]/g)) {
+        const target = resolve(dirname(componentFile), match[1]!)
+        if (componentFiles.includes(target)) dependencies.add(nameOf(target))
+      }
+
       dependencyGraph.set(componentName, dependencies)
     } catch {
       // Ignore files that can't be read
@@ -207,11 +214,12 @@ export async function detectUsedComponents(
   prefix: string,
   componentDir: string,
   includeComponents?: string[],
-  { prose = false, files = [] }: {
+  { prose = false, files = [], warn = true }: {
     /** Prose components render from Markdown, which can't be traced, so what they render is always included. */
     prose?: boolean
     /** Files to scan besides the dirs, like components registered from elsewhere. */
     files?: string[]
+    warn?: boolean
   } = {}
 ): Promise<Set<string> | undefined> {
   const detectedComponents = new Set<string>()
@@ -237,6 +245,7 @@ export async function detectUsedComponents(
         detectedComponents.add(componentName)
       }
     }
+    for (const alias of PACKAGE_NAMES.slice(1)) content = content.replaceAll(alias + '/', PACKAGE_NAMES[0] + '/')
     for (const match of content.matchAll(IMPORT_PATTERN)) {
       detectedComponents.add(match[1] ? `Prose${match[2]}` : match[2]!)
     }
@@ -258,6 +267,7 @@ export async function detectUsedComponents(
 
     const appFiles = globSync([`**/*.{${COMPONENT_DETECTION_EXTENSIONS.join(',')}}`], {
       cwd: dir,
+      followSymbolicLinks: false,
       // `**/` prefixes so nested dirs are skipped too: the Vue integration
       // scans the whole Vite root, not just Nuxt layer `app/` directories.
       // Declaration files can't render components, and the generated
@@ -307,12 +317,13 @@ export async function detectUsedComponents(
   // fallback below (blanking every theme in the Vue integration), and so a
   // typo in `componentDetection: [...]` surfaces instead of silently doing
   // nothing.
-  const unknownComponents = includeComponents?.filter(component => !dependencyGraph.has(component))
-  if (unknownComponents?.length) {
+  const canonical = (name: string) => byThemeFile.get(kebabCase(name)) ?? name
+  const unknownComponents = includeComponents?.filter(component => !dependencyGraph.has(canonical(component)))
+  if (warn && unknownComponents?.length) {
     consola.warn(`Bitrix24 UI \`componentDetection\` includes unknown components: ${unknownComponents.join(', ')}`)
   }
 
-  const validComponents = Array.from(detectedComponents).filter(component => dependencyGraph.has(component))
+  const validComponents = Array.from(detectedComponents, canonical).filter(component => dependencyGraph.has(component))
   if (validComponents.length === 0) {
     return undefined
   }
