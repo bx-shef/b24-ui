@@ -31,6 +31,8 @@ export function inspect(root, file, source) {
   // Restrict slot expansion to library auto-imports in trusted projects.
   const shadowed = [descriptor.script, descriptor.scriptSetup].some(block =>
     block && (block.src || /\bB24(?:Modal|PageCard|Form|Button|App)\b/.test(block.content)))
+  const fieldShadowed = shadowed || [descriptor.script, descriptor.scriptSetup].some(block =>
+    block && /\bB24(?:Input|FormField)\b/.test(block.content))
   // Only these exact chains have a single, reviewed outlet. Never clear an
   // ancestor refusal when entering a nested component.
   function visit(node, inherited, top, scope) {
@@ -47,9 +49,35 @@ export function inspect(root, file, source) {
     if ((slot && !footer) || node.tag === 'slot') reason ||= 'slot'
     if (scope === 'modal' && !footer) reason ||= 'slot'
     if (scope === 'footer' && node.tag !== 'B24Button') reason ||= 'slot'
-    if (scope === 'form' && node.tag !== 'B24PageCard') reason ||= 'slot'
+    if (scope === 'form' && !['B24PageCard', 'B24FormField'].includes(node.tag)) reason ||= 'slot'
     if (scope === 'card' && node.tag !== 'B24Button') reason ||= 'slot'
     if (directives.some(d => ['once', 'memo', 'pre'].includes(d.name))) reason = 'unsupported'
+    // Two different source ranges, linked by the same real label/control pair.
+    // Never infer a placeholder from the current value of an input.
+    if (!reason && (!scope || scope === 'form') && !top && !fieldShadowed && node.tag === 'B24FormField' && node.children.length === 1) {
+      const input = node.children[0]
+      const safe = (el, allowed) => el.props.every(p => p.type === 6
+        ? allowed.includes(p.name)
+        : (el === input && p.name === 'model' && !p.arg) || (el === node && p.name === 'bind' && p.arg?.isStatic && p.arg.content === 'error'))
+      const literal = (el, attr) => el.props.find(p => p.type === 6 && p.name === attr)?.value
+      if (input.tag === 'B24Input' && !input.children.length && literal(node, 'label')?.content.trim()
+        && safe(node, ['label', 'name', 'required', 'class', 'error', 'description'])
+        && safe(input, ['class', 'placeholder', 'autocomplete', 'required'])) {
+        for (const [el, attribute] of [[node, 'label'], [input, 'placeholder']]) {
+          const value = literal(el, attribute)
+          if (!value || !/^(?:"[^"]*"|'[^']*')$/.test(value.loc.source)) continue
+          const offset = el.loc.start.offset
+          const id = prefix + token(prefix + revision + ':' + offset)
+          const result = {
+            status: 'selected', file, revision, attribute, scope: 'field',
+            ...(scope === 'form' ? { inForm: true } : {}),
+            start: value.loc.start.offset, end: value.loc.end.offset,
+            line: value.loc.start.line, column: value.loc.start.column
+          }
+          targets.push({ id, offset, result, label: value.content, tag: el.tag })
+        }
+      }
+    }
     if (node.tag === 'B24Button') {
       const labels = node.props.filter(p => p.type === 6 && p.name === 'label')
       const value = labels[0]?.value
@@ -113,8 +141,8 @@ export function sourcePicker(root = process.cwd(), isLocalListener) {
       const targets = inspect(root, file, source)
       if (!targets.length) return
       let code = source
-      for (const { offset, id, top } of targets.reverse()) {
-        const at = offset + '<B24Button'.length
+      for (const { offset, id, top, tag = 'B24Button' } of targets.reverse()) {
+        const at = offset + 1 + tag.length
         // A root component may inherit a label via fallthrough, even an identical one.
         const inherited = top ? ` :data-b24-pick-inherited="'label' in $attrs ? 'yes' : undefined"` : ''
         code = code.slice(0, at) + inherited + ' ' + marker + '="' + id + '"' + code.slice(at)
@@ -187,16 +215,49 @@ export function takeSelection(selection) {
   return context
 }
 
-export async function pickButton(page, { root = process.cwd(), timeout = 60000 } = {}) {
+// Check the relationship again before commit, including errors added since selection.
+export function fieldText(page, id, attribute, inForm) {
+  return page.locator('[data-b24-pick="' + id + '"]').evaluateAll((nodes, [attr, requireForm]) => {
+    if (nodes.length !== 1) return null
+    const el = nodes[0]
+    const field = attr === 'label' ? el : el.parentElement?.closest('[data-b24-pick]')
+    const inputs = field?.querySelectorAll('input')
+    const labels = field?.querySelectorAll('label')
+    if (inputs?.length !== 1 || labels.length !== 1) return null
+    if (requireForm && !field.closest('form')) return null
+    const [input] = inputs
+    const [label] = labels
+    const unique = element => element.id && document.querySelectorAll('#' + CSS.escape(element.id)).length === 1
+    if (!unique(input) || label.control !== input || input.labels.length !== 1 || !label.textContent.trim()
+      || input.hasAttribute('aria-label') || input.hasAttribute('aria-labelledby')
+      || input.closest('[hidden],[inert],[aria-hidden="true"]') || !input.getClientRects().length || !label.getClientRects().length) return null
+    const errors = field.querySelectorAll('[data-slot="error"]')
+    if (errors.length > 1 || (input.getAttribute('aria-invalid') === 'true') !== !!errors.length) return null
+    if (errors.length && (!unique(errors[0]) || !input.getAttribute('aria-describedby')?.split(/\s+/).includes(errors[0].id))) return null
+    if (attr === 'placeholder') return el === input ? input.getAttribute('placeholder') : null
+    return field === el ? label.textContent : null
+  }, [attribute, inForm])
+}
+
+export function pickButton(page, options) {
+  return pick(page, options, 'button')
+}
+
+export function pickField(page, attribute, options) {
+  if (!['label', 'placeholder'].includes(attribute)) return refused('unsupported')
+  return pick(page, options, attribute)
+}
+
+async function pick(page, { root = process.cwd(), timeout = 60000 } = {}, kind) {
   if (!session()) return refused('inactive')
   const url = new URL(page.url())
   if (!loopback.includes(url.hostname) || url.protocol !== 'http:') return refused('not-local')
-  const pick = await page.evaluate(({ marker, timeout, events }) => new Promise((resolve) => {
+  const pick = await page.evaluate(({ marker, timeout, events, kind }) => new Promise((resolve) => {
     const overlay = document.createElement('div')
     overlay.style.cssText = 'position:fixed;inset:0;cursor:crosshair;z-index:2147483647;background:transparent'
     overlay.setAttribute('role', 'status')
     const hint = document.createElement('span')
-    hint.textContent = 'Выберите кнопку · Esc — отмена'
+    hint.textContent = (kind === 'button' ? 'Выберите кнопку' : kind === 'label' ? 'Выберите подпись поля' : 'Выберите поле') + ' · Esc — отмена'
     hint.style.cssText = 'position:fixed;bottom:8px;left:8px;padding:6px;background:#111;color:white;font:14px sans-serif'
     const ring = document.createElement('span')
     ring.style.cssText = 'position:fixed;pointer-events:none;outline:3px solid #006ce0;outline-offset:3px;border-radius:8px'
@@ -206,6 +267,8 @@ export async function pickButton(page, { root = process.cwd(), timeout = 60000 }
     const controller = new AbortController()
     const actionAt = (event) => {
       const target = document.elementsFromPoint(event.clientX, event.clientY).find(node => !overlay.contains(node))
+      if (kind === 'placeholder') return target?.closest('input')
+      if (kind === 'label') return target?.closest('label')?.closest('[' + marker + ']')
       return target?.closest('button,a,[role="button"]')
     }
     overlay.addEventListener('pointermove', (event) => {
@@ -243,13 +306,19 @@ export async function pickButton(page, { root = process.cwd(), timeout = 60000 }
       window.addEventListener(type, intercept, { capture: true, signal: controller.signal })
     }
     window.dispatchEvent(new Event('b24-pick-ready'))
-  }), { marker, timeout, events })
+  }), { marker, timeout, events, kind })
   if (!pick.id) return refused(pick.reason)
-  const result = resolvePick(pick.id, root, pick.label ?? null)
+  if (kind !== 'button' && !pick.unique) return refused('multiple-instances')
+  if (typeof pick.id !== 'string' || !/^[a-f0-9]{128}$/.test(pick.id)) return refused('invalid')
+  const result = resolvePick(pick.id, root, kind === 'button' ? pick.label ?? null : undefined)
   if (result.status !== 'selected') return result
   if (!pick.unique) return refused('multiple-instances')
-  if (!await matchesOutlet(page, pick.id, result.scope)) return refused('outlet')
-  live.set(result, { root: realpathSync(root), page, id: pick.id, label: pick.label })
+  if (kind === 'button' && result.scope === 'field') return refused('wrong-target')
+  if (kind !== 'button' && (result.scope !== 'field' || result.attribute !== kind)) return refused('wrong-target')
+  const label = kind === 'button' ? pick.label : await fieldText(page, pick.id, kind, result.inForm)
+  if (kind !== 'button' && (label === null || resolvePick(pick.id, root, label).status !== 'selected')) return refused('field-mismatch')
+  if (kind === 'button' && !await matchesOutlet(page, pick.id, result.scope)) return refused('outlet')
+  live.set(result, { root: realpathSync(root), page, id: pick.id, label })
   return Object.freeze(result)
 }
 
