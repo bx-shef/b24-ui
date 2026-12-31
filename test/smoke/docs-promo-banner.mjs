@@ -22,8 +22,9 @@ try {
     isMobile: true
   })
   await page.route('**/api/ai/status', route => route.fulfill({ json: { enabled: true } }))
+  await page.addInitScript(() => localStorage.setItem('banner-promo-modal-release', 'true'))
   await page.goto(new URL('/docs/components/button/', site).href)
-  const banner = page.locator('[data-banner-id="banner-promo-modal-release"]')
+  const banner = page.locator('[data-banner-id="banner-filter-release"]')
   const link = banner.getByRole('link', { name: 'Попробовать' })
   await link.waitFor()
   const header = page.locator('header').filter({ has: page.locator('[data-slot="toggle"]') }).first()
@@ -42,6 +43,7 @@ try {
   const version = header.getByText(/^v\d+\.\d+\.\d+/).first()
   for (const width of [320, 375, 390]) {
     await page.setViewportSize({ width, height: 640 })
+    assert.match(await title.textContent(), /Фильтр и поиск$/)
     assert.ok(await title.evaluate(el => el.scrollWidth <= el.clientWidth), 'Заголовок обрезан')
     const icon = await banner.locator('[data-slot="icon"]').boundingBox()
     const menu = await toggle.boundingBox()
@@ -66,7 +68,25 @@ try {
 
   const target = await link.boundingBox()
   await page.touchscreen.tap(target.x + target.width / 2, target.y + target.height / 2 - 21)
-  await page.waitForURL(new URL('/#promo-modal', site).href)
+  const waitForSection = selector => page.waitForFunction((selector) => {
+    const top = document.querySelector(selector)?.getBoundingClientRect().top
+    return top >= 0 && top < innerHeight
+  }, selector)
+  const filterUrl = new URL('/#filter', site).href
+  await page.waitForURL(filterUrl)
+  await waitForSection('#filter')
+  assert.equal(await page.locator('#filter a').getAttribute('href'), '/docs/components/filter/#demo')
+  const demo = page.frameLocator('#filter iframe')
+  await demo.getByText('Сделка 2', { exact: true }).waitFor()
+  await demo.locator('[data-compact] button').tap()
+  await demo.getByRole('button', { name: 'Найти', exact: true }).waitFor()
+  await page.keyboard.press('Escape')
+
+  await page.goto(new URL('/#promo-modal', site).href)
+  await waitForSection('#promo-modal')
+  await link.click()
+  await page.waitForURL(filterUrl)
+  await waitForSection('#filter')
 } finally {
   await browser.close()
 }
