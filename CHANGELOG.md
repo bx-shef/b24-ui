@@ -1,5 +1,46 @@
 # Changelog
 
+## [3.3.0](https://github.com/bx-shef/b24-ui/compare/v3.2.0...v3.3.0) (2026-12-31)
+
+
+### Новое
+
+* **Chat:** add approval, conversation search and copying with streaming and funnel examples ([#829](https://github.com/bx-shef/b24-ui/issues/829)) ([a33675d](https://github.com/bx-shef/b24-ui/commit/a33675df5897208b62f418570b6fdc991d808851))
+* **Chat:** add ChatAsk for interactive clarification questions ([#827](https://github.com/bx-shef/b24-ui/issues/827)) ([0ef50e0](https://github.com/bx-shef/b24-ui/commit/0ef50e08fb3d90aa083386f0f3bec1128f6c588c))
+* **Chat:** add ChatTurn and ChatPending for assistant progress ([#825](https://github.com/bx-shef/b24-ui/issues/825)) ([22e0a7b](https://github.com/bx-shef/b24-ui/commit/22e0a7b0c6843c0f37e2fcc989d5878c07dce3d4))
+* **DatasetSelector:** смена источника и проверка совместимости ([#597](https://github.com/bx-shef/b24-ui/issues/597)) ([#788](https://github.com/bx-shef/b24-ui/issues/788)) ([59b53eb](https://github.com/bx-shef/b24-ui/commit/59b53eb915fbf09a374f6087f673636bce7329c4))
+* **EntitySelector:** выбор связанных сущностей ([#596](https://github.com/bx-shef/b24-ui/issues/596)) ([#785](https://github.com/bx-shef/b24-ui/issues/785)) ([81fbed2](https://github.com/bx-shef/b24-ui/commit/81fbed28f661828de3e21250bc513a410632aa9a))
+* **FieldCatalogDialog:** каталог полей фильтра и колонок ([#591](https://github.com/bx-shef/b24-ui/issues/591)) ([#782](https://github.com/bx-shef/b24-ui/issues/782)) ([a799c4c](https://github.com/bx-shef/b24-ui/commit/a799c4c02184f70eb3a37e16e04165d85afbec25))
+* **FilterField:** редакторы полей и проверка операторов ([#594](https://github.com/bx-shef/b24-ui/issues/594)) ([#786](https://github.com/bx-shef/b24-ui/issues/786)) ([de802f8](https://github.com/bx-shef/b24-ui/commit/de802f8e5458a12a5f56b8f505b92aeda199bf2b))
+* **FilterPanel:** черновик условий и применение фильтра ([#593](https://github.com/bx-shef/b24-ui/issues/593)) ([#784](https://github.com/bx-shef/b24-ui/issues/784)) ([bbc3ada](https://github.com/bx-shef/b24-ui/commit/bbc3ada0e157102050731dc62842c9fd0f524e37))
+* **FilterTrigger:** поиск и токены применённого фильтра ([#592](https://github.com/bx-shef/b24-ui/issues/592)) ([#783](https://github.com/bx-shef/b24-ui/issues/783)) ([a2fa16a](https://github.com/bx-shef/b24-ui/commit/a2fa16ae0a013911c363ae760f03ffb785f5fd7d))
+* **Filter:** собрать фильтр, пресеты и выбор источника с B24Table ([#583](https://github.com/bx-shef/b24-ui/issues/583)) ([#789](https://github.com/bx-shef/b24-ui/issues/789)) ([15a233e](https://github.com/bx-shef/b24-ui/commit/15a233eab0d05d04eb8f7cacb251f205b307140b))
+* **MCP:** перенести проектирование Air в MCP и Skills и убрать AI из Play ([#769](https://github.com/bx-shef/b24-ui/issues/769)) ([c357640](https://github.com/bx-shef/b24-ui/commit/c357640e1530480032de1eeab42b895959581b81))
+* **PresetList:** сохранение и изоляция пресетов ([#595](https://github.com/bx-shef/b24-ui/issues/595)) ([#787](https://github.com/bx-shef/b24-ui/issues/787)) ([56631bc](https://github.com/bx-shef/b24-ui/commit/56631bc1921e4545f81d433844d217fa4b6fd8bd))
+* **PromoModal:** add a compact error result with a static illustration ([#836](https://github.com/bx-shef/b24-ui/issues/836)) ([8e151e5](https://github.com/bx-shef/b24-ui/commit/8e151e5f62d32a9c6fdd605bd1adc5963a052ce4))
+* **PromoModal:** настроить иллюстрацию и закрепить действия при прокрутке ([#765](https://github.com/bx-shef/b24-ui/issues/765)) ([201777b](https://github.com/bx-shef/b24-ui/commit/201777b9674b49475d3c5a69076e41d2ae24bae4)), closes [#435](https://github.com/bx-shef/b24-ui/issues/435)
+* **Table:** схема фильтра и загрузка данных B24Table ([#590](https://github.com/bx-shef/b24-ui/issues/590)) ([#781](https://github.com/bx-shef/b24-ui/issues/781)) ([cf8310a](https://github.com/bx-shef/b24-ui/commit/cf8310a7bc4eb1babade17a9ba3d86e9daa667d4))
+
+
+### Исправления
+
+* **components:** восстановить фокус формы и доступность списков и шапки ([#790](https://github.com/bx-shef/b24-ui/issues/790)) ([3631e31](https://github.com/bx-shef/b24-ui/commit/3631e31feb62007e3ef02a30a8fb63c4175d8972))
+* **CopyButton:** добавить резервное копирование при отказе Clipboard API ([#850](https://github.com/bx-shef/b24-ui/issues/850)) ([a63361d](https://github.com/bx-shef/b24-ui/commit/a63361d04584c654149bbe236dcb2b7b698ec542))
+* **deps:** bump glob from 14.0.6 to 14.0.9 ([#856](https://github.com/bx-shef/b24-ui/issues/856)) ([6b3f49a](https://github.com/bx-shef/b24-ui/commit/6b3f49ad63943dfa3aa335e47120cab2701d5e77))
+* **deps:** bump node-forge from 1.4.4 to 1.5.0 ([#802](https://github.com/bx-shef/b24-ui/issues/802)) ([ef44d32](https://github.com/bx-shef/b24-ui/commit/ef44d32280b93782beb5aeaf7968cbdd9b1c1bf9))
+* **deps:** bump tar from 8.0.5 to 8.2.3 ([#831](https://github.com/bx-shef/b24-ui/issues/831)) ([6ec6d59](https://github.com/bx-shef/b24-ui/commit/6ec6d590ac6b51408b48045d4a09d81c659c24cb))
+* **deps:** raise minimatch floor for GHSA-p9q2-3w37-w9wr ([#834](https://github.com/bx-shef/b24-ui/issues/834)) ([00a79bf](https://github.com/bx-shef/b24-ui/commit/00a79bfbb673d6feff54804dcf16605104c26a88))
+* **deps:** обновить ws до 8.23.4 и js-yaml до 4.3.3 ([#853](https://github.com/bx-shef/b24-ui/issues/853)) ([8c966af](https://github.com/bx-shef/b24-ui/commit/8c966aff3c64d3d235077844c19da83ea613cc6a))
+* **deps:** синхронизировать MCP иконок с каталогом 0.7.2 ([#771](https://github.com/bx-shef/b24-ui/issues/771)) ([84d4096](https://github.com/bx-shef/b24-ui/commit/84d409683d6d1bbaf3c8bc521c74fbf2d20f2ab2))
+* **PageSection:** сблизить заголовок и описание и выровнять интервалы секций и статьи ([#775](https://github.com/bx-shef/b24-ui/issues/775)) ([57662eb](https://github.com/bx-shef/b24-ui/commit/57662eb78782caf4934c896aca180e84386389d7)), closes [#314](https://github.com/bx-shef/b24-ui/issues/314)
+* **Play:** открывать ссылки сразу и убрать папку из шапки ([#796](https://github.com/bx-shef/b24-ui/issues/796)) ([ae49e47](https://github.com/bx-shef/b24-ui/commit/ae49e4783b108f69c7d136da760b2fef4c60e8d6))
+* **PromoModal:** исключить пустую область при прокрутке шторки ([#857](https://github.com/bx-shef/b24-ui/issues/857)) ([62447b5](https://github.com/bx-shef/b24-ui/commit/62447b5422d670a5991bfc320e0e6cf21f654e9f)), closes [#855](https://github.com/bx-shef/b24-ui/issues/855)
+
+
+### Документация
+
+* **showcase:** закрепить правила подачи решений на Б24 UI через PR ([#779](https://github.com/bx-shef/b24-ui/issues/779)) ([675b033](https://github.com/bx-shef/b24-ui/commit/675b0333096dc1c58942d2eb91880f09f4d3a56c))
+
 ## [3.2.0](https://github.com/bx-shef/b24-ui/compare/v3.1.0...v3.2.0) (2026-12-26)
 
 
