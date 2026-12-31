@@ -43,7 +43,7 @@ exports[`ChangelogVersion > renders with as object correctly 1`] = `
   <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
     <div data-slot="header" class="">
       <!--v-if-->
-      <h3 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
+      <h3 data-slot="title" class="b24ui-heading relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)">
         <!--v-if-->Title
       </h3>
       <!--v-if-->
@@ -388,7 +388,7 @@ exports[`ChangelogVersion > renders with title correctly 1`] = `
   <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
     <div data-slot="header" class="">
       <!--v-if-->
-      <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
+      <h2 data-slot="title" class="b24ui-heading relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)">
         <!--v-if-->Title
       </h2>
       <!--v-if-->
@@ -410,7 +410,7 @@ exports[`ChangelogVersion > renders with title slot correctly 1`] = `
   <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
     <div data-slot="header" class="">
       <!--v-if-->
-      <h2 data-slot="title" class="relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">
+      <h2 data-slot="title" class="b24ui-heading relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)">
         <!--v-if-->Title slot
       </h2>
       <!--v-if-->

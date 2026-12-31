@@ -14,7 +14,7 @@ export default defineTheme({
     header: 'flex flex-col text-center',
     leading: 'mb-2',
     leadingIcon: 'size-8 shrink-0 inline-block text-(--ui-color-design-plain-content-icon)',
-    title: 'text-(length:--ui-font-size-2xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-label',
+    title: 'b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label',
     description: 'mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-description',
     body: 'gap-y-6 flex flex-col',
     providers: 'space-y-3',

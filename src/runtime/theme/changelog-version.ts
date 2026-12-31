@@ -29,7 +29,7 @@ export default defineTheme({
     meta: 'flex items-center gap-3 mb-2',
     date: 'text-(length:--ui-font-size-md)/6 text-(--ui-color-design-outline-content-secondary) truncate',
     badge: '',
-    title: 'relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)',
+    title: 'b24ui-heading relative text-(length:--ui-font-size-3xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)',
     description: 'text-(length:--ui-font-size-xl)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary) mt-1',
     imageWrapper: 'relative overflow-hidden rounded-lg aspect-[16/9] mt-5 group/changelog-version-image',
     image: 'object-cover object-top w-full h-full',

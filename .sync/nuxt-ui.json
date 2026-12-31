@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "4b479aaf988e011589084aa57e9f0552a3d18d65",
+  "cursor": "f80659a15c52adf35648b21702f2e4a57c2fda39",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4980,40 +4980,52 @@
       "summary": "feat(theme): настраиваемый фон всплывающих элементов Air"
     },
     "de002f81e64af335203407e1ae65635e40f58acd": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 885,
+      "b24ui_sha": "bec4a9552a527fb49be0bc363d68f197f71dbf67",
       "decision": "port",
       "summary": "fix(CommandPalette): отвести место кнопкам фильтра"
     },
     "9a0bfa14f9b4be38acca8e30fa6d8ca43575378b": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 885,
+      "b24ui_sha": "bec4a9552a527fb49be0bc363d68f197f71dbf67",
       "decision": "port",
       "summary": "fix(Textarea): центрировать слоты относительно первой строки"
     },
     "59e670fc9c3a3ef849c558c5a6aa8533a4294dea": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 885,
+      "b24ui_sha": "bec4a9552a527fb49be0bc363d68f197f71dbf67",
       "decision": "port",
       "summary": "fix(InputDate): выделить место кнопкам по краям поля"
     },
     "65237998695c27823479c1aab4fcad8c1d98be51": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 885,
+      "b24ui_sha": "bec4a9552a527fb49be0bc363d68f197f71dbf67",
       "decision": "port",
       "summary": "docs(FooterColumns): согласовать высоту поля и кнопки подписки"
     },
     "ecd18aa3c48ec63d72f9214c9443aa93471d1b55": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 885,
+      "b24ui_sha": "bec4a9552a527fb49be0bc363d68f197f71dbf67",
       "decision": "n/a",
       "summary": "docs(theme): студия оттенков отсутствует в Bitrix24 UI"
     },
     "4b479aaf988e011589084aa57e9f0552a3d18d65": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 885,
+      "b24ui_sha": "bec4a9552a527fb49be0bc363d68f197f71dbf67",
       "decision": "no-op",
       "summary": "test(ChatPrompt): локальные снимки учитывают высоту строки Air"
+    },
+    "e2214da916e8a9d1f8f259ffb2d87123f09f01f0": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "feat(theme): шрифт и насыщенность заголовков Air"
+    },
+    "f80659a15c52adf35648b21702f2e4a57c2fda39": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "docs(useTour): использовать цвета Air в примере с подсветкой"
     }
   }
 }

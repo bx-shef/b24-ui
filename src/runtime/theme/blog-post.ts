@@ -31,7 +31,7 @@ export default defineTheme({
     body: 'min-w-0 flex-1 flex flex-col',
     footer: '',
     image: 'object-cover object-top w-full h-full',
-    title: 'text-(length:--ui-font-size-3xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)',
+    title: 'b24ui-heading text-(length:--ui-font-size-3xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)',
     description: 'mt-1 text-(length:--ui-font-size-xl)/[normal] text-pretty',
     authors: 'pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5',
     avatar: '',

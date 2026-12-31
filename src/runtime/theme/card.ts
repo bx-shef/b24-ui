@@ -13,8 +13,8 @@ export default defineTheme({
     ].join(' '),
     header: '',
     title: [
-      'font-[family-name:var(--ui-font-family-primary)]',
-      'font-(--ui-font-weight-semi-bold)',
+      'font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))]',
+      'font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))]',
       'mb-0',
       'text-pretty',
       'text-(length:--ui-font-size-2xl)/[normal]'

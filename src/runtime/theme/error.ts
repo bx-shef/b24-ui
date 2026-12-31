@@ -12,7 +12,7 @@ export default defineTheme({
     leadingAvatar: 'shrink-0',
     leadingAvatarSize: 'lg',
     statusCode: 'text-(length:--ui-font-size-sm) font-(--ui-font-weight-semi-bold) text-legend',
-    statusMessage: 'mt-2 text-(length:--ui-font-size-4xl)/(--ui-font-line-height-md) sm:text-(length:--ui-font-size-5xl)/(--ui-font-line-height-md) font-(--ui-font-weight-bold) text-label text-balance',
+    statusMessage: 'b24ui-heading mt-2 text-(length:--ui-font-size-4xl)/(--ui-font-line-height-md) sm:text-(length:--ui-font-size-5xl)/(--ui-font-line-height-md) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label text-balance',
     message: 'mt-4 text-(length:--ui-font-size-2xl)/(--ui-font-line-height-md) text-description text-balance',
     links: 'mt-8 flex items-center justify-center gap-6'
   }

@@ -13,7 +13,7 @@ export default defineTheme({
     leading: 'flex items-center mb-6',
     leadingIcon: 'size-10 shrink-0 text-(--ui-color-accent-main-primary)',
     headline: 'mb-3',
-    title: 'text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label',
+    title: 'b24ui-heading text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label',
     description: 'text-(length:--ui-font-size-md) sm:text-(length:--ui-font-size-lg) text-description',
     body: 'mt-8',
     features: 'grid',

@@ -39,24 +39,24 @@ const tour = useTour([
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div ref="dashboard" class="p-4 rounded-lg border border-default bg-elevated/50">
-        <p class="font-medium text-base">
+      <div ref="dashboard" class="p-4 rounded-lg border border-default bg-(--ui-color-bg-content-secondary)">
+        <p class="font-medium text-base text-(--ui-color-base-1)">
           Дашборд
         </p>
         <p class="text-sm text-muted">
           Обзор вашего рабочего пространства.
         </p>
       </div>
-      <div ref="profile" class="p-4 rounded-lg border border-default bg-elevated/50">
-        <p class="font-medium text-base">
+      <div ref="profile" class="p-4 rounded-lg border border-default bg-(--ui-color-bg-content-secondary)">
+        <p class="font-medium text-base text-(--ui-color-base-1)">
           Профиль
         </p>
         <p class="text-sm text-muted">
           Управление аккаунтом.
         </p>
       </div>
-      <div ref="settings" class="p-4 rounded-lg border border-default bg-elevated/50">
-        <p class="font-medium text-base">
+      <div ref="settings" class="p-4 rounded-lg border border-default bg-(--ui-color-bg-content-secondary)">
+        <p class="font-medium text-base text-(--ui-color-base-1)">
           Настройки
         </p>
         <p class="text-sm text-muted">
@@ -78,7 +78,7 @@ const tour = useTour([
       <template #content>
         <div class="p-4 max-w-xs space-y-2">
           <div class="flex items-center justify-between gap-4">
-            <p class="font-semibold text-base">
+            <p class="font-semibold text-base text-(--ui-color-base-1)">
               {{ tour.current.value?.title }}
             </p>
             <span class="text-xs text-muted tabular-nums">

@@ -30,7 +30,7 @@ export default defineTheme({
     tier: 'p-6 text-start font-(--ui-font-weight-normal) align-top h-full',
     tierWrapper: 'flex flex-col md:h-full',
     tierTitleWrapper: 'flex items-center gap-3',
-    tierTitle: 'text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)',
+    tierTitle: 'b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)',
     tierDescription: 'text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1',
     tierBadge: 'truncate',
     tierPriceWrapper: 'flex items-center gap-1 mt-4',

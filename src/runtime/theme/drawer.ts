@@ -20,9 +20,9 @@ export default defineTheme({
     header: 'shrink-0 flex items-center gap-1.5 min-h-8',
     wrapper: 'min-w-0 flex-1',
     title: [
-      'font-[family-name:var(--ui-font-family-primary)]',
+      'font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))]',
       'text-label',
-      'font-(--ui-font-weight-medium)',
+      'font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))]',
       'mb-0',
       'text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)'
     ].join(' '),

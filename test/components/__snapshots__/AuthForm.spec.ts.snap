@@ -61,7 +61,7 @@ exports[`AuthForm > renders with as object correctly 1`] = `
 "<section data-slot="root" class="w-full space-y-6">
   <div data-slot="header" class="flex flex-col text-center">
     <!--v-if-->
-    <h3 data-slot="title" class="text-(length:--ui-font-size-2xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-label">Title</h3>
+    <h3 data-slot="title" class="b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title</h3>
     <!--v-if-->
   </div>
   <div data-slot="body" class="gap-y-6 flex flex-col">
@@ -122,7 +122,7 @@ exports[`AuthForm > renders with b24ui correctly 1`] = `
 "<div data-slot="root" class="w-full space-y-6">
   <div data-slot="header" class="flex flex-col text-center">
     <!--v-if-->
-    <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-label text-2xl">Title</div>
+    <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label text-2xl">Title</div>
     <!--v-if-->
   </div>
   <div data-slot="body" class="gap-y-6 flex flex-col">
@@ -1079,7 +1079,7 @@ exports[`AuthForm > renders with title correctly 1`] = `
 "<div data-slot="root" class="w-full space-y-6">
   <div data-slot="header" class="flex flex-col text-center">
     <!--v-if-->
-    <div data-slot="title" class="text-(length:--ui-font-size-2xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-label">Title</div>
+    <div data-slot="title" class="b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title</div>
     <!--v-if-->
   </div>
   <div data-slot="body" class="gap-y-6 flex flex-col">
@@ -1140,7 +1140,7 @@ exports[`AuthForm > renders with title slot correctly 1`] = `
 "<div data-slot="root" class="w-full space-y-6">
   <div data-slot="header" class="flex flex-col text-center">
     <!--v-if-->
-    <div data-slot="title" class="text-(length:--ui-font-size-2xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold) text-label">Title slot</div>
+    <div data-slot="title" class="b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title slot</div>
     <!--v-if-->
   </div>
   <div data-slot="body" class="gap-y-6 flex flex-col">

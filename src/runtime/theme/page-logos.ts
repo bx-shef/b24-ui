@@ -10,7 +10,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'relative overflow-hidden',
-    title: 'text-(length:--ui-font-size-2xl)/[normal] text-center font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)',
+    title: 'b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-center font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)',
     logos: 'mt-10',
     logo: 'size-10 shrink-0'
   },
