@@ -4788,50 +4788,50 @@
       "summary": "feat(theme): support Air button control tokens and square navigation links"
     },
     "6f0491ae744cb2c6a9e28b88d1645ca45fa08110": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "n/a",
       "summary": "chore(sync): retain Bitrix24 migration instructions"
     },
     "3d43d14b606adbda86084a3cde6e68e01cd342c9": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "port",
       "summary": "docs(theme): show all compound variants"
     },
     "827b42857c0386ba8a8a836fc60782e88e35cb8c": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "no-op",
       "summary": "chore(sync): verify default menu item colors in Air"
     },
     "73e54d31a1d791fb86218b299067e0957a663f05": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "no-op",
       "summary": "chore(sync): verify loading indicator ownership in Air"
     },
     "355fe336e8769780f13bd08cf184d89cee1d4462": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "no-op",
       "summary": "chore(sync): keep FileUpload slot selectors compatible with Air"
     },
     "e11e6bf737042f2dc824359cfdfa1f9c72bbd929": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "port",
       "summary": "docs(markdown): keep prompt attributes in raw Markdown"
     },
     "48f859e178deb6d541b29a0b817c09bea92fc9d3": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "port",
       "summary": "fix(docs): narrow slot type rewriting for component metadata"
     },
     "4399ff8252561e43ab394800fd9803c76fc6e2fe": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 875,
+      "b24ui_sha": "b1ea9f7ed0c87a026f9bdcfbf250bf992825b625",
       "decision": "n/a",
       "summary": "chore(sync): document v5 preview scope"
     },
