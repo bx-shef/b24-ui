@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "48f859e178deb6d541b29a0b817c09bea92fc9d3",
+  "cursor": "4399ff8252561e43ab394800fd9803c76fc6e2fe",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4828,6 +4828,12 @@
       "b24ui_sha": "pending-merge",
       "decision": "port",
       "summary": "fix(docs): narrow slot type rewriting for component metadata"
+    },
+    "4399ff8252561e43ab394800fd9803c76fc6e2fe": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "chore(sync): document v5 preview scope"
     }
   }
 }
