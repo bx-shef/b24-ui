@@ -13,9 +13,16 @@ export default defineTheme({
       'divide-y divide-(--ui-color-divider-default)'
     ].join(' '),
     filter: '',
-    input: '',
+    // Air's square buttons are as tall as the field. Reserve their actual
+    // width in the flex row, including when a custom button has a label.
+    input: [
+      'has-[>[data-slot=leading]>button]:ps-0 has-[>[data-slot=trailing]>button]:pe-0',
+      '[&>[data-slot=leading]:has(>button)]:static [&>[data-slot=leading]:has(>button)]:order-first [&>[data-slot=leading]:has(>button)]:ps-0',
+      '[&>[data-slot=trailing]:has(>button)]:static [&>[data-slot=trailing]:has(>button)]:pe-0',
+      '[&>input]:min-w-0'
+    ].join(' '),
     close: '',
-    back: 'p-0 -ms-1.5 me-1',
+    back: '',
     content: 'relative overflow-hidden flex flex-col focus:outline-none',
     footer: 'p-1',
     viewport: [

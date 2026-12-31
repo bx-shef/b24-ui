@@ -12,7 +12,6 @@ const modelValue = shallowRef(new CalendarDate(2022, 1, 10))
       <B24Popover :reference="inputDate?.inputsRef[3]?.$el">
         <B24Button
           color="air-tertiary-no-accent"
-          size="sm"
           icon="i-bx24-outline-calendar"
           aria-label="Выберите дату"
           class="px-0"
