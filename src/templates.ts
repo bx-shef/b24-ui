@@ -222,14 +222,15 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
       previousDetectedComponents = detected
     }
 
-    if (detection && detected?.size && !options.theme?.unstyled && (nuxt?.options.dev || vue?.dev)) {
+    const dev = nuxt?.options.dev ?? vue?.dev
+    if (detection && detected?.size && !options.theme?.unstyled && dev) {
       // The warning reads the current list from CSS, including after HMR.
       sources.push(`:root { --b24ui-detected: ${[...detected].map(name => camelCase(name)).sort().join(' ')}; }`)
     }
 
     // File sources inside node_modules can widen to the entire directory.
     // Keep every runtime theme intact and narrow only Tailwind's input.
-    if (detection && detected?.size && !options.theme?.unstyled) {
+    if (detection && detected?.size && !options.theme?.unstyled && (!dev || prefix)) {
       const selected: any[] = hasProse ? Object.values(themeProse) : []
       for (const name of detected) {
         const key = camelCase(name)

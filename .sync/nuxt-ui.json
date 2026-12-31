@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "e2b6d02c8b4b19025e560cb33857da2f717164d6",
+  "cursor": "8b5496275c8038f477eb26226f665415d9ccedea",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4672,6 +4672,12 @@
       "b24ui_sha": "pending-merge",
       "decision": "port",
       "summary": "Документация тем и семантических цветов Air"
+    },
+    "8b5496275c8038f477eb26226f665415d9ccedea": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "Сканирование тем при разработке"
     }
   }
 }

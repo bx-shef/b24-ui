@@ -131,7 +131,7 @@ export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?
 
             // Vite ignores node_modules, so notify Tailwind explicitly.
             const file = templateFiles[`#build/${CSS_TEMPLATE_FILENAME}`]
-            if (file && !closed) {
+            if (file && !closed && (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== contents)) {
               fs.writeFileSync(file, contents)
               server.watcher.emit('change', file)
             }
