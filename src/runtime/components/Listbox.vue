@@ -172,6 +172,7 @@ import { useLocale } from '../composables/useLocale'
 import { get, isArrayOfArray, looseToNumber, omit, pick, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
+import { filterTheme } from '../utils/filterTheme'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Chip from './Chip.vue'
@@ -240,7 +241,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: L
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.listbox)({
+const b24ui = computed(() => tv(componentTheme.value, filterTheme(appConfig.b24ui?.listbox))({
   // @todo error ts: fix this -> this for input ?? color
   // color: color.value ?? props.color,
   color: props.color,
@@ -395,7 +396,7 @@ const filteredItems = computed(() => filteredGroups.value.flatMap(group => group
         no-border
         v-bind="inputProps"
         data-slot="input"
-        :class="b24ui.input({ class: props.b24ui?.input })"
+        :class="b24ui.input({ class: props.b24ui?.filter || props.b24ui?.input })"
       />
     </ListboxFilter>
 

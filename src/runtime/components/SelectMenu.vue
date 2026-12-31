@@ -52,7 +52,10 @@ export interface SelectMenuProps<T extends ArrayOrNested<SelectMenuItem> = Array
   id?: string
   /** The placeholder text when the select is empty. */
   placeholder?: string
+  /** Configure the search field or hide it with false. */
+  filter?: boolean | Omit<InputProps, 'modelValue' | 'defaultValue'>
   /**
+   * @deprecated Use filter instead.
    * Whether to display the search input or not.
    * Can be an object to pass additional props to the input.
    * `{ placeholder: 'Search...', type: 'text', size: 'md' }`{lang="ts"}
@@ -276,6 +279,7 @@ import { usePortal } from '../composables/usePortal'
 import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber, omitUnsafeAttrs, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
+import { filterTheme } from '../utils/filterTheme'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
@@ -288,6 +292,7 @@ const icons = useThemeIcons()
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<SelectMenuProps<T, VK, M, Mod, C>>(), {
+  filter: undefined,
   portal: true,
   searchInput: true,
   labelKey: 'label',
@@ -324,7 +329,8 @@ const virtualizerProps = toRef(() => {
     estimateSize: getEstimateSize(filteredItems.value, selectSize.value || 'md', props.descriptionKey as string, !!slots['item-description'])
   })
 })
-const searchInputProps = toRef(() => defu(props.searchInput, { placeholder: t('selectMenu.search'), type: 'text', size: 'md', fixed: props.fixed }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
+const filterField = computed(() => props.filter ?? props.searchInput)
+const filterProps = toRef(() => defu(typeof filterField.value === 'object' ? filterField.value : {}, { placeholder: t('selectMenu.search'), type: 'text', size: 'md', fixed: props.fixed }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)
@@ -368,7 +374,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.selectMenu)({
+const b24ui = computed(() => tv(componentTheme.value, filterTheme(appConfig.b24ui?.selectMenu))({
   color: color.value,
   size: selectSize.value,
   loading: props.loading,
@@ -670,7 +676,7 @@ function onMountAutoFocus(event: Event) {
 
   // Focus the scope instead of the search input on open when its autofocus is disabled,
   // so the focus still moves inside the menu without opening the virtual keyboard on touch devices.
-  if (searchInputProps.value.autofocus === false) {
+  if (filterProps.value.autofocus === false) {
     event.preventDefault()
     const el = focusScopeRef.value?.$el as HTMLElement | undefined
     el?.focus({ preventScroll: true })
@@ -694,7 +700,7 @@ function onFocusScopeKeydown(event: KeyboardEvent) {
 
 function focusContent() {
   const el = focusScopeRef.value?.$el as HTMLElement | undefined
-  const input = searchInputProps.value.autofocus !== false ? el?.querySelector<HTMLElement>('input[data-slot="input"]') : null
+  const input = filterProps.value.autofocus !== false ? el?.querySelector<HTMLElement>('input[data-slot="input"]') : null
   const target = input ?? el
   target?.focus({ preventScroll: true })
 }
@@ -999,7 +1005,7 @@ defineExpose({
               <slot name="content-top" />
 
               <ComboboxInput
-                v-if="!!props.searchInput"
+                v-if="!!filterField"
                 v-model="searchTerm"
                 :display-value="() => searchTerm"
                 :aria-controls="listboxId"
@@ -1010,10 +1016,10 @@ defineExpose({
                   :autofocus="props.unmountOnHide"
                   autocomplete="off"
                   :size="selectSize"
-                  v-bind="searchInputProps"
+                  v-bind="filterProps"
                   :model-modifiers="{ trim: props.modelModifiers?.trim }"
                   data-slot="input"
-                  :class="b24ui.input({ class: props.b24ui?.input })"
+                  :class="b24ui.input({ class: props.b24ui?.filter || props.b24ui?.input })"
                   @change.stop
                 />
               </ComboboxInput>

@@ -8,7 +8,8 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     modal: 'p-0 pt-0 pb-[10px]',
-    input: ''
+    input: '',
+    filter: ''
   },
   variants: {
     fullscreen: {

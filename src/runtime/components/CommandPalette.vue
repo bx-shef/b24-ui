@@ -161,7 +161,10 @@ export interface CommandPaletteProps<G extends CommandPaletteGroup<T> = CommandP
    * @IconComponent
    */
   backIcon?: IconProp
+  /** Configure the search field or hide it with false. */
+  filter?: boolean | (Omit<InputProps, 'modelValue' | 'defaultValue' | 'icon'> & { icon?: IconProp | false })
   /**
+   * @deprecated Use filter instead.
    * Configure the input or hide it with `false`.
    * @defaultValue true
    */
@@ -274,6 +277,7 @@ import { highlight } from '../utils/search'
 import { pickLinkProps } from '../utils/link'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
+import { filterTheme } from '../utils/filterTheme'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
@@ -288,6 +292,7 @@ const icons = useThemeIcons()
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<CommandPaletteProps<G, T>>(), {
+  filter: undefined,
   labelKey: 'label',
   descriptionKey: 'description',
   input: true,
@@ -336,7 +341,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: C
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.commandPalette)({
+const b24ui = computed(() => tv(componentTheme.value, filterTheme(appConfig.b24ui?.commandPalette))({
   size: props.size,
   virtualize: !!props.virtualize
 }))
@@ -354,8 +359,21 @@ const fuse = computed(() => defu({}, props.fuse, {
 
 const history = ref<(CommandPaletteGroup & { placeholder?: string })[]>([])
 
-// eslint-disable-next-line vue/no-dupe-keys
-const placeholder = computed(() => history.value[history.value.length - 1]?.placeholder || props.placeholder || t('commandPalette.placeholder'))
+const filterField = computed(() => props.filter ?? props.input)
+const filterProps = computed(() => {
+  const field = typeof filterField.value === 'object' ? filterField.value : {}
+  const icon = field.icon ?? props.icon
+  return { ...field, icon: icon === false ? undefined : (icon ?? icons.search) }
+})
+
+const filterPlaceholder = computed(() => {
+  const nested = history.value[history.value.length - 1]?.placeholder
+  const fallback = props.placeholder || t('commandPalette.placeholder')
+  // The legacy input binding used to override even the nested placeholder.
+  return props.filter === undefined
+    ? filterProps.value.placeholder ?? (nested || fallback)
+    : nested ?? filterProps.value.placeholder ?? fallback
+})
 
 // eslint-disable-next-line vue/no-dupe-keys
 const groups = computed(() => history.value?.length ? [history.value[history.value.length - 1] as G] : props.groups)
@@ -724,19 +742,18 @@ function onSelect(e: Event, item: T) {
   </DefineItemTemplate>
 
   <ListboxRoot v-bind="{ ...rootProps, ...$attrs }" ref="rootRef" :selection-behavior="props.selectionBehavior" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
-    <ListboxFilter v-if="props.input" v-model="searchTerm" as-child>
+    <ListboxFilter v-if="filterField" v-model="searchTerm" as-child>
       <B24Input
         no-border
         no-padding
         :size="props.size"
-        :placeholder="placeholder"
         :autofocus="props.autofocus"
         :loading="props.loading"
         :trailing-icon="props.trailingIcon"
-        :icon="props.icon === false ? undefined : (props.icon ?? icons.search)"
-        v-bind="typeof props.input === 'object' ? props.input : {}"
+        v-bind="filterProps"
+        :placeholder="filterPlaceholder"
         data-slot="input"
-        :class="b24ui.input({ class: props.b24ui?.input })"
+        :class="b24ui.input({ class: props.b24ui?.filter || props.b24ui?.input })"
         @keydown.backspace="onBackspace"
       >
         <template v-if="history?.length && (props.back || !!slots.back)" #leading>

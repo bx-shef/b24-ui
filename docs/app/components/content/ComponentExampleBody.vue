@@ -220,7 +220,7 @@ const urlSearchParams = computed(() => {
                 v-if="option.items?.length"
                 :model-value="get(optionsValues, option.name)"
                 :items="option.items"
-                :search-input="false"
+                :filter="false"
                 :value-key="option.name.toLowerCase().endsWith('color') ? 'value' : undefined"
                 class="min-w-[175px]"
                 :multiple="option.multiple"

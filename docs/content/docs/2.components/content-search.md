@@ -25,7 +25,7 @@ links:
 
 ## Использование {#usage}
 
-Компонент ContentSearch расширяет [CommandPalette](/docs/components/command-palette/): к нему добавлены поиск `@nuxt/content`, группировка навигации и команды переключения цветовой схемы. Он поддерживает фильтрацию на клиенте через [Fuse.js](https://www.fusejs.io/) и серверный [полнотекстовый поиск FTS5](https://www.sqlite.org/fts5.html). Можно передать любое свойство CommandPalette: `icon`, `placeholder` и другие.
+Компонент ContentSearch расширяет [CommandPalette](/docs/components/command-palette/): к нему добавлены поиск `@nuxt/content`, группировка навигации и команды переключения цветовой схемы. Он поддерживает фильтрацию на клиенте через [Fuse.js](https://www.fusejs.io/) и серверный [полнотекстовый поиск FTS5](https://www.sqlite.org/fts5.html). Настройте поиск через `filter`, например `:filter="{ placeholder: 'Найти…', autofocus: false }"`.
 
 ::component-example
 ---

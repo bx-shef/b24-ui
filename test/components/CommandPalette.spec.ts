@@ -117,6 +117,41 @@ describe('CommandPalette', () => {
 
   const props = { groups }
 
+  it('passes Air spacing to legacy and new filter class replacers', async () => {
+    const legacy = vi.fn(() => 'legacy')
+    const current = vi.fn(() => 'current')
+    const wrapper = await mountSuspended(CommandPalette, {
+      props: { groups, size: 'md', b24ui: { input: legacy } }
+    })
+    expect(legacy).toHaveBeenCalledWith(expect.stringContaining('ps-'))
+    expect(wrapper.get('.legacy').classes()).not.toContain('ps-[40px]')
+    await wrapper.setProps({ b24ui: { input: legacy, filter: current } })
+    expect(current).toHaveBeenCalledWith(expect.stringContaining('ps-'))
+    expect(wrapper.find('.current input').exists()).toBe(true)
+  })
+
+  it('keeps an explicitly empty filter placeholder', async () => {
+    const wrapper = await mountSuspended(CommandPalette, {
+      props: { groups, input: { placeholder: '' }, placeholder: 'Search' }
+    })
+    expect(wrapper.get('input').attributes('placeholder')).toBe('')
+    await wrapper.setProps({ filter: { placeholder: '' } })
+    expect(wrapper.get('input').attributes('placeholder')).toBe('')
+  })
+
+  it('prefers filter over legacy input settings and toggles it without clearing the query', async () => {
+    const wrapper = await mountSuspended(CommandPalette, {
+      props: { groups, input: false, filter: { icon: false, placeholder: 'Find', autofocus: false }, b24ui: { filter: 'custom-filter' } }
+    })
+    expect(wrapper.get('.custom-filter input').attributes('placeholder')).toBe('Find')
+    expect(wrapper.find('.custom-filter [data-slot="leadingIcon"]').exists()).toBe(false)
+    await wrapper.get('input').setValue('Add')
+    await wrapper.setProps({ filter: false })
+    expect(wrapper.find('input').exists()).toBe(false)
+    await wrapper.setProps({ filter: true })
+    expect(wrapper.get('input').element.value).toBe('Add')
+  })
+
   renderEach(CommandPalette, [
     // Props
     ['with groups', { props }],

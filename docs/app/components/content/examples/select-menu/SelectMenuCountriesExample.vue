@@ -20,7 +20,7 @@ function onOpen() {
     :items="countries"
     :loading="status === 'pending'"
     label-key="name"
-    :search-input="{ icon: 'i-bx24-crm-crm-search' }"
+    :filter="{ icon: 'i-bx24-crm-crm-search' }"
     placeholder="Выберите страну"
     class="w-48"
     @update:open="onOpen"

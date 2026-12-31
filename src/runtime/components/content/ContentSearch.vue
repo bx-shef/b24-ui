@@ -75,7 +75,10 @@ export interface ContentSearchProps<T extends ContentSearchLink = ContentSearchL
    * @defaultValue true
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
+  /** Configure the search field or hide it with false. */
+  filter?: CommandPaletteProps['filter']
   /**
+   * @deprecated Use filter instead.
    * Configure the input or hide it with `false`.
    * `{ fixed: true }`{lang="ts-type"}
    * @defaultValue true
@@ -156,6 +159,8 @@ import { useThemeIcons } from '../../composables/useThemeIcons'
 const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ContentSearchProps<T>>(), {
+  filter: undefined,
+  input: true,
   shortcut: 'meta_k',
   colorMode: true,
   close: true,
@@ -178,11 +183,11 @@ const appConfig = useThemeConfig() as ContentSearch['AppConfig']
 /** @memo not use loadingIcon */
 const commandPaletteProps = useForwardProps(props, ['size', 'icon', 'trailingIcon', 'selectedIcon', 'childrenIcon', 'placeholder', 'autofocus', 'loading', 'close', 'closeIcon', 'back', 'backIcon', 'disabled', 'highlightOnHover', 'loop', 'labelKey', 'descriptionKey', 'preserveGroupOrder', 'virtualize', 'searchDelay'])
 const modalProps = useForwardProps(props, ['overlay', 'transition', 'content', 'dismissible', 'fullscreen', 'modal', 'portal', 'unmountOnHide'])
-const inputProps = computed(() => {
-  if (props.input === false) {
-    return false
+const filterProps = computed(() => {
+  if (props.filter === undefined) {
+    return { input: props.input === false ? false as const : defu(typeof props.input === 'object' ? props.input : {}, { fixed: true }) }
   }
-  return defu(typeof props.input === 'object' ? props.input : {}, { fixed: true })
+  return { filter: props.filter === false ? false as const : defu(typeof props.filter === 'object' ? props.filter : {}, { fixed: true }) }
 })
 
 const getProxySlots = () => omit(slots, ['content'])
@@ -201,6 +206,13 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSe
   size: props.size,
   fullscreen: props.fullscreen
 }))
+
+// Let the palette evaluate replacements against its actual Air spacing.
+const paletteUI = computed(() => {
+  const ui = omit(b24ui.value, ['modal'])
+  if (typeof props.b24ui?.filter === 'function') return transformUI(omit(ui, ['filter']), props.b24ui)
+  return transformUI(ui, props.b24ui)
+})
 
 const attrs = useAttrs()
 
@@ -385,11 +397,10 @@ defineExpose({
         <B24CommandPalette
           ref="commandPaletteRef"
           v-model:search-term="searchTerm"
-          v-bind="commandPaletteProps"
+          v-bind="{ ...commandPaletteProps, ...filterProps }"
           :groups="groups"
           :fuse="fuse"
-          :input="inputProps"
-          :b24ui="transformUI(omit(b24ui, ['modal']), props.b24ui)"
+          :b24ui="paletteUI"
           @update:model-value="onSelect"
           @update:open="open = $event"
         >

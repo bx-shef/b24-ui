@@ -62,6 +62,16 @@ describe('DashboardSearch', () => {
     }
   )
 
+  it('passes the filter replacer through to the actual palette', async () => {
+    const filter = vi.fn(() => 'dashboard-filter')
+    const wrapper = await mountSuspended(DashboardWrapper, {
+      props: { ...props, filter: { placeholder: 'Find' }, b24ui: { filter } }
+    })
+    await vi.dynamicImportSettled()
+    expect(wrapper.get('.dashboard-filter input').attributes('placeholder')).toBe('Find')
+    expect(filter).toHaveBeenCalledWith(expect.stringContaining('ps-'))
+  })
+
   it('mounts the modal once opened', async () => {
     const wrapper = await mountSuspended(DashboardWrapper, { props: { ...props, open: false } })
 

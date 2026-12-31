@@ -18,6 +18,7 @@ const icons = useThemeIcons()
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<ColorModeSelectProps>(), {
+  filter: undefined,
   searchInput: false
 })
 

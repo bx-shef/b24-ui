@@ -29,7 +29,7 @@ function onOpen() {
   <B24SelectMenu
     v-model:search-term="searchTerm"
     :items="users"
-    :search-input="{
+    :filter="{
       icon: 'i-bx24-outline-search',
       loading: status === 'pending'
     }"
