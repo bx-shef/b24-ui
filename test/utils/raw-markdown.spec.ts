@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { clearMD } from '../../docs/server/utils/clearMD'
 import { stringify } from 'minimark/stringify'
 import { pipeTable, fencedBlock, promptMarkdown } from '../../docs/server/utils/markdown'
 
@@ -118,6 +119,13 @@ describe('raw markdown served to agents', () => {
       expect(out).not.toContain('visible fallback')
       expect(promptMarkdown(['prompt', {}, 'Legacy'])).toBeUndefined()
       expect(promptMarkdown(['prompt', { prompt: '' }, 'Legacy'])).toBeUndefined()
+    })
+
+    it('only normalizes MDC markers outside prompt fences', () => {
+      const text = 'Include %br% and {lang="ts-type"}'
+      const out = clearMD(render([['p', {}, promptMarkdown(['prompt', { prompt: text, description: text }])]]))
+      expect(out).toContain('```md\n' + text + '\n```')
+      expect(out.split('```')[0]).not.toMatch(/%br%|ts-type/)
     })
 
     it('keeps a self-fencing block in one piece', () => {
