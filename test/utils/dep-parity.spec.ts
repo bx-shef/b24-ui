@@ -103,7 +103,8 @@ describe('dependency parity with upstream', () => {
     const allowed = exceptions[path] ?? {}
 
     const drifted = entriesOf(perSection)
-      .filter(({ name }) => !(name in allowed))
+      // A peer exception must not hide a mismatch in the build dependency.
+      .filter(({ section, name }) => !(name in allowed) && !(`${section}.${name}` in allowed))
       .filter(({ section, name, version }) => declared(manifest, section, name) !== version)
       // Named rather than counted, and carrying both versions: the failure has
       // to be actionable without re-running the comparison by hand.
@@ -136,8 +137,8 @@ describe('dependency parity with upstream', () => {
 
       for (const [name, reason] of Object.entries(entries)) {
         expect(reason.length).toBeGreaterThan(40)
-        const upstream = recorded.find(entry => entry.name === name)
-        if (upstream && declared(manifest, upstream.section, name) === upstream.version) stale.push(`${path}: ${name}`)
+        const upstream = recorded.find(entry => entry.name === name || `${entry.section}.${entry.name}` === name)
+        if (upstream && declared(manifest, upstream.section, upstream.name) === upstream.version) stale.push(`${path}: ${name}`)
       }
     }
 
