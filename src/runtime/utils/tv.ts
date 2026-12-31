@@ -1,3 +1,5 @@
+import { isChildSize } from './childSize'
+
 import { computed, isReactive, isShallow } from 'vue'
 import type { ComputedRef } from 'vue'
 import defu, { createDefu } from 'defu'
@@ -553,7 +555,7 @@ function variantClass(variant: CompiledVariant, props: Props, slotProps: Props):
  * Resolve one slot: its own classes, the variants that match, the compounds that
  * match, then whatever the caller passed.
  */
-function resolveSlot(spec: Spec, compiled: CompiledSlot, props: Props, slotProps: Props): string | undefined {
+function resolveSlot(spec: Spec, compiled: CompiledSlot, props: Props, slotProps: Props, slotKey: string): string | undefined {
   const parts: any[] = []
   for (const layer of compiled.layers) {
     parts.push(layer.static)
@@ -569,7 +571,8 @@ function resolveSlot(spec: Spec, compiled: CompiledSlot, props: Props, slotProps
       }
     }
   }
-  return mergeWithOverrides(spec.config, parts, slotProps)
+  const value = mergeWithOverrides(spec.config, parts, slotProps)
+  return value && isChildSize(slotKey) ? value.trim().split(/\s+/).pop() : value
 }
 
 /* ------------------------------------------------------------------ *
@@ -692,11 +695,11 @@ function resolveSlotCached(spec: Spec, slotKey: string, props: Props, slotProps:
   const compiled = (spec.compiled[slotKey] ??= compileSlot(spec, slotKey))
   const key = fingerprint(compiled, props, slotProps)
   if (key === BAIL) {
-    return resolveSlot(spec, compiled, props, slotProps)
+    return resolveSlot(spec, compiled, props, slotProps, slotKey)
   }
   let result = compiled.cache.get(key)
   if (result === BAIL) {
-    result = resolveSlot(spec, compiled, props, slotProps)
+    result = resolveSlot(spec, compiled, props, slotProps, slotKey)
     compiled.cache.set(key, result)
   }
   return result

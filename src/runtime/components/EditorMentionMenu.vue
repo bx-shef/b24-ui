@@ -108,7 +108,7 @@ onMounted(async () => {
         icon
           ? h(icon, { class: styles.value.itemLeadingIcon() })
           : item.avatar
-            ? h(B24Avatar, { ...item.avatar, size: styles.value.itemLeadingAvatarSize(), class: styles.value.itemLeadingAvatar() })
+            ? h(B24Avatar, { ...item.avatar, size: item.avatar.size ?? styles.value.itemLeadingAvatarSize(), class: styles.value.itemLeadingAvatar() })
             : null,
         h('span', { class: styles.value.itemWrapper() }, [
           h('span', { class: styles.value.itemLabel() }, item.label),

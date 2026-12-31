@@ -1,3 +1,5 @@
+import { isChildSize } from './childSize'
+
 /**
  * Blank every class string in a theme so components render without their
  * default styles, keeping only what the user supplies via `class`, `b24ui` or
@@ -19,7 +21,7 @@ export function applyUnstyled(result: any, unstyled?: boolean): any {
   const blankSlots = (slots: Record<string, unknown>) => Object.fromEntries(
     Object.entries(slots).map(([key, value]) => [
       key,
-      /(?:avatar|badge|chip|kbds)Size$/i.test(key) && typeof value === 'string' && /^(?:[23]?xs|xss|sm|md|lg|[23]?xl)$/.test(value) ? value : ''
+      isChildSize(key) && typeof value === 'string' && /^(?:[23]?xs|xss|sm|md|lg|[23]?xl)$/.test(value) ? value : ''
     ])
   )
   const blank = (value: unknown): unknown => (value && typeof value === 'object' && !Array.isArray(value))

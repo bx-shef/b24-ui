@@ -80,3 +80,13 @@ describe('layout compatibility', () => {
     expect(config.variants.orientation.vertical).toEqual({ base: 'font-light' })
   })
 })
+
+describe('Air child props', () => {
+  it('takes one child size across layers while preserving fileSize classes', () => {
+    const base = { slots: { leadingAvatarSize: 'xs', fileSize: 'flex' } }
+    const ui = tv(base, { slots: { leadingAvatarSize: 'lg', fileSize: 'text-xs' } })()
+    expect(ui.leadingAvatarSize()).toBe('lg')
+    expect(ui.leadingAvatarSize({ class: ['sm'] })).toBe('sm')
+    expect(ui.fileSize()).toBe('flex text-xs')
+  })
+})

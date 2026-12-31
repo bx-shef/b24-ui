@@ -72,7 +72,7 @@ export default {
         itemLeadingAvatar: 'size-3 mt-0.5',
         itemLeadingAvatarSize: '3xs', // @memo this wrong
         itemLeadingChip: 'size-3 mt-0.5',
-        itemLeadingChipSize: '2xs',
+        itemLeadingChipSize: 'sm',
         itemTrailingIcon: 'size-3 mt-0.5'
       },
       xs: {
