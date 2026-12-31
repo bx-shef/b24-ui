@@ -23,6 +23,8 @@ export default function PluginsPlugin(options: Bitrix24UIOptions) {
 
   plugins.unshift(resolvePathSync('./vue/plugins/icons', { extensions: ['.ts', '.mjs', '.js'], url: runtimeUrl }))
 
+  plugins.unshift(resolvePathSync('./vue/plugins/app-config', { extensions: ['.ts', '.mjs', '.js'], url: runtimeUrl }))
+
   if (options.colorMode) {
     plugins.push(resolvePathSync('./vue/plugins/color-mode', { extensions: ['.ts', '.mjs', '.js'], url: runtimeUrl }))
   }
