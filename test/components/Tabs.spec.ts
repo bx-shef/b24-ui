@@ -7,6 +7,16 @@ import theme from '#build/b24ui/tabs'
 import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
 
 describe('Tabs', () => {
+  it.each(['horizontal', 'vertical'] as const)('themes the %s indicator before measurement', async (orientation) => {
+    const wrapper = await mountSuspended(Tabs, {
+      props: { orientation, items: [{ label: 'One' }, { label: 'Two' }], b24ui: { indicator: 'custom-marker' } }
+    })
+    const marker = wrapper.get('[role="tablist"] > [data-b24-tabs-anchor]')
+    expect(marker.attributes('aria-hidden')).toBe('true')
+    expect(marker.classes()).toContain('custom-marker')
+    expect(wrapper.findAll('[role="tab"]')).toHaveLength(2)
+  })
+
   it('keeps adjacent actions outside the tablist', async () => {
     const wrapper = await mountSuspended(Tabs, {
       attrs: { id: 'settings' },

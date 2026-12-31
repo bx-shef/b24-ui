@@ -64,3 +64,45 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
     --b24ui-chart-6: var(--ui-color-collab-accent-primary);
   }
 }
+
+/* Before Reka measures the selected tab, use its actual indicator theme.
+ * Older browsers keep the active trigger's pseudo-element from tabs.ts. */
+@supports not ((anchor-scope: --b24-tab) and (width: anchor-size(width))) {
+  [data-b24-tabs-anchor] {
+    display: none;
+  }
+}
+
+@supports (anchor-scope: --b24-tab) and (width: anchor-size(width)) {
+  [role="tablist"]:has(> [data-b24-tabs-anchor]) {
+    anchor-scope: --b24-tab;
+
+    & > [data-slot="trigger"][data-state="active"] {
+      anchor-name: --b24-tab;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    & > [data-b24-tabs-anchor] {
+      position-anchor: --b24-tab;
+      pointer-events: none;
+    }
+
+    &:has(> [data-slot="indicator"]) > [data-b24-tabs-anchor],
+    &:not(:has(> [data-slot="trigger"][data-state="active"])) > [data-b24-tabs-anchor] {
+      display: none;
+    }
+
+    &[aria-orientation="horizontal"] > [data-b24-tabs-anchor] {
+      left: anchor(left);
+      width: anchor-size(width);
+    }
+
+    &[aria-orientation="vertical"] > [data-b24-tabs-anchor] {
+      top: anchor(top);
+      height: anchor-size(height);
+    }
+  }
+}

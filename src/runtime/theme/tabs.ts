@@ -18,6 +18,7 @@ import { defineTheme } from '../utils/theme'
  * @todo scroll / flex-wrap long list tabs
  */
 
+// In browsers without anchor positioning, keep the original trigger fallback.
 // Active-tab highlight shown before reka-ui's `TabsIndicator` mounts (SSR / pre-hydration).
 // reka-ui only renders the real indicator on the client (it needs DOM measurements), so we gate
 // a CSS-only pseudo-element fallback on the active trigger by the *absence* of the indicator
