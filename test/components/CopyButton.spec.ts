@@ -105,6 +105,55 @@ describe('CopyButton', () => {
     expect(wrapper.get('[role=status]').text()).toBe('Copied')
   })
 
+  it('does not write if focusing the temporary field unmounts the button', async () => {
+    clipboard(undefined)
+    exec.mockReturnValue(true)
+    const wrapper = await mountSuspended(CopyButton, { props: { text: 'Stale' } })
+    const onFocus = (event: FocusEvent) => {
+      if (event.target instanceof HTMLTextAreaElement) wrapper.unmount()
+    }
+    document.addEventListener('focusin', onFocus)
+    try {
+      await wrapper.get('button').trigger('click')
+      await flushPromises()
+      expect(wrapper.exists()).toBe(false)
+      expect(exec).not.toHaveBeenCalled()
+      expect(document.querySelector('textarea')).toBeNull()
+      expect(wrapper.emitted('copied')).toBeUndefined()
+      expect(wrapper.emitted('error')).toBeUndefined()
+    } finally {
+      document.removeEventListener('focusin', onFocus)
+    }
+  })
+
+  it('keeps temporary focus inside a dialog that traps focus', async () => {
+    clipboard(undefined)
+    exec.mockReturnValue(true)
+    const wrapper = await mountSuspended(CopyButton, { props: { text: 'Dialog' } })
+    const button = wrapper.get('button')
+    const dialog = document.createElement('dialog')
+    document.body.append(dialog)
+    dialog.append(wrapper.element)
+    dialog.showModal()
+    button.element.focus()
+    const trap = (event: FocusEvent) => {
+      if (!dialog.contains(event.target as Node)) button.element.focus()
+    }
+    document.addEventListener('focusin', trap)
+    try {
+      await button.trigger('click')
+      await flushPromises()
+      expect(exec).toHaveBeenCalledExactlyOnceWith('copy')
+      expect(document.activeElement).toBe(button.element)
+      expect(document.querySelector('textarea')).toBeNull()
+      expect(wrapper.emitted('copied')).toHaveLength(1)
+    } finally {
+      document.removeEventListener('focusin', trap)
+      dialog.close()
+      dialog.remove()
+    }
+  })
+
   it('restores a field selection and removes the temporary node when copy throws', async () => {
     clipboard(undefined)
     exec.mockImplementation(() => {
@@ -130,24 +179,22 @@ describe('CopyButton', () => {
     }
   })
 
-  it('restores the document selection on a false result', async () => {
+  it('restores a backward document selection on a false result', async () => {
     clipboard(undefined)
     const wrapper = await mountSuspended(CopyButton, { props: { text: 'Copy' } })
     const source = document.createTextNode('original')
     document.body.append(source)
     const selection = document.getSelection()!
     try {
-      const range = document.createRange()
-      range.selectNodeContents(source)
-      selection.removeAllRanges()
-      selection.addRange(range)
+      selection.setBaseAndExtent(source, 7, source, 1)
       exec.mockImplementation(() => {
         selection.removeAllRanges()
         return false
       })
       await wrapper.get('button').trigger('click')
       await flushPromises()
-      expect(selection.toString()).toBe('original')
+      expect(selection.toString()).toBe('rigina')
+      expect([selection.anchorOffset, selection.focusOffset]).toEqual([7, 1])
       expect(document.querySelector('textarea')).toBeNull()
       expect(wrapper.emitted('copied')).toBeUndefined()
       expect(wrapper.emitted('error')).toEqual([['unavailable']])

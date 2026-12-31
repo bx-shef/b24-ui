@@ -23,7 +23,7 @@ export interface CopyButtonEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, onScopeDispose, ref, watch } from 'vue'
+import { computed, nextTick, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
@@ -44,6 +44,7 @@ const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.copyButton ?? en.messages.copyButton!)
 const name = computed(() => props.label || labels.value.copy)
 const feedback = ref<'copied' | 'error' | 'unavailable'>()
+const root = useTemplateRef<HTMLElement>('root')
 const writing = ref(false)
 const blocked = computed(() => props.disabled || !props.text || writing.value)
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -77,9 +78,9 @@ async function copy() {
   if (reason) {
     // A rejected write may race a queued prop update or unmount.
     await nextTick()
-    if (current === revision) {
+    if (current === revision && root.value) {
       try {
-        if (copySelection(text)) reason = undefined
+        if (copySelection(text, root.value, () => current === revision)) reason = undefined
       } catch {
         // Keep the original error category when legacy copying also fails.
       }
@@ -97,7 +98,7 @@ async function copy() {
 </script>
 
 <template>
-  <span data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <span ref="root" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <B24Button
       type="button"
       color="air-secondary-no-accent"
