@@ -24,6 +24,10 @@ export interface ThemeDefaultVariants {
   size?: Size
 }
 
+interface ThemeGlobalDefaults {
+  '*'?: ThemeDefaultVariants
+}
+
 /**
  * Strict per-component defaults shape used by `<B24Theme :props>`. Authored as
  * a flat interface with literal keys (rather than a mapped type) so editors —
@@ -35,8 +39,7 @@ export interface ThemeDefaultVariants {
  * `src/templates.ts`): every themable component gets one camelCase entry
  * whose value is a `Partial` of that component's `<PascalCase>Props`.
  */
-export interface ThemeDefaults {
-  '*'?: ThemeDefaultVariants
+export interface ThemeDefaults extends ThemeGlobalDefaults {
   accordion?: Partial<ComponentTypes.AccordionProps>
   alert?: Partial<ComponentTypes.AlertProps>
   authForm?: Partial<ComponentTypes.AuthFormProps>
