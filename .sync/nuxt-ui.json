@@ -4968,8 +4968,8 @@
       "summary": "fix(Tabs): использовать слот indicator до измерения вкладки"
     },
     "fa51e419ae391884f6a3fb2d531c6962e5459a58": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 882,
+      "b24ui_sha": "b9f3757e4ee8c39012c63708d1a112267e923868",
       "decision": "port",
       "summary": "fix(module): предупреждать только о пропущенных темах библиотеки"
     }
