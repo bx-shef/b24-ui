@@ -142,7 +142,7 @@ export type TVProps<V, EV = undefined> = {
 /**
  * The variant props of a built component, without the class overrides.
  */
-export type VariantProps<Component extends (...args: any) => any> = Omit<Exclude<Parameters<Component>[0], undefined>, 'class'>
+export type VariantProps<Component extends (...args: any) => any> = Omit<Exclude<Parameters<Component>[0], undefined>, 'class' | 'className'>
 
 /**
  * The metadata `extend` reads, whether it points at a plain theme object or at a

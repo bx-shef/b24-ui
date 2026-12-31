@@ -671,3 +671,20 @@ describe('Air class groups', () => {
     expect(ui.base()).toBe('flex ' + initial)
   })
 })
+
+describe('compound className compatibility', () => {
+  it('treats className as output alongside class and never as a condition', () => {
+    const build = tvt({
+      slots: { base: 'flex', label: 'truncate' },
+      variants: { size: { sm: {}, md: {} } },
+      compoundVariants: [
+        { size: 'sm', className: { base: 'gap-1' } },
+        { size: 'sm', class: { base: 'p-1' }, className: { label: 'font-bold' } }
+      ]
+    })
+    expect(build({ size: 'sm' }).base()).toBe('flex gap-1 p-1')
+    expect(build({ size: 'sm' }).label()).toBe('truncate font-bold')
+    expect(build({ size: 'md' }).base()).toBe('flex')
+    expect(build({ size: 'md' }).label()).toBe('truncate')
+  })
+})

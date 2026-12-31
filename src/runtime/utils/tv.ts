@@ -380,14 +380,14 @@ function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
 
   const compounds: CompiledCompound[] = []
   for (const compound of spec.compoundVariants) {
-    const cls = cx(classForSlot(compound.class, slotKey))
+    const cls = cx(classForSlot(compound.class, slotKey), classForSlot(compound.className, slotKey))
     if (!cls) {
       continue
     }
     const keys: string[] = []
     const values: any[] = []
     for (const key in compound) {
-      if (key !== 'class') {
+      if (key !== 'class' && key !== 'className') {
         keys.push(key)
         values.push(compound[key])
         relevant.add(key)
