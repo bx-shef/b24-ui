@@ -4956,8 +4956,8 @@
       "summary": "Генератора темы AI Studio нет в Б24"
     },
     "4ec3a1cf3704828509e7ad18694d3945516f3c45": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 880,
+      "b24ui_sha": "97fa2bbd5de57cfc9a46190a759dbcf6c7576ba7",
       "decision": "port",
       "summary": "fix(module): обнаруживать компоненты в пакетах, макетах и Nuxt Content"
     }
