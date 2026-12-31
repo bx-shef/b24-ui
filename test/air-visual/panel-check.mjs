@@ -61,6 +61,10 @@ try {
     el.scrollTop = 10
   })
   assert.equal(await measurePanel(dialog), null)
+  await dialog.locator('[data-slot=body]').evaluate((el) => {
+    el.scrollTop = 0
+  })
+  assert.ok(await measurePanel(dialog))
   await dialog.locator('[data-slot=footer]').evaluate(el => el.remove())
   assert.equal(await measurePanel(dialog), null)
   console.log('OK: panel width, whitespace, mobile, incomplete evidence and data boundary')
