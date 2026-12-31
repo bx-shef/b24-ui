@@ -35,7 +35,7 @@ try {
     if (await fetch(url).then(r => r.ok, () => false)) break
     await delay(250)
   }
-  if (process.env.VSCODE_BIN) testEditor(root, url, new URL('./sequence-case.mjs', import.meta.url).href, 300000)
+  if (process.env.VSCODE_BIN) testEditor(root, url, 'sequence')
   else await run(null, root, url)
 } finally {
   dev.kill()
