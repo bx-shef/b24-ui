@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { h } from 'vue'
+import type { Component } from 'vue'
 import Input from '../../src/runtime/components/Input.vue'
 import Textarea from '../../src/runtime/components/Textarea.vue'
 import InputTags from '../../src/runtime/components/InputTags.vue'
@@ -9,7 +10,7 @@ import InputMenu from '../../src/runtime/components/InputMenu.vue'
 describe('clicking inside a field', () => {
   for (const [name, field] of Object.entries({ Input, Textarea, InputTags, InputMenu })) {
     it(`focuses ${name} when clicking plain slot content`, async () => {
-      const wrapper = await mountSuspended({ render: () => h(field as any, {}, { leading: () => h('span', { 'data-plain': '' }, 'Text') }) })
+      const wrapper = await mountSuspended({ render: () => h(field as Component, {}, { leading: () => h('span', { 'data-plain': '' }, 'Text') }) })
       await wrapper.get('[data-plain]').trigger('click')
       expect(document.activeElement).toBe(wrapper.get('input, textarea').element)
     })
@@ -39,7 +40,7 @@ describe('clicking inside a field', () => {
 
   it('leaves a nested field focused', async () => {
     const wrapper = await mountSuspended(Input, {
-      slots: { trailing: () => h(Textarea, {}, { leading: () => h('span', { 'data-inner': '' }) }) }
+      slots: { trailing: () => h(Textarea as Component, {}, { leading: () => h('span', { 'data-inner': '' }) }) }
     })
     await wrapper.get('[data-inner]').trigger('click')
     expect(document.activeElement).toBe(wrapper.get('textarea').element)
