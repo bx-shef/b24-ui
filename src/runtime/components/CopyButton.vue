@@ -29,6 +29,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import icons from '../dictionary/components'
 import en from '../locale/en'
+import { copySelection } from '../utils/copySelection'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
@@ -62,15 +63,27 @@ async function copy() {
   if (blocked.value) return
   reset()
   const current = revision
+  const text = props.text
   writing.value = true
   let reason: CopyButtonError | undefined
   try {
     // Keep the write in the original user activation, before any awaits.
     const clipboard = navigator.clipboard
     if (typeof clipboard?.writeText !== 'function') reason = 'unavailable'
-    else await clipboard.writeText(props.text)
+    else await clipboard.writeText(text)
   } catch {
     reason = 'failed'
+  }
+  if (reason) {
+    // A rejected write may race a queued prop update or unmount.
+    await nextTick()
+    if (current === revision) {
+      try {
+        if (copySelection(text)) reason = undefined
+      } catch {
+        // Keep the original error category when legacy copying also fails.
+      }
+    }
   }
   // Flush the empty live region even for repeated synchronous failures.
   await nextTick()
