@@ -13,7 +13,7 @@ export interface MainProps {
    */
   as?: any
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
 }
 
 export interface MainSlots {
@@ -24,9 +24,9 @@ export interface MainSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 
 const _props = withDefaults(defineProps<MainProps>(), {
   as: 'main'
@@ -34,16 +34,17 @@ const _props = withDefaults(defineProps<MainProps>(), {
 
 defineSlots<MainSlots>()
 
-const props = useComponentProps('main', _props)
+const props = useComponentProps('main', _props, theme)
 
-const appConfig = useAppConfig() as Main['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Main['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.main || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.main)))
 </script>
 
 <template>
-  <Primitive :as="props.as" :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="props.as" :class="b24ui().root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })">
     <slot />
   </Primitive>
 </template>

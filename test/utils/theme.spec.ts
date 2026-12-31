@@ -1,8 +1,21 @@
 import { describe, it, expect } from 'vitest'
 import { applyDefaultVariants, applyUnstyled } from '../../src/utils/theme'
-import fieldGroup from '../../src/theme/field-group'
+import { getDefaultConfig } from '../../src/utils/defaults'
+import fieldGroup from '../../src/runtime/theme/field-group'
 
 describe('applyUnstyled', () => {
+  it('keeps Air size tokens without retaining stylesheet classes', () => {
+    const theme = {
+      slots: { avatarSize: '2xs', fileSize: 'truncate', label: 'text-sm' },
+      variants: { size: { sm: { leadingAvatarSize: '3xs', base: 'p-4' } } },
+      compoundVariants: [{ size: 'sm', className: { base: 'p-2' } }]
+    }
+    const result = applyUnstyled(theme, true)
+    expect(result.slots).toEqual({ avatarSize: '2xs', fileSize: '', label: '' })
+    expect(result.variants.size.sm).toEqual({ leadingAvatarSize: '3xs', base: '' })
+    expect(result.compoundVariants).toEqual([{ size: 'sm', className: { base: '' } }])
+  })
+
   const theme = () => ({
     slots: {
       base: 'inline-flex rounded-md',
@@ -85,12 +98,17 @@ describe('applyUnstyled', () => {
 })
 
 describe('applyDefaultVariants', () => {
-  // `applyDefaultVariants` mutates the object it is given, and the themes are
-  // shared module exports — clone before every call.
-  const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
+  it('isolates size and Air color changes across builds sharing one export', () => {
+    const theme = Object.freeze({ defaultVariants: Object.freeze({ color: 'air-primary', size: 'md' }) })
+    const first = applyDefaultVariants(theme, { size: 'lg', color: 'air-secondary' })
+    const second = applyDefaultVariants(theme, { size: 'sm' })
+    expect(first.defaultVariants).toEqual({ color: 'air-secondary', size: 'lg' })
+    expect(second.defaultVariants).toEqual({ color: 'air-primary', size: 'sm' })
+    expect(theme.defaultVariants).toEqual({ color: 'air-primary', size: 'md' })
+  })
 
   it('rewrites a size default the module option was meant to reach', () => {
-    const result = applyDefaultVariants(clone(fieldGroup), { size: 'lg' })
+    const result = applyDefaultVariants(fieldGroup, { size: 'lg' })
     expect(result.defaultVariants.size).toBe('lg')
   })
 
@@ -99,14 +117,24 @@ describe('applyDefaultVariants', () => {
     // block is skipped outright, which is why `fieldGroup` had to grow one for
     // `ui.theme.defaultVariants.size` to apply to it at all.
     const sizedButUndeclared = { base: 'relative', variants: { size: { sm: '', md: '', lg: '' } } }
-    expect(applyDefaultVariants(clone(sizedButUndeclared), { size: 'lg' })).toEqual(sizedButUndeclared)
+    expect(applyDefaultVariants(sizedButUndeclared, { size: 'lg' })).toEqual(sizedButUndeclared)
   })
 
   it('leaves a non-canonical default alone', () => {
     // Only the library-wide defaults (`md`, `air-primary`) are treated as
     // "unset"; a theme that deliberately pins another value keeps it.
     const pinned = { variants: { size: { sm: '', xl: '' } }, defaultVariants: { size: 'xl', color: 'air-secondary' } }
-    const result = applyDefaultVariants(clone(pinned), { size: 'sm', color: 'air-primary' })
+    const result = applyDefaultVariants(pinned, { size: 'sm', color: 'air-primary' })
     expect(result.defaultVariants).toEqual({ size: 'xl', color: 'air-secondary' })
   })
+})
+
+it('keeps supported Air defaults when a global choice is unavailable', () => {
+  const theme = { variants: { size: { md: '' }, color: { 'air-primary': '' } }, defaultVariants: { size: 'md', color: 'air-primary' } }
+  expect(applyDefaultVariants(theme, { size: 'xl', color: 'air-secondary' }).defaultVariants).toEqual(theme.defaultVariants)
+})
+
+it('passes custom choices to the runtime where application variants are known', () => {
+  const config = getDefaultConfig({ defaultVariants: { color: 'brand' } })
+  expect(config.defaultVariants?.color).toBe('brand')
 })

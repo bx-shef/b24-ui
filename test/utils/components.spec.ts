@@ -1,6 +1,6 @@
 import { describe, it, expect, afterAll, vi } from 'vitest'
 import { consola } from 'consola'
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, realpathSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, realpathSync, symlinkSync } from 'node:fs'
 import { globSync } from 'tinyglobby'
 import { tmpdir } from 'node:os'
 import { join, normalize } from 'pathe'
@@ -323,3 +323,31 @@ function docsClaims(): Array<{ file: string, name: string }> {
       .flatMap(match => [...match[1]!.matchAll(/'([^']+)'/g)].map(name => ({ file, name: name[1]! })))
   })
 }
+
+it('includes Markdown, HTML, imported themes and components outside the app', async () => {
+  const dir = fixtureUsing('<B24Button />')
+  writeFileSync(join(dir, 'page.md'), '::b24-carousel\n::')
+  writeFileSync(join(dir, 'index.html'), '<b24-calendar></b24-calendar>')
+  writeFileSync(join(dir, 'theme.ts'), 'import theme from \'#build/b24ui/table\'')
+  const page = join(fixtureRoot(), 'Other.vue')
+  writeFileSync(page, 'import Date from \'@bxshefby/b24ui-nuxt/components/InputDate.vue\'')
+  const found = await detectUsedComponents([dir], 'B24', componentDir, [], { files: [page] })
+  for (const name of ['Button', 'Carousel', 'Calendar', 'Table', 'InputDate']) expect(found).toContain(name)
+})
+
+it('resolves unprefixed local bindings and the previous package alias', async () => {
+  const dir = fixtureUsing('<B24FilterPanel />')
+  writeFileSync(join(dir, 'entry.ts'), 'import Schedule from \'@bitrix24/b24ui-nuxt/components/Calendar.vue\'')
+  const found = await detectUsedComponents([dir], 'B24', componentDir)
+  expect(found).toContain('FilterTrigger')
+  expect(found).toContain('Calendar')
+})
+
+it('preserves acronyms in kebab-case tags and skips symlinked directories', async () => {
+  const dir = fixtureUsing('<B24Button /><b24-page-cta />')
+  const outside = fixtureUsing('<B24Calendar />')
+  symlinkSync(outside, join(dir, 'linked'), 'junction')
+  const found = await detectUsedComponents([dir], 'B24', componentDir)
+  expect(found).toContain('PageCTA')
+  expect(found).not.toContain('Calendar')
+})

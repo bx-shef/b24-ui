@@ -13,7 +13,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type ContextMenu = ComponentConfig<typeof theme, AppConfig, 'contextMenu'>
 
-export interface ContextMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'isAction'> {
+export interface ContextMenuItem extends Omit<LinkProps, 'b24ui' | 'type' | 'raw' | 'custom' | 'isAction'> {
   label?: string
   description?: string
   /**
@@ -111,8 +111,7 @@ export type ContextMenuSlots<
 <script setup lang="ts" generic="T extends ArrayOrNested<ContextMenuItem>">
 import { computed, toRef } from 'vue'
 import { ContextMenuRoot, ContextMenuTrigger } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -129,16 +128,17 @@ const _props = withDefaults(defineProps<ContextMenuProps<T>>(), {
 const emits = defineEmits<ContextMenuEmits>()
 const slots = defineSlots<ContextMenuSlots<T>>()
 
-const props = useComponentProps<ContextMenuProps<T>>('contextMenu', _props)
+const props = useComponentProps<ContextMenuProps<T>>('contextMenu', _props, theme)
 
-const appConfig = useAppConfig() as ContextMenu['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ContextMenu['AppConfig']
 
 const rootProps = useForwardProps(props, ['open', 'pressOpenDelay', 'modal', 'unmountOnHide'], emits)
 const contentProps = toRef(() => props.content)
 const getProxySlots = () => omit(slots, ['default'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.contextMenu || {}) })({}))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contextMenu)({}))
 </script>
 
 <template>

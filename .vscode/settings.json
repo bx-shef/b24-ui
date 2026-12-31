@@ -17,7 +17,7 @@
   // The second is this fork's. Four theme files declare 29 class strings in a
   // top-level `const` *before* the default export -- `fieldGroupVariant` in
   // `field-group.ts` alone holds 19 -- and upstream's entry would leave every one
-  // of them without IntelliSense. Measured across all 120 `src/theme/*.ts`: with
+  // of them without IntelliSense. Measured across all 120 `src/runtime/theme/*.ts`: with
   // both entries the only strings still excluded are a JSDoc fragment in
   // `calendar.ts`, an `@memo` line in `editor-suggestion-menu.ts`, the size keys
   // in `chip.ts` and the prose in `toast.ts` -- which is exactly the noise the

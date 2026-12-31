@@ -34,7 +34,7 @@ describe('SidebarLayout', () => {
     ['without lightContent', { props: { useLightContent: false }, slots: { default: () => 'Content' } }],
     ['with isInner', { props: { isInner: true }, slots: { default: () => 'Content' } }],
     // No case for `offContentScrollbar`: the prop currently changes nothing.
-    // Both branches of its variant in `src/theme/sidebar-layout.ts` are empty
+    // Both branches of its variant in `src/runtime/theme/sidebar-layout.ts` are empty
     // strings, and the one compound that reads it — `inner: true,
     // offContentScrollbar: false` — has its whole `class` block commented out.
     // A case for it would be byte-identical to `with isInner` and would read as

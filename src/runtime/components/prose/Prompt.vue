@@ -44,13 +44,14 @@ export interface ProsePromptSlots {
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { useClipboard } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { extractPromptText, resolveIcon } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Button from '../Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -59,21 +60,22 @@ const _props = withDefaults(defineProps<ProsePromptProps>(), {
 })
 defineSlots<ProsePromptSlots>()
 
-const props = useComponentProps('prose.prompt', _props)
+const props = useComponentProps('prose.prompt', _props, theme)
 
 const { t } = useLocale()
 const { copy, copied } = useClipboard()
-const appConfig = useAppConfig() as ProsePrompt['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProsePrompt['AppConfig']
 
 const bodyRef = useTemplateRef<HTMLElement>('bodyRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.prompt || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.prompt)())
 
 // eslint-disable-next-line vue/no-dupe-keys
 const actions = computed(() => [...new Set(['copy', ...props.actions])])
 
-const iconFromIconName = computed(() => resolveIcon(props.iconName))
+const iconFromIconName = computed(() => resolveIcon(props.iconName, icons))
 
 function getPromptText() {
   if (props.prompt) {

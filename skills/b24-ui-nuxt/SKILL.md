@@ -7,7 +7,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 
 Перед переносом формы в панель проверьте ширину по содержимому, пустое место до действий и защиту изменённых полей при неявном закрытии. Примените оба паттерна MCP company и sidepanel и references/panel.md из b24-ui-design-review. Повторите аудит после изменения и исправьте новые проблемы в пределах задачи.
 
-Библиотека Vue-компонентов на основе [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/) и [Tailwind Variants](https://www.tailwind-variants.org/). Работает с Nuxt, Vue (Vite), Laravel (Vite + Inertia) и AdonisJS (Vite + Inertia).
+Библиотека Vue-компонентов на основе [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/) и встроенного движка тем. Работает с Nuxt, Vue (Vite), Laravel (Vite + Inertia) и AdonisJS (Vite + Inertia).
 
 ## Консультация по задаче
 

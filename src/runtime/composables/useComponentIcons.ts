@@ -2,7 +2,7 @@ import { computed, toValue } from 'vue'
 import type { MaybeRefOrGetter } from 'vue'
 import type { AvatarProps } from '../components/Avatar.vue'
 import type { IconProp } from '../types/icons'
-import icons from '../dictionary/components'
+import { useThemeIcons } from './useThemeIcons'
 
 export interface UseComponentIconsProps {
   /**
@@ -37,6 +37,7 @@ export interface UseComponentIconsProps {
  *   `leadingIconName` / `trailingIconName`.
  */
 export function useComponentIcons(componentProps: MaybeRefOrGetter<UseComponentIconsProps>) {
+  const icons = useThemeIcons()
   const props = computed(() => toValue(componentProps))
 
   const isLeading = computed(() => (props.value.icon && !props.value.trailing) || (props.value.loading && !props.value.trailing) || (props.value.avatar))

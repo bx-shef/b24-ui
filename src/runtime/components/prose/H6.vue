@@ -23,8 +23,7 @@ export interface ProseH6Slots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = withDefaults(defineProps<ProseH6Props>(), {
@@ -33,12 +32,13 @@ const _props = withDefaults(defineProps<ProseH6Props>(), {
 
 defineSlots<ProseH6Slots>()
 
-const props = useComponentProps('prose.h6', _props)
+const props = useComponentProps('prose.h6', _props, theme)
 
-const appConfig = useAppConfig() as ProseH6['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseH6['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.h6 || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.h6)({
   accent: props.accent
 }))
 </script>

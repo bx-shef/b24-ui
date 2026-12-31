@@ -22,7 +22,7 @@ import { name as packageName } from '../../package.json'
 const root = process.cwd()
 const entryPoint = join(root, 'playgrounds/nuxt/app/assets/css/main.css')
 
-const themeCss = readFileSync(join(root, 'src/runtime/index.css'), 'utf-8')
+const themeCss = readFileSync(join(root, 'src/runtime/sources.css'), 'utf-8')
 const colorsCss = readFileSync(join(root, 'src/runtime/air-design-tokens/tw-style/colors.css'), 'utf-8')
 
 /** The `@theme` namespaces `index.css` fills, by the utility that reads them. */
@@ -255,7 +255,7 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
       for (const { utility, name } of semantic) {
         const namespace = NAMESPACES[utility.replace(/^(border)-.*/, '$1')]
         expect(namespace, `${utility}-${name}`).toBeDefined()
-        expect(themeTokens(namespace!), `\`${utility}-${name}\` is not in the @theme of src/runtime/index.css`).toContain(name)
+        expect(themeTokens(namespace!), `\`${utility}-${name}\` is not in the @theme of src/runtime/sources.css`).toContain(name)
       }
     })
 

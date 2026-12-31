@@ -65,6 +65,8 @@ export interface LinkProps extends BaseLinkProps {
   /** When `true`, only styles from `class`, `activeClass`, and `inactiveClass` will be applied. */
   raw?: boolean
   class?: any
+  /** Override the link element classes. */
+  b24ui?: Link['slots']
 }
 
 export interface LinkSlots {
@@ -74,11 +76,10 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed, inject } from 'vue'
-import { defu } from 'defu'
 import { Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
-import { useAppConfig } from '#imports'
-import { mergeClasses } from '../../../utils'
+import { themeLevels } from '../../../utils/themeLevels'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import B24LinkBase from '../../../components/LinkBase.vue'
 
@@ -93,19 +94,12 @@ const props = withDefaults(defineProps<LinkProps>(), {
 })
 defineSlots<LinkSlots>()
 
-const appConfig = useAppConfig() as Link['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Link['AppConfig']
 
-const b24ui = computed(() => tv({
-  extend: theme,
-  ...defu({
-    variants: {
-      active: {
-        true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-        false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-      }
-    }
-  }, appConfig.b24ui?.link || {})
-}))
+const { defaults } = injectThemeContext()
+const linkDefault = computed(() => Object.hasOwn(appConfig.b24ui?.link ?? {}, themeLevels) ? undefined : defaults.value.link?.b24ui?.base)
+const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const href = computed(() => props.to ?? props.href ?? '')
 
@@ -142,12 +136,11 @@ const linkClass = computed(() => {
     return [props.class, active ? props.activeClass : props.inactiveClass]
   }
 
-  return b24ui.value({
-    class: props.class,
+  return linkStyles.value({
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  })
+  }).base({ class: [props.b24ui?.base ?? linkDefault.value, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 
 const rel = computed(() => {

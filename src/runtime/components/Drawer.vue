@@ -94,8 +94,7 @@ export interface DrawerSlots {
 import { computed, ref, toRef } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { DrawerRoot, DrawerRootNested, DrawerTrigger, DrawerPortal, DrawerOverlay, DrawerContent, DrawerTitle, DrawerDescription, DrawerHandle, DrawerClose } from 'vaul-vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
 import { useLocale } from '../composables/useLocale'
@@ -103,8 +102,10 @@ import OverlayScope from '../utils/OverlayScope'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<DrawerProps>(), {
   direction: 'bottom',
@@ -119,11 +120,12 @@ const _props = withDefaults(defineProps<DrawerProps>(), {
 const emits = defineEmits<DrawerEmits>()
 const slots = defineSlots<DrawerSlots>()
 
-const props = useComponentProps('drawer', _props)
+const props = useComponentProps('drawer', _props, theme)
 
 const { t } = useLocale()
 
-const appConfig = useAppConfig() as Drawer['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Drawer['AppConfig']
 
 // `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
 // restore the bare `emits` argument when that is fixed upstream. See #159.
@@ -191,7 +193,7 @@ function onAnimationEnd(open: boolean) {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.drawer || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
   direction: props.direction,
   inset: props.inset,
   snapPoints: props.snapPoints && props.snapPoints.length > 0,

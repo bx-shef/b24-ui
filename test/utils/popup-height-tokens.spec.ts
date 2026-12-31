@@ -39,14 +39,14 @@ const TOKENS = {
  * caught.
  */
 const CAPPED_THEMES: Record<string, keyof typeof TOKENS> = {
-  'src/theme/select.ts': '--max-height-popup-list',
-  'src/theme/select-menu.ts': '--max-height-popup-list',
-  'src/theme/input-menu.ts': '--max-height-popup-list',
-  'src/theme/dropdown-menu.ts': '--max-height-popup-menu',
-  'src/theme/context-menu.ts': '--max-height-popup-menu',
+  'src/runtime/theme/select.ts': '--max-height-popup-list',
+  'src/runtime/theme/select-menu.ts': '--max-height-popup-list',
+  'src/runtime/theme/input-menu.ts': '--max-height-popup-list',
+  'src/runtime/theme/dropdown-menu.ts': '--max-height-popup-menu',
+  'src/runtime/theme/context-menu.ts': '--max-height-popup-menu',
   // Base of the editor's slash, mention and emoji menus. Structurally a
   // dropdown — its own docblock says so — so it caps against the same token.
-  'src/theme/editor-suggestion-menu.ts': '--max-height-popup-menu'
+  'src/runtime/theme/editor-suggestion-menu.ts': '--max-height-popup-menu'
 }
 
 const read = (file: string): string => readFileSync(join(repoRoot, file), 'utf8')
@@ -89,7 +89,7 @@ describe('popup height tokens', () => {
   // sized against the viewport is not a popup that shares this ceiling.
   it('leaves no untokenized cap in the menu family', async () => {
     const { glob } = await import('tinyglobby')
-    const menus = await glob('src/theme/*-menu.ts', { cwd: repoRoot })
+    const menus = await glob('src/runtime/theme/*-menu.ts', { cwd: repoRoot })
 
     // Anchors the glob: an empty sweep would pass this forever.
     expect(menus.length).toBeGreaterThan(4)

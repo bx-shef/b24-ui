@@ -273,8 +273,7 @@ import { TagsInputRoot, TagsInputItem, TagsInputItemText, TagsInputItemDelete, T
 import { defu } from 'defu'
 import { isEqual } from 'ohash/utils'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -285,11 +284,13 @@ import { usePortal } from '../composables/usePortal'
 import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 import B24Chip from './Chip.vue'
+
+const icons = useThemeIcons()
 
 const Combobox = { Root: ComboboxRoot, Input: ComboboxInput, Anchor: ComboboxAnchor, Empty: ComboboxEmpty, Trigger: ComboboxTrigger, Cancel: ComboboxCancel, Group: ComboboxGroup, Label: ComboboxLabel, Content: ComboboxContent, Virtualizer: ComboboxVirtualizer, Item: ComboboxItem, ItemIndicator: ComboboxItemIndicator, Separator: ComboboxSeparator, Arrow: ComboboxArrow, Portal: ComboboxPortal }
 const Autocomplete = { Root: AutocompleteRoot, Input: AutocompleteInput, Anchor: AutocompleteAnchor, Empty: AutocompleteEmpty, Trigger: AutocompleteTrigger, Cancel: AutocompleteCancel, Group: AutocompleteGroup, Label: AutocompleteLabel, Content: AutocompleteContent, Virtualizer: AutocompleteVirtualizer, Item: AutocompleteItem, ItemIndicator: AutocompleteItemIndicator, Separator: AutocompleteSeparator, Arrow: AutocompleteArrow, Portal: AutocompletePortal }
@@ -311,12 +312,13 @@ const _props = withDefaults(defineProps<InputMenuProps<T, VK, M, Mod, C>>(), {
 const emits = defineEmits<InputMenuEmits<T, VK, M, Mod, C>>()
 const slots = defineSlots<InputMenuSlots<T, VK, M, Mod, C>>()
 
-const props = useComponentProps<InputMenuProps<T, VK, M, Mod, C>>('inputMenu', _props)
+const props = useComponentProps<InputMenuProps<T, VK, M, Mod, C>>('inputMenu', _props, theme)
 
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as InputMenu['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as InputMenu['AppConfig']
 const { filterGroups } = useFilter()
 
 const isAutocomplete = computed(() => props.mode === 'autocomplete')
@@ -380,7 +382,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: I
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.inputMenu || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputMenu)({
   color: color.value,
   size: inputSize.value,
   loading: props.loading,
@@ -884,7 +886,7 @@ defineExpose({
             :is="trailingIconName"
             v-else-if="trailingIconName"
             data-slot="trailingIcon"
-            :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
+            :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: !!isLeading })"
           />
         </slot>
       </Component.Trigger>

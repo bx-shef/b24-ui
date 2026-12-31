@@ -97,6 +97,8 @@ export interface LinkProps extends NuxtLinkProps, /** @vue-ignore */ Omit<Button
    */
   locale?: boolean | string
   class?: any
+  /** Override the link element classes. */
+  b24ui?: Link['slots']
 }
 
 /**
@@ -125,10 +127,11 @@ interface NuxtLinkDefaultSlotProps {
 import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount, Comment } from 'vue'
 import { isEqual } from 'ohash/utils'
 import { useForwardProps, Slot } from 'reka-ui'
-import { defu } from 'defu'
 import { hasProtocol } from 'ufo'
-import { useRoute, useAppConfig, useNuxtApp, onNuxtReady } from '#imports'
-import { mergeClasses, omit } from '../utils'
+import { useRoute, useNuxtApp, onNuxtReady } from '#imports'
+import { omit } from '../utils'
+import { themeLevels } from '../utils/themeLevels'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { isPartiallyEqual } from '../utils/link'
 import { requestIdleCallback, cancelIdleCallback, observeIntersection } from '../utils/prefetch'
@@ -147,7 +150,8 @@ const props = withDefaults(defineProps<LinkProps>(), {
 defineSlots<LinkSlots>()
 
 const route = useRoute()
-const appConfig = useAppConfig() as Link['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Link['AppConfig']
 const nuxtApp = useNuxtApp()
 
 // A Nuxt app without `pages/` has no vue-router: Nuxt registers its own
@@ -165,19 +169,11 @@ const hasRouterLink = typeof routerLink === 'object' && !!routerLink.useLink
 // missing from it is forwarded, and a prop `NuxtLink` does not declare becomes
 // an attribute it cannot place, because `RouterLink` renders a fragment —
 // `isAction` did exactly that, 2825 times across the suite, silently (#87).
-const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction'])))
+const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction', 'b24ui'])))
 
-const b24ui = computed(() => tv({
-  extend: theme,
-  ...defu({
-    variants: {
-      active: {
-        true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-        false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-      }
-    }
-  }, appConfig.b24ui?.link || {})
-}))
+const { defaults } = injectThemeContext()
+const linkDefault = computed(() => Object.hasOwn(appConfig.b24ui?.link ?? {}, themeLevels) ? undefined : defaults.value.link?.b24ui?.base)
+const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const to = computed(() => {
   const path = props.to ?? props.href
@@ -277,12 +273,11 @@ function resolveLinkClass({ route, isActive, isExactActive, prefetched }: any = 
     return [props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass]
   }
 
-  return b24ui.value({
-    class: prefetchedClass ? [props.class, prefetchedClass] : props.class,
+  return linkStyles.value({
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  })
+  }).base({ class: [props.b24ui?.base ?? linkDefault.value, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
 }
 
 // Since Nuxt 4.5, NuxtLink no longer prefetches `custom` links itself and

@@ -13,7 +13,7 @@ import type * as b24ui from '#build/b24ui'
 
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import type { ModuleOptions } from './module'
-// import type icons from './theme/icons'
+// import type icons from './runtime/theme/icons'
 
 import TemplatePlugin from './plugins/templates'
 import PluginsPlugin from './plugins/plugins'
@@ -22,10 +22,14 @@ import ComponentImportPlugin from './plugins/components'
 import Bitrix24EnvironmentPlugin from './plugins/bitrix24-environment'
 import AutoImportPlugin from './plugins/auto-import'
 
-import type { TVConfig } from './runtime/types/tv'
-import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
+import type { TVConfig, TVMergeConfig } from './runtime/types/tv'
+import type { ColorModeType, ColorModeTypeLight, ThemeDefaultVariants, ThemeIcons } from './runtime/types'
 
 type AppConfigB24UI = {
+  icons?: ThemeIcons
+  unstyled?: boolean
+  defaultVariants?: ThemeDefaultVariants
+  tv?: TVMergeConfig
   prefix?: string
 } & TVConfig<typeof b24ui>
 
@@ -94,7 +98,7 @@ export const Bitrix24UIPlugin = createUnplugin<Bitrix24UIOptions | undefined>((_
   const options = defu(_options, { }, defaultOptions)
 
   options.theme = options.theme || {}
-  // options.theme.colors = resolveColors(options.theme.colors)
+  options.theme.prefix = options.tailwindPrefix ?? options.theme.prefix
 
   const appConfig = defu(
     {

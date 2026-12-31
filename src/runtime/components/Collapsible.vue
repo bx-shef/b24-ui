@@ -28,8 +28,7 @@ export interface CollapsibleSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { tv } from '../utils/tv'
 
@@ -39,14 +38,15 @@ const _props = withDefaults(defineProps<CollapsibleProps>(), {
 const emits = defineEmits<CollapsibleEmits>()
 const slots = defineSlots<CollapsibleSlots>()
 
-const props = useComponentProps('collapsible', _props)
+const props = useComponentProps('collapsible', _props, theme)
 
-const appConfig = useAppConfig() as Collapsible['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Collapsible['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'defaultOpen', 'open', 'disabled', 'unmountOnHide'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.collapsible || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.collapsible)())
 </script>
 
 <template>

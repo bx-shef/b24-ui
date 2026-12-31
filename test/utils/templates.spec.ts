@@ -6,7 +6,7 @@ import { createHooks } from 'hookable'
 import { nuxtCtx, runWithNuxtContext } from '@nuxt/kit'
 import type { Nuxt, NuxtTemplate } from '@nuxt/schema'
 import type { ModuleOptions } from '../../src/module'
-import { CSS_TEMPLATE_FILENAME, addTemplates, getTemplates, prefixedClasses } from '../../src/templates'
+import { BASE_TEMPLATE_FILENAME, CSS_TEMPLATE_FILENAME, addTemplates, getTemplates, prefixedClasses } from '../../src/templates'
 import { COMPONENT_DETECTION_EXTENSIONS } from '../../src/utils/components'
 
 describe('getTemplates', () => {
@@ -30,7 +30,7 @@ describe('getTemplates', () => {
     ['', ''],
     ['b24', 'b24:']
   ])('applies the color scheme to `html` and not to `body` (prefix %j)', async (prefix, applied) => {
-    const cssTemplate = getTemplates({ theme: { prefix } } as ModuleOptions).find(template => template.filename === CSS_TEMPLATE_FILENAME)
+    const cssTemplate = getTemplates({ theme: { prefix } } as ModuleOptions).find(template => template.filename === BASE_TEMPLATE_FILENAME)
     const css = await (cssTemplate!.getContents as any)({ nuxt: {}, app: {}, options: {} }) as string
     const rule = (selector: string) => css.match(new RegExp(`\\n  ${selector} \\{([^}]*)\\}`))?.[1] ?? ''
 
@@ -95,7 +95,7 @@ function recompiledOn(templates: NuxtTemplate[], nuxt: Nuxt, path: string) {
 describe('regeneration on file changes', () => {
   it('recompiles no template without component detection', () => {
     const nuxt = createNuxt()
-    const templates = runWithNuxtContext(nuxt, () => getTemplates({} as ModuleOptions, nuxt, () => '/b24ui/runtime/components'))
+    const templates = runWithNuxtContext(nuxt, () => getTemplates({ componentDetection: false } as ModuleOptions, nuxt, () => '/b24ui/runtime/components'))
 
     expect(recompiledOn(templates, nuxt, '/app/app/pages/index.vue')).toEqual([])
   })
@@ -162,8 +162,8 @@ describe('prefixedClasses', () => {
     expect([...classes].sort()).toEqual(prefixedClasses)
   })
 
-  it(`adds them to \`${CSS_TEMPLATE_FILENAME}\` with \`theme.prefix\``, async () => {
-    const cssTemplate = getTemplates({ theme: { prefix: 'tw' } } as ModuleOptions).find(template => template.filename === CSS_TEMPLATE_FILENAME)
+  it(`adds them to \`${CSS_TEMPLATE_FILENAME}\` with \`tailwindPrefix\``, async () => {
+    const cssTemplate = getTemplates({ tailwindPrefix: 'tw', theme: { prefix: 'legacy' } } as ModuleOptions).find(template => template.filename === CSS_TEMPLATE_FILENAME)
 
     expect(await cssTemplate!.getContents!({} as any)).toContain(`@source inline("${prefixedClasses.map(cls => `tw:${cls}`).join(' ')}");`)
   })
@@ -173,4 +173,58 @@ describe('prefixedClasses', () => {
 
     expect(await cssTemplate!.getContents!({} as any)).not.toContain(':peer')
   })
+})
+
+describe('packaged Air themes', () => {
+  it.each(['nuxt', 'vue'])('links static themes and scans their package in %s', async (adapter) => {
+    const runtimeDir = join(process.cwd(), 'src/runtime')
+    const resolveRuntime = adapter === 'nuxt' ? () => runtimeDir : undefined
+    const templates = getTemplates({ prose: true } as ModuleOptions, undefined, resolveRuntime, adapter === 'vue' ? { runtimeDir } : undefined)
+    const contents = (name: string) => templates.find(t => t.filename === name)!.getContents!({} as any)
+    const css = await contents(CSS_TEMPLATE_FILENAME)
+    expect(css).toContain(`@source "${runtimeDir}/theme";`)
+    expect(css).toContain(`@source not "${runtimeDir}/theme/content";`)
+    expect(await contents('b24ui/button.ts')).toContain(`export { default } from "${runtimeDir}/theme/button"`)
+    expect(await contents('b24ui/prose/code.ts')).toContain('/theme/prose/code"')
+    expect(await contents('b24ui/input-menu.ts')).toContain('itemLeadingAvatar')
+    for (const template of templates.filter(t => t.filename?.startsWith('b24ui/'))) {
+      const code = await template.getContents!({} as any)
+      const path = code.match(/^export \{ default \} from "([^"]+)"/)?.[1]
+      if (path) expect(readFileSync(`${path}.ts`, 'utf8')).toContain('export default')
+    }
+  })
+
+  it.each([{ tailwindPrefix: 'tw' }, { theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }])('retains the transformed theme for %o', async (options) => {
+    const templates = getTemplates(options as ModuleOptions, undefined, undefined, { runtimeDir: '/pkg/runtime' })
+    const contents = (name: string) => templates.find(t => t.filename === name)!.getContents!({} as any)
+    expect(await contents('b24ui/button.ts')).toContain('leadingAvatar')
+    expect(await contents(CSS_TEMPLATE_FILENAME)).not.toContain('/pkg/runtime/theme')
+  })
+})
+
+describe('Air component detection', () => {
+  it('narrows CSS by default without stripping runtime themes and respects opt-out', async () => {
+    const runtimeDir = join(process.cwd(), 'src/runtime')
+    const vue = { runtimeDir, detectedComponents: new Set(['Button']) }
+    const css = async (options: ModuleOptions) => {
+      const templates = getTemplates(options, undefined, undefined, vue)
+      expect(await templates.find(t => t.filename === 'b24ui/calendar.ts')!.getContents!({} as any)).toContain('/theme/calendar')
+      return templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({} as any)
+    }
+    const detected = await css({})
+    expect(detected).toContain('--style-filled-success')
+    expect(detected).not.toContain('grid-cols-7')
+    expect(await css({ experimental: { componentDetection: false } })).toContain('@source "./b24ui";')
+    expect(await css({ componentDetection: true, experimental: { componentDetection: false } })).toEqual(detected)
+  })
+})
+
+it('watches Air theme sources in dev even with a default size but respects unstyled', async () => {
+  const vue = { runtimeDir: '/pkg/runtime', dev: true, detectedComponents: new Set(['Button']) }
+  const css = async (unstyled: boolean) => {
+    const templates = getTemplates({ theme: { defaultVariants: { size: 'lg' }, unstyled } }, undefined, undefined, vue)
+    return templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({} as any)
+  }
+  expect(await css(false)).toContain('@source "/pkg/runtime/theme";')
+  expect(await css(true)).not.toContain('/pkg/runtime/theme')
 })

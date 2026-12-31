@@ -21,8 +21,7 @@ export interface ProseAccordionSlots {
 
 <script setup lang="ts">
 import { computed, ref, onBeforeUpdate } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import B24Accordion from '../Accordion.vue'
@@ -34,12 +33,13 @@ const _props = withDefaults(defineProps<ProseAccordionProps>(), {
 })
 const slots = defineSlots<ProseAccordionSlots>()
 
-const props = useComponentProps('prose.accordion', _props)
+const props = useComponentProps('prose.accordion', _props, theme)
 
-const appConfig = useAppConfig() as ProseAccordion['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseAccordion['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.accordion || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.accordion))
 
 const rerenderCount = ref(1)
 

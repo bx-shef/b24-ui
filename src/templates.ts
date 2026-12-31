@@ -1,17 +1,18 @@
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'pathe'
 import { camelCase, kebabCase } from 'scule'
 import { genExport } from 'knitwork'
 // import colors from 'tailwindcss/colors'
 import { addTemplate, addTypeTemplate, hasNuxtModule, logger, getLayerDirectories } from '@nuxt/kit'
-import type { Nuxt, NuxtTemplate, NuxtTypeTemplate } from '@nuxt/schema'
+import type { Nuxt, NuxtApp, NuxtPage, NuxtTemplate, NuxtTypeTemplate } from '@nuxt/schema'
 import type { Resolver } from '@nuxt/kit'
 import type { ModuleOptions } from './module'
-import { applyDefaultVariants, applyPrefixToObject, applyUnstyled } from './utils/theme'
-import { COMPONENT_DETECTION_EXTENSIONS, detectUsedComponents } from './utils/components'
-import * as theme from './theme'
-import * as themeProse from './theme/prose'
-import * as themeContent from './theme/content'
+import { applyDefaultVariants, applyPrefixToObject, applyUnstyled, getThemeClasses } from './utils/theme'
+import { COMPONENT_DETECTION_EXTENSIONS, componentDetection, detectUsedComponents } from './utils/components'
+import * as theme from './runtime/theme'
+import * as themeProse from './runtime/theme/prose'
+import * as themeContent from './runtime/theme/content'
 
 // The classes components pass to `usePrefix`, which only adds the prefix at
 // runtime, so Tailwind never sees them prefixed
@@ -23,10 +24,11 @@ export const prefixedClasses = ['absolute', 'dark:block', 'dark:hidden', 'dark:i
  * spelling of the name is how the two halves of a feature drifted apart before.
  */
 export const CSS_TEMPLATE_FILENAME = 'b24ui.css'
+export const BASE_TEMPLATE_FILENAME = 'b24ui-base.css'
 
 /**
  * Name of the generated template the library stylesheet imports the air design
- * tokens through (`@import '#build/b24ui-tokens.css'` in `runtime/index.css`).
+ * tokens through (`@import '#build/b24ui-tokens.css'` in `runtime/sources.css`).
  * It points at the full set or, with `tokens: 'components'`, at the reduced one
  * (`air-design-tokens/reduced/`, built by `scripts/air-tokens-components.mjs`).
  */
@@ -55,14 +57,22 @@ export const COMPONENT_DETECTION_WATCH_RE = new RegExp(`\\.(?:${COMPONENT_DETECT
  * by the `tv` wrapper, not by template generation. Dropped rather than wired up,
  * so the signature stops implying an override path that isn't there.
  */
-export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Resolver['resolve'], vue?: { detectedComponents?: Set<string>, runtimeDir?: string }) {
+export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Resolver['resolve'], vue?: { detectedComponents?: Set<string>, dev?: boolean, runtimeDir?: string }) {
   const templates: NuxtTemplate[] = []
 
   let hasProse = false
   let hasContent = false
+  let externalFiles = new Set<string>()
   let previousDetectedComponents: Set<string> | undefined
 
   const isDev = process.argv.includes('--uiDev')
+  const runtimeDir = resolve ? resolve('./runtime') : vue?.runtimeDir
+  const themeDir = runtimeDir && join(runtimeDir, 'theme')
+  // A build-time transformation needs its own scan target. In particular,
+  // scanning the whole package would defeat component detection and unstyled.
+  const detection = componentDetection(options)
+  const staticThemes = !options.theme?.unstyled
+    && !(options.tailwindPrefix ?? options.theme?.prefix) && !options.theme?.defaultVariants?.color && !options.theme?.defaultVariants?.size
 
   function writeThemeTemplate(theme: Record<string, any>, path?: string) {
     for (const component in theme) {
@@ -73,22 +83,19 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
         dependsOn: [],
         getContents: async () => {
           const template = (theme as any)[component]
+          // Keep the public #build paths. Air's factory themes still need
+          // materialization to preserve their merged slot and variant types.
+          if (staticThemes && themeDir && typeof template !== 'function') {
+            return `export { default } from ${JSON.stringify(join(themeDir, path ?? '', kebabCase(component)))}\n`
+          }
           let result = typeof template === 'function' ? template(options) : template
-
-          // With `experimental.componentDetection` (Vue integration), a component
-          // detection didn't find keeps its theme file — the `#build/b24ui` aliases
-          // and type imports rely on it existing — but with every class blanked
-          // (like `theme.unstyled`), so the `@source "./b24ui";` scan yields no CSS
-          // for it. Prose has no detection and stays styled.
-          const unused = path !== 'prose' && !!vue?.detectedComponents?.size
-            && !Array.from(vue.detectedComponents).some(detected => camelCase(detected) === component)
 
           // Override default variants from nuxt.config.ts
           result = applyDefaultVariants(result, options.theme?.defaultVariants)
           // Strip default theme classes if `unstyled` is enabled
-          result = applyUnstyled(result, options.theme?.unstyled || unused)
+          result = applyUnstyled(result, options.theme?.unstyled)
           // Apply Tailwind prefix if configured
-          result = applyPrefixToObject(result, options.theme?.prefix)
+          result = applyPrefixToObject(result, options.tailwindPrefix ?? options.theme?.prefix)
 
           const variants = Object.entries(result.variants || {})
             .filter(([_, values]) => {
@@ -116,15 +123,15 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
 
           // For local development, import directly from theme
           if (isDev) {
-            const templatePath = fileURLToPath(new URL(`./theme/${path ? `${path}/` : ''}${kebabCase(component)}`, import.meta.url))
+            const templatePath = fileURLToPath(new URL(`./runtime/theme/${path ? `${path}/` : ''}${kebabCase(component)}`, import.meta.url))
             const themeUtilsPath = fileURLToPath(new URL('./utils/theme', import.meta.url))
             const defaultVariantsJson = JSON.stringify(options.theme?.defaultVariants) ?? 'undefined'
             const prefixJson = 'undefined'
-            const unstyledJson = JSON.stringify(options.theme?.unstyled || unused) ?? 'undefined'
+            const unstyledJson = JSON.stringify(options.theme?.unstyled) ?? 'undefined'
 
             return [
               `import template from ${JSON.stringify(templatePath)}`,
-              `import { applyDefaultVariants, applyPrefixToObject, applyUnstyled } from ${JSON.stringify(themeUtilsPath)}`,
+              `import { applyDefaultVariants, applyPrefixToObject, applyUnstyled, getThemeClasses } from ${JSON.stringify(themeUtilsPath)}`,
               ...generateVariantDeclarations(variants),
               `const options = ${JSON.stringify(options, null, 2)}`,
               `let result = typeof template === 'function' ? (template as Function)(options) : template`,
@@ -169,7 +176,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
 
   writeThemeTemplate(theme)
 
-  async function generateSources() {
+  async function generateSources(app?: NuxtApp) {
     const sources: string[] = []
 
     // Layer + inline sources are Nuxt-only; the Vue integration relies on the
@@ -196,65 +203,48 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
       }
     }
 
-    const prefix = options.theme?.prefix
+    const prefix = options.tailwindPrefix ?? options.theme?.prefix
     if (prefix) {
       sources.push(`@source inline(${JSON.stringify(prefixedClasses.map(cls => `${prefix}:${cls}`).join(' '))});`)
     }
 
-    // Add theme sources. With `experimental.componentDetection`, Nuxt narrows
-    // these to the detected components' files. The Vue plugin can't: its
-    // templates live inside `node_modules`, where Tailwind widens a file
-    // `@source` to a scan of its whole parent directory, so a narrowed list
-    // wouldn't narrow the CSS. It sources the whole directory instead and
-    // blanks the theme of unused components at write time (see
-    // `writeThemeTemplate`), which needs no extra directive.
-    const componentDir = resolve ? resolve('./runtime/components') : undefined
+    let detected = vue?.detectedComponents
+    if (detection && nuxt && resolve && layers.length) {
+      const content = hasProse ? getLayerDirectories(nuxt).map(layer => join(layer.root, 'content')).filter(dir => existsSync(dir)) : []
+      const pages = (list: NuxtPage[] = []): string[] => list.flatMap(page => [page.file, ...pages(page.children)]).filter((file): file is string => !!file)
+      const files = [...(app?.components ?? []).map(component => component.filePath), ...pages(app?.pages)]
+        .filter(file => !file.startsWith(runtimeDir!) && !layers.some(layer => file.startsWith(layer)))
+      externalFiles = new Set(files)
+      detected = await detectUsedComponents([...layers, ...content], 'B24', resolve('./runtime/components'),
+        Array.isArray(detection) ? detection : undefined, { prose: hasProse, files })
+      const added = [...(detected ?? [])].filter(name => !previousDetectedComponents?.has(name))
+      if (added.length) logger.success(`Bitrix24 UI detected ${added.length} components`)
+      previousDetectedComponents = detected
+    }
 
-    if (options.experimental?.componentDetection && nuxt && componentDir && layers.length) {
-      const detectedComponents = await detectUsedComponents(
-        layers,
-        'B24',
-        componentDir,
-        Array.isArray(options.experimental.componentDetection) ? options.experimental.componentDetection : undefined
-      )
+    const dev = nuxt?.options.dev ?? vue?.dev
+    if (detection && detected?.size && !options.theme?.unstyled && dev) {
+      // The warning reads the current list from CSS, including after HMR.
+      sources.push(`:root { --b24ui-detected: ${[...detected].map(name => camelCase(name)).sort().join(' ')}; }`)
+    }
 
-      if (detectedComponents && detectedComponents.size > 0) {
-        if (previousDetectedComponents) {
-          const newComponents = Array.from(detectedComponents).filter(
-            component => !previousDetectedComponents!.has(component)
-          )
-          if (newComponents.length > 0) {
-            logger.success(`Bitrix24 UI detected new components: ${newComponents.join(', ')}`)
-          }
-        } else {
-          logger.success(`Bitrix24 UI detected ${detectedComponents.size} components in use (including dependencies)`)
-        }
-
-        previousDetectedComponents = detectedComponents
-
-        if (hasProse) {
-          sources.push('@source "./b24ui/prose";')
-        }
-
-        for (const component of detectedComponents) {
-          const kebabComponent = kebabCase(component)
-          const camelComponent = camelCase(component)
-
-          if (hasContent && (themeContent as any)[camelComponent]) {
-            sources.push(`@source "./b24ui/content/${kebabComponent}.ts";`)
-          } else if ((theme as any)[camelComponent]) {
-            sources.push(`@source "./b24ui/${kebabComponent}.ts";`)
-          }
-        }
-      } else {
-        if (!previousDetectedComponents || previousDetectedComponents.size > 0) {
-          logger.info('Bitrix24 UI detected no components in use, including all components')
-        }
-        previousDetectedComponents = new Set()
-
-        sources.push('@source "./b24ui";')
+    // File sources inside node_modules can widen to the entire directory.
+    // Keep every runtime theme intact and narrow only Tailwind's input.
+    if (detection && detected?.size && !options.theme?.unstyled && (!dev || prefix)) {
+      const selected: any[] = hasProse ? Object.values(themeProse) : []
+      for (const name of detected) {
+        const key = camelCase(name)
+        const entry = (theme as any)[key] ?? (hasContent && (themeContent as any)[key])
+        if (entry) selected.push(entry)
       }
+      const classes = getThemeClasses(selected.map(entry => typeof entry === 'function' ? entry(options) : entry), prefix)
+      if (classes.length) sources.push(`@source inline(${JSON.stringify(classes.join(' '))});`)
     } else {
+      if (themeDir && (staticThemes || (dev && !prefix && !options.theme?.unstyled))) {
+        sources.push(`@source ${JSON.stringify(themeDir)};`)
+        if (!hasProse) sources.push(`@source not ${JSON.stringify(join(themeDir, 'prose'))};`)
+        if (!hasContent) sources.push(`@source not ${JSON.stringify(join(themeDir, 'content'))};`)
+      }
       sources.push('@source "./b24ui";')
     }
 
@@ -276,19 +266,23 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     write: true,
     // With component detection, the sources depend on the contents of the layer files
     // `detectUsedComponents` scans. Otherwise only on options and which layers exist.
-    dependsOn: options.experimental?.componentDetection && nuxt
-      ? ({ path }) => COMPONENT_DETECTION_WATCH_RE.test(path) && getLayerDirectories(nuxt).some(layer => path.startsWith(layer.app))
+    dependsOn: detection && nuxt
+      ? ({ path }) => COMPONENT_DETECTION_WATCH_RE.test(path) && (externalFiles.has(path) || getLayerDirectories(nuxt).some(layer => path.startsWith(layer.app) || (hasProse && path.startsWith(join(layer.root, 'content') + '/'))))
       : [],
-    getContents: async () => {
-      const sources = await generateSources()
-      const prefix = options.theme?.prefix ? `${options.theme.prefix}:` : ''
+    getContents: ({ app }) => generateSources(app)
+  })
+
+  templates.push({
+    filename: BASE_TEMPLATE_FILENAME,
+    write: true,
+    dependsOn: [],
+    getContents: () => {
+      const prefix = (options.tailwindPrefix ?? options.theme?.prefix) ? `${options.tailwindPrefix ?? options.theme?.prefix}:` : ''
 
       /**
        * @memo we remove `${prefix}text-legend`
        */
-      return `${sources}
-
-@layer base {
+      return `@layer base {
   html {
     @apply ${prefix}scheme-light ${prefix}dark:scheme-dark ${prefix}edge-light:scheme-light ${prefix}edge-dark:scheme-light;
   }
@@ -304,14 +298,12 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
   .air-custom-bg {
     background: var(--air-theme-background);
   }
-}
-
-${themeBlocks}`
+}`
     }
   })
 
   /**
-   * The air design tokens, imported by `runtime/index.css` where it used to
+   * The air design tokens, imported by `runtime/sources.css` where it used to
    * import `./air-design-tokens/index.css` directly. An absolute path: the
    * template is written to `.nuxt/` (Nuxt) or `node_modules/.b24ui-nuxt/`
    * (Vue), away from the runtime directory.
@@ -321,11 +313,7 @@ ${themeBlocks}`
     write: true,
     dependsOn: [],
     getContents: () => {
-      const runtimeDir = resolve
-        ? resolve('./runtime')
-        : vue?.runtimeDir ?? fileURLToPath(new URL('./runtime', import.meta.url))
-
-      return `@import ${JSON.stringify(join(runtimeDir, tokensEntry(options.tokens)))};\n`
+      return `@import ${JSON.stringify(join(runtimeDir ?? fileURLToPath(new URL('./runtime', import.meta.url)), tokensEntry(options.tokens)))};\n`
     }
   })
 
@@ -359,15 +347,17 @@ ${themeBlocks}`
     dependsOn: [],
     getContents: () => {
       return `import * as b24ui from '#build/b24ui'
-import type { TVConfig, DeepRequired } from '#b24ui/types'
-import type { defaultConfig } from 'tailwind-variants'
+import type { TVConfig, TVMergeConfig, ThemeDefaultVariants, ThemeIcons, DeepRequired } from '#b24ui/types'
 
 type AppConfigUI = {
   prefix?: string
-  tv?: typeof defaultConfig
+  unstyled?: boolean
+  icons?: ThemeIcons
+  defaultVariants?: ThemeDefaultVariants
+  tv?: TVMergeConfig
 } & TVConfig<typeof b24ui>
 
-type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix'> & typeof b24ui
+type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled' | 'icons'> & typeof b24ui
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {

@@ -75,8 +75,8 @@ test('factory build', async ({ bench }) => {
 // Invoking a prebuilt factory is the cheap step — this is all a variant-prop
 // change should cost once the build is hoisted out of the invocation computed.
 test('invocation (prebuilt factory)', async ({ bench }) => {
-  const buttonFactory = tv({ extend: buttonTheme })
-  const tableFactory = tv({ extend: tableTheme })
+  const buttonFactory = tv(buttonTheme, undefined)
+  const tableFactory = tv(tableTheme, undefined)
 
   await bench('button', () => {
     buttonFactory(buttonProps)
@@ -92,11 +92,11 @@ test('invocation (prebuilt factory)', async ({ bench }) => {
 // hoisting factory construction out of the per-variant-prop recomputation.
 test('build + invoke (current fused pattern)', async ({ bench }) => {
   await bench('button', () => {
-    tv({ extend: buttonTheme })(buttonProps)
+    tv(buttonTheme, undefined)(buttonProps)
   }).run()
 
   await bench('table', () => {
-    tv({ extend: tableTheme })(tableProps)
+    tv(tableTheme, undefined)(tableProps)
   }).run()
 })
 
@@ -104,7 +104,7 @@ test('build + invoke (current fused pattern)', async ({ bench }) => {
 // This models a 100-cell render, exercising the per-access wrapper-closure
 // allocation and the replacer scan on every slot call.
 test('slot invocation', async ({ bench }) => {
-  const tableUi = tv({ extend: tableTheme })(tableProps)
+  const tableUi = tv(tableTheme, undefined)(tableProps)
 
   await bench('td x100 (string class)', () => {
     for (let i = 0; i < 100; i++) {

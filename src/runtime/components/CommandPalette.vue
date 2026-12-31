@@ -19,7 +19,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type CommandPalette = ComponentConfig<typeof theme, AppConfig, 'commandPalette'>
 
-export interface CommandPaletteItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'isAction'> {
+export interface CommandPaletteItem extends Omit<LinkProps, 'b24ui' | 'type' | 'raw' | 'custom' | 'isAction'> {
   prefix?: string
   label?: string
   suffix?: string
@@ -266,8 +266,7 @@ import { ListboxRoot, ListboxFilter, ListboxContent, ListboxGroup, ListboxGroupL
 import { defu } from 'defu'
 import { createReusableTemplate, refDebounced, refThrottled } from '@vueuse/core'
 import { useFuse } from '@vueuse/integrations/useFuse'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { omit, get, safeIcon } from '../utils'
@@ -275,7 +274,7 @@ import { highlight } from '../utils/search'
 import { pickLinkProps } from '../utils/link'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 import B24Chip from './Chip.vue'
@@ -283,6 +282,8 @@ import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Input from './Input.vue'
 import B24Kbd from './Kbd.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -300,12 +301,13 @@ const _props = withDefaults(defineProps<CommandPaletteProps<G, T>>(), {
 const emits = defineEmits<CommandPaletteEmits<T>>()
 const slots = defineSlots<CommandPaletteSlots<T, G>>()
 
-const props = useComponentProps<CommandPaletteProps<G, T>>('commandPalette', _props)
+const props = useComponentProps<CommandPaletteProps<G, T>>('commandPalette', _props, theme)
 
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as CommandPalette['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as CommandPalette['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'disabled', 'multiple', 'modelValue', 'defaultValue', 'highlightOnHover', 'loop', 'by'], emits)
 const virtualizerProps = toRef(() => {
@@ -334,7 +336,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: C
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.commandPalette || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.commandPalette)({
   size: props.size,
   virtualize: !!props.virtualize
 }))

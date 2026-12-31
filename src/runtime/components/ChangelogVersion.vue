@@ -61,9 +61,8 @@ export interface ChangelogVersionSlots {
 import { computed } from 'vue'
 import { Primitive, useDateFormatter } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import ImageComponent from '#build/b24ui-image-component'
 import { getSlotChildrenText, resolveAs } from '../utils'
@@ -79,10 +78,11 @@ const _props = withDefaults(defineProps<ChangelogVersionProps>(), {
 })
 const slots = defineSlots<ChangelogVersionSlots>()
 
-const props = useComponentProps('changelogVersion', _props)
+const props = useComponentProps('changelogVersion', _props, theme)
 
 const { locale } = useLocale()
-const appConfig = useAppConfig() as ChangelogVersion['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChangelogVersion['AppConfig']
 // The locale `code` here is Bitrix24's (`br`, `la`, `sc` …), not a BCP 47 tag;
 // `Intl` needs the locale's `locale` (`pt-BR`, `es`, `zh-CN` …).
 const formatter = useDateFormatter(locale.value.locale || locale.value.code)
@@ -102,7 +102,7 @@ const [DefineDateTemplate, ReuseDateTemplate] = createReusableTemplate<{ hidden?
 const as = computed(() => resolveAs(props.as, { root: 'article', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.changelogVersion || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.changelogVersion)({
   to: !!props.to || !!props.onClick
 }))
 

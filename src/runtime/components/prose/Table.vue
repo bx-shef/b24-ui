@@ -42,8 +42,7 @@ export interface ProseTableSlots {
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24TableWrapper from './../TableWrapper.vue'
 
@@ -59,12 +58,13 @@ const _props = withDefaults(defineProps<ProseTableProps>(), {
 
 defineSlots<ProseTableSlots>()
 
-const props = useComponentProps('prose.table', _props)
+const props = useComponentProps('prose.table', _props, theme)
 
-const appConfig = useAppConfig() as ProseTable['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseTable['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.table || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.table)())
 const rootClass = computed(() => b24ui.value.root({ class: [props.b24ui?.root, props.class] }))
 
 const table = useTemplateRef<HTMLTableElement>('table')

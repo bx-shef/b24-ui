@@ -106,8 +106,7 @@ export interface InputSlots {
 import { useTemplateRef, computed, onMounted } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useVModel } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
@@ -126,12 +125,13 @@ const _props = withDefaults(defineProps<InputProps<T, Mod>>(), {
 const emits = defineEmits<InputEmits<T, Mod>>()
 const slots = defineSlots<InputSlots>()
 
-const props = useComponentProps<InputProps<T, Mod>>('input', _props)
+const props = useComponentProps<InputProps<T, Mod>>('input', _props, theme)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const modelValue = useVModel<InputProps<T, Mod>, 'modelValue', 'update:modelValue'>(props, 'modelValue', emits, { defaultValue: props.defaultValue })
 
-const appConfig = useAppConfig() as Input['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Input['AppConfig']
 
 const { emitFormBlur, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, emitFormFocus, ariaAttrs } = useFormField<InputProps<T>>(_props, { deferInputValidation: true })
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps<T>>(_props)
@@ -151,7 +151,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.input || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.input)({
   type: props.type as Input['variants']['type'],
   color: color.value,
   size: inputSize.value,
@@ -292,7 +292,7 @@ defineExpose({
           :is="trailingIconName"
           v-if="trailingIconName"
           data-slot="trailingIcon"
-          :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
+          :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: !!isLeading })"
         />
       </slot>
     </span>

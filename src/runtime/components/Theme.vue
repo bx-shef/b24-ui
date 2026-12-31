@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
-import type { ThemeContextDefaults, ThemeDefaults, ThemeUI } from '../types/theme'
+import type { ThemeContextDefaults, ThemeDefaults, ThemeUI, ThemeVariants, ThemeIcons } from '../types/theme'
 
 export interface ThemeProps {
   /**
@@ -9,6 +9,12 @@ export interface ThemeProps {
    * @example `{ button: { color: 'air-primary-alert' }, tooltip: { delayDuration: 0 } }`
    */
   props?: ThemeDefaults
+  /** Classes for component variants in this scope. */
+  variants?: ThemeVariants
+  /** Air icon dictionary overrides for descendants. */
+  icons?: ThemeIcons
+  /** Omit built-in theme classes for descendants. False restores the generated theme. */
+  unstyled?: boolean
   /**
    * Per-component slot class overrides (flat shorthand for `:props.<name>.b24ui`).
    * @example `{ button: { base: 'rounded-full' } }`
@@ -23,10 +29,11 @@ export interface ThemeSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import defu from 'defu'
-import { injectThemeContext, provideThemeContext } from '../composables/useComponentProps'
+import { withThemeLevel } from '../utils/themeLevels'
+import { isLayout, layoutSlots, layoutTheme, mergeThemeDefaults } from '../utils/layoutTheme'
+import { injectThemeContext, provideThemeContext, useThemeConfig } from '../composables/useComponentProps'
 
-const _props = defineProps<ThemeProps>()
+const _props = withDefaults(defineProps<ThemeProps>(), { unstyled: undefined })
 defineSlots<ThemeSlots>()
 
 const parent = injectThemeContext()
@@ -57,16 +64,48 @@ function normalizeUi(b24ui?: ThemeUI): ThemeContextDefaults {
       }
       result[key] = nested
     } else {
-      result[key] = { b24ui: value }
+      result[key] = { b24ui: layoutSlots(key, value) }
     }
   }
   return result
 }
 
+function normalizeProps(props?: ThemeDefaults): ThemeContextDefaults {
+  const result = { ...props } as ThemeContextDefaults
+  for (const [name, entry] of Object.entries(result)) {
+    if (entry?.b24ui) result[name] = { ...entry, b24ui: layoutSlots(name, entry.b24ui) }
+  }
+  return result
+}
+
+const inherited = useThemeConfig()
+const local = computed(() => mergeThemeDefaults(normalizeProps(_props.props), normalizeUi(_props.b24ui)))
+
+function stack(base: Record<string, any>, defaults: Record<string, any>, variants: Record<string, any>, prose = false) {
+  const result = { ...base }
+  for (const key of new Set([...Object.keys(defaults), ...Object.keys(variants)])) {
+    if (['__proto__', 'constructor', 'prototype', 'icons', 'tv', 'defaultVariants', 'prefix', 'unstyled', '*'].includes(key)) continue
+    if (!prose && key === 'prose') {
+      result.prose = stack(base.prose ?? {}, defaults.prose ?? {}, variants.prose ?? {}, true)
+      continue
+    }
+    const level = { slots: defaults[key]?.b24ui, variants: variants[key] }
+    if (!level.slots && !level.variants) continue
+    result[key] = withThemeLevel(base[key] ?? {}, !prose && isLayout(key) ? layoutTheme(level)! : level)
+  }
+  return result
+}
+
 provideThemeContext({
-  defaults: computed(() => defu(
-    (_props.props ?? {}) as ThemeContextDefaults,
-    normalizeUi(_props.b24ui),
+  config: computed(() => {
+    const base = parent.config ? inherited.b24ui : stack(inherited.b24ui, parent.defaults.value, {})
+    const result = stack(base, local.value, _props.variants ?? {})
+    if (_props.icons) result.icons = { ...base.icons, ..._props.icons }
+    return result
+  }),
+  unstyled: computed(() => _props.unstyled ?? parent.unstyled?.value),
+  defaults: computed(() => mergeThemeDefaults(
+    local.value,
     parent.defaults.value
   ))
 })

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'pathe'
 import type { HookResult, ModuleDependencies, Nuxt } from '@nuxt/schema'
-import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
+import type { ColorModeType, ColorModeTypeLight, ThemeDefaultVariants } from './runtime/types'
 import { defu } from 'defu'
 import { icons as bx24 } from '@bxshefby/icons-json'
 import { createResolver, defineNuxtModule, useNuxt, addComponentsDir, addImports, addImportsDir, addPlugin, addTemplate, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL, getLayerDirectories } from '@nuxt/kit'
@@ -10,7 +10,7 @@ import type { Bitrix24UIESLintOptions } from './utils/eslint'
 import { registersESLintConfig } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
-// @memo skep:  resolveColors
+import { findTailwindPrefix } from './utils/tailwind'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { generateI18nPlugin, getLocaleTags } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
@@ -18,9 +18,6 @@ import { getBundledIcons } from './utils/dictionary-icons'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
-
-type Color = 'air-primary' | 'air-secondary' | 'air-tertiary' | 'air-primary-success' | 'air-primary-warning' | 'air-primary-alert' | 'air-primary-copilot' | 'air-secondary-accent' | 'air-secondary-accent-1' | (string & {})
-type Size = 'xss' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
 
 export interface ModuleOptions {
   /**
@@ -44,6 +41,8 @@ export interface ModuleOptions {
    * @defaultValue the installed `@bxshefby/b24ui-nuxt` version
    */
   version?: string
+  /** Tailwind CSS utility prefix. Inferred from Nuxt CSS entries when omitted. */
+  tailwindPrefix?: string
   /**
    * Customize how the theme is generated
    * @see https://bitrix24.github.io/b24ui/docs/getting-started/theme/design-system/
@@ -61,23 +60,11 @@ export interface ModuleOptions {
      * The default variants to use for components
      * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/nuxt/#themedefaultvariants
      */
-    defaultVariants?: {
-      /**
-       * The default color variant to use for components
-       * @defaultValue `'primary'`
-       */
-      color?: Color
-
-      /**
-       * The default size variant to use for components
-       * @defaultValue `'md'`
-       */
-      size?: Size
-    }
+    defaultVariants?: ThemeDefaultVariants
 
     /**
-     * Prefix for Tailwind CSS utility classes
-     * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/nuxt/#themeprefix
+     * @deprecated Use tailwindPrefix
+     * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/nuxt/#tailwindprefix
      * @example 'tw'
      */
     prefix?: string
@@ -124,18 +111,12 @@ export interface ModuleOptions {
   tokens?: 'full' | 'components'
 
   /**
-   * Experimental features
+   * Detect used components and optionally include dynamic names. Set false for all themes.
+   * @defaultValue true
    */
+  componentDetection?: boolean | string[]
   experimental?: {
-    /**
-     * Enable automatic component detection for tree-shaking
-     * Only generates theme files for components actually used in your app
-     * - `true`: Enable automatic detection
-     * - `string[]`: Enable detection and include additional components (useful for dynamic components)
-     * @defaultValue false
-     * @example true
-     * @example ['Modal', 'DropdownMenu']
-     */
+    /** @deprecated Use componentDetection */
     componentDetection?: boolean | string[]
   }
 }
@@ -185,7 +166,9 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
     }
   },
   defaults: defaultOptions,
-  moduleDependencies(nuxt): ModuleDependencies {
+  async moduleDependencies(nuxt): Promise<ModuleDependencies> {
+    const stylesheets = await Promise.all(nuxt.options.css.filter(entry => typeof entry === 'string').map(entry => resolvePath(entry)))
+    const layer = (await findTailwindPrefix(stylesheets))?.layer
     const userUiOptions = nuxt.options.b24ui || {}
     return {
       // String icons (`icon="i-bx24-outline-check-l"`, `<B24Icon name>`) render through `@nuxt/icon`;
@@ -200,7 +183,7 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
           // `@nuxt/icon` writes `width: 1em; height: 1em` for every icon. Unlayered, it beats Tailwind's
           // `size-*` utilities (they live in `@layer utilities`), so `<B24Icon class="size-15">` stayed 1em.
           // Inside a layer below `utilities` the class wins again.
-          cssLayer: 'components',
+          cssLayer: layer ? `${layer}.components` : 'components',
           customCollections: [bx24],
           clientBundle: {
             includeCustomCollections: false,
@@ -256,7 +239,14 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
     const { resolve } = createResolver(import.meta.url)
 
     options.theme = options.theme || {}
-    // options.theme.colors = resolveColors(options.theme.colors)
+    const stylesheets = await Promise.all(nuxt.options.css.filter(entry => typeof entry === 'string').map(entry => resolvePath(entry)))
+    const detected = await findTailwindPrefix(stylesheets)
+    const configured = options.tailwindPrefix ?? options.theme.prefix
+    if (detected && configured !== undefined && configured !== (detected.prefix ?? '')) {
+      logger.warn('Bitrix24 UI tailwindPrefix differs from the Tailwind CSS import in ' + detected.path)
+    }
+    options.tailwindPrefix = configured ?? detected?.prefix ?? undefined
+    options.theme.prefix = options.tailwindPrefix
 
     if (disabledStorage.has(nuxt)) options.colorModeStorageKey = null
     nuxt.options.b24ui = options
@@ -336,7 +326,6 @@ export default config
         }
       })
     })
-    addPlugin({ src: resolve('./runtime/plugins/colors') })
     addPlugin({ src: resolve('./runtime/plugins/ui-version') })
     addPlugin({ src: resolve('./runtime/plugins/platform') })
 

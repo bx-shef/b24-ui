@@ -52,12 +52,13 @@ export interface ProseCodeTreeSlots {
 import { computed, h, isVNode, watch, onBeforeUpdate, onMounted, ref } from 'vue'
 import { TreeRoot, TreeItem } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isAppComponent } from '../../utils'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24CodeIcon from './CodeIcon.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -65,14 +66,15 @@ const _props = defineProps<ProseCodeTreeProps>()
 const emits = defineEmits<ProseCodeTreeEmits>()
 const slots = defineSlots<ProseCodeTreeSlots>()
 
-const props = useComponentProps('prose.codeTree', _props)
+const props = useComponentProps('prose.codeTree', _props, theme)
 
-const appConfig = useAppConfig() as ProseCodeTree['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseCodeTree['AppConfig']
 
 const [DefineTreeTemplate, ReuseTreeTemplate] = createReusableTemplate<{ items: TreeNode[], level: number }>()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.codeTree || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.codeTree)())
 
 const initialPath = props.modelValue ?? props.defaultValue
 const model = ref(initialPath ? { path: initialPath } : undefined)

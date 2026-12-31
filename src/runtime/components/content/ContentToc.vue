@@ -61,15 +61,17 @@ export interface ContentTocSlots<T extends ContentTocLink = ContentTocLink> {
 import { computed, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useRouter, useAppConfig, useNuxtApp } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useRouter, useNuxtApp } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useScrollspy } from '../../composables/useScrollspy'
 import { useScrollShadow } from '../../composables/useScrollShadow'
 import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -79,13 +81,14 @@ const _props = withDefaults(defineProps<ContentTocProps<T>>(), {
 const emits = defineEmits<ContentTocEmits>()
 const slots = defineSlots<ContentTocSlots<T>>()
 
-const props = useComponentProps<ContentTocProps<T>>('contentToc', _props)
+const props = useComponentProps<ContentTocProps<T>>('contentToc', _props, theme)
 
 const rootProps = useForwardProps(props, ['as', 'open', 'defaultOpen'], emits)
 
 const { t } = useLocale()
 const router = useRouter()
-const appConfig = useAppConfig() as ContentToc['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ContentToc['AppConfig']
 const prefix = usePrefix()
 const { activeHeadings, updateHeadings } = useScrollspy()
 
@@ -102,7 +105,7 @@ const [DefineTriggerTemplate, ReuseTriggerTemplate] = createReusableTemplate<{ o
 
 // @memo We not support: color, highlight, highlightVariant, highlightColor
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.contentToc || {}) })({}))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentToc)({}))
 
 function scrollToHeading(id: string) {
   const encodedId = encodeURIComponent(id)

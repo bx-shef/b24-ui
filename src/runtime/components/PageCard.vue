@@ -79,8 +79,7 @@ export interface PageCardSlots {
 <script setup lang="ts">
 import { computed, effectScope, ref, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { useSpotlight } from '../composables/useSpotlight'
 import { getSlotChildrenText, resolveAs } from '../utils'
@@ -96,11 +95,12 @@ const _props = withDefaults(defineProps<PageCardProps>(), {
 })
 const slots = defineSlots<PageCardSlots>()
 
-const props = useComponentProps('pageCard', _props)
+const props = useComponentProps('pageCard', _props, theme)
 
 const cardRef = ref<HTMLElement>()
 
-const appConfig = useAppConfig() as PageCard['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PageCard['AppConfig']
 
 const idle = ref(false)
 let idleId: ReturnType<typeof requestIdleCallback>
@@ -144,7 +144,7 @@ const spotlight = computed(() => props.spotlight && (elementX.value !== 0 || ele
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageCard || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageCard)({
   orientation: props.orientation,
   reverse: props.reverse,
   variant: props.variant,

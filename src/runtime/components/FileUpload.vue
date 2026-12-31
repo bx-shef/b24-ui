@@ -156,16 +156,17 @@ export interface FileUploadSlots<M extends boolean = false, T extends FileUpload
 import { computed, toRef, toRefs, watch } from 'vue'
 import { Primitive, VisuallyHidden } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { useFileUpload } from '../composables/useFileUpload'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -187,9 +188,10 @@ const slots = defineSlots<FileUploadSlots<M, T>>()
 // eslint-disable-next-line vue/no-dupe-keys
 const modelValue = defineModel<FileUploadFiles<T | File, M>>()
 
-const props = useComponentProps<FileUploadProps<M, T>>('fileUpload', _props)
+const props = useComponentProps<FileUploadProps<M, T>>('fileUpload', _props, theme)
 
-const appConfig = useAppConfig() as FileUpload['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FileUpload['AppConfig']
 
 const { t } = useLocale()
 
@@ -231,7 +233,7 @@ const position = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.fileUpload || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.fileUpload)({
   dropzone: props.dropzone,
   interactive: props.interactive,
   color: color.value,

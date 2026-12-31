@@ -25,7 +25,7 @@ export async function appendThemeDefault(path, key, propsType) {
   const file = await fsp.readFile(path, 'utf-8')
   const entry = `  ${key}?: Partial<ComponentTypes.${propsType}>`
 
-  const match = file.match(/(export interface ThemeDefaults \{\n)([\s\S]*?)(\n\})/)
+  const match = file.match(/(export interface ThemeDefaults(?: extends ThemeGlobalDefaults)? \{\n)([\s\S]*?)(\n\})/)
   if (!match) {
     console.warn(`Could not find the \`ThemeDefaults\` interface in ${path}, add \`${key}\` manually.`)
     return

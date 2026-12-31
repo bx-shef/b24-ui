@@ -45,9 +45,8 @@ export interface AvatarSlots {
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
-import { useAppConfig } from '#imports'
 import ImageComponent from '#build/b24ui-image-component'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useAvatarGroup } from '../composables/useAvatarGroup'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -57,7 +56,7 @@ defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<AvatarProps>()
 
-const props = useComponentProps('avatar', _props)
+const props = useComponentProps('avatar', _props, theme)
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs<{ root: any, img?: any }>(props.as, { root: 'span' }))
@@ -70,12 +69,13 @@ const fallback = computed(() => props.text || Array.from((props.alt || '')
   .join('')
 ).slice(0, 2).join(''))
 
-const appConfig = useAppConfig() as Avatar['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Avatar['AppConfig']
 
 const { size, color } = useAvatarGroup(_props)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.avatar || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.avatar)({
   size: size.value ?? props.size,
   color: color.value ?? props.color
 }))

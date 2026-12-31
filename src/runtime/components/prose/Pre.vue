@@ -43,14 +43,15 @@ export interface ProsePreSlots {
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { useClipboard } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
 import { omit } from '../../utils'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24CodeIcon from './CodeIcon.vue'
 import B24Button from '../Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -60,16 +61,17 @@ const _props = withDefaults(defineProps<ProsePreProps>(), {
 
 defineSlots<ProsePreSlots>()
 
-const props = useComponentProps('prose.pre', _props)
+const props = useComponentProps('prose.pre', _props, theme)
 
 const { t } = useLocale()
 const { copy: copyToClipboard, copied } = useClipboard()
-const appConfig = useAppConfig() as ProsePre['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProsePre['AppConfig']
 
 const baseRef = useTemplateRef('baseRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.pre || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.pre)())
 
 // Markdown can configure the copy button's appearance and state.
 const copyProps = computed(() => {

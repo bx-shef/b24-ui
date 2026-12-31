@@ -50,8 +50,7 @@ export interface UserSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
 import B24Chip from './Chip.vue'
@@ -65,13 +64,14 @@ const _props = withDefaults(defineProps<UserProps>(), {
 })
 const slots = defineSlots<UserSlots>()
 
-const props = useComponentProps('user', _props)
+const props = useComponentProps('user', _props, theme)
 
-const appConfig = useAppConfig() as User['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as User['AppConfig']
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.user || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.user)({
   size: props.size,
   orientation: props.orientation,
   to: !!props.to || !!props.onClick

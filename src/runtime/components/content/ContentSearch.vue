@@ -15,7 +15,7 @@ import type { ComponentConfig } from '../../types/tv'
 
 type ContentSearch = ComponentConfig<typeof theme, AppConfig, 'contentSearch'>
 
-export interface ContentSearchLink extends Omit<LinkProps, 'custom' | 'isAction'> {
+export interface ContentSearchLink extends Omit<LinkProps, 'b24ui' | 'custom' | 'isAction'> {
   label?: string
   description?: string
   /**
@@ -52,7 +52,7 @@ export type ContentSearchStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 export type ContentSearchFn = (query: string, opts?: ContentSearchOptions) => Promise<ContentSearchResult[]>
 
-export interface ContentSearchItem extends Omit<LinkProps, 'custom' | 'isAction'>, CommandPaletteItem {
+export interface ContentSearchItem extends Omit<LinkProps, 'b24ui' | 'custom' | 'isAction'>, CommandPaletteItem {
   level?: number
   /**
    * @IconComponent
@@ -142,8 +142,8 @@ export type ContentSearchSlots = CommandPaletteSlots<ContentSearchItem> & {
 import { computed, defineAsyncComponent, shallowRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { defu } from 'defu'
 import { refDebounced } from '@vueuse/core'
-import { useAppConfig, useColorMode, defineShortcuts } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useColorMode, defineShortcuts } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useContentSearch } from '../../composables/useContentSearch'
 import { useLocale } from '../../composables/useLocale'
@@ -151,7 +151,9 @@ import { useLazyOverlay } from '../../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../../utils/lazy-overlay'
 import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ContentSearchProps<T>>(), {
   shortcut: 'meta_k',
@@ -162,7 +164,7 @@ const _props = withDefaults(defineProps<ContentSearchProps<T>>(), {
 })
 const slots = defineSlots<ContentSearchSlots>()
 
-const props = useComponentProps<ContentSearchProps<T>>('contentSearch', _props)
+const props = useComponentProps<ContentSearchProps<T>>('contentSearch', _props, theme)
 
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
@@ -170,7 +172,8 @@ const { t, locale } = useLocale()
 const { open, mapNavigationItems, mapLinks, mapSearchResults, postFilter } = useContentSearch()
 // eslint-disable-next-line vue/no-dupe-keys
 const colorMode = useColorMode()
-const appConfig = useAppConfig() as ContentSearch['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ContentSearch['AppConfig']
 
 /** @memo not use loadingIcon */
 const commandPaletteProps = useForwardProps(props, ['size', 'icon', 'trailingIcon', 'selectedIcon', 'childrenIcon', 'placeholder', 'autofocus', 'loading', 'close', 'closeIcon', 'back', 'backIcon', 'disabled', 'highlightOnHover', 'loop', 'labelKey', 'descriptionKey', 'preserveGroupOrder', 'virtualize', 'searchDelay'])
@@ -194,7 +197,7 @@ const fuse = computed(() => defu({}, props.fuse, {
 } as UseFuseOptions<T>))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.contentSearch || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSearch)({
   size: props.size,
   fullscreen: props.fullscreen
 }))

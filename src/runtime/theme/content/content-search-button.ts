@@ -1,0 +1,24 @@
+import { defineTheme } from '../../utils/theme'
+/**
+ * ContentSearchButton
+ * A pre-styled button that opens the content search modal.
+ * ---
+ */
+
+export default defineTheme({
+  slots: {
+    base: '',
+    baseLine: '',
+    label: '',
+    trailing: 'hidden lg:flex items-center gap-0.5 ms-auto'
+  },
+  variants: {
+    collapsed: {
+      true: {
+        baseLine: 'ps-[5px] pe-[5px]',
+        label: 'hidden',
+        trailing: 'lg:hidden'
+      }
+    }
+  }
+})

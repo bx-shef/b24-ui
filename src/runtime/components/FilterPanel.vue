@@ -69,22 +69,24 @@ export interface FilterPanelSlots {
 </script>
 
 <script setup lang="ts">
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { createReusableTemplate, useElementSize, useMediaQuery } from '@vueuse/core'
 import { useFilterPanel } from '../composables/useFilterPanel'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Input from './Input.vue'
 import B24Modal from './Modal.vue'
 import B24Popover from './Popover.vue'
 import FilterTrigger from './FilterTrigger.vue'
 
+const icons = useThemeIcons()
+
 const _props = withDefaults(defineProps<FilterPanelProps>(), { searchable: true, searchDelay: 500 })
-const props = useComponentProps('filterPanel', _props)
-const appConfig = useAppConfig() as FilterPanel['AppConfig']
+const props = useComponentProps('filterPanel', _props, theme)
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FilterPanel['AppConfig']
 const slots = defineSlots<FilterPanelSlots>()
 const emit = defineEmits<FilterPanelEmits>()
 const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0), keys => emit('update:visibleFields', keys), {
@@ -107,7 +109,7 @@ defineExpose({
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
 const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))
 const narrow = useMediaQuery('(max-width: 699px)')
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterPanel || {}) })({ narrow: narrow.value, sidebar: !narrow.value && !!slots.presets }))
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.filterPanel)({ narrow: narrow.value, sidebar: !narrow.value && !!slots.presets }))
 const trigger = ref<{ focus: () => void }>()
 function restoreFocus(event: Event) {
   event.preventDefault()

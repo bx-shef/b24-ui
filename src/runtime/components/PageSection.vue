@@ -68,8 +68,7 @@ export interface PageSectionSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -82,16 +81,17 @@ const _props = withDefaults(defineProps<PageSectionProps>(), {
 })
 const slots = defineSlots<PageSectionSlots>()
 
-const props = useComponentProps('pageSection', _props)
+const props = useComponentProps('pageSection', _props, theme)
 
-const appConfig = useAppConfig() as PageSection['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PageSection['AppConfig']
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'section', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageSection || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageSection)({
   orientation: props.orientation,
   reverse: props.reverse,
   title: !!props.title || !!slots.title,

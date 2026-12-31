@@ -70,8 +70,7 @@ export interface ChatMessageSlots<TMetadata = unknown, TDataParts extends UIData
 <script setup lang="ts" generic="TMetadata, TDataParts extends UIDataTypes, TTools extends UITools">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
@@ -83,9 +82,10 @@ const _props = withDefaults(defineProps<ChatMessageProps<TMetadata, TDataParts, 
 })
 const slots = defineSlots<ChatMessageSlots<TMetadata, TDataParts, TTools>>()
 
-const props = useComponentProps<ChatMessageProps<TMetadata, TDataParts, TTools>>('chatMessage', _props)
+const props = useComponentProps<ChatMessageProps<TMetadata, TDataParts, TTools>>('chatMessage', _props, theme)
 
-const appConfig = useAppConfig() as ChatMessage['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatMessage['AppConfig']
 
 function isTextPart(part: { type: string }): part is TextUIPart {
   return part.type === 'text'
@@ -99,7 +99,7 @@ const hasContent = computed(() => !!textParts.value.length || !!slots.content ||
 const messageProps = computed(() => omit(props, ['as', 'icon', 'avatar', 'variant', 'color', 'side', 'actions', 'compact', 'class', 'b24ui']))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatMessage || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatMessage)({
   variant: props.variant,
   color: props.color,
   side: props.side,

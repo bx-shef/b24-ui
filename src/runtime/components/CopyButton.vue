@@ -24,21 +24,23 @@ export interface CopyButtonEmits {
 
 <script setup lang="ts">
 import { computed, nextTick, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import en from '../locale/en'
 import { copySelection } from '../utils/copySelection'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
+const icons = useThemeIcons()
+
 const _props = defineProps<CopyButtonProps>()
-const props = useComponentProps('copyButton', _props)
+const props = useComponentProps('copyButton', _props, theme)
 const emit = defineEmits<CopyButtonEmits>()
-const appConfig = useAppConfig() as CopyButton['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as CopyButton['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.copyButton })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.copyButton)())
 
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.copyButton ?? en.messages.copyButton!)

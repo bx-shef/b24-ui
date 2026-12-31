@@ -143,7 +143,7 @@ describe('`#build/b24ui-tokens.css`', () => {
   })
 
   it('is what the library stylesheet imports the tokens through, in the place of the direct import', () => {
-    const index = readFileSync(join(runtimeDir, 'index.css'), 'utf8')
+    const index = readFileSync(join(runtimeDir, 'sources.css'), 'utf8')
 
     expect(index).toContain('@import \'./air-design-tokens/tw-style/index.css\';\n@import \'#build/b24ui-tokens.css\';\n')
     expect(index).not.toContain('./air-design-tokens/index.css')
@@ -155,15 +155,17 @@ describe('`#build/b24ui-tokens.css`', () => {
  * подставляется содержимым шаблона, `#build/b24ui.css` — пустым (он одинаков
  * в обоих режимах).
  */
-async function compileLibrary(tokensImport: string, candidates: string[] = []) {
+async function compileLibrary(tokensImport: string, candidates: string[] = [], snippet?: string) {
   const loadStylesheet = async (id: string, base: string) => {
     let path: string
     let content: string | undefined
     if (id === 'tailwindcss') {
       path = resolve(TAILWIND_DIR, 'index.css')
+    } else if (id.startsWith('@bxshefby/b24ui-nuxt/')) {
+      path = join(runtimeDir, id.endsWith('/tailwind') ? 'sources.css' : id.split('/').pop() + '.css')
     } else if (id.startsWith('tailwindcss/')) {
       path = resolve(TAILWIND_DIR, id.slice('tailwindcss/'.length))
-    } else if (id === '#build/b24ui.css') {
+    } else if (id === '#build/b24ui.css' || id === '#build/b24ui-base.css') {
       path = resolve('.nuxt/b24ui.test.css')
       content = ''
     } else if (id === '#build/b24ui-tokens.css') {
@@ -175,13 +177,23 @@ async function compileLibrary(tokensImport: string, candidates: string[] = []) {
     return { path, base: dirname(path), content: content ?? readFileSync(path, 'utf8') }
   }
   const index = readFileSync(join(runtimeDir, 'index.css'), 'utf8')
-  const compiler = await compile(`@import "tailwindcss";\n${index}`, { base: runtimeDir, loadStylesheet })
+  const compiler = await compile(snippet ?? `@import "tailwindcss";\n${index}`, { base: runtimeDir, loadStylesheet })
   return compiler.build(candidates)
 }
 
 describe('compiled CSS', async () => {
   const entry = (tokens?: ModuleOptions['tokens']) => `@import ${JSON.stringify(join(runtimeDir, tokensEntry(tokens)))};\n`
   // До опции `runtime/index.css` импортировал токены напрямую — то же содержимое шаблона.
+  it('compiles the documented Nuxt and Vue layer order with utilities last', async () => {
+    const snippets = ['1.nuxt', '2.vue'].map(page => readFileSync(resolve('docs/content/docs/1.getting-started/2.installation', page + '.md'), 'utf8')
+      .split('## Слои CSS')[1]!.split('```css')[1]!.split('```')[0]!)
+    expect(snippets[0]).toEqual(snippets[1])
+    const css = await compileLibrary(entry('full'), ['text-red-500'], snippets[0])
+    expect(css).toContain('@layer theme, base, b24ui, components, utilities;')
+    expect(css).toContain('@layer b24ui {')
+    expect(css).toContain('.text-red-500')
+  })
+
   const before = await compileLibrary(`@import ${JSON.stringify(join(runtimeDir, 'air-design-tokens/index.css'))};`)
   const full = await compileLibrary(entry('full'))
   const components = await compileLibrary(entry('components'))

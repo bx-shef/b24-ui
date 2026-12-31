@@ -165,18 +165,19 @@ import { ListboxRoot, ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxVi
 import { useForwardProps } from '../composables/useForwardProps'
 import { createReusableTemplate } from '@vueuse/core'
 import { defu } from 'defu'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useFilter } from '../composables/useFilter'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { get, isArrayOfArray, looseToNumber, omit, pick, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Chip from './Chip.vue'
 import B24Input from './Input.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -191,12 +192,13 @@ const _props = withDefaults(defineProps<ListboxProps<T, VK, M, Mod>>(), {
 const emits = defineEmits<ListboxEmits<T, VK, M, Mod>>()
 const slots = defineSlots<ListboxSlots<T>>()
 
-const props = useComponentProps<ListboxProps<T, VK, M, Mod>>('listbox', _props)
+const props = useComponentProps<ListboxProps<T, VK, M, Mod>>('listbox', _props, theme)
 
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as Listbox['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Listbox['AppConfig']
 const { filterGroups } = useFilter()
 
 // `role="listbox"` is on the content, not on the root.
@@ -238,7 +240,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: L
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.listbox || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.listbox)({
   // @todo error ts: fix this -> this for input ?? color
   // color: color.value ?? props.color,
   color: props.color,

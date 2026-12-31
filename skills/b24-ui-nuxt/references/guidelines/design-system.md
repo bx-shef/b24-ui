@@ -163,17 +163,15 @@ export default defineAppConfig({
 
 Здесь имена слотов идут **сразу** под именем компонента — `{ button: { base: … } }`. Это *не* форма глобальной конфигурации, где они вложены в `slots`. TypeScript отвергает неверную форму (`TS2353`), а во время выполнения она молча игнорируется, поэтому у нетипизированного объекта переопределение пропадёт без ошибки.
 
-### Tree-shaking через `experimental.componentDetection`
+### Tree-shaking через `componentDetection`
 
-Автоопределение компонентов включает генерацию CSS только для тех, что вы действительно используете:
+По умолчанию Nuxt и Vue/Vite определяют используемые компоненты и их зависимости по исходникам, HTML и Markdown. В сборку попадают классы их тем Air. Если ничего не найдено, сохраняются все темы. Для полного набора укажите `componentDetection: false`. Старый параметр `experimental.componentDetection` поддерживается, приоритет имеет новый.
 
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
   b24ui: {
-    experimental: {
-      componentDetection: true
-    }
+    componentDetection: false
   }
 })
 ```

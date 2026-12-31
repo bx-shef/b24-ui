@@ -38,19 +38,19 @@ export interface ChatApprovalEmits {
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, useTemplateRef, watch } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import en from '../locale/en'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
 const _props = defineProps<ChatApprovalProps>()
-const props = useComponentProps('chatApproval', _props)
+const props = useComponentProps('chatApproval', _props, theme)
 const emit = defineEmits<ChatApprovalEmits>()
-const appConfig = useAppConfig() as ChatApproval['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatApproval['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatApproval })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatApproval)())
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.chatApproval ?? en.messages.chatApproval!)
 

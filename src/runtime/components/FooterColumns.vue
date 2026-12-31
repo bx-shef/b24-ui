@@ -8,7 +8,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type FooterColumns = ComponentConfig<typeof theme, AppConfig, 'footerColumns'>
 
-export interface FooterColumnLink extends Omit<LinkProps, 'custom' | 'isAction'> {
+export interface FooterColumnLink extends Omit<LinkProps, 'b24ui' | 'custom' | 'isAction'> {
   label: string
   /**
    * @IconComponent
@@ -51,27 +51,29 @@ export interface FooterColumnsSlots<T extends FooterColumnLink = FooterColumnLin
 <script setup lang="ts" generic="T extends FooterColumnLink">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
+
+const icons = useThemeIcons()
 
 const _props = defineProps<FooterColumnsProps<T>>()
 const slots = defineSlots<FooterColumnsSlots<T>>()
 
-const props = useComponentProps<FooterColumnsProps<T>>('footerColumns', _props)
+const props = useComponentProps<FooterColumnsProps<T>>('footerColumns', _props, theme)
 
-const appConfig = useAppConfig() as FooterColumns['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FooterColumns['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'nav', label: 'h3' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.footerColumns || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.footerColumns)())
 </script>
 
 <template>

@@ -66,8 +66,7 @@ export interface SidebarLayoutSlots {
 import { ref, computed, watch, onUnmounted } from 'vue' // useId, toRef
 import { useRoute } from 'vue-router'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports' // useRuntimeHook
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
@@ -75,12 +74,14 @@ import B24Slideover from './Slideover.vue'
 import B24Sidebar from './Sidebar.vue'
 import B24ModalDialogClose from './ModalDialogClose.vue'
 import B24Navbar from './Navbar.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Icon from './Icon.vue'
 // `BtnSpinnerIcon` is the button-sized spinner and has no dictionary role —
 // `loading` is the standalone `animated/LoaderWaitIcon`. Recorded as a
 // deliberate exception in `.sync/PORTING.md` §2.
 import { builtInIcons } from '../dictionary/built-in-icons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<SidebarLayoutProps>(), {
   as: 'div',
@@ -91,10 +92,11 @@ const _props = withDefaults(defineProps<SidebarLayoutProps>(), {
 
 const slots = defineSlots<SidebarLayoutSlots>()
 
-const props = useComponentProps('sidebarLayout', _props)
+const props = useComponentProps('sidebarLayout', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as SidebarLayout['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as SidebarLayout['AppConfig']
 
 const route = useRoute()
 const isUseSideBar = computed(() => !!slots.sidebar)
@@ -104,7 +106,7 @@ const openSidebarSlideover = ref(false)
 const isLoading = ref(false)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.sidebarLayout || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebarLayout)({
   useSidebar: isUseSideBar.value,
   useNavbar: isUseNavbar.value,
   useRightBar: isUseRightBar.value,

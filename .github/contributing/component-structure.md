@@ -62,15 +62,12 @@ const slots = defineSlots<ComponentNameSlots>()
 //    automatically, so reach for `props.b24ui?.<slot>` in the template.
 //    `theme.defaultVariants` is NOT in this chain — it only feeds `tv()`
 //    class resolution.
-const props = useComponentProps('componentName', _props)
+const props = useComponentProps('componentName', _props, theme)
 
 // 9. App config
 // 10. Computed UI - always computed for reactivity
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ 
-  extend: theme,
-  ...(appConfig.b24ui?.componentName || {})
-})({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.componentName)({
   color: props.color,
   size: props.size
 }))
@@ -127,7 +124,7 @@ const emits = defineEmits<CollapsibleEmits>()
 const slots = defineSlots<CollapsibleSlots>()
 
 // Theme-aware proxy. `props` deep-merges `b24ui` and resolves <B24Theme :props> defaults.
-const props = useComponentProps('collapsible', _props)
+const props = useComponentProps('collapsible', _props, theme)
 
 const appConfig = useAppConfig() as Collapsible['AppConfig']
 
@@ -138,7 +135,7 @@ const appConfig = useAppConfig() as Collapsible['AppConfig']
 const rootProps = useForwardProps(props, ['as', 'defaultOpen', 'open', 'disabled', 'unmountOnHide'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.collapsible || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.collapsible)())
 </script>
 
 <template>
@@ -219,7 +216,7 @@ const inputSize = computed(() => fieldGroupSize.value || formFieldSize.value)
 // Final precedence: explicit > closer-context (form/group) > <B24Theme :props>
 //                   > withDefaults > app.config > tv defaults
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.input || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.input)({
   color: color.value ?? props.color,
   size: inputSize.value ?? props.size,
   highlight: highlight.value ?? props.highlight
@@ -373,7 +370,7 @@ Hand the resolved values to the inner `PageCard` (which owns the icon/avatar ren
 When the same component renders both branches (plain icon AND avatar), both must scale from the same `size` variant. Otherwise the plain-icon path looks tiny next to the avatar circle. Define a `leadingIcon` size override alongside `leadingAvatarSize`:
 
 ```ts
-// src/theme/page-card-group.ts
+// src/runtime/theme/page-card-group.ts
 size: {
   sm: { leadingIcon: 'size-7 shrink-0',  leadingAvatarSize: 'sm' }, // ~28 px
   md: { leadingIcon: 'size-8 shrink-0',  leadingAvatarSize: 'md' }, // ~32 px
@@ -398,7 +395,7 @@ The 0×0 bug is invisible until you read the rendered DOM. Verify, don't eyeball
 
 - [ ] Inline-snapshot test for each `size` variant — assert the Avatar root has `class="… size-N …"` and the plain-icon SVG has `class="… size-N …"`
 - [ ] Snapshot test that toggling `item.icon` ↔ `item.avatar` actually switches the leading visual
-- [ ] `nuxt prepare` after editing `src/theme/*.ts` — otherwise `.nuxt/b24ui/*` is stale and runtime reads the old slot values
+- [ ] `nuxt prepare` after editing `src/runtime/theme/*.ts` — otherwise `.nuxt/b24ui/*` is stale and runtime reads the old slot values
 - [ ] `nuxt typecheck` against every consumer that imports the theme (`docs/`, `playgrounds/nuxt`) — root `vue-tsc` cannot resolve `#build` and silently passes
 
 ## Exposing Refs
@@ -434,7 +431,7 @@ Notes:
 
 | Pattern | Usage |
 |---|---|
-| `useComponentProps(name, _props)` | Theme-aware proxy — default for new components |
+| `useComponentProps(name, _props, theme)` | Theme-aware proxy — default for new components |
 | `useForwardProps(props, keys?, emits?)` (local) | Forward the listed Reka UI props/emits without filtering theme defaults |
 | `withDefaults` | Runtime default values |
 | `defineOptions({ inheritAttrs: false })` | When spreading `$attrs` to inner element |

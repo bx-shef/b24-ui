@@ -40,25 +40,27 @@ export interface ProseCollapsibleSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Collapsible from '../Collapsible.vue'
+
+const icons = useThemeIcons()
 
 const _props = defineProps<ProseCollapsibleProps>()
 
 defineSlots<ProseCollapsibleSlots>()
 
-const props = useComponentProps('prose.collapsible', _props)
+const props = useComponentProps('prose.collapsible', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as ProseCollapsible['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseCollapsible['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.collapsible || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.collapsible)())
 </script>
 
 <template>

@@ -26,16 +26,17 @@ const component = ({ name, primitive, pro, prose, content }) => {
   const upperName = splitByCase(name).map(p => upperFirst(p)).join('')
   const camelName = camelCase(name)
   const kebabName = kebabCase(name)
+  const slot = prose ? 'base' : 'root'
   const nested = prose || content
   const dirPrefix = prose ? 'prose/' : (content ? 'content/' : '')
   const importPrefix = nested ? '../..' : '..'
   const componentKey = prose ? `prose.${camelName}` : camelName
   const componentConfigArgs = prose
-    ? `typeof theme, AppConfig, '${camelName}', 'ui.prose'`
+    ? `typeof theme, AppConfig, '${camelName}', 'b24ui.prose'`
     : `typeof theme, AppConfig, '${camelName}'`
   const appConfigLookup = prose
-    ? `appConfig.ui?.prose?.${camelName}`
-    : `appConfig.ui?.${camelName}`
+    ? `appConfig.b24ui?.prose?.${camelName}`
+    : `appConfig.b24ui?.${camelName}`
   // const key = 'b24ui'
   const path = 'b24ui'
 
@@ -50,7 +51,6 @@ const component = ({ name, primitive, pro, prose, content }) => {
 [[script lang="ts"]]
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import { useComponentProps } from '${importPrefix}/composables/useComponentProps'
 import theme from '#build/${path}/${dirPrefix}${kebabName}'
 import type { ComponentConfig } from '${importPrefix}/types/tv'
 
@@ -74,23 +74,23 @@ export interface ${upperName}Slots {
 [[script setup lang="ts"]]
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '${importPrefix}/composables/useComponentProps'
-import { tv } from '../utils/tv'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '${importPrefix}/composables/useComponentProps'
+import { tv } from '${importPrefix}/utils/tv'
 
 const _props = defineProps<${upperName}Props>()
 defineSlots<${upperName}Slots>()
 
-const props = useComponentProps('${componentKey}', _props)
+const props = useComponentProps('${componentKey}', _props, theme)
 
-const appConfig = useAppConfig() as ${upperName}['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ${upperName}['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(${appConfigLookup} || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, ${appConfigLookup})())
 [[/script]]
 
 [[template]]
-  [[Primitive :as="props.as" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"]]
+  [[Primitive :as="props.as" data-slot="${slot}" :class="b24ui.${slot}({ class: [props.b24ui?.${slot}, props.class] })"]]
     [[slot /]]
   [[/Primitive]]
 [[/template]]
@@ -121,8 +121,7 @@ export interface ${upperName}Slots {
 [[script setup lang="ts"]]
 import { computed } from 'vue'
 import { ${upperName}Root } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '${importPrefix}/composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '${importPrefix}/composables/useComponentProps'
 import { useForwardProps } from '${importPrefix}/composables/useForwardProps'
 import { tv } from '${importPrefix}/utils/tv'
 
@@ -130,19 +129,20 @@ const _props = defineProps<${upperName}Props>()
 const emits = defineEmits<${upperName}Emits>()
 defineSlots<${upperName}Slots>()
 
-const props = useComponentProps('${componentKey}', _props)
+const props = useComponentProps('${componentKey}', _props, theme)
 
-const appConfig = useAppConfig() as ${upperName}['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ${upperName}['AppConfig']
 
 // TODO: list the same keys as in \`${upperName}Props\` Pick.
 const rootProps = useForwardProps(props, ['as'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(${appConfigLookup} || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, ${appConfigLookup})())
 [[/script]]
 
 [[template]]
-  [[${upperName}Root v-bind="rootProps" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"]]
+  [[${upperName}Root v-bind="rootProps" data-slot="${slot}" :class="b24ui.${slot}({ class: [props.b24ui?.${slot}, props.class] })"]]
     [[slot /]]
   [[/${upperName}Root]]
 [[/template]]
@@ -154,19 +154,13 @@ const theme = ({ name, prose, content }) => {
   const kebabName = kebabCase(name)
 
   return {
-    filename: `src/theme/${prose ? 'prose/' : ''}${content ? 'content/' : ''}${kebabName}.ts`,
-    contents: prose
-      ? `
-export default {
-  base: ''
-}
-`
-      : `
-export default {
-  slots: {
-    root: ''
-  }
-}
+    filename: `src/runtime/theme/${prose ? 'prose/' : ''}${content ? 'content/' : ''}${kebabName}.ts`,
+    contents: `
+import { defineTheme } from '${prose || content ? '../..' : '..'}/utils/theme'
+
+export default defineTheme({
+  slots: { ${prose ? 'base' : 'root'}: '' }
+})
 `
   }
 }

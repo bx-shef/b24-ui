@@ -80,6 +80,15 @@ describe('EditorToolbar', () => {
   // is unmounted now, so tiptap's BubbleMenu reaches its teardown.
   const props = { editor: { registerPlugin: vi.fn(), unregisterPlugin: vi.fn() } as unknown as Editor, items }
 
+  it('keeps the caller slot on the fixed toolbar exactly once', async () => {
+    const wrapper = await mountSuspended(EditorToolbar, {
+      props: { ...props, layout: 'fixed' },
+      attrs: { 'data-slot': 'editor-actions' }
+    })
+    expect(wrapper.get('[role="toolbar"]').attributes('data-slot')).toBe('editor-actions')
+    expect(wrapper.findAll('[data-slot="editor-actions"]')).toHaveLength(1)
+  })
+
   renderEach(EditorToolbar, [
     // Props
     ['with as', { props: { ...props, as: 'section' } }],

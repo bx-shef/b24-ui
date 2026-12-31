@@ -89,8 +89,7 @@ export interface CheckboxGroupSlots<T extends CheckboxGroupItem[] = CheckboxGrou
 <script setup lang="ts" generic="T extends CheckboxGroupItem[], VK extends GetItemKeys<T> = 'value'">
 import { computed, useId } from 'vue'
 import { CheckboxGroupRoot } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { get, omit } from '../utils'
@@ -106,9 +105,10 @@ const _props = withDefaults(defineProps<CheckboxGroupProps<T, VK>>(), {
 const emits = defineEmits<CheckboxGroupEmits<T, VK>>()
 const slots = defineSlots<CheckboxGroupSlots<T>>()
 
-const props = useComponentProps<CheckboxGroupProps<T, VK>>('checkboxGroup', _props)
+const props = useComponentProps<CheckboxGroupProps<T, VK>>('checkboxGroup', _props, theme)
 
-const appConfig = useAppConfig() as CheckboxGroup['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as CheckboxGroup['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'orientation', 'loop', 'max', 'required'], emits)
 const checkboxProps = useForwardProps(props, ['variant', 'indicator'])
@@ -128,7 +128,7 @@ const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // @ts-expect-error We skip test Checkbox.variant
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.checkboxGroup || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.checkboxGroup)({
   size: size.value,
   required: props.required,
   orientation: props.orientation,

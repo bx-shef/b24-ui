@@ -18,24 +18,24 @@ export interface ProseCardGroupSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseCardGroupProps>()
 
 defineSlots<ProseCardGroupSlots>()
 
-const props = useComponentProps('prose.cardGroup', _props)
+const props = useComponentProps('prose.cardGroup', _props, theme)
 
-const appConfig = useAppConfig() as ProseCardGroup['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseCardGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.cardGroup || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.cardGroup))
 </script>
 
 <template>
-  <div :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <div :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot />
   </div>
 </template>

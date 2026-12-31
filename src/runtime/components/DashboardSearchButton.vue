@@ -52,17 +52,18 @@ export interface DashboardSearchButtonProps extends Omit<ButtonProps, LinkPropsK
 import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { useDashboard } from '../utils/dashboard'
 import { omit, transformUI } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Kbd from './Kbd.vue'
 import B24Tooltip from './Tooltip.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -74,7 +75,7 @@ const _props = withDefaults(defineProps<DashboardSearchButtonProps>(), {
 })
 const slots = defineSlots<ButtonSlots>()
 
-const props = useComponentProps('dashboardSearchButton', _props)
+const props = useComponentProps('dashboardSearchButton', _props, theme)
 
 const [DefineButtonTemplate, ReuseButtonTemplate] = createReusableTemplate()
 
@@ -84,11 +85,12 @@ const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'label', 'collap
 const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : props.tooltip, { delayDuration: 0, content: { side: 'right' } }) as TooltipProps)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as DashboardSearchButton['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DashboardSearchButton['AppConfig']
 const { toggleSearch } = useDashboard({ toggleSearch: () => {} })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardSearchButton || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardSearchButton)({
   collapsed: props.collapsed
 }))
 </script>

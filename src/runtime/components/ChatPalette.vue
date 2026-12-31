@@ -25,19 +25,19 @@ export interface ChatPaletteSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = defineProps<ChatPaletteProps>()
 const slots = defineSlots<ChatPaletteSlots>()
 
-const props = useComponentProps('chatPalette', _props)
+const props = useComponentProps('chatPalette', _props, theme)
 
-const appConfig = useAppConfig() as ChatPalette['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatPalette['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatPalette || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatPalette)())
 </script>
 
 <template>

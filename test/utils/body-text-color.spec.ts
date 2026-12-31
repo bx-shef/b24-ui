@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest'
  * text stays browser-black and disappears on the dark theme.
  */
 const root = resolve(__dirname, '../..')
-const css = readFileSync(resolve(root, 'src/runtime/index.css'), 'utf8')
+const css = readFileSync(resolve(root, 'src/runtime/base.css'), 'utf8')
 
 describe('body text colour (#313)', () => {
   it('sets color on body inside @layer base via a themed token', () => {

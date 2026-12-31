@@ -105,7 +105,7 @@ const features: PageFeatureProps[] = [
 
 `icon` — строковое имя из коллекции `bx24` (`i-bx24-…`): имена Iconify оригинальной библиотеки вроде `i-lucide-palette` здесь ни во что не разрешаются. См. [иконки](../guidelines/icons.md).
 
-Основная кнопка — `B24Button` с `color="air-primary"` (синяя); без `color` кнопка получает `air-secondary-no-accent`. Остальные цвета — только из набора `air-*` темы (`src/theme/button.ts`), имена вариантов Nuxt UI (`primary`, `neutral`, `solid`) здесь не работают.
+Основная кнопка — `B24Button` с `color="air-primary"` (синяя); без `color` кнопка получает `air-secondary-no-accent`. Остальные цвета — только из набора `air-*` темы (`src/runtime/theme/button.ts`), имена вариантов Nuxt UI (`primary`, `neutral`, `solid`) здесь не работают.
 
 ## Ключевые компоненты
 

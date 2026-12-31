@@ -25,9 +25,9 @@ import { ref, computed, useAttrs, useId } from 'vue'
 import { DialogRoot, DialogPortal, DialogTrigger } from 'reka-ui'
 import { AnimatePresence, Motion } from 'motion-v'
 import { useEventListener, createReusableTemplate } from '@vueuse/core'
-import { useAppConfig, useRuntimeConfig } from '#imports'
+import { useRuntimeConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/b24ui-image-component'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { resolveBaseURL } from '../../utils'
 import { tv } from '../../utils/tv'
 
@@ -37,9 +37,10 @@ const _props = withDefaults(defineProps<ProseImgProps>(), {
   zoom: true
 })
 
-const props = useComponentProps('prose.img', _props)
+const props = useComponentProps('prose.img', _props, theme)
 
-const appConfig = useAppConfig() as ProseImg['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseImg['AppConfig']
 
 const [DefineImageTemplate, ReuseImageTemplate] = createReusableTemplate()
 const [DefineZoomedImageTemplate, ReuseZoomedImageTemplate] = createReusableTemplate()
@@ -47,7 +48,7 @@ const [DefineZoomedImageTemplate, ReuseZoomedImageTemplate] = createReusableTemp
 const open = ref(false)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.img || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.img)({
   zoom: props.zoom,
   open: open.value,
   width: !!props.width

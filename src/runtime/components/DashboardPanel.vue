@@ -28,8 +28,7 @@ export interface DashboardPanelSlots {
 
 <script setup lang="ts">
 import { computed, useId, toRef } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useResizable, resolveResizableSizes } from '../composables/useResizable'
 import { useDashboard, dashboardPanelSizes } from '../utils/dashboard'
 import { tv } from '../utils/tv'
@@ -43,9 +42,10 @@ const _props = withDefaults(defineProps<DashboardPanelProps>(), {
 })
 defineSlots<DashboardPanelSlots>()
 
-const props = useComponentProps('dashboardPanel', _props)
+const props = useComponentProps('dashboardPanel', _props, theme)
 
-const appConfig = useAppConfig() as DashboardPanel['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DashboardPanel['AppConfig']
 const dashboardContext = useDashboard({ storageKey: 'dashboard', unit: 'px' })
 
 const id = `${dashboardContext.storageKey}-panel-${props.id || useId()}`
@@ -61,7 +61,7 @@ const { el, size, isDragging, onMouseDown, onTouchStart, onDoubleClick } = useRe
 })))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardPanel || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardPanel)({
   size: !!size.value
 }))
 </script>

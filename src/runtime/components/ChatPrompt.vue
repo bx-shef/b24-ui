@@ -108,8 +108,7 @@ export interface ChatPromptSlots<T extends ChatPromptQueueItem | UIMessage = Cha
 import { computed, getCurrentInstance, provide, ref, toRaw, toRef, useId, useTemplateRef } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useElementSize } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFileUpload, isFileAccepted } from '../composables/useFileUpload'
 import { useIMEGuard } from '../composables/useIMEGuard'
@@ -118,10 +117,12 @@ import { omit, transformUI } from '../utils'
 import { getTextFromMessage } from '../utils/ai'
 import { chatPromptSubmitInjectionKey } from '../utils/chat'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Textarea from './Textarea.vue'
 import B24ChatAttachment from './ChatAttachment.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -137,7 +138,7 @@ const _props = withDefaults(defineProps<ChatPromptProps>(), {
 const emits = defineEmits<ChatPromptEmits<T>>()
 const slots = defineSlots<ChatPromptSlots<T>>()
 
-const props = useComponentProps('chatPrompt', _props)
+const props = useComponentProps('chatPrompt', _props, theme)
 
 const model = defineModel<string>({ default: '' })
 const files = defineModel<File[]>('files')
@@ -146,14 +147,15 @@ const queue = defineModel<T[]>('queue')
 const ownsQueue = !!getCurrentInstance()?.vnode.props?.['onUpdate:queue']
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as ChatPrompt['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatPrompt['AppConfig']
 
 const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDelay', 'autoresize', 'autoresizeDelay', 'maxrows', 'icon', 'avatar', 'loading'])
 
 const getProxySlots = () => omit(slots, ['header', 'footer', 'default', 'body', 'files', 'queue'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatPrompt || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatPrompt)({
   variant: props.variant
 }))
 

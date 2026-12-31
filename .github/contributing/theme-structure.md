@@ -1,17 +1,19 @@
 # Theme Structure
 
-Theme files define component styling using Tailwind Variants.
+The built-in engine resolves Air classes by slot. Use `slots.root` for layout containers and `slots.base` for controls and prose and name the affected slots in each variant and compound class. Keep legacy input support in the resolver for existing applications.
 
 ## File Location
 
-Themes live in `src/theme/` with kebab-case naming (e.g., `button.ts`, `input-menu.ts`).
+Themes live in `src/runtime/theme/` with kebab-case naming (e.g., `button.ts`, `input-menu.ts`).
 
 ## Static Theme (Simple Components)
 
 For components without dynamic colors:
 
 ```ts
-export default {
+import { defineTheme } from '../utils/theme'
+
+export default defineTheme({
   slots: {
     root: 'w-full',
     item: 'border-b border-default last:border-b-0',
@@ -26,7 +28,7 @@ export default {
       }
     }
   }
-}
+})
 ```
 
 ## Reusing Variants
@@ -34,7 +36,7 @@ export default {
 Import shared variants from other themes:
 
 ```ts
-import type { ModuleOptions } from '../module'
+import type { ModuleOptions } from '../../module'
 import { fieldGroupVariant } from './field-group'
 
 export default (options: Required<ModuleOptions>) => ({

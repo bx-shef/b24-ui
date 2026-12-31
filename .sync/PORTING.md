@@ -1,7 +1,7 @@
 ---
 name: nuxt-ui-port
 description: >-
-  Rules for porting a single nuxt/ui (v4) commit into bitrix24/b24ui. Read in
+  Rules for porting a single nuxt/ui commit into bitrix24/b24ui. Read in
   full before starting a port. Defines the mechanical rewrites (ui→b24ui prop,
   iconify→b24-icons, color tokens→air-*), the invariants that must be preserved
   (jsDoc, TS types, a11y), security rules, and the reviewer workflow.
@@ -9,6 +9,8 @@ allowed-tools: Read, Grep, Glob, Edit, Bash
 ---
 
 # Porting a nuxt/ui commit into b24ui
+
+See [the v5 baseline](V5.md) for the series boundary and the separate v4 history.
 
 **The sync is manual.** There is no dispatcher, no porter workflow and no
 kill-switch: a human (or an agent a human is driving) picks the oldest
@@ -32,7 +34,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 | imports `#ui/...`, `@nuxt/ui` | b24ui equivalents under `src/runtime/...` |
 | iconify name `i-lucide-x` etc. | canonical `i-bx24-…` name — see [`icon-map.json`](./icon-map.json) |
 | color token (`primary`, `neutral`, …) | `air-*` system — see [`color-map.json`](./color-map.json) |
-| theme object | corresponding `src/theme/<component>.ts` |
+| theme object | corresponding `src/runtime/theme/<component>.ts` |
 | component `Slider` | `Range` — the one renamed component; see below |
 | package name `@nuxt/ui` / `@bitrix24/b24ui-nuxt` in docs, examples, skills, README, playgrounds, CLI templates, tests | `@bxshefby/b24ui-nuxt` (subpaths too: `@bxshefby/b24ui-nuxt/locale`, `/vite`, `/vue-plugin`) — see below |
 
@@ -55,7 +57,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > **Component names — one rename, and it is not discoverable by searching.**
 > Upstream's `Slider` is `Range` here: same `Pick<SliderRootProps, 'name' |
 > 'disabled' | 'inverted' | 'min' | 'max' | 'step' | 'minStepsBetweenThumbs'>`,
-> same `root`/`track`/`range`/`thumb` slots, theme at `src/theme/range.ts`,
+> same `root`/`track`/`range`/`thumb` slots, theme at `src/runtime/theme/range.ts`,
 > docs at `range.md`. Everything reka-ui exports still carries its own name
 > inside the file — `SliderRoot`, `SliderThumb` — so **only the b24ui wrapper is
 > renamed**, and a diff touching `SliderThumb` needs no rewriting at all.
@@ -95,7 +97,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > nothing tests it, because a test here could only check our own side:
 >
 > ```sh
-> git -C <mirror> ls-tree -r --name-only origin/v4 -- src/runtime/components \
+> git -C <mirror> ls-tree -r --name-only origin/v5 -- src/runtime/components \
 >   | grep '\.vue$' | sed 's|^src/runtime/components/||; s|\.vue$||' | sort > /tmp/up.txt
 > find src/runtime/components -name '*.vue' \
 >   | sed 's|^src/runtime/components/||; s|\.vue$||' | sort > /tmp/our.txt
@@ -262,7 +264,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   token rather than a literal — `p-sm sm:px-xs2 sm:py-xs` and so on, resolved
   through the `@theme` scale in
   `src/runtime/air-design-tokens/tw-style/spacing.css`. `card.ts` is the first
-  theme to use those utilities; the older files in `src/theme/` still write raw
+  theme to use those utilities; the older files in `src/runtime/theme/` still write raw
   `p-[Npx]`, so do not take their form as the convention here.
 
   `defaultVariants` pins `md`. `md` is *not* a byte-for-byte carry-over: its
@@ -276,7 +278,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   snapshots are the tell: fourteen entries, seven in each of
   `test/components/__snapshots__/Card.spec.ts.snap` and its `-vue` counterpart.
 - **Generated CSS template is `b24ui.css`, never upstream's `ui.css`.** Since
-  nuxt/ui@6f1cdd8 the `experimental.componentDetection` refresh is not a
+  nuxt/ui@6f1cdd8 the `componentDetection` refresh is not a
   `builder:watch` hook filtering `updateTemplates` on a name any more: the CSS
   template declares `dependsOn` and Nuxt asks it whether a changed file
   concerns it (a layer's source file, per `COMPONENT_DETECTION_WATCH_RE`), and
@@ -288,7 +290,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   a new template must declare it. Guarded by `describe('regeneration on file
   changes')` in `test/utils/templates.spec.ts`, which runs the predicate Nuxt
   really calls against the templates really registered.
-  Only the Nuxt adapter regenerates on file changes; the Vue adapter (`src/plugins/templates.ts`) detects components once and never did. `dependsOn` needs Nuxt 4.6+ — on older Nuxt the dev update silently stops (no `nuxt` peer range, same as upstream).
+  The Vue adapter refreshes the CSS template via its Vite watcher on add, change and unlink. `dependsOn` needs Nuxt 4.6+ — on older Nuxt the dev update silently stops (no `nuxt` peer range, same as upstream).
 - **`ChatMessages.updateLastMessageHeight()` measures with
   `getBoundingClientRect()`, not `useElementBounding()`.** The function runs from
   the `status` watcher and a window `resize` handler, both outside any effect
@@ -629,7 +631,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   about the result looks wrong in review, which is why
   `test/utils/popup-height-tokens.spec.ts` fails on any literal in the cap
   position. Keep the two tokens separate: the units differ and they are tuned
-  independently. The guard sweeps `src/theme/*-menu.ts` rather than trusting a
+  independently. The guard sweeps `src/runtime/theme/*-menu.ts` rather than trusting a
   list, because the literal review found was in a menu nobody had listed.
 - **`Modal` / `Slideover` / `Drawer` wrap `emits` with `useBlurOnOpen`.** A
   b24ui-only divergence at the `useForwardProps(props, [keys…], useBlurOnOpen(…))`
@@ -993,8 +995,8 @@ reading, not by a gate. `test/utils/docs-component-registries.spec.ts` now
 covers points 5 and the `links:` notes; the rest is still on you. Work the list
 top to bottom:
 
-1. `src/runtime/components/<Name>.vue` and `src/theme/<name>.ts`.
-2. `src/theme/index.ts` (`export { default as <name> } from './<name>'`),
+1. `src/runtime/components/<Name>.vue` and `src/runtime/theme/<name>.ts`.
+2. `src/runtime/theme/index.ts` (`export { default as <name> } from './<name>'`),
    `src/runtime/types/index.ts` (`export * from '../components/<Name>.vue'`)
    and `src/runtime/types/theme.ts` (the `<name>?: Partial<…Props>` line).
 3. `test/components/<Name>.spec.ts` plus its snapshots.
@@ -1028,9 +1030,9 @@ Front matter for the docs page, which upstream's file does not give you:
   `src/runtime/dictionary/icons.ts`, silently, and the link loses its icon. Every
   `iconName:` on these pages is now checked against that dictionary.
 
-**If the cursor SHA disappears** (upstream force-pushed `v4`, so
+**If the cursor SHA disappears** (upstream force-pushed the tracked branch, so
 `git cat-file -e <cursor>^{commit}` fails): pick the nearest surviving ancestor
-on `v4`, set `cursor` to it, and open a tracking issue — do not silently jump
+on the tracked branch, set `cursor` to it, and open a tracking issue — do not silently jump
 forward, since every commit between the two would then never be judged.
 
 ## 7. For reviewers

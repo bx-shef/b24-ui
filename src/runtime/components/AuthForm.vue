@@ -116,12 +116,11 @@ export type AuthFormSlots<T extends object = object, F extends AuthFormField = A
 <script setup lang="ts" generic="T extends FormSchema, F extends AuthFormField">
 import { reactive, shallowReactive, computed, useTemplateRef } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit, pick, resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Separator from './Separator.vue'
 import B24Form from './Form.vue'
@@ -130,6 +129,8 @@ import B24Checkbox from './Checkbox.vue'
 import B24SelectMenu from './SelectMenu.vue'
 import B24Input from './Input.vue'
 import B24PinInput from './PinInput.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -154,16 +155,17 @@ const state = reactive<FormStateType>((_props.fields as TypedAuthFormField[] || 
 defineEmits<AuthFormEmits<FormData<T>>>()
 const slots = defineSlots<AuthFormSlots<typeof state, F>>()
 
-const props = useComponentProps<AuthFormProps<T, F>>('authForm', _props)
+const props = useComponentProps<AuthFormProps<T, F>>('authForm', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as AuthForm['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as AuthForm['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.authForm || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.authForm)())
 
 const formRef = useTemplateRef('formRef')
 const passwordVisibility = reactive<Record<string, boolean>>(

@@ -103,15 +103,16 @@ export interface ChatToolSlots {
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
 import B24Icon from './Icon.vue'
 import { builtInIcons } from '../dictionary/built-in-icons'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -127,12 +128,13 @@ const _props = withDefaults(defineProps<ChatToolProps>(), {
 const emits = defineEmits<ChatToolEmits>()
 const slots = defineSlots<ChatToolSlots>()
 
-const props = useComponentProps('chatTool', _props)
+const props = useComponentProps('chatTool', _props, theme)
 
-const appConfig = useAppConfig() as ChatTool['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatTool['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatTool || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatTool)({
   variant: props.variant,
   chevron: props.chevron,
   loading: Boolean(props.loading),

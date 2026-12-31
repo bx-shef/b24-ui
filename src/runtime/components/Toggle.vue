@@ -34,8 +34,7 @@ export interface ToggleSlots extends ButtonSlots {}
 import { computed } from 'vue'
 import { Toggle } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useFieldGroup } from '../composables/useFieldGroup'
@@ -50,9 +49,10 @@ const _props = withDefaults(defineProps<ToggleProps>(), {
 const emits = defineEmits<ToggleEmits>()
 const slots = defineSlots<ToggleSlots>()
 
-const props = useComponentProps('toggle', _props)
+const props = useComponentProps('toggle', _props, theme)
 
-const appConfig = useAppConfig() as Toggle['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Toggle['AppConfig']
 
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'required'], emits)
 const buttonProps = useForwardProps(reactiveOmit(props, 'id', 'modelValue', 'defaultValue', 'disabled', 'name', 'required', 'color', 'activeColor', 'size', 'class'))
@@ -71,7 +71,7 @@ const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.toggle || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toggle))
 
 function onUpdate(value: boolean) {
   // @ts-expect-error - 'target' does not exist in type 'EventInit'
@@ -98,7 +98,7 @@ function onUpdate(value: boolean) {
       :active-color="activeColor"
       :size="size"
       :active="pressed"
-      :class="b24ui({ class: props.class })"
+      :class="b24ui().base({ class: props.class })"
     >
       <template v-for="(_, slotName) in slots" #[slotName]="slotData">
         <slot :name="slotName" v-bind="slotData" />

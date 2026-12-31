@@ -120,13 +120,14 @@ export interface CarouselEmits {
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import useEmblaCarousel from 'embla-carousel-vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<CarouselProps<T>>(), {
   orientation: 'horizontal',
@@ -160,10 +161,11 @@ const _props = withDefaults(defineProps<CarouselProps<T>>(), {
 defineSlots<CarouselSlots<T>>()
 const emits = defineEmits<CarouselEmits>()
 
-const props = useComponentProps<CarouselProps<T>>('carousel', _props)
+const props = useComponentProps<CarouselProps<T>>('carousel', _props, theme)
 
 const { dir, t } = useLocale()
-const appConfig = useAppConfig() as Carousel['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Carousel['AppConfig']
 
 const rootProps = useForwardProps(props, ['active', 'align', 'breakpoints', 'containScroll', 'dragFree', 'dragThreshold', 'duration', 'inViewThreshold', 'loop', 'skipSnaps', 'slidesToScroll', 'startIndex', 'watchDrag', 'watchResize', 'watchSlides', 'watchFocus'])
 
@@ -189,7 +191,7 @@ const stopAutoScrollOnInteraction = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.carousel || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.carousel)({
   orientation: props.orientation
 }))
 

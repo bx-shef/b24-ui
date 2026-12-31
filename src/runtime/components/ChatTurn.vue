@@ -42,8 +42,7 @@ export interface ChatTurnSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useTurnClock } from '../utils/turnClock'
 import { tv } from '../utils/tv'
@@ -51,11 +50,13 @@ import B24ChatReasoning from './ChatReasoning.vue'
 import B24ChatTool from './ChatTool.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
 import B24Button from './Button.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import { turnLabel } from '../utils/turnLabel'
 
+const icons = useThemeIcons()
+
 const _props = withDefaults(defineProps<ChatTurnProps>(), { open: undefined })
-const props = useComponentProps('chatTurn', _props)
+const props = useComponentProps('chatTurn', _props, theme)
 const emit = defineEmits<ChatTurnEmits>()
 defineSlots<ChatTurnSlots>()
 const { t, locale } = useLocale()
@@ -66,9 +67,10 @@ const summary = computed(() => [
   clock.value,
   props.steps?.length && turnLabel(locale.value, 'tools', props.steps.length)
 ].filter(Boolean).join(' · '))
-const appConfig = useAppConfig() as ChatTurn['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatTurn['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatTurn })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatTurn)())
 </script>
 
 <template>

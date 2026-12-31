@@ -1,10 +1,13 @@
 import { describe, expect, test, vi } from 'vitest'
+import { useAppConfig } from '#imports'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import type { ThemeProps, ThemeSlots } from '../../src/runtime/components/Theme.vue'
 import Theme from '../../src/runtime/components/Theme.vue'
 import { renderEach, componentRender } from '../component-render'
 import { h, ref, nextTick } from 'vue'
 import { TooltipProvider } from 'reka-ui'
+import Container from '../../src/runtime/components/Container.vue'
+import { B24Link as Link } from '#components'
 import Button from '../../src/runtime/components/Button.vue'
 import Badge from '../../src/runtime/components/Badge.vue'
 import Alert from '../../src/runtime/components/Alert.vue'
@@ -34,6 +37,161 @@ import type { ButtonProps } from '../../src/runtime/types'
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
 
 describe('Theme', () => {
+  test('scopes variant classes and safe Air icon overrides to descendants', async () => {
+    const marker = () => h('svg', { 'data-test': 'scoped-icon' })
+    const token = ref('nested-class')
+    const wrapper = await mountSuspended({
+      components: { Button, Theme },
+      setup: () => ({ marker, token }),
+      template: `<div>
+        <Theme :variants="{ button: { size: { md: { base: 'outer-class' } } } }" :icons="{ chevronDown: marker }">
+          <Button use-dropdown label="Outer" size="md" />
+          <Theme :variants="{ button: { size: { md: { base: [token] } } } }">
+            <Button use-dropdown label="Inner" size="md" />
+          </Theme>
+          <Theme :icons="{ chevronDown: 'script' }"><Button use-dropdown label="Safe" /></Theme>
+        </Theme>
+        <Button use-dropdown label="Outside" size="md" />
+      </div>`
+    })
+    const buttons = wrapper.findAll('button')
+    expect(buttons[0]!.classes()).toContain('outer-class')
+    expect(buttons[1]!.classes()).toContain('nested-class')
+    expect(buttons[1]!.classes()).toContain('outer-class')
+    expect(buttons[3]!.classes()).not.toContain('outer-class')
+    expect(wrapper.findAll('[data-test="scoped-icon"]')).toHaveLength(2)
+    expect(wrapper.find('script').exists()).toBe(false)
+    token.value = 'updated-class'
+    await nextTick()
+    expect(buttons[1]!.classes()).toContain('updated-class')
+    wrapper.unmount()
+  })
+
+  test('applies each level in order and keeps separate slots when using shorthand', async () => {
+    const wrapper = await mountSuspended({
+      components: { Theme, Button },
+      template: `<Theme :b24ui="{ button: { base: 'rounded-full shadow-lg' } }" :variants="{ button: { size: { md: { label: 'outer-label' } } } }">
+        <Theme :variants="{ button: { size: { md: 'rounded-xl' } } }">
+          <Button label="Nested" size="md" :b24ui="{ base: 'local-class' }" />
+        </Theme>
+      </Theme>`
+    })
+    const classes = wrapper.get('button').classes()
+    expect(classes).toEqual(expect.arrayContaining(['shadow-lg', 'rounded-xl', 'local-class']))
+    expect(classes).not.toContain('rounded-full')
+    expect(wrapper.get('.outer-label').text()).toBe('Nested')
+  })
+
+  test('unstyled is inherited and nested false restores Air', async () => {
+    const wrapper = await mountSuspended({
+      components: { Theme, Container },
+      template: `<div>
+        <Theme unstyled>
+          <Theme><Container id="bare" class="local" :b24ui="{ root: 'custom' }" /></Theme>
+          <Theme :unstyled="false"><Container id="restored" /></Theme>
+        </Theme>
+        <Container id="outside" />
+      </div>`
+    })
+    expect(wrapper.get('#bare').classes().sort()).toEqual(['custom', 'local'])
+    expect(wrapper.get('#outside').classes()).toContain('mx-auto')
+    expect(wrapper.get('#restored').classes()).toEqual(wrapper.get('#outside').classes())
+  })
+
+  test('app-wide unstyled retains configured slots', async () => {
+    const config = useAppConfig().b24ui as Record<string, any>
+    const previous = { unstyled: config.unstyled, container: config.container }
+    try {
+      config.unstyled = true
+      config.container = { slots: { root: 'configured' } }
+      const wrapper = await mountSuspended(Container)
+      expect(wrapper.classes()).toEqual(['configured'])
+      wrapper.unmount()
+    } finally {
+      for (const [key, value] of Object.entries(previous)) {
+        if (value === undefined) Reflect.deleteProperty(config, key)
+        else config[key] = value
+      }
+    }
+  })
+
+  test('wildcard defaults preserve the Button palette and explicit sizes', async () => {
+    const wrapper = await mountSuspended({
+      components: { Theme, Button, Checkbox },
+      template: `
+        <Theme :props="{ '*': { color: 'air-primary-alert', size: 'lg' } }">
+          <Button label="Air" />
+          <Checkbox label="Large" />
+          <Checkbox label="Explicit" size="xs" />
+        </Theme>
+      `
+    })
+    expect(wrapper.get('button').classes()).not.toContain('--style-filled-alert')
+    expect(wrapper.html()).toContain('style-filled-alert')
+    expect(wrapper.findAll('[role="checkbox"]').map(el => el.classes().find(c => c.startsWith('size-')))).toEqual(['size-5', 'size-3'])
+  })
+
+  test('app defaults respect component, scope and explicit overrides', async () => {
+    const config = useAppConfig().b24ui as Record<string, any>
+    const saved = { defaults: config.defaultVariants, checkbox: config.checkbox }
+    try {
+      config.defaultVariants = { size: 'lg' }
+      const render = () => mountSuspended({
+        components: { Theme, Checkbox },
+        template: `<div>
+          <Checkbox label="App" />
+          <Theme :props="{ '*': { size: 'sm' } }"><Checkbox label="Scoped" /></Theme>
+          <Theme :props="{ '*': { size: '3xs' } }"><Checkbox label="Unsupported" /></Theme>
+        </div>`
+      })
+      const first = await render()
+      expect(first.findAll('[role="checkbox"]')[0]!.classes()).toContain('size-5')
+      expect(first.findAll('[role="checkbox"]')[1]!.classes()).toContain('size-3.5')
+      expect(first.findAll('[role="checkbox"]')[2]!.classes()).toContain('size-5')
+      first.unmount()
+      config.checkbox = { defaultVariants: { size: 'xs' } }
+      const second = await render()
+      expect(second.findAll('[role="checkbox"]')).toHaveLength(3)
+      for (const el of second.findAll('[role="checkbox"]')) expect(el.classes()).toContain('size-3')
+      second.unmount()
+    } finally {
+      if (saved.defaults === undefined) delete config.defaultVariants
+      else config.defaultVariants = saved.defaults
+      if (saved.checkbox === undefined) delete config.checkbox
+      else config.checkbox = saved.checkbox
+    }
+  })
+
+  test.each([false, true])('local and inner layout overrides beat outer defaults (array=%s)', async (array) => {
+    const classes = (value: string) => array ? [value] : value
+    const wrapper = await mountSuspended(Theme, {
+      props: { b24ui: { container: { root: classes('p-2') } } },
+      slots: { default: () => [
+        h(Container, { id: 'local-base', b24ui: { base: classes('p-8') } }),
+        h(Theme, { props: { container: { b24ui: { base: classes('p-4') } } } }, {
+          default: () => h(Container, { id: 'inner-base' })
+        })
+      ] }
+    })
+    expect(wrapper.get('#local-base').classes()).toContain('p-8')
+    expect(wrapper.get('#inner-base').classes()).toContain('p-4')
+  })
+
+  test('Link uses scoped styles, respects local overrides and leaves raw links alone', async () => {
+    const wrapper = await mountSuspended(Theme, {
+      props: { b24ui: { link: { base: 'scoped-link' } } },
+      slots: { default: () => [
+        h(Link, { id: 'scoped' }),
+        h(Link, { id: 'local', b24ui: { base: 'local-link' } }),
+        h(Link, { id: 'raw', raw: true })
+      ] }
+    })
+    expect(wrapper.get('#scoped').classes()).toContain('scoped-link')
+    expect(wrapper.get('#local').classes()).toContain('local-link')
+    expect(wrapper.get('#local').classes()).toContain('scoped-link')
+    expect(wrapper.get('#raw').classes()).not.toContain('scoped-link')
+  })
+
   renderEach(
     Theme,
     [
@@ -141,7 +299,7 @@ describe('Theme', () => {
     })
 
     expect(wrapper.find('button').classes()).toContain('b24ui-prop-class')
-    expect(wrapper.find('button').classes()).not.toContain('theme-class')
+    expect(wrapper.find('button').classes()).toContain('theme-class')
   })
 
   test('nested theme overrides outer theme', async () => {
@@ -157,7 +315,7 @@ describe('Theme', () => {
     })
 
     expect(wrapper.find('button').classes()).toContain('inner-theme-class')
-    expect(wrapper.find('button').classes()).not.toContain('outer-theme-class')
+    expect(wrapper.find('button').classes()).toContain('outer-theme-class')
   })
 
   test('deeply nested themes (3 levels)', async () => {
@@ -175,8 +333,8 @@ describe('Theme', () => {
     })
 
     expect(wrapper.find('button').classes()).toContain('level-3-class')
-    expect(wrapper.find('button').classes()).not.toContain('level-2-class')
-    expect(wrapper.find('button').classes()).not.toContain('level-1-class')
+    expect(wrapper.find('button').classes()).toContain('level-2-class')
+    expect(wrapper.find('button').classes()).toContain('level-1-class')
   })
 
   test('applies theme to multiple children of same type', async () => {
@@ -591,7 +749,7 @@ describe('Theme', () => {
   // This is also why the group no longer carries a `withDefaults` colour: a
   // non-`undefined` default on the raw props short-circuits the
   // `formFieldColor.value ?? props.color` chain before the proxy is ever read,
-  // so `<B24Theme :props>` could not win. `src/theme/checkbox.ts` supplies the
+  // so `<B24Theme :props>` could not win. `src/runtime/theme/checkbox.ts` supplies the
   // same `air-primary` through `defaultVariants`, which is the layer the
   // documented precedence puts it in.
   test(':props color on a checkbox group reaches its items', async () => {

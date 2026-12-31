@@ -39,26 +39,28 @@ export interface ProseCodeCollapseSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Button from '../Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = defineProps<ProseCodeCollapseProps>()
 
 defineSlots<ProseCodeCollapseSlots>()
 
-const props = useComponentProps('prose.codeCollapse', _props)
+const props = useComponentProps('prose.codeCollapse', _props, theme)
 
 const open = defineModel<boolean>('open', { default: false })
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as ProseCodeCollapse['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseCodeCollapse['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.codeCollapse || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.codeCollapse)({
   open: open.value
 }))
 </script>

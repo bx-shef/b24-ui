@@ -62,6 +62,8 @@ export interface LinkProps extends Partial<Omit<InertiaLinkProps, 'href' | 'onCl
   /** When `true`, only styles from `class`, `activeClass`, and `inactiveClass` will be applied. */
   raw?: boolean
   class?: any
+  /** Override the link element classes. */
+  b24ui?: Link['slots']
 }
 
 export interface LinkSlots {
@@ -71,13 +73,13 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { defu } from 'defu'
 import { useForwardProps, Slot } from 'reka-ui'
 import { usePage } from '@inertiajs/vue3'
 import { hasProtocol } from 'ufo'
-import { useAppConfig } from '#imports'
+import { themeLevels } from '../../../utils/themeLevels'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
-import { mergeClasses, omit } from '../../../utils'
+import { omit } from '../../../utils'
 import B24LinkBase from './LinkBase.vue'
 
 defineOptions({ inheritAttrs: false })
@@ -93,26 +95,19 @@ defineSlots<LinkSlots>()
 
 const page = usePage()
 
-const appConfig = useAppConfig() as Link['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Link['AppConfig']
 
 // Everything on this list is ours and means nothing to the router's link.
 // `isAction` picks a styling variant and was missing, so it was forwarded and
 // landed in the DOM as `isaction="false"` — 112 times across the committed
 // `-vue` snapshots. The Nuxt copy of this component had the same gap, where it
 // only produced a console warning; here it shipped (#87).
-const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel', 'isAction'])))
+const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel', 'isAction', 'b24ui'])))
 
-const b24ui = computed(() => tv({
-  extend: theme,
-  ...defu({
-    variants: {
-      active: {
-        true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-        false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-      }
-    }
-  }, appConfig.b24ui?.link || {})
-}))
+const { defaults } = injectThemeContext()
+const linkDefault = computed(() => Object.hasOwn(appConfig.b24ui?.link ?? {}, themeLevels) ? undefined : defaults.value.link?.b24ui?.base)
+const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const href = computed(() => props.to ?? props.href ?? '')
 
@@ -180,12 +175,11 @@ const linkClass = computed(() => {
     return [props.class, active ? props.activeClass : props.inactiveClass]
   }
 
-  return b24ui.value({
-    class: props.class,
+  return linkStyles.value({
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  })
+  }).base({ class: [props.b24ui?.base ?? linkDefault.value, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 </script>
 

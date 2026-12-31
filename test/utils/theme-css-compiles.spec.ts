@@ -25,7 +25,7 @@ import { compile } from 'tailwindcss'
  * them working.
  *
  * Scoped to the popup-cap family on purpose. Sweeping every class in
- * `src/theme/` would turn a guard into a second snapshot suite for very little
+ * `src/runtime/theme/` would turn a guard into a second snapshot suite for very little
  * signal; these are the arbitrary values carrying an invariant a user can see.
  *
  * **What this cannot catch**, measured against the installed engine rather than
@@ -40,7 +40,7 @@ import { compile } from 'tailwindcss'
  * the last assertion here and nothing else.
  */
 
-const THEME_DIR = 'src/theme'
+const THEME_DIR = 'src/runtime/theme'
 const TAILWIND_DIR = resolve('node_modules/tailwindcss')
 const TOKEN_ENTRY_DIR = resolve('src/runtime/air-design-tokens/tw-style')
 

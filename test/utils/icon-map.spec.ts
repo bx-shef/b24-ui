@@ -17,7 +17,7 @@ import dictionary from '../../src/runtime/dictionary/icons'
  * and `i-bx24-actions-minus-30`.
  *
  * What it does NOT guard: whether an entry is still what upstream means today.
- * The derivation below is a point-in-time read of upstream's `src/theme/icons.ts`;
+ * The derivation below is a point-in-time read of upstream's `src/runtime/theme/icons.ts`;
  * if upstream renames a default, every assertion here still passes and the row
  * just goes stale. Re-verification happens when a port touches that key.
  */
@@ -26,7 +26,7 @@ const entries = Object.entries(iconMap).filter(([key]) => !key.startsWith('$'))
 
 /**
  * The derived half of the map: upstream's `i-lucide-*` name -> the semantic key
- * both projects define for it (`src/theme/icons.ts` upstream,
+ * both projects define for it (`src/runtime/theme/icons.ts` upstream,
  * `src/runtime/dictionary/icons.ts` here).
  *
  * This is what makes the map checkable rather than a list of opinions. Without

@@ -1,6 +1,6 @@
 {
   "$note": "Upstream's pinned versions for every dependency both trees declare in the SAME section, snapshotted at `cursor`. The sync ports deltas, which is correct per commit and lets a one-time divergence become permanent: once a version is off upstream's line, every later `chore(deps)` batch skips it, because those ports bump only where this fork already matched upstream's pre-image. `prettier` sat at ^3.8.4 against upstream's ^3.9.6 for that reason, through four ported batches, until this file was written. Section-aware on purpose: 18 packages are declared on both sides but in different sections — the whole `@tiptap/*` family is a peer `^3` upstream and a dependency `^3.29.2` here, and `ai` is a peer there and a devDependency here. Those are structural divergences, not drift, and comparing a peer range against a dependency range says nothing. They are absent from this file by construction rather than by omission. Guarded by `test/utils/dep-parity.spec.ts`. Refresh with `node .sync/dep-parity.mjs <path-to-nuxt-ui-mirror> [cursor]`, which preserves `exceptions`.",
-  "cursor": "73dc232faf40366eaf3aecca306d2022067aabc8",
+  "cursor": "181d53d69aab06bf093acd1952a19e74eaec6d3e",
   "manifests": {
     "package.json": {
       "dependencies": {
@@ -14,26 +14,7 @@
         "@standard-schema/spec": "^1.1.0",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/vite": "^4.3.5",
-        "@tanstack/table-core": "^8.21.3",
-        "@tanstack/vue-table": "^8.21.3",
         "@tanstack/vue-virtual": "^3.14.4",
-        "@tiptap/core": "^3.35.3",
-        "@tiptap/extension-bubble-menu": "^3.35.3",
-        "@tiptap/extension-code": "^3.35.3",
-        "@tiptap/extension-collaboration": "^3.35.3",
-        "@tiptap/extension-drag-handle": "^3.35.3",
-        "@tiptap/extension-drag-handle-vue-3": "^3.35.3",
-        "@tiptap/extension-floating-menu": "^3.35.3",
-        "@tiptap/extension-horizontal-rule": "^3.35.3",
-        "@tiptap/extension-image": "^3.35.3",
-        "@tiptap/extension-mention": "^3.35.3",
-        "@tiptap/extension-node-range": "^3.35.3",
-        "@tiptap/extension-placeholder": "^3.35.3",
-        "@tiptap/markdown": "^3.35.3",
-        "@tiptap/pm": "^3.35.3",
-        "@tiptap/starter-kit": "^3.35.3",
-        "@tiptap/suggestion": "^3.35.3",
-        "@tiptap/vue-3": "^3.35.3",
         "@unhead/vue": "^3.5.5",
         "@vueuse/core": "^14.4.0",
         "@vueuse/integrations": "^14.4.0",
@@ -41,26 +22,17 @@
         "colortranslator": "^5.0.0",
         "consola": "^3.4.2",
         "defu": "^6.1.7",
-        "embla-carousel": "^8.6.0",
-        "embla-carousel-auto-height": "^8.6.0",
-        "embla-carousel-auto-scroll": "^8.6.0",
-        "embla-carousel-autoplay": "^8.6.0",
-        "embla-carousel-class-names": "^8.6.0",
-        "embla-carousel-fade": "^8.6.0",
-        "embla-carousel-vue": "^8.6.0",
-        "embla-carousel-wheel-gestures": "^8.1.0",
         "fuse.js": "^7.5.0",
         "hookable": "^6.1.2",
         "knitwork": "^1.3.0",
-        "magic-string": "^1.5.3",
+        "magic-string": "^1.5.1",
         "mlly": "^1.8.2",
-        "motion-v": "^2.15.0",
+        "motion-v": "^2.14.1",
         "ohash": "^2.0.12",
         "pathe": "^2.0.3",
         "reka-ui": "2.12.0",
         "scule": "^1.3.0",
         "tailwind-merge": "^3.7.3",
-        "tailwind-variants": "3.2.2",
         "tailwindcss": "^4.3.5",
         "tinyglobby": "^0.2.17",
         "ufo": "^1.6.4",
@@ -68,17 +40,17 @@
         "unplugin-auto-import": "^21.1.0",
         "unplugin-vue-components": "^32.1.0",
         "vaul-vue": "0.4.1",
-        "vue-component-type-helpers": "^3.4.5"
+        "vue-component-type-helpers": "^3.4.3"
       },
       "devDependencies": {
         "@nuxt/eslint-config": "^1.17.0",
         "@nuxt/image": "^2.2.1",
         "@nuxt/module-builder": "^1.0.4",
         "@nuxt/test-utils": "^4.5.0",
-        "@tanstack/charts": "^1.6.1",
+        "@tanstack/charts": "^1.5.1",
         "@vitejs/plugin-vue": "^6.1.2",
         "@vue/test-utils": "^2.6.0",
-        "ai": "^7.1.21",
+        "ai": "^7.1.15",
         "eslint": "^10.17.0",
         "eslint-plugin-better-tailwindcss": "^4.12.0",
         "happy-dom": "^20.14.6",
@@ -89,7 +61,7 @@
         "vitest-axe": "^0.1.0",
         "vitest-environment-nuxt": "^2.0.0",
         "vue": "^3.5.48",
-        "vue-tsc": "^3.4.5"
+        "vue-tsc": "^3.3.11"
       },
       "peerDependencies": {
         "@inertiajs/vue3": "^2.0.7 || ^3",
@@ -111,34 +83,34 @@
     },
     "docs/package.json": {
       "dependencies": {
-        "@ai-sdk/vue": "^4.0.211",
-        "@comark/plugin-shiki": "^0.11.0",
-        "@comark/vue": "^0.11.0",
-        "@nuxt/content": "^3.17.1",
+        "@ai-sdk/vue": "^4.0.205",
+        "@comark/plugin-shiki": "^0.10.1",
+        "@comark/vue": "^0.10.1",
+        "@nuxt/content": "^3.17.0",
         "@nuxt/image": "^2.2.1",
         "@nuxtjs/mcp-toolkit": "^0.24.6",
         "@nuxtjs/mdc": "^0.23.7",
         "@octokit/rest": "^22.0.1",
-        "@regle/core": "^1.31.0",
-        "@regle/rules": "^1.31.0",
-        "@tanstack/charts": "^1.6.1",
+        "@regle/core": "^1.30.2",
+        "@regle/rules": "^1.30.2",
+        "@tanstack/charts": "^1.5.1",
         "@tiptap/extension-emoji": "^3.35.3",
         "@tiptap/extension-text-align": "^3.35.3",
         "@vueuse/integrations": "^14.4.0",
-        "ai": "^7.1.21",
+        "ai": "^7.1.15",
         "capture-website": "^5.1.0",
         "fflate": "^0.8.4",
         "joi": "^18.3.2",
         "json5": "^2.2.3",
-        "maska": "^3.3.0",
+        "maska": "^3.2.2",
         "minimark": "^0.2.0",
-        "motion-v": "^2.15.0",
+        "motion-v": "^2.14.1",
         "nuxt": "^4.7.1",
         "nuxt-component-meta": "^0.19.0",
         "nuxt-llms": "^0.3.3",
         "nuxt-schema-org": "^7.2.0",
         "prettier": "^3.10.3",
-        "shiki": "^4.8.2",
+        "shiki": "^4.6.1",
         "shiki-transformer-color-highlight": "^1.1.0",
         "sortablejs": "^1.15.7",
         "superstruct": "^2.0.2",
@@ -151,17 +123,17 @@
         "zod": "^4.6.7"
       },
       "devDependencies": {
-        "@shikijs/types": "^4.8.2",
+        "@shikijs/types": "^4.6.1",
         "@types/sortablejs": "^1.15.9"
       }
     },
     "playgrounds/nuxt/package.json": {
       "dependencies": {
-        "@comark/plugin-shiki": "^0.11.0",
-        "@comark/vue": "^0.11.0",
+        "@comark/plugin-shiki": "^0.10.1",
+        "@comark/vue": "^0.10.1",
         "@internationalized/date": "^3.12.4",
-        "@nuxt/content": "^3.17.1",
-        "@tanstack/charts": "^1.6.1",
+        "@nuxt/content": "^3.17.0",
+        "@tanstack/charts": "^1.5.1",
         "@tiptap/extension-emoji": "^3.35.3",
         "@tiptap/extension-text-align": "^3.35.3",
         "nuxt": "^4.7.1",
@@ -170,34 +142,65 @@
       },
       "devDependencies": {
         "typescript": "^6.0.3",
-        "vue-tsc": "^3.4.5"
+        "vue-tsc": "^3.3.11"
       }
     },
     "playgrounds/vue/package.json": {
       "dependencies": {
-        "@tanstack/charts": "^1.6.1",
+        "@tanstack/charts": "^1.5.1",
         "@tiptap/extension-emoji": "^3.35.3",
         "@tiptap/extension-text-align": "^3.35.3",
         "tailwindcss": "^4.3.5",
         "vue": "^3.5.48",
-        "vue-router": "^5.7.7",
+        "vue-router": "^5.7.6",
         "zod": "^4.6.7"
       },
       "devDependencies": {
         "@vitejs/plugin-vue": "^6.1.2",
         "typescript": "^6.0.3",
-        "vite": "^8.4.6",
-        "vue-tsc": "^3.4.5"
+        "vite": "^8.4.4",
+        "vue-tsc": "^3.3.11"
       }
     }
   },
   "exceptions": {
     "docs/package.json": {
       "nuxt-schema-org": "Held at ^6.2.1. Any bump drags nuxt-site-config 4.0.8 -> 4.2.3, which calls useModuleLogger and setupNitroRuntimeCompatibility; neither exists in @nuxt/kit@4.5.2, the newest published 4.x. Fails in dev:prepare, not at install. Upstream carries the same defect latently — their CI does not build the docs site. Revisit when @nuxt/kit exports both.",
-      "vue-component-meta": "Hold 3.3.14 for both docs and nuxt-component-meta. 3.4.4 exhausted the 8 GiB Node heap while generating B24 component metadata in Docs image run 51609526859. Recheck the full production docs build before lifting this pin."
+      "vue-component-meta": "Hold 3.3.14 for both docs and nuxt-component-meta. 3.4.4 exhausted the 8 GiB Node heap while generating B24 component metadata in Docs image run 51609526859. Recheck the full production docs build before lifting this pin.",
+      "@ai-sdk/vue": "Keep ^4.0.211 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@comark/plugin-shiki": "Keep ^0.11.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@comark/vue": "Keep ^0.11.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@nuxt/content": "Keep ^3.17.1 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@regle/core": "Keep ^1.31.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@regle/rules": "Keep ^1.31.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@tanstack/charts": "Keep ^1.6.1 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "ai": "Keep ^7.1.21 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "maska": "Keep ^3.3.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "motion-v": "Keep ^2.15.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "shiki": "Keep ^4.8.2 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@shikijs/types": "Keep ^4.8.2 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync."
     },
     "package.json": {
-      "happy-dom": "Pinned to exactly 21.0.4, ahead of upstream's ^20.14.6: 21.0.4 fixes GHSA-834v-8h66-3h79, GHSA-c8p4-j97h-3vg8 and GHSA-5fpq-26gf-qwcr (bx-shef/b24-ui#88). From 20.12.1 on, getComputedStyle() returns a Proxy whose defineProperty trap refuses `__v_skip`, so `markRaw` in test/utils/patchComputedStyle.ts threw `TypeError: 'defineProperty' on proxy: trap returned falsish for property '__v_skip'` and turned ~1800 tests red; the old 20.12.0 pin dodged it. The helper now falls back to a frozen read-through view Vue will not wrap, and the full suite is green on 21.0.4. When porting a happy-dom bump from upstream, keep the version ≥ 21.0.4 and keep that fallback."
+      "happy-dom": "Pinned to exactly 21.0.4, ahead of upstream's ^20.14.6: 21.0.4 fixes GHSA-834v-8h66-3h79, GHSA-c8p4-j97h-3vg8 and GHSA-5fpq-26gf-qwcr (bx-shef/b24-ui#88). From 20.12.1 on, getComputedStyle() returns a Proxy whose defineProperty trap refuses `__v_skip`, so `markRaw` in test/utils/patchComputedStyle.ts threw `TypeError: 'defineProperty' on proxy: trap returned falsish for property '__v_skip'` and turned ~1800 tests red; the old 20.12.0 pin dodged it. The helper now falls back to a frozen read-through view Vue will not wrap, and the full suite is green on 21.0.4. When porting a happy-dom bump from upstream, keep the version ≥ 21.0.4 and keep that fallback.",
+      "magic-string": "Keep ^1.5.3 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "motion-v": "Keep ^2.15.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "vue-component-type-helpers": "Keep ^3.4.5 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@tanstack/charts": "Keep ^1.6.1 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "ai": "Keep ^7.1.21 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "vue-tsc": "Keep ^3.4.5 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync."
+    },
+    "playgrounds/nuxt/package.json": {
+      "@comark/plugin-shiki": "Keep ^0.11.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@comark/vue": "Keep ^0.11.0 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@nuxt/content": "Keep ^3.17.1 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "@tanstack/charts": "Keep ^1.6.1 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "vue-tsc": "Keep ^3.4.5 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync."
+    },
+    "playgrounds/vue/package.json": {
+      "@tanstack/charts": "Keep ^1.6.1 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "vue-router": "Keep ^5.7.7 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "vite": "Keep ^8.4.6 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync.",
+      "vue-tsc": "Keep ^3.4.5 from v4 nuxt/ui#7708 (B24 #869) until the v5 branch catches up. Do not downgrade on sync."
     }
   }
 }

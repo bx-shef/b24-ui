@@ -1,0 +1,19 @@
+import { defineTheme } from '../../utils/theme'
+/**
+ * ProseCodePreview
+ * ---
+ */
+export default defineTheme({
+  slots: {
+    root: 'my-5',
+    preview: 'flex justify-center border border-(--ui-color-design-tinted-na-stroke) relative p-4 rounded-md',
+    code: '[&>div>pre]:rounded-t-none [&>div]:my-0'
+  },
+  variants: {
+    code: {
+      true: {
+        preview: 'border-b-0 rounded-b-none'
+      }
+    }
+  }
+})

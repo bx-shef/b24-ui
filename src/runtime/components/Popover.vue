@@ -64,8 +64,7 @@ export interface PopoverSlots<M extends PopoverMode = PopoverMode> {
 import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent, PopoverArrow, PopoverAnchor, HoverCardRoot, HoverCardTrigger, HoverCardPortal, HoverCardContent, HoverCardArrow } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { usePortal } from '../composables/usePortal'
@@ -86,9 +85,10 @@ const _props = withDefaults(defineProps<PopoverProps<M>>(), {
 const emits = defineEmits<PopoverEmits>()
 const slots = defineSlots<PopoverSlots<M>>()
 
-const props = useComponentProps<PopoverProps<M>>('popover', _props)
+const props = useComponentProps<PopoverProps<M>>('popover', _props, theme)
 
-const appConfig = useAppConfig() as Popover['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Popover['AppConfig']
 
 const rootProps = useForwardProps(props, props.mode === 'hover' ? ['defaultOpen', 'open', 'openDelay', 'closeDelay', 'enableTouch'] : ['defaultOpen', 'open', 'modal', 'unmountOnHide'], emits)
 const portalProps = usePortal(toRef(() => props.portal))
@@ -114,9 +114,7 @@ const contentEvents = computed(() => {
 const arrowProps = toRef(() => defu(typeof props.arrow === 'boolean' ? {} : props.arrow, { width: 20, height: 10 }) as PopoverArrowProps)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.popover || {}) })({
-  side: contentProps.value.side
-}))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.popover)())
 
 const Component = computed(() => props.mode === 'hover' ? HoverCard : Popover)
 </script>

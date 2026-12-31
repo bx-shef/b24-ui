@@ -44,8 +44,7 @@ export interface PageFeatureSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { getSlotChildrenText, resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -58,16 +57,17 @@ const _props = withDefaults(defineProps<PageFeatureProps>(), {
 })
 const slots = defineSlots<PageFeatureSlots>()
 
-const props = useComponentProps('pageFeature', _props)
+const props = useComponentProps('pageFeature', _props, theme)
 
-const appConfig = useAppConfig() as PageFeature['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PageFeature['AppConfig']
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageFeature || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageFeature)({
   orientation: props.orientation,
   title: !!props.title || !!slots.title,
   to: !!props.to || !!props.onClick

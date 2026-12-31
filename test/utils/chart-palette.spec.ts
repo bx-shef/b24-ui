@@ -20,7 +20,7 @@ const FILES: Record<typeof CONTEXTS[number], string> = {
 }
 
 function palette(): Map<number, string> {
-  const css = read('src/runtime/index.css')
+  const css = read('src/runtime/base.css')
   const steps = new Map<number, string>()
   for (const [, step, value] of css.matchAll(/--b24ui-chart-(\d+):\s*([^\s;][^;]*);/g)) {
     steps.set(Number(step), value!.trim())

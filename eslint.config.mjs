@@ -316,7 +316,7 @@ const themeClassMatchers = [
 
 /**
  * Tailwind class checks for the apps in this repo (docs and playgrounds) and
- * for the theme files in `src/theme`.
+ * for the theme files in `src/runtime/theme`.
  */
 function betterTailwindcssConfig(files, entryPoint, { ignore = [], settings = {}, rules = {}, ignores = [] } = {}) {
   // Absolute so editor ESLint servers running from a subfolder resolve it too.
@@ -340,6 +340,7 @@ function betterTailwindcssConfig(files, entryPoint, { ignore = [], settings = {}
     rules: {
       ...betterTailwindcss.configs['correctness-error'].rules,
       'better-tailwindcss/no-unknown-classes': ['error', { ignore }],
+      'better-tailwindcss/no-deprecated-classes': 'error',
       ...rules
     }
   }
@@ -400,9 +401,9 @@ export default createConfigForNuxt({
 ).append(
   betterTailwindcssConfig(['playgrounds/vue/src/**/*.vue'], 'playgrounds/vue/src/assets/css/main.css', { ignore: AIR_HOOK_CLASSES })
 ).append(
-  // Theme files are `export default {...}` or `export default (options) => ({...})`. Only the tv
+  // Theme files use defineTheme or `export default (options) => ({...})`. Only the tv
   // class paths are checked, minus the `*Size` slots which hold a size prop for a nested component.
-  betterTailwindcssConfig(['src/theme/**/*.ts'], 'playgrounds/nuxt/app/assets/css/main.css', {
+  betterTailwindcssConfig(['src/runtime/theme/**/*.ts'], 'playgrounds/nuxt/app/assets/css/main.css', {
     ignore: [
       ...AIR_HOOK_CLASSES,
       // Air hook classes: plain selectors in `src/runtime/air-design-tokens/**/*.css`, not utilities.
@@ -421,7 +422,7 @@ export default createConfigForNuxt({
           match: [...themeClassMatchers, { type: 'anonymousFunctionReturn', match: themeClassMatchers }]
         },
         // Themes extending another one: `(options) => defuFn({...}, input(options))`
-        { kind: 'callee', name: '^defu(Fn)?$', match: themeClassMatchers }
+        { kind: 'callee', name: '^(defineTheme|defu(Fn)?)$', match: themeClassMatchers }
       ]
     },
     rules: {

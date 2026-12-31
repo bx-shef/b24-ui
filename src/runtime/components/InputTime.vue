@@ -108,17 +108,18 @@ export interface InputTimeSlots {
 import { computed, onMounted, ref } from 'vue'
 import { TimeFieldRoot, TimeFieldInput, TimeRangeFieldRoot, TimeRangeFieldInput } from 'reka-ui'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
+
+const icons = useThemeIcons()
 
 const SingleTimeField = { Root: TimeFieldRoot, Input: TimeFieldInput }
 const RangeTimeField = { Root: TimeRangeFieldRoot, Input: TimeRangeFieldInput }
@@ -131,10 +132,11 @@ const _props = withDefaults(defineProps<InputTimeProps<R>>(), {
 const emits = defineEmits<InputTimeEmits<R>>()
 const slots = defineSlots<InputTimeSlots>()
 
-const props = useComponentProps<InputTimeProps<R>>('inputTime', _props)
+const props = useComponentProps<InputTimeProps<R>>('inputTime', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as InputTime['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as InputTime['AppConfig']
 
 /** @memo we not use `variant`, `leading`, `leadingIcon`, `trailing` and `loadingIcon` */
 const rootProps = useForwardProps(reactiveOmit(props, 'id', 'name', 'range', 'modelValue', 'defaultValue', 'color', 'size', 'highlight', 'fixed', 'disabled', 'autofocus', 'autofocusDelay', 'icon', 'avatar', 'trailing', 'trailingIcon', 'loading', 'separatorIcon', 'class', 'b24ui'), emits)
@@ -157,7 +159,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.inputTime || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputTime)({
   color: color.value,
   size: inputSize.value,
   loading: props.loading,
@@ -297,7 +299,7 @@ defineExpose({
 
     <span v-if="isTrailing || !!slots.trailing" data-slot="trailing" :class="b24ui.trailing({ class: props.b24ui?.trailing })">
       <slot name="trailing" :b24ui="b24ui">
-        <Component :is="trailingIconName" v-if="trailingIconName" data-slot="trailingIcon" :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })" />
+        <Component :is="trailingIconName" v-if="trailingIconName" data-slot="trailingIcon" :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: !!isLeading })" />
       </slot>
     </span>
   </TimeField.Root>

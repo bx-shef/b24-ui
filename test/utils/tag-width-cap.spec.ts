@@ -31,7 +31,7 @@ import { describe, it, expect } from 'vitest'
  *    close button must not be what gives way.
  */
 const repoRoot = process.cwd()
-const themeDir = join(repoRoot, 'src/theme')
+const themeDir = join(repoRoot, 'src/runtime/theme')
 
 /** Theme file → the slots that carry a tag's own width constraints. */
 const TAG_SLOTS: Record<string, { item: string, text: string, del: string }> = {
@@ -142,7 +142,7 @@ describe('tag width caps', () => {
     for (const file of readdirSync(themeDir).filter(f => f.endsWith('.ts'))) {
       for (const [slot, value] of tagSlots(read(file))) {
         for (const cap of value.match(ABSOLUTE_CAP) ?? []) {
-          offenders.push(`src/theme/${file}: ${slot} has ${cap}`)
+          offenders.push(`src/runtime/theme/${file}: ${slot} has ${cap}`)
         }
       }
     }

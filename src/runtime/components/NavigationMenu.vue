@@ -26,7 +26,7 @@ export interface NavigationMenuChildItem extends Omit<NavigationMenuItem, 'type'
   [key: string]: any
 }
 
-export interface NavigationMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'isAction'> {
+export interface NavigationMenuItem extends Omit<LinkProps, 'b24ui' | 'type' | 'raw' | 'custom' | 'isAction'> {
   label?: string
   /**
    * Icon is only used when `orientation` is `vertical`
@@ -247,13 +247,12 @@ import { computed, toRef } from 'vue'
 import { NavigationMenuRoot, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuViewport, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, isArrayOfArray, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
 import { pickLinkProps } from '../utils/link'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Avatar from './Avatar.vue'
@@ -261,6 +260,8 @@ import B24Badge from './Badge.vue'
 import B24Chip from './Chip.vue'
 import B24Popover from './Popover.vue'
 import B24Tooltip from './Tooltip.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -278,9 +279,10 @@ const _props = withDefaults(defineProps<NavigationMenuProps<T, K, O>>(), {
 const emits = defineEmits<NavigationMenuEmits<K, O>>()
 const slots = defineSlots<NavigationMenuSlots<T>>()
 
-const props = useComponentProps<NavigationMenuProps<T, K, O>>('navigationMenu', _props)
+const props = useComponentProps<NavigationMenuProps<T, K, O>>('navigationMenu', _props, theme)
 
-const appConfig = useAppConfig() as NavigationMenu['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as NavigationMenu['AppConfig']
 
 const rootProps = useForwardProps(computed(() => ({
   as: props.as,
@@ -311,7 +313,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: N
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.navigationMenu || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.navigationMenu)({
   orientation: props.orientation,
   collapsed: props.collapsed
 }))

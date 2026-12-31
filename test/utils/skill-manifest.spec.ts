@@ -84,7 +84,7 @@ const COMPONENT_NAME = /\b(?:B24|Prose)[A-Z][A-Za-z0-9]*/g
 /**
  * The `color` variant keys a component's theme actually declares.
  *
- * Read from `src/theme/<component>.ts` rather than from a list here, for the
+ * Read from `src/runtime/theme/<component>.ts` rather than from a list here, for the
  * same reason as the component and icon checks: a second list drifts. Brace
  * matching rather than a line regex because the map nests (`{ base: '…' }`
  * entries) and a flat scan would pick up slot names from inside them.
@@ -489,8 +489,8 @@ describe('skill package', () => {
     // month. Rendering it produces no `style-*` class at all, so the Inactive
     // badge is simply uncoloured. Nothing throws, nothing warns.
     const themes = new Map<string, Set<string>>()
-    for (const file of await glob('*.ts', { cwd: join(repoRoot, 'src/theme'), ...GLOB })) {
-      const keys = colourKeys(await readFile(join(repoRoot, 'src/theme', file), 'utf8'))
+    for (const file of await glob('*.ts', { cwd: join(repoRoot, 'src/runtime/theme'), ...GLOB })) {
+      const keys = colourKeys(await readFile(join(repoRoot, 'src/runtime/theme', file), 'utf8'))
       if (keys?.size) {
         themes.set(file.replace(/\.ts$/, ''), keys)
       }

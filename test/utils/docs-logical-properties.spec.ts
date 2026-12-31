@@ -5,7 +5,7 @@ import { glob } from 'tinyglobby'
 
 /**
  * b24ui ships an `ar` locale with `dir: 'rtl'`, so the docs examples are
- * reachable in RTL — and `src/theme/` has used logical utilities (`ps-`, `me-`,
+ * reachable in RTL — and `src/runtime/theme/` has used logical utilities (`ps-`, `me-`,
  * `border-s`, `start-`) throughout for a long time. The examples had not caught
  * up: sixteen still positioned with `ml-`/`pr-`/`left-0`/`border-r`, which
  * Tailwind does not flip.
@@ -21,7 +21,7 @@ import { glob } from 'tinyglobby'
  * typographic convention rather than a mechanical swap. That was a real
  * question and it was answered by a decision on #400, not by discovery.
  *
- * The convention it was decided in favour of is the one `src/theme/table.ts`
+ * The convention it was decided in favour of is the one `src/runtime/theme/table.ts`
  * already follows: #284 (porting nuxt/ui@3179012) replaced its
  * `text-left rtl:text-right` with `text-start`, and `prose/td.ts` / `prose/th.ts`
  * map `align: 'right'` to `text-end`. #386 had already converted
@@ -70,8 +70,8 @@ function offendersIn(units: Array<{ label: string, source: string }>, pattern: R
 }
 
 /** The theme's own spelling, used below to prove these utilities still exist. */
-const themeSource = (await glob('**/*.ts', { cwd: resolve(process.cwd(), 'src/theme') }))
-  .map(file => readFileSync(resolve(process.cwd(), 'src/theme', file), 'utf-8'))
+const themeSource = (await glob('**/*.ts', { cwd: resolve(process.cwd(), 'src/runtime/theme') }))
+  .map(file => readFileSync(resolve(process.cwd(), 'src/runtime/theme', file), 'utf-8'))
   .join('')
 
 describe('docs examples position with logical properties', () => {
@@ -82,7 +82,7 @@ describe('docs examples position with logical properties', () => {
 
   it('still contains the utilities it is looking for, somewhere in the tree', () => {
     // If Tailwind ever renamed these, the scan above would go quiet and this
-    // file would report success while checking nothing. Anchored on `src/theme`,
+    // file would report success while checking nothing. Anchored on `src/runtime/theme`,
     // which uses the logical forms, so a rename breaks this rather than hiding.
     // The glob is recursive so that `prose/td.ts` — cited above — is included.
     expect(themeSource.length).toBeGreaterThan(10_000)

@@ -96,8 +96,7 @@ export type TabsSlots<T extends TabsItem = TabsItem> = {
 import { ref, computed } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
 import { TabsRoot, TabsList, TabsIndicator, TabsTrigger, TabsContent } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -115,14 +114,15 @@ const _props = withDefaults(defineProps<TabsProps<T>>(), {
 const emits = defineEmits<TabsEmits>()
 const slots = defineSlots<TabsSlots<T>>()
 
-const props = useComponentProps<TabsProps<T>>('tabs', _props)
+const props = useComponentProps<TabsProps<T>>('tabs', _props, theme)
 
-const appConfig = useAppConfig() as Tabs['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Tabs['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'unmountOnHide'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.tabs || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.tabs)({
   variant: props.variant,
   size: props.size,
   orientation: props.orientation

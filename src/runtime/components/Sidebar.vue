@@ -119,14 +119,16 @@ import { computed, onMounted, ref, toRef, useTemplateRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, refDebounced, useEventListener, useMediaQuery } from '@vueuse/core'
-import { useAppConfig, useRoute } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -144,7 +146,7 @@ const _props = withDefaults(defineProps<SidebarProps<T>>(), {
 })
 const slots = defineSlots<SidebarSlots>()
 
-const props = useComponentProps<SidebarProps<T>>('sidebar', _props)
+const props = useComponentProps<SidebarProps<T>>('sidebar', _props, theme)
 
 const [DefineInnerTemplate, ReuseInnerTemplate] = createReusableTemplate()
 const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate()
@@ -274,7 +276,8 @@ function onRailClick() {
   drag.value = undefined
 }
 
-const appConfig = useAppConfig() as Sidebar['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Sidebar['AppConfig']
 
 // Show the collapsed sidebar over the page. `undefined` when the app doesn't bind it, the sidebar then slides as usual
 const peek = defineModel<boolean | undefined>('peek', { default: undefined })
@@ -343,7 +346,7 @@ function closeSidebar() {
 const hasHeader = computed(() => !!slots.header || props.title || !!slots.title || props.description || !!slots.description || !!slots.actions || canClose.value || !!slots.close)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.sidebar || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebar)({
   side: props.side,
   variant: props.variant,
   collapsible: props.collapsible,

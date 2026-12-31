@@ -60,12 +60,13 @@ export interface FormFieldSlots {
 <script setup lang="ts">
 import { computed, ref, inject, provide, useId, watch, onBeforeUnmount, toRaw } from 'vue'
 import { Primitive, Label } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { formFieldInjectionKey, inputIdInjectionKey, formErrorsInjectionKey, formInputsInjectionKey, formOptionsInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import type { FormError, FormFieldInjectedOptions } from '../types/form'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<FormFieldProps>(), {
   error: undefined,
@@ -73,12 +74,13 @@ const _props = withDefaults(defineProps<FormFieldProps>(), {
 })
 const slots = defineSlots<FormFieldSlots>()
 
-const props = useComponentProps('formField', _props)
+const props = useComponentProps('formField', _props, theme)
 
-const appConfig = useAppConfig() as FormField['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FormField['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.formField || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.formField)({
   size: props.size,
   required: props.required,
   disabled: props.disabled,

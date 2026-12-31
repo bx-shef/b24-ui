@@ -22,22 +22,24 @@ export interface ChatFindBarEmits {
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useIMEGuard } from '../composables/useIMEGuard'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import en from '../locale/en'
 import { tv } from '../utils/tv'
 import B24Input from './Input.vue'
 import B24Button from './Button.vue'
 
+const icons = useThemeIcons()
+
 const _props = withDefaults(defineProps<ChatFindBarProps>(), { open: undefined })
-const props = useComponentProps('chatFindBar', _props)
+const props = useComponentProps('chatFindBar', _props, theme)
 const emit = defineEmits<ChatFindBarEmits>()
-const appConfig = useAppConfig() as ChatFindBar['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatFindBar['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatFindBar })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatFindBar)())
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.chatFindBar ?? en.messages.chatFindBar!)
 const visible = ref(true)

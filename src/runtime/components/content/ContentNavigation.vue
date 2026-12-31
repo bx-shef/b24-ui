@@ -97,18 +97,20 @@ export interface ContentNavigationSlots<T extends ContentNavigationLink = Conten
 import { computed } from 'vue'
 import { Primitive, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useRoute, useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { pickLinkProps } from '../../utils/link'
 import { safeIcon } from '../../utils'
 import { tv } from '../../utils/tv'
 import { mapContentNavigationItem } from '../../utils/content'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24ContentNavigation from './ContentNavigation.vue'
 import B24Link from '../Link.vue'
 import B24LinkBase from '../LinkBase.vue'
 import B24Badge from '../Badge.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -124,17 +126,18 @@ const _props = withDefaults(defineProps<ContentNavigationProps<T>>(), {
 const emits = defineEmits<ContentNavigationEmits>()
 const slots = defineSlots<ContentNavigationSlots<T>>()
 
-const props = useComponentProps<ContentNavigationProps<T>>('contentNavigation', _props)
+const props = useComponentProps<ContentNavigationProps<T>>('contentNavigation', _props, theme)
 
 const rootProps = useForwardProps(props, ['collapsible', 'type', 'unmountOnHide'], emits)
 
 const route = useRoute()
-const appConfig = useAppConfig() as ContentNavigation['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ContentNavigation['AppConfig']
 
 const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link: ContentNavigationLink, active: boolean }>()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.contentNavigation || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentNavigation)({
   color: props.color,
   variant: props.variant,
   highlight: props.highlight,

@@ -29,10 +29,12 @@ export interface ProseH4Slots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig, useRuntimeConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useRuntimeConfig } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ProseH4Props>(), {
   accent: 'default'
@@ -40,13 +42,14 @@ const _props = withDefaults(defineProps<ProseH4Props>(), {
 
 defineSlots<ProseH4Slots>()
 
-const props = useComponentProps('prose.h4', _props)
+const props = useComponentProps('prose.h4', _props, theme)
 
-const appConfig = useAppConfig() as ProseH4['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseH4['AppConfig']
 const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.h4 || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.h4)({
   accent: props.accent
 }))
 

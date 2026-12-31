@@ -32,23 +32,25 @@ export interface FilterTriggerEmits {
 </script>
 
 <script setup lang="ts">
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { computed, nextTick, ref, watch } from 'vue'
 import { builtInIcons } from '../dictionary/built-in-icons'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Badge from './Badge.vue'
 import B24Input from './Input.vue'
 
+const icons = useThemeIcons()
+
 const _props = withDefaults(defineProps<FilterTriggerProps>(), { searchable: true, label: 'Фильтр и поиск', clearLabel: 'Очистить фильтр', removeLabel: 'Удалить' })
-const props = useComponentProps('filterTrigger', _props)
-const appConfig = useAppConfig() as FilterTrigger['AppConfig']
+const props = useComponentProps('filterTrigger', _props, theme)
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FilterTrigger['AppConfig']
 const emit = defineEmits<FilterTriggerEmits>()
 const root = ref<HTMLElement>()
 const count = computed(() => props.summary.tokens.length)
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterTrigger || {}) })({ counted: count.value > 0, labelled: !props.searchable && !count.value }))
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.filterTrigger)({ counted: count.value > 0, labelled: !props.searchable && !count.value }))
 const visible = computed(() => props.summary.tokens.slice(0, 2))
 const remaining = computed(() => props.summary.tokens.slice(2))
 const details = computed(() => remaining.value.map(token => token.label).join('\n'))

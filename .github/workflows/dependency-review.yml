@@ -7,7 +7,7 @@ name: dependency-review
 
 on:
   pull_request:
-    branches: [ main ]
+    branches: [ main, v5 ]
 
 permissions:
   contents: read

@@ -115,13 +115,14 @@ export interface PricingPlanSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -130,9 +131,10 @@ const _props = withDefaults(defineProps<PricingPlanProps>(), {
 })
 const slots = defineSlots<PricingPlanSlots>()
 
-const props = useComponentProps('pricingPlan', _props)
+const props = useComponentProps('pricingPlan', _props, theme)
 
-const appConfig = useAppConfig() as PricingPlan['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PricingPlan['AppConfig']
 
 const [DefinePriceTemplate, ReusePriceTemplate] = createReusableTemplate()
 
@@ -140,7 +142,7 @@ const [DefinePriceTemplate, ReusePriceTemplate] = createReusableTemplate()
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pricingPlan || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pricingPlan)({
   orientation: props.orientation,
   variant: props.variant,
   highlight: props.highlight,

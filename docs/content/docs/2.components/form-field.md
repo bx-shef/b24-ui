@@ -270,6 +270,8 @@ slots:
 
 Внутри [Form](/docs/components/form/) он устанавливается автоматически при ошибке валидации.
 
+Связанный с полем элемент ввода получает [семантический цвет](/docs/getting-started/theme/design-system/#semantic-colors) `air-primary-alert`. Укажите текст ошибки, чтобы её можно было понять и без цвета.
+
 ::component-code
 ---
 prettier: true

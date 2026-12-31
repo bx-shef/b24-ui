@@ -26,16 +26,16 @@ export interface PageSlots {
 <script setup lang="ts">
 import { computed, onBeforeUpdate, shallowRef } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = defineProps<PageProps>()
 const slots = defineSlots<PageSlots>()
 
-const props = useComponentProps('page', _props)
+const props = useComponentProps('page', _props, theme)
 
-const appConfig = useAppConfig() as Page['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Page['AppConfig']
 
 const hasLeft = shallowRef(!!slots.left)
 const hasRight = shallowRef(!!slots.right)
@@ -46,7 +46,7 @@ onBeforeUpdate(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.page || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.page)({
   left: hasLeft.value,
   right: hasRight.value
 }))

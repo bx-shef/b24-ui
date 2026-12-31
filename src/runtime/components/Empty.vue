@@ -65,21 +65,23 @@ export interface EmptySlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<EmptyProps>(), {
   inverted: false
 })
 const slots = defineSlots<EmptySlots>()
 
-const props = useComponentProps('empty', _props)
+const props = useComponentProps('empty', _props, theme)
 
-const appConfig = useAppConfig() as Empty['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Empty['AppConfig']
 
 const iconName = computed(() => props.loading ? (props.loadingIcon || icons.loading) : props.icon)
 
@@ -87,7 +89,7 @@ const iconName = computed(() => props.loading ? (props.loadingIcon || icons.load
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.empty || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.empty)({
   color: props.color,
   inverted: Boolean(props.inverted),
   size: props.size,

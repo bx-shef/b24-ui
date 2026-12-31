@@ -25,25 +25,27 @@ export interface ChatPendingSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useTurnClock } from '../utils/turnClock'
 import { tv } from '../utils/tv'
 import B24ChatShimmer from './ChatShimmer.vue'
 import B24Button from './Button.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import { turnLabel } from '../utils/turnLabel'
 
+const icons = useThemeIcons()
+
 const _props = defineProps<ChatPendingProps>()
-const props = useComponentProps('chatPending', _props)
+const props = useComponentProps('chatPending', _props, theme)
 const emit = defineEmits<ChatPendingEmits>()
 defineSlots<ChatPendingSlots>()
 const { t, locale } = useLocale()
 const clock = useTurnClock(() => props.metadata, () => true)
-const appConfig = useAppConfig() as ChatPending['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatPending['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatPending })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatPending)())
 </script>
 
 <template>

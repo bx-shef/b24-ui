@@ -143,8 +143,7 @@ export interface ModalSlots {
 import { computed, onBeforeUpdate, ref, toRef, watch } from 'vue'
 import { DialogRoot, DialogTrigger, DialogPortal, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose, VisuallyHidden } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
 import OverlayScope from '../utils/OverlayScope'
@@ -152,8 +151,10 @@ import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ModalProps>(), {
   close: true,
@@ -169,10 +170,11 @@ const _props = withDefaults(defineProps<ModalProps>(), {
 const emits = defineEmits<ModalEmits>()
 const slots = defineSlots<ModalSlots>()
 
-const props = useComponentProps('modal', _props)
+const props = useComponentProps('modal', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as Modal['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Modal['AppConfig']
 
 // `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
 // restore the bare `emits` argument when that is fixed upstream. See #159.
@@ -303,7 +305,7 @@ const contentEvents = computed(() => {
 const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.modal || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.modal)({
   transition: props.transition,
   fullscreen: props.fullscreen,
   overlayBlur: props.overlay ? props.overlayBlur : 'off',

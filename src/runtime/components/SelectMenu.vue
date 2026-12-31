@@ -265,8 +265,7 @@ import { useTemplateRef, useId, computed, ref, onMounted, onScopeDispose, toRef,
 import { Primitive, ComboboxRoot, ComboboxArrow, ComboboxAnchor, ComboboxInput, ComboboxTrigger, ComboboxCancel, ComboboxPortal, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxVirtualizer, ComboboxLabel, ComboboxSeparator, ComboboxItem, ComboboxItemIndicator, FocusScope } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -277,12 +276,14 @@ import { usePortal } from '../composables/usePortal'
 import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber, omitUnsafeAttrs, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 import B24Chip from './Chip.vue'
 import B24Input from './Input.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -301,13 +302,14 @@ const _props = withDefaults(defineProps<SelectMenuProps<T, VK, M, Mod, C>>(), {
 const emits = defineEmits<SelectMenuEmits<T, VK, M, Mod, C>>()
 const slots = defineSlots<SelectMenuSlots<T, VK, M, Mod, C>>()
 
-const props = useComponentProps<SelectMenuProps<T, VK, M, Mod, C>>('selectMenu', _props)
+const props = useComponentProps<SelectMenuProps<T, VK, M, Mod, C>>('selectMenu', _props, theme)
 
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
 
 const { t, locale } = useLocale()
 const clearHint = computed(() => locale.value.messages.selectMenu?.clear ?? 'Clear selection (Delete)')
-const appConfig = useAppConfig() as SelectMenu['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as SelectMenu['AppConfig']
 const { filterGroups } = useFilter()
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'unmountOnHide', 'by'], emits)
 const portalProps = usePortal(toRef(() => props.portal))
@@ -366,7 +368,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.selectMenu || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.selectMenu)({
   color: color.value,
   size: selectSize.value,
   loading: props.loading,
@@ -966,7 +968,7 @@ defineExpose({
                   :is="trailingIconName"
                   v-else-if="trailingIconName"
                   data-slot="trailingIcon"
-                  :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
+                  :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: !!isLeading })"
                 />
               </slot>
             </span>

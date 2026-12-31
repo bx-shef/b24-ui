@@ -24,30 +24,32 @@ export interface DashboardSidebarCollapseProps extends Omit<ButtonProps, LinkPro
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useDashboard } from '../utils/dashboard'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<DashboardSidebarCollapseProps>(), {
   color: 'air-tertiary',
   side: 'left'
 })
 
-const props = useComponentProps('dashboardSidebarCollapse', _props)
+const props = useComponentProps('dashboardSidebarCollapse', _props, theme)
 
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'side', 'class'))
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as DashboardSidebarCollapse['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DashboardSidebarCollapse['AppConfig']
 const { sidebarCollapsed, collapseSidebar } = useDashboard({ sidebarCollapsed: ref(false), collapseSidebar: () => {} })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardSidebarCollapse || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardSidebarCollapse))
 </script>
 
 <template>
@@ -59,7 +61,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardS
       'aria-expanded': !sidebarCollapsed,
       ...$attrs
     }"
-    :class="b24ui({ class: [props.b24ui?.base, props.class], side: props.side })"
+    :class="b24ui().base({ class: [props.b24ui?.base, props.class], side: props.side })"
     @click="collapseSidebar?.(!sidebarCollapsed)"
   />
 </template>

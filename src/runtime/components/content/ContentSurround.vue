@@ -56,13 +56,14 @@ import { safeIcon } from '../../utils'
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { usePrefix } from '../../composables/usePrefix'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Link from '../Link.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -70,10 +71,11 @@ const _props = defineProps<ContentSurroundProps<T>>()
 
 defineSlots<ContentSurroundSlots<T>>()
 
-const props = useComponentProps<ContentSurroundProps<T>>('contentSurround', _props)
+const props = useComponentProps<ContentSurroundProps<T>>('contentSurround', _props, theme)
 
 const { dir } = useLocale()
-const appConfig = useAppConfig() as ContentSurround['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ContentSurround['AppConfig']
 const prefix = usePrefix()
 
 const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link?: ContentSurroundLink, icon: IconProp, direction: 'left' | 'right' }>({
@@ -85,7 +87,7 @@ const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link?: 
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.contentSurround || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSurround)())
 
 // eslint-disable-next-line vue/no-dupe-keys
 const prevIcon = computed(() => props.prevIcon || (dir.value === 'rtl' ? icons.arrowRight : icons.arrowLeft))

@@ -37,9 +37,9 @@ export interface KbdSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig, useHead } from '#imports'
+import { useHead } from '#imports'
 import { useKbd, kbdKeysPlatformMap } from '../composables/useKbd'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
 
@@ -49,7 +49,7 @@ const _props = withDefaults(defineProps<KbdProps>(), {
 })
 defineSlots<KbdSlots>()
 
-const props = useComponentProps('kbd', _props)
+const props = useComponentProps('kbd', _props, theme)
 
 const { getKbdKey } = useKbd()
 const prefix = usePrefix()
@@ -69,10 +69,11 @@ if (!import.meta.client && platformKey.value) {
   })
 }
 
-const appConfig = useAppConfig() as Kbd['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Kbd['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.kbd || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.kbd)({
   accent: props.accent,
   size: props.size
 }))

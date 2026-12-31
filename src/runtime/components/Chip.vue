@@ -72,8 +72,7 @@ export interface ChipSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
@@ -86,16 +85,17 @@ const _props = withDefaults(defineProps<ChipProps>(), {
 })
 defineSlots<ChipSlots>()
 
-const props = useComponentProps('chip', _props)
+const props = useComponentProps('chip', _props, theme)
 
 const show = defineModel<boolean>('show', { default: true })
 
 // @memo We not support this
 // const { size } = useAvatarGroup(props)
-const appConfig = useAppConfig() as Chip['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Chip['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chip || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chip)({
   color: props.color,
   inverted: Boolean(props.inverted),
   size: props.size, // size.value ?? props.size

@@ -36,8 +36,7 @@ export interface AvatarGroupSlots {
 <script setup lang="ts">
 import { computed, provide } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { avatarGroupInjectionKey } from '../composables/useAvatarGroup'
 import { tv } from '../utils/tv'
 import B24Avatar from './Avatar.vue'
@@ -45,12 +44,13 @@ import B24Avatar from './Avatar.vue'
 const _props = defineProps<AvatarGroupProps>()
 const slots = defineSlots<AvatarGroupSlots>()
 
-const props = useComponentProps('avatarGroup', _props)
+const props = useComponentProps('avatarGroup', _props, theme)
 
-const appConfig = useAppConfig() as AvatarGroup['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as AvatarGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.avatarGroup || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.avatarGroup)({
   size: props.size,
   color: props.color
 }))

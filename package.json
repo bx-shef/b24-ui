@@ -26,6 +26,9 @@
       "style": "./dist/runtime/index.css",
       "import": "./dist/module.mjs"
     },
+    "./sources": "./dist/runtime/sources.css",
+    "./tailwind": "./dist/runtime/sources.css",
+    "./base": "./dist/runtime/base.css",
     "./unplugin": {
       "types": "./dist/unplugin.d.mts",
       "import": "./dist/unplugin.mjs"
@@ -112,6 +115,7 @@
     }
   },
   "imports": {
+    "#build/b24ui-base.css": "./.nuxt/b24ui.static.css",
     "#build/b24ui.css": "./.nuxt/b24ui.static.css",
     "#build/b24ui-tokens.css": "./dist/runtime/air-design-tokens/index.css"
   },
@@ -226,7 +230,6 @@
     "reka-ui": "catalog:",
     "scule": "catalog:",
     "tailwind-merge": "catalog:",
-    "tailwind-variants": "catalog:",
     "tailwindcss": "catalog:",
     "tinyglobby": "catalog:",
     "ufo": "catalog:",

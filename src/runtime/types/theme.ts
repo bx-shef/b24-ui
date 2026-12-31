@@ -1,4 +1,6 @@
-import type { SlotClass } from './tv'
+import type { IconProp } from './icons'
+import type dictionary from '../dictionary/icons'
+import type { LayoutKey, SlotClass, TVConfig } from './tv'
 import type * as b24ui from '#build/b24ui'
 import type * as ComponentTypes from './index'
 
@@ -12,7 +14,31 @@ type ThemeSlotOverrides<T> = T extends { slots: infer S extends Record<string, a
  * scope class overrides without touching component prop defaults.
  */
 export type ThemeUI = {
-  [K in keyof typeof b24ui]?: ThemeSlotOverrides<(typeof b24ui)[K]>
+  [K in keyof typeof b24ui]?: ThemeSlotOverrides<(typeof b24ui)[K]> & (K extends LayoutKey ? { base?: SlotClass } : unknown)
+}
+
+type VariantOverrides<T extends Record<string, any>> = {
+  [K in keyof T]?: K extends 'prose' ? VariantOverrides<T[K]>
+    : NonNullable<TVConfig<T>[K]> extends { variants?: infer V } ? V : never
+}
+
+/** Component variant classes inherited through B24Theme. */
+export type ThemeVariants = VariantOverrides<typeof b24ui>
+
+/** Safe substitutions for the Air icon dictionary. */
+export type ThemeIcons = Partial<Record<keyof typeof dictionary, IconProp>>
+
+type Color = 'air-primary' | 'air-secondary' | 'air-tertiary' | 'air-primary-success' | 'air-primary-warning' | 'air-primary-alert' | 'air-primary-copilot' | 'air-secondary-accent' | 'air-secondary-accent-1' | (string & {})
+type Size = 'xss' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+
+/** Air defaults shared by app configuration and the wildcard in B24Theme. */
+export interface ThemeDefaultVariants {
+  color?: Color
+  size?: Size
+}
+
+interface ThemeGlobalDefaults {
+  '*'?: ThemeDefaultVariants
 }
 
 /**
@@ -26,7 +52,7 @@ export type ThemeUI = {
  * `src/templates.ts`): every themable component gets one camelCase entry
  * whose value is a `Partial` of that component's `<PascalCase>Props`.
  */
-export interface ThemeDefaults {
+export interface ThemeDefaults extends ThemeGlobalDefaults {
   accordion?: Partial<ComponentTypes.AccordionProps>
   alert?: Partial<ComponentTypes.AlertProps>
   authForm?: Partial<ComponentTypes.AuthFormProps>
@@ -89,6 +115,9 @@ export interface ThemeDefaults {
   dropdownMenu?: Partial<ComponentTypes.DropdownMenuProps>
   editor?: Partial<ComponentTypes.EditorProps>
   editorDragHandle?: Partial<ComponentTypes.EditorDragHandleProps>
+  editorEmojiMenu?: Pick<ComponentTypes.EditorEmojiMenuProps, 'size'>
+  editorMentionMenu?: Pick<ComponentTypes.EditorMentionMenuProps, 'size'>
+  editorSuggestionMenu?: Pick<ComponentTypes.EditorSuggestionMenuProps, 'size'>
   editorToolbar?: Partial<ComponentTypes.EditorToolbarProps>
   empty?: Partial<ComponentTypes.EmptyProps>
   entitySelector?: Partial<ComponentTypes.EntitySelectorProps>

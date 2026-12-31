@@ -52,7 +52,7 @@ case 0 .gitattributes
 case 0 .release-please-manifest.json
 case 1 src/runtime/components/Button.vue
 case 1 src/runtime/composables/useToast.ts
-case 1 src/theme/button.ts
+case 1 src/runtime/theme/button.ts
 case 1 docs/app/app.vue
 case 1 docs/utils/foo.ts
 case 1 playgrounds/nuxt/app.vue

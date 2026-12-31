@@ -60,7 +60,7 @@ describe('cli: ThemeDefaults registration', () => {
     expect(target, 'appendThemeDefault call not found').toBeTruthy()
     const rel = src.match(new RegExp(`const ${target} = resolve\\(path, '([^']+)'\\)`))?.[1]
     expect(rel, `could not resolve the path held by \`${target}\``).toBeTruthy()
-    expect(readFileSync(join(REPO, rel!), 'utf-8')).toContain('export interface ThemeDefaults {')
+    expect(readFileSync(join(REPO, rel!), 'utf-8')).toContain('export interface ThemeDefaults extends ThemeGlobalDefaults {')
   })
 
   it('inserts exactly one line and leaves every other line where it was', async () => {

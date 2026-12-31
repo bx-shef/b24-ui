@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import theme from '../../src/theme/prose/pre'
+import theme from '../../src/runtime/theme/prose/pre'
 
 /**
  * #303: код без подсветки в ProsePre (ответ чата сайта, ```text) читался как #cfe780 на #fcfcfd — 1,33:1.

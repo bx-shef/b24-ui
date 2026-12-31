@@ -79,8 +79,8 @@ export interface DashboardSidebarSlots {
 import { ref, computed, toRef, useId, watch } from 'vue'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig, useRuntimeHook, useRoute } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useRuntimeHook, useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useResizable, resolveResizableSizes } from '../composables/useResizable'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
@@ -104,14 +104,15 @@ const _props = withDefaults(defineProps<DashboardSidebarProps<T>>(), {
 })
 const slots = defineSlots<DashboardSidebarSlots>()
 
-const props = useComponentProps<DashboardSidebarProps<T>>('dashboardSidebar', _props)
+const props = useComponentProps<DashboardSidebarProps<T>>('dashboardSidebar', _props, theme)
 
 const open = defineModel<boolean>('open', { default: false })
 const collapsed = defineModel<boolean>('collapsed', { default: false })
 
 const route = useRoute()
 const { t, locale } = useLocale()
-const appConfig = useAppConfig() as DashboardSidebar['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DashboardSidebar['AppConfig']
 
 const dashboardContext = useDashboard({
   storageKey: 'dashboard',
@@ -154,7 +155,7 @@ watch(() => route.fullPath, () => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardSidebar || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardSidebar)({
   side: props.side
 }))
 

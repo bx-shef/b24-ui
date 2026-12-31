@@ -77,8 +77,7 @@ export type DescriptionListSlots<T extends DescriptionListItem = DescriptionList
 
 <script setup lang="ts" generic="T extends DescriptionListItem">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
 import B24Avatar from './Avatar.vue'
@@ -90,12 +89,13 @@ const _props = withDefaults(defineProps<DescriptionListProps<T>>(), {
 })
 const slots = defineSlots<DescriptionListSlots<T>>()
 
-const props = useComponentProps<DescriptionListProps<T>>('descriptionList', _props)
+const props = useComponentProps<DescriptionListProps<T>>('descriptionList', _props, theme)
 
-const appConfig = useAppConfig() as DescriptionList['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DescriptionList['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.descriptionList || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.descriptionList)({
   size: props.size
 }))
 

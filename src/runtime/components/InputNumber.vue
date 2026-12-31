@@ -108,16 +108,17 @@ export interface InputNumberSlots {
 <script setup lang="ts" generic="T extends InputNumberValue = InputNumberValue, Mod extends Pick<ModelModifiers, 'optional'> = Pick<ModelModifiers, 'optional'>">
 import { onMounted, computed, useTemplateRef, toRef } from 'vue'
 import { NumberFieldRoot, NumberFieldInput, NumberFieldDecrement, NumberFieldIncrement } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -133,10 +134,11 @@ const emits = defineEmits<InputNumberEmits<T, Mod>>()
 
 defineSlots<InputNumberSlots>()
 
-const props = useComponentProps<InputNumberProps<T, Mod>>('inputNumber', _props)
+const props = useComponentProps<InputNumberProps<T, Mod>>('inputNumber', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as InputNumber['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as InputNumber['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'stepSnapping', 'startingValue', 'allowInvalid', 'formatOptions', 'disableWheelChange', 'invertWheelChange', 'required', 'readonly', 'focusOnChange', 'locale'])
 
@@ -157,7 +159,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.inputNumber || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputNumber)({
   color: color.value,
   size: inputSize.value,
   highlight: highlight.value,

@@ -92,14 +92,15 @@ export interface ChatAttachmentEmits {
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
 import { Primitive, VisuallyHidden } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ChatAttachmentProps>(), {
   as: 'div',
@@ -109,10 +110,11 @@ const _props = withDefaults(defineProps<ChatAttachmentProps>(), {
 })
 const emits = defineEmits<ChatAttachmentEmits>()
 
-const props = useComponentProps('chatAttachment', _props)
+const props = useComponentProps('chatAttachment', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as ChatAttachment['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatAttachment['AppConfig']
 
 const fileName = computed(() => props.name ?? props.file?.name)
 const fileType = computed(() => props.type || props.file?.type)
@@ -149,7 +151,7 @@ const leadingIcon = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatAttachment || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatAttachment)({
   size: props.size,
   orientation: props.orientation,
   status: props.status,

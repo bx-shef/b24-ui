@@ -68,17 +68,19 @@ import { computed, watch, toRef, shallowRef, mergeProps } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useResizeObserver } from '@vueuse/core'
-import { useAppConfig, useRoute } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { getSlotChildrenText } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Link from './Link.vue'
 import B24Container from './Container.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -93,13 +95,14 @@ const _props = withDefaults(defineProps<HeaderProps<T>>(), {
 })
 const slots = defineSlots<HeaderSlots>()
 
-const props = useComponentProps<HeaderProps<T>>('header', _props)
+const props = useComponentProps<HeaderProps<T>>('header', _props, theme)
 
 const open = defineModel<boolean>('open', { default: false })
 
 const route = useRoute()
 const { t, locale } = useLocale()
-const appConfig = useAppConfig() as Header['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Header['AppConfig']
 
 const [DefineLeftTemplate, ReuseLeftTemplate] = createReusableTemplate()
 const [DefineRightTemplate, ReuseRightTemplate] = createReusableTemplate()
@@ -125,7 +128,7 @@ watch(() => route.fullPath, () => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.header || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.header)())
 
 const { slideover: B24Slideover, modal: B24Modal, drawer: B24Drawer } = lazyOverlays
 

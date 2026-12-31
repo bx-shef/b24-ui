@@ -32,8 +32,8 @@ export interface ProseTabsSlots {
 
 <script setup lang="ts">
 import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
-import { useState, useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useState } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import B24Tabs from '../Tabs.vue'
@@ -46,14 +46,15 @@ const _props = withDefaults(defineProps<ProseTabsProps>(), {
 
 const slots = defineSlots<ProseTabsSlots>()
 
-const props = useComponentProps('prose.tabs', _props)
+const props = useComponentProps('prose.tabs', _props, theme)
 
 const model = defineModel<string>()
 
-const appConfig = useAppConfig() as ProseTabs['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseTabs['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.tabs || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.tabs))
 
 const rerenderCount = ref(1)
 

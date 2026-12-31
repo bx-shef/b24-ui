@@ -104,23 +104,25 @@ export type PricingTableSlots<T extends PricingTableTier = PricingTableTier> = {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<PricingTableProps<T>>()
 const slots = defineSlots<PricingTableSlots<T>>()
 
-const props = useComponentProps<PricingTableProps<T>>('pricingTable', _props)
+const props = useComponentProps<PricingTableProps<T>>('pricingTable', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as PricingTable['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PricingTable['AppConfig']
 
 const formatSlotName = (item: { id?: string, title: string }): string => {
   if (item.id) return item.id
@@ -134,7 +136,7 @@ const formatSlotName = (item: { id?: string, title: string }): string => {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pricingTable || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pricingTable)())
 
 const [DefineTierTemplate, ReuseTierTemplate] = createReusableTemplate<{ tier: PricingTableTier }>({
   props: {

@@ -31,26 +31,28 @@ export interface ProseCardSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Link from '../Link.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCardProps>()
 const slots = defineSlots<ProseCardSlots>()
 
-const props = useComponentProps('prose.card', _props)
+const props = useComponentProps('prose.card', _props, theme)
 
-const appConfig = useAppConfig() as ProseCard['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseCard['AppConfig']
 
 const linkTo = computed(() => isUnsafeProseLink(props.to) ? undefined : props.to)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.card || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.card)({
   color: props.color,
   to: !!linkTo.value,
   title: !!props.title

@@ -29,8 +29,8 @@ export interface ProseCodeGroupSlots {
 <script setup lang="ts">
 import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
 import { TabsRoot, TabsList, TabsIndicator, TabsTrigger, TabsContent } from 'reka-ui'
-import { useState, useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useState } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { omitUnsafeAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import B24CodeIcon from './CodeIcon.vue'
@@ -42,14 +42,15 @@ const _props = withDefaults(defineProps<ProseCodeGroupProps>(), {
 })
 const slots = defineSlots<ProseCodeGroupSlots>()
 
-const props = useComponentProps('prose.codeGroup', _props)
+const props = useComponentProps('prose.codeGroup', _props, theme)
 
 const model = defineModel<string>()
 
-const appConfig = useAppConfig() as ProseCodeGroup['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseCodeGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.codeGroup || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.codeGroup)())
 
 const rerenderCount = ref(1)
 

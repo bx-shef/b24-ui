@@ -80,8 +80,7 @@ export type StepperSlots<T extends StepperItem = StepperItem> = {
 <script setup lang="ts" generic="T extends StepperItem">
 import { computed } from 'vue'
 import { StepperRoot, StepperItem, StepperTrigger, StepperIndicator, StepperSeparator, StepperTitle, StepperDescription } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -95,17 +94,18 @@ const _props = withDefaults(defineProps<StepperProps<T>>(), {
 const emits = defineEmits<StepperEmits<T>>()
 const slots = defineSlots<StepperSlots<T>>()
 
-const props = useComponentProps<StepperProps<T>>('stepper', _props)
+const props = useComponentProps<StepperProps<T>>('stepper', _props, theme)
 
 const modelValue = defineModel<string | number>()
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as Stepper['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Stepper['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'linear'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.stepper || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.stepper)({
   orientation: props.orientation,
   size: props.size,
   color: props.color

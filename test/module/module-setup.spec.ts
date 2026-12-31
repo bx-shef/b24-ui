@@ -51,6 +51,7 @@ describe('module setup()', () => {
   it('bundles built-in and file icons without registering the legacy Nuxt icon module', { timeout: 60_000 }, async () => {
     const nuxt = await loadNuxt({ cwd, dev: false })
     try {
+      expect(nuxt.options.plugins.some(plugin => String(typeof plugin === 'string' ? plugin : plugin.src).includes('/runtime/plugins/colors'))).toBe(false)
       const icons = new Set<string>()
       await nuxt.callHook('icon:clientBundleIcons', icons)
       expect([...icons]).toEqual(expect.arrayContaining([
@@ -114,6 +115,19 @@ describe('module setup()', () => {
     }
   })
 
+  it('uses the Tailwind prefix and icon layer from CSS together', { timeout: 60_000 }, async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'b24ui-layer-'))
+    try {
+      const path = join(dir, 'app.css')
+      await writeFile(path, '@import "tailwindcss" layer(app) prefix(tw);')
+      const { icon, b24ui } = await loadFixture({ css: [path] })
+      expect(icon.cssLayer).toBe('app.components')
+      expect(b24ui?.prefix).toBe('tw')
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
   it('threads `theme.prefix` into the app config', { timeout: 60_000 }, async () => {
     // `appConfig.version` and `appConfig.b24ui` are written by adjacent lines
     // of the same `setup()`, so a version-only spec would pass against a
@@ -132,9 +146,9 @@ describe('module setup()', () => {
     expect(b24ui?.prefix).toBe('smoke')
     // Reached by `tv()` at render time to build twMerge's config; a `prefix`
     // that lands in one place and not the other is a live bug.
-    // `tailwind-variants` types `twMergeConfig` as a tailwind-merge config union that
+    // The variant engine types `mergeConfig` as a tailwind-merge config union that
     // `DeepRequired` flattens without `prefix`, hence the narrow cast.
-    expect((b24ui?.tv?.twMergeConfig as { prefix?: string } | undefined)?.prefix).toBe('smoke')
+    expect((b24ui?.tv?.mergeConfig as { prefix?: string } | undefined)?.prefix).toBe('smoke')
   })
 })
 

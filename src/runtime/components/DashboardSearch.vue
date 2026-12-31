@@ -79,14 +79,16 @@ export type DashboardSearchSlots = CommandPaletteSlots<CommandPaletteItem> & {
 import { computed, defineAsyncComponent, useTemplateRef } from 'vue'
 import { useForwardProps } from '../composables/useForwardProps'
 import { defu } from 'defu'
-import { useAppConfig, useColorMode, defineShortcuts, useRuntimeHook } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useColorMode, defineShortcuts, useRuntimeHook } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { omit, transformUI } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<DashboardSearchProps>(), {
   shortcut: 'meta_k',
@@ -97,7 +99,7 @@ const _props = withDefaults(defineProps<DashboardSearchProps>(), {
 })
 const slots = defineSlots<DashboardSearchSlots>()
 
-const props = useComponentProps('dashboardSearch', _props)
+const props = useComponentProps('dashboardSearch', _props, theme)
 
 const open = defineModel<boolean>('open', { default: false })
 const searchTerm = defineModel<string>('searchTerm', { default: '' })
@@ -109,7 +111,8 @@ useRuntimeHook('dashboard:search:toggle', () => {
 const { t, locale } = useLocale()
 // eslint-disable-next-line vue/no-dupe-keys
 const colorMode = useColorMode()
-const appConfig = useAppConfig() as DashboardSearch['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DashboardSearch['AppConfig']
 
 /** @memo not use loadingIcon */
 const commandPaletteProps = useForwardProps(props, ['size', 'icon', 'trailingIcon', 'selectedIcon', 'childrenIcon', 'placeholder', 'autofocus', 'loading', 'close', 'closeIcon', 'back', 'backIcon', 'disabled', 'highlightOnHover', 'loop', 'labelKey', 'descriptionKey', 'preserveGroupOrder', 'virtualize', 'searchDelay'])
@@ -131,7 +134,7 @@ const fuse = computed(() => defu({}, props.fuse, {
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardSearch || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardSearch)({
   size: props.size,
   fullscreen: props.fullscreen
 }))

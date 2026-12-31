@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, it, expect } from 'vitest'
-import theme from '../../src/theme/navigation-menu'
+import theme from '../../src/runtime/theme/navigation-menu'
 
 /**
  * #260: в тёмной теме текст активного пункта NavigationMenu — #4aa3ff на #1f3048 (5,06:1, WCAG AA).

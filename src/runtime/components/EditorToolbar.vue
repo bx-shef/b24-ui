@@ -94,8 +94,7 @@ import { Primitive, Separator } from 'reka-ui'
 import { defu } from 'defu'
 import { BubbleMenu, FloatingMenu } from '@tiptap/vue-3/menus'
 import { reactiveOmit } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { isArrayOfArray, pick, omit } from '../utils'
 import { createHandlers } from '../utils/editor'
@@ -114,9 +113,10 @@ const _props = withDefaults(defineProps<EditorToolbarProps<T>>(), {
 })
 defineSlots<EditorToolbarSlots<T>>()
 
-const props = useComponentProps<EditorToolbarProps<T>>('editorToolbar', _props)
+const props = useComponentProps<EditorToolbarProps<T>>('editorToolbar', _props, theme)
 
-const appConfig = useAppConfig() as EditorToolbar['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as EditorToolbar['AppConfig']
 
 const handlers = inject('editorHandlers', computed(() => createHandlers()))
 
@@ -136,7 +136,7 @@ const options = computed(() => defu((props as any).options, {
 }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.editorToolbar || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.editorToolbar)({
   layout: props.layout
 }))
 
@@ -325,7 +325,7 @@ function getDropdownItems(item: EditorToolbarDropdownItem) {
       ...$attrs
     }"
   >
-    <Primitive :as="props.as" role="toolbar" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
+    <Primitive :as="props.as" role="toolbar" :data-slot="(Component === 'template' ? $attrs['data-slot'] as string | undefined : undefined) ?? 'base'" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
       <template v-for="(group, groupIndex) in groups" :key="`group-${groupIndex}`">
         <div role="group" data-slot="group" :class="b24ui.group({ class: props.b24ui?.group })">
           <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">

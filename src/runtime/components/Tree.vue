@@ -147,12 +147,13 @@ import { TreeRoot, TreeItem, TreeVirtualizer } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
 import { createReusableTemplate } from '@vueuse/core'
 import { defu } from 'defu'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { get, resolveAs, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -164,9 +165,10 @@ const _props = withDefaults(defineProps<TreeProps<T, M>>(), {
 const emits = defineEmits<TreeEmits<T, M>>()
 const slots = defineSlots<TreeSlots<T>>()
 
-const props = useComponentProps<TreeProps<T, M>>('tree', _props)
+const props = useComponentProps<TreeProps<T, M>>('tree', _props, theme)
 
-const appConfig = useAppConfig() as Tree['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Tree['AppConfig']
 
 const rootProps = useForwardProps(props, ['items', 'multiple', 'expanded', 'disabled', 'propagateSelect', 'bubbleSelect', 'loop'], emits)
 
@@ -215,7 +217,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: T
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.tree || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.tree)({
   color: props.color,
   size: props.size,
   virtualize: !!props.virtualize

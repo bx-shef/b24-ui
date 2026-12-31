@@ -24,14 +24,15 @@ export interface DashboardSidebarToggleProps extends Omit<ButtonProps, LinkProps
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useDashboard } from '../utils/dashboard'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -40,16 +41,17 @@ const _props = withDefaults(defineProps<DashboardSidebarToggleProps>(), {
   side: 'left'
 })
 
-const props = useComponentProps('dashboardSidebarToggle', _props)
+const props = useComponentProps('dashboardSidebarToggle', _props, theme)
 
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'side', 'class'))
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as DashboardSidebarToggle['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DashboardSidebarToggle['AppConfig']
 const { sidebarOpen, toggleSidebar } = useDashboard({ sidebarOpen: ref(false), toggleSidebar: () => {} })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardSidebarToggle || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardSidebarToggle))
 </script>
 
 <template>
@@ -61,7 +63,7 @@ const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardS
       'aria-expanded': sidebarOpen,
       ...$attrs
     }"
-    :class="b24ui({ class: [props.b24ui?.base, props.class], side: props.side })"
+    :class="b24ui().base({ class: [props.b24ui?.base, props.class], side: props.side })"
     @click="toggleSidebar"
   />
 </template>

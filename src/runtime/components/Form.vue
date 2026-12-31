@@ -61,7 +61,7 @@ export type FormProps<S extends FormSchema, T extends boolean = true, N extends 
    */
   loadingAuto?: boolean
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
   onSubmit?: ((event: FormSubmitEvent<FormData<S, T>>) => void) | (() => void)
 } & /** @vue-ignore */ Omit<FormHTMLAttributes, 'name'>
 
@@ -78,9 +78,9 @@ export interface FormSlots {
 <script lang="ts" setup generic="S extends FormSchema, T extends boolean = true, N extends boolean = false">
 import { provide, inject, nextTick, ref, onUnmounted, onMounted, computed, useId, readonly, reactive, useTemplateRef, unref, toRaw } from 'vue'
 import { useEventBus } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { formOptionsInjectionKey, formInputsInjectionKey, formBusInjectionKey, formLoadingInjectionKey, formErrorsInjectionKey, formStateInjectionKey } from '../composables/useFormField'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 import { validateSchema, getAtPath, setAtPath } from '../utils/form'
 import { FormValidationException } from '../types/form'
@@ -100,12 +100,13 @@ const _props = withDefaults(defineProps<FormProps<S, T, N>>(), {
 const emits = defineEmits<FormEmits<S, T>>()
 defineSlots<FormSlots>()
 
-const props = useComponentProps<FormProps<S, T, N>>('form', _props)
+const props = useComponentProps<FormProps<S, T, N>>('form', _props, theme)
 
-const appConfig = useAppConfig() as FormConfig['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FormConfig['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.form || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.form)))
 
 const formId = props.id ?? useId() as string
 const formRef = useTemplateRef('formRef')
@@ -509,7 +510,7 @@ defineExpose(api)
     ref="formRef"
     :name="parentBus ? undefined : props.name"
     :method="parentBus ? undefined : 'post'"
-    :class="b24ui({ class: [props.b24ui?.base, props.class] })"
+    :class="b24ui().root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })"
     @submit.prevent="onSubmitWrapper"
   >
     <slot :errors="errors" :loading="loading" />

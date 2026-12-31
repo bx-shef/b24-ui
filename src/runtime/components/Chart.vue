@@ -158,8 +158,7 @@ import { scalePoint } from '@tanstack/charts/scales/point'
 import { crosshair } from '@tanstack/charts/crosshair'
 import { decorative } from '@tanstack/charts/mark/decorative'
 import { pie, polar, radialArc } from '@tanstack/charts/polar'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { chartCurves } from '../utils/chart'
 import { tv } from '../utils/tv'
@@ -181,13 +180,14 @@ const _props = withDefaults(defineProps<ChartProps<T>>(), {
 const emits = defineEmits<ChartEmits>()
 const slots = defineSlots<ChartSlots>()
 
-const props = useComponentProps<ChartProps<T>>('chart', _props)
+const props = useComponentProps<ChartProps<T>>('chart', _props, theme)
 
 const { dir, code } = useLocale()
-const appConfig = useAppConfig() as Chart['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Chart['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chart || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chart)({
   type: props.type
 }))
 

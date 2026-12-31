@@ -292,7 +292,7 @@ $ pnpm exec vitest run test/components/Kbd.spec.ts -u --project nuxt
 
 Both spellings then leave a way to commit a snapshot that asserts markup the
 source no longer produces. Reproduced end to end by adding a marker class to
-`src/theme/kbd.ts`, updating, then reverting the theme:
+`src/runtime/theme/kbd.ts`, updating, then reverting the theme:
 
 ```
 # 1. marker in the theme, `-u` first  →  77 updated across 5 snapshot files,
@@ -487,7 +487,7 @@ plain `pnpm run test <name>` while iterating.
 
 ### Scope
 
-`src/runtime` and `src/theme` — what a browser receives.
+`src/runtime` and `src/runtime/theme` — what a browser receives.
 
 The module half of `src/` (`module.ts`, `unplugin.ts`, `vite.ts`, `plugins/`,
 `templates.ts`) is deliberately out. It is exercised by `test/module`, which

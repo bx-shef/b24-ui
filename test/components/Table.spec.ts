@@ -139,7 +139,7 @@ describe('Table', () => {
       // `id`, `email` and `amount` do not, they are the upstream fixture.
       //
       // One branch is still only half-covered, and it is worth knowing which.
-      // `refunded` maps to `air-primary`, which is `src/theme/badge.ts`'s own
+      // `refunded` maps to `air-primary`, which is `src/runtime/theme/badge.ts`'s own
       // default, so its rendered bytes are indistinguishable from an unmapped
       // status: changing that colour fails four tests, but *deleting* the
       // `refunded` entry fails none. Closing it needs the fixture's `status`

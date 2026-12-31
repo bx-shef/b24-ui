@@ -18,8 +18,7 @@ export interface ProseBadgeSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Badge from '../Badge.vue'
 import type { AvatarProps } from '../Avatar.vue'
@@ -30,12 +29,13 @@ const _props = defineProps<ProseBadgeProps>()
 
 defineSlots<ProseBadgeSlots>()
 
-const props = useComponentProps('prose.badge', _props)
+const props = useComponentProps('prose.badge', _props, theme)
 
-const appConfig = useAppConfig() as ProseBadge['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseBadge['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.badge || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.badge))
 
 const avatarKeys = ['src', 'alt', 'icon', 'text', 'size', 'color', 'class', 'b24ui'] as const satisfies readonly (keyof AvatarProps)[]
 
@@ -48,7 +48,7 @@ function badgeAttrs({ avatar, ...attrs }: Record<string, unknown>) {
 </script>
 
 <template>
-  <B24Badge color="air-primary" v-bind="badgeAttrs($attrs)" :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <B24Badge color="air-primary" v-bind="badgeAttrs($attrs)" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot mdc-unwrap="p" />
   </B24Badge>
 </template>

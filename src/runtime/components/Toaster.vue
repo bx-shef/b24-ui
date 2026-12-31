@@ -53,8 +53,7 @@ export default {
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent, toRef, provide, onMounted, onBeforeUnmount } from 'vue'
 import { ToastProvider, ToastViewport, ToastPortal } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { useToast, toastMaxInjectionKey } from '../composables/useToast'
@@ -76,7 +75,7 @@ defineSlots<ToasterSlots>()
 // `ToastProvider` is the root, attributes would fall through as its props (`limit`, `toastManager`).
 defineOptions({ inheritAttrs: false })
 
-const props = useComponentProps('toaster', _props)
+const props = useComponentProps('toaster', _props, theme)
 
 const loadToast = () => import('./Toast.vue')
 
@@ -97,7 +96,8 @@ onBeforeUnmount(() => {
 
 const { toasts, remove } = useToast()
 const { t } = useLocale()
-const appConfig = useAppConfig() as Toaster['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Toaster['AppConfig']
 
 provide(toastMaxInjectionKey, toRef(() => props.max))
 
@@ -121,7 +121,7 @@ const swipeDirection = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.toaster || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toaster)({
   position: props.position,
   swipeDirection: swipeDirection.value
 }))

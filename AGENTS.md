@@ -10,7 +10,7 @@ For UI changes use [Air](skills/b24-ui-air/SKILL.md) and the nearest scenario. I
 
 ## Project Overview
 
-Bitrix24 UI is a component library built on [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/), and [Tailwind Variants](https://www.tailwind-variants.org/). It provides accessible, themeable components for both Nuxt and Vue applications.
+Bitrix24 UI is a component library built on [Reka UI](https://reka-ui.com/), [Tailwind CSS](https://tailwindcss.com/), and the built-in Air theme engine. It provides accessible, themeable components for both Nuxt and Vue applications.
 
 ## Project Structure
 
@@ -21,7 +21,7 @@ src/
 │   ├── composables/    # Composables (use*.ts)
 │   ├── types/          # TypeScript types
 │   └── utils/          # Utility functions
-├── theme/              # Tailwind Variants themes (kebab-case.ts)
+├── theme/              # Air themes (kebab-case.ts)
 └── module.ts
 test/
 ├── components/         # Component tests (*.spec.ts)
@@ -85,7 +85,7 @@ Load these based on your task. **Do not load all files at once** — only load w
 | File | Topics |
 |------|--------|
 | **[.github/contributing/component-structure.md](.github/contributing/component-structure.md)** | Vue component file patterns, props/slots/emits interfaces, script setup |
-| **[.github/contributing/theme-structure.md](.github/contributing/theme-structure.md)** | Tailwind Variants theme files, slots, variants, compoundVariants |
+| **[.github/contributing/theme-structure.md](.github/contributing/theme-structure.md)** | Air theme files, slots, variants, compoundVariants |
 | **[.github/contributing/testing.md](.github/contributing/testing.md)** | Vitest patterns, snapshot testing, accessibility testing |
 | **[.github/contributing/documentation.md](.github/contributing/documentation.md)** | Component docs structure, MDC syntax, examples |
 
@@ -113,7 +113,7 @@ Component: [name]
 Progress:
 - [ ] 1. Scaffold with CLI: pnpm cli make component <name>
 - [ ] 2. Implement component in src/runtime/components/
-- [ ] 3. Create theme in src/theme/
+- [ ] 3. Create theme in src/runtime/theme/
 - [ ] 4. Export types from src/runtime/types/index.ts
 - [ ] 5. Register in ThemeDefaults interface (src/runtime/types/theme.ts)
 - [ ] 6. Write tests in test/components/
@@ -169,7 +169,7 @@ When preparing a community release post for Telegram, follow the rules in [.gith
 | уровень | что меняется | ревью | примеры |
 | --- | --- | --- | --- |
 | 0 | документы (`*.md`, `docs/content`, навык `skills/`), тесты, версии, лента релиза, `.gitattributes`, картинки | без ревью: основная проверка | правка страницы документации, строка в CHANGELOG, подъём версии, новый тест |
-| 1 | мелкое поведение: всё, что не 0 и не 2 | `/code-review medium --max-findings 5`; уровень `max` запрещён | компонент или композабл в `src/runtime`, тема в `src/theme`, страница сайта `docs/app`, playground |
+| 1 | мелкое поведение: всё, что не 0 и не 2 | `/code-review medium --max-findings 5`; уровень `max` запрещён | компонент или композабл в `src/runtime`, тема в `src/runtime/theme`, страница сайта `docs/app`, playground |
 | 2 | безопасность, сборка модуля и пакета, зависимости, CI, Docker и выкладка, сервер сайта (API, MCP, PIN предпросмотра шаблонов), CLI | двое проверяющих параллельно: «Безопасность» и «Инженер/QA»; панель из пяти — для денег и лицензий и по правилу панели на задачу; `/code-review` при ревью уровня 2 не зовём | `package.json`, `pnpm-lock.yaml`, воркфлоу, `deploy/`, `src/module.ts`, `docs/server/**` |
 
 - **Ручной уровень** главнее автоматического: `tools/review-tier.sh --level N` или `REVIEW_TIER=N`; его же

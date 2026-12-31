@@ -8,7 +8,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type PageLinks = ComponentConfig<typeof theme, AppConfig, 'pageLinks'>
 
-export interface PageLink extends Omit<LinkProps, 'custom' | 'isAction'> {
+export interface PageLink extends Omit<LinkProps, 'b24ui' | 'custom' | 'isAction'> {
   label: string
   /**
    * @IconComponent
@@ -45,25 +45,27 @@ export interface PageLinksSlots<T extends PageLink = PageLink> {
 import { safeIcon } from '../utils'
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<PageLinksProps<T>>(), {
   as: 'nav'
 })
 const slots = defineSlots<PageLinksSlots<T>>()
 
-const props = useComponentProps<PageLinksProps<T>>('pageLinks', _props)
+const props = useComponentProps<PageLinksProps<T>>('pageLinks', _props, theme)
 
-const appConfig = useAppConfig() as PageLinks['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PageLinks['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageLinks || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageLinks)())
 </script>
 
 <template>

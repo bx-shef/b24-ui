@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, v5 ]
   # Dispatched by release-please.yml onto its release-PR branch. The bot's PR
   # does fire a pull_request event, but GitHub holds that run at
   # `action_required` awaiting manual approval, so the dispatched run is the only

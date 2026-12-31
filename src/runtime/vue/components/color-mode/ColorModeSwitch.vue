@@ -10,8 +10,10 @@ import { computed } from 'vue'
 import { useForwardProps } from 'reka-ui'
 import { useColorMode } from '#imports'
 import { useLocale } from '../../../composables/useLocale'
-import icons from '../../../dictionary/components'
+import { useThemeIcons } from '../../../composables/useThemeIcons'
 import B24Switch from '../../../components/Switch.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

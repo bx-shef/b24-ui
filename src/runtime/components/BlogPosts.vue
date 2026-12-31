@@ -21,7 +21,7 @@ export interface BlogPostsProps<T extends BlogPostProps = BlogPostProps> {
    */
   orientation?: BlogPosts['variants']['orientation']
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
 }
 
 type ExtendSlotWithPost<T extends BlogPostProps, K extends keyof BlogPostSlots>
@@ -40,10 +40,10 @@ export type BlogPostsSlots<T extends BlogPostProps = BlogPostProps> = {
 <script setup lang="ts" generic="T extends BlogPostProps">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
 import { omit } from '../utils'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import B24BlogPost from './BlogPost.vue'
 
 const _props = withDefaults(defineProps<BlogPostsProps>(), {
@@ -51,18 +51,19 @@ const _props = withDefaults(defineProps<BlogPostsProps>(), {
 })
 const slots = defineSlots<BlogPostsSlots<T>>()
 
-const props = useComponentProps<BlogPostsProps>('blogPosts', _props)
+const props = useComponentProps<BlogPostsProps>('blogPosts', _props, theme)
 
 const getProxySlots = () => omit(slots, ['default'])
 
-const appConfig = useAppConfig() as BlogPosts['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as BlogPosts['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.blogPosts || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.blogPosts)))
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui({ orientation: props.orientation, class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui().root({ orientation: props.orientation, class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })">
     <slot>
       <B24BlogPost
         v-for="(post, index) in props.posts"

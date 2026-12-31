@@ -69,15 +69,17 @@ export interface BannerEmits {
 <script setup lang="ts">
 import { computed, ref, onMounted, useId } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useHead, useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useHead } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Link from './Link.vue'
 import B24Container from './Container.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -85,14 +87,15 @@ const _props = defineProps<BannerProps>()
 const slots = defineSlots<BannerSlots>()
 const emits = defineEmits<BannerEmits>()
 
-const props = useComponentProps('banner', _props)
+const props = useComponentProps('banner', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as Banner['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Banner['AppConfig']
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.banner || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.banner)({
   color: props.color,
   to: !!props.to
 }))

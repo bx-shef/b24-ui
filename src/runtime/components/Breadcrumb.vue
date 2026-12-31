@@ -11,7 +11,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type Breadcrumb = ComponentConfig<typeof theme, AppConfig, 'breadcrumb'>
 
-export interface BreadcrumbItem extends Omit<LinkProps, 'raw' | 'custom' | 'isAction'> {
+export interface BreadcrumbItem extends Omit<LinkProps, 'b24ui' | 'raw' | 'custom' | 'isAction'> {
   label?: string
   /**
    * @IconComponent
@@ -67,16 +67,17 @@ export type BreadcrumbSlots<T extends BreadcrumbItem = BreadcrumbItem> = {
 <script setup lang="ts" generic="T extends BreadcrumbItem">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
 import { pickLinkProps } from '../utils/link'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<BreadcrumbProps<T>>(), {
   as: 'nav',
@@ -84,16 +85,17 @@ const _props = withDefaults(defineProps<BreadcrumbProps<T>>(), {
 })
 const slots = defineSlots<BreadcrumbSlots<T>>()
 
-const props = useComponentProps<BreadcrumbProps<T>>('breadcrumb', _props)
+const props = useComponentProps<BreadcrumbProps<T>>('breadcrumb', _props, theme)
 
 const { dir, t } = useLocale()
-const appConfig = useAppConfig() as Breadcrumb['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Breadcrumb['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const separatorIcon = computed(() => props.separatorIcon || (dir.value === 'rtl' ? icons.chevronLeft : icons.chevronRight))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.breadcrumb || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.breadcrumb)({
   color: props.color
 }))
 </script>

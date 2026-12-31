@@ -23,8 +23,7 @@ export interface SkeletonProps {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 
@@ -32,13 +31,14 @@ const _props = withDefaults(defineProps<SkeletonProps>(), {
   accent: 'default'
 })
 
-const props = useComponentProps('skeleton', _props)
+const props = useComponentProps('skeleton', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as Skeleton['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Skeleton['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.skeleton || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.skeleton)({
   accent: props.accent
 }))
 </script>

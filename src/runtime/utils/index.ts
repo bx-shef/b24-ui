@@ -365,6 +365,7 @@ export function isArrayOfArray<
 }
 
 /**
+ * @deprecated Pass class overrides directly to the theme slot function.
  * Joins the class an `app.config` theme override contributes with the one
  * passed as a prop, in that order — so the prop wins under `twMerge`. Returns
  * `''` when neither is set, which keeps an empty `class` attribute out of the
@@ -489,13 +490,13 @@ export function extractPromptText(el: Element | null | undefined): string {
  * `iconName` (`"InfoCircleIcon"`, `"GitHubIcon"`, ...). Returns `undefined`
  * when the name is not in the dictionary.
  */
-export function resolveIcon(name?: string | null): IconComponent | undefined {
-  if (!name) return undefined
-  return (icons as Record<string, IconComponent>)[name]
+export function resolveIcon(name?: string | null, dictionary = icons): IconComponent | undefined {
+  if (!name || !Object.hasOwn(dictionary, name)) return undefined
+  return (dictionary as Record<string, IconComponent>)[name]
 }
 
 /**
- * Resolves a `tailwind-variants` slot object into plain class strings,
+ * Resolves a variant engine slot object into plain class strings,
  * threading the caller's per-slot `b24ui` overrides through each slot function.
  *
  * What turns `b24ui.base({ class: … })` into something a template can bind.

@@ -33,8 +33,7 @@ export interface ChatShimmerProps {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<ChatShimmerProps>(), {
@@ -43,17 +42,16 @@ const _props = withDefaults(defineProps<ChatShimmerProps>(), {
   spread: 2
 })
 
-const props = useComponentProps('chatShimmer', _props)
+const props = useComponentProps('chatShimmer', _props, theme)
 
-const appConfig = useAppConfig() as ChatShimmer['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ChatShimmer['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatShimmer || {}) }))
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatShimmer))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const spread = computed(() => (props.text || '').length * props.spread)
-
-const b24uiBase = computed(() => (props.b24ui as { base?: any } | undefined)?.base)
 </script>
 
 <template>
@@ -64,7 +62,7 @@ const b24uiBase = computed(() => (props.b24ui as { base?: any } | undefined)?.ba
       '--duration': `${props.duration}s`
     }"
     data-slot="base"
-    :class="b24ui({ class: [b24uiBase, props.class] })"
+    :class="b24ui().base({ class: [props.b24ui?.base, props.class] })"
   >
     {{ props.text }}
   </Primitive>

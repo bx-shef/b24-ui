@@ -91,16 +91,17 @@ export interface ToastSlots {
 <script setup lang="ts">
 import { ref, computed, onMounted, useTemplateRef } from 'vue'
 import { ToastRoot, ToastTitle, ToastDescription, ToastAction, ToastClose } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { isUnsafeContent } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 import B24Progress from './Progress.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ToastProps>(), {
   orientation: 'vertical',
@@ -110,15 +111,16 @@ const _props = withDefaults(defineProps<ToastProps>(), {
 const emits = defineEmits<ToastEmits>()
 const slots = defineSlots<ToastSlots>()
 
-const props = useComponentProps('toast', _props)
+const props = useComponentProps('toast', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as Toast['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Toast['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'defaultOpen', 'open', 'duration', 'type'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.toast || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toast)({
   color: props.color,
   orientation: props.orientation,
   title: !!props.title || !!slots.title

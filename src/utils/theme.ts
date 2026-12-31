@@ -1,136 +1,45 @@
-/**
- * Prefix Tailwind CSS utility classes with the specified prefix
- * @param classString - The class string to prefix
- * @param prefix - The prefix to add (e.g., 'tw')
- * @returns The prefixed class string
- * @example prefixClasses('flex bg-red-500', 'tw') // 'tw:flex tw:bg-red-500'
- * @example prefixClasses('hover:bg-red-500', 'tw') // 'tw:hover:bg-red-500'
- */
-function prefixClasses(classString: string, prefix: string): string {
-  if (!prefix || !classString) {
-    return classString
-  }
-
-  return classString
-    .split(' ')
-    .filter(Boolean)
-    .map(cls => `${prefix}:${cls}`)
-    .join(' ')
-}
+import { applyPrefixToObject } from '../runtime/utils/prefix'
 
 /**
- * Check if a string value looks like a component size prop value
- * (e.g., '2xs', '3xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', etc.)
- * (e.g., '7xs', '6xs', '5xs', '4xs', '3xs', 'base', '2xl', '3xl', '4xl', '4.5xl', '5xl', '6xl', '7xl', '8xl', '9xl', '10xl', '11xl', etc.)
+ * Every class the themes resolve to, prefixed the way the engine prefixes them
+ * at runtime when the app sets Tailwind's `prefix(...)`, for an
+ * `@source inline(...)` list.
+ * @param themes - The theme objects
+ * @param prefix - The Tailwind prefix (e.g. `tw`)
+ * @returns The sorted, deduplicated class list
  */
-function isSizeValue(value: string): boolean {
-  // Size values: xs, sm, md, lg, xl, 2xs, 3xs, 2xl, 3xl
-  // return /^(?:[23]x[sl]|xs|sm|md|lg|xl)$/.test(value.trim())
-  return /^(?:[2-9]x[sl]|base|xs|sm|md|lg|1[01]xl|4\.5xl|xl)$/.test(value.trim())
-}
+export function getThemeClasses(themes: Record<string, any>[], prefix?: string): string[] {
+  const classes = new Set<string>()
 
-/**
- * Recursively apply prefix to class strings in an object
- * Only prefixes actual CSS class strings, not variant/color values used for matching
- * @param obj - The object to apply prefix to
- * @param prefix - The prefix to add (e.g., 'tw')
- * @param context - Internal context tracking for recursion
- * @returns The object with prefixed class strings
- */
-export function applyPrefixToObject(obj: any, prefix?: string, context: string[] = []): any {
-  if (!obj || !prefix) {
-    return obj
-  }
-
-  const currentKey = context[context.length - 1]
-
-  // Don't prefix string values in these contexts:
-  // 1. Inside compoundVariants array items, keys that are not 'class' (these are variant matchers)
-  // 2. Inside defaultVariants (these are default variant values)
-  // 3. Values that look like size prop values (e.g., '2xl', '3xs') for keys ending with 'Size'
-  const compoundVariantsIndex = context.indexOf('compoundVariants')
-  const isInCompoundVariant = compoundVariantsIndex !== -1 && !context.slice(compoundVariantsIndex).includes('class')
-  const isInDefaultVariants = context.includes('defaultVariants')
-  const isComponentSizeValue = typeof obj === 'string' && typeof currentKey === 'string' && currentKey.endsWith('Size') && isSizeValue(obj)
-
-  if (typeof obj === 'string' && (isInCompoundVariant || isInDefaultVariants || isComponentSizeValue)) {
-    return obj
-  }
-
-  if (typeof obj === 'string') {
-    return prefixClasses(obj, prefix)
-  }
-
-  if (Array.isArray(obj)) {
-    return obj.map((item, index) => applyPrefixToObject(item, prefix, [...context, String(index)]))
-  }
-
-  if (typeof obj === 'object') {
-    const result: any = {}
-    for (const [key, value] of Object.entries(obj)) {
-      result[key] = applyPrefixToObject(value, prefix, [...context, key])
+  const collect = (value: unknown): void => {
+    if (typeof value === 'string') {
+      for (const cls of value.split(/\s+/)) {
+        if (cls) {
+          classes.add(cls)
+        }
+      }
+    } else if (Array.isArray(value)) {
+      value.forEach(collect)
+    } else if (value && typeof value === 'object') {
+      Object.values(value).forEach(collect)
     }
-    return result
   }
 
-  return obj
+  for (const theme of themes) {
+    const prefixed = applyPrefixToObject(theme, prefix)
+
+    collect(prefixed?.base)
+    collect(prefixed?.slots)
+    Object.values(prefixed?.variants ?? {}).forEach(collect)
+    prefixed?.compoundVariants?.forEach((entry: Record<string, unknown>) => collect([entry.class, entry.className]))
+  }
+
+  return [...classes].sort()
 }
 
-/**
- * Blank every class string in a theme so components render without their
- * default styles, keeping only what the user supplies via `class`, `b24ui` or
- * `app.config.b24ui`. All keys are preserved (slots stay callable, `variants` and
- * `defaultVariants` keep their values) so variant props still type-check and
- * validate. Mirrors `tailwind-variants` shapes: a slot value is either a class
- * string/array or, inside `variants`/`compoundVariants`, an object mapping slot
- * names to classes.
- * @param result - The theme result object
- * @param unstyled - Whether to strip the theme classes
- * @returns The theme result with blanked class strings
- */
-export function applyUnstyled(result: any, unstyled?: boolean): any {
-  if (!result || !unstyled) {
-    return result
-  }
+export { applyUnstyled } from '../runtime/utils/unstyled'
 
-  const blank = (value: unknown): unknown => (value && typeof value === 'object' && !Array.isArray(value))
-    ? Object.fromEntries(Object.keys(value as Record<string, unknown>).map(slot => [slot, '']))
-    : ''
-
-  // Copy before reassigning: object-shaped themes are the shared module export
-  // (function-shaped ones produce a fresh object per call), and blanking the
-  // shared object in place would blank every later read — the Vue dev server
-  // re-generates themes as component detection grows.
-  result = { ...result }
-
-  // Single-element components have no `slots`: their classes live in a
-  // top-level `base` string (or array, when parts are conditional).
-  if (result.base) {
-    result.base = ''
-  }
-
-  if (result.slots) {
-    result.slots = Object.fromEntries(Object.keys(result.slots).map(slot => [slot, '']))
-  }
-
-  if (result.variants) {
-    result.variants = Object.fromEntries(
-      Object.entries(result.variants).map(([name, group]) => [
-        name,
-        Object.fromEntries(Object.entries(group as Record<string, unknown>).map(([key, value]) => [key, blank(value)]))
-      ])
-    )
-  }
-
-  if (result.compoundVariants) {
-    result.compoundVariants = result.compoundVariants.map((entry: Record<string, unknown>) => {
-      const { class: cls, ...selectors } = entry
-      return { ...selectors, class: blank(cls) }
-    })
-  }
-
-  return result
-}
+export { applyPrefixToObject } from '../runtime/utils/prefix'
 
 /**
  * Override default variants from module options
@@ -141,14 +50,16 @@ export function applyUnstyled(result: any, unstyled?: boolean): any {
  * @returns The theme result with overridden default variants
  */
 export function applyDefaultVariants(result: any, defaultVariants?: { color?: string, size?: string }): any {
-  if (!result || !defaultVariants) {
+  if (!result?.defaultVariants || !defaultVariants) {
     return result
   }
 
-  if (defaultVariants.color && result.defaultVariants?.color && result.defaultVariants.color === 'air-primary') {
+  // Theme objects can be shared between components and sequential builds.
+  result = { ...result, defaultVariants: { ...result.defaultVariants } }
+  if (defaultVariants.color && result.defaultVariants?.color && result.defaultVariants.color === 'air-primary' && (!result.variants?.color || Object.hasOwn(result.variants.color, defaultVariants.color))) {
     result.defaultVariants.color = defaultVariants.color
   }
-  if (defaultVariants.size && result.defaultVariants?.size && result.defaultVariants.size === 'md') {
+  if (defaultVariants.size && result.defaultVariants?.size && result.defaultVariants.size === 'md' && (!result.variants?.size || Object.hasOwn(result.variants.size, defaultVariants.size))) {
     result.defaultVariants.size = defaultVariants.size
   }
 

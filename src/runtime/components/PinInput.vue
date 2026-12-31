@@ -76,8 +76,7 @@ export interface PinInputSlots {
 <script setup lang="ts" generic="T extends PinInputType">
 import { ref, computed, onMounted } from 'vue'
 import { PinInputInput, PinInputRoot } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -92,10 +91,11 @@ const _props = withDefaults(defineProps<PinInputProps<T>>(), {
 const emits = defineEmits<PinInputEmits<T>>()
 defineSlots<PinInputSlots>()
 
-const props = useComponentProps<PinInputProps<T>>('pinInput', _props)
+const props = useComponentProps<PinInputProps<T>>('pinInput', _props, theme)
 
 const { t } = useLocale()
-const appConfig = useAppConfig() as PinInput['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PinInput['AppConfig']
 
 const rootProps = useForwardProps(props, ['disabled', 'id', 'mask', 'name', 'otp', 'required', 'type'], emits)
 
@@ -111,7 +111,7 @@ const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pinInput || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pinInput)({
   color: color.value,
   size: size.value,
   highlight: highlight.value,

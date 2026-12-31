@@ -79,12 +79,13 @@ export type AccordionSlots<T extends AccordionItem = AccordionItem> = {
 <script setup lang="ts" generic="T extends AccordionItem">
 import { computed } from 'vue'
 import { AccordionRoot, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<AccordionProps<T>>(), {
   type: 'single',
@@ -96,14 +97,15 @@ const _props = withDefaults(defineProps<AccordionProps<T>>(), {
 const emits = defineEmits<AccordionEmits>()
 const slots = defineSlots<AccordionSlots<T>>()
 
-const props = useComponentProps<AccordionProps<T>>('accordion', _props)
+const props = useComponentProps<AccordionProps<T>>('accordion', _props, theme)
 
-const appConfig = useAppConfig() as Accordion['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as Accordion['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'collapsible', 'defaultValue', 'disabled', 'modelValue', 'unmountOnHide'], emits)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.accordion || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.accordion)({
   disabled: props.disabled
 }))
 </script>

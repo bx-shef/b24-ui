@@ -1,12 +1,17 @@
-import type { ComputedRef, VNode } from 'vue'
-import { computed, getCurrentInstance } from 'vue'
-import defu from 'defu'
+import type { App, ComputedRef, VNode } from 'vue'
+import { computed, effectScope, getCurrentInstance } from 'vue'
 import { createContext } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { get, isIconName, isUnsafeAs, isUnsafeIcon } from '../utils'
+import { warnUndetected } from '../utils/detectionWarning'
+import { themeLevels } from '../utils/themeLevels'
+import { mergeSlots } from '../utils/layoutTheme'
+import { unstyledTheme } from '../utils/unstyled'
 import { iconComponent } from '../utils/icon'
 
 export type ThemeContext = {
+  config?: ComputedRef<Record<string, any>>
+  unstyled?: ComputedRef<boolean | undefined>
   defaults: ComputedRef<Record<string, Record<string, any> | undefined>>
 }
 
@@ -20,25 +25,43 @@ export const defaultThemeContext: ThemeContext = {
   defaults: computed(() => ({}))
 }
 
-/**
- * Reads the nearest `<B24Theme>`'s prop defaults.
- *
- * Falls back to an empty context rather than throwing, because a component
- * mounted outside any `<B24Theme>` — in a test, in a portal, in isolation —
- * should still render with its own defaults.
- *
- * @param fallback Context to use when there is no provider above.
- * @returns The theme context in scope.
- */
-export function injectThemeContext(fallback: ThemeContext = defaultThemeContext): ThemeContext {
-  return _injectThemeContext(fallback)
+const roots = new WeakMap<App, ThemeContext>()
+
+/** Read app settings once per Vue app, including independent Nuxt SSR requests. */
+function useRootThemeContext(): ThemeContext {
+  const app = getCurrentInstance()?.appContext.app
+  const cached = app && roots.get(app)
+  if (cached) return cached
+
+  const settings = useAppConfig()
+  const root = effectScope(true).run(() => ({
+    defaults: computed(() => ({})),
+    config: computed(() => settings.b24ui ?? {})
+  }))!
+  if (app) roots.set(app, root)
+  return root
+}
+
+/** Resolve the nearest theme, including components outside B24App. */
+export function injectThemeContext(fallback?: ThemeContext): ThemeContext {
+  return _injectThemeContext(null) ?? fallback ?? useRootThemeContext()
+}
+
+/** Reactive view of the scoped component configuration. */
+export function useThemeConfig() {
+  const config = injectThemeContext().config ?? useRootThemeContext().config!
+  return {
+    get b24ui(): Record<string, any> {
+      return config.value
+    }
+  }
 }
 
 /**
  * Publishes a `ThemeContext` to everything below, so `useComponentProps` in a
  * descendant resolves prop defaults from it.
  *
- * `<B24Theme>` is the only caller in this package; it is exported for an
+ * `<B24App>` and `<B24Theme>` provide contexts. This is also available to an
  * application that wants a second scope — a themed dialog, a preview pane —
  * without nesting another `<B24Theme>`. Half of the `createContext` pair whose
  * reading half is `injectThemeContext`.
@@ -104,7 +127,7 @@ function handOut<T>(prop: string, value: T): T {
 /**
  * Resolve a component's props with the priority chain:
  *   explicit prop > nearest B24Theme > app.config.b24ui.<name>.defaultVariants
- *     > withDefaults
+ *     > scoped wildcard > app-wide defaults > withDefaults
  *
  * The returned proxy transparently reads from `props`, falling through to the
  * injected `ThemeContext` and `app.config.b24ui.<name>.defaultVariants` for
@@ -114,11 +137,12 @@ function handOut<T>(prop: string, value: T): T {
  * `b24ui` and `class` props are merged (explicit classes override theme classes)
  * instead of being replaced.
  */
-export function useComponentProps<T extends object>(name: string, props: T): T {
+export function useComponentProps<T extends object>(name: string, props: T, theme?: Record<string, any>): T {
   const vm = getCurrentInstance()
   const { defaults } = injectThemeContext()
-  const appConfig = useAppConfig() as { b24ui?: Record<string, any> }
+  const appConfig = useThemeConfig() as { b24ui?: Record<string, any> }
   const isNested = name.includes('.')
+  if ((import.meta.dev || import.meta.env?.DEV) && import.meta.client && typeof document !== 'undefined' && theme && !isNested) warnUndetected(name)
 
   return new Proxy(props, {
     get(target, prop, receiver) {
@@ -144,9 +168,14 @@ export function useComponentProps<T extends object>(name: string, props: T): T {
       const themeEntry = isNested ? get(defaults.value, name) : defaults.value[name]
 
       if (prop === 'b24ui') {
-        const themeUi = themeEntry?.b24ui
+        let themeUi = themeEntry?.b24ui
+        // Declared slots already flow through tv in scope order. Keep extra
+        // slots forwarded to children (for example CheckboxGroup -> Checkbox).
+        if (themeUi && theme?.slots && get(appConfig.b24ui, name)?.[themeLevels]) {
+          themeUi = Object.fromEntries(Object.entries(themeUi).filter(([key]) => !Object.hasOwn(theme.slots, key)))
+        }
         if (!raw && !themeUi) return raw
-        return defu(raw ?? {}, themeUi ?? {})
+        return mergeSlots(name, raw && typeof raw === 'object' ? raw : undefined, themeUi)
       }
 
       // Like `b24ui`, `class` is merged instead of replaced so a component passing
@@ -183,6 +212,18 @@ export function useComponentProps<T extends object>(name: string, props: T): T {
       const appConfigValue = appConfigEntry?.defaultVariants?.[prop]
       if (appConfigValue !== undefined && !isUnsafeValue(prop, appConfigValue)) return handOut(prop, appConfigValue)
 
+      // Only replace the standard Air defaults. A pinned component variant
+      // or a different local palette must survive an application-wide change.
+      if (prop === 'color' || prop === 'size') {
+        const canonical = prop === 'color' ? 'air-primary' : 'md'
+        if (theme?.defaultVariants?.[prop] === canonical) {
+          const choices = theme.variants?.[prop]
+          for (const value of [defaults.value['*']?.[prop], appConfig.b24ui?.defaultVariants?.[prop]]) {
+            if (typeof value === 'string' && (!choices || Object.hasOwn(choices, value) || Object.hasOwn(appConfigEntry?.variants?.[prop] ?? {}, value))) return value
+          }
+        }
+      }
+
       // Only fall back to `raw` when `withDefaults` set an explicit default for
       // this prop. Otherwise Vue's runtime would auto-cast unset Boolean props
       // to `false` (and other typed props to their normalized fallback), which
@@ -205,4 +246,13 @@ export function useComponentProps<T extends object>(name: string, props: T): T {
     ownKeys: t => Reflect.ownKeys(t),
     getOwnPropertyDescriptor: (t, p) => Reflect.getOwnPropertyDescriptor(t, p)
   })
+}
+
+/** Select the component theme before applying app, slot and class overrides. */
+export function useComponentTheme<T extends object>(source: () => T): ComputedRef<T> {
+  const scope = injectThemeContext()
+  const appConfig = useThemeConfig()
+  return computed(() => (scope.unstyled?.value ?? appConfig.b24ui?.unstyled) === true
+    ? unstyledTheme(source())
+    : source())
 }

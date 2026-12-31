@@ -18,20 +18,20 @@ export interface ProseOlSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseOlProps>()
 
 defineSlots<ProseOlSlots>()
 
-const props = useComponentProps('prose.ol', _props)
+const props = useComponentProps('prose.ol', _props, theme)
 
-const appConfig = useAppConfig() as ProseOl['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseOl['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.ol || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.ol)())
 </script>
 
 <template>

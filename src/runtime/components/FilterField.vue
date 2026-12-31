@@ -37,8 +37,7 @@ export interface FilterFieldSlots {
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { parseDate, today } from '@internationalized/date'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { currencies, labels, OperatorCodec, operators } from '../utils/operatorCodec'
 import { entityKey, entityRef, validEntityRef } from '../utils/entitySelection'
@@ -50,14 +49,17 @@ import B24Select from './Select.vue'
 import B24SelectMenu from './SelectMenu.vue'
 import B24Button from './Button.vue'
 import B24DropdownMenu from './DropdownMenu.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<FilterFieldProps>(), { locale: 'ru-RU', timezone: 'UTC' })
-const props = useComponentProps('filterField', _props)
+const props = useComponentProps('filterField', _props, theme)
 defineSlots<FilterFieldSlots>()
 const emit = defineEmits<FilterFieldEmits>()
-const appConfig = useAppConfig() as FilterField['AppConfig']
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterField || {}) })())
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FilterField['AppConfig']
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.filterField)())
 const choices = computed(() => operators(props.field).map(value => ({ value, label: labels[value] })))
 const listField = computed(() => ['enum', 'entity', 'boolean'].includes(props.field.type))
 const primary = computed(() => listField.value ? choices.value : choices.value.filter(item => item.value !== 'empty' && item.value !== 'filled'))

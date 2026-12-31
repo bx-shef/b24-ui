@@ -28,12 +28,13 @@ export interface ProseCalloutSlots {
 
 <script setup lang="ts">
 import { computed, useId } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isUnsafeProseLink, omitUnsafeProseLinkAttrs, resolveIcon } from '../../utils'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Link from '../Link.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -41,14 +42,15 @@ const _props = defineProps<ProseCalloutProps>()
 
 defineSlots<ProseCalloutSlots>()
 
-const props = useComponentProps('prose.callout', _props)
+const props = useComponentProps('prose.callout', _props, theme)
 
-const appConfig = useAppConfig() as ProseCallout['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ProseCallout['AppConfig']
 
 const linkTo = computed(() => isUnsafeProseLink(props.to) ? undefined : props.to)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.callout || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.callout)({
   color: props.color,
   to: !!linkTo.value
 }))
@@ -58,7 +60,7 @@ const target = computed(() => props.target || (typeof linkTo.value === 'string' 
 
 const baseId = useId()
 
-const iconFromIconName = computed(() => resolveIcon(props.iconName))
+const iconFromIconName = computed(() => resolveIcon(props.iconName, icons))
 </script>
 
 <template>

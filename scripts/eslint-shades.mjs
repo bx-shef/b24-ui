@@ -8,7 +8,7 @@
 // The colors are read, not typed in:
 //   - the air palettes (`gray`, `slate`, `base`) and the hues Bitrix24 UI overrides: `colors.css`;
 //   - every other palette: Tailwind's own `theme.css`;
-//   - the tokens: the `@theme` of `src/runtime/index.css`, resolved through the variables of
+//   - the tokens: the `@theme` of `src/runtime/sources.css`, resolved through the variables of
 //     `003_b24_context_light.css` (light) and `004_b24_context_dark.css` (dark).
 // `test/utils/eslint-config.spec.ts` runs `computeShades()` and compares it with the committed file,
 // so a changed color turns the test red until this script is run again.
@@ -107,7 +107,7 @@ function resolver(css) {
 }
 
 function loadTokens() {
-  const themeBlock = read('src/runtime/index.css').match(/@theme default inline \{([\s\S]*?)\n\}/)[1]
+  const themeBlock = read('src/runtime/sources.css').match(/@theme default inline \{([\s\S]*?)\n\}/)[1]
   const contexts = {
     light: resolver(read('src/runtime/air-design-tokens/003_b24_context_light.css')),
     dark: resolver(read('src/runtime/air-design-tokens/004_b24_context_dark.css'))
@@ -117,7 +117,7 @@ function loadTokens() {
     tokens[family] = { light: {}, dark: {} }
     for (const name of names) {
       const ref = themeBlock.match(new RegExp(`--${namespace}-${name}:\\s*var\\((--[\\w-]+)\\)`))?.[1]
-      if (!ref) throw new Error(`--${namespace}-${name} is not declared in the @theme of src/runtime/index.css`)
+      if (!ref) throw new Error(`--${namespace}-${name} is not declared in the @theme of src/runtime/sources.css`)
       for (const mode of ['light', 'dark']) {
         const value = contexts[mode](ref)
         const color = value && parseColor(value)

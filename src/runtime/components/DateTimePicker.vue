@@ -153,9 +153,8 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { CalendarDate, CalendarDateTime, ZonedDateTime, today, getLocalTimeZone, getDayOfWeek, endOfMonth } from '@internationalized/date'
 import { builtInIcons } from '../dictionary/built-in-icons'
 import B24Icon from './Icon.vue'
-import icons from '../dictionary/components'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useThemeIcons } from '../composables/useThemeIcons'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useDevice } from '../composables/useDevice'
 import { tv } from '../utils/tv'
@@ -163,6 +162,8 @@ import B24Popover from './Popover.vue'
 import B24Drawer from './Drawer.vue'
 import B24Input from './Input.vue'
 import B24Calendar from './Calendar.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -175,14 +176,15 @@ const _props = withDefaults(defineProps<DateTimePickerProps>(), {
 const emits = defineEmits<DateTimePickerEmits>()
 defineSlots<DateTimePickerSlots>()
 
-const props = useComponentProps('dateTimePicker', _props)
+const props = useComponentProps('dateTimePicker', _props, theme)
 
-const appConfig = useAppConfig() as DateTimePicker['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as DateTimePicker['AppConfig']
 const { t, code } = useLocale()
 const { screen } = useDevice()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dateTimePicker || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dateTimePicker)({
   color: props.color,
   size: props.size
 }))

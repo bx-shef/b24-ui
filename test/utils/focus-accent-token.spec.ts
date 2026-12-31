@@ -50,7 +50,7 @@ import { describe, it, expect } from 'vitest'
  * properties or compute contrast, so a port swapping the token back would
  * change one string in a class list and nothing would go red. Hence a spec.
  */
-const themeDir = join(process.cwd(), 'src/theme')
+const themeDir = join(process.cwd(), 'src/runtime/theme')
 const FOCUS_TOKEN = '--ui-color-design-outline-focused-stroke'
 
 /**
@@ -105,7 +105,7 @@ function colouredFocusOutlines(source: string): string[] {
  * somebody makes on purpose.
  */
 const EXCEPTIONS: Record<string, string> = {
-  'src/theme/link.ts: focus-visible:outline-(--ui-color-accent-soft-element-red)':
+  'src/runtime/theme/link.ts: focus-visible:outline-(--ui-color-accent-soft-element-red)':
     'the isAction variant, where the stroke matches its red hover state; the token has no dark value that meets contrast — #473'
 }
 
@@ -126,7 +126,7 @@ describe('focus outline colour', () => {
         for (const [banned, why] of Object.entries(BANNED)) {
           // `outline-offset-…` and `outline-none` share the prefix; only a
           // colour is in scope, so the banned needle has to appear whole.
-          if (utility.includes(banned)) offenders.push(`src/theme/${file}: ${utility} — ${why}`)
+          if (utility.includes(banned)) offenders.push(`src/runtime/theme/${file}: ${utility} — ${why}`)
         }
       }
     }
@@ -147,7 +147,7 @@ describe('focus outline colour', () => {
       const source = readFileSync(join(themeDir, file), 'utf8')
       return colouredFocusOutlines(source)
         .filter(utility => !utility.includes(FOCUS_TOKEN))
-        .map(utility => `src/theme/${file}: ${utility}`)
+        .map(utility => `src/runtime/theme/${file}: ${utility}`)
         .filter(entry => !(entry in EXCEPTIONS))
     })
 
@@ -163,7 +163,7 @@ describe('focus outline colour', () => {
     // An exception that no longer describes anything is a standing licence.
     for (const [entry, why] of Object.entries(EXCEPTIONS)) {
       const [file, utility] = entry.split(': ')
-      const source = readFileSync(join(themeDir, file!.replace('src/theme/', '')), 'utf8')
+      const source = readFileSync(join(themeDir, file!.replace('src/runtime/theme/', '')), 'utf8')
       expect(colouredFocusOutlines(source), `stale exception (${why}): ${entry}`).toContain(utility)
     }
   })

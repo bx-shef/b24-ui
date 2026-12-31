@@ -8,7 +8,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type PageAnchors = ComponentConfig<typeof theme, AppConfig, 'pageAnchors'>
 
-export interface PageAnchor extends Omit<LinkProps, 'custom'> {
+export interface PageAnchor extends Omit<LinkProps, 'b24ui' | 'custom'> {
   label: string
   /**
    * @IconComponent
@@ -42,26 +42,28 @@ export interface PageAnchorsSlots<T extends PageAnchor = PageAnchor> {
 <script setup lang="ts" generic="T extends PageAnchor">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<PageAnchorsProps<T>>(), {
   as: 'nav'
 })
 const slots = defineSlots<PageAnchorsSlots<T>>()
 
-const props = useComponentProps<PageAnchorsProps<T>>('pageAnchors', _props)
+const props = useComponentProps<PageAnchorsProps<T>>('pageAnchors', _props, theme)
 
-const appConfig = useAppConfig() as PageAnchors['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as PageAnchors['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageAnchors || {}) })())
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageAnchors)())
 </script>
 
 <template>

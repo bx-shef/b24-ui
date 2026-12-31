@@ -71,13 +71,15 @@ import { omit, get, isArrayOfArray, safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Avatar from './Avatar.vue'
 import B24Input from './Input.vue'
 import B24Kbd from './Kbd.vue'
 import B24DropdownMenuContent from './DropdownMenuContent.vue'
+
+const icons = useThemeIcons()
 
 const DropdownMenu = { Portal: DropdownMenuPortal, Content: DropdownMenuContent, Item: RekaDropdownMenuItem, Group: DropdownMenuGroup, Separator: DropdownMenuSeparator, CheckboxItem: DropdownMenuCheckboxItem, ItemIndicator: DropdownMenuItemIndicator, Label: DropdownMenuLabel, Sub: DropdownMenuSub, SubContent: DropdownMenuSubContent, SubTrigger: DropdownMenuSubTrigger, Filter: DropdownMenuFilter }
 
@@ -344,7 +346,7 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
                   <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
                     <slot :name="(name as keyof DropdownMenuContentSlots<T>)" v-bind="slotData" />
                   </template>
-                  <DropdownMenuArrow v-if="!!props.arrow" v-bind="arrowProps" data-slot="arrow" :class="props.b24ui.arrow({ class: props.b24ui?.arrow })" />
+                  <DropdownMenuArrow v-if="!!props.arrow" v-bind="arrowProps" data-slot="arrow" :class="props.b24ui.arrow({ class: props.b24uiOverride?.arrow })" />
                 </B24DropdownMenuContent>
               </DropdownMenu.Sub>
               <DropdownMenu.CheckboxItem

@@ -52,17 +52,18 @@ export interface ContentSearchButtonProps extends Omit<ButtonProps, LinkPropsKey
 import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useContentSearch } from '../../composables/useContentSearch'
 import { useLocale } from '../../composables/useLocale'
 import { omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Button from '../Button.vue'
 import B24Kbd from '../Kbd.vue'
 import B24Tooltip from '../Tooltip.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -74,7 +75,7 @@ const _props = withDefaults(defineProps<ContentSearchButtonProps>(), {
 })
 const slots = defineSlots<ButtonSlots>()
 
-const props = useComponentProps('contentSearchButton', _props)
+const props = useComponentProps('contentSearchButton', _props, theme)
 
 const [DefineButtonTemplate, ReuseButtonTemplate] = createReusableTemplate()
 
@@ -85,10 +86,11 @@ const tooltipProps = toRef(() => defu(typeof props.tooltip === 'boolean' ? {} : 
 
 const { t } = useLocale()
 const { open } = useContentSearch()
-const appConfig = useAppConfig() as ContentSearchButton['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as ContentSearchButton['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.contentSearchButton || {}) })({
+const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSearchButton)({
   collapsed: props.collapsed
 }))
 </script>

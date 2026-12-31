@@ -41,19 +41,20 @@ export interface FieldCatalogDialogSlots {
 
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
-import { useAppConfig } from '#imports'
 import { tv } from '../utils/tv'
-import { useComponentProps } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { builtInIcons } from '../dictionary/built-in-icons'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Modal from './Modal.vue'
 import B24Checkbox from './Checkbox.vue'
 import B24Button from './Button.vue'
 import B24Icon from './Icon.vue'
 import B24Input from './Input.vue'
 
+const icons = useThemeIcons()
+
 const _props = withDefaults(defineProps<FieldCatalogDialogProps>(), { searchable: true })
-const props = useComponentProps('fieldCatalogDialog', _props)
+const props = useComponentProps('fieldCatalogDialog', _props, theme)
 const open = defineModel<boolean>('open', { default: false })
 defineSlots<FieldCatalogDialogSlots>()
 const emit = defineEmits<FieldCatalogDialogEmits>()
@@ -83,8 +84,9 @@ const catalog = computed(() => {
 const groupTitles = computed(() => [...new Set(catalog.value.map(groupTitle))])
 const compactColumns = computed(() => props.mode === 'columns' && !props.flat && catalog.value.length > 0
   && catalog.value.every(f => f.group === catalog.value[0]?.group))
-const appConfig = useAppConfig() as FieldCatalogDialog['AppConfig']
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.fieldCatalogDialog || {}) })({ compact: compactColumns.value }))
+const componentTheme = useComponentTheme(() => theme)
+const appConfig = useThemeConfig() as FieldCatalogDialog['AppConfig']
+const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.fieldCatalogDialog)({ compact: compactColumns.value }))
 
 const blocked = computed(() => props.disabled || props.loading || !!props.error || !catalog.value.length)
 const locked = (field: FieldSchema) => !!(field.required || field.disabled)

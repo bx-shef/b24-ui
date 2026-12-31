@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { tv } from '../../src/runtime/utils/tv'
-import modal from '../../src/theme/modal'
-import slideover from '../../src/theme/slideover'
+import modal from '../../src/runtime/theme/modal'
+import slideover from '../../src/runtime/theme/slideover'
 
 /**
  * bx-shef/b24-ui#298 (owner's rule, 2026-12-09): below 768 CSS px Modal is a bottom
