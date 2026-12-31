@@ -99,6 +99,7 @@ import { useTemplateRef, computed, onMounted, nextTick, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useVModel } from '@vueuse/core'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
+import { isFieldClick } from '../utils/field'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { isEmpty, looseToNumber } from '../utils'
@@ -157,6 +158,10 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.textarea)
 }))
 
 const textareaRef = useTemplateRef('textareaRef')
+
+function onRootClick(event: MouseEvent) {
+  if (isFieldClick(event) && !disabled.value) textareaRef.value?.focus()
+}
 
 // Custom function to handle the v-model properties
 function updateInput(value: string | null | undefined) {
@@ -260,7 +265,7 @@ defineExpose({
 </script>
 
 <template>
-  <Primitive :as="props.as" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <Primitive :as="props.as" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })" @click="onRootClick">
     <B24Badge
       v-if="isTag"
       data-slot="tag"

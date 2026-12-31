@@ -12,6 +12,13 @@ import { tv } from '../../src/runtime/utils/tv'
 import { defineTheme } from '../../src/runtime/utils/theme'
 
 describe('published theme shapes', () => {
+  it('keeps the empty state on the searchable select only', () => {
+    expect(components.select().slots).not.toHaveProperty('empty')
+    const menu = components.selectMenu()
+    expect(menu.slots.empty).toContain('text-legend')
+    expect(menu.variants.virtualize.true.empty).toBe('-m-1')
+  })
+
   it.each(Object.entries({ components, prose, content }))('names the target slot of each %s class', (section, themes) => {
     const missing: string[] = []
     const check = (name: string, value: unknown) => {

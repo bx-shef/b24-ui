@@ -9,6 +9,16 @@ import select from './select'
 export default () => {
   return defuFn({
     slots: {
+      empty: [
+        'h-(--popup-window-delimiter-section-height)',
+        'mt-(--menu-item-block-stack-space)',
+        'py-2',
+        'select-none outline-none whitespace-nowrap',
+        'text-center',
+        'text-(length:--popup-window-delimiter-font-size)/(--ui-font-line-height-lg)',
+        'text-legend',
+        'font-(--ui-font-weight-normal)'
+      ].join(' '),
       input: 'border-b border-(--ui-color-divider-vibrant-default)',
       focusScope: 'flex flex-col min-h-0 flex-1 focus:outline-none',
       viewport: [

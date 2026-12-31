@@ -13,6 +13,14 @@ import theme from '#build/b24ui/input'
 import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
 
 describe('InputMenu', () => {
+  it('separates the trigger avatar from list item overrides', async () => {
+    const wrapper = await mountSuspended(InputMenu, {
+      props: { avatar: { alt: 'Sam' }, b24ui: { leadingAvatar: 'trigger-avatar', itemLeadingAvatar: 'item-avatar' } }
+    })
+    expect(wrapper.find('[data-slot="leading"] .trigger-avatar').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="leading"] .item-avatar').exists()).toBe(false)
+  })
+
   const sizes = Object.keys(theme.variants.size) as any
 
   const items = [{
