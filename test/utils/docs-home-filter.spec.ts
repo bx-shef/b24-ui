@@ -12,6 +12,7 @@ it('links the banner to the live filter on the homepage and its documentation', 
   expect(home).toContain('<HomeFilter />')
   expect(filter).toContain('id="filter"')
   expect(filter).toContain('name="filter-workspace-example"')
+  expect(filter).not.toContain('iframe')
   expect(filter).toContain('to="/docs/components/filter/#demo"')
   expect(guide).toContain('{#demo}')
 })

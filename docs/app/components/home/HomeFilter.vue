@@ -17,8 +17,7 @@
     <div class="overflow-x-auto">
       <ComponentExample
         name="filter-workspace-example"
-        :iframe="{ title: 'Сделки и компании с фильтром и таблицей' }"
-        class="h-[760px] min-w-[318px]"
+        class="h-[760px] min-w-[318px] overflow-y-auto p-0!"
         :source="false"
       />
     </div>

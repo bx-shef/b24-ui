@@ -76,10 +76,10 @@ try {
   await page.waitForURL(filterUrl)
   await waitForSection('#filter')
   assert.equal(await page.locator('#filter a').getAttribute('href'), '/docs/components/filter/#demo')
-  const demo = page.frameLocator('#filter iframe')
+  const demo = page.locator('#filter')
   await demo.getByText('Сделка 2', { exact: true }).waitFor()
   await demo.locator('[data-compact] button').tap()
-  await demo.getByRole('button', { name: 'Найти', exact: true }).waitFor()
+  await page.getByRole('button', { name: 'Найти', exact: true }).waitFor()
   await page.keyboard.press('Escape')
 
   await page.goto(new URL('/#promo-modal', site).href)
@@ -92,7 +92,7 @@ try {
   await page.reload()
   await waitForSection('#filter')
   await demo.getByText('Сделка 2', { exact: true }).waitFor()
-  const frame = await page.locator('#filter iframe').boundingBox()
+  const frame = await demo.locator('.vsk-preview').boundingBox()
   const table = await demo.locator('[data-crm]').boundingBox()
   const heading = await page.locator('#filter h2').boundingBox()
   const docs = await page.locator('#filter a').boundingBox()
@@ -103,9 +103,14 @@ try {
   assert.ok(Math.abs(left - right) <= 2, 'Отступы таблицы слева и справа должны совпадать')
 
   await demo.locator('tbody [data-stage="NEW"]').first().waitFor()
+  await demo.locator('a').focus()
+  await page.keyboard.press('Tab')
+  const source = demo.getByRole('combobox', { name: 'Раздел CRM' })
+  assert.ok(await source.evaluate(el => el === document.activeElement && el.matches(':focus-visible')),
+    'Tab со ссылки документации должен переводить видимый фокус на выбор раздела CRM')
   await demo.getByPlaceholder('Фильтр и поиск').click()
-  await demo.getByRole('button', { name: 'Выигранные сделки', exact: true }).click()
-  await demo.getByRole('button', { name: 'Найти', exact: true }).click()
+  await page.getByRole('button', { name: 'Выигранные сделки', exact: true }).click()
+  await page.getByRole('button', { name: 'Найти', exact: true }).click()
   const checkWonDeals = async () => {
     await demo.locator('tbody [data-stage="WON"]').first().waitFor()
     await demo.locator('tbody [data-stage]:not([data-stage="WON"])').first().waitFor({ state: 'hidden' })
