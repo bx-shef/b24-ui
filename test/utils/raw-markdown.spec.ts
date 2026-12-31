@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
+import { clearMD } from '../../docs/server/utils/clearMD'
 import { stringify } from 'minimark/stringify'
-import { pipeTable, fencedBlock } from '../../docs/server/utils/markdown'
+import { pipeTable, fencedBlock, promptMarkdown } from '../../docs/server/utils/markdown'
 
 /**
  * `/raw/**.md` is what this library serves to agents, and what
@@ -109,6 +110,22 @@ describe('raw markdown served to agents', () => {
 
       expect(out).not.toContain('<table>')
       expect(out).toContain('| Name |')
+    })
+
+    it('preserves nested code in a prompt attribute and leaves legacy prompts alone', () => {
+      const prompt = 'Try this:\n```vue\n<B24Button />\n```'
+      const out = render([['p', {}, promptMarkdown(['prompt', { prompt, description: 'Button' }, 'visible fallback'])]])
+      expect(out).toContain('Button\n\n````md\n' + prompt + '\n````')
+      expect(out).not.toContain('visible fallback')
+      expect(promptMarkdown(['prompt', {}, 'Legacy'])).toBeUndefined()
+      expect(promptMarkdown(['prompt', { prompt: '' }, 'Legacy'])).toBeUndefined()
+    })
+
+    it('only normalizes MDC markers outside prompt fences', () => {
+      const text = 'Include %br% and {lang="ts-type"}'
+      const out = clearMD(render([['p', {}, promptMarkdown(['prompt', { prompt: text, description: text }])]]))
+      expect(out).toContain('```md\n' + text + '\n```')
+      expect(out.split('```')[0]).not.toMatch(/%br%|ts-type/)
     })
 
     it('keeps a self-fencing block in one piece', () => {

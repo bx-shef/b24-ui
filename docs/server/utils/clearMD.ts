@@ -75,7 +75,7 @@ function clearNewLine(content: string): string {
 }
 
 function clearLangTsType(content: string): string {
-  return content.replace(/\{[^}]*?lang="ts-type"[^}]*\}/g, '').trim()
+  return content.replace(/\{[^}]*?lang="ts-type"[^}]*\}/g, '')
 }
 
 function convertHtmlTablesToMarkdown(input: string): string {
@@ -156,14 +156,8 @@ function extractTextFromHtml(html: string): string {
 }
 
 export function clearMD(content: string): string {
-  let result = content
-
-  result = fixBr(result)
-  result = clearLangTsType(result)
-  result = outsideCode(result, (text) => {
-    const tables = convertHtmlTablesToMarkdown(text)
+  return outsideCode(content, (text) => {
+    const tables = convertHtmlTablesToMarkdown(clearLangTsType(fixBr(text)))
     return cleanSpaces(clearNewLine(clearTags(tables)))
-  })
-
-  return result
+  }).trim()
 }
