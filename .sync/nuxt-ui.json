@@ -4704,38 +4704,38 @@
       "summary": "Пути Windows в тесте Vite"
     },
     "3863abab2456c575563f14cd55f33f5695769c28": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 870,
+      "b24ui_sha": "f6b0f89d2506fc0f38a33c7a28e96ad74b27e764",
       "decision": "port",
       "summary": "Параметры prefix и cacheSize с сохранением групп Air"
     },
     "5a35568e3c0bf07d17c84ff9b7873dcbcbd79abc": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 870,
+      "b24ui_sha": "f6b0f89d2506fc0f38a33c7a28e96ad74b27e764",
       "decision": "n/a",
       "summary": "Shiki для генератора палитр Nuxt UI"
     },
     "8827df009bcac7cd2b34be3f159adbe6d8b7729c": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 870,
+      "b24ui_sha": "f6b0f89d2506fc0f38a33c7a28e96ad74b27e764",
       "decision": "skip",
       "summary": "Сохранены исходные семантические цвета Air"
     },
     "b1fb4a98081e3759bcac6a839e58a603df47f643": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 870,
+      "b24ui_sha": "f6b0f89d2506fc0f38a33c7a28e96ad74b27e764",
       "decision": "n/a",
       "summary": "Настройка оттенков в Theme Studio"
     },
     "68abffdd5a197de4359f92d68596cddfe0883b87": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 870,
+      "b24ui_sha": "f6b0f89d2506fc0f38a33c7a28e96ad74b27e764",
       "decision": "port",
       "summary": "Уточнения миграции слотов и классов"
     },
     "eaf3249a2aed510a74aeeeba66f95a81859aa7e0": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 870,
+      "b24ui_sha": "f6b0f89d2506fc0f38a33c7a28e96ad74b27e764",
       "decision": "n/a",
       "summary": "Требование двух оттенков для плагина colors"
     },
