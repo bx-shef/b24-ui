@@ -28,6 +28,10 @@ export type TVMergeConfig = {
    * @defaultValue true
    */
   merge?: boolean
+  /** Prefix recognized by the merger. Configure tailwindPrefix for generated classes. */
+  prefix?: string
+  /** Number of merged strings to cache. Zero disables the merger cache only. */
+  cacheSize?: number
   /** @deprecated Use merge. */
   twMerge?: boolean
   /**

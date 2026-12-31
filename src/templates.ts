@@ -357,7 +357,9 @@ type AppConfigUI = {
   tv?: TVMergeConfig
 } & TVConfig<typeof b24ui>
 
-type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled' | 'icons'> & typeof b24ui
+type FlatOptions = 'prefix' | 'cacheSize'
+type RuntimeTV = DeepRequired<Omit<TVMergeConfig, FlatOptions>> & Pick<TVMergeConfig, FlatOptions>
+type AppConfigRuntimeUI = { tv: RuntimeTV } & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled' | 'icons'> & typeof b24ui
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {
