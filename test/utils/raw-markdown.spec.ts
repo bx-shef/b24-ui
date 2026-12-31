@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { stringify } from 'minimark/stringify'
-import { pipeTable, fencedBlock } from '../../docs/server/utils/markdown'
+import { pipeTable, fencedBlock, promptMarkdown } from '../../docs/server/utils/markdown'
 
 /**
  * `/raw/**.md` is what this library serves to agents, and what
@@ -109,6 +109,14 @@ describe('raw markdown served to agents', () => {
 
       expect(out).not.toContain('<table>')
       expect(out).toContain('| Name |')
+    })
+
+    it('preserves nested code in a prompt attribute and leaves legacy prompts alone', () => {
+      const prompt = 'Try this:\n```vue\n<B24Button />\n```'
+      const out = render([['p', {}, promptMarkdown(prompt, 'Button')]])
+      expect(out).toContain('Button\n\n````md\n' + prompt + '\n````')
+      expect(promptMarkdown(undefined, 'Legacy')).toBeUndefined()
+      expect(promptMarkdown(' ', 'Legacy')).toBeUndefined()
     })
 
     it('keeps a self-fencing block in one piece', () => {

@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 import { addVueImports } from '../../app/utils/vue-imports'
-import { fencedBlock, pipeTable } from './markdown'
+import { fencedBlock, pipeTable, promptMarkdown } from './markdown'
 import json5 from 'json5'
 import { camelCase } from 'scule'
 import { visit } from '@nuxt/content/runtime'
@@ -589,6 +589,12 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
     const attrs = node[1] || {}
     const content = node.slice(2)
     const description = typeof attrs.description === 'string' ? attrs.description.trim() : ''
+
+    const markdown = promptMarkdown(attrs.prompt, description)
+    if (markdown && !content.length) {
+      replaceNodeWithMarkdown(node, markdown)
+      return
+    }
 
     const blockquoteChildren: any[] = []
     if (description) {

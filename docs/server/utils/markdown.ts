@@ -93,3 +93,9 @@ export function fencedBlock(code: string, language = '', filename?: string, meta
   const fence = backticks(code, 3)
   return `${fence}${language}${filename ? ` [${filename}]` : ''}${meta || ''}\n${code.trim()}\n${fence}`
 }
+
+/** Prop-based prompts have no Markdown children for minimark to serialize. */
+export function promptMarkdown(prompt: unknown, description: string) {
+  if (typeof prompt !== 'string' || !prompt.trim()) return
+  return [description, fencedBlock(prompt, 'md')].filter(Boolean).join('\n\n')
+}
