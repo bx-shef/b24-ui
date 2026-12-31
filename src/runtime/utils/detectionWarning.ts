@@ -1,5 +1,6 @@
 const checked = new Set<string>()
 
+/** Warn once in development when a mounted component is missing from the production CSS selection, allowing time for HMR. */
 export function warnUndetected(name: string, root = document.documentElement) {
   if (checked.has(name)) return
   function missing() {
