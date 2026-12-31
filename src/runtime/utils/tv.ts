@@ -1,3 +1,4 @@
+import defu, { createDefu } from 'defu'
 import { twMerge, extendTailwindMerge } from 'tailwind-merge'
 import type { AppConfig } from '@nuxt/schema'
 import { isEmpty } from './index'
@@ -947,24 +948,27 @@ function warnUnknownVariants(
 
 const appConfigTv = appConfig as AppConfig & { b24ui: { tv: TVMergeConfig } }
 const settings = appConfigTv.b24ui?.tv
-const custom = { ...settings?.twMergeConfig, ...settings?.mergeConfig }
+// Resolve nested and flat keys within each spelling before applying the
+// newer spelling. A group is atomic, unrelated groups are inherited.
+const mergeSettings = createDefu((target, key, value) => {
+  if (Array.isArray(value)) return Reflect.set(target, key, value)
+})
+
+function normalizeSettings(options: TVMergeConfig['mergeConfig'] = {}) {
+  const { extend, theme, classGroups, conflictingClassGroups, conflictingClassGroupModifiers, ...rest } = options
+  return {
+    ...rest,
+    extend: mergeSettings(extend ?? {}, { theme, classGroups, conflictingClassGroups, conflictingClassGroupModifiers })
+  }
+}
+
+const custom = mergeSettings(normalizeSettings(settings?.mergeConfig), normalizeSettings(settings?.twMergeConfig))
 const createComponent = createTV({
   merge: settings?.merge ?? settings?.twMerge,
   mergeConfig: {
     ...custom,
-    extend: {
-      ...custom.extend,
-      classGroups: {
-        ...custom.classGroups,
-        ...custom.extend?.classGroups,
-        ...airMergeConfig.classGroups
-      },
-      conflictingClassGroups: {
-        ...custom.conflictingClassGroups,
-        ...custom.extend?.conflictingClassGroups,
-        ...airMergeConfig.conflictingClassGroups
-      }
-    }
+    // Append Air groups even when the application extends a built-in group.
+    extend: defu(custom.extend, airMergeConfig) as NonNullable<TVMergeConfig['mergeConfig']>['extend']
   }
 })
 
