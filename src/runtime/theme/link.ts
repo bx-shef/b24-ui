@@ -5,10 +5,9 @@
  * @see /bitrix/templates/bitrix24/src/css/typography.css
  * @see /bitrix/js/ui/entity-editor/entity-editor.css
  */
-import type { ModuleOptions } from '../../module'
+import { defineTheme } from '../utils/theme'
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export default (options: Required<ModuleOptions>) => ({
+export default (_options?: unknown) => defineTheme({
   slots: { base: [
     'cursor-pointer',
     // 'focus-visible:outline-info-text' // fix
