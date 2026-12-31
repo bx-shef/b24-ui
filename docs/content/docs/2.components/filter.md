@@ -13,7 +13,7 @@ keywords:
 links:
   - label: Исходный код примера
     iconName: GitHubIcon
-    to: https://github.com/bx-shef/b24-ui/blob/23174ff422b6e82c9cc906633e8ffa98ed2c1b37/playgrounds/nuxt/app/pages/filter-source.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/playgrounds/nuxt/app/pages/filter-source.vue
 ---
 
 ## Фильтр и таблица :badge{label="Soon" class="align-text-top"} {#demo}
@@ -30,7 +30,7 @@ source: false
 ---
 ::
 
-[Открыть пример на всю ширину](/examples/filter-workspace-example/) · [Код страницы в Playground](https://github.com/bx-shef/b24-ui/blob/23174ff422b6e82c9cc906633e8ffa98ed2c1b37/playgrounds/nuxt/app/pages/filter-source.vue)
+[Открыть пример на всю ширину](/examples/filter-workspace-example/) · [Код страницы в Playground](https://github.com/bx-shef/b24-ui/blob/main/playgrounds/nuxt/app/pages/filter-source.vue)
 
 ## Как работать с примером {#usage}
 
