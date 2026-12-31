@@ -98,7 +98,7 @@ async function scanImports(path: string, scan: Scan, outer?: { prefix?: string, 
     // The last explicit theme prefix and first utilities outlet are independent.
     if (THEME.test(specifier) && (!scan.theme || prefix)) scan.theme = { path, prefix: prefix ?? null }
     if (/^tailwindcss(?:\/(?:index|utilities)(?:\.css)?)?$/.test(specifier)) {
-      scan.utilities ??= { layer: specifier.startsWith('tailwindcss/utilities') ? undefined : layer }
+      scan.utilities ??= { layer: specifier.startsWith('tailwindcss/utilities') ? outer?.layer : layer }
     }
   }
   scan.active.delete(canonical)
