@@ -218,3 +218,13 @@ describe('Air component detection', () => {
     expect(await css({ componentDetection: true, experimental: { componentDetection: false } })).toEqual(detected)
   })
 })
+
+it('watches Air theme sources in dev even with a default size but respects unstyled', async () => {
+  const vue = { runtimeDir: '/pkg/runtime', dev: true, detectedComponents: new Set(['Button']) }
+  const css = async (unstyled: boolean) => {
+    const templates = getTemplates({ theme: { defaultVariants: { size: 'lg' }, unstyled } }, undefined, undefined, vue)
+    return templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({} as any)
+  }
+  expect(await css(false)).toContain('@source "/pkg/runtime/theme";')
+  expect(await css(true)).not.toContain('/pkg/runtime/theme')
+})

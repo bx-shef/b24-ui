@@ -240,7 +240,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
       const classes = getThemeClasses(selected.map(entry => typeof entry === 'function' ? entry(options) : entry), prefix)
       if (classes.length) sources.push(`@source inline(${JSON.stringify(classes.join(' '))});`)
     } else {
-      if (staticThemes && themeDir) {
+      if (themeDir && (staticThemes || (dev && !prefix && !options.theme?.unstyled))) {
         sources.push(`@source ${JSON.stringify(themeDir)};`)
         if (!hasProse) sources.push(`@source not ${JSON.stringify(join(themeDir, 'prose'))};`)
         if (!hasContent) sources.push(`@source not ${JSON.stringify(join(themeDir, 'content'))};`)
