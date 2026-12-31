@@ -5,6 +5,7 @@ import { type Batch, batchFiles } from './playBatch'
 import PlayProjectFiles from './components/PlayProjectFiles.vue'
 import { exportDocument } from './projectDocument'
 import { playDependencies } from './playDependencies'
+import dealsSource from './deals.vue.txt?raw'
 import { writePlayLink } from './playLink'
 import PlayDevRequest from './components/PlayDevRequest.vue'
 import { ref, useTemplateRef, computed, watchEffect } from 'vue'
@@ -186,6 +187,7 @@ watchEffect(() => {
 
 const { copy: copyProject, copied: projectCopied } = useClipboard()
 const projectFiles = computed(() => Object.fromEntries(Object.entries(store.getFiles()).filter(([name]) => /\.(?:vue|ts)$/.test(name))))
+const dealsLink = '?view=preview' + writePlayLink({ 'App.vue': dealsSource })
 const linked = computed(() => Object.keys(projectFiles.value).length > 1)
 const { copy: copyCode, copied: codeCopied } = useClipboard()
 const compact = useMediaQuery('(max-width: 720px)')
@@ -409,7 +411,18 @@ const previewOptions = {
             aria-label="Копировать все файлы .vue и .ts как JSON"
             @click="copyProject(JSON.stringify(projectFiles, null, 2))"
           />
-          <PlayDevRequest :compact="compact" :icon-only="compact && linked" />
+          <B24Button
+            size="sm"
+            color="air-secondary-no-accent"
+            class="max-sm:min-h-11"
+            :label="compact ? 'Сделки' : 'Пример фильтра сделок'"
+            aria-label="Сделки — пример фильтра в новой вкладке"
+            :to="dealsLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            external
+          />
+          <PlayDevRequest :compact="compact" :icon-only="compact" />
         </footer>
       </div>
     </div>
