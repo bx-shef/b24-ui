@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "7f36d8128c5976434e09b98f3393ac0b89c8d4ee",
+  "cursor": "c2dd3860635508f0170c6a5752c406b1eb0689aa",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4336,6 +4336,66 @@
       "b24ui_sha": "pending-merge",
       "decision": "no-op",
       "summary": "Перенаправление ссылок на исходники Nuxt UI в ветку v5"
+    },
+    "eed77ac559cfe0a584bdd574edc86c46abc1ac7e": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "Start a fork-specific migration guide and track breaking changes"
+    },
+    "fee4032fbee51c171f5e49a99df87f80cc3e43d9": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "skip",
+      "summary": "Retain direct Editor, Table and Carousel dependencies for public type compatibility"
+    },
+    "8f089984a8176cae0686800c135a9bb85198d236": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "Guard required component imports and document upstream history rewrites"
+    },
+    "239abdc8caa4597dd6fec2b81715b8ab99d70a20": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "Keep fork-specific edit links"
+    },
+    "f7e1a48610265bf8ac27177f2ceccd1d918fe6a8": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "Retain the Bitrix24 UI version menu and release source"
+    },
+    "4455dc55f8b68e5474360a1b2607230ee9419906": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "No upstream alpha banner to retarget"
+    },
+    "4c8817e26debfc34d3393a4af6ef618108607c81": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "No upstream migration redirect comment"
+    },
+    "e291050e173871e4903796ac3ce69cb8ce933898": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "Keep local contributor and skill instructions"
+    },
+    "2908214846a479bbf80a09d34a9497de4d5bd1aa": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "Do not publish or recommend upstream prerelease tags"
+    },
+    "c2dd3860635508f0170c6a5752c406b1eb0689aa": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "Keep stable Nuxt and Vue installation commands"
     }
   }
 }
