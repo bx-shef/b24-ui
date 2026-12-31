@@ -215,11 +215,25 @@ export default defineTheme({
     level: {
       true: { base: '' }
     },
+    square: {
+      true: { link: '' }
+    },
     collapsed: {
       true: { base: '' }
     }
   },
   compoundVariants: [
+    // Override orientation padding even when the app disables class merging.
+    {
+      orientation: 'horizontal',
+      square: true,
+      class: { link: '[&&]:p-[var(--ui-control-py,0px)]' }
+    },
+    {
+      orientation: 'vertical',
+      square: true,
+      class: { link: '[&&]:p-[var(--ui-control-py,6px)]' }
+    },
     // region horizontal ////
     {
       orientation: 'horizontal',
