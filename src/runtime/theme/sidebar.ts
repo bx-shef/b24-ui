@@ -12,7 +12,7 @@ export default defineTheme({
     inner: 'flex size-full flex-col overflow-hidden divide-y divide-default',
     header: 'flex items-center gap-1.5 overflow-hidden px-4 min-h-(--b24ui-header-height)',
     wrapper: 'min-w-0 flex-1',
-    title: 'text-label font-semibold truncate',
+    title: 'b24ui-heading text-label font-[number:var(--b24ui-font-weight-heading,var(--font-weight-semibold))] truncate',
     description: 'text-muted text-sm truncate',
     actions: 'flex items-center gap-1.5 shrink-0',
     close: '',

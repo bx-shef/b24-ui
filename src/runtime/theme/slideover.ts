@@ -44,9 +44,9 @@ export default defineTheme({
       'p-4 sm:p-6'
     ].join(' '),
     title: [
-      'font-[family-name:var(--ui-font-family-primary)]',
+      'font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))]',
       'text-label',
-      'font-(--ui-font-weight-semi-bold)',
+      'font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))]',
       'mb-0',
       'text-(length:--ui-font-size-4xl)/[calc(var(--ui-font-size-4xl)+2px)]'
     ].join(' '),

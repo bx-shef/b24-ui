@@ -23,7 +23,7 @@ export default defineTheme({
     leadingIcon: 'size-5 shrink-0',
     leadingAvatar: 'shrink-0',
     leadingAvatarSize: 'xl',
-    title: 'text-(length:--ui-font-size-2xl)/[normal] text-pretty font-(--ui-font-weight-semi-bold)',
+    title: 'b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))]',
     description: 'text-(length:--ui-font-size-lg)/[normal] text-pretty'
   },
   variants: {

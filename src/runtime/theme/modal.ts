@@ -33,9 +33,9 @@ export default defineTheme({
       // 'border-t border-t-1 border-t-(--ui-color-divider-default)'
     ].join(' '),
     title: [
-      'font-[family-name:var(--ui-font-family-primary)]',
+      'font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))]',
       'text-(--ui-color-base-1)',
-      'font-(--ui-font-weight-bold)',
+      'font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))]',
       'mb-0',
       'text-[calc(var(--ui-font-size-2xl)+1px)]/(--ui-font-size-2xl)',
       'wrap-break-word'

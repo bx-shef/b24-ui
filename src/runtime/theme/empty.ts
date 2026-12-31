@@ -27,7 +27,7 @@ export default defineTheme({
       'mb-2'
     ].join(' '),
     icon: 'shrink-0',
-    title: 'text-(--b24ui-color) text-pretty font-(--ui-font-weight-medium)',
+    title: 'b24ui-heading text-(--b24ui-color) text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))]',
     description: 'text-balance text-center text-(--b24ui-color)',
     body: 'flex flex-col items-center gap-4 max-w-[384px]',
     actions: 'flex flex-wrap justify-center gap-2 shrink-0',

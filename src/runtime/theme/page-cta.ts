@@ -34,7 +34,7 @@ export default defineTheme({
     container: 'flex flex-col lg:grid px-6 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12 gap-8 sm:gap-16',
     wrapper: '',
     header: '',
-    title: 'text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold)',
+    title: 'b24ui-heading text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))]',
     description: 'text-(length:--ui-font-size-xl) sm:text-(length:--ui-font-size-2xl)',
     body: 'mt-8',
     footer: 'mt-8',

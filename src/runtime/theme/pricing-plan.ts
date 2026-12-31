@@ -52,7 +52,7 @@ export default defineTheme({
     body: 'flex flex-col min-w-0',
     footer: 'flex flex-col gap-6 items-center',
     titleWrapper: 'flex items-center gap-3',
-    title: 'truncate text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-(--ui-font-weight-semi-bold)',
+    title: 'b24ui-heading truncate text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))]',
     description: 'text-(length:--ui-font-size-xl) text-pretty mt-2',
     priceWrapper: 'flex items-center gap-1',
     price: 'text-5xl sm:text-6xl font-(--ui-font-weight-semi-bold)',

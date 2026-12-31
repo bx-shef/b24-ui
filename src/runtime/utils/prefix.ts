@@ -16,7 +16,8 @@ export function prefixClasses(classString: string, prefix?: string): string {
   return classString
     .split(/\s+/)
     .filter(Boolean)
-    .map(cls => cls.startsWith(`${prefix}:`) ? cls : `${prefix}:${cls}`)
+    // The heading marker belongs to base.css, not to Tailwind utilities.
+    .map(cls => cls === 'b24ui-heading' || cls.startsWith(`${prefix}:`) ? cls : `${prefix}:${cls}`)
     .join(' ')
 }
 

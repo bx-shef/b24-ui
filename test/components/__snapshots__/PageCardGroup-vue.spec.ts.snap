@@ -14,7 +14,7 @@ exports[`PageCardGroup > renders with b24ui correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -30,7 +30,7 @@ exports[`PageCardGroup > renders with b24ui correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -50,7 +50,7 @@ exports[`PageCardGroup > renders with b24ui correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -78,7 +78,7 @@ exports[`PageCardGroup > renders with badge slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -94,7 +94,7 @@ exports[`PageCardGroup > renders with badge slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -114,7 +114,7 @@ exports[`PageCardGroup > renders with badge slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -142,7 +142,7 @@ exports[`PageCardGroup > renders with categoryLabel slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -158,7 +158,7 @@ exports[`PageCardGroup > renders with categoryLabel slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -178,7 +178,7 @@ exports[`PageCardGroup > renders with categoryLabel slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -206,7 +206,7 @@ exports[`PageCardGroup > renders with class correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -222,7 +222,7 @@ exports[`PageCardGroup > renders with class correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -242,7 +242,7 @@ exports[`PageCardGroup > renders with class correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -270,7 +270,7 @@ exports[`PageCardGroup > renders with columns 1 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -286,7 +286,7 @@ exports[`PageCardGroup > renders with columns 1 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -306,7 +306,7 @@ exports[`PageCardGroup > renders with columns 1 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -334,7 +334,7 @@ exports[`PageCardGroup > renders with columns 2 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -350,7 +350,7 @@ exports[`PageCardGroup > renders with columns 2 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -370,7 +370,7 @@ exports[`PageCardGroup > renders with columns 2 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -398,7 +398,7 @@ exports[`PageCardGroup > renders with columns 4 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -414,7 +414,7 @@ exports[`PageCardGroup > renders with columns 4 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -434,7 +434,7 @@ exports[`PageCardGroup > renders with columns 4 correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -462,7 +462,7 @@ exports[`PageCardGroup > renders with disabled correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -478,7 +478,7 @@ exports[`PageCardGroup > renders with disabled correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -498,7 +498,7 @@ exports[`PageCardGroup > renders with disabled correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -526,7 +526,7 @@ exports[`PageCardGroup > renders with items correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -542,7 +542,7 @@ exports[`PageCardGroup > renders with items correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -562,7 +562,7 @@ exports[`PageCardGroup > renders with items correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -590,7 +590,7 @@ exports[`PageCardGroup > renders with leading slot correctly 1`] = `
                 <!--v-if-->
                 <div data-slot="leading" class="inline-flex items-center mb-0 shrink-0">Leading slot</div>
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -606,7 +606,7 @@ exports[`PageCardGroup > renders with leading slot correctly 1`] = `
                 <!--v-if-->
                 <div data-slot="leading" class="inline-flex items-center mb-0 shrink-0">Leading slot</div>
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -626,7 +626,7 @@ exports[`PageCardGroup > renders with leading slot correctly 1`] = `
                 <!--v-if-->
                 <div data-slot="leading" class="inline-flex items-center mb-0 shrink-0">Leading slot</div>
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -654,7 +654,7 @@ exports[`PageCardGroup > renders with legend correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -670,7 +670,7 @@ exports[`PageCardGroup > renders with legend correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -690,7 +690,7 @@ exports[`PageCardGroup > renders with legend correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -718,7 +718,7 @@ exports[`PageCardGroup > renders with legend slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -734,7 +734,7 @@ exports[`PageCardGroup > renders with legend slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -754,7 +754,7 @@ exports[`PageCardGroup > renders with legend slot correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -782,7 +782,7 @@ exports[`PageCardGroup > renders with modelValue correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -798,7 +798,7 @@ exports[`PageCardGroup > renders with modelValue correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -819,7 +819,7 @@ exports[`PageCardGroup > renders with modelValue correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -847,7 +847,7 @@ exports[`PageCardGroup > renders with multiple correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -863,7 +863,7 @@ exports[`PageCardGroup > renders with multiple correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -883,7 +883,7 @@ exports[`PageCardGroup > renders with multiple correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -911,7 +911,7 @@ exports[`PageCardGroup > renders with required correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -927,7 +927,7 @@ exports[`PageCardGroup > renders with required correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -947,7 +947,7 @@ exports[`PageCardGroup > renders with required correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -975,7 +975,7 @@ exports[`PageCardGroup > renders with size lg correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-xl)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-xl)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -991,7 +991,7 @@ exports[`PageCardGroup > renders with size lg correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-xl)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-xl)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -1011,7 +1011,7 @@ exports[`PageCardGroup > renders with size lg correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-xl)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-xl)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -1039,7 +1039,7 @@ exports[`PageCardGroup > renders with size sm correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-base)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-base)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-sm)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -1055,7 +1055,7 @@ exports[`PageCardGroup > renders with size sm correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-base)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-base)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-sm)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -1075,7 +1075,7 @@ exports[`PageCardGroup > renders with size sm correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-base)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-base)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-sm)/[normal]">Three</div>
                 </div>
                 <!--v-if-->
@@ -1103,7 +1103,7 @@ exports[`PageCardGroup > renders without categories correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">First</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">One</div>
                 </div>
                 <!--v-if-->
@@ -1119,7 +1119,7 @@ exports[`PageCardGroup > renders without categories correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Second</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Two</div>
                 </div>
                 <!--v-if-->
@@ -1135,7 +1135,7 @@ exports[`PageCardGroup > renders without categories correctly 1`] = `
                 <!--v-if-->
                 <!--v-if-->
                 <div data-slot="body" class="flex-1 min-w-0">
-                  <div data-slot="title" class="text-pretty font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
+                  <div data-slot="title" class="b24ui-heading text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content) text-(length:--ui-font-size-lg)/[normal]">Third</div>
                   <div data-slot="description" class="text-pretty text-(--ui-color-design-outline-content-secondary) mt-1 text-(length:--ui-font-size-base)/[normal]">Three</div>
                 </div>
                 <!--v-if-->

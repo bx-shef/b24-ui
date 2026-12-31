@@ -10,7 +10,7 @@ export default defineTheme({
     container: '',
     wrapper: 'flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4',
     headline: 'mb-2.5 text-(length:--ui-font-size-sm) font-(--ui-font-weight-semi-bold) text-(--ui-color-accent-main-primary) flex items-center gap-1.5',
-    title: 'text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-(--ui-font-weight-bold) text-label',
+    title: 'b24ui-heading text-(length:--ui-font-size-4xl) sm:text-(length:--ui-font-size-5xl) text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label',
     description: 'text-(length:--ui-font-size-lg) text-pretty text-description',
     links: 'flex flex-wrap items-center gap-1.5'
   },

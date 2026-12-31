@@ -12,7 +12,7 @@ exports[`Drawer > renders with actions slot correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1"></p>
       </div>
       <div data-slot="actions" class="flex items-center gap-1.5 shrink-0 ms-auto">Actions slot
@@ -104,7 +104,7 @@ exports[`Drawer > renders with close correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1"></p>
       </div>
       <div data-slot="actions" class="flex items-center gap-1.5 shrink-0 ms-auto"><button type="button" data-slot="close" aria-label="Close" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-plain-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height) pointer-coarse:min-h-11 pointer-coarse:min-w-11">
@@ -137,7 +137,7 @@ exports[`Drawer > renders with close slot correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1"></p>
       </div>
       <div data-slot="actions" class="flex items-center gap-1.5 shrink-0 ms-auto">Close slot</div>
@@ -164,7 +164,7 @@ exports[`Drawer > renders with closeIcon correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1"></p>
       </div>
       <div data-slot="actions" class="flex items-center gap-1.5 shrink-0 ms-auto"><button type="button" data-slot="close" aria-label="Close" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-plain-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height) pointer-coarse:min-h-11 pointer-coarse:min-w-11">
@@ -237,7 +237,7 @@ exports[`Drawer > renders with description correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -292,7 +292,7 @@ exports[`Drawer > renders with direction bottom correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -320,7 +320,7 @@ exports[`Drawer > renders with direction bottom inset correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -348,7 +348,7 @@ exports[`Drawer > renders with direction left correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -376,7 +376,7 @@ exports[`Drawer > renders with direction left inset correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -404,7 +404,7 @@ exports[`Drawer > renders with direction right correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -432,7 +432,7 @@ exports[`Drawer > renders with direction right inset correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -460,7 +460,7 @@ exports[`Drawer > renders with direction top correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -488,7 +488,7 @@ exports[`Drawer > renders with direction top inset correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -557,7 +557,7 @@ exports[`Drawer > renders with title correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1"></p>
       </div>
       <!--v-if-->
@@ -584,7 +584,7 @@ exports[`Drawer > renders with title slot correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title slot</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title slot</h2>
         <p id="reka-dialog-description-v-0-0-1"></p>
       </div>
       <!--v-if-->
@@ -612,7 +612,7 @@ exports[`Drawer > renders without handle correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->
@@ -640,7 +640,7 @@ exports[`Drawer > renders without overlay correctly 1`] = `
   <div data-slot="container" class="w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]">
     <div data-slot="header" class="shrink-0 flex items-center gap-1.5 min-h-8">
       <div data-slot="wrapper" class="min-w-0 flex-1">
-        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--ui-font-family-primary)] text-label font-(--ui-font-weight-medium) mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
+        <h2 id="reka-dialog-title-v-0-0-0" data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] text-label font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] mb-0 text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)">Title</h2>
         <p id="reka-dialog-description-v-0-0-1" data-slot="description" class="mt-1 text-description text-(length:--ui-font-size-sm)">Description</p>
       </div>
       <!--v-if-->

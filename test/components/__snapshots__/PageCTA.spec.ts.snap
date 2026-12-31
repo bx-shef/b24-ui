@@ -11,7 +11,7 @@ exports[`PageCTA > renders with as object correctly 1`] = `
   <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
-        <h3 data-slot="title" class="text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title</h3>
+        <h3 data-slot="title" class="b24ui-heading text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-center text-(--ui-color-design-outline-content)">Title</h3>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -190,7 +190,7 @@ exports[`PageCTA > renders with orientation horizontal reverse correctly 1`] = `
   <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <div data-slot="wrapper" class="order-last">
       <div data-slot="header" class="">
-        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-(--ui-color-design-outline-content)">Title</h2>
+        <h2 data-slot="title" class="b24ui-heading text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-(--ui-color-design-outline-content)">Title</h2>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -206,7 +206,7 @@ exports[`PageCTA > renders with reverse correctly 1`] = `
   <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="order-last">
       <div data-slot="header" class="">
-        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title</h2>
+        <h2 data-slot="title" class="b24ui-heading text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-center text-(--ui-color-design-outline-content)">Title</h2>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -222,7 +222,7 @@ exports[`PageCTA > renders with title correctly 1`] = `
   <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
-        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title</h2>
+        <h2 data-slot="title" class="b24ui-heading text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-center text-(--ui-color-design-outline-content)">Title</h2>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -238,7 +238,7 @@ exports[`PageCTA > renders with title slot correctly 1`] = `
   <div class="w-full max-w-(--b24ui-container-width) mx-auto flex flex-col lg:grid px-6 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
-        <h2 data-slot="title" class="text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-center text-(--ui-color-design-outline-content)">Title slot</h2>
+        <h2 data-slot="title" class="b24ui-heading text-5xl sm:text-6xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-center text-(--ui-color-design-outline-content)">Title slot</h2>
         <!--v-if-->
       </div>
       <!--v-if-->

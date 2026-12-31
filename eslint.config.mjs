@@ -300,6 +300,7 @@ const noUnresolvedFormFieldRefs = {
  * set the theme context and style tokens through them.
  */
 const AIR_HOOK_CLASSES = [
+  '^b24ui-heading$',
   '^(light|dark|base-mode)$',
   '^edge-(light|dark)$',
   '^style-filled(-boost)?$',

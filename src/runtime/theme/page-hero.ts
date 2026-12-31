@@ -17,7 +17,7 @@ export default defineTheme({
     wrapper: '',
     header: '',
     headline: 'mb-4',
-    title: 'text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label',
+    title: 'b24ui-heading text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label',
     description: 'text-(length:--ui-font-size-2xl) sm:text-(length:--ui-font-size-3xl)/8 text-description',
     body: 'mt-10',
     footer: 'mt-10',

@@ -11,7 +11,7 @@ exports[`PageLogos > renders with as correctly 1`] = `
 
 exports[`PageLogos > renders with as object correctly 1`] = `
 "<section data-slot="root" class="relative overflow-hidden">
-  <h3 data-slot="title" class="text-(length:--ui-font-size-2xl)/[normal] text-center font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h3>
+  <h3 data-slot="title" class="b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-center font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)">Title</h3>
   <div data-slot="logos" class="mt-10 flex items-center shrink-0 justify-around gap-(--gap) [--gap:--spacing(16)]">
     <!--v-if-->
   </div>
@@ -20,7 +20,7 @@ exports[`PageLogos > renders with as object correctly 1`] = `
 
 exports[`PageLogos > renders with b24ui correctly 1`] = `
 "<div data-slot="root" class="relative overflow-hidden">
-  <h2 data-slot="title" class="text-center text-(--ui-color-design-outline-content) font-bold text-xl">Title</h2>
+  <h2 data-slot="title" class="b24ui-heading text-center text-(--ui-color-design-outline-content) font-bold text-xl">Title</h2>
   <div data-slot="logos" class="mt-10 flex items-center shrink-0 justify-around gap-(--gap) [--gap:--spacing(16)]">
     <!--v-if-->
   </div>
@@ -71,7 +71,7 @@ exports[`PageLogos > renders with marquee correctly 1`] = `
 
 exports[`PageLogos > renders with title correctly 1`] = `
 "<div data-slot="root" class="relative overflow-hidden">
-  <h2 data-slot="title" class="text-(length:--ui-font-size-2xl)/[normal] text-center font-(--ui-font-weight-semi-bold) text-(--ui-color-design-outline-content)">Title</h2>
+  <h2 data-slot="title" class="b24ui-heading text-(length:--ui-font-size-2xl)/[normal] text-center font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-design-outline-content)">Title</h2>
   <div data-slot="logos" class="mt-10 flex items-center shrink-0 justify-around gap-(--gap) [--gap:--spacing(16)]">
     <!--v-if-->
   </div>

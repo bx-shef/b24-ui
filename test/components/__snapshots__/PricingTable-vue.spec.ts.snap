@@ -10,7 +10,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -31,7 +31,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -52,7 +52,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -165,7 +165,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -212,7 +212,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -259,7 +259,7 @@ exports[`PricingTable > renders with as correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -317,7 +317,7 @@ exports[`PricingTable > renders with b24ui correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -338,7 +338,7 @@ exports[`PricingTable > renders with b24ui correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -359,7 +359,7 @@ exports[`PricingTable > renders with b24ui correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -472,7 +472,7 @@ exports[`PricingTable > renders with b24ui correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -519,7 +519,7 @@ exports[`PricingTable > renders with b24ui correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -566,7 +566,7 @@ exports[`PricingTable > renders with b24ui correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -624,7 +624,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -645,7 +645,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -666,7 +666,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -779,7 +779,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -826,7 +826,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -873,7 +873,7 @@ exports[`PricingTable > renders with caption correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -931,7 +931,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -952,7 +952,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -973,7 +973,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -1086,7 +1086,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -1133,7 +1133,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -1180,7 +1180,7 @@ exports[`PricingTable > renders with caption slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -1238,7 +1238,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -1259,7 +1259,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -1280,7 +1280,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -1393,7 +1393,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -1440,7 +1440,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -1487,7 +1487,7 @@ exports[`PricingTable > renders with class correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -1744,7 +1744,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>Tier badge slot
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>Tier badge slot
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
             <div data-slot="tierPriceWrapper" class="flex items-center gap-1 mt-4">
@@ -1764,7 +1764,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div>Tier badge slot
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div>Tier badge slot
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
             <div data-slot="tierPriceWrapper" class="flex items-center gap-1 mt-4">
@@ -1784,7 +1784,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>Tier badge slot
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>Tier badge slot
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
             <div data-slot="tierPriceWrapper" class="flex items-center gap-1 mt-4">
@@ -1896,7 +1896,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>Tier badge slot
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>Tier badge slot
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
         <div data-slot="tierPriceWrapper" class="flex items-center gap-1 mt-4">
@@ -1942,7 +1942,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div>Tier badge slot
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div>Tier badge slot
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
         <div data-slot="tierPriceWrapper" class="flex items-center gap-1 mt-4">
@@ -1988,7 +1988,7 @@ exports[`PricingTable > renders with tier-badge slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>Tier badge slot
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>Tier badge slot
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
         <div data-slot="tierPriceWrapper" class="flex items-center gap-1 mt-4">
@@ -2045,7 +2045,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -2066,7 +2066,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -2087,7 +2087,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -2200,7 +2200,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -2247,7 +2247,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -2294,7 +2294,7 @@ exports[`PricingTable > renders with tier-billing slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -2352,7 +2352,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -2367,7 +2367,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -2382,7 +2382,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -2489,7 +2489,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -2530,7 +2530,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -2571,7 +2571,7 @@ exports[`PricingTable > renders with tier-button slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -2623,7 +2623,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">Tier description slot</div>
@@ -2644,7 +2644,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">Tier description slot</div>
@@ -2665,7 +2665,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">Tier description slot</div>
@@ -2778,7 +2778,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">Tier description slot</div>
@@ -2825,7 +2825,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">Tier description slot</div>
@@ -2872,7 +2872,7 @@ exports[`PricingTable > renders with tier-description slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">Tier description slot</div>
@@ -2930,7 +2930,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -2951,7 +2951,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -2972,7 +2972,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -3085,7 +3085,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -3132,7 +3132,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -3179,7 +3179,7 @@ exports[`PricingTable > renders with tier-discount slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -3237,7 +3237,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -3258,7 +3258,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -3279,7 +3279,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -3392,7 +3392,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -3439,7 +3439,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -3486,7 +3486,7 @@ exports[`PricingTable > renders with tier-price slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -3544,7 +3544,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Tier title slot</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Tier title slot</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -3565,7 +3565,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Tier title slot</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Tier title slot</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -3586,7 +3586,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Tier title slot</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Tier title slot</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -3699,7 +3699,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Tier title slot</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Tier title slot</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -3746,7 +3746,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Tier title slot</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Tier title slot</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -3793,7 +3793,7 @@ exports[`PricingTable > renders with tier-title slot correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Tier title slot</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Tier title slot</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -3851,7 +3851,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -3872,7 +3872,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full bg-(--ui-color-bg-content-secondary) border-x border-t border-(--ui-color-divider-default) rounded-t-lg">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
               <!--v-if--></span>
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -3893,7 +3893,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
         <th scope="col" data-slot="tier" class="p-6 text-start font-(--ui-font-weight-normal) align-top h-full">
           <div data-slot="tierWrapper" class="flex flex-col md:h-full">
             <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-              <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+              <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
               <!--v-if-->
             </div>
             <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>
@@ -4006,7 +4006,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Free</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Free</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For personal and small teams</div>
@@ -4053,7 +4053,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg bg-(--ui-color-bg-content-secondary)">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Pro</div><span data-slot="tierBadge" class="ui-label__scope --air select-none font-[family-name:var(--ui-font-family-secondary)] font-(--ui-label-font-weight) text-(length:--ui-label-font-size)/normal inline-flex items-center transition-all duration-200 ease-linear px-(--ui-label-inline-space) text-(--b24ui-color) bg-(--b24ui-background) border-(--b24ui-border-color) border-(length:--b24ui-border-width) group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px group-[.is-field-group]/items:not-only:not-first:after:bg-current/30 style-tinted ui-label-md gap-1 rounded-[calc(var(--ui-label-height)_/_2)] truncate"><span data-slot="wrapper" class="h-(--ui-label-height) inline-flex items-center gap-1"><!--v-if--><span data-slot="label" class="max-w-full whitespace-nowrap text-ellipsis decoration-from-font underline-offset-1">Most popular</span></span>
           <!--v-if--></span>
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For medium and large teams</div>
@@ -4100,7 +4100,7 @@ exports[`PricingTable > renders with tiers and sections correctly 1`] = `
     <li data-slot="item" class="p-6 flex flex-col border border-(--ui-color-divider-default) rounded-lg">
       <div data-slot="tierWrapper" class="flex flex-col md:h-full">
         <div data-slot="tierTitleWrapper" class="flex items-center gap-3">
-          <div data-slot="tierTitle" class="text-(length:--ui-font-size-2xl) font-(--ui-font-weight-semi-bold) text-(--ui-color-base-1)">Enterprise</div>
+          <div data-slot="tierTitle" class="b24ui-heading text-(length:--ui-font-size-2xl) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-(--ui-color-base-1)">Enterprise</div>
           <!--v-if-->
         </div>
         <div data-slot="tierDescription" class="text-(length:--ui-font-size-md) font-(--ui-font-weight-normal) text-(--ui-color-design-plain-na-content-secondary) mt-1">For large enterprises</div>

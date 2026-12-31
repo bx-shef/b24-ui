@@ -13,7 +13,7 @@ exports[`PageSection > renders with as object correctly 1`] = `
       <div data-slot="header" class="">
         <!--v-if-->
         <!--v-if-->
-        <h3 data-slot="title" class="text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label text-center">Title</h3>
+        <h3 data-slot="title" class="b24ui-heading text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label text-center">Title</h3>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -119,7 +119,7 @@ exports[`PageSection > renders with features and description correctly 1`] = `
               </svg></div>
             <div data-slot="wrapper" class="">
               <!--v-if-->
-              <div data-slot="title" class="text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-(--ui-font-weight-semi-bold) text-label">Title</div>
+              <div data-slot="title" class="b24ui-heading text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title</div>
               <div data-slot="description" class="text-(length:--ui-font-size-md) text-pretty wrap-anywhere text-description mt-1">Description</div>
             </div>
           </li>
@@ -139,7 +139,7 @@ exports[`PageSection > renders with features and title correctly 1`] = `
       <div data-slot="header" class="">
         <!--v-if-->
         <!--v-if-->
-        <h2 data-slot="title" class="text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label text-center">Title</h2>
+        <h2 data-slot="title" class="b24ui-heading text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label text-center">Title</h2>
         <!--v-if-->
       </div>
       <div data-slot="body" class="mt-16">
@@ -152,7 +152,7 @@ exports[`PageSection > renders with features and title correctly 1`] = `
               </svg></div>
             <div data-slot="wrapper" class="">
               <!--v-if-->
-              <div data-slot="title" class="text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-(--ui-font-weight-semi-bold) text-label">Title</div>
+              <div data-slot="title" class="b24ui-heading text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title</div>
               <div data-slot="description" class="text-(length:--ui-font-size-md) text-pretty wrap-anywhere text-description mt-1">Description</div>
             </div>
           </li>
@@ -180,7 +180,7 @@ exports[`PageSection > renders with features correctly 1`] = `
               </svg></div>
             <div data-slot="wrapper" class="">
               <!--v-if-->
-              <div data-slot="title" class="text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-(--ui-font-weight-semi-bold) text-label">Title</div>
+              <div data-slot="title" class="b24ui-heading text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title</div>
               <div data-slot="description" class="text-(length:--ui-font-size-md) text-pretty wrap-anywhere text-description mt-1">Description</div>
             </div>
           </li>
@@ -325,7 +325,7 @@ exports[`PageSection > renders with links and features correctly 1`] = `
               </svg></div>
             <div data-slot="wrapper" class="">
               <!--v-if-->
-              <div data-slot="title" class="text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-(--ui-font-weight-semi-bold) text-label">Title</div>
+              <div data-slot="title" class="b24ui-heading text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title</div>
               <div data-slot="description" class="text-(length:--ui-font-size-md) text-pretty wrap-anywhere text-description mt-1">Description</div>
             </div>
           </li>
@@ -406,7 +406,7 @@ exports[`PageSection > renders with orientation horizontal features correctly 1`
               </svg></div>
             <div data-slot="wrapper" class="">
               <!--v-if-->
-              <div data-slot="title" class="text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-(--ui-font-weight-semi-bold) text-label">Title</div>
+              <div data-slot="title" class="b24ui-heading text-(length:--ui-font-size-lg) text-pretty wrap-anywhere font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] text-label">Title</div>
               <div data-slot="description" class="text-(length:--ui-font-size-md) text-pretty wrap-anywhere text-description mt-1">Description</div>
             </div>
           </li>
@@ -462,7 +462,7 @@ exports[`PageSection > renders with title correctly 1`] = `
       <div data-slot="header" class="">
         <!--v-if-->
         <!--v-if-->
-        <h2 data-slot="title" class="text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label text-center">Title</h2>
+        <h2 data-slot="title" class="b24ui-heading text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label text-center">Title</h2>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -480,7 +480,7 @@ exports[`PageSection > renders with title slot correctly 1`] = `
       <div data-slot="header" class="">
         <!--v-if-->
         <!--v-if-->
-        <h2 data-slot="title" class="text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label text-center">Title slot</h2>
+        <h2 data-slot="title" class="b24ui-heading text-(length:--ui-font-size-3xl) sm:text-(length:--ui-font-size-4xl) lg:text-(length:--ui-font-size-5xl) text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label text-center">Title slot</h2>
         <!--v-if-->
       </div>
       <!--v-if-->

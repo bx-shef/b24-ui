@@ -8,6 +8,20 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
 }
 
 @layer base {
+  /* Keep application selectors above these optional defaults. */
+  :where(body) {
+    font-weight: var(--b24ui-font-weight-body, inherit);
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, .b24ui-heading) {
+    font-family: var(--b24ui-font-heading, inherit);
+  }
+
+  /* Match Preflight’s heading specificity, so later app rules still win. */
+  :is(h1, h4):where(.b24ui-heading) {
+    font-weight: var(--b24ui-font-weight-heading, inherit);
+  }
+
   /*
    * From upstream. Browsers give a focused link's outline the default offset,
    * which on an inline link is measured from the text box and lands the ring

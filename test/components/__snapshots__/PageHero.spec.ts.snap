@@ -12,7 +12,7 @@ exports[`PageHero > renders with as object correctly 1`] = `
     <div data-slot="wrapper" class="text-center">
       <div data-slot="header" class="">
         <!--v-if-->
-        <h2 data-slot="title" class="text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label">Title</h2>
+        <h2 data-slot="title" class="b24ui-heading text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label">Title</h2>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -228,7 +228,7 @@ exports[`PageHero > renders with orientation horizontal reverse correctly 1`] = 
     <div data-slot="wrapper" class="order-last">
       <div data-slot="header" class="">
         <!--v-if-->
-        <h1 data-slot="title" class="text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label">Title</h1>
+        <h1 data-slot="title" class="b24ui-heading text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label">Title</h1>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -251,7 +251,7 @@ exports[`PageHero > renders with title correctly 1`] = `
     <div data-slot="wrapper" class="text-center">
       <div data-slot="header" class="">
         <!--v-if-->
-        <h1 data-slot="title" class="text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label">Title</h1>
+        <h1 data-slot="title" class="b24ui-heading text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label">Title</h1>
         <!--v-if-->
       </div>
       <!--v-if-->
@@ -268,7 +268,7 @@ exports[`PageHero > renders with title slot correctly 1`] = `
     <div data-slot="wrapper" class="text-center">
       <div data-slot="header" class="">
         <!--v-if-->
-        <h1 data-slot="title" class="text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-(--ui-font-weight-bold) text-label">Title slot</h1>
+        <h1 data-slot="title" class="b24ui-heading text-7xl sm:text-9xl text-pretty wrap-anywhere tracking-tight font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-bold))] text-label">Title slot</h1>
         <!--v-if-->
       </div>
       <!--v-if-->
