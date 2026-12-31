@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "07f1e3c44891270fb32664bd492ef8df87d430e0",
+  "cursor": "e6e98ad87c2fc6d62ce06315c88a563ccac091f4",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4456,6 +4456,24 @@
       "b24ui_sha": "pending-merge",
       "decision": "n/a",
       "summary": "No upstream module.yml templates job to disable"
+    },
+    "97452a07789c20a3619ffabaa67b5d1c6b854a4f": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "skip",
+      "summary": "Keep the public data-slot selectors consumed by Air and filters"
+    },
+    "72f8622e72158a0136a0f22060c3c792740e92b3": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "Keep InputMenu, SelectMenu and Toast assertions on the actual DOM"
+    },
+    "e6e98ad87c2fc6d62ce06315c88a563ccac091f4": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "No namespace codemod to replace in Bitrix24 UI"
     }
   }
 }
