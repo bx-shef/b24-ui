@@ -40,7 +40,7 @@ export default () => {
           'flex flex-col',
           // single height cap on content (viewport scrolls via flex-1); 100vh fallback keeps the cap valid for position="item-aligned" where reka does not set the var
           'max-h-[min(var(--max-height-popup-list),var(--reka-select-content-available-height,100vh))]',
-          'bg-(--ui-color-bg-content-primary)',
+          'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
           'shadow-(--popup-window-box-shadow)',
           'rounded-(--ui-border-radius-xl) will-change-[opacity]',
           // 'motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)]',
@@ -59,7 +59,7 @@ export default () => {
           'w-60 min-w-(--reka-select-trigger-width) flex-1',
           'overflow-x-hidden overflow-y-auto scrollbar-thin'
         ].join(' '),
-        arrow: 'fill-(--ui-color-bg-content-primary)',
+        arrow: 'fill-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
         group: 'grid',
         label: [
           'w-full min-w-[195px] h-(--popup-window-delimiter-section-height)',

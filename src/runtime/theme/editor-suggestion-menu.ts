@@ -11,7 +11,7 @@ export default defineTheme({
   slots: {
     content: [
       'base-mode',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'shadow-(--popup-window-box-shadow)',
       'rounded-(--ui-border-radius-xl) will-change-[opacity]',
       'motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)]',

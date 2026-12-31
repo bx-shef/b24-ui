@@ -16,7 +16,7 @@ export default defineTheme({
       'flex flex-col',
       'min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width)',
       'max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))]',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'shadow-(--popup-window-box-shadow)',
       'rounded-(--ui-border-radius-xl) will-change-[opacity]',
       'motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)]',
@@ -42,7 +42,7 @@ export default defineTheme({
       'w-full min-w-0 flex-1',
       'overflow-x-hidden overflow-y-auto scrollbar-thin'
     ].join(' '),
-    arrow: 'fill-(--ui-color-bg-content-primary)',
+    arrow: 'fill-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
     group: 'grid grid-cols-1',
     label: [
       'w-full min-h-(--popup-window-delimiter-section-height)',

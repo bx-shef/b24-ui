@@ -12,7 +12,7 @@ export default defineTheme({
     root: [
       'relative w-full text-(length:--ui-font-size-xs) text-muted **:data-reka-popper-content-wrapper:pointer-events-none',
       // The surface of the TanStack Charts tooltip, shown when a `definition` brings its own. Matches `B24Tooltip`.
-      '[--ts-chart-tooltip-background:var(--ui-color-bg-content-inapp)] [--ts-chart-tooltip-color:var(--ui-color-base-8)] [--ts-chart-tooltip-border:1px_solid_var(--ui-color-bg-content-inapp)] [--ts-chart-tooltip-border-radius:var(--ui-border-radius-md)] [--ts-chart-tooltip-shadow:var(--popup-window-box-shadow)] [--ts-chart-tooltip-padding:6px_10px] [--ts-chart-tooltip-font:inherit]'
+      '[--ts-chart-tooltip-background:var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp))] [--ts-chart-tooltip-color:var(--ui-color-base-8)] [--ts-chart-tooltip-border:1px_solid_var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp))] [--ts-chart-tooltip-border-radius:var(--ui-border-radius-md)] [--ts-chart-tooltip-shadow:var(--popup-window-box-shadow)] [--ts-chart-tooltip-padding:6px_10px] [--ts-chart-tooltip-font:inherit]'
     ].join(' '),
     // The chart surface is focusable for keyboard navigation between points. Browsers outline a focused
     // `<svg>` on click too, so its width is zero until keyboard focus.

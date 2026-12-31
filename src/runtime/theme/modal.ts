@@ -15,7 +15,7 @@ export default defineTheme({
     overlay: 'fixed inset-0',
     content: [
       'base-mode',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'flex flex-col gap-0',
       'focus:outline-none'
     ].join(' '),

@@ -18,7 +18,7 @@ export default defineTheme({
     content: [
       'base-mode',
       'fixed',
-      'bg-(--ui-color-gray-05) dark:bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-gray-05))] dark:bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'sm:shadow-lg',
       'flex flex-col focus:outline-none',
       'h-full',
@@ -37,7 +37,7 @@ export default defineTheme({
     footer: [
       'mt-auto shrink-0 max-h-[35%] overflow-auto rounded-b-[inherit]',
       'base-mode',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'flex flex-wrap items-center justify-end gap-3',
       'border-t border-t-1 border-t-(--ui-color-divider-less)',
       'shadow-top-md',

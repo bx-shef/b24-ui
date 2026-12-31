@@ -13,7 +13,7 @@ export default defineTheme({
       // single height cap on content: min(--max-height-popup-menu, popper available-height); viewport scrolls via flex-1
       'flex flex-col',
       'max-h-[min(var(--max-height-popup-menu),var(--reka-context-menu-content-available-height,var(--max-height-popup-menu)))]',
-      'bg-(--ui-color-bg-content-primary)',
+      'bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       'shadow-(--popup-window-box-shadow)',
       'rounded-(--ui-border-radius-xl) will-change-[opacity]',
       'motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)]',
