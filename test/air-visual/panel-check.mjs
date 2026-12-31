@@ -22,6 +22,26 @@ try {
   const dialog = page.getByRole('dialog')
   const first = await measurePanel(dialog)
   assert.deepEqual(Object.keys(first).sort(), ['gap', 'height', 'viewport', 'width'])
+  await dialog.locator('[data-slot=body]').evaluate((el) => {
+    const clip = document.createElement('div')
+    clip.style.cssText = 'overflow:hidden;height:10px'
+    const text = document.createElement('p')
+    text.style.marginTop = '140px'
+    text.textContent = 'Clipped'
+    clip.append(text)
+    el.append(clip)
+  })
+  assert.deepEqual(await measurePanel(dialog), first)
+  for (const part of ['body', 'footer']) {
+    const slot = dialog.locator(`[data-slot="${part}"]`)
+    await slot.evaluate((el) => {
+      el.style.visibility = 'hidden'
+    })
+    assert.equal(await measurePanel(dialog), null)
+    await slot.evaluate((el) => {
+      el.style.visibility = ''
+    })
+  }
   assert.deepEqual(panelReview(first, 'short'), ['width', 'gap'])
   assert.deepEqual(panelReview(first, 'wide'), ['gap'])
   assert.equal(panelReview(first, 'unknown'), null)

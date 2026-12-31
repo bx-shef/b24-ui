@@ -3,7 +3,8 @@ export async function measurePanel(dialog) {
   return dialog.evaluate((root) => {
     const body = root.querySelector(':scope > [data-slot="body"]')
     const footer = root.querySelector(':scope > [data-slot="footer"]')
-    if (!body || !footer || !root.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return null
+    const visible = el => el?.checkVisibility({ visibilityProperty: true, opacityProperty: true })
+    if (![root, body, footer].every(visible)) return null
     const rect = root.getBoundingClientRect()
     const area = body.getBoundingClientRect()
     const actions = footer.getBoundingClientRect()
@@ -16,10 +17,27 @@ export async function measurePanel(dialog) {
       const text = node.nodeType === Node.TEXT_NODE
       const el = text ? node.parentElement : node
       if (text ? !node.textContent.trim() : !el.matches('input,textarea,select,button,img,svg,canvas,video,[role="button"]')) continue
-      if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue
+      if (!visible(el)) continue
       if (text) range.selectNodeContents(node)
-      const box = text ? range.getBoundingClientRect() : el.getBoundingClientRect()
-      if (box.width && box.height && box.right > area.left && box.left < area.right) bottom = Math.max(bottom, box.bottom)
+      let { left, top, right, bottom: end } = area
+      for (let parent = text ? el : el.parentElement; parent && parent !== body; parent = parent.parentElement) {
+        const style = view.getComputedStyle(parent)
+        if (style.overflowX === 'visible' && style.overflowY === 'visible') continue
+        const clip = parent.getBoundingClientRect()
+        if (style.overflowX !== 'visible') {
+          left = Math.max(left, clip.left)
+          right = Math.min(right, clip.right)
+        }
+        if (style.overflowY !== 'visible') {
+          top = Math.max(top, clip.top)
+          end = Math.min(end, clip.bottom)
+        }
+      }
+      for (const box of (text ? range : el).getClientRects()) {
+        if (Math.min(right, box.right) <= Math.max(left, box.left)) continue
+        const edge = Math.min(end, box.bottom)
+        if (edge > Math.max(top, box.top)) bottom = Math.max(bottom, edge)
+      }
     }
     if (bottom <= area.top) return null
     return {
