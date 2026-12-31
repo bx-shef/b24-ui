@@ -15,6 +15,21 @@ type NavigationMenu = ComponentConfig<typeof theme, AppConfig, 'navigationMenu'>
 describe('NavigationMenu', () => {
   const orientations = Object.keys(theme.variants.orientation) as any
 
+  it.each(['horizontal', 'vertical'] as const)('equalizes %s link padding only when square is set', async (orientation) => {
+    const wrapper = await mountSuspended(NavigationMenu, {
+      props: { orientation, items: [{ label: 'Home', to: '/' }] }
+    })
+    const link = () => wrapper.get('[data-slot="link"]').classes()
+    const original = link()
+    expect(original).toContain(orientation === 'horizontal' ? 'px-2.5' : 'p-1.5')
+    await wrapper.setProps({ square: true })
+    expect(link()).toContain(orientation === 'horizontal' ? 'p-[var(--ui-control-py,0px)]' : 'p-[var(--ui-control-py,6px)]')
+    expect(link()).not.toContain('bitrix-mobile:px-3')
+    expect(link()).not.toContain('px-2.5')
+    await wrapper.setProps({ square: false })
+    expect(link()).toEqual(original)
+  })
+
   const items = [
     [{
       label: 'Links',

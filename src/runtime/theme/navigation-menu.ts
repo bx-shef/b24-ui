@@ -215,11 +215,21 @@ export default defineTheme({
     level: {
       true: { base: '' }
     },
+    square: {
+      true: { link: 'p-[var(--ui-control-py,6px)]' }
+    },
     collapsed: {
       true: { base: '' }
     }
   },
   compoundVariants: [
+    {
+      orientation: 'horizontal',
+      square: true,
+      class: {
+        link: 'p-[var(--ui-control-py,0px)] bitrix-mobile:p-[var(--ui-control-py,0px)]'
+      }
+    },
     // region horizontal ////
     {
       orientation: 'horizontal',

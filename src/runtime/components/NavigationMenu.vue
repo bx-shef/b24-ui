@@ -172,6 +172,8 @@ export interface NavigationMenuProps<
    * @defaultValue false
    */
   collapsed?: boolean
+  /** Give links equal padding on all sides. */
+  square?: boolean
   /**
    * Display a tooltip on the items with the label of the item.
    * Only works when `orientation` is `vertical` and `collapsed` is `true`.
@@ -315,7 +317,8 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: N
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.navigationMenu)({
   orientation: props.orientation,
-  collapsed: props.collapsed
+  collapsed: props.collapsed,
+  square: props.square
 }))
 
 const lists = computed<NavigationMenuItem[][]>(() =>

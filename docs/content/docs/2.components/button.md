@@ -73,6 +73,14 @@ slots:
 ---
 ::
 
+### Настройка отступов и иконок :badge{label="Soon" class="align-text-top"} {#control-tokens}
+
+Для отдельной кнопки можно задать боковые отступы через `--ui-control-px`, расстояние между текстом и иконкой через `--ui-control-gap` и размер иконки через `--ui-control-icon`. Высоту задаёт размер Air. Без переопределений сохраняются штатные значения, включая разные отступы слева и справа у самой маленькой кнопки.
+
+```vue
+<B24Button class="[--ui-control-px:16px] [--ui-control-gap:6px] [--ui-control-icon:20px]" label="Сохранить" />
+```
+
 ### Иконка {#icon}
 
 Пропс `icon` показывает [иконку](https://bitrix24.github.io/b24icons/icons/) внутри Button.
