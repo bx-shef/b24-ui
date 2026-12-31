@@ -1,5 +1,5 @@
 <template>
-  <B24Container id="filter" class="scroll-mt-24 px-0 py-8 sm:px-6 sm:py-12 lg:px-8">
+  <B24Container id="filter" class="max-w-6xl scroll-mt-24 px-0 py-8 sm:px-6 sm:py-12 lg:px-8">
     <div class="flex flex-wrap items-center justify-between gap-3 px-[22px] sm:px-0">
       <h2 class="mb-0 text-2xl font-bold text-label sm:text-3xl">
         Фильтр и поиск

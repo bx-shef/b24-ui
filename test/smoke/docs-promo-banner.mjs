@@ -87,6 +87,34 @@ try {
   await link.click()
   await page.waitForURL(filterUrl)
   await waitForSection('#filter')
+
+  await page.setViewportSize({ width: 1440, height: 980 })
+  await page.reload()
+  await waitForSection('#filter')
+  await demo.getByText('Сделка 2', { exact: true }).waitFor()
+  const frame = await page.locator('#filter iframe').boundingBox()
+  const table = await demo.locator('[data-crm]').boundingBox()
+  const heading = await page.locator('#filter h2').boundingBox()
+  const docs = await page.locator('#filter a').boundingBox()
+  assert.ok(Math.abs(heading.x - frame.x) <= 2)
+  assert.ok(Math.abs(docs.x + docs.width - frame.x - frame.width) <= 2)
+  const left = table.x - frame.x
+  const right = frame.x + frame.width - (table.x + table.width)
+  assert.ok(Math.abs(left - right) <= 2, 'Отступы таблицы слева и справа должны совпадать')
+
+  await demo.locator('tbody [data-stage="NEW"]').first().waitFor()
+  await demo.getByPlaceholder('Фильтр и поиск').click()
+  await demo.getByRole('button', { name: 'Выигранные сделки', exact: true }).click()
+  await demo.getByRole('button', { name: 'Найти', exact: true }).click()
+  const checkWonDeals = async () => {
+    await demo.locator('tbody [data-stage="WON"]').first().waitFor()
+    await demo.locator('tbody [data-stage]:not([data-stage="WON"])').first().waitFor({ state: 'hidden' })
+    assert.ok(await demo.locator('tbody [data-stage="WON"]').count() > 0)
+  }
+  await checkWonDeals()
+  await page.reload()
+  await waitForSection('#filter')
+  await checkWonDeals()
 } finally {
   await browser.close()
 }
