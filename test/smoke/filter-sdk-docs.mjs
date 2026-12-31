@@ -1,13 +1,16 @@
-// node test/smoke/filter-sdk-docs.mjs (Node 22.18+)
+// node test/smoke/filter-sdk-docs.mjs
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { stripTypeScriptTypes } from 'node:module'
+import ts from 'typescript'
 
 const page = readFileSync(new URL('../../docs/content/docs/2.components/filter-panel.md', import.meta.url), 'utf8')
 const recipe = page.split('{#sdk}')[1].split('{#columns}')[0]
 assert.doesNotMatch(recipe, /tools\/filter-sdk|qa590|connectDeals/)
 const source = recipe.split('```ts [app/services/deals.ts]\n')[1].split('\n```')[0]
-const code = Buffer.from(stripTypeScriptTypes(source)).toString('base64')
+const { outputText } = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ESNext }
+})
+const code = Buffer.from(outputText).toString('base64')
 const { listDeals } = await import(`data:text/javascript;base64,${code}`)
 const condition = { field: 'deal.amount', operator: '>=', value: 0 }
 const snapshot = { search: ' Сервис ', applied: { logic: 'and', conditions: [condition] } }
