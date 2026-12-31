@@ -588,8 +588,10 @@ describe('tv types', () => {
     component({ size: 'lg' })
     // @ts-expect-error a prop no variant declares
     component({ sizee: 'sm' })
-    // classes, and a replacer, at any depth
+    // @ts-expect-error classes on slotted themes target a specific slot
     component({ class: ['p-2', () => 'block'] })
+    expect(component().base({ class: ['p-2', () => 'block'] })).toBe('block')
+    expect(tv({ base: 'p-2' })({ class: 'p-4' })).toBe('p-4')
   })
 
   it('keeps slot functions for a theme typed with optional slots', () => {
@@ -602,7 +604,7 @@ describe('tv types', () => {
   it('derives the variant props of a built component', () => {
     const component = tv(button)
 
-    expectTypeOf(component).parameter(0).exclude<undefined>().omit<'class' | 'className'>().toEqualTypeOf<VariantProps<typeof component>>()
+    expectTypeOf(component).parameter(0).exclude<undefined>().toEqualTypeOf<VariantProps<typeof component>>()
     expectTypeOf<VariantProps<typeof component>>().toEqualTypeOf<{ size?: 'sm' | 'md', block?: boolean }>()
   })
 

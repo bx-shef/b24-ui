@@ -365,6 +365,7 @@ export function isArrayOfArray<
 }
 
 /**
+ * @deprecated Pass class overrides directly to the theme slot function.
  * Joins the class an `app.config` theme override contributes with the one
  * passed as a prop, in that order — so the prop wins under `twMerge`. Returns
  * `''` when neither is set, which keeps an empty `class` attribute out of the

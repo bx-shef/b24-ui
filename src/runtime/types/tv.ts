@@ -135,13 +135,16 @@ export type TVDefaultVariants<V, EV = undefined> = {
 
 /**
  * The props a built component and its slot functions accept: the declared
- * variants, plus classes to merge on top. Variants that `app.config.b24ui.<c>`
+ * variants without per-slot classes. Variants that `app.config.b24ui.<c>`
  * adds reach the component's own props through `ComponentConfig`, so nothing
  * needs to be open here.
  */
-export type TVProps<V, EV = undefined> = {
+export type TVVariantProps<V, EV = undefined> = {
   [K in keyof V | keyof EV]?: VariantValue<V, EV, K>
-} & ClassProp<SlotClassValue>
+}
+
+/** Slot functions and legacy slotless themes accept class overrides. */
+export type TVProps<V, EV = undefined> = TVVariantProps<V, EV> & ClassProp<SlotClassValue>
 
 /**
  * The variant props of a built component, without the class overrides.
@@ -187,7 +190,7 @@ export type TVReturnType<
   EV = undefined,
   ES extends TVSlots = undefined
 > = {
-  (props?: TVProps<V, EV>): HasSlots<S, ES> extends true ? TVSlotFunctions<V, S, B, EV, ES> : string
+  (props?: HasSlots<S, ES> extends true ? TVVariantProps<V, EV> : TVProps<V, EV>): HasSlots<S, ES> extends true ? TVSlotFunctions<V, S, B, EV, ES> : string
   base: B
   slots: ES extends undefined ? S : Slotted<S> & Slotted<ES>
   variants: EV extends undefined ? V : EV & V
