@@ -61,6 +61,6 @@ node run.mjs && node filter.mjs && node cards.mjs
 [Мобильная форма](shots/after-support-mobile.png) · [Уведомления](shots/after-notes-mobile.png) · [Список](shots/after-apps-mobile.png) · [Фильтр](shots/open-mobile.png)
 
 ![Обращение](cards/01-support.png)
-![Уведомления](cards/02-notes.png)
-![Список](cards/03-apps.png)
-![Отбор](cards/04-rows.png)
+![Уведомления](cards/02-notifications.png)
+![Список](cards/03-filter.png)
+![Отбор](cards/04-list.png)
