@@ -800,3 +800,31 @@ it('compiles a slot from the overrides it was keyed on', () => {
   overrides.variants.tone.quiet.label = 'font-bold'
   expect(tvt(theme, overrides)({ tone: 'quiet' }).label()).toBe('truncate font-bold')
 })
+
+describe('Air theme inheritance', () => {
+  it('preserves the top-level base alongside named slots', () => {
+    const theme = { base: 'text-sm', slots: { base: 'border', label: 'font-bold' } }
+    expect(tv(theme)().base()).toBe('text-sm border')
+    expect(tv(theme, {})().base()).toBe('text-sm border')
+    expect(tv({ extend: tv(theme) })().base()).toBe('text-sm border')
+  })
+
+  it('retains override layers when extending a compiled resolver', () => {
+    const theme = { slots: { base: 'p-1' }, variants: { size: { sm: { base: 'p-2' } } } }
+    const first = tvt(theme, { defaultVariants: { size: 'sm' }, slots: { base: 'p-4' } })
+    expect(first().base()).toBe('p-4')
+    expect(tvt({ extend: first })().base()).toBe('p-4')
+    expect(tvt({ extend: first, slots: { label: 'truncate' } })().base()).toBe('p-4')
+  })
+
+  it('isolates lazy defaults and inherited metadata from later edits', () => {
+    const theme = { slots: { base: 'flex' }, variants: { size: { sm: 'p-2', lg: 'p-4' } } }
+    const overrides = { defaultVariants: { size: 'sm' } }
+    const first = tvt(theme, overrides)
+    overrides.defaultVariants.size = 'lg'
+    expect(first().base()).toBe('flex p-2')
+    expect(tvt({ extend: first })().base()).toBe('flex p-2')
+    expect(tvt(theme, overrides)().base()).toBe('flex p-4')
+    expect(tvt(theme, { defaultVariants: { size: 'sm' } })().base()).toBe('flex p-2')
+  })
+})

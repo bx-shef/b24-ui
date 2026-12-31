@@ -278,9 +278,23 @@ function snapshot<T>(value: T): T {
   return value
 }
 
+// Public metadata flattens classes. Keep the original precedence for extend chains.
+const builtSpecs = new WeakMap<TVComponent, Spec>()
+
 function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undefined): Spec {
   const extend = options.extend ?? options
-  if (!options.extend) options = {}
+  const parent = builtSpecs.get(extend)
+  if (parent && Object.keys(options).length === 1) return parent
+  options = options.extend
+    ? {
+        extend,
+        slots: snapshot(options.slots),
+        base: snapshot(options.base),
+        variants: snapshot(options.variants),
+        compoundVariants: snapshot(options.compoundVariants),
+        defaultVariants: snapshot(options.defaultVariants)
+      }
+    : {}
   const ownVariants = options.variants ?? {}
   const ownCompound = options.compoundVariants ?? []
   const ownDefaults = options.defaultVariants ?? {}
@@ -302,7 +316,11 @@ function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undef
   // What the extended theme contributes to a slot. A slotless extended theme
   // contributes its top-level `base` to the `base` slot, which is how a user
   // adds slots on top of a theme that only has a `base`.
-  const extended = (key: string) => isExtendedSlotsEmpty ? (key === 'base' ? extend?.base : undefined) : extendSlots[key]
+  const extended = (key: string) => {
+    if (key !== 'base') return extendSlots[key]
+    if (isExtendedSlotsEmpty) return extend.base
+    return parent ? extendSlots.base : cx(extend.base, extendSlots.base)
+  }
 
   const baseReplaced = typeof options.base === 'function'
   const ownBase = baseReplaced ? replaceClasses(config, options.base, extended('base')) : options.base
@@ -334,20 +352,32 @@ function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undef
     const slotClasses = key === 'base' && !hasSlots ? undefined : ownSlots[key]
     if (key === 'base') {
       themeStatics[key] = baseReplaced || slotReplaced ? cx(baseReplaced && ownBase, slotReplaced && slotClasses) : extended(key)
-      ownStatics[key] = snapshot(cx(!baseReplaced && ownBase, !slotReplaced && slotClasses))
+      ownStatics[key] = cx(!baseReplaced && ownBase, !slotReplaced && slotClasses)
     } else {
       themeStatics[key] = slotReplaced ? slotClasses : extended(key)
-      ownStatics[key] = slotReplaced ? undefined : snapshot(slotClasses)
+      ownStatics[key] = slotReplaced ? undefined : slotClasses
     }
   }
 
-  const layers: Layer[] = [{ statics: themeStatics, variants: extend.variants }]
-  if (hasDefinedKey(options.variants)) {
-    layers.push({ variants: snapshot(options.variants) })
+  const layers: Layer[] = parent ? [...parent.layers] : [{ statics: themeStatics, variants: extend.variants }]
+  if (parent) {
+    // A replacer substitutes inherited statics once, leaving variants intact.
+    const replaced = (hasSlots ? slotKeys : ['base']).filter(key => (key === 'base' && baseReplaced) || typeof rawSlots[key] === 'function')
+    if (replaced.length) {
+      for (const [index, layer] of layers.entries()) {
+        if (!layer.statics) continue
+        const statics = { ...layer.statics }
+        for (const key of replaced) statics[key] = index === 0 ? themeStatics[key] : undefined
+        layers[index] = { ...layer, statics }
+      }
+    }
   }
-  layers.push({ compoundVariants: flatten(extend.compoundVariants) })
+  if (hasDefinedKey(options.variants)) {
+    layers.push({ variants: options.variants })
+  }
+  if (!parent) layers.push({ compoundVariants: flatten(extend.compoundVariants) })
   if (options.extend) {
-    layers.push({ statics: ownStatics, compoundVariants: snapshot(flatten(options.compoundVariants)) })
+    layers.push({ statics: ownStatics, compoundVariants: flatten(options.compoundVariants) })
   }
 
   // Flatten only for the public metadata used by legacy extend chains.
@@ -745,6 +775,7 @@ function createTV(config?: TVMergeConfig) {
     component.variants = resolved.variants
     component.defaultVariants = resolved.defaultVariants
     component.compoundVariants = resolved.compoundVariants
+    builtSpecs.set(component, resolved)
 
     return component
   }
