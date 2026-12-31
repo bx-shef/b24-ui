@@ -100,4 +100,5 @@ collapse: true
 | Изменять фильтр из кода | [Методы](/docs/components/filter-panel/#expose) и [события](/docs/components/filter-panel/#events) |
 | Передать результат таблице | [Текст и числовое условие](/docs/components/filter-panel/#table) |
 | Подключить хранение | [В браузере](/docs/components/filter-panel/#local-storage) или [через адаптер](/docs/components/filter-panel/#async-storage) |
-| Получить данные Битрикс24 | [Пример JS SDK](/docs/components/filter-panel/#sdk) |
+| Подключить фильтр к приложению | [Страница сделок в Nuxt и Vue](/docs/components/filter-panel/#sdk) |
+| Запросить сделки и компании через REST v3 | [Пример с JS SDK](https://b24-js-sdk.bx-shef.by/docs/examples/crm-filter-ui) |
