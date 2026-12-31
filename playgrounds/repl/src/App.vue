@@ -383,7 +383,7 @@ const previewOptions = {
             class="min-w-0 flex-1"
           />
         </div>
-        <footer class="flex shrink-0 items-center overflow-x-auto *:shrink-0 gap-1 border-t border-default px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
+        <footer class="flex shrink-0 items-center overflow-x-auto max-sm:flex-wrap *:shrink-0 gap-1 border-t border-default px-2 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
           <B24Button
             v-if="compact"
             class="min-h-11"
@@ -415,8 +415,9 @@ const previewOptions = {
             size="sm"
             color="air-secondary-no-accent"
             class="max-sm:min-h-11"
-            :label="compact ? 'Сделки' : 'Пример фильтра сделок'"
-            aria-label="Сделки — пример фильтра в новой вкладке"
+            label="Пример фильтра сделок"
+            title="Открыть в новой вкладке"
+            :b24ui="{ labelInner: 'max-sm:max-w-28 max-sm:text-center max-sm:whitespace-normal max-sm:leading-tight' }"
             :to="dealsLink"
             target="_blank"
             rel="noopener noreferrer"
