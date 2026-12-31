@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { parse } from 'yaml'
@@ -23,4 +24,35 @@ it('connects the table skill, filter overview and component references used by M
     expect(anchor, name).toBeTruthy()
     expect(guide).toContain(`{#${anchor}}`)
   }
+})
+
+it('links filter sources to the current main branch', () => {
+  const root = 'https://github.com/bx-shef/b24-ui/blob/main/'
+  for (const component of ['DatasetSelector', 'EntitySelector', 'FieldCatalogDialog', 'FilterField', 'FilterPanel', 'FilterTrigger', 'PresetList']) {
+    const source = page(component.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase())
+    const path = `src/runtime/components/${component}.vue`
+    expect(metadata(source).links).toContainEqual(expect.objectContaining({ to: root + path }))
+    expect(read(path)).toContain('<script')
+  }
+
+  const example = 'playgrounds/nuxt/app/pages/filter-source.vue'
+  const guide = page('filter')
+  expect(metadata(guide).links).toContainEqual(expect.objectContaining({ to: root + example }))
+  expect(guide).toContain('](' + root + example + ')')
+  expect(read(example)).toContain('<template>')
+  for (const name of ['filter', 'filter-panel']) {
+    expect(page(name)).not.toMatch(/github\.com\/bx-shef\/b24-ui\/blob\/(?!main\/)/)
+  }
+})
+
+it('links the integration guide and FilterPanel to the published CRM recipe', () => {
+  const sdk = 'https://b24-js-sdk.bx-shef.by/docs/examples/crm-filter-ui'
+  const rows = page('filter').split('{#integration}')[1]!.split('\n').filter(line => line.startsWith('|'))
+  expect(rows.some(row => row.includes('](/docs/components/filter-panel/#sdk)'))).toBe(true)
+  expect(rows.some(row => row.includes(`](${sdk})`))).toBe(true)
+  expect(page('filter-panel')).toContain(`](${sdk})`)
+})
+
+it('runs the documented deals service against synthetic SDK responses', () => {
+  execFileSync(process.execPath, ['test/smoke/filter-sdk-docs.mjs'])
 })

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { join, relative, isAbsolute, sep } from 'node:path'
-import { choose, inspect, matchesOutlet, resolvePick, takeSelection } from './picker.mjs'
+import { choose, fieldText, inspect, matchesOutlet, resolvePick, takeSelection } from './picker.mjs'
 
 const refuse = reason => ({ status: 'refused', reason })
 
@@ -16,11 +16,13 @@ async function current(context, selection) {
 }
 
 async function checkCurrent({ root, page, id, label }, selection) {
-  const matches = await page.locator('[data-b24-pick="' + id + '"]').evaluateAll(nodes =>
-    nodes.length === 1 && !nodes[0].hasAttribute('data-b24-pick-inherited')
-    && nodes[0].querySelector('[data-slot="labelInner"]')?.textContent)
+  const matches = selection.scope === 'field'
+    ? await fieldText(page, id, selection.attribute, selection.inForm)
+    : await page.locator('[data-b24-pick="' + id + '"]').evaluateAll(nodes =>
+        nodes.length === 1 && !nodes[0].hasAttribute('data-b24-pick-inherited')
+        && nodes[0].querySelector('[data-slot="labelInner"]')?.textContent)
   if (matches !== label) return refuse('changed-dom')
-  if (!await matchesOutlet(page, id, selection.scope)) return refuse('outlet')
+  if (selection.scope !== 'field' && !await matchesOutlet(page, id, selection.scope)) return refuse('outlet')
   const target = resolvePick(id, root, matches)
   if (target.status !== 'selected') return target
   if (Object.keys(selection).some(key => target[key] !== selection[key])) return refuse('stale')
@@ -38,6 +40,11 @@ async function checkCurrent({ root, page, id, label }, selection) {
 // Call once in the same Node process as pickButton. An editor implements
 // snapshot(path) and compareAndEdit(path, snapshot, change), both local.
 export async function proposeLabel(selection, text, editor) {
+  if (selection?.attribute === 'placeholder') return refuse('wrong-target')
+  return proposeText(selection, text, editor)
+}
+
+export async function proposeText(selection, text, editor) {
   const context = takeSelection(selection)
   if (!context) return refuse('fresh-selection-required')
   if (typeof text !== 'string' || !text.trim() || !text.isWellFormed() || /\p{Cc}/u.test(text)) return refuse('invalid-label')

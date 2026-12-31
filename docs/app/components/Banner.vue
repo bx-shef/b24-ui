@@ -1,9 +1,9 @@
 <template>
   <B24Banner
-    id="promo-modal-release"
+    id="filter-release"
     :actions="[{
       label: 'Попробовать',
-      to: '/#promo-modal',
+      to: '/#filter',
       color: 'air-secondary',
       class: 'pointer-coarse:after:absolute pointer-coarse:after:inset-0 pointer-coarse:after:my-auto pointer-coarse:after:h-11'
     }]"
@@ -18,7 +18,7 @@
     color="air-primary-copilot"
   >
     <template #title>
-      <span class="hidden sm:inline">Новое в Bitrix24 UI · </span>Промомодалка
+      <span class="hidden sm:inline">Новое в Bitrix24 UI · </span>Фильтр<span class="min-[320px]:inline hidden"> и поиск</span>
     </template>
   </B24Banner>
 </template>
