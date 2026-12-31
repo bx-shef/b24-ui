@@ -154,6 +154,32 @@ describe('CopyButton', () => {
     }
   })
 
+  it('keeps a successful copy when restoring focus changes the input type', async () => {
+    clipboard(undefined)
+    exec.mockReturnValue(true)
+    const wrapper = await mountSuspended(CopyButton, { props: { text: 'Copy' } })
+    const input = document.createElement('input')
+    document.body.append(input)
+    try {
+      input.value = '1234'
+      input.focus()
+      input.setSelectionRange(1, 3)
+      input.addEventListener('focus', () => {
+        input.type = 'number'
+      }, { once: true })
+      await wrapper.get('button').trigger('click')
+      await flushPromises()
+      expect(input.type).toBe('number')
+      expect(exec).toHaveBeenCalledExactlyOnceWith('copy')
+      expect(document.querySelector('textarea')).toBeNull()
+      expect(wrapper.emitted('copied')).toHaveLength(1)
+      expect(wrapper.emitted('error')).toBeUndefined()
+      expect(wrapper.get('[role=status]').text()).toBe('Copied')
+    } finally {
+      input.remove()
+    }
+  })
+
   it('restores a field selection and removes the temporary node when copy throws', async () => {
     clipboard(undefined)
     exec.mockImplementation(() => {

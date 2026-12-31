@@ -28,13 +28,17 @@ export function copySelection(text: string, container: HTMLElement, isCurrent: (
     return document.execCommand('copy')
   } finally {
     area.remove()
-    if (active instanceof HTMLElement && active.isConnected) active.focus({ preventScroll: true })
-    selection?.removeAllRanges()
-    if (backward && selection?.setBaseAndExtent) {
-      selection.setBaseAndExtent(range.endContainer, range.endOffset, range.startContainer, range.startOffset)
-    } else {
-      for (const saved of ranges) selection?.addRange(saved)
+    try {
+      if (active instanceof HTMLElement && active.isConnected) active.focus({ preventScroll: true })
+      selection?.removeAllRanges()
+      if (backward && selection?.setBaseAndExtent) {
+        selection.setBaseAndExtent(range.endContainer, range.endOffset, range.startContainer, range.startOffset)
+      } else {
+        for (const saved of ranges) selection?.addRange(saved)
+      }
+      if (field && start != null && end != null) field.setSelectionRange(start, end, direction ?? undefined)
+    } catch {
+      // Focus handlers can invalidate a saved selection. Keep the copy result.
     }
-    if (field && start != null && end != null) field.setSelectionRange(start, end, direction ?? undefined)
   }
 }
