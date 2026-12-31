@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import theme from '../../src/theme/calendar'
+import theme from '../../src/runtime/theme/calendar'
 
 /**
  * `Calendar` sizes its cell trigger from two maps that the theme spreads into

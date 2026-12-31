@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { tv } from '../../src/runtime/utils/tv'
-import theme from '../../src/theme/calendar'
+import theme from '../../src/runtime/theme/calendar'
 
 /**
  * Month and year cells (nuxt/ui#6582) are drawn by the same `cellTrigger` slot

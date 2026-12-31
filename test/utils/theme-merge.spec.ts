@@ -45,7 +45,7 @@ it('prefixes Air once without rewriting size props, matchers or consumer classes
     const { tv } = await import('../../src/runtime/utils/tv')
     const theme = {
       slots: { base: 'tw:flex\npx-2', avatarSize: ['sm', 'xs'], kbdsAccent: 'default' },
-      defaultVariants: { size: 'md' },
+      defaultVariants: { size: 'md' as const },
       variants: { size: { md: { base: 'text-sm' } } },
       compoundVariants: [{ size: 'md' as const, className: { base: 'font-bold' } }]
     }

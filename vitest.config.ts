@@ -49,7 +49,7 @@ export default defineConfig({
      * of a 240s suite, which is worth paying in CI and not on every local run.
      * `pnpm run test:coverage` turns it on.
      *
-     * Scope is `src/runtime` and `src/theme` — what a browser receives. The
+     * Scope is `src/runtime` — what a browser receives. The
      * module half of `src/` (`module.ts`, `unplugin.ts`, `vite.ts`, `plugins/`,
      * `templates.ts`) is deliberately out: it is exercised by `test/module`,
      * which runs under its own config in its own process and is not
@@ -98,7 +98,7 @@ export default defineConfig({
      */
     coverage: {
       provider: 'v8',
-      include: ['src/runtime/**/*.{ts,vue}', 'src/theme/**/*.ts'],
+      include: ['src/runtime/**/*.{ts,vue}'],
       exclude: ['**/*.d.ts', 'src/runtime/types/**'],
       reporter: ['text-summary', 'json-summary', 'html'],
       reportOnFailure: true,

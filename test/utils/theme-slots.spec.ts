@@ -4,11 +4,12 @@ import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import type { TVConfig } from '../../src/runtime/types/tv'
 import { layoutTheme } from '../../src/runtime/utils/layoutTheme'
-import * as components from '../../src/theme'
-import * as prose from '../../src/theme/prose'
-import * as content from '../../src/theme/content'
+import * as components from '../../src/runtime/theme'
+import * as prose from '../../src/runtime/theme/prose'
+import * as content from '../../src/runtime/theme/content'
 import templates from '../../cli/templates.mjs'
 import { tv } from '../../src/runtime/utils/tv'
+import { defineTheme } from '../../src/runtime/utils/theme'
 
 describe('published theme shapes', () => {
   it.each(Object.entries({ components, prose, content }))('names the target slot of each %s class', (section, themes) => {
@@ -98,7 +99,7 @@ const themes = [components, prose, content].flatMap(group => Object.entries(grou
   const theme = typeof factory === 'function' ? factory({ theme: {} } as any) : factory
   return [name, theme as Record<string, any>] as const
 }))
-const themeDir = join(process.cwd(), 'src/theme')
+const themeDir = join(process.cwd(), 'src/runtime/theme')
 // The published JavaScript, comments stripped, which is what Tailwind scans:
 // a class that only appears in a comment is not spelled out
 const source = readdirSync(themeDir, { recursive: true, encoding: 'utf8' })
@@ -136,7 +137,7 @@ function spelledOut(cls: string) {
 }
 
 /**
- * Tailwind generates the theme CSS by scanning `src/theme`, so a class a theme
+ * Tailwind generates the theme CSS by scanning `src/runtime/theme`, so a class a theme
  * only builds at runtime, from a template literal, a helper or an escaped
  * quote, gets no CSS. Write it out as a literal instead.
  */
@@ -149,5 +150,17 @@ describe('theme classes', () => {
     ]
 
     expect([...new Set(classes)].filter(cls => !spelledOut(cls))).toEqual([])
+  })
+})
+
+describe('declared theme variants', () => {
+  it('accepts numeric keys as numbers or strings', () => {
+    const theme = defineTheme({
+      slots: { root: '' },
+      variants: { columns: { 2: { root: 'grid-cols-2' } } },
+      defaultVariants: { columns: '2' }
+    })
+    expect(tv(theme, undefined)({ columns: 2 }).root()).toBe('grid-cols-2')
+    expect(tv(theme, undefined)({ columns: '2' }).root()).toBe('grid-cols-2')
   })
 })

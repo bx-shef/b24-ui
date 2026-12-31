@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { applyDefaultVariants, applyUnstyled } from '../../src/utils/theme'
-import fieldGroup from '../../src/theme/field-group'
+import fieldGroup from '../../src/runtime/theme/field-group'
 
 describe('applyUnstyled', () => {
   it('keeps Air size tokens without retaining stylesheet classes', () => {

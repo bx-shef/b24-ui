@@ -19,7 +19,7 @@ type HasIsAction<T> = 'isAction' extends keyof T ? true : false
 /**
  * `isAction` belongs to `Link` alone.
  *
- * It restyles a link as Bitrix24's dashed "action" text, and `src/theme/link.ts`
+ * It restyles a link as Bitrix24's dashed "action" text, and `src/runtime/theme/link.ts`
  * is the only theme implementing it. It is deliberately absent from `linkKeys`,
  * so `pickLinkProps` never forwards it — which meant every type spreading
  * `LinkProps` advertised a prop a consumer could pass, that TypeScript

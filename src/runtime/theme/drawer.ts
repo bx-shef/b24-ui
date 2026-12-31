@@ -1,0 +1,176 @@
+import { defineTheme } from '../utils/theme'
+/**
+ * Drawer
+ * A toggleable drawer with fluid enter/exit transitions.
+ * ---
+ */
+export default defineTheme({
+  slots: {
+    overlay: 'fixed inset-0',
+    content: [
+      'fixed',
+      'base-mode',
+      'bg-(--ui-color-bg-content-primary)',
+      'flex',
+      'focus:outline-none',
+      'ring ring-(--ui-color-divider-default)'
+    ].join(' '),
+    handle: 'shrink-0 !bg-(--ui-color-divider-default) transition-opacity',
+    container: 'w-full min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto',
+    header: 'shrink-0 flex items-center gap-1.5 min-h-8',
+    wrapper: 'min-w-0 flex-1',
+    title: [
+      'font-[family-name:var(--ui-font-family-primary)]',
+      'text-label',
+      'font-(--ui-font-weight-medium)',
+      'mb-0',
+      'text-[calc(var(--ui-font-size-2xl)+2px)]/(--ui-font-size-2xl)'
+    ].join(' '),
+    description: [
+      'mt-1',
+      'text-description',
+      'text-(length:--ui-font-size-sm)'
+    ].join(' '),
+    actions: 'flex items-center gap-1.5 shrink-0 ms-auto',
+    // Let the container scroll as a fallback when the keyboard leaves too little room for the fixed zones.
+    body: 'min-h-11 empty:min-h-0 flex-1 overflow-y-auto',
+    footer: 'shrink-0 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-end',
+    close: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11'
+  },
+  variants: {
+    overlayBlur: {
+      auto: { overlay: 'motion-safe:backdrop-blur-sm' },
+      on: { overlay: 'backdrop-blur-sm' },
+      off: { overlay: '' }
+    },
+    scrollbarThin: {
+      true: {
+        body: 'scrollbar-thin'
+      }
+    },
+    overlay: {
+      true: {
+        overlay: 'bg-[#003366]/20'
+      }
+    },
+    direction: {
+      top: {
+        content: 'mb-24 flex-col-reverse',
+        handle: 'mb-4'
+      },
+      right: {
+        content: 'flex-row rtl:flex-row-reverse',
+        handle: '!ml-4'
+      },
+      bottom: {
+        content: 'mt-24 flex-col',
+        handle: 'mt-4'
+      },
+      left: {
+        content: 'flex-row-reverse rtl:flex-row',
+        handle: '!mr-4'
+      }
+    },
+    inset: {
+      true: {
+        content: 'rounded-lg after:hidden overflow-hidden [--initial-transform:calc(100%+1.5rem)]'
+      }
+    },
+    snapPoints: {
+      true: { base: '' }
+    }
+  },
+  compoundVariants: [
+    {
+      direction: ['bottom', 'left', 'right'],
+      inset: false,
+      class: {
+        container: 'pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))]'
+      }
+    },
+    {
+      direction: ['top', 'bottom'],
+      class: {
+        content: 'h-auto max-h-[96%]',
+        handle: '!w-12 !h-1.5 mx-auto'
+      }
+    },
+    {
+      direction: ['top', 'bottom'],
+      snapPoints: true,
+      class: {
+        content: 'h-full'
+      }
+    },
+    {
+      direction: ['right', 'left'],
+      class: {
+        content: 'w-auto max-w-[calc(100%-2rem)]',
+        handle: '!h-12 !w-1.5 mt-auto mb-auto'
+      }
+    },
+    {
+      direction: ['right', 'left'],
+      snapPoints: true,
+      class: {
+        content: 'w-full'
+      }
+    },
+    {
+      direction: 'top',
+      inset: true,
+      class: {
+        content: 'inset-x-4 top-4'
+      }
+    },
+    {
+      direction: 'top',
+      inset: false,
+      class: {
+        content: 'inset-x-0 top-0 rounded-b-lg'
+      }
+    },
+    {
+      direction: 'bottom',
+      inset: true,
+      class: {
+        content: 'inset-x-4 bottom-4'
+      }
+    },
+    {
+      direction: 'bottom',
+      inset: false,
+      class: {
+        content: 'inset-x-0 bottom-0 rounded-t-lg'
+      }
+    },
+    {
+      direction: 'left',
+      inset: true,
+      class: {
+        content: 'inset-y-4 left-4'
+      }
+    },
+    {
+      direction: 'left',
+      inset: false,
+      class: {
+        content: 'inset-y-0 left-0 rounded-r-lg'
+      }
+    },
+    {
+      direction: 'right',
+      inset: true,
+      class: {
+        content: 'inset-y-4 right-4'
+      }
+    },
+    {
+      direction: 'right',
+      inset: false,
+      class: {
+        content: 'inset-y-0 right-0 rounded-l-lg'
+      }
+    }
+  ]
+})

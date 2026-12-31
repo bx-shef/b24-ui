@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { tv } from '../../src/runtime/utils/tv'
-import theme from '../../src/theme/editor-toolbar'
+import theme from '../../src/runtime/theme/editor-toolbar'
 
 /**
  * bx-shef/b24-ui#297: the bubble toolbar of the Editor template was 426px on a 390px phone

@@ -88,7 +88,7 @@ describe('PageCTA', () => {
   // The surfaces are PageCard's (air design tokens), not upstream's
   // `theme.colors` ones: the same names on both, one palette to keep.
   it('takes its surfaces from PageCard', async () => {
-    const { default: pageCard } = await import('../../src/theme/page-card')
+    const { default: pageCard } = await import('../../src/runtime/theme/page-card')
 
     expect(Object.keys(theme.variants.variant)).toEqual(Object.keys(pageCard.variants.variant))
     expect(theme.defaultVariants.variant).toBe('outline')

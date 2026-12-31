@@ -13,7 +13,7 @@ import type * as b24ui from '#build/b24ui'
 
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import type { ModuleOptions } from './module'
-// import type icons from './theme/icons'
+// import type icons from './runtime/theme/icons'
 
 import TemplatePlugin from './plugins/templates'
 import PluginsPlugin from './plugins/plugins'

@@ -370,7 +370,7 @@ Hand the resolved values to the inner `PageCard` (which owns the icon/avatar ren
 When the same component renders both branches (plain icon AND avatar), both must scale from the same `size` variant. Otherwise the plain-icon path looks tiny next to the avatar circle. Define a `leadingIcon` size override alongside `leadingAvatarSize`:
 
 ```ts
-// src/theme/page-card-group.ts
+// src/runtime/theme/page-card-group.ts
 size: {
   sm: { leadingIcon: 'size-7 shrink-0',  leadingAvatarSize: 'sm' }, // ~28 px
   md: { leadingIcon: 'size-8 shrink-0',  leadingAvatarSize: 'md' }, // ~32 px
@@ -395,7 +395,7 @@ The 0×0 bug is invisible until you read the rendered DOM. Verify, don't eyeball
 
 - [ ] Inline-snapshot test for each `size` variant — assert the Avatar root has `class="… size-N …"` and the plain-icon SVG has `class="… size-N …"`
 - [ ] Snapshot test that toggling `item.icon` ↔ `item.avatar` actually switches the leading visual
-- [ ] `nuxt prepare` after editing `src/theme/*.ts` — otherwise `.nuxt/b24ui/*` is stale and runtime reads the old slot values
+- [ ] `nuxt prepare` after editing `src/runtime/theme/*.ts` — otherwise `.nuxt/b24ui/*` is stale and runtime reads the old slot values
 - [ ] `nuxt typecheck` against every consumer that imports the theme (`docs/`, `playgrounds/nuxt`) — root `vue-tsc` cannot resolve `#build` and silently passes
 
 ## Exposing Refs

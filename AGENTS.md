@@ -113,7 +113,7 @@ Component: [name]
 Progress:
 - [ ] 1. Scaffold with CLI: pnpm cli make component <name>
 - [ ] 2. Implement component in src/runtime/components/
-- [ ] 3. Create theme in src/theme/
+- [ ] 3. Create theme in src/runtime/theme/
 - [ ] 4. Export types from src/runtime/types/index.ts
 - [ ] 5. Register in ThemeDefaults interface (src/runtime/types/theme.ts)
 - [ ] 6. Write tests in test/components/
@@ -169,7 +169,7 @@ When preparing a community release post for Telegram, follow the rules in [.gith
 | уровень | что меняется | ревью | примеры |
 | --- | --- | --- | --- |
 | 0 | документы (`*.md`, `docs/content`, навык `skills/`), тесты, версии, лента релиза, `.gitattributes`, картинки | без ревью: основная проверка | правка страницы документации, строка в CHANGELOG, подъём версии, новый тест |
-| 1 | мелкое поведение: всё, что не 0 и не 2 | `/code-review medium --max-findings 5`; уровень `max` запрещён | компонент или композабл в `src/runtime`, тема в `src/theme`, страница сайта `docs/app`, playground |
+| 1 | мелкое поведение: всё, что не 0 и не 2 | `/code-review medium --max-findings 5`; уровень `max` запрещён | компонент или композабл в `src/runtime`, тема в `src/runtime/theme`, страница сайта `docs/app`, playground |
 | 2 | безопасность, сборка модуля и пакета, зависимости, CI, Docker и выкладка, сервер сайта (API, MCP, PIN предпросмотра шаблонов), CLI | двое проверяющих параллельно: «Безопасность» и «Инженер/QA»; панель из пяти — для денег и лицензий и по правилу панели на задачу; `/code-review` при ревью уровня 2 не зовём | `package.json`, `pnpm-lock.yaml`, воркфлоу, `deploy/`, `src/module.ts`, `docs/server/**` |
 
 - **Ручной уровень** главнее автоматического: `tools/review-tier.sh --level N` или `REVIEW_TIER=N`; его же

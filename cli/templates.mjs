@@ -156,19 +156,13 @@ const theme = ({ name, prose, content }) => {
   const kebabName = kebabCase(name)
 
   return {
-    filename: `src/theme/${prose ? 'prose/' : ''}${content ? 'content/' : ''}${kebabName}.ts`,
-    contents: prose
-      ? `
-export default {
-  slots: { base: '' }
-}
-`
-      : `
-export default {
-  slots: {
-    root: ''
-  }
-}
+    filename: `src/runtime/theme/${prose ? 'prose/' : ''}${content ? 'content/' : ''}${kebabName}.ts`,
+    contents: `
+import { defineTheme } from '${prose || content ? '../..' : '..'}/utils/theme'
+
+export default defineTheme({
+  slots: { ${prose ? 'base' : 'root'}: '' }
+})
 `
   }
 }

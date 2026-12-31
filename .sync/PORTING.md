@@ -34,7 +34,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 | imports `#ui/...`, `@nuxt/ui` | b24ui equivalents under `src/runtime/...` |
 | iconify name `i-lucide-x` etc. | canonical `i-bx24-…` name — see [`icon-map.json`](./icon-map.json) |
 | color token (`primary`, `neutral`, …) | `air-*` system — see [`color-map.json`](./color-map.json) |
-| theme object | corresponding `src/theme/<component>.ts` |
+| theme object | corresponding `src/runtime/theme/<component>.ts` |
 | component `Slider` | `Range` — the one renamed component; see below |
 | package name `@nuxt/ui` / `@bitrix24/b24ui-nuxt` in docs, examples, skills, README, playgrounds, CLI templates, tests | `@bxshefby/b24ui-nuxt` (subpaths too: `@bxshefby/b24ui-nuxt/locale`, `/vite`, `/vue-plugin`) — see below |
 
@@ -57,7 +57,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > **Component names — one rename, and it is not discoverable by searching.**
 > Upstream's `Slider` is `Range` here: same `Pick<SliderRootProps, 'name' |
 > 'disabled' | 'inverted' | 'min' | 'max' | 'step' | 'minStepsBetweenThumbs'>`,
-> same `root`/`track`/`range`/`thumb` slots, theme at `src/theme/range.ts`,
+> same `root`/`track`/`range`/`thumb` slots, theme at `src/runtime/theme/range.ts`,
 > docs at `range.md`. Everything reka-ui exports still carries its own name
 > inside the file — `SliderRoot`, `SliderThumb` — so **only the b24ui wrapper is
 > renamed**, and a diff touching `SliderThumb` needs no rewriting at all.
@@ -264,7 +264,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   token rather than a literal — `p-sm sm:px-xs2 sm:py-xs` and so on, resolved
   through the `@theme` scale in
   `src/runtime/air-design-tokens/tw-style/spacing.css`. `card.ts` is the first
-  theme to use those utilities; the older files in `src/theme/` still write raw
+  theme to use those utilities; the older files in `src/runtime/theme/` still write raw
   `p-[Npx]`, so do not take their form as the convention here.
 
   `defaultVariants` pins `md`. `md` is *not* a byte-for-byte carry-over: its
@@ -631,7 +631,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
   about the result looks wrong in review, which is why
   `test/utils/popup-height-tokens.spec.ts` fails on any literal in the cap
   position. Keep the two tokens separate: the units differ and they are tuned
-  independently. The guard sweeps `src/theme/*-menu.ts` rather than trusting a
+  independently. The guard sweeps `src/runtime/theme/*-menu.ts` rather than trusting a
   list, because the literal review found was in a menu nobody had listed.
 - **`Modal` / `Slideover` / `Drawer` wrap `emits` with `useBlurOnOpen`.** A
   b24ui-only divergence at the `useForwardProps(props, [keys…], useBlurOnOpen(…))`
@@ -995,8 +995,8 @@ reading, not by a gate. `test/utils/docs-component-registries.spec.ts` now
 covers points 5 and the `links:` notes; the rest is still on you. Work the list
 top to bottom:
 
-1. `src/runtime/components/<Name>.vue` and `src/theme/<name>.ts`.
-2. `src/theme/index.ts` (`export { default as <name> } from './<name>'`),
+1. `src/runtime/components/<Name>.vue` and `src/runtime/theme/<name>.ts`.
+2. `src/runtime/theme/index.ts` (`export { default as <name> } from './<name>'`),
    `src/runtime/types/index.ts` (`export * from '../components/<Name>.vue'`)
    and `src/runtime/types/theme.ts` (the `<name>?: Partial<…Props>` line).
 3. `test/components/<Name>.spec.ts` plus its snapshots.

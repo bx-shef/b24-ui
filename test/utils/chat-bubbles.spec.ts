@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import { tv } from '../../src/runtime/utils/tv'
-import theme from '../../src/theme/chat-message'
+import theme from '../../src/runtime/theme/chat-message'
 
 /**
  * bx-shef/b24-ui#312: both sides of a chat were the same green bubble with a hard-coded

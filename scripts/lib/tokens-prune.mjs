@@ -11,7 +11,7 @@
  * мобильное приложение, десктоп). Их и только их обрезка может выбросить.
  *
  * Корни — токены, имя которых встречается где-нибудь ещё в `src/`: в компонентах,
- * темах (`src/theme/**`), `src/runtime/**` (css, ts, vue), маппингах Tailwind
+ * темах (`src/runtime/theme/**`), `src/runtime/**` (css, ts, vue), маппингах Tailwind
  * (`air-design-tokens/tw-style/*`), стилях `air-design-tokens/components/*`,
  * шаблоне `#build/b24ui.css` (`src/templates.ts`) — плюс значения обычных (не
  * custom) свойств в самих файлах токенов. Ищется имя целиком, а не только

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import chatMessage from '../../src/theme/chat-message'
+import chatMessage from '../../src/runtime/theme/chat-message'
 
 // Тёмная тема главной: текст без своего цвета был чёрным на тёмном (заголовки карточек «Кнопки и окно», «Таблица», «Чат» — 1,3:1),
 // бейдж версии — белым на #A9B4FF (2:1), подписи кнопок без акцента — 3,2:1, теги в коде — 4,2:1, пузыри чата — зелёным на зелёном.

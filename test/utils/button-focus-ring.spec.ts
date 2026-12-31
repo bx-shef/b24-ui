@@ -13,7 +13,7 @@ import { describe, it, expect } from 'vitest'
  * happy-dom resolves neither custom properties nor contrast, so a snapshot
  * cannot see this; the class list is read as text.
  */
-const source = readFileSync(join(process.cwd(), 'src/theme/button.ts'), 'utf8')
+const source = readFileSync(join(process.cwd(), 'src/runtime/theme/button.ts'), 'utf8')
   .split('\n')
   .map(line => line.replace(/(?<!:)\/\/.*$/, ''))
   .join('\n')

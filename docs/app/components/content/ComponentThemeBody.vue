@@ -79,7 +79,7 @@ const themeLink = computed(() => {
   const file = kebabCase(name)
   const slug = file.startsWith('content') ? `content/${file}` : file
 
-  return `${config.public.gitUrl}/tree/main/src/theme/${slug}.ts`
+  return `${config.public.gitUrl}/tree/main/src/runtime/theme/${slug}.ts`
 })
 
 // Код темы — ~40 % HTML страницы компонента и нужен только тому, кто дошёл до раздела «Тема»:

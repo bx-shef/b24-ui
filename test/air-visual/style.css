@@ -2,7 +2,7 @@
 @import "../../dist/runtime/index.css";
 @source "./";
 @source "../../src/runtime";
-@source "../../src/theme";
+@source "../../src/runtime/theme";
 
 html, body, #app {
   min-height: 100dvh;

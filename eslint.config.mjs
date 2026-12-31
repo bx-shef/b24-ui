@@ -316,7 +316,7 @@ const themeClassMatchers = [
 
 /**
  * Tailwind class checks for the apps in this repo (docs and playgrounds) and
- * for the theme files in `src/theme`.
+ * for the theme files in `src/runtime/theme`.
  */
 function betterTailwindcssConfig(files, entryPoint, { ignore = [], settings = {}, rules = {}, ignores = [] } = {}) {
   // Absolute so editor ESLint servers running from a subfolder resolve it too.
@@ -403,7 +403,7 @@ export default createConfigForNuxt({
 ).append(
   // Theme files are `export default {...}` or `export default (options) => ({...})`. Only the tv
   // class paths are checked, minus the `*Size` slots which hold a size prop for a nested component.
-  betterTailwindcssConfig(['src/theme/**/*.ts'], 'playgrounds/nuxt/app/assets/css/main.css', {
+  betterTailwindcssConfig(['src/runtime/theme/**/*.ts'], 'playgrounds/nuxt/app/assets/css/main.css', {
     ignore: [
       ...AIR_HOOK_CLASSES,
       // Air hook classes: plain selectors in `src/runtime/air-design-tokens/**/*.css`, not utilities.

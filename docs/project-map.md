@@ -52,7 +52,7 @@ pnpm run docs
 
 | Часть | Вход |
 | --- | --- |
-| Библиотека | `src/module.ts`, `src/runtime/components`, `src/theme`, `src/runtime/air-design-tokens` |
+| Библиотека | `src/module.ts`, `src/runtime/components`, `src/runtime/theme`, `src/runtime/air-design-tokens` |
 | Сайт и Markdown | `docs/`, `docs/app/`, `docs/server/`. Публичные форматы — HTML, `/raw/…md` и `llms.txt` |
 | Отзывы агентов | Опциональный инструмент MCP, отдельная публичная задача на отзыв. Включение на сервере и хранение состояния в [инструкции](../deploy/docs/README.md#agent-feedback). |
 | MCP и навыки | `docs/server/mcp/`, `skills/`, `/.well-known/skills/`. Сайт, каталог и MCP берут данные шаблонов из одного манифеста |

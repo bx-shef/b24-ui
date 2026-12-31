@@ -704,7 +704,7 @@ describe('Theme', () => {
   // This is also why the group no longer carries a `withDefaults` colour: a
   // non-`undefined` default on the raw props short-circuits the
   // `formFieldColor.value ?? props.color` chain before the proxy is ever read,
-  // so `<B24Theme :props>` could not win. `src/theme/checkbox.ts` supplies the
+  // so `<B24Theme :props>` could not win. `src/runtime/theme/checkbox.ts` supplies the
   // same `air-primary` through `defaultVariants`, which is the layer the
   // documented precedence puts it in.
   test(':props color on a checkbox group reaches its items', async () => {
