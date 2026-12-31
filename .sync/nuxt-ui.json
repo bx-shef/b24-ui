@@ -4866,8 +4866,8 @@
       "summary": "test(templates): allow slower Windows runners to detect components"
     },
     "23943b2a760a4911c9fde3c5e1eaea087062eeec": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 878,
+      "b24ui_sha": "4d170c69e1039b108c7bbb3abc6ad813fddb2201",
       "decision": "port",
       "summary": "feat(search): единый filter для поля поиска и его темы"
     }
