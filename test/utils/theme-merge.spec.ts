@@ -44,7 +44,7 @@ it('prefixes Air once without rewriting size props, matchers or consumer classes
   try {
     const { tv } = await import('../../src/runtime/utils/tv')
     const theme = {
-      slots: { base: 'tw:flex\npx-2', avatarSize: 'xs' },
+      slots: { base: 'tw:flex\npx-2', avatarSize: ['sm', 'xs'], kbdsAccent: 'default' },
       defaultVariants: { size: 'md' },
       variants: { size: { md: { base: 'text-sm' } } },
       compoundVariants: [{ size: 'md' as const, className: { base: 'font-bold' } }]
@@ -52,8 +52,12 @@ it('prefixes Air once without rewriting size props, matchers or consumer classes
     expect(tv(theme)().base()).toBe('tw:flex tw:px-2 tw:text-sm tw:font-bold')
     const ui = tv(theme, { slots: { base: 'custom tw:px-4' } })()
     expect(ui.base({ class: 'mine' })).toBe('tw:flex tw:text-sm tw:font-bold custom tw:px-4 mine')
+    expect(ui.kbdsAccent()).toBe('default')
     expect(ui.avatarSize()).toBe('xs')
     expect(theme.slots.base).toBe('tw:flex\npx-2')
+    theme.slots.base = 'grid'
+    expect(tv(theme)().base()).toBe('tw:grid tw:text-sm tw:font-bold')
+    expect(tv({ extend: theme, slots: { base: 'custom' } })().base()).toBe('tw:grid tw:text-sm tw:font-bold custom')
   } finally {
     vi.doUnmock('#build/app.config')
     vi.resetModules()

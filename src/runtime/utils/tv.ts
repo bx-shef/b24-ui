@@ -3,7 +3,7 @@ import type { ComputedRef } from 'vue'
 import defu, { createDefu } from 'defu'
 import { twMerge, extendTailwindMerge } from 'tailwind-merge'
 import type { AppConfig } from '@nuxt/schema'
-import { isChildSize } from './childSize'
+import { isChildProp } from './childSize'
 import { applyPrefixToObject } from './prefix'
 import { isEmpty } from './index'
 import type { ClassValue, SlotClassReplacer, TVMergeConfig, TV } from '../types/tv'
@@ -572,7 +572,7 @@ function resolveSlot(spec: Spec, compiled: CompiledSlot, props: Props, slotProps
     }
   }
   const value = mergeWithOverrides(spec.config, parts, slotProps)
-  return value && isChildSize(slotKey) ? value.trim().split(/\s+/).pop() : value
+  return value && isChildProp(slotKey) ? value.trim().split(/\s+/).pop() : value
 }
 
 /* ------------------------------------------------------------------ *
@@ -1003,9 +1003,16 @@ export const tv = (function (theme?: Record<string, any>, overrides?: Record<str
   const separate = arguments.length > 1
   // Generated files keep their prefixed literals for Tailwind scanning.
   // Source themes (dev and direct imports) need the same prefix at runtime.
-  if (prefix && theme && !theme.extend) {
-    if (!prefixed.has(theme)) prefixed.set(theme, applyPrefixToObject(theme, prefix))
-    theme = prefixed.get(theme)
+  if (prefix && theme) {
+    if (!separate && theme.extend) {
+      if (typeof theme.extend === 'object') theme = { ...theme, extend: applyPrefixToObject(theme.extend, prefix) }
+    } else if (separate && !isReactive(theme)) {
+      // Only generated component themes have the immutable identity contract.
+      if (!prefixed.has(theme)) prefixed.set(theme, applyPrefixToObject(theme, prefix))
+      theme = prefixed.get(theme)
+    } else {
+      theme = applyPrefixToObject(theme, prefix)
+    }
   }
   const componentConfig = separate ? { ...overrides, extend: theme } : theme
   const extend = componentConfig?.extend

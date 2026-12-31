@@ -1,4 +1,4 @@
-import { isChildSize } from './childSize'
+import { isChildProp } from './childSize'
 
 /**
  * Blank every class string in a theme so components render without their
@@ -21,7 +21,7 @@ export function applyUnstyled(result: any, unstyled?: boolean): any {
   const blankSlots = (slots: Record<string, unknown>) => Object.fromEntries(
     Object.entries(slots).map(([key, value]) => [
       key,
-      isChildSize(key) && typeof value === 'string' && /^(?:[23]?xs|xss|sm|md|lg|[23]?xl)$/.test(value) ? value : ''
+      isChildProp(key) ? value : ''
     ])
   )
   const blank = (value: unknown): unknown => (value && typeof value === 'object' && !Array.isArray(value))
