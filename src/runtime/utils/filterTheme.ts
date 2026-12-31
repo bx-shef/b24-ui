@@ -1,6 +1,6 @@
 import { themeLevels } from './themeLevels'
 
-type Config = Record<string, any> & { [themeLevels]?: Config[] }
+type Config = Record<string, any> & { slots?: Record<string, any>, [themeLevels]?: Config[] }
 
 function aliasSlot(value: any) {
   if (!value || typeof value !== 'object' || !Object.hasOwn(value, 'filter')) return value
@@ -18,7 +18,7 @@ function aliasCompound(rule: any): any {
   return { ...rule, class: aliasSlot(rule.class), className: aliasSlot(rule.className) }
 }
 
-function aliasLevel(config: Config) {
+function aliasLevel(config: Config): Config {
   const result = { ...config }
   if (config.slots) result.slots = aliasSlot(config.slots)
   if (config.variants) {
