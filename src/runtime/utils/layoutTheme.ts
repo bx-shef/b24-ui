@@ -1,3 +1,12 @@
+import type { LayoutKey } from '../types/tv'
+
+const layouts = new Set<string>(['blogPosts', 'container', 'dashboardGroup', 'dashboardResizeHandle', 'fieldGroup', 'form', 'main', 'pageBody', 'pageColumns', 'pageGrid', 'pageList', 'pricingPlans'] satisfies LayoutKey[])
+
+/** Resolve layout aliases at each scope before merging the defaults of its parent. */
+export function layoutSlots(name: string, slots?: Record<string, any>) {
+  return slots && typeof slots === 'object' && layouts.has(name) && 'base' in slots ? rootClasses(slots) : slots
+}
+
 // Only layout components have a legacy base that means root. Controls and
 // prose still use base, and the root of EditorToolbar is its menu wrapper.
 function rootClasses(value: any): any {
@@ -20,7 +29,9 @@ export function layoutTheme(config?: Record<string, any>) {
   }
   if (compoundVariants) {
     result.compoundVariants = compoundVariants.map((item: Record<string, any>) => ({
-      ...item, class: rootClasses(item.class ?? item.className)
+      ...item,
+      ...('class' in item && { class: rootClasses(item.class) }),
+      ...('className' in item && { className: rootClasses(item.className) })
     }))
   }
   return result

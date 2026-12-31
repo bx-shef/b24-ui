@@ -72,10 +72,10 @@ describe('layout compatibility', () => {
   it('maps legacy variants and compound classes without mutating the input', () => {
     const config = {
       variants: { orientation: { horizontal: 'font-bold', vertical: { base: 'font-light' } } },
-      compoundVariants: [{ orientation: 'horizontal', class: 'mt-4' }]
+      compoundVariants: [{ orientation: 'horizontal', class: 'mt-4', className: 'mb-4' }]
     }
     const render = tv(components.blogPosts, layoutTheme(config))
-    expect(render({ orientation: 'horizontal' }).root()).toContain('font-bold mt-4')
+    expect(render({ orientation: 'horizontal' }).root()).toContain('font-bold mt-4 mb-4')
     expect(render({ orientation: 'vertical' }).root()).toContain('font-light')
     expect(config.variants.orientation.vertical).toEqual({ base: 'font-light' })
   })

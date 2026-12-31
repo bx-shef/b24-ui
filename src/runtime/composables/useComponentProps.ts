@@ -4,6 +4,7 @@ import defu from 'defu'
 import { createContext } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { get, isIconName, isUnsafeAs, isUnsafeIcon } from '../utils'
+import { layoutSlots } from '../utils/layoutTheme'
 import { iconComponent } from '../utils/icon'
 
 export type ThemeContext = {
@@ -146,7 +147,7 @@ export function useComponentProps<T extends object>(name: string, props: T): T {
       if (prop === 'b24ui') {
         const themeUi = themeEntry?.b24ui
         if (!raw && !themeUi) return raw
-        return defu(raw ?? {}, themeUi ?? {})
+        return defu(layoutSlots(name, raw) ?? {}, layoutSlots(name, themeUi) ?? {})
       }
 
       // Like `b24ui`, `class` is merged instead of replaced so a component passing

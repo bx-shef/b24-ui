@@ -24,6 +24,7 @@ export interface ThemeSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import defu from 'defu'
+import { layoutSlots } from '../utils/layoutTheme'
 import { injectThemeContext, provideThemeContext } from '../composables/useComponentProps'
 
 const _props = defineProps<ThemeProps>()
@@ -57,15 +58,23 @@ function normalizeUi(b24ui?: ThemeUI): ThemeContextDefaults {
       }
       result[key] = nested
     } else {
-      result[key] = { b24ui: value }
+      result[key] = { b24ui: layoutSlots(key, value) }
     }
+  }
+  return result
+}
+
+function normalizeProps(props?: ThemeDefaults): ThemeContextDefaults {
+  const result = { ...props } as ThemeContextDefaults
+  for (const [name, entry] of Object.entries(result)) {
+    if (entry?.b24ui) result[name] = { ...entry, b24ui: layoutSlots(name, entry.b24ui) }
   }
   return result
 }
 
 provideThemeContext({
   defaults: computed(() => defu(
-    (_props.props ?? {}) as ThemeContextDefaults,
+    normalizeProps(_props.props),
     normalizeUi(_props.b24ui),
     parent.defaults.value
   ))

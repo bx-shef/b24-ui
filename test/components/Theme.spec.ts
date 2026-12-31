@@ -5,6 +5,7 @@ import Theme from '../../src/runtime/components/Theme.vue'
 import { renderEach, componentRender } from '../component-render'
 import { h, ref, nextTick } from 'vue'
 import { TooltipProvider } from 'reka-ui'
+import Container from '../../src/runtime/components/Container.vue'
 import Link from '../../src/runtime/components/Link.vue'
 import Button from '../../src/runtime/components/Button.vue'
 import Badge from '../../src/runtime/components/Badge.vue'
@@ -35,6 +36,20 @@ import type { ButtonProps } from '../../src/runtime/types'
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
 
 describe('Theme', () => {
+  test('local base beats scoped root, and inner defaults beat outer defaults', async () => {
+    const wrapper = await mountSuspended(Theme, {
+      props: { b24ui: { container: { root: 'p-2' } } },
+      slots: { default: () => [
+        h(Container, { id: 'local-base', b24ui: { base: 'p-8' } }),
+        h(Theme, { props: { container: { b24ui: { base: 'p-4' } } } }, {
+          default: () => h(Container, { id: 'inner-base' })
+        })
+      ] }
+    })
+    expect(wrapper.get('#local-base').classes()).toContain('p-8')
+    expect(wrapper.get('#inner-base').classes()).toContain('p-4')
+  })
+
   test('Link uses scoped styles, respects local overrides and leaves raw links alone', async () => {
     const wrapper = await mountSuspended(Theme, {
       props: { b24ui: { link: { base: 'scoped-link' } } },
