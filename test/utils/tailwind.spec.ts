@@ -43,18 +43,28 @@ describe('findTailwindPrefix', () => {
       @import "skip.css";
       @import "./missing.css";
       @import "./loop.css";
-      @import url( "./nested.css" );
-      @import "./skip.css";
+      @import url("./nested.css");
     `)
     file('loop.css', '@import "./entry.css";')
     const nested = file('nested.css', '@import "tailwindcss" layer(app) prefix(tw);')
     expect(await findTailwindPrefix([entry])).toEqual({ path: nested, prefix: 'tw', layer: 'app' })
   })
 
-  it('prefers a direct unprefixed import over nested stylesheets', async () => {
-    file('inner.css', '@import "tailwindcss" prefix(inner);')
+  it('keeps an explicit prefix when a later import omits it', async () => {
+    const inner = file('inner.css', '@import "tailwindcss" prefix(inner);')
     const entry = file('direct.css', '@import "./inner.css"; @import "tailwindcss";')
-    expect(await findTailwindPrefix([entry])).toMatchObject({ path: entry, prefix: null })
+    expect(await findTailwindPrefix([entry])).toMatchObject({ path: inner, prefix: 'inner' })
+  })
+
+  it('combines cascade layers and inherits the last explicit prefix', async () => {
+    const nested = file('wrapped.css', '@import "tailwindcss" layer(inner);')
+    const entry = file('outer.css', '@import "tailwindcss" prefix(one); @import "./wrapped.css" layer(app) prefix(two);')
+    expect(await findTailwindPrefix([entry])).toEqual({ path: nested, prefix: 'two', layer: 'app.inner' })
+  })
+
+  it('does not follow non-CSS files', async () => {
+    file('secret.txt', '@import "tailwindcss" prefix(skip);')
+    expect(await findTailwindPrefix([file('skip-entry.css', '@import "./secret.txt";')])).toBeUndefined()
   })
 
   it('skips a stylesheet that only imports Tailwind CSS\'s preflight', async () => {
