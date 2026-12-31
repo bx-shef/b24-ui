@@ -217,6 +217,27 @@ describe('detectUsedComponents', () => {
     expect(await detectUsedComponents([pkgDir], 'B24', componentDir)).toContain('Chip')
   })
 
+  it('includes dist only for explicitly scanned workspace packages', async () => {
+    const dir = fixtureRoot()
+    mkdirSync(join(dir, 'dist'))
+    writeFileSync(join(dir, 'dist', 'bundle.mjs'), 'export const render = () => h(B24Chip)')
+    const project = fixtureUsing('<B24Button />')
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'workspace-lib', main: 'dist/bundle.mjs' }))
+    mkdirSync(join(project, 'node_modules'), { recursive: true })
+    symlinkSync(dir, join(project, 'node_modules/workspace-lib'), 'junction')
+    const packages = resolveExtraScanDirs(project, ['workspace-lib'])
+    const detected = await detectUsedComponents([project], 'B24', componentDir, undefined, { packages })
+    expect(detected).toContain('Chip')
+    expect(detected).toContain('Button')
+  })
+
+  it('resolves manifest components and their dependencies against the real graph', async () => {
+    const detected = await detectUsedComponents([], 'B24', componentDir, undefined, { components: ['Button', 'UnknownWidget'] })
+    expect(detected).toContain('Button')
+    expect(detected).toContain('Link')
+    expect(detected).not.toContain('UnknownWidget')
+  })
+
   it('skips files in nested node_modules and dist directories', async () => {
     const dir = fixtureUsing('<B24Button label="x" />')
     const nested = join(dir, 'packages', 'foo', 'node_modules', 'pkg')

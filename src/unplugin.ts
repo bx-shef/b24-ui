@@ -76,11 +76,6 @@ export interface Bitrix24UIOptions extends Omit<ModuleOptions, 'colorMode' | 'co
    */
   inertia?: boolean
   /**
-   * Additional packages to scan for components using Nuxt UI
-   * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/vue/#scanpackages
-   */
-  scanPackages?: string[]
-  /**
    * Root directory where the `.b24ui-nuxt` directory (generated theme templates) is created.
    * Useful for setups like `electron-vite` where `config.root` points to a sub-directory
    * (e.g. `src/renderer`) that Tailwind doesn't scan.

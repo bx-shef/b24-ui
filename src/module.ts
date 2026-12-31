@@ -115,6 +115,8 @@ export interface ModuleOptions {
    * @defaultValue true
    */
   componentDetection?: boolean | string[]
+  /** Additional packages to scan for Bitrix24 UI components, including their built output. */
+  scanPackages?: string[]
   experimental?: {
     /** @deprecated Use componentDetection */
     componentDetection?: boolean | string[]

@@ -9,7 +9,7 @@ import type { Nuxt, NuxtApp, NuxtPage, NuxtTemplate, NuxtTypeTemplate } from '@n
 import type { Resolver } from '@nuxt/kit'
 import type { ModuleOptions } from './module'
 import { applyDefaultVariants, applyPrefixToObject, applyUnstyled, getThemeClasses } from './utils/theme'
-import { COMPONENT_DETECTION_EXTENSIONS, componentDetection, detectUsedComponents } from './utils/components'
+import { COMPONENT_DETECTION_EXTENSIONS, componentDetection, detectUsedComponents, resolveExtraScanDirs } from './utils/components'
 import * as theme from './runtime/theme'
 import * as themeProse from './runtime/theme/prose'
 import * as themeContent from './runtime/theme/content'
@@ -71,6 +71,13 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
   // A build-time transformation needs its own scan target. In particular,
   // scanning the whole package would defeat component detection and unstyled.
   const detection = componentDetection(options)
+  const packageDirs = detection && nuxt ? resolveExtraScanDirs(nuxt.options.rootDir, options.scanPackages) : []
+  // Nuxt's watcher only sees its own layers unless a workspace is registered.
+  if (nuxt?.options.dev) {
+    for (const dir of packageDirs) {
+      if (!dir.includes('/node_modules/') && !nuxt.options.watch.includes(dir)) nuxt.options.watch.push(dir)
+    }
+  }
   const staticThemes = !options.theme?.unstyled
     && !(options.tailwindPrefix ?? options.theme?.prefix) && !options.theme?.defaultVariants?.color && !options.theme?.defaultVariants?.size
 
@@ -212,11 +219,19 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     if (detection && nuxt && resolve && layers.length) {
       const content = hasProse ? getLayerDirectories(nuxt).map(layer => join(layer.root, 'content')).filter(dir => existsSync(dir)) : []
       const pages = (list: NuxtPage[] = []): string[] => list.flatMap(page => [page.file, ...pages(page.children)]).filter((file): file is string => !!file)
-      const files = [...(app?.components ?? []).map(component => component.filePath), ...pages(app?.pages)]
-        .filter(file => !file.startsWith(runtimeDir!) && !layers.some(layer => file.startsWith(layer)))
+      // addLayout can point at a generated copy of a module's layout.
+      const layouts = Object.values(app?.layouts ?? {}).map(layout => layout.file.startsWith('#build/')
+        ? app?.templates?.find(template => template.filename === layout.file.slice('#build/'.length))?.src
+        : layout.file)
+      const files = [...(app?.components ?? []).map(component => component.filePath), ...pages(app?.pages), ...layouts]
+        .filter((file): file is string => !!file && !file.startsWith(runtimeDir!) && !layers.some(layer => file.startsWith(layer)))
+      const manifest = app?.templates?.find(template => template.filename === 'content/manifest.ts')?.options?.manifest?.components
+      const components = Array.isArray(manifest)
+        ? manifest.filter(name => typeof name === 'string' && name.startsWith('B24')).map(name => name.slice(3))
+        : []
       externalFiles = new Set(files)
       detected = await detectUsedComponents([...layers, ...content], 'B24', resolve('./runtime/components'),
-        Array.isArray(detection) ? detection : undefined, { prose: hasProse, files })
+        Array.isArray(detection) ? detection : undefined, { prose: hasProse, files, packages: packageDirs, components })
       const added = [...(detected ?? [])].filter(name => !previousDetectedComponents?.has(name))
       if (added.length) logger.success(`Bitrix24 UI detected ${added.length} components`)
       previousDetectedComponents = detected
@@ -267,7 +282,11 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     // With component detection, the sources depend on the contents of the layer files
     // `detectUsedComponents` scans. Otherwise only on options and which layers exist.
     dependsOn: detection && nuxt
-      ? ({ path }) => COMPONENT_DETECTION_WATCH_RE.test(path) && (externalFiles.has(path) || getLayerDirectories(nuxt).some(layer => path.startsWith(layer.app) || (hasProse && path.startsWith(join(layer.root, 'content') + '/'))))
+      ? ({ path }) => COMPONENT_DETECTION_WATCH_RE.test(path) && (
+          externalFiles.has(path)
+          || packageDirs.some(dir => path.startsWith(dir + '/'))
+          || getLayerDirectories(nuxt).some(layer => path.startsWith(layer.app) || (hasProse && path.startsWith(join(layer.root, 'content') + '/')))
+        )
       : [],
     getContents: ({ app }) => generateSources(app)
   })
