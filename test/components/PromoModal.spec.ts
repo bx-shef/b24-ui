@@ -249,6 +249,7 @@ describe('PromoModal', () => {
         attachTo: document.body
       })
       const panel = wrapper.getComponent(Drawer)
+      expect(wrapper.get('[role="dialog"]').classes()).toContain('after:hidden')
       expect(panel.props()).toMatchObject({
         open: true, close: true, direction: 'bottom', overlay: true, overlayBlur: 'on',
         handleOnly: true, handle: true, closeThreshold: 0.6, dismissible: true
