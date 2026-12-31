@@ -19,7 +19,8 @@ describe('component detection in the Vite dev server', { timeout: 20000 }, () =>
     const { resolve: { alias } } = await plugin.vite.config({ root }, { command: 'serve' })
     const uiCss = alias['#build/b24ui.css']
     expect(readFileSync(uiCss, 'utf8')).toContain('@source ' + JSON.stringify(join(runtimeDir, 'theme')))
-    expect(readFileSync(uiCss, 'utf8')).not.toContain('calendar')
+    expect(readFileSync(uiCss, 'utf8')).toMatch(/--b24ui-themes:[^;]*\bcalendar\b/)
+    expect(readFileSync(uiCss, 'utf8')).not.toMatch(/--b24ui-detected:[^;]*\bcalendar\b/)
 
     const watcher = Object.assign(new EventEmitter(), { emit: vi.fn(EventEmitter.prototype.emit), add: vi.fn() })
     const server = { config: { root }, watcher, httpServer: new EventEmitter() }
@@ -29,15 +30,16 @@ describe('component detection in the Vite dev server', { timeout: 20000 }, () =>
     writeFileSync(file, '<template><B24Calendar /></template>\n')
     watcher.emit('all', 'add', file)
 
-    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toContain('calendar'), { timeout: 5000 })
+    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toMatch(/--b24ui-detected:[^;]*\bcalendar\b/), { timeout: 5000 })
     // Vite doesn't watch `node_modules`, so the plugin reports the change itself
     expect(watcher.emit).toHaveBeenCalledWith('change', uiCss)
     // And again for the next one
+    expect(readFileSync(uiCss, 'utf8')).not.toMatch(/--b24ui-detected:[^;]*\bcarousel\b/)
     const next = join(root, 'Next.vue')
     writeFileSync(next, '<template><B24Carousel /></template>\n')
     watcher.emit('all', 'add', next)
 
-    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toContain('carousel'), { timeout: 5000 })
+    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toMatch(/--b24ui-detected:[^;]*\bcarousel\b/), { timeout: 5000 })
     server.httpServer.emit('close')
     expect(watcher.listenerCount('all')).toBe(0)
   })

@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "d62558377155bc117141d0a628453f8c01ca5fd0",
+  "cursor": "fa51e419ae391884f6a3fb2d531c6962e5459a58",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4962,10 +4962,16 @@
       "summary": "fix(module): обнаруживать компоненты в пакетах, макетах и Nuxt Content"
     },
     "d62558377155bc117141d0a628453f8c01ca5fd0": {
+      "pr": 881,
+      "b24ui_sha": "bef2b6eb9abd3773fab82535427f387f68d5d681",
+      "decision": "port",
+      "summary": "fix(Tabs): использовать слот indicator до измерения вкладки"
+    },
+    "fa51e419ae391884f6a3fb2d531c6962e5459a58": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "fix(Tabs): использовать слот indicator до измерения вкладки"
+      "summary": "fix(module): предупреждать только о пропущенных темах библиотеки"
     }
   }
 }
