@@ -47,9 +47,9 @@ it('links filter sources to the current main branch', () => {
 
 it('links the integration guide and FilterPanel to the published CRM recipe', () => {
   const sdk = 'https://b24-js-sdk.bx-shef.by/docs/examples/crm-filter-ui'
-  const integration = page('filter').split('{#integration}')[1]
-  expect(integration).toContain('](/docs/components/filter-panel/#sdk)')
-  expect(integration).toContain(`](${sdk})`)
+  const rows = page('filter').split('{#integration}')[1]!.split('\n').filter(line => line.startsWith('|'))
+  expect(rows.some(row => row.includes('](/docs/components/filter-panel/#sdk)'))).toBe(true)
+  expect(rows.some(row => row.includes(`](${sdk})`))).toBe(true)
   expect(page('filter-panel')).toContain(`](${sdk})`)
 })
 
