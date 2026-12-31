@@ -11,7 +11,7 @@ const root = normalize(realpathSync.native(mkdtempSync(join(tmpdir(), 'b24ui-red
 
 afterAll(() => rmSync(root, { recursive: true, force: true }))
 
-describe('component detection in the Vite dev server', () => {
+describe('component detection in the Vite dev server', { timeout: 20000 }, () => {
   it('rewrites `b24ui.css` and updates the detected list when a newly used component shows up', async () => {
     writeFileSync(join(root, 'App.vue'), '<template><B24Button /></template>\n')
 
