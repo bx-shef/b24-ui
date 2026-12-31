@@ -11,7 +11,8 @@ it('only schedules missing names and tolerates a partially disposed window', () 
   names = 'input'
   warnUndetected('input', root)
   expect(setTimeout).not.toHaveBeenCalled()
-  warnUndetected('calendar', root)
+  // A mount before CSS arrived must not suppress a later diagnostic.
+  warnUndetected('button', root)
   expect(setTimeout).toHaveBeenCalledOnce()
   Reflect.deleteProperty(view, 'getComputedStyle')
   expect(() => setTimeout.mock.calls[0]![0]()).not.toThrow()
