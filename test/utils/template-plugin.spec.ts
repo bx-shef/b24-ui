@@ -34,11 +34,12 @@ describe('component detection in the Vite dev server', { timeout: 20000 }, () =>
     // Vite doesn't watch `node_modules`, so the plugin reports the change itself
     expect(watcher.emit).toHaveBeenCalledWith('change', uiCss)
     // And again for the next one
+    expect(readFileSync(uiCss, 'utf8')).not.toMatch(/--b24ui-detected:[^;]*\bcarousel\b/)
     const next = join(root, 'Next.vue')
     writeFileSync(next, '<template><B24Carousel /></template>\n')
     watcher.emit('all', 'add', next)
 
-    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toContain('carousel'), { timeout: 5000 })
+    await vi.waitFor(() => expect(readFileSync(uiCss, 'utf8')).toMatch(/--b24ui-detected:[^;]*\bcarousel\b/), { timeout: 5000 })
     server.httpServer.emit('close')
     expect(watcher.listenerCount('all')).toBe(0)
   })
