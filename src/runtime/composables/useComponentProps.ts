@@ -67,6 +67,19 @@ export function useThemeConfig() {
  */
 export { provideThemeContext }
 
+const checked = new Set<string>()
+
+function warnUndetected(name: string) {
+  if (checked.has(name)) return
+  checked.add(name)
+  // Allow the watcher to refresh CSS before reporting a new component.
+  setTimeout(() => {
+    const names = getComputedStyle(document.documentElement).getPropertyValue('--b24ui-detected').trim()
+    if (!names || names.split(/\s+/).includes(name)) return
+    console.warn(`[Bitrix24 UI] Add dynamically resolved components to componentDetection: ['${name[0]!.toUpperCase() + name.slice(1)}']`)
+  }, 1000)
+}
+
 const propNameCache = new Map<string, [string, string]>()
 
 function propNames(prop: string): [string, string] {
@@ -141,6 +154,7 @@ export function useComponentProps<T extends object>(name: string, props: T, them
   const { defaults } = injectThemeContext()
   const appConfig = useThemeConfig() as { b24ui?: Record<string, any> }
   const isNested = name.includes('.')
+  if (import.meta.dev && import.meta.client && theme && !isNested) warnUndetected(name)
 
   return new Proxy(props, {
     get(target, prop, receiver) {

@@ -16,30 +16,60 @@ import { resolvePathSync } from 'mlly'
  * an extension in one and not the other means a file that changes the answer
  * never triggers a refresh, which produces no error and no signal.
  */
-export const COMPONENT_DETECTION_EXTENSIONS = ['vue', 'ts', 'mts', 'js', 'mjs', 'cjs', 'tsx', 'jsx'] as const
+export const COMPONENT_DETECTION_EXTENSIONS = ['vue', 'ts', 'mts', 'js', 'mjs', 'cjs', 'tsx', 'jsx', 'md', 'html'] as const
 
 /**
  * Pattern to match:
  * - <B24Button in templates
  * - <b24-button in templates (kebab-case, mandatory for in-DOM templates)
- * - b24-button at the start of a line, after `: ` or inside `#[...]` (Pug templates)
  * - B24Button in script (imports, usage)
  * - <LazyB24Button / <lazy-b24-button (lazy components)
  * - LazyB24Button in script
+ * - 'b24-button' as a whole string, like `resolveComponent('b24-button')`
+ * - b24-button in Pug templates, with `pug`: at the start of a line, after `: `
+ *   (block expansion) or in `#[...]` (tag interpolation). Only for `.vue` files,
+ *   where Pug templates live: in Markdown or scripts those positions would match
+ *   indented code and comments.
  *
- * The kebab form only matches in tag position: bare kebab identifiers in
- * scripts and prose would match far too much ordinary text.
- *
- * The prefix is escaped even though this fork's is the literal `B24` and not a
- * user-facing option (upstream's `prefix` is configurable). Keeping the escape
- * costs nothing and keeps the function identical to the one it is ported from.
+ * The kebab form only matches in tag position or as a whole string: bare kebab
+ * identifiers in scripts and prose would match far too much ordinary text.
  */
-function createComponentPattern(prefix: string): RegExp {
+function createComponentPattern(prefix: string, pug = false): RegExp {
+  // The prefix is user-configured, so it can carry regex metacharacters.
   const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const kebabPrefix = kebabCase(prefix).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-  return new RegExp(`<(?:Lazy)?${escapedPrefix}([A-Z][a-zA-Z]+)|(?:<|#\\[|^[ \\t]*|:[ \\t]+)(?:lazy-)?${kebabPrefix}-([a-z][a-z0-9-]*)|\\b(?:Lazy)?${escapedPrefix}([A-Z][a-zA-Z]+)\\b`, 'gm')
+  const kebabStart = pug ? `(?:<|['"\`]|#\\[|^[ \\t]*|:[ \\t]+)` : `(?:<|['"\`])`
+  const kebabEnd = pug ? `(?=[\\s/>'"\`(.#:\\]]|$)` : `(?=[\\s/>'"\`])`
+
+  return new RegExp(`<(?:Lazy)?${escapedPrefix}([A-Z][a-zA-Z]+)|${kebabStart}(?:lazy-)?${kebabPrefix}-([a-z][a-z0-9-]*)${kebabEnd}|\\b(?:Lazy)?${escapedPrefix}([A-Z][a-zA-Z]+)\\b`, 'gm')
 }
+
+/**
+ * Pattern to match the MDC syntax of Markdown content, block and inline:
+ * `::b24-callout`, `:b24-badge{label="New"}`. Nuxt Content resolves these to the
+ * prefixed component.
+ */
+function createMdcPattern(prefix: string): RegExp {
+  const kebabPrefix = kebabCase(prefix).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+  return new RegExp(`(?<![\\w-]):+${kebabPrefix}-([a-z][a-z0-9-]*)`, 'g')
+}
+
+/**
+ * Pattern to match a component imported from its file, for apps that don't
+ * register them: `import Button from '@bxshefby/b24ui-nuxt/components/Button.vue'`, or
+ * `#b24ui/components/prose/Callout.vue` in Nuxt, subdirectories included
+ * (`color-mode/ColorModeButton.vue`, `prose/callout/Note.vue`).
+ */
+const IMPORT_PATTERN = /(?:@bxshefby\/b24ui-nuxt|#b24ui)\/(?:runtime\/)?components\/(prose\/)?(?:[a-z-]+\/)*([A-Z]\w+)\.vue/g
+
+/**
+ * Pattern to match a theme imported to style a component of the app's own:
+ * `import theme from '#build/b24ui/button'`, `#b24ui/theme/button` or
+ * `@bxshefby/b24ui-nuxt/runtime/theme/button`.
+ */
+const THEME_IMPORT_PATTERN = /(?:#build\/b24ui|(?:@bxshefby\/b24ui-nuxt|#b24ui)\/(?:runtime\/)?theme)\/(prose\/)?(?:content\/)?([a-z][a-z0-9-]*)(?![\w-])/g
 
 /**
  * The component name a pattern match refers to, normalised to prefix-less
@@ -56,8 +86,9 @@ function getMatchedComponent(match: RegExpMatchArray): string | undefined {
 /**
  * Build a dependency graph of components by scanning their source files.
  *
- * b24ui's own components always reference each other with the `B24` prefix, so
- * the graph pattern is fixed and does not follow the scan prefix.
+ * Bitrix24 UI's own components always reference each other with the `U` prefix,
+ * regardless of the user-configured prefix, so the graph pattern is fixed. The
+ * user prefix only applies to the app scan in `detectUsedComponents`.
  */
 async function buildComponentDependencyGraph(componentDir: string): Promise<Map<string, Set<string>>> {
   const dependencyGraph = new Map<string, Set<string>>()
@@ -66,21 +97,22 @@ async function buildComponentDependencyGraph(componentDir: string): Promise<Map<
   const componentFiles = globSync(['**/*.vue'], {
     cwd: componentDir,
     absolute: true,
-    // Prose components share file basenames with eight regular components
-    // (`prose/Tabs.vue` vs `Tabs.vue`), and the graph is keyed by basename:
-    // letting them in overwrites the regular component's dependency set. They
-    // don't need nodes anyway, they are never used with the `B24` prefix.
+    // Prose components share file basenames with nine regular components
+    // (`prose/Tabs.vue` vs `Tabs.vue`), so they get their own `Prose` keys below
     ignore: ['prose/**']
   })
+  const proseFiles = globSync(['prose/**/*.vue'], { cwd: componentDir, absolute: true })
 
-  // The pattern also matches ordinary identifiers, so an edge only counts when
-  // it points at a real component file.
-  const componentNames = new Set(componentFiles.map(file => pascalCase(file.split('/').pop()!.replace('.vue', ''))))
+  const nameOf = (file: string) => pascalCase(file.split('/').pop()!.replace('.vue', ''))
 
-  for (const componentFile of componentFiles) {
+  // The pattern also matches ordinary identifiers (`URL` -> `RL`), so an edge
+  // only counts when it points at a real component file.
+  const componentNames = new Set(componentFiles.map(nameOf))
+
+  for (const componentFile of [...componentFiles, ...proseFiles]) {
     try {
       const content = await readFile(componentFile, 'utf-8')
-      const componentName = pascalCase(componentFile.split('/').pop()!.replace('.vue', ''))
+      const componentName = proseFiles.includes(componentFile) ? `Prose${nameOf(componentFile)}` : nameOf(componentFile)
       const dependencies = new Set<string>()
 
       const matches = content.matchAll(componentPattern)
@@ -174,9 +206,18 @@ export async function detectUsedComponents(
   dirs: string[],
   prefix: string,
   componentDir: string,
-  includeComponents?: string[]
+  includeComponents?: string[],
+  { prose = false, files = [] }: {
+    /** Prose components render from Markdown, which can't be traced, so what they render is always included. */
+    prose?: boolean
+    /** Files to scan besides the dirs, like components registered from elsewhere. */
+    files?: string[]
+  } = {}
 ): Promise<Set<string> | undefined> {
   const detectedComponents = new Set<string>()
+  // Theme files by path (`page-cta`, `prose/callout`), matched to a component
+  // once the graph is built, since their kebab-case name loses acronyms (`PageCTA`)
+  const themeImports = new Set<string>()
 
   // Add manually specified components
   if (includeComponents && includeComponents.length > 0) {
@@ -186,6 +227,28 @@ export async function detectUsedComponents(
   }
 
   const componentPattern = createComponentPattern(prefix)
+  const vuePattern = createComponentPattern(prefix, true)
+  const mdcPattern = createMdcPattern(prefix)
+
+  const scan = (file: string, content: string) => {
+    for (const match of content.matchAll(file.endsWith('.vue') ? vuePattern : componentPattern)) {
+      const componentName = getMatchedComponent(match)
+      if (componentName) {
+        detectedComponents.add(componentName)
+      }
+    }
+    for (const match of content.matchAll(IMPORT_PATTERN)) {
+      detectedComponents.add(match[1] ? `Prose${match[2]}` : match[2]!)
+    }
+    for (const match of content.matchAll(THEME_IMPORT_PATTERN)) {
+      themeImports.add(`${match[1] ?? ''}${match[2]}`)
+    }
+    if (file.endsWith('.md')) {
+      for (const match of content.matchAll(mdcPattern)) {
+        detectedComponents.add(pascalCase(match[1]!))
+      }
+    }
+  }
 
   // Scan all source files for component usage across all layers
   for (const dir of dirs) {
@@ -207,34 +270,43 @@ export async function detectUsedComponents(
 
     for (const file of appFiles) {
       try {
-        const filePath = join(dir, file)
-        const content = await readFile(filePath, 'utf-8')
-        const matches = content.matchAll(componentPattern)
-
-        for (const match of matches) {
-          const componentName = getMatchedComponent(match)
-          if (componentName) {
-            detectedComponents.add(componentName)
-          }
-        }
+        scan(file, await readFile(join(dir, file), 'utf-8'))
       } catch {
         // Ignore files that can't be read
       }
     }
   }
 
-  if (detectedComponents.size === 0) {
+  for (const file of files) {
+    try {
+      scan(file, await readFile(file, 'utf-8'))
+    } catch {
+      // Ignore files that can't be read
+    }
+  }
+
+  // Nothing found in the app keeps every theme, prose or not
+  if (detectedComponents.size === 0 && themeImports.size === 0) {
     return undefined
   }
 
   // Build dependency graph of components
   const dependencyGraph = await buildComponentDependencyGraph(componentDir)
 
-  // The pattern also matches ordinary identifiers, and `includeComponents`
-  // names arrive unvalidated: filter against the real component files so junk
-  // can't defeat the include-everything fallback below (blanking every theme in
-  // the Vue integration), and so a typo in `componentDetection: [...]` surfaces
-  // instead of silently doing nothing.
+  const byThemeFile = new Map([...dependencyGraph.keys()].map(name => [name.startsWith('Prose') ? `prose/${kebabCase(name.slice('Prose'.length))}` : kebabCase(name), name]))
+  for (const file of themeImports) {
+    const component = byThemeFile.get(file)
+    if (component) {
+      detectedComponents.add(component)
+    }
+  }
+
+  // The pattern also matches ordinary identifiers (`URL` -> `RL`, `UUID` ->
+  // `UID`), and `includeComponents` names arrive unvalidated: filter against
+  // the real component files so junk can't defeat the include-everything
+  // fallback below (blanking every theme in the Vue integration), and so a
+  // typo in `componentDetection: [...]` surfaces instead of silently doing
+  // nothing.
   const unknownComponents = includeComponents?.filter(component => !dependencyGraph.has(component))
   if (unknownComponents?.length) {
     consola.warn(`Bitrix24 UI \`componentDetection\` includes unknown components: ${unknownComponents.join(', ')}`)
@@ -246,10 +318,29 @@ export async function detectUsedComponents(
   }
 
   // Resolve all dependencies for detected components
+  if (prose) {
+    for (const component of dependencyGraph.keys()) {
+      if (component.startsWith('Prose')) {
+        validComponents.push(component)
+      }
+    }
+  }
+
   const allComponents = new Set<string>()
   for (const component of validComponents) {
     resolveComponentDependencies(component, dependencyGraph, allComponents)
   }
 
+  // The prose nodes only exist to reach what they render, their themes come as a whole
+  for (const component of allComponents) {
+    if (component.startsWith('Prose')) {
+      allComponents.delete(component)
+    }
+  }
+
   return allComponents
+}
+
+export function componentDetection(options: { componentDetection?: boolean | string[], experimental?: { componentDetection?: boolean | string[] } }) {
+  return options.componentDetection ?? options.experimental?.componentDetection ?? true
 }

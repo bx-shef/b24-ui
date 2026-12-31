@@ -323,3 +323,14 @@ function docsClaims(): Array<{ file: string, name: string }> {
       .flatMap(match => [...match[1]!.matchAll(/'([^']+)'/g)].map(name => ({ file, name: name[1]! })))
   })
 }
+
+it('includes Markdown, HTML, imported themes and components outside the app', async () => {
+  const dir = fixtureUsing('<B24Button />')
+  writeFileSync(join(dir, 'page.md'), '::b24-carousel\n::')
+  writeFileSync(join(dir, 'index.html'), '<b24-calendar></b24-calendar>')
+  writeFileSync(join(dir, 'theme.ts'), 'import theme from \'#build/b24ui/table\'')
+  const page = join(fixtureRoot(), 'Other.vue')
+  writeFileSync(page, 'import Date from \'@bxshefby/b24ui-nuxt/components/InputDate.vue\'')
+  const found = await detectUsedComponents([dir], 'B24', componentDir, [], { files: [page] })
+  for (const name of ['Button', 'Carousel', 'Calendar', 'Table', 'InputDate']) expect(found).toContain(name)
+})

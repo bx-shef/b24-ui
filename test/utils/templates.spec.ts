@@ -95,7 +95,7 @@ function recompiledOn(templates: NuxtTemplate[], nuxt: Nuxt, path: string) {
 describe('regeneration on file changes', () => {
   it('recompiles no template without component detection', () => {
     const nuxt = createNuxt()
-    const templates = runWithNuxtContext(nuxt, () => getTemplates({} as ModuleOptions, nuxt, () => '/b24ui/runtime/components'))
+    const templates = runWithNuxtContext(nuxt, () => getTemplates({ componentDetection: false } as ModuleOptions, nuxt, () => '/b24ui/runtime/components'))
 
     expect(recompiledOn(templates, nuxt, '/app/app/pages/index.vue')).toEqual([])
   })
@@ -194,10 +194,27 @@ describe('packaged Air themes', () => {
     }
   })
 
-  it.each([{ tailwindPrefix: 'tw' }, { theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }, { experimental: { componentDetection: true } }])('retains the transformed theme for %o', async (options) => {
+  it.each([{ tailwindPrefix: 'tw' }, { theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }])('retains the transformed theme for %o', async (options) => {
     const templates = getTemplates(options as ModuleOptions, undefined, undefined, { runtimeDir: '/pkg/runtime' })
     const contents = (name: string) => templates.find(t => t.filename === name)!.getContents!({} as any)
     expect(await contents('b24ui/button.ts')).toContain('leadingAvatar')
     expect(await contents(CSS_TEMPLATE_FILENAME)).not.toContain('/pkg/runtime/theme')
+  })
+})
+
+describe('Air component detection', () => {
+  it('narrows CSS by default without stripping runtime themes and respects opt-out', async () => {
+    const runtimeDir = join(process.cwd(), 'src/runtime')
+    const vue = { runtimeDir, detectedComponents: new Set(['Button']) }
+    const css = async (options: ModuleOptions) => {
+      const templates = getTemplates(options, undefined, undefined, vue)
+      expect(await templates.find(t => t.filename === 'b24ui/calendar.ts')!.getContents!({} as any)).toContain('/theme/calendar')
+      return templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({} as any)
+    }
+    const detected = await css({})
+    expect(detected).toContain('--style-filled-success')
+    expect(detected).not.toContain('grid-cols-7')
+    expect(await css({ experimental: { componentDetection: false } })).toContain('@source "./b24ui";')
+    expect(await css({ componentDetection: true, experimental: { componentDetection: false } })).toEqual(detected)
   })
 })

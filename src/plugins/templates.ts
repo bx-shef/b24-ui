@@ -4,17 +4,18 @@ import { consola } from 'consola'
 import type { UnpluginOptions } from 'unplugin'
 import type { Bitrix24UIOptions } from '../unplugin'
 import { getTemplates } from '../templates'
-import { detectUsedComponents, resolveExtraScanDirs } from '../utils/components'
+import { componentDetection, detectUsedComponents, resolveExtraScanDirs } from '../utils/components'
 
 /**
  * This plugin is responsible for getting the generated virtual templates and
  * making them available to the Vue build.
  */
 export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?: string, runtimeDir?: string) {
+  const detection = componentDetection(options)
   // `detectedComponents` is assigned in the `vite.config` hook (below), before
-  // any template's `getContents` runs — so `experimental.componentDetection`
-  // can blank the theme of unused components (see `getTemplates`).
-  const vue: { detectedComponents?: Set<string>, runtimeDir?: string } = { runtimeDir }
+  // any template's `getContents` runs — so `componentDetection`
+  // can narrow CSS to the themes in use (see `getTemplates`).
+  const vue: { detectedComponents?: Set<string>, dev?: boolean, runtimeDir?: string } = { runtimeDir }
   const templates = getTemplates(options, undefined, undefined, vue)
   const templateKeys = new Set(templates.map(t => `#build/${t.filename}`))
 
@@ -59,7 +60,8 @@ export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?
     name: 'bitrix24:b24ui:templates',
     enforce: 'pre',
     vite: {
-      async config(config) {
+      async config(config, env) {
+        vue.dev = env?.command === 'serve'
         // `config.root` is not resolved yet when `config` hooks run, so a
         // CLI-provided root (e.g. `vite some/dir`) can still be relative here.
         // Alias targets must be absolute: Vite 8 warns on relative targets and
@@ -69,7 +71,7 @@ export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?
         // when `config.root` points to a sub-directory Tailwind doesn't scan.
         const root = path.resolve(options.root || config.root || '.')
 
-        if (options.experimental?.componentDetection && componentDir) {
+        if (detection && componentDir) {
           // `scanPackages` packages resolve b24ui components from `node_modules`
           // and user component dirs can sit outside the root: detection has to
           // scan both or their components lose their theme CSS.
@@ -78,7 +80,8 @@ export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?
             [root, ...dirs],
             'B24',
             componentDir,
-            Array.isArray(options.experimental.componentDetection) ? options.experimental.componentDetection : undefined
+            Array.isArray(detection) ? detection : undefined,
+            { prose: options.prose !== false && !!(options.prose || options.mdc) }
           )
 
           if (vue.detectedComponents?.size) {

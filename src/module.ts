@@ -111,18 +111,12 @@ export interface ModuleOptions {
   tokens?: 'full' | 'components'
 
   /**
-   * Experimental features
+   * Detect used components and optionally include dynamic names. Set false for all themes.
+   * @defaultValue true
    */
+  componentDetection?: boolean | string[]
   experimental?: {
-    /**
-     * Enable automatic component detection for tree-shaking
-     * Only generates theme files for components actually used in your app
-     * - `true`: Enable automatic detection
-     * - `string[]`: Enable detection and include additional components (useful for dynamic components)
-     * @defaultValue false
-     * @example true
-     * @example ['Modal', 'DropdownMenu']
-     */
+    /** @deprecated Use componentDetection */
     componentDetection?: boolean | string[]
   }
 }
