@@ -69,7 +69,7 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
  * Older browsers keep the active trigger's pseudo-element from tabs.ts. */
 @supports not ((anchor-scope: --b24-tab) and (width: anchor-size(width))) {
   [data-b24-tabs-anchor] {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -89,7 +89,7 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
 
     &:has(> [data-slot="indicator"]) > [data-b24-tabs-anchor],
     &:not(:has(> [data-slot="trigger"][data-state="active"])) > [data-b24-tabs-anchor] {
-      display: none;
+      display: none !important;
     }
 
     &[aria-orientation="horizontal"] > [data-b24-tabs-anchor] {
