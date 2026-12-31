@@ -6,8 +6,13 @@ import { findTailwindPrefix, getTailwindPrefix } from '../../src/utils/tailwind'
 
 describe('getTailwindPrefix', () => {
   it.each([
+    [`@import "tailwindcss"; .docs::before { content: '@import "tailwindcss" prefix(tw);'; }`, null],
+    ['@import "tailwindcss" supports(--content: prefix(tw));', null],
+    ['@import "tailwindcss" prefix(a1);', null],
+    ['@import "tailwindcss" prefix( ui );', null],
+    ['@import "tailwindcss" source("./a;b") prefix(tw);', 'tw'],
     ['@import "tailwindcss" prefix(tw);', 'tw'],
-    ['@import \'tailwindcss\' source(none) prefix( ui );', 'ui'],
+    ['@import \'tailwindcss\' source(none) prefix(ui);', 'ui'],
     ['@import "tailwindcss/theme.css" layer(theme) prefix(tw);\n@import "tailwindcss/utilities.css" layer(utilities);', 'tw'],
     ['@import "tailwindcss/utilities.css" layer(utilities);\n@import "tailwindcss/theme.css" layer(theme) prefix(tw);', 'tw'],
     ['@import "tailwindcss/theme.css" layer(theme);\n@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);', null],

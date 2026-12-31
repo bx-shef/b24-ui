@@ -1,31 +1,53 @@
 import { readFile } from 'node:fs/promises'
 
-const COMMENT = /\/\*[\s\S]*?\*\//g
-const IMPORT = /@import\s+(?:url\(\s*)?["']([^"']+)["']\s*\)?([^;]*)/g
-// `prefix(...)` is an option of the theme, so it only applies on the imports that
-// bring it: the whole of Tailwind CSS or `theme.css`, not `utilities.css`
+// Consume strings and comments as whole tokens. Only top-level imports can
+// configure Tailwind, and prefix(...) in a supports() condition is not an option.
+const TOKEN = /\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\\[\s\S]|[{}();]|[^\s{}();"'\\/]+|\//g
 const THEME = /^tailwindcss(?:\/(?:index|theme)(?:\.css)?)?$/
-const PREFIX = /\bprefix\(\s*([\w-]+)\s*\)/
 
-/**
- * The prefix a stylesheet gives Tailwind CSS, `@import "tailwindcss" prefix(tw)`.
- * A layered import carries it on `tailwindcss/theme.css`, where Tailwind CSS reads it.
- * @param css - The stylesheet source
- * @returns The prefix, `null` when Tailwind CSS's theme is imported without one, `undefined` when it isn't imported
- */
-export function getTailwindPrefix(css: string): string | null | undefined {
-  let imported = false
-  for (const [, specifier, params] of css.replace(COMMENT, '').matchAll(IMPORT)) {
-    // Only an import that brings the theme decides the prefix: one of just
-    // `preflight.css` or `utilities.css` leaves it to another stylesheet
-    if (!THEME.test(specifier!)) {
+function * imports(css: string) {
+  let depth = 0
+  let statement: string[] = []
+  let group = ''
+  let parentheses = 0
+  let end = 0
+  for (const match of css.matchAll(TOKEN)) {
+    const token = match[0]
+    const gap = match.index! > end
+    end = match.index! + token.length
+    if (token.startsWith('/*')) continue
+    if (token === '{') depth++
+    if (token === '}') {
+      depth--
+      statement = []
       continue
     }
-    imported = true
-    const prefix = params!.match(PREFIX)?.[1]
-    if (prefix) {
-      return prefix
+    if (depth) continue
+    if (token === '(') {
+      if (!parentheses) group = gap ? '' : statement.pop() ?? ''
+      parentheses++
     }
+    if (parentheses) {
+      group += gap ? ' ' + token : token
+      if (token === ')' && --parentheses === 0) statement.push(group)
+    } else if (token === ';') {
+      if (statement[0] === '@import') yield statement.slice(1)
+      statement = []
+    } else {
+      statement.push(token)
+    }
+  }
+  if (statement[0] === '@import') yield statement.slice(1)
+}
+
+export function getTailwindPrefix(css: string): string | null | undefined {
+  let imported = false
+  for (const [source, ...params] of imports(css)) {
+    const specifier = source?.match(/^(?:url\()?["']([^"']+)["']\)?$/)?.[1]
+    if (!specifier || !THEME.test(specifier)) continue
+    imported = true
+    const prefix = params.find(param => /^prefix\([a-z]+\)$/.test(param))
+    if (prefix) return prefix.slice(7, -1)
   }
   return imported ? null : undefined
 }
