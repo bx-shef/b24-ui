@@ -513,3 +513,4 @@ body {background:#f2f1fa}
 .old .oldrow{padding:14px 12px}
 @media(max-width:760px){.fox{display:none}}
 .scene .compact .ui-btn [data-slot="leadingIcon"]{color:inherit}
+.scene .compact .ui-btn.attach-shot{background:#ede9ff!important;color:#5536ac!important}

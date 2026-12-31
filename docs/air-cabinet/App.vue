@@ -278,6 +278,7 @@ const target = ref('')
               <input ref="upload" type="file" accept="image/*" hidden @change="file" />
               <B24Button
                 icon="i-bx24-main-attach"
+                class="attach-shot"
                 color="air-secondary"
                 :label="attachment || 'Прикрепить скриншот'"
                 @click="$refs.upload.click()"
