@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { FieldSchema, FilterSnapshot } from '@bxshefby/b24ui-nuxt'
+
+const rights = { filterable: true, displayable: true, sortable: false, editable: false }
+const amount: FieldSchema = {
+  key: 'deal.amount', name: 'amount', title: 'Сумма от', type: 'integer',
+  multiple: false, operators: ['>='], validation: { min: 0 }, capabilities: rights, permissions: rights
+}
+const fields = [amount]
+const defaults: FilterSnapshot = {
+  applied: { logic: 'and', conditions: [] }, visibleFields: [amount.key], summary: { tokens: [] }
+}
+const current = ref(defaults)
+const deals = [
+  { title: 'Аудит сайта', amount: 0 },
+  { title: 'Настройка CRM', amount: 1200 },
+  { title: 'Обучение CRM', amount: 500 }
+]
+const columns = [{ accessorKey: 'title', header: 'Название' }, { accessorKey: 'amount', header: 'Сумма, BYN' }]
+const rows = computed(() => {
+  const text = current.value.search?.trim().toLowerCase() ?? ''
+  return deals.filter(row => row.title.toLowerCase().includes(text)
+    && current.value.applied.conditions.every(condition =>
+      'field' in condition && condition.field === amount.key && condition.operator === '>='
+      && typeof condition.value === 'number' && row.amount >= condition.value))
+})
+</script>
+
+<template>
+  <div class="w-full min-w-0 space-y-3 p-3">
+    <B24FilterPanel :model-value="current" :defaults="defaults" :fields="fields" @apply="current = $event">
+      <template #field="{ field, condition, update, invalid }">
+        <B24FilterField :field="field" :model-value="condition" @update:model-value="update" @invalid="invalid" />
+      </template>
+    </B24FilterPanel>
+    <p role="status">
+      Найдено сделок — {{ rows.length }}
+    </p>
+    <B24Table :data="rows" :columns="columns" />
+  </div>
+</template>
