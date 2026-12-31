@@ -590,8 +590,8 @@ export async function transformMDC(event: H3Event, doc: Document): Promise<Docum
     const content = node.slice(2)
     const description = typeof attrs.description === 'string' ? attrs.description.trim() : ''
 
-    const markdown = promptMarkdown(attrs.prompt, description)
-    if (markdown && !content.length) {
+    const markdown = promptMarkdown(node)
+    if (markdown) {
       replaceNodeWithMarkdown(node, markdown)
       return
     }

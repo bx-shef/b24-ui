@@ -113,10 +113,11 @@ describe('raw markdown served to agents', () => {
 
     it('preserves nested code in a prompt attribute and leaves legacy prompts alone', () => {
       const prompt = 'Try this:\n```vue\n<B24Button />\n```'
-      const out = render([['p', {}, promptMarkdown(prompt, 'Button')]])
+      const out = render([['p', {}, promptMarkdown(['prompt', { prompt, description: 'Button' }, 'visible fallback'])]])
       expect(out).toContain('Button\n\n````md\n' + prompt + '\n````')
-      expect(promptMarkdown(undefined, 'Legacy')).toBeUndefined()
-      expect(promptMarkdown(' ', 'Legacy')).toBeUndefined()
+      expect(out).not.toContain('visible fallback')
+      expect(promptMarkdown(['prompt', {}, 'Legacy'])).toBeUndefined()
+      expect(promptMarkdown(['prompt', { prompt: '' }, 'Legacy'])).toBeUndefined()
     })
 
     it('keeps a self-fencing block in one piece', () => {

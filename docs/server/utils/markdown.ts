@@ -94,8 +94,9 @@ export function fencedBlock(code: string, language = '', filename?: string, meta
   return `${fence}${language}${filename ? ` [${filename}]` : ''}${meta || ''}\n${code.trim()}\n${fence}`
 }
 
-/** Prop-based prompts have no Markdown children for minimark to serialize. */
-export function promptMarkdown(prompt: unknown, description: string) {
-  if (typeof prompt !== 'string' || !prompt.trim()) return
-  return [description, fencedBlock(prompt, 'md')].filter(Boolean).join('\n\n')
+/** Like ProsePrompt, prefer an explicit prompt over the visible default slot. */
+export function promptMarkdown(node: any[]) {
+  const { prompt, description } = node[1] || {}
+  if (typeof prompt !== 'string' || !prompt) return
+  return [typeof description === 'string' && description.trim(), fencedBlock(prompt, 'md')].filter(Boolean).join('\n\n')
 }
