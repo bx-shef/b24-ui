@@ -98,7 +98,7 @@ export const Bitrix24UIPlugin = createUnplugin<Bitrix24UIOptions | undefined>((_
   const options = defu(_options, { }, defaultOptions)
 
   options.theme = options.theme || {}
-  // options.theme.colors = resolveColors(options.theme.colors)
+  options.theme.prefix = options.tailwindPrefix ?? options.theme.prefix
 
   const appConfig = defu(
     {

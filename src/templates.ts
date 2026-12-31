@@ -69,7 +69,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
   // A build-time transformation needs its own scan target. In particular,
   // scanning the whole package would defeat component detection and unstyled.
   const staticThemes = !options.experimental?.componentDetection && !options.theme?.unstyled
-    && !options.theme?.prefix && !options.theme?.defaultVariants?.color && !options.theme?.defaultVariants?.size
+    && !(options.tailwindPrefix ?? options.theme?.prefix) && !options.theme?.defaultVariants?.color && !options.theme?.defaultVariants?.size
 
   function writeThemeTemplate(theme: Record<string, any>, path?: string) {
     for (const component in theme) {
@@ -100,7 +100,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
           // Strip default theme classes if `unstyled` is enabled
           result = applyUnstyled(result, options.theme?.unstyled || unused)
           // Apply Tailwind prefix if configured
-          result = applyPrefixToObject(result, options.theme?.prefix)
+          result = applyPrefixToObject(result, options.tailwindPrefix ?? options.theme?.prefix)
 
           const variants = Object.entries(result.variants || {})
             .filter(([_, values]) => {
@@ -208,7 +208,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
       }
     }
 
-    const prefix = options.theme?.prefix
+    const prefix = options.tailwindPrefix ?? options.theme?.prefix
     if (prefix) {
       sources.push(`@source inline(${JSON.stringify(prefixedClasses.map(cls => `${prefix}:${cls}`).join(' '))});`)
     }
@@ -305,7 +305,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     write: true,
     dependsOn: [],
     getContents: () => {
-      const prefix = options.theme?.prefix ? `${options.theme.prefix}:` : ''
+      const prefix = (options.tailwindPrefix ?? options.theme?.prefix) ? `${options.tailwindPrefix ?? options.theme?.prefix}:` : ''
 
       /**
        * @memo we remove `${prefix}text-legend`

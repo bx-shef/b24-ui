@@ -11,6 +11,7 @@ import { registersESLintConfig } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
 // @memo skep:  resolveColors
+import { findTailwindPrefix } from './utils/tailwind'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { generateI18nPlugin, getLocaleTags } from './utils/locales'
 import type { I18nLocale } from './utils/locales'
@@ -41,6 +42,8 @@ export interface ModuleOptions {
    * @defaultValue the installed `@bxshefby/b24ui-nuxt` version
    */
   version?: string
+  /** Tailwind CSS utility prefix. Inferred from Nuxt CSS entries when omitted. */
+  tailwindPrefix?: string
   /**
    * Customize how the theme is generated
    * @see https://bitrix24.github.io/b24ui/docs/getting-started/theme/design-system/
@@ -61,8 +64,8 @@ export interface ModuleOptions {
     defaultVariants?: ThemeDefaultVariants
 
     /**
-     * Prefix for Tailwind CSS utility classes
-     * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/nuxt/#themeprefix
+     * @deprecated Use tailwindPrefix
+     * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/nuxt/#tailwindprefix
      * @example 'tw'
      */
     prefix?: string
@@ -241,7 +244,14 @@ const nuxtModule = defineNuxtModule<ModuleOptions>({
     const { resolve } = createResolver(import.meta.url)
 
     options.theme = options.theme || {}
-    // options.theme.colors = resolveColors(options.theme.colors)
+    const stylesheets = await Promise.all(nuxt.options.css.filter(entry => typeof entry === 'string').map(entry => resolvePath(entry)))
+    const detected = await findTailwindPrefix(stylesheets)
+    const configured = options.tailwindPrefix ?? options.theme.prefix
+    if (detected && configured !== undefined && configured !== (detected.prefix ?? '')) {
+      logger.warn('Bitrix24 UI tailwindPrefix differs from the Tailwind CSS import in ' + detected.path)
+    }
+    options.tailwindPrefix = configured ?? detected?.prefix ?? undefined
+    options.theme.prefix = options.tailwindPrefix
 
     if (disabledStorage.has(nuxt)) options.colorModeStorageKey = null
     nuxt.options.b24ui = options

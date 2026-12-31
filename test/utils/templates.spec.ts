@@ -162,8 +162,8 @@ describe('prefixedClasses', () => {
     expect([...classes].sort()).toEqual(prefixedClasses)
   })
 
-  it(`adds them to \`${CSS_TEMPLATE_FILENAME}\` with \`theme.prefix\``, async () => {
-    const cssTemplate = getTemplates({ theme: { prefix: 'tw' } } as ModuleOptions).find(template => template.filename === CSS_TEMPLATE_FILENAME)
+  it(`adds them to \`${CSS_TEMPLATE_FILENAME}\` with \`tailwindPrefix\``, async () => {
+    const cssTemplate = getTemplates({ tailwindPrefix: 'tw', theme: { prefix: 'legacy' } } as ModuleOptions).find(template => template.filename === CSS_TEMPLATE_FILENAME)
 
     expect(await cssTemplate!.getContents!({} as any)).toContain(`@source inline("${prefixedClasses.map(cls => `tw:${cls}`).join(' ')}");`)
   })
@@ -194,7 +194,7 @@ describe('packaged Air themes', () => {
     }
   })
 
-  it.each([{ theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }, { experimental: { componentDetection: true } }])('retains the transformed theme for %o', async (options) => {
+  it.each([{ tailwindPrefix: 'tw' }, { theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }, { experimental: { componentDetection: true } }])('retains the transformed theme for %o', async (options) => {
     const templates = getTemplates(options as ModuleOptions, undefined, undefined, { runtimeDir: '/pkg/runtime' })
     const contents = (name: string) => templates.find(t => t.filename === name)!.getContents!({} as any)
     expect(await contents('b24ui/button.ts')).toContain('leadingAvatar')
