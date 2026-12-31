@@ -143,7 +143,7 @@ describe('`#build/b24ui-tokens.css`', () => {
   })
 
   it('is what the library stylesheet imports the tokens through, in the place of the direct import', () => {
-    const index = readFileSync(join(runtimeDir, 'index.css'), 'utf8')
+    const index = readFileSync(join(runtimeDir, 'sources.css'), 'utf8')
 
     expect(index).toContain('@import \'./air-design-tokens/tw-style/index.css\';\n@import \'#build/b24ui-tokens.css\';\n')
     expect(index).not.toContain('./air-design-tokens/index.css')
@@ -163,7 +163,7 @@ async function compileLibrary(tokensImport: string, candidates: string[] = []) {
       path = resolve(TAILWIND_DIR, 'index.css')
     } else if (id.startsWith('tailwindcss/')) {
       path = resolve(TAILWIND_DIR, id.slice('tailwindcss/'.length))
-    } else if (id === '#build/b24ui.css') {
+    } else if (id === '#build/b24ui.css' || id === '#build/b24ui-base.css') {
       path = resolve('.nuxt/b24ui.test.css')
       content = ''
     } else if (id === '#build/b24ui-tokens.css') {

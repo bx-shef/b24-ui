@@ -6,7 +6,7 @@ import { createHooks } from 'hookable'
 import { nuxtCtx, runWithNuxtContext } from '@nuxt/kit'
 import type { Nuxt, NuxtTemplate } from '@nuxt/schema'
 import type { ModuleOptions } from '../../src/module'
-import { CSS_TEMPLATE_FILENAME, addTemplates, getTemplates, prefixedClasses } from '../../src/templates'
+import { BASE_TEMPLATE_FILENAME, CSS_TEMPLATE_FILENAME, addTemplates, getTemplates, prefixedClasses } from '../../src/templates'
 import { COMPONENT_DETECTION_EXTENSIONS } from '../../src/utils/components'
 
 describe('getTemplates', () => {
@@ -30,7 +30,7 @@ describe('getTemplates', () => {
     ['', ''],
     ['b24', 'b24:']
   ])('applies the color scheme to `html` and not to `body` (prefix %j)', async (prefix, applied) => {
-    const cssTemplate = getTemplates({ theme: { prefix } } as ModuleOptions).find(template => template.filename === CSS_TEMPLATE_FILENAME)
+    const cssTemplate = getTemplates({ theme: { prefix } } as ModuleOptions).find(template => template.filename === BASE_TEMPLATE_FILENAME)
     const css = await (cssTemplate!.getContents as any)({ nuxt: {}, app: {}, options: {} }) as string
     const rule = (selector: string) => css.match(new RegExp(`\\n  ${selector} \\{([^}]*)\\}`))?.[1] ?? ''
 
@@ -194,7 +194,7 @@ describe('packaged Air themes', () => {
     }
   })
 
-  it.each([{ theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }, { experimental: { componentDetection: true } }])('retains the transformed theme for %o', async options => {
+  it.each([{ theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }, { experimental: { componentDetection: true } }])('retains the transformed theme for %o', async (options) => {
     const templates = getTemplates(options as ModuleOptions, undefined, undefined, { runtimeDir: '/pkg/runtime' })
     const contents = (name: string) => templates.find(t => t.filename === name)!.getContents!({} as any)
     expect(await contents('b24ui/button.ts')).toContain('leadingAvatar')

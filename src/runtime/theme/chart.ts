@@ -3,7 +3,7 @@ import { defineTheme } from '../utils/theme'
  * Chart
  * Plots data as a line, area, bar or donut chart, built on TanStack Charts.
  * ---
- * Series colors come from the `--b24ui-chart-1` … `--b24ui-chart-6` variables (see `src/runtime/index.css`).
+ * Series colors come from the `--b24ui-chart-1` … `--b24ui-chart-6` variables (see `src/runtime/base.css`).
  * The tooltip is a `B24Tooltip`, so it keeps the look of `src/runtime/theme/tooltip.ts`.
  */
 export default defineTheme({

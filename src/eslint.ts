@@ -15,7 +15,7 @@ const HUES = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 't
 
 const COLOR_UTILITY = '(?:bg|text|border(?:-[xytrblse]|-bs|-be)?|ring(?:-offset)?|outline|divide|fill|stroke|from|via|to|shadow|inset-shadow|inset-ring|decoration|accent|caret|placeholder)'
 
-// The `dark:` variant, and `edge-dark:`, which is a dark context too (`custom-variant` in `runtime/index.css`)
+// The `dark:` variant, and `edge-dark:`, which is a dark context too (`custom-variant` in `runtime/sources.css`)
 const DARK = '(?:dark|edge-dark)'
 // Variants of a class, `md:hover:`. Each segment is delimited by `:` and cannot contain one, so the group
 // has one way to match and a long class costs a linear scan, where `(?:\S*:)?` backtracked quadratically

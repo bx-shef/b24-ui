@@ -23,10 +23,11 @@ export const prefixedClasses = ['absolute', 'dark:block', 'dark:hidden', 'dark:i
  * spelling of the name is how the two halves of a feature drifted apart before.
  */
 export const CSS_TEMPLATE_FILENAME = 'b24ui.css'
+export const BASE_TEMPLATE_FILENAME = 'b24ui-base.css'
 
 /**
  * Name of the generated template the library stylesheet imports the air design
- * tokens through (`@import '#build/b24ui-tokens.css'` in `runtime/index.css`).
+ * tokens through (`@import '#build/b24ui-tokens.css'` in `runtime/sources.css`).
  * It points at the full set or, with `tokens: 'components'`, at the reduced one
  * (`air-design-tokens/reduced/`, built by `scripts/air-tokens-components.mjs`).
  */
@@ -296,16 +297,20 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     dependsOn: options.experimental?.componentDetection && nuxt
       ? ({ path }) => COMPONENT_DETECTION_WATCH_RE.test(path) && getLayerDirectories(nuxt).some(layer => path.startsWith(layer.app))
       : [],
-    getContents: async () => {
-      const sources = await generateSources()
+    getContents: generateSources
+  })
+
+  templates.push({
+    filename: BASE_TEMPLATE_FILENAME,
+    write: true,
+    dependsOn: [],
+    getContents: () => {
       const prefix = options.theme?.prefix ? `${options.theme.prefix}:` : ''
 
       /**
        * @memo we remove `${prefix}text-legend`
        */
-      return `${sources}
-
-@layer base {
+      return `@layer base {
   html {
     @apply ${prefix}scheme-light ${prefix}dark:scheme-dark ${prefix}edge-light:scheme-light ${prefix}edge-dark:scheme-light;
   }
@@ -321,14 +326,12 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
   .air-custom-bg {
     background: var(--air-theme-background);
   }
-}
-
-${themeBlocks}`
+}`
     }
   })
 
   /**
-   * The air design tokens, imported by `runtime/index.css` where it used to
+   * The air design tokens, imported by `runtime/sources.css` where it used to
    * import `./air-design-tokens/index.css` directly. An absolute path: the
    * template is written to `.nuxt/` (Nuxt) or `node_modules/.b24ui-nuxt/`
    * (Vue), away from the runtime directory.

@@ -9,7 +9,7 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: [
-      // @memo use src/runtime/index.css
+      // @memo use src/runtime/base.css
       'sidebar-layout',
       'text-label',
       'w-full',
