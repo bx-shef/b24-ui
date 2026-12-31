@@ -61,7 +61,7 @@ export type FormProps<S extends FormSchema, T extends boolean = true, N extends 
    */
   loadingAuto?: boolean
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
   onSubmit?: ((event: FormSubmitEvent<FormData<S, T>>) => void) | (() => void)
 } & /** @vue-ignore */ Omit<FormHTMLAttributes, 'name'>
 
@@ -81,6 +81,7 @@ import { useEventBus } from '@vueuse/core'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { formOptionsInjectionKey, formInputsInjectionKey, formBusInjectionKey, formLoadingInjectionKey, formErrorsInjectionKey, formStateInjectionKey } from '../composables/useFormField'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 import { validateSchema, getAtPath, setAtPath } from '../utils/form'
 import { FormValidationException } from '../types/form'
@@ -105,7 +106,7 @@ const props = useComponentProps<FormProps<S, T, N>>('form', _props)
 const appConfig = useAppConfig() as FormConfig['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.form))
+const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.form)))
 
 const formId = props.id ?? useId() as string
 const formRef = useTemplateRef('formRef')
@@ -509,7 +510,7 @@ defineExpose(api)
     ref="formRef"
     :name="parentBus ? undefined : props.name"
     :method="parentBus ? undefined : 'post'"
-    :class="b24ui().base({ class: [props.b24ui?.base, props.class] })"
+    :class="b24ui().root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })"
     @submit.prevent="onSubmitWrapper"
   >
     <slot :errors="errors" :loading="loading" />

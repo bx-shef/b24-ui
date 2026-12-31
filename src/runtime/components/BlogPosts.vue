@@ -21,7 +21,7 @@ export interface BlogPostsProps<T extends BlogPostProps = BlogPostProps> {
    */
   orientation?: BlogPosts['variants']['orientation']
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
 }
 
 type ExtendSlotWithPost<T extends BlogPostProps, K extends keyof BlogPostSlots>
@@ -42,6 +42,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { omit } from '../utils'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 import { useComponentProps } from '../composables/useComponentProps'
 import B24BlogPost from './BlogPost.vue'
@@ -58,11 +59,11 @@ const getProxySlots = () => omit(slots, ['default'])
 const appConfig = useAppConfig() as BlogPosts['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.blogPosts))
+const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.blogPosts)))
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui().base({ orientation: props.orientation, class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui().root({ orientation: props.orientation, class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })">
     <slot>
       <B24BlogPost
         v-for="(post, index) in props.posts"

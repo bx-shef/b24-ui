@@ -59,19 +59,19 @@ export const fieldGroupVariantWithRoot = {
 }
 
 export default {
-  slots: { base: 'relative' },
+  slots: { root: 'relative' },
   variants: {
     size: {
-      xss: { base: '' },
-      xs: { base: '' },
-      sm: { base: '' },
-      md: { base: '' },
-      lg: { base: '' },
-      xl: { base: '' }
+      xss: { root: '' },
+      xs: { root: '' },
+      sm: { root: '' },
+      md: { root: '' },
+      lg: { root: '' },
+      xl: { root: '' }
     },
     orientation: {
-      horizontal: { base: 'flex flex-row -space-x-px' },
-      vertical: { base: 'flex flex-col -space-y-px' }
+      horizontal: { root: 'flex flex-row -space-x-px' },
+      vertical: { root: 'flex flex-col -space-y-px' }
     }
   },
   defaultVariants: {

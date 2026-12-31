@@ -14,7 +14,7 @@ describe('ProseIcon', () => {
     const wrapper = await mountSuspended(ProseIcon, { props: { name: 'i-bx24-outline-check-l' } })
 
     expect(wrapper.html()).not.toBe('<!--v-if-->')
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(theme.base.split(' ')))
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(theme.slots.base.split(' ')))
   })
 
   it('merges `class` and `b24ui.base`', async () => {

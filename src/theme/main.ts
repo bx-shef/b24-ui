@@ -4,5 +4,5 @@
  * ---
  */
 export default {
-  slots: { base: 'min-h-[calc(100vh-var(--b24ui-header-height))]' }
+  slots: { root: 'min-h-[calc(100vh-var(--b24ui-header-height))]' }
 }

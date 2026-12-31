@@ -13,7 +13,7 @@ export interface DashboardResizeHandleProps {
    */
   as?: any
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
 }
 
 export interface DashboardResizeHandleSlots {
@@ -25,6 +25,7 @@ export interface DashboardResizeHandleSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 import { useComponentProps } from '../composables/useComponentProps'
 
@@ -36,14 +37,14 @@ const props = useComponentProps('dashboardResizeHandle', _props)
 const appConfig = useAppConfig() as DashboardResizeHandle['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.dashboardResizeHandle))
+const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.dashboardResizeHandle)))
 </script>
 
 <template>
   <Primitive
     :as="props.as"
     role="separator"
-    :class="b24ui().base({ class: [props.b24ui?.base, props.class] })"
+    :class="b24ui().root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })"
   >
     <slot />
   </Primitive>

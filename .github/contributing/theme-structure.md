@@ -1,6 +1,6 @@
 # Theme Structure
 
-The built-in engine resolves Air classes by slot. Use `slots.base` for single elements and name the affected slots in each variant and compound class. Keep legacy input support in the resolver for existing applications.
+The built-in engine resolves Air classes by slot. Use `slots.root` for layout containers and `slots.base` for controls and prose and name the affected slots in each variant and compound class. Keep legacy input support in the resolver for existing applications.
 
 ## File Location
 

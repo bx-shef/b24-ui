@@ -14,7 +14,7 @@ export interface DashboardGroupProps extends Pick<UseResizableProps, 'storage' |
    */
   as?: any
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
 }
 
 export interface DashboardGroupSlots {
@@ -28,6 +28,7 @@ import { Primitive } from 'reka-ui'
 import { useNuxtApp, useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { provideDashboardContext } from '../utils/dashboard'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<DashboardGroupProps>(), {
@@ -44,7 +45,7 @@ const nuxtApp = useNuxtApp()
 const appConfig = useAppConfig() as DashboardGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.dashboardGroup))
+const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.dashboardGroup)))
 
 const sidebarOpen = ref(false)
 const sidebarCollapsed = ref(false)
@@ -70,7 +71,7 @@ provideDashboardContext({
 </script>
 
 <template>
-  <Primitive :as="props.as" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="props.as" :class="b24ui().root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })">
     <slot />
   </Primitive>
 </template>

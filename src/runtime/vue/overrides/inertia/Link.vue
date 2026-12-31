@@ -77,6 +77,7 @@ import { useForwardProps, Slot } from 'reka-ui'
 import { usePage } from '@inertiajs/vue3'
 import { hasProtocol } from 'ufo'
 import { useAppConfig } from '#imports'
+import { injectThemeContext } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import { omit } from '../../../utils'
 import B24LinkBase from './LinkBase.vue'
@@ -94,6 +95,7 @@ defineSlots<LinkSlots>()
 
 const page = usePage()
 
+const { defaults } = injectThemeContext()
 const appConfig = useAppConfig() as Link['AppConfig']
 
 // Everything on this list is ours and means nothing to the router's link.
@@ -175,7 +177,7 @@ const linkClass = computed(() => {
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  }).base({ class: [props.b24ui?.base ?? defaults.value.link?.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 </script>
 

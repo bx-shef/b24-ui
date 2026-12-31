@@ -13,7 +13,7 @@ export interface PageGridProps {
    */
   as?: any
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
 }
 
 export interface PageGridSlots {
@@ -26,6 +26,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 
 const _props = defineProps<PageGridProps>()
@@ -37,11 +38,11 @@ const props = useComponentProps('pageGrid', _props)
 const appConfig = useAppConfig() as PageGrid['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageGrid))
+const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.pageGrid)))
 </script>
 
 <template>
-  <Primitive :as="props.as" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="props.as" :class="b24ui().root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })">
     <slot />
   </Primitive>
 </template>

@@ -5,22 +5,22 @@
  * Ported from nuxt/ui v4 `src/theme/pricing-plans.ts` as is: layout only, no colours.
  */
 export default {
-  slots: { base: 'flex flex-col gap-y-8' },
+  slots: { root: 'flex flex-col gap-y-8' },
   variants: {
     orientation: {
-      horizontal: { base: 'lg:grid lg:grid-cols-[repeat(var(--count),minmax(0,1fr))]' },
-      vertical: { base: '' }
+      horizontal: { root: 'lg:grid lg:grid-cols-[repeat(var(--count),minmax(0,1fr))]' },
+      vertical: { root: '' }
     },
     compact: {
-      false: { base: 'gap-x-8' }
+      false: { root: 'gap-x-8' }
     },
     scale: {
-      true: { base: '' }
+      true: { root: '' }
     }
   },
   compoundVariants: [{
     compact: false,
     scale: true,
-    class: { base: 'lg:gap-x-13' }
+    class: { root: 'lg:gap-x-13' }
   }]
 }

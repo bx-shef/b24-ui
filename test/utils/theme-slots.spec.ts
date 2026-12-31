@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import type { TVConfig } from '../../src/runtime/types/tv'
+import { layoutTheme } from '../../src/runtime/utils/layoutTheme'
 import * as components from '../../src/theme'
 import * as prose from '../../src/theme/prose'
 import * as content from '../../src/theme/content'
@@ -44,5 +46,37 @@ describe('published theme shapes', () => {
       expect(component).toContain(isProse ? 'appConfig.b24ui?.prose?.example' : 'appConfig.b24ui?.example')
       expect(templates.theme(args).contents).toContain(`${slot}: ''`)
     }
+  })
+})
+
+describe('layout compatibility', () => {
+  it('accepts base in both legacy and slotted custom themes', () => {
+    const legacy = { base: 'p-1' }
+    const current = { slots: { base: 'p-1' } }
+    const config: TVConfig<{ legacy: typeof legacy, current: typeof current }> = {
+      legacy: { base: 'p-4' }, current: { base: 'p-4' }
+    }
+    expect(tv(legacy, config.legacy)()).toBe('p-4')
+    expect(tv(current, config.current)().base()).toBe('p-4')
+  })
+
+  it('moves only the outer class and keeps the item slot', () => {
+    const theme = components.pageColumns
+    const ui = tv(theme, layoutTheme({ slots: { base: 'gap-6', item: 'pb-4' } }))()
+    expect(ui.root()).toContain('gap-6')
+    expect(ui.item()).toContain('pb-4')
+    expect(tv(theme, layoutTheme({ base: () => 'plain' }))().root()).toBe('plain')
+    expect(tv(theme, layoutTheme({ base: 'gap-2', slots: { root: 'gap-4' } }))().root()).toContain('gap-4')
+  })
+
+  it('maps legacy variants and compound classes without mutating the input', () => {
+    const config = {
+      variants: { orientation: { horizontal: 'font-bold', vertical: { base: 'font-light' } } },
+      compoundVariants: [{ orientation: 'horizontal', class: 'mt-4' }]
+    }
+    const render = tv(components.blogPosts, layoutTheme(config))
+    expect(render({ orientation: 'horizontal' }).root()).toContain('font-bold mt-4')
+    expect(render({ orientation: 'vertical' }).root()).toContain('font-light')
+    expect(config.variants.orientation.vertical).toEqual({ base: 'font-light' })
   })
 })

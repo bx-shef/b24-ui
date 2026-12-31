@@ -81,9 +81,6 @@ export default () => {
       ].join(' ')
     },
     variants: {
-      // Replace the entire group so defu does not inherit the Input root classes.
-      fieldGroup: () => fieldGroupVariant.fieldGroup,
-      noSplit: fieldGroupVariant.noSplit,
       size: {
         xss: {
           base: [
@@ -194,7 +191,7 @@ export default () => {
           ? Object.fromEntries(Object.entries(item.class).map(([key, value]) => [key, typeof value === 'string' ? replaceFocus(value) : value]))
           : item.class
     }))
-  }, input)
+  }, { ...input, variants: { ...input.variants, ...fieldGroupVariant } })
 }
 
 function replaceFocus(str: string): string {

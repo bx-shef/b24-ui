@@ -221,6 +221,9 @@ export type TV = {
   ): TVReturnType<V, S, B, EV, ES>
 }
 
+/** Layout components accepting base as a legacy alias for root. */
+export type LayoutKey = 'blogPosts' | 'container' | 'dashboardGroup' | 'dashboardResizeHandle' | 'fieldGroup' | 'form' | 'main' | 'pageBody' | 'pageColumns' | 'pageGrid' | 'pageList' | 'pricingPlans'
+
 /**
  * Defines the AppConfig object based on the theme configuration.
  */
@@ -228,7 +231,7 @@ export type TVConfig<T extends Record<string, any>> = {
   [P in keyof T]?: P extends 'prose' ? TVConfig<T[P]> : {
     [K in keyof T[P] as K extends 'base' | 'slots' | 'variants' | 'defaultVariants' ? K : never]?: K extends 'base' ? SlotClass
       : K extends 'slots' ? {
-        [S in keyof T[P]['slots']]?: SlotClass
+        [S in keyof T[P]['slots'] | (P extends LayoutKey ? 'base' : never)]?: SlotClass
       }
         : K extends 'variants' ? TVVariants<T[P]['slots'], ClassValue, WidenVariantsValues<T[P]['variants']>>
           : K extends 'defaultVariants' ? TVDefaultVariants<WidenVariantsValues<T[P]['variants']>>
@@ -237,7 +240,7 @@ export type TVConfig<T extends Record<string, any>> = {
 } & {
   [P in keyof T]?: P extends 'prose' ? TVConfig<T[P]> : {
     /** Legacy single-element themes accepted base alongside slots. */
-    base?: 'base' extends keyof T[P]['slots'] ? SlotClass : never
+    base?: P extends LayoutKey ? SlotClass : 'base' extends keyof T[P] | keyof T[P]['slots'] ? SlotClass : never
     compoundVariants?: TVCompoundVariants<WidenVariantsValues<T[P]['variants']>, T[P]['slots'], ClassValue>
   }
 }

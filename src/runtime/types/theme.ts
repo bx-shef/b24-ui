@@ -1,4 +1,4 @@
-import type { SlotClass } from './tv'
+import type { LayoutKey, SlotClass } from './tv'
 import type * as b24ui from '#build/b24ui'
 import type * as ComponentTypes from './index'
 
@@ -12,7 +12,7 @@ type ThemeSlotOverrides<T> = T extends { slots: infer S extends Record<string, a
  * scope class overrides without touching component prop defaults.
  */
 export type ThemeUI = {
-  [K in keyof typeof b24ui]?: ThemeSlotOverrides<(typeof b24ui)[K]>
+  [K in keyof typeof b24ui]?: ThemeSlotOverrides<(typeof b24ui)[K]> & (K extends LayoutKey ? { base?: SlotClass } : unknown)
 }
 
 /**

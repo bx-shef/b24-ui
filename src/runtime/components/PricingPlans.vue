@@ -32,7 +32,7 @@ export interface PricingPlansProps {
    */
   scale?: boolean
   class?: any
-  b24ui?: { base?: any }
+  b24ui?: { root?: any, base?: any }
 }
 
 type ExtendSlotWithPlan<T extends PricingPlanProps, K extends keyof PricingPlanSlots>
@@ -53,6 +53,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { omit } from '../utils'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 import { useComponentProps } from '../composables/useComponentProps'
 import B24PricingPlan from './PricingPlan.vue'
@@ -71,7 +72,7 @@ const getProxySlots = () => omit(slots, ['default'])
 const appConfig = useAppConfig() as PricingPlans['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pricingPlans))
+const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.pricingPlans)))
 
 const count = computed(() => props.plans?.length || slots.default?.()?.flatMap(mapSlot).filter(Boolean)?.length || 3)
 
@@ -89,7 +90,7 @@ function mapSlot(slot: any) {
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui().base({ class: [props.b24ui?.base, props.class], compact: props.compact, scale: props.scale, orientation: props.orientation })" :style="{ '--count': count }">
+  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui().root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class], compact: props.compact, scale: props.scale, orientation: props.orientation })" :style="{ '--count': count }">
     <slot>
       <B24PricingPlan
         v-for="(plan, index) in props.plans"

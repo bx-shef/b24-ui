@@ -42,9 +42,6 @@ export default () => {
       separatorIcon: 'shrink-0 size-4 text-(--ui-color-base-6)'
     },
     variants: {
-      // Replace the entire group so defu does not inherit the Input root classes.
-      fieldGroup: () => fieldGroupVariant.fieldGroup,
-      noSplit: fieldGroupVariant.noSplit,
       size: {
         xss: {
           base: (prev: string) => [prev, 'gap-0.20', 'px-1'].join(' '),
@@ -74,5 +71,5 @@ export default () => {
     },
     compoundVariants: [
     ]
-  }, input)
+  }, { ...input, variants: { ...input.variants, ...fieldGroupVariant } })
 }

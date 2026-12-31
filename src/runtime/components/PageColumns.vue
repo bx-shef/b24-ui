@@ -13,7 +13,7 @@ export interface PageColumnsProps {
    */
   as?: any
   class?: any
-  b24ui?: PageColumns['slots']
+  b24ui?: PageColumns['slots'] & { base?: any }
 }
 
 export interface PageColumnsSlots {
@@ -25,6 +25,7 @@ export interface PageColumnsSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
+import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 import { useComponentProps } from '../composables/useComponentProps'
 import { flattenSlot } from '../utils/vnode'
@@ -37,11 +38,11 @@ const props = useComponentProps('pageColumns', _props)
 const appConfig = useAppConfig() as PageColumns['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageColumns)())
+const b24ui = computed(() => tv(theme, layoutTheme(appConfig.b24ui?.pageColumns))())
 </script>
 
 <template>
-  <Primitive :as="props.as" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="props.as" :class="b24ui.root({ class: [props.b24ui?.root ?? props.b24ui?.base, props.class] })">
     <div
       v-for="item in flattenSlot(slots.default?.())"
       :key="item.key"

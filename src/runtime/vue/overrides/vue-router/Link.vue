@@ -73,6 +73,7 @@ import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, RouterLink } from 'vue-router'
 import { useAppConfig } from '#imports'
+import { injectThemeContext } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import { omit } from '../../../utils'
 import { isPartiallyEqual } from '../../../utils/link'
@@ -91,6 +92,7 @@ defineSlots<LinkSlots>()
 
 const route = useRoute()
 
+const { defaults } = injectThemeContext()
 const appConfig = useAppConfig() as Link['AppConfig']
 
 // Everything on this list is ours and means nothing to the router's link.
@@ -178,7 +180,7 @@ function resolveLinkClass({ route, isActive, isExactActive }: any = {}) {
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  }).base({ class: [props.b24ui?.base ?? defaults.value.link?.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
 }
 </script>
 
