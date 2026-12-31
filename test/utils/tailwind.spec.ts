@@ -56,10 +56,16 @@ describe('findTailwindPrefix', () => {
     expect(await findTailwindPrefix([entry])).toMatchObject({ path: inner, prefix: 'inner' })
   })
 
-  it('combines cascade layers and inherits the last explicit prefix', async () => {
+  it('combines cascade layers and inherits the outer prefix', async () => {
     const nested = file('wrapped.css', '@import "tailwindcss" layer(inner);')
-    const entry = file('outer.css', '@import "tailwindcss" prefix(one); @import "./wrapped.css" layer(app) prefix(two);')
+    const entry = file('outer.css', '@import "./wrapped.css" layer(app) prefix(two);')
     expect(await findTailwindPrefix([entry])).toEqual({ path: nested, prefix: 'two', layer: 'app.inner' })
+  })
+
+  it('keeps the first full import layer and last explicit prefix independently', async () => {
+    const nested = file('second.css', '@import "tailwindcss" layer(inner);')
+    const entry = file('multiple.css', '@import "tailwindcss" layer(root) prefix(one); @import "./second.css" layer(app) prefix(two);')
+    expect(await findTailwindPrefix([entry])).toEqual({ path: nested, prefix: 'two', layer: 'root' })
   })
 
   it('does not place icons in the layer wrapping theme tokens alone', async () => {
