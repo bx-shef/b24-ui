@@ -688,3 +688,21 @@ describe('compound className compatibility', () => {
     expect(build({ size: 'md' }).label()).toBe('truncate')
   })
 })
+
+describe('theme and overrides', () => {
+  it('retains inherited slots and variants through successive legacy calls', () => {
+    const initial = tv({ slots: { root: 'p-1' }, variants: { size: { sm: { root: 'm-1' } } } })
+    const once = tv({ extend: initial })
+    const twice = tv({ extend: once })
+    expect(twice({ size: 'sm' }).root()).toBe('p-1 m-1')
+  })
+
+  it('reads the override separately and refreshes it after an in-place change', () => {
+    const theme = { slots: { base: 'flex style-filled' } }
+    const config = { slots: { base: 'style-filled-success' } }
+    expect(tv(theme, config)().base()).toBe('flex style-filled-success')
+    config.slots.base = 'style-filled-alert'
+    expect(tv(theme, config)().base()).toBe('flex style-filled-alert')
+    expect(tv(theme, null)().base()).toBe('flex style-filled')
+  })
+})

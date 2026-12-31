@@ -71,7 +71,7 @@ const getProxySlots = () => omit(slots, ['default'])
 const appConfig = useAppConfig() as PricingPlans['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pricingPlans || {}) }))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pricingPlans))
 
 const count = computed(() => props.plans?.length || slots.default?.()?.flatMap(mapSlot).filter(Boolean)?.length || 3)
 

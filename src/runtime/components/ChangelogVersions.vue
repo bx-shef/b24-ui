@@ -79,7 +79,7 @@ const y = useSpring(scrollYProgress, springOptions)
 const height = useTransform(() => `${Number(y.get()) * 100}%`)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.changelogVersions || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.changelogVersions)())
 </script>
 
 <template>

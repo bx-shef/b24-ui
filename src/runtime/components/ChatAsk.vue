@@ -52,7 +52,7 @@ const props = useComponentProps('chatAsk', _props)
 const emit = defineEmits<ChatAskEmits>()
 const appConfig = useAppConfig() as ChatAsk['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatAsk })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatAsk)())
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.chatAsk ?? en.messages.chatAsk!)
 const submitted = ref<ChatAskOutput>()

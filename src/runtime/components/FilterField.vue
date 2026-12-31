@@ -57,7 +57,7 @@ const props = useComponentProps('filterField', _props)
 defineSlots<FilterFieldSlots>()
 const emit = defineEmits<FilterFieldEmits>()
 const appConfig = useAppConfig() as FilterField['AppConfig']
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterField || {}) })())
+const ui = computed(() => tv(theme, appConfig.b24ui?.filterField)())
 const choices = computed(() => operators(props.field).map(value => ({ value, label: labels[value] })))
 const listField = computed(() => ['enum', 'entity', 'boolean'].includes(props.field.type))
 const primary = computed(() => listField.value ? choices.value : choices.value.filter(item => item.value !== 'empty' && item.value !== 'filled'))

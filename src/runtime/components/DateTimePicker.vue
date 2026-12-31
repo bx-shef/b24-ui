@@ -182,7 +182,7 @@ const { t, code } = useLocale()
 const { screen } = useDevice()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dateTimePicker || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.dateTimePicker)({
   color: props.color,
   size: props.size
 }))

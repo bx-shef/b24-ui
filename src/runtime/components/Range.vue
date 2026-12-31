@@ -123,7 +123,7 @@ function thumbLabel(index: number) {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.range || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.range)({
   disabled: disabled.value,
   size: size.value,
   color: color.value,

@@ -16,12 +16,8 @@ import appConfig from '#build/app.config'
  * and `variants` / `compoundVariants` still apply on top. In `:b24ui` and the
  * `class` prop it is the slot's whole resolved chain.
  *
- * The performance model follows how components call it, `tv({ extend: theme,
- * ...appConfig })(props)` rebuilt inside a computed:
- * - build defers all merging, and the unconfigured case (`{ extend: theme }`) is
- *   a WeakMap hit sharing one compiled entry across every rebuild and instance.
- *   Anything spread in beside `extend` resolves a fresh spec per rebuild, which
- *   is what the two-argument call contract will fix.
+ * Components pass the theme and optional app config separately. The public
+ * one-argument extend form remains available for existing consumers.
  * - invoking allocates slot closures only, with no class resolution
  * - a slot call lazily compiles a per-slot lookup table (variant value to class
  *   for that slot, compounds pre-filtered per slot), then memoizes the resolved
@@ -859,7 +855,10 @@ const createComponent = createTV({
   twMergeConfig
 })
 
-export const tv = ((componentConfig?: any) => {
+/** Build a component class resolver from an Air theme and optional app.config.b24ui overrides. */
+export const tv = (function (theme?: Record<string, any>, overrides?: Record<string, unknown> | null) {
+  const separate = arguments.length > 1
+  const componentConfig = separate ? { ...overrides, extend: theme } : theme
   const extend = componentConfig?.extend
   const key = extend && typeof extend === 'object' ? componentCacheKey(componentConfig) : undefined
   if (key === undefined) {

@@ -329,7 +329,7 @@ const nextLabel = computed(() => view.value === 'day' ? t('calendar.nextMonth') 
 const calendarLabel = computed(() => view.value === 'year' ? t('calendar.yearPicker') : view.value === 'month' ? t('calendar.monthPicker') : t('calendar.label'))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.calendar || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.calendar)({
   color: props.color,
   size: props.size,
   weekNumbers: props.weekNumbers,

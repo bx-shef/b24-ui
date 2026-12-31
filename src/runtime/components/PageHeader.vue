@@ -54,7 +54,7 @@ const appConfig = useAppConfig() as PageHeader['AppConfig']
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h1' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageHeader || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageHeader)({
   title: !!props.title || !!slots.title
 }))
 </script>

@@ -344,7 +344,7 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
                   <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
                     <slot :name="(name as keyof DropdownMenuContentSlots<T>)" v-bind="slotData" />
                   </template>
-                  <DropdownMenuArrow v-if="!!props.arrow" v-bind="arrowProps" data-slot="arrow" :class="props.b24ui.arrow({ class: props.b24ui?.arrow })" />
+                  <DropdownMenuArrow v-if="!!props.arrow" v-bind="arrowProps" data-slot="arrow" :class="props.b24ui.arrow({ class: props.b24uiOverride?.arrow })" />
                 </B24DropdownMenuContent>
               </DropdownMenu.Sub>
               <DropdownMenu.CheckboxItem

@@ -144,7 +144,7 @@ const spotlight = computed(() => props.spotlight && (elementX.value !== 0 || ele
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageCard || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageCard)({
   orientation: props.orientation,
   reverse: props.reverse,
   variant: props.variant,

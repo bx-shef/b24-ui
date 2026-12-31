@@ -185,8 +185,8 @@ export type TVReturnType<
 > = {
   (props?: TVProps<V, EV>): HasSlots<S, ES> extends true ? TVSlotFunctions<V, S, B, EV, ES> : string
   base: B
-  slots: S
-  variants: V
+  slots: ES extends undefined ? S : Slotted<S> & Slotted<ES>
+  variants: EV extends undefined ? V : EV & V
   compoundVariants: TVCompoundVariants<V, S, B, EV>
   defaultVariants: TVDefaultVariants<V, EV>
 }
@@ -195,6 +195,11 @@ export type TVReturnType<
  * The engine itself: a theme in, a built component out.
  */
 export type TV = {
+  <T extends TVExtend>(
+    theme: T,
+    overrides: TVConfig<{ theme: NoInfer<T> }>['theme'] | null
+  ): TVReturnType<T['variants'], T['slots'], T['base']>
+
   <
     V extends TVVariants<S, B, EV>,
     CV extends TVCompoundVariants<V, S, B, EV>,

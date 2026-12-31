@@ -119,7 +119,7 @@ const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.toggleGroup || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.toggleGroup)({
   orientation: props.orientation,
   attached: Boolean(props.attached)
 }))

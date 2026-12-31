@@ -84,7 +84,7 @@ const groupTitles = computed(() => [...new Set(catalog.value.map(groupTitle))])
 const compactColumns = computed(() => props.mode === 'columns' && !props.flat && catalog.value.length > 0
   && catalog.value.every(f => f.group === catalog.value[0]?.group))
 const appConfig = useAppConfig() as FieldCatalogDialog['AppConfig']
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.fieldCatalogDialog || {}) })({ compact: compactColumns.value }))
+const ui = computed(() => tv(theme, appConfig.b24ui?.fieldCatalogDialog)({ compact: compactColumns.value }))
 
 const blocked = computed(() => props.disabled || props.loading || !!props.error || !catalog.value.length)
 const locked = (field: FieldSchema) => !!(field.required || field.disabled)

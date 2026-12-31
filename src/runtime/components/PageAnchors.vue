@@ -61,7 +61,7 @@ const props = useComponentProps<PageAnchorsProps<T>>('pageAnchors', _props)
 const appConfig = useAppConfig() as PageAnchors['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageAnchors || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageAnchors)())
 </script>
 
 <template>

@@ -196,7 +196,7 @@ function hasFooter() {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.promoModal || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.promoModal)({
   variant: props.variant,
   mobile: stacked.value,
   scrollable: isDrawer.value ? undefined : !!scrollable.value,

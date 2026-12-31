@@ -45,7 +45,7 @@ const props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
 const appConfig = useAppConfig() as EditorEmojiMenu['AppConfig']
 const { t } = useLocale()
 
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.editorEmojiMenu || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorEmojiMenu)({
   size: props.size
 }))
 

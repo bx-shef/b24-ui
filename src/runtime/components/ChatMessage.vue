@@ -99,7 +99,7 @@ const hasContent = computed(() => !!textParts.value.length || !!slots.content ||
 const messageProps = computed(() => omit(props, ['as', 'icon', 'avatar', 'variant', 'color', 'side', 'actions', 'compact', 'class', 'b24ui']))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatMessage || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatMessage)({
   variant: props.variant,
   color: props.color,
   side: props.side,

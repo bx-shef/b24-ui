@@ -54,7 +54,7 @@ const managing = ref(false)
 const dragged = ref<string>()
 const over = ref<string>()
 const appConfig = useAppConfig() as PresetList['AppConfig']
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.presetList || {}) })({
+const ui = computed(() => tv(theme, appConfig.b24ui?.presetList)({
   managing: managing.value,
   expanded: managing.value && !!props.editPreset
 }))

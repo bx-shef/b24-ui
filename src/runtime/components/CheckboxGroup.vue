@@ -128,7 +128,7 @@ const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // @ts-expect-error We skip test Checkbox.variant
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.checkboxGroup || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.checkboxGroup)({
   size: size.value,
   required: props.required,
   orientation: props.orientation,

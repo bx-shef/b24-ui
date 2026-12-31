@@ -54,7 +54,7 @@ const appConfig = useAppConfig() as Card['AppConfig']
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.card || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.card)({
   variant: props.variant,
   size: props.size
 }))

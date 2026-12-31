@@ -72,7 +72,7 @@ const appConfig = useAppConfig() as ProseCodeTree['AppConfig']
 const [DefineTreeTemplate, ReuseTreeTemplate] = createReusableTemplate<{ items: TreeNode[], level: number }>()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.codeTree || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.codeTree)())
 
 const initialPath = props.modelValue ?? props.defaultValue
 const model = ref(initialPath ? { path: initialPath } : undefined)

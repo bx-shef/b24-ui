@@ -94,7 +94,7 @@ const prefix = usePrefix()
 const as = computed(() => resolveAs(props.as, { root: 'article', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.blogPost || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.blogPost)({
   orientation: props.orientation,
   variant: props.variant,
   image: !!props.image,

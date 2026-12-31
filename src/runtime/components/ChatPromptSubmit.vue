@@ -141,7 +141,7 @@ const ariaLabel = computed(() => ({
 })[currentStatus.value])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatPromptSubmit || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatPromptSubmit)())
 </script>
 
 <template>

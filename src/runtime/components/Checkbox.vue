@@ -111,7 +111,7 @@ const maxReached = computed(() => {
 const labelIcon = computed(() => props.indicator === 'hidden' ? props.icon : undefined)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.checkbox || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.checkbox)({
   size: size.value,
   color: color.value,
   variant: props.variant,

@@ -30,7 +30,7 @@ const props = useComponentProps('prose.icon', _props)
 const appConfig = useAppConfig() as ProseIcon['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.icon || {}) }))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.icon))
 </script>
 
 <template>

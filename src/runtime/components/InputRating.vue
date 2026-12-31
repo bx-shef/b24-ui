@@ -106,7 +106,7 @@ const isDisabled = computed(() => formFieldDisabled.value ?? props.disabled)
 const disabled = computed(() => isDisabled.value || props.readonly)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.inputRating || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.inputRating)({
   size: size.value,
   color: color.value,
   orientation: props.orientation,

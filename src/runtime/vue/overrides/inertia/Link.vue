@@ -102,17 +102,14 @@ const appConfig = useAppConfig() as Link['AppConfig']
 // only produced a console warning; here it shipped (#87).
 const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel', 'isAction'])))
 
-const b24ui = computed(() => tv({
-  extend: theme,
-  ...defu({
-    variants: {
-      active: {
-        true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-        false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-      }
+const b24ui = computed(() => tv(theme, defu({
+  variants: {
+    active: {
+      true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
+      false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
     }
-  }, appConfig.b24ui?.link || {})
-}))
+  }
+}, appConfig.b24ui?.link || {})))
 
 const href = computed(() => props.to ?? props.href ?? '')
 

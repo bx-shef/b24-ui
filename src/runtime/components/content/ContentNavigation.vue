@@ -134,7 +134,7 @@ const appConfig = useAppConfig() as ContentNavigation['AppConfig']
 const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link: ContentNavigationLink, active: boolean }>()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.contentNavigation || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.contentNavigation)({
   color: props.color,
   variant: props.variant,
   highlight: props.highlight,

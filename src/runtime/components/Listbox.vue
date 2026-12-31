@@ -238,7 +238,7 @@ const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: L
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.listbox || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.listbox)({
   // @todo error ts: fix this -> this for input ?? color
   // color: color.value ?? props.color,
   color: props.color,

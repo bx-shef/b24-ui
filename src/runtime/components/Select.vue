@@ -259,7 +259,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.select || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.select)({
   color: color.value,
   size: selectSize.value,
   loading: props.loading,
@@ -495,7 +495,7 @@ defineExpose({
                 :is="trailingIconName"
                 v-if="trailingIconName"
                 data-slot="trailingIcon"
-                :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
+                :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: !!isLeading })"
               />
             </slot>
           </span>

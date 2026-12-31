@@ -59,7 +59,7 @@ const appConfig = useAppConfig() as PageLogos['AppConfig']
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageLogos || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageLogos)())
 </script>
 
 <template>

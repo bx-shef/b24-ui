@@ -95,17 +95,14 @@ defineSlots<LinkSlots>()
 
 const appConfig = useAppConfig() as Link['AppConfig']
 
-const b24ui = computed(() => tv({
-  extend: theme,
-  ...defu({
-    variants: {
-      active: {
-        true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-        false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-      }
+const b24ui = computed(() => tv(theme, defu({
+  variants: {
+    active: {
+      true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
+      false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
     }
-  }, appConfig.b24ui?.link || {})
-}))
+  }
+}, appConfig.b24ui?.link || {})))
 
 const href = computed(() => props.to ?? props.href ?? '')
 

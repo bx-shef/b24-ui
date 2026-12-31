@@ -48,7 +48,7 @@ const appConfig = useAppConfig() as FilterTrigger['AppConfig']
 const emit = defineEmits<FilterTriggerEmits>()
 const root = ref<HTMLElement>()
 const count = computed(() => props.summary.tokens.length)
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterTrigger || {}) })({ counted: count.value > 0, labelled: !props.searchable && !count.value }))
+const ui = computed(() => tv(theme, appConfig.b24ui?.filterTrigger)({ counted: count.value > 0, labelled: !props.searchable && !count.value }))
 const visible = computed(() => props.summary.tokens.slice(0, 2))
 const remaining = computed(() => props.summary.tokens.slice(2))
 const details = computed(() => remaining.value.map(token => token.label).join('\n'))

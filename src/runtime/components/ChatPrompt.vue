@@ -153,7 +153,7 @@ const textareaProps = useForwardProps(props, ['rows', 'autofocus', 'autofocusDel
 const getProxySlots = () => omit(slots, ['header', 'footer', 'default', 'body', 'files', 'queue'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chatPrompt || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatPrompt)({
   variant: props.variant
 }))
 

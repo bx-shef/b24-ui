@@ -58,7 +58,7 @@ const getProxySlots = () => omit(slots, ['default'])
 const appConfig = useAppConfig() as BlogPosts['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.blogPosts || {}) }))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.blogPosts))
 </script>
 
 <template>

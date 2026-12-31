@@ -35,7 +35,7 @@ const props = useComponentProps('prose.badge', _props)
 const appConfig = useAppConfig() as ProseBadge['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.badge || {}) }))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.badge))
 
 const avatarKeys = ['src', 'alt', 'icon', 'text', 'size', 'color', 'class', 'b24ui'] as const satisfies readonly (keyof AvatarProps)[]
 

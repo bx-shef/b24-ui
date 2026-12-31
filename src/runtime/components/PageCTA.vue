@@ -77,7 +77,7 @@ const prefix = usePrefix()
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pageCTA || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageCTA)({
   variant: props.variant,
   orientation: props.orientation,
   reverse: props.reverse,

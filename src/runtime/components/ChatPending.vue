@@ -43,7 +43,7 @@ const { t, locale } = useLocale()
 const clock = useTurnClock(() => props.metadata, () => true)
 const appConfig = useAppConfig() as ChatPending['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatPending })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatPending)())
 </script>
 
 <template>

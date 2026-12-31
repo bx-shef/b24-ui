@@ -193,21 +193,18 @@ const isLabel = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({
-  extend: theme,
-  ...defu({
-    variants: {
-      active: {
-        true: {
-          base: mergeClasses(appConfig.b24ui?.button?.variants?.active?.true?.base, props.activeClass)
-        },
-        false: {
-          base: mergeClasses(appConfig.b24ui?.button?.variants?.active?.false?.base, props.inactiveClass)
-        }
+const b24ui = computed(() => tv(theme, defu({
+  variants: {
+    active: {
+      true: {
+        base: mergeClasses(appConfig.b24ui?.button?.variants?.active?.true?.base, props.activeClass)
+      },
+      false: {
+        base: mergeClasses(appConfig.b24ui?.button?.variants?.active?.false?.base, props.inactiveClass)
       }
     }
-  }, appConfig.b24ui?.button || {})
-})({
+  }
+}, appConfig.b24ui?.button || {}))({
   color: props.color,
   depth: props.depth,
   size: buttonSize.value ?? props.size,

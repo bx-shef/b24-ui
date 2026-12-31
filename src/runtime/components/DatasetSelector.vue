@@ -45,7 +45,7 @@ const props = useComponentProps('datasetSelector', _props)
 defineSlots<DatasetSelectorSlots>()
 const emit = defineEmits<DatasetSelectorEmits>()
 const appConfig = useAppConfig() as DatasetSelector['AppConfig']
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.datasetSelector || {}) })())
+const ui = computed(() => tv(theme, appConfig.b24ui?.datasetSelector)())
 
 const datasets = shallowRef<Dataset[]>([])
 const items = computed(() => datasets.value.map(d => ({ value: d.id, label: d.title, disabled: d.disabled })))

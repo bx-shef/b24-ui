@@ -80,7 +80,7 @@ const [DefineToggleTemplate, ReuseToggleTemplate] = createReusableTemplate()
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h1' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.dashboardNavbar || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.dashboardNavbar)())
 </script>
 
 <template>

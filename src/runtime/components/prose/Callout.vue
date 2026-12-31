@@ -48,7 +48,7 @@ const appConfig = useAppConfig() as ProseCallout['AppConfig']
 const linkTo = computed(() => isUnsafeProseLink(props.to) ? undefined : props.to)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.callout || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.callout)({
   color: props.color,
   to: !!linkTo.value
 }))

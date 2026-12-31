@@ -134,7 +134,7 @@ const formatSlotName = (item: { id?: string, title: string }): string => {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pricingTable || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pricingTable)())
 
 const [DefineTierTemplate, ReuseTierTemplate] = createReusableTemplate<{ tier: PricingTableTier }>({
   props: {

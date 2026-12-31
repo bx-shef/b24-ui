@@ -141,7 +141,7 @@ const isTag = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.textarea || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.textarea)({
   color: color.value,
   // size: size?.value ?? props.size,
   loading: props.loading,
@@ -314,7 +314,7 @@ defineExpose({
           :is="trailingIconName"
           v-if="trailingIconName"
           data-slot="trailingIcon"
-          :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: isLeading })"
+          :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: !!isLeading })"
         />
       </slot>
     </span>

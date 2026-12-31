@@ -42,7 +42,7 @@ const _props = withDefaults(defineProps<EntitySelectorProps>(), { debounce: 250,
 const props = useComponentProps('entitySelector', _props)
 const emit = defineEmits<EntitySelectorEmits>()
 const appConfig = useAppConfig() as EntitySelector['AppConfig']
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.entitySelector || {}) })())
+const ui = computed(() => tv(theme, appConfig.b24ui?.entitySelector)())
 const finder = computed(() => props.field.entityType === 'contact' || props.field.entityType === 'company')
 const panelSize = computed(() => finder.value ? ui.value.finder({ class: props.b24ui?.finder }) : props.field.entityType === 'product' ? ui.value.product({ class: props.b24ui?.product }) : ui.value.staff({ class: props.b24ui?.staff }))
 const scopeKey = computed(() => entityScope(props.field, props.scope))

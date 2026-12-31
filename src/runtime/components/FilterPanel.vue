@@ -107,7 +107,7 @@ defineExpose({
 const { open, draft, visibleFields, search, available, invalid, errors, generation } = panel
 const incompletePeriod = computed(() => Object.values(errors.value).includes('Выберите период'))
 const narrow = useMediaQuery('(max-width: 699px)')
-const ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.filterPanel || {}) })({ narrow: narrow.value, sidebar: !narrow.value && !!slots.presets }))
+const ui = computed(() => tv(theme, appConfig.b24ui?.filterPanel)({ narrow: narrow.value, sidebar: !narrow.value && !!slots.presets }))
 const trigger = ref<{ focus: () => void }>()
 function restoreFocus(event: Event) {
   event.preventDefault()

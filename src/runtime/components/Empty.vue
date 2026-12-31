@@ -87,7 +87,7 @@ const iconName = computed(() => props.loading ? (props.loadingIcon || icons.load
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h2' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.empty || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.empty)({
   color: props.color,
   inverted: Boolean(props.inverted),
   size: props.size,

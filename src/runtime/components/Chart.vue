@@ -187,7 +187,7 @@ const { dir, code } = useLocale()
 const appConfig = useAppConfig() as Chart['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.chart || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chart)({
   type: props.type
 }))
 

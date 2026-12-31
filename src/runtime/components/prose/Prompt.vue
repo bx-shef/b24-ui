@@ -68,7 +68,7 @@ const appConfig = useAppConfig() as ProsePrompt['AppConfig']
 const bodyRef = useTemplateRef<HTMLElement>('bodyRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.prompt || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.prompt)())
 
 // eslint-disable-next-line vue/no-dupe-keys
 const actions = computed(() => [...new Set(['copy', ...props.actions])])

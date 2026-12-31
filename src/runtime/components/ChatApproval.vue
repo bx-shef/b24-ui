@@ -50,7 +50,7 @@ const props = useComponentProps('chatApproval', _props)
 const emit = defineEmits<ChatApprovalEmits>()
 const appConfig = useAppConfig() as ChatApproval['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatApproval })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatApproval)())
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.chatApproval ?? en.messages.chatApproval!)
 

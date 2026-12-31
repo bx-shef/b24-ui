@@ -38,7 +38,7 @@ const { t } = useLocale()
 const appConfig = useAppConfig() as Skeleton['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.skeleton || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.skeleton)({
   accent: props.accent
 }))
 </script>

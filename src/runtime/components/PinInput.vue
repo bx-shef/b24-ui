@@ -111,7 +111,7 @@ const highlight = computed(() => formFieldHighlight.value ?? props.highlight)
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pinInput || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pinInput)({
   color: color.value,
   size: size.value,
   highlight: highlight.value,

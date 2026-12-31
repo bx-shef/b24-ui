@@ -71,7 +71,7 @@ const appConfig = useAppConfig() as User['AppConfig']
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.user || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.user)({
   size: props.size,
   orientation: props.orientation,
   to: !!props.to || !!props.onClick

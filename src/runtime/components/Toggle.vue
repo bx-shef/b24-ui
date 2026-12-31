@@ -71,7 +71,7 @@ const size = computed(() => fieldGroupSize.value ?? formFieldSize.value ?? props
 
 const disabled = computed(() => formFieldDisabled.value ?? props.disabled)
 
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.toggle || {}) }))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.toggle))
 
 function onUpdate(value: boolean) {
   // @ts-expect-error - 'target' does not exist in type 'EventInit'

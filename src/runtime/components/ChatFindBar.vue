@@ -37,7 +37,7 @@ const props = useComponentProps('chatFindBar', _props)
 const emit = defineEmits<ChatFindBarEmits>()
 const appConfig = useAppConfig() as ChatFindBar['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.chatFindBar })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatFindBar)())
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.chatFindBar ?? en.messages.chatFindBar!)
 const visible = ref(true)

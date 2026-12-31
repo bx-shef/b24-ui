@@ -125,7 +125,7 @@ watch(() => route.fullPath, () => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.header || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.header)())
 
 const { slideover: B24Slideover, modal: B24Modal, drawer: B24Drawer } = lazyOverlays
 

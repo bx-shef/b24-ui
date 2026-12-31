@@ -129,7 +129,7 @@ function text(item: BarListItem) {
 }
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.barList || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.barList)({
   color: props.color,
   size: props.size
 }))

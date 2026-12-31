@@ -71,7 +71,7 @@ const { t } = useLocale()
 
 const handlers = inject('editorHandlers', computed(() => createHandlers()))
 
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.editorSuggestionMenu || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorSuggestionMenu)({
   size: props.size
 }))
 

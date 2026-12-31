@@ -140,7 +140,7 @@ const [DefinePriceTemplate, ReusePriceTemplate] = createReusableTemplate()
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.pricingPlan || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.pricingPlan)({
   orientation: props.orientation,
   variant: props.variant,
   highlight: props.highlight,

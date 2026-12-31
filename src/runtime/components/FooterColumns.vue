@@ -71,7 +71,7 @@ const appConfig = useAppConfig() as FooterColumns['AppConfig']
 const as = computed(() => resolveAs(props.as, { root: 'nav', label: 'h3' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.footerColumns || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.footerColumns)())
 </script>
 
 <template>

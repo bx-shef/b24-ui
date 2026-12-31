@@ -69,7 +69,7 @@ const appConfig = useAppConfig() as ProsePre['AppConfig']
 const baseRef = useTemplateRef('baseRef')
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.pre || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.pre)())
 
 // Markdown can configure the copy button's appearance and state.
 const copyProps = computed(() => {

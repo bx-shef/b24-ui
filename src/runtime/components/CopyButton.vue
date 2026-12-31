@@ -38,7 +38,7 @@ const props = useComponentProps('copyButton', _props)
 const emit = defineEmits<CopyButtonEmits>()
 const appConfig = useAppConfig() as CopyButton['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...appConfig.b24ui?.copyButton })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.copyButton)())
 
 const { locale } = useLocale()
 const labels = computed(() => locale.value.messages.copyButton ?? en.messages.copyButton!)

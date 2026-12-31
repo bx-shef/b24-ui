@@ -167,17 +167,14 @@ const hasRouterLink = typeof routerLink === 'object' && !!routerLink.useLink
 // `isAction` did exactly that, 2825 times across the suite, silently (#87).
 const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction'])))
 
-const b24ui = computed(() => tv({
-  extend: theme,
-  ...defu({
-    variants: {
-      active: {
-        true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-        false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-      }
+const b24ui = computed(() => tv(theme, defu({
+  variants: {
+    active: {
+      true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
+      false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
     }
-  }, appConfig.b24ui?.link || {})
-}))
+  }
+}, appConfig.b24ui?.link || {})))
 
 const to = computed(() => {
   const path = props.to ?? props.href

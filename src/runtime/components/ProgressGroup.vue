@@ -89,7 +89,7 @@ const props = useComponentProps<ProgressGroupProps<T>>('progressGroup', _props)
 const appConfig = useAppConfig() as ProgressGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.progressGroup || {}) })({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.progressGroup)({
   size: props.size,
   color: props.color,
   orientation: props.orientation

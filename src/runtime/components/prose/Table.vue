@@ -64,7 +64,7 @@ const props = useComponentProps('prose.table', _props)
 const appConfig = useAppConfig() as ProseTable['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv({ extend: theme, ...(appConfig.b24ui?.prose?.table || {}) })())
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.table)())
 const rootClass = computed(() => b24ui.value.root({ class: [props.b24ui?.root, props.class] }))
 
 const table = useTemplateRef<HTMLTableElement>('table')
