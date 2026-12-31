@@ -1,0 +1,28 @@
+diff --git a/Editor.vue b/Editor.vue
+index 1aec875..162e5be 100644
+--- a/Editor.vue
++++ b/Editor.vue
+@@ -10,7 +10,11 @@ defineEmits(['save', 'cancel'])
+-  <section class="grid gap-4 py-4">
+-    <h2 class="text-xl">
+-      Новый клиент
+-    </h2>
+-    <Fields :invalid="invalid" />
+-    <div class="relative flex gap-2">
+-      <span v-if="audit" class="absolute left-4 top-0 z-10 rounded-lg bg-amber-100 p-1.5 text-amber-950 sm:hidden">Черновик</span>
++  <B24Slideover
++    :open="true"
++    side="right"
++    title="Новый клиент"
++    @update:open="!$event && $emit('cancel')"
++  >
++    <template #body>
++      <Fields :invalid="invalid" />
++      <span v-if="audit" class="mt-2 inline-block rounded-lg bg-amber-100 p-1.5 text-amber-950 sm:hidden">Черновик</span>
++    </template>
++    <template #footer>
+@@ -19,2 +23,2 @@ defineEmits(['save', 'cancel'])
+-    </div>
+-  </section>
++    </template>
++  </B24Slideover>
