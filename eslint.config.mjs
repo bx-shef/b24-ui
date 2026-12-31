@@ -340,6 +340,7 @@ function betterTailwindcssConfig(files, entryPoint, { ignore = [], settings = {}
     rules: {
       ...betterTailwindcss.configs['correctness-error'].rules,
       'better-tailwindcss/no-unknown-classes': ['error', { ignore }],
+      'better-tailwindcss/no-deprecated-classes': 'error',
       ...rules
     }
   }
