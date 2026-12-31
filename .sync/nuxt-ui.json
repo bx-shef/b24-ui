@@ -4325,6 +4325,24 @@
       "decision": "n/a",
       "summary": "Nuxt UI customer showcase is upstream only"
     },
+    "b9e2dc05bbb7fd4eaf8891088c23e11d836db45a": {
+      "pr": 869,
+      "b24ui_sha": "8ba163dd",
+      "decision": "no-op",
+      "summary": "Turkish increment already uses Artır"
+    },
+    "00a0c9aeaf33baec488a6d2240c8c3d3b4466b29": {
+      "pr": 869,
+      "b24ui_sha": "8ba163dd",
+      "decision": "port",
+      "summary": "Align shared catalog, pnpm and InputMenu root props for vue-tsc 3.4.5"
+    },
+    "73dc232faf40366eaf3aecca306d2022067aabc8": {
+      "pr": 869,
+      "b24ui_sha": "8ba163dd",
+      "decision": "n/a",
+      "summary": "No retired model in the local chat skill"
+    },
     "e1a1bbd6c53d3fed64ef0c9c943090c7fc8c35fa": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
