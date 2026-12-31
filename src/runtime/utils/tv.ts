@@ -1,3 +1,5 @@
+import { computed, isReactive, isShallow } from 'vue'
+import type { ComputedRef } from 'vue'
 import defu, { createDefu } from 'defu'
 import { twMerge, extendTailwindMerge } from 'tailwind-merge'
 import type { AppConfig } from '@nuxt/schema'
@@ -841,11 +843,15 @@ const unmemoizable = Symbol('unmemoizable')
  * holds a value the key could not distinguish (functions, non-plain objects,
  * `toJSON`, non-finite numbers, cycles, ...).
  */
-function componentCacheKey(componentConfig: any): string | undefined {
+function componentCacheKey(componentConfig: any, tracked = false): string | undefined {
   try {
     return JSON.stringify(componentConfig, function (k, value) {
       if (this === componentConfig && k === 'extend') {
         return undefined
+      }
+      // A raw subtree can change without invalidating the computed key.
+      if (tracked && value && typeof value === 'object' && (!isReactive(value) || isShallow(value))) {
+        throw unmemoizable
       }
       // Differs only when `toJSON` replaced the value `tv` reads.
       if (this[k] !== value) {
@@ -870,6 +876,19 @@ function componentCacheKey(componentConfig: any): string | undefined {
   } catch {
     return undefined
   }
+}
+
+// The outer cache is already keyed by the theme. Track the original Vue
+// proxy, never the plain object created by spreading overrides into the theme.
+const reactiveKeys = new WeakMap<object, ComputedRef<string | undefined>>()
+
+function overrideKey(overrides: object) {
+  let key = reactiveKeys.get(overrides)
+  if (!key) {
+    key = computed(() => componentCacheKey(overrides, true))
+    reactiveKeys.set(overrides, key)
+  }
+  return key.value
 }
 
 function isMemoizable(value: unknown, depth = 0): boolean {
@@ -977,7 +996,10 @@ export const tv = (function (theme?: Record<string, any>, overrides?: Record<str
   const separate = arguments.length > 1
   const componentConfig = separate ? { ...overrides, extend: theme } : theme
   const extend = componentConfig?.extend
-  const key = extend && typeof extend === 'object' ? componentCacheKey(componentConfig) : undefined
+  if (!extend || typeof extend !== 'object') return createComponent(componentConfig)
+  const key = separate && overrides && isReactive(overrides)
+    ? overrideKey(overrides)
+    : componentCacheKey(componentConfig)
   if (key === undefined) {
     return createComponent(componentConfig)
   }

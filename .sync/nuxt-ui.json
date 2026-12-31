@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "ffb21c31a7c7004b5ac36a904c2caabbaa1d1fe2",
+  "cursor": "f55d903fdd78a8faa03cc813f4d96d0a72d3448a",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4522,6 +4522,36 @@
       "b24ui_sha": "pending-merge",
       "decision": "port",
       "summary": "Type class overrides on slot functions for slotted themes"
+    },
+    "77afa88aa7ea95032945105df845d48a94cd2f65": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "Cache content keys for reactive theme overrides in a WeakMap"
+    },
+    "b349db8e56f80ae3f08c8cf9b684cb591fc9994d": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "No Vite missing-peer stub check is involved for required packages"
+    },
+    "c0782b3b2575a9853a9285f5c7c64898c0914573": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "Keep invocation diagnostics type-only"
+    },
+    "2780db04e945c8817f7b63532a79b8c5ae708e19": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "Keep only existing development warnings about variant values"
+    },
+    "f55d903fdd78a8faa03cc813f4d96d0a72d3448a": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "n/a",
+      "summary": "No deprecated RTL gradient example in the local guide"
     }
   }
 }

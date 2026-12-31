@@ -1,3 +1,4 @@
+import { markRaw, reactive, shallowReactive } from 'vue'
 import { describe, it, expect, vi, expectTypeOf } from 'vitest'
 import type { VariantProps } from '../../src/runtime/types/tv'
 import { tv } from '../../src/runtime/utils/tv'
@@ -590,7 +591,7 @@ describe('tv types', () => {
     component({ sizee: 'sm' })
     // @ts-expect-error classes on slotted themes target a specific slot
     component({ class: ['p-2', () => 'block'] })
-    expect(component().base({ class: ['p-2', () => 'block'] })).toBe('block')
+    expect(component().base({ class: ['p-2', () => 'block'] })).toBe('block p-2')
     expect(tv({ base: 'p-2' })({ class: 'p-4' })).toBe('p-4')
   })
 
@@ -828,5 +829,26 @@ describe('Air theme inheritance', () => {
     expect(tvt({ extend: first })().base()).toBe('flex p-2')
     expect(tvt(theme, overrides)().base()).toBe('flex p-4')
     expect(tvt(theme, { defaultVariants: { size: 'sm' } })().base()).toBe('flex p-2')
+  })
+})
+
+describe('reactive theme overrides', () => {
+  const theme = { slots: { base: 'p-1' } }
+
+  it('shares stable overrides and invalidates the content key for nested changes', () => {
+    const overrides = reactive({ slots: { base: 'p-2' } })
+    const first = tv(theme, overrides)
+    expect(tv(theme, overrides)).toBe(first)
+    overrides.slots.base = 'p-4'
+    expect(tv(theme, overrides)().base()).toBe('p-4')
+    expect(first().base()).toBe('p-2')
+  })
+
+  it('does not reuse stale classes from untracked subtrees', () => {
+    for (const overrides of [shallowReactive({ slots: { base: 'p-2' } }), reactive({ slots: markRaw({ base: 'p-2' }) })]) {
+      expect(tv(theme, overrides)().base()).toBe('p-2')
+      overrides.slots.base = 'p-4'
+      expect(tv(theme, overrides)().base()).toBe('p-4')
+    }
   })
 })
