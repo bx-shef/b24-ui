@@ -13,6 +13,7 @@ import { useRoute } from 'vue-router'
 
 const props = defineProps<{
   embedded?: boolean
+  hideHeading?: boolean
   explicitViews?: Record<string, ViewState>
   initialViews?: Record<string, ViewState>
 }>()
@@ -572,9 +573,9 @@ function move(delta: number, last = false) {
 </script>
 
 <template>
-  <section data-crm class="mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
+  <section data-crm :data-standalone="!props.embedded || undefined" class="mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
     <div class="flex items-center gap-3 p-5">
-      <h1 class="sr-only">{{ title }}</h1>
+      <h1 v-if="!props.hideHeading" class="sr-only">{{ title }}</h1>
       <B24Select
         aria-label="Раздел CRM"
         :items="sources"
@@ -782,8 +783,8 @@ function move(delta: number, last = false) {
   border-radius: 16px;
   box-shadow: 0 4px 18px #223d5710;
 }
-:global(html.light body:has([data-crm])) { background: #edf2f7; }
-:global(html.dark body:has([data-crm])) { background: #10151c; }
+:global(html.light body:has([data-crm][data-standalone])) { background: #edf2f7; }
+:global(html.dark body:has([data-crm][data-standalone])) { background: #10151c; }
 :global(html:is(.edge-dark, .dark) [data-crm]) {
   --surface: #202936;
   --header: #2a3545;
