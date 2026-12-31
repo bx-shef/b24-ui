@@ -61,16 +61,6 @@ export default () => {
         ].join(' '),
         arrow: 'fill-(--ui-color-bg-content-primary)',
         group: 'grid',
-        empty: [
-          'h-(--popup-window-delimiter-section-height)',
-          'mt-(--menu-item-block-stack-space)',
-          'py-2',
-          'select-none outline-none whitespace-nowrap',
-          'text-center',
-          'text-(length:--popup-window-delimiter-font-size)/(--ui-font-line-height-lg)',
-          'text-legend',
-          'font-(--ui-font-weight-normal)'
-        ].join(' '),
         label: [
           'w-full min-w-[195px] h-(--popup-window-delimiter-section-height)',
           'px-4.5 mt-(--menu-item-block-stack-space)',
