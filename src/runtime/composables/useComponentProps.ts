@@ -146,7 +146,7 @@ export function useComponentProps<T extends object>(name: string, props: T): T {
       if (prop === 'b24ui') {
         const themeUi = themeEntry?.b24ui
         if (!raw && !themeUi) return raw
-        return mergeSlots(name, raw, themeUi)
+        return mergeSlots(name, raw && typeof raw === 'object' ? raw : undefined, themeUi)
       }
 
       // Like `b24ui`, `class` is merged instead of replaced so a component passing

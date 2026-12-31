@@ -69,7 +69,7 @@ function cx(...classes: any[]): string | undefined {
 }
 
 /* ------------------------------------------------------------------ *
- * merger (`twMergeConfig` to `tailwind-merge` instance, created once per config)
+ * merger (`mergeConfig` to `tailwind-merge` instance, created once per config)
  * ------------------------------------------------------------------ */
 
 type Merger = (classes: string) => string
@@ -89,7 +89,7 @@ function hasDefinedKey(obj: Record<string, any> | undefined): boolean {
  * The `tailwind-merge` instance for a config. `app.config.b24ui.tv` is build
  * configuration: it is read once per config object, since the slot caches hold
  * merged results and would serve the previous setting anyway. Returns `null`
- * when merging is turned off (`twMerge: false`).
+ * when merging is turned off (`merge: false`).
  */
 function getMerger(config: TVMergeConfig | undefined): Merger | null {
   if (!config) {
@@ -97,8 +97,8 @@ function getMerger(config: TVMergeConfig | undefined): Merger | null {
   }
   let merger = mergerCache.get(config)
   if (merger === undefined) {
-    const mergeConfig = config.twMergeConfig as Record<string, any> | undefined
-    merger = config.twMerge === false
+    const mergeConfig = config.mergeConfig as Record<string, any> | undefined
+    merger = config.merge === false
       ? null
       : !hasDefinedKey(mergeConfig)
           ? twMerge
@@ -784,7 +784,7 @@ function createTV(config?: TVMergeConfig) {
 /**
  * @see src/runtime/air-design-tokens/008_ui_global.css
  */
-const twMergeConfig = {
+const airMergeConfig = {
   theme: {},
   classGroups: {
     'b24-context': [
@@ -946,10 +946,26 @@ function warnUnknownVariants(
 }
 
 const appConfigTv = appConfig as AppConfig & { b24ui: { tv: TVMergeConfig } }
+const settings = appConfigTv.b24ui?.tv
+const custom = { ...settings?.twMergeConfig, ...settings?.mergeConfig }
 const createComponent = createTV({
-  ...appConfigTv.b24ui?.tv,
-  twMerge: true,
-  twMergeConfig
+  merge: settings?.merge ?? settings?.twMerge,
+  mergeConfig: {
+    ...custom,
+    extend: {
+      ...custom.extend,
+      classGroups: {
+        ...custom.classGroups,
+        ...custom.extend?.classGroups,
+        ...airMergeConfig.classGroups
+      },
+      conflictingClassGroups: {
+        ...custom.conflictingClassGroups,
+        ...custom.extend?.conflictingClassGroups,
+        ...airMergeConfig.conflictingClassGroups
+      }
+    }
+  }
 })
 
 /** Build a component class resolver from an Air theme and optional app.config.b24ui overrides. */

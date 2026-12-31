@@ -10,7 +10,7 @@ export function getDefaultConfig(theme?: ModuleOptions['theme']) {
   return {
     prefix: theme?.prefix,
     tv: {
-      twMergeConfig: {
+      mergeConfig: {
         prefix: theme?.prefix
       }
     }

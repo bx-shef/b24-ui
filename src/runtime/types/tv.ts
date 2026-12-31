@@ -27,10 +27,14 @@ export type TVMergeConfig = {
    * Whether to merge conflicting Tailwind classes through `tailwind-merge`.
    * @defaultValue true
    */
+  merge?: boolean
+  /** @deprecated Use merge. */
   twMerge?: boolean
   /**
    * The configuration handed to `tailwind-merge`.
    */
+  mergeConfig?: TWMergeConfig
+  /** @deprecated Use mergeConfig. */
   twMergeConfig?: TWMergeConfig
 }
 
