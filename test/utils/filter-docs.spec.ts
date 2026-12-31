@@ -24,3 +24,22 @@ it('connects the table skill, filter overview and component references used by M
     expect(guide).toContain(`{#${anchor}}`)
   }
 })
+
+it('links filter sources to the current main branch', () => {
+  const root = 'https://github.com/bx-shef/b24-ui/blob/main/'
+  for (const component of ['DatasetSelector', 'EntitySelector', 'FieldCatalogDialog', 'FilterField', 'FilterPanel', 'FilterTrigger', 'PresetList']) {
+    const source = page(component.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase())
+    const path = `src/runtime/components/${component}.vue`
+    expect(metadata(source).links).toContainEqual(expect.objectContaining({ to: root + path }))
+    expect(read(path)).toContain('<script')
+  }
+
+  const example = 'playgrounds/nuxt/app/pages/filter-source.vue'
+  const guide = page('filter')
+  expect(metadata(guide).links).toContainEqual(expect.objectContaining({ to: root + example }))
+  expect(guide).toContain('](' + root + example + ')')
+  expect(read(example)).toContain('<template>')
+  for (const name of ['filter', 'filter-panel']) {
+    expect(page(name)).not.toMatch(/github\.com\/bx-shef\/b24-ui\/blob\/(?!main\/)/)
+  }
+})
