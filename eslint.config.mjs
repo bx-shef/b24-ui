@@ -422,7 +422,7 @@ export default createConfigForNuxt({
           match: [...themeClassMatchers, { type: 'anonymousFunctionReturn', match: themeClassMatchers }]
         },
         // Themes extending another one: `(options) => defuFn({...}, input(options))`
-        { kind: 'callee', name: '^(defineTheme|defu(Fn)?)$', match: themeClassMatchers }
+        { kind: 'callee', name: '^(defineTheme|defu(Fn)?)$', match: [...themeClassMatchers, { type: 'anonymousFunctionReturn', match: [{ type: 'strings' }] }] }
       ]
     },
     rules: {

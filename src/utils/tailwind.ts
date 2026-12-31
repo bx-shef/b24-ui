@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, realpath, stat } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
 
 // Consume strings and comments as whole tokens. Only top-level imports can
 // configure Tailwind, and prefix(...) in a supports() condition is not an option.
@@ -40,36 +41,74 @@ function* imports(css: string) {
   if (statement[0] === '@import') yield statement.slice(1)
 }
 
-export function getTailwindLayer(css: string) {
+function* stylesheets(css: string) {
   for (const [source, ...params] of imports(css)) {
-    if (!source || !/^(?:url\()?["']tailwindcss(?:\/index\.css)?["']\)?$/.test(source)) continue
-    return params.find(param => /^layer\(\s*[\w.-]+\s*\)$/.test(param))?.slice(6, -1).trim()
+    const specifier = source?.match(/^(?:url\()?["']([^"']+)["']\)?$/)?.[1]
+    if (!specifier) continue
+    const prefix = params.find(param => /^prefix\([a-z]+\)$/.test(param))?.slice(7, -1)
+    const layer = params.find(param => /^layer\(\s*[\w.-]+\s*\)$/.test(param))?.slice(6, -1).trim()
+    yield { specifier, prefix, layer }
+  }
+}
+
+export function getTailwindLayer(css: string) {
+  for (const { specifier, layer } of stylesheets(css)) {
+    if (/^tailwindcss(?:\/index\.css)?$/.test(specifier)) return layer
   }
 }
 
 export function getTailwindPrefix(css: string): string | null | undefined {
-  let imported = false
-  for (const [source, ...params] of imports(css)) {
-    const specifier = source?.match(/^(?:url\()?["']([^"']+)["']\)?$/)?.[1]
-    if (!specifier || !THEME.test(specifier)) continue
-    imported = true
-    const prefix = params.find(param => /^prefix\([a-z]+\)$/.test(param))
-    if (prefix) return prefix.slice(7, -1)
+  let result: string | null | undefined
+  for (const { specifier, prefix } of stylesheets(css)) {
+    if (THEME.test(specifier)) result = prefix ?? result ?? null
   }
-  return imported ? null : undefined
+  return result
 }
 
-/**
- * Reads the Tailwind CSS prefix of the first stylesheet that imports Tailwind CSS.
- * @param paths - The stylesheets, in order
- * @returns The stylesheet and its prefix, or `undefined` when none imports Tailwind CSS
- */
-export async function findTailwindPrefix(paths: string[]): Promise<{ path: string, prefix: string | null, layer?: string } | undefined> {
-  for (const path of paths) {
-    const css = await readFile(path, 'utf8').catch(() => undefined)
-    const prefix = css === undefined ? undefined : getTailwindPrefix(css)
-    if (prefix !== undefined) {
-      return { path, prefix, layer: getTailwindLayer(css!) }
+type TailwindImport = { path: string, prefix: string | null, layer?: string }
+
+// Bound work for recursive imports, including cycles through symlinks.
+type Scan = {
+  active: Set<string>
+  remaining: number
+  bytes: number
+  theme?: { path: string, prefix: string | null }
+  utilities?: { layer?: string }
+}
+
+async function scanImports(path: string, scan: Scan, outer?: { prefix?: string, layer?: string }): Promise<void> {
+  if (--scan.remaining < 0) return
+  const canonical = await realpath(path).catch(() => undefined)
+  if (!canonical || scan.active.has(canonical) || (outer && !/\.css$/i.test(canonical))) return
+  const info = await stat(canonical).catch(() => undefined)
+  if (!info?.isFile() || info.size > scan.bytes) return
+  scan.bytes -= info.size
+  const css = await readFile(canonical, 'utf8').catch(() => undefined)
+  if (css === undefined) return
+
+  scan.active.add(canonical)
+  for (const entry of stylesheets(css)) {
+    const { specifier } = entry
+    const prefix = entry.prefix ?? outer?.prefix
+    const layer = [outer?.layer, entry.layer].filter(Boolean).join('.') || undefined
+    if (/^\.{1,2}\/.*\.css$/i.test(specifier)) {
+      if (scan.remaining > 0) await scanImports(resolve(dirname(path), specifier), scan, { prefix, layer })
+      continue
     }
+    // The last explicit theme prefix and first utilities outlet are independent.
+    if (THEME.test(specifier) && (!scan.theme || prefix)) scan.theme = { path, prefix: prefix ?? null }
+    if (/^tailwindcss(?:\/(?:index|utilities)(?:\.css)?)?$/.test(specifier)) {
+      scan.utilities ??= { layer: specifier.startsWith('tailwindcss/utilities') ? outer?.layer : layer }
+    }
+  }
+  scan.active.delete(canonical)
+}
+
+/** Find the first entry stylesheet importing Tailwind, directly or via relative CSS. */
+export async function findTailwindPrefix(paths: string[]): Promise<TailwindImport | undefined> {
+  for (const path of paths) {
+    const scan: Scan = { active: new Set(), remaining: 256, bytes: 16 * 1024 * 1024 }
+    await scanImports(path, scan)
+    if (scan.theme) return { ...scan.theme, layer: scan.utilities?.layer }
   }
 }

@@ -207,6 +207,7 @@ export type TVReturnType<
 
 /**
  * The engine itself: a theme in, a built component out.
+ * @internal
  */
 export type TV = {
   <T extends TVExtend>(
