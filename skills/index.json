@@ -31,11 +31,13 @@
         "references/checklist.md",
         "references/local-scan.md",
         "references/measurements.md",
+        "references/panel.md",
         "references/repair-cycle.md",
         "references/report-template.md",
         "references/source-picker.md",
         "scripts/cycle.mjs",
         "scripts/edit.mjs",
+        "scripts/panel.mjs",
         "scripts/picker.mjs",
         "scripts/scan.mjs"
       ]
