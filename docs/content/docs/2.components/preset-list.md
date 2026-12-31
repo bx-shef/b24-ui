@@ -5,7 +5,7 @@ category: filter
 links:
   - label: GitHub
     iconName: GitHubIcon
-    to: https://github.com/bx-shef/b24-ui/blob/23174ff422b6e82c9cc906633e8ffa98ed2c1b37/src/runtime/components/PresetList.vue
+    to: https://github.com/bx-shef/b24-ui/blob/main/src/runtime/components/PresetList.vue
 ---
 
 [Фильтрация — общий пример сделок и компаний](/docs/components/filter/#presets)
