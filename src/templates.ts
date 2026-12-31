@@ -239,7 +239,10 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
 
     const dev = nuxt?.options.dev ?? vue?.dev
     if (detection && detected?.size && !options.theme?.unstyled && dev) {
-      // The warning reads the current list from CSS, including after HMR.
+      // Only library themes can be missing from the generated CSS. The app
+      // can also use useComponentProps for components with its own styles.
+      const themes = [...Object.keys(theme), ...(hasContent ? Object.keys(themeContent) : [])]
+      sources.push(`:root { --b24ui-themes: ${themes.sort().join(' ')}; }`)
       sources.push(`:root { --b24ui-detected: ${[...detected].map(name => camelCase(name)).sort().join(' ')}; }`)
     }
 

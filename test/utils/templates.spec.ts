@@ -128,6 +128,7 @@ describe('regeneration on file changes', () => {
       expect(nuxt.options.watch).toContain(pkg)
       expect(recompiledOn(templates, nuxt, entry)).toEqual([CSS_TEMPLATE_FILENAME])
       const css = await templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({ app: {} } as any)
+      expect(css).toMatch(/--b24ui-themes:[^;]*\bcommandPalette\b/)
       expect(css).toMatch(/--b24ui-detected:[^;]*\bchip\b/)
     } finally {
       rmSync(root, { recursive: true, force: true })
@@ -259,6 +260,7 @@ describe('Air component detection', () => {
       return templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({} as any)
     }
     const detected = await css({})
+    expect(detected).not.toContain('--b24ui-themes')
     expect(detected).toContain('--style-filled-success')
     expect(detected).not.toContain('grid-cols-7')
     expect(await css({ experimental: { componentDetection: false } })).toContain('@source "./b24ui";')

@@ -6,7 +6,7 @@ it('only schedules missing names and tolerates a partially disposed window', () 
   const view = { setTimeout, getComputedStyle: vi.fn() }
   const root = { isConnected: true, ownerDocument: { defaultView: view } } as unknown as HTMLElement
   let names = ''
-  view.getComputedStyle.mockReturnValue({ getPropertyValue: () => names })
+  view.getComputedStyle.mockReturnValue({ getPropertyValue: (key: string) => key === '--b24ui-themes' ? 'input button table carousel' : names })
   warnUndetected('button', root)
   names = 'input'
   warnUndetected('input', root)
@@ -23,8 +23,10 @@ it('rechecks after HMR and warns once for an unresolved name', () => {
   try {
     let names = 'button'
     const setTimeout = vi.fn()
-    const view = { setTimeout, getComputedStyle: () => ({ getPropertyValue: () => names }) }
+    const view = { setTimeout, getComputedStyle: () => ({ getPropertyValue: (key: string) => key === '--b24ui-themes' ? 'input button table carousel' : names }) }
     const root = { isConnected: true, ownerDocument: { defaultView: view } } as unknown as HTMLElement
+    warnUndetected('projectWidget', root)
+    expect(setTimeout).not.toHaveBeenCalled()
     warnUndetected('table', root)
     warnUndetected('carousel', root)
     warnUndetected('carousel', root)
