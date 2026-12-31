@@ -74,11 +74,9 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed, inject } from 'vue'
-import { defu } from 'defu'
 import { Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useAppConfig } from '#imports'
-import { mergeClasses } from '../../../utils'
 import { tv } from '../../../utils/tv'
 import B24LinkBase from '../../../components/LinkBase.vue'
 
@@ -95,14 +93,7 @@ defineSlots<LinkSlots>()
 
 const appConfig = useAppConfig() as Link['AppConfig']
 
-const b24ui = computed(() => tv(theme, defu({
-  variants: {
-    active: {
-      true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-      false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-    }
-  }
-}, appConfig.b24ui?.link || {})))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.link))
 
 const href = computed(() => props.to ?? props.href ?? '')
 
@@ -140,7 +131,7 @@ const linkClass = computed(() => {
   }
 
   return b24ui.value({
-    class: props.class,
+    class: [props.class, active ? props.activeClass : props.inactiveClass],
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)

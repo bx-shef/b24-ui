@@ -125,10 +125,9 @@ interface NuxtLinkDefaultSlotProps {
 import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount, Comment } from 'vue'
 import { isEqual } from 'ohash/utils'
 import { useForwardProps, Slot } from 'reka-ui'
-import { defu } from 'defu'
 import { hasProtocol } from 'ufo'
 import { useRoute, useAppConfig, useNuxtApp, onNuxtReady } from '#imports'
-import { mergeClasses, omit } from '../utils'
+import { omit } from '../utils'
 import { tv } from '../utils/tv'
 import { isPartiallyEqual } from '../utils/link'
 import { requestIdleCallback, cancelIdleCallback, observeIntersection } from '../utils/prefetch'
@@ -167,14 +166,7 @@ const hasRouterLink = typeof routerLink === 'object' && !!routerLink.useLink
 // `isAction` did exactly that, 2825 times across the suite, silently (#87).
 const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction'])))
 
-const b24ui = computed(() => tv(theme, defu({
-  variants: {
-    active: {
-      true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-      false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-    }
-  }
-}, appConfig.b24ui?.link || {})))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.link))
 
 const to = computed(() => {
   const path = props.to ?? props.href
@@ -275,7 +267,7 @@ function resolveLinkClass({ route, isActive, isExactActive, prefetched }: any = 
   }
 
   return b24ui.value({
-    class: prefetchedClass ? [props.class, prefetchedClass] : props.class,
+    class: [props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass],
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)

@@ -66,14 +66,13 @@ export interface LinkSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { defu } from 'defu'
 import { isEqual } from 'ohash/utils'
 import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, RouterLink } from 'vue-router'
 import { useAppConfig } from '#imports'
 import { tv } from '../../../utils/tv'
-import { mergeClasses, omit } from '../../../utils'
+import { omit } from '../../../utils'
 import { isPartiallyEqual } from '../../../utils/link'
 import B24LinkBase from '../../../components/LinkBase.vue'
 
@@ -99,14 +98,7 @@ const appConfig = useAppConfig() as Link['AppConfig']
 // only produced a console warning; here it shipped (#87).
 const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel', 'isAction'])))
 
-const b24ui = computed(() => tv(theme, defu({
-  variants: {
-    active: {
-      true: mergeClasses(appConfig.b24ui?.link?.variants?.active?.true, props.activeClass),
-      false: mergeClasses(appConfig.b24ui?.link?.variants?.active?.false, props.inactiveClass)
-    }
-  }
-}, appConfig.b24ui?.link || {})))
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.link))
 
 const to = computed(() => props.to ?? props.href ?? '')
 
@@ -181,7 +173,7 @@ function resolveLinkClass({ route, isActive, isExactActive }: any = {}) {
   }
 
   return b24ui.value({
-    class: props.class,
+    class: [props.class, active ? props.activeClass : props.inactiveClass],
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)

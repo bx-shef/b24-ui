@@ -225,9 +225,9 @@ function mergeVariantValue(own: any, extended: any): any {
 
 interface Layer {
   /** Per slot, or under `base` for a slotless theme. */
-  statics: Record<string, ClassValue>
-  variants: Record<string, Record<string, any> | undefined>
-  compoundVariants: Record<string, any>[]
+  statics?: Record<string, ClassValue>
+  variants?: Record<string, Record<string, any> | undefined>
+  compoundVariants?: Record<string, any>[]
 }
 
 interface Spec {
@@ -251,10 +251,31 @@ function replaceClasses(config: TVMergeConfig | undefined, replacer: SlotClassRe
   return replacer(mergeClasses(config, extended) ?? '')
 }
 
+const EMPTY: Record<string, any> = {}
+
 function flatten(value: any): any[] {
   const flat: any[] = []
   flatFilter(flat, value)
   return flat
+}
+
+/**
+ * A plain copy of class data. Slots compile lazily, and the overrides are a
+ * reactive object Nuxt mutates in place, so a spec that kept references would
+ * compile whatever they hold by then under the key of what they held before.
+ */
+function snapshot<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map(snapshot) as T
+  }
+  if (isPlainObject(value)) {
+    const copy: Record<string, any> = Object.create(null)
+    for (const key in value) {
+      copy[key] = snapshot(value[key])
+    }
+    return copy as T
+  }
+  return value
 }
 
 function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undefined): Spec {
@@ -303,26 +324,30 @@ function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undef
   const hasSlots = !isExtendedSlotsEmpty || !isEmpty(ownSlots)
   const slotKeys = hasSlots ? [...new Set(['base', ...Object.keys(extendSlots), ...Object.keys(ownSlots)])] : []
 
+  // A replacer's result stands in for the theme's classes, beneath the
+  // variants. Plain classes set beside it (`base` next to a `slots.base`
+  // replacer) are overrides like any other and go on top.
   const themeStatics: Record<string, ClassValue> = {}
   const ownStatics: Record<string, ClassValue> = {}
   for (const key of hasSlots ? slotKeys : ['base']) {
-    const ownClasses = key === 'base' ? cx(ownBase, hasSlots ? ownSlots.base : undefined) : ownSlots[key]
-    const replaced = typeof rawSlots[key] === 'function' || (key === 'base' && baseReplaced)
-    if (replaced) {
-      themeStatics[key] = ownClasses
+    const slotReplaced = typeof rawSlots[key] === 'function'
+    const slotClasses = key === 'base' && !hasSlots ? undefined : ownSlots[key]
+    if (key === 'base') {
+      themeStatics[key] = baseReplaced || slotReplaced ? cx(baseReplaced && ownBase, slotReplaced && slotClasses) : extended(key)
+      ownStatics[key] = snapshot(cx(!baseReplaced && ownBase, !slotReplaced && slotClasses))
     } else {
-      themeStatics[key] = extended(key)
-      ownStatics[key] = ownClasses
+      themeStatics[key] = slotReplaced ? slotClasses : extended(key)
+      ownStatics[key] = slotReplaced ? undefined : snapshot(slotClasses)
     }
   }
 
-  const layers: Layer[] = [{
-    statics: themeStatics,
-    variants,
-    compoundVariants: flatten(extend.compoundVariants)
-  }]
+  const layers: Layer[] = [{ statics: themeStatics, variants: extend.variants }]
+  if (hasDefinedKey(options.variants)) {
+    layers.push({ variants: snapshot(options.variants) })
+  }
+  layers.push({ compoundVariants: flatten(extend.compoundVariants) })
   if (options.extend) {
-    layers.push({ statics: ownStatics, variants: {}, compoundVariants: flatten(options.compoundVariants) })
+    layers.push({ statics: ownStatics, compoundVariants: snapshot(flatten(options.compoundVariants)) })
   }
 
   // Flatten only for the public metadata used by legacy extend chains.
@@ -387,8 +412,9 @@ function classForSlot(value: any, slotKey: string): any {
 
 function compileLayer(layer: Layer, defaultVariants: Record<string, any>, slotKey: string, relevant: Set<string>): CompiledLayer {
   const variants: CompiledVariant[] = []
-  for (const key in layer.variants) {
-    const group = layer.variants[key]
+  const groups = layer.variants ?? EMPTY
+  for (const key in groups) {
+    const group = groups[key]
     if (!group || isEmpty(group)) {
       continue
     }
@@ -410,7 +436,7 @@ function compileLayer(layer: Layer, defaultVariants: Record<string, any>, slotKe
   }
 
   const compounds: CompiledCompound[] = []
-  for (const compound of layer.compoundVariants) {
+  for (const compound of layer.compoundVariants ?? []) {
     const cls = cx(classForSlot(compound.class, slotKey), classForSlot(compound.className, slotKey))
     if (!cls) {
       continue
@@ -427,7 +453,7 @@ function compileLayer(layer: Layer, defaultVariants: Record<string, any>, slotKe
     compounds.push({ keys, values, cls })
   }
 
-  return { static: layer.statics[slotKey], variants, compounds }
+  return { static: layer.statics?.[slotKey], variants, compounds }
 }
 
 function compileSlot(spec: Spec, slotKey: string): CompiledSlot {

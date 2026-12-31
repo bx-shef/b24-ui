@@ -102,13 +102,11 @@ export interface ButtonSlots {
 
 <script setup lang="ts">
 import { computed, ref, inject } from 'vue'
-import { defu } from 'defu'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { formLoadingInjectionKey } from '../composables/useFormField'
-import { mergeClasses } from '../utils'
 import { tv } from '../utils/tv'
 import { linkKeys, LinkSlot } from '../utils/link'
 import icons from '../dictionary/components'
@@ -193,18 +191,7 @@ const isLabel = computed(() => {
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(theme, defu({
-  variants: {
-    active: {
-      true: {
-        base: mergeClasses(appConfig.b24ui?.button?.variants?.active?.true?.base, props.activeClass)
-      },
-      false: {
-        base: mergeClasses(appConfig.b24ui?.button?.variants?.active?.false?.base, props.inactiveClass)
-      }
-    }
-  }
-}, appConfig.b24ui?.button || {}))({
+const b24ui = computed(() => tv(theme, appConfig.b24ui?.button)({
   color: props.color,
   depth: props.depth,
   size: buttonSize.value ?? props.size,
@@ -237,7 +224,7 @@ const b24ui = computed(() => tv(theme, defu({
       data-slot="base"
       v-bind="slotProps"
       :class="b24ui.base({
-        class: [props.b24ui?.base, props.class],
+        class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass],
         active,
         ...(active && props.activeDepth ? { depth: props.activeDepth } : {}),
         ...(active && props.activeColor ? { color: props.activeColor } : {})
