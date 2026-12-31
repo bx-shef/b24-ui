@@ -1,4 +1,10 @@
-// Only called during a copy action when the async Clipboard API cannot write.
+/**
+ * Copy text through a temporary field when the Clipboard API cannot write.
+ * @param text Plain text to copy, including whitespace.
+ * @param container Keeps the field inside the button's focus trap.
+ * @param isCurrent Checks that focus handlers did not invalidate the request.
+ * @returns Whether the browser accepted the copy command.
+ */
 export function copySelection(text: string, container: HTMLElement, isCurrent: () => boolean): boolean {
   if (typeof document.execCommand !== 'function') return false
 
