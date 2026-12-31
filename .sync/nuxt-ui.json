@@ -4740,32 +4740,32 @@
       "summary": "Требование двух оттенков для плагина colors"
     },
     "addc6bd9d61ad67c606db148da2c68844c895ea8": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 871,
+      "b24ui_sha": "8b41c25ad2f33faa7ac0423361ba6ab56a3696e6",
       "decision": "port",
       "summary": "fix(module): follow relative CSS imports for the Tailwind prefix"
     },
     "c9289b9d4d456ea79ef1b56223d74985a482f064": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 871,
+      "b24ui_sha": "8b41c25ad2f33faa7ac0423361ba6ab56a3696e6",
       "decision": "port",
       "summary": "docs(types): mark the theme engine signature internal"
     },
     "cdacae62ee1c030d71ce6d895fd8321b336ef820": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 871,
+      "b24ui_sha": "8b41c25ad2f33faa7ac0423361ba6ab56a3696e6",
       "decision": "n/a",
       "summary": "chore(sync): verify Air theme lint selectors"
     },
     "63f6a426c87a58e1553cbc70e23c5404aa45dd9c": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 871,
+      "b24ui_sha": "8b41c25ad2f33faa7ac0423361ba6ab56a3696e6",
       "decision": "port",
       "summary": "docs(contributing): pass theme to the generic Accordion proxy"
     },
     "d39258960f9a3928eebe4408d3433e438895794f": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 871,
+      "b24ui_sha": "8b41c25ad2f33faa7ac0423361ba6ab56a3696e6",
       "decision": "port",
       "summary": "chore(eslint): check returned classes in theme functions"
     }
