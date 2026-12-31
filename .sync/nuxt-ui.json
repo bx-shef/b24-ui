@@ -4770,14 +4770,14 @@
       "summary": "chore(eslint): check returned classes in theme functions"
     },
     "7ef9f3ba7a69b93ebf79f4a1caaf67eaab1c2174": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 872,
+      "b24ui_sha": "fbb022759ec78bcf08ba86aaa9dfb01de34168dc",
       "decision": "skip",
       "summary": "chore(sync): retain literal Air utility values and Tailwind 4 compatibility"
     },
     "11a89774aa014567eff076b906be143aae878824": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 872,
+      "b24ui_sha": "fbb022759ec78bcf08ba86aaa9dfb01de34168dc",
       "decision": "no-op",
       "summary": "chore(sync): confirm slot conventions after the v4 update"
     }
