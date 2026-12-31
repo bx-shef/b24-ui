@@ -8,6 +8,8 @@ export function resolveColors() {
 
 export function getDefaultConfig(theme?: ModuleOptions['theme']) {
   return {
+    // Keep application-only variants available for runtime resolution.
+    ...(theme?.defaultVariants && { defaultVariants: { ...theme.defaultVariants } }),
     prefix: theme?.prefix,
     tv: {
       mergeConfig: {

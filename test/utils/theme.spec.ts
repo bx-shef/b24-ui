@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { applyDefaultVariants, applyUnstyled } from '../../src/utils/theme'
+import { getDefaultConfig } from '../../src/utils/defaults'
 import fieldGroup from '../../src/runtime/theme/field-group'
 
 describe('applyUnstyled', () => {
@@ -131,4 +132,9 @@ describe('applyDefaultVariants', () => {
 it('keeps supported Air defaults when a global choice is unavailable', () => {
   const theme = { variants: { size: { md: '' }, color: { 'air-primary': '' } }, defaultVariants: { size: 'md', color: 'air-primary' } }
   expect(applyDefaultVariants(theme, { size: 'xl', color: 'air-secondary' }).defaultVariants).toEqual(theme.defaultVariants)
+})
+
+it('passes custom choices to the runtime where application variants are known', () => {
+  const config = getDefaultConfig({ defaultVariants: { color: 'brand' } })
+  expect(config.defaultVariants?.color).toBe('brand')
 })
