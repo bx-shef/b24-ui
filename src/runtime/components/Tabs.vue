@@ -130,6 +130,9 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.tabs)({
 
 const [DefineList, ReuseList] = createReusableTemplate()
 
+// Keep SSR and the measured Reka indicator on the same theme slot.
+const indicatorClass = computed(() => b24ui.value.indicator({ class: props.b24ui?.indicator }))
+
 const triggersRef = ref<ComponentPublicInstance[]>([])
 
 function setTriggerRef(index: number, el: Element | ComponentPublicInstance | null) {
@@ -154,7 +157,7 @@ defineExpose({
   >
     <DefineList>
       <TabsList data-slot="list" :class="b24ui.list({ class: props.b24ui?.list })">
-        <TabsIndicator data-slot="indicator" :class="b24ui.indicator({ class: props.b24ui?.indicator })" />
+        <TabsIndicator data-slot="indicator" :class="indicatorClass" />
 
         <TabsTrigger
           v-for="(item, index) of props.items"
@@ -196,6 +199,7 @@ defineExpose({
             />
           </slot>
         </TabsTrigger>
+        <span aria-hidden="true" data-b24-tabs-anchor :class="indicatorClass" />
       </TabsList>
     </DefineList>
 
