@@ -8,7 +8,7 @@ import { defineTheme } from '../utils/theme'
 /**
  * @FIXME error if range disabled at init mode
  */
-export default defineTheme({
+const theme = defineTheme({
   slots: {
     root: 'relative flex items-center select-none touch-none',
     track: [
@@ -136,3 +136,14 @@ export default defineTheme({
     size: 'md'
   }
 })
+
+// Retain rules for sizes supplied by app.config without advertising them
+// as built-in Air sizes or changing the default scale.
+export default {
+  ...theme,
+  compoundVariants: [
+    ...theme.compoundVariants,
+    { orientation: 'horizontal', size: 'xl', class: { track: 'h-[10px]' } },
+    { orientation: 'vertical', size: 'xl', class: { track: 'w-[10px]' } }
+  ]
+}

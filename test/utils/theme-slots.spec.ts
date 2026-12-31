@@ -188,3 +188,13 @@ it('declares the variant names used in defaults and compound selectors', () => {
   }
   expect([...missing]).toEqual([])
 })
+
+it('preserves existing custom sizes without adding them to the built-in Air scale', () => {
+  expect(components.range.variants.size).not.toHaveProperty('xl')
+  expect(components.timeline.variants.size).not.toHaveProperty('3xl')
+  const range = tv({ extend: components.range, variants: { size: { xl: { thumb: 'size-6' } } } })
+  expect(range({ size: 'xl', orientation: 'horizontal' }).track()).toContain('h-[10px]')
+  expect(range({ size: 'xl', orientation: 'vertical' }).track()).toContain('w-[10px]')
+  const timeline = tv({ extend: components.timeline, variants: { size: { '3xl': { wrapper: 'flex' } } } })
+  expect(timeline({ size: '3xl', orientation: 'horizontal' }).wrapper()).toContain('pe-8.5')
+})

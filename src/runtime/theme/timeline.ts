@@ -6,7 +6,7 @@ import { defineTheme } from '../utils/theme'
  * @see src/runtime/theme/stepper.ts
  */
 
-export default defineTheme({
+const theme = defineTheme({
   slots: {
     root: 'flex gap-1.5',
     item: 'group relative flex flex-1 gap-3',
@@ -179,3 +179,13 @@ export default defineTheme({
     color: 'air-primary'
   }
 })
+
+// Retain rules for sizes supplied by app.config without advertising them
+// as built-in Air sizes or changing the default scale.
+export default {
+  ...theme,
+  compoundVariants: [
+    ...theme.compoundVariants,
+    { orientation: 'horizontal', size: '3xl', class: { wrapper: 'pe-8.5' } }
+  ]
+}
