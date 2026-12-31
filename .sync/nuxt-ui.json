@@ -5028,38 +5028,38 @@
       "summary": "docs(useTour): использовать цвета Air в примере с подсветкой"
     },
     "49684e3a19a5b8da879c471b5a6d613fecda2f6d": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 887,
+      "b24ui_sha": "00930948487a6a8764719a3b4bbd4eb301126920",
       "decision": "port",
       "summary": "feat(vite): настройки темы на уровне приложения Vue"
     },
     "c22a7ffee4251c44f20f71d9ad737add417cc4df": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 887,
+      "b24ui_sha": "00930948487a6a8764719a3b4bbd4eb301126920",
       "decision": "port",
       "summary": "docs(theme): отделить тему приложения от настроек блока"
     },
     "ef4df9397e345fba39f79110a8278a804e730385": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 887,
+      "b24ui_sha": "00930948487a6a8764719a3b4bbd4eb301126920",
       "decision": "skip",
       "summary": "refactor(vite): сохранить совместимость с inertia"
     },
     "18052638c542c9854cf33866f5bf903e1e24a0e3": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 887,
+      "b24ui_sha": "00930948487a6a8764719a3b4bbd4eb301126920",
       "decision": "skip",
       "summary": "refactor(module): сохранить совместимость с mdc"
     },
     "4c44b8ae129a5475211ba01ce6a1f724f47b3524": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 887,
+      "b24ui_sha": "00930948487a6a8764719a3b4bbd4eb301126920",
       "decision": "port",
       "summary": "docs(vue): определить алиас типов темы в tsconfig.app"
     },
     "c3242546b92aea55614b67a2f7636bfa0da0ae30": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 887,
+      "b24ui_sha": "00930948487a6a8764719a3b4bbd4eb301126920",
       "decision": "skip",
       "summary": "feat(Toaster): сохранить развёрнутые уведомления Air по умолчанию"
     }
