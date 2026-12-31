@@ -27,7 +27,7 @@ try {
   await wait()
   assert.deepEqual(
     (await result()).map((s) => s.split('\n')[0]),
-    ['Импорт из клиент-банка', 'Коннектор для CRM'],
+    ['Склад маяка', 'Журнал экспедиций'],
   )
   await p.screenshot({ path: 'shots/result.png' })
   await p.locator('button.row').first().click()
@@ -38,7 +38,7 @@ try {
   await p.getByText('Установок — 120').waitFor({ state: 'hidden' })
   assert.deepEqual(
     (await result()).map((s) => s.split('\n')[0]),
-    ['Импорт из клиент-банка', 'Коннектор для CRM'],
+    ['Склад маяка', 'Журнал экспедиций'],
   )
   assert.ok(
     (await p.locator('.bar').innerText()).includes('BY') &&
@@ -50,7 +50,7 @@ try {
   await wait()
   assert.deepEqual(
     (await result()).map((s) => s.split('\n')[0]),
-    ['SMS-ассистент', 'Колибри SMS'],
+    ['SMS для курьеров', 'Сигнал SMS'],
   )
   await button('Сбросить всё').click()
   await wait()

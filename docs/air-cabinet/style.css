@@ -337,45 +337,6 @@ summary {
   margin-top: 9px;
   font-size: 24px;
 }
-.robot {
-  position: absolute;
-  right: 6%;
-  top: 25%;
-  width: 108px;
-  height: 83px;
-  background: linear-gradient(150deg, #fff, #aabbec);
-  border-radius: 39%;
-  transform: rotate(-15deg);
-  box-shadow: 0 12px 26px #163aab33;
-}
-.robot i {
-  display: block;
-  background: linear-gradient(120deg, #150062, #0065ba);
-  border-radius: 38%;
-  position: absolute;
-  inset: 10px;
-}
-.robot i:before,
-.robot i:after {
-  content: '';
-  position: absolute;
-  width: 11px;
-  height: 23px;
-  left: 24px;
-  top: 19px;
-  border-radius: 100%;
-  background: #55fcff;
-  box-shadow: 0 0 12px cyan;
-}
-.robot i:after {
-  left: 54px;
-}
-.old center {
-  margin-top: 38px;
-}
-.old center p {
-  color: #84909d;
-}
 .legacy {
   font-size: 16px;
   line-height: 1.45;
@@ -532,3 +493,23 @@ summary {
 .scene .row {
   min-width: 0;
 }
+body {background:#f2f1fa}
+.scene{max-width:none}
+.scene.support{max-width:536px}
+.scene .paper.table{display:block;width:100%;max-width:none;box-sizing:border-box}
+.fox{position:absolute;right:5%;top:5%;height:90%;width:auto}
+.old .news{background:white;border-color:#9076e0;padding:22px 27px;font-size:15px;line-height:1.55}
+.old .news p{margin:9px 0}
+.scene .ad{background:linear-gradient(110deg,#ffefdc,#ffdfca 46%,#e7d8fa);padding:24px 30px;border:0}
+.ad .blue,.scene .blue,.scene .kicker,.scene .compact summary,.filters button[aria-pressed=true],.tabs button[aria-pressed=true]{color:#6342b6}
+.ad h2{font-size:28px;letter-spacing:-.6px}
+.scene .notice,.scene .mail,.scene .tip,.filters button[aria-pressed=true]{background:#f2ecff;border-color:#d7c9fa;color:#6146ad}
+.scene .notice{background:#fbf9ff}
+.scene .ui-btn:not(:disabled):not([data-slot=compactButton]):not([aria-haspopup]):not([data-clear-button]):not(.bar *):not(.table *){background:#6446ba;color:white}
+.scene footer .ui-btn:first-child:not(:disabled){background:#ece6fa!important;color:#5936a8!important}
+.old .legacy{padding:20px}
+.old .legacy p{margin:9px 0}
+.old .legacy h4{margin:8px 0}
+.old .oldrow{padding:14px 12px}
+@media(max-width:760px){.fox{display:none}}
+.scene .compact .ui-btn [data-slot="leadingIcon"]{color:inherit}

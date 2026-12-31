@@ -42,10 +42,10 @@ async function scenario(width, screen, old = false) {
     await click('Отправить')
     await visible('Опишите ситуацию, чтобы команда смогла помочь')
     const tx = p.getByPlaceholder('Опишите ситуацию')
-    await tx.fill('После нажатия «Отправить на модерацию» ничего не происходит.')
+    await tx.fill('После нажатия «Отправить на проверку» ничего не происходит.')
     await click('Закрыть')
     await click('Продолжить')
-    assert.ok((await tx.inputValue()).includes('модерацию'))
+    assert.ok((await tx.inputValue()).includes('проверку'))
     await shot('after-support' + suffix)
     await p
       .locator('input[type=file]')
