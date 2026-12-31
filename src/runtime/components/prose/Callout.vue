@@ -31,8 +31,10 @@ import { computed, useId } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isUnsafeProseLink, omitUnsafeProseLinkAttrs, resolveIcon } from '../../utils'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Link from '../Link.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -58,7 +60,7 @@ const target = computed(() => props.target || (typeof linkTo.value === 'string' 
 
 const baseId = useId()
 
-const iconFromIconName = computed(() => resolveIcon(props.iconName))
+const iconFromIconName = computed(() => resolveIcon(props.iconName, icons))
 </script>
 
 <template>

@@ -48,8 +48,10 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../../comp
 import { useLocale } from '../../composables/useLocale'
 import { extractPromptText, resolveIcon } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Button from '../Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
@@ -73,7 +75,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.pr
 // eslint-disable-next-line vue/no-dupe-keys
 const actions = computed(() => [...new Set(['copy', ...props.actions])])
 
-const iconFromIconName = computed(() => resolveIcon(props.iconName))
+const iconFromIconName = computed(() => resolveIcon(props.iconName, icons))
 
 function getPromptText() {
   if (props.prompt) {

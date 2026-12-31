@@ -37,6 +37,36 @@ import type { ButtonProps } from '../../src/runtime/types'
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
 
 describe('Theme', () => {
+  test('scopes variant classes and safe Air icon overrides to descendants', async () => {
+    const marker = () => h('svg', { 'data-test': 'scoped-icon' })
+    const token = ref('nested-class')
+    const wrapper = await mountSuspended({
+      components: { Button, Theme },
+      setup: () => ({ marker, token }),
+      template: `<div>
+        <Theme :variants="{ button: { size: { md: { base: 'outer-class' } } } }" :icons="{ chevronDown: marker }">
+          <Button use-dropdown label="Outer" size="md" />
+          <Theme :variants="{ button: { size: { md: { base: [token] } } } }">
+            <Button use-dropdown label="Inner" size="md" />
+          </Theme>
+          <Theme :icons="{ chevronDown: 'script' }"><Button use-dropdown label="Safe" /></Theme>
+        </Theme>
+        <Button use-dropdown label="Outside" size="md" />
+      </div>`
+    })
+    const buttons = wrapper.findAll('button')
+    expect(buttons[0]!.classes()).toContain('outer-class')
+    expect(buttons[1]!.classes()).toContain('nested-class')
+    expect(buttons[1]!.classes()).not.toContain('outer-class')
+    expect(buttons[3]!.classes()).not.toContain('outer-class')
+    expect(wrapper.findAll('[data-test="scoped-icon"]')).toHaveLength(2)
+    expect(wrapper.find('script').exists()).toBe(false)
+    token.value = 'updated-class'
+    await nextTick()
+    expect(buttons[1]!.classes()).toContain('updated-class')
+    wrapper.unmount()
+  })
+
   test('unstyled is inherited and nested false restores Air', async () => {
     const wrapper = await mountSuspended({
       components: { Theme, Container },

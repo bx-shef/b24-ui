@@ -32,7 +32,9 @@ import { computed } from 'vue'
 import { useRuntimeConfig } from '#imports'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ProseH4Props>(), {
   accent: 'default'

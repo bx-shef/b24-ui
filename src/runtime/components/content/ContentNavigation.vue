@@ -104,11 +104,13 @@ import { pickLinkProps } from '../../utils/link'
 import { safeIcon } from '../../utils'
 import { tv } from '../../utils/tv'
 import { mapContentNavigationItem } from '../../utils/content'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24ContentNavigation from './ContentNavigation.vue'
 import B24Link from '../Link.vue'
 import B24LinkBase from '../LinkBase.vue'
 import B24Badge from '../Badge.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

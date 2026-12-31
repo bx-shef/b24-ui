@@ -200,10 +200,12 @@ import { useFormField } from '../composables/useFormField'
 import { usePortal } from '../composables/usePortal'
 import { get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber, omitUnsafeAttrs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
 import B24Chip from './Chip.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

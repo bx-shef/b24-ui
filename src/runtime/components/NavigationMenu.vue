@@ -252,7 +252,7 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { get, isArrayOfArray, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
 import { pickLinkProps } from '../utils/link'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Avatar from './Avatar.vue'
@@ -260,6 +260,8 @@ import B24Badge from './Badge.vue'
 import B24Chip from './Chip.vue'
 import B24Popover from './Popover.vue'
 import B24Tooltip from './Tooltip.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

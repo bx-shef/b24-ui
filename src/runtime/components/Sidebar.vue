@@ -125,8 +125,10 @@ import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

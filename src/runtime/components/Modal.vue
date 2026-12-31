@@ -151,8 +151,10 @@ import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ModalProps>(), {
   close: true,

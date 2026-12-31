@@ -50,7 +50,7 @@ const attrs = reactive({
   size: 'md' as keyof typeof theme.variants.size,
   variant: 'outline' as keyof typeof pageCardTheme.variants.variant,
   color: 'air-primary-success' as keyof typeof pageCardTheme.variants.highlightColor,
-  columns: '3' as keyof typeof theme.variants.columns,
+  columns: '3' as `${keyof typeof theme.variants.columns}`,
   multiple: false,
   // Avatar mode: when off, items keep top-level `icon` (plain icon, no circle).
   // When on, the icon is moved into `avatar.icon` so PageCard renders B24Avatar.

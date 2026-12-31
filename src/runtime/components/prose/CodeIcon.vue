@@ -23,7 +23,9 @@ import B24Icon from '../Icon.vue'
 // Named `dictionary` rather than `icons`: the local `icons` below is the
 // filename-to-name map from `app.config`, and shadowing it here would be a
 // silent swap of two different things.
-import dictionary from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
+
+const dictionary = useThemeIcons()
 
 const props = defineProps<ProseCodeIconProps>()
 

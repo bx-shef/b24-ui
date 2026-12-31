@@ -172,10 +172,12 @@ import { useLocale } from '../composables/useLocale'
 import { get, isArrayOfArray, looseToNumber, omit, pick, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Chip from './Chip.vue'
 import B24Input from './Input.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

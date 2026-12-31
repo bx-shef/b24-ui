@@ -50,8 +50,10 @@ import B24ChatReasoning from './ChatReasoning.vue'
 import B24ChatTool from './ChatTool.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
 import B24Button from './Button.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import { turnLabel } from '../utils/turnLabel'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ChatTurnProps>(), { open: undefined })
 const props = useComponentProps('chatTurn', _props, theme)

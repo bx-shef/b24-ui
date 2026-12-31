@@ -44,8 +44,10 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../../comp
 import { useLocale } from '../../composables/useLocale'
 import { transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Collapsible from '../Collapsible.vue'
+
+const icons = useThemeIcons()
 
 const _props = defineProps<ProseCollapsibleProps>()
 

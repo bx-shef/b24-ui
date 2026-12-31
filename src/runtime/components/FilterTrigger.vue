@@ -36,10 +36,12 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { tv } from '../utils/tv'
 import { computed, nextTick, ref, watch } from 'vue'
 import { builtInIcons } from '../dictionary/built-in-icons'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Badge from './Badge.vue'
 import B24Input from './Input.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<FilterTriggerProps>(), { searchable: true, label: 'Фильтр и поиск', clearLabel: 'Очистить фильтр', removeLabel: 'Удалить' })
 const props = useComponentProps('filterTrigger', _props, theme)

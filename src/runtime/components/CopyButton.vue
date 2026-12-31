@@ -26,11 +26,13 @@ export interface CopyButtonEmits {
 import { computed, nextTick, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import en from '../locale/en'
 import { copySelection } from '../utils/copySelection'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = defineProps<CopyButtonProps>()
 const props = useComponentProps('copyButton', _props, theme)

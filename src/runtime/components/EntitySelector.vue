@@ -35,7 +35,9 @@ import B24Popover from './Popover.vue'
 import B24Button from './Button.vue'
 import B24Input from './Input.vue'
 import B24Avatar from './Avatar.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<EntitySelectorProps>(), { debounce: 250, multiple: undefined })
 const props = useComponentProps('entitySelector', _props, theme)

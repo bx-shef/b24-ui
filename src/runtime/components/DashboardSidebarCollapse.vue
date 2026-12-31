@@ -29,8 +29,10 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useForwardProps } from '../composables/useForwardProps'
 import { useDashboard } from '../utils/dashboard'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<DashboardSidebarCollapseProps>(), {
   color: 'air-tertiary',

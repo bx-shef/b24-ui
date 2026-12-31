@@ -94,9 +94,11 @@ import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

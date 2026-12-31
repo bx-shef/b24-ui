@@ -276,12 +276,14 @@ import { usePortal } from '../composables/usePortal'
 import { compare, get, getDisplayValue, getSelectedItem, isArrayOfArray, looseToNumber, omitUnsafeAttrs, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 import B24Chip from './Chip.vue'
 import B24Input from './Input.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

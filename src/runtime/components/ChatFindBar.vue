@@ -25,11 +25,13 @@ import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useIMEGuard } from '../composables/useIMEGuard'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import en from '../locale/en'
 import { tv } from '../utils/tv'
 import B24Input from './Input.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ChatFindBarProps>(), { open: undefined })
 const props = useComponentProps('chatFindBar', _props, theme)

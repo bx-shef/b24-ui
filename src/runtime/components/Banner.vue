@@ -74,10 +74,12 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Link from './Link.vue'
 import B24Container from './Container.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

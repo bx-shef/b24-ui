@@ -117,10 +117,12 @@ import { omit, transformUI } from '../utils'
 import { getTextFromMessage } from '../utils/ai'
 import { chatPromptSubmitInjectionKey } from '../utils/chat'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Textarea from './Textarea.vue'
 import B24ChatAttachment from './ChatAttachment.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import icons from '../../../dictionary/components'
+import { useThemeIcons } from '../../../composables/useThemeIcons'
 import Callout from '../Callout.vue'
+
+const icons = useThemeIcons()
 </script>
 
 <template>

@@ -34,8 +34,10 @@ import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Link from '../Link.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

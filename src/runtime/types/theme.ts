@@ -1,4 +1,6 @@
-import type { LayoutKey, SlotClass } from './tv'
+import type { IconProp } from './icons'
+import type dictionary from '../dictionary/icons'
+import type { LayoutKey, SlotClass, TVConfig } from './tv'
 import type * as b24ui from '#build/b24ui'
 import type * as ComponentTypes from './index'
 
@@ -14,6 +16,17 @@ type ThemeSlotOverrides<T> = T extends { slots: infer S extends Record<string, a
 export type ThemeUI = {
   [K in keyof typeof b24ui]?: ThemeSlotOverrides<(typeof b24ui)[K]> & (K extends LayoutKey ? { base?: SlotClass } : unknown)
 }
+
+type VariantOverrides<T extends Record<string, any>> = {
+  [K in keyof T]?: K extends 'prose' ? VariantOverrides<T[K]>
+    : NonNullable<TVConfig<T>[K]> extends { variants?: infer V } ? V : never
+}
+
+/** Component variant classes inherited through B24Theme. */
+export type ThemeVariants = VariantOverrides<typeof b24ui>
+
+/** Safe substitutions for the Air icon dictionary. */
+export type ThemeIcons = Partial<Record<keyof typeof dictionary, IconProp>>
 
 type Color = 'air-primary' | 'air-secondary' | 'air-tertiary' | 'air-primary-success' | 'air-primary-warning' | 'air-primary-alert' | 'air-primary-copilot' | 'air-secondary-accent' | 'air-secondary-accent-1' | (string & {})
 type Size = 'xss' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})

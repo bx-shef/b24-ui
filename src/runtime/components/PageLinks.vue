@@ -48,9 +48,11 @@ import { Primitive } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<PageLinksProps<T>>(), {
   as: 'nav'

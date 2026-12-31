@@ -37,11 +37,13 @@ import { computed, ref, watch } from 'vue'
 import { tv } from '../utils/tv'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { builtInIcons } from '../dictionary/built-in-icons'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Icon from './Icon.vue'
 import B24Input from './Input.vue'
 import B24Modal from './Modal.vue'
+
+const icons = useThemeIcons()
 
 const _props = defineProps<PresetListProps>()
 const props = useComponentProps('presetList', _props, theme)

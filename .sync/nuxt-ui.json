@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "5b141e03ab72b01e06bf3776306001b00bc1fd78",
+  "cursor": "0ea9429751fbef943abfb5f6eb9959184f31527c",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -4624,6 +4624,12 @@
       "b24ui_sha": "pending-merge",
       "decision": "port",
       "summary": "Конфигурация компонентов через контекст темы"
+    },
+    "0ea9429751fbef943abfb5f6eb9959184f31527c": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "Варианты и иконки внутри B24Theme"
     }
   }
 }

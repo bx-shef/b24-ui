@@ -490,9 +490,9 @@ export function extractPromptText(el: Element | null | undefined): string {
  * `iconName` (`"InfoCircleIcon"`, `"GitHubIcon"`, ...). Returns `undefined`
  * when the name is not in the dictionary.
  */
-export function resolveIcon(name?: string | null): IconComponent | undefined {
-  if (!name) return undefined
-  return (icons as Record<string, IconComponent>)[name]
+export function resolveIcon(name?: string | null, dictionary = icons): IconComponent | undefined {
+  if (!name || !Object.hasOwn(dictionary, name)) return undefined
+  return (dictionary as Record<string, IconComponent>)[name]
 }
 
 /**

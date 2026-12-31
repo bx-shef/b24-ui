@@ -86,7 +86,9 @@ import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { omit, transformUI } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<DashboardSearchProps>(), {
   shortcut: 'meta_k',

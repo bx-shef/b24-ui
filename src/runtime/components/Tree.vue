@@ -151,7 +151,9 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { get, resolveAs, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

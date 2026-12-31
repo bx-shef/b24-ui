@@ -153,7 +153,7 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { CalendarDate, CalendarDateTime, ZonedDateTime, today, getLocalTimeZone, getDayOfWeek, endOfMonth } from '@internationalized/date'
 import { builtInIcons } from '../dictionary/built-in-icons'
 import B24Icon from './Icon.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useDevice } from '../composables/useDevice'
@@ -162,6 +162,8 @@ import B24Popover from './Popover.vue'
 import B24Drawer from './Drawer.vue'
 import B24Input from './Input.vue'
 import B24Calendar from './Calendar.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

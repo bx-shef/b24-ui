@@ -3,14 +3,16 @@ import type { ContentNavigationItem } from '@nuxt/content'
 import { createSharedComposable } from '@vueuse/core'
 import { withoutTrailingSlash } from 'ufo'
 // import { useAppConfig } from '#imports'
-import icons from '../dictionary/components'
+import { useThemeIcons } from './useThemeIcons'
 import { sanitizeSnippet } from '../utils/search'
 import type { ContentSearchFile, ContentSearchItem, ContentSearchLink, ContentSearchResult } from '../components/content/ContentSearch.vue'
 import type { IconComponent } from '../types/icons'
 
+const useSearchOpen = /* @__PURE__ */ createSharedComposable(() => ref(false))
+
 function _useContentSearch() {
-  const open = ref(false)
-  // const appConfig = useAppConfig()
+  const open = useSearchOpen()
+  const icons = useThemeIcons()
 
   /**
    * Map a file to a ContentSearchItem
@@ -202,4 +204,4 @@ function _useContentSearch() {
  *   search hits into palette items — `mapFile`, `mapNavigationItems`,
  *   `mapLinks`, `mapSearchResults` and `postFilter`.
  */
-export const useContentSearch = /* @__PURE__ */ createSharedComposable(_useContentSearch)
+export const useContentSearch = _useContentSearch

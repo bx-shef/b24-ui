@@ -49,7 +49,9 @@ import B24Select from './Select.vue'
 import B24SelectMenu from './SelectMenu.vue'
 import B24Button from './Button.vue'
 import B24DropdownMenu from './DropdownMenu.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<FilterFieldProps>(), { locale: 'ru-RU', timezone: 'UTC' })
 const props = useComponentProps('filterField', _props, theme)

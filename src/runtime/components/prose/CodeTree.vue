@@ -55,8 +55,10 @@ import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isAppComponent } from '../../utils'
-import icons from '../../dictionary/components'
+import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24CodeIcon from './CodeIcon.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

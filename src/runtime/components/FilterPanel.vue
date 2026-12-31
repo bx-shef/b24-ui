@@ -74,12 +74,14 @@ import { tv } from '../utils/tv'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { createReusableTemplate, useElementSize, useMediaQuery } from '@vueuse/core'
 import { useFilterPanel } from '../composables/useFilterPanel'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Input from './Input.vue'
 import B24Modal from './Modal.vue'
 import B24Popover from './Popover.vue'
 import FilterTrigger from './FilterTrigger.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<FilterPanelProps>(), { searchable: true, searchDelay: 500 })
 const props = useComponentProps('filterPanel', _props, theme)

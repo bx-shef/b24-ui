@@ -103,9 +103,11 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24ChatMessage from './ChatMessage.vue'
 import B24Button from './Button.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ChatMessagesProps<T>>(), {
   autoScroll: true,

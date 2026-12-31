@@ -31,8 +31,10 @@ import { useTurnClock } from '../utils/turnClock'
 import { tv } from '../utils/tv'
 import B24ChatShimmer from './ChatShimmer.vue'
 import B24Button from './Button.vue'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import { turnLabel } from '../utils/turnLabel'
+
+const icons = useThemeIcons()
 
 const _props = defineProps<ChatPendingProps>()
 const props = useComponentProps('chatPending', _props, theme)

@@ -44,12 +44,14 @@ import { computed, ref, useTemplateRef, watch } from 'vue'
 import { tv } from '../utils/tv'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { builtInIcons } from '../dictionary/built-in-icons'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Modal from './Modal.vue'
 import B24Checkbox from './Checkbox.vue'
 import B24Button from './Button.vue'
 import B24Icon from './Icon.vue'
 import B24Input from './Input.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<FieldCatalogDialogProps>(), { searchable: true })
 const props = useComponentProps('fieldCatalogDialog', _props, theme)

@@ -72,10 +72,12 @@ import { useLocale } from '../composables/useLocale'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
 import { pickLinkProps } from '../utils/link'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<BreadcrumbProps<T>>(), {
   as: 'nav',

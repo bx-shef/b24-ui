@@ -106,11 +106,13 @@ import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { omitUnsafeAttrs } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
 import B24Icon from './Icon.vue'
 import { builtInIcons } from '../dictionary/built-in-icons'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { VNode } from 'vue'
-import type { ThemeContextDefaults, ThemeDefaults, ThemeUI } from '../types/theme'
+import type { ThemeContextDefaults, ThemeDefaults, ThemeUI, ThemeVariants, ThemeIcons } from '../types/theme'
 
 export interface ThemeProps {
   /**
@@ -9,6 +9,10 @@ export interface ThemeProps {
    * @example `{ button: { color: 'air-primary-alert' }, tooltip: { delayDuration: 0 } }`
    */
   props?: ThemeDefaults
+  /** Classes for component variants in this scope. */
+  variants?: ThemeVariants
+  /** Air icon dictionary overrides for descendants. */
+  icons?: ThemeIcons
   /** Omit built-in theme classes for descendants. False restores the generated theme. */
   unstyled?: boolean
   /**
@@ -25,8 +29,9 @@ export interface ThemeSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { createDefu } from 'defu'
 import { layoutSlots, mergeThemeDefaults } from '../utils/layoutTheme'
-import { injectThemeContext, provideThemeContext } from '../composables/useComponentProps'
+import { injectThemeContext, provideThemeContext, useThemeConfig } from '../composables/useComponentProps'
 
 const _props = withDefaults(defineProps<ThemeProps>(), { unstyled: undefined })
 defineSlots<ThemeSlots>()
@@ -73,8 +78,32 @@ function normalizeProps(props?: ThemeDefaults): ThemeContextDefaults {
   return result
 }
 
+const inherited = useThemeConfig()
+const mergeVariants = createDefu((object, key, value) => {
+  if (Array.isArray(value)) return Reflect.set(object, key, value)
+})
+
 provideThemeContext({
-  config: parent.config,
+  config: computed(() => {
+    const base = inherited.b24ui
+    if (!_props.variants && !_props.icons) return base
+    const result = { ...base }
+    for (const [key, value] of Object.entries(_props.variants ?? {})) {
+      if (!value || typeof value !== 'object' || ['__proto__', 'constructor', 'prototype', 'icons', 'tv', 'defaultVariants', 'prefix', 'unstyled'].includes(key)) continue
+      if (key === 'prose') {
+        const prose = { ...base.prose }
+        for (const [child, variants] of Object.entries(value)) {
+          if (['__proto__', 'constructor', 'prototype'].includes(child)) continue
+          prose[child] = mergeVariants({ variants }, prose[child] ?? {})
+        }
+        result.prose = prose
+      } else {
+        result[key] = mergeVariants({ variants: value }, base[key] ?? {})
+      }
+    }
+    if (_props.icons) result.icons = { ...base.icons, ..._props.icons }
+    return result
+  }),
   unstyled: computed(() => _props.unstyled ?? parent.unstyled?.value),
   defaults: computed(() => mergeThemeDefaults(
     normalizeProps(_props.props),

@@ -108,7 +108,7 @@ import { useFieldGroup } from '../composables/useFieldGroup'
 import { formLoadingInjectionKey } from '../composables/useFormField'
 import { tv } from '../utils/tv'
 import { linkKeys, LinkSlot } from '../utils/link'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
@@ -118,6 +118,8 @@ import B24Icon from './Icon.vue'
 // deliberate exception in `.sync/PORTING.md` §2; do not route them through
 // the dictionary's `loading` role, which would collapse the choice to one.
 import { builtInIcons } from '../dictionary/built-in-icons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ButtonProps>(), {
   type: 'button',

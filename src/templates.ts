@@ -64,8 +64,8 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
   let previousDetectedComponents: Set<string> | undefined
 
   const isDev = process.argv.includes('--uiDev')
-  const runtimeDir = resolve ? resolve('./runtime') : vue?.runtimeDir ?? fileURLToPath(new URL('./runtime', import.meta.url))
-  const themeDir = join(runtimeDir, 'theme')
+  const runtimeDir = resolve ? resolve('./runtime') : vue?.runtimeDir
+  const themeDir = runtimeDir && join(runtimeDir, 'theme')
   // A build-time transformation needs its own scan target. In particular,
   // scanning the whole package would defeat component detection and unstyled.
   const staticThemes = !options.experimental?.componentDetection && !options.theme?.unstyled
@@ -82,7 +82,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
           const template = (theme as any)[component]
           // Keep the public #build paths. Air's factory themes still need
           // materialization to preserve their merged slot and variant types.
-          if (staticThemes && typeof template !== 'function') {
+          if (staticThemes && themeDir && typeof template !== 'function') {
             return `export { default } from ${JSON.stringify(join(themeDir, path ?? '', kebabCase(component)))}\n`
           }
           let result = typeof template === 'function' ? template(options) : template
@@ -213,7 +213,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
       sources.push(`@source inline(${JSON.stringify(prefixedClasses.map(cls => `${prefix}:${cls}`).join(' '))});`)
     }
 
-    if (staticThemes) {
+    if (staticThemes && themeDir) {
       sources.push(`@source ${JSON.stringify(themeDir)};`)
       if (!hasProse) sources.push(`@source not ${JSON.stringify(join(themeDir, 'prose'))};`)
       if (!hasContent) sources.push(`@source not ${JSON.stringify(join(themeDir, 'content'))};`)
@@ -341,7 +341,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     write: true,
     dependsOn: [],
     getContents: () => {
-      return `@import ${JSON.stringify(join(runtimeDir, tokensEntry(options.tokens)))};\n`
+      return `@import ${JSON.stringify(join(runtimeDir ?? fileURLToPath(new URL('./runtime', import.meta.url)), tokensEntry(options.tokens)))};\n`
     }
   })
 
@@ -375,16 +375,17 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     dependsOn: [],
     getContents: () => {
       return `import * as b24ui from '#build/b24ui'
-import type { TVConfig, TVMergeConfig, ThemeDefaultVariants, DeepRequired } from '#b24ui/types'
+import type { TVConfig, TVMergeConfig, ThemeDefaultVariants, ThemeIcons, DeepRequired } from '#b24ui/types'
 
 type AppConfigUI = {
   prefix?: string
   unstyled?: boolean
+  icons?: ThemeIcons
   defaultVariants?: ThemeDefaultVariants
   tv?: TVMergeConfig
 } & TVConfig<typeof b24ui>
 
-type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled'> & typeof b24ui
+type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled' | 'icons'> & typeof b24ui
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {

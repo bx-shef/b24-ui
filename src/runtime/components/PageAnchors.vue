@@ -46,9 +46,11 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Link from './Link.vue'
 import B24LinkBase from './LinkBase.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<PageAnchorsProps<T>>(), {
   as: 'nav'

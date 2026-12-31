@@ -83,7 +83,9 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<AccordionProps<T>>(), {
   type: 'single',

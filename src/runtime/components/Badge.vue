@@ -61,8 +61,10 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<BadgeProps>(), {
   as: 'span',

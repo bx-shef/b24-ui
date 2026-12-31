@@ -120,7 +120,7 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useLocale } from '../composables/useLocale'
 import { omit, pick, resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Separator from './Separator.vue'
 import B24Form from './Form.vue'
@@ -129,6 +129,8 @@ import B24Checkbox from './Checkbox.vue'
 import B24SelectMenu from './SelectMenu.vue'
 import B24Input from './Input.vue'
 import B24PinInput from './PinInput.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

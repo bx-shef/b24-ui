@@ -96,9 +96,11 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useLocale } from '../composables/useLocale'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24ChatShimmer from './ChatShimmer.vue'
+
+const icons = useThemeIcons()
 
 const _props = withDefaults(defineProps<ChatAttachmentProps>(), {
   as: 'div',

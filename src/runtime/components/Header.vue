@@ -75,10 +75,12 @@ import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { getSlotChildrenText } from '../utils'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 import B24Link from './Link.vue'
 import B24Container from './Container.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 

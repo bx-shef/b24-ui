@@ -274,7 +274,7 @@ import { highlight } from '../utils/search'
 import { pickLinkProps } from '../utils/link'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
-import icons from '../dictionary/components'
+import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Avatar from './Avatar.vue'
 import B24Button from './Button.vue'
 import B24Chip from './Chip.vue'
@@ -282,6 +282,8 @@ import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Input from './Input.vue'
 import B24Kbd from './Kbd.vue'
+
+const icons = useThemeIcons()
 
 defineOptions({ inheritAttrs: false })
 
