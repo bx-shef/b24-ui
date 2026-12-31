@@ -136,6 +136,7 @@ function handOut<T>(prop: string, value: T): T {
  * resolution (the original semantics) without leaking into prop reads. The
  * `b24ui` and `class` props are merged (explicit classes override theme classes)
  * instead of being replaced.
+ * This helper drives library components. Its signature can change before the v5 integration is released.
  */
 export function useComponentProps<T extends object>(name: string, props: T, theme?: Record<string, any>): T {
   const vm = getCurrentInstance()
