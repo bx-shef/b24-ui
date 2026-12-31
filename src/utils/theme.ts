@@ -56,10 +56,10 @@ export function applyDefaultVariants(result: any, defaultVariants?: { color?: st
 
   // Theme objects can be shared between components and sequential builds.
   result = { ...result, defaultVariants: { ...result.defaultVariants } }
-  if (defaultVariants.color && result.defaultVariants?.color && result.defaultVariants.color === 'air-primary') {
+  if (defaultVariants.color && result.defaultVariants?.color && result.defaultVariants.color === 'air-primary' && (!result.variants?.color || Object.hasOwn(result.variants.color, defaultVariants.color))) {
     result.defaultVariants.color = defaultVariants.color
   }
-  if (defaultVariants.size && result.defaultVariants?.size && result.defaultVariants.size === 'md') {
+  if (defaultVariants.size && result.defaultVariants?.size && result.defaultVariants.size === 'md' && (!result.variants?.size || Object.hasOwn(result.variants.size, defaultVariants.size))) {
     result.defaultVariants.size = defaultVariants.size
   }
 

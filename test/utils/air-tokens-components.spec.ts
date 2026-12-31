@@ -162,7 +162,7 @@ async function compileLibrary(tokensImport: string, candidates: string[] = [], s
     if (id === 'tailwindcss') {
       path = resolve(TAILWIND_DIR, 'index.css')
     } else if (id.startsWith('@bxshefby/b24ui-nuxt/')) {
-      path = join(runtimeDir, id.split('/').pop() + '.css')
+      path = join(runtimeDir, id.endsWith('/tailwind') ? 'sources.css' : id.split('/').pop() + '.css')
     } else if (id.startsWith('tailwindcss/')) {
       path = resolve(TAILWIND_DIR, id.slice('tailwindcss/'.length))
     } else if (id === '#build/b24ui.css' || id === '#build/b24ui-base.css') {

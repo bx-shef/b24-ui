@@ -27,6 +27,7 @@
       "import": "./dist/module.mjs"
     },
     "./sources": "./dist/runtime/sources.css",
+    "./tailwind": "./dist/runtime/sources.css",
     "./base": "./dist/runtime/base.css",
     "./unplugin": {
       "types": "./dist/unplugin.d.mts",

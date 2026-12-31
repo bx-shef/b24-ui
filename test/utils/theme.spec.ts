@@ -127,3 +127,8 @@ describe('applyDefaultVariants', () => {
     expect(result.defaultVariants).toEqual({ size: 'xl', color: 'air-secondary' })
   })
 })
+
+it('keeps supported Air defaults when a global choice is unavailable', () => {
+  const theme = { variants: { size: { md: '' }, color: { 'air-primary': '' } }, defaultVariants: { size: 'md', color: 'air-primary' } }
+  expect(applyDefaultVariants(theme, { size: 'xl', color: 'air-secondary' }).defaultVariants).toEqual(theme.defaultVariants)
+})
