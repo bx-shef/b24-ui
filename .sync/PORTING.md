@@ -1,7 +1,7 @@
 ---
 name: nuxt-ui-port
 description: >-
-  Rules for porting a single nuxt/ui (v4) commit into bitrix24/b24ui. Read in
+  Rules for porting a single nuxt/ui commit into bitrix24/b24ui. Read in
   full before starting a port. Defines the mechanical rewrites (ui→b24ui prop,
   iconify→b24-icons, color tokens→air-*), the invariants that must be preserved
   (jsDoc, TS types, a11y), security rules, and the reviewer workflow.
@@ -9,6 +9,8 @@ allowed-tools: Read, Grep, Glob, Edit, Bash
 ---
 
 # Porting a nuxt/ui commit into b24ui
+
+See [the v5 baseline](V5.md) for the series boundary and the separate v4 history.
 
 **The sync is manual.** There is no dispatcher, no porter workflow and no
 kill-switch: a human (or an agent a human is driving) picks the oldest
@@ -95,7 +97,7 @@ material. Reproduce its *intent* in b24ui by editing files under `src/` only.
 > nothing tests it, because a test here could only check our own side:
 >
 > ```sh
-> git -C <mirror> ls-tree -r --name-only origin/v4 -- src/runtime/components \
+> git -C <mirror> ls-tree -r --name-only origin/v5 -- src/runtime/components \
 >   | grep '\.vue$' | sed 's|^src/runtime/components/||; s|\.vue$||' | sort > /tmp/up.txt
 > find src/runtime/components -name '*.vue' \
 >   | sed 's|^src/runtime/components/||; s|\.vue$||' | sort > /tmp/our.txt
@@ -1028,9 +1030,9 @@ Front matter for the docs page, which upstream's file does not give you:
   `src/runtime/dictionary/icons.ts`, silently, and the link loses its icon. Every
   `iconName:` on these pages is now checked against that dictionary.
 
-**If the cursor SHA disappears** (upstream force-pushed `v4`, so
+**If the cursor SHA disappears** (upstream force-pushed the tracked branch, so
 `git cat-file -e <cursor>^{commit}` fails): pick the nearest surviving ancestor
-on `v4`, set `cursor` to it, and open a tracking issue — do not silently jump
+on the tracked branch, set `cursor` to it, and open a tracking issue — do not silently jump
 forward, since every commit between the two would then never be judged.
 
 ## 7. For reviewers
