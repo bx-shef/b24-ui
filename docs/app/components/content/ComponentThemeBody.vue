@@ -17,61 +17,9 @@ const config = useRuntimeConfig()
 const name = props.slug ?? route.path.split('/').filter(Boolean).pop() ?? ''
 const camelName = camelCase(name)
 
-const strippedCompoundVariants = ref(false)
-
-const computedTheme = computed(() => props.prose ? theme.prose : theme)
-
-const strippedTheme = computed(() => {
-  const strippedTheme = {
-    ...(computedTheme.value as any)[camelName]
-  }
-
-  if (strippedTheme?.compoundVariants) {
-    strippedTheme.compoundVariants = strippedTheme.compoundVariants.filter((compoundVariant: any) => {
-      if (compoundVariant.color) {
-        if (!['air-primary'].includes(compoundVariant.color)) {
-          strippedCompoundVariants.value = true
-
-          return false
-        }
-      }
-
-      if (compoundVariant.highlightColor) {
-        if (!['air-primary'].includes(compoundVariant.highlightColor)) {
-          strippedCompoundVariants.value = true
-
-          return false
-        }
-      }
-
-      if (compoundVariant.loadingColor) {
-        if (!['air-primary'].includes(compoundVariant.loadingColor)) {
-          strippedCompoundVariants.value = true
-
-          return false
-        }
-      }
-
-      return true
-    })
-  }
-
-  return strippedTheme
-})
-
 const component = computed(() => {
-  // const content = props.prose
-  //   ? { prose: { [camelName]: strippedTheme.value } }
-  //   : { [camelName]: strippedTheme.value }
-  //
-  // if (props.extra?.length) {
-  //   props.extra.forEach((extra) => {
-  //     const target = props.prose ? content.prose! : content
-  //     target[extra as keyof typeof target] = computedTheme.value[extra as keyof typeof computedTheme.value]
-  //   })
-  // }
-
-  return strippedTheme.value
+  const themes = props.prose ? theme.prose : theme
+  return (themes as any)[camelName] ?? {}
 })
 
 const themeLink = computed(() => {
@@ -94,13 +42,6 @@ export default ${json5.stringify(component.value, null, 2).replace(/,([ |\t\n]+[
 \`\`\`
 
 ::
-
-${strippedCompoundVariants.value
-  ? `
-::callout{icon-name="GitHubIcon" to="${themeLink.value}" color="air-secondary-accent" title="Составные варианты"}
-Часть цветов в \`compoundVariants\` опущена для читаемости. Полный список — в исходном коде на GitHub.
-::`
-  : ''}
 `
 
   return cachedParseMarkdown(md)
