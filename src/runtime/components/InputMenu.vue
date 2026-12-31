@@ -276,6 +276,7 @@ import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
+import { isFieldClick } from '../utils/field'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { useFilter } from '../composables/useFilter'
@@ -465,6 +466,10 @@ const createItem = computed(() => {
 const createItemPosition = computed(() => typeof props.createItem === 'object' ? props.createItem.position : 'bottom')
 
 const inputRef = useTemplateRef('inputRef')
+
+function onRootClick(event: MouseEvent) {
+  if (isFieldClick(event) && !disabled.value) inputRef.value?.$el?.focus()
+}
 
 function autoFocus() {
   if (props.autofocus) {
@@ -768,6 +773,7 @@ defineExpose({
     :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
     :as-child="isMultiple"
     ignore-filter
+    @click="onRootClick"
     @update:model-value="onUpdate"
     @update:open="onUpdateOpen"
   >

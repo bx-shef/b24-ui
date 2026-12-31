@@ -91,6 +91,7 @@ import { TagsInputRoot, TagsInputItem, TagsInputItemText, TagsInputItemDelete, T
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
+import { isFieldClick } from '../utils/field'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { tv } from '../utils/tv'
@@ -150,6 +151,10 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.inputTags
 
 const inputRef = useTemplateRef('inputRef')
 
+function onRootClick(event: MouseEvent) {
+  if (isFieldClick(event) && !disabled.value) inputRef.value?.$el?.focus()
+}
+
 function autoFocus() {
   if (props.autofocus) {
     inputRef.value?.$el?.focus()
@@ -200,6 +205,7 @@ defineExpose({
     v-bind="rootProps"
     :name="name"
     :disabled="disabled"
+    @click="onRootClick"
     @update:model-value="onUpdate"
   >
     <B24Badge
