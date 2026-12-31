@@ -130,7 +130,8 @@ import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, useNuxtApp, onNuxtReady } from '#imports'
 import { omit } from '../utils'
-import { useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
+import { themeLevels } from '../utils/themeLevels'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { isPartiallyEqual } from '../utils/link'
 import { requestIdleCallback, cancelIdleCallback, observeIntersection } from '../utils/prefetch'
@@ -170,6 +171,8 @@ const hasRouterLink = typeof routerLink === 'object' && !!routerLink.useLink
 // `isAction` did exactly that, 2825 times across the suite, silently (#87).
 const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction', 'b24ui'])))
 
+const { defaults } = injectThemeContext()
+const linkDefault = computed(() => Object.hasOwn(appConfig.b24ui?.link ?? {}, themeLevels) ? undefined : defaults.value.link?.b24ui?.base)
 const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const to = computed(() => {
@@ -274,7 +277,7 @@ function resolveLinkClass({ route, isActive, isExactActive, prefetched }: any = 
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
+  }).base({ class: [props.b24ui?.base ?? linkDefault.value, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
 }
 
 // Since Nuxt 4.5, NuxtLink no longer prefetches `custom` links itself and

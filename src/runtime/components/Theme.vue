@@ -91,7 +91,7 @@ function stack(base: Record<string, any>, defaults: Record<string, any>, variant
     }
     const level = { slots: defaults[key]?.b24ui, variants: variants[key] }
     if (!level.slots && !level.variants) continue
-    result[key] = withThemeLevel(base[key], !prose && isLayout(key) ? layoutTheme(level)! : level)
+    result[key] = withThemeLevel(base[key] ?? {}, !prose && isLayout(key) ? layoutTheme(level)! : level)
   }
   return result
 }

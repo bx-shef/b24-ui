@@ -230,6 +230,7 @@ function mergeVariantValue(own: any, extended: any): any {
 }
 
 interface Layer {
+  replacements?: Record<string, SlotClassReplacer>
   /** Per slot, or under `base` for a slotless theme. */
   statics?: Record<string, ClassValue>
   variants?: Record<string, Record<string, any> | undefined>
@@ -295,6 +296,7 @@ function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undef
     ? {
         extend,
         slots: snapshot(options.slots),
+        replacements: options.replacements,
         base: snapshot(options.base),
         variants: snapshot(options.variants),
         compoundVariants: snapshot(options.compoundVariants),
@@ -383,7 +385,7 @@ function resolveSpec(options: Record<string, any>, config: TVMergeConfig | undef
   }
   if (!parent) layers.push({ compoundVariants: flatten(extend.compoundVariants) })
   if (options.extend) {
-    layers.push({ statics: ownStatics, compoundVariants: flatten(options.compoundVariants) })
+    layers.push({ replacements: options.replacements, statics: ownStatics, compoundVariants: flatten(options.compoundVariants) })
   }
 
   // Flatten only for the public metadata used by legacy extend chains.
@@ -423,12 +425,14 @@ interface CompiledCompound {
 }
 
 interface CompiledLayer {
+  replace?: SlotClassReplacer
   static: ClassValue
   variants: CompiledVariant[]
   compounds: CompiledCompound[]
 }
 
 interface CompiledSlot {
+  dynamic: boolean
   layers: CompiledLayer[]
   /** Every prop key that can change this slot's output, the memo key domain. */
   relevantKeys: string[]
@@ -489,7 +493,7 @@ function compileLayer(layer: Layer, defaultVariants: Record<string, any>, slotKe
     compounds.push({ keys, values, cls })
   }
 
-  return { static: layer.statics?.[slotKey], variants, compounds }
+  return { replace: layer.replacements?.[slotKey], static: layer.statics?.[slotKey], variants, compounds }
 }
 
 function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
@@ -497,6 +501,7 @@ function compileSlot(spec: Spec, slotKey: string): CompiledSlot {
   const layers = spec.layers.map(layer => compileLayer(layer, spec.defaultVariants, slotKey, relevant))
   return {
     layers,
+    dynamic: layers.some(layer => !!layer.replace),
     relevantKeys: [...relevant],
     cache: new SlotCache()
   }
@@ -566,6 +571,11 @@ function variantClass(variant: CompiledVariant, props: Props, slotProps: Props):
 function resolveSlot(spec: Spec, compiled: CompiledSlot, props: Props, slotProps: Props, slotKey: string): string | undefined {
   const parts: any[] = []
   for (const layer of compiled.layers) {
+    if (layer.replace) {
+      const replacement = replaceClasses(spec.config, layer.replace, parts)
+      parts.length = 0
+      parts.push(replacement)
+    }
     parts.push(layer.static)
     for (const variant of layer.variants) {
       const cls = variantClass(variant, props, slotProps)
@@ -701,7 +711,7 @@ class SlotCache {
 
 function resolveSlotCached(spec: Spec, slotKey: string, props: Props, slotProps: Props): string | undefined {
   const compiled = (spec.compiled[slotKey] ??= compileSlot(spec, slotKey))
-  const key = fingerprint(compiled, props, slotProps)
+  const key = compiled.dynamic ? BAIL : fingerprint(compiled, props, slotProps)
   if (key === BAIL) {
     return resolveSlot(spec, compiled, props, slotProps, slotKey)
   }
@@ -1017,11 +1027,22 @@ function createComponent(config?: Record<string, any>) {
 /** Build a component class resolver from an Air theme and optional app.config.b24ui overrides. */
 export const tv = (function (theme?: Record<string, any>, overrides?: Record<string, unknown> | null) {
   const separate = arguments.length > 1
-  if (separate && overrides && themeLevels in overrides) {
+  if (separate && overrides && Object.hasOwn(overrides, themeLevels)) {
     const { [themeLevels]: levels, ...app } = overrides as Record<string, unknown> & { [themeLevels]: Record<string, any>[] }
     let current = createComponent({ ...app, extend: theme })
     for (const level of levels) {
-      if (level.slots) current = compileComponent({ extend: current, slots: level.slots })
+      if (level.slots) {
+        // Scope functions replace the entire resolved chain at this level,
+        // including active variants and compounds. They can read reactive state.
+        const slots = { ...level.slots }
+        const replacements = Object.create(null)
+        for (const key of Object.keys(slots)) {
+          if (typeof slots[key] !== 'function') continue
+          replacements[key] = slots[key]
+          slots[key] = ''
+        }
+        current = compileComponent({ extend: current, slots, replacements })
+      }
       if (level.variants) current = compileComponent({ extend: current, variants: level.variants })
     }
     return current

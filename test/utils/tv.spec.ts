@@ -882,3 +882,19 @@ it('retains outer slots and merges object and shorthand variant levels', () => {
   expect(ui.base()).not.toContain('rounded-full')
   expect(ui.label()).toContain('outer-label')
 })
+
+it('resolves a scoped replacer after compounds and before inner and local classes', () => {
+  let value = 'block'
+  const replace = vi.fn(() => value)
+  const outer = withThemeLevel({}, { slots: { base: replace } })
+  const inner = withThemeLevel(outer, { slots: { base: 'shadow-lg' } })
+  const ui = tvt({
+    slots: { base: 'flex' },
+    variants: { size: { md: 'px-2' } },
+    compoundVariants: [{ size: 'md', class: 'italic' }]
+  }, inner)({ size: 'md' })
+  expect(ui.base({ class: 'local' })).toBe('block shadow-lg local')
+  expect(replace).toHaveBeenCalledWith('flex px-2 italic')
+  value = 'grid'
+  expect(ui.base({ class: 'local' })).toBe('grid shadow-lg local')
+})

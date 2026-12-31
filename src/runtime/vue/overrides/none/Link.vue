@@ -78,7 +78,8 @@ export interface LinkSlots {
 import { computed, inject } from 'vue'
 import { Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
-import { useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
+import { themeLevels } from '../../../utils/themeLevels'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import B24LinkBase from '../../../components/LinkBase.vue'
 
@@ -96,6 +97,8 @@ defineSlots<LinkSlots>()
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Link['AppConfig']
 
+const { defaults } = injectThemeContext()
+const linkDefault = computed(() => Object.hasOwn(appConfig.b24ui?.link ?? {}, themeLevels) ? undefined : defaults.value.link?.b24ui?.base)
 const linkStyles = computed(() => tv(componentTheme.value, appConfig.b24ui?.link))
 
 const href = computed(() => props.to ?? props.href ?? '')
@@ -137,7 +140,7 @@ const linkClass = computed(() => {
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  }).base({ class: [props.b24ui?.base ?? linkDefault.value, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 
 const rel = computed(() => {
