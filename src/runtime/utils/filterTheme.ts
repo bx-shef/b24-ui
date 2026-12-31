@@ -12,19 +12,19 @@ function mapEntries(values: Config, transform: (value: any) => any) {
   return Object.fromEntries(Object.entries(values).map(([key, value]) => [key, transform(value)]))
 }
 
+function aliasCompound(rule: any): any {
+  if (Array.isArray(rule)) return rule.map(aliasCompound)
+  if (!rule || typeof rule !== 'object') return rule
+  return { ...rule, class: aliasSlot(rule.class), className: aliasSlot(rule.className) }
+}
+
 function aliasLevel(config: Config) {
   const result = { ...config }
   if (config.slots) result.slots = aliasSlot(config.slots)
   if (config.variants) {
-    result.variants = mapEntries(config.variants, choices => mapEntries(choices, aliasSlot))
+    result.variants = mapEntries(config.variants, choices => choices && typeof choices === 'object' ? mapEntries(choices, aliasSlot) : choices)
   }
-  if (config.compoundVariants) {
-    result.compoundVariants = config.compoundVariants.map((rule: Config) => ({
-      ...rule,
-      class: aliasSlot(rule.class),
-      className: aliasSlot(rule.className)
-    }))
-  }
+  if (config.compoundVariants) result.compoundVariants = aliasCompound(config.compoundVariants)
   return result
 }
 
