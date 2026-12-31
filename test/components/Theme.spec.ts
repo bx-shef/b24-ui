@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 import { useAppConfig } from '#imports'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import type { ThemeProps, ThemeSlots } from '../../src/runtime/components/Theme.vue'
+import App from '../../src/runtime/components/App.vue'
 import Theme from '../../src/runtime/components/Theme.vue'
 import { renderEach, componentRender } from '../component-render'
 import { h, ref, nextTick } from 'vue'
@@ -37,6 +38,22 @@ import type { ButtonProps } from '../../src/runtime/types'
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
 
 describe('Theme', () => {
+  test('keeps theme defaults around App and respects explicit button sizes', async () => {
+    const wrapper = await mountSuspended({
+      components: { Theme, App, Button },
+      template: `
+        <Theme :props="{ button: { size: 'sm' } }">
+          <App>
+            <Button id="inherited" label="Default" />
+            <Button id="explicit" label="Large" size="lg" />
+          </App>
+        </Theme>
+      `
+    })
+    expect(wrapper.get('#inherited').classes()).toContain('ui-btn-sm')
+    expect(wrapper.get('#explicit').classes()).toContain('ui-btn-lg')
+  })
+
   test('scopes variant classes and safe Air icon overrides to descendants', async () => {
     const marker = () => h('svg', { 'data-test': 'scoped-icon' })
     const token = ref('nested-class')
