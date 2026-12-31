@@ -3,6 +3,7 @@ import { computed, effectScope, getCurrentInstance } from 'vue'
 import { createContext } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { get, isIconName, isUnsafeAs, isUnsafeIcon } from '../utils'
+import { themeLevels } from '../utils/themeLevels'
 import { mergeSlots } from '../utils/layoutTheme'
 import { unstyledTheme } from '../utils/unstyled'
 import { iconComponent } from '../utils/icon'
@@ -165,7 +166,12 @@ export function useComponentProps<T extends object>(name: string, props: T, them
       const themeEntry = isNested ? get(defaults.value, name) : defaults.value[name]
 
       if (prop === 'b24ui') {
-        const themeUi = themeEntry?.b24ui
+        let themeUi = themeEntry?.b24ui
+        // Declared slots already flow through tv in scope order. Keep extra
+        // slots forwarded to children (for example CheckboxGroup -> Checkbox).
+        if (themeUi && theme?.slots && get(appConfig.b24ui, name)?.[themeLevels]) {
+          themeUi = Object.fromEntries(Object.entries(themeUi).filter(([key]) => !Object.hasOwn(theme.slots, key)))
+        }
         if (!raw && !themeUi) return raw
         return mergeSlots(name, raw && typeof raw === 'object' ? raw : undefined, themeUi)
       }

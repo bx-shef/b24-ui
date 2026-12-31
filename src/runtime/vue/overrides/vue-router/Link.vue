@@ -72,7 +72,7 @@ import { isEqual } from 'ohash/utils'
 import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, RouterLink } from 'vue-router'
-import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
+import { useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import { omit } from '../../../utils'
 import { isPartiallyEqual } from '../../../utils/link'
@@ -91,7 +91,6 @@ defineSlots<LinkSlots>()
 
 const route = useRoute()
 
-const { defaults } = injectThemeContext()
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Link['AppConfig']
 
@@ -180,7 +179,7 @@ function resolveLinkClass({ route, isActive, isExactActive }: any = {}) {
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base ?? defaults.value.link?.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
 }
 </script>
 

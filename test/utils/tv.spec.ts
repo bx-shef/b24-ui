@@ -2,6 +2,7 @@ import { markRaw, reactive, shallowReactive } from 'vue'
 import { describe, it, expect, vi, expectTypeOf } from 'vitest'
 import type { VariantProps } from '../../src/runtime/types/tv'
 import { tv } from '../../src/runtime/utils/tv'
+import { withThemeLevel } from '../../src/runtime/utils/themeLevels'
 
 // Cast to a permissive local signature: the strongly-typed `tv` is what
 // components rely on, whereas these tests exercise the runtime wrapper with
@@ -865,4 +866,19 @@ describe('reactive theme overrides', () => {
       expect(tv(theme, overrides)().base()).toBe('p-4')
     }
   })
+})
+
+it('retains outer slots and merges object and shorthand variant levels', () => {
+  const outer = withThemeLevel({}, {
+    slots: { base: 'rounded-full shadow-lg' },
+    variants: { size: { md: { label: 'outer-label' } } }
+  })
+  const inner = withThemeLevel(outer, { variants: { size: { md: 'rounded-xl' } } })
+  const ui = tvt({
+    slots: { base: 'flex', label: '' },
+    variants: { size: { md: { base: 'text-sm' } } }
+  }, inner)({ size: 'md' })
+  expect(ui.base().split(' ')).toEqual(expect.arrayContaining(['flex', 'text-sm', 'shadow-lg', 'rounded-xl']))
+  expect(ui.base()).not.toContain('rounded-full')
+  expect(ui.label()).toContain('outer-label')
 })

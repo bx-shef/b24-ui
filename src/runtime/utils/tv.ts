@@ -3,6 +3,7 @@ import type { ComputedRef } from 'vue'
 import defu, { createDefu } from 'defu'
 import { twMerge, extendTailwindMerge } from 'tailwind-merge'
 import type { AppConfig } from '@nuxt/schema'
+import { themeLevels } from './themeLevels'
 import { isChildProp } from './childSize'
 import { applyPrefixToObject } from './prefix'
 import { isEmpty } from './index'
@@ -1016,6 +1017,15 @@ function createComponent(config?: Record<string, any>) {
 /** Build a component class resolver from an Air theme and optional app.config.b24ui overrides. */
 export const tv = (function (theme?: Record<string, any>, overrides?: Record<string, unknown> | null) {
   const separate = arguments.length > 1
+  if (separate && overrides && themeLevels in overrides) {
+    const { [themeLevels]: levels, ...app } = overrides as Record<string, unknown> & { [themeLevels]: Record<string, any>[] }
+    let current = createComponent({ ...app, extend: theme })
+    for (const level of levels) {
+      if (level.slots) current = compileComponent({ extend: current, slots: level.slots })
+      if (level.variants) current = compileComponent({ extend: current, variants: level.variants })
+    }
+    return current
+  }
   const componentConfig = separate ? { ...overrides, extend: theme } : theme
   const extend = componentConfig?.extend
   if (!extend || typeof extend !== 'object' || (prefix && isReactive(extend))) return createComponent(componentConfig)

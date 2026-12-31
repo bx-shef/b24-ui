@@ -3,6 +3,11 @@ import type { LayoutKey } from '../types/tv'
 
 const layouts = new Set<string>(['blogPosts', 'container', 'dashboardGroup', 'dashboardResizeHandle', 'fieldGroup', 'form', 'main', 'pageBody', 'pageColumns', 'pageGrid', 'pageList', 'pricingPlans'] satisfies LayoutKey[])
 
+/** Only layout roots accept the old base alias. */
+export function isLayout(name: string) {
+  return layouts.has(name)
+}
+
 // defu concatenates arrays in local-first order. The last conflicting class
 // wins, so treat a layout's root array as one override, just like a string.
 const mergeLayout = createDefu((target, key, value, path) => {

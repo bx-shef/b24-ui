@@ -78,7 +78,7 @@ export interface LinkSlots {
 import { computed, inject } from 'vue'
 import { Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
-import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
+import { useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import B24LinkBase from '../../../components/LinkBase.vue'
 
@@ -93,7 +93,6 @@ const props = withDefaults(defineProps<LinkProps>(), {
 })
 defineSlots<LinkSlots>()
 
-const { defaults } = injectThemeContext()
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Link['AppConfig']
 
@@ -138,7 +137,7 @@ const linkClass = computed(() => {
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base ?? defaults.value.link?.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 
 const rel = computed(() => {

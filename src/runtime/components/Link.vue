@@ -130,7 +130,7 @@ import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, useNuxtApp, onNuxtReady } from '#imports'
 import { omit } from '../utils'
-import { injectThemeContext, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
+import { useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { isPartiallyEqual } from '../utils/link'
 import { requestIdleCallback, cancelIdleCallback, observeIntersection } from '../utils/prefetch'
@@ -149,7 +149,6 @@ const props = withDefaults(defineProps<LinkProps>(), {
 defineSlots<LinkSlots>()
 
 const route = useRoute()
-const { defaults } = injectThemeContext()
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Link['AppConfig']
 const nuxtApp = useNuxtApp()
@@ -275,7 +274,7 @@ function resolveLinkClass({ route, isActive, isExactActive, prefetched }: any = 
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base ?? defaults.value.link?.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
+  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
 }
 
 // Since Nuxt 4.5, NuxtLink no longer prefetches `custom` links itself and

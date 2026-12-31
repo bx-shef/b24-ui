@@ -57,7 +57,7 @@ describe('Theme', () => {
     const buttons = wrapper.findAll('button')
     expect(buttons[0]!.classes()).toContain('outer-class')
     expect(buttons[1]!.classes()).toContain('nested-class')
-    expect(buttons[1]!.classes()).not.toContain('outer-class')
+    expect(buttons[1]!.classes()).toContain('outer-class')
     expect(buttons[3]!.classes()).not.toContain('outer-class')
     expect(wrapper.findAll('[data-test="scoped-icon"]')).toHaveLength(2)
     expect(wrapper.find('script').exists()).toBe(false)
@@ -65,6 +65,21 @@ describe('Theme', () => {
     await nextTick()
     expect(buttons[1]!.classes()).toContain('updated-class')
     wrapper.unmount()
+  })
+
+  test('applies each level in order and keeps separate slots when using shorthand', async () => {
+    const wrapper = await mountSuspended({
+      components: { Theme, Button },
+      template: `<Theme :b24ui="{ button: { base: 'rounded-full shadow-lg' } }" :variants="{ button: { size: { md: { label: 'outer-label' } } } }">
+        <Theme :variants="{ button: { size: { md: 'rounded-xl' } } }">
+          <Button label="Nested" size="md" :b24ui="{ base: 'local-class' }" />
+        </Theme>
+      </Theme>`
+    })
+    const classes = wrapper.get('button').classes()
+    expect(classes).toEqual(expect.arrayContaining(['shadow-lg', 'rounded-xl', 'local-class']))
+    expect(classes).not.toContain('rounded-full')
+    expect(wrapper.get('.outer-label').text()).toBe('Nested')
   })
 
   test('unstyled is inherited and nested false restores Air', async () => {
@@ -173,7 +188,7 @@ describe('Theme', () => {
     })
     expect(wrapper.get('#scoped').classes()).toContain('scoped-link')
     expect(wrapper.get('#local').classes()).toContain('local-link')
-    expect(wrapper.get('#local').classes()).not.toContain('scoped-link')
+    expect(wrapper.get('#local').classes()).toContain('scoped-link')
     expect(wrapper.get('#raw').classes()).not.toContain('scoped-link')
   })
 
@@ -284,7 +299,7 @@ describe('Theme', () => {
     })
 
     expect(wrapper.find('button').classes()).toContain('b24ui-prop-class')
-    expect(wrapper.find('button').classes()).not.toContain('theme-class')
+    expect(wrapper.find('button').classes()).toContain('theme-class')
   })
 
   test('nested theme overrides outer theme', async () => {
@@ -300,7 +315,7 @@ describe('Theme', () => {
     })
 
     expect(wrapper.find('button').classes()).toContain('inner-theme-class')
-    expect(wrapper.find('button').classes()).not.toContain('outer-theme-class')
+    expect(wrapper.find('button').classes()).toContain('outer-theme-class')
   })
 
   test('deeply nested themes (3 levels)', async () => {
@@ -318,8 +333,8 @@ describe('Theme', () => {
     })
 
     expect(wrapper.find('button').classes()).toContain('level-3-class')
-    expect(wrapper.find('button').classes()).not.toContain('level-2-class')
-    expect(wrapper.find('button').classes()).not.toContain('level-1-class')
+    expect(wrapper.find('button').classes()).toContain('level-2-class')
+    expect(wrapper.find('button').classes()).toContain('level-1-class')
   })
 
   test('applies theme to multiple children of same type', async () => {

@@ -76,7 +76,7 @@ import { computed } from 'vue'
 import { useForwardProps, Slot } from 'reka-ui'
 import { usePage } from '@inertiajs/vue3'
 import { hasProtocol } from 'ufo'
-import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
+import { useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import { omit } from '../../../utils'
 import B24LinkBase from './LinkBase.vue'
@@ -94,7 +94,6 @@ defineSlots<LinkSlots>()
 
 const page = usePage()
 
-const { defaults } = injectThemeContext()
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Link['AppConfig']
 
@@ -177,7 +176,7 @@ const linkClass = computed(() => {
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  }).base({ class: [props.b24ui?.base ?? defaults.value.link?.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
+  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 </script>
 
