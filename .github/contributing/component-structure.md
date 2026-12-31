@@ -175,12 +175,15 @@ export interface AccordionProps<T extends AccordionItem = AccordionItem> {
 </script>
 
 <script setup lang="ts" generic="T extends AccordionItem">
+import theme from '#build/b24ui/accordion'
+import { useComponentProps } from '../composables/useComponentProps'
+
 const _props = withDefaults(defineProps<AccordionProps<T>>(), {
   type: 'single',
   collapsible: true
 })
 
-const props = useComponentProps<AccordionProps<T>>('accordion', _props)
+const props = useComponentProps<AccordionProps<T>>('accordion', _props, theme)
 </script>
 ```
 
