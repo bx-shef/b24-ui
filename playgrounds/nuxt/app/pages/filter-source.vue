@@ -13,6 +13,7 @@ import { useRoute } from 'vue-router'
 
 const props = defineProps<{
   embedded?: boolean
+  hideHeading?: boolean
   explicitViews?: Record<string, ViewState>
   initialViews?: Record<string, ViewState>
 }>()
@@ -574,7 +575,7 @@ function move(delta: number, last = false) {
 <template>
   <section data-crm :data-standalone="!props.embedded || undefined" class="mb-auto mt-4 w-full max-w-6xl min-w-0" :aria-label="title">
     <div class="flex items-center gap-3 p-5">
-      <h1 v-if="!props.embedded" class="sr-only">{{ title }}</h1>
+      <h1 v-if="!props.hideHeading" class="sr-only">{{ title }}</h1>
       <B24Select
         aria-label="Раздел CRM"
         :items="sources"

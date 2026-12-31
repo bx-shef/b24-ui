@@ -18,6 +18,7 @@
       <ComponentExample
         name="filter-workspace-example"
         class="h-[760px] min-w-[318px] overflow-y-auto p-0!"
+        :props="{ hideHeading: true }"
         :source="false"
       />
     </div>

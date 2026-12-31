@@ -78,6 +78,9 @@ try {
   assert.equal(await page.locator('#filter a').getAttribute('href'), '/docs/components/filter/#demo')
   const demo = page.locator('#filter')
   await demo.getByText('Сделка 2', { exact: true }).waitFor()
+  assert.equal(await page.locator('h1').count(), 1)
+  assert.equal(await demo.locator('h1').count(), 0)
+  await demo.getByRole('heading', { level: 2, name: 'Фильтр и поиск' }).waitFor()
   await demo.locator('[data-compact] button').tap()
   await page.getByRole('button', { name: 'Найти', exact: true }).waitFor()
   await page.keyboard.press('Escape')
@@ -120,6 +123,11 @@ try {
   await page.reload()
   await waitForSection('#filter')
   await checkWonDeals()
+
+  await page.goto(new URL('/examples/filter-workspace-example/', site).href)
+  await page.locator('[data-crm] tbody [data-stage]').first().waitFor()
+  assert.equal(await page.locator('h1').count(), 1)
+  assert.equal(await page.getByRole('heading', { level: 1, name: 'Сделки' }).count(), 1)
 } finally {
   await browser.close()
 }
