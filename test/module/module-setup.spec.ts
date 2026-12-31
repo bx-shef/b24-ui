@@ -119,7 +119,8 @@ describe('module setup()', () => {
     const dir = await mkdtemp(join(tmpdir(), 'b24ui-layer-'))
     try {
       const path = join(dir, 'app.css')
-      await writeFile(path, '@import "tailwindcss" layer(app) prefix(tw);')
+      await writeFile(path, '@import "./theme.css";')
+      await writeFile(join(dir, 'theme.css'), '@import "tailwindcss" layer(app) prefix(tw);')
       const { icon, b24ui } = await loadFixture({ css: [path] })
       expect(icon.cssLayer).toBe('app.components')
       expect(b24ui?.prefix).toBe('tw')

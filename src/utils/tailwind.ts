@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, realpath, stat } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
 
 // Consume strings and comments as whole tokens. Only top-level imports can
 // configure Tailwind, and prefix(...) in a supports() condition is not an option.
@@ -59,17 +60,33 @@ export function getTailwindPrefix(css: string): string | null | undefined {
   return imported ? null : undefined
 }
 
-/**
- * Reads the Tailwind CSS prefix of the first stylesheet that imports Tailwind CSS.
- * @param paths - The stylesheets, in order
- * @returns The stylesheet and its prefix, or `undefined` when none imports Tailwind CSS
- */
-export async function findTailwindPrefix(paths: string[]): Promise<{ path: string, prefix: string | null, layer?: string } | undefined> {
+type TailwindImport = { path: string, prefix: string | null, layer?: string }
+
+async function readTailwindImport(path: string, seen: Set<string>): Promise<TailwindImport | undefined> {
+  const canonical = await realpath(path).catch(() => undefined)
+  if (!canonical || seen.has(canonical)) return
+  seen.add(canonical)
+  if (!await stat(canonical).then(info => info.isFile(), () => false)) return
+  const css = await readFile(canonical, 'utf8').catch(() => undefined)
+  if (css === undefined) return
+
+  const prefix = getTailwindPrefix(css)
+  if (prefix !== undefined) return { path, prefix, layer: getTailwindLayer(css) }
+
+  // Only relative paths can be resolved without the bundler.
+  for (const [source] of imports(css)) {
+    const relative = source?.match(/^(?:url\(\s*)?["'](\.{1,2}\/[^"']+)["']\s*\)?$/)?.[1]
+    if (!relative) continue
+    const found = await readTailwindImport(resolve(dirname(path), relative), seen)
+    if (found) return found
+  }
+}
+
+/** Find the first direct or relative Tailwind import in stylesheet order. */
+export async function findTailwindPrefix(paths: string[]): Promise<TailwindImport | undefined> {
+  const seen = new Set<string>()
   for (const path of paths) {
-    const css = await readFile(path, 'utf8').catch(() => undefined)
-    const prefix = css === undefined ? undefined : getTailwindPrefix(css)
-    if (prefix !== undefined) {
-      return { path, prefix, layer: getTailwindLayer(css!) }
-    }
+    const found = await readTailwindImport(path, seen)
+    if (found) return found
   }
 }

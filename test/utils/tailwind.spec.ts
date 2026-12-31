@@ -36,6 +36,27 @@ describe('findTailwindPrefix', () => {
     return join(dir, name)
   }
 
+  it('follows relative imports in order through cycles and missing files', async () => {
+    file('skip.css', '@import "tailwindcss" prefix(skip);')
+    const entry = file('entry.css', `
+      /* @import "./skip.css"; */
+      @import "skip.css";
+      @import "./missing.css";
+      @import "./loop.css";
+      @import url( "./nested.css" );
+      @import "./skip.css";
+    `)
+    file('loop.css', '@import "./entry.css";')
+    const nested = file('nested.css', '@import "tailwindcss" layer(app) prefix(tw);')
+    expect(await findTailwindPrefix([entry])).toEqual({ path: nested, prefix: 'tw', layer: 'app' })
+  })
+
+  it('prefers a direct unprefixed import over nested stylesheets', async () => {
+    file('inner.css', '@import "tailwindcss" prefix(inner);')
+    const entry = file('direct.css', '@import "./inner.css"; @import "tailwindcss";')
+    expect(await findTailwindPrefix([entry])).toMatchObject({ path: entry, prefix: null })
+  })
+
   it('skips a stylesheet that only imports Tailwind CSS\'s preflight', async () => {
     const preflight = file('preflight.css', '@import "tailwindcss/preflight.css" layer(base);')
     const main = file('main-tw.css', '@import "tailwindcss" prefix(tw);')
