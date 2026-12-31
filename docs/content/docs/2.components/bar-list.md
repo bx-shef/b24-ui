@@ -52,7 +52,7 @@ props:
 - `label: string`{lang="ts-type"}
 - `value: number`{lang="ts-type"}
 - `valueLabel?: string`{lang="ts-type"} — текст вместо числа
-- `color?: string`{lang="ts-type"} — цвет этой полосы: `air-*`, любой CSS-цвет или градиент :badge{label="Soon" class="align-text-top"}
+- `color?: string`{lang="ts-type"} — цвет этой полосы: `air-*`, любой CSS-цвет или градиент :badge{label="2.21+" class="align-text-top"}
 - `class?: any`{lang="ts-type"}
 
 ### Максимум {#max}
@@ -63,7 +63,7 @@ props:
 
 Пропс `color` меняет цвет полос.
 
-### Свой цвет полосы :badge{label="Soon" class="align-text-top"} {#bar-color}
+### Свой цвет полосы :badge{label="2.21+" class="align-text-top"} {#bar-color}
 
 Полоса берёт цвет из двух CSS-переменных, а если они не заданы — из пропса `color`:
 

@@ -163,7 +163,7 @@ class: '!p-0'
 ---
 ::
 
-### С внешним элементом прокрутки :badge{label="New" class="align-text-top"} {#with-external-scroll-element}
+### С внешним элементом прокрутки :badge{label="2.10+" class="align-text-top"} {#with-external-scroll-element}
 
 Передайте в пропс `virtualize` функцию `getScrollElement`, чтобы виртуализировать относительно прокручиваемого предка, а не собственной области компонента. `scrollMargin` задаёт смещение списка от начала элемента прокрутки (например, высоту содержимого над ним).
 
