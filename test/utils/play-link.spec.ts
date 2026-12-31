@@ -1,5 +1,6 @@
 import { deflateSync } from 'node:zlib'
 import { expect, it } from 'vitest'
+import dealsSource from '../../playgrounds/repl/src/deals.vue.txt?raw'
 import { readPlayLink, maxLinkLength, writePlayLink } from '../../playgrounds/repl/src/playLink'
 
 const zipped = (source: string) => '#' + deflateSync(source, { level: 9 }).toString('base64')
@@ -85,4 +86,10 @@ it('allows documented packages, erased types and direct project files', async ()
 it('keeps strings and properties containing the word import', async () => {
   const map = { 'App.vue': `<template><div :title="ready ? 'import' : 'export'">{{ labels.import }} {{ 'import' }}</div></template>` }
   expect(await readPlayLink(writePlayLink(map))).toBe('#' + Buffer.from(JSON.stringify(map)).toString('base64'))
+})
+
+it('opens the editable deals example as a standalone Play project', async () => {
+  const project = { 'App.vue': dealsSource }
+  const hash = await readPlayLink(writePlayLink(project))
+  expect(JSON.parse(Buffer.from(hash.slice(1), 'base64').toString())).toEqual(project)
 })
