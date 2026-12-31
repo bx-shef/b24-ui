@@ -1006,12 +1006,13 @@ function normalizeSettings(options: TVMergeConfig['mergeConfig'] = {}) {
 }
 
 const custom = mergeSettings(normalizeSettings(settings?.mergeConfig), normalizeSettings(settings?.twMergeConfig))
+const cacheSize = [settings?.cacheSize, custom.cacheSize].find(value => Number.isSafeInteger(value) && value! >= 0)
 const compileComponent = createTV({
   merge: settings?.merge ?? settings?.twMerge,
   mergeConfig: {
     ...custom,
     prefix: settings?.prefix ?? custom.prefix ?? prefix,
-    cacheSize: settings?.cacheSize ?? custom.cacheSize,
+    cacheSize,
     // Append Air groups even when the application extends a built-in group.
     extend: defu(custom.extend, airMergeConfig) as NonNullable<TVMergeConfig['mergeConfig']>['extend']
   }
