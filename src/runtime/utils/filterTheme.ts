@@ -31,7 +31,7 @@ function aliasLevel(config: Config) {
 // Resolve both names against the same Air defaults before tv compiles
 // replacers. Each nested scope can still replace the previous scope.
 export function filterTheme(config?: Config) {
-  if (!config) return config
+  if (!config) return null
   const result = aliasLevel(config)
   if (config[themeLevels]) result[themeLevels] = config[themeLevels].map(aliasLevel)
   return result
