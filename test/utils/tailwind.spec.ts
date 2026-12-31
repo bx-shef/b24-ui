@@ -61,3 +61,9 @@ it('detects only the cascade layer around the entire Tailwind import', () => {
   expect(getTailwindLayer('@import "tailwindcss/theme.css" layer(theme);')).toBeUndefined()
   expect(getTailwindLayer('@import "tailwindcss" supports(--content: layer(app));')).toBeUndefined()
 })
+
+it('preserves a spaced layer and ignores blocks inside a supports condition', () => {
+  const css = '@import "tailwindcss" layer( app ) supports(--tokens: {}) prefix(tw);'
+  expect(getTailwindPrefix(css)).toBe('tw')
+  expect(getTailwindLayer(css)).toBe('app')
+})

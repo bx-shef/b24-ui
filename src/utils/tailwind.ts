@@ -16,8 +16,8 @@ function* imports(css: string) {
     const gap = match.index! > end
     end = match.index! + token.length
     if (token.startsWith('/*')) continue
-    if (token === '{') depth++
-    if (token === '}') {
+    if (!parentheses && token === '{') depth++
+    if (!parentheses && token === '}') {
       depth--
       statement = []
       continue
@@ -43,7 +43,7 @@ function* imports(css: string) {
 export function getTailwindLayer(css: string) {
   for (const [source, ...params] of imports(css)) {
     if (!source || !/^(?:url\()?["']tailwindcss(?:\/index\.css)?["']\)?$/.test(source)) continue
-    return params.find(param => /^layer\([\w.-]+\)$/.test(param))?.slice(6, -1)
+    return params.find(param => /^layer\(\s*[\w.-]+\s*\)$/.test(param))?.slice(6, -1).trim()
   }
 }
 
