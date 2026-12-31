@@ -207,6 +207,13 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSe
   fullscreen: props.fullscreen
 }))
 
+// Let the palette evaluate replacements against its actual Air spacing.
+const paletteUI = computed(() => {
+  const ui = omit(b24ui.value, ['modal'])
+  if (typeof props.b24ui?.filter === 'function') return transformUI(omit(ui, ['filter']), props.b24ui)
+  return transformUI(ui, props.b24ui)
+})
+
 const attrs = useAttrs()
 
 const loadCommandPalette = () => import('../CommandPalette.vue')
@@ -393,7 +400,7 @@ defineExpose({
           v-bind="{ ...commandPaletteProps, ...filterProps }"
           :groups="groups"
           :fuse="fuse"
-          :b24ui="transformUI(omit(b24ui, ['modal']), props.b24ui)"
+          :b24ui="paletteUI"
           @update:model-value="onSelect"
           @update:open="open = $event"
         >
