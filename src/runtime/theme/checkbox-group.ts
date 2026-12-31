@@ -63,7 +63,7 @@ export default defineTheme({
           'has-data-[state=checked]:bg-(--b24ui-background)/24',
           'has-data-[state=checked]:border-(--b24ui-border-color)',
           'has-data-[state=checked]:text-(--b24ui-color)',
-          'has-data-[state=checked]:z-[1]'
+          'hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:z-[1] has-data-[state=checked]:z-[2]'
         ].join(' ')
       }
     },
