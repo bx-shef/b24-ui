@@ -1,6 +1,6 @@
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { join, resolve } from 'pathe'
 import { globSync } from 'tinyglobby'
 import { describe, it, expect } from 'vitest'
 import { createHooks } from 'hookable'
