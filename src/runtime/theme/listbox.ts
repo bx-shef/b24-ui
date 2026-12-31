@@ -13,6 +13,7 @@ export default defineTheme({
       'rounded-lg overflow-hidden',
       `outline-(--b24ui-border-color) has-focus-visible:outline-3 has-focus-visible:ring-(--b24ui-border-color)`
     ].join(' '),
+    filter: '',
     input: 'border-b border-(--ui-color-design-outline-stroke) has-focus-visible:border-(--b24ui-border-color)',
     content: 'relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none',
     group: 'isolate',

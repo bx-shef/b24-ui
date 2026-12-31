@@ -12,7 +12,7 @@ const appConfig = useAppConfig()
       <B24SelectMenu
         v-model="(appConfig.toaster as ToasterProps).expand"
         :items="[true, false]"
-        :search-input="false"
+        :filter="false"
       />
     </B24FormField>
   </div>

@@ -20,7 +20,7 @@ links:
 
 ## Использование {#usage}
 
-Компонент DashboardSearch расширяет [CommandPalette](/docs/components/command-palette/), поэтому ему можно передать любое свойство: `icon`, `placeholder` и другие.
+Компонент DashboardSearch расширяет [CommandPalette](/docs/components/command-palette/). Настройте поиск через `filter`, например `:filter="{ placeholder: 'Найти…', autofocus: false }"`.
 
 Используйте его в слоте по умолчанию компонента [DashboardGroup](/docs/components/dashboard-group/):
 

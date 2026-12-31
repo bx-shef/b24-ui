@@ -19,6 +19,7 @@ export default () => {
         'text-legend',
         'font-(--ui-font-weight-normal)'
       ].join(' '),
+      filter: '',
       input: 'border-b border-(--ui-color-divider-vibrant-default)',
       focusScope: 'flex flex-col min-h-0 flex-1 focus:outline-none',
       viewport: [

@@ -38,7 +38,7 @@ watch(countryCode, () => {
       v-model="countryCode"
       :items="phoneCodes"
       value-key="code"
-      :search-input="{
+      :filter="{
         placeholder: 'Найдите страну...',
         icon: 'i-bx24-crm-crm-search',
         loading: status === 'pending'

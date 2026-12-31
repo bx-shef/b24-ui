@@ -219,7 +219,9 @@ props:
 
 ### Плейсхолдер {#placeholder}
 
-Пропс `placeholder` меняет текст плейсхолдера.
+Передайте в `filter` настройки поля [Input](/docs/components/input/). Свойство `filter.placeholder` задаёт подсказку. В подменю приоритет имеет подсказка вложенной группы.
+
+Чтобы скрыть поле, укажите `:filter="false"`. При этом запросом можно управлять через `v-model:search-term`. Чтобы скрыть только значок поиска, укажите `:filter="{ icon: false }"`.
 
 ::component-code
 ---
@@ -235,8 +237,9 @@ externalTypes:
   - CommandPaletteGroup[]
 class: '!p-0'
 props:
-  autofocus: false
-  placeholder: 'Найти приложение...'
+  filter:
+    autofocus: false
+    placeholder: 'Найти приложение...'
   groups:
     - id: 'apps'
       items:
@@ -285,7 +288,7 @@ props:
 
 ### Иконка {#icon}
 
-Пропс `icon` задаёт [иконку](https://bitrix24.github.io/b24icons/icons/) в поле ввода.
+Свойство `filter.icon` задаёт [иконку](https://bitrix24.github.io/b24icons/icons/) в поле ввода.
 
 ::component-code
 ---
@@ -295,15 +298,16 @@ hide:
 ignore:
   - class
   - groups
-  - icon
+  - filter.icon
 external:
   - groups
 externalTypes:
   - CommandPaletteGroup[]
 class: '!p-0'
 props:
-  autofocus: false
-  icon: i-bx24-main-rocket
+  filter:
+    autofocus: false
+    icon: i-bx24-main-rocket
   groups:
     - id: 'apps'
       items:
@@ -373,7 +377,7 @@ props:
 
 ### Иконка справа {#trailing-icon}
 
-Пропс `trailing-icon` задаёт [иконку](https://bitrix24.github.io/b24icons/icons/) справа у элементов с подменю.
+Свойство `filter.trailingIcon` задаёт [иконку](https://bitrix24.github.io/b24icons/icons/) справа в поле поиска.
 
 ::component-code
 ---
@@ -384,15 +388,16 @@ hide:
 ignore:
   - groups
   - class
-  - trailingIcon
+  - filter.trailingIcon
 external:
   - groups
 externalTypes:
   - CommandPaletteGroup[]
 class: '!p-0'
 props:
-  autofocus: false
-  trailingIcon: i-bx24-main-rocket
+  filter:
+    autofocus: false
+    trailingIcon: i-bx24-main-rocket
   groups:
     - id: 'actions'
       items:

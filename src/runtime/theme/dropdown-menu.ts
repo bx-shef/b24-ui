@@ -27,6 +27,7 @@ export default defineTheme({
       'px-0 py-(--menu-popup-padding) bitrix-mobile:py-0!',
       'pointer-events-auto'
     ].join(' '),
+    filter: '',
     input: 'border-b border-default w-full',
     empty: [
       'px-4.5 pt-4 pb-2',

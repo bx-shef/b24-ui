@@ -15,6 +15,7 @@ import B24SelectMenu from '../SelectMenu.vue'
 defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<LocaleSelectProps>(), {
+  filter: undefined,
   searchInput: false,
   valueKey: 'code',
   labelKey: 'name'

@@ -144,6 +144,7 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useForwardProps } from '../composables/useForwardProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
+import { filterTheme } from '../utils/filterTheme'
 import B24DropdownMenuContent from './DropdownMenuContent.vue'
 
 const _props = withDefaults(defineProps<DropdownMenuProps<T>>(), {
@@ -172,7 +173,7 @@ const arrowProps = toRef(() => defu(typeof props.arrow === 'boolean' ? {} : prop
 const getProxySlots = () => omit(slots, ['default'])
 
 // eslint-disable-next-line vue/no-dupe-keys
-const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dropdownMenu)({}))
+const b24ui = computed(() => tv(componentTheme.value, filterTheme(appConfig.b24ui?.dropdownMenu))({}))
 </script>
 
 <template>

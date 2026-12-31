@@ -251,7 +251,7 @@ props:
 
 ### Поле поиска {#search-input}
 
-Пропс `search-input` настраивает или скрывает поле поиска (значение `false`).
+Пропс `filter` настраивает или скрывает поле поиска (значение `false`).
 
 Чтобы настроить его, передайте любые свойства компонента [Input](/docs/components/input/).
 
@@ -260,7 +260,7 @@ props:
 prettier: true
 ignore:
   - modelValue.label
-  - searchInput.icon
+  - filter.icon
   - items
   - class
 external:
@@ -272,7 +272,7 @@ props:
   modelValue:
     label: 'Backlog'
     icon: 'i-bx24-outline-question'
-  searchInput:
+  filter:
     placeholder: 'Фильтр...'
     icon: 'i-bx24-main-search-2'
   items:
@@ -289,11 +289,11 @@ props:
 ::
 
 ::tip
-Значение `false` в пропсе `search-input` скрывает поле поиска.
+Значение `false` в пропсе `filter` скрывает поле поиска.
 ::
 
 ::note
-Чтобы поле поиска не получало фокус при открытии меню (например, чтобы не открывалась виртуальная клавиатура на сенсорных устройствах), используйте `:search-input="{ autofocus: false }"`.
+Чтобы поле поиска не получало фокус при открытии меню (например, чтобы не открывалась виртуальная клавиатура на сенсорных устройствах), используйте `:filter="{ autofocus: false }"`.
 ::
 
 ### Содержимое {#content}

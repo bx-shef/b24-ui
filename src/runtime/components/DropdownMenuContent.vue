@@ -287,7 +287,7 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
             size="md"
             v-bind="inputProps"
             data-slot="input"
-            :class="props.b24ui.input({ class: props.b24uiOverride?.input })"
+            :class="props.b24ui.input({ class: props.b24uiOverride?.filter || props.b24uiOverride?.input })"
             @change.stop
           />
         </DropdownMenu.Filter>

@@ -12,6 +12,7 @@ export default defineTheme({
       'min-h-0 min-w-0',
       'divide-y divide-(--ui-color-divider-default)'
     ].join(' '),
+    filter: '',
     input: '',
     close: '',
     back: 'p-0 -ms-1.5 me-1',

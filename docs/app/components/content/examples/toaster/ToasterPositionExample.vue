@@ -14,7 +14,7 @@ const appConfig = useAppConfig()
       <B24SelectMenu
         v-model="(appConfig.toaster as ToasterProps).position"
         :items="positions"
-        :search-input="false"
+        :filter="false"
       />
     </B24FormField>
   </div>

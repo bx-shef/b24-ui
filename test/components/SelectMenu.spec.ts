@@ -86,6 +86,16 @@ describe('SelectMenu', () => {
 
   const props = { open: true, portal: false, items }
 
+  it('prefers filter over searchInput and preserves the trigger placeholder', async () => {
+    const wrapper = await mountSuspended(SelectMenu, {
+      props: { items: ['One', 'Two'], portal: false, open: true, placeholder: 'Choose', searchInput: false, filter: { placeholder: 'Find', autofocus: false }, b24ui: { filter: 'custom-filter' } }
+    })
+    expect(wrapper.text()).toContain('Choose')
+    expect(wrapper.get('.custom-filter input').attributes('placeholder')).toBe('Find')
+    await wrapper.setProps({ filter: false, searchInput: true })
+    expect(wrapper.find('input[data-slot="input"]').exists()).toBe(false)
+  })
+
   renderEach(SelectMenu, [
     // Props
     ['with items', { props }],
