@@ -20,12 +20,13 @@ export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?
   const templates = getTemplates(options, undefined, undefined, vue)
   let root = ''
   let scanDirs: string[] = []
+  let packageDirs: string[] = []
   let templateFiles: Record<string, string> = {}
 
   async function detect(warn = true) {
     if (!componentDir) return
     return detectUsedComponents([root, ...scanDirs], 'B24', componentDir, Array.isArray(detection) ? detection : undefined,
-      { prose: options.prose !== false && !!(options.prose || options.mdc), warn })
+      { prose: options.prose !== false && !!(options.prose || options.mdc), packages: packageDirs, warn })
   }
 
   const templateKeys = new Set(templates.map(t => `#build/${t.filename}`))
@@ -86,7 +87,8 @@ export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?
           // `scanPackages` packages resolve b24ui components from `node_modules`
           // and user component dirs can sit outside the root: detection has to
           // scan both or their components lose their theme CSS.
-          scanDirs = resolveExtraScanDirs(root, options.scanPackages, options.components ? options.components.dirs : undefined)
+          packageDirs = resolveExtraScanDirs(root, options.scanPackages)
+          scanDirs = resolveExtraScanDirs(root, undefined, options.components ? options.components.dirs : undefined)
           vue.detectedComponents = await detect()
 
           if (vue.detectedComponents?.size) {
@@ -164,7 +166,7 @@ export default function TemplatePlugin(options: Bitrix24UIOptions, componentDir?
         // Vite only watches its own root: the scan root (`options.root`), component
         // dirs and linked packages outside it aren't watched otherwise
         const viteRoot = server.config.root
-        const outside = [root, ...scanDirs].filter(dir => dir !== viteRoot && !dir.startsWith(`${viteRoot}/`) && !dir.includes('/node_modules/'))
+        const outside = [root, ...scanDirs, ...packageDirs].filter(dir => dir !== viteRoot && !dir.startsWith(`${viteRoot}/`) && !dir.includes('/node_modules/'))
         if (outside.length) {
           server.watcher.add(outside)
         }

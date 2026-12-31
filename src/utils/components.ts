@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { consola } from 'consola'
 import { dirname, join, normalize, resolve } from 'pathe'
@@ -171,13 +171,16 @@ function resolveComponentDependencies(
 export function resolveExtraScanDirs(root: string, scanPackages?: string[], componentDirs?: string | string[]): string[] {
   const dirs = new Set<string>()
 
+  // Resolve workspace links before registering watchers, which skip node_modules.
+  const addPackage = (dir: string) => dirs.add(normalize(realpathSync(dir)))
+
   for (const pkg of scanPackages || []) {
     try {
       // `<pkg>/package.json` resolves to the package root in every layout,
       // including pnpm's `.pnpm` store and workspace links (whose entry files
       // resolve to a realpath outside `node_modules`, where an entry-based
       // lookup would land on the build output directory instead).
-      dirs.add(dirname(normalize(resolvePathSync(`${pkg}/package.json`, { url: join(root, '_index.mjs') }))))
+      addPackage(dirname(normalize(resolvePathSync(`${pkg}/package.json`, { url: join(root, '_index.mjs') }))))
     } catch {
       try {
         // Fallback for packages whose `exports` don't expose `./package.json`:
@@ -185,7 +188,7 @@ export function resolveExtraScanDirs(root: string, scanPackages?: string[], comp
         const entry = normalize(resolvePathSync(pkg, { url: join(root, '_index.mjs') }))
         const marker = `node_modules/${pkg}`
         const index = entry.lastIndexOf(`${marker}/`)
-        dirs.add(index === -1 ? dirname(entry) : entry.slice(0, index + marker.length))
+        addPackage(index === -1 ? dirname(entry) : entry.slice(0, index + marker.length))
       } catch {
         consola.warn(`Bitrix24 UI could not resolve \`${pkg}\` from \`scanPackages\`: it will not be scanned for component detection`)
       }
@@ -214,15 +217,19 @@ export async function detectUsedComponents(
   prefix: string,
   componentDir: string,
   includeComponents?: string[],
-  { prose = false, files = [], warn = true }: {
+  { prose = false, files = [], packages = [], components = [], warn = true }: {
     /** Prose components render from Markdown, which can't be traced, so what they render is always included. */
     prose?: boolean
     /** Files to scan besides the dirs, like components registered from elsewhere. */
     files?: string[]
+    /** Explicit package roots can be workspace links outside node_modules. */
+    packages?: string[]
+    /** Prefix-free names from the Nuxt Content manifest. */
+    components?: string[]
     warn?: boolean
   } = {}
 ): Promise<Set<string> | undefined> {
-  const detectedComponents = new Set<string>()
+  const detectedComponents = new Set<string>(components)
   // Theme files by path (`page-cta`, `prose/callout`), matched to a component
   // once the graph is built, since their kebab-case name loses acronyms (`PageCTA`)
   const themeImports = new Set<string>()
@@ -260,10 +267,10 @@ export async function detectUsedComponents(
   }
 
   // Scan all source files for component usage across all layers
-  for (const dir of dirs) {
+  for (const dir of new Set([...dirs, ...packages])) {
     // `scanPackages` directories ship their code in `dist/` (and as
     // `.mjs`/`.cjs`), so the build-output ignores only apply to project dirs.
-    const isPackageDir = normalize(dir).includes('node_modules/')
+    const isPackageDir = packages.includes(dir) || normalize(dir).includes('node_modules/')
 
     const appFiles = globSync([`**/*.{${COMPONENT_DETECTION_EXTENSIONS.join(',')}}`], {
       cwd: dir,

@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'pathe'
 import { globSync } from 'tinyglobby'
 import { describe, it, expect } from 'vitest'
 import { createHooks } from 'hookable'
@@ -57,6 +58,7 @@ function createNuxt(): Nuxt {
     callHook: hooks.callHook,
     options: {
       dev: true,
+      watch: [],
       rootDir: '/app',
       srcDir: '/app/app',
       buildDir: '/app/.nuxt',
@@ -108,6 +110,51 @@ describe('regeneration on file changes', () => {
     expect(recompiledOn(templates, nuxt, '/app/app/composables/useThing.ts')).toEqual([CSS_TEMPLATE_FILENAME])
     expect(recompiledOn(templates, nuxt, '/app/server/api/thing.ts')).toEqual([])
     expect(recompiledOn(templates, nuxt, '/app/app/assets/main.css')).toEqual([])
+  })
+
+  it('registers linked package sources with the Nuxt watcher', async () => {
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'b24ui-workspace-')))
+    try {
+      const nuxt = createNuxt()
+      nuxt.options.rootDir = root
+      const pkg = join(root, 'shared')
+      mkdirSync(join(root, 'node_modules'))
+      mkdirSync(join(pkg, 'dist'), { recursive: true })
+      writeFileSync(join(pkg, 'package.json'), JSON.stringify({ name: 'shared-ui', main: 'dist/index.mjs' }))
+      const entry = join(pkg, 'dist/index.mjs')
+      writeFileSync(entry, 'export const render = () => h(B24Chip)')
+      symlinkSync(pkg, join(root, 'node_modules/shared-ui'), 'junction')
+      const templates = runWithNuxtContext(nuxt, () => getTemplates({ scanPackages: ['shared-ui'] } as ModuleOptions, nuxt, file => resolve('src', file)))
+      expect(nuxt.options.watch).toContain(pkg)
+      expect(recompiledOn(templates, nuxt, entry)).toEqual([CSS_TEMPLATE_FILENAME])
+      const css = await templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({ app: {} } as any)
+      expect(css).toMatch(/--b24ui-detected:[^;]*\bchip\b/)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('includes module layouts and custom Content collections in the Nuxt CSS marker', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'b24ui-layout-'))
+    try {
+      const layout = join(root, 'layout.vue')
+      writeFileSync(layout, '<template><B24Calendar /></template>')
+      const nuxt = createNuxt()
+      const templates = runWithNuxtContext(nuxt, () => getTemplates({ componentDetection: true } as ModuleOptions, nuxt, file => resolve('src', file)))
+      const app = {
+        layouts: { external: { file: '#build/external.vue' } },
+        templates: [
+          { filename: 'external.vue', src: layout },
+          { filename: 'content/manifest.ts', options: { manifest: { components: ['B24Chart', 'OtherWidget'] } } }
+        ]
+      }
+      const css = await templates.find(t => t.filename === CSS_TEMPLATE_FILENAME)!.getContents!({ app } as any)
+      expect(css).toMatch(/--b24ui-detected:[^;]*\bcalendar\b/)
+      expect(css).toMatch(/--b24ui-detected:[^;]*\bchart\b/)
+      expect(recompiledOn(templates, nuxt, layout)).toEqual([CSS_TEMPLATE_FILENAME])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
   })
 
   it('reacts to every source extension component detection scans', () => {
