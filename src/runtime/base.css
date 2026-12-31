@@ -79,13 +79,10 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
 
     & > [data-slot="trigger"][data-state="active"] {
       anchor-name: --b24-tab;
-
-      &::after {
-        content: none;
-      }
     }
 
     & > [data-b24-tabs-anchor] {
+      position: absolute;
       position-anchor: --b24-tab;
       pointer-events: none;
     }
@@ -96,13 +93,13 @@ html.edge-light code.shiki.shiki-themes span:not(:where(pre *, .dark, .dark *, .
     }
 
     &[aria-orientation="horizontal"] > [data-b24-tabs-anchor] {
-      left: anchor(left);
-      width: anchor-size(width);
+      --b24-tab-start: anchor(left);
+      --reka-tabs-indicator-size: anchor-size(width);
     }
 
     &[aria-orientation="vertical"] > [data-b24-tabs-anchor] {
-      top: anchor(top);
-      height: anchor-size(height);
+      --b24-tab-start: anchor(top);
+      --reka-tabs-indicator-size: anchor-size(height);
     }
   }
 }

@@ -56,19 +56,19 @@ export default defineTheme({
       link: {
         list: 'border-(--ui-color-divider-vibrant-accent-more)',
         indicator: 'rounded-(--ui-border-radius-pill)',
-        trigger: ['focus:outline-none', `in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:content-[''] in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:absolute in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:rounded-(--ui-border-radius-pill)`]
+        trigger: ['focus:outline-none', `not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:content-[''] not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:absolute not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:rounded-(--ui-border-radius-pill)`]
       }
     },
     orientation: {
       horizontal: {
         root: 'flex-col',
         list: 'w-full',
-        indicator: 'left-0 w-(--reka-tabs-indicator-size) translate-x-(--reka-tabs-indicator-position)',
+        indicator: 'left-[var(--b24-tab-start,0px)] w-(--reka-tabs-indicator-size) translate-x-(--reka-tabs-indicator-position)',
         trigger: 'justify-center'
       },
       vertical: {
         list: 'flex-col',
-        indicator: 'top-0 h-(--reka-tabs-indicator-size) translate-y-(--reka-tabs-indicator-position)'
+        indicator: 'top-[var(--b24-tab-start,0px)] h-(--reka-tabs-indicator-size) translate-y-(--reka-tabs-indicator-position)'
       }
     },
     size: {
@@ -113,7 +113,7 @@ export default defineTheme({
       class: {
         list: 'border-b -mb-px',
         indicator: '-bottom-px h-px',
-        trigger: 'in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:inset-x-0 in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:-bottom-[calc(var(--spacing)+1px)] in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:h-px'
+        trigger: 'not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:inset-x-0 not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:-bottom-[calc(var(--spacing)+1px)] not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:h-px'
       }
     },
     // endregion ////
@@ -124,7 +124,7 @@ export default defineTheme({
       class: {
         list: 'border-s -ms-px',
         indicator: '-start-px w-px',
-        trigger: 'in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:inset-y-0 in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:-start-[calc(var(--spacing)+1px)] in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:w-px'
+        trigger: 'not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:inset-y-0 not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:-start-[calc(var(--spacing)+1px)] not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:w-px'
       }
     },
     // endregion ////
@@ -138,7 +138,7 @@ export default defineTheme({
           'focus-visible:ring-1 focus-visible:ring-inset',
           'data-[state=active]:text-(--b24ui-color)',
           'focus-visible:ring-(--ui-color-design-selection-content)',
-          'in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:bg-(--ui-color-design-selection-content)'
+          'not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:bg-(--ui-color-design-selection-content)'
         ]
       }
     }
