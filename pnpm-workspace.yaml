@@ -249,7 +249,8 @@ overrides:
   # (puppeteer 24); puppeteer 25 uses @puppeteer/browsers 3 without extract-zip.
   # capture-website 5.1.0 declares `puppeteer ^24.27.0`, hence the override.
   puppeteer: ^25.19.0
-  js-yaml@>=4.0.0 <4.3.2: ^4.3.2
+  # GHSA-2xrw-5p2q-h55j
+  js-yaml@>=4.0.0 <4.3.3: ^4.3.3
   js-yaml@>=5.0.0 <5.4.1: ^5.4.1
   node-forge@<=1.4.2: ^1.4.3
   postcss-selector-parser@>=7.0.0 <7.1.6: ^7.1.6
@@ -267,7 +268,8 @@ overrides:
   # nft зовёт только поиск бинарника, а API tar 8 (без колбэков и потоков Node)
   # затрагивает лишь `node-pre-gyp install/package`, которые здесь не запускаются.
   tar: ^8.0.5
-  ws@>=8.0.0 <8.21.0: ^8.21.0
+  # GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525
+  ws@>=8.0.0 <8.23.4: ^8.23.4
   # GHSA-mrhx-c7xc-m3w5 has no 3.x fix, so the whole tree moves to zod 4. The
   # library's peer range stays `^3.24.0 || ^4`: consumers on zod 3 are not
   # exercised by this repository's CI any more — an accepted gap, not a break.
