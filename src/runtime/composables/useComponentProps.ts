@@ -1,5 +1,5 @@
-import type { ComputedRef, VNode } from 'vue'
-import { computed, getCurrentInstance } from 'vue'
+import type { App, ComputedRef, VNode } from 'vue'
+import { computed, effectScope, getCurrentInstance } from 'vue'
 import { createContext } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { get, isIconName, isUnsafeAs, isUnsafeIcon } from '../utils'
@@ -8,6 +8,7 @@ import { unstyledTheme } from '../utils/unstyled'
 import { iconComponent } from '../utils/icon'
 
 export type ThemeContext = {
+  config?: ComputedRef<Record<string, any>>
   unstyled?: ComputedRef<boolean | undefined>
   defaults: ComputedRef<Record<string, Record<string, any> | undefined>>
 }
@@ -22,25 +23,43 @@ export const defaultThemeContext: ThemeContext = {
   defaults: computed(() => ({}))
 }
 
-/**
- * Reads the nearest `<B24Theme>`'s prop defaults.
- *
- * Falls back to an empty context rather than throwing, because a component
- * mounted outside any `<B24Theme>` — in a test, in a portal, in isolation —
- * should still render with its own defaults.
- *
- * @param fallback Context to use when there is no provider above.
- * @returns The theme context in scope.
- */
-export function injectThemeContext(fallback: ThemeContext = defaultThemeContext): ThemeContext {
-  return _injectThemeContext(fallback)
+const roots = new WeakMap<App, ThemeContext>()
+
+/** Read app settings once per Vue app, including independent Nuxt SSR requests. */
+function useRootThemeContext(): ThemeContext {
+  const app = getCurrentInstance()?.appContext.app
+  const cached = app && roots.get(app)
+  if (cached) return cached
+
+  const settings = useAppConfig()
+  const root = effectScope(true).run(() => ({
+    defaults: computed(() => ({})),
+    config: computed(() => settings.b24ui ?? {})
+  }))!
+  if (app) roots.set(app, root)
+  return root
+}
+
+/** Resolve the nearest theme, including components outside B24App. */
+export function injectThemeContext(fallback?: ThemeContext): ThemeContext {
+  return _injectThemeContext(null) ?? fallback ?? useRootThemeContext()
+}
+
+/** Reactive view of the scoped component configuration. */
+export function useThemeConfig() {
+  const config = injectThemeContext().config ?? useRootThemeContext().config!
+  return {
+    get b24ui(): Record<string, any> {
+      return config.value
+    }
+  }
 }
 
 /**
  * Publishes a `ThemeContext` to everything below, so `useComponentProps` in a
  * descendant resolves prop defaults from it.
  *
- * `<B24Theme>` is the only caller in this package; it is exported for an
+ * `<B24App>` and `<B24Theme>` provide contexts. This is also available to an
  * application that wants a second scope — a themed dialog, a preview pane —
  * without nesting another `<B24Theme>`. Half of the `createContext` pair whose
  * reading half is `injectThemeContext`.
@@ -119,7 +138,7 @@ function handOut<T>(prop: string, value: T): T {
 export function useComponentProps<T extends object>(name: string, props: T, theme?: Record<string, any>): T {
   const vm = getCurrentInstance()
   const { defaults } = injectThemeContext()
-  const appConfig = useAppConfig() as { b24ui?: Record<string, any> }
+  const appConfig = useThemeConfig() as { b24ui?: Record<string, any> }
   const isNested = name.includes('.')
 
   return new Proxy(props, {
@@ -224,7 +243,7 @@ export function useComponentProps<T extends object>(name: string, props: T, them
 /** Select the component theme before applying app, slot and class overrides. */
 export function useComponentTheme<T extends object>(source: () => T): ComputedRef<T> {
   const scope = injectThemeContext()
-  const appConfig = useAppConfig()
+  const appConfig = useThemeConfig()
   return computed(() => (scope.unstyled?.value ?? appConfig.b24ui?.unstyled) === true
     ? unstyledTheme(source())
     : source())

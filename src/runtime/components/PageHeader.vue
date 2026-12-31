@@ -37,8 +37,7 @@ export interface PageHeaderSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
@@ -49,7 +48,7 @@ const slots = defineSlots<PageHeaderSlots>()
 const props = useComponentProps('pageHeader', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PageHeader['AppConfig']
+const appConfig = useThemeConfig() as PageHeader['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'h1' }))

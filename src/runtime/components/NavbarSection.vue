@@ -32,8 +32,7 @@ export interface NavbarSectionSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<NavbarSectionProps>(), {
@@ -45,7 +44,7 @@ defineSlots<NavbarSectionSlots>()
 const props = useComponentProps('navSection', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as NavSection['AppConfig']
+const appConfig = useThemeConfig() as NavSection['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.navbarSection)())

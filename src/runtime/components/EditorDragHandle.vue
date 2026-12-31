@@ -48,8 +48,7 @@ import { computed, ref } from 'vue'
 import DragHandle from '@tiptap/extension-drag-handle-vue-3'
 import { reactiveOmit } from '@vueuse/core'
 import { defu } from 'defu'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { buildFloatingUIMiddleware } from '../utils/editor'
 import { transformUI } from '../utils'
@@ -72,7 +71,7 @@ const dragHandleProps = useForwardProps(props, ['pluginKey', 'nested', 'nestedOp
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'options', 'editor', 'pluginKey', 'nested', 'nestedOptions', 'onElementDragEnd', 'onElementDragStart', 'getReferencedVirtualElement', 'class', 'b24ui'))
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as EditorDragHandle['AppConfig']
+const appConfig = useThemeConfig() as EditorDragHandle['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.editorDragHandle)())

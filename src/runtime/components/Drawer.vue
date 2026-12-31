@@ -94,8 +94,7 @@ export interface DrawerSlots {
 import { computed, ref, toRef } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { DrawerRoot, DrawerRootNested, DrawerTrigger, DrawerPortal, DrawerOverlay, DrawerContent, DrawerTitle, DrawerDescription, DrawerHandle, DrawerClose } from 'vaul-vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useBlurOnOpen } from '../composables/useBlurOnOpen'
 import { useLocale } from '../composables/useLocale'
@@ -124,7 +123,7 @@ const props = useComponentProps('drawer', _props, theme)
 const { t } = useLocale()
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Drawer['AppConfig']
+const appConfig = useThemeConfig() as Drawer['AppConfig']
 
 // `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
 // restore the bare `emits` argument when that is fixed upstream. See #159.

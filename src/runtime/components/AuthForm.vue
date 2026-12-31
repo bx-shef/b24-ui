@@ -116,8 +116,7 @@ export type AuthFormSlots<T extends object = object, F extends AuthFormField = A
 <script setup lang="ts" generic="T extends FormSchema, F extends AuthFormField">
 import { reactive, shallowReactive, computed, useTemplateRef } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit, pick, resolveAs, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -158,7 +157,7 @@ const props = useComponentProps<AuthFormProps<T, F>>('authForm', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as AuthForm['AppConfig']
+const appConfig = useThemeConfig() as AuthForm['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))

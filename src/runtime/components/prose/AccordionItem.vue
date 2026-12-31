@@ -20,8 +20,7 @@ export interface ProseAccordionItemSlots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseAccordionItemProps>()
@@ -31,7 +30,7 @@ defineSlots<ProseAccordionItemSlots>()
 const props = useComponentProps('prose.accordionItem', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProseAccordionItem['AppConfig']
+const appConfig = useThemeConfig() as ProseAccordionItem['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.accordionItem))

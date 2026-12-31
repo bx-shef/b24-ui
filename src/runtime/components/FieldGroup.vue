@@ -38,8 +38,7 @@ export interface FieldGroupSlots {
 <script setup lang="ts">
 import { provide, computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { fieldGroupInjectionKey } from '../composables/useFieldGroup'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
@@ -53,7 +52,7 @@ defineSlots<FieldGroupSlots>()
 const props = useComponentProps('fieldGroup', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as FieldGroup['AppConfig']
+const appConfig = useThemeConfig() as FieldGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.fieldGroup)))

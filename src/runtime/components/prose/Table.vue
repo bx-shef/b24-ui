@@ -42,8 +42,7 @@ export interface ProseTableSlots {
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24TableWrapper from './../TableWrapper.vue'
 
@@ -62,7 +61,7 @@ defineSlots<ProseTableSlots>()
 const props = useComponentProps('prose.table', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProseTable['AppConfig']
+const appConfig = useThemeConfig() as ProseTable['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.table)())

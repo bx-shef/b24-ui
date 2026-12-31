@@ -99,8 +99,7 @@ import { ref, computed, watch, nextTick, toRef, readonly, onMounted, onBeforeUnm
 import { Presence } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useElementSize, useEventListener, useMutationObserver, watchThrottled } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -144,7 +143,7 @@ function isMessageStreaming(message: UIMessage) {
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ChatMessages['AppConfig']
+const appConfig = useThemeConfig() as ChatMessages['AppConfig']
 
 const userProps = toRef(() => defu(props.user, { side: 'right' as const, variant: 'message' as const }))
 // the assistant answers on the page surface, the user's messages are bubbles (#312)

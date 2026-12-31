@@ -54,8 +54,7 @@ export interface DashboardNavbarSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useDashboard } from '../utils/dashboard'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -72,7 +71,7 @@ const slots = defineSlots<DashboardNavbarSlots>()
 const props = useComponentProps('dashboardNavbar', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as DashboardNavbar['AppConfig']
+const appConfig = useThemeConfig() as DashboardNavbar['AppConfig']
 const dashboardContext = useDashboard({})
 
 const [DefineToggleTemplate, ReuseToggleTemplate] = createReusableTemplate()

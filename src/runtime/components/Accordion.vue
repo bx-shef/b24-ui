@@ -79,8 +79,7 @@ export type AccordionSlots<T extends AccordionItem = AccordionItem> = {
 <script setup lang="ts" generic="T extends AccordionItem">
 import { computed } from 'vue'
 import { AccordionRoot, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -99,7 +98,7 @@ const slots = defineSlots<AccordionSlots<T>>()
 const props = useComponentProps<AccordionProps<T>>('accordion', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Accordion['AppConfig']
+const appConfig = useThemeConfig() as Accordion['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'collapsible', 'defaultValue', 'disabled', 'modelValue', 'unmountOnHide'], emits)
 

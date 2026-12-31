@@ -13,8 +13,7 @@ export interface ProseHrProps {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 
 const _props = defineProps<ProseHrProps>()
@@ -22,7 +21,7 @@ const _props = defineProps<ProseHrProps>()
 const props = useComponentProps('prose.hr', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProseHr['AppConfig']
+const appConfig = useThemeConfig() as ProseHr['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.hr)())

@@ -133,8 +133,7 @@ export type PageCardGroupEmits = {
 
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { get } from '../utils'
 import { tv } from '../utils/tv'
@@ -161,7 +160,7 @@ const slots = defineSlots<PageCardGroupSlots>()
 const props = useComponentProps<PageCardGroupProps>('pageCardGroup', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PageCardGroup['AppConfig']
+const appConfig = useThemeConfig() as PageCardGroup['AppConfig']
 
 // Pass raw `_props` so a wrapping `<B24FormField>` keeps precedence over
 // `<B24Theme :props>` / `withDefaults` / `app.config` defaults.

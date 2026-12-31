@@ -62,8 +62,7 @@ export interface InputRatingSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RatingRoot, RatingItem, RatingItemIndicator } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -88,7 +87,7 @@ const props = useComponentProps<InputRatingProps>('inputRating', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as InputRating['AppConfig']
+const appConfig = useThemeConfig() as InputRating['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'length', 'step', 'hoverable', 'clearable', 'required', 'modelValue', 'defaultValue'], emits)
 

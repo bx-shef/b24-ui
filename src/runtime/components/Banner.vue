@@ -69,8 +69,8 @@ export interface BannerEmits {
 <script setup lang="ts">
 import { computed, ref, onMounted, useId } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useHead, useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useHead } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { usePrefix } from '../composables/usePrefix'
 import { tv } from '../utils/tv'
@@ -89,7 +89,7 @@ const props = useComponentProps('banner', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Banner['AppConfig']
+const appConfig = useThemeConfig() as Banner['AppConfig']
 const prefix = usePrefix()
 
 // eslint-disable-next-line vue/no-dupe-keys

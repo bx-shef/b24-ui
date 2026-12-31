@@ -66,8 +66,7 @@ export interface SidebarLayoutSlots {
 import { ref, computed, watch, onUnmounted } from 'vue' // useId, toRef
 import { useRoute } from 'vue-router'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports' // useRuntimeHook
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
@@ -95,7 +94,7 @@ const props = useComponentProps('sidebarLayout', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as SidebarLayout['AppConfig']
+const appConfig = useThemeConfig() as SidebarLayout['AppConfig']
 
 const route = useRoute()
 const isUseSideBar = computed(() => !!slots.sidebar)

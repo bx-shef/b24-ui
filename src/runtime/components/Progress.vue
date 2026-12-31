@@ -61,8 +61,7 @@ export type ProgressSlots = {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive, ProgressRoot, ProgressIndicator } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -79,7 +78,7 @@ const props = useComponentProps('progress', _props, theme)
 
 const { dir } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Progress['AppConfig']
+const appConfig = useThemeConfig() as Progress['AppConfig']
 
 const rootProps = useForwardProps(props, ['getValueLabel', 'getValueText', 'modelValue'], emits)
 

@@ -45,8 +45,7 @@ export interface PageLinksSlots<T extends PageLink = PageLink> {
 import { safeIcon } from '../utils'
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
 import icons from '../dictionary/components'
@@ -61,7 +60,7 @@ const slots = defineSlots<PageLinksSlots<T>>()
 const props = useComponentProps<PageLinksProps<T>>('pageLinks', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PageLinks['AppConfig']
+const appConfig = useThemeConfig() as PageLinks['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageLinks)())

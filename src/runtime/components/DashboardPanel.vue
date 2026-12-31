@@ -28,8 +28,7 @@ export interface DashboardPanelSlots {
 
 <script setup lang="ts">
 import { computed, useId, toRef } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useResizable, resolveResizableSizes } from '../composables/useResizable'
 import { useDashboard, dashboardPanelSizes } from '../utils/dashboard'
 import { tv } from '../utils/tv'
@@ -46,7 +45,7 @@ defineSlots<DashboardPanelSlots>()
 const props = useComponentProps('dashboardPanel', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as DashboardPanel['AppConfig']
+const appConfig = useThemeConfig() as DashboardPanel['AppConfig']
 const dashboardContext = useDashboard({ storageKey: 'dashboard', unit: 'px' })
 
 const id = `${dashboardContext.storageKey}-panel-${props.id || useId()}`

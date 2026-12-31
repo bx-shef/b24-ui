@@ -142,8 +142,8 @@ export type ContentSearchSlots = CommandPaletteSlots<ContentSearchItem> & {
 import { computed, defineAsyncComponent, shallowRef, useAttrs, useTemplateRef, watch } from 'vue'
 import { defu } from 'defu'
 import { refDebounced } from '@vueuse/core'
-import { useAppConfig, useColorMode, defineShortcuts } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useColorMode, defineShortcuts } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useContentSearch } from '../../composables/useContentSearch'
 import { useLocale } from '../../composables/useLocale'
@@ -171,7 +171,7 @@ const { open, mapNavigationItems, mapLinks, mapSearchResults, postFilter } = use
 // eslint-disable-next-line vue/no-dupe-keys
 const colorMode = useColorMode()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ContentSearch['AppConfig']
+const appConfig = useThemeConfig() as ContentSearch['AppConfig']
 
 /** @memo not use loadingIcon */
 const commandPaletteProps = useForwardProps(props, ['size', 'icon', 'trailingIcon', 'selectedIcon', 'childrenIcon', 'placeholder', 'autofocus', 'loading', 'close', 'closeIcon', 'back', 'backIcon', 'disabled', 'highlightOnHover', 'loop', 'labelKey', 'descriptionKey', 'preserveGroupOrder', 'virtualize', 'searchDelay'])

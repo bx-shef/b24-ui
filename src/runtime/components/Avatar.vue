@@ -45,9 +45,8 @@ export interface AvatarSlots {
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
-import { useAppConfig } from '#imports'
 import ImageComponent from '#build/b24ui-image-component'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useAvatarGroup } from '../composables/useAvatarGroup'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -71,7 +70,7 @@ const fallback = computed(() => props.text || Array.from((props.alt || '')
 ).slice(0, 2).join(''))
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Avatar['AppConfig']
+const appConfig = useThemeConfig() as Avatar['AppConfig']
 
 const { size, color } = useAvatarGroup(_props)
 

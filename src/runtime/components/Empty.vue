@@ -65,8 +65,7 @@ export interface EmptySlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
 import icons from '../dictionary/components'
@@ -80,7 +79,7 @@ const slots = defineSlots<EmptySlots>()
 const props = useComponentProps('empty', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Empty['AppConfig']
+const appConfig = useThemeConfig() as Empty['AppConfig']
 
 const iconName = computed(() => props.loading ? (props.loadingIcon || icons.loading) : props.icon)
 

@@ -29,8 +29,8 @@ export interface ProseH3Slots {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useAppConfig, useRuntimeConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useRuntimeConfig } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import icons from '../../dictionary/components'
 
@@ -43,7 +43,7 @@ defineSlots<ProseH3Slots>()
 const props = useComponentProps('prose.h3', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProseH3['AppConfig']
+const appConfig = useThemeConfig() as ProseH3['AppConfig']
 const { headings } = useRuntimeConfig().public?.mdc || {}
 
 // eslint-disable-next-line vue/no-dupe-keys

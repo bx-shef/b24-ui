@@ -87,8 +87,7 @@ export interface CountdownSlots {
 import { ref, computed, watch, onMounted, onBeforeUnmount, onActivated, onDeactivated } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { tv } from '../utils/tv'
 import B24Avatar from './Avatar.vue'
@@ -122,7 +121,7 @@ const { isLeading, leadingIconName } = useComponentIcons(
   computed(() => ({ ...props, loading: false }))
 )
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Countdown['AppConfig']
+const appConfig = useThemeConfig() as Countdown['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.countdown)({

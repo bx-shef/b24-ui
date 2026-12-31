@@ -29,8 +29,7 @@ export interface EditorEmojiMenuProps<T extends EditorEmojiMenuItem = EditorEmoj
 
 <script setup lang="ts" generic="T extends EditorEmojiMenuItem">
 import { computed, h, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -45,7 +44,7 @@ const props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
 
 const appearance = useComponentProps('editorEmojiMenu', props, theme)
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as EditorEmojiMenu['AppConfig']
+const appConfig = useThemeConfig() as EditorEmojiMenu['AppConfig']
 const { t } = useLocale()
 
 // eslint-disable-next-line vue/no-dupe-keys

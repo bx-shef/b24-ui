@@ -28,8 +28,7 @@ export interface EntitySelectorEmits {
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useElementSize } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { entityKey, entityRef, entityScope, selectable, toggleEntity, validEntityRef } from '../utils/entitySelection'
 import { tv } from '../utils/tv'
 import B24Popover from './Popover.vue'
@@ -42,7 +41,7 @@ const _props = withDefaults(defineProps<EntitySelectorProps>(), { debounce: 250,
 const props = useComponentProps('entitySelector', _props, theme)
 const emit = defineEmits<EntitySelectorEmits>()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as EntitySelector['AppConfig']
+const appConfig = useThemeConfig() as EntitySelector['AppConfig']
 const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.entitySelector)())
 const finder = computed(() => props.field.entityType === 'contact' || props.field.entityType === 'company')
 const panelSize = computed(() => finder.value ? ui.value.finder({ class: props.b24ui?.finder }) : props.field.entityType === 'product' ? ui.value.product({ class: props.b24ui?.product }) : ui.value.staff({ class: props.b24ui?.staff }))

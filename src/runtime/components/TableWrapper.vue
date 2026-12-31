@@ -58,8 +58,7 @@ export interface TableWrapperSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
@@ -72,7 +71,7 @@ const _props = withDefaults(defineProps<TableWrapperProps>(), {
 const props = useComponentProps('tableWrapper', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as TableWrapper['AppConfig']
+const appConfig = useThemeConfig() as TableWrapper['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.tableWrapper)({

@@ -42,8 +42,7 @@ export interface PageAnchorsSlots<T extends PageAnchor = PageAnchor> {
 <script setup lang="ts" generic="T extends PageAnchor">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
 import { tv } from '../utils/tv'
@@ -59,7 +58,7 @@ const slots = defineSlots<PageAnchorsSlots<T>>()
 const props = useComponentProps<PageAnchorsProps<T>>('pageAnchors', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PageAnchors['AppConfig']
+const appConfig = useThemeConfig() as PageAnchors['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.pageAnchors)())

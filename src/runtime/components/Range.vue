@@ -46,8 +46,7 @@ export interface RangeEmits {
 <script setup lang="ts" generic="T extends number | number[]">
 import { computed, useAttrs } from 'vue'
 import { SliderRoot, SliderRange, SliderTrack, SliderThumb } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
@@ -71,7 +70,7 @@ const props = useComponentProps<RangeProps>('range', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Range['AppConfig']
+const appConfig = useThemeConfig() as Range['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'orientation', 'min', 'max', 'step', 'minStepsBetweenThumbs', 'inverted'])
 

@@ -43,8 +43,7 @@ export interface ProsePreSlots {
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { useClipboard } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
 import { omit } from '../../utils'
@@ -65,7 +64,7 @@ const props = useComponentProps('prose.pre', _props, theme)
 const { t } = useLocale()
 const { copy: copyToClipboard, copied } = useClipboard()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProsePre['AppConfig']
+const appConfig = useThemeConfig() as ProsePre['AppConfig']
 
 const baseRef = useTemplateRef('baseRef')
 

@@ -68,8 +68,8 @@ import { computed, watch, toRef, shallowRef, mergeProps } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, useResizeObserver } from '@vueuse/core'
-import { useAppConfig, useRoute } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
@@ -100,7 +100,7 @@ const open = defineModel<boolean>('open', { default: false })
 const route = useRoute()
 const { t, locale } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Header['AppConfig']
+const appConfig = useThemeConfig() as Header['AppConfig']
 
 const [DefineLeftTemplate, ReuseLeftTemplate] = createReusableTemplate()
 const [DefineRightTemplate, ReuseRightTemplate] = createReusableTemplate()

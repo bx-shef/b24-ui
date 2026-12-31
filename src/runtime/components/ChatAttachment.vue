@@ -92,8 +92,7 @@ export interface ChatAttachmentEmits {
 <script setup lang="ts">
 import { computed, ref, watchEffect } from 'vue'
 import { Primitive, VisuallyHidden } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { formatFileSize } from '../utils/file'
 import { tv } from '../utils/tv'
@@ -113,7 +112,7 @@ const props = useComponentProps('chatAttachment', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ChatAttachment['AppConfig']
+const appConfig = useThemeConfig() as ChatAttachment['AppConfig']
 
 const fileName = computed(() => props.name ?? props.file?.name)
 const fileType = computed(() => props.type || props.file?.type)

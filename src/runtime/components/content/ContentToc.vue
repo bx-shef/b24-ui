@@ -61,8 +61,8 @@ export interface ContentTocSlots<T extends ContentTocLink = ContentTocLink> {
 import { computed, onUnmounted, useTemplateRef, watch, nextTick } from 'vue'
 import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useRouter, useAppConfig, useNuxtApp } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useRouter, useNuxtApp } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useScrollspy } from '../../composables/useScrollspy'
 import { useScrollShadow } from '../../composables/useScrollShadow'
@@ -86,7 +86,7 @@ const rootProps = useForwardProps(props, ['as', 'open', 'defaultOpen'], emits)
 const { t } = useLocale()
 const router = useRouter()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ContentToc['AppConfig']
+const appConfig = useThemeConfig() as ContentToc['AppConfig']
 const prefix = usePrefix()
 const { activeHeadings, updateHeadings } = useScrollspy()
 

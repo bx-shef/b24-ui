@@ -89,8 +89,7 @@ export interface CheckboxGroupSlots<T extends CheckboxGroupItem[] = CheckboxGrou
 <script setup lang="ts" generic="T extends CheckboxGroupItem[], VK extends GetItemKeys<T> = 'value'">
 import { computed, useId } from 'vue'
 import { CheckboxGroupRoot } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { get, omit } from '../utils'
@@ -109,7 +108,7 @@ const slots = defineSlots<CheckboxGroupSlots<T>>()
 const props = useComponentProps<CheckboxGroupProps<T, VK>>('checkboxGroup', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as CheckboxGroup['AppConfig']
+const appConfig = useThemeConfig() as CheckboxGroup['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'orientation', 'loop', 'max', 'required'], emits)
 const checkboxProps = useForwardProps(props, ['variant', 'indicator'])

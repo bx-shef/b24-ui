@@ -34,8 +34,7 @@ export interface ToggleSlots extends ButtonSlots {}
 import { computed } from 'vue'
 import { Toggle } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { useFieldGroup } from '../composables/useFieldGroup'
@@ -53,7 +52,7 @@ const slots = defineSlots<ToggleSlots>()
 const props = useComponentProps('toggle', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Toggle['AppConfig']
+const appConfig = useThemeConfig() as Toggle['AppConfig']
 
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'required'], emits)
 const buttonProps = useForwardProps(reactiveOmit(props, 'id', 'modelValue', 'defaultValue', 'disabled', 'name', 'required', 'color', 'activeColor', 'size', 'class'))

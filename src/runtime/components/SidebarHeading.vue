@@ -30,8 +30,7 @@ export interface SidebarHeadingSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<SidebarHeadingProps>(), {
@@ -43,7 +42,7 @@ defineSlots<SidebarHeadingSlots>()
 const props = useComponentProps('sidebarHeading', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as SidebarHeading['AppConfig']
+const appConfig = useThemeConfig() as SidebarHeading['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebarHeading)())

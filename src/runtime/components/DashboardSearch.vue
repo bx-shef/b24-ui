@@ -79,8 +79,8 @@ export type DashboardSearchSlots = CommandPaletteSlots<CommandPaletteItem> & {
 import { computed, defineAsyncComponent, useTemplateRef } from 'vue'
 import { useForwardProps } from '../composables/useForwardProps'
 import { defu } from 'defu'
-import { useAppConfig, useColorMode, defineShortcuts, useRuntimeHook } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useColorMode, defineShortcuts, useRuntimeHook } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
@@ -110,7 +110,7 @@ const { t, locale } = useLocale()
 // eslint-disable-next-line vue/no-dupe-keys
 const colorMode = useColorMode()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as DashboardSearch['AppConfig']
+const appConfig = useThemeConfig() as DashboardSearch['AppConfig']
 
 /** @memo not use loadingIcon */
 const commandPaletteProps = useForwardProps(props, ['size', 'icon', 'trailingIcon', 'selectedIcon', 'childrenIcon', 'placeholder', 'autofocus', 'loading', 'close', 'closeIcon', 'back', 'backIcon', 'disabled', 'highlightOnHover', 'loop', 'labelKey', 'descriptionKey', 'preserveGroupOrder', 'virtualize', 'searchDelay'])

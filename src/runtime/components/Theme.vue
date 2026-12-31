@@ -74,6 +74,7 @@ function normalizeProps(props?: ThemeDefaults): ThemeContextDefaults {
 }
 
 provideThemeContext({
+  config: parent.config,
   unstyled: computed(() => _props.unstyled ?? parent.unstyled?.value),
   defaults: computed(() => mergeThemeDefaults(
     normalizeProps(_props.props),

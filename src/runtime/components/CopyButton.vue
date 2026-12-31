@@ -24,8 +24,7 @@ export interface CopyButtonEmits {
 
 <script setup lang="ts">
 import { computed, nextTick, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import icons from '../dictionary/components'
 import en from '../locale/en'
@@ -37,7 +36,7 @@ const _props = defineProps<CopyButtonProps>()
 const props = useComponentProps('copyButton', _props, theme)
 const emit = defineEmits<CopyButtonEmits>()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as CopyButton['AppConfig']
+const appConfig = useThemeConfig() as CopyButton['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.copyButton)())
 

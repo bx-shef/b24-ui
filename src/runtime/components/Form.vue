@@ -78,8 +78,7 @@ export interface FormSlots {
 <script lang="ts" setup generic="S extends FormSchema, T extends boolean = true, N extends boolean = false">
 import { provide, inject, nextTick, ref, onUnmounted, onMounted, computed, useId, readonly, reactive, useTemplateRef, unref, toRaw } from 'vue'
 import { useEventBus } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { formOptionsInjectionKey, formInputsInjectionKey, formBusInjectionKey, formLoadingInjectionKey, formErrorsInjectionKey, formStateInjectionKey } from '../composables/useFormField'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
@@ -104,7 +103,7 @@ defineSlots<FormSlots>()
 const props = useComponentProps<FormProps<S, T, N>>('form', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as FormConfig['AppConfig']
+const appConfig = useThemeConfig() as FormConfig['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.form)))

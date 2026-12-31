@@ -192,8 +192,7 @@ import { useTemplateRef, computed, onMounted, ref, toRef, watch } from 'vue'
 // @memo we use Primitive
 import { Primitive, SelectRoot, SelectArrow, SelectTrigger, SelectPortal, SelectContent, SelectViewport, SelectValue as RSelectValue, SelectLabel, SelectGroup, SelectItem as RSelectItem, SelectItemIndicator, SelectItemText, SelectSeparator } from 'reka-ui'
 import { defu } from 'defu'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -221,7 +220,7 @@ const slots = defineSlots<SelectSlots<T, VK, M, Mod>>()
 const props = useComponentProps<SelectProps<T, VK, M, Mod>>('select', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Select['AppConfig']
+const appConfig = useThemeConfig() as Select['AppConfig']
 
 const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'disabled', 'autocomplete', 'required', 'multiple', 'nullableValue'], emits)
 const portalProps = usePortal(toRef(() => props.portal))

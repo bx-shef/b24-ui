@@ -156,9 +156,8 @@ export interface FileUploadSlots<M extends boolean = false, T extends FileUpload
 import { computed, toRef, toRefs, watch } from 'vue'
 import { Primitive, VisuallyHidden } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useFormField } from '../composables/useFormField'
 import { useFileUpload } from '../composables/useFileUpload'
 import { formatFileSize } from '../utils/file'
@@ -190,7 +189,7 @@ const modelValue = defineModel<FileUploadFiles<T | File, M>>()
 const props = useComponentProps<FileUploadProps<M, T>>('fileUpload', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as FileUpload['AppConfig']
+const appConfig = useThemeConfig() as FileUpload['AppConfig']
 
 const { t } = useLocale()
 

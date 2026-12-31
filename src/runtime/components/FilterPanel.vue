@@ -69,8 +69,7 @@ export interface FilterPanelSlots {
 </script>
 
 <script setup lang="ts">
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { createReusableTemplate, useElementSize, useMediaQuery } from '@vueuse/core'
@@ -85,7 +84,7 @@ import FilterTrigger from './FilterTrigger.vue'
 const _props = withDefaults(defineProps<FilterPanelProps>(), { searchable: true, searchDelay: 500 })
 const props = useComponentProps('filterPanel', _props, theme)
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as FilterPanel['AppConfig']
+const appConfig = useThemeConfig() as FilterPanel['AppConfig']
 const slots = defineSlots<FilterPanelSlots>()
 const emit = defineEmits<FilterPanelEmits>()
 const panel = useFilterPanel(props, snapshot => emit('apply', snapshot, 0), keys => emit('update:visibleFields', keys), {

@@ -111,8 +111,7 @@ export type ContextMenuSlots<
 <script setup lang="ts" generic="T extends ArrayOrNested<ContextMenuItem>">
 import { computed, toRef } from 'vue'
 import { ContextMenuRoot, ContextMenuTrigger } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -132,7 +131,7 @@ const slots = defineSlots<ContextMenuSlots<T>>()
 const props = useComponentProps<ContextMenuProps<T>>('contextMenu', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ContextMenu['AppConfig']
+const appConfig = useThemeConfig() as ContextMenu['AppConfig']
 
 const rootProps = useForwardProps(props, ['open', 'pressOpenDelay', 'modal', 'unmountOnHide'], emits)
 const contentProps = toRef(() => props.content)

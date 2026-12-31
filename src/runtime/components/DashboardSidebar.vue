@@ -79,8 +79,8 @@ export interface DashboardSidebarSlots {
 import { ref, computed, toRef, useId, watch } from 'vue'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig, useRuntimeHook, useRoute } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useRuntimeHook, useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useResizable, resolveResizableSizes } from '../composables/useResizable'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
@@ -112,7 +112,7 @@ const collapsed = defineModel<boolean>('collapsed', { default: false })
 const route = useRoute()
 const { t, locale } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as DashboardSidebar['AppConfig']
+const appConfig = useThemeConfig() as DashboardSidebar['AppConfig']
 
 const dashboardContext = useDashboard({
   storageKey: 'dashboard',

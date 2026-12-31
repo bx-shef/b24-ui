@@ -40,11 +40,10 @@ export type BlogPostsSlots<T extends BlogPostProps = BlogPostProps> = {
 <script setup lang="ts" generic="T extends BlogPostProps">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
 import { omit } from '../utils'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import B24BlogPost from './BlogPost.vue'
 
 const _props = withDefaults(defineProps<BlogPostsProps>(), {
@@ -57,7 +56,7 @@ const props = useComponentProps<BlogPostsProps>('blogPosts', _props, theme)
 const getProxySlots = () => omit(slots, ['default'])
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as BlogPosts['AppConfig']
+const appConfig = useThemeConfig() as BlogPosts['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.blogPosts)))

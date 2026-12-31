@@ -61,8 +61,7 @@ export interface SeparatorSlots {
 import { computed } from 'vue'
 import { Separator } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { tv } from '../utils/tv'
 import B24Avatar from './Avatar.vue'
@@ -81,7 +80,7 @@ const slots = defineSlots<SeparatorSlots>()
 const props = useComponentProps('separator', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Separator['AppConfig']
+const appConfig = useThemeConfig() as Separator['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'decorative', 'orientation'])
 

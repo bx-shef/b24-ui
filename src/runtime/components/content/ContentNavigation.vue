@@ -97,8 +97,8 @@ export interface ContentNavigationSlots<T extends ContentNavigationLink = Conten
 import { computed } from 'vue'
 import { Primitive, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useRoute, useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { pickLinkProps } from '../../utils/link'
 import { safeIcon } from '../../utils'
@@ -130,7 +130,7 @@ const rootProps = useForwardProps(props, ['collapsible', 'type', 'unmountOnHide'
 
 const route = useRoute()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ContentNavigation['AppConfig']
+const appConfig = useThemeConfig() as ContentNavigation['AppConfig']
 
 const [DefineLinkTemplate, ReuseLinkTemplate] = createReusableTemplate<{ link: ContentNavigationLink, active: boolean }>()
 

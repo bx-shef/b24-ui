@@ -22,8 +22,7 @@ export interface ChatFindBarEmits {
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useIMEGuard } from '../composables/useIMEGuard'
 import icons from '../dictionary/components'
@@ -36,7 +35,7 @@ const _props = withDefaults(defineProps<ChatFindBarProps>(), { open: undefined }
 const props = useComponentProps('chatFindBar', _props, theme)
 const emit = defineEmits<ChatFindBarEmits>()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ChatFindBar['AppConfig']
+const appConfig = useThemeConfig() as ChatFindBar['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatFindBar)())
 const { locale } = useLocale()

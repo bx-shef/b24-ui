@@ -247,8 +247,7 @@ import { computed, toRef } from 'vue'
 import { NavigationMenuRoot, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuViewport, AccordionRoot, AccordionItem, AccordionTrigger, AccordionContent } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { get, isArrayOfArray, safeIcon } from '../utils'
 import { tv } from '../utils/tv'
@@ -281,7 +280,7 @@ const slots = defineSlots<NavigationMenuSlots<T>>()
 const props = useComponentProps<NavigationMenuProps<T, K, O>>('navigationMenu', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as NavigationMenu['AppConfig']
+const appConfig = useThemeConfig() as NavigationMenu['AppConfig']
 
 const rootProps = useForwardProps(computed(() => ({
   as: props.as,

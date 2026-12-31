@@ -265,8 +265,7 @@ import { useTemplateRef, useId, computed, ref, onMounted, onScopeDispose, toRef,
 import { Primitive, ComboboxRoot, ComboboxArrow, ComboboxAnchor, ComboboxInput, ComboboxTrigger, ComboboxCancel, ComboboxPortal, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxVirtualizer, ComboboxLabel, ComboboxSeparator, ComboboxItem, ComboboxItemIndicator, FocusScope } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup, FieldGroupReset } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -308,7 +307,7 @@ const searchTerm = defineModel<string>('searchTerm', { default: '' })
 const { t, locale } = useLocale()
 const clearHint = computed(() => locale.value.messages.selectMenu?.clear ?? 'Clear selection (Delete)')
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as SelectMenu['AppConfig']
+const appConfig = useThemeConfig() as SelectMenu['AppConfig']
 const { filterGroups } = useFilter()
 const rootProps = useForwardProps(props, ['modelValue', 'defaultValue', 'open', 'defaultOpen', 'required', 'multiple', 'resetSearchTermOnBlur', 'resetSearchTermOnSelect', 'resetModelValueOnClear', 'highlightOnHover', 'loop', 'unmountOnHide', 'by'], emits)
 const portalProps = usePortal(toRef(() => props.portal))

@@ -41,9 +41,8 @@ export interface FieldCatalogDialogSlots {
 
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
-import { useAppConfig } from '#imports'
 import { tv } from '../utils/tv'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { builtInIcons } from '../dictionary/built-in-icons'
 import icons from '../dictionary/components'
 import B24Modal from './Modal.vue'
@@ -84,7 +83,7 @@ const groupTitles = computed(() => [...new Set(catalog.value.map(groupTitle))])
 const compactColumns = computed(() => props.mode === 'columns' && !props.flat && catalog.value.length > 0
   && catalog.value.every(f => f.group === catalog.value[0]?.group))
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as FieldCatalogDialog['AppConfig']
+const appConfig = useThemeConfig() as FieldCatalogDialog['AppConfig']
 const ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.fieldCatalogDialog)({ compact: compactColumns.value }))
 
 const blocked = computed(() => props.disabled || props.loading || !!props.error || !catalog.value.length)

@@ -59,8 +59,8 @@ export interface ErrorSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { clearError, useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { clearError } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
@@ -77,7 +77,7 @@ const props = useComponentProps('error', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Error['AppConfig']
+const appConfig = useThemeConfig() as Error['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const as = computed(() => resolveAs(props.as, { root: 'main', statusMessage: 'h1' }))

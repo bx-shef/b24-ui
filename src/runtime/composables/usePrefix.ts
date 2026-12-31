@@ -1,5 +1,5 @@
 import { prefixClasses } from '../utils/prefix'
-import { useAppConfig } from '#imports'
+import { useThemeConfig } from './useComponentProps'
 
 /**
  * Prefixes Tailwind utility class strings with the configured `theme.prefix`,
@@ -7,7 +7,7 @@ import { useAppConfig } from '#imports'
  * Tailwind `prefix(...)` configuration.
  */
 export function usePrefix() {
-  const appConfig = useAppConfig()
+  const appConfig = useThemeConfig()
   const prefix = appConfig.b24ui?.prefix
 
   return (classString: string) => prefixClasses(classString, prefix)

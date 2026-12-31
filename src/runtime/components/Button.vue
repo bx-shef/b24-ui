@@ -102,8 +102,7 @@ export interface ButtonSlots {
 
 <script setup lang="ts">
 import { computed, ref, inject } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { formLoadingInjectionKey } from '../composables/useFormField'
@@ -129,7 +128,7 @@ const slots = defineSlots<ButtonSlots>()
 const props = useComponentProps('button', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Button['AppConfig']
+const appConfig = useThemeConfig() as Button['AppConfig']
 const { orientation, size: buttonSize, noSplit } = useFieldGroup<ButtonProps>(_props)
 
 // Without `to` or `href`, `LinkSlot` stands in for the Link and these are never read

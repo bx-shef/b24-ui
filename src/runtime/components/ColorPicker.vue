@@ -76,8 +76,7 @@ import { Primitive } from 'reka-ui'
 import { useEventListener, useElementBounding, watchThrottled, watchPausable } from '@vueuse/core'
 import { isClient } from '@vueuse/shared'
 import { ColorTranslator } from 'colortranslator'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<ColorPickerProps>(), {
@@ -91,7 +90,7 @@ const props = useComponentProps('colorPicker', _props, theme)
 const modelValue = defineModel<string>(undefined)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ColorPicker['AppConfig']
+const appConfig = useThemeConfig() as ColorPicker['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.colorPicker)({

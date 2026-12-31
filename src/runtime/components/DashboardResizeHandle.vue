@@ -24,10 +24,9 @@ export interface DashboardResizeHandleSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 
 const _props = defineProps<DashboardResizeHandleProps>()
 defineSlots<DashboardResizeHandleSlots>()
@@ -35,7 +34,7 @@ defineSlots<DashboardResizeHandleSlots>()
 const props = useComponentProps('dashboardResizeHandle', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as DashboardResizeHandle['AppConfig']
+const appConfig = useThemeConfig() as DashboardResizeHandle['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.dashboardResizeHandle)))

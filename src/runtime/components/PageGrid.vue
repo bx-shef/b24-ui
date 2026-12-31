@@ -24,8 +24,7 @@ export interface PageGridSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
 
@@ -36,7 +35,7 @@ defineSlots<PageGridSlots>()
 const props = useComponentProps('pageGrid', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PageGrid['AppConfig']
+const appConfig = useThemeConfig() as PageGrid['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.pageGrid)))

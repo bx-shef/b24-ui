@@ -98,8 +98,7 @@ export interface TextareaSlots {
 import { useTemplateRef, computed, onMounted, nextTick, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useVModel } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useComponentIcons } from '../composables/useComponentIcons'
 import { useFormField } from '../composables/useFormField'
 import { isEmpty, looseToNumber } from '../utils'
@@ -124,7 +123,7 @@ const props = useComponentProps<TextareaProps<T, Mod>>('textarea', _props, theme
 const modelValue = useVModel<TextareaProps<T, Mod>, 'modelValue', 'update:modelValue'>(props, 'modelValue', emits, { defaultValue: props.defaultValue })
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Textarea['AppConfig']
+const appConfig = useThemeConfig() as Textarea['AppConfig']
 
 // @memo we remove size
 const { emitFormFocus, emitFormBlur, emitFormInput, emitFormChange, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<TextareaProps<T>>(_props, { deferInputValidation: true })

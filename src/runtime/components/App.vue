@@ -23,6 +23,7 @@ export default {
 <script setup lang="ts" generic="T extends Messages">
 import { computed, toRef, useId, inject, provide } from 'vue'
 import { ConfigProvider, TooltipProvider, useForwardProps } from 'reka-ui'
+import { injectThemeContext, provideThemeContext } from '../composables/useComponentProps'
 import { localeContextInjectionKey } from '../composables/useLocale'
 import { portalTargetInjectionKey } from '../composables/usePortal'
 import { buildTranslator } from '../utils/locale'
@@ -52,6 +53,7 @@ const translations = computed(() => ({ dateFieldEmpty: t('inputDate.empty') }))
 
 const portal = toRef(() => props.portal)
 provide(portalTargetInjectionKey, portal)
+provideThemeContext(injectThemeContext())
 </script>
 
 <template>

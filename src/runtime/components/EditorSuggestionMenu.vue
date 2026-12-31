@@ -53,8 +53,7 @@ export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = 
 <script setup lang="ts" generic="T extends EditorSuggestionMenuItem">
 import { safeIcon } from '../utils'
 import { computed, h, inject, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { createHandlers } from '../utils/editor'
@@ -69,7 +68,7 @@ const props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
 
 const appearance = useComponentProps('editorSuggestionMenu', props, theme)
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as EditorSuggestionMenu['AppConfig']
+const appConfig = useThemeConfig() as EditorSuggestionMenu['AppConfig']
 const { t } = useLocale()
 
 const handlers = inject('editorHandlers', computed(() => createHandlers()))

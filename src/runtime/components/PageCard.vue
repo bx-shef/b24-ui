@@ -79,8 +79,7 @@ export interface PageCardSlots {
 <script setup lang="ts">
 import { computed, effectScope, ref, shallowRef, watch, onMounted, onBeforeUnmount } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import { useSpotlight } from '../composables/useSpotlight'
 import { getSlotChildrenText, resolveAs } from '../utils'
@@ -101,7 +100,7 @@ const props = useComponentProps('pageCard', _props, theme)
 const cardRef = ref<HTMLElement>()
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PageCard['AppConfig']
+const appConfig = useThemeConfig() as PageCard['AppConfig']
 
 const idle = ref(false)
 let idleId: ReturnType<typeof requestIdleCallback>

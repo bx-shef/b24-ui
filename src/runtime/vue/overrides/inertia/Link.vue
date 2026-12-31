@@ -76,8 +76,7 @@ import { computed } from 'vue'
 import { useForwardProps, Slot } from 'reka-ui'
 import { usePage } from '@inertiajs/vue3'
 import { hasProtocol } from 'ufo'
-import { useAppConfig } from '#imports'
-import { injectThemeContext, useComponentTheme } from '../../../composables/useComponentProps'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import { omit } from '../../../utils'
 import B24LinkBase from './LinkBase.vue'
@@ -97,7 +96,7 @@ const page = usePage()
 
 const { defaults } = injectThemeContext()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Link['AppConfig']
+const appConfig = useThemeConfig() as Link['AppConfig']
 
 // Everything on this list is ours and means nothing to the router's link.
 // `isAction` picks a styling variant and was missing, so it was forwarded and

@@ -54,9 +54,8 @@ export interface TooltipSlots {
 import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { TooltipRoot, TooltipTrigger, TooltipPortal, TooltipContent, TooltipArrow, injectTooltipProviderContext } from 'reka-ui'
-import { useAppConfig } from '#imports'
 import { useKbd } from '../composables/useKbd'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { FieldGroupReset } from '../composables/useFieldGroup'
 import { usePortal } from '../composables/usePortal'
@@ -73,7 +72,7 @@ const slots = defineSlots<TooltipSlots>()
 const props = useComponentProps('tooltip', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Tooltip['AppConfig']
+const appConfig = useThemeConfig() as Tooltip['AppConfig']
 
 const providerContext = injectTooltipProviderContext()
 

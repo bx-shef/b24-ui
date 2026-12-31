@@ -119,8 +119,8 @@ import { computed, onMounted, ref, toRef, useTemplateRef, watch } from 'vue'
 import { Primitive } from 'reka-ui'
 import { defu } from 'defu'
 import { createReusableTemplate, refDebounced, useEventListener, useMediaQuery } from '@vueuse/core'
-import { useAppConfig, useRoute } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useRoute } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
@@ -275,7 +275,7 @@ function onRailClick() {
 }
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Sidebar['AppConfig']
+const appConfig = useThemeConfig() as Sidebar['AppConfig']
 
 // Show the collapsed sidebar over the page. `undefined` when the app doesn't bind it, the sidebar then slides as usual
 const peek = defineModel<boolean | undefined>('peek', { default: undefined })

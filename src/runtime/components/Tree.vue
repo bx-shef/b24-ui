@@ -147,8 +147,7 @@ import { TreeRoot, TreeItem, TreeVirtualizer } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
 import { createReusableTemplate } from '@vueuse/core'
 import { defu } from 'defu'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { get, resolveAs, safeIcon } from '../utils'
 import { getEstimateSize } from '../utils/virtualizer'
 import { tv } from '../utils/tv'
@@ -167,7 +166,7 @@ const slots = defineSlots<TreeSlots<T>>()
 const props = useComponentProps<TreeProps<T, M>>('tree', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Tree['AppConfig']
+const appConfig = useThemeConfig() as Tree['AppConfig']
 
 const rootProps = useForwardProps(props, ['items', 'multiple', 'expanded', 'disabled', 'propagateSelect', 'bubbleSelect', 'loop'], emits)
 

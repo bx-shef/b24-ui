@@ -35,8 +35,7 @@ export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = Editor
 <script setup lang="ts" generic="T extends EditorMentionMenuItem">
 import { safeIcon } from '../utils'
 import { computed, h, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -51,7 +50,7 @@ const props = withDefaults(defineProps<EditorMentionMenuProps<T>>(), {
 
 const appearance = useComponentProps('editorMentionMenu', props, theme)
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as EditorMentionMenu['AppConfig']
+const appConfig = useThemeConfig() as EditorMentionMenu['AppConfig']
 const { t } = useLocale()
 
 // eslint-disable-next-line vue/no-dupe-keys

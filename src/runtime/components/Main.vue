@@ -24,10 +24,9 @@ export interface MainSlots {
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 
 const _props = withDefaults(defineProps<MainProps>(), {
   as: 'main'
@@ -38,7 +37,7 @@ defineSlots<MainSlots>()
 const props = useComponentProps('main', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Main['AppConfig']
+const appConfig = useThemeConfig() as Main['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.main)))

@@ -154,8 +154,7 @@ import { CalendarDate, CalendarDateTime, ZonedDateTime, today, getLocalTimeZone,
 import { builtInIcons } from '../dictionary/built-in-icons'
 import B24Icon from './Icon.vue'
 import icons from '../dictionary/components'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { useDevice } from '../composables/useDevice'
 import { tv } from '../utils/tv'
@@ -178,7 +177,7 @@ defineSlots<DateTimePickerSlots>()
 const props = useComponentProps('dateTimePicker', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as DateTimePicker['AppConfig']
+const appConfig = useThemeConfig() as DateTimePicker['AppConfig']
 const { t, code } = useLocale()
 const { screen } = useDevice()
 

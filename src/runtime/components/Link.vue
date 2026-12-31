@@ -128,9 +128,9 @@ import { computed, getCurrentInstance, mergeProps, onMounted, onBeforeUnmount, C
 import { isEqual } from 'ohash/utils'
 import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
-import { useRoute, useAppConfig, useNuxtApp, onNuxtReady } from '#imports'
+import { useRoute, useNuxtApp, onNuxtReady } from '#imports'
 import { omit } from '../utils'
-import { injectThemeContext, useComponentTheme } from '../composables/useComponentProps'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { isPartiallyEqual } from '../utils/link'
 import { requestIdleCallback, cancelIdleCallback, observeIntersection } from '../utils/prefetch'
@@ -151,7 +151,7 @@ defineSlots<LinkSlots>()
 const route = useRoute()
 const { defaults } = injectThemeContext()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Link['AppConfig']
+const appConfig = useThemeConfig() as Link['AppConfig']
 const nuxtApp = useNuxtApp()
 
 // A Nuxt app without `pages/` has no vue-router: Nuxt registers its own

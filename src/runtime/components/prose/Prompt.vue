@@ -44,8 +44,7 @@ export interface ProsePromptSlots {
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { VisuallyHidden } from 'reka-ui'
 import { useClipboard } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { extractPromptText, resolveIcon } from '../../utils'
 import { tv } from '../../utils/tv'
@@ -64,7 +63,7 @@ const props = useComponentProps('prose.prompt', _props, theme)
 const { t } = useLocale()
 const { copy, copied } = useClipboard()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProsePrompt['AppConfig']
+const appConfig = useThemeConfig() as ProsePrompt['AppConfig']
 
 const bodyRef = useTemplateRef<HTMLElement>('bodyRef')
 

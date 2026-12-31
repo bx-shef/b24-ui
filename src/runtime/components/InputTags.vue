@@ -88,8 +88,7 @@ export interface InputTagsSlots<T extends InputTagItem = InputTagItem> {
 <script setup lang="ts" generic="T extends InputTagItem">
 import { computed, useTemplateRef, onMounted, toRaw, toRef } from 'vue'
 import { TagsInputRoot, TagsInputItem, TagsInputItemText, TagsInputItemDelete, TagsInputInput } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useComponentIcons } from '../composables/useComponentIcons'
@@ -111,7 +110,7 @@ const slots = defineSlots<InputTagsSlots<T>>()
 const props = useComponentProps<InputTagsProps<T>>('inputTags', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as InputTags['AppConfig']
+const appConfig = useThemeConfig() as InputTags['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'addOnPaste', 'addOnTab', 'addOnBlur', 'duplicate', 'delimiter', 'max', 'convertValue', 'displayValue', 'required'], emits)
 

@@ -63,8 +63,7 @@ export interface PromoModalSlots {
 import { computed, nextTick, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { Primitive } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { pick } from '../utils'
 import { tv } from '../utils/tv'
@@ -88,7 +87,7 @@ const emits = defineEmits<PromoModalEmits>()
 const slots = defineSlots<PromoModalSlots>()
 const props = useComponentProps('promoModal', _props, theme)
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PromoModal['AppConfig']
+const appConfig = useThemeConfig() as PromoModal['AppConfig']
 const { screen, isBitrixMobile } = useDevice()
 const gradientId = useId()
 const mobile = computed(() => isBitrixMobile.value || screen.value.isMobile)

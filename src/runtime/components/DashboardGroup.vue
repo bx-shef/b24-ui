@@ -25,8 +25,8 @@ export interface DashboardGroupSlots {
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { useNuxtApp, useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useNuxtApp } from '#imports'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { provideDashboardContext } from '../utils/dashboard'
 import { layoutTheme } from '../utils/layoutTheme'
 import { tv } from '../utils/tv'
@@ -43,7 +43,7 @@ const props = useComponentProps('dashboardGroup', _props, theme)
 
 const nuxtApp = useNuxtApp()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as DashboardGroup['AppConfig']
+const appConfig = useThemeConfig() as DashboardGroup['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, layoutTheme(appConfig.b24ui?.dashboardGroup)))

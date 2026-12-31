@@ -14,10 +14,10 @@ export interface ProseCodeIconProps {
 </script>
 
 <script setup lang="ts">
+import { useThemeConfig } from '../../composables/useComponentProps'
 import { safeIcon } from '../../utils'
 import { computed } from 'vue'
 import { defu } from 'defu'
-import { useAppConfig } from '#imports'
 import { fileTypeIcons } from '../../dictionary/file-type-icons'
 import B24Icon from '../Icon.vue'
 // Named `dictionary` rather than `icons`: the local `icons` below is the
@@ -27,7 +27,7 @@ import dictionary from '../../dictionary/components'
 
 const props = defineProps<ProseCodeIconProps>()
 
-const appConfig = useAppConfig() as ProseCodeIcon['AppConfig']
+const appConfig = useThemeConfig() as ProseCodeIcon['AppConfig']
 
 const icons = computed<any>(() => defu(appConfig.b24ui?.prose?.codeIcon || {}, theme))
 

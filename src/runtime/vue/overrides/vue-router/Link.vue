@@ -72,8 +72,7 @@ import { isEqual } from 'ohash/utils'
 import { useForwardProps, Slot } from 'reka-ui'
 import { hasProtocol } from 'ufo'
 import { useRoute, RouterLink } from 'vue-router'
-import { useAppConfig } from '#imports'
-import { injectThemeContext, useComponentTheme } from '../../../composables/useComponentProps'
+import { injectThemeContext, useComponentTheme, useThemeConfig } from '../../../composables/useComponentProps'
 import { tv } from '../../../utils/tv'
 import { omit } from '../../../utils'
 import { isPartiallyEqual } from '../../../utils/link'
@@ -94,7 +93,7 @@ const route = useRoute()
 
 const { defaults } = injectThemeContext()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Link['AppConfig']
+const appConfig = useThemeConfig() as Link['AppConfig']
 
 // Everything on this list is ours and means nothing to the router's link.
 // `isAction` picks a styling variant and was missing, so it was forwarded and

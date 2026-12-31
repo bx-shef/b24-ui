@@ -61,9 +61,8 @@ export interface ChangelogVersionSlots {
 import { computed } from 'vue'
 import { Primitive, useDateFormatter } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
 import { useLocale } from '../composables/useLocale'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { usePrefix } from '../composables/usePrefix'
 import ImageComponent from '#build/b24ui-image-component'
 import { getSlotChildrenText, resolveAs } from '../utils'
@@ -83,7 +82,7 @@ const props = useComponentProps('changelogVersion', _props, theme)
 
 const { locale } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ChangelogVersion['AppConfig']
+const appConfig = useThemeConfig() as ChangelogVersion['AppConfig']
 // The locale `code` here is Bitrix24's (`br`, `la`, `sc` …), not a BCP 47 tag;
 // `Intl` needs the locale's `locale` (`pt-BR`, `es`, `zh-CN` …).
 const formatter = useDateFormatter(locale.value.locale || locale.value.code)

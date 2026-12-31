@@ -28,8 +28,7 @@ export interface ProseCalloutSlots {
 
 <script setup lang="ts">
 import { computed, useId } from 'vue'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isUnsafeProseLink, omitUnsafeProseLinkAttrs, resolveIcon } from '../../utils'
 import icons from '../../dictionary/components'
@@ -44,7 +43,7 @@ defineSlots<ProseCalloutSlots>()
 const props = useComponentProps('prose.callout', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProseCallout['AppConfig']
+const appConfig = useThemeConfig() as ProseCallout['AppConfig']
 
 const linkTo = computed(() => isUnsafeProseLink(props.to) ? undefined : props.to)
 

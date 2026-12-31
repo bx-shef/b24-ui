@@ -73,8 +73,7 @@ export type TimelineSlots<T extends TimelineItem = TimelineItem> = {
 <script setup lang="ts" generic="T extends TimelineItem">
 import { computed } from 'vue'
 import { Primitive, Separator } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { tv } from '../utils/tv'
 import { get, itemValueIndex } from '../utils'
 import B24Avatar from './Avatar.vue'
@@ -91,7 +90,7 @@ const props = useComponentProps<TimelineProps<T>>('timeline', _props, theme)
 const modelValue = defineModel<string | number>()
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Timeline['AppConfig']
+const appConfig = useThemeConfig() as Timeline['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.timeline)({

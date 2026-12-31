@@ -52,8 +52,7 @@ export interface ProseCodeTreeSlots {
 import { computed, h, isVNode, watch, onBeforeUpdate, onMounted, ref } from 'vue'
 import { TreeRoot, TreeItem } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import { isAppComponent } from '../../utils'
 import icons from '../../dictionary/components'
@@ -68,7 +67,7 @@ const slots = defineSlots<ProseCodeTreeSlots>()
 const props = useComponentProps('prose.codeTree', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProseCodeTree['AppConfig']
+const appConfig = useThemeConfig() as ProseCodeTree['AppConfig']
 
 const [DefineTreeTemplate, ReuseTreeTemplate] = createReusableTemplate<{ items: TreeNode[], level: number }>()
 

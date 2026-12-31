@@ -104,8 +104,7 @@ export type PricingTableSlots<T extends PricingTableTier = PricingTableTier> = {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 import icons from '../dictionary/components'
@@ -121,7 +120,7 @@ const props = useComponentProps<PricingTableProps<T>>('pricingTable', _props, th
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as PricingTable['AppConfig']
+const appConfig = useThemeConfig() as PricingTable['AppConfig']
 
 const formatSlotName = (item: { id?: string, title: string }): string => {
   if (item.id) return item.id

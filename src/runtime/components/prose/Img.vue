@@ -25,9 +25,9 @@ import { ref, computed, useAttrs, useId } from 'vue'
 import { DialogRoot, DialogPortal, DialogTrigger } from 'reka-ui'
 import { AnimatePresence, Motion } from 'motion-v'
 import { useEventListener, createReusableTemplate } from '@vueuse/core'
-import { useAppConfig, useRuntimeConfig } from '#imports'
+import { useRuntimeConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/b24ui-image-component'
-import { useComponentProps, useComponentTheme } from '../../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { resolveBaseURL } from '../../utils'
 import { tv } from '../../utils/tv'
 
@@ -40,7 +40,7 @@ const _props = withDefaults(defineProps<ProseImgProps>(), {
 const props = useComponentProps('prose.img', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ProseImg['AppConfig']
+const appConfig = useThemeConfig() as ProseImg['AppConfig']
 
 const [DefineImageTemplate, ReuseImageTemplate] = createReusableTemplate()
 const [DefineZoomedImageTemplate, ReuseZoomedImageTemplate] = createReusableTemplate()

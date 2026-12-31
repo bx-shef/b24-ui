@@ -68,8 +68,7 @@ export interface ChatPromptSubmitEmits {
 <script setup lang="ts">
 import { computed, inject } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useLocale } from '../composables/useLocale'
 import { transformUI } from '../utils'
@@ -94,7 +93,7 @@ const props = useComponentProps('chatPromptSubmit', _props, theme)
 
 const { t } = useLocale()
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as ChatPromptSubmit['AppConfig']
+const appConfig = useThemeConfig() as ChatPromptSubmit['AppConfig']
 
 // @memo we not use `variant`, `streamingVariant`, `submittedVariant`, `errorVariant`
 const buttonProps = useForwardProps(reactiveOmit(props, 'icon', 'color', 'status', 'disabled', 'streamingIcon', 'streamingColor', 'submittedIcon', 'submittedColor', 'errorIcon', 'errorColor', 'class', 'b24ui'))

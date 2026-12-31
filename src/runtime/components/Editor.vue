@@ -99,8 +99,7 @@ import { Markdown } from '@tiptap/markdown'
 import StarterKit from '@tiptap/starter-kit'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import { reactiveOmit } from '@vueuse/core'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { createHandlers } from '../utils/editor'
 import { tv } from '../utils/tv'
@@ -121,7 +120,7 @@ const props = useComponentProps<EditorProps<T, H>>('editor', _props, theme)
 const attrs = useAttrs()
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Editor['AppConfig']
+const appConfig = useThemeConfig() as Editor['AppConfig']
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.editor)({

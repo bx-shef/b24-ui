@@ -65,8 +65,7 @@ export interface SwitchSlots {
 <script setup lang="ts" generic="T = boolean">
 import { computed, useId } from 'vue'
 import { Primitive, SwitchRoot, SwitchThumb, Label } from 'reka-ui'
-import { useAppConfig } from '#imports'
-import { useComponentProps, useComponentTheme } from '../composables/useComponentProps'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useFormField } from '../composables/useFormField'
 import { getFormControlAttrs } from '../utils/attributes'
@@ -82,7 +81,7 @@ const emits = defineEmits<SwitchEmits<T>>()
 const props = useComponentProps<SwitchProps<T>>('switch', _props, theme)
 
 const componentTheme = useComponentTheme(() => theme)
-const appConfig = useAppConfig() as Switch['AppConfig']
+const appConfig = useThemeConfig() as Switch['AppConfig']
 
 const rootProps = useForwardProps(props, ['required', 'value', 'defaultValue', 'modelValue', 'trueValue', 'falseValue'], emits)
 
