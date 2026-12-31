@@ -31,9 +31,9 @@ export default defineTheme({
     queueItemLeading: 'shrink-0 size-3 rounded-(--ui-border-radius-pill) ring ring-(--ui-color-divider-default)',
     queueItemLabel: 'flex-1 min-w-0 truncate text-(length:--ui-font-size-sm) text-(--ui-color-design-plain-content)',
     queueItemActions: 'flex items-center shrink-0 [@media(hover:hover)]:opacity-0 group-hover/queue:opacity-100 group-focus-within/queue:opacity-100 transition-opacity ease-out',
-    body: 'py-[4px] items-start',
+    body: 'py-[4px] items-start [--b24ui-textarea-line-offset:5px]',
     footer: 'flex items-center justify-end gap-2',
-    base: 'pt-[1px] pb-[0px]' // text-(length:--ui-font-size-lg)/(--ui-font-line-height-2xs)
+    base: 'pt-[1px] pb-[0px] [--b24ui-textarea-padding:1px]' // text-(length:--ui-font-size-lg)/(--ui-font-line-height-2xs)
   },
   variants: {
     variant: {

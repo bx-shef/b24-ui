@@ -15,10 +15,14 @@ export default () => {
         'group',
         'relative',
         'inline-flex items-center',
+        'has-[>[data-slot=leading]>button]:ps-0 has-[>[data-slot=trailing]>button]:pe-0',
         'select-none',
         'transition-colors',
         'style-blurred-bg-input'
       ].join(' '),
+      // Only buttons participate in the row. Icons keep their absolute position.
+      leading: (prev: string) => [prev, 'has-[>button]:static has-[>button]:order-first has-[>button]:ps-0'].join(' '),
+      trailing: (prev: string) => [prev, 'has-[>button]:static has-[>button]:ms-auto has-[>button]:pe-0'].join(' '),
       segment: [
         'rounded-2xs',
         'text-center',

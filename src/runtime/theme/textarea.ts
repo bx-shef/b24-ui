@@ -14,7 +14,7 @@ export default defineTheme({
     root: 'isolate relative inline-flex items-center',
     base: [
       'px-3',
-      'w-full pt-[7px] pb-2 border-0 focus:outline-none',
+      'w-full min-h-[calc(1lh+var(--b24ui-textarea-padding,calc(7px+2*var(--spacing))))] pt-[7px] pb-2 border-0 focus:outline-none',
       'disabled:cursor-not-allowed',
       'disabled:pointer-events-auto',
       'disabled:select-none',
@@ -32,7 +32,7 @@ export default defineTheme({
       'text-(length:--ui-font-size-lg)/(--ui-font-line-height-2xs)',
       'align-middle'
     ].join(' '),
-    leading: 'absolute inset-y-[7px] start-0 flex items-start px-2',
+    leading: 'absolute top-0 start-0 flex items-center h-[calc(2*var(--b24ui-textarea-line-offset,7px)+var(--ui-font-size-lg)*var(--ui-font-line-height-2xs))] px-2',
     leadingIcon: [
       'shrink-0',
       'size-4.5',
@@ -40,7 +40,7 @@ export default defineTheme({
     ].join(' '),
     leadingAvatar: 'shrink-0 size-[20px]',
     leadingAvatarSize: '2xs',
-    trailing: 'absolute inset-y-2 end-0 flex items-start px-[6px]',
+    trailing: 'absolute top-0 end-0 flex items-center h-[calc(2*var(--b24ui-textarea-line-offset,7px)+var(--ui-font-size-lg)*var(--ui-font-line-height-2xs))] px-[6px]',
     trailingIcon: [
       'shrink-0',
       'size-4.5',

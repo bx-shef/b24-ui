@@ -40,11 +40,10 @@ const columns: FooterColumn[] = [
   <B24FooterColumns :columns="columns">
     <template #right>
       <B24FormField name="email" label="Подписаться на нашу рассылку" size="lg">
-        <B24Input type="email" class="w-full">
-          <template #trailing>
-            <B24Button type="submit" size="xs" label="Подписаться" />
-          </template>
-        </B24Input>
+        <B24FieldGroup size="lg" class="w-full">
+          <B24Input type="email" class="min-w-0 flex-1" />
+          <B24Button type="submit" label="Подписаться" />
+        </B24FieldGroup>
       </B24FormField>
     </template>
   </B24FooterColumns>
