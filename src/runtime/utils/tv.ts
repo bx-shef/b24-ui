@@ -849,6 +849,8 @@ function componentCacheKey(componentConfig: any, tracked = false): string | unde
       if (this === componentConfig && k === 'extend') {
         return undefined
       }
+      // Accessors may read external state Vue cannot track.
+      if (tracked && Object.getOwnPropertyDescriptor(this, k)?.get) throw unmemoizable
       // A raw subtree can change without invalidating the computed key.
       if (tracked && value && typeof value === 'object' && (!isReactive(value) || isShallow(value))) {
         throw unmemoizable

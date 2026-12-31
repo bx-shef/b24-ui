@@ -141,10 +141,12 @@ export function applyUnstyled(result: any, unstyled?: boolean): any {
  * @returns The theme result with overridden default variants
  */
 export function applyDefaultVariants(result: any, defaultVariants?: { color?: string, size?: string }): any {
-  if (!result || !defaultVariants) {
+  if (!result?.defaultVariants || !defaultVariants) {
     return result
   }
 
+  // Theme objects can be shared between components and sequential builds.
+  result = { ...result, defaultVariants: { ...result.defaultVariants } }
   if (defaultVariants.color && result.defaultVariants?.color && result.defaultVariants.color === 'air-primary') {
     result.defaultVariants.color = defaultVariants.color
   }

@@ -844,6 +844,20 @@ describe('reactive theme overrides', () => {
     expect(first().base()).toBe('p-2')
   })
 
+  it('reads getters backed by non-reactive state on every call', () => {
+    let padding = 'p-2'
+    const overrides = reactive({
+      slots: {
+        get base() {
+          return padding
+        }
+      }
+    })
+    expect(tv(theme, overrides)().base()).toBe('p-2')
+    padding = 'p-4'
+    expect(tv(theme, overrides)().base()).toBe('p-4')
+  })
+
   it('does not reuse stale classes from untracked subtrees', () => {
     for (const overrides of [shallowReactive({ slots: { base: 'p-2' } }), reactive({ slots: markRaw({ base: 'p-2' }) })]) {
       expect(tv(theme, overrides)().base()).toBe('p-2')
