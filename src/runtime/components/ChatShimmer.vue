@@ -52,8 +52,6 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.chatShimmer))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const spread = computed(() => (props.text || '').length * props.spread)
-
-const b24uiBase = computed(() => (props.b24ui as { base?: any } | undefined)?.base)
 </script>
 
 <template>
@@ -64,7 +62,7 @@ const b24uiBase = computed(() => (props.b24ui as { base?: any } | undefined)?.ba
       '--duration': `${props.duration}s`
     }"
     data-slot="base"
-    :class="b24ui({ class: [b24uiBase, props.class] })"
+    :class="b24ui().base({ class: [props.b24ui?.base, props.class] })"
   >
     {{ props.text }}
   </Primitive>

@@ -57,16 +57,16 @@ export default {
       'air-primary-no-accent': { root: 'style-filled-no-accent' }
     },
     highlightColor: {
-      'air-primary': '',
-      'air-primary-success': '',
-      'air-primary-alert': '',
-      'air-primary-copilot': '',
-      'air-primary-warning': '',
-      'air-primary-no-accent': ''
+      'air-primary': { base: '' },
+      'air-primary-success': { base: '' },
+      'air-primary-alert': { base: '' },
+      'air-primary-copilot': { base: '' },
+      'air-primary-warning': { base: '' },
+      'air-primary-no-accent': { base: '' }
     },
     variant: {
-      pill: '',
-      link: ''
+      pill: { base: '' },
+      link: { base: '' }
     },
     active: {
       true: {

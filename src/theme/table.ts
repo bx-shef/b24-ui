@@ -133,11 +133,11 @@ export default {
       }
     },
     loadingAnimation: {
-      'loading': '',
-      'carousel': '',
-      'carousel-inverse': '',
-      'swing': '',
-      'elastic': ''
+      'loading': { base: '' },
+      'carousel': { base: '' },
+      'carousel-inverse': { base: '' },
+      'swing': { base: '' },
+      'elastic': { base: '' }
     },
     loadingColor: {
       'air-primary': { root: 'style-filled' },

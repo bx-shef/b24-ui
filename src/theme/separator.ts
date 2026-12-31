@@ -43,13 +43,13 @@ export default {
       }
     },
     size: {
-      thin: '',
-      thick: ''
+      thin: { base: '' },
+      thick: { base: '' }
     },
     position: {
-      start: '',
-      center: '',
-      end: ''
+      start: { base: '' },
+      center: { base: '' },
+      end: { base: '' }
     },
     type: {
       solid: {

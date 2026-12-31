@@ -118,32 +118,32 @@ export default {
       'ai': { base: 'style-old-ai' }
     },
     rounded: {
-      true: 'rounded-(--ui-border-radius-3xl)',
-      false: 'rounded-(--ui-border-radius-sm)'
+      true: { base: 'rounded-(--ui-border-radius-3xl)' },
+      false: { base: 'rounded-(--ui-border-radius-sm)' }
     },
     noPadding: { true: { base: 'px-0' } },
-    noBorder: { true: 'ring-0 focus-visible:ring-0 style-transparent-bg' },
+    noBorder: { true: { base: 'ring-0 focus-visible:ring-0 style-transparent-bg' } },
     underline: {
-      true: [
+      true: { base: [
         'rounded-none',
         'ring-0 focus-visible:ring-0 style-transparent-bg',
         'border-b-1',
         'border-b-(--ui-color-design-outline-stroke)'
-      ].join(' ')
+      ].join(' ') }
     },
-    leading: { true: '' },
-    trailing: { true: '' },
-    loading: { true: '' },
-    highlight: { true: 'ring ring-inset ring-(--b24ui-border-color)' },
+    leading: { true: { base: '' } },
+    trailing: { true: { base: '' } },
+    loading: { true: { base: '' } },
+    highlight: { true: { base: 'ring ring-inset ring-(--b24ui-border-color)' } },
     fixed: {
-      false: ''
+      false: { base: '' }
     },
     type: {
-      file: [
+      file: { base: [
         'file:me-1.5',
         'file:text-(--ui-color-design-plain-na-content-secondary)',
         'file:outline-none'
-      ].join(' ')
+      ].join(' ') }
     }
   },
   compoundVariants: [
@@ -217,32 +217,32 @@ export default {
     {
       type: 'file',
       size: 'xss',
-      class: 'py-[2px]'
+      class: { base: 'py-[2px]' }
     },
     {
       type: 'file',
       size: 'xs',
-      class: 'py-[4px]'
+      class: { base: 'py-[4px]' }
     },
     {
       type: 'file',
       size: 'sm',
-      class: 'py-[5px]'
+      class: { base: 'py-[5px]' }
     },
     {
       type: 'file',
       size: 'md',
-      class: 'py-[7px]'
+      class: { base: 'py-[7px]' }
     },
     {
       type: 'file',
       size: 'lg',
-      class: 'py-[9px]'
+      class: { base: 'py-[9px]' }
     },
     {
       type: 'file',
       size: 'xl',
-      class: 'py-[11px]'
+      class: { base: 'py-[11px]' }
     },
     // endregion ////
     // region leading ////
@@ -250,37 +250,37 @@ export default {
       leading: true,
       noPadding: false,
       size: 'xss',
-      class: 'ps-[20px]'
+      class: { base: 'ps-[20px]' }
     },
     {
       leading: true,
       noPadding: false,
       size: 'xs',
-      class: 'ps-[22px]'
+      class: { base: 'ps-[22px]' }
     },
     {
       leading: true,
       noPadding: false,
       size: 'sm',
-      class: 'ps-[28px]'
+      class: { base: 'ps-[28px]' }
     },
     {
       leading: true,
       noPadding: false,
       size: 'md',
-      class: 'ps-[32px]'
+      class: { base: 'ps-[32px]' }
     },
     {
       leading: true,
       noPadding: false,
       size: 'lg',
-      class: 'ps-[32px]'
+      class: { base: 'ps-[32px]' }
     },
     {
       leading: true,
       noPadding: false,
       size: 'xl',
-      class: 'ps-[32px]'
+      class: { base: 'ps-[32px]' }
     },
     // endregion ////
     // region trailing ////
@@ -288,37 +288,37 @@ export default {
       trailing: true,
       noPadding: false,
       size: 'xss',
-      class: 'pe-[20px]'
+      class: { base: 'pe-[20px]' }
     },
     {
       trailing: true,
       noPadding: false,
       size: 'xs',
-      class: 'pe-[22px]'
+      class: { base: 'pe-[22px]' }
     },
     {
       trailing: true,
       noPadding: false,
       size: 'sm',
-      class: 'pe-[28px]'
+      class: { base: 'pe-[28px]' }
     },
     {
       trailing: true,
       noPadding: false,
       size: 'md',
-      class: 'pe-[34px]'
+      class: { base: 'pe-[34px]' }
     },
     {
       trailing: true,
       noPadding: false,
       size: 'lg',
-      class: 'pe-[38px]'
+      class: { base: 'pe-[38px]' }
     },
     {
       trailing: true,
       noPadding: false,
       size: 'xl',
-      class: 'pe-[38px]'
+      class: { base: 'pe-[38px]' }
     },
     // endregion ////
     // region loading ////
@@ -360,52 +360,52 @@ export default {
       fieldGroup: ['horizontal', 'vertical'],
       size: ['xl', 'lg', 'md'],
       rounded: false,
-      class: 'rounded-(--ui-border-radius-md)'
+      class: { base: 'rounded-(--ui-border-radius-md)' }
     },
     {
       fieldGroup: ['horizontal', 'vertical'],
       size: 'sm',
       rounded: false,
-      class: 'rounded-(--ui-border-radius-sm)'
+      class: { base: 'rounded-(--ui-border-radius-sm)' }
     },
     {
       fieldGroup: ['horizontal', 'vertical'],
       size: 'xs',
       rounded: false,
-      class: 'rounded-(--ui-border-radius-xs)'
+      class: { base: 'rounded-(--ui-border-radius-xs)' }
     },
     {
       fieldGroup: ['horizontal', 'vertical'],
       size: 'xss',
       rounded: false,
-      class: 'rounded-[5px]'
+      class: { base: 'rounded-[5px]' }
     },
     // endregion ////
     // region fixed ////
     {
       fixed: false,
       size: 'xss',
-      class: 'md:text-(length:--ui-font-size-4xs)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-4xs)/[normal]' }
     },
     {
       fixed: false,
       size: 'xs',
-      class: 'md:text-(length:--ui-font-size-xs)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-xs)/[normal]' }
     },
     {
       fixed: false,
       size: 'sm',
-      class: 'md:text-(length:--ui-font-size-sm)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-sm)/[normal]' }
     },
     {
       fixed: false,
       size: 'md',
-      class: 'md:text-(length:--ui-font-size-lg)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-lg)/[normal]' }
     },
     {
       fixed: false,
       size: 'lg',
-      class: 'md:text-(length:--ui-font-size-lg)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-lg)/[normal]' }
     }
     // endregion ////
   ],

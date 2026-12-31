@@ -47,14 +47,14 @@ export default {
       }
     },
     chevron: {
-      leading: '',
-      trailing: ''
+      leading: { base: '' },
+      trailing: { base: '' }
     },
     useWait: {
-      true: ''
+      true: { base: '' }
     },
     useClock: {
-      true: ''
+      true: { base: '' }
     },
     loading: {
       // @memo: we use icons with animation.

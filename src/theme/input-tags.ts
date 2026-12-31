@@ -81,7 +81,9 @@ export default () => {
       ].join(' ')
     },
     variants: {
-      ...fieldGroupVariant,
+      // Replace the entire group so defu does not inherit the Input root classes.
+      fieldGroup: () => fieldGroupVariant.fieldGroup,
+      noSplit: fieldGroupVariant.noSplit,
       size: {
         xss: {
           base: [

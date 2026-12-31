@@ -106,10 +106,10 @@ export default {
       }
     },
     leading: {
-      true: ''
+      true: { base: '' }
     },
     actions: {
-      true: ''
+      true: { base: '' }
     },
     compact: {
       true: {

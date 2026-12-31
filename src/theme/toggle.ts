@@ -6,5 +6,5 @@
  * button colour for the not-pressed and pressed states.
  */
 export default {
-  base: ''
+  slots: { base: '' }
 }

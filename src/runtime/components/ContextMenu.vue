@@ -13,7 +13,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type ContextMenu = ComponentConfig<typeof theme, AppConfig, 'contextMenu'>
 
-export interface ContextMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'isAction'> {
+export interface ContextMenuItem extends Omit<LinkProps, 'b24ui' | 'type' | 'raw' | 'custom' | 'isAction'> {
   label?: string
   description?: string
   /**

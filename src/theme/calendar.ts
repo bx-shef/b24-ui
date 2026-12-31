@@ -143,7 +143,7 @@ export default {
       }
     },
     weekNumbers: {
-      true: '' // {
+      true: { base: '' } // {
       // gridRow: 'grid-cols-8',
       // gridWeekDaysRow: 'grid-cols-8 [&>*:first-child]:col-start-2'
       // }

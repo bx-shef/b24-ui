@@ -15,7 +15,7 @@ import type { ComponentConfig } from '../../types/tv'
 
 type ContentSearch = ComponentConfig<typeof theme, AppConfig, 'contentSearch'>
 
-export interface ContentSearchLink extends Omit<LinkProps, 'custom' | 'isAction'> {
+export interface ContentSearchLink extends Omit<LinkProps, 'b24ui' | 'custom' | 'isAction'> {
   label?: string
   description?: string
   /**
@@ -52,7 +52,7 @@ export type ContentSearchStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 export type ContentSearchFn = (query: string, opts?: ContentSearchOptions) => Promise<ContentSearchResult[]>
 
-export interface ContentSearchItem extends Omit<LinkProps, 'custom' | 'isAction'>, CommandPaletteItem {
+export interface ContentSearchItem extends Omit<LinkProps, 'b24ui' | 'custom' | 'isAction'>, CommandPaletteItem {
   level?: number
   /**
    * @IconComponent

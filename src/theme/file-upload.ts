@@ -115,31 +115,31 @@ export default {
       }
     },
     position: {
-      inside: '',
-      outside: ''
+      inside: { base: '' },
+      outside: { base: '' }
     },
     dropzone: {
-      true: [
+      true: { base: [
         'border-dashed',
         'data-[dragging=true]:bg-(--ui-color-accent-soft-grey-1)/90'
-      ].join(' ')
+      ].join(' ') }
     },
     interactive: {
-      true: ''
+      true: { base: '' }
     },
     highlight: {
-      true: ''
+      true: { base: '' }
     },
     multiple: {
-      true: ''
+      true: { base: '' }
     },
     disabled: {
-      true: 'cursor-not-allowed opacity-75'
+      true: { base: 'cursor-not-allowed opacity-75' }
     }
   },
   compoundVariants: [
     {
-      class: 'focus-visible:outline-(--ui-color-design-outline-focused-stroke)'
+      class: { base: 'focus-visible:outline-(--ui-color-design-outline-focused-stroke)' }
     },
     {
       highlight: true,
@@ -221,7 +221,7 @@ export default {
     {
       interactive: true,
       disabled: false,
-      class: 'hover:bg-elevated/25'
+      class: { base: 'hover:bg-elevated/25' }
     }
   ],
   defaultVariants: {

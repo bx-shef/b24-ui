@@ -8,7 +8,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type PageLinks = ComponentConfig<typeof theme, AppConfig, 'pageLinks'>
 
-export interface PageLink extends Omit<LinkProps, 'custom' | 'isAction'> {
+export interface PageLink extends Omit<LinkProps, 'b24ui' | 'custom' | 'isAction'> {
   label: string
   /**
    * @IconComponent

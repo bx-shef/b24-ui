@@ -133,12 +133,12 @@ export default {
       }
     },
     offContentScrollbar: {
-      false: '',
-      true: ''
+      false: { base: '' },
+      true: { base: '' }
     },
     useSidebar: {
-      true: '',
-      false: ''
+      true: { base: '' },
+      false: { base: '' }
     },
     useLightContent: {
       true: {
@@ -157,11 +157,11 @@ export default {
       }
     },
     loading: {
-      true: ''
+      true: { base: '' }
     },
     useNavbar: {
-      true: '',
-      false: ''
+      true: { base: '' },
+      false: { base: '' }
     },
     useRightBar: {
       true: {

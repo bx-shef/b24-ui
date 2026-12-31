@@ -74,8 +74,8 @@ export default {
       'air-tertiary': { root: 'style-outline-no-accent' }
     },
     inverted: {
-      true: '',
-      false: ''
+      true: { base: '' },
+      false: { base: '' }
     },
     loading: {
       true: {

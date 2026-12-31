@@ -8,7 +8,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type PageAnchors = ComponentConfig<typeof theme, AppConfig, 'pageAnchors'>
 
-export interface PageAnchor extends Omit<LinkProps, 'custom'> {
+export interface PageAnchor extends Omit<LinkProps, 'b24ui' | 'custom'> {
   label: string
   /**
    * @IconComponent

@@ -41,14 +41,14 @@ export default {
       'air-primary-warning': { root: 'style-filled-warning' }
     },
     size: {
-      '3xs': '',
-      '2xs': '',
-      'xs': '',
-      'sm': '',
-      'md': '',
-      'lg': '',
-      'xl': '',
-      '2xl': ''
+      '3xs': { base: '' },
+      '2xs': { base: '' },
+      'xs': { base: '' },
+      'sm': { base: '' },
+      'md': { base: '' },
+      'lg': { base: '' },
+      'xl': { base: '' },
+      '2xl': { base: '' }
     },
     reverse: {
       false: {

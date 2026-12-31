@@ -67,21 +67,21 @@ export default () => ({
       'ai': { base: 'style-old-ai' }
     },
     rounded: {
-      true: 'rounded-(--ui-border-radius-3xl)',
-      false: 'rounded-(--ui-border-radius-sm)'
+      true: { base: 'rounded-(--ui-border-radius-3xl)' },
+      false: { base: 'rounded-(--ui-border-radius-sm)' }
     },
-    noBorder: { true: 'ring-0 focus-visible:ring-0 style-transparent-bg' },
+    noBorder: { true: { base: 'ring-0 focus-visible:ring-0 style-transparent-bg' } },
     underline: {
-      true: [
+      true: { base: [
         'rounded-none',
         'ring-0 focus-visible:ring-0 style-transparent-bg',
         'border-b-1',
         'border-b-(--ui-color-design-outline-stroke)'
-      ].join(' ')
+      ].join(' ') }
     },
-    highlight: { true: 'ring ring-inset ring-(--b24ui-border-color)' },
+    highlight: { true: { base: 'ring ring-inset ring-(--b24ui-border-color)' } },
     fixed: {
-      false: ''
+      false: { base: '' }
     }
   },
   compoundVariants: [
@@ -153,27 +153,27 @@ export default () => ({
     {
       fixed: false,
       size: 'xss',
-      class: 'md:text-(length:--ui-font-size-4xs)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-4xs)/[normal]' }
     },
     {
       fixed: false,
       size: 'xs',
-      class: 'md:text-(length:--ui-font-size-xs)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-xs)/[normal]' }
     },
     {
       fixed: false,
       size: 'sm',
-      class: 'md:text-(length:--ui-font-size-sm)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-sm)/[normal]' }
     },
     {
       fixed: false,
       size: 'md',
-      class: 'md:text-(length:--ui-font-size-lg)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-lg)/[normal]' }
     },
     {
       fixed: false,
       size: 'lg',
-      class: 'md:text-(length:--ui-font-size-lg)/[normal]'
+      class: { base: 'md:text-(length:--ui-font-size-lg)/[normal]' }
     }
     // endregion ////
   ],

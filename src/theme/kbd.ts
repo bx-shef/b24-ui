@@ -20,14 +20,14 @@ export default {
   },
   variants: {
     accent: {
-      default: 'style-outline',
-      accent: 'style-outline-accent-1',
-      less: 'style-outline-no-accent'
+      default: { base: 'style-outline' },
+      accent: { base: 'style-outline-accent-1' },
+      less: { base: 'style-outline-no-accent' }
     },
     size: {
-      sm: 'h-[20px] min-w-[20px] text-(length:--ui-font-size-4xs)/(--ui-font-line-height-reset)',
-      md: 'h-[24px] min-w-[24px] text-(length:--ui-font-size-md)/(--ui-font-line-height-reset)',
-      lg: 'h-[28px] min-w-[28px] text-(length:--ui-font-size-2xl)/(--ui-font-line-height-reset)'
+      sm: { base: 'h-[20px] min-w-[20px] text-(length:--ui-font-size-4xs)/(--ui-font-line-height-reset)' },
+      md: { base: 'h-[24px] min-w-[24px] text-(length:--ui-font-size-md)/(--ui-font-line-height-reset)' },
+      lg: { base: 'h-[28px] min-w-[28px] text-(length:--ui-font-size-2xl)/(--ui-font-line-height-reset)' }
     }
   },
   defaultVariants: {

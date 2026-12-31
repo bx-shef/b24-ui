@@ -26,16 +26,17 @@ const component = ({ name, primitive, pro, prose, content }) => {
   const upperName = splitByCase(name).map(p => upperFirst(p)).join('')
   const camelName = camelCase(name)
   const kebabName = kebabCase(name)
+  const slot = prose ? 'base' : 'root'
   const nested = prose || content
   const dirPrefix = prose ? 'prose/' : (content ? 'content/' : '')
   const importPrefix = nested ? '../..' : '..'
   const componentKey = prose ? `prose.${camelName}` : camelName
   const componentConfigArgs = prose
-    ? `typeof theme, AppConfig, '${camelName}', 'ui.prose'`
+    ? `typeof theme, AppConfig, '${camelName}', 'b24ui.prose'`
     : `typeof theme, AppConfig, '${camelName}'`
   const appConfigLookup = prose
-    ? `appConfig.ui?.prose?.${camelName}`
-    : `appConfig.ui?.${camelName}`
+    ? `appConfig.b24ui?.prose?.${camelName}`
+    : `appConfig.b24ui?.${camelName}`
   // const key = 'b24ui'
   const path = 'b24ui'
 
@@ -50,7 +51,6 @@ const component = ({ name, primitive, pro, prose, content }) => {
 [[script lang="ts"]]
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import { useComponentProps } from '${importPrefix}/composables/useComponentProps'
 import theme from '#build/${path}/${dirPrefix}${kebabName}'
 import type { ComponentConfig } from '${importPrefix}/types/tv'
 
@@ -76,7 +76,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { useComponentProps } from '${importPrefix}/composables/useComponentProps'
-import { tv } from '../utils/tv'
+import { tv } from '${importPrefix}/utils/tv'
 
 const _props = defineProps<${upperName}Props>()
 defineSlots<${upperName}Slots>()
@@ -90,7 +90,7 @@ const b24ui = computed(() => tv(theme, ${appConfigLookup})())
 [[/script]]
 
 [[template]]
-  [[Primitive :as="props.as" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"]]
+  [[Primitive :as="props.as" data-slot="${slot}" :class="b24ui.${slot}({ class: [props.b24ui?.${slot}, props.class] })"]]
     [[slot /]]
   [[/Primitive]]
 [[/template]]
@@ -142,7 +142,7 @@ const b24ui = computed(() => tv(theme, ${appConfigLookup})())
 [[/script]]
 
 [[template]]
-  [[${upperName}Root v-bind="rootProps" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"]]
+  [[${upperName}Root v-bind="rootProps" data-slot="${slot}" :class="b24ui.${slot}({ class: [props.b24ui?.${slot}, props.class] })"]]
     [[slot /]]
   [[/${upperName}Root]]
 [[/template]]
@@ -158,7 +158,7 @@ const theme = ({ name, prose, content }) => {
     contents: prose
       ? `
 export default {
-  base: ''
+  slots: { base: '' }
 }
 `
       : `

@@ -73,27 +73,27 @@ export default {
       'ai': { base: 'style-old-ai' }
     },
     rounded: {
-      true: 'rounded-(--ui-border-radius-3xl)',
-      false: 'rounded-(--ui-border-radius-sm)'
+      true: { base: 'rounded-(--ui-border-radius-3xl)' },
+      false: { base: 'rounded-(--ui-border-radius-sm)' }
     },
     noPadding: { true: { base: 'px-0' } },
-    noBorder: { true: 'ring-0 focus-visible:ring-0 style-transparent-bg' },
+    noBorder: { true: { base: 'ring-0 focus-visible:ring-0 style-transparent-bg' } },
     underline: {
-      true: [
+      true: { base: [
         'rounded-none',
         'ring-0 focus-visible:ring-0 style-transparent-bg',
         'border-b-1',
         'border-b-(--ui-color-design-outline-stroke)',
         'rounded-none'
-      ].join(' ')
+      ].join(' ') }
     },
-    leading: { true: '' },
-    trailing: { true: '' },
-    loading: { true: '' },
+    leading: { true: { base: '' } },
+    trailing: { true: { base: '' } },
+    loading: { true: { base: '' } },
     fixed: {
-      false: ''
+      false: { base: '' }
     },
-    highlight: { true: 'ring ring-inset ring-(--b24ui-border-color)' }
+    highlight: { true: { base: 'ring ring-inset ring-(--b24ui-border-color)' } }
   },
   compoundVariants: [
     // region ring for focus and highlight ////
@@ -166,19 +166,19 @@ export default {
     {
       leading: true,
       noPadding: false,
-      class: 'ps-[34px]'
+      class: { base: 'ps-[34px]' }
     },
     {
       leading: true,
       loading: true,
-      class: 'ps-[34px]'
+      class: { base: 'ps-[34px]' }
     },
     // endregion ////
     // region trailing ////
     {
       trailing: true,
       noPadding: false,
-      class: 'pe-[34px]'
+      class: { base: 'pe-[34px]' }
     },
     // endregion ////
     // region loading ////

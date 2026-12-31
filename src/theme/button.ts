@@ -69,20 +69,20 @@ export default {
   variants: {
     ...fieldGroupVariant,
     color: {
-      'air-primary': '--style-filled',
-      'air-primary-success': '--style-filled-success',
-      'air-primary-alert': '--style-filled-alert',
-      'air-primary-copilot': '--style-filled-copilot',
-      'air-secondary': '--style-tinted',
-      'air-secondary-alert': '--style-tinted-alert',
-      'air-secondary-accent': '--style-outline',
-      'air-secondary-accent-1': '--style-outline-accent-1',
-      'air-secondary-accent-2': '--style-outline-accent-2',
-      'air-secondary-no-accent': '--style-outline-no-accent',
-      'air-tertiary': '--style-plain',
-      'air-tertiary-accent': '--style-plain-accent',
-      'air-tertiary-no-accent': '--style-plain-no-accent',
-      'air-selection': '--style-selection',
+      'air-primary': { base: '--style-filled' },
+      'air-primary-success': { base: '--style-filled-success' },
+      'air-primary-alert': { base: '--style-filled-alert' },
+      'air-primary-copilot': { base: '--style-filled-copilot' },
+      'air-secondary': { base: '--style-tinted' },
+      'air-secondary-alert': { base: '--style-tinted-alert' },
+      'air-secondary-accent': { base: '--style-outline' },
+      'air-secondary-accent-1': { base: '--style-outline-accent-1' },
+      'air-secondary-accent-2': { base: '--style-outline-accent-2' },
+      'air-secondary-no-accent': { base: '--style-outline-no-accent' },
+      'air-tertiary': { base: '--style-plain' },
+      'air-tertiary-accent': { base: '--style-plain-accent' },
+      'air-tertiary-no-accent': { base: '--style-plain-no-accent' },
+      'air-selection': { base: '--style-selection' },
       'air-boost': {
         base: [
           '--style-filled-boost',
@@ -103,21 +103,21 @@ export default {
         ].join(' ')
       },
       // @deprecate ////
-      'default': '',
-      'danger': '',
-      'success': '',
-      'warning': '',
-      'primary': '',
-      'secondary': '',
-      'collab': '',
-      'ai': '',
-      'link': ''
+      'default': { base: '' },
+      'danger': { base: '' },
+      'success': { base: '' },
+      'warning': { base: '' },
+      'primary': { base: '' },
+      'secondary': { base: '' },
+      'collab': { base: '' },
+      'ai': { base: '' },
+      'link': { base: '' }
     },
     // @deprecate ////
     depth: {
-      light: '',
-      normal: '',
-      dark: ''
+      light: { base: '' },
+      normal: { base: '' },
+      dark: { base: '' }
     },
     size: {
       xss: {
@@ -151,14 +151,14 @@ export default {
       }
     },
     rounded: {
-      true: 'rounded-(--ui-border-radius-lg)',
-      false: 'rounded-(--ui-btn-radius)'
+      true: { base: 'rounded-(--ui-border-radius-lg)' },
+      false: { base: 'rounded-(--ui-btn-radius)' }
     },
     leading: {
-      true: ''
+      true: { base: '' }
     },
     trailing: {
-      true: ''
+      true: { base: '' }
     },
     active: {
       true: {
@@ -169,32 +169,32 @@ export default {
       }
     },
     useLabel: {
-      true: '',
+      true: { base: '' },
       false: {
         baseLine: 'ps-[4px] pe-[4px]',
         leadingAvatar: 'me-0'
       }
     },
     useDropdown: {
-      true: ''
+      true: { base: '' }
     },
     useWait: {
-      true: ''
+      true: { base: '' }
     },
     useClock: {
-      true: ''
+      true: { base: '' }
     },
     loading: {
-      true: ''
+      true: { base: '' }
     },
     normalCase: {
-      true: 'normal-case',
-      false: 'uppercase'
+      true: { base: 'normal-case' },
+      false: { base: 'uppercase' }
     },
     isAir: {
-      true: '--air',
+      true: { base: '--air' },
       // old theme
-      false: ''
+      false: { base: '' }
     }
   },
   compoundVariants: [
@@ -202,153 +202,153 @@ export default {
     {
       color: 'default',
       depth: 'light',
-      class: '--style-default-light'
+      class: { base: '--style-default-light' }
     },
     {
       color: 'default',
       depth: 'normal',
-      class: '--style-default'
+      class: { base: '--style-default' }
     },
     {
       color: 'default',
       depth: 'dark',
-      class: '--style-default-dark'
+      class: { base: '--style-default-dark' }
     },
     // endregion ////
     // region danger ////
     {
       color: 'danger',
       depth: 'light',
-      class: '--style-danger-light'
+      class: { base: '--style-danger-light' }
     },
     {
       color: 'danger',
       depth: 'normal',
-      class: '--style-danger'
+      class: { base: '--style-danger' }
     },
     {
       color: 'danger',
       depth: 'dark',
-      class: '--style-danger-dark'
+      class: { base: '--style-danger-dark' }
     },
     // endregion ////
     // region success ////
     {
       color: 'success',
       depth: 'light',
-      class: '--style-success-light'
+      class: { base: '--style-success-light' }
     },
     {
       color: 'success',
       depth: 'normal',
-      class: '--style-success'
+      class: { base: '--style-success' }
     },
     {
       color: 'success',
       depth: 'dark',
-      class: '--style-success-dark'
+      class: { base: '--style-success-dark' }
     },
     // endregion ////
     // region warning ////
     {
       color: 'warning',
       depth: 'light',
-      class: '--style-warning-light'
+      class: { base: '--style-warning-light' }
     },
     {
       color: 'warning',
       depth: 'normal',
-      class: '--style-warning'
+      class: { base: '--style-warning' }
     },
     {
       color: 'warning',
       depth: 'dark',
-      class: '--style-warning-dark'
+      class: { base: '--style-warning-dark' }
     },
     // endregion ////
     // region primary ////
     {
       color: 'primary',
       depth: 'light',
-      class: '--style-primary-light'
+      class: { base: '--style-primary-light' }
     },
     {
       color: 'primary',
       depth: 'normal',
-      class: '--style-primary'
+      class: { base: '--style-primary' }
     },
     {
       color: 'primary',
       depth: 'dark',
-      class: '--style-primary-dark'
+      class: { base: '--style-primary-dark' }
     },
     // endregion ////
     // region secondary ////
     {
       color: 'secondary',
       depth: 'light',
-      class: '--style-secondary-light'
+      class: { base: '--style-secondary-light' }
     },
     {
       color: 'secondary',
       depth: 'normal',
-      class: '--style-secondary'
+      class: { base: '--style-secondary' }
     },
     {
       color: 'secondary',
       depth: 'dark',
-      class: '--style-secondary-dark'
+      class: { base: '--style-secondary-dark' }
     },
     // endregion ////
     // region collab ////
     {
       color: 'collab',
       depth: 'light',
-      class: '--style-collab-light'
+      class: { base: '--style-collab-light' }
     },
     {
       color: 'collab',
       depth: 'normal',
-      class: '--style-collab'
+      class: { base: '--style-collab' }
     },
     {
       color: 'collab',
       depth: 'dark',
-      class: '--style-collab-dark'
+      class: { base: '--style-collab-dark' }
     },
     // endregion ////
     // region ai ////
     {
       color: 'ai',
       depth: 'light',
-      class: '--style-ai-light'
+      class: { base: '--style-ai-light' }
     },
     {
       color: 'ai',
       depth: 'normal',
-      class: '--style-ai'
+      class: { base: '--style-ai' }
     },
     {
       color: 'ai',
       depth: 'dark',
-      class: '--style-ai-dark'
+      class: { base: '--style-ai-dark' }
     },
     // endregion ////
     // region link ////
     {
       color: 'link',
       depth: 'light',
-      class: '--style-link-light'
+      class: { base: '--style-link-light' }
     },
     {
       color: 'link',
       depth: 'normal',
-      class: '--style-link'
+      class: { base: '--style-link' }
     },
     {
       color: 'link',
       depth: 'dark',
-      class: '--style-link-dark'
+      class: { base: '--style-link-dark' }
     },
     // endregion ////
     // Each icon compensates only its own edge.

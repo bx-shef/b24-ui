@@ -42,7 +42,7 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.fieldGroup))
 </script>
 
 <template>
-  <Primitive :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot />
   </Primitive>
 </template>

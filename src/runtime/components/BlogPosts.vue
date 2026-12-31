@@ -62,7 +62,7 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.blogPosts))
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui({ orientation: props.orientation, class: [props.b24ui?.base, props.class] })">
+  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui().base({ orientation: props.orientation, class: [props.b24ui?.base, props.class] })">
     <slot>
       <B24BlogPost
         v-for="(post, index) in props.posts"

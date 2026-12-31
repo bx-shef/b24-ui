@@ -37,7 +37,7 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.tabsItem))
 </script>
 
 <template>
-  <div :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <div :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot>
       {{ props.description }}
     </slot>

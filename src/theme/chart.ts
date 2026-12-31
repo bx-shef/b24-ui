@@ -30,10 +30,10 @@ export default {
   },
   variants: {
     type: {
-      line: '',
-      area: '',
-      bar: '',
-      donut: ''
+      line: { base: '' },
+      area: { base: '' },
+      bar: { base: '' },
+      donut: { base: '' }
     }
   }
 }

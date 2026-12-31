@@ -9,7 +9,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type Button = ComponentConfig<typeof theme, AppConfig, 'button'>
 
-export interface ButtonProps extends UseComponentIconsProps, Omit<LinkProps, 'raw' | 'custom' | 'isAction'> {
+export interface ButtonProps extends UseComponentIconsProps, Omit<LinkProps, 'b24ui' | 'raw' | 'custom' | 'isAction'> {
   /** Display `icon` on the leading side even when `trailing` is set. */
   leading?: boolean
   /**

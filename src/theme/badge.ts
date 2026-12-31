@@ -43,12 +43,12 @@ export default {
       }
     },
     useClose: {
-      true: 'pe-2xs',
-      false: ''
+      true: { base: 'pe-2xs' },
+      false: { base: '' }
     },
     leading: {
-      true: 'ps-1',
-      false: ''
+      true: { base: 'ps-1' },
+      false: { base: '' }
     },
     color: {
       'air-primary': { base: 'style-filled' },
@@ -137,7 +137,7 @@ export default {
       true: {
         base: 'border-(--b24ui-color)'
       },
-      false: ''
+      false: { base: '' }
     }
   },
   compoundVariants: [
@@ -238,22 +238,22 @@ export default {
     {
       fieldGroup: ['horizontal', 'vertical'],
       size: ['xl', 'lg', 'md'],
-      class: 'rounded-(--ui-border-radius-md)'
+      class: { base: 'rounded-(--ui-border-radius-md)' }
     },
     {
       fieldGroup: ['horizontal', 'vertical'],
       size: 'sm',
-      class: 'rounded-(--ui-border-radius-sm)'
+      class: { base: 'rounded-(--ui-border-radius-sm)' }
     },
     {
       fieldGroup: ['horizontal', 'vertical'],
       size: 'xs',
-      class: 'rounded-(--ui-border-radius-xs)'
+      class: { base: 'rounded-(--ui-border-radius-xs)' }
     },
     {
       fieldGroup: ['horizontal', 'vertical'],
       size: 'xss',
-      class: 'rounded-[5px]'
+      class: { base: 'rounded-[5px]' }
     }
     // endregion ////
   ],

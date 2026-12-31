@@ -61,7 +61,7 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.dashboardSidebarToggle))
       'aria-expanded': sidebarOpen,
       ...$attrs
     }"
-    :class="b24ui({ class: [props.b24ui?.base, props.class], side: props.side })"
+    :class="b24ui().base({ class: [props.b24ui?.base, props.class], side: props.side })"
     @click="toggleSidebar"
   />
 </template>

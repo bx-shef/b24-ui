@@ -97,6 +97,8 @@ export interface LinkProps extends NuxtLinkProps, /** @vue-ignore */ Omit<Button
    */
   locale?: boolean | string
   class?: any
+  /** Override the link element classes. */
+  b24ui?: Link['slots']
 }
 
 /**
@@ -164,9 +166,9 @@ const hasRouterLink = typeof routerLink === 'object' && !!routerLink.useLink
 // missing from it is forwarded, and a prop `NuxtLink` does not declare becomes
 // an attribute it cannot place, because `RouterLink` renders a fragment —
 // `isAction` did exactly that, 2825 times across the suite, silently (#87).
-const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction'])))
+const nuxtLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'locale', 'class', 'isAction', 'b24ui'])))
 
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.link))
+const linkStyles = computed(() => tv(theme, appConfig.b24ui?.link))
 
 const to = computed(() => {
   const path = props.to ?? props.href
@@ -266,12 +268,11 @@ function resolveLinkClass({ route, isActive, isExactActive, prefetched }: any = 
     return [props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass]
   }
 
-  return b24ui.value({
-    class: [props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass],
+  return linkStyles.value({
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  })
+  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass, prefetchedClass] })
 }
 
 // Since Nuxt 4.5, NuxtLink no longer prefetches `custom` links itself and

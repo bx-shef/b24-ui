@@ -57,6 +57,8 @@ export interface LinkProps extends Partial<Omit<RouterLinkProps, 'custom' | 'to'
   /** When `true`, only styles from `class`, `activeClass`, and `inactiveClass` will be applied. */
   raw?: boolean
   class?: any
+  /** Override the link element classes. */
+  b24ui?: Link['slots']
 }
 
 export interface LinkSlots {
@@ -96,9 +98,9 @@ const appConfig = useAppConfig() as Link['AppConfig']
 // landed in the DOM as `isaction="false"` — 112 times across the committed
 // `-vue` snapshots. The Nuxt copy of this component had the same gap, where it
 // only produced a console warning; here it shipped (#87).
-const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel', 'isAction'])))
+const routerLinkProps = useForwardProps(computed(() => omit(props, ['as', 'type', 'disabled', 'active', 'exact', 'exactQuery', 'exactHash', 'activeClass', 'inactiveClass', 'to', 'href', 'raw', 'custom', 'class', 'target', 'rel', 'noRel', 'isAction', 'b24ui'])))
 
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.link))
+const linkStyles = computed(() => tv(theme, appConfig.b24ui?.link))
 
 const to = computed(() => props.to ?? props.href ?? '')
 
@@ -172,12 +174,11 @@ function resolveLinkClass({ route, isActive, isExactActive }: any = {}) {
     return [props.class, active ? props.activeClass : props.inactiveClass]
   }
 
-  return b24ui.value({
-    class: [props.class, active ? props.activeClass : props.inactiveClass],
+  return linkStyles.value({
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  })
+  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
 }
 </script>
 

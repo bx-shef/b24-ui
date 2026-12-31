@@ -85,7 +85,7 @@ export default {
       }
     },
     image: {
-      true: ''
+      true: { base: '' }
     }
   },
   compoundVariants: [{

@@ -5,26 +5,26 @@
  */
 export const fieldGroupVariant = {
   fieldGroup: {
-    horizontal: [
+    horizontal: { base: [
       'focus-visible:outline-none',
       'ring ring-inset ring-0 focus-visible:ring-2',
       'group-[.is-field-group]/items:not-only:first:rounded-e-none group-[.is-field-group]/items:not-only:last:rounded-s-none group-[.is-field-group]/items:not-last:not-first:rounded-none',
       'group-[.is-field-group]/items:not-only:first:border-e-0 group-[.is-field-group]/items:not-only:not-first:border-s-0',
       'focus-visible:z-[1]'
-    ].join(' '),
-    vertical: [
+    ].join(' ') },
+    vertical: { base: [
       'focus-visible:outline-none',
       'ring ring-inset ring-0 focus-visible:ring-2',
       'not-only:first:rounded-b-none not-only:last:rounded-t-none not-last:not-first:rounded-none',
       'focus-visible:z-[1]'
-    ].join(' ')
+    ].join(' ') }
   },
   noSplit: {
-    false: [
+    false: { base: [
       'group-[.is-field-group]/items:not-only:not-first:after:content-[\'\'] group-[.is-field-group]/items:not-only:not-first:after:absolute',
       'group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px',
       'group-[.is-field-group]/items:not-only:not-first:after:bg-current/30'
-    ].join(' ')
+    ].join(' ') }
   }
 }
 
@@ -50,28 +50,28 @@ export const fieldGroupVariantWithRoot = {
     }
   },
   noSplit: {
-    false: [
+    false: { base: [
       'group-not-only:not-first:after:content-[\'\'] group-not-only:not-first:after:absolute',
       'group-not-only:not-first:after:top-[7px] group-not-only:not-first:after:bottom-[6px] group-not-only:not-first:after:left-0 group-not-only:not-first:after:w-px',
       'group-not-only:not-first:after:bg-current/30'
-    ].join(' ')
+    ].join(' ') }
   }
 }
 
 export default {
-  base: 'relative',
+  slots: { base: 'relative' },
   variants: {
     size: {
-      xss: '',
-      xs: '',
-      sm: '',
-      md: '',
-      lg: '',
-      xl: ''
+      xss: { base: '' },
+      xs: { base: '' },
+      sm: { base: '' },
+      md: { base: '' },
+      lg: { base: '' },
+      xl: { base: '' }
     },
     orientation: {
-      horizontal: 'flex flex-row -space-x-px',
-      vertical: 'flex flex-col -space-y-px'
+      horizontal: { base: 'flex flex-row -space-x-px' },
+      vertical: { base: 'flex flex-col -space-y-px' }
     }
   },
   defaultVariants: {

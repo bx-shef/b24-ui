@@ -48,7 +48,7 @@ function badgeAttrs({ avatar, ...attrs }: Record<string, unknown>) {
 </script>
 
 <template>
-  <B24Badge color="air-primary" v-bind="badgeAttrs($attrs)" :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <B24Badge color="air-primary" v-bind="badgeAttrs($attrs)" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot mdc-unwrap="p" />
   </B24Badge>
 </template>

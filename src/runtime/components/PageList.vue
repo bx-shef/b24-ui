@@ -43,7 +43,7 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.pageList))
 </script>
 
 <template>
-  <Primitive :as="props.as" role="list" :class="b24ui({ class: [props.b24ui?.base, props.class], divide: props.divide })">
+  <Primitive :as="props.as" role="list" :class="b24ui().base({ class: [props.b24ui?.base, props.class], divide: props.divide })">
     <slot />
   </Primitive>
 </template>

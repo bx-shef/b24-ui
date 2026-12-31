@@ -55,7 +55,7 @@ export default {
       'air-tertiary': { root: 'style-outline-no-accent' }
     },
     to: {
-      true: ''
+      true: { base: '' }
     }
   },
   compoundVariants: [

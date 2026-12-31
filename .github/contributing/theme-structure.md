@@ -1,6 +1,6 @@
 # Theme Structure
 
-Theme files define component styling using Tailwind Variants.
+The built-in engine resolves Air classes by slot. Use `slots.base` for single elements and name the affected slots in each variant and compound class. Keep legacy input support in the resolver for existing applications.
 
 ## File Location
 

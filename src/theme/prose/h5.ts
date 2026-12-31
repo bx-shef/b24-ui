@@ -15,11 +15,11 @@ export default {
   },
   variants: {
     accent: {
-      'default': 'text-label',
-      'accent': 'text-(--ui-color-accent-brand-blue)',
-      'accent-more': 'text-(--ui-color-accent-soft-element-blue)',
-      'less': 'text-description',
-      'less-more': 'text-(--ui-color-design-plain-na-content-secondary)'
+      'default': { base: 'text-label' },
+      'accent': { base: 'text-(--ui-color-accent-brand-blue)' },
+      'accent-more': { base: 'text-(--ui-color-accent-soft-element-blue)' },
+      'less': { base: 'text-description' },
+      'less-more': { base: 'text-(--ui-color-design-plain-na-content-secondary)' }
     }
   },
   defaultVariants: {

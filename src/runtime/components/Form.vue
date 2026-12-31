@@ -509,7 +509,7 @@ defineExpose(api)
     ref="formRef"
     :name="parentBus ? undefined : props.name"
     :method="parentBus ? undefined : 'post'"
-    :class="b24ui({ class: [props.b24ui?.base, props.class] })"
+    :class="b24ui().base({ class: [props.b24ui?.base, props.class] })"
     @submit.prevent="onSubmitWrapper"
   >
     <slot :errors="errors" :loading="loading" />

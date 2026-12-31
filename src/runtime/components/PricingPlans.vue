@@ -89,7 +89,7 @@ function mapSlot(slot: any) {
 </script>
 
 <template>
-  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui({ class: [props.b24ui?.base, props.class], compact: props.compact, scale: props.scale, orientation: props.orientation })" :style="{ '--count': count }">
+  <Primitive :as="props.as" :data-orientation="props.orientation" :class="b24ui().base({ class: [props.b24ui?.base, props.class], compact: props.compact, scale: props.scale, orientation: props.orientation })" :style="{ '--count': count }">
     <slot>
       <B24PricingPlan
         v-for="(plan, index) in props.plans"

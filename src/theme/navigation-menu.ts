@@ -212,10 +212,10 @@ export default {
       }
     },
     level: {
-      true: ''
+      true: { base: '' }
     },
     collapsed: {
-      true: ''
+      true: { base: '' }
     }
   },
   compoundVariants: [

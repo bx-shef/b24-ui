@@ -194,7 +194,7 @@ export default () => {
           }
         },
         multiple: {
-          true: ''
+          true: { base: '' }
         }
       },
       compoundVariants: (prev: Record<string, any>[]) => {
@@ -227,12 +227,12 @@ export default () => {
           {
             colorItem: 'default',
             active: false,
-            class: ''
+            class: { base: '' }
           },
           {
             colorItem: 'default',
             active: true,
-            class: ''
+            class: { base: '' }
           },
           {
             colorItem: ['danger', 'success', 'warning', 'primary', 'secondary', 'collab', 'ai'],

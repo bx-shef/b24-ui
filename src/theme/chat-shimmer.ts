@@ -5,7 +5,7 @@
  */
 
 export default {
-  base: [
+  slots: { base: [
     'text-transparent',
     'bg-clip-text',
     'bg-no-repeat',
@@ -15,5 +15,5 @@ export default {
     'motion-safe:rtl:animate-[shimmer-rtl_var(--duration)_linear_infinite]',
     'will-change-[background-position]',
     'motion-reduce:bg-none motion-reduce:text-muted'
-  ].join(' ')
+  ].join(' ') }
 }

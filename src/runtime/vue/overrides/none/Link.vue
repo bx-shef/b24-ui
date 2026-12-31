@@ -65,6 +65,8 @@ export interface LinkProps extends BaseLinkProps {
   /** When `true`, only styles from `class`, `activeClass`, and `inactiveClass` will be applied. */
   raw?: boolean
   class?: any
+  /** Override the link element classes. */
+  b24ui?: Link['slots']
 }
 
 export interface LinkSlots {
@@ -93,7 +95,7 @@ defineSlots<LinkSlots>()
 
 const appConfig = useAppConfig() as Link['AppConfig']
 
-const b24ui = computed(() => tv(theme, appConfig.b24ui?.link))
+const linkStyles = computed(() => tv(theme, appConfig.b24ui?.link))
 
 const href = computed(() => props.to ?? props.href ?? '')
 
@@ -130,12 +132,11 @@ const linkClass = computed(() => {
     return [props.class, active ? props.activeClass : props.inactiveClass]
   }
 
-  return b24ui.value({
-    class: [props.class, active ? props.activeClass : props.inactiveClass],
+  return linkStyles.value({
     active,
     disabled: props.disabled,
     isAction: Boolean(props.isAction)
-  })
+  }).base({ class: [props.b24ui?.base, props.class, active ? props.activeClass : props.inactiveClass] })
 })
 
 const rel = computed(() => {

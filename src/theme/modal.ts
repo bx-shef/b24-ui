@@ -158,14 +158,14 @@ export default {
      * would have, so buttons put in the body do not sit on the window's edge (#316).
      */
     useFooter: {
-      false: ''
+      false: { base: '' }
     },
     /**
      * Below 768px the modal is a bottom sheet (#298). Layout classes are in compoundVariants:
      * they depend on `fullscreen` and `scrollable`.
      */
     sheet: {
-      true: ''
+      true: { base: '' }
     }
   },
   compoundVariants: [

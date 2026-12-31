@@ -15,15 +15,15 @@ export default {
   },
   variants: {
     small: {
-      true: 'text-(length:--ui-font-size-3xs) leading-(--ui-font-line-height-2xs)',
-      false: 'text-(length:--ui-font-size-xl) leading-(--ui-font-line-height-lg)'
+      true: { base: 'text-(length:--ui-font-size-3xs) leading-(--ui-font-line-height-2xs)' },
+      false: { base: 'text-(length:--ui-font-size-xl) leading-(--ui-font-line-height-lg)' }
     },
     accent: {
-      'default': 'text-label',
-      'accent': 'text-(--ui-color-accent-brand-blue)',
-      'accent-more': 'text-(--ui-color-accent-soft-element-blue)',
-      'less': 'text-description',
-      'less-more': 'text-(--ui-color-design-plain-na-content-secondary)'
+      'default': { base: 'text-label' },
+      'accent': { base: 'text-(--ui-color-accent-brand-blue)' },
+      'accent-more': { base: 'text-(--ui-color-accent-soft-element-blue)' },
+      'less': { base: 'text-description' },
+      'less-more': { base: 'text-(--ui-color-design-plain-na-content-secondary)' }
     }
   },
   defaultVariants: {

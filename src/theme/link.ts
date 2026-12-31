@@ -9,29 +9,29 @@ import type { ModuleOptions } from '../module'
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default (options: Required<ModuleOptions>) => ({
-  base: [
+  slots: { base: [
     'cursor-pointer',
     // 'focus-visible:outline-info-text' // fix
     'focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
     'focus-visible:outline-1 focus-visible:rounded-[4px]',
     'text-start'
-  ].join(' '),
+  ].join(' ') },
   variants: {
     active: {
-      true: [
+      true: { base: [
         'text-(--ui-color-accent-main-primary) outline-(--ui-color-accent-main-primary)',
         'hover:not-disabled:not-aria-disabled:underline underline-offset-2'
-      ].join(' '),
-      false: [
+      ].join(' ') },
+      false: { base: [
         'text-(--ui-color-design-selection-content)',
         'underline-offset-2'
-      ].join(' ')
+      ].join(' ') }
     },
     disabled: {
-      true: 'cursor-not-allowed opacity-75'
+      true: { base: 'cursor-not-allowed opacity-75' }
     },
     isAction: {
-      true: [
+      true: { base: [
         'text-nowrap',
         'text-(length:--ui-font-size-sm) h-auto py-0 font-(--ui-font-weight-normal) rounded-none',
         'border border-x-0 border-t-0 border-dashed',
@@ -39,17 +39,17 @@ export default (options: Required<ModuleOptions>) => ({
         'hover:not-disabled:not-aria-disabled:no-underline',
         'hover:not-disabled:not-aria-disabled:text-(--ui-color-accent-soft-element-red) hover:border-b-(--ui-color-accent-soft-element-red)',
         'focus-visible:outline-(--ui-color-accent-soft-element-red)'
-      ].join(' ')
+      ].join(' ') }
     }
   },
   compoundVariants: [
     {
       active: false,
       disabled: false,
-      class: [
+      class: { base: [
         'hover:text-(--ui-color-accent-main-primary-alt-2)',
         'hover:underline'
-      ].join(' ')
+      ].join(' ') }
     }
   ]
 })

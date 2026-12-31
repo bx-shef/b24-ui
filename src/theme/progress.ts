@@ -34,11 +34,11 @@ export default {
   },
   variants: {
     animation: {
-      'loading': '',
-      'carousel': '',
-      'carousel-inverse': '',
-      'swing': '',
-      'elastic': ''
+      'loading': { base: '' },
+      'carousel': { base: '' },
+      'carousel-inverse': { base: '' },
+      'swing': { base: '' },
+      'elastic': { base: '' }
     },
     color: {
       'air-primary': { root: 'style-filled' },
@@ -130,44 +130,44 @@ export default {
     {
       orientation: 'horizontal',
       size: 'xs',
-      class: 'h-[2px]'
+      class: { base: 'h-[2px]' }
     },
     {
       orientation: 'horizontal',
       size: 'sm',
-      class: 'h-[4px]'
+      class: { base: 'h-[4px]' }
     },
     {
       orientation: 'horizontal',
       size: 'md',
-      class: 'h-2'
+      class: { base: 'h-2' }
     },
     {
       orientation: 'horizontal',
       size: 'lg',
-      class: 'h-[12px]'
+      class: { base: 'h-[12px]' }
     },
     // endregion ////
     // region vertical ////
     {
       orientation: 'vertical',
       size: 'xs',
-      class: 'w-[2px]'
+      class: { base: 'w-[2px]' }
     },
     {
       orientation: 'vertical',
       size: 'sm',
-      class: 'w-[4px]'
+      class: { base: 'w-[4px]' }
     },
     {
       orientation: 'vertical',
       size: 'md',
-      class: 'w-2'
+      class: { base: 'w-2' }
     },
     {
       orientation: 'vertical',
       size: 'lg',
-      class: 'w-[12px]'
+      class: { base: 'w-[12px]' }
     },
     // endregion ////
     // region animation ////

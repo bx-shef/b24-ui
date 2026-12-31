@@ -67,26 +67,26 @@ export default {
       'ai': { base: 'style-old-ai' }
     },
     size: {
-      sm: 'ui-counter-sm font-(--ui-font-weight-regular)',
-      md: 'ui-counter-md',
-      lg: 'ui-counter-lg'
+      sm: { base: 'ui-counter-sm font-(--ui-font-weight-regular)' },
+      md: { base: 'ui-counter-md' },
+      lg: { base: 'ui-counter-lg' }
     },
     position: {
-      'top-right': 'top-0 right-0',
-      'bottom-right': 'bottom-0 right-0',
-      'top-left': 'top-0 left-0',
-      'bottom-left': 'bottom-0 left-0'
+      'top-right': { base: 'top-0 right-0' },
+      'bottom-right': { base: 'bottom-0 right-0' },
+      'top-left': { base: 'top-0 left-0' },
+      'bottom-left': { base: 'bottom-0 left-0' }
     },
     inverted: {
-      true: '',
-      false: ''
+      true: { base: '' },
+      false: { base: '' }
     },
     inset: {
-      false: ''
+      false: { base: '' }
     },
     standalone: {
-      true: '',
-      false: 'absolute'
+      true: { base: '' },
+      false: { base: 'absolute' }
     },
     hideZero: {
       true: {
@@ -106,25 +106,25 @@ export default {
       position: 'top-right',
       inset: false,
       standalone: false,
-      class: '-translate-y-1/2 translate-x-1/2 transform'
+      class: { base: '-translate-y-1/2 translate-x-1/2 transform' }
     },
     {
       position: 'bottom-right',
       inset: false,
       standalone: false,
-      class: 'translate-y-1/2 translate-x-1/2 transform'
+      class: { base: 'translate-y-1/2 translate-x-1/2 transform' }
     },
     {
       position: 'top-left',
       inset: false,
       standalone: false,
-      class: '-translate-y-1/2 -translate-x-1/2 transform'
+      class: { base: '-translate-y-1/2 -translate-x-1/2 transform' }
     },
     {
       position: 'bottom-left',
       inset: false,
       standalone: false,
-      class: 'translate-y-1/2 -translate-x-1/2 transform'
+      class: { base: 'translate-y-1/2 -translate-x-1/2 transform' }
     },
     // inset ////
     {
@@ -132,28 +132,28 @@ export default {
       size: ['sm', 'md', 'lg'],
       inset: true,
       standalone: false,
-      class: '-translate-y-1/3 translate-x-1/3 transform'
+      class: { base: '-translate-y-1/3 translate-x-1/3 transform' }
     },
     {
       position: 'bottom-right',
       size: ['sm', 'md', 'lg'],
       inset: true,
       standalone: false,
-      class: 'translate-y-1/3 translate-x-1/3 transform'
+      class: { base: 'translate-y-1/3 translate-x-1/3 transform' }
     },
     {
       position: 'top-left',
       size: ['sm', 'md', 'lg'],
       inset: true,
       standalone: false,
-      class: '-translate-y-1/3 -translate-x-1/3 transform'
+      class: { base: '-translate-y-1/3 -translate-x-1/3 transform' }
     },
     {
       position: 'bottom-left',
       size: ['sm', 'md', 'lg'],
       inset: true,
       standalone: false,
-      class: 'translate-y-1/3 -translate-x-1/3 transform'
+      class: { base: 'translate-y-1/3 -translate-x-1/3 transform' }
     },
     // endregion ////
     // region color ////

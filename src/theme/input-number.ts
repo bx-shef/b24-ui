@@ -38,12 +38,12 @@ export default () => {
     variants: {
       ...fieldGroupVariantWithRoot,
       size: {
-        xss: 'px-2 h-[20px] gap-1 text-(length:--ui-font-size-4xs)/[normal]',
-        xs: 'px-2 h-[24px] gap-1 text-(length:--ui-font-size-xs)/[normal]',
-        sm: 'px-2.5 h-[28px] gap-1.5 text-(length:--ui-font-size-sm)/[normal]',
-        md: 'px-2.5 h-[34px] gap-1.5 text-(length:--ui-font-size-lg)/[normal]',
-        lg: 'px-3 h-[38px] gap-2 text-(length:--ui-font-size-lg)/[normal]',
-        xl: 'px-3 h-[46px] gap-2 text-(length:--ui-font-size-2xl)/[normal]'
+        xss: { base: 'px-2 h-[20px] gap-1 text-(length:--ui-font-size-4xs)/[normal]' },
+        xs: { base: 'px-2 h-[24px] gap-1 text-(length:--ui-font-size-xs)/[normal]' },
+        sm: { base: 'px-2.5 h-[28px] gap-1.5 text-(length:--ui-font-size-sm)/[normal]' },
+        md: { base: 'px-2.5 h-[34px] gap-1.5 text-(length:--ui-font-size-lg)/[normal]' },
+        lg: { base: 'px-3 h-[38px] gap-2 text-(length:--ui-font-size-lg)/[normal]' },
+        xl: { base: 'px-3 h-[46px] gap-2 text-(length:--ui-font-size-2xl)/[normal]' }
       },
       color: {
         'air-primary': { base: 'style-filled' },
@@ -88,16 +88,16 @@ export default () => {
         }
       },
       highlight: {
-        true: ''
+        true: { base: '' }
       },
       fixed: {
-        false: ''
+        false: { base: '' }
       },
       increment: {
-        false: ''
+        false: { base: '' }
       },
       decrement: {
-        false: ''
+        false: { base: '' }
       }
     },
     compoundVariants: [
@@ -379,52 +379,52 @@ export default () => {
         fieldGroup: ['horizontal', 'vertical'],
         size: ['xl', 'lg', 'md'],
         rounded: false,
-        class: 'rounded-(--ui-border-radius-md)'
+        class: { base: 'rounded-(--ui-border-radius-md)' }
       },
       {
         fieldGroup: ['horizontal', 'vertical'],
         size: 'sm',
         rounded: false,
-        class: 'rounded-(--ui-border-radius-sm)'
+        class: { base: 'rounded-(--ui-border-radius-sm)' }
       },
       {
         fieldGroup: ['horizontal', 'vertical'],
         size: 'xs',
         rounded: false,
-        class: 'rounded-(--ui-border-radius-xs)'
+        class: { base: 'rounded-(--ui-border-radius-xs)' }
       },
       {
         fieldGroup: ['horizontal', 'vertical'],
         size: 'xss',
         rounded: false,
-        class: 'rounded-[5px]'
+        class: { base: 'rounded-[5px]' }
       },
       // endregion ////
       // region fixed ////
       {
         fixed: false,
         size: 'xss',
-        class: 'md:text-(length:--ui-font-size-4xs)/[normal]'
+        class: { base: 'md:text-(length:--ui-font-size-4xs)/[normal]' }
       },
       {
         fixed: false,
         size: 'xs',
-        class: 'md:text-(length:--ui-font-size-xs)/[normal]'
+        class: { base: 'md:text-(length:--ui-font-size-xs)/[normal]' }
       },
       {
         fixed: false,
         size: 'sm',
-        class: 'md:text-(length:--ui-font-size-sm)/[normal]'
+        class: { base: 'md:text-(length:--ui-font-size-sm)/[normal]' }
       },
       {
         fixed: false,
         size: 'md',
-        class: 'md:text-(length:--ui-font-size-lg)/[normal]'
+        class: { base: 'md:text-(length:--ui-font-size-lg)/[normal]' }
       },
       {
         fixed: false,
         size: 'lg',
-        class: 'md:text-(length:--ui-font-size-lg)/[normal]'
+        class: { base: 'md:text-(length:--ui-font-size-lg)/[normal]' }
       }
       // endregion ////
     ],

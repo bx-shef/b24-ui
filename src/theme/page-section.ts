@@ -52,10 +52,10 @@ export default {
       }
     },
     description: {
-      true: ''
+      true: { base: '' }
     },
     body: {
-      true: ''
+      true: { base: '' }
     }
   },
   compoundVariants: [{

@@ -36,7 +36,7 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.kbd))
 </script>
 
 <template>
-  <B24Kbd :value="props.value" :class="b24ui({ class: [props.b24ui?.base, props.class] })">
+  <B24Kbd :value="props.value" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot />
   </B24Kbd>
 </template>

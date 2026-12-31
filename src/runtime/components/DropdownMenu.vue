@@ -14,7 +14,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type DropdownMenu = ComponentConfig<typeof theme, AppConfig, 'dropdownMenu'>
 
-export interface DropdownMenuItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'isAction'> {
+export interface DropdownMenuItem extends Omit<LinkProps, 'b24ui' | 'type' | 'raw' | 'custom' | 'isAction'> {
   label?: string
   description?: string
   /**

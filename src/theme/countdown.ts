@@ -53,7 +53,7 @@ export default {
       }
     },
     leading: {
-      true: ''
+      true: { base: '' }
     },
     useCircle: {
       true: {
@@ -66,27 +66,27 @@ export default {
     {
       size: 'xs',
       useCircle: true,
-      class: 'text-(length:--ui-font-size-7xs)/[normal] p-0.5'
+      class: { base: 'text-(length:--ui-font-size-7xs)/[normal] p-0.5' }
     },
     {
       size: 'sm',
       useCircle: true,
-      class: 'text-(length:--ui-font-size-6xs)/[normal] p-1.5'
+      class: { base: 'text-(length:--ui-font-size-6xs)/[normal] p-1.5' }
     },
     {
       size: 'md',
       useCircle: true,
-      class: 'text-(length:--ui-font-size-3xs)/[normal] p-1.5'
+      class: { base: 'text-(length:--ui-font-size-3xs)/[normal] p-1.5' }
     },
     {
       size: 'lg',
       useCircle: true,
-      class: 'text-(length:--ui-font-size-xs)/[normal] p-1.5 pb-2'
+      class: { base: 'text-(length:--ui-font-size-xs)/[normal] p-1.5 pb-2' }
     },
     {
       size: 'xl',
       useCircle: true,
-      class: 'text-(length:--ui-font-size-sm)/[normal] p-2 pb-2.5'
+      class: { base: 'text-(length:--ui-font-size-sm)/[normal] p-2 pb-2.5' }
     }
   ],
   defaultVariants: {

@@ -40,7 +40,7 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.steps))
 </script>
 
 <template>
-  <div :class="b24ui({ class: [props.b24ui?.base, props.class], level: props.level })">
+  <div :class="b24ui().base({ class: [props.b24ui?.base, props.class], level: props.level })">
     <slot />
   </div>
 </template>

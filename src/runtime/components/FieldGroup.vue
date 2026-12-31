@@ -68,7 +68,7 @@ provide(fieldGroupInjectionKey, computed(() => ({
     :as="props.as"
     :data-orientation="props.orientation"
     class="group/items is-field-group"
-    :class="b24ui({ orientation: props.orientation, class: [props.b24ui?.base, props.class] })"
+    :class="b24ui().base({ orientation: props.orientation, class: [props.b24ui?.base, props.class] })"
   >
     <slot />
   </Primitive>

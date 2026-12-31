@@ -67,7 +67,7 @@ export default {
       'air-tertiary': { base: 'style-outline-no-accent' }
     },
     to: {
-      true: 'border-dashed'
+      true: { base: 'border-dashed' }
     }
   },
   compoundVariants: [

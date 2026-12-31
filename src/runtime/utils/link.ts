@@ -24,7 +24,7 @@ const linkKeySet = new Set<string>(linkKeys)
  * Returns a plain snapshot, not a reactive proxy: callers needing reactivity
  * wrap it in `computed` (see `Button.vue`).
  */
-export function pickLinkProps(link: LinkProps & { [key: string]: any }) {
+export function pickLinkProps(link: Omit<LinkProps, 'b24ui'> & { [key: string]: any }) {
   const picked: Record<string, any> = {}
   for (const key of Object.keys(link)) {
     if (linkKeySet.has(key) || key.startsWith('aria-') || key.startsWith('data-')) {

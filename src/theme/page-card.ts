@@ -319,11 +319,11 @@ export default {
       true: { root: 'ring-2' }
     },
     highlightColor: {
-      'air-primary': '',
-      'air-primary-success': '',
-      'air-primary-alert': '',
-      'air-primary-copilot': '',
-      'air-primary-warning': ''
+      'air-primary': { base: '' },
+      'air-primary-success': { base: '' },
+      'air-primary-alert': { base: '' },
+      'air-primary-copilot': { base: '' },
+      'air-primary-warning': { base: '' }
     },
     spotlight: {
       true: {
@@ -335,11 +335,11 @@ export default {
       }
     },
     spotlightColor: {
-      'air-primary': '',
-      'air-primary-success': '',
-      'air-primary-alert': '',
-      'air-primary-copilot': '',
-      'air-primary-warning': ''
+      'air-primary': { base: '' },
+      'air-primary-success': { base: '' },
+      'air-primary-alert': { base: '' },
+      'air-primary-copilot': { base: '' },
+      'air-primary-warning': { base: '' }
     }
   },
   compoundVariants: [

@@ -76,7 +76,7 @@ export default {
       }
     },
     snapPoints: {
-      true: ''
+      true: { base: '' }
     }
   },
   compoundVariants: [

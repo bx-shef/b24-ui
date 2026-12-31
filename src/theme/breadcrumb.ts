@@ -47,7 +47,7 @@ export default {
       }
     },
     to: {
-      true: ''
+      true: { base: '' }
     },
     color: {
       'air-primary': { root: 'style-filled' },

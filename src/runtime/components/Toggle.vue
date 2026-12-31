@@ -98,7 +98,7 @@ function onUpdate(value: boolean) {
       :active-color="activeColor"
       :size="size"
       :active="pressed"
-      :class="b24ui({ class: props.class })"
+      :class="b24ui().base({ class: props.class })"
     >
       <template v-for="(_, slotName) in slots" #[slotName]="slotData">
         <slot :name="slotName" v-bind="slotData" />

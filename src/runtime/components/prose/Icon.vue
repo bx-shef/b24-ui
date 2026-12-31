@@ -34,5 +34,5 @@ const b24ui = computed(() => tv(theme, appConfig.b24ui?.prose?.icon))
 </script>
 
 <template>
-  <B24Icon :name="props.name" :class="b24ui({ class: [props.b24ui?.base, props.class] })" />
+  <B24Icon :name="props.name" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })" />
 </template>

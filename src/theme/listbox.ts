@@ -162,7 +162,7 @@ export default {
         root: 'cursor-not-allowed opacity-30'
       }
     },
-    highlight: { true: 'ring ring-inset ring-(--b24ui-border-color)' }
+    highlight: { true: { base: 'ring ring-inset ring-(--b24ui-border-color)' } }
   },
   defaultVariants: {
     color: 'air-primary',

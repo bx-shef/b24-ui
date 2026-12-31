@@ -97,7 +97,7 @@ export default {
       }
     },
     status: {
-      idle: '',
+      idle: { base: '' },
       uploading: {
         leading: 'has-data-[slot=image]:text-(--ui-color-design-plain-content)',
         // @memo: the loading icon is animated itself.

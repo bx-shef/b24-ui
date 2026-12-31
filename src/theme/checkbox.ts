@@ -127,7 +127,7 @@ export default {
       }
     },
     checked: {
-      true: ''
+      true: { base: '' }
     }
   },
   compoundVariants: [

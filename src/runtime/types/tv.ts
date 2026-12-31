@@ -236,6 +236,8 @@ export type TVConfig<T extends Record<string, any>> = {
   }
 } & {
   [P in keyof T]?: P extends 'prose' ? TVConfig<T[P]> : {
+    /** Legacy single-element themes accepted base alongside slots. */
+    base?: 'base' extends keyof T[P]['slots'] ? SlotClass : never
     compoundVariants?: TVCompoundVariants<WidenVariantsValues<T[P]['variants']>, T[P]['slots'], ClassValue>
   }
 }

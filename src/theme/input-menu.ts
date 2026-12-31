@@ -348,12 +348,12 @@ export default () => {
       {
         multiple: true,
         fieldGroup: 'horizontal',
-        class: { base: fieldGroupVariant.fieldGroup.horizontal }
+        class: { base: fieldGroupVariant.fieldGroup.horizontal.base }
       },
       {
         multiple: true,
         fieldGroup: 'vertical',
-        class: { base: fieldGroupVariant.fieldGroup.vertical }
+        class: { base: fieldGroupVariant.fieldGroup.vertical.base }
       },
       // endregion ////
       // from dropdown-menu
@@ -384,12 +384,12 @@ export default () => {
       {
         colorItem: 'default',
         active: false,
-        class: ''
+        class: { base: '' }
       },
       {
         colorItem: 'default',
         active: true,
-        class: ''
+        class: { base: '' }
       },
       // @deprecate This rule is deprecated and will be removed in version `3.0.0` ////
       {

@@ -86,8 +86,8 @@ export default {
       }
     },
     inverted: {
-      true: '',
-      false: ''
+      true: { base: '' },
+      false: { base: '' }
     }
   },
   compoundVariants: [

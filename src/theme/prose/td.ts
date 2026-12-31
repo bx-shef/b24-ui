@@ -16,9 +16,9 @@ export default {
   },
   variants: {
     align: {
-      left: 'text-start',
-      center: 'text-center',
-      right: 'text-end'
+      left: { base: 'text-start' },
+      center: { base: 'text-center' },
+      right: { base: 'text-end' }
     }
   },
   defaultVariants: {

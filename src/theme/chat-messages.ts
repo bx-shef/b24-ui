@@ -17,8 +17,8 @@ export default {
   },
   variants: {
     compact: {
-      true: '',
-      false: ''
+      true: { base: '' },
+      false: { base: '' }
     },
     footer: {
       true: {

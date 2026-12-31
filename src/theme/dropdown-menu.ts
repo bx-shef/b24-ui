@@ -157,12 +157,12 @@ export default {
     {
       color: 'default',
       active: false,
-      class: ''
+      class: { base: '' }
     },
     {
       color: 'default',
       active: true,
-      class: ''
+      class: { base: '' }
     },
     /* @deprecate This rule is deprecated and will be removed in version 3.0.0 */
     {

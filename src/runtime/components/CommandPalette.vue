@@ -19,7 +19,7 @@ import type { ComponentConfig } from '../types/tv'
 
 type CommandPalette = ComponentConfig<typeof theme, AppConfig, 'commandPalette'>
 
-export interface CommandPaletteItem extends Omit<LinkProps, 'type' | 'raw' | 'custom' | 'isAction'> {
+export interface CommandPaletteItem extends Omit<LinkProps, 'b24ui' | 'type' | 'raw' | 'custom' | 'isAction'> {
   prefix?: string
   label?: string
   suffix?: string

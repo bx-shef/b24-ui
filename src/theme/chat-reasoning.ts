@@ -32,7 +32,7 @@ export default {
       leading: {
         leadingIcon: 'group-hover:opacity-0'
       },
-      trailing: ''
+      trailing: { base: '' }
     },
     alone: {
       false: {
