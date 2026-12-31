@@ -325,7 +325,7 @@ function getDropdownItems(item: EditorToolbarDropdownItem) {
       ...$attrs
     }"
   >
-    <Primitive :as="props.as" role="toolbar" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
+    <Primitive :as="props.as" role="toolbar" :data-slot="(Component === 'template' ? $attrs['data-slot'] as string | undefined : undefined) ?? 'base'" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
       <template v-for="(group, groupIndex) in groups" :key="`group-${groupIndex}`">
         <div role="group" data-slot="group" :class="b24ui.group({ class: props.b24ui?.group })">
           <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
