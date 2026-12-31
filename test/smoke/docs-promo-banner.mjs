@@ -22,8 +22,9 @@ try {
     isMobile: true
   })
   await page.route('**/api/ai/status', route => route.fulfill({ json: { enabled: true } }))
+  await page.addInitScript(() => localStorage.setItem('banner-promo-modal-release', 'true'))
   await page.goto(new URL('/docs/components/button/', site).href)
-  const banner = page.locator('[data-banner-id="banner-promo-modal-release"]')
+  const banner = page.locator('[data-banner-id="banner-filter-release"]')
   const link = banner.getByRole('link', { name: 'Попробовать' })
   await link.waitFor()
   const header = page.locator('header').filter({ has: page.locator('[data-slot="toggle"]') }).first()
@@ -42,6 +43,7 @@ try {
   const version = header.getByText(/^v\d+\.\d+\.\d+/).first()
   for (const width of [320, 375, 390]) {
     await page.setViewportSize({ width, height: 640 })
+    assert.match(await title.textContent(), /Фильтр и поиск$/)
     assert.ok(await title.evaluate(el => el.scrollWidth <= el.clientWidth), 'Заголовок обрезан')
     const icon = await banner.locator('[data-slot="icon"]').boundingBox()
     const menu = await toggle.boundingBox()
@@ -66,7 +68,66 @@ try {
 
   const target = await link.boundingBox()
   await page.touchscreen.tap(target.x + target.width / 2, target.y + target.height / 2 - 21)
-  await page.waitForURL(new URL('/#promo-modal', site).href)
+  const waitForSection = selector => page.waitForFunction((selector) => {
+    const top = document.querySelector(selector)?.getBoundingClientRect().top
+    return top >= 0 && top < innerHeight
+  }, selector)
+  const filterUrl = new URL('/#filter', site).href
+  await page.waitForURL(filterUrl)
+  await waitForSection('#filter')
+  assert.equal(await page.locator('#filter a').getAttribute('href'), '/docs/components/filter/#demo')
+  const demo = page.locator('#filter')
+  await demo.getByText('Сделка 2', { exact: true }).waitFor()
+  assert.equal(await page.locator('h1').count(), 1)
+  assert.equal(await demo.locator('h1').count(), 0)
+  await demo.getByRole('heading', { level: 2, name: 'Фильтр и поиск' }).waitFor()
+  await demo.locator('[data-compact] button').tap()
+  await page.getByRole('button', { name: 'Найти', exact: true }).waitFor()
+  await page.keyboard.press('Escape')
+
+  await page.goto(new URL('/#promo-modal', site).href)
+  await waitForSection('#promo-modal')
+  await link.click()
+  await page.waitForURL(filterUrl)
+  await waitForSection('#filter')
+
+  await page.setViewportSize({ width: 1440, height: 980 })
+  await page.reload()
+  await waitForSection('#filter')
+  await demo.getByText('Сделка 2', { exact: true }).waitFor()
+  const frame = await demo.locator('.vsk-preview').boundingBox()
+  const table = await demo.locator('[data-crm]').boundingBox()
+  const heading = await page.locator('#filter h2').boundingBox()
+  const docs = await page.locator('#filter a').boundingBox()
+  assert.ok(Math.abs(heading.x - frame.x) <= 2)
+  assert.ok(Math.abs(docs.x + docs.width - frame.x - frame.width) <= 2)
+  const left = table.x - frame.x
+  const right = frame.x + frame.width - (table.x + table.width)
+  assert.ok(Math.abs(left - right) <= 2, 'Отступы таблицы слева и справа должны совпадать')
+
+  await demo.locator('tbody [data-stage="NEW"]').first().waitFor()
+  await demo.locator('a').focus()
+  await page.keyboard.press('Tab')
+  const source = demo.getByRole('combobox', { name: 'Раздел CRM' })
+  assert.ok(await source.evaluate(el => el === document.activeElement && el.matches(':focus-visible')),
+    'Tab со ссылки документации должен переводить видимый фокус на выбор раздела CRM')
+  await demo.getByPlaceholder('Фильтр и поиск').click()
+  await page.getByRole('button', { name: 'Выигранные сделки', exact: true }).click()
+  await page.getByRole('button', { name: 'Найти', exact: true }).click()
+  const checkWonDeals = async () => {
+    await demo.locator('tbody [data-stage="WON"]').first().waitFor()
+    await demo.locator('tbody [data-stage]:not([data-stage="WON"])').first().waitFor({ state: 'hidden' })
+    assert.ok(await demo.locator('tbody [data-stage="WON"]').count() > 0)
+  }
+  await checkWonDeals()
+  await page.reload()
+  await waitForSection('#filter')
+  await checkWonDeals()
+
+  await page.goto(new URL('/examples/filter-workspace-example/', site).href)
+  await page.locator('[data-crm] tbody [data-stage]').first().waitFor()
+  assert.equal(await page.locator('h1').count(), 1)
+  assert.equal(await page.getByRole('heading', { level: 1, name: 'Сделки' }).count(), 1)
 } finally {
   await browser.close()
 }
