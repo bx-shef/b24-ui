@@ -72,6 +72,7 @@ const { copy, copied } = useClipboard({ source: config, copiedDuring: 2000 })
             />
             <B24Button label="MCP-сервер" to="/docs/getting-started/ai/mcp/" color="air-tertiary" />
             <B24Button label="Навыки" to="/docs/getting-started/ai/skills/" color="air-tertiary" />
+            <B24Button label="UX-аудит с агентом" to="/docs/getting-started/ai/ux-audit/" color="air-tertiary" />
           </div>
         </div>
       </B24Card>
