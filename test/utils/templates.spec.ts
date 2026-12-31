@@ -174,3 +174,30 @@ describe('prefixedClasses', () => {
     expect(await cssTemplate!.getContents!({} as any)).not.toContain(':peer')
   })
 })
+
+describe('packaged Air themes', () => {
+  it.each(['nuxt', 'vue'])('links static themes and scans their package in %s', async (adapter) => {
+    const runtimeDir = join(process.cwd(), 'src/runtime')
+    const resolveRuntime = adapter === 'nuxt' ? () => runtimeDir : undefined
+    const templates = getTemplates({ prose: true } as ModuleOptions, undefined, resolveRuntime, adapter === 'vue' ? { runtimeDir } : undefined)
+    const contents = (name: string) => templates.find(t => t.filename === name)!.getContents!({} as any)
+    const css = await contents(CSS_TEMPLATE_FILENAME)
+    expect(css).toContain(`@source "${runtimeDir}/theme";`)
+    expect(css).toContain(`@source not "${runtimeDir}/theme/content";`)
+    expect(await contents('b24ui/button.ts')).toContain(`export { default } from "${runtimeDir}/theme/button"`)
+    expect(await contents('b24ui/prose/code.ts')).toContain('/theme/prose/code"')
+    expect(await contents('b24ui/input-menu.ts')).toContain('itemLeadingAvatar')
+    for (const template of templates.filter(t => t.filename?.startsWith('b24ui/'))) {
+      const code = await template.getContents!({} as any)
+      const path = code.match(/^export \{ default \} from "([^"]+)"/)?.[1]
+      if (path) expect(readFileSync(`${path}.ts`, 'utf8')).toContain('export default')
+    }
+  })
+
+  it.each([{ theme: { prefix: 'tw' } }, { theme: { unstyled: true } }, { theme: { defaultVariants: { size: 'lg' } } }, { experimental: { componentDetection: true } }])('retains the transformed theme for %o', async options => {
+    const templates = getTemplates(options as ModuleOptions, undefined, undefined, { runtimeDir: '/pkg/runtime' })
+    const contents = (name: string) => templates.find(t => t.filename === name)!.getContents!({} as any)
+    expect(await contents('b24ui/button.ts')).toContain('leadingAvatar')
+    expect(await contents(CSS_TEMPLATE_FILENAME)).not.toContain('/pkg/runtime/theme')
+  })
+})
