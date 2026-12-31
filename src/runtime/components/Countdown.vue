@@ -116,7 +116,7 @@ const _props = withDefaults(defineProps<CountdownProps>(), {
 const emits = defineEmits<CountdownEmits>()
 defineSlots<CountdownSlots>()
 
-const props = useComponentProps<CountdownProps>('countdown', _props)
+const props = useComponentProps<CountdownProps>('countdown', _props, theme)
 
 const { isLeading, leadingIconName } = useComponentIcons(
   computed(() => ({ ...props, loading: false }))

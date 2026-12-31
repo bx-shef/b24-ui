@@ -32,7 +32,7 @@ const _props = withDefaults(defineProps<SkeletonProps>(), {
   accent: 'default'
 })
 
-const props = useComponentProps('skeleton', _props)
+const props = useComponentProps('skeleton', _props, theme)
 
 const { t } = useLocale()
 const appConfig = useAppConfig() as Skeleton['AppConfig']

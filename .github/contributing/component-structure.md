@@ -62,7 +62,7 @@ const slots = defineSlots<ComponentNameSlots>()
 //    automatically, so reach for `props.b24ui?.<slot>` in the template.
 //    `theme.defaultVariants` is NOT in this chain — it only feeds `tv()`
 //    class resolution.
-const props = useComponentProps('componentName', _props)
+const props = useComponentProps('componentName', _props, theme)
 
 // 9. App config
 // 10. Computed UI - always computed for reactivity
@@ -124,7 +124,7 @@ const emits = defineEmits<CollapsibleEmits>()
 const slots = defineSlots<CollapsibleSlots>()
 
 // Theme-aware proxy. `props` deep-merges `b24ui` and resolves <B24Theme :props> defaults.
-const props = useComponentProps('collapsible', _props)
+const props = useComponentProps('collapsible', _props, theme)
 
 const appConfig = useAppConfig() as Collapsible['AppConfig']
 
@@ -431,7 +431,7 @@ Notes:
 
 | Pattern | Usage |
 |---|---|
-| `useComponentProps(name, _props)` | Theme-aware proxy — default for new components |
+| `useComponentProps(name, _props, theme)` | Theme-aware proxy — default for new components |
 | `useForwardProps(props, keys?, emits?)` (local) | Forward the listed Reka UI props/emits without filtering theme defaults |
 | `withDefaults` | Runtime default values |
 | `defineOptions({ inheritAttrs: false })` | When spreading `$attrs` to inner element |

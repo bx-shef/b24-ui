@@ -48,7 +48,7 @@ import B24Input from './Input.vue'
 import B24Button from './Button.vue'
 
 const _props = withDefaults(defineProps<ChatAskProps>(), { skippable: true })
-const props = useComponentProps('chatAsk', _props)
+const props = useComponentProps('chatAsk', _props, theme)
 const emit = defineEmits<ChatAskEmits>()
 const appConfig = useAppConfig() as ChatAsk['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys

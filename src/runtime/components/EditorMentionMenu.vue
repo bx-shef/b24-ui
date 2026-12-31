@@ -36,6 +36,7 @@ export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = Editor
 import { safeIcon } from '../utils'
 import { computed, h, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
 import { useAppConfig } from '#imports'
+import { useComponentProps } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
@@ -43,14 +44,16 @@ import B24Avatar from './Avatar.vue'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<EditorMentionMenuProps<T>>(), {
+const _props = withDefaults(defineProps<EditorMentionMenuProps<T>>(), {
   pluginKey: 'mentionMenu',
   char: '@'
 })
 
+const props = useComponentProps<EditorMentionMenuProps<T>>('editorMentionMenu', _props, theme)
 const appConfig = useAppConfig() as EditorMentionMenu['AppConfig']
 const { t } = useLocale()
 
+// eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorMentionMenu)({
   size: props.size
 }))

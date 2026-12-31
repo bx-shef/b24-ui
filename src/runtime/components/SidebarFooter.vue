@@ -40,7 +40,7 @@ const _props = withDefaults(defineProps<SidebarFooterProps>(), {
 
 defineSlots<SidebarFooterSlots>()
 
-const props = useComponentProps('sidebarFooter', _props)
+const props = useComponentProps('sidebarFooter', _props, theme)
 
 const appConfig = useAppConfig() as SidebarFooter['AppConfig']
 

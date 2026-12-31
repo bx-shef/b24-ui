@@ -33,7 +33,7 @@ import B24Input from './Input.vue'
 import B24Button from './Button.vue'
 
 const _props = withDefaults(defineProps<ChatFindBarProps>(), { open: undefined })
-const props = useComponentProps('chatFindBar', _props)
+const props = useComponentProps('chatFindBar', _props, theme)
 const emit = defineEmits<ChatFindBarEmits>()
 const appConfig = useAppConfig() as ChatFindBar['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys

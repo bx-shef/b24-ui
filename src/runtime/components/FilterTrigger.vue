@@ -43,7 +43,7 @@ import B24Badge from './Badge.vue'
 import B24Input from './Input.vue'
 
 const _props = withDefaults(defineProps<FilterTriggerProps>(), { searchable: true, label: 'Фильтр и поиск', clearLabel: 'Очистить фильтр', removeLabel: 'Удалить' })
-const props = useComponentProps('filterTrigger', _props)
+const props = useComponentProps('filterTrigger', _props, theme)
 const appConfig = useAppConfig() as FilterTrigger['AppConfig']
 const emit = defineEmits<FilterTriggerEmits>()
 const root = ref<HTMLElement>()

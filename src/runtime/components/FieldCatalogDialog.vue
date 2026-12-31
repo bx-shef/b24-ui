@@ -53,7 +53,7 @@ import B24Icon from './Icon.vue'
 import B24Input from './Input.vue'
 
 const _props = withDefaults(defineProps<FieldCatalogDialogProps>(), { searchable: true })
-const props = useComponentProps('fieldCatalogDialog', _props)
+const props = useComponentProps('fieldCatalogDialog', _props, theme)
 const open = defineModel<boolean>('open', { default: false })
 defineSlots<FieldCatalogDialogSlots>()
 const emit = defineEmits<FieldCatalogDialogEmits>()

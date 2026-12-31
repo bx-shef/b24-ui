@@ -36,7 +36,7 @@ import icons from '../dictionary/components'
 import { turnLabel } from '../utils/turnLabel'
 
 const _props = defineProps<ChatPendingProps>()
-const props = useComponentProps('chatPending', _props)
+const props = useComponentProps('chatPending', _props, theme)
 const emit = defineEmits<ChatPendingEmits>()
 defineSlots<ChatPendingSlots>()
 const { t, locale } = useLocale()

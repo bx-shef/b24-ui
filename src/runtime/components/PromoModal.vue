@@ -86,7 +86,7 @@ const _props = withDefaults(defineProps<PromoModalProps>(), {
 })
 const emits = defineEmits<PromoModalEmits>()
 const slots = defineSlots<PromoModalSlots>()
-const props = useComponentProps('promoModal', _props)
+const props = useComponentProps('promoModal', _props, theme)
 const appConfig = useAppConfig() as PromoModal['AppConfig']
 const { screen, isBitrixMobile } = useDevice()
 const gradientId = useId()

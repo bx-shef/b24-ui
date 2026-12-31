@@ -34,7 +34,7 @@ import { tv } from '../utils/tv'
 import B24CopyButton from './CopyButton.vue'
 
 const _props = defineProps<CopyBlockProps>()
-const props = useComponentProps('copyBlock', _props)
+const props = useComponentProps('copyBlock', _props, theme)
 const emit = defineEmits<CopyBlockEmits>()
 defineSlots<CopyBlockSlots>()
 const appConfig = useAppConfig() as CopyBlock['AppConfig']

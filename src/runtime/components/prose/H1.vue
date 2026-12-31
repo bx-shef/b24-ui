@@ -38,7 +38,7 @@ const _props = withDefaults(defineProps<ProseH1Props>(), {
 
 defineSlots<ProseH1Slots>()
 
-const props = useComponentProps('prose.h1', _props)
+const props = useComponentProps('prose.h1', _props, theme)
 
 const appConfig = useAppConfig() as ProseH1['AppConfig']
 const { headings } = useRuntimeConfig().public?.mdc || {}

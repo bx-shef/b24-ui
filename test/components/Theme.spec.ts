@@ -1,4 +1,5 @@
 import { describe, expect, test, vi } from 'vitest'
+import { useAppConfig } from '#imports'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import type { ThemeProps, ThemeSlots } from '../../src/runtime/components/Theme.vue'
 import Theme from '../../src/runtime/components/Theme.vue'
@@ -36,6 +37,51 @@ import type { ButtonProps } from '../../src/runtime/types'
 type CaseOptions = { props?: ThemeProps, slots?: ThemeSlots }
 
 describe('Theme', () => {
+  test('wildcard defaults preserve the Button palette and explicit sizes', async () => {
+    const wrapper = await mountSuspended({
+      components: { Theme, Button, Checkbox },
+      template: `
+        <Theme :props="{ '*': { color: 'air-primary-alert', size: 'lg' } }">
+          <Button label="Air" />
+          <Checkbox label="Large" />
+          <Checkbox label="Explicit" size="xs" />
+        </Theme>
+      `
+    })
+    expect(wrapper.get('button').classes()).not.toContain('--style-filled-alert')
+    expect(wrapper.html()).toContain('style-filled-alert')
+    expect(wrapper.findAll('[role="checkbox"]').map(el => el.classes().find(c => c.startsWith('size-')))).toEqual(['size-5', 'size-3'])
+  })
+
+  test('app defaults respect component, scope and explicit overrides', async () => {
+    const config = useAppConfig().b24ui as Record<string, any>
+    const saved = { defaults: config.defaultVariants, checkbox: config.checkbox }
+    try {
+      config.defaultVariants = { size: 'lg' }
+      const render = () => mountSuspended({
+        components: { Theme, Checkbox },
+        template: `<div>
+          <Checkbox label="App" />
+          <Theme :props="{ '*': { size: 'sm' } }"><Checkbox label="Scoped" /></Theme>
+        </div>`
+      })
+      const first = await render()
+      expect(first.findAll('[role="checkbox"]')[0]!.classes()).toContain('size-5')
+      expect(first.findAll('[role="checkbox"]')[1]!.classes()).toContain('size-3.5')
+      first.unmount()
+      config.checkbox = { defaultVariants: { size: 'xs' } }
+      const second = await render()
+      expect(second.findAll('[role="checkbox"]')).toHaveLength(2)
+      for (const el of second.findAll('[role="checkbox"]')) expect(el.classes()).toContain('size-3')
+      second.unmount()
+    } finally {
+      if (saved.defaults === undefined) delete config.defaultVariants
+      else config.defaultVariants = saved.defaults
+      if (saved.checkbox === undefined) delete config.checkbox
+      else config.checkbox = saved.checkbox
+    }
+  })
+
   test.each([false, true])('local and inner layout overrides beat outer defaults (array=%s)', async (array) => {
     const classes = (value: string) => array ? [value] : value
     const wrapper = await mountSuspended(Theme, {

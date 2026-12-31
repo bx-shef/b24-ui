@@ -33,7 +33,7 @@ const _props = withDefaults(defineProps<ProseH5Props>(), {
 
 defineSlots<ProseH5Slots>()
 
-const props = useComponentProps('prose.h5', _props)
+const props = useComponentProps('prose.h5', _props, theme)
 
 const appConfig = useAppConfig() as ProseH5['AppConfig']
 

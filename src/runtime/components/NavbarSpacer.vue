@@ -42,7 +42,7 @@ const _props = withDefaults(defineProps<NavbarSpacerProps>(), {
 
 defineSlots<NavbarSpacerSlots>()
 
-const props = useComponentProps('navbarSpacer', _props)
+const props = useComponentProps('navbarSpacer', _props, theme)
 
 const appConfig = useAppConfig() as NavbarSpacer['AppConfig']
 

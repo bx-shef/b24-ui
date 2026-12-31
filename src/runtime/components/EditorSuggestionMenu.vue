@@ -54,6 +54,7 @@ export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = 
 import { safeIcon } from '../utils'
 import { computed, h, inject, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
 import { useAppConfig } from '#imports'
+import { useComponentProps } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { createHandlers } from '../utils/editor'
@@ -61,16 +62,18 @@ import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
+const _props = withDefaults(defineProps<EditorSuggestionMenuProps<T>>(), {
   pluginKey: 'suggestionMenu',
   char: '/'
 })
 
+const props = useComponentProps<EditorSuggestionMenuProps<T>>('editorSuggestionMenu', _props, theme)
 const appConfig = useAppConfig() as EditorSuggestionMenu['AppConfig']
 const { t } = useLocale()
 
 const handlers = inject('editorHandlers', computed(() => createHandlers()))
 
+// eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorSuggestionMenu)({
   size: props.size
 }))

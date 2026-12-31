@@ -104,7 +104,7 @@ function handOut<T>(prop: string, value: T): T {
 /**
  * Resolve a component's props with the priority chain:
  *   explicit prop > nearest B24Theme > app.config.b24ui.<name>.defaultVariants
- *     > withDefaults
+ *     > scoped wildcard > app-wide defaults > withDefaults
  *
  * The returned proxy transparently reads from `props`, falling through to the
  * injected `ThemeContext` and `app.config.b24ui.<name>.defaultVariants` for
@@ -114,7 +114,7 @@ function handOut<T>(prop: string, value: T): T {
  * `b24ui` and `class` props are merged (explicit classes override theme classes)
  * instead of being replaced.
  */
-export function useComponentProps<T extends object>(name: string, props: T): T {
+export function useComponentProps<T extends object>(name: string, props: T, theme?: Record<string, any>): T {
   const vm = getCurrentInstance()
   const { defaults } = injectThemeContext()
   const appConfig = useAppConfig() as { b24ui?: Record<string, any> }
@@ -182,6 +182,17 @@ export function useComponentProps<T extends object>(name: string, props: T): T {
       const appConfigEntry = isNested ? get(appConfig.b24ui ?? {}, name) : appConfig.b24ui?.[name]
       const appConfigValue = appConfigEntry?.defaultVariants?.[prop]
       if (appConfigValue !== undefined && !isUnsafeValue(prop, appConfigValue)) return handOut(prop, appConfigValue)
+
+      // Only replace the standard Air defaults. A pinned component variant
+      // or a different local palette must survive an application-wide change.
+      if (prop === 'color' || prop === 'size') {
+        const canonical = prop === 'color' ? 'air-primary' : 'md'
+        if (theme?.defaultVariants?.[prop] === canonical) {
+          const value = defaults.value['*']?.[prop] ?? appConfig.b24ui?.defaultVariants?.[prop]
+          const choices = theme.variants?.[prop]
+          if (typeof value === 'string' && (!choices || Object.hasOwn(choices, value) || Object.hasOwn(appConfigEntry?.variants?.[prop] ?? {}, value))) return value
+        }
+      }
 
       // Only fall back to `raw` when `withDefaults` set an explicit default for
       // this prop. Otherwise Vue's runtime would auto-cast unset Boolean props

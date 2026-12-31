@@ -17,10 +17,7 @@ import type { ThemeDefaults } from '../../src/runtime/types/theme'
  *     and removing it from this list.
  */
 type NonProxyComponents
-  = | 'link'
-    | 'editorEmojiMenu'
-    | 'editorMentionMenu'
-    | 'editorSuggestionMenu'
+  = 'link'
 
 type Expected = Exclude<keyof typeof b24ui, NonProxyComponents>
 
@@ -29,7 +26,7 @@ type Expected = Exclude<keyof typeof b24ui, NonProxyComponents>
 // `vue-tsc --noEmit` in CI. The error message names the offending key
 // directly, e.g. `Type 'never' is not assignable to type '"button"'`.
 type MissingFromThemeDefaults = Exclude<Expected, keyof ThemeDefaults>
-type ExtraInThemeDefaults = Exclude<keyof ThemeDefaults, Expected>
+type ExtraInThemeDefaults = Exclude<keyof ThemeDefaults, Expected | '*'>
 
 describe('ThemeDefaults registry', () => {
   test('every themable `#build/b24ui` component has a ThemeDefaults entry', () => {

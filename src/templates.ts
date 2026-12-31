@@ -359,14 +359,15 @@ ${themeBlocks}`
     dependsOn: [],
     getContents: () => {
       return `import * as b24ui from '#build/b24ui'
-import type { TVConfig, TVMergeConfig, DeepRequired } from '#b24ui/types'
+import type { TVConfig, TVMergeConfig, ThemeDefaultVariants, DeepRequired } from '#b24ui/types'
 
 type AppConfigUI = {
   prefix?: string
+  defaultVariants?: ThemeDefaultVariants
   tv?: TVMergeConfig
 } & TVConfig<typeof b24ui>
 
-type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix'> & typeof b24ui
+type AppConfigRuntimeUI = DeepRequired<Pick<AppConfigUI, 'tv'>> & Pick<AppConfigUI, 'prefix' | 'defaultVariants'> & typeof b24ui
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {

@@ -97,7 +97,7 @@ const _props = withDefaults(defineProps<ToggleGroupProps<T>>(), {
 const emits = defineEmits<ToggleGroupEmits>()
 const slots = defineSlots<ToggleGroupSlots<T>>()
 
-const props = useComponentProps<ToggleGroupProps<T>>('toggleGroup', _props)
+const props = useComponentProps<ToggleGroupProps<T>>('toggleGroup', _props, theme)
 
 const appConfig = useAppConfig() as ToggleGroup['AppConfig']
 

@@ -83,7 +83,7 @@ import B24Popover from './Popover.vue'
 import FilterTrigger from './FilterTrigger.vue'
 
 const _props = withDefaults(defineProps<FilterPanelProps>(), { searchable: true, searchDelay: 500 })
-const props = useComponentProps('filterPanel', _props)
+const props = useComponentProps('filterPanel', _props, theme)
 const appConfig = useAppConfig() as FilterPanel['AppConfig']
 const slots = defineSlots<FilterPanelSlots>()
 const emit = defineEmits<FilterPanelEmits>()

@@ -77,7 +77,7 @@ const _props = withDefaults(defineProps<EmptyProps>(), {
 })
 const slots = defineSlots<EmptySlots>()
 
-const props = useComponentProps('empty', _props)
+const props = useComponentProps('empty', _props, theme)
 
 const appConfig = useAppConfig() as Empty['AppConfig']
 

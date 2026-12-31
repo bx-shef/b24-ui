@@ -46,7 +46,7 @@ const _props = withDefaults(defineProps<AdviceProps>(), {
 })
 const slots = defineSlots<AdviceSlots>()
 
-const props = useComponentProps('advice', _props)
+const props = useComponentProps('advice', _props, theme)
 
 const appConfig = useAppConfig() as Advice['AppConfig']
 

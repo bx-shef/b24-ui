@@ -50,7 +50,7 @@ const _props = withDefaults(defineProps<ToggleProps>(), {
 const emits = defineEmits<ToggleEmits>()
 const slots = defineSlots<ToggleSlots>()
 
-const props = useComponentProps('toggle', _props)
+const props = useComponentProps('toggle', _props, theme)
 
 const appConfig = useAppConfig() as Toggle['AppConfig']
 

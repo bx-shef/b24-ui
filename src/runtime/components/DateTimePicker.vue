@@ -175,7 +175,7 @@ const _props = withDefaults(defineProps<DateTimePickerProps>(), {
 const emits = defineEmits<DateTimePickerEmits>()
 defineSlots<DateTimePickerSlots>()
 
-const props = useComponentProps('dateTimePicker', _props)
+const props = useComponentProps('dateTimePicker', _props, theme)
 
 const appConfig = useAppConfig() as DateTimePicker['AppConfig']
 const { t, code } = useLocale()

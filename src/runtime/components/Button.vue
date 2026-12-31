@@ -126,7 +126,7 @@ const _props = withDefaults(defineProps<ButtonProps>(), {
 })
 const slots = defineSlots<ButtonSlots>()
 
-const props = useComponentProps('button', _props)
+const props = useComponentProps('button', _props, theme)
 
 const appConfig = useAppConfig() as Button['AppConfig']
 const { orientation, size: buttonSize, noSplit } = useFieldGroup<ButtonProps>(_props)

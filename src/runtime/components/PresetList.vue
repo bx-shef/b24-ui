@@ -45,7 +45,7 @@ import B24Input from './Input.vue'
 import B24Modal from './Modal.vue'
 
 const _props = defineProps<PresetListProps>()
-const props = useComponentProps('presetList', _props)
+const props = useComponentProps('presetList', _props, theme)
 const emit = defineEmits<PresetListEmits>()
 const mode = ref<'copy' | 'rename' | 'delete' | 'restore'>()
 const target = ref<FilterPreset>()

@@ -40,7 +40,7 @@ const _props = withDefaults(defineProps<SidebarHeadingProps>(), {
 
 defineSlots<SidebarHeadingSlots>()
 
-const props = useComponentProps('sidebarHeading', _props)
+const props = useComponentProps('sidebarHeading', _props, theme)
 
 const appConfig = useAppConfig() as SidebarHeading['AppConfig']
 

@@ -90,7 +90,7 @@ const _props = withDefaults(defineProps<DescriptionListProps<T>>(), {
 })
 const slots = defineSlots<DescriptionListSlots<T>>()
 
-const props = useComponentProps<DescriptionListProps<T>>('descriptionList', _props)
+const props = useComponentProps<DescriptionListProps<T>>('descriptionList', _props, theme)
 
 const appConfig = useAppConfig() as DescriptionList['AppConfig']
 

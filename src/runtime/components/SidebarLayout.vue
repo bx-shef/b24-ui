@@ -91,7 +91,7 @@ const _props = withDefaults(defineProps<SidebarLayoutProps>(), {
 
 const slots = defineSlots<SidebarLayoutSlots>()
 
-const props = useComponentProps('sidebarLayout', _props)
+const props = useComponentProps('sidebarLayout', _props, theme)
 
 const { t } = useLocale()
 const appConfig = useAppConfig() as SidebarLayout['AppConfig']

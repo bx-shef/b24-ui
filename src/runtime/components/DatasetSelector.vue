@@ -41,7 +41,7 @@ import B24Alert from './Alert.vue'
 import B24Button from './Button.vue'
 
 const _props = defineProps<DatasetSelectorProps>()
-const props = useComponentProps('datasetSelector', _props)
+const props = useComponentProps('datasetSelector', _props, theme)
 defineSlots<DatasetSelectorSlots>()
 const emit = defineEmits<DatasetSelectorEmits>()
 const appConfig = useAppConfig() as DatasetSelector['AppConfig']

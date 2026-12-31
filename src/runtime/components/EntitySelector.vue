@@ -39,7 +39,7 @@ import B24Avatar from './Avatar.vue'
 import icons from '../dictionary/components'
 
 const _props = withDefaults(defineProps<EntitySelectorProps>(), { debounce: 250, multiple: undefined })
-const props = useComponentProps('entitySelector', _props)
+const props = useComponentProps('entitySelector', _props, theme)
 const emit = defineEmits<EntitySelectorEmits>()
 const appConfig = useAppConfig() as EntitySelector['AppConfig']
 const ui = computed(() => tv(theme, appConfig.b24ui?.entitySelector)())

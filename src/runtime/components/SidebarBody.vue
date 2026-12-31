@@ -45,7 +45,7 @@ const _props = withDefaults(defineProps<SidebarBodyProps>(), {
 
 defineSlots<SidebarBodySlots>()
 
-const props = useComponentProps('sidebarBody', _props)
+const props = useComponentProps('sidebarBody', _props, theme)
 
 const appConfig = useAppConfig() as SidebarBody['AppConfig']
 

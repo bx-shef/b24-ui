@@ -40,7 +40,7 @@ const _props = withDefaults(defineProps<SidebarSpacerProps>(), {
 
 defineSlots<SidebarSpacerSlots>()
 
-const props = useComponentProps('sidebarSpacer', _props)
+const props = useComponentProps('sidebarSpacer', _props, theme)
 
 const appConfig = useAppConfig() as SidebarSpacer['AppConfig']
 

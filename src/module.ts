@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { join } from 'pathe'
 import type { HookResult, ModuleDependencies, Nuxt } from '@nuxt/schema'
-import type { ColorModeType, ColorModeTypeLight } from './runtime/types'
+import type { ColorModeType, ColorModeTypeLight, ThemeDefaultVariants } from './runtime/types'
 import { defu } from 'defu'
 import { icons as bx24 } from '@bxshefby/icons-json'
 import { createResolver, defineNuxtModule, useNuxt, addComponentsDir, addImports, addImportsDir, addPlugin, addTemplate, addPluginTemplate, findPath, hasNuxtModule, logger, resolvePath, tryResolveModule, directoryToURL, getLayerDirectories } from '@nuxt/kit'
@@ -18,9 +18,6 @@ import { getBundledIcons } from './utils/dictionary-icons'
 import { name, version } from '../package.json'
 
 export type * from './runtime/types'
-
-type Color = 'air-primary' | 'air-secondary' | 'air-tertiary' | 'air-primary-success' | 'air-primary-warning' | 'air-primary-alert' | 'air-primary-copilot' | 'air-secondary-accent' | 'air-secondary-accent-1' | (string & {})
-type Size = 'xss' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | (string & {})
 
 export interface ModuleOptions {
   /**
@@ -61,19 +58,7 @@ export interface ModuleOptions {
      * The default variants to use for components
      * @see https://bitrix24.github.io/b24ui/docs/getting-started/installation/nuxt/#themedefaultvariants
      */
-    defaultVariants?: {
-      /**
-       * The default color variant to use for components
-       * @defaultValue `'primary'`
-       */
-      color?: Color
-
-      /**
-       * The default size variant to use for components
-       * @defaultValue `'md'`
-       */
-      size?: Size
-    }
+    defaultVariants?: ThemeDefaultVariants
 
     /**
      * Prefix for Tailwind CSS utility classes

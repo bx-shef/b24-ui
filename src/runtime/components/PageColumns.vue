@@ -33,7 +33,7 @@ import { flattenSlot } from '../utils/vnode'
 const _props = defineProps<PageColumnsProps>()
 const slots = defineSlots<PageColumnsSlots>()
 
-const props = useComponentProps('pageColumns', _props)
+const props = useComponentProps('pageColumns', _props, theme)
 
 const appConfig = useAppConfig() as PageColumns['AppConfig']
 

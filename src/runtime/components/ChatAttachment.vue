@@ -109,7 +109,7 @@ const _props = withDefaults(defineProps<ChatAttachmentProps>(), {
 })
 const emits = defineEmits<ChatAttachmentEmits>()
 
-const props = useComponentProps('chatAttachment', _props)
+const props = useComponentProps('chatAttachment', _props, theme)
 
 const { t } = useLocale()
 const appConfig = useAppConfig() as ChatAttachment['AppConfig']

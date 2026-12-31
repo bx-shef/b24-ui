@@ -46,7 +46,7 @@ import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
 const _props = defineProps<ChatApprovalProps>()
-const props = useComponentProps('chatApproval', _props)
+const props = useComponentProps('chatApproval', _props, theme)
 const emit = defineEmits<ChatApprovalEmits>()
 const appConfig = useAppConfig() as ChatApproval['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys

@@ -158,7 +158,7 @@ const _props = withDefaults(defineProps<PageCardGroupProps>(), {
 const emits = defineEmits<PageCardGroupEmits>()
 const slots = defineSlots<PageCardGroupSlots>()
 
-const props = useComponentProps<PageCardGroupProps>('pageCardGroup', _props)
+const props = useComponentProps<PageCardGroupProps>('pageCardGroup', _props, theme)
 
 const appConfig = useAppConfig() as PageCardGroup['AppConfig']
 

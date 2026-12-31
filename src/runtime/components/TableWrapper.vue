@@ -69,7 +69,7 @@ const _props = withDefaults(defineProps<TableWrapperProps>(), {
   scrollbarThin: true
 })
 
-const props = useComponentProps('tableWrapper', _props)
+const props = useComponentProps('tableWrapper', _props, theme)
 
 const appConfig = useAppConfig() as TableWrapper['AppConfig']
 

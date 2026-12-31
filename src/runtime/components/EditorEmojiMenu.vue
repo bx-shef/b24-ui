@@ -30,21 +30,24 @@ export interface EditorEmojiMenuProps<T extends EditorEmojiMenuItem = EditorEmoj
 <script setup lang="ts" generic="T extends EditorEmojiMenuItem">
 import { computed, h, onMounted, onBeforeUnmount, nextTick, toRef } from 'vue'
 import { useAppConfig } from '#imports'
+import { useComponentProps } from '../composables/useComponentProps'
 import { useEditorMenu } from '../composables/useEditorMenu'
 import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
+const _props = withDefaults(defineProps<EditorEmojiMenuProps<T>>(), {
   pluginKey: 'emojiMenu',
   char: ':',
   filterFields: () => ['name', 'shortcodes', 'tags']
 })
 
+const props = useComponentProps<EditorEmojiMenuProps<T>>('editorEmojiMenu', _props, theme)
 const appConfig = useAppConfig() as EditorEmojiMenu['AppConfig']
 const { t } = useLocale()
 
+// eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(theme, appConfig.b24ui?.editorEmojiMenu)({
   size: props.size
 }))

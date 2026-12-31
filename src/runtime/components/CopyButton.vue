@@ -34,7 +34,7 @@ import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
 const _props = defineProps<CopyButtonProps>()
-const props = useComponentProps('copyButton', _props)
+const props = useComponentProps('copyButton', _props, theme)
 const emit = defineEmits<CopyButtonEmits>()
 const appConfig = useAppConfig() as CopyButton['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys

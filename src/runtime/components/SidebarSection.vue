@@ -40,7 +40,7 @@ const _props = withDefaults(defineProps<SidebarSectionProps>(), {
 
 defineSlots<SidebarSectionSlots>()
 
-const props = useComponentProps('sidebarSection', _props)
+const props = useComponentProps('sidebarSection', _props, theme)
 
 const appConfig = useAppConfig() as SidebarSection['AppConfig']
 

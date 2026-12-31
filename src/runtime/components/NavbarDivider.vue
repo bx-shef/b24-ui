@@ -42,7 +42,7 @@ const _props = withDefaults(defineProps<NavbarDividerProps>(), {
 
 defineSlots<NavbarDividerSlots>()
 
-const props = useComponentProps('navbarDivider', _props)
+const props = useComponentProps('navbarDivider', _props, theme)
 
 const appConfig = useAppConfig() as NavbarDivider['AppConfig']
 

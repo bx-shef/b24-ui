@@ -47,7 +47,7 @@ import { tv } from '../utils/tv'
 const _props = defineProps<StatProps>()
 const slots = defineSlots<StatSlots>()
 
-const props = useComponentProps('stat', _props)
+const props = useComponentProps('stat', _props, theme)
 
 const appConfig = useAppConfig() as Stat['AppConfig']
 

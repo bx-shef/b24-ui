@@ -67,7 +67,7 @@ defineOptions({ inheritAttrs: false })
 
 const modelValue = defineModel<T>()
 
-const props = useComponentProps<RangeProps>('range', _props)
+const props = useComponentProps<RangeProps>('range', _props, theme)
 
 const { t } = useLocale()
 const appConfig = useAppConfig() as Range['AppConfig']

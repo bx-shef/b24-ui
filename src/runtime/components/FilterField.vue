@@ -53,7 +53,7 @@ import B24DropdownMenu from './DropdownMenu.vue'
 import icons from '../dictionary/components'
 
 const _props = withDefaults(defineProps<FilterFieldProps>(), { locale: 'ru-RU', timezone: 'UTC' })
-const props = useComponentProps('filterField', _props)
+const props = useComponentProps('filterField', _props, theme)
 defineSlots<FilterFieldSlots>()
 const emit = defineEmits<FilterFieldEmits>()
 const appConfig = useAppConfig() as FilterField['AppConfig']

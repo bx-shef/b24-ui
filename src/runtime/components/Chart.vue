@@ -181,7 +181,7 @@ const _props = withDefaults(defineProps<ChartProps<T>>(), {
 const emits = defineEmits<ChartEmits>()
 const slots = defineSlots<ChartSlots>()
 
-const props = useComponentProps<ChartProps<T>>('chart', _props)
+const props = useComponentProps<ChartProps<T>>('chart', _props, theme)
 
 const { dir, code } = useLocale()
 const appConfig = useAppConfig() as Chart['AppConfig']

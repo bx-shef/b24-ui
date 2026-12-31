@@ -62,7 +62,7 @@ import { tv } from '../utils/tv'
 const _props = defineProps<BarListProps>()
 defineSlots<BarListSlots>()
 
-const props = useComponentProps('barList', _props)
+const props = useComponentProps('barList', _props, theme)
 
 const appConfig = useAppConfig() as BarList['AppConfig']
 

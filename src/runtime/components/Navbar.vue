@@ -42,7 +42,7 @@ const _props = withDefaults(defineProps<NavbarProps>(), {
 
 defineSlots<NavbarSlots>()
 
-const props = useComponentProps('navbar', _props)
+const props = useComponentProps('navbar', _props, theme)
 
 const appConfig = useAppConfig() as Navbar['AppConfig']
 

@@ -32,7 +32,7 @@ import { useComponentProps } from '../composables/useComponentProps'
 const _props = defineProps<DashboardResizeHandleProps>()
 defineSlots<DashboardResizeHandleSlots>()
 
-const props = useComponentProps('dashboardResizeHandle', _props)
+const props = useComponentProps('dashboardResizeHandle', _props, theme)
 
 const appConfig = useAppConfig() as DashboardResizeHandle['AppConfig']
 
