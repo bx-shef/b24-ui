@@ -28,8 +28,10 @@ function aliasLevel(config: Config): Config {
   return result
 }
 
-// Resolve both names against the same Air defaults before tv compiles
-// replacers. Each nested scope can still replace the previous scope.
+/**
+ * Resolve filter and input against the same Air defaults before tv compiles
+ * replacers. Each nested scope can still replace the previous scope.
+ */
 export function filterTheme(config?: Config) {
   if (!config) return null
   const result = aliasLevel(config)
