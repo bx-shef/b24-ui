@@ -27,6 +27,20 @@ export default defineMcpTool({
       check,
       status: failed?.includes(i + 1) ? 'failed' : passed?.includes(i + 1) ? 'passed' : 'untested'
     }))
-    return { ...uiMeta(), checks }
+    if (pattern !== 'sidepanel' && pattern !== 'company') return { ...uiMeta(), checks }
+
+    // Report outstanding checks only. The caller owns the browser and all measurements.
+    const outstanding = checks.filter(item => item.status !== 'passed')
+    const followUp = outstanding.map(({ number, status, check }) => ({
+      number,
+      action: status === 'untested' ? 'measure' : 'repair-and-recheck',
+      check
+    }))
+    return {
+      ...uiMeta(),
+      checks,
+      followUp,
+      guidance: 'Только аудит — без правок. При разрешённой правке повторите замеры на обоих размерах и все способы закрытия. Для формы в панели сверьте и company, и sidepanel. Не передавайте локальные данные.'
+    }
   }
 })

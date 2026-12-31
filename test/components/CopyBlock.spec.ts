@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { h } from 'vue'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -11,7 +11,15 @@ registerBuiltInIcons()
 
 describe('CopyBlock', () => {
   const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  const command = Object.getOwnPropertyDescriptor(document, 'execCommand')
+  const exec = vi.fn<() => boolean>()
+  beforeEach(() => {
+    exec.mockReset().mockReturnValue(false)
+    Object.defineProperty(document, 'execCommand', { configurable: true, value: exec })
+  })
   afterEach(() => {
+    if (command) Object.defineProperty(document, 'execCommand', command)
+    else Reflect.deleteProperty(document, 'execCommand')
     if (original) Object.defineProperty(navigator, 'clipboard', original)
     else delete (navigator as { clipboard?: unknown }).clipboard
   })
@@ -49,5 +57,31 @@ describe('CopyBlock', () => {
     await flushPromises()
     expect(writeText).toHaveBeenCalledWith('const a = 1')
     expect(wrapper.emitted('error')).toEqual([['failed']])
+  })
+
+  it('cancels a pending fallback when streaming resumes and copies the final block once', async () => {
+    let deny!: () => void
+    const writeText = vi.fn(() => new Promise<void>((_, reject) => {
+      deny = reject
+    }))
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    exec.mockReturnValue(true)
+    const wrapper = await mountSuspended(CopyBlock, { props: { text: 'First' } })
+    const button = wrapper.get('button')
+    await button.trigger('click')
+    await wrapper.setProps({ streaming: true })
+    deny()
+    await flushPromises()
+    await button.trigger('click')
+    expect(writeText).toHaveBeenCalledOnce()
+    expect(exec).not.toHaveBeenCalled()
+    await wrapper.setProps({ streaming: false, text: 'Final' })
+    await button.trigger('click')
+    deny()
+    await flushPromises()
+    expect(writeText).toHaveBeenLastCalledWith('Final')
+    expect(exec).toHaveBeenCalledExactlyOnceWith('copy')
+    expect(wrapper.emitted('copied')).toHaveLength(1)
+    expect(wrapper.emitted('error')).toBeUndefined()
   })
 })

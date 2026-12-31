@@ -136,7 +136,7 @@ class: '!p-0 !justify-start'
 :placeholder{class="ms-2 h-96"}
 ::
 
-Значения по умолчанию зависят от единицы группы :badge{label="Soon" class="align-text-top"}:
+Значения по умолчанию зависят от единицы группы :badge{label="2.21+" class="align-text-top"}:
 
 | `unit` | `min-size` | `max-size` | `default-size` | `collapsed-size` |
 |---|---|---|---|---|

@@ -140,7 +140,7 @@ class: '!p-0 !justify-start'
 ::
 
 ::tip{to="/docs/components/dashboard-group/#props"}
-Размеры считаются в единице пропса `unit` компонента `DashboardGroup`: `px` (по умолчанию), `rem` или `%`. `min-size` по умолчанию — `200` (px), `12.5` (rem), `15` (%) :badge{label="Soon" class="align-text-top"}; `max-size` без ограничения, кроме `%` — там `100`.
+Размеры считаются в единице пропса `unit` компонента `DashboardGroup`: `px` (по умолчанию), `rem` или `%`. `min-size` по умолчанию — `200` (px), `12.5` (rem), `15` (%) :badge{label="2.21+" class="align-text-top"}; `max-size` без ограничения, кроме `%` — там `100`.
 ::
 
 ## API
