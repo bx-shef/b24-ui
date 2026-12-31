@@ -110,7 +110,7 @@ export default {
     },
     required: {
       true: {
-        label: 'after:content-[\'*\'] after:ms-0.5 after:text-(--ui-color-accent-main-alert)'
+        label: `after:content-['*'] after:ms-0.5 after:text-(--ui-color-accent-main-alert)`
       }
     },
     disabled: {

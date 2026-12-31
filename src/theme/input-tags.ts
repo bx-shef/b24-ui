@@ -194,8 +194,14 @@ export default () => {
   }, { ...input, variants: { ...input.variants, ...fieldGroupVariant } })
 }
 
+// Tailwind must see the complete utility, including its parent-focus variant.
+const parentFocus: Record<string, string> = {
+  'focus-visible:ring-1': 'has-focus-visible:ring-1',
+  'focus-visible:ring-inset': 'has-focus-visible:ring-inset',
+  'focus-visible:ring-(--b24ui-border-color)': 'has-focus-visible:ring-(--b24ui-border-color)',
+  'focus-visible:border-(--b24ui-border-color)': 'has-focus-visible:border-(--b24ui-border-color)'
+}
+
 function replaceFocus(str: string): string {
-  return str
-    .replace(/focus:/g, 'has-focus:')
-    .replace(/focus-visible:/g, 'has-focus-visible:')
+  return str.split(' ').map(cls => parentFocus[cls] ?? cls).join(' ')
 }

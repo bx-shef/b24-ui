@@ -21,7 +21,7 @@ export const fieldGroupVariant = {
   },
   noSplit: {
     false: { base: [
-      'group-[.is-field-group]/items:not-only:not-first:after:content-[\'\'] group-[.is-field-group]/items:not-only:not-first:after:absolute',
+      `group-[.is-field-group]/items:not-only:not-first:after:content-[''] group-[.is-field-group]/items:not-only:not-first:after:absolute`,
       'group-[.is-field-group]/items:not-only:not-first:after:top-[7px] group-[.is-field-group]/items:not-only:not-first:after:bottom-[6px] group-[.is-field-group]/items:not-only:not-first:after:left-0 group-[.is-field-group]/items:not-only:not-first:after:w-px',
       'group-[.is-field-group]/items:not-only:not-first:after:bg-current/30'
     ].join(' ') }
@@ -51,7 +51,7 @@ export const fieldGroupVariantWithRoot = {
   },
   noSplit: {
     false: { base: [
-      'group-not-only:not-first:after:content-[\'\'] group-not-only:not-first:after:absolute',
+      `group-not-only:not-first:after:content-[''] group-not-only:not-first:after:absolute`,
       'group-not-only:not-first:after:top-[7px] group-not-only:not-first:after:bottom-[6px] group-not-only:not-first:after:left-0 group-not-only:not-first:after:w-px',
       'group-not-only:not-first:after:bg-current/30'
     ].join(' ') }

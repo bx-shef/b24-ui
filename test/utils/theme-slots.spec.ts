@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import type { TVConfig } from '../../src/runtime/types/tv'
 import { layoutTheme } from '../../src/runtime/utils/layoutTheme'
@@ -88,5 +91,63 @@ describe('Air child props', () => {
     expect(ui.leadingAvatarSize()).toBe('lg')
     expect(ui.leadingAvatarSize({ class: ['sm'] })).toBe('sm')
     expect(ui.fileSize()).toBe('flex text-xs')
+  })
+})
+
+const themes = [components, prose, content].flatMap(group => Object.entries(group).map(([name, factory]) => {
+  const theme = typeof factory === 'function' ? factory({ theme: {} } as any) : factory
+  return [name, theme as Record<string, any>] as const
+}))
+const themeDir = join(process.cwd(), 'src/theme')
+// The published JavaScript, comments stripped, which is what Tailwind scans:
+// a class that only appears in a comment is not spelled out
+const source = readdirSync(themeDir, { recursive: true, encoding: 'utf8' })
+  .filter(file => file.endsWith('.ts'))
+  .map(file => ts.transpileModule(readFileSync(join(themeDir, file), 'utf8'), {
+    compilerOptions: { removeComments: true, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext }
+  }).outputText)
+  .join('\n')
+
+const BOUNDARY = /[\s'"`]/
+
+function classesOf(value: unknown): string[] {
+  if (typeof value === 'string') {
+    return value.split(/\s+/).filter(Boolean)
+  }
+  if (Array.isArray(value)) {
+    return value.flatMap(classesOf)
+  }
+  if (value && typeof value === 'object') {
+    return Object.values(value).flatMap(classesOf)
+  }
+  return []
+}
+
+// Written out whole, between quotes or spaces, the way Tailwind's scanner reads it
+function spelledOut(cls: string) {
+  for (let index = source.indexOf(cls); index !== -1; index = source.indexOf(cls, index + 1)) {
+    const before = source[index - 1]
+    const after = source[index + cls.length]
+    if ((!before || BOUNDARY.test(before)) && (!after || BOUNDARY.test(after))) {
+      return true
+    }
+  }
+  return false
+}
+
+/**
+ * Tailwind generates the theme CSS by scanning `src/theme`, so a class a theme
+ * only builds at runtime, from a template literal, a helper or an escaped
+ * quote, gets no CSS. Write it out as a literal instead.
+ */
+describe('theme classes', () => {
+  it.each(themes)('%s spells out every class it resolves to', (_, resolved) => {
+    const classes = [
+      ...classesOf(resolved.slots),
+      ...classesOf(resolved.variants),
+      ...[resolved.compoundVariants ?? []].flat(Infinity).flatMap(compound => classesOf((compound as Record<string, unknown>)?.class))
+    ]
+
+    expect([...new Set(classes)].filter(cls => !spelledOut(cls))).toEqual([])
   })
 })
