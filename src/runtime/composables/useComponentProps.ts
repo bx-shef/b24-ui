@@ -3,6 +3,7 @@ import { computed, effectScope, getCurrentInstance } from 'vue'
 import { createContext } from 'reka-ui'
 import { useAppConfig } from '#imports'
 import { get, isIconName, isUnsafeAs, isUnsafeIcon } from '../utils'
+import { warnUndetected } from '../utils/detectionWarning'
 import { themeLevels } from '../utils/themeLevels'
 import { mergeSlots } from '../utils/layoutTheme'
 import { unstyledTheme } from '../utils/unstyled'
@@ -66,21 +67,6 @@ export function useThemeConfig() {
  * reading half is `injectThemeContext`.
  */
 export { provideThemeContext }
-
-const checked = new Set<string>()
-
-function warnUndetected(name: string) {
-  if (checked.has(name) || !document.defaultView) return
-  checked.add(name)
-  // Allow the watcher to refresh CSS before reporting a new component.
-  const root = document.documentElement
-  document.defaultView.setTimeout(() => {
-    if (!root.isConnected || !root.ownerDocument.defaultView) return
-    const names = root.ownerDocument.defaultView.getComputedStyle(root).getPropertyValue('--b24ui-detected').trim()
-    if (!names || names.split(/\s+/).includes(name)) return
-    console.warn(`[Bitrix24 UI] Add dynamically resolved components to componentDetection: ['${name[0]!.toUpperCase() + name.slice(1)}']`)
-  }, 1000)
-}
 
 const propNameCache = new Map<string, [string, string]>()
 
