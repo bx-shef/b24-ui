@@ -68,9 +68,10 @@ export function getTailwindPrefix(css: string): string | null | undefined {
 type TailwindImport = { path: string, prefix: string | null, layer?: string }
 
 // Bound work for recursive imports, including cycles through symlinks.
+type Detected = TailwindImport & { whole: boolean }
 type Scan = { active: Set<string>, remaining: number, bytes: number }
 
-async function readTailwindImport(path: string, scan: Scan): Promise<TailwindImport | undefined> {
+async function readTailwindImport(path: string, scan: Scan): Promise<Detected | undefined> {
   if (--scan.remaining < 0) return
   const canonical = await realpath(path).catch(() => undefined)
   if (!canonical || scan.active.has(canonical)) return
@@ -81,19 +82,21 @@ async function readTailwindImport(path: string, scan: Scan): Promise<TailwindImp
   if (css === undefined) return
 
   scan.active.add(canonical)
-  let result: TailwindImport | undefined
+  let result: Detected | undefined
   for (const { specifier, prefix, layer } of stylesheets(css)) {
-    let current: TailwindImport
+    let current: Detected
     if (THEME.test(specifier)) {
-      current = { path, prefix: prefix ?? null, layer: specifier.startsWith('tailwindcss/theme') ? undefined : layer }
+      const whole = !specifier.startsWith('tailwindcss/theme')
+      current = { path, whole, prefix: prefix ?? null, layer: whole ? layer : undefined }
     } else {
       if (!/^\.{1,2}\/.*\.css$/i.test(specifier) || scan.remaining <= 0) continue
       const nested = await readTailwindImport(resolve(dirname(path), specifier), scan)
       if (!nested) continue
       current = {
         path: nested.path,
+        whole: nested.whole,
         prefix: nested.prefix ?? prefix ?? null,
-        layer: [layer, nested.layer].filter(Boolean).join('.') || undefined
+        layer: nested.whole ? [layer, nested.layer].filter(Boolean).join('.') || undefined : undefined
       }
     }
     // Tailwind retains the last explicit prefix across imports.
@@ -107,6 +110,6 @@ async function readTailwindImport(path: string, scan: Scan): Promise<TailwindImp
 export async function findTailwindPrefix(paths: string[]): Promise<TailwindImport | undefined> {
   for (const path of paths) {
     const found = await readTailwindImport(path, { active: new Set(), remaining: 256, bytes: 16 * 1024 * 1024 })
-    if (found) return found
+    if (found) return { path: found.path, prefix: found.prefix, layer: found.layer }
   }
 }

@@ -62,6 +62,12 @@ describe('findTailwindPrefix', () => {
     expect(await findTailwindPrefix([entry])).toEqual({ path: nested, prefix: 'two', layer: 'app.inner' })
   })
 
+  it('does not place icons in the layer wrapping theme tokens alone', async () => {
+    file('tokens.css', '@import "tailwindcss/theme.css" prefix(tw);')
+    const entry = file('split.css', '@import "./tokens.css" layer(tokens); @import "tailwindcss/utilities.css" layer(utilities);')
+    expect(await findTailwindPrefix([entry])).toMatchObject({ prefix: 'tw', layer: undefined })
+  })
+
   it('does not follow non-CSS files', async () => {
     file('secret.txt', '@import "tailwindcss" prefix(skip);')
     expect(await findTailwindPrefix([file('skip-entry.css', '@import "./secret.txt";')])).toBeUndefined()
