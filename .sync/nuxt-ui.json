@@ -5106,14 +5106,14 @@
       "summary": "feat(Tabs): заливка pill не применяется в Air"
     },
     "91f0e19e3cf0ca15ff1c486f195b1d1f3d2e56e7": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 898,
+      "b24ui_sha": "36dcb30530423b21bd135f6143f45f6e0003fbb2",
       "decision": "port",
       "summary": "feat(Toaster): плавная стопка с тремя видимыми уведомлениями"
     },
     "3800964759035aa444c373e34ed351f889cf8322": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 898,
+      "b24ui_sha": "36dcb30530423b21bd135f6143f45f6e0003fbb2",
       "decision": "no-op",
       "summary": "fix: согласование шаблонов после v4"
     }
