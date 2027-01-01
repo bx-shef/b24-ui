@@ -10,7 +10,7 @@ exports[`Card > renders with as correctly 1`] = `
 
 exports[`Card > renders with as object correctly 1`] = `
 "<section data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">
     <h3 data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title</h3>
     <!--v-if-->
   </div>
@@ -38,14 +38,14 @@ exports[`Card > renders with class correctly 1`] = `
 exports[`Card > renders with default slot correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
   <!--v-if-->
-  <div data-slot="body" class="p-xl sm:px-lg2 sm:py-md">Default slot</div>
+  <div data-slot="body" class="p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">Default slot</div>
   <!--v-if-->
 </div>"
 `;
 
 exports[`Card > renders with description correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">
     <!--v-if-->
     <div data-slot="description" class="mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
   </div>
@@ -56,7 +56,7 @@ exports[`Card > renders with description correctly 1`] = `
 
 exports[`Card > renders with description slot correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">
     <!--v-if-->
     <div data-slot="description" class="mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description slot</div>
   </div>
@@ -69,13 +69,13 @@ exports[`Card > renders with footer slot correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
   <!--v-if-->
   <!--v-if-->
-  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">Footer slot</div>
+  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">Footer slot</div>
 </div>"
 `;
 
 exports[`Card > renders with header slot correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">Header slot</div>
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">Header slot</div>
   <!--v-if-->
   <!--v-if-->
 </div>"
@@ -83,51 +83,51 @@ exports[`Card > renders with header slot correctly 1`] = `
 
 exports[`Card > renders with size lg correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-3xl sm:px-2xl sm:py-lg">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-3xl))] sm:px-[var(--b24ui-gutter,var(--spacing-2xl))] sm:py-[var(--b24ui-gutter,var(--spacing-lg))]">
     <div data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title</div>
     <div data-slot="description" class="mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
   </div>
-  <div data-slot="body" class="p-3xl sm:px-2xl sm:py-lg">Body</div>
-  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-3xl sm:px-2xl sm:py-lg">Footer</div>
+  <div data-slot="body" class="p-[var(--b24ui-gutter,var(--spacing-3xl))] sm:px-[var(--b24ui-gutter,var(--spacing-2xl))] sm:py-[var(--b24ui-gutter,var(--spacing-lg))]">Body</div>
+  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-3xl))] sm:px-[var(--b24ui-gutter,var(--spacing-2xl))] sm:py-[var(--b24ui-gutter,var(--spacing-lg))]">Footer</div>
 </div>"
 `;
 
 exports[`Card > renders with size md correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">
     <div data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title</div>
     <div data-slot="description" class="mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
   </div>
-  <div data-slot="body" class="p-xl sm:px-lg2 sm:py-md">Body</div>
-  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">Footer</div>
+  <div data-slot="body" class="p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">Body</div>
+  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">Footer</div>
 </div>"
 `;
 
 exports[`Card > renders with size sm correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-md sm:px-sm2 sm:py-xs2">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-md))] sm:px-[var(--b24ui-gutter,var(--spacing-sm2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs2))]">
     <div data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title</div>
     <div data-slot="description" class="mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
   </div>
-  <div data-slot="body" class="p-md sm:px-sm2 sm:py-xs2">Body</div>
-  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-md sm:px-sm2 sm:py-xs2">Footer</div>
+  <div data-slot="body" class="p-[var(--b24ui-gutter,var(--spacing-md))] sm:px-[var(--b24ui-gutter,var(--spacing-sm2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs2))]">Body</div>
+  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-md))] sm:px-[var(--b24ui-gutter,var(--spacing-sm2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs2))]">Footer</div>
 </div>"
 `;
 
 exports[`Card > renders with size xs correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-sm sm:px-xs2 sm:py-xs">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-sm))] sm:px-[var(--b24ui-gutter,var(--spacing-xs2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs))]">
     <div data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title</div>
     <div data-slot="description" class="mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
   </div>
-  <div data-slot="body" class="p-sm sm:px-xs2 sm:py-xs">Body</div>
-  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-sm sm:px-xs2 sm:py-xs">Footer</div>
+  <div data-slot="body" class="p-[var(--b24ui-gutter,var(--spacing-sm))] sm:px-[var(--b24ui-gutter,var(--spacing-xs2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs))]">Body</div>
+  <div data-slot="footer" class="border-t border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-sm))] sm:px-[var(--b24ui-gutter,var(--spacing-xs2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs))]">Footer</div>
 </div>"
 `;
 
 exports[`Card > renders with title and description correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">
     <div data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title</div>
     <div data-slot="description" class="mt-1 text-(length:--ui-font-size-lg)/[normal] text-pretty text-(--ui-color-design-outline-content-secondary)">Description</div>
   </div>
@@ -138,7 +138,7 @@ exports[`Card > renders with title and description correctly 1`] = `
 
 exports[`Card > renders with title correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">
     <div data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title</div>
     <!--v-if-->
   </div>
@@ -149,7 +149,7 @@ exports[`Card > renders with title correctly 1`] = `
 
 exports[`Card > renders with title slot correctly 1`] = `
 "<div data-slot="root" class="overflow-hidden rounded-(--ui-border-radius-md) bg-(--ui-color-design-outline-bg) border-(--ui-color-design-outline-stroke) border-(length:--ui-design-outline-stroke-weight) text-(--ui-color-design-outline-content)">
-  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-xl sm:px-lg2 sm:py-md">
+  <div data-slot="header" class="border-b border-(--ui-color-design-outline-content-divider) p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]">
     <div data-slot="title" class="font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))] font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))] mb-0 text-pretty text-(length:--ui-font-size-2xl)/[normal] text-(--ui-color-design-outline-content)">Title slot</div>
     <!--v-if-->
   </div>
