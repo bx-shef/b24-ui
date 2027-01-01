@@ -48,6 +48,13 @@ try {
     assert.equal((await run([evidence], 0, { references: {}, revision: rev, probe })).reason, 'incomplete')
   }
   assert.equal((await run([], 100, { ...options, exercise: () => ({ focus: true }) })).reason, 'incomplete')
+  const visualProbe = async page => ({ aligned: await page.locator('button').first().evaluate(el => el.offsetTop <= 8) })
+  const visualReview = await run([], 0, { revision, threshold: 1 })
+  assert.equal(visualReview.reason, 'review')
+  const shifted = await run([], 6, { review: visualReview, revision, probe: visualProbe, threshold: 1 })
+  assert.ok(shifted.views.phone.visual.f1 > 1 && shifted.views.phone.visual.f1 < 99)
+  assert.equal(shifted.views.phone.probes.aligned, false)
+  assert.equal(shifted.incomplete, 'history')
   const first = await run([], 120)
   assert.equal(first.target, 'phone:visual')
   assert.equal(first.attempt, 1)

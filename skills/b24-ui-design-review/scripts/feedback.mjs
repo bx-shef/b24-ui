@@ -109,14 +109,14 @@ function decision(history, current, allowed, unchanged, reopening = false) {
   return { next: 'edit', attempt: history.length + 1, target: current.failures[0] }
 }
 
-async function localPage(browser, viewport, address, ready, errors, axePath) {
+async function localPage(browser, viewport, address, ready, errors, axeSource) {
   const url = new URL(address)
   if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
     || url.username || url.password) throw new Error('Local only')
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' })
   try {
     await guardContext(context, url, errors, true)
-    if (axePath) await context.addInitScript({ path: axePath })
+    if (axeSource) await context.addInitScript({ content: axeSource })
     const page = await context.newPage()
     context.on('page', () => errors.add('popup'))
     page.on('pageerror', () => errors.add('runtime'))
@@ -173,7 +173,9 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
       || new Set(states).size !== states.length) throw new Error('Profile')
     if (!Array.isArray(history) || history.length > 3 || !Number.isFinite(threshold) || threshold <= 0 || threshold > 100
       || Object.keys(references).some(key => !Object.hasOwn(dimensions, key))) throw new Error('Invalid input')
-    report.scenario = digest(JSON.stringify([String(exercise), String(ready), axePath ? digest(await readFile(axePath)) : null]))
+    const axeSource = axePath ? await readFile(axePath, 'utf8') : null
+    if (axePath && !axeSource) throw new Error('Missing axe')
+    report.scenario = digest(JSON.stringify([String(exercise), String(ready), axeSource ? digest(axeSource) : null]))
     if (air && history.some(row => row?.scenario !== report.scenario)) throw new Error('Changed scenario')
     if (revision !== undefined) {
       if (typeof revision !== 'string' || !/^[a-f0-9]{64}$/.test(revision)) throw new Error('Revision')
@@ -184,7 +186,7 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
       const errors = new Set()
       const page = open
         ? await open({ width, height }, size)
-        : await localPage(browser, { width, height }, address, ready, errors, axePath)
+        : await localPage(browser, { width, height }, address, ready, errors, axeSource)
       try {
         const url = new URL(page.url())
         if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.username || url.password) throw new Error('Local only')
