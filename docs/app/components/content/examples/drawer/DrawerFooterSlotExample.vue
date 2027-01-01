@@ -26,6 +26,7 @@ function close() {
     v-model:open="open"
     title="Drawer с подвалом"
     description="Пригодится, когда в Drawer нужна форма."
+    close
     :b24ui="{ container: 'max-w-xl mx-auto' }"
   >
     <B24Button label="Открыть" use-dropdown :b24ui="{ trailingIcon: 'rotate-180' }" />

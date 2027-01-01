@@ -7,11 +7,11 @@ defineShortcuts({
 </script>
 
 <template>
-  <B24Drawer v-model:open="open">
-    <B24Button label="Открыть" use-dropdown :b24ui="{ trailingIcon: 'rotate-180' }" />
+  <B24Button label="Открыть" use-dropdown :b24ui="{ trailingIcon: 'rotate-180' }" @click="open = true" />
 
-    <template #content>
-      <Placeholder class="h-48 m-4" />
+  <B24Drawer v-model:open="open" title="Состояние управляется приложением" close>
+    <template #body>
+      <Placeholder class="h-48" />
     </template>
   </B24Drawer>
 </template>

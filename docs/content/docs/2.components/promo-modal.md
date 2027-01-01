@@ -56,7 +56,7 @@ name: 'promo-modal-example'
 
 Чтобы отключить размытие в обоих режимах, задайте `overlay-blur="off"`. Значение `auto` учитывает системное ограничение движения, `on` включает размытие всегда.
 
-В объектах `modal` и `drawer` можно переопределить `overlayBlur` и `dismissible` для каждого режима. Оба объекта также принимают `overlay`, `scrollbarThin` и `closeIcon`. Только для окна доступны `transition` и `scrollable`, для шторки — `handle`, `handleOnly` и `closeThreshold`.
+В объектах `modal` и `drawer` можно переопределить `overlayBlur` и `dismissible` для каждого режима. Оба объекта также принимают `overlay`, `scrollbarThin` и `closeIcon`. Только для окна доступны `transition` и `scrollable`, для шторки — `handle` и `handleOnly`. Параметр `handleOnly` включает ручку и ограничивает жест закрытия её областью.
 
 При изменении ширины вёрстка подстраивается сразу. Смена компонента и его настроек при переходе через 768 пикселей, как и изменение `modal.scrollable`, применяются при следующем открытии.
 

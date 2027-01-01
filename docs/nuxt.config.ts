@@ -390,8 +390,7 @@ export default defineNuxtConfig({
         innerHTML: '(function(){try{var k="vueuse-color-scheme",s=localStorage.getItem(k);if(s==="edge-dark"){s="dark";localStorage.setItem(k,s)}var m=s&&s!=="auto"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"edge-light");var t=location.pathname.indexOf("/examples/")>=0?new URLSearchParams(location.search).get("theme"):null;if(t)m=t==="light"?"edge-light":"dark";if(m==="light")m="edge-light";document.documentElement.classList.add(m)}catch(e){document.documentElement.classList.add("edge-light")}})()',
         tagPosition: 'head'
       }]
-    },
-    rootAttrs: { 'data-vaul-drawer-wrapper': '' }
+    }
   },
 
   css: ['~/assets/css/main.css'],
@@ -602,7 +601,6 @@ export default defineNuxtConfig({
         'shiki/dist/langs/typescript.mjs',
         'shiki/dist/langs/vue.mjs',
         'shiki/dist/langs/yaml.mjs',
-        'vaul-vue',
         '@vueuse/integrations/useFuse',
         '@floating-ui/dom',
         '@tiptap/core',

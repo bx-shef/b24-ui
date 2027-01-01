@@ -1,16 +1,17 @@
 import { h } from 'vue'
+import { DrawerRoot } from 'reka-ui'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { renderEach } from '../component-render'
 import Drawer from '../../src/runtime/components/Drawer.vue'
+import type { DrawerProps } from '../../src/runtime/components/Drawer.vue'
 import Modal from '../../src/runtime/components/Modal.vue'
-import { DrawerRoot } from 'vaul-vue'
 import theme from '#build/b24ui/drawer'
 import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 
 describe('Drawer', () => {
-  const directions = Object.keys(theme.variants.direction) as any
+  const sides = Object.keys(theme.variants.side) as Array<keyof typeof theme.variants.side>
 
   const props = { open: true, portal: false }
 
@@ -20,12 +21,12 @@ describe('Drawer', () => {
     ['with description', { props: { ...props, title: 'Title', description: 'Description' } }],
     ['with close', { props: { ...props, title: 'Title', close: true } }],
     ['with closeIcon', { props: { ...props, title: 'Title', close: true, closeIcon: Cross30Icon } }],
-    ...directions.map((direction: string) => [`with direction ${direction}`, { props: { ...props, direction, title: 'Title', description: 'Description' } }]),
-    ...directions.map((direction: string) => [`with direction ${direction} inset`, { props: { ...props, direction, inset: true, title: 'Title', description: 'Description' } }]),
-    ['without handle', { props: { ...props, handle: false, title: 'Title', description: 'Description' } }],
+    ...sides.map<[string, { props: DrawerProps }]>(side => [`with side ${side}`, { props: { ...props, side, title: 'Title', description: 'Description' } }]),
+    ...sides.map<[string, { props: DrawerProps }]>(side => [`with side ${side} without inset`, { props: { ...props, side, inset: false, title: 'Title', description: 'Description' } }]),
+    ['with handle', { props: { ...props, handle: true, title: 'Title', description: 'Description' } }],
     ['without overlay', { props: { ...props, overlay: false, title: 'Title', description: 'Description' } }],
     ['with class', { props: { ...props, class: 'bg-elevated' } }],
-    ['with b24ui', { props: { ...props, b24ui: { handle: 'w-20' } } }],
+    ['with b24ui', { props: { ...props, handle: true, b24ui: { handle: 'w-20' } } }],
     // Slots
     ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with content slot', { props, slots: { content: () => 'Content slot' } }],
@@ -38,40 +39,48 @@ describe('Drawer', () => {
     ['with footer slot', { props, slots: { footer: () => 'Footer slot' } }]
   ])
 
-  it.each([true, false])('draws only the visible snap-point backdrop (controlled=%s)', async (controlled) => {
+  it.each([true, false])('keeps the nested modal backdrop clear at every snap point (controlled=%s)', async (controlled) => {
     const wrapper = await mountSuspended(Drawer, {
-      props: { open: true, portal: false, snapPoints: [0.4, 0.8], activeSnapPoint: controlled ? 0.4 : undefined },
+      props: {
+        ...props,
+        snapPoints: [0.4, 0.8],
+        ...(controlled ? { snapPoint: 0.4 } : { defaultSnapPoint: 0.4 })
+      },
       slots: { body: () => h(Modal, { open: true, portal: false, title: 'Child' }) }
     })
 
-    try {
-      const child = () => wrapper.findAll<HTMLElement>('[data-slot="overlay"]')[1]!.element
-      expect(child().style.background).toBe('')
-      if (controlled) {
-        await wrapper.setProps({ activeSnapPoint: 0.8 })
-      } else {
-        wrapper.getComponent(DrawerRoot).vm.$emit('update:activeSnapPoint', 0.8)
-        await wrapper.vm.$nextTick()
-      }
-      expect(child().style.background).toBe('transparent')
-    } finally {
-      wrapper.unmount()
+    const overlays = () => wrapper.findAll<HTMLElement>('[data-slot="overlay"]')
+    expect(overlays()).toHaveLength(2)
+    expect(overlays()[0]!.element.style.background).not.toBe('transparent')
+    expect(overlays()[1]!.element.style.background).toBe('transparent')
+
+    if (controlled) {
+      await wrapper.setProps({ snapPoint: 0.8 })
+    } else {
+      wrapper.getComponent(DrawerRoot).vm.$emit('update:snapPoint', 0.8)
+      await wrapper.vm.$nextTick()
+      expect(wrapper.emitted('update:snapPoint')).toContainEqual([0.8])
     }
+
+    expect(overlays()[1]!.element.style.background).toBe('transparent')
   })
 
-  it('keeps a non-dismissible drawer open when the handle is tapped', async () => {
+  it('blocks Escape and handle taps when non-dismissible but allows the explicit close button', async () => {
     const wrapper = await mountSuspended(Drawer, {
-      props: { ...props, title: 'Review', dismissible: false, handleOnly: true },
+      props: { ...props, title: 'Review', dismissible: false, handleOnly: true, close: true },
       attachTo: document.body
     })
-    vi.useFakeTimers()
-    try {
-      await wrapper.get('[data-slot="handle"]').trigger('click')
-      await vi.advanceTimersByTimeAsync(300)
-      expect(wrapper.emitted('update:open') ?? []).not.toContainEqual([false])
-    } finally {
-      vi.useRealTimers()
-    }
+
+    expect(wrapper.get('[data-slot="container"]').attributes('data-reka-swipe-ignore')).toBe('')
+    await wrapper.get('[data-slot="handle"]').trigger('click')
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+
+    await wrapper.get('[data-slot="content"]').trigger('keydown', { key: 'Escape', cancelable: true })
+    expect(wrapper.emitted('close:prevent')).toEqual([[]])
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+
+    await wrapper.get('[data-slot="close"]').trigger('click')
+    expect(wrapper.emitted('update:open')).toEqual([[false, expect.objectContaining({ reason: 'close-press' })]])
   })
 
   it('passes accessibility tests', async () => {
@@ -87,107 +96,97 @@ describe('Drawer', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
-  // Asserts the reka-ui#1280 workaround; delete with it when upstream is fixed (#159).
-  it('blurs the active element when opening to avoid reka-ui aria-hidden focus warning', async () => {
-    const trigger = document.createElement('button')
-    document.body.appendChild(trigger)
-    trigger.focus()
-    expect(document.activeElement).toBe(trigger)
-
-    const wrapper = await mountSuspended(Drawer, {
-      props: { open: false, portal: false, title: 'Title' }
-    })
-    await wrapper.setProps({ open: true })
-
-    expect(document.activeElement).not.toBe(trigger)
-    trigger.remove()
-  })
-
-  // Restoring focus is the other half of the reka-ui#1280 workaround, and the
-  // half the first version got wrong: with no trigger slot rendered, reka-ui
-  // falls back to capturing `document.activeElement` and skips when it is
-  // `<body>` — which the blur above had just made true — so focus was
-  // stranded. Delete with the workaround (#159).
-  it('returns focus to the pre-open element after closing', async () => {
-    const trigger = document.createElement('button')
-    document.body.appendChild(trigger)
-    trigger.focus()
-
-    const wrapper = await mountSuspended(Drawer, {
-      props: { open: false, portal: false, title: 'Title' }
-    })
-    await wrapper.setProps({ open: true })
-    await wrapper.setProps({ open: false })
-    // The restore waits a tick and then a macrotask, so the overlay it is
-    // handing focus back from has finished unmounting; outwait both.
-    await new Promise(resolve => setTimeout(resolve, 20))
-
-    expect(document.activeElement).toBe(trigger)
-    trigger.remove()
-  })
-
-  // vaul-vue cancels reka-ui's `openAutoFocus`, so focus used to stay on <body>
-  // and Tab walked the page under the drawer (#296).
-  describe('focus trap (#296)', () => {
-    const tabbables = (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])'))
-
-    it('moves focus inside the drawer on open', async () => {
-      const outside = document.createElement('button')
-      document.body.appendChild(outside)
-      outside.focus()
-
+  // Cover the reka-ui#1280 workaround for controlled drawers without a trigger slot.
+  it('blurs the external trigger when opening and restores it on close', async () => {
+    const outside = document.createElement('button')
+    document.body.appendChild(outside)
+    try {
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
-        props: { open: false, portal: false, title: 'Title', close: true }
+        props: { open: false, portal: false, title: 'Title' }
+      })
+      outside.focus()
+      expect(document.activeElement).toBe(outside)
+      const blur = vi.spyOn(outside, 'blur')
+
+      await wrapper.setProps({ open: true })
+      expect(blur).toHaveBeenCalledOnce()
+      const content = wrapper.get('[data-slot="content"]')
+      await vi.waitFor(() => expect(document.activeElement).toBe(content.element))
+
+      await wrapper.setProps({ open: false })
+      await vi.waitFor(() => expect(document.activeElement).toBe(outside))
+    } finally {
+      outside.remove()
+    }
+  })
+
+  it('returns focus to the trigger after closing', async () => {
+    const wrapper = await mountSuspended(Drawer, {
+      attachTo: document.body,
+      props: { portal: false, title: 'Title', close: true },
+      slots: { default: () => h('button', { 'data-test': 'trigger' }, 'Open drawer') }
+    })
+
+    const trigger = wrapper.get<HTMLButtonElement>('[data-test="trigger"]')
+    trigger.element.focus()
+    await trigger.trigger('click')
+    const close = wrapper.get('[data-slot="close"]')
+    await vi.waitFor(() => expect(document.activeElement).toBe(close.element))
+
+    await close.trigger('click')
+    await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element))
+  })
+
+  describe('focus trap (#296)', () => {
+    it('moves focus to the first tabbable element on open', async () => {
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: { open: false, portal: false, title: 'Title', close: true },
+        slots: { body: () => h('button', { 'data-test': 'action' }, 'Continue') }
       })
       await wrapper.setProps({ open: true })
-      await new Promise(resolve => setTimeout(resolve, 20))
 
-      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
-      expect(content).toBeTruthy()
-      expect(content.contains(document.activeElement)).toBe(true)
-      expect(document.activeElement).toBe(tabbables(content)[0])
-
-      wrapper.unmount()
-      outside.remove()
+      const close = wrapper.get('[data-slot="close"]')
+      await vi.waitFor(() => expect(document.activeElement).toBe(close.element))
     })
 
     it('focuses the content itself when it has nothing tabbable', async () => {
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
-        props: { open: false, portal: false, title: 'Title', handle: false }
+        props: { open: false, portal: false, title: 'Title', handle: false, close: false }
       })
       await wrapper.setProps({ open: true })
-      await new Promise(resolve => setTimeout(resolve, 20))
 
-      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
-      expect(document.activeElement).toBe(content)
-
-      wrapper.unmount()
+      const content = wrapper.get('[data-slot="content"]')
+      await vi.waitFor(() => expect(document.activeElement).toBe(content.element))
     })
 
     it('keeps focus inside when focus leaves the drawer', async () => {
       const outside = document.createElement('button')
       document.body.appendChild(outside)
+      try {
+        const wrapper = await mountSuspended(Drawer, {
+          attachTo: document.body,
+          props: { open: false, portal: false, title: 'Title', close: true }
+        })
+        await wrapper.setProps({ open: true })
 
-      const wrapper = await mountSuspended(Drawer, {
-        attachTo: document.body,
-        props: { open: false, portal: false, title: 'Title', close: true }
-      })
-      await wrapper.setProps({ open: true })
-      await new Promise(resolve => setTimeout(resolve, 20))
-
-      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
-      outside.focus()
-      await new Promise(resolve => setTimeout(resolve, 20))
-      expect(content.contains(document.activeElement)).toBe(true)
-
-      wrapper.unmount()
-      outside.remove()
+        const close = wrapper.get('[data-slot="close"]')
+        await vi.waitFor(() => expect(document.activeElement).toBe(close.element))
+        outside.focus()
+        await vi.waitFor(() => expect(document.activeElement).toBe(close.element))
+      } finally {
+        outside.remove()
+      }
     })
 
     it('calls a content.onOpenAutoFocus handler once and keeps the focus it set', async () => {
-      let calls = 0
+      const onOpenAutoFocus = vi.fn((event: Event) => {
+        event.preventDefault()
+        const content = event.target as HTMLElement
+        content.querySelector('input')?.focus()
+      })
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
         props: {
@@ -195,65 +194,74 @@ describe('Drawer', () => {
           portal: false,
           title: 'Title',
           close: true,
-          content: {
-            onOpenAutoFocus: () => {
-              calls++
-              document.querySelector<HTMLInputElement>('[data-slot="content"] input')?.focus()
-            }
-          }
+          content: { onOpenAutoFocus }
         },
         slots: { body: () => h('input', { 'data-test': 'field' }) }
       })
       await wrapper.setProps({ open: true })
-      await new Promise(resolve => setTimeout(resolve, 20))
 
-      expect(calls).toBe(1)
-      expect(document.activeElement?.getAttribute('data-test')).toBe('field')
-      wrapper.unmount()
+      const field = wrapper.get('[data-test="field"]')
+      await vi.waitFor(() => expect(document.activeElement).toBe(field.element))
+      expect(onOpenAutoFocus).toHaveBeenCalledOnce()
     })
 
-    it('closes on Escape', async () => {
+    it('closes on Escape with the primitive close reason', async () => {
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
         props: { open: false, portal: false, title: 'Title', close: true }
       })
       await wrapper.setProps({ open: true })
-      await new Promise(resolve => setTimeout(resolve, 20))
 
-      const content = document.querySelector<HTMLElement>('[data-slot="content"]')!
-      content.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-      await new Promise(resolve => setTimeout(resolve, 20))
+      const close = wrapper.get('[data-slot="close"]')
+      await vi.waitFor(() => expect(document.activeElement).toBe(close.element))
+      await close.trigger('keydown', { key: 'Escape', cancelable: true })
 
-      expect(wrapper.emitted('update:open')?.some(e => e[0] === false)).toBe(true)
-      wrapper.unmount()
+      expect(wrapper.emitted('update:open')).toEqual([[false, expect.objectContaining({ reason: 'escape-key' })]])
+    })
+
+    it('only closes the innermost drawer on Escape and restores its trigger', async () => {
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: { ...props, title: 'Parent', close: true },
+        slots: {
+          body: () => h(Drawer, { portal: false, title: 'Child', close: true }, {
+            default: () => h('button', { 'data-test': 'child-trigger' }, 'Open child')
+          })
+        }
+      })
+
+      const trigger = wrapper.get<HTMLButtonElement>('[data-test="child-trigger"]')
+      trigger.element.focus()
+      await trigger.trigger('click')
+
+      const [parent, child] = wrapper.findAll<HTMLElement>('[data-slot="content"]')
+      expect(parent!.element.style.getPropertyValue('--drawer-stack')).toBe('1')
+      const close = child!.get('[data-slot="close"]')
+      await vi.waitFor(() => expect(document.activeElement).toBe(close.element))
+      await close.trigger('keydown', { key: 'Escape', cancelable: true })
+
+      await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element))
+      expect(parent!.attributes('data-state')).toBe('open')
+      expect(parent!.element.style.getPropertyValue('--drawer-stack')).toBe('')
+      expect(wrapper.emitted('update:open')).toBeUndefined()
     })
   })
 
-  it('does not disable outside pointer events with `noBodyStyles`', async () => {
-    const wrapper = await mountSuspended(Drawer, { props: { open: true, portal: false } })
-    expect(wrapper.findComponent({ name: 'DialogContent' }).props('disableOutsidePointerEvents')).toBeUndefined()
-
-    await wrapper.setProps({ noBodyStyles: true })
-    expect(wrapper.findComponent({ name: 'DialogContent' }).props('disableOutsidePointerEvents')).toBe(false)
-
-    await wrapper.setProps({ content: { disableOutsidePointerEvents: true } })
-    expect(wrapper.findComponent({ name: 'DialogContent' }).props('disableOutsidePointerEvents')).toBe(true)
-  })
-
-  it('emits `after:enter` and `after:leave` once the animation ends', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true })
+  it('emits the open completion once after the content animation ends', async () => {
     const wrapper = await mountSuspended(Drawer, { props: { open: false, portal: false } })
 
-    vi.advanceTimersByTime(500)
+    await wrapper.setProps({ open: true })
+    await vi.waitFor(() => expect(wrapper.emitted('after:enter')).toEqual([[]]))
+    expect(wrapper.emitted('update:openComplete')).toEqual([[true]])
+  })
+
+  it('emits the close completion after the content transition ends', async () => {
+    const wrapper = await mountSuspended(Drawer, { props: { open: false, portal: false } })
     expect(wrapper.emitted('after:leave')).toBeUndefined()
 
     await wrapper.setProps({ open: true })
-    vi.advanceTimersByTime(500)
-    expect(wrapper.emitted('after:enter')).toHaveLength(1)
-
     await wrapper.setProps({ open: false })
-    vi.advanceTimersByTime(500)
-    expect(wrapper.emitted('after:leave')).toHaveLength(1)
-    vi.useRealTimers()
+    await vi.waitFor(() => expect(wrapper.emitted('after:leave')).toEqual([[]]))
+    expect(wrapper.emitted('update:openComplete')).toContainEqual([false])
   })
 })

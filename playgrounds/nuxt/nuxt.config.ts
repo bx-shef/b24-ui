@@ -17,9 +17,6 @@ export default defineNuxtConfig({
       htmlAttrs: {
         class: 'edge-dark'
       }
-    },
-    rootAttrs: {
-      'data-vaul-drawer-wrapper': ''
     }
   },
 
@@ -56,7 +53,6 @@ export default defineNuxtConfig({
       include: [
         '@vueuse/core',
         'tailwindcss/colors',
-        'vaul-vue',
         '@vueuse/integrations/useFuse',
         'ai',
         '@ai-sdk/vue',

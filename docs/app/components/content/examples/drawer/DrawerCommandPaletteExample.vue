@@ -17,15 +17,15 @@ const groups = computed(() => [{
   ignoreFilter: true
 }])
 
-function onOpen() {
-  if (!users.value?.length) {
+function onOpen(open: boolean) {
+  if (open && !users.value?.length) {
     execute()
   }
 }
 </script>
 
 <template>
-  <B24Drawer :handle="false" @update:open="onOpen">
+  <B24Drawer title="Поиск пользователей" @update:open="onOpen">
     <B24Button
       label="Найдите пользователей..."
       icon="i-bx24-outline-person-search"

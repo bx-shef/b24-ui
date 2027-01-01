@@ -200,17 +200,17 @@ describe('peer dependencies', () => {
     ).toBeGreaterThanOrEqual(0)
   })
 
-  it('keeps `reka-ui` and `vaul-vue` exact-pinned, the way upstream pins them', () => {
+  it('keeps `reka-ui` exact-pinned, the way upstream pins it', () => {
     // The sibling invariant to the `vue` peer, and until now the one without
-    // enforcement: `.sync/PORTING.md` §2 says these two move only when upstream
-    // moves them, but a `chore(deps)` port that adds a caret would compile,
+    // enforcement: `.sync/PORTING.md` §2 says it moves only when upstream
+    // moves it, but a `chore(deps)` port that adds a caret would compile,
     // leave the suite green, and ship. Prose that nothing checks is the exact
     // shape this repository keeps getting caught by.
     //
     // The rule is only "no range operator" — the *version* deliberately is not
     // pinned here, because it tracks upstream and a port is supposed to change
     // it. What a port must not do is loosen it.
-    const pinned = ['reka-ui', 'vaul-vue']
+    const pinned = ['reka-ui']
 
     const loosened = pinned
       .map(name => [name, dependencies[name]] as const)

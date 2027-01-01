@@ -4,8 +4,7 @@ import type { MaybeRefOrGetter } from 'vue'
 /**
  * Workaround for the reka-ui `useHideOthers` timing bug.
  *
- * When an overlay (Modal / Slideover / Drawer — the latter via vaul-vue, which
- * itself wraps reka-ui's `DialogContent`) opens, reka-ui synchronously sets
+ * When an overlay (Modal / Slideover / Drawer) opens, reka-ui synchronously sets
  * `aria-hidden="true"` on sibling landmarks (e.g. `#app` / `#__nuxt`). If the
  * user's focus is still on the trigger element at that moment, the browser logs:
  *

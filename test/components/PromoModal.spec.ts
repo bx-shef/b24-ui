@@ -10,7 +10,7 @@ import Modal from '../../src/runtime/components/Modal.vue'
 import PromoModal from '../../src/runtime/components/PromoModal.vue'
 import { renderEach } from '../component-render'
 
-// happy-dom applies Vaul's exit styles but does not run CSS animations.
+// happy-dom applies the exit styles but does not run CSS animations.
 async function finishExit(dialog: Element) {
   await nextTick()
   if (!dialog.isConnected) return
@@ -243,24 +243,26 @@ describe('PromoModal', () => {
       matchMedia(query.includes('min-width') ? '(min-width: 9999px)' : query)
     )
     try {
-      const drawer = { overlayBlur: 'on' as const, handleOnly: true, closeThreshold: 0.6, dismissible: true, open: false, direction: 'left' }
+      const drawer = { overlayBlur: 'on' as const, handleOnly: true, handle: false, dismissible: true, open: false, side: 'left', inset: true }
       const wrapper = await mountSuspended(PromoModal, {
         props: { ...props, dismissible: false, overlayBlur: 'off', modal: { overlay: false }, drawer },
         attachTo: document.body
       })
       const panel = wrapper.getComponent(Drawer)
       expect(wrapper.get('[role="dialog"]').classes()).toContain('after:hidden')
-      expect(wrapper.get('[data-slot="message"]').element.closest('[data-vaul-no-drag]')).not.toBeNull()
-      expect(wrapper.get('[data-slot="footer"] button').element.closest('[data-vaul-no-drag]')).not.toBeNull()
-      expect(wrapper.get('[data-slot="handle"]').element.closest('[data-vaul-no-drag]')).toBeNull()
+      expect(wrapper.get('[data-slot="container"]').attributes('data-reka-swipe-ignore')).toBe('')
+      expect(wrapper.get('[data-slot="handle"]').element.closest('[data-reka-swipe-ignore]')).toBeNull()
       expect(panel.props()).toMatchObject({
-        open: true, close: true, direction: 'bottom', overlay: true, overlayBlur: 'on',
-        handleOnly: true, handle: true, closeThreshold: 0.6, dismissible: true
+        open: true, close: true, side: 'bottom', inset: false, overlay: true, overlayBlur: 'on',
+        handleOnly: true, handle: true, dismissible: true
       })
       expect(wrapper.get('[data-slot="overlay"]').classes()).toContain('backdrop-blur-sm')
       await wrapper.setProps({ drawer: { handle: false } })
       expect(panel.props()).toMatchObject({ overlayBlur: 'off', dismissible: false })
       expect(wrapper.find('[data-slot="handle"]').exists()).toBe(false)
+      expect(wrapper.get('[data-slot="container"]').attributes('data-reka-swipe-ignore')).toBeUndefined()
+      expect(wrapper.get('[data-slot="message"]').element.closest('[data-reka-swipe-ignore]')).not.toBeNull()
+      expect(wrapper.get('[data-slot="footer"] button').element.closest('[data-reka-swipe-ignore]')).not.toBeNull()
     } finally {
       media.mockRestore()
     }
@@ -402,7 +404,7 @@ describe('PromoModal', () => {
       expect(wrapper.get('[data-slot="root"]').classes()).toContain(mobile ? 'flex-col' : 'flex-row')
       await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.get('[data-slot="close"]').element))
       await wrapper.setProps({ size: 'lg' })
-      expect(wrapper.emitted('after:enter')).toHaveLength(1)
+      await vi.waitFor(() => expect(wrapper.emitted('after:enter')).toHaveLength(1))
       expect(await axe(dialog.element)).toHaveNoViolations()
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       await finishExit(dialog.element)

@@ -8,7 +8,7 @@ const inherited = new Map<string, readonly string[]>([
   ...['Dialog', 'Popover', 'Collapsible', 'ContextMenu', 'Toast', 'Tooltip'].map(name => [name + 'RootEmits', ['open']] as const),
   ...['Accordion', 'Tabs', 'Checkbox', 'Rating', 'TagsInput', 'Switch', 'ToggleGroup'].map(name => [name + 'RootEmits', ['modelValue']] as const),
   ['DropdownMenuRootEmits', ['open', 'searchTerm']],
-  ['DrawerRootEmits', ['open', 'activeSnapPoint']],
+  ['DrawerRootEmits', ['open', 'snapPoint']],
   ['PaginationRootEmits', ['page']],
   ['ProgressRootEmits', ['modelValue', 'max']]
 ])
