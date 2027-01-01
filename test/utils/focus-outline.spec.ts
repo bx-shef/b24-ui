@@ -52,7 +52,7 @@ const FOCUS_COLOR = 'outline-(--ui-color-design-outline-focused-stroke)'
  * catch.
  */
 function isWidth(cls: string): boolean {
-  return /(?:^|:)outline-(?:\d+(?:\.\d+)?|\(length:)/.test(cls)
+  return /(?:^|:)outline-(?:\d+(?:\.\d+)?|\(length:|\[length:var\(--b24ui-focus-width,[1-9]\d*px\)\]$)/.test(cls)
 }
 
 /**
@@ -101,6 +101,12 @@ for (const file of readdirSync(SNAPSHOT_DIR).filter(name => name.endsWith('.snap
 }
 
 describe('focus outlines', () => {
+  it('accepts a typed width with a positive Air fallback only', () => {
+    expect(isWidth('focus-visible:outline-[length:var(--b24ui-focus-width,2px)]')).toBe(true)
+    expect(isWidth('focus-visible:outline-[length:var(--b24ui-focus-width,0px)]')).toBe(false)
+    expect(isWidth('focus-visible:outline-[color:var(--b24ui-focus-width,2px)]')).toBe(false)
+  })
+
   it('every element that sets the focus colour also sets a width', () => {
     const report = offenders.map(o => `${o.file}  prefix="${o.prefix}"`)
     const unique = [...new Set(report)]
