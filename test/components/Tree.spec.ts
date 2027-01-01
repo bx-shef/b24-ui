@@ -39,12 +39,12 @@ describe('Tree', () => {
     ['with modelValue', { props: { ...props, modelValue: items[0] } }],
     ['with defaultValue', { props: { ...props, defaultValue: items[1] } }],
     // Expanded
-    // Reka takes keys here, not items: the key is the label without `getKey` (#454 — an item matched nothing)
+    // Reka uses string keys for expansion. Items without IDs here fall back to their labels.
     ['with expanded', { props: { ...props, expanded: ['app'] } }],
     ['with defaultExpanded', { props: { ...props, defaultExpanded: ['app', 'composables'] } }],
     // Key mapping
     ['with labelKey', { props: { ...props, labelKey: 'id' } }],
-    ['with valueKey', { props: { ...props, valueKey: 'id' } }],
+    ['with valueKey', { props: { ...props, valueKey: 'id', expanded: ['root'], modelValue: items[1] } }],
     ['with getKey', { props: { ...props, getKey: (item: TreeItem) => item.id, defaultExpanded: ['root'], modelValue: items[2] } }],
     // Multiple
     ['with multiple', { props: { ...props, multiple: true } }],
