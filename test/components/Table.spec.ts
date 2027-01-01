@@ -1373,13 +1373,15 @@ describe('Table', () => {
 
     expect(wrapper.findAll('tbody tr').map(tr => tr.attributes('tabindex'))).toEqual([undefined, undefined])
 
-    await wrapper.setProps({ options: { enableRowSelection: true, rowCount: 42 } })
+    await wrapper.setProps({ options: { enableRowSelection: true, rowCount: 42, columnResizeMode: 'onEnd' } })
 
     expect(wrapper.findAll('tbody tr').map(tr => tr.attributes('tabindex'))).toEqual(['0', '0'])
     expect(tableApi.options.rowCount).toBe(42)
+    expect(tableApi.options.columnResizeMode).toBe('onEnd')
 
-    await wrapper.setProps({ options: { enableRowSelection: false, enableSorting: false } })
+    await wrapper.setProps({ options: { enableRowSelection: false, enableSorting: false, columnResizeMode: undefined } })
     expect(tableApi.options.rowCount).toBeUndefined()
+    expect(tableApi.options.columnResizeMode).toBe('onChange')
     await wrapper.setProps({ options: {} })
     expect(tableApi.getColumn('id').getCanSort()).toBe(true)
     expect(wrapper.findAll('tbody tr').map(tr => tr.attributes('tabindex'))).toEqual(['0', '0'])

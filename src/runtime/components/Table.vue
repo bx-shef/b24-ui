@@ -408,7 +408,7 @@ const hasCellSelection = 'cellSelectionFeature' in registeredFeatures
 const isCellSelectionEnabled = computed(() => hasCellSelection && tableApi.options.enableCellSelection !== false)
 const hasCellSpanning = 'cellSpanningFeature' in registeredFeatures
 // `spanRows` can't reach a row the virtualizer doesn't render, so virtualized tables only apply `spanColumns`.
-const hasRowSpanning = computed(() => hasCellSpanning && !props.virtualize)
+const hasRowSpanning = computed(() => hasCellSpanning && !virtualizer)
 
 // Each model is a state slice, so supporting a new slice only takes a `defineModel` and an entry here.
 const models: { [K in keyof TableState<TableFeatures>]-?: Ref<TableState<TableFeatures>[K] | undefined> } = {
@@ -459,7 +459,7 @@ const tableOptions = computed(() => ({
   autoResetCellSelection: false,
   // TanStack only expands rows with sub-rows, a row with an `expanded` slot can expand too unless `enableExpanding` is `false`.
   getRowCanExpand: slots.expanded ? () => tableApi.options.enableExpanding !== false : undefined,
-  ...props.options,
+  ...Object.fromEntries(Object.entries(props.options ?? {}).filter(([, value]) => value !== undefined)),
   ...tableProps.value,
   getRowId,
   getSubRows,
@@ -742,7 +742,7 @@ const selectAllTabStop = computed(() => {
 
 // TanStack steps over disabled columns but not individual cells rejected by a predicate.
 function movePastDisabledCells(cell: Cell<TableFeatures, T, unknown>, direction: CellSelectionDirection) {
-  const rows = tableApi.getRowsInDisplayOrder()
+  const rows = [...topRows.value, ...centerRows.value, ...bottomRows.value]
   const vertical = direction === 'up' || direction === 'down'
   const step = direction === 'up' || direction === 'left' ? -1 : 1
   const cells = cell.row.getVisibleCells()
@@ -841,9 +841,9 @@ const entryCell = computed(() => {
 const isFocusedCellRendered = computed(() => {
   const focused = tableApi.getFocusedCell()
   if (selectAllTabStop.value) {
-    return renderedRows.value.some(row => row.getVisibleCells().some(cell => cell.id === selectAllTabStop.value && cell.getCanSelect()))
+    return renderedRows.value.some(row => row.getVisibleCells().some(cell => cell.id === selectAllTabStop.value && cell.getCanSelect() && !isCellCovered(cell)))
   }
-  return !!focused && focused.getCanSelect() && focused.column.getIsVisible() && renderedRows.value.some(row => row.id === focused.row.id)
+  return !!focused && focused.getCanSelect() && !isCellCovered(focused) && focused.column.getIsVisible() && renderedRows.value.some(row => row.id === focused.row.id)
 })
 
 function getCellTabIndex(cell: Cell<TableFeatures, T, unknown>) {
