@@ -5226,14 +5226,14 @@
       "summary": "docs(skills): предупредить об области действия общего размера"
     },
     "f052270b7245b74c11f13285e394b88061f1c83e": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 912,
+      "b24ui_sha": "4c0313a7a6601fce7c4e85737b1b1a37a47a0f5f",
       "decision": "port",
       "summary": "feat(tree): поддержать valueKey и ключи по value"
     },
     "62170bfd0d9893765820789575d2fb22f5a9e5e3": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 912,
+      "b24ui_sha": "4c0313a7a6601fce7c4e85737b1b1a37a47a0f5f",
       "decision": "n/a",
       "summary": "feat(tabs): отступы дорожки pill не применяются к Air"
     }
