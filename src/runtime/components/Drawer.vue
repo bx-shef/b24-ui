@@ -134,8 +134,6 @@ const { t } = useLocale()
 const appConfig = useThemeConfig() as Drawer['AppConfig']
 const componentTheme = useComponentTheme(() => theme)
 const icons = useThemeIcons()
-// Keep the reka-ui#1280 focus workaround for both controlled and triggered drawers.
-const emitWithFocus = useBlurOnOpen(() => props.open, emits)
 
 const SWIPE_DIRECTION = { top: 'up', bottom: 'down', left: 'left', right: 'right' } as const
 const swipeDirection = computed(() => SWIPE_DIRECTION[props.side])
@@ -143,11 +141,13 @@ const swipeDirection = computed(() => SWIPE_DIRECTION[props.side])
 // reka-ui's `--nested-drawers` only counts one level and clears once the nested drawer
 // has left, so the stack is counted here and flips as soon as a nested drawer closes.
 const isOpen = ref(props.open ?? props.defaultOpen ?? false)
+// Only accepted changes move focus (reka-ui#1280). Canceled requests leave the trigger intact.
+useBlurOnOpen(isOpen, emits)
 watch(() => props.open, (value) => {
   if (value !== undefined) {
     isOpen.value = value
   }
-})
+}, { flush: 'sync' })
 
 // A swipe closes without a DOM event, so `dismissible` is checked on the close reason.
 const ALLOWED_CLOSE_REASONS = new Set(['close-press', 'trigger-press'])
@@ -158,7 +158,8 @@ function onOpenChange(value: boolean, details: DrawerOpenChangeDetails) {
     return
   }
 
-  emitWithFocus('update:open', value, details)
+  // eslint-disable-next-line vue/require-explicit-emits -- inherited from DrawerRootEmits
+  emits('update:open', value, details)
   if (!details.isCanceled && props.open === undefined) {
     isOpen.value = value
   }
@@ -250,7 +251,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
 
     <DrawerPortal v-bind="portalProps">
       <OverlayScope v-slot="{ backdropStyle }" :backdrop="props.modal && props.overlay">
-        <DrawerOverlay v-if="props.overlay" data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
+        <DrawerOverlay v-if="props.overlay" force-render data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
         <DrawerContent
           ref="contentRef"

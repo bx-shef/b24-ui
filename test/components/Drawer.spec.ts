@@ -96,6 +96,19 @@ describe('Drawer', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('keeps focus on the trigger when the opening is canceled', async () => {
+    const wrapper = await mountSuspended(Drawer, {
+      attachTo: document.body,
+      props: { 'portal': false, 'onUpdate:open': (_open, details) => details.cancel() },
+      slots: { default: () => h('button', 'Open') }
+    })
+    const trigger = wrapper.get('button')
+    trigger.element.focus()
+    await trigger.trigger('click')
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(trigger.element)
+  })
+
   // Cover the reka-ui#1280 workaround for controlled drawers without a trigger slot.
   it('blurs the external trigger when opening and restores it on close', async () => {
     const outside = document.createElement('button')
@@ -103,7 +116,7 @@ describe('Drawer', () => {
     try {
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
-        props: { open: false, portal: false, title: 'Title' }
+        props: { 'open': false, 'portal': false, 'title': 'Title', 'onUpdate:open': (_open, details) => details.cancel() }
       })
       outside.focus()
       expect(document.activeElement).toBe(outside)
@@ -114,6 +127,8 @@ describe('Drawer', () => {
       const content = wrapper.get('[data-slot="content"]')
       await vi.waitFor(() => expect(document.activeElement).toBe(content.element))
 
+      await content.trigger('keydown', { key: 'Escape', cancelable: true })
+      expect(wrapper.emitted('update:open')?.[0]?.[1]).toMatchObject({ isCanceled: true })
       await wrapper.setProps({ open: false })
       await vi.waitFor(() => expect(document.activeElement).toBe(outside))
     } finally {
@@ -222,7 +237,7 @@ describe('Drawer', () => {
     it('only closes the innermost drawer on Escape and restores its trigger', async () => {
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
-        props: { ...props, title: 'Parent', close: true },
+        props: { ...props, title: 'Parent', close: true, overlay: false },
         slots: {
           body: () => h(Drawer, { portal: false, title: 'Child', close: true }, {
             default: () => h('button', { 'data-test': 'child-trigger' }, 'Open child')
@@ -234,6 +249,7 @@ describe('Drawer', () => {
       trigger.element.focus()
       await trigger.trigger('click')
 
+      expect(wrapper.findAll('[data-slot="overlay"]')).toHaveLength(1)
       const [parent, child] = wrapper.findAll<HTMLElement>('[data-slot="content"]')
       expect(parent!.element.style.getPropertyValue('--drawer-stack')).toBe('1')
       const close = child!.get('[data-slot="close"]')
