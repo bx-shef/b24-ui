@@ -15,6 +15,8 @@ describe('Air in MCP and Play', () => {
     const plans = searchAir(patterns, query)[0]!.tasks.map(item => item.plan).join(' ')
     expect(plans).toContain('B24FilterPanel')
     expect(plans).toContain('B24FilterField')
+    expect(searchAir(patterns, query)[0]!.tasks.some(item => item.verify.includes('охват выбора'))).toBe(true)
+    expect(searchAir(patterns, 'Настройки интеграции')[0]!.tasks.some(item => item.verify.includes('восстановление'))).toBe(true)
     expect(searchAir(patterns, 'Настройки интеграции')[0]!.tasks.some(item => item.plan.includes('без записи'))).toBe(true)
   })
 
@@ -35,6 +37,15 @@ describe('Air in MCP and Play', () => {
   it.each([
     ['Управление сделками отдела продаж', 'directory'],
     ['Реестр заказов', 'directory'],
+    ['Редактировать карточку сделки со списком контактов', 'record'],
+    ['Изменить список позиций заказа на месте', 'record'],
+    ['Управление правами доступа к сделкам', 'roles'],
+    ['Настроить подключение интеграции с проверкой прав', 'roles'],
+    ['Параметры синхронизации заказов', 'sidepanel'],
+    ['Список сделок', 'directory'], ['Реестр заявок', 'directory'],
+    ['Подключение интеграции с CRM', 'roles'],
+    ['Изменить карточку клиента и добавить несколько строк', 'record'],
+    ['Редактировать карточку сделки с несколькими контактами', 'record'],
     ['Настройки интеграции приложения', 'sidepanel'],
     ['Показать PDF и ввести замечание', 'viewer'],
     ['Создать проект по шагам', 'wizard'],

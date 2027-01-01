@@ -19,9 +19,9 @@ export interface Pattern {
 function intentScores(text: string): Record<string, number> {
   const tokens: string[] = text.match(/[\p{L}\p{N}]+/gu) || []
   const has = (...stems: string[]) => tokens.some(token => stems.some(stem => token.startsWith(stem)))
-  const collection = has('список', 'списк', 'реестр', 'таблиц', 'управлен', 'массов', 'отбор', 'нескольк')
-    && has('сделк', 'заказ', 'заявк', 'поставщик', 'контакт', 'клиент')
-  const integration = has('интеграц', 'синхрониз') && has('подключ', 'настро', 'параметр')
+  const collection = has('список', 'списк', 'реестр', 'таблиц', 'управлен', 'массов', 'отбор')
+    && has('сделк', 'сделок', 'заказ', 'заявк', 'заявок', 'поставщик', 'контакт', 'клиент')
+  const integration = has('интеграц', 'синхрониз') && has('настро', 'параметр')
   const edit = has('редакт', 'измен', 'правк', 'поправ', 'переимен', 'исправ', 'обнов', 'помен', 'менят', 'откат', 'отмен', 'сохран', 'чернов', 'edit', 'inline')
   const object = has('карточ', 'запис', 'регламент', 'объект', 'профил', 'паспор', 'сущност', 'спецификац', 'анкет', 'смет', 'record')
   const rows = has('пункт', 'строк', 'вложен', 'дочерн', 'позици', 'подзадач', 'подпункт', 'состав', 'элемент')
@@ -40,11 +40,11 @@ function intentScores(text: string): Record<string, number> {
     record: ((object && (edit || rows || local)) || ((rows || local) && edit) ? 24 : object ? 6 : 0),
     wizard: flow ? 36 : ((back && (summary || finish || has('форм', 'ввод'))) || (summary && finish)) ? 22 : 0,
     viewer: (file && (preview || panel || note)) || (preview && (note || panel)) ? 32 : file ? 6 : 0,
-    sidepanel: integration ? 27 : panel ? 5 : 0,
+    sidepanel: integration ? 10 : panel ? 5 : 0,
     call: has('звонк', 'разговор', 'расшифров', 'таймкод') ? 34 : 0,
     scenarios: has('расписан', 'периодич', 'регуляр', 'ежеднев') ? 30 : 0,
     company: has('компани') && (edit || has('инн', 'реквизит', 'форм')) ? 28 : 0,
-    directory: collection || (has('таблиц', 'список', 'списке') && has('фильтр', 'компани', 'поиск')) ? 26 : 0
+    directory: has('таблиц', 'список', 'списке') && has('фильтр', 'компани', 'поиск') ? 26 : collection && !has('прав', 'рол', 'доступ') ? 10 : 0
   }
 }
 
