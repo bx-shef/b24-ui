@@ -188,11 +188,13 @@ const nested = computed(() => props.virtualize ? false : props.nested)
 
 const flattenedPaddingFormula = computed(() => {
   // Mirror listWithChildren margin + itemWithChildren padding at each depth.
-  const levels = { xs: 5.5, sm: 6, md: 6.5, lg: 7, xl: 7.5 }
-  const size = props.size && Object.hasOwn(levels, props.size) ? props.size as keyof typeof levels : 'md'
+  const icons = { xs: 4, sm: 4, md: 5, lg: 5, xl: 6 }
+  const size = props.size && Object.hasOwn(icons, props.size) ? props.size as keyof typeof icons : 'md'
   const base = size === 'xs' ? 2 : size === 'lg' || size === 'xl' ? 3 : 2.5
-  const padding = `var(--ui-control-px, var(--ui-control-px-${size}, calc(var(--spacing) * ${base})))`
-  return (level: number) => `calc(${padding} + var(--spacing) * ${(level - 1) * levels[size]})`
+  const spacing = 'var(--b24ui-tree-spacing, var(--spacing, 0.25rem))'
+  const padding = `var(--ui-control-px-${size}, calc(${spacing} * ${base}))`
+  const icon = `var(--ui-control-icon-size-${size}, calc(${spacing} * ${icons[size]}))`
+  return (level: number) => `calc(${padding} + (${padding} + ${icon} / 2 + ${spacing} * 1.5) * ${level - 1})`
 })
 
 const virtualizerProps = toRef(() => {

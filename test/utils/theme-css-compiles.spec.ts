@@ -115,6 +115,11 @@ const compiler = await compile(
   { base: TOKEN_ENTRY_DIR, loadStylesheet: async (id: string, base: string) => loadStylesheet(id, base) }
 )
 const overrides = [
+  ['range', 'size-[var(--ui-control-box-md,16px)]', 'width: var(--ui-control-box-md,16px)'],
+  ['tree', '[--b24ui-tree-spacing:--spacing(1)]', '--b24ui-tree-spacing: var(--spacing)'],
+  ['tree', 'ms-[calc(var(--ui-control-px-md,--spacing(2.5))+var(--ui-control-icon-size-md,--spacing(5))/2)]', 'margin-inline-start: calc(var(--ui-control-px-md,'],
+  ['stepper', 'start-[calc(50%+var(--ui-control-size-md,42px)/2+7px)]', 'inset-inline-start: calc(50% + var(--ui-control-size-md,42px)'],
+  ['file-upload', '-me-[var(--ui-control-py-md,--spacing(1.5))]', 'margin-inline-end: calc(var(--ui-control-py-md,'],
   ['container', 'px-[var(--b24ui-gutter,calc(var(--spacing)*4))]', 'padding-inline: var(--b24ui-gutter,'],
   ['button', 'focus-visible:outline-[length:var(--b24ui-focus-width,2px)]', 'outline-width: var(--b24ui-focus-width,2px)'],
   ['button', 'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]', 'opacity: var(--b24ui-disabled-opacity,30%)']

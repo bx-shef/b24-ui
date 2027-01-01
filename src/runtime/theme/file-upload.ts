@@ -61,24 +61,24 @@ export default defineTheme({
       xs: {
         base: 'text-(length:--ui-font-size-xs)',
         icon: 'size-4',
-        file: 'text-(length:--ui-font-size-xs) px-2 py-1 gap-1',
+        file: 'text-(length:--ui-font-size-xs) px-2 py-[var(--ui-control-py-xs,--spacing(1))] gap-1',
         fileWrapper: 'flex-row gap-1'
       },
       sm: {
         base: 'text-(length:--ui-font-size-xs)',
         icon: 'size-4',
-        file: 'text-(length:--ui-font-size-xs) px-2.5 py-1.5 gap-1.5',
+        file: 'text-(length:--ui-font-size-xs) px-2.5 py-[var(--ui-control-py-sm,--spacing(1.5))] gap-1.5',
         fileWrapper: 'flex-row gap-1'
       },
       md: {
         base: 'text-(length:--ui-font-size-sm)',
         icon: 'size-5',
-        file: 'text-(length:--ui-font-size-xs) px-2.5 py-1.5 gap-1.5'
+        file: 'text-(length:--ui-font-size-xs) px-2.5 py-[var(--ui-control-py-md,--spacing(1.5))] gap-1.5'
       },
       lg: {
         base: 'text-(length:--ui-font-size-sm)',
         icon: 'size-5',
-        file: 'text-(length:--ui-font-size-sm) px-3 py-2 gap-2',
+        file: 'text-(length:--ui-font-size-sm) px-3 py-[var(--ui-control-py-lg,--spacing(2))] gap-2',
         fileSize: 'text-(length:--ui-font-size-xs)'
       }
     },
@@ -152,28 +152,28 @@ export default defineTheme({
       size: 'xs',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-1'
+        fileTrailingButton: '-me-[var(--ui-control-py-xs,--spacing(1))]'
       }
     },
     {
       size: 'sm',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-1.5'
+        fileTrailingButton: '-me-[var(--ui-control-py-sm,--spacing(1.5))]'
       }
     },
     {
       size: 'md',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-1.5'
+        fileTrailingButton: '-me-[var(--ui-control-py-md,--spacing(1.5))]'
       }
     },
     {
       size: 'lg',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-2'
+        fileTrailingButton: '-me-[var(--ui-control-py-lg,--spacing(2))]'
       }
     },
     {

@@ -70,19 +70,19 @@ export default defineTheme({
     size: {
       xs: {
         fieldset: 'gap-x-[12px] gap-y-[4px]',
-        legend: 'text-(length:--ui-font-size-xs)'
+        legend: 'text-[length:var(--ui-control-text-xs,var(--ui-font-size-xs))]'
       },
       sm: {
         fieldset: 'gap-x-[14px] gap-y-[6px]',
-        legend: 'text-(length:--ui-font-size-xs)'
+        legend: 'text-[length:var(--ui-control-text-sm,var(--ui-font-size-xs))]'
       },
       md: {
         fieldset: 'gap-x-[16px] gap-y-2',
-        legend: 'text-(length:--ui-font-size-sm)'
+        legend: 'text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]'
       },
       lg: {
         fieldset: 'gap-x-[16px] gap-y-2',
-        legend: 'text-(length:--ui-font-size-sm)'
+        legend: 'text-[length:var(--ui-control-text-lg,var(--ui-font-size-sm))]'
       }
     },
     disabled: {

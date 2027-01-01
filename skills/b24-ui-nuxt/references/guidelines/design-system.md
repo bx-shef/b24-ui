@@ -13,7 +13,7 @@
 
 Сравните высоты, отступы и иконки с макетом. Для Button и Tree можно менять `--ui-control-px-md`, `--ui-control-gap-md` и `--ui-control-icon-size-md` на общем контейнере. Вертикальный отступ `--ui-control-py-md` меняет строки Tree. Высота кнопки остаётся заданной Air.
 
-Переменная `--ui-control-text-md` влияет на подписи групп в CommandPalette, Listbox и EditorSuggestionMenu, а также на теги InputMenu и InputTags. Для остальных компонентов сначала проверьте [поддерживаемые размеры](https://b24-ui.bx-shef.by/docs/getting-started/theme/css-variables/#control-scale) и слоты темы. Сверьте результат в Nuxt и Vue на узкой и широкой раскладках.
+Переменная `--ui-control-text-md` влияет на подписи групп в CommandPalette, Listbox и EditorSuggestionMenu, на теги InputMenu и InputTags, заголовки CheckboxGroup и RadioGroup и текст пустого меню. Для Stepper задавайте диаметр через `--ui-control-size-md`, чтобы разделитель учитывал размер шага. Для меню в портале проверьте, что переменные доступны внутри портала. Для остальных компонентов сначала проверьте [поддерживаемые размеры](https://b24-ui.bx-shef.by/docs/getting-started/theme/css-variables/#control-scale) и слоты темы. Сверьте результат в Nuxt и Vue на узкой и широкой раскладках.
 
 ## Семантические цвета
 

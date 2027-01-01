@@ -50,10 +50,10 @@ const theme = defineTheme({
       'ai': { root: 'style-old-ai' }
     },
     size: {
-      xs: { thumb: 'size-[12px]' },
-      sm: { thumb: 'size-[14px]' },
-      md: { thumb: 'size-[16px]' },
-      lg: { thumb: 'size-[20px]' }
+      xs: { thumb: 'size-[var(--ui-control-box-xs,12px)]' },
+      sm: { thumb: 'size-[var(--ui-control-box-sm,14px)]' },
+      md: { thumb: 'size-[var(--ui-control-box-md,16px)]' },
+      lg: { thumb: 'size-[var(--ui-control-box-lg,20px)]' }
     },
     orientation: {
       horizontal: {

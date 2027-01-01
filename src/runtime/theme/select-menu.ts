@@ -10,7 +10,7 @@ export default () => {
   return defuFn({
     slots: {
       empty: [
-        'h-(--popup-window-delimiter-section-height)',
+        'min-h-(--popup-window-delimiter-section-height)',
         'mt-(--menu-item-block-stack-space)',
         'py-2',
         'select-none outline-none whitespace-nowrap',
@@ -39,6 +39,14 @@ export default () => {
       trailingClear: 'p-0'
     },
     variants: {
+      size: {
+        xss: { empty: 'py-[var(--ui-control-py-xss,--spacing(2))] text-[length:var(--ui-control-text-xss,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)' },
+        xs: { empty: 'py-[var(--ui-control-py-xs,--spacing(2))] text-[length:var(--ui-control-text-xs,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)' },
+        sm: { empty: 'py-[var(--ui-control-py-sm,--spacing(2))] text-[length:var(--ui-control-text-sm,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)' },
+        md: { empty: 'py-[var(--ui-control-py-md,--spacing(2))] text-[length:var(--ui-control-text-md,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)' },
+        lg: { empty: 'py-[var(--ui-control-py-lg,--spacing(2))] text-[length:var(--ui-control-text-lg,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)' },
+        xl: { empty: 'py-[var(--ui-control-py-xl,--spacing(2))] text-[length:var(--ui-control-text-xl,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)' }
+      },
       virtualize: {
         true: {
           viewport: 'p-1 isolate',
