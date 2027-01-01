@@ -7,7 +7,7 @@ import { airLibrary } from '~~/server/utils/airLibrary'
 
 export default defineMcpTool({
   title: 'Search Design Patterns',
-  description: 'Find Air patterns by task, Russian keywords, component or id. Omit search for all.',
+  description: 'Rank Air patterns by task, component or id. Compare the first three by composition. Empty results mean no match. Omit search for all.',
   annotations: {
     readOnlyHint: true,
     destructiveHint: false,
@@ -24,8 +24,8 @@ export default defineMcpTool({
     // Direct invocations by the docs chat pass {}. Keep the compact response there.
     const external = extra?.requestId !== undefined
     const { patterns } = airLibrary()
-    const results = (search ? searchAir(patterns, search, [], external) : patterns).map(({ id, title, tasks }) => ({
-      ...(external && { tasks: tasks.map(item => item.task) }),
+    const results = (search ? searchAir(patterns, search, [], external) : patterns).map(({ id, title, tasks, composition }) => ({
+      ...(external && { tasks: tasks.map(item => item.task), composition: composition.slice(0, 240) }),
       id,
       title,
       sourceUrl: 'https://github.com/bx-shef/b24-ui/blob/main/skills/b24-ui-air/references/patterns/' + id + '.md'

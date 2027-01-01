@@ -25,7 +25,14 @@ assert.equal(decide({ ...input, runs: [base, run('tap')] }).reason, 'repeated')
 assert.equal(decide({ ...input, runs: [base, run('tap')] }).best, 1)
 assert.equal(decide({ ...input, runs: [base, base] }).best, 0)
 assert.equal(decide({ ...input, runs: [base, run('new')] }).reason, 'regression')
-assert.deepEqual(decide({ ...input, runs: [base, run('caption', 'focus'), run('focus')] }), { next: 'stop', reason: 'limit', best: 2 })
+const third = [base, run('caption', 'focus'), run('focus')]
+assert.equal(decide({ ...input, runs: third }).attempt, 3)
+assert.equal(decide({ ...input, runs: [...third, run()] }).reason, 'verified')
+assert.equal(decide({ ...input, runs: [run('a', 'b', 'c', 'd'), run('b', 'c', 'd'), run('c', 'd'), run('d')] }).reason, 'limit')
+for (const pattern of buildAir('skills/b24-ui-air/references').patterns) {
+  const snapshot = { ...pattern, version: '1' }
+  assert.equal(reviewArguments(snapshot, snapshot, [{ number: 1, status: 'passed' }])?.pattern, pattern.id)
+}
 for (const key of Object.keys(ok)) {
   assert.deepEqual(decide({ ...input, runs: [base, { ...run(), [key]: false }] }), { next: 'stop', reason: 'incomplete', best: 0 })
 }

@@ -106,8 +106,12 @@ node test/air-visual/scan-check.mjs
 
 ```sh
 node test/air-visual/cycle-check.mjs
+node test/air-visual/feedback-check.mjs
+AXE=/absolute/path/to/axe-core/axe.min.js node test/air-visual/state-check.mjs
 node test/air-visual/repair-check.mjs
 ```
+
+Для state-check нужен локальный axe-core (проверено на 4.11.3). Укажите CHROMIUM, если браузер установлен вне Playwright. Проверяются ошибка после действия, выход за границу на 320 px, скрытая до действия проблема доступности, запись и повтор регрессии, пропущенный шаг и отсутствие текста страницы в отчёте.
 
 Первая проверяет решения локальной утилиты и два обработчика MCP. Временный сервер на 127.0.0.1 перехватывает тестовые запросы. Вторая заново собирает три сохранённые формы и проверяет 12 действий Playwright. Результаты и PNG в отдельной папке внутри results. Это повтор измерений, агент в тестах не имитируется. Для самостоятельной оценки агента дайте ему [задания](../../docs/air-local-cycle/tasks.md) и рабочие копии Before.vue и Restricted.vue под именами A.vue и B.vue. Не показывайте After.vue или отчёт.
 
