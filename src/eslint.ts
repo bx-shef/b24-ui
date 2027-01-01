@@ -125,27 +125,46 @@ const BLOCK_AXIS = [
   '(?:^|:)!?-?(?:left|right)-1/2!?$'
 ]
 
+// Match isChildProp in runtime/utils/childSize. fileSize is a CSS slot.
+const CHILD_PROP = 'kbdsAccent|[\\w-]*(?:[Aa]vatar|[Bb]adge|[Cc]hip|[Kk]bds)Size'
+const CSS_VALUES = `(?!.*\\.(?:${CHILD_PROP})(?:\\[|$)).*$`
+
 // The `b24ui` of `app.config.ts` and of the Vite plugin. Only the paths that hold classes,
-// minus the `*Size` slots which hold a size prop for a nested component.
+// minus the semantic slots which hold a size prop for a nested component.
 const APP_CONFIG_MATCHERS = [
-  { type: 'objectValues', path: '^b24ui\\.(?:prose\\.)?[\\w-]+\\.slots(?!.*Size$).*$' },
-  { type: 'objectValues', path: '^b24ui\\.(?:prose\\.)?[\\w-]+\\.variants(?!.*Size$).*$' },
-  { type: 'objectValues', path: '^b24ui\\.(?:prose\\.)?[\\w-]+\\.compoundVariants\\[\\d+\\]\\.class.*$' }
+  { type: 'objectValues', path: `^b24ui\\.(?:prose\\.)?[\\w-]+\\.slots${CSS_VALUES}` },
+  { type: 'objectValues', path: `^b24ui\\.(?:prose\\.)?[\\w-]+\\.variants${CSS_VALUES}` },
+  { type: 'objectValues', path: `^b24ui\\.(?:prose\\.)?[\\w-]+\\.compoundVariants\\[\\d+\\]\\.class${CSS_VALUES}` }
+]
+
+// The `class` and `b24ui` keys every component and item takes, outside the templates: `items` with `{ class }`,
+// `h(B24Button, { b24ui: { base } })`, the table `meta` with `{ class: { tr } }` and its columns with `meta.class.th`.
+// Only one level under each, so the app config, which nests its own `b24ui`, stays out. The module options
+// that hold a string are left out too, for a Nuxt config built in a variable. The keys of a conditional
+// `class: { 'text-muted': active }` are classes as well, minus the table's `th`, `td` and `tr`.
+const CLASS_MATCHERS = [
+  { type: 'objectValues', path: `^(?:.*[.\\]])?(?:class|class\\.[\\w-]+|b24ui\\.(?!(?:prefix|tailwindPrefix|componentDetection|scanPackages|color|tokens|version|colorModeInitialValue|colorModeTypeLight|colorModeStorageKey|${CHILD_PROP})(?:\\[|$))[\\w-]+)(?:\\[\\d+\\])*$` },
+  { type: 'objectKeys', path: '^(?:.*[.\\]])?class(?:\\[\\d+\\])*(?:\\.(?!(?:th|td|tr)$)\\w+|\\["[^"]+"\\])$' }
 ]
 
 const SELECTORS = [
   ...getDefaultSelectors(),
+  { kind: 'variable', name: '^.*$', match: CLASS_MATCHERS },
+  // `ref([...])`, `computed(() => [...])`, `h()`, minus the callees of the app config and the module options
+  { kind: 'callee', name: '^(?!(?:defineAppConfig|defineNuxtConfig|bitrix24UIPluginVite|use|b24ui)$).*$', match: [...CLASS_MATCHERS, { type: 'anonymousFunctionReturn', match: CLASS_MATCHERS }] },
+  // `:items`, `:columns`, `:meta` and any other bound prop
+  { kind: 'attribute', name: '^(?:v-bind:|:)(?!class$|b24ui$|props$).*$', match: CLASS_MATCHERS },
   // `:b24ui` on any component, `:b24ui` on `<B24Theme>`
   { kind: 'attribute', name: '^(?:v-bind:|:)b24ui$', match: [{ type: 'objectValues' }] },
   // `:props` on `<B24Theme>`, `{ button: { b24ui: { base } } }`
   { kind: 'attribute', name: '^(?:v-bind:|:)props$', match: [{ type: 'objectValues', path: '^[\\w-]+\\.b24ui\\..*$' }] },
   // `defineAppConfig({ b24ui })` and the default import of `@bxshefby/b24ui-nuxt/vite`, named as in the docs
-  { kind: 'callee', name: '^(?:defineAppConfig|bitrix24UIPluginVite)$', match: APP_CONFIG_MATCHERS }
+  { kind: 'callee', name: '^(?:defineAppConfig|bitrix24UIPluginVite|use)$', match: APP_CONFIG_MATCHERS }
 ]
 
 /**
  * Lints the Tailwind CSS classes of an app that uses Bitrix24 UI, in templates,
- * `:b24ui` objects, `<B24Theme>` and the `b24ui` of `app.config.ts`.
+ * `:b24ui` objects, `<B24Theme>` the `class` and `b24ui` of items, and the `b24ui` of `app.config.ts`.
  *
  * ```ts
  * // eslint.config.mjs

@@ -54,6 +54,50 @@ const restricted = (messages: { ruleId: string | null, message: string }[]) => m
 
 describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
   describe('no-palette-colors', () => {
+    it('checks item classes, b24ui slots and table metadata in objects and calls', async () => {
+      const messages = restricted(await lint(`
+        const items = [{ class: 'text-red-500', b24ui: { itemLabel: ['text-gray-500', ['text-sky-500']] } }]
+        const button = h(B24Button, { class: sorted ? 'bg-blue-500' : 'p-2' })
+        const columns = [{ meta: { class: { th: 'text-amber-500' } }, columns: [{ meta: { class: { td: 'text-lime-500' } } }] }]
+        const meta = { class: { tr: 'bg-green-500' } }
+        const refItems = ref([{ class: 'text-pink-500' }])
+        const computedItems = computed(() => [{ class: 'text-teal-500' }])
+        const column = columnHelper.accessor('id', { meta: { class: { td: 'text-cyan-500' } } })
+      `, 'columns.ts'))
+      expect(messages).toHaveLength(10)
+      for (const color of ['red', 'gray', 'sky', 'blue', 'amber', 'lime', 'green', 'pink', 'teal', 'cyan']) {
+        expect(messages.some(message => message.includes(`${color}-500`))).toBe(true)
+      }
+    })
+
+    it('checks conditional class keys and bound items', async () => {
+      const messages = restricted(await lint(vue(`<B24Select :items="[{ class: { 'text-red-500': active }, b24ui: { item: 'text-gray-500' } }]" />`), 'a.vue'))
+      expect(messages).toHaveLength(2)
+    })
+
+    it('checks app.use and skips Air child props while keeping fileSize classes', async () => {
+      const bound = `app.use(b24UiPlugin, { b24ui: {
+        tooltip: { slots: { kbdsAccent: 'default' } },
+        fileUpload: { slots: { fileSize: 'text-pink-500' } }
+      } })`
+      const app = await lint(bound, 'main.ts', { rules: { 'no-unknown-classes': 'error' } })
+      expect(app).toHaveLength(1)
+      expect(restricted(app)[0]).toContain('text-pink-500')
+      const items = `const items = [{ b24ui: { tokens: 'components', colorModeStorageKey: 'my-storage-key', color: 'air-primary', itemLeadingChipSize: 'md', itemLeadingAvatarSize: 'xs', kbdsAccent: 'default', fileSize: 'text-red-500' } }]`
+      const messages = await lint(items, 'items.ts', { rules: { 'no-unknown-classes': 'error' } })
+      expect(messages.filter(m => m.ruleId === 'better-tailwindcss/no-unknown-classes')).toEqual([])
+      expect(restricted(messages)).toHaveLength(1)
+    })
+
+    it('skips labels, style, functions and module options', async () => {
+      expect(restricted(await lint(`
+        const columns = [{ meta: { style: { th: 'color: red' }, class: { td: () => 'text-teal-500' } } }]
+        const link = { label: 'text-rose-500', icon: 'i-lucide-text-red-500' }
+        const options = { b24ui: { colors: { primary: 'text-red-500' }, prefix: 'text-red-500', scanPackages: ['text-red-500'] } }
+        export default defineNuxtConfig({ b24ui: { prefix: 'text-red-500' } })
+      `, 'options.ts'))).toEqual([])
+    })
+
     it('suggests the token nearest to the shade, measured on the real palettes', async () => {
       // Air gray-900 is close to the secondary text tokens; gray-700 is close to dimmed text.
       const messages = restricted(await lint(vue('<div class="text-gray-900 text-gray-700 bg-gray-50 bg-gray-100 border-gray-200 ring-zinc-200" />'), 'a.vue'))

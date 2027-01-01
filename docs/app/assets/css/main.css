@@ -90,3 +90,12 @@ html[data-framework="vue"] .nuxt-only {
 body {
   color: var(--ui-color-base-1);
 }
+
+/* Keep the contrast of showcase links on both surfaces. */
+:root {
+  --showcase-link: #0858a5;
+}
+
+.dark {
+  --showcase-link: #8cc9ff;
+}

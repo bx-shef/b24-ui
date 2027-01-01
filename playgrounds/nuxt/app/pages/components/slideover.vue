@@ -190,7 +190,7 @@ const openSliderTopAndBottomVer2 = async () => {
       description="Ius dicat feugiat no, vix cu modo dicat principes. Eu cum iuvaret debitis voluptatibus, esse perfecto reformidans id has."
       v-bind="attrs"
       :b24ui="{
-        content: 'bg-[#ffffffb5] dark:bg-[#55476bb5] sm:max-w-1/2 lg:max-w-1/3',
+        content: 'bg-(--ui-color-bg-content-primary)/70 sm:max-w-1/2 lg:max-w-1/3',
         body: 'scrollbar-thin'
       }"
     >
@@ -222,7 +222,7 @@ const openSliderTopAndBottomVer2 = async () => {
       :close="true"
       :inert="false"
       :b24ui="{
-        overlay: 'bg-[#00204e]/85',
+        overlay: 'bg-(--ui-color-base-black-fixed)/85',
         content: [
           'light',
           'top-[58px] sm:top-[58px]',
@@ -285,7 +285,7 @@ const openSliderTopAndBottomVer2 = async () => {
       :close="true"
       :inert="false"
       :b24ui="{
-        overlay: 'bg-[#00204e]/85',
+        overlay: 'bg-(--ui-color-base-black-fixed)/85',
         content: [
           'light',
           'top-[58px] sm:top-[58px]',

@@ -52,7 +52,7 @@ const clipPath = computed(() => {
 <template>
   <Teleport to="body">
     <template v-if="tour.open.value">
-      <div aria-hidden="true" class="fixed inset-0 z-40 bg-[#003366]/20" :style="{ clipPath }" />
+      <div aria-hidden="true" class="fixed inset-0 z-40 bg-(--ui-color-base-black-fixed)/20" :style="{ clipPath }" />
       <div
         v-if="hole"
         aria-hidden="true"

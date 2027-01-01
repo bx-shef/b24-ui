@@ -85,7 +85,7 @@ const isUseBg = ref(true)
     <ExampleCard title="border & background" :use-bg="isUseBg" class="col-span-2">
       <B24Separator class="my-3" type="dotted" />
       <B24TableWrapper
-        class="overflow-x-auto w-full bg-linear-165 from-red-500/30 to-ai-500/50"
+        class="overflow-x-auto w-full bg-linear-165 from-alert/30 to-ai-500/50"
         rounded
         bordered
         :b24ui="{
