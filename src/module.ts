@@ -10,6 +10,7 @@ import type { Bitrix24UIESLintOptions } from './utils/eslint'
 import { registersESLintConfig } from './utils/eslint'
 import { addTemplates } from './templates'
 import { publicComposables } from './imports'
+import { PACKAGE_NAMES } from './utils/package-names'
 import { findTailwindPrefix } from './utils/tailwind'
 import { defaultOptions, getDefaultConfig } from './utils/defaults'
 import { generateI18nPlugin, getLocaleTags } from './utils/locales'
@@ -93,8 +94,8 @@ export interface ModuleOptions {
 
   /**
    * Add the `@bxshefby/b24ui-nuxt/eslint` config to the one `@nuxt/eslint` generates, with
-   * your stylesheet as its entry point. Needs `@nuxt/eslint` and `eslint-plugin-better-tailwindcss`.
-   * @defaultValue false
+   * your stylesheet as its entry point. Automatic with `@nuxt/eslint` and `eslint-plugin-better-tailwindcss`. Pass false to disable.
+   * @defaultValue undefined
    * @see https://bitrix24.github.io/b24ui/docs/getting-started/integrations/eslint/nuxt/
    */
   eslint?: boolean | Partial<Bitrix24UIESLintOptions>
@@ -130,7 +131,8 @@ async function hasOwnESLintSetup(dirs: string[]) {
   for (const dir of new Set(dirs)) {
     const path = await findPath(join(dir, 'eslint.config'), { extensions: ['.js', '.mjs', '.cjs', '.ts', '.mts', '.cts'] })
     if (path) {
-      return registersESLintConfig(await readFile(path, 'utf-8'), name)
+      const code = await readFile(path, 'utf-8')
+      return PACKAGE_NAMES.some(pkg => registersESLintConfig(code, pkg))
     }
   }
   return false
@@ -387,25 +389,28 @@ export default config
       )
     )
 
-    if (options.eslint) {
+    if (options.eslint !== false) {
       const eslintOptions = typeof options.eslint === 'object' ? options.eslint : {}
-      if (!hasNuxtModule('@nuxt/eslint') || !await tryResolveModule('eslint-plugin-better-tailwindcss', directoryToURL(nuxt.options.rootDir))) {
-        logger.warn('Bitrix24 UI `eslint` needs the `@nuxt/eslint` module and `eslint-plugin-better-tailwindcss`.')
-      } else if (await hasOwnESLintSetup([nuxt.options.rootDir, nuxt.options.workspaceDir])) {
+      const hasPlugin = hasNuxtModule('@nuxt/eslint') && !!await tryResolveModule('eslint-plugin-better-tailwindcss', directoryToURL(nuxt.options.rootDir))
+      const existing = hasPlugin && await hasOwnESLintSetup([nuxt.options.rootDir, nuxt.options.workspaceDir]).catch(() => null)
+      if (!hasPlugin) {
+        if (options.eslint) logger.warn('Bitrix24 UI `eslint` needs the `@nuxt/eslint` module and `eslint-plugin-better-tailwindcss`.')
+      } else if (existing === null) {
+        if (options.eslint) logger.warn('Bitrix24 UI `eslint` is skipped because the existing ESLint configuration could not be read.')
+      } else if (existing) {
         // A second instance of the plugin makes ESLint fail, so leave the app's config alone
-        logger.warn('Bitrix24 UI `eslint` is skipped: your `eslint.config` already registers `eslint-plugin-better-tailwindcss` or the Bitrix24 UI config, remove it to use this config.')
+        if (options.eslint) logger.warn('Bitrix24 UI `eslint` is skipped: your `eslint.config` already registers `eslint-plugin-better-tailwindcss` or the Bitrix24 UI config, remove it to use this config.')
       } else {
         // The stylesheet listed in `css` that imports Tailwind CSS, not the one it may delegate to
         let entryPoint = eslintOptions.entryPoint && await resolvePath(eslintOptions.entryPoint)
-        for (const entry of entryPoint ? [] : nuxt.options.css) {
-          const path = typeof entry === 'string' && await resolvePath(entry)
-          if (path && /@import\s+["']tailwindcss["']/.test(await readFile(path, 'utf-8').catch(() => ''))) {
+        for (const path of entryPoint ? [] : stylesheets) {
+          if (await findTailwindPrefix([path])) {
             entryPoint = path
             break
           }
         }
         if (!entryPoint) {
-          logger.warn('Bitrix24 UI `eslint` needs a stylesheet in `css` that imports Tailwind CSS.')
+          if (options.eslint) logger.warn('Bitrix24 UI `eslint` needs a stylesheet in `css` that imports Tailwind CSS.')
         } else {
           // Through the package export, `./eslint.mjs` next to `src/module.ts` doesn't exist when the module is stubbed
           const config = await tryResolveModule(`${name}/eslint`, import.meta.url) ?? resolve('./eslint.mjs')

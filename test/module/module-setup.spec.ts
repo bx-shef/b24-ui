@@ -1,6 +1,6 @@
 import { mkdtemp, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join } from 'pathe'
 import { fileURLToPath } from 'node:url'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { loadNuxt, logger } from '@nuxt/kit'
@@ -184,8 +184,14 @@ describe('module `eslint` option (#25)', () => {
     }
   }
 
-  it('adds nothing unless asked to', { timeout: 60_000 }, async () => {
-    const { collected, warnings } = await addons()
+  it('automatically configures an eligible application', { timeout: 60_000 }, async () => {
+    const { collected } = await addons()
+    expect(collected).toHaveLength(1)
+    expect(collected[0]!.getConfigs().configs).toEqual([`...b24ui(${JSON.stringify({ entryPoint: css })})`])
+  })
+
+  it('respects explicit opt-out', { timeout: 60_000 }, async () => {
+    const { collected, warnings } = await addons({ b24ui: { eslint: false } })
 
     expect(collected).toEqual([])
     expect(warnings.filter(w => w.includes('`eslint`'))).toEqual([])
@@ -204,6 +210,13 @@ describe('module `eslint` option (#25)', () => {
     const { collected } = await addons({ b24ui: { eslint: { entryPoint: css, ignore: ['^hook$'], rules: { 'no-palette-colors': 'error' } } }, css: [join(eslintCwd, 'plain.css')] })
 
     expect(collected[0]!.getConfigs().configs).toEqual([`...b24ui(${JSON.stringify({ entryPoint: css, ignore: ['^hook$'], rules: { 'no-palette-colors': 'error' } })})`])
+  })
+
+  it('silently skips missing dependencies, missing stylesheets and existing setups in automatic mode', { timeout: 60_000 }, async () => {
+    for (const result of [await addons({}, cwd), await addons({ css: [] }), await addons({ workspaceDir: process.cwd() })]) {
+      expect(result.collected).toEqual([])
+      expect(result.warnings.filter(w => w.includes('`eslint`'))).toEqual([])
+    }
   })
 
   it('warns and skips when `@nuxt/eslint` is missing', { timeout: 60_000 }, async () => {
@@ -228,11 +241,26 @@ describe('module `eslint` option (#25)', () => {
     expect(warnings).toContainEqual(expect.stringContaining('already registers `eslint-plugin-better-tailwindcss`'))
   })
 
-  it('leaves an `eslint.config` that already imports this config alone', { timeout: 60_000 }, async () => {
+  it('selects the outer stylesheet and ignores commented imports', { timeout: 60_000 }, async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'b24ui-css-'))
+    try {
+      const commented = join(dir, 'comment.css')
+      const entry = join(dir, 'entry.css')
+      await writeFile(commented, '/* @import "tailwindcss"; */')
+      await writeFile(entry, '@import "./nested.css";')
+      await writeFile(join(dir, 'nested.css'), '@import "tailwindcss";')
+      const { collected } = await addons({ css: [commented, entry] })
+      expect(collected[0]!.getConfigs().configs).toEqual([`...b24ui(${JSON.stringify({ entryPoint: entry })})`])
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it.each([packageName, '@bitrix24/b24ui-nuxt'])('leaves an existing %s/eslint import alone', { timeout: 60_000 }, async (pkg) => {
     const workspace = await mkdtemp(join(tmpdir(), 'b24ui-eslint-'))
     try {
       // Globs with `/*` first: they must not hide the import behind a "comment"
-      await writeFile(join(workspace, 'eslint.config.mjs'), `import b24ui from '${packageName}/eslint'\n\nexport default [{ files: ['**/*.vue', '**/*.ts'] }, ...b24ui({ entryPoint: 'main.css' })]\n`)
+      await writeFile(join(workspace, 'eslint.config.mjs'), `import b24ui from '${pkg}/eslint'\n\nexport default [{ files: ['**/*.vue', '**/*.ts'] }, ...b24ui({ entryPoint: 'main.css' })]\n`)
       const { collected, warnings } = await addons({ b24ui: { eslint: true }, workspaceDir: workspace })
 
       expect(collected).toEqual([])
