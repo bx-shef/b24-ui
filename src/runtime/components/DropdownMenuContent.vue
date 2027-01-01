@@ -68,6 +68,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { omit, get, isArrayOfArray, safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
+import { subMenuContent } from '../utils/menu'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useThemeIcons } from '../composables/useThemeIcons'
@@ -127,7 +128,7 @@ function setTerm(path: string, value: string) {
 
 function clearBranch(path: string) {
   for (const key of terms.value.keys()) {
-    if (key === path || key.startsWith(path + '/')) terms.value.delete(key)
+    if (key.startsWith(path + '/')) terms.value.delete(key)
   }
 }
 
@@ -186,7 +187,7 @@ function childLevel(level: Level, item: DropdownMenuItem, path: string): Level {
     filter: item.filter,
     groups: visibleGroups(groups(item.children), item.filter ? termFor(path) : '', filterFields, ignoreFilter),
     contentClass: item.b24ui?.content,
-    content: { align: 'start', alignOffset: -4, sideOffset: 3, ...item.content }
+    content: { align: 'start', alignOffset: -4, sideOffset: 3, ...subMenuContent(item.content) }
   }
 }
 </script>

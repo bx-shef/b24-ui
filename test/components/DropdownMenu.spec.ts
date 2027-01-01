@@ -265,6 +265,24 @@ describe('DropdownMenu', () => {
     wrapper.unmount()
   })
 
+  it('keeps the branch search when only the submenu is reopened', async () => {
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: { open: true, portal: false, items: [{ label: 'More', filter: true, children: [{ label: 'Apple' }, { label: 'Banana' }] }] },
+      slots: { default: () => h('button', 'Open') },
+      attachTo: document.body
+    })
+
+    const trigger = wrapper.get('[role=menuitem]')
+    await trigger.trigger('keydown', { key: 'ArrowRight' })
+    await vi.waitFor(() => expect(wrapper.find('input').exists()).toBe(true))
+    await wrapper.get('input').setValue('App')
+    await wrapper.findAll('[role=menu]')[1]!.trigger('keydown', { key: 'ArrowLeft' })
+    await vi.waitFor(() => expect(wrapper.find('input').exists()).toBe(false))
+    await trigger.trigger('keydown', { key: 'ArrowRight' })
+    await vi.waitFor(() => expect(wrapper.get('input').element.value).toBe('App'))
+    wrapper.unmount()
+  })
+
   it('opens a submenu with ArrowRight', async () => {
     const wrapper = await mountSuspended(DropdownMenu, {
       props: { open: true, portal: false, items: [{ label: 'More', children: [{ label: 'Leaf' }] }] },
@@ -279,18 +297,21 @@ describe('DropdownMenu', () => {
   })
 
   it('keeps item and boundary slots through two nested levels', async () => {
+    const content = { class: 'custom-branch', as: 'section', title: 'unexpected' }
     const wrapper = await mountSuspended(DropdownMenu, {
       props: {
         open: true,
         portal: false,
-        items: [{ label: 'First', open: true, children: [{ label: 'Second', open: true, children: [[{ label: 'Leaf' }]] }] }]
+        items: [{ label: 'First', open: true, content, children: [{ label: 'Second', open: true, children: [[{ label: 'Leaf' }]] }] }]
       },
       slots: {
         'content-top': ({ sub }: { sub: boolean }) => h('strong', sub ? 'nested' : 'root'),
-        'item-label': ({ item }: { item: { label: string } }) => h('em', item.label)
+        'item-label': ({ item }: { item: { label?: string } }) => h('em', item.label ?? '')
       }
     })
 
+    expect(wrapper.get('.custom-branch').element.tagName).not.toBe('SECTION')
+    expect(wrapper.get('.custom-branch').attributes('title')).toBeUndefined()
     expect(wrapper.findAll('strong').map(el => el.text())).toEqual(['root', 'nested', 'nested'])
     expect(wrapper.findAll('em').map(el => el.text())).toEqual(['First', 'Second', 'Leaf'])
     wrapper.unmount()

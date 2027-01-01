@@ -184,18 +184,21 @@ describe('ContextMenu', () => {
   })
 
   it('keeps item and boundary slots through two nested levels', async () => {
+    const content = { class: 'custom-branch', as: 'section', title: 'unexpected' }
     const wrapper = await mountSuspended(ContextMenuWrapper, {
       props: {
         open: true,
         portal: false,
-        items: [{ label: 'First', open: true, children: [{ label: 'Second', open: true, children: [[{ label: 'Leaf' }]] }] }]
+        items: [{ label: 'First', open: true, content, children: [{ label: 'Second', open: true, children: [[{ label: 'Leaf' }]] }] }]
       },
       slots: {
         'content-top': ({ sub }: { sub: boolean }) => h('strong', sub ? 'nested' : 'root'),
-        'item-label': ({ item }: { item: { label: string } }) => h('em', item.label)
+        'item-label': ({ item }: { item: { label?: string } }) => h('em', item.label ?? '')
       }
     })
 
+    expect(wrapper.get('.custom-branch').element.tagName).not.toBe('SECTION')
+    expect(wrapper.get('.custom-branch').attributes('title')).toBeUndefined()
     expect(wrapper.findAll('strong').map(el => el.text())).toEqual(['root', 'nested', 'nested'])
     expect(wrapper.findAll('em').map(el => el.text())).toEqual(['First', 'Second', 'Leaf'])
     wrapper.unmount()

@@ -46,6 +46,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { omit, get, isArrayOfArray, safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
+import { subMenuContent } from '../utils/menu'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
@@ -226,7 +227,7 @@ const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate<{
                     :sub="true"
                     :groups="groups(item.children)"
                     :content-class="item.b24ui?.content"
-                    :content="{ alignOffset: -4, ...item.content }"
+                    :content="{ alignOffset: -4, ...subMenuContent(item.content) }"
                   />
                 </ContextMenu.Sub>
                 <ContextMenu.CheckboxItem
