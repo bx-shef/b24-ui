@@ -67,7 +67,7 @@ async function compare(browser, reference, actual, width, height) {
   }
 }
 
-function decision(history, current, allowed, unchanged) {
+function decision(history, current, allowed, unchanged, reopening = false) {
   const stop = reason => ({ next: 'stop', reason })
   if (current.incomplete) return stop('incomplete')
   if (!allowed) return stop('audit')
@@ -76,7 +76,7 @@ function decision(history, current, allowed, unchanged) {
     if (prior?.next !== 'edit' || prior.attempt !== i + 1 || prior.contract !== current.contract
       || !Array.isArray(prior.failures) || !prior.failures.length || prior.target !== prior.failures[0]
       || !prior.failures.every(id => typeof id === 'string')) throw new Error('Invalid history')
-    for (const size of Object.keys(sizes)) {
+    for (const size of Object.keys(current.views)) {
       const previous = prior.views?.[size]
       if (!previous || Boolean(previous.visual) !== Boolean(current.views[size].visual)
         || (previous.visual && !Number.isFinite(previous.visual.f1))) throw new Error('Invalid measurements')
@@ -87,10 +87,11 @@ function decision(history, current, allowed, unchanged) {
     const remaining = [...last.failures]
     for (const id of current.failures) {
       const index = remaining.indexOf(id)
+      if (index < 0 && reopening && id.includes(':probe:')) continue
       if (index < 0) return stop('regression')
       remaining.splice(index, 1)
     }
-    for (const key of Object.keys(sizes)) {
+    for (const key of Object.keys(current.views)) {
       const score = current.views[key].visual?.f1
       const old = last.views[key].visual?.f1
       if (score < old - 1) return stop('regression')
@@ -132,14 +133,19 @@ async function localPage(browser, viewport, address, ready, errors) {
 }
 
 // Custom open is for trusted test fixtures with their own isolation and cleanup.
-export async function feedback({ browser, address, ready, open, exercise, references = {}, threshold = 90, history = [], allowed = false, unchanged = false }) {
+export async function feedback({ browser, address, ready, open, exercise, revision, review, probe, references = {}, threshold = 90, history = [], allowed = false, unchanged = false }) {
   const directory = await mkdtemp(join(tmpdir(), 'b24-feedback-'))
   const report = { directory, views: {}, failures: [] }
   const contract = [threshold]
+  const probes = []
   let phase = 'input'
   try {
     if (!Array.isArray(history) || history.length > 3 || !Number.isFinite(threshold) || threshold <= 0 || threshold > 100
       || Object.keys(references).some(key => !Object.hasOwn(sizes, key))) throw new Error('Invalid input')
+    if (revision !== undefined) {
+      if (typeof revision !== 'string' || !/^[a-f0-9]{64}$/.test(revision)) throw new Error('Revision')
+      report.revision = revision
+    }
     for (const [size, [width, height]] of Object.entries(sizes)) {
       phase = size + ':open'
       const errors = new Set()
@@ -162,6 +168,12 @@ export async function feedback({ browser, address, ready, open, exercise, refere
           view.visual = await compare(browser, reference, await readFile(join(directory, view.file)), width, height)
         }
         phase = size + ':actions'
+        if (probe) {
+          const values = Object.entries(await probe(page, size))
+          if (!values.length || values.some(([id, ok]) => !/^[a-z][a-z0-9_-]{0,63}$/.test(id) || typeof ok !== 'boolean')) throw new Error('Probe')
+          view.probes = Object.fromEntries(values)
+          probes.push([size, values.map(([id]) => id).sort()])
+        }
         const checks = Object.entries(await exercise(page, size))
         if (!checks.length || checks.some(([id, value]) => !/^[a-z][a-z0-9_-]{0,63}$/.test(id) || typeof value !== 'boolean')) throw new Error('Invalid checks')
         if (errors.size || page.url() !== url.href) throw new Error('Navigation or runtime error')
@@ -178,7 +190,25 @@ export async function feedback({ browser, address, ready, open, exercise, refere
     }
     report.contract = digest(JSON.stringify(contract))
     phase = 'history'
-    Object.assign(report, decision(history, report, allowed === true, unchanged === true))
+    // A final review may discover a new issue. Reproduce it on the same
+    // revision before writing. Never pass a terminal stop as an edit.
+    if (probe) {
+      report.probeContract = digest(JSON.stringify([probes, String(probe)]))
+      const last = history.at(-1)
+      if (review) {
+        if (last?.probeContract || !revision || review.revision !== revision || review.next !== 'stop'
+          || review.reason !== 'review' || review.contract !== report.contract || review.failures?.length !== 0
+          || review.chain !== digest(JSON.stringify(history)) || report.failures.length
+          || decision(history, report, allowed === true, unchanged === true).reason !== 'review') throw new Error('Unverified review')
+      } else if (last?.probeContract !== report.probeContract) throw new Error('Missing review')
+      for (const [key, view] of Object.entries(report.views)) {
+        for (const [id, ok] of Object.entries(view.probes)) if (!ok) report.failures.push(key + ':probe:' + id)
+      }
+      if (review && !report.failures.length) throw new Error('No evidence')
+    } else if (review || history.some(row => row?.probeContract)) throw new Error('Missing probe')
+    report.chain = digest(JSON.stringify(history))
+    const verdict = decision(history, report, allowed === true, unchanged === true, Boolean(review))
+    Object.assign(report, verdict)
   } catch {
     Object.assign(report, { next: 'stop', reason: 'incomplete', incomplete: phase })
   }

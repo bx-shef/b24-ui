@@ -32,6 +32,18 @@ try {
     assert.deepEqual(JSON.parse(raw), report)
     return report
   }
+  const revision = 'a'.repeat(64)
+  const review = await run([], 0, { references: {}, revision })
+  const probe = async page => ({ offset: await page.locator('button').first().evaluate(el => el.offsetTop < 40) })
+  const options = { references: {}, revision, review, probe }
+  const evidence = await run([], 100, options)
+  assert.equal(evidence.next, 'edit')
+  assert.equal(evidence.attempt, 1)
+  assert.equal((await run([], 0, options)).reason, 'incomplete')
+  assert.equal((await run([], 100, { ...options, revision: 'b'.repeat(64) })).reason, 'incomplete')
+  assert.equal((await run([review], 100, options)).reason, 'incomplete')
+  assert.equal((await run([evidence], 0, { references: {} })).reason, 'incomplete')
+  assert.equal((await run([evidence], 0, { references: {}, revision: 'b'.repeat(64), probe })).reason, 'review')
   const first = await run([], 120)
   assert.equal(first.target, 'phone:visual')
   assert.equal(first.attempt, 1)
