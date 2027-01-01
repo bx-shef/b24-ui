@@ -13,7 +13,7 @@ export default defineTheme({
       'text-description',
       'hover:text-label',
       'text-(length:--ui-font-size-3xs) leading-(--ui-font-line-height-2xs)',
-      'focus-visible:ring-2',
+      'focus-visible:ring-[length:var(--b24ui-focus-width,2px)]',
       'focus-visible:ring-(--ui-color-design-selection-stroke)',
       'focus:outline-none',
       'cursor-pointer',

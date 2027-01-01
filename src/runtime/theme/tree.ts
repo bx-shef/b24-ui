@@ -27,7 +27,7 @@ export default defineTheme({
       'text-label',
       'before:absolute before:inset-y-px before:inset-x-0 before:z-[-1] before:rounded-(--ui-border-radius-sm)',
       'focus:outline-none focus-visible:outline-none',
-      'focus-visible:before:outline-3 focus-visible:before:outline-(--ui-color-design-outline-focused-stroke)'
+      'focus-visible:before:outline-[length:var(--b24ui-focus-width,3px)] focus-visible:before:outline-(--ui-color-design-outline-focused-stroke)'
     ].join(' '),
     linkLeadingIcon: 'shrink-0 relative text-(--ui-color-design-plain-content-icon-secondary)',
     linkLabel: 'truncate',
@@ -87,7 +87,7 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        link: 'cursor-not-allowed opacity-75'
+        link: 'cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,75%)]'
       }
     }
   },

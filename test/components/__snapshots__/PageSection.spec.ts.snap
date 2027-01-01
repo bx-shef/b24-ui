@@ -2,13 +2,13 @@
 
 exports[`PageSection > renders with as correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageSection > renders with as object correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -26,13 +26,13 @@ exports[`PageSection > renders with as object correctly 1`] = `
 
 exports[`PageSection > renders with b24ui correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 max-w-5xl" data-slot="container"></div>
+  <div class="w-full mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 max-w-5xl" data-slot="container"></div>
 </section>"
 `;
 
 exports[`PageSection > renders with body slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <div data-slot="body" class="mt-8">Body slot</div>
@@ -45,19 +45,19 @@ exports[`PageSection > renders with body slot correctly 1`] = `
 
 exports[`PageSection > renders with bottom slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>Bottom slot
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>Bottom slot
 </section>"
 `;
 
 exports[`PageSection > renders with class correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="isolate absolute">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
 </section>"
 `;
 
 exports[`PageSection > renders with default slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <!--v-if-->Default slot
   </div>
 </section>"
@@ -65,7 +65,7 @@ exports[`PageSection > renders with default slot correctly 1`] = `
 
 exports[`PageSection > renders with description correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -83,7 +83,7 @@ exports[`PageSection > renders with description correctly 1`] = `
 
 exports[`PageSection > renders with description slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -101,7 +101,7 @@ exports[`PageSection > renders with description slot correctly 1`] = `
 
 exports[`PageSection > renders with features and description correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -134,7 +134,7 @@ exports[`PageSection > renders with features and description correctly 1`] = `
 
 exports[`PageSection > renders with features and title correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -167,7 +167,7 @@ exports[`PageSection > renders with features and title correctly 1`] = `
 
 exports[`PageSection > renders with features correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <div data-slot="body" class="mt-8">
@@ -195,7 +195,7 @@ exports[`PageSection > renders with features correctly 1`] = `
 
 exports[`PageSection > renders with features slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <div data-slot="body" class="mt-8">
@@ -210,7 +210,7 @@ exports[`PageSection > renders with features slot correctly 1`] = `
 
 exports[`PageSection > renders with footer slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -223,7 +223,7 @@ exports[`PageSection > renders with footer slot correctly 1`] = `
 
 exports[`PageSection > renders with header slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">Header slot</div>
       <!--v-if-->
@@ -236,7 +236,7 @@ exports[`PageSection > renders with header slot correctly 1`] = `
 
 exports[`PageSection > renders with headline correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -254,7 +254,7 @@ exports[`PageSection > renders with headline correctly 1`] = `
 
 exports[`PageSection > renders with headline slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -272,7 +272,7 @@ exports[`PageSection > renders with headline slot correctly 1`] = `
 
 exports[`PageSection > renders with icon correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <div data-slot="leading" class="flex items-center mb-6 justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945 250" fill="currentColor" aria-hidden="true" data-slot="icon" class="size-10 shrink-0 text-(--ui-color-accent-main-primary)">
@@ -294,7 +294,7 @@ exports[`PageSection > renders with icon correctly 1`] = `
 
 exports[`PageSection > renders with leading slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <div data-slot="leading" class="flex items-center mb-6 justify-center">Leading slot</div>
@@ -312,7 +312,7 @@ exports[`PageSection > renders with leading slot correctly 1`] = `
 
 exports[`PageSection > renders with links and features correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <div data-slot="body" class="mt-8">
@@ -332,7 +332,7 @@ exports[`PageSection > renders with links and features correctly 1`] = `
         </ul>
       </div>
       <div data-slot="footer" class="mt-16">
-        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-[var(--b24ui-disabled-opacity,30%)] aria-disabled:opacity-[var(--b24ui-disabled-opacity,30%)] transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
             <!--v-if-->
             <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
               <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Get started</span></span>
@@ -348,12 +348,12 @@ exports[`PageSection > renders with links and features correctly 1`] = `
 
 exports[`PageSection > renders with links correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <!--v-if-->
       <div data-slot="footer" class="mt-8">
-        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-[var(--b24ui-disabled-opacity,30%)] aria-disabled:opacity-[var(--b24ui-disabled-opacity,30%)] transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
             <!--v-if-->
             <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
               <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Get started</span></span>
@@ -369,7 +369,7 @@ exports[`PageSection > renders with links correctly 1`] = `
 
 exports[`PageSection > renders with links slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <!--v-if-->
@@ -384,7 +384,7 @@ exports[`PageSection > renders with links slot correctly 1`] = `
 
 exports[`PageSection > renders with orientation horizontal correctly 1`] = `
 "<section data-orientation="horizontal" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <!--v-if-->
     <div class="hidden lg:block"></div>
   </div>
@@ -393,7 +393,7 @@ exports[`PageSection > renders with orientation horizontal correctly 1`] = `
 
 exports[`PageSection > renders with orientation horizontal features correctly 1`] = `
 "<section data-orientation="horizontal" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <div data-slot="body" class="mt-8">
@@ -421,12 +421,12 @@ exports[`PageSection > renders with orientation horizontal features correctly 1`
 
 exports[`PageSection > renders with orientation horizontal links correctly 1`] = `
 "<section data-orientation="horizontal" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <!--v-if-->
       <div data-slot="footer" class="mt-8">
-        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30 transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-[var(--b24ui-disabled-opacity,30%)] aria-disabled:opacity-[var(--b24ui-disabled-opacity,30%)] transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-lg rounded-(--ui-btn-radius) normal-case --air">
             <!--v-if-->
             <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) ps-(--ui-btn-padding-left) pe-(--ui-btn-padding-right) h-(--ui-btn-height)">
               <!--v-if--><span data-slot="label" class="h-(--ui-btn-height) max-w-full inline-flex flex-row items-center tracking-(--ui-btn-letter-spacing) overflow-visible text-clip"><span data-slot="labelInner" class="truncate inline-block max-w-full mt-(--ui-btn-title-compensation)">Get started</span></span>
@@ -442,7 +442,7 @@ exports[`PageSection > renders with orientation horizontal links correctly 1`] =
 
 exports[`PageSection > renders with orientation horizontal reverse correctly 1`] = `
 "<section data-orientation="horizontal" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <!--v-if-->
     <div class="hidden lg:block"></div>
   </div>
@@ -451,13 +451,13 @@ exports[`PageSection > renders with orientation horizontal reverse correctly 1`]
 
 exports[`PageSection > renders with reverse correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
 </section>"
 `;
 
 exports[`PageSection > renders with title correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -475,7 +475,7 @@ exports[`PageSection > renders with title correctly 1`] = `
 
 exports[`PageSection > renders with title slot correctly 1`] = `
 "<section data-orientation="vertical" data-slot="root" class="relative isolate">
-  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
         <!--v-if-->
@@ -492,6 +492,6 @@ exports[`PageSection > renders with title slot correctly 1`] = `
 `;
 
 exports[`PageSection > renders with top slot correctly 1`] = `
-"<section data-orientation="vertical" data-slot="root" class="relative isolate">Top slot<div class="w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
+"<section data-orientation="vertical" data-slot="root" class="relative isolate">Top slot<div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex flex-col lg:grid py-6 sm:py-8 lg:py-10 gap-8 sm:gap-16" data-slot="container"></div>
 </section>"
 `;

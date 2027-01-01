@@ -41,7 +41,7 @@ export default defineTheme({
       'border border-(--ui-color-divider-default)',
       'cursor-pointer select-none transition-colors',
       'hover:bg-(--ui-color-bg-content-secondary)',
-      'focus-visible:outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-1',
+      'focus-visible:outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-[length:var(--b24ui-focus-width,1px)]',
       'data-[active=true]:border-(--b24ui-background)',
       'data-[active=true]:text-(--b24ui-background)'
     ].join(' '),
@@ -55,7 +55,7 @@ export default defineTheme({
       'rounded-(--ui-border-radius-circle)',
       'cursor-pointer transition-colors',
       'hover:bg-(--ui-color-bg-content-secondary)',
-      'focus-visible:outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-1'
+      'focus-visible:outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-[length:var(--b24ui-focus-width,1px)]'
     ].join(' '),
     timeHeaderBackIcon: 'size-5 text-(--ui-color-design-plain-na-content-secondary)',
     // `text-legend` and the same weight the calendar's own heading uses, so the
@@ -88,7 +88,7 @@ export default defineTheme({
       'size-11 sm:size-7 rounded-(--ui-border-radius-circle)',
       'text-label',
       'cursor-pointer select-none transition',
-      'focus-visible:ring-2 focus:outline-none',
+      'focus-visible:ring-[length:var(--b24ui-focus-width,2px)] focus:outline-none',
       'focus-visible:ring-(--b24ui-background-hover)',
       'data-selected:bg-(--b24ui-background)',
       'data-selected:text-(--b24ui-color)',
@@ -110,7 +110,7 @@ export default defineTheme({
       'text-(--b24ui-background)',
       'cursor-pointer select-none transition-colors',
       'hover:bg-(--ui-color-bg-content-secondary)',
-      'focus-visible:outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-1'
+      'focus-visible:outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-[length:var(--b24ui-focus-width,1px)]'
     ].join(' '),
     footerIcon: 'size-4 shrink-0',
     footerValue: 'text-(length:--ui-font-size-sm) font-(--ui-font-weight-medium)'

@@ -18,7 +18,7 @@ export default defineTheme({
       'shrink-0',
       'rounded-(--ui-border-radius-pill)',
       'outline-(--ui-color-background-transparent)',
-      'focus-visible:outline-2 focus-visible:outline-offset-2',
+      'focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
       'transition-[background] duration-200',
       'border-2 border-(--ui-color-background-transparent)',
       'data-[state=unchecked]:bg-(--ui-color-base-5)',
@@ -123,7 +123,7 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        root: 'opacity-30',
+        root: 'opacity-[var(--b24ui-disabled-opacity,30%)]',
         base: 'cursor-not-allowed',
         label: 'cursor-not-allowed',
         description: 'cursor-not-allowed'

@@ -21,7 +21,7 @@ export default () => {
           'disabled:cursor-not-allowed',
           'disabled:pointer-events-auto', // fix ! 'disabled:pointer-events-none',
           'disabled:select-none',
-          'disabled:opacity-30',
+          'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
           'disabled:resize-none',
           'appearance-none transition-colors duration-300 ease-linear', // fix ! transition
           'text-(--ui-color-base-1)',
@@ -81,7 +81,7 @@ export default () => {
           'flex flex-row rtl:flex-row-reverse items-center',
           'select-none outline-none whitespace-nowrap',
           'cursor-pointer',
-          'data-disabled:cursor-not-allowed data-disabled:opacity-30',
+          'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
           'text-start',
           'text-(length:--ui-font-size-md)',
           'text-legend hover:text-label',

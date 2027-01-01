@@ -26,13 +26,13 @@ export default defineTheme({
       '[--sheet-bottom:calc(100dvh-var(--slideover-height,100dvh)-var(--slideover-offset,0px))]'
     ].join(' '),
     header: [
-      'shrink-0 max-h-[35%] overflow-auto rounded-t-[inherit] py-4 px-4 sm:px-6',
+      'shrink-0 max-h-[35%] overflow-auto rounded-t-[inherit] py-4 px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))]',
       'flex items-center gap-x-3 gap-y-1.5'
     ].join(' '),
     wrapper: 'min-w-0 wrap-anywhere',
     body: [
       'w-full min-h-0 min-w-0',
-      'flex-1 overflow-auto overscroll-contain px-4 sm:px-6'
+      'flex-1 overflow-auto overscroll-contain px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))]'
     ].join(' '),
     footer: [
       'mt-auto shrink-0 max-h-[35%] overflow-auto rounded-b-[inherit]',
@@ -41,7 +41,7 @@ export default defineTheme({
       'flex flex-wrap items-center justify-end gap-3',
       'border-t border-t-1 border-t-(--ui-color-divider-less)',
       'shadow-top-md',
-      'p-4 sm:p-6'
+      'p-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:p-[var(--b24ui-gutter,calc(var(--spacing)*6))]'
     ].join(' '),
     title: [
       'font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))]',
@@ -57,7 +57,7 @@ export default defineTheme({
     ].join(' '),
     externalActions: [
       'flex overflow-auto overscroll-contain [scrollbar-width:none]',
-      '*:shrink-0 *:pointer-events-auto [&>*:focus-visible]:outline-offset-[-3px] [&>*:focus-visible]:outline-2 [&>*:focus-visible]:outline-current',
+      '*:shrink-0 *:pointer-events-auto [&>*:focus-visible]:outline-offset-[-3px] [&>*:focus-visible]:outline-[length:var(--b24ui-focus-width,2px)] [&>*:focus-visible]:outline-current',
       '[&>*>[data-slot=baseLine]]:h-full [&>*>[data-slot=baseLine]]:px-0'
     ].join(' '),
     close: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11',

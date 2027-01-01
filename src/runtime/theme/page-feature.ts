@@ -25,7 +25,7 @@ export default defineTheme({
     },
     to: {
       true: {
-        root: 'has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-accent-soft-element-blue) transition'
+        root: 'has-focus-visible:ring-[length:var(--b24ui-focus-width,2px)] has-focus-visible:ring-(--ui-color-accent-soft-element-blue) transition'
       }
     },
     title: {

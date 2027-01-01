@@ -14,7 +14,7 @@ export default defineTheme({
     spotlight: 'absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-color-bg-content-primary)/90 edge-dark:hidden edge-light:hidden',
     // `lg:grid-cols-1` is `minmax(0,1fr)`: an implicit `auto` track would grow to the
     // content's min-content (e.g. the longest InputMenu tag) and overflow the card (#783).
-    container: 'relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-4 sm:p-6',
+    container: 'relative flex flex-col flex-1 lg:grid lg:grid-cols-1 gap-x-8 gap-y-4 p-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:p-[var(--b24ui-gutter,calc(var(--spacing)*6))]',
     wrapper: 'flex flex-col flex-1 items-start',
     header: 'mb-4',
     body: 'flex-1',
@@ -308,7 +308,7 @@ export default defineTheme({
     },
     to: {
       true: {
-        root: 'has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-design-filled-stroke) transition'
+        root: 'has-focus-visible:ring-[length:var(--b24ui-focus-width,2px)] has-focus-visible:ring-(--ui-color-design-filled-stroke) transition'
       }
     },
     title: {

@@ -12,7 +12,7 @@ export default defineTheme({
       'relative inline-block',
       'cursor-pointer select-none',
       'rounded-sm',
-      'has-focus-visible:outline-3',
+      'has-focus-visible:outline-[length:var(--b24ui-focus-width,3px)]',
       'outline-(--b24ui-border-color)',
       'transition'
     ].join(' '),
@@ -79,7 +79,7 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        root: 'opacity-30 cursor-not-allowed',
+        root: 'opacity-[var(--b24ui-disabled-opacity,30%)] cursor-not-allowed',
         item: 'cursor-not-allowed pointer-events-none'
       },
       false: {}

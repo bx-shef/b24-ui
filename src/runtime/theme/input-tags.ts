@@ -20,7 +20,7 @@ export default () => {
         'disabled:cursor-not-allowed',
         'disabled:pointer-events-auto',
         'disabled:select-none',
-        'disabled:opacity-30',
+        'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'disabled:resize-none',
         'appearance-none transition-colors duration-300 ease-linear',
         'text-(--ui-color-base-1)',
@@ -43,7 +43,7 @@ export default () => {
         // See input-menu.ts for why a share and not a length.
         'min-w-0 max-w-[70%]',
         'data-disabled:cursor-not-allowed',
-        'data-disabled:opacity-30',
+        'data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'data-disabled:pointer-events-auto',
         'data-disabled:select-none',
         'text-(--ui-color-design-tinted-content)',
@@ -75,7 +75,7 @@ export default () => {
         'disabled:cursor-not-allowed',
         'disabled:pointer-events-auto',
         'disabled:select-none',
-        'disabled:opacity-30',
+        'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'focus:ring-0',
         'focus-visible:ring-0'
       ].join(' ')
@@ -196,7 +196,7 @@ export default () => {
 
 // Tailwind must see the complete utility, including its parent-focus variant.
 const parentFocus: Record<string, string> = {
-  'focus-visible:ring-1': 'has-focus-visible:ring-1',
+  'focus-visible:ring-[length:var(--b24ui-focus-width,1px)]': 'has-focus-visible:ring-[length:var(--b24ui-focus-width,1px)]',
   'focus-visible:ring-inset': 'has-focus-visible:ring-inset',
   'focus-visible:ring-(--b24ui-border-color)': 'has-focus-visible:ring-(--b24ui-border-color)',
   'focus-visible:border-(--b24ui-border-color)': 'has-focus-visible:border-(--b24ui-border-color)'

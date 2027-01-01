@@ -73,7 +73,7 @@ export default defineTheme({
       'flex flex-row rtl:flex-row-reverse items-center gap-2',
       'select-none outline-none whitespace-nowrap',
       'cursor-pointer',
-      'data-disabled:cursor-not-allowed data-disabled:opacity-30',
+      'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
       'text-start',
       'text-(length:--ui-font-size-md)',
       'text-(--ui-color-base-1)',

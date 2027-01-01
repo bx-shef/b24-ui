@@ -6,7 +6,7 @@ import { defineTheme } from '../utils/theme'
 
 export default defineTheme({
   slots: {
-    root: 'data-[disabled]:opacity-30',
+    root: 'data-[disabled]:opacity-[var(--b24ui-disabled-opacity,30%)]',
     picker: 'flex gap-4',
     selector: 'rounded-(--ui-border-radius-md) touch-none',
     selectorBackground: 'w-full h-full relative rounded-(--ui-border-radius-md)',

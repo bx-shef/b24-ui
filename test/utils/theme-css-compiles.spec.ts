@@ -24,7 +24,7 @@ import { compile } from 'tailwindcss'
  * same compile this file now does. It confirmed the caps worked; nothing kept
  * them working.
  *
- * Scoped to the popup-cap family on purpose. Sweeping every class in
+ * Scoped to popup caps and representative Air overrides. Sweeping every class in
  * `src/runtime/theme/` would turn a guard into a second snapshot suite for very little
  * signal; these are the arbitrary values carrying an invariant a user can see.
  *
@@ -114,7 +114,19 @@ const compiler = await compile(
   '@import "tailwindcss";\n@import "./index.css";\n',
   { base: TOKEN_ENTRY_DIR, loadStylesheet: async (id: string, base: string) => loadStylesheet(id, base) }
 )
-const css = compiler.build(candidates)
+const overrides = [
+  ['container', 'px-[var(--b24ui-gutter,calc(var(--spacing)*4))]', 'padding-inline: var(--b24ui-gutter,'],
+  ['button', 'focus-visible:outline-[length:var(--b24ui-focus-width,2px)]', 'outline-width: var(--b24ui-focus-width,2px)'],
+  ['button', 'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]', 'opacity: var(--b24ui-disabled-opacity,30%)']
+] as const
+const css = compiler.build([...candidates, ...overrides.map(([, candidate]) => candidate)])
+
+describe('Air overrides', () => {
+  it.each(overrides)('%s emits %s with a fallback', (theme, candidate, declaration) => {
+    expect(readFileSync(join(THEME_DIR, theme + '.ts'), 'utf8')).toContain(candidate)
+    expect(ruleFor(css, candidate)).toContain(declaration)
+  })
+})
 
 describe('theme arbitrary values compile to real CSS', () => {
   it('reads the theme before drawing conclusions from it', () => {

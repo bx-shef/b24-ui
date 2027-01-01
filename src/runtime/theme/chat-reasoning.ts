@@ -16,7 +16,7 @@ export default defineTheme({
       'text-sm',
       'disabled:cursor-default',
       'disabled:text-muted',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
+      'focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       'transition-colors'
     ].join(' '),
     leading: 'relative size-5 shrink-0',

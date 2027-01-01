@@ -20,7 +20,7 @@ const source = readFileSync(join(process.cwd(), 'src/runtime/theme/button.ts'), 
 
 describe('B24Button focus ring', () => {
   it('never switches the outline off beside a focus-visible outline', () => {
-    expect(source).toMatch(/focus-visible:outline-2/)
+    expect(source).toContain('focus-visible:outline-[length:var(--b24ui-focus-width,2px)]')
     expect(source).not.toMatch(/focus:outline-none/)
     expect(source).not.toMatch(/focus-visible:outline-none/)
   })

@@ -35,7 +35,7 @@ export default () => {
         'data-disabled:cursor-not-allowed',
         'data-disabled:pointer-events-auto',
         'data-disabled:select-none',
-        'data-disabled:opacity-30',
+        'data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'data-disabled:resize-none',
         'transition-colors',
         'focus:bg-(--ui-color-bg-content-secondary)'

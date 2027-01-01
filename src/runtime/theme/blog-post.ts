@@ -43,11 +43,11 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'lg:grid lg:grid-cols-2 lg:items-center gap-x-8',
-        body: 'justify-center p-4 sm:p-6 lg:px-0'
+        body: 'justify-center p-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:p-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-0'
       },
       vertical: {
         root: 'flex flex-col',
-        body: 'p-4 sm:p-6'
+        body: 'p-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:p-[var(--b24ui-gutter,calc(var(--spacing)*6))]'
       }
     },
     variant: {
@@ -80,9 +80,9 @@ export default defineTheme({
     },
     to: {
       true: {
-        root: 'outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-2 transition',
+        root: 'outline-(--ui-color-design-outline-focused-stroke) has-[>a:focus-visible]:outline-[length:var(--b24ui-focus-width,2px)] transition',
         image: 'transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110',
-        avatar: 'inline-flex transform transition-transform ease-out motion-reduce:transition-none hover:scale-115 rounded-full outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-2'
+        avatar: 'inline-flex transform transition-transform ease-out motion-reduce:transition-none hover:scale-115 rounded-full outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-[length:var(--b24ui-focus-width,2px)]'
       }
     },
     image: {

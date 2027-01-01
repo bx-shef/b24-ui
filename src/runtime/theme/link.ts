@@ -12,7 +12,7 @@ export default (_options?: unknown) => defineTheme({
     'cursor-pointer',
     // 'focus-visible:outline-info-text' // fix
     'focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
-    'focus-visible:outline-1 focus-visible:rounded-[4px]',
+    'focus-visible:outline-[length:var(--b24ui-focus-width,1px)] focus-visible:rounded-[4px]',
     'text-start'
   ].join(' ') },
   variants: {
@@ -27,7 +27,7 @@ export default (_options?: unknown) => defineTheme({
       ].join(' ') }
     },
     disabled: {
-      true: { base: 'cursor-not-allowed opacity-75' }
+      true: { base: 'cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,75%)]' }
     },
     isAction: {
       true: { base: [

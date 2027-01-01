@@ -19,7 +19,7 @@ export default defineTheme({
     base: [
       'opacity-0 in-data-measured:opacity-100 transition-opacity duration-150',
       '[&_.ts-chart]:rounded-(--ui-border-radius-xs) [&_.ts-chart]:outline-0 [&_.ts-chart]:outline-(--ui-color-design-outline-focused-stroke)',
-      '[&_.ts-chart:focus-visible]:outline-2'
+      '[&_.ts-chart:focus-visible]:outline-[length:var(--b24ui-focus-width,2px)]'
     ].join(' '),
     tooltip: 'flex-col items-stretch justify-start gap-[4px] h-auto min-h-0 min-w-32 py-[6px] px-[10px] pointer-events-none',
     tooltipTitle: 'font-(--ui-font-weight-medium)',

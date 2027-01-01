@@ -64,8 +64,8 @@ describe('CheckboxGroup', () => {
     })
 
     const [checked, blocked] = wrapper.findAll('[data-slot="fieldset"] > [data-slot="root"]')
-    expect(checked!.classes()).not.toContain('opacity-30')
-    expect(blocked!.classes()).toContain('opacity-30')
+    expect(checked!.classes()).not.toContain('opacity-[var(--b24ui-disabled-opacity,30%)]')
+    expect(blocked!.classes()).toContain('opacity-[var(--b24ui-disabled-opacity,30%)]')
   })
 
   it('passes accessibility tests', async () => {

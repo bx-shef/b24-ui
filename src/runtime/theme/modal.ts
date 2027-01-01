@@ -20,15 +20,15 @@ export default defineTheme({
       'focus:outline-none'
     ].join(' '),
     contentWrapper: 'flex-1 flex flex-col gap-0',
-    header: 'px-4 py-4 sm:px-6 flex items-stretch justify-between gap-1.5 min-h-(--b24ui-header-height)',
+    header: 'px-[var(--b24ui-gutter,calc(var(--spacing)*4))] py-4 sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] flex items-stretch justify-between gap-1.5 min-h-(--b24ui-header-height)',
     wrapper: 'min-h-full flex-1 flex flex-col items-start justify-center gap-0',
     body: [
-      'px-4 sm:px-6 flex-1',
+      'px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] flex-1',
       'text-(--ui-color-base-2)',
       'text-(length:--ui-font-size-md) leading-normal'
     ].join(' '),
     footer: [
-      'px-4 py-4 sm:px-6 sm:py-6',
+      'px-[var(--b24ui-gutter,calc(var(--spacing)*4))] py-4 sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] sm:py-6',
       'flex flex-wrap items-center justify-end gap-3'
       // 'border-t border-t-1 border-t-(--ui-color-divider-default)'
     ].join(' '),

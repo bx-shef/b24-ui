@@ -21,7 +21,7 @@ export default defineTheme({
       'flex items-center justify-center',
       'group-data-[state=completed]:text-(--b24ui-color) group-data-[state=active]:text-(--b24ui-color) text-description',
       'group-data-[state=completed]:bg-(--b24ui-background) group-data-[state=active]:bg-(--b24ui-background-active) focus-visible:outline-(--b24ui-background-active) bg-(--ui-color-base-8) ring ring-(--ui-color-base-7)',
-      'focus-visible:outline-2',
+      'focus-visible:outline-[length:var(--b24ui-focus-width,2px)]',
       'focus-visible:outline-offset-2'
     ].join(' '),
     indicator: 'flex items-center justify-center size-full',
@@ -30,7 +30,7 @@ export default defineTheme({
       'absolute',
       'rounded-(--ui-border-radius-circle)',
       // @memo we not fix opacity-30 - This can be useful when you want to force navigation with controls. ////
-      'group-data-[disabled]:opacity-75',
+      'group-data-[disabled]:opacity-[var(--b24ui-disabled-opacity,75%)]',
       'group-data-[state=completed]:bg-(--b24ui-background-active) bg-(--ui-color-base-6)'
     ].join(' '),
     wrapper: '',

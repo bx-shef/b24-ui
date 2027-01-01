@@ -11,7 +11,7 @@ export default defineTheme({
       'flex flex-col min-h-0 min-w-0',
       'ring ring-inset ring-(--ui-color-design-outline-stroke)',
       'rounded-lg overflow-hidden',
-      `outline-(--b24ui-border-color) has-focus-visible:outline-3 has-focus-visible:ring-(--b24ui-border-color)`
+      `outline-(--b24ui-border-color) has-focus-visible:outline-[length:var(--b24ui-focus-width,3px)] has-focus-visible:ring-(--b24ui-border-color)`
     ].join(' '),
     filter: '',
     input: 'border-b border-(--ui-color-design-outline-stroke) has-focus-visible:border-(--b24ui-border-color)',
@@ -44,7 +44,7 @@ export default defineTheme({
       'w-full flex items-start',
       'select-none outline-none',
       'before:absolute before:z-[-1] before:inset-0',
-      'data-disabled:cursor-not-allowed data-disabled:opacity-75',
+      'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--b24ui-disabled-opacity,75%)]',
       'text-label',
       'data-highlighted:not-data-disabled:text-label',
       'data-[state=checked]:text-label',
@@ -161,7 +161,7 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        root: 'cursor-not-allowed opacity-30'
+        root: 'cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,30%)]'
       }
     },
     highlight: { true: { base: 'ring ring-inset ring-(--b24ui-border-color)' } }

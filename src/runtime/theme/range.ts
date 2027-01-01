@@ -27,7 +27,7 @@ const theme = defineTheme({
       'rounded-(--ui-border-radius-pill)',
       'bg-(--ui-color-base-white-fixed)',
       'ring-2',
-      'outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2',
+      'outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
       'ring-(--b24ui-background)',
       'focus-visible:outline-(--b24ui-background-hover)'
     ].join(' ')
@@ -66,7 +66,7 @@ const theme = defineTheme({
       }
     },
     disabled: {
-      true: { root: 'opacity-30 cursor-not-allowed' }
+      true: { root: 'opacity-[var(--b24ui-disabled-opacity,30%)] cursor-not-allowed' }
     }
   },
   compoundVariants: [

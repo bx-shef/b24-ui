@@ -51,7 +51,7 @@ export default defineTheme({
       'before:inset-px',
       'before:rounded-(--ui-border-radius-sm)',
       'data-disabled:cursor-not-allowed',
-      'data-disabled:opacity-30'
+      'data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]'
     ].join(' '),
     itemLeadingIcon: 'shrink-0',
     itemLeadingAvatar: 'shrink-0',

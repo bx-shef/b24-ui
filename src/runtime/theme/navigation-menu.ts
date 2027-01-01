@@ -31,7 +31,7 @@ export default defineTheme({
       'cursor-pointer',
       'flex items-center gap-0.5',
       'font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg)',
-      'focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-1 focus-visible:ring-(--ui-color-base-4)',
+      'focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-[length:var(--b24ui-focus-width,1px)] focus-visible:ring-(--ui-color-base-4)',
       'rounded-(--menu-item-border-radius)',
       'text-(--menu-item-color)',
       'bg-(--menu-item-background)',
@@ -68,7 +68,7 @@ export default defineTheme({
       'gap-2',
       'text-start',
       'cursor-pointer select-none outline-none',
-      'data-disabled:cursor-not-allowed data-disabled:opacity-30',
+      'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
       'transition-colors'
     ].join(' '),
     childLinkWrapper: 'min-w-0 flex-1 flex flex-row items-center justify-start rtl:justify-end gap-2',
@@ -209,7 +209,7 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        link: 'cursor-not-allowed opacity-75'
+        link: 'cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,75%)]'
       }
     },
     level: {

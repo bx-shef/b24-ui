@@ -158,7 +158,7 @@ exports[`PageFeature > renders with title slot correctly 1`] = `
 `;
 
 exports[`PageFeature > renders with to correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="relative rounded-sm flex items-start gap-2.5 has-focus-visible:ring-2 has-focus-visible:ring-(--ui-color-accent-soft-element-blue) transition">
+"<div data-orientation="horizontal" data-slot="root" class="relative rounded-sm flex items-start gap-2.5 has-focus-visible:ring-[length:var(--b24ui-focus-width,2px)] has-focus-visible:ring-(--ui-color-accent-soft-element-blue) transition">
   <!--v-if-->
   <div data-slot="wrapper" class=""><a href="https://github.com/bitrix24" rel="noopener noreferrer" aria-label="Feature link" class="focus:outline-none peer"><span class="absolute inset-0" aria-hidden="true"></span></a>
     <!--v-if-->
