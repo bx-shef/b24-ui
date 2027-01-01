@@ -12,7 +12,8 @@ import remarkHeadingId from './utils/remark-heading-id'
 const { resolve } = createResolver(import.meta.url)
 const showcase = readShowcase(resolve('../showcase'), resolve('content/docs/2.components'))
 const showcasePaths = ['/showcase/', ...showcase.map(item => `/showcase/${item.id}/`)]
-const inventory = playInventory(resolve('../src/runtime/components'))
+const themeDataSlots: Record<string, string[]> = {}
+const inventory = playInventory(resolve('../src/runtime/components'), themeDataSlots)
 
 /**
  * Подсветка кода: светлая тема — github-light-high-contrast (контраст ≥ 4,5:1 на фоне блока и
@@ -435,6 +436,7 @@ export default defineNuxtConfig({
     airLibrary: JSON.stringify(buildAir(resolve('../skills/b24-ui-air/references'))),
     playComponentNames: Object.keys(inventory).map(name => name.replace(/^B24/, '')),
     playInventory: inventory,
+    themeDataSlots,
     deepseekModel: 'deepseek-chat', // NUXT_DEEPSEEK_MODEL
     deepseekBaseUrl: 'https://api.deepseek.com', // NUXT_DEEPSEEK_BASE_URL, нужен только для проверок на заглушке
     public: {

@@ -33,6 +33,7 @@ description: Создание интерфейсов на @bxshefby/b24ui-nuxt v
 - `b24-ui-search-icons` / `b24-ui-get-icon` — иконки `bx24`
 - `b24-ui-get-component` — документация компонента с примерами
 - `b24-ui-get-component-metadata` — пропсы, слоты, события (без текста документации)
+- `b24-ui-get-component-theme` — перед настройкой `b24ui` проверь имена слотов и варианты Air. Для классов вариантов передай `full: true`.
 - `b24-ui-get-example` — исходный код примера
 - `b24-ui-list-templates` / `b24-ui-get-template` — готовые шаблоны проектов (точный `id` из списка — в `b24-ui-get-template`)
 
