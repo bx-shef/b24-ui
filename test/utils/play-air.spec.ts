@@ -8,6 +8,16 @@ import { searchAir, validateUsage } from '../../docs/utils/air'
 const { patterns } = buildAir('skills/b24-ui-air/references')
 
 describe('Air in MCP and Play', () => {
+  it('keeps business hints external and checks recoverable actions', () => {
+    const query = 'управление сделками отдела продаж'
+    expect(searchAir(patterns, query, [], false)).toEqual([])
+    expect(searchAir(patterns, 'списание по сделке')).toEqual([])
+    const plans = searchAir(patterns, query)[0]!.tasks.map(item => item.plan).join(' ')
+    expect(plans).toContain('B24FilterPanel')
+    expect(plans).toContain('B24FilterField')
+    expect(searchAir(patterns, 'Настройки интеграции')[0]!.tasks.some(item => item.plan.includes('без записи'))).toBe(true)
+  })
+
   it.each([
     ['редактирование на месте', 'record'], ['пошаговая форма', 'wizard'],
     ['мастер запуска', 'wizard'], ['панель документа', 'viewer'],
@@ -23,6 +33,9 @@ describe('Air in MCP and Play', () => {
   })
 
   it.each([
+    ['Управление сделками отдела продаж', 'directory'],
+    ['Реестр заказов', 'directory'],
+    ['Настройки интеграции приложения', 'sidepanel'],
     ['Показать PDF и ввести замечание', 'viewer'],
     ['Создать проект по шагам', 'wizard'],
     ['Изменить вложенные строки', 'record'],
