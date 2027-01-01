@@ -15,10 +15,13 @@
         "references/patterns/directory.md",
         "references/patterns/limits.md",
         "references/patterns/promo.md",
+        "references/patterns/record.md",
         "references/patterns/roles.md",
         "references/patterns/scenarios.md",
         "references/patterns/sidepanel.md",
+        "references/patterns/viewer.md",
         "references/patterns/voice.md",
+        "references/patterns/wizard.md",
         "references/tasks.md",
         "references/visual-reproduction.md"
       ]
