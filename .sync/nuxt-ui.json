@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "099ca34bbd2f07d572a87c5a2737dece3aa6adde",
+  "cursor": "47af83def13e4e585fe79bff51738268d59fc903",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5184,10 +5184,16 @@
       "summary": "refactor(theme): масштабируемый текст вложений и карточек"
     },
     "099ca34bbd2f07d572a87c5a2737dece3aa6adde": {
+      "pr": 907,
+      "b24ui_sha": "c563f9f613330f6f89e9ee2b88762734635378bf",
+      "decision": "port",
+      "summary": "refactor(menu): переиспользовать шаблон вложенных меню"
+    },
+    "47af83def13e4e585fe79bff51738268d59fc903": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "refactor(menu): переиспользовать шаблон вложенных меню"
+      "summary": "feat(input-number): добавить слоты leading и trailing"
     }
   }
 }

@@ -33,6 +33,8 @@ export default () => {
       ].join(' '),
       increment: 'absolute flex items-center',
       decrement: 'absolute flex items-center',
+      leading: 'absolute start-(--b24ui-number-start) inline-flex items-center pe-1.5 whitespace-nowrap',
+      trailing: 'absolute end-(--b24ui-number-end) inline-flex items-center ps-1.5 whitespace-nowrap',
       tag: input.slots.tag
     },
     variants: {
@@ -74,6 +76,18 @@ export default () => {
         true: {
           increment: 'cursor-not-allowed',
           decrement: 'cursor-not-allowed'
+        }
+      },
+      leading: {
+        true: {
+          root: '[--b24ui-number-start:0.5rem]',
+          base: 'ps-[calc(var(--b24ui-number-start)+var(--b24ui-number-leading,0px))]!'
+        }
+      },
+      trailing: {
+        true: {
+          root: '[--b24ui-number-end:0.5rem]',
+          base: 'pe-[calc(var(--b24ui-number-end)+var(--b24ui-number-trailing,0px))]!'
         }
       },
       orientation: {
@@ -374,6 +388,15 @@ export default () => {
       },
       // endregion ////
       // endregion ////
+      // Reserve the same space as the Air stepper buttons before each adornment.
+      { leading: true, decrement: true, size: ['xss', 'xs'], class: { root: '[--b24ui-number-start:24px]' } },
+      { leading: true, decrement: true, size: 'sm', class: { root: '[--b24ui-number-start:28px]' } },
+      { leading: true, decrement: true, size: ['md', 'lg'], class: { root: '[--b24ui-number-start:30px]' } },
+      { leading: true, decrement: true, size: 'xl', class: { root: '[--b24ui-number-start:40px]' } },
+      { trailing: true, increment: true, size: ['xss', 'xs'], class: { root: '[--b24ui-number-end:24px]' } },
+      { trailing: true, increment: true, size: 'sm', class: { root: '[--b24ui-number-end:30px]' } },
+      { trailing: true, increment: true, size: 'md', class: { root: '[--b24ui-number-end:34px]' } },
+      { trailing: true, increment: true, size: ['lg', 'xl'], class: { root: '[--b24ui-number-end:38px]' } },
       // region fieldGroup ////
       {
         fieldGroup: ['horizontal', 'vertical'],
