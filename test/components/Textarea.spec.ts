@@ -10,6 +10,19 @@ import type { FormInputEvents } from '../../src/module'
 import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 
 describe('Textarea', () => {
+  it('rounds fractional line metrics and respects maxrows', async () => {
+    const wrapper = await mountSuspended(Textarea, { props: { autoresize: true, rows: 1, maxrows: 20 } })
+    const field = wrapper.get('textarea').element as HTMLTextAreaElement
+    field.style.cssText = 'line-height: 10.8px; padding: 2.05px; overflow: auto'
+    Object.defineProperty(field, 'scrollHeight', { configurable: true, value: 145 })
+    await wrapper.get('textarea').trigger('input')
+    expect(Number(field.rows)).toBe(13)
+    expect(field.style.overflow).toBe('auto')
+    Object.defineProperty(field, 'scrollHeight', { configurable: true, value: 250 })
+    await wrapper.get('textarea').trigger('input')
+    expect(Number(field.rows)).toBe(20)
+  })
+
   renderEach(Textarea, [
     // Props
     ['with id', { props: { id: 'id' } }],
