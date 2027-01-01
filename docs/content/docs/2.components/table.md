@@ -20,12 +20,12 @@ links:
     avatar:
       src: https://github.com/tanstack.png
       loading: lazy
-    to: https://tanstack.com/table/v8
+    to: https://tanstack.com/table/v9
 ---
 
 ## Использование {#usage}
 
-Table построен на [TanStack Table v8](https://tanstack.com/table/v8) и работает на композабле [useVueTable](https://tanstack.com/table/v8/docs/framework/vue/vue-table#usevuetable), что даёт гибкий и полностью типобезопасный API.
+Table построен на [TanStack Table v9](https://tanstack.com/table/v9) и работает на композабле [useTable](https://tanstack.com/table/v9/docs/framework/vue/reference/functions/useTable), что даёт гибкий и полностью типобезопасный API.
 
 Он отрисовывает данные в виде строк и столбцов и поддерживает сортировку, фильтрацию, постраничный вывод, выбор строк, раскрытие, группировку, закрепление и виртуализацию: от простой таблицы данных до полноценной сетки.
 
@@ -89,7 +89,7 @@ props:
 
 ### Столбцы {#columns}
 
-Пропс `columns` — массив объектов [ColumnDef](https://tanstack.com/table/v8/docs/api/core/column-def) со свойствами, например:
+Пропс `columns` — массив объектов [ColumnDef](https://tanstack.com/table/v9/docs/framework/vue/guide/column-defs) со свойствами, например:
 
 - `accessorKey`: [ключ объекта строки, по которому извлекается значение столбца.]{class="text-description"}
 - `header`: [заголовок столбца. Если передана строка, она может служить идентификатором столбца по умолчанию. Если передана функция, она получает объект пропсов заголовка и должна вернуть отрисованное значение (точный тип зависит от используемого адаптера).]{class="text-description"}
@@ -102,10 +102,7 @@ props:
   - `style`:
     - `td`: [стили для элемента `td`.]{class="text-description"}
     - `th`: [стили для элемента `th`.]{class="text-description"}
-  - [`colspan`](#with-column-span):
-    - `td`: [атрибут colspan для элемента `td`.]{class="text-description"}
-  - [`rowspan`](#with-column-span):
-    - `td`: [атрибут rowspan для элемента `td`.]{class="text-description"}
+- [`spanRows` и `spanColumns`](#with-column-span): [объединение строк и столбцов при подключённой возможности `cellSpanningFeature`.]{class="text-description"}
 
 Чтобы отрисовать компоненты или другие HTML-элементы, используйте внутри пропсов `header` и `cell` [функцию `h`](https://vuejs.org/api/render-function.html#h) из Vue. Здесь это отличается от других компонентов, где используются слоты, зато даёт больше гибкости.
 
@@ -131,7 +128,9 @@ highlights:
 
 ### Метаданные {#meta}
 
-Пропс `meta` — объект ([TableMeta](https://tanstack.com/table/v8/docs/api/core/table#meta)) со свойствами, например:
+В `meta.attrs.tr`, `meta.attrs.th` и `meta.attrs.td` можно передать `data-*`, `aria-*`, `id`, `title`, `scope`, `headers`, `abbr`, `role`, `tabindex`, `lang` и `dir`. Поддерживаются строки, числа и логические значения. Для разметки используйте слоты.
+
+Пропс `meta` — объект ([TableMeta](https://tanstack.com/table/v9/docs/reference/index/interfaces/TableMeta)) со свойствами, например:
 
 - `class`:
   - `tr`: [классы для элемента `tr`.]{class="text-description"}
@@ -284,7 +283,7 @@ class: '!p-0'
 
 ### С раскрываемыми строками {#with-expandable-rows}
 
-Новый столбец с компонентом [Button](/docs/components/button/) внутри `cell` переключает раскрытие строки через [Expanding API](https://tanstack.com/table/v8/docs/api/features/expanding) TanStack Table.
+Новый столбец с компонентом [Button](/docs/components/button/) внутри `cell` переключает раскрытие строки через [Expanding API](https://tanstack.com/table/v9/docs/framework/vue/guide/expanding) TanStack Table.
 
 ::caution
 Слот `#expanded` отрисовывает раскрытое содержимое и получает строку параметром.
@@ -312,12 +311,12 @@ class: '!p-0'
 
 ### С группировкой строк {#with-grouped-rows}
 
-Строки можно группировать по значению заданного столбца и показывать или скрывать вложенные строки кнопкой в ячейке, используя [Grouping API](https://tanstack.com/table/v8/docs/api/features/grouping) TanStack Table.
+Строки можно группировать по значению заданного столбца и показывать или скрывать вложенные строки кнопкой в ячейке, используя [Grouping API](https://tanstack.com/table/v9/docs/framework/vue/guide/grouping) TanStack Table.
 
 #### Важное {#important-parts}
 
 * Добавьте пропс `grouping` с массивом идентификаторов столбцов, по которым нужно группировать.
-* Добавьте пропс `grouping-options`. В нём должен быть `getGroupedRowModel`: его можно импортировать из `@tanstack/vue-table` или написать свой.
+* Передайте в `features` объект с `columnGroupingFeature`, `rowAggregationFeature` и `groupedRowModel: createGroupedRowModel()` из `@tanstack/vue-table`. Настройки группировки, например `groupedColumnMode`, передайте в `options`. Для отображения сложенных значений используйте `aggregatedCell`.
 * Раскрывайте строки методом `row.toggleExpanded()` в любой ячейке строки. Учтите, что он переключает и слот `#expanded`.
 * Опция `aggregateFn` в определении столбца задаёт способ агрегации строк.
 * Отрисовщик `agregatedCell` в определении столбца работает, только если нет отрисовщика `cell`.
@@ -336,7 +335,7 @@ class: '!p-0'
 
 ### С закреплением строк {#with-row-pinning}
 
-Столбец с компонентом [Button](/docs/components/button/) внутри `cell` переключает закрепление строки через [Row Pinning API](https://tanstack.com/table/v8/docs/api/features/row-pinning) TanStack Table. Закреплённые строки остаются вверху или внизу таблицы независимо от сортировки и фильтрации.
+Столбец с компонентом [Button](/docs/components/button/) внутри `cell` переключает закрепление строки через [Row Pinning API](https://tanstack.com/table/v9/docs/framework/vue/guide/row-pinning) TanStack Table. Закреплённые строки остаются вверху или внизу таблицы независимо от сортировки и фильтрации.
 
 ::component-example
 ---
@@ -360,7 +359,7 @@ class: '!p-0'
 
 ### С выбором строк {#with-row-selection}
 
-Новый столбец с компонентом [Checkbox](/docs/components/checkbox/) внутри `header` и `cell` выбирает строки через [Row Selection API](https://tanstack.com/table/v8/docs/api/features/row-selection) TanStack Table.
+Новый столбец с компонентом [Checkbox](/docs/components/checkbox/) внутри `header` и `cell` выбирает строки через [Row Selection API](https://tanstack.com/table/v9/docs/framework/vue/guide/row-selection) TanStack Table.
 
 ::component-example
 ---
@@ -465,13 +464,61 @@ class: '!p-0'
 ---
 ::
 
+### Дополнительные возможности {#features}
+
+По умолчанию таблица подключает сортировку, фильтры столбцов и общий фильтр, раскрытие и выбор строк, видимость, закрепление и размеры столбцов, а также закрепление строк. Другие [возможности TanStack Table](https://tanstack.com/table/v9/docs/guide/features) регистрируйте в `features`. Состав `features` читается при создании таблицы. Пропс `options` задаёт реактивные настройки подключённых возможностей, например `enableMultiSort` или `enableRowSelection`.
+
+### С выбором ячеек {#with-cell-selection}
+
+Зарегистрируйте `cellSelectionFeature` и при необходимости подключите `v-model:cell-selection`. Диапазон можно выделить мышью или стрелками с Shift.
+
+::component-example
+---
+name: 'table-cell-selection-example'
+collapse: true
+class: '!p-0'
+---
+::
+
+### С изменением ширины столбцов {#with-column-resizing}
+
+Укажите `enableResizing: true` для столбца или в `default-column`. Размеры можно привязать через `v-model:column-sizing`. Класс `table-fixed` в слоте темы `base` позволяет сузить столбец до ширины меньше содержимого.
+
+::component-example
+---
+name: 'table-column-resizing-example'
+collapse: true
+class: '!p-0'
+---
+::
+
+### С изменением порядка столбцов {#with-column-ordering}
+
+Зарегистрируйте `columnOrderingFeature` и управляйте массивом идентификаторов через `v-model:column-order`.
+
+::component-example
+---
+name: 'table-column-ordering-example'
+collapse: true
+class: '!p-0'
+---
+::
+
+### С фасетами фильтра {#with-column-faceting}
+
+Зарегистрируйте `columnFacetingFeature` вместе с `facetedRowModel: createFacetedRowModel()` и `facetedUniqueValues: createFacetedUniqueValues()`. Для вариантов фильтра и их количества используйте `column.getFacetedUniqueValues()`.
+
+::component-example
+---
+name: 'table-column-faceting-example'
+collapse: true
+class: '!p-0'
+---
+::
+
 ### С объединением ячеек {#with-column-span}
 
-Свойства `colspan` и `rowspan` в `meta` столбца объединяют ячейки. Они принимают статическое значение или функцию, которая получает ячейку и возвращает значение объединения.
-
-::note
-При использовании `rowspan` ячейки, «поглощённые» объединением предыдущей строки, нужно визуально скрыть. Для этого задайте в `class` метаданных функцию, которая возвращает `'hidden'` для таких ячеек.
-::
+Подключите `cellSpanningFeature` через `features`. В определении столбца `spanRows: true` объединяет соседние строки с одинаковым значением. `spanColumns` задаёт, сколько столбцов занимает ячейка, включая текущий. Объединённые ячейки таблица скрывает автоматически. При виртуализации работает только `spanColumns`.
 
 ::component-example
 ---
@@ -484,7 +531,7 @@ class: '!p-0'
 
 ### С сортировкой столбцов {#with-column-sorting}
 
-Заголовок `header` столбца можно заменить компонентом [Button](/docs/components/button/), который переключает сортировку через [Sorting API](https://tanstack.com/table/v8/docs/api/features/sorting) TanStack Table.
+Заголовок `header` столбца можно заменить компонентом [Button](/docs/components/button/), который переключает сортировку через [Sorting API](https://tanstack.com/table/v9/docs/framework/vue/guide/sorting) TanStack Table.
 
 Задайте таким столбцам и `enableSorting: true`. Тогда на `<th>` ставится `aria-sort`, и скринридеры читают текущее состояние сортировки столбца: `none`, `ascending` или `descending`. Менять его по-прежнему будет кнопка `Button`.
 
@@ -528,10 +575,10 @@ class: '!p-0'
 
 ### С закреплением столбцов {#with-column-pinning}
 
-Заголовок `header` столбца можно заменить компонентом [Button](/docs/components/button), который переключает закрепление через [Column Pinning API](https://tanstack.com/table/v8/docs/api/features/column-pinning) TanStack Table.
+Заголовок `header` столбца можно заменить компонентом [Button](/docs/components/button), который переключает закрепление через [Column Pinning API](https://tanstack.com/table/v9/docs/framework/vue/guide/column-pinning) TanStack Table.
 
 ::note
-Закреплённый столбец становится липким у левого или правого края таблицы. При закреплении столбцов задавайте столбцам явные значения `size`, чтобы ширина обрабатывалась корректно, особенно при нескольких закреплённых столбцах.
+Закреплённый столбец остаётся у начала (`start`) или конца (`end`) таблицы с учётом направления текста. При закреплении столбцов задавайте столбцам явные значения `size`, чтобы ширина обрабатывалась корректно, особенно при нескольких закреплённых столбцах.
 ::
 
 ::component-example
@@ -553,7 +600,7 @@ class: '!p-0 overflow-clip'
 
 ### С видимостью столбцов {#with-column-visibility}
 
-Компонент [DropdownMenu](/docs/components/dropdown-menu/) переключает видимость столбцов через [Column Visibility API](https://tanstack.com/table/v8/docs/api/features/column-visibility) TanStack Table.
+Компонент [DropdownMenu](/docs/components/dropdown-menu/) переключает видимость столбцов через [Column Visibility API](https://tanstack.com/table/v9/docs/framework/vue/guide/column-visibility) TanStack Table.
 
 ::component-example
 ---
@@ -578,7 +625,7 @@ class: '!p-0'
 
 ### С фильтрами столбцов {#with-column-filters}
 
-Компонент [Input](/docs/components/input/) фильтрует строки по каждому столбцу через [Column Filtering API](https://tanstack.com/table/v8/docs/api/features/column-filtering) TanStack Table.
+Компонент [Input](/docs/components/input/) фильтрует строки по каждому столбцу через [Column Filtering API](https://tanstack.com/table/v9/docs/framework/vue/guide/column-filtering) TanStack Table.
 
 ::component-example
 ---
@@ -599,7 +646,7 @@ class: '!p-0'
 
 ### С глобальным фильтром {#with-global-filter}
 
-Компонент [Input](/docs/components/input/) фильтрует строки через [Global Filtering API](https://tanstack.com/table/v8/docs/api/features/global-filtering) TanStack Table.
+Компонент [Input](/docs/components/input/) фильтрует строки через [Global Filtering API](https://tanstack.com/table/v9/docs/framework/vue/guide/global-filtering) TanStack Table.
 
 ::component-example
 ---
@@ -619,9 +666,9 @@ highlights:
 
 ### С постраничным выводом {#with-pagination}
 
-Компонент [Pagination](/docs/components/pagination/) управляет постраничным выводом через [Pagination API](https://tanstack.com/table/v8/docs/api/features/pagination).
+Компонент [Pagination](/docs/components/pagination/) управляет постраничным выводом через [Pagination API](https://tanstack.com/table/v9/docs/framework/vue/guide/pagination).
 
-Подходы к постраничному выводу разобраны в [руководстве по пагинации](https://tanstack.com/table/v8/docs/guide/pagination#pagination-guide). В этом примере используется клиентская пагинация, поэтому функцию `getPaginationRowModel()`{lang="ts-type"} нужно передать вручную.
+Пагинация подключается явно. Для клиентской пагинации передайте в `features` объект с `rowPaginationFeature` и `paginatedRowModel: createPaginatedRowModel()`. Для серверной пагинации зарегистрируйте `rowPaginationFeature` и задайте `manualPagination: true` в `options`.
 
 ::component-example
 ---
@@ -811,7 +858,7 @@ const table = useTemplateRef('table')
 | Имя | Тип |
 | ---- | ---- |
 | `tableRef`{lang="ts-type"} | `Ref<HTMLTableElement \| null>`{lang="ts-type"} |
-| `tableApi`{lang="ts-type"} | [`Table`{lang="ts-type"}](https://tanstack.com/table/v8/docs/api/core/table#table-api) |
+| `tableApi`{lang="ts-type"} | [`Table`{lang="ts-type"}](https://tanstack.com/table/v9/docs/reference/index/type-aliases/Table) |
 
 ## Тема {#theme}
 

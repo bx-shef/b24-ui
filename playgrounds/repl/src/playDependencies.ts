@@ -29,7 +29,7 @@ export const playDependencies = {
   'yup': 'https://esm.sh/yup@1.7.1',
   'zod': 'https://esm.sh/zod@4?external=vue',
   '@vueuse/core': 'https://esm.sh/@vueuse/core?external=vue',
-  '@tanstack/vue-table': 'https://esm.sh/@tanstack/vue-table@8.21.3?external=vue',
+  '@tanstack/vue-table': 'https://esm.sh/@tanstack/vue-table@9.3.8?external=vue',
   '@internationalized/date': 'https://esm.sh/@internationalized/date',
   'scule': 'https://esm.sh/scule'
 }

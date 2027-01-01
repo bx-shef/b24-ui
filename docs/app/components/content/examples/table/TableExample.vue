@@ -168,7 +168,7 @@ const columns: TableColumn<Payment>[] = [
   {
     id: 'select',
     header: ({ table }) => h(B24Checkbox, {
-      'modelValue': table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected(),
+      'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
       'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
       'size': 'sm',
       'aria-label': 'Выбрать все'
@@ -358,7 +358,7 @@ async function sleepAction(timeout: number = 1000): Promise<void> {
             type: 'checkbox' as const,
             checked: column.getIsVisible(),
             onUpdateChecked(checked: boolean) {
-              table?.tableApi?.getColumn(column.id)?.toggleVisibility(!!checked)
+              column.toggleVisibility(checked)
             },
             onSelect(e: Event) {
               e.preventDefault()
@@ -381,6 +381,7 @@ async function sleepAction(timeout: number = 1000): Promise<void> {
       ref="table"
       :data="data"
       :columns="columns"
+      :get-row-id="(row: Payment) => row.id"
       :loading="isLoading"
       sticky
       class="h-[380px]"

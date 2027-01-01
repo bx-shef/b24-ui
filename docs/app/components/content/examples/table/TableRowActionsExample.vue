@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
-import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import type { Row } from '@tanstack/vue-table'
+import type { TableColumn, TableRow } from '@bxshefby/b24ui-nuxt'
 import { useClipboard } from '@vueuse/core'
 
 const B24Button = resolveComponent('B24Button')
@@ -144,7 +143,7 @@ const columns: TableColumn<Payment>[] = [
   }
 ]
 
-function getRowItems(row: Row<Payment>) {
+function getRowItems(row: TableRow<Payment>) {
   return [
     {
       type: 'label',

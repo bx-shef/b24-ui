@@ -57,8 +57,8 @@ catalog:
   '@tailwindcss/postcss': ^4.3.5
   '@tailwindcss/vite': ^4.3.5
   '@tanstack/charts': ^1.6.1
-  '@tanstack/table-core': ^8.21.3
-  '@tanstack/vue-table': ^8.21.3
+  '@tanstack/table-core': ^9.3.1
+  '@tanstack/vue-table': ^9.3.1
   '@tanstack/vue-virtual': ^3.14.4
   '@tiptap/core': ^3.35.3
   '@tiptap/extension-bubble-menu': ^3.35.3

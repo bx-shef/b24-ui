@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { h, resolveComponent, ref } from 'vue'
+import { h, resolveComponent, ref, shallowRef } from 'vue'
+import type { Ref } from 'vue'
 import { upperFirst } from 'scule'
-import type { TableColumn, TableRow } from '@bxshefby/b24ui-nuxt'
-import type { Column, RowPinningState } from '@tanstack/vue-table'
-import { getPaginationRowModel } from '@tanstack/vue-table'
+import type { TableColumn, TableFeatures, TableRow } from '@bxshefby/b24ui-nuxt'
+import type { CellSelectionState, Column, ColumnPinningState, RowPinningState, RowSelectionState } from '@tanstack/vue-table'
+import { cellSelectionFeature, createPaginatedRowModel, rowPaginationFeature } from '@tanstack/vue-table'
 import { useClipboard, refDebounced } from '@vueuse/core'
 import { useState } from '#imports'
 
@@ -28,6 +29,9 @@ type Payment = {
 const table = useTemplateRef('table')
 
 const virtualize = ref(false)
+const resizable = ref(false)
+const resizeOnEnd = ref(false)
+const cellSelectable = ref(false)
 
 const statuses: Payment['status'][] = ['paid', 'failed', 'refunded']
 const domains = ['gmail.com', 'outlook.com', 'yahoo.com', 'company.com', 'mail.com']
@@ -114,7 +118,7 @@ const columns: TableColumn<Payment>[] = [
       }
     },
     header: ({ table }) => h(B24Checkbox, {
-      'modelValue': table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected(),
+      'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
       'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
       'size': 'sm',
       'aria-label': 'Select all'
@@ -162,7 +166,7 @@ const columns: TableColumn<Payment>[] = [
   },
   {
     accessorKey: 'id',
-    header: ({ column }) => getPinnedHeader(column, '#', 'left'),
+    header: ({ column }) => getPinnedHeader(column, '#', 'start'),
     cell: ({ row }) => `#${row.getValue('id')}`,
     size: 84
   },
@@ -189,7 +193,7 @@ const columns: TableColumn<Payment>[] = [
   },
   {
     accessorKey: 'status',
-    header: ({ column }) => getPinnedHeader(column, 'Status', 'left'),
+    header: ({ column }) => getPinnedHeader(column, 'Status', 'start'),
     cell: ({ row }) => {
       const color = ({
         paid: 'air-primary-success' as const,
@@ -203,13 +207,13 @@ const columns: TableColumn<Payment>[] = [
   },
   {
     accessorKey: 'firstName',
-    header: ({ column }) => getPinnedHeader(column, 'First Name', 'left'),
+    header: ({ column }) => getPinnedHeader(column, 'First Name', 'start'),
     cell: ({ row }) => h('div', { class: 'capitalize' }, row.getValue('firstName')),
     size: 128
   },
   {
     accessorKey: 'lastName',
-    header: ({ column }) => getPinnedHeader(column, 'Last Name', 'left'),
+    header: ({ column }) => getPinnedHeader(column, 'Last Name', 'start'),
     cell: ({ row }) => h('div', { class: 'capitalize' }, row.getValue('lastName')),
     size: 128
   },
@@ -236,9 +240,9 @@ const columns: TableColumn<Payment>[] = [
   },
   {
     accessorKey: 'amount',
-    header: ({ column }) => h('div', { class: 'text-end' }, getPinnedHeader(column, 'Amount', 'right')),
-    footer: ({ column }) => {
-      const total = column.getFacetedRowModel().rows.reduce((acc: number, row: TableRow<Payment>) => acc + Number.parseFloat(row.getValue('amount')), 0)
+    header: ({ column }) => h('div', { class: 'text-end' }, getPinnedHeader(column, 'Amount', 'end')),
+    footer: ({ table }) => {
+      const total = table.getPreFilteredRowModel().rows.reduce((acc, row) => acc + row.getValue<number>('amount'), 0)
 
       const formatted = new Intl.NumberFormat('en-US', {
         style: 'currency',
@@ -261,7 +265,7 @@ const columns: TableColumn<Payment>[] = [
   }
 ]
 
-function getPinnedHeader(column: Column<Payment>, label: string, position: 'left' | 'right') {
+function getPinnedHeader(column: Column<TableFeatures, Payment>, label: string, position: 'start' | 'end') {
   const isPinned = column.getIsPinned()
 
   return h(B24Button, {
@@ -277,10 +281,40 @@ function getPinnedHeader(column: Column<Payment>, label: string, position: 'left
 }
 
 const loading = ref(true)
-const columnPinning = ref({
-  left: ['pin', 'select'],
-  right: ['actions']
+const columnPinning = ref<ColumnPinningState>({
+  start: ['pin', 'select'],
+  end: ['actions']
 })
+const cellSelection = ref<CellSelectionState>([])
+
+// The table reads its features and column defaults when it is created.
+const features = computed(() => ({
+  ...(virtualize.value ? {} : { rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }),
+  ...(cellSelectable.value ? { cellSelectionFeature } : {})
+}))
+const tableKey = computed(() => [virtualize.value, cellSelectable.value, resizable.value].join('-'))
+
+function optionItem(label: string, model: Ref<boolean>, disabled = false) {
+  return {
+    label,
+    type: 'checkbox' as const,
+    checked: model.value,
+    disabled,
+    onUpdateChecked(checked: boolean) {
+      model.value = checked
+    },
+    onSelect(event: Event) {
+      event.preventDefault()
+    }
+  }
+}
+
+const optionItems = computed(() => [
+  optionItem('Virtualize', virtualize),
+  optionItem('Cell selection', cellSelectable),
+  optionItem('Resizable', resizable),
+  optionItem('Resize on end', resizeOnEnd, !resizable.value)
+])
 
 const pagination = ref({
   pageIndex: 0,
@@ -289,20 +323,20 @@ const pagination = ref({
 
 function addElement() {
   const maxId = Math.max(...data.value.map(item => Number(item.id)))
-  data.value.unshift(makeData(maxId + 1))
+  data.value = [makeData(maxId + 1), ...data.value]
 }
 
 function randomize() {
-  data.value.sort(() => Math.random() - 0.5)
+  data.value = [...data.value].sort(() => Math.random() - 0.5)
 }
 
-const rowSelection = ref<Record<string, boolean>>({})
+const rowSelection = ref<RowSelectionState>({})
 
-function onSelect(e: Event, row: TableRow<Payment>) {
-  row.toggleSelected(!row.getIsSelected())
+function onSelect(_event: Event, row: TableRow<Payment>) {
+  row.toggleSelected()
 }
 
-const contextmenuRow = ref<TableRow<Payment> | null>(null)
+const contextmenuRow = shallowRef<TableRow<Payment> | null>(null)
 const contextmenuItems = computed(() => contextmenuRow.value ? getRowItems(contextmenuRow.value) : [])
 
 function onContextmenu(e: Event, row: TableRow<Payment>) {
@@ -312,7 +346,7 @@ function onContextmenu(e: Event, row: TableRow<Payment>) {
 const popoverOpen = ref(false)
 const popoverOpenDebounced = refDebounced(popoverOpen, 1)
 const popoverAnchor = ref({ x: 0, y: 0 })
-const popoverRow = ref<TableRow<Payment> | null>(null)
+const popoverRow = shallowRef<TableRow<Payment> | null>(null)
 
 const reference = computed(() => ({
   getBoundingClientRect: () =>
@@ -343,7 +377,9 @@ onMounted(() => {
 <template>
   <PlaygroundPage :b24ui="{ root: 'backdrop-blur-none' }">
     <template #controls>
-      <B24Switch v-model="virtualize" label="Virtualize" size="xs" />
+      <B24DropdownMenu :items="optionItems" :content="{ align: 'start' }">
+        <B24Button label="Options" color="air-secondary-accent-1" use-dropdown size="xs" />
+      </B24DropdownMenu>
 
       <B24Input
         :model-value="(table?.tableApi?.getColumn('email')?.getFilterValue() as string)"
@@ -392,27 +428,27 @@ onMounted(() => {
         <B24ContextMenu :items="contextmenuItems">
           <B24Table
             ref="table"
-            :key="String(virtualize)"
+            :key="tableKey"
             v-model:row-pinning="rowPinning"
+            v-model:column-pinning="columnPinning"
+            v-model:row-selection="rowSelection"
+            v-model:cell-selection="cellSelection"
+            v-model:pagination="pagination"
             :data="data"
             :columns="columns"
-            :column-pinning="columnPinning"
-            :row-selection="rowSelection"
+            :get-row-id="(row: Payment) => row.id"
             :loading="loading"
             :virtualize="virtualize"
-            v-bind="virtualize ? {} : {
-              data,
-              pagination,
-              paginationOptions: {
-                getPaginationRowModel: getPaginationRowModel()
-              },
-              b24ui: {
-                tr: 'divide-x divide-(--ui-color-design-outline-content-divider)'
-              }
+            :features="features"
+            :default-column="{ enableResizing: resizable }"
+            :options="{ columnResizeMode: resizeOnEnd ? 'onEnd' : 'onChange' }"
+            :b24ui="{
+              tr: virtualize ? undefined : 'divide-x divide-(--ui-color-design-outline-content-divider)',
+              td: resizable ? 'truncate [&>div]:truncate' : undefined
             }"
             sticky
             class="h-[380px]"
-            @select="onSelect"
+            :on-select="cellSelectable ? undefined : onSelect"
             @contextmenu="onContextmenu"
             @pointermove="(ev: PointerEvent) => {
               popoverAnchor.x = ev.clientX
@@ -439,13 +475,16 @@ onMounted(() => {
             <div class="text-(length:--ui-font-size-sm) text-description">
               {{ table?.tableApi?.getFilteredSelectedRowModel().rows.length || 0 }} of
               {{ table?.tableApi?.getFilteredRowModel().rows.length || 0 }} row(s) selected.
+              <template v-if="cellSelectable">
+                {{ table?.tableApi?.getSelectedCellCount?.() || 0 }} cell(s) selected.
+              </template>
             </div>
 
             <div class="flex items-center gap-1.5">
               <B24Pagination
                 :disabled="!!virtualize"
-                :page="(table?.tableApi?.getState().pagination.pageIndex ?? 0) + 1"
-                :items-per-page="table?.tableApi?.getState().pagination.pageSize ?? 10"
+                :page="pagination.pageIndex + 1"
+                :items-per-page="pagination.pageSize"
                 :total="table?.tableApi?.getFilteredRowModel().rows.length || 0"
                 @update:page="(p: number) => table?.tableApi?.setPageIndex(p - 1)"
               />

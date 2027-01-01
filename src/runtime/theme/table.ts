@@ -10,7 +10,7 @@ export default defineTheme({
   slots: {
     root: 'relative overflow-auto',
     base: [
-      'min-w-full',
+      'relative min-w-full',
       'font-[family-name:var(--ui-font-family-primary)]',
       'table-fixed border-separate border-spacing-0'
     ].join(' '),
@@ -32,7 +32,7 @@ export default defineTheme({
       'data-[selected=true]:[--b24ui-table-row-hover:var(--ui-color-design-selection-bg)]'
     ].join(' '),
     th: [
-      'px-4 py-2',
+      'relative px-4 py-2',
       'text-(length:--ui-font-size-md)/(--ui-font-line-height-md)',
       'text-label',
       'whitespace-nowrap',
@@ -44,6 +44,8 @@ export default defineTheme({
     ].join(' '),
     td: [
       'p-4',
+      'data-[selected=true]:bg-(--ui-color-design-selection-bg)',
+      'focus-visible:outline-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke) -outline-offset-2',
       'text-(length:--ui-font-size-md)/(--ui-font-line-height-md)',
       'text-label',
       'whitespace-nowrap',
@@ -51,6 +53,11 @@ export default defineTheme({
       '[&:has([role=checkbox])]:pe-0',
       'align-middle',
       'border-b border-(--ui-color-divider-default)'
+    ].join(' '),
+    resizer: [
+      'absolute z-2 inset-y-0 -inset-e-1 w-2 cursor-col-resize select-none touch-none',
+      'after:absolute after:inset-y-0 after:inset-e-1 after:w-px after:transition-colors',
+      'hover:after:bg-(--ui-color-accent-main-primary) data-[resizing=true]:after:bg-(--ui-color-accent-main-primary)'
     ].join(' '),
     separator: [
       'absolute z-1 start-0',
