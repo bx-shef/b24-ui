@@ -5304,8 +5304,8 @@
       "summary": "refactor(components): go back to Reka UI v2 (#7400)"
     },
     "393c53beedab51910145c4d457c0ed4bb28efa03": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 924,
+      "b24ui_sha": "32483dc2d5101005f6fe6ef08585abef405acae4",
       "decision": "port",
       "summary": "feat(components)!: remove motion-v dependency (#7371)"
     }
